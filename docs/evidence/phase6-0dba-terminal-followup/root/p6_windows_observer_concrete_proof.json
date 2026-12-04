@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "independent-complete-tree-peer-proof",
+  "status": "CLEAR",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "candidate": {
+    "commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+    "tree": "27f7ccca1e77e7d4198544d48543b4c6ac2fce5d",
+    "ordered_parents": [
+      "333fb42b5c18312a88e1e7d1d9249a1efce7fe25"
+    ]
+  },
+  "base": {
+    "commit": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+    "tree": "2975be1ce61fe52ab91483f32fdf7ef2bffcf431",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ]
+  },
+  "complete_recursive_api": {
+    "base_truncated": false,
+    "candidate_truncated": false,
+    "base_entries": 8445,
+    "candidate_entries": 8447
+  },
+  "counts": {
+    "base_leaves": 7505,
+    "candidate_leaves": 7507,
+    "base_directories_including_root": 941,
+    "candidate_directories_including_root": 941,
+    "preserved": 7500,
+    "replaced": 5,
+    "added": 2,
+    "removed": 0,
+    "preserved_production": 2654,
+    "preserved_prior_workflows": 20,
+    "candidate_workflows": 21
+  },
+  "exact_additions": [
+    {
+      "path": ".github/workflows/phase6-windows-core-target-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c639e39d6ec2052926b009899f1ac254c360c61"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+    }
+  ],
+  "exact_replacements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f",
+      "prior_sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "986d661a0b758f5a9c7f1a160f7838e8338827db",
+      "prior_sha": "baa1361b5343365684adc3072a26f8d6579e416a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d",
+      "prior_sha": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ce4ed9404d73434771c3d636532a3bb9f412934",
+      "prior_sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a",
+      "prior_sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00"
+    }
+  ],
+  "checks": {
+    "all_actual_leaf_tuples_match_plan": true,
+    "all_actual_directory_hashes_reencoded": true,
+    "both_roots_reencoded": true,
+    "source_map_and_wrapper_exact": true,
+    "all_prior_workflows_and_production_exact": true,
+    "sole_ordered_parent_exact": true,
+    "no_unplanned_change": true
+  },
+  "identities": {
+    "plan": {
+      "size_bytes": 3279891,
+      "sha256": "b216b5d3258f4d89cca4326cf4b4cd01790cc5f6069406b1e1fef64ae89e4d76",
+      "git_blob": "33165d50360766e1768931cc9b6ba3c5959f294f"
+    },
+    "source_map": {
+      "size_bytes": 1572,
+      "sha256": "901dc34e2ea7c21627881dbb9b62c8bbf4b632d1c2785c8e9ed5f6f8cf96d299",
+      "git_blob": "ace1c2b0858d9dfbc6c590f257fa268f321b48d8"
+    },
+    "base_commit_api": {
+      "size_bytes": 1221,
+      "sha256": "5a5898a4489d69dbd98e65315ea2df88403ac906ba0619c5a60914c8f5748cc4",
+      "git_blob": "46767d3f4e551730665bf7dfe91ddb1d5b68ed9b"
+    },
+    "candidate_commit_api": {
+      "size_bytes": 1230,
+      "sha256": "2d7fc283937eeb04f8ace04aa1ffa8143c27eede9bef4168a680193b0799cc3c",
+      "git_blob": "646f2e8362570b7346be256695850bcaba8fd2ff"
+    },
+    "base_tree_api": {
+      "size_bytes": 2421138,
+      "sha256": "15897f848f6733b661a0c6211ad9588f59ac96ad1a86d679316fab928e76538f",
+      "git_blob": "f03ff500f48f312a788ae97bbea4597e7f9d5799"
+    },
+    "candidate_tree_api": {
+      "size_bytes": 2421738,
+      "sha256": "18146b6b287d67bba589f5be2c32d83f16622cfa9ffd0efdb133b74836f36b32",
+      "git_blob": "e2f63c071a43cd2b6840cb64805e8e6d9f485399"
+    }
+  },
+  "prior_content_peers": {
+    "source": "73d908d8090a87662af492f4b9c1c03b1adb5f6a",
+    "wrapper": "fa1edcd9d896a34b9849cc356a5b246ddbc96a71"
+  },
+  "limits": [
+    "Static immutable tree and source composition verification only.",
+    "No native execution, Mixin application, acceptance pass, ref change, original log request or artifact request is claimed."
+  ]
+}

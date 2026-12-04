@@ -1,0 +1,34 @@
+{
+  "base": {
+    "size_bytes": 37136,
+    "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+    "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+  },
+  "candidate": {
+    "size_bytes": 38192,
+    "sha256": "2e6d41201c117e4c95ba5d25324d399c8204400e266dd94f0f202d536b9d2a1e",
+    "git_blob": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+  },
+  "patch": {
+    "size_bytes": 2732,
+    "sha256": "bc3531801286f704555b40548549fda3b0e4dbb4816393564bdbe5d45c1b674b",
+    "git_blob": "146e86fa33324409279b51871b3692231c9de981"
+  },
+  "hunks": 1,
+  "old_hunk_lines": 13,
+  "new_hunk_lines": 27,
+  "forward_exact": true,
+  "reverse_exact": true,
+  "whole_file_except_one_wait_and_helper_exact": true,
+  "one_helper_call": true,
+  "helper": {
+    "size_bytes": 956,
+    "sha256": "f30b1f150058aacfc68435c6384ad345d72986ebf54bd80ef226b750d1f079c5",
+    "git_blob": "582ace36b9ddb8e0211ac78d4b23ea13411ebba6"
+  },
+  "new_wait": {
+    "size_bytes": 209,
+    "sha256": "a225a8cd0d6884cdd02fe8420e1c7bd2e4e9d2a5693b5a6464e59c15d0240b5f",
+    "git_blob": "b4961e1b459d08d7d7d89daa163efc3ec6bf87ae"
+  }
+}

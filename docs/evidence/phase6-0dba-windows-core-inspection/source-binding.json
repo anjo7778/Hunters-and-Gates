@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_windows_npc_reader_source_binding",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "checkout_role": "pull_request_head",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "pull_request": 206,
+  "source_commit_api": {
+    "size_bytes": 1242,
+    "sha256": "8e77a3ed08bdaee897e3a2b383782da14402f4cc4dcc0af2015060ea80af388b",
+    "git_blob": "d0df0b4f34a8474d3bfc7acfd53ff9675bb1f352"
+  },
+  "run_api": {
+    "size_bytes": 13512,
+    "sha256": "36cd52bfca8ae72da6a6ed3c989fb9120e6c8cfb366f055110c10169b6bc67c3",
+    "git_blob": "b2aa3c4b78de419263c680e70d97b2b2ab8425cc"
+  },
+  "jobs_api": {
+    "size_bytes": 9811,
+    "sha256": "bf194c3102eff2feec6b3c16537c4fbf108cec5f740face8aa8c43e1b3757dce",
+    "git_blob": "3ead65b41e69dfd16afdf959be819c408f2cc9af"
+  },
+  "artifacts_api": {
+    "size_bytes": 1603,
+    "sha256": "90f3f53e33e32ce63e396658333e0b3e02fe4386e72970968fd96eda5a74e9ff",
+    "git_blob": "9fec5e029ebda0f891b343c13e904f75b9a46b15"
+  },
+  "original_run": 47420134195,
+  "attempt": 1,
+  "job": 145346175975,
+  "job_conclusion": "failure",
+  "artifact": {
+    "id": 15893564932,
+    "name": "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "bytes": 306713,
+    "sha256": "093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c"
+  },
+  "canonical_sources": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+      "size_bytes": 75821,
+      "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+      "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+      "size_bytes": 85575,
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+      "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java": {
+      "size_bytes": 11691,
+      "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+      "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java": {
+      "size_bytes": 8330,
+      "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+      "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+    },
+    "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java": {
+      "size_bytes": 19653,
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+    },
+    ".github/workflows/phase6-workshop-preflight.yml": {
+      "size_bytes": 17435,
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+    },
+    "tools/verify_npc_aegis_acquisition.py": {
+      "size_bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    },
+    "tools/verify_phase6_workshop_windows.py": {
+      "size_bytes": 7392,
+      "sha256": "1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52",
+      "git_blob": "ff071835fe65d190c18e6490257e317d37f07ed7"
+    },
+    "tools/compatibility.py": {
+      "size_bytes": 7475,
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    }
+  },
+  "all_nine_source_leaves_match_actual_tree": true,
+  "selected_originals": [
+    [
+      "npc-aegis-acquisition/native.xml",
+      "original-npc-native.xml.gz",
+      8388608,
+      "original_native_report",
+      "utf8_xml"
+    ],
+    [
+      "npc-aegis-acquisition/evidence.json",
+      "original-npc-evidence.json.gz",
+      8388608,
+      "original_success_evidence_if_present",
+      "utf8_json"
+    ],
+    [
+      "npc-aegis-acquisition/fresh-world.marker",
+      "original-npc-fresh-world.marker.gz",
+      8388608,
+      "original_fresh_world_marker",
+      "utf8_text"
+    ],
+    [
+      "npc-aegis-acquisition/source-manifest.json",
+      "original-npc-source-manifest.json.gz",
+      8388608,
+      "original_source_manifest",
+      "utf8_json"
+    ],
+    [
+      "npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt",
+      "original-npc-acquired-inventory.nbt.gz",
+      8388608,
+      "original_native_receipt_if_present",
+      "binary_nbt"
+    ],
+    [
+      "npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt",
+      "original-npc-funded-escrow.nbt.gz",
+      8388608,
+      "original_native_receipt_if_present",
+      "binary_nbt"
+    ],
+    [
+      "npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt",
+      "original-npc-restored-escrow.nbt.gz",
+      8388608,
+      "original_native_receipt_if_present",
+      "binary_nbt"
+    ],
+    [
+      "npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat",
+      "original-npc-restored-ledger.dat.gz",
+      8388608,
+      "original_native_receipt_if_present",
+      "binary_nbt"
+    ],
+    [
+      "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "original-npc-unique-ledger.dat.gz",
+      8388608,
+      "original_native_receipt_if_present",
+      "binary_nbt"
+    ],
+    [
+      "npc-aegis-acquisition/diagnostics.json",
+      "original-npc-diagnostics.json.gz",
+      1048576,
+      "original_collector_diagnostics",
+      "utf8_json"
+    ],
+    [
+      "npc-aegis-acquisition/latest.scrubbed.log",
+      "original-npc-latest.scrubbed.log.gz",
+      2097152,
+      "original_scrubbed_file_log",
+      "utf8_text"
+    ]
+  ],
+  "original_endpoint_requests_by_author": 0,
+  "source_replay": false,
+  "native_execution": false,
+  "existing_evidence_coverage_review": "5761c102e00fa2e1e57ce9eb44bc1dd5cf816662",
+  "original_log_custody": {
+    "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c",
+    "bytes": 593687,
+    "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+    "scope": "Already retrieved exactly once by the native evidence owner; declared provenance only. This inspector never requests that log.",
+    "retrieval_receipt_blob": "1c7da619aef8fa890acda33df12fc10732ef3b92"
+  },
+  "scope": "Metadata and source identity only; original archive and its members have not been retrieved by the author."
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/author-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "35474a6933aa120ebd423743cfcacf701e1207ca"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/decode_original_windows_npc.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "206a0e4198b7440922706e3e4f6c092411556fbb"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/decoder-contract.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8cbf3e1c5aa7c96dbad704c361fd56cf85834f5a"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/exact-source-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c98517fe635067b39c4ca46d6342044b5a45dea4"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/inspect_original_windows_npc.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a974ab414970d5bf2263640083d34a95a3c6bdab"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/native-content-peer.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e4c4bcbbfe66aee8154820ce9f9c7561ecaf333"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/native-content-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "122f14d131087241440c3e7596905bda6910cda0"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/native-decoder-peer.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "75ceb82e6733b3e233dfe2416cbb38ead7ac6d28"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/native-decoder-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "63a3c09384f3f67c4fae76170b0ef2b899269092"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/original-artifacts-api.preparation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9fec5e029ebda0f891b343c13e904f75b9a46b15"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/original-jobs-api.preparation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3ead65b41e69dfd16afdf959be819c408f2cc9af"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/original-run-api.preparation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b2aa3c4b78de419263c680e70d97b2b2ab8425cc"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/original-source-commit-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d0df0b4f34a8474d3bfc7acfd53ff9675bb1f352"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "689c73c47adf211ea623f55389e061695a64c13a"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "149c79c865cdcf6d9e7381a31f9d467ceeed13fb"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/terminal-spec.ready-false.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "013504891c4a146c67e5de0435eb9e2a487a1243"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-windows-core-inspection/workflow-template.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9bc030779371a034588f5b9075142355304c8139"
+  }
+]

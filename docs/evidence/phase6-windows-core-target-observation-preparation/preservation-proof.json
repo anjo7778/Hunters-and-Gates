@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "windows_core_target_observation_workflow_preservation",
+  "scope": "Static source byte checks only; no workflow or JVM/native execution.",
+  "base": {
+    "size_bytes": 8724,
+    "sha256": "cce22881e34f3d56a2c9140420dd955d9945af5c74610125c00046e49b44d041",
+    "git_blob": "7d769faa0d8f66045fa7bb04846e4133aa2a9248"
+  },
+  "candidate": {
+    "size_bytes": 8896,
+    "sha256": "0594941d92285c45c1b73ee9d0da70e882924c538e0862f7bf5cfc1be5a50519",
+    "git_blob": "0c639e39d6ec2052926b009899f1ac254c360c61"
+  },
+  "canonical": {
+    "size_bytes": 17435,
+    "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+    "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+  },
+  "derivation": {
+    "size_bytes": 3052,
+    "sha256": "b2623947382f42dc645614e159e54ccd2b8343b4dc2b76269dc5b24483da65dc",
+    "git_blob": "093d07bffb79bfbb780796fdff3b73f8f2d47045"
+  },
+  "complete_forward_reverse_exact": true,
+  "complete_windows_job_preserved_after_one_env_removal": true,
+  "prior_canonical_copy_verified": true,
+  "original_steps": 13,
+  "candidate_steps": 13,
+  "job_timeout_minutes": 40,
+  "default_shell": "pwsh",
+  "runner": "windows-latest",
+  "profile": [
+    "fullPackRuntime=true",
+    "cityRuntime=true",
+    "transportRuntime=true"
+  ],
+  "runtime_step": "Acquire the NPC-first Aegis in its own fresh Windows native world",
+  "runtime_property": "huntersgates.npcCoreTargetAssignments=true",
+  "runtime_property_occurrences": 1,
+  "original_job_resource_options": "-Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m",
+  "npc_step_options": "-Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m -Dhuntersgates.npcCoreTargetAssignments=true",
+  "all_commands_strict_collectors_pins_artifacts_and_limits_unchanged": true
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-windows-core-target-observation-preparation/",
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-windows-core-target-observation-preparation/workflow.unlaunched.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c639e39d6ec2052926b009899f1ac254c360c61"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-target-observation-preparation/workflow-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "093d07bffb79bfbb780796fdff3b73f8f2d47045"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-target-observation-preparation/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3933cabeaa62beb485a4f123401aa69a1f946f0f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-target-observation-preparation/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea80a453718c877eb6967327ae92fa5362e552f8"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-target-observation-preparation/source-bound-pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "538b94087cb830b63ae6aba6d22bae00fe8e523c"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-target-observation-preparation/source-binding-update.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf487a75b1dbcc3a8c30da64c64fc4569289bb35"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-target-observation-preparation/independent-wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa1edcd9d896a34b9849cc356a5b246ddbc96a71"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-target-observation-preparation/independent-wrapper-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1cda71a2440e8256ef4f0718538e56f1554b4c4"
+    }
+  ]
+}

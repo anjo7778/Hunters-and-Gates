@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "immutable_evidence_tree_element_map",
+  "prefix": "docs/evidence/phase6-client-eye-handoff-wrapper/",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-wrapper/phase6-client-eye-handoff.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbc23161ab4b30a675db2e173a2fa1caf5421f12",
+      "size_bytes": 4706,
+      "sha256": "058399fcbf5fd878f929e988a00224e13865fad55f8bf12798df0efb12b87fca"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-wrapper/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55f6d112bc5fdb1070a1a8df6748134bcf8ec3bd",
+      "size_bytes": 3468,
+      "sha256": "a539fd0f324734ad097d46fef9836ada5c539d0eff4fb0faa3633afad1b91342"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-wrapper/whole-job-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9d2835f8100890733f80b636a6e2e8ca70f387f",
+      "size_bytes": 3576,
+      "sha256": "2c90c47efb0df45eca199220580dfdd6be2e379f6196e6d52d48b78e019bd8f9"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-wrapper/canonical-rendered-client-job.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4e3e2dc87051e20d6d57e1f9df97fc3b0a44eed",
+      "size_bytes": 4451,
+      "sha256": "a70b9f72b0c0e6f23e2349451f283d354072286caa4a40a0adecc56235d8d384"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-wrapper/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c808dcd0cff86f1c74f4bc805a292dd40719bcd",
+      "size_bytes": 3982,
+      "sha256": "63498a9c994840b82d82c539d4094d23abfb7cbc7163b5f0e5df17a8a1f2cfc1"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-wrapper/independent-wrapper-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "962ff5cacfa7423ffff5851e27034aa72bda142c",
+      "size_bytes": 3144,
+      "sha256": "1ba6bab88de21f110faf7d391b82c7e8b4c8e56a83176b6269a24b24f1667f3c"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-wrapper/independent-wrapper-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cb36ec65b7f18230d09844128ff39ece2022702",
+      "size_bytes": 2933,
+      "sha256": "f0a4a8ee525c863214257c1cf8324422a43663676f45d301cf872559c0f26e6a"
+    }
+  ],
+  "file_count": 7,
+  "total_size_bytes": 26260
+}

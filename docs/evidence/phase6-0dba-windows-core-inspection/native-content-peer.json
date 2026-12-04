@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "independent_failed_windows_npc_original_reader_review",
+  "reviewer": "/root/merge_native_systems",
+  "disposition": "clear_static_scope_no_execution",
+  "script": {
+    "size_bytes": 23888,
+    "sha256": "c42bda56d0b95f23753f4da7a264591345b53d486910b193e3785e6d1405b703",
+    "git_blob": "a974ab414970d5bf2263640083d34a95a3c6bdab"
+  },
+  "workflow": {
+    "size_bytes": 31439,
+    "sha256": "6e0bbbec98aa6bd4682a0b582264e96ada1e0012ff00166ec71aa88042bf15ae",
+    "git_blob": "9bc030779371a034588f5b9075142355304c8139"
+  },
+  "spec": {
+    "size_bytes": 1604,
+    "sha256": "55ddad9fede1fe56c8eb91cc5c8f081571982d6099963e9f674073988e097f2f",
+    "git_blob": "013504891c4a146c67e5de0435eb9e2a487a1243"
+  },
+  "byte_and_path_proof_blob": "122f14d131087241440c3e7596905bda6910cda0",
+  "reviewed_baseline_reader": "535e09dc3d1a12121b04c55f4a176da52512f377",
+  "original_log_custody": "1c7da619aef8fa890acda33df12fc10732ef3b92",
+  "original_failure_analysis": "f5ba0b23c70d19521024da61bf498d080682c55c",
+  "target_evidence_gap": "587aad6b1fc6930cbe953bd1b85721c0c71a6624",
+  "findings": [
+    "All14 shared complete functions are byte-identical to the reviewed client reader. The embedded Python and ready=false JSON exactly equal the separately uploaded script/spec. Only validate_spec/main among shared function names differ; no Python execution or syntax-runtime claim.",
+    "Nine canonical source paths/hashes match actual current86a2. A fresh Git commit read independently confirms exact head0dba/tree86a2/sole7b parent. The reader checks explicit PR-head checkout, distinct PR base/event binding, original terminal failed Windows job/attempt, artifact id/name/size/digest/branch, and helper sole0dba parent before its one ZIP download.",
+    "The selected eleven original paths are exactly the original collector's nine fixed NPC receipt outputs plus diagnostics.json and latest.scrubbed.log. Missing success-stage evidence remains missing; nothing is regenerated or synthesized.",
+    "The original strict verifier rejects failed native XML before successful evidence copying. Current stage5/phase0 failure therefore cannot be treated as having completed later funded/restored/success artifacts solely because their paths are selected.",
+    "One authenticated API download obtains a validated HTTPS storage redirect; the fresh storage request has no Authorization and onward redirects remain disabled. Complete original.zip is written before member inspection and retained by the always-upload90-day path; no original Actions log is requested.",
+    "Original128MiB ZIP/32MiB member/512MiB expanded/1024member caps exactly match the reviewed final21 preflight-windows evidence profile. All entries retain original-name checks, safe paths/case uniqueness/no symlink/encryption, streamed CRC verification and byte identities; complete originals and source checkout are rechecked afterward.",
+    "All selected member bytes are losslessly gzip-compressed without XML/JSON/text/NBT interpretation. The nine original receipts have8MiB individual portable limits, diagnostics1MiB, scrubbed log2MiB; binary NBT remains binary. Compressed/aggregate4MiB omissions are explicit and complete ZIP retention is independent.",
+    "The original log collector already limits its file tail to2MiB, omits lines over1024 characters and replaces UUIDs with[UUID] via compatibility.scrub. This reader faithfully preserves that retained file and cannot reconstruct omitted history or restore UUID linkage.",
+    "inspection_complete denotes custody processing only; native_acceptance_granted=false and strict_replay not_requested remain explicit. Run-level conclusion is recorded separately and cannot override this terminal failed job."
+  ],
+  "scope_limits": [
+    "The reader is ready=false and has not been launched or executed in this review; actual artifact member list/CRCs/export completeness remain pending.",
+    "No target entity type, relationship, assignment history, source cause or gameplay fix follows from this static review.",
+    "The original-full-job-log entry is declared already-preserved provenance, not a request or revalidation by the reader.",
+    "Finite source and export bounds are custody limits; they do not change acceptance guards or qualify current0dba.",
+    "Future filled spec and complete helper tree/ref remain root-owned independent launch gates."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "truthful_all21terminal_PR_status_update_intent",
+  "pr": 206,
+  "expected_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "prior_body": {
+    "size_bytes": 21436,
+    "sha256": "b98824fedae7d403e458fdc1b2019427d04ea77bc3fc27caa1aa6fcf0aacbb80",
+    "git_blob": "9be1365c6e58ccfe4a0fde34a54b2375bffc6b66"
+  },
+  "next_body": {
+    "size_bytes": 22998,
+    "sha256": "e87bb5a7999a6d24d82d65a6997f21483ea5e9f7eb5bbbd9982440ec1d0c9ff9",
+    "git_blob": "566679d3f3904efa4bfd64e32eca4b010b7eee74"
+  },
+  "preserved_suffix_boundary": "### What this source changes",
+  "preserved_history_characters": 6179,
+  "preserved_history_exact": true,
+  "qualified_merge_or_release_claim": false,
+  "scope": "Metadata body only. Record actual5failures, completed original custody, failed component candidates and current diagnostic runs. Preserve all original source-description/history text."
+}

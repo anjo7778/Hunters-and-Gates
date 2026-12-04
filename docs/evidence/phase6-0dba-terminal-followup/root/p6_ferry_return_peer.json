@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_return_original_reader_full_tree_review",
+  "reviewer": "merge_native_systems",
+  "decision": "clear",
+  "candidate": "3ed1758c518017f37332f231415f6c3796dd5baf",
+  "tree": "49c534fe1d5fd2f572db316f11f5a320e922401d",
+  "ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "plan": {
+    "size_bytes": 3278117,
+    "sha256": "5d1cfb8c201a21199319e05d3cecca1098af8ac334dea5ba5c620b18a2e2a100",
+    "git_blob": "84df61794e3e74e2f2bb84a6b4ef3429d0226096"
+  },
+  "proof": {
+    "size_bytes": 3385,
+    "sha256": "35c7b5f848785f06d9b25739819dbb19f855829fdda19603e75498a6028d3259",
+    "git_blob": "8b992466fd567c479cd0f0fda33f3138b68f0617"
+  },
+  "checker": {
+    "size_bytes": 5617,
+    "sha256": "238fbe7e332e93e0563fcfacb9123b6d088a82dbc04fdab8074e65ec3a09f035",
+    "git_blob": "974a437410b68490e9f3d551cf1d59ff940a1dc3"
+  },
+  "content_peer": "568d1cb3c481284bba7ec8a1cf1a4893e10ca765",
+  "findings": [
+    "Fresh actual base and candidate recursive GitHub APIs are complete and untruncated. All 7,505 baseline and 7,506 candidate leaf tuples match the fixed plan.",
+    "Every directory, including each root, was independently reencoded from actual leaves and compared with both API and plan hashes: 941 directories for each tree.",
+    "Actual candidate 3ed1758c has exactly the sole parent a6b42e2a. The original source commit itself has exactly the expected sole 0dba parent and exact eafe1d4a tree.",
+    "All 7,505 base leaves are preserved; the only addition is .github/workflows/phase6-ferry-return-boarding-inspection.yml at 268705c406809fcfecfe49e276123f46e4caf0a4. All 2,654 production leaves and all 20 existing workflows remain exact.",
+    "The complete ready workflow reverses to reviewed bc365080 by changing only its single compact ready:true to false. The standalone ready spec reverses to reviewed 6b5aa6a2 by its single ready boolean change. No other source, limits, selectors, commands or custody behavior differ.",
+    "Full embedded producer is exactly reviewed 5a7f6184; the embedded ready spec equals 76f86e13. All nine canonical source pins match both actual complete trees.",
+    "Exact original PUSH run/job failure, artifact identity and source-role bindings remain those independently reviewed in 568d1cb3. The full original ZIP is still owned exclusively by root's single authorized hosted reader."
+  ],
+  "limits": [
+    "This is complete tree and ready-fill clearance only. No original ZIP/log endpoint, acquisition, native execution, verifier replay, accepted-log decoder execution or ref/launch action occurred.",
+    "The reader recovers original failed-run evidence and four scoped existing screenshots; it cannot promote failure into successful return boarding/arrival or Phase6 qualification.",
+    "Actual helper run/job metadata, saved original helper log and portable frame decoding must be bound after root launches the reviewed commit. Existing original full journey log is provenance only and must not be requested again.",
+    "The original artifact acquisition remains a single-consumer allocation; no subsequent reader may refetch that original ZIP."
+  ]
+}

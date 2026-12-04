@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_original_client_standalone_wrapper_peer",
+  "status": "clear_static_scope_pending_concrete_tree",
+  "canonical": {
+    "size_bytes": 4561,
+    "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+    "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+  },
+  "candidate": {
+    "size_bytes": 4706,
+    "sha256": "058399fcbf5fd878f929e988a00224e13865fad55f8bf12798df0efb12b87fca",
+    "git_blob": "bbc23161ab4b30a675db2e173a2fa1caf5421f12"
+  },
+  "pending_contract": {
+    "size_bytes": 3468,
+    "sha256": "a539fd0f324734ad097d46fef9836ada5c539d0eff4fb0faa3633afad1b91342",
+    "git_blob": "55f6d112bc5fdb1070a1a8df6748134bcf8ec3bd"
+  },
+  "proof_blob": "0cb36ec65b7f18230d09844128ff39ece2022702",
+  "base_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "branch": "diagnostic/phase6-client-eye-handoff-20261204",
+  "workflow_path": ".github/workflows/phase6-client-eye-handoff.yml",
+  "findings": [
+    "The canonical4008ed leaf was independently matched to the verified current tree and both complete workflow blobs rehashed. The entire4451-byte rendered-client suffix is identical, not a sampled or reduced job.",
+    "Forward replacement of only the110-byte original header by the255-byte push/concurrency header yields the entire4706-byte candidate; reverse replacement restores the entire canonical workflow.",
+    "All20 declared steps remain byte-identical, including the35-minute job bound, original25-minute command with TERM/30-second kill-after, fullPackRuntime,1280x720 Xvfb/software rendering and pinned actions/resources.",
+    "The original verify_client_smoke, verify_phase2_appearance and verify_history_client gates, bounded always-run collector, all optional visual/compatibility packages and all artifact paths/7-day retention remain unchanged.",
+    "No diagnostic JVM property, reduced gallery, substituted image, source assertion or acceptance relaxation was added. Existing family power-PR conditional generation is unchanged.",
+    "Standalone push uses exact diagnostic branch and noncancelling concurrency. Checkout remains the original default actual push candidate SHA; it does not pin the old parent. Root must bind the concrete candidate/sole-parent/tree before launch.",
+    "Final55f6 contract differs from earlier2ec only by filling the supplied exact one-file source identity. It remains ready=false with source peers, candidate commit/tree and actual run/job pending.",
+    "The f4e3 job identity was independently derived and hashed from the complete canonical workflow; this review did not depend on retrieving that fragment separately."
+  ],
+  "source_semantics": "Reserved for the separate independent source peer over0116/146e; this wrapper review proves job/header/source-identity plumbing only.",
+  "limits": [
+    "No YAML execution, Python/native/Java run, original endpoint, ZIP acquisition, ref change or launch.",
+    "Full concrete-tree review and actual hosted original client run remain pending. No runtime success or Phase6 completion claim."
+  ]
+}

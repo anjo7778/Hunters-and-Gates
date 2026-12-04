@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "kind": "read_only_existing_original_windows_target_identity_coverage",
+  "original_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "failed_source_comparison": "1050f1fe8a0782fc9118e7d12e754b7e7495eea5",
+  "root_recovery_proof": "f01060e039aa67bb65c11b5582f8d87b15fdcab5",
+  "inspected_saved_blobs": [
+    {
+      "size_bytes": 22158,
+      "sha256": "27bcd0b51baa04bca5e8479c9a46aa491806851990ee717bd64155114f043ae1",
+      "git_blob": "ffff6f97ac78a9788b756a94f818c080017bd00a"
+    },
+    {
+      "size_bytes": 1276,
+      "sha256": "452cecafc993bc152d440a538b7a78ded05f3606f928aa746bcb1f4de5f6f97e",
+      "git_blob": "5016fa0d3719d09c0a753af67d7c2ba917227d10"
+    },
+    {
+      "size_bytes": 162936,
+      "sha256": "50c2c995b2135b725c18018caf1d3e67d12f2dff5f49ae97e7163229fb7b1261",
+      "git_blob": "3d2b62b86725dfc40c96fd7bb572b3a78dfda4c3"
+    }
+  ],
+  "original_zip": {
+    "bytes": 306713,
+    "sha256": "093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c",
+    "git_blob": "4b629da06b3efd28a1c3dd4cbbd4544f181cd2bb"
+  },
+  "actual_members": [
+    {
+      "name": "gametest-results.xml",
+      "bytes": 6539,
+      "sha256": "4649948a98aefe1f3bab08501b99b6d967745c3b10c66281d543712dc782b6e0"
+    },
+    {
+      "name": "npc-aegis-acquisition/diagnostics.json",
+      "bytes": 1276,
+      "sha256": "452cecafc993bc152d440a538b7a78ded05f3606f928aa746bcb1f4de5f6f97e"
+    },
+    {
+      "name": "npc-aegis-acquisition/fresh-world.marker",
+      "bytes": 37,
+      "sha256": "72eebca383054e5976d5acee56258a13239ff814a9b22e417778fc5ad5fd0a16"
+    },
+    {
+      "name": "npc-aegis-acquisition/latest.scrubbed.log",
+      "bytes": 162936,
+      "sha256": "50c2c995b2135b725c18018caf1d3e67d12f2dff5f49ae97e7163229fb7b1261"
+    },
+    {
+      "name": "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "bytes": 242,
+      "sha256": "019932ef2787f37ecf6217668228a02a5226d1390c548d74602bf464163396bb"
+    },
+    {
+      "name": "npc-aegis-acquisition/native.xml",
+      "bytes": 829,
+      "sha256": "30c78336b153439d8c73f7d94be29e923f5bfab0a636888b88549652bfcd642d"
+    },
+    {
+      "name": "npc-aegis-acquisition/source-manifest.json",
+      "bytes": 1062278,
+      "sha256": "87c032a48a6991ff40e60e3cac25d9e3f6080d02238ce1acbc46eaea5fdaa1da"
+    },
+    {
+      "name": "qualification.json",
+      "bytes": 5048,
+      "sha256": "1f7e27db60651ea3cb0ffe557699179081a4bde3ce1a6b8dbd2c4eaeb91040b7"
+    },
+    {
+      "name": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "bytes": 1633,
+      "sha256": "817604e7fa222d0b3f60a4df3e1e9de8946d775245618574d097a4f6594a1bf3"
+    },
+    {
+      "name": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "bytes": 814,
+      "sha256": "94eb1d9c1e7ad37c67018181a862b592343ac0f1290975be6fcb7c14a69658b9"
+    },
+    {
+      "name": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "bytes": 800,
+      "sha256": "2e8bdc7860facc1cc85a2c782bd855aa2560a6340786edaba1066191d7d71c22"
+    }
+  ],
+  "missing_selected_success_receipts": [
+    "npc-aegis-acquisition/evidence.json",
+    "npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt",
+    "npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt",
+    "npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt",
+    "npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat"
+  ],
+  "file_log_target_rows": [
+    {
+      "line": 983,
+      "text": "    \"last_recorded_native_call\": \"tick.target_alive\",\r"
+    },
+    {
+      "line": 1027,
+      "text": "    \"tick.target\": \"[UUID]\",\r"
+    },
+    {
+      "line": 1028,
+      "text": "    \"tick.target_alive\": true,\r"
+    },
+    {
+      "line": 1051,
+      "text": "    \"last_recorded_native_call\": \"tick.target_alive\",\r"
+    },
+    {
+      "line": 1095,
+      "text": "    \"tick.target\": \"[UUID]\",\r"
+    },
+    {
+      "line": 1096,
+      "text": "    \"tick.target_alive\": true,\r"
+    }
+  ],
+  "original_target_uuid_occurrences_in_scrubbed_file_log": [
+    {
+      "uuid": "db172487-ed0a-42ba-8d5f-155ff8190e80",
+      "count": 0
+    },
+    {
+      "uuid": "37853d59-e324-4d42-91aa-bcd849c11a29",
+      "count": 0
+    }
+  ],
+  "source_manifest_kind": {
+    "git_blob": "70184532359b7aa3c8321cce3f709395b8e5bdab",
+    "keys": [
+      "schema",
+      "fresh_world_run",
+      "runtime_profile",
+      "source_files",
+      "compiled_files"
+    ],
+    "scope": "Source and compiled-file provenance, not a world entity-region snapshot."
+  },
+  "conclusion": "The retained file log repeats the same first/last target-alive facts with UUID placeholders. Neither those record schemas nor the actual eleven-member archive contains the actual target type/relationship/assignment stack or entity-region bodies needed to resolve them. Five success-only NPC receipts are explicitly absent. The exact live-target observer is therefore justified by a concrete missing observation; no target type or behavioral cause is inferred.",
+  "limits": [
+    "The collector had already scrubbed/bounded its log; omitted logger history cannot be recovered from these bytes.",
+    "The 242-byte unique ledger is binary and was not UTF-8 fetched or decoded. It is not an entity-region archive.",
+    "No original Actions log or ZIP/JAR endpoint was requested; only root-recovered immutable Git copies were read.",
+    "Old0dba archive facts do not fabricate missing333fb artifact content or target identity."
+  ]
+}

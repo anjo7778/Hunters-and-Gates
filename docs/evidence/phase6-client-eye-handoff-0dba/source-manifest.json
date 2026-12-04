@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "frozen_source_proposal_pending_native_qualification",
+  "base": {
+    "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "actual_pr_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "leaf": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27ee88c359c17b696304139044d57633a568b1cd",
+      "size_bytes": 37136,
+      "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+    }
+  },
+  "candidate": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88",
+    "size_bytes": 38192,
+    "sha256": "2e6d41201c117e4c95ba5d25324d399c8204400e266dd94f0f202d536b9d2a1e",
+    "git_blob": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+  },
+  "patch": {
+    "size_bytes": 2732,
+    "sha256": "bc3531801286f704555b40548549fda3b0e4dbb4816393564bdbe5d45c1b674b",
+    "git_blob": "146e86fa33324409279b51871b3692231c9de981"
+  },
+  "preservation_proof": {
+    "size_bytes": 2765,
+    "sha256": "45b92b7190bf2469f5e43726c3d5357116b329be283677cb77454ca483e13f7e",
+    "git_blob": "75b22f7de50509ca5366633e5f831766c781d807"
+  },
+  "checker": {
+    "size_bytes": 4999,
+    "sha256": "19676eb7fdd06ee9d6725bcb2ddf5d6d7d54bce259460f8cdbdfcbc86c890740",
+    "git_blob": "81bf0381ebdfc7ce091b0e892b49a076e2f41bf4"
+  },
+  "actual_analysis": {
+    "size_bytes": 7109,
+    "sha256": "99a4f7d9b70ffba24f634a76271d9b90c0c7162f7a328701b7b7c883767df843",
+    "git_blob": "f2c196effc5e4ea5c7c9a29adaace8cb8cb88659"
+  },
+  "source_scope": "One clientTest file. No production, verifier, workflow, resource, input, pose, actor, native lifetime, custody, save/rejoin, timeout or acceptance change.",
+  "preparation_scope": "Only the existing COMBAT_ONLY-on decoded-settings wait also requires the current real steady draw before its existing one-time beginWindow. No added steps; the same original120-second bound applies.",
+  "evidence_limits": [
+    "Original28 zero-draw samples are not temporally located beyond the first.",
+    "The no-quad fields are normalized observation values; neither cue rejection nor a specific production gate is proved.",
+    "Current draw/wire value and timing correlation is not a per-packet causal identity.",
+    "Any subsequent started-window gap still preserves the original failure.",
+    "Actual compilation, complete client runtime and three strict gates are pending."
+  ],
+  "future": {
+    "commit": null,
+    "tree": null,
+    "run_id": null,
+    "job_id": null,
+    "outcome": null
+  }
+}

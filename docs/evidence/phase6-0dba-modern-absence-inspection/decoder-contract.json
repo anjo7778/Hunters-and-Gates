@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "fixed_native_modern_original_decoder_contract",
+  "producer": {
+    "size_bytes": 23545,
+    "sha256": "175f2885012c6e478c0d9f96646aa2e803c50dffeae9b745a74d17e8e80ef288",
+    "git_blob": "5d0b4adb18febf61031e665c933e535b796e9692"
+  },
+  "workflow": {
+    "size_bytes": 31248,
+    "sha256": "7600b2e0d5782bfca09385d56f2d7ebee93562de30322b9ba00dce69a90ba9a4",
+    "git_blob": "5110c1bcb868cb27a0ac7a01cab78ea41e6abd74"
+  },
+  "spec": {
+    "size_bytes": 1719,
+    "sha256": "c630d93cd75a452b4eb5819a2eb579d4c5b79ad7cdcb1c595d3ef42dcde68bd4",
+    "git_blob": "04830e6f4f935c6ffd1975f95db5da8e5f5e133a"
+  },
+  "decoder": {
+    "size_bytes": 19497,
+    "sha256": "60ead681d4741b84a057ecb27ab7f69225bb8dbef13aeb90abac416b6d3417db",
+    "git_blob": "b0095d200902a70c5073fee79535d9f596326a54"
+  },
+  "reviewed_baseline_decoder": "206a0e4198b7440922706e3e4f6c092411556fbb",
+  "utility_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+  "gzip_wrapper_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+  "pako_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+  "factory": "eval(decoderSource)(U, decodeGzipBounded)",
+  "expected": {
+    "originalSpec": "Frozen spec with only ready:true",
+    "inspectionCommit": "Actual later helper commit",
+    "inspectionRun": "Actual later helper run ID",
+    "inspectionJob": "Actual later helper job ID",
+    "readerLog": "Exact saved complete helper log identity {bytes,sha256,git_blob}"
+  },
+  "methods": {
+    "parseHostedLog": "Validates all frames/receipt, actual source roles, canonical sources, complete member/accounting claims and every transported gzip original hash.",
+    "originalBytes": "Returns exact decompressed Uint8Array; no normalization.",
+    "originalText": "Strict UTF-8 only for selected utf8_* role; raw bytes remain authoritative if text decoding fails."
+  },
+  "selected": [
+    [
+      "without-society.xml",
+      "original-without-society.xml.gz",
+      8388608,
+      "original_society_absence_native_report",
+      "utf8_xml"
+    ],
+    [
+      "source.json",
+      "original-source.json.gz",
+      8388608,
+      "original_collector_source_record",
+      "utf8_json"
+    ],
+    [
+      "full-native.xml",
+      "original-full-native.xml.gz",
+      8388608,
+      "original_full_profile_native_report",
+      "utf8_xml"
+    ],
+    [
+      "full-terrain-cost.json",
+      "original-full-terrain-cost.json.gz",
+      8388608,
+      "original_full_profile_terrain_cost",
+      "utf8_json"
+    ],
+    [
+      "full-coarse-survey-cost.json",
+      "original-full-coarse-survey-cost.json.gz",
+      8388608,
+      "original_full_profile_coarse_survey_cost",
+      "utf8_json"
+    ],
+    [
+      "without-society-terrain-cost.json",
+      "original-without-society-terrain-cost.json.gz",
+      8388608,
+      "original_absence_profile_terrain_cost",
+      "utf8_json"
+    ],
+    [
+      "without-society-coarse-survey-cost.json",
+      "original-without-society-coarse-survey-cost.json.gz",
+      8388608,
+      "original_absence_profile_coarse_survey_cost",
+      "utf8_json"
+    ],
+    [
+      "full-weapon-funds-observations.log",
+      "original-full-weapon-funds-observations.log.gz",
+      262144,
+      "original_full_profile_bounded_funds_observations",
+      "utf8_text"
+    ],
+    [
+      "without-society-weapon-funds-observations.log",
+      "original-without-society-weapon-funds-observations.log.gz",
+      262144,
+      "original_absence_profile_bounded_funds_observations",
+      "utf8_text"
+    ],
+    [
+      "weapon-funds-retention.json",
+      "original-weapon-funds-retention.json.gz",
+      1048576,
+      "original_collector_retention_record",
+      "utf8_json"
+    ]
+  ],
+  "limits": {
+    "saved_log_bytes": 16777216,
+    "portable_payload_bytes": 4194304,
+    "inspection_receipt_bytes": 1048576,
+    "selected_xml_json_bytes": 8388608,
+    "funds_log_bytes": 262144,
+    "retention_json_bytes": 1048576,
+    "gzip_wrapper_ceiling": 33554432
+  },
+  "scope": [
+    "Fixed ten output names plus inspection.json; actual export vector follows only retained rows in canonical selection order, including explicit aggregate omissions.",
+    "BOM handling only immediately before anchored Actions timestamps. Base64, END metadata, source/run/job/artifact identities and raw payload hashes are strict.",
+    "No original archive or log acquisition. Hosted CRC/source/ZIP receipts are not a second independently downloaded archive.",
+    "No native execution, failed-case inference, verifier replay or qualification. Missing XML is not proof of a passing or absent test.",
+    "Only source/factory syntax and exact derivation checks performed; no actual or synthetic accepted hosted log parsed."
+  ]
+}

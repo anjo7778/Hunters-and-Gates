@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "independent_narrow_existing_observer_composition_proof",
+  "reviewed_source_map": {
+    "size_bytes": 1572,
+    "sha256": "901dc34e2ea7c21627881dbb9b62c8bbf4b632d1c2785c8e9ed5f6f8cf96d299",
+    "git_blob": "ace1c2b0858d9dfbc6c590f257fa268f321b48d8"
+  },
+  "manifest": {
+    "size_bytes": 5798,
+    "sha256": "1d708980e6a824f604aac8deb1dcab91261a6780d10749a26bd589d9e63569fa",
+    "git_blob": "7c8073493149e6688b3f8d638d2568ef14695345"
+  },
+  "patch": {
+    "size_bytes": 19602,
+    "sha256": "817faaa4e85ce5be9d054436bf5549c3b33cd4ee34cbde98cc5ec4ab71738b1e",
+    "git_blob": "e30f8dd727e457c29afd9024093599453f37caac"
+  },
+  "checker": {
+    "size_bytes": 5645,
+    "sha256": "ac653c6186b45d2c740b1a35a2075f27849553e6b9ab232025903d7e69f0efc8",
+    "git_blob": "103dba9fb2245422345def0dff7a80cf0b178b80"
+  },
+  "rows": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "base": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "candidate": {
+        "size_bytes": 21231,
+        "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588",
+        "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+      },
+      "hunks": 7,
+      "forward": true,
+      "reverse": true,
+      "prior_observer_identity_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "base": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "candidate": {
+        "size_bytes": 8327,
+        "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+        "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+      },
+      "hunks": 1,
+      "forward": true,
+      "reverse": true,
+      "prior_observer_identity_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base": "baa1361b5343365684adc3072a26f8d6579e416a",
+      "candidate": {
+        "size_bytes": 85612,
+        "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+        "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+      },
+      "hunks": 1,
+      "forward": true,
+      "reverse": true,
+      "prior_observer_identity_exact": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "base": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "candidate": {
+        "size_bytes": 1109,
+        "sha256": "82444fe8b4105698286e2f78b3d7793ccf85cea70e75fba033ccb223c8339d23",
+        "git_blob": "2ce4ed9404d73434771c3d636532a3bb9f412934"
+      },
+      "hunks": 1,
+      "forward": true,
+      "reverse": true,
+      "prior_observer_identity_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "base": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "candidate": {
+        "size_bytes": 376,
+        "sha256": "b3daa536d747a14c86e405cd5c77dd14d131a34fbbbfa9718c7282c329088dfb",
+        "git_blob": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a"
+      },
+      "hunks": 1,
+      "forward": true,
+      "reverse": true,
+      "prior_observer_identity_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "base": null,
+      "candidate": {
+        "size_bytes": 1017,
+        "sha256": "71a2ef793cff905e4170400875c60a24c9d602ef9abc10d95a7c44a3e5ba9103",
+        "git_blob": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+      },
+      "hunks": 1,
+      "forward": true,
+      "reverse": true,
+      "prior_observer_identity_exact": true
+    }
+  ],
+  "total_hunks": 12,
+  "whole_forward_reverse_exact": true,
+  "five_prior_observer_identities_exact": true,
+  "current_npc_exact_one_arm_extension_33_bytes": true,
+  "one_time_placement_change_commutes_with_observer_extension": true,
+  "prior_placement_delta": {
+    "before": "}\n                raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());",
+    "after": "    raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());\n                }"
+  },
+  "all_current_original_caller_bytes_preserved_after_removing_held_args": true,
+  "actual_parent_tree_not_refetched_in_this_narrow_peer": true,
+  "no_runtime": true
+}

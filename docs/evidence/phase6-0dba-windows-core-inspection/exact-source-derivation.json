@@ -1,0 +1,746 @@
+{
+  "schema": 1,
+  "kind": "exact_reviewed_reader_derivation",
+  "baseline": "Reviewed fixed client Eye original-artifact reader; no original or native execution",
+  "producer": {
+    "before": {
+      "size_bytes": 27035,
+      "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+      "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+    },
+    "after": {
+      "size_bytes": 23888,
+      "sha256": "c42bda56d0b95f23753f4da7a264591345b53d486910b193e3785e6d1405b703",
+      "git_blob": "a974ab414970d5bf2263640083d34a95a3c6bdab"
+    },
+    "spans": [
+      {
+        "original_start": 0,
+        "original_end_exclusive": 114,
+        "before": "\"\"\"Inspect one fixed failed client artifact, full report and original frame bytes; never native qualification.\"\"\"\n",
+        "after": "\"\"\"Inspect one fixed failed Windows NPC artifact and retained original receipts; never native qualification.\"\"\"\n"
+      },
+      {
+        "original_start": 455,
+        "original_end_exclusive": 672,
+        "before": "OUT = Path(\"client-eye-original-inspection\").resolve()\nWORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-client-eye-original-inspection\"\nMAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 256 << 20, 32 << 20, 1 << 30, 2048\n",
+        "after": "OUT = Path(\"windows-core-original-inspection\").resolve()\nWORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-windows-core-original-inspection\"\nMAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 128 << 20, 32 << 20, 512 << 20, 1024\n"
+      },
+      {
+        "original_start": 750,
+        "original_end_exclusive": 1269,
+        "before": "    \".github/workflows/powers.yml\": \"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\",\n    \".github/workflows/client.yml\": \"4008ed238e8c46c01826d52243b318f09c5c1ed2\",\n    \"tools/verify_client_smoke.py\": \"bed659d55236c1bc7afaf86a434a92ac7ca7a156\",\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\": \"164ce79c57eb9e94587b02b5ca4f3699e1a3c391\",\n    \"addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java\": \"27ee88c359c17b696304139044d57633a568b1cd\"\n",
+        "after": "    \"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java\": \"c548a97404511d5f1ecc28c6c00846fc81d63260\",\n    \"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\": \"72762d42e0120b09d013023c5249879dd668b4c2\",\n    \"addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java\": \"3930e3b19ee6dedc187b17809a4490cfa7ad3671\",\n    \"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java\": \"65f2254b408f835bf65c287b3cc448c08d25ad91\",\n    \"addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java\": \"c678f5e3497408cb8939f076c4404ebe3dd35dad\",\n    \".github/workflows/phase6-workshop-preflight.yml\": \"b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530\",\n    \"tools/verify_npc_aegis_acquisition.py\": \"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c\",\n    \"tools/verify_phase6_workshop_windows.py\": \"ff071835fe65d190c18e6490257e317d37f07ed7\",\n    \"tools/compatibility.py\": \"a0b8837c2bd983e88f77b5c51f0abb7febec9206\"\n"
+      },
+      {
+        "original_start": 3323,
+        "original_end_exclusive": 3388,
+        "before": "    \"source_commit\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n",
+        "after": "    \"source_commit\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\n"
+      },
+      {
+        "original_start": 3451,
+        "original_end_exclusive": 3451,
+        "before": "",
+        "after": "    \"source_parent\": \"7bffa218beb0731a061711d7f33fb78bca28f635\",\n    \"source_checkout_role\": \"pull_request_head\",\n"
+      },
+      {
+        "original_start": 3705,
+        "original_end_exclusive": 3787,
+        "before": "    \"source_workflow\": \".github/workflows/powers.yml\",\n    \"run_id\": 47420134157,\n",
+        "after": "    \"source_workflow\": \".github/workflows/phase6-workshop-preflight.yml\",\n    \"run_id\": 47420134195,\n"
+      },
+      {
+        "original_start": 3845,
+        "original_end_exclusive": 3923,
+        "before": "    \"job_id\": 145346175787,\n    \"job_name\": \"client-smoke / rendered-client\",\n",
+        "after": "    \"job_id\": 145346175975,\n    \"job_name\": \"windows-workshop-qualification\",\n"
+      },
+      {
+        "original_start": 3956,
+        "original_end_exclusive": 4283,
+        "before": "    \"artifact_id\": 15890779731,\n    \"artifact_name\": \"huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n    \"artifact_bytes\": 95000148,\n    \"artifact_sha256\": \"a3ed2d1b7a955a78aa355e4c9742e5fb1f1d01ff7e20951c03420f15f1934be9\",\n    \"helper_branch\": \"diagnostic/phase6-0dba-client-eye-inspection-20261204\",\n",
+        "after": "    \"artifact_id\": 15893564932,\n    \"artifact_name\": \"phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\n    \"artifact_bytes\": 306713,\n    \"artifact_sha256\": \"093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c\",\n    \"helper_branch\": \"diagnostic/phase6-0dba-windows-core-inspection-20261204\",\n"
+      },
+      {
+        "original_start": 4592,
+        "original_end_exclusive": 4651,
+        "before": "            \"Fixed original client specification differs\")\n",
+        "after": "            \"Fixed original Windows NPC specification differs\")\n"
+      },
+      {
+        "original_start": 10132,
+        "original_end_exclusive": 10242,
+        "before": "REPORT_LIMIT = 32 << 20\nPNG_LIMIT = 2 << 20\nREQUESTED_CAPTURE = \"probe_sans_twin_blasters_eye_combat_only_on\"\n",
+        "after": ""
+      },
+      {
+        "original_start": 10255,
+        "original_end_exclusive": 13767,
+        "before": "    (\"result.json\", \"original-result.json.gz\", REPORT_LIMIT, \"original_report\", None, True),\n    (\"failure-frame.png\", \"original-failure-frame.png\", PNG_LIMIT, \"unbound_failure_frame\", None, False),\n    (\"probe_sans_twin_blasters_eye_progressive_transcendent.png\", \"original-eye-progressive-transcendent.png\", PNG_LIMIT,\n     \"earlier_passed_capture\", \"/screenshots/probe_sans_twin_blasters_eye_progressive_transcendent\", False),\n    (\"probe_sans_twin_blasters_eye_cast_only_active.png\", \"original-eye-cast-only-active.png\", PNG_LIMIT,\n     \"earlier_passed_capture\", \"/screenshots/probe_sans_twin_blasters_eye_cast_only_active\", False),\n)\n\ndef png_header(raw):\n    signature = raw[:8] == b\"\\x89PNG\\r\\n\\x1a\\n\"\n    ihdr = signature and len(raw) >= 33 and raw[8:16] == b\"\\0\\0\\0\\rIHDR\"\n    return {\"png_signature_matches\": signature,\n            \"png_ihdr_dimensions\": {\"width\": int.from_bytes(raw[16:20], \"big\"),\n                                    \"height\": int.from_bytes(raw[20:24], \"big\")} if ihdr else None}\n\ndef capture_binding(original, name, raw, pointer):\n    \"\"\"Only original successful capture records; no alias or synthetic failure-frame hash.\"\"\"\n    parsed = type(original) is dict\n    shots = original.get(\"screenshots\") if parsed else None\n    stem = name[:-4]\n    normal_present = type(shots) is dict and stem in shots\n    record = shots.get(stem) if type(shots) is dict else None\n    present = type(record) is dict\n    png = png_header(raw)\n    dimensions = png[\"png_ihdr_dimensions\"]\n    filename_matches = present and record.get(\"filename\") == name\n    digest_matches = present and record.get(\"sha256\") == identity(raw)[\"sha256\"]\n    dimensions_match = present and dimensions is not None and type(record.get(\"width\")) is int and type(record.get(\"height\")) is int and (\n        record[\"width\"] == dimensions[\"width\"] and record[\"height\"] == dimensions[\"height\"])\n    return {\"report_parsed\": parsed, \"report_pointer\": pointer, \"record_present\": present,\n            \"record\": {key: record.get(key) for key in (\"filename\", \"width\", \"height\", \"sampled_colors\", \"world_frame\", \"sha256\", \"viewpoint\")} if present else None,\n            \"normal_screenshot_entry_present\": normal_present,\n            \"filename_matches\": filename_matches, \"sha256_matches\": digest_matches, **png,\n            \"dimensions_match_png_ihdr\": dimensions_match,\n            \"record_matches_original_png\": filename_matches and digest_matches and dimensions_match,\n            \"scope\": \"Earlier original comparison capture only. It does not establish the timed-out capture or a visual/gameplay pass.\"}\n\ndef failure_frame_binding(raw):\n    return {\"role\": \"original_failure_frame_attempt\", \"member_identity\": identity(raw), **png_header(raw),\n            \"report_hash_assigned_by_source\": False, \"successful_screenshot_binding\": False,\n            \"producer_source\": \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\",\n            \"producer_blob\": CANONICAL_SOURCES[\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\"],\n            \"producer_method\": \"fail(Throwable)\", \"capture_before_generic_cleanup_in_source\": True,\n            \"actual_frame_timestamp_or_named_probe_binding\": \"not_recorded\",\n            \"scope\": \"Original fail() attempts this file before cleanup, without a report hash or screenshots insertion. Only archive/member byte identity binds this frame to this original job; no exact readiness-frame timestamp or visual acceptance is inferred.\"}\n",
+        "after": "    (\"npc-aegis-acquisition/native.xml\", \"original-npc-native.xml.gz\", 8388608, \"original_native_report\", \"utf8_xml\"),\n    (\"npc-aegis-acquisition/evidence.json\", \"original-npc-evidence.json.gz\", 8388608, \"original_success_evidence_if_present\", \"utf8_json\"),\n    (\"npc-aegis-acquisition/fresh-world.marker\", \"original-npc-fresh-world.marker.gz\", 8388608, \"original_fresh_world_marker\", \"utf8_text\"),\n    (\"npc-aegis-acquisition/source-manifest.json\", \"original-npc-source-manifest.json.gz\", 8388608, \"original_source_manifest\", \"utf8_json\"),\n    (\"npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt\", \"original-npc-acquired-inventory.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),\n    (\"npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt\", \"original-npc-funded-escrow.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),\n    (\"npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt\", \"original-npc-restored-escrow.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),\n    (\"npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat\", \"original-npc-restored-ledger.dat.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),\n    (\"npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat\", \"original-npc-unique-ledger.dat.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),\n    (\"npc-aegis-acquisition/diagnostics.json\", \"original-npc-diagnostics.json.gz\", 1048576, \"original_collector_diagnostics\", \"utf8_json\"),\n    (\"npc-aegis-acquisition/latest.scrubbed.log\", \"original-npc-latest.scrubbed.log.gz\", 2097152, \"original_scrubbed_file_log\", \"utf8_text\"),)\n"
+      },
+      {
+        "original_start": 15056,
+        "original_end_exclusive": 15115,
+        "before": "    event_head = api(\"/git/commits/\" + SPEC[\"event_head\"])\n",
+        "after": "    event_head = original_commit  # The original Windows checkout is the PR head, not its test merge.\n"
+      },
+      {
+        "original_start": 15295,
+        "original_end_exclusive": 15505,
+        "before": "            \"Original API merge tree differs\")\n    require([p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"base_commit\"], SPEC[\"event_head\"]],\n            \"Original test-merge ordered parents differ\")\n",
+        "after": "            \"Original API head tree differs\")\n    require(SPEC[\"source_commit\"] == SPEC[\"event_head\"] and SPEC[\"source_checkout_role\"] == \"pull_request_head\"\n            and [p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"source_parent\"]],\n            \"Original tested head or its sole source parent differs\")\n"
+      },
+      {
+        "original_start": 15611,
+        "original_end_exclusive": 15670,
+        "before": "            \"Original head and tested merge trees differ\")\n",
+        "after": "            \"Original tested head identity differs\")\n"
+      },
+      {
+        "original_start": 16059,
+        "original_end_exclusive": 16183,
+        "before": "    # Only the fixed original client job must be terminal. Other jobs in its shared powers run may still be queued/running.\n",
+        "after": "    # Only the fixed failed Windows job is authoritative here; run-level state is recorded separately.\n"
+      },
+      {
+        "original_start": 17772,
+        "original_end_exclusive": 17884,
+        "before": "                        (\"original-artifact-api.json\", artifact), (\"original-merge-api.json\", original_commit),\n",
+        "after": "                        (\"original-artifact-api.json\", artifact), (\"original-source-api.json\", original_commit),\n"
+      },
+      {
+        "original_start": 18276,
+        "original_end_exclusive": 20252,
+        "before": "    report_path = destination / \"result.json\"\n    original = None\n    result_summary = {\"present\": \"result.json\" in by_name and not by_name[\"result.json\"][\"directory\"]}\n    if result_summary[\"present\"]:\n        result_summary[\"original_report_identity\"] = {key: by_name[\"result.json\"][key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n        try:\n            original = decode(read_bounded(report_path, REPORT_LIMIT).decode(\"utf-8\"))\n            require(type(original) is dict, \"Original result is not an object\")\n            result_summary.update({key: original.get(key) for key in (\"schema\", \"status\", \"source_commit\", \"recorded_at\", \"error\", \"verification_scope\")})\n            result_summary[\"source_matches\"] = original.get(\"source_commit\") == SPEC[\"source_commit\"]\n            result_summary[\"full_client_scope_matches\"] = original.get(\"verification_scope\") == \"full\"\n            result_summary[\"failure_status_matches\"] = original.get(\"status\") == \"failed\"\n            result_summary[\"eye_acceptance_diagnostic_present\"] = \"eye_acceptance_diagnostic\" in original\n            result_summary[\"eye_render_diagnostic_present\"] = \"eye_render_diagnostic\" in original\n        except (ValueError, TypeError, UnicodeError):\n            original = None\n            result_summary[\"summary_unavailable\"] = \"Invalid original UTF-8 JSON or explicit32MiB report bound exceeded; complete original remains in retained ZIP.\"\n    shots = original.get(\"screenshots\") if type(original) is dict else None\n    requested_member = by_name.get(REQUESTED_CAPTURE + \".png\")\n    result_summary[\"requested_capture\"] = {\"name\": REQUESTED_CAPTURE,\n        \"original_regular_png_member_present\": requested_member is not None and not requested_member[\"directory\"],\n        \"report_parsed\": original is not None,\n        \"normal_screenshot_entry_present\": type(shots) is dict and REQUESTED_CAPTURE in shots,\n        \"scope\": \"Presence facts only; no screenshot is fabricated from a readiness timeout.\"}\n",
+        "after": ""
+      },
+      {
+        "original_start": 20281,
+        "original_end_exclusive": 20479,
+        "before": "    for original_name, output_name, limit, role, pointer, compress in SELECTED:\n        row = {\"name\": original_name, \"output\": output_name, \"role\": role, \"report_pointer\": pointer, \"limit\": limit}\n",
+        "after": "    for original_name, output_name, limit, role, content_kind in SELECTED:\n        row = {\"name\": original_name, \"output\": output_name, \"role\": role,\n               \"content_kind\": content_kind, \"limit\": limit}\n"
+      },
+      {
+        "original_start": 21247,
+        "original_end_exclusive": 21434,
+        "before": "        payload = gzip.compress(raw, compresslevel=9, mtime=0) if compress else raw\n        require(not compress or gzip.decompress(payload) == raw, \"Report compression is not lossless\")\n",
+        "after": "        payload = gzip.compress(raw, compresslevel=9, mtime=0)\n        require(gzip.decompress(payload) == raw, \"Selected original compression is not lossless\")\n"
+      },
+      {
+        "original_start": 21483,
+        "original_end_exclusive": 21582,
+        "before": "        row.update({\"payload\": identity(payload), \"payload_format\": \"gzip\" if compress else \"raw\",\n",
+        "after": "        row.update({\"payload\": identity(payload), \"payload_format\": \"gzip\",\n"
+      },
+      {
+        "original_start": 21644,
+        "original_end_exclusive": 21827,
+        "before": "        if compress and len(payload) > PORTABLE_TOTAL:\n            row.update({\"status\": \"portable_omitted\", \"reason\": \"compressed_export_bound\", \"compressed_limit\": PORTABLE_TOTAL})\n",
+        "after": "        if len(payload) > PORTABLE_TOTAL:\n            row.update({\"status\": \"portable_omitted\", \"reason\": \"compressed_export_bound\",\n                        \"compressed_limit\": PORTABLE_TOTAL})\n"
+      },
+      {
+        "original_start": 21881,
+        "original_end_exclusive": 22234,
+        "before": "        row.update({\"status\": \"retained_in_inspection_artifact\", \"portable_completion_requires_end_marker\": True})\n        if pointer is not None:\n            row[\"capture_binding\"] = capture_binding(original, original_name, raw, pointer)\n        if role == \"unbound_failure_frame\":\n            row[\"failure_frame_binding\"] = failure_frame_binding(raw)\n",
+        "after": "        row.update({\"status\": \"retained_in_inspection_artifact\",\n                    \"portable_completion_requires_end_marker\": True})\n"
+      },
+      {
+        "original_start": 22263,
+        "original_end_exclusive": 22344,
+        "before": "        items.append((output_name, payload, raw, \"gzip\" if compress else \"raw\"))\n",
+        "after": "        items.append((output_name, payload, raw, \"gzip\"))\n"
+      },
+      {
+        "original_start": 22386,
+        "original_end_exclusive": 22511,
+        "before": "    require(identity(read_bounded(OUT / \"original.zip\", MAX_ZIP)) == zip_identity, \"Original ZIP changed during inspection\")\n",
+        "after": "    require(identity(read_bounded(OUT / \"original.zip\", MAX_ZIP)) == zip_identity,\n            \"Original ZIP changed during inspection\")\n"
+      },
+      {
+        "original_start": 22599,
+        "original_end_exclusive": 22678,
+        "before": "    summary = {\"schema\": 1, \"kind\": \"original_failed_client_eye_custody_only\",\n",
+        "after": "    summary = {\"schema\": 1, \"kind\": \"original_failed_windows_npc_custody_only\",\n"
+      },
+      {
+        "original_start": 22842,
+        "original_end_exclusive": 22842,
+        "before": "",
+        "after": "               \"source_parent\": SPEC[\"source_parent\"], \"source_checkout_role\": SPEC[\"source_checkout_role\"],\n"
+      },
+      {
+        "original_start": 23117,
+        "original_end_exclusive": 23278,
+        "before": "                                         \"terminal_required\": False, \"scope\": \"Run-level state is recorded only; the exact client job is terminal and failed.\"},\n",
+        "after": "                                         \"terminal_required\": False,\n                                         \"scope\": \"Run-level state is recorded only; the exact Windows job is terminal and failed.\"},\n"
+      },
+      {
+        "original_start": 23556,
+        "original_end_exclusive": 23665,
+        "before": "               \"canonical_collector_report_sources\": source_rows, \"original_result_summary\": result_summary,\n",
+        "after": "               \"canonical_collector_report_sources\": source_rows,\n"
+      },
+      {
+        "original_start": 24086,
+        "original_end_exclusive": 24234,
+        "before": "               \"archive_limit_provenance\": \"Exact reviewed final21 specification3bdfbdcd399e3b264ca42b366390713df4040270 client evidence profile.\",\n",
+        "after": "               \"archive_limit_provenance\": \"Exact reviewed final21 specification3bdfbdcd399e3b264ca42b366390713df4040270 preflight-windows evidence profile.\",\n"
+      },
+      {
+        "original_start": 24460,
+        "original_end_exclusive": 24559,
+        "before": "               \"scope\": [\"The original timed-out fixture and failed strict result remain failed.\",\n",
+        "after": "               \"scope\": [\"The original authentic NPC acquisition and its strict failure remain failed.\",\n                         \"The original checkout is the explicit PR head, with its original sole source parent; it is not the PR test merge.\",\n"
+      },
+      {
+        "original_start": 24702,
+        "original_end_exclusive": 25609,
+        "before": "                         \"All archive members retain original bytes and CRC/hash custody. The complete bounded raw result is losslessly compressed; no JSON fields are sampled or reserialized in that original payload.\",\n                         \"Failure-frame has no source-assigned report hash or successful screenshots membership. Its exact original member identity is retained without inventing either.\",\n                         \"Optional earlier captures use only their exact original screenshots filename/hash records; absence or mismatch remains explicit.\",\n                         \"PNG signature/IHDR metadata is recorded; no pixel test, PNG-chunk CRC check or manual visual acceptance is claimed.\",\n                         \"Diagnostic readiness/window fields retain their original observation times. The later live_cue from terminal report cleanup is not relabeled as the earlier refused frame.\",\n",
+        "after": "                         \"All archive members retain original bytes and CRC/hash custody. Every selected original is losslessly gzip-compressed without JSON, XML, text or NBT normalization.\",\n                         \"The eleven fixed paths are the canonical nine NPC receipts plus diagnostics.json and latest.scrubbed.log. Missing receipts are reported, never synthesized.\",\n                         \"Binary NBT receipts remain binary. Content-kind labels identify intended file roles, not a validation of their contents.\",\n                         \"The file log is the original collector's bounded, scrubbed tail; raw world/entity-region files and omitted logger history cannot be reconstructed from it.\",\n                         \"No target type, relationship, assignment origin, intermediate-call history or gameplay cause is inferred by this inspector.\",\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "workflow": {
+    "before": {
+      "size_bytes": 34962,
+      "sha256": "b7a96d3b1f2473991c5b63e6a7451ceb0801622428ab1112efd635634d17ad21",
+      "git_blob": "7e005cf8a1150b66237621c0684d0b9e4cb175da"
+    },
+    "after": {
+      "size_bytes": 31439,
+      "sha256": "6e0bbbec98aa6bd4682a0b582264e96ada1e0012ff00166ec71aa88042bf15ae",
+      "git_blob": "9bc030779371a034588f5b9075142355304c8139"
+    },
+    "spans": [
+      {
+        "original_start": 0,
+        "original_end_exclusive": 53,
+        "before": "name: Phase 6 original client Eye failure inspection\n",
+        "after": "name: Phase 6 original Windows NPC failure inspection\n"
+      },
+      {
+        "original_start": 168,
+        "original_end_exclusive": 240,
+        "before": "    branches: ['diagnostic/phase6-0dba-client-eye-inspection-20261204']\n",
+        "after": "    branches: ['diagnostic/phase6-0dba-windows-core-inspection-20261204']\n"
+      },
+      {
+        "original_start": 299,
+        "original_end_exclusive": 364,
+        "before": "  group: phase6-client-eye-original-inspection-${{ github.ref }}\n",
+        "after": "  group: phase6-windows-core-original-inspection-${{ github.ref }}\n"
+      },
+      {
+        "original_start": 398,
+        "original_end_exclusive": 436,
+        "before": "  inspect-original-failed-client-eye:\n",
+        "after": "  inspect-original-failed-windows-npc:\n"
+      },
+      {
+        "original_start": 560,
+        "original_end_exclusive": 1919,
+        "before": "        {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"event_head\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"base_commit\":\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"pull_request\":206,\"source_event\":\"pull_request\",\"source_branch\":\"integration/phase6-native-closeout-20261204\",\"source_workflow\":\".github/workflows/powers.yml\",\"run_id\":47420134157,\"run_attempt\":1,\"run_terminal_required\":false,\"job_id\":145346175787,\"job_name\":\"client-smoke / rendered-client\",\"job_conclusion\":\"failure\",\"artifact_id\":15890779731,\"artifact_name\":\"huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"artifact_bytes\":95000148,\"artifact_sha256\":\"a3ed2d1b7a955a78aa355e4c9742e5fb1f1d01ff7e20951c03420f15f1934be9\",\"helper_branch\":\"diagnostic/phase6-0dba-client-eye-inspection-20261204\",\"helper_parent\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"original_full_job_log\":{\"git_blob\":\"47a6bb66575887023466ba1d1e9a22ecb55636da\",\"bytes\":1354470,\"sha256\":\"b7f15f09486f674dfac425259405f4b748319480bb9c7c7a1d995992874f44bd\",\"scope\":\"Already retrieved exactly once by the client evidence owner; declared provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"b3bbd44b13d7f5091515e1ca66530c8a6d825b6b\"}}\n",
+        "after": "        {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"source_parent\":\"7bffa218beb0731a061711d7f33fb78bca28f635\",\"source_checkout_role\":\"pull_request_head\",\"event_head\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"base_commit\":\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"pull_request\":206,\"source_event\":\"pull_request\",\"source_branch\":\"integration/phase6-native-closeout-20261204\",\"source_workflow\":\".github/workflows/phase6-workshop-preflight.yml\",\"run_id\":47420134195,\"run_attempt\":1,\"run_terminal_required\":false,\"job_id\":145346175975,\"job_name\":\"windows-workshop-qualification\",\"job_conclusion\":\"failure\",\"artifact_id\":15893564932,\"artifact_name\":\"phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"artifact_bytes\":306713,\"artifact_sha256\":\"093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c\",\"helper_branch\":\"diagnostic/phase6-0dba-windows-core-inspection-20261204\",\"helper_parent\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"original_full_job_log\":{\"git_blob\":\"baa2db980b2b9b0f0b515776d1e152215b8b3b7c\",\"bytes\":593687,\"sha256\":\"936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04\",\"scope\":\"Already retrieved exactly once by the native evidence owner; declared provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"1c7da619aef8fa890acda33df12fc10732ef3b92\"}}\n"
+      },
+      {
+        "original_start": 2277,
+        "original_end_exclusive": 2361,
+        "before": "          for key in ('source_commit', 'source_tree', 'event_head', 'base_commit'):\n",
+        "after": "          for key in ('source_commit', 'source_tree', 'source_parent', 'event_head', 'base_commit'):\n"
+      },
+      {
+        "original_start": 3106,
+        "original_end_exclusive": 3183,
+        "before": "      - name: Preserve exact full failed report and original Eye frame bytes\n",
+        "after": "      - name: Preserve complete failed Windows NPC receipts and file log\n"
+      },
+      {
+        "original_start": 3277,
+        "original_end_exclusive": 3401,
+        "before": "          \"\"\"Inspect one fixed failed client artifact, full report and original frame bytes; never native qualification.\"\"\"\n",
+        "after": "          \"\"\"Inspect one fixed failed Windows NPC artifact and retained original receipts; never native qualification.\"\"\"\n"
+      },
+      {
+        "original_start": 3912,
+        "original_end_exclusive": 4159,
+        "before": "          OUT = Path(\"client-eye-original-inspection\").resolve()\n          WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-client-eye-original-inspection\"\n          MAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 256 << 20, 32 << 20, 1 << 30, 2048\n",
+        "after": "          OUT = Path(\"windows-core-original-inspection\").resolve()\n          WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-windows-core-original-inspection\"\n          MAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 128 << 20, 32 << 20, 512 << 20, 1024\n"
+      },
+      {
+        "original_start": 4267,
+        "original_end_exclusive": 4836,
+        "before": "              \".github/workflows/powers.yml\": \"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\",\n              \".github/workflows/client.yml\": \"4008ed238e8c46c01826d52243b318f09c5c1ed2\",\n              \"tools/verify_client_smoke.py\": \"bed659d55236c1bc7afaf86a434a92ac7ca7a156\",\n              \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\": \"164ce79c57eb9e94587b02b5ca4f3699e1a3c391\",\n              \"addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java\": \"27ee88c359c17b696304139044d57633a568b1cd\"\n",
+        "after": "              \"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java\": \"c548a97404511d5f1ecc28c6c00846fc81d63260\",\n              \"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\": \"72762d42e0120b09d013023c5249879dd668b4c2\",\n              \"addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java\": \"3930e3b19ee6dedc187b17809a4490cfa7ad3671\",\n              \"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java\": \"65f2254b408f835bf65c287b3cc448c08d25ad91\",\n              \"addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java\": \"c678f5e3497408cb8939f076c4404ebe3dd35dad\",\n              \".github/workflows/phase6-workshop-preflight.yml\": \"b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530\",\n              \"tools/verify_npc_aegis_acquisition.py\": \"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c\",\n              \"tools/verify_phase6_workshop_windows.py\": \"ff071835fe65d190c18e6490257e317d37f07ed7\",\n              \"tools/compatibility.py\": \"a0b8837c2bd983e88f77b5c51f0abb7febec9206\"\n"
+      },
+      {
+        "original_start": 7500,
+        "original_end_exclusive": 7575,
+        "before": "              \"source_commit\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n",
+        "after": "              \"source_commit\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\n"
+      },
+      {
+        "original_start": 7648,
+        "original_end_exclusive": 7648,
+        "before": "",
+        "after": "              \"source_parent\": \"7bffa218beb0731a061711d7f33fb78bca28f635\",\n              \"source_checkout_role\": \"pull_request_head\",\n"
+      },
+      {
+        "original_start": 7952,
+        "original_end_exclusive": 8054,
+        "before": "              \"source_workflow\": \".github/workflows/powers.yml\",\n              \"run_id\": 47420134157,\n",
+        "after": "              \"source_workflow\": \".github/workflows/phase6-workshop-preflight.yml\",\n              \"run_id\": 47420134195,\n"
+      },
+      {
+        "original_start": 8132,
+        "original_end_exclusive": 8230,
+        "before": "              \"job_id\": 145346175787,\n              \"job_name\": \"client-smoke / rendered-client\",\n",
+        "after": "              \"job_id\": 145346175975,\n              \"job_name\": \"windows-workshop-qualification\",\n"
+      },
+      {
+        "original_start": 8273,
+        "original_end_exclusive": 8650,
+        "before": "              \"artifact_id\": 15890779731,\n              \"artifact_name\": \"huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n              \"artifact_bytes\": 95000148,\n              \"artifact_sha256\": \"a3ed2d1b7a955a78aa355e4c9742e5fb1f1d01ff7e20951c03420f15f1934be9\",\n              \"helper_branch\": \"diagnostic/phase6-0dba-client-eye-inspection-20261204\",\n",
+        "after": "              \"artifact_id\": 15893564932,\n              \"artifact_name\": \"phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\n              \"artifact_bytes\": 306713,\n              \"artifact_sha256\": \"093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c\",\n              \"helper_branch\": \"diagnostic/phase6-0dba-windows-core-inspection-20261204\",\n"
+      },
+      {
+        "original_start": 9019,
+        "original_end_exclusive": 9088,
+        "before": "                      \"Fixed original client specification differs\")\n",
+        "after": "                      \"Fixed original Windows NPC specification differs\")\n"
+      },
+      {
+        "original_start": 15519,
+        "original_end_exclusive": 15659,
+        "before": "          REPORT_LIMIT = 32 << 20\n          PNG_LIMIT = 2 << 20\n          REQUESTED_CAPTURE = \"probe_sans_twin_blasters_eye_combat_only_on\"\n",
+        "after": ""
+      },
+      {
+        "original_start": 15682,
+        "original_end_exclusive": 19644,
+        "before": "              (\"result.json\", \"original-result.json.gz\", REPORT_LIMIT, \"original_report\", None, True),\n              (\"failure-frame.png\", \"original-failure-frame.png\", PNG_LIMIT, \"unbound_failure_frame\", None, False),\n              (\"probe_sans_twin_blasters_eye_progressive_transcendent.png\", \"original-eye-progressive-transcendent.png\", PNG_LIMIT,\n               \"earlier_passed_capture\", \"/screenshots/probe_sans_twin_blasters_eye_progressive_transcendent\", False),\n              (\"probe_sans_twin_blasters_eye_cast_only_active.png\", \"original-eye-cast-only-active.png\", PNG_LIMIT,\n               \"earlier_passed_capture\", \"/screenshots/probe_sans_twin_blasters_eye_cast_only_active\", False),\n          )\n          \n          def png_header(raw):\n              signature = raw[:8] == b\"\\x89PNG\\r\\n\\x1a\\n\"\n              ihdr = signature and len(raw) >= 33 and raw[8:16] == b\"\\0\\0\\0\\rIHDR\"\n              return {\"png_signature_matches\": signature,\n                      \"png_ihdr_dimensions\": {\"width\": int.from_bytes(raw[16:20], \"big\"),\n                                              \"height\": int.from_bytes(raw[20:24], \"big\")} if ihdr else None}\n          \n          def capture_binding(original, name, raw, pointer):\n              \"\"\"Only original successful capture records; no alias or synthetic failure-frame hash.\"\"\"\n              parsed = type(original) is dict\n              shots = original.get(\"screenshots\") if parsed else None\n              stem = name[:-4]\n              normal_present = type(shots) is dict and stem in shots\n              record = shots.get(stem) if type(shots) is dict else None\n              present = type(record) is dict\n              png = png_header(raw)\n              dimensions = png[\"png_ihdr_dimensions\"]\n              filename_matches = present and record.get(\"filename\") == name\n              digest_matches = present and record.get(\"sha256\") == identity(raw)[\"sha256\"]\n              dimensions_match = present and dimensions is not None and type(record.get(\"width\")) is int and type(record.get(\"height\")) is int and (\n                  record[\"width\"] == dimensions[\"width\"] and record[\"height\"] == dimensions[\"height\"])\n              return {\"report_parsed\": parsed, \"report_pointer\": pointer, \"record_present\": present,\n                      \"record\": {key: record.get(key) for key in (\"filename\", \"width\", \"height\", \"sampled_colors\", \"world_frame\", \"sha256\", \"viewpoint\")} if present else None,\n                      \"normal_screenshot_entry_present\": normal_present,\n                      \"filename_matches\": filename_matches, \"sha256_matches\": digest_matches, **png,\n                      \"dimensions_match_png_ihdr\": dimensions_match,\n                      \"record_matches_original_png\": filename_matches and digest_matches and dimensions_match,\n                      \"scope\": \"Earlier original comparison capture only. It does not establish the timed-out capture or a visual/gameplay pass.\"}\n          \n          def failure_frame_binding(raw):\n              return {\"role\": \"original_failure_frame_attempt\", \"member_identity\": identity(raw), **png_header(raw),\n                      \"report_hash_assigned_by_source\": False, \"successful_screenshot_binding\": False,\n                      \"producer_source\": \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\",\n                      \"producer_blob\": CANONICAL_SOURCES[\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\"],\n                      \"producer_method\": \"fail(Throwable)\", \"capture_before_generic_cleanup_in_source\": True,\n                      \"actual_frame_timestamp_or_named_probe_binding\": \"not_recorded\",\n                      \"scope\": \"Original fail() attempts this file before cleanup, without a report hash or screenshots insertion. Only archive/member byte identity binds this frame to this original job; no exact readiness-frame timestamp or visual acceptance is inferred.\"}\n",
+        "after": "              (\"npc-aegis-acquisition/native.xml\", \"original-npc-native.xml.gz\", 8388608, \"original_native_report\", \"utf8_xml\"),\n              (\"npc-aegis-acquisition/evidence.json\", \"original-npc-evidence.json.gz\", 8388608, \"original_success_evidence_if_present\", \"utf8_json\"),\n              (\"npc-aegis-acquisition/fresh-world.marker\", \"original-npc-fresh-world.marker.gz\", 8388608, \"original_fresh_world_marker\", \"utf8_text\"),\n              (\"npc-aegis-acquisition/source-manifest.json\", \"original-npc-source-manifest.json.gz\", 8388608, \"original_source_manifest\", \"utf8_json\"),\n              (\"npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt\", \"original-npc-acquired-inventory.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),\n              (\"npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt\", \"original-npc-funded-escrow.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),\n              (\"npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt\", \"original-npc-restored-escrow.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),\n              (\"npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat\", \"original-npc-restored-ledger.dat.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),\n              (\"npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat\", \"original-npc-unique-ledger.dat.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),\n              (\"npc-aegis-acquisition/diagnostics.json\", \"original-npc-diagnostics.json.gz\", 1048576, \"original_collector_diagnostics\", \"utf8_json\"),\n              (\"npc-aegis-acquisition/latest.scrubbed.log\", \"original-npc-latest.scrubbed.log.gz\", 2097152, \"original_scrubbed_file_log\", \"utf8_text\"),)\n"
+      },
+      {
+        "original_start": 21163,
+        "original_end_exclusive": 21232,
+        "before": "              event_head = api(\"/git/commits/\" + SPEC[\"event_head\"])\n",
+        "after": "              event_head = original_commit  # The original Windows checkout is the PR head, not its test merge.\n"
+      },
+      {
+        "original_start": 21432,
+        "original_end_exclusive": 21672,
+        "before": "                      \"Original API merge tree differs\")\n              require([p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"base_commit\"], SPEC[\"event_head\"]],\n                      \"Original test-merge ordered parents differ\")\n",
+        "after": "                      \"Original API head tree differs\")\n              require(SPEC[\"source_commit\"] == SPEC[\"event_head\"] and SPEC[\"source_checkout_role\"] == \"pull_request_head\"\n                      and [p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"source_parent\"]],\n                      \"Original tested head or its sole source parent differs\")\n"
+      },
+      {
+        "original_start": 21788,
+        "original_end_exclusive": 21857,
+        "before": "                      \"Original head and tested merge trees differ\")\n",
+        "after": "                      \"Original tested head identity differs\")\n"
+      },
+      {
+        "original_start": 22296,
+        "original_end_exclusive": 22430,
+        "before": "              # Only the fixed original client job must be terminal. Other jobs in its shared powers run may still be queued/running.\n",
+        "after": "              # Only the fixed failed Windows job is authoritative here; run-level state is recorded separately.\n"
+      },
+      {
+        "original_start": 24179,
+        "original_end_exclusive": 24301,
+        "before": "                                  (\"original-artifact-api.json\", artifact), (\"original-merge-api.json\", original_commit),\n",
+        "after": "                                  (\"original-artifact-api.json\", artifact), (\"original-source-api.json\", original_commit),\n"
+      },
+      {
+        "original_start": 24753,
+        "original_end_exclusive": 26969,
+        "before": "              report_path = destination / \"result.json\"\n              original = None\n              result_summary = {\"present\": \"result.json\" in by_name and not by_name[\"result.json\"][\"directory\"]}\n              if result_summary[\"present\"]:\n                  result_summary[\"original_report_identity\"] = {key: by_name[\"result.json\"][key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n                  try:\n                      original = decode(read_bounded(report_path, REPORT_LIMIT).decode(\"utf-8\"))\n                      require(type(original) is dict, \"Original result is not an object\")\n                      result_summary.update({key: original.get(key) for key in (\"schema\", \"status\", \"source_commit\", \"recorded_at\", \"error\", \"verification_scope\")})\n                      result_summary[\"source_matches\"] = original.get(\"source_commit\") == SPEC[\"source_commit\"]\n                      result_summary[\"full_client_scope_matches\"] = original.get(\"verification_scope\") == \"full\"\n                      result_summary[\"failure_status_matches\"] = original.get(\"status\") == \"failed\"\n                      result_summary[\"eye_acceptance_diagnostic_present\"] = \"eye_acceptance_diagnostic\" in original\n                      result_summary[\"eye_render_diagnostic_present\"] = \"eye_render_diagnostic\" in original\n                  except (ValueError, TypeError, UnicodeError):\n                      original = None\n                      result_summary[\"summary_unavailable\"] = \"Invalid original UTF-8 JSON or explicit32MiB report bound exceeded; complete original remains in retained ZIP.\"\n              shots = original.get(\"screenshots\") if type(original) is dict else None\n              requested_member = by_name.get(REQUESTED_CAPTURE + \".png\")\n              result_summary[\"requested_capture\"] = {\"name\": REQUESTED_CAPTURE,\n                  \"original_regular_png_member_present\": requested_member is not None and not requested_member[\"directory\"],\n                  \"report_parsed\": original is not None,\n                  \"normal_screenshot_entry_present\": type(shots) is dict and REQUESTED_CAPTURE in shots,\n                  \"scope\": \"Presence facts only; no screenshot is fabricated from a readiness timeout.\"}\n",
+        "after": ""
+      },
+      {
+        "original_start": 27008,
+        "original_end_exclusive": 27226,
+        "before": "              for original_name, output_name, limit, role, pointer, compress in SELECTED:\n                  row = {\"name\": original_name, \"output\": output_name, \"role\": role, \"report_pointer\": pointer, \"limit\": limit}\n",
+        "after": "              for original_name, output_name, limit, role, content_kind in SELECTED:\n                  row = {\"name\": original_name, \"output\": output_name, \"role\": role,\n                         \"content_kind\": content_kind, \"limit\": limit}\n"
+      },
+      {
+        "original_start": 28134,
+        "original_end_exclusive": 28341,
+        "before": "                  payload = gzip.compress(raw, compresslevel=9, mtime=0) if compress else raw\n                  require(not compress or gzip.decompress(payload) == raw, \"Report compression is not lossless\")\n",
+        "after": "                  payload = gzip.compress(raw, compresslevel=9, mtime=0)\n                  require(gzip.decompress(payload) == raw, \"Selected original compression is not lossless\")\n"
+      },
+      {
+        "original_start": 28400,
+        "original_end_exclusive": 28509,
+        "before": "                  row.update({\"payload\": identity(payload), \"payload_format\": \"gzip\" if compress else \"raw\",\n",
+        "after": "                  row.update({\"payload\": identity(payload), \"payload_format\": \"gzip\",\n"
+      },
+      {
+        "original_start": 28581,
+        "original_end_exclusive": 28784,
+        "before": "                  if compress and len(payload) > PORTABLE_TOTAL:\n                      row.update({\"status\": \"portable_omitted\", \"reason\": \"compressed_export_bound\", \"compressed_limit\": PORTABLE_TOTAL})\n",
+        "after": "                  if len(payload) > PORTABLE_TOTAL:\n                      row.update({\"status\": \"portable_omitted\", \"reason\": \"compressed_export_bound\",\n                                  \"compressed_limit\": PORTABLE_TOTAL})\n"
+      },
+      {
+        "original_start": 28858,
+        "original_end_exclusive": 29261,
+        "before": "                  row.update({\"status\": \"retained_in_inspection_artifact\", \"portable_completion_requires_end_marker\": True})\n                  if pointer is not None:\n                      row[\"capture_binding\"] = capture_binding(original, original_name, raw, pointer)\n                  if role == \"unbound_failure_frame\":\n                      row[\"failure_frame_binding\"] = failure_frame_binding(raw)\n",
+        "after": "                  row.update({\"status\": \"retained_in_inspection_artifact\",\n                              \"portable_completion_requires_end_marker\": True})\n"
+      },
+      {
+        "original_start": 29300,
+        "original_end_exclusive": 29391,
+        "before": "                  items.append((output_name, payload, raw, \"gzip\" if compress else \"raw\"))\n",
+        "after": "                  items.append((output_name, payload, raw, \"gzip\"))\n"
+      },
+      {
+        "original_start": 29443,
+        "original_end_exclusive": 29578,
+        "before": "              require(identity(read_bounded(OUT / \"original.zip\", MAX_ZIP)) == zip_identity, \"Original ZIP changed during inspection\")\n",
+        "after": "              require(identity(read_bounded(OUT / \"original.zip\", MAX_ZIP)) == zip_identity,\n                      \"Original ZIP changed during inspection\")\n"
+      },
+      {
+        "original_start": 29676,
+        "original_end_exclusive": 29765,
+        "before": "              summary = {\"schema\": 1, \"kind\": \"original_failed_client_eye_custody_only\",\n",
+        "after": "              summary = {\"schema\": 1, \"kind\": \"original_failed_windows_npc_custody_only\",\n"
+      },
+      {
+        "original_start": 29949,
+        "original_end_exclusive": 29949,
+        "before": "",
+        "after": "                         \"source_parent\": SPEC[\"source_parent\"], \"source_checkout_role\": SPEC[\"source_checkout_role\"],\n"
+      },
+      {
+        "original_start": 30254,
+        "original_end_exclusive": 30425,
+        "before": "                                                   \"terminal_required\": False, \"scope\": \"Run-level state is recorded only; the exact client job is terminal and failed.\"},\n",
+        "after": "                                                   \"terminal_required\": False,\n                                                   \"scope\": \"Run-level state is recorded only; the exact Windows job is terminal and failed.\"},\n"
+      },
+      {
+        "original_start": 30733,
+        "original_end_exclusive": 30852,
+        "before": "                         \"canonical_collector_report_sources\": source_rows, \"original_result_summary\": result_summary,\n",
+        "after": "                         \"canonical_collector_report_sources\": source_rows,\n"
+      },
+      {
+        "original_start": 31313,
+        "original_end_exclusive": 31471,
+        "before": "                         \"archive_limit_provenance\": \"Exact reviewed final21 specification3bdfbdcd399e3b264ca42b366390713df4040270 client evidence profile.\",\n",
+        "after": "                         \"archive_limit_provenance\": \"Exact reviewed final21 specification3bdfbdcd399e3b264ca42b366390713df4040270 preflight-windows evidence profile.\",\n"
+      },
+      {
+        "original_start": 31717,
+        "original_end_exclusive": 31826,
+        "before": "                         \"scope\": [\"The original timed-out fixture and failed strict result remain failed.\",\n",
+        "after": "                         \"scope\": [\"The original authentic NPC acquisition and its strict failure remain failed.\",\n                                   \"The original checkout is the explicit PR head, with its original sole source parent; it is not the PR test merge.\",\n"
+      },
+      {
+        "original_start": 31979,
+        "original_end_exclusive": 32936,
+        "before": "                                   \"All archive members retain original bytes and CRC/hash custody. The complete bounded raw result is losslessly compressed; no JSON fields are sampled or reserialized in that original payload.\",\n                                   \"Failure-frame has no source-assigned report hash or successful screenshots membership. Its exact original member identity is retained without inventing either.\",\n                                   \"Optional earlier captures use only their exact original screenshots filename/hash records; absence or mismatch remains explicit.\",\n                                   \"PNG signature/IHDR metadata is recorded; no pixel test, PNG-chunk CRC check or manual visual acceptance is claimed.\",\n                                   \"Diagnostic readiness/window fields retain their original observation times. The later live_cue from terminal report cleanup is not relabeled as the earlier refused frame.\",\n",
+        "after": "                                   \"All archive members retain original bytes and CRC/hash custody. Every selected original is losslessly gzip-compressed without JSON, XML, text or NBT normalization.\",\n                                   \"The eleven fixed paths are the canonical nine NPC receipts plus diagnostics.json and latest.scrubbed.log. Missing receipts are reported, never synthesized.\",\n                                   \"Binary NBT receipts remain binary. Content-kind labels identify intended file roles, not a validation of their contents.\",\n                                   \"The file log is the original collector's bounded, scrubbed tail; raw world/entity-region files and omitted logger history cannot be reconstructed from it.\",\n                                   \"No target type, relationship, assignment origin, intermediate-call history or gameplay cause is inferred by this inspector.\",\n"
+      },
+      {
+        "original_start": 34592,
+        "original_end_exclusive": 34673,
+        "before": "      - name: Retain complete original ZIP, report, PNGs and inspection receipts\n",
+        "after": "      - name: Retain complete original ZIP and all selected original receipts\n"
+      },
+      {
+        "original_start": 34787,
+        "original_end_exclusive": 34899,
+        "before": "          name: phase6-original-client-eye-${{ github.run_id }}\n          path: client-eye-original-inspection/\n",
+        "after": "          name: phase6-original-windows-npc-${{ github.run_id }}\n          path: windows-core-original-inspection/\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "decoder": {
+    "before": {
+      "size_bytes": 25271,
+      "sha256": "fd3ddafbf6211389979ea56fbbe998e63de5bb4609ba294105c6d5e9117090e1",
+      "git_blob": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+    },
+    "after": {
+      "size_bytes": 20773,
+      "sha256": "4f6aa55864b645ef24989e47d5989e82a76f20fb91468256f1cbe009f919d336",
+      "git_blob": "206a0e4198b7440922706e3e4f6c092411556fbb"
+    },
+    "spans": [
+      {
+        "original_start": 0,
+        "original_end_exclusive": 526,
+        "before": "/* Pure V8 fixed client Eye failure transport decoder. No I/O or native execution.\n * Dependency: exact reviewed utility blob 7852e040beff662ebf95dbcabb83d4003375c934.\n * Verify that source with Git helper28038, eval it, then pass the returned U here.\n * Only U strict byte/base64/UTF-8/JSON/hash methods are used; its old rail parser is NOT called.\n * Pass decodeGzipBounded from exact reviewed wrapper f4d735e47f3e25dec637b6d16be7045d6c1aac3a\n * with its pinned pako source. No gzip implementation or bound is changed here.\n",
+        "after": "/* Pure V8 fixed Windows NPC original-receipt transport decoder. No I/O or native execution.\n * Reuses strict byte/base64/UTF-8/JSON/hash utility7852; never invokes its old parseHostedLog.\n * Gzip is the unchanged reviewed32MiB wrapperf4d735 with pinned pako1a98.\n * All selected original bytes, including NBT, remain authoritative; text is decoded only explicitly.\n"
+      },
+      {
+        "original_start": 530,
+        "original_end_exclusive": 592,
+        "before": "(function createClientEyeFrameDecoder(U, decodeGzipBounded) {\n",
+        "after": "(function createWindowsNpcReceiptDecoder(U, decodeGzipBounded) {\n"
+      },
+      {
+        "original_start": 606,
+        "original_end_exclusive": 3939,
+        "before": "const LIMITS=Object.freeze({logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,summaryBytes:1024*1024,reportBytes:32*1024*1024,pngBytes:2*1024*1024,memberBytes:32*1024*1024,members:2048,zipBytes:256*1024*1024,expandedBytes:1024*1024*1024});\nconst FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"event_head\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"base_commit\":\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"pull_request\":206,\"source_event\":\"pull_request\",\"source_branch\":\"integration/phase6-native-closeout-20261204\",\"source_workflow\":\".github/workflows/powers.yml\",\"run_id\":47420134157,\"run_attempt\":1,\"run_terminal_required\":false,\"job_id\":145346175787,\"job_name\":\"client-smoke / rendered-client\",\"job_conclusion\":\"failure\",\"artifact_id\":15890779731,\"artifact_name\":\"huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"artifact_bytes\":95000148,\"artifact_sha256\":\"a3ed2d1b7a955a78aa355e4c9742e5fb1f1d01ff7e20951c03420f15f1934be9\",\"helper_branch\":\"diagnostic/phase6-0dba-client-eye-inspection-20261204\",\"helper_parent\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"original_full_job_log\":{\"git_blob\":\"47a6bb66575887023466ba1d1e9a22ecb55636da\",\"bytes\":1354470,\"sha256\":\"b7f15f09486f674dfac425259405f4b748319480bb9c7c7a1d995992874f44bd\",\"scope\":\"Already retrieved exactly once by the client evidence owner; declared provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"b3bbd44b13d7f5091515e1ca66530c8a6d825b6b\"}};\nconst CANONICAL={\".github/workflows/powers.yml\":{\"bytes\":12714,\"sha256\":\"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb\",\"git_blob\":\"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\"},\".github/workflows/client.yml\":{\"bytes\":4561,\"sha256\":\"31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2\",\"git_blob\":\"4008ed238e8c46c01826d52243b318f09c5c1ed2\"},\"tools/verify_client_smoke.py\":{\"bytes\":154563,\"sha256\":\"7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3\",\"git_blob\":\"bed659d55236c1bc7afaf86a434a92ac7ca7a156\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\":{\"bytes\":447762,\"sha256\":\"431ac3f653ce0fa0cf4ee2cdfec95c0f4068ac53eb13a6ee7cfefef6170216c1\",\"git_blob\":\"164ce79c57eb9e94587b02b5ca4f3699e1a3c391\"},\"addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java\":{\"bytes\":37136,\"sha256\":\"e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c\",\"git_blob\":\"27ee88c359c17b696304139044d57633a568b1cd\"}};\nconst SELECTED=[\n [\"result.json\",\"original-result.json.gz\",32*1024*1024,\"original_report\",null],\n [\"failure-frame.png\",\"original-failure-frame.png\",2*1024*1024,\"unbound_failure_frame\",null],\n [\"probe_sans_twin_blasters_eye_progressive_transcendent.png\",\"original-eye-progressive-transcendent.png\",2*1024*1024,\"earlier_passed_capture\",\"/screenshots/probe_sans_twin_blasters_eye_progressive_transcendent\"],\n [\"probe_sans_twin_blasters_eye_cast_only_active.png\",\"original-eye-cast-only-active.png\",2*1024*1024,\"earlier_passed_capture\",\"/screenshots/probe_sans_twin_blasters_eye_cast_only_active\"]\n];\nconst REQUESTED_CAPTURE=\"probe_sans_twin_blasters_eye_combat_only_on\";\n",
+        "after": "const LIMITS=Object.freeze({logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,summaryBytes:1024*1024,memberBytes:32*1024*1024,members:1024,zipBytes:128*1024*1024,expandedBytes:512*1024*1024});\nconst FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"source_parent\":\"7bffa218beb0731a061711d7f33fb78bca28f635\",\"source_checkout_role\":\"pull_request_head\",\"event_head\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"base_commit\":\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"pull_request\":206,\"source_event\":\"pull_request\",\"source_branch\":\"integration/phase6-native-closeout-20261204\",\"source_workflow\":\".github/workflows/phase6-workshop-preflight.yml\",\"run_id\":47420134195,\"run_attempt\":1,\"run_terminal_required\":false,\"job_id\":145346175975,\"job_name\":\"windows-workshop-qualification\",\"job_conclusion\":\"failure\",\"artifact_id\":15893564932,\"artifact_name\":\"phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"artifact_bytes\":306713,\"artifact_sha256\":\"093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c\",\"helper_branch\":\"diagnostic/phase6-0dba-windows-core-inspection-20261204\",\"helper_parent\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"original_full_job_log\":{\"git_blob\":\"baa2db980b2b9b0f0b515776d1e152215b8b3b7c\",\"bytes\":593687,\"sha256\":\"936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04\",\"scope\":\"Already retrieved exactly once by the native evidence owner; declared provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"1c7da619aef8fa890acda33df12fc10732ef3b92\"}};\nconst CANONICAL={\"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java\":{\"bytes\":75821,\"sha256\":\"ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd\",\"git_blob\":\"c548a97404511d5f1ecc28c6c00846fc81d63260\"},\"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\":{\"bytes\":85575,\"sha256\":\"13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664\",\"git_blob\":\"72762d42e0120b09d013023c5249879dd668b4c2\"},\"addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java\":{\"bytes\":11691,\"sha256\":\"8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5\",\"git_blob\":\"3930e3b19ee6dedc187b17809a4490cfa7ad3671\"},\"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java\":{\"bytes\":8330,\"sha256\":\"528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003\",\"git_blob\":\"65f2254b408f835bf65c287b3cc448c08d25ad91\"},\"addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java\":{\"bytes\":19653,\"sha256\":\"e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9\",\"git_blob\":\"c678f5e3497408cb8939f076c4404ebe3dd35dad\"},\".github/workflows/phase6-workshop-preflight.yml\":{\"bytes\":17435,\"sha256\":\"962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4\",\"git_blob\":\"b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530\"},\"tools/verify_npc_aegis_acquisition.py\":{\"bytes\":24023,\"sha256\":\"3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94\",\"git_blob\":\"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c\"},\"tools/verify_phase6_workshop_windows.py\":{\"bytes\":7392,\"sha256\":\"1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52\",\"git_blob\":\"ff071835fe65d190c18e6490257e317d37f07ed7\"},\"tools/compatibility.py\":{\"bytes\":7475,\"sha256\":\"b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d\",\"git_blob\":\"a0b8837c2bd983e88f77b5c51f0abb7febec9206\"}};\nconst SELECTED=[[\"npc-aegis-acquisition/native.xml\",\"original-npc-native.xml.gz\",8388608,\"original_native_report\",\"utf8_xml\"],[\"npc-aegis-acquisition/evidence.json\",\"original-npc-evidence.json.gz\",8388608,\"original_success_evidence_if_present\",\"utf8_json\"],[\"npc-aegis-acquisition/fresh-world.marker\",\"original-npc-fresh-world.marker.gz\",8388608,\"original_fresh_world_marker\",\"utf8_text\"],[\"npc-aegis-acquisition/source-manifest.json\",\"original-npc-source-manifest.json.gz\",8388608,\"original_source_manifest\",\"utf8_json\"],[\"npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt\",\"original-npc-acquired-inventory.nbt.gz\",8388608,\"original_native_receipt_if_present\",\"binary_nbt\"],[\"npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt\",\"original-npc-funded-escrow.nbt.gz\",8388608,\"original_native_receipt_if_present\",\"binary_nbt\"],[\"npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt\",\"original-npc-restored-escrow.nbt.gz\",8388608,\"original_native_receipt_if_present\",\"binary_nbt\"],[\"npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat\",\"original-npc-restored-ledger.dat.gz\",8388608,\"original_native_receipt_if_present\",\"binary_nbt\"],[\"npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat\",\"original-npc-unique-ledger.dat.gz\",8388608,\"original_native_receipt_if_present\",\"binary_nbt\"],[\"npc-aegis-acquisition/diagnostics.json\",\"original-npc-diagnostics.json.gz\",1048576,\"original_collector_diagnostics\",\"utf8_json\"],[\"npc-aegis-acquisition/latest.scrubbed.log\",\"original-npc-latest.scrubbed.log.gz\",2097152,\"original_scrubbed_file_log\",\"utf8_text\"]];\n"
+      },
+      {
+        "original_start": 4050,
+        "original_end_exclusive": 4114,
+        "before": "function fail(code){throw new Error(\"CLIENT_EYE_FRAME_\"+code);}\n",
+        "after": "function fail(code){throw new Error(\"WINDOWS_NPC_FRAME_\"+code);}\n"
+      },
+      {
+        "original_start": 5520,
+        "original_end_exclusive": 5845,
+        "before": "function pngFacts(raw){const sig=[137,80,78,71,13,10,26,10].every((v,i)=>raw[i]===v);const ihdr=sig&&raw.length>=33&&[0,0,0,13,73,72,68,82].every((v,i)=>raw[i+8]===v);const n=p=>raw[p]*16777216+raw[p+1]*65536+raw[p+2]*256+raw[p+3];return {png_signature_matches:sig,png_ihdr_dimensions:ihdr?{width:n(16),height:n(20)}:null};}\n",
+        "after": ""
+      },
+      {
+        "original_start": 6687,
+        "original_end_exclusive": 6733,
+        "before": " const gz=h.name===\"original-result.json.gz\";\n",
+        "after": " const gz=h.name!==\"inspection.json\",selection=SELECTED.find(x=>x[1]===h.name);\n"
+      },
+      {
+        "original_start": 6830,
+        "original_end_exclusive": 7026,
+        "before": " const max=h.name===\"inspection.json\"?LIMITS.summaryBytes:gz?LIMITS.payloadTotal:LIMITS.pngBytes;\n checkId(h.payload,max,\"PAYLOAD_ID\");checkId(h.original,gz?LIMITS.reportBytes:max,\"ORIGINAL_ID\");\n",
+        "after": " checkId(h.payload,gz?LIMITS.payloadTotal:LIMITS.summaryBytes,\"PAYLOAD_ID\");\n checkId(h.original,gz?selection[2]:LIMITS.summaryBytes,\"ORIGINAL_ID\");\n"
+      },
+      {
+        "original_start": 7174,
+        "original_end_exclusive": 7326,
+        "before": "function reportBytesFromFrame(frame){\n need(frame?.header?.name===\"original-result.json.gz\"&&frame.header.payload_format===\"gzip\",\"REPORT_GZIP_FRAME\");\n",
+        "after": "function selectedBytesFromFrame(frame){\n const selection=SELECTED.find(x=>x[1]===frame?.header?.name);\n need(selection&&frame.header.payload_format===\"gzip\",\"SELECTED_GZIP_FRAME\");\n"
+      },
+      {
+        "original_start": 7395,
+        "original_end_exclusive": 7539,
+        "before": " need(raw instanceof Uint8Array&&raw.length<=LIMITS.reportBytes&&same(U.identityBytes(raw),frame.header.original),\"REPORT_GZIP_ORIGINAL_HASH\");\n",
+        "after": " need(raw instanceof Uint8Array&&raw.length<=selection[2]&&same(U.identityBytes(raw),frame.header.original),\"SELECTED_GZIP_ORIGINAL_HASH\");\n"
+      },
+      {
+        "original_start": 7554,
+        "original_end_exclusive": 10857,
+        "before": "function replayCaptureBinding(row,frame,report){\n const b=row.capture_binding;need(obj(b)&&b.report_pointer===row.report_pointer,\"CAPTURE_BINDING\");\n for(const key of [\"report_parsed\",\"record_present\",\"normal_screenshot_entry_present\",\"filename_matches\",\"sha256_matches\",\"png_signature_matches\",\"dimensions_match_png_ihdr\",\"record_matches_original_png\"])need(typeof b[key]===\"boolean\",\"CAPTURE_BOOLEAN\");\n const record=b.record;need(b.record_present===obj(record),\"CAPTURE_RECORD_TYPE\");\n const filename=b.record_present&&record.filename===row.name;\n const hash=b.record_present&&record.sha256===row.original.sha256;\n need(b.filename_matches===filename&&b.sha256_matches===hash,\"CAPTURE_RECORDED_FILE_HASH\");\n if(frame){\n  const raw=rawFrame(frame),p=pngFacts(raw);need(b.png_signature_matches===p.png_signature_matches&&same(b.png_ihdr_dimensions,p.png_ihdr_dimensions),\"PNG_HEADER_FACTS\");\n  const dims=b.record_present&&p.png_ihdr_dimensions!==null&&Number.isInteger(record.width)&&Number.isInteger(record.height)&&record.width===p.png_ihdr_dimensions.width&&record.height===p.png_ihdr_dimensions.height;\n  need(b.dimensions_match_png_ihdr===dims&&b.record_matches_original_png===(filename&&hash&&dims),\"PNG_RECORD_DIMENSIONS\");\n }\n if(report!==null){\n  const shots=report.screenshots,stem=row.name.slice(0,-4),recordOriginal=obj(shots)?shots[stem]:undefined;\n  const present=obj(recordOriginal);need(b.report_parsed===true&&b.record_present===present,\"RAW_REPORT_CAPTURE_MEMBERSHIP\");\n  need(b.normal_screenshot_entry_present===(obj(shots)&&Object.prototype.hasOwnProperty.call(shots,stem)),\"RAW_REPORT_NORMAL_MEMBERSHIP\");\n  if(present){const selected={};for(const key of [\"filename\",\"width\",\"height\",\"sampled_colors\",\"world_frame\",\"sha256\",\"viewpoint\"])selected[key]=recordOriginal[key]??null;need(same(record,selected),\"RAW_REPORT_CAPTURE_VALUES\");}\n }\n return {name:row.name,report_pointer:row.report_pointer,raw_png_bytes_verified:!!frame,report_record_replayed_from_raw:report!==null,\n  record_matches_original_png:b.record_matches_original_png,normal_screenshot_entry_present:b.normal_screenshot_entry_present,\n  failed_capture:false,visual_acceptance_granted:false};\n}\nfunction replayFailureFrameBinding(row,frame){\n const b=row.failure_frame_binding;need(obj(b)&&b.role===\"original_failure_frame_attempt\"&&same(b.member_identity,row.original),\"FAILURE_FRAME_IDENTITY\");\n need(b.report_hash_assigned_by_source===false&&b.successful_screenshot_binding===false,\"NO_INVENTED_FAILURE_REPORT_HASH\");\n const path=\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java\";\n need(b.producer_source===path&&b.producer_blob===CANONICAL[path].git_blob&&b.producer_method===\"fail(Throwable)\"&&b.capture_before_generic_cleanup_in_source===true&&b.actual_frame_timestamp_or_named_probe_binding===\"not_recorded\",\"FAILURE_FRAME_SOURCE_SCOPE\");\n if(frame){const p=pngFacts(rawFrame(frame));need(b.png_signature_matches===p.png_signature_matches&&same(b.png_ihdr_dimensions,p.png_ihdr_dimensions),\"FAILURE_PNG_FACTS\");}\n return {name:row.name,role:\"original_failure_frame_attempt\",raw_png_bytes_verified:!!frame,report_hash_assigned_by_source:false,successful_screenshot_binding:false,actual_frame_timestamp_or_named_probe_binding:\"not_recorded\",visual_acceptance_granted:false};\n}\n",
+        "after": ""
+      },
+      {
+        "original_start": 10922,
+        "original_end_exclusive": 11301,
+        "before": " need(obj(r)&&r.schema===1&&r.kind===\"original_failed_client_eye_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");\n need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.base_commit===s.base_commit&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),\"RECEIPT_SOURCE\");\n",
+        "after": " need(obj(r)&&r.schema===1&&r.kind===\"original_failed_windows_npc_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");\n need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.base_commit===s.base_commit&&r.source_parent===s.source_parent&&r.source_checkout_role===\"pull_request_head\"&&r.source_checkout_role===s.source_checkout_role&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),\"RECEIPT_SOURCE\");\n"
+      },
+      {
+        "original_start": 12078,
+        "original_end_exclusive": 12243,
+        "before": " need(same(r.archive_limits,{zip:LIMITS.zipBytes,member:LIMITS.memberBytes,expanded:LIMITS.expandedBytes,members:LIMITS.members}),\"REVIEWED_CLIENT_ARCHIVE_LIMITS\");\n",
+        "after": " need(same(r.archive_limits,{zip:LIMITS.zipBytes,member:LIMITS.memberBytes,expanded:LIMITS.expandedBytes,members:LIMITS.members}),\"REVIEWED_PREFLIGHT_ARCHIVE_LIMITS\");\n"
+      },
+      {
+        "original_start": 14246,
+        "original_end_exclusive": 14288,
+        "before": " const expectedNames=[\"inspection.json\"];\n",
+        "after": " const expectedNames=[\"inspection.json\"],originals=[];\n"
+      },
+      {
+        "original_start": 14325,
+        "original_end_exclusive": 14737,
+        "before": "  const [name,output,limit,role,pointer]=SELECTED[i],row=r.selected_original_exports[i],m=members.get(name),gz=role===\"original_report\";\n  need(obj(row)&&row.name===name&&row.output===output&&row.limit===limit&&row.role===role&&row.report_pointer===pointer,\"SELECTED_FIXED_PATH\");\n  if(!m||m.directory){need(row.status===\"missing\"&&!frames.has(output)&&!omissions.has(output),\"MISSING_MEMBER_STATUS\");continue;}\n",
+        "after": "  const [name,output,limit,role,contentKind]=SELECTED[i],row=r.selected_original_exports[i],m=members.get(name);\n  need(obj(row)&&row.name===name&&row.output===output&&row.limit===limit&&row.role===role&&row.content_kind===contentKind,\"SELECTED_FIXED_PATH\");\n  if(!m||m.directory){need(row.status===\"missing\"&&!frames.has(output)&&!omissions.has(output),\"MISSING_MEMBER_STATUS\");originals.push({name,output,content_kind:contentKind,state:\"missing\"});continue;}\n"
+      },
+      {
+        "original_start": 14892,
+        "original_end_exclusive": 15524,
+        "before": "  if(m.bytes>limit){need(row.status===\"portable_omitted\"&&row.reason===\"individual_export_bound\"&&!frames.has(output)&&!omissions.has(output),\"INDIVIDUAL_OMISSION\");continue;}\n  checkId(row.payload,gz?LIMITS.reportBytes+65536:LIMITS.pngBytes,\"SELECTED_PAYLOAD_ID\");\n  need(row.payload_format===(gz?\"gzip\":\"raw\")&&row.retained_in_inspection_artifact===true,\"SELECTED_PAYLOAD_FORMAT\");\n  if(gz&&row.payload.bytes>LIMITS.payloadTotal){need(row.status===\"portable_omitted\"&&row.reason===\"compressed_export_bound\"&&row.compressed_limit===LIMITS.payloadTotal&&!frames.has(output)&&!omissions.has(output),\"COMPRESSED_OMISSION\");continue;}\n",
+        "after": "  if(m.bytes>limit){need(row.status===\"portable_omitted\"&&row.reason===\"individual_export_bound\"&&!frames.has(output)&&!omissions.has(output),\"INDIVIDUAL_OMISSION\");originals.push({name,output,content_kind:contentKind,state:\"individual_export_bound\",original:id});continue;}\n  checkId(row.payload,limit+65536,\"SELECTED_PAYLOAD_ID\");\n  need(row.payload_format===\"gzip\"&&row.retained_in_inspection_artifact===true,\"SELECTED_PAYLOAD_FORMAT\");\n  if(row.payload.bytes>LIMITS.payloadTotal){need(row.status===\"portable_omitted\"&&row.reason===\"compressed_export_bound\"&&row.compressed_limit===LIMITS.payloadTotal&&!frames.has(output)&&!omissions.has(output),\"COMPRESSED_OMISSION\");originals.push({name,output,content_kind:contentKind,state:\"compressed_export_bound\",original:id});continue;}\n"
+      },
+      {
+        "original_start": 15652,
+        "original_end_exclusive": 15893,
+        "before": "  if(!gz)need(same(row.payload,id),\"SELECTED_RAW_PAYLOAD\");\n  expectedNames.push(output);const f=frames.get(output)||omissions.get(output);need(f&&same(f.header.payload,row.payload)&&same(f.header.original,id),\"SELECTED_FRAME_OR_OMISSION\");\n",
+        "after": "  expectedNames.push(output);const f=frames.get(output)||omissions.get(output);\n  need(f&&same(f.header.payload,row.payload)&&same(f.header.original,id),\"SELECTED_FRAME_OR_OMISSION\");\n  if(frames.has(output)){\n   selectedBytesFromFrame(f);\n   f.header_original_bytes_verified=true;\n   originals.push({name,output,content_kind:contentKind,state:\"complete_original_bytes_verified\",original:id});\n  }else originals.push({name,output,content_kind:contentKind,state:\"aggregate_payload_omitted\",original:id});\n"
+      },
+      {
+        "original_start": 15969,
+        "original_end_exclusive": 18925,
+        "before": " let report=null,reportOriginalVerified=false,reportParse={state:\"not_transported\",scope:\"Raw report remains authoritative in the original ZIP or explicitly omitted gzip payload.\"};\n const reportFrame=frames.get(\"original-result.json.gz\");\n if(reportFrame){\n  const raw=reportBytesFromFrame(reportFrame);reportOriginalVerified=true;\n  try{report=U.strictJson(U.decodeUtf8Strict(raw,LIMITS.reportBytes),LIMITS.reportBytes);need(obj(report),\"REPORT_OBJECT\");reportParse={state:\"strict_utf8_json_parsed\",gzip_original_bytes_verified:true,unrelated_numbers_rewritten:false};}\n  catch(error){report=null;reportParse={state:\"strict_parse_unavailable\",reason:String(error.message).slice(0,180),gzip_original_bytes_verified:true,raw_bytes_retained:true,scope:\"Lossless decompression and all original hashes passed. No permissive JSON/text conversion was substituted; report-membership replay remains unavailable.\"};}\n }\n const summary=r.original_result_summary;need(obj(summary),\"RESULT_SUMMARY\");\n const rm=members.get(\"result.json\");need(summary.present===!!(rm&&!rm.directory),\"RESULT_PRESENCE\");\n if(rm&&!rm.directory)need(same(summary.original_report_identity,{bytes:rm.bytes,sha256:rm.sha256,git_blob:rm.git_blob}),\"RESULT_ORIGINAL_IDENTITY\");\n if(report!==null){\n  for(const k of [\"schema\",\"status\",\"source_commit\",\"recorded_at\",\"error\",\"verification_scope\"])need(same(summary[k],report[k]??null),\"RESULT_SUMMARY_\"+k);\n  need(summary.source_matches===(report.source_commit===s.source_commit)&&summary.full_client_scope_matches===(report.verification_scope===\"full\")&&summary.failure_status_matches===(report.status===\"failed\"),\"RESULT_SUMMARY_MATCHES\");\n  need(summary.eye_acceptance_diagnostic_present===Object.prototype.hasOwnProperty.call(report,\"eye_acceptance_diagnostic\")&&summary.eye_render_diagnostic_present===Object.prototype.hasOwnProperty.call(report,\"eye_render_diagnostic\"),\"DIAGNOSTIC_PRESENCE\");\n }\n const requested=summary.requested_capture,requestedMember=members.get(REQUESTED_CAPTURE+\".png\");\n need(obj(requested)&&requested.name===REQUESTED_CAPTURE&&requested.original_regular_png_member_present===!!(requestedMember&&!requestedMember.directory)&&typeof requested.report_parsed===\"boolean\"&&typeof requested.normal_screenshot_entry_present===\"boolean\",\"REQUESTED_CAPTURE_PRESENCE\");\n if(report!==null)need(requested.report_parsed===true&&requested.normal_screenshot_entry_present===(obj(report.screenshots)&&Object.prototype.hasOwnProperty.call(report.screenshots,REQUESTED_CAPTURE)),\"REQUESTED_CAPTURE_REPORT_MEMBERSHIP\");\n const captures=[];\n for(const row of r.selected_original_exports)if(row.status===\"retained_in_inspection_artifact\"){\n  if(row.report_pointer!==null)captures.push(replayCaptureBinding(row,frames.get(row.output),report));\n  if(row.role===\"unbound_failure_frame\")captures.push(replayFailureFrameBinding(row,frames.get(row.output)));\n }\n return {expectedNames,captures,reportParse,reportOriginalVerified,expanded};\n",
+        "after": " return {expectedNames,originals,expanded};\n"
+      },
+      {
+        "original_start": 22708,
+        "original_end_exclusive": 22819,
+        "before": " return {schema:1,kind:\"verified_original_failed_client_eye_binary_transport\",native_acceptance_granted:false,\n",
+        "after": " return {schema:1,kind:\"verified_original_failed_windows_npc_receipt_transport\",native_acceptance_granted:false,\n"
+      },
+      {
+        "original_start": 23370,
+        "original_end_exclusive": 23544,
+        "before": "  capture_binding_replay:facts.captures,raw_report_parse:facts.reportParse,gzip_original_bytes_verified:facts.reportOriginalVerified,all_declared_exports_accounted_for:true,\n",
+        "after": "  selected_originals:facts.originals,all_transported_original_gzip_bytes_verified:true,all_declared_exports_accounted_for:true,\n"
+      },
+      {
+        "original_start": 23610,
+        "original_end_exclusive": 24089,
+        "before": "  limitations:[\"ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.\",\"Raw PNG base64/bytes/hash identities are authoritative; no UTF-8 decoding is applied to PNG data.\",\"A report binding or a displayed PNG does not make the original failed capture pass.\",\"Missing, individually oversized and aggregate-omitted outputs remain explicit.\",\"No native gameplay, verifier replay, pixel acceptance or release qualification is granted.\"]};\n",
+        "after": "  limitations:[\"ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.\",\"Raw original bytes/hash identities are authoritative; binary NBT is never decoded as text.\",\"Gzip transport does not restore log lines already omitted or scrubbed by the original collector.\",\"Missing, individually oversized and aggregate-omitted outputs remain explicit.\",\"No target identity, relationship, assignment cause, native gameplay, verifier replay or qualification is inferred.\"]};\n"
+      },
+      {
+        "original_start": 24091,
+        "original_end_exclusive": 24736,
+        "before": "function pngDataUrl(parsed,name){\n need(obj(parsed)&&parsed.kind===\"verified_original_failed_client_eye_binary_transport\",\"PARSED_RESULT_REQUIRED\");\n need(SELECTED.some(x=>x[1]===name&&x[3]!==\"original_report\"),\"FIXED_PNG_NAME\");\n const frame=parsed.frames.find(x=>x.header.name===name);need(frame,\"PNG_NOT_TRANSPORTED\");\n need(pngFacts(rawFrame(frame)).png_signature_matches,\"PNG_SIGNATURE_REQUIRED\");\n return {image_url:\"data:image/png;base64,\"+frame.payload_base64,original_identity:frame.header.original,\n  scope:\"Display of exact recovered original PNG bytes only; consult the separate capture-binding result and original failed status.\"};\n",
+        "after": "function originalBytes(parsed,output){\n need(obj(parsed)&&parsed.kind===\"verified_original_failed_windows_npc_receipt_transport\",\"PARSED_RESULT_REQUIRED\");\n need(SELECTED.some(x=>x[1]===output),\"FIXED_ORIGINAL_OUTPUT\");\n const frame=parsed.frames.find(x=>x.header.name===output);need(frame,\"ORIGINAL_NOT_TRANSPORTED\");\n return selectedBytesFromFrame(frame);\n"
+      },
+      {
+        "original_start": 24738,
+        "original_end_exclusive": 25044,
+        "before": "function originalReportBytes(parsed){\n need(obj(parsed)&&parsed.kind===\"verified_original_failed_client_eye_binary_transport\",\"PARSED_RESULT_REQUIRED\");\n const frame=parsed.frames.find(x=>x.header.name===\"original-result.json.gz\");need(frame,\"REPORT_NOT_TRANSPORTED\");\n return reportBytesFromFrame(frame);\n",
+        "after": "function originalText(parsed,output){\n const selected=SELECTED.find(x=>x[1]===output);\n need(selected&&selected[4].startsWith(\"utf8_\"),\"TEXT_ROLE_REQUIRED_BINARY_EXCLUDED\");\n const raw=originalBytes(parsed,output);\n return U.decodeUtf8Strict(raw,selected[2]);\n"
+      },
+      {
+        "original_start": 25046,
+        "original_end_exclusive": 25268,
+        "before": "return Object.freeze({parseHostedLog,frameBytes:rawFrame,pngDataUrl,originalReportBytes,limits:LIMITS,utility_blob:\"7852e040beff662ebf95dbcabb83d4003375c934\",gzip_wrapper_blob:\"f4d735e47f3e25dec637b6d16be7045d6c1aac3a\"});\n",
+        "after": "return Object.freeze({parseHostedLog,frameBytes:rawFrame,originalBytes,originalText,limits:LIMITS,\n utility_blob:\"7852e040beff662ebf95dbcabb83d4003375c934\",\n gzip_wrapper_blob:\"f4d735e47f3e25dec637b6d16be7045d6c1aac3a\"});\n"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "shared_complete_python_functions": [
+    {
+      "name": "require",
+      "exact": true,
+      "identity": {
+        "size_bytes": 94,
+        "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+        "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+      }
+    },
+    {
+      "name": "unique",
+      "exact": true,
+      "identity": {
+        "size_bytes": 167,
+        "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+        "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+      }
+    },
+    {
+      "name": "invalid_constant",
+      "exact": true,
+      "identity": {
+        "size_bytes": 78,
+        "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+        "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+      }
+    },
+    {
+      "name": "decode",
+      "exact": true,
+      "identity": {
+        "size_bytes": 103,
+        "sha256": "fff8814fd8c57536ca7a6bfe150a280ed18f1e58b9f43d7bce21d8402af13894",
+        "git_blob": "6b7b7ff58b34802f76593067b4a6c927b0c1beba"
+      }
+    },
+    {
+      "name": "identity",
+      "exact": true,
+      "identity": {
+        "size_bytes": 192,
+        "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+        "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+      }
+    },
+    {
+      "name": "write_json",
+      "exact": true,
+      "identity": {
+        "size_bytes": 151,
+        "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+        "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+      }
+    },
+    {
+      "name": "read_bounded",
+      "exact": true,
+      "identity": {
+        "size_bytes": 290,
+        "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+        "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+      }
+    },
+    {
+      "name": "api",
+      "exact": true,
+      "identity": {
+        "size_bytes": 516,
+        "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+        "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+      }
+    },
+    {
+      "name": "git",
+      "exact": true,
+      "identity": {
+        "size_bytes": 160,
+        "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+        "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+      }
+    },
+    {
+      "name": "source_proof",
+      "exact": true,
+      "identity": {
+        "size_bytes": 636,
+        "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+        "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+      }
+    },
+    {
+      "name": "download_original",
+      "exact": true,
+      "identity": {
+        "size_bytes": 2131,
+        "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+        "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+      }
+    },
+    {
+      "name": "inspect_zip",
+      "exact": true,
+      "identity": {
+        "size_bytes": 1978,
+        "sha256": "f616c8b5d805c938f9baa800ff5cad40401aa086f41140f743241e696cc52e90",
+        "git_blob": "3a15d67c050a997cab853df9717fa762d249f9df"
+      }
+    },
+    {
+      "name": "check_originals",
+      "exact": true,
+      "identity": {
+        "size_bytes": 304,
+        "sha256": "e2d633b167f6ffc7e3110334af402c2908424650f05f4a6379ae7dbfdc04313d",
+        "git_blob": "97c9828467cbd514ae85d9ec272ee53620e01e00"
+      }
+    },
+    {
+      "name": "export_frames",
+      "exact": true,
+      "identity": {
+        "size_bytes": 1155,
+        "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+        "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+      }
+    }
+  ],
+  "scope": "Executed pure V8 source-string forward/reverse checks only, not Python, thread, network, native, ZIP or accepted-log tests."
+}

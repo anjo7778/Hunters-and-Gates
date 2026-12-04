@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_windows_npc_reader_launch_intent",
+  "observed_at_utc": "2026-12-04 22:46:33 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-0dba-windows-core-inspection-20261204",
+  "commit": "4517f1e6eafa26232eebf45629cab0ca00ac0b22",
+  "tree": "cddd4c16db60bd0f8e14e98c188660f26301c8c0",
+  "ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "workflow_path": ".github/workflows/phase6-0dba-windows-core-inspection.yml",
+  "ready_spec": "feb1b93f04f2c2f04668e363f7709941d0308e15",
+  "ready_workflow": "ff77b0433b3aa2f73879d3751f5045d45266bd8c",
+  "full_tree_plan": "18ce5b0332650cf1483adfe54f4437de2c32b002",
+  "root_tree_proof": "eef3d5189ccb3c009c946aba348ab245de675f0d",
+  "root_fill_review": "f182064dec95d48b886e418a9b11369a26a0b0b3",
+  "independent_tree_peer": "2af2b467e6af5152988e02998d04a41769ab92ae",
+  "independent_tree_proof": "124700cdf6570d80e151db3a9a8a73388eb0da42",
+  "content_peer": "0e4c4bcbbfe66aee8154820ce9f9c7561ecaf333",
+  "decoder_peer": "75ceb82e6733b3e233dfe2416cbb38ead7ac6d28",
+  "fresh_branch_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "original_terminal_job": {
+    "id": 145346175975,
+    "name": "windows-workshop-qualification",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47420134195,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Require Windows and the exact candidate source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare hash-verified pinned native dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Compile exact combined production and fixture classes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Exercise real Windows file locks, failed saves and separate-JVM restart",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Acquire the NPC-first Aegis in its own fresh Windows native world",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 9
+      },
+      {
+        "name": "Independently require the single Windows NPC acquisition and original custody receipts",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 10
+      },
+      {
+        "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Execute every required native workshop case including ordinary scheduler ticks",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Require complete exact-source Windows and native evidence without skips",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 27
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 28
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 29
+      }
+    ]
+  },
+  "original_artifact": {
+    "id": 15893564932,
+    "name": "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "size_in_bytes": 306713,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15893564932",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15893564932/zip",
+    "expired": false,
+    "created_at": "2026-12-04T21:53:48Z",
+    "expires_at": "2026-12-11T21:53:46Z",
+    "updated_at": "2026-12-04T21:53:48Z",
+    "digest": "sha256:093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c",
+    "workflow_run": {
+      "id": 47420134195,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    }
+  },
+  "one_original_zip_budget": "reserved and consumed before branch creation; never retry original ZIP",
+  "future_helper_log_owner": "/root",
+  "original_job_log_request_forbidden": true,
+  "full_original_zip_retention_days": 90,
+  "native_or_verifier_execution": false,
+  "acceptance_granted": false
+}

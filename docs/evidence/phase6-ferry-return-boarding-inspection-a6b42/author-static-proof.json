@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "kind": "frozen_ferry_return_reader_static_preservation",
+  "producer": {
+    "size_bytes": 25395,
+    "sha256": "0317c78830ebaff297d7d577ca315e89a27d07f647ab05723a9ebaa2103b4591",
+    "git_blob": "5a7f618454a9a79218f64f1e338b00d6e69571ae"
+  },
+  "workflow": {
+    "size_bytes": 33231,
+    "sha256": "ef6b25379168aab668c7075a9e318e5016a44abe4e281b4a44eeaaea8be63d75",
+    "git_blob": "bc36508010d86dd033742f723635884e9f640977"
+  },
+  "spec": {
+    "size_bytes": 1579,
+    "sha256": "8ab0c245a58c8d5e5114f77554b7e219c1f471e9465e063515f041d1ae5685af",
+    "git_blob": "6b5aa6a2056c0b8419f15a0e728376ced24dcf1d"
+  },
+  "decoder": {
+    "size_bytes": 24334,
+    "sha256": "ccb4300d3fa0731b1d624d599910b2e6be11c0a7a2c22a2df26a677d8e1268a7",
+    "git_blob": "e358f5312531ae55e4c64d5bbf40e4b9d54e81b7"
+  },
+  "derivation": {
+    "size_bytes": 100193,
+    "sha256": "e760053410196008c3c97c9bf8c6e639743f5a992b87bafe27cf0bcce15e685f",
+    "git_blob": "3e1007681f0b672bbd00a0132e80e2ab702dadee"
+  },
+  "shared_ferry_python_functions": [
+    {
+      "name": "require",
+      "size_bytes": 94,
+      "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+      "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+    },
+    {
+      "name": "unique",
+      "size_bytes": 167,
+      "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+      "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+    },
+    {
+      "name": "invalid_constant",
+      "size_bytes": 78,
+      "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+      "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+    },
+    {
+      "name": "decode",
+      "size_bytes": 103,
+      "sha256": "fff8814fd8c57536ca7a6bfe150a280ed18f1e58b9f43d7bce21d8402af13894",
+      "git_blob": "6b7b7ff58b34802f76593067b4a6c927b0c1beba"
+    },
+    {
+      "name": "identity",
+      "size_bytes": 192,
+      "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+      "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+    },
+    {
+      "name": "write_json",
+      "size_bytes": 151,
+      "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+      "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+    },
+    {
+      "name": "read_bounded",
+      "size_bytes": 290,
+      "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+      "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+    },
+    {
+      "name": "api",
+      "size_bytes": 516,
+      "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+      "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+    },
+    {
+      "name": "validate_spec",
+      "size_bytes": 566,
+      "sha256": "12aeb7647d6c68b014fccc4d8d7f5255fbeaff9bca688525300b31d851581ee0",
+      "git_blob": "4f1f3d7b868f0e916fad9cd2947e292cddb7fde3"
+    },
+    {
+      "name": "git",
+      "size_bytes": 160,
+      "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+      "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+    },
+    {
+      "name": "source_proof",
+      "size_bytes": 636,
+      "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+      "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+    },
+    {
+      "name": "download_original",
+      "size_bytes": 2131,
+      "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+      "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+    },
+    {
+      "name": "inspect_zip",
+      "size_bytes": 1978,
+      "sha256": "f616c8b5d805c938f9baa800ff5cad40401aa086f41140f743241e696cc52e90",
+      "git_blob": "3a15d67c050a997cab853df9717fa762d249f9df"
+    },
+    {
+      "name": "check_originals",
+      "size_bytes": 304,
+      "sha256": "e2d633b167f6ffc7e3110334af402c2908424650f05f4a6379ae7dbfdc04313d",
+      "git_blob": "97c9828467cbd514ae85d9ec272ee53620e01e00"
+    },
+    {
+      "name": "capture_binding",
+      "size_bytes": 2009,
+      "sha256": "3daafa990b4a06ae4306a282df754971d4a8e0cebfbd3f0d6cc8d0d7692673d1",
+      "git_blob": "b362dd56b2e4145600fbe03a8524eaef223b8fc3"
+    },
+    {
+      "name": "export_frames",
+      "size_bytes": 1155,
+      "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+      "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+    }
+  ],
+  "embedded_python_exact": true,
+  "embedded_ready_false_spec_exact": true,
+  "decoder_v8_syntax_valid": true,
+  "actual_input_scope": {
+    "head": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "event": "push",
+    "source_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "helper_parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "terminal_run": true,
+    "terminal_job": true,
+    "artifact": "one fixed unconsumed root-owned ZIP; no request in this preparation",
+    "saved_log_custody": "e9662ed3bb307c7f0380a2637d32a8c863b9c9a1",
+    "saved_terminal_metadata": "89fad29bbe5bfdd28048c7e3967a5caf8d8c81ca"
+  },
+  "bounds": {
+    "archive_zip": 134217728,
+    "archive_member": 16777216,
+    "archive_expanded": 536870912,
+    "archive_members": 512,
+    "report_original": 16777216,
+    "png_original": 2097152,
+    "portable_total": 4194304,
+    "receipt": 1048576,
+    "decoder_saved_log": 16777216
+  },
+  "gzip": {
+    "wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "wrapper_original_cap": 33554432,
+    "caller_original_cap": 16777216,
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+    "complete_original_hashes_required": true
+  },
+  "selected": [
+    [
+      "result.json",
+      "original-result.json.gz",
+      16777216,
+      "original_report",
+      null,
+      true
+    ],
+    [
+      "coastal_ferry_leg1_boarded.png",
+      "original-coastal_ferry_leg1_boarded.png",
+      2097152,
+      "outbound_capture",
+      "/screenshots/coastal_ferry_leg1_boarded",
+      false
+    ],
+    [
+      "coastal_ferry_leg1_moving.png",
+      "original-coastal_ferry_leg1_moving.png",
+      2097152,
+      "outbound_capture",
+      "/screenshots/coastal_ferry_leg1_moving",
+      false
+    ],
+    [
+      "coastal_ferry_leg1_arrival.png",
+      "original-coastal_ferry_leg1_arrival.png",
+      2097152,
+      "outbound_capture",
+      "/screenshots/coastal_ferry_leg1_arrival",
+      false
+    ],
+    [
+      "return_ferry_ticket.png",
+      "original-return_ferry_ticket.png",
+      2097152,
+      "return_ticket_capture",
+      "/screenshots/return_ferry_ticket",
+      false
+    ]
+  ],
+  "safeguards": [
+    "Exact original push-head/sole-parent/tree/branch/workflow/run/job/attempt/artifact identities required before the one ZIP call.",
+    "Every ZIP member is read through EOF with original CRC and SHA256/Git identity, then all member/source/ZIP hashes are rechecked.",
+    "Source checkout is read-only and clean; token is used only for API requests and not forwarded to artifact storage.",
+    "Original full report bytes use lossless gzip with original/payload hashes separate; strict JSON inability does not rewrite original bytes.",
+    "Fixed normal screenshot paths are tied to exact original screenshots records, hashes and IHDR dimensions; missing/inconsistent bindings and all omissions remain explicit.",
+    "Strict timestamp/BOM boundary, base64, duplicate/truncated-frame and full hash checks remain inherited from the reviewed decoder; no actual log was accepted in this preparation.",
+    "FullZIP90day custody remains even if portable budget omits images; no native or visual acceptance is granted."
+  ],
+  "no_execution_claims": {
+    "python_or_yaml_runtime": false,
+    "java_or_native": false,
+    "verifier_replay": false,
+    "original_log_fetch": false,
+    "artifact_fetch": false,
+    "ref_or_launch": false
+  }
+}

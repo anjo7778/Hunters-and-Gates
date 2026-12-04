@@ -1,0 +1,481 @@
+package com.huntersandgates.families.sans.clienttest;
+
+import com.huntersandgates.appearance.*;
+import com.huntersandgates.entity.PowerFormationEntity;
+import com.huntersandgates.families.sans.client.SansCastClient;
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerEvolution;
+import com.huntersandgates.policy.PowerMastery;
+import com.huntersandgates.power.*;
+import com.huntersandgates.progression.PowerProgression;
+import com.huntersandgates.test.client.extensions.FamilyClientProbe.Host;
+import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.*;
+import java.util.function.BooleanSupplier;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.solocraft.api.AbilityCooldowns;
+import net.solocraft.api.HunterMana;
+import net.solocraft.network.SololevelingModVariables;
+import net.solocraft.util.CooldownManager;
+import yesman.epicfight.world.capabilities.EpicFightCapabilities;
+
+/**
+ * Disposable client-world acceptance of the existing cosmetic Eye settings.
+ * Owner commands, native hotbar payments, decoded packets, real production eye
+ * submissions and framebuffer captures remain separate observations. No draw,
+ * server reply, source lifetime or payment is manufactured. Mastery stages are
+ * explicit disposable fixture data; this is no earning or playthrough proof.
+ */
+public final class SansEyeClientProbe {
+    public static final String SOURCE="sans_twin_blasters";
+    private static final String PREFIX="probe_"+SOURCE+"_eye_";
+    private static final SansEyeSettings SAVED=new SansEyeSettings(SansEyeSettings.Mode.ALWAYS_ON,SansEyeSettings.Side.RIGHT);
+    private static SansEyeClientProbe instance;
+    private final Minecraft mc=Minecraft.getInstance();
+    private ClientLevel observedWorld;
+    private ClientPacketListener observedConnection;
+    private IntegratedServer observedServer;
+    private int epoch;
+    private long wireSequence;
+    private Wire wire;
+    private volatile String appliedSettings="";
+    private volatile String mastery="TRANSCENDENT";
+    private volatile boolean combat;
+    private volatile Map<String,Object> payment=Map.of();
+    private volatile NativeCastCommits.Receipt receipt;
+    private NativeCastCommits.Subscription watch;
+    private CompoundTag originalProgression,fixtureProgression;
+    private SansEyeSettings originalSettings;
+    private String originalSlot,originalFamily;
+    private double originalLevel,originalMana,originalManaCache,originalPage;
+    private boolean originalCombat,originalVanilla;
+    private CameraType originalCamera;
+    private boolean originalGui,view,pressing,disconnected,pulseWindow;
+    private int pressTicks;
+    private long wireBefore;
+    private List<String> commands=List.of();
+    private Draw building,lastDraw;
+    private Layer pass;
+    private Window window;
+    private ServerPlayer savedPlayer;
+    private ClientLevel savedWorld;
+    private ClientPacketListener savedConnection;
+    private IntegratedServer savedServer;
+    private int savedEpoch;
+    private volatile boolean serverRejoined,restored;
+    private volatile String savedSettings="",rejoinedSettings="";
+    private final Set<String> captured=new HashSet<>();
+    private final Map<String,Map<String,Object>> readiness=new LinkedHashMap<>();
+
+    private record Wire(SansEyeStateNetwork.State state,long sequence,int epoch,long tick){}
+    private record Layer(long frame,String renderer,AbstractClientPlayer player){}
+    private static final class Draw {
+        long frame,tick;String renderer="",player="",side="none",kind="NONE";
+        int layerCalls,quads,sourceId,coreArgb;boolean steady;double opacity;
+        List<Double> center=List.of();float[] head=new float[0];Map<String,Object> cast=Map.of();
+        Map<String,Object> data(){
+            var out=new LinkedHashMap<String,Object>();out.put("frame",frame);out.put("world_tick",tick);
+            out.put("renderer",renderer);out.put("player",player);out.put("layer_calls",layerCalls);out.put("quads",quads);
+            out.put("steady",steady);out.put("kind",kind);out.put("source_id",sourceId);out.put("side",side);
+            out.put("opacity",opacity);out.put("core_argb",coreArgb);out.put("center",center);out.put("head_matrix",head);
+            out.put("cast",cast);out.put("camera","third_person_front");return Map.copyOf(out);
+        }
+    }
+    private static final class Window {
+        final String reason;
+        long first,last;int samples,layerFrames,drawFrames,castFrames;double minimum=1;
+        Map<String,Object> firstLayerGap=Map.of(),firstGeometryGap=Map.of(),firstOpacityGap=Map.of();
+        Window(String reason){this.reason=reason;}
+        void observe(long frame,Draw draw){
+            if(frame==last)return;if(samples++==0)first=frame;last=frame;
+            if(draw!=null&&draw.frame==frame&&draw.layerCalls>0){
+                layerFrames++;if(draw.quads>0)drawFrames++;if(!draw.cast.isEmpty())castFrames++;
+                minimum=Math.min(minimum,draw.opacity);
+            }else minimum=0;
+        }
+        Map<String,Object> data(){return Map.of("first_frame",first,"last_frame",last,"samples",samples,
+                "layer_frames",layerFrames,"draw_frames",drawFrames,"cast_frames",castFrames,"minimum_opacity",minimum);}
+        void diagnose(long frame,Draw draw,Wire wire){
+            boolean current=draw!=null&&draw.frame==frame;
+            if((!current||draw.layerCalls<1)&&firstLayerGap.isEmpty())firstLayerGap=gap(frame,draw,wire);
+            if((!current||draw.quads==0)&&firstGeometryGap.isEmpty())firstGeometryGap=gap(frame,draw,wire);
+            if((!current||draw.opacity<.749999)&&firstOpacityGap.isEmpty())firstOpacityGap=gap(frame,draw,wire);
+        }
+        private static Map<String,Object> gap(long frame,Draw draw,Wire wire){
+            return Map.of("frame",frame,"matching_draw",draw!=null&&draw.frame==frame,
+                    "draw",draw==null?Map.of():draw.data(),"wire",wireData(wire));
+        }
+    }
+
+    public static void plan(Host host){
+        require(instance==null,"Eye client fixture planned twice");instance=new SansEyeClientProbe();
+        NeoForge.EVENT_BUS.addListener(SansEyeClientProbe::frame);
+        NeoForge.EVENT_BUS.addListener(SansEyeClientProbe::tick);
+        NeoForge.EVENT_BUS.addListener(SansEyeClientProbe::distance);
+        instance.scenarios(host);
+    }
+    private static void tick(ClientTickEvent.Pre event){
+        if(instance==null)return;var self=instance;self.world();
+        if(self.pressing&&self.mc.screen==null)self.mc.options.keyHotbarSlots[0].setDown(self.pressTicks++%8<2);
+    }
+    private static void distance(CalculateDetachedCameraDistanceEvent event){
+        if(instance!=null&&instance.view)event.setDistance(2.5f);
+    }
+    public static boolean legacyPulseOnlyReady(){return instance!=null&&instance.wire!=null
+            &&instance.wire.state().pulses()&&!instance.wire.state().steady();}
+    private void world(){
+        var connection=mc.getConnection();var server=mc.getSingleplayerServer();
+        if(mc.level==null){
+            if(observedConnection!=null&&observedServer!=null&&connection==null&&server==null)disconnected=true;
+            return;
+        }
+        // Dimension travel creates a ClientLevel within the same actual session.
+        // Only observed non-null connection/server identity changes advance its epoch.
+        boolean sessionChanged=connection!=null&&server!=null
+                &&(connection!=observedConnection||server!=observedServer);
+        if(sessionChanged){observedConnection=connection;observedServer=server;epoch++;}
+        if(mc.level!=observedWorld||sessionChanged){observedWorld=mc.level;wire=null;building=null;lastDraw=null;pass=null;}
+    }
+    private boolean rejoinedSession(){
+        return savedConnection!=null&&savedServer!=null&&mc.getConnection()!=null&&mc.getSingleplayerServer()!=null
+                &&mc.getConnection()!=savedConnection&&mc.getSingleplayerServer()!=savedServer
+                &&mc.getConnection()==observedConnection&&mc.getSingleplayerServer()==observedServer;
+    }
+
+    /** Called only by a passive test mixin at the unchanged decoded-state receiver. */
+    public static void received(SansEyeStateNetwork.State state){
+        if(instance==null)return;var self=instance;self.world();
+        if(self.mc.player==null||self.mc.level==null||state.entityId()!=self.mc.player.getId()
+                ||!state.owner().equals(self.mc.player.getUUID()))return;
+        self.wire=new Wire(state,++self.wireSequence,self.epoch,self.mc.level.getGameTime());
+    }
+    /** Entered by the actual ordinary or Epic Fight player eye layer, never by a test render. */
+    public static void beginLayer(AbstractClientPlayer player,String renderer){
+        if(instance==null||!instance.view||player!=instance.mc.player)return;var self=instance;
+        long frame=SansCastClient.frame();
+        if(self.building==null||self.building.frame!=frame){self.building=new Draw();self.building.frame=frame;}
+        var draw=self.building;draw.layerCalls++;draw.renderer=renderer;draw.player=player.getUUID().toString();draw.tick=player.level().getGameTime();
+        self.pass=new Layer(frame,renderer,player);
+    }
+    public static void endLayer(AbstractClientPlayer player){
+        if(instance!=null&&instance.pass!=null&&instance.pass.player()==player)instance.pass=null;
+    }
+    public static void eye(PoseStack pose,SansEyePulse.Cue cue,double partialTick){
+        if(instance==null||instance.pass==null||instance.building==null||cue==null)return;
+        var draw=instance.building;draw.steady=cue.steady();draw.kind=cue.kind().name();draw.sourceId=cue.sourceId();
+        draw.side=cue.side().name().toLowerCase(Locale.ROOT);draw.opacity=SansEyePulse.opacity(cue,partialTick);
+        draw.head=pose.last().pose().get(new float[16]);
+    }
+    /** Observes the real billboard return after its vertices have entered the production buffer. */
+    public static void billboard(ResourceLocation mask,Vec3 center,double width,int argb,int submitted){
+        if(instance==null||instance.pass==null||instance.building==null||submitted<=0
+                ||!mask.equals(SansEffectTexture.EYE_FLARE.location()))return;
+        var draw=instance.building;draw.quads+=submitted;
+        if(Math.abs(width-.048)<1e-9){draw.coreArgb=argb;draw.center=List.of(center.x,center.y,center.z);}
+    }
+    private static void frame(RenderLevelStageEvent event){
+        if(instance==null||event.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES)return;var self=instance;
+        if(!self.view||self.mc.level==null||self.mc.player==null||self.mc.screen!=null)return;
+        require(self.mc.options.getCameraType()==CameraType.THIRD_PERSON_FRONT,"Eye fixture lost its actual front camera");
+        long frame=SansCastClient.frame();var draw=self.building;
+        if(draw!=null&&draw.frame==frame){
+            draw.cast=self.cast();
+            // No submitted vertices is an actual no-eye frame, not a private cue assertion.
+            if(draw.quads==0){draw.kind="NONE";draw.side="none";draw.sourceId=0;draw.steady=false;draw.opacity=0;
+                draw.coreArgb=0;draw.center=List.of();draw.head=new float[0];}
+            self.lastDraw=draw;
+        }
+        if(self.window!=null&&(!self.pulseWindow||self.window.samples>0
+                ||draw!=null&&draw.frame==frame&&draw.quads>0&&!draw.cast.isEmpty())){
+            self.window.observe(frame,draw);
+            self.window.diagnose(frame,draw,self.wire);
+        }
+    }
+    private Map<String,Object> cast(){
+        if(mc.level==null||mc.player==null)return Map.of();
+        for(var entity:mc.level.entitiesForRendering())if(entity instanceof PowerFormationEntity formation
+                &&formation.sourceAbility().equals(SOURCE)&&formation.visualOwner().filter(mc.player.getUUID()::equals).isPresent()
+                &&!formation.isRemoved()&&formation.visualAge()<formation.visualEyeLifetime())
+            return Map.of("id",formation.getId(),"age",formation.visualAge(),"lifetime",formation.visualEyeLifetime(),"source",formation.sourceAbility());
+        return Map.of();
+    }
+
+    private void scenarios(Host host){
+        host.serverAction("prepare disposable Eye cosmetic fixtures",player->{
+            PowerCombat.clear(player);require(player.getItemBySlot(EquipmentSlot.HEAD).isEmpty(),"Eye fixture requires the actual uncovered native head");
+            originalProgression=player.getData(PowerProfiles.PROGRESSION).copy();originalFamily=player.getData(PowerProfiles.FAMILY);
+            originalSettings=AppearanceProfiles.eyeSettings(player);
+            originalSlot=NativeHunterAccess.equipped(player,1);var vars=vars(player);
+            originalLevel=vars.Level;originalMana=vars.MP;originalManaCache=vars.Mana;originalPage=vars.PskillPage;originalCombat=vars.combatmode;
+            originalVanilla=EpicFightCapabilities.getServerPlayerPatch(player).isVanillaMode();
+            PowerProfiles.assignForTest(player,PowerFamily.SANS);fixtureProgression=player.getData(PowerProfiles.PROGRESSION).copy();
+            vars.Level=PowerEvolution.minimumLevel(PowerCatalog.get().abilities().get(SOURCE));vars.PskillPage=1;vars.combatmode=true;
+            require(NativeHunterAccess.equip(player,PowerAbilities.byId(SOURCE).name(),1),"Cannot equip native Eye fixture source");
+            vars.syncPlayerVariables(player);EpicFightCapabilities.getServerPlayerPatch(player).toVanillaMode(true);
+            mastery="BEGINNER";var learning=fixtureProgression.copy();learning.getCompound("families").getCompound("sans").putString("earned","BEGINNER");
+            player.setData(PowerProfiles.PROGRESSION,learning);require(PowerProgression.earned(player,"sans")==PowerMastery.BEGINNER,"Explicit learning fixture was not read");
+        });
+        host.await("native Eye fixture slot and renderer synchronize",()->mc.player!=null&&PowerAbilities.byId(SOURCE).name().equals(NativeHunterAccess.equipped(mc.player,1))
+                &&EpicFightCapabilities.getEntityPatch(mc.player,yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch.class).isVanillaMode());
+        host.action("observe real native Eye front view",this::startView);
+        select(host,SansEyeSettings.Mode.PROGRESSIVE,SansEyeSettings.Side.LEFT,true);
+        capture(host,"progressive_learning",false,false,()->true);
+        host.serverAction("restore earned Transcendent Eye fixture",player->{player.setData(PowerProfiles.PROGRESSION,fixtureProgression.copy());
+            require(PowerProgression.earned(player,"sans")==PowerMastery.TRANSCENDENT,"Eye acceptance requires the gallery's explicit Transcendent fixture");mastery="TRANSCENDENT";});
+        select(host,SansEyeSettings.Mode.PROGRESSIVE,SansEyeSettings.Side.LEFT,true);
+        capture(host,"progressive_transcendent",true,false,()->true);
+        select(host,SansEyeSettings.Mode.CAST_ONLY,SansEyeSettings.Side.LEFT,true);
+        capture(host,"cast_only_idle",false,false,()->true);
+        prepareCast(host);
+        beginWindow(host,"cast-only native pulse");
+        arm(host,"cast_only_active",true,true,()->age()>=2&&age()<32);
+        input(host);
+        host.awaitCapture(PREFIX+"cast_only_active");
+        host.await("cast-only source expires without a steady glow",()->cast().isEmpty()&&lastDraw!=null&&lastDraw.quads==0);
+        capture(host,"cast_only_expired",false,false,()->true);
+        finishCast(host);
+        select(host,SansEyeSettings.Mode.COMBAT_ONLY,SansEyeSettings.Side.LEFT,true);
+        capture(host,"combat_only_on",true,false,()->true);
+        select(host,SansEyeSettings.Mode.COMBAT_ONLY,SansEyeSettings.Side.LEFT,false);
+        capture(host,"combat_only_off",false,false,()->true);
+        host.serverAction("use actual Epic Fight head for continuous Eye overlap",player->EpicFightCapabilities.getServerPlayerPatch(player).toEpicFightMode(true));
+        host.await("Epic Fight Eye layer is selected",()->!EpicFightCapabilities.getEntityPatch(mc.player,
+                yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch.class).isVanillaMode());
+        select(host,SansEyeSettings.Mode.ALWAYS_ON,SansEyeSettings.Side.LEFT,true);
+        beginWindow(host,"continuous steady native Eye overlap");
+        arm(host,"always_on_before",true,false,()->true);host.awaitCapture(PREFIX+"always_on_before");
+        prepareCast(host);
+        arm(host,"always_on_start",true,true,()->age()<=3);
+        arm(host,"always_on_end",true,true,()->age()>=32);
+        arm(host,"always_on_after",true,false,()->window.castFrames>=2&&captured.contains("always_on_start")&&captured.contains("always_on_end"));
+        input(host);
+        host.awaitCapture(PREFIX+"always_on_start");host.awaitCapture(PREFIX+"always_on_end");host.awaitCapture(PREFIX+"always_on_after");
+        host.action("continuous Eye never fades at native cast boundaries",()->host.check(window.samples>=4&&window.layerFrames==window.samples
+                &&window.drawFrames==window.samples&&window.castFrames>=2&&window.minimum>=.749999,
+                "Actual steady Eye submissions survive native cast start and expiry"));
+        finishCast(host);
+        select(host,SansEyeSettings.Mode.ALWAYS_ON,SansEyeSettings.Side.RIGHT,true);
+        capture(host,"always_on_right",true,false,()->true);
+        select(host,SansEyeSettings.Mode.OFF,SansEyeSettings.Side.RIGHT,true);
+        prepareCast(host);beginWindow(host,"disabled Eye during a real native cast");
+        arm(host,"off_active",false,true,()->true);input(host);host.awaitCapture(PREFIX+"off_active");
+        host.await("disabled Eye native source expires",()->cast().isEmpty());finishCast(host);
+        restoreSettings(host);
+        host.serverAction("restore Eye fixture progression and native controls",player->{
+            player.setData(PowerProfiles.PROGRESSION,originalProgression.copy());player.setData(PowerProfiles.FAMILY,originalFamily);var vars=vars(player);
+            vars.Level=originalLevel;vars.MP=originalMana;vars.Mana=originalManaCache;vars.PskillPage=originalPage;vars.combatmode=originalCombat;
+            require(NativeHunterAccess.equip(player,originalSlot,1),"Cannot restore original native skill slot");vars.syncPlayerVariables(player);
+            var patch=EpicFightCapabilities.getServerPlayerPatch(player);if(originalVanilla)patch.toVanillaMode(true);else patch.toEpicFightMode(true);
+            restored=player.getData(PowerProfiles.PROGRESSION).equals(originalProgression)&&player.getData(PowerProfiles.FAMILY).equals(originalFamily)
+                    &&AppearanceProfiles.eyeSettings(player).equals(originalSettings)&&NativeHunterAccess.equipped(player,1).equals(originalSlot)
+                    &&vars.Level==originalLevel&&vars.MP==originalMana&&vars.Mana==originalManaCache&&vars.PskillPage==originalPage
+                    &&vars.combatmode==originalCombat&&patch.isVanillaMode()==originalVanilla;
+            require(restored,"Eye fixture did not restore its exact prior native controls, progress and settings");
+        });
+        host.action("Sans eye client fixture restored",()->{stopView();host.check(restored,"Sans eye client fixture restored");});
+    }
+    private void select(Host host,SansEyeSettings.Mode mode,SansEyeSettings.Side side,boolean nativeCombat){
+        var expected=new SansEyeSettings(mode,side);
+        host.serverAction("set native combat fixture for Eye "+expected.encode(),player->{vars(player).combatmode=nativeCombat;vars(player).syncPlayerVariables(player);combat=nativeCombat;});
+        host.action("send owner Eye commands "+expected.encode(),()->{
+            wireBefore=wireSequence;commands=List.of("hunterappearance eye mode "+mode.name().toLowerCase(Locale.ROOT),
+                    "hunterappearance eye side "+side.name().toLowerCase(Locale.ROOT));
+            commands.forEach(mc.getConnection()::sendCommand);
+        });
+        host.serverAwait("owner Eye settings saved "+expected.encode(),player->{
+            if(!AppearanceProfiles.eyeSettings(player).equals(expected))return false;appliedSettings=player.getData(AppearanceProfiles.SANS_EYE);return true;
+        });
+        host.await("decoded Eye settings synchronize "+expected.encode(),()->matches(expected,nativeCombat));
+    }
+    private boolean matches(SansEyeSettings expected,boolean nativeCombat){
+        if(wire==null||wire.sequence()<=wireBefore||wire.epoch()!=epoch||!appliedSettings.equals(expected.encode()))return false;
+        var state=wire.state();return state.side()==expected.side()&&state.pulses()==expected.mode().allowsPulse(nativeCombat)
+                &&state.steady()==expected.mode().steady(nativeCombat,mastery.equals("TRANSCENDENT"));
+    }
+    private void beginWindow(Host host,String reason){host.action("begin rendered Eye window "+reason,()->{
+        window=new Window(reason);pulseWindow=reason.equals("cast-only native pulse");
+    });}
+    private void capture(Host host,String name,boolean visible,boolean hasCast,BooleanSupplier condition){
+        beginWindow(host,name);arm(host,name,visible,hasCast,condition);host.awaitCapture(PREFIX+name);
+    }
+    private void arm(Host host,String name,boolean visible,boolean hasCast,BooleanSupplier condition){
+        host.armFrameCapture(PREFIX+name,SOURCE,()->ready(name,visible,hasCast)&&condition.getAsBoolean(),()->{
+            captured.add(name);return details(name);
+        });
+    }
+    private boolean ready(String name,boolean visible,boolean hasCast){
+        observeReadiness(name,visible,hasCast);
+        var draw=lastDraw;
+        if(!view||wire==null||window==null||draw==null||draw.frame!=SansCastClient.frame()||window.last!=draw.frame||window.samples<2
+                ||window.layerFrames!=window.samples||draw.layerCalls<1||draw.cast.isEmpty()==hasCast||(draw.quads>0)!=visible)return false;
+        if(hasCast&&payment.isEmpty())return false;
+        if(visible){
+            var state=wire.state();
+            if(draw.coreArgb>>>24==0||draw.center.size()!=3||draw.head.length!=16||draw.opacity<=0
+                    ||!draw.side.equals(state.side().name().toLowerCase(Locale.ROOT))||draw.steady!=state.steady())return false;
+            if(state.steady()&&(draw.opacity<.749999||window.minimum<.749999))return false;
+            if(hasCast&&(draw.sourceId!=(Integer)draw.cast.get("id")||!draw.kind.equals("BLASTER")))return false;
+        }
+        return true;
+    }
+    /** Bounded observations only: none of these diagnostics participates in admission or rendering. */
+    private void observeReadiness(String name,boolean visible,boolean hasCast){
+        var draw=lastDraw;var state=wire==null?null:wire.state();
+        var predicates=new LinkedHashMap<String,Boolean>();
+        predicates.put("view_active",view);predicates.put("wire_present",wire!=null);predicates.put("window_present",window!=null);
+        predicates.put("draw_present",draw!=null);predicates.put("draw_current_frame",draw!=null&&draw.frame==SansCastClient.frame());
+        predicates.put("window_matches_draw_frame",window!=null&&draw!=null&&window.last==draw.frame);
+        predicates.put("window_has_two_samples",window!=null&&window.samples>=2);
+        predicates.put("every_window_sample_has_layer",window!=null&&window.layerFrames==window.samples);
+        predicates.put("current_layer_called",draw!=null&&draw.layerCalls>=1);
+        predicates.put("cast_presence_matches",draw!=null&&draw.cast.isEmpty()!=hasCast);
+        predicates.put("submitted_visibility_matches",draw!=null&&(draw.quads>0)==visible);
+        predicates.put("native_payment_present",!hasCast||!payment.isEmpty());
+        predicates.put("core_alpha_present",!visible||draw!=null&&draw.coreArgb>>>24!=0);
+        predicates.put("core_center_present",!visible||draw!=null&&draw.center.size()==3);
+        predicates.put("head_transform_present",!visible||draw!=null&&draw.head.length==16);
+        predicates.put("current_opacity_positive",!visible||draw!=null&&draw.opacity>0);
+        predicates.put("decoded_side_matches_draw",!visible||draw!=null&&state!=null&&draw.side.equals(state.side().name().toLowerCase(Locale.ROOT)));
+        predicates.put("decoded_steady_matches_draw",!visible||draw!=null&&state!=null&&draw.steady==state.steady());
+        predicates.put("current_steady_opacity",!visible||state!=null&&(!state.steady()||draw!=null&&draw.opacity>=.749999));
+        predicates.put("whole_window_steady_opacity",!visible||state!=null&&(!state.steady()||window!=null&&window.minimum>=.749999));
+        predicates.put("native_cast_identity_matches",!visible||!hasCast||draw!=null&&Objects.equals(draw.cast.get("id"),draw.sourceId));
+        predicates.put("native_cast_kind_matches",!visible||!hasCast||draw!=null&&draw.kind.equals("BLASTER"));
+        if(readiness.size()<32||readiness.containsKey(name))readiness.put(name,Map.of("frame",SansCastClient.frame(),
+                "expected_visible",visible,"expected_cast",hasCast,"predicates",Map.copyOf(predicates)));
+    }
+    private static Map<String,Object> wireData(Wire value){
+        if(value==null)return Map.of();var state=value.state();
+        return Map.of("sequence",value.sequence(),"world_epoch",value.epoch(),"received_tick",value.tick(),
+                "entity_id",state.entityId(),"owner",state.owner().toString(),"pulses",state.pulses(),"steady",state.steady(),
+                "argb",state.argb(),"side",state.side().name().toLowerCase(Locale.ROOT));
+    }
+    /** Included in failure receipts even when no armed Eye framebuffer was accepted. */
+    public static Map<String,Object> diagnostic(){
+        var self=instance;if(self==null)return Map.of("planned",false);
+        var out=new LinkedHashMap<String,Object>();out.put("planned",true);out.put("frame",SansCastClient.frame());
+        out.put("view",self.view);out.put("world_epoch",self.epoch);out.put("client_tick",self.mc.level==null?-1:self.mc.level.getGameTime());
+        out.put("screen",self.mc.screen==null?"none":self.mc.screen.getClass().getName());out.put("settings",self.appliedSettings);
+        out.put("wire",wireData(self.wire));out.put("last_draw",self.lastDraw==null?Map.of():self.lastDraw.data());
+        out.put("readiness",Map.copyOf(self.readiness));out.put("window_reason",self.window==null?"none":self.window.reason);
+        out.put("window",self.window==null?Map.of():self.window.data());
+        out.put("first_window_gaps",self.window==null?Map.of():Map.of("layer",self.window.firstLayerGap,
+                "geometry",self.window.firstGeometryGap,"steady_opacity",self.window.firstOpacityGap));
+        var cue=com.huntersandgates.client.appearance.ClientEyeCues.current(self.mc.player);
+        out.put("live_cue",cue==null?Map.of():Map.of("kind",cue.kind().name(),"age",cue.age(),"lifetime",cue.lifetime(),
+                "source_id",cue.sourceId(),"side",cue.side().name().toLowerCase(Locale.ROOT),"steady",cue.steady(),"argb",cue.argb()));
+        return Map.copyOf(out);
+    }
+    private int age(){return lastDraw==null||lastDraw.cast.isEmpty()?-1:(Integer)lastDraw.cast.get("age");}
+    private Map<String,Object> details(String name){
+        var received=wire;var state=received.state();var wireData=new LinkedHashMap<String,Object>();
+        wireData.put("sequence",received.sequence());wireData.put("world_epoch",received.epoch());wireData.put("entity_id",state.entityId());wireData.put("owner",state.owner().toString());
+        wireData.put("pulses",state.pulses());wireData.put("steady",state.steady());wireData.put("argb",state.argb());wireData.put("side",state.side().name().toLowerCase(Locale.ROOT));wireData.put("received_tick",received.tick());
+        var out=new LinkedHashMap<String,Object>();out.put("probe","sans_eye");out.put("case",name);out.put("settings",appliedSettings);out.put("combat",combat);out.put("mastery",mastery);
+        out.put("commands",name.equals("saved_rejoined")?List.of():commands);out.put("wire",wireData);out.put("draw",lastDraw.data());out.put("window",window.data());
+        out.put("captured_frame",SansCastClient.frame());out.put("native_cast",Set.of("cast_only_active","cast_only_expired",
+                "always_on_start","always_on_end","always_on_after","off_active").contains(name)?payment:Map.of());
+        out.put("save",name.equals("saved_rejoined")?Map.of("saved_settings",savedSettings,"rejoined_settings",rejoinedSettings,
+                "disconnected",disconnected,"world_changed",savedWorld!=mc.level,"server_player_changed",serverRejoined,"old_epoch",savedEpoch,"new_epoch",epoch):Map.of());return Map.copyOf(out);
+    }
+    private void prepareCast(Host host){
+        host.serverAction("prepare paid native Eye source",player->{
+            require(watch==null,"Eye cast watch leaked");receipt=null;payment=Map.of();
+            AbilityCooldowns.clear(player,"huntersgates",SOURCE);vars(player).Mana=HunterMana.maximum(player);vars(player).MP=vars(player).Mana;
+            CooldownManager.set(player,"mana_refresh",12000);vars(player).syncPlayerVariables(player);
+            require(!HunterMana.isFree(player),"Eye fixture must pay native mana");double before=HunterMana.current(player),maximum=HunterMana.maximum(player);
+            watch=NativeCastCommits.observe(player,200,value->{
+                require(receipt==null&&value.abilityId().equals(SOURCE)&&value.actorId().equals(player.getUUID())
+                        &&value.paymentKind()==NativeCastCommits.PaymentKind.PLAYER_MANA&&!value.borrowed()&&value.paidAmount()>0,
+                        "Eye source must be one real owner-paid native hotbar cast");
+                double after=HunterMana.current(player);require(Math.abs(before-after-value.paidAmount())<.0001,"Eye native payment delta differs from its receipt");
+                receipt=value;payment=Map.of("receipt_id",value.eventId().toString(),"actor",value.actorId().toString(),"source",value.abilityId(),
+                        "payment",value.paymentKind().name(),"paid_amount",value.paidAmount(),"borrowed",value.borrowed(),
+                        "mana_before",before,"mana_after",after,"native_max_mana",maximum);
+            }).orElseThrow();rate(player,5);
+        });
+    }
+    private void input(Host host){
+        host.action("press real native Eye source hotbar input",()->{pressTicks=0;pressing=true;mc.options.keyHotbarSlots[0].setDown(true);});
+        host.serverAwait("native Eye source payment committed",player->receipt!=null&&AbilityCooldowns.isOnCooldown(player,"huntersgates",SOURCE));
+        host.action("release real native Eye source hotbar input",()->{pressing=false;mc.options.keyHotbarSlots[0].setDown(false);});
+    }
+    private void finishCast(Host host){
+        host.serverAwait("Eye native source retires normally",player->player.serverLevel().getEntitiesOfClass(PowerFormationEntity.class,
+                player.getBoundingBox().inflate(96),entity->entity.ownedBy(player)&&entity.sourceAbility().equals(SOURCE)&&!entity.isRemoved()).isEmpty());
+        host.serverAction("close native Eye cast observation",player->{require(receipt!=null&&!payment.isEmpty(),"Eye native cast receipt missing");if(watch!=null){watch.close();watch=null;}rate(player,20);});
+    }
+    private void restoreSettings(Host host){
+        // Settings are restored by the same actual owner commands used by a player.
+        host.action("send original owner Eye settings",()->{
+            wireBefore=wireSequence;commands=List.of("hunterappearance eye mode "+originalSettings.mode().name().toLowerCase(Locale.ROOT),
+                    "hunterappearance eye side "+originalSettings.side().name().toLowerCase(Locale.ROOT));commands.forEach(mc.getConnection()::sendCommand);
+        });
+        host.serverAwait("original owner Eye settings restored",player->{
+            if(!AppearanceProfiles.eyeSettings(player).equals(originalSettings))return false;appliedSettings=player.getData(AppearanceProfiles.SANS_EYE);
+            combat=NativeHunterAccess.isCombatMode(player);mastery=PowerProgression.earned(player,"sans").name();return true;
+        });
+        host.await("restored Eye settings decoded",()->matches(originalSettings,combat));
+    }
+    private void startView(){originalCamera=mc.options.getCameraType();originalGui=mc.options.hideGui;view=true;
+        mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);mc.options.hideGui=true;mc.gui.getChat().clearMessages(false);building=null;lastDraw=null;window=null;}
+    private void stopView(){view=false;window=null;pass=null;mc.options.setCameraType(originalCamera);mc.options.hideGui=originalGui;}
+
+    /** Reuses the smoke's actual disconnect/reopen, with no test-only load or packet. */
+    public static void beforeSave(Host host){
+        var self=Objects.requireNonNull(instance,"Eye scenarios must be planned first");
+        host.serverAction("observe original Eye save context",player->{self.mastery=PowerProgression.earned(player,"sans").name();});
+        self.select(host,SAVED.mode(),SAVED.side(),true);
+        host.action("observe Eye before actual world save",()->{
+            self.world();self.savedWorld=self.mc.level;self.savedConnection=self.mc.getConnection();self.savedServer=self.mc.getSingleplayerServer();
+            self.savedEpoch=self.epoch;
+            require(self.savedWorld!=null&&self.savedConnection!=null&&self.savedServer!=null&&self.savedEpoch==1,
+                    "Eye save must retain the original actual connection and integrated server");
+            self.startView();self.payment=Map.of();
+        });
+        self.capture(host,"saved_before",true,false,()->true);
+        host.serverAction("retain actual saved Eye owner",player->{self.savedPlayer=player;self.savedSettings=player.getData(AppearanceProfiles.SANS_EYE);
+            require(self.savedSettings.equals(SAVED.encode()),"Owner Eye settings were not stored before actual save");});
+        host.action("restore camera before actual world save",self::stopView);
+    }
+    public static void afterRejoin(Host host){
+        var self=Objects.requireNonNull(instance);
+        host.serverAction("verify saved Eye owner after actual rejoin",player->{
+            self.rejoinedSettings=player.getData(AppearanceProfiles.SANS_EYE);self.serverRejoined=player!=self.savedPlayer;
+            require(self.serverRejoined&&self.rejoinedSettings.equals(self.savedSettings)&&self.rejoinedSettings.equals(SAVED.encode()),
+                    "Actual new ServerPlayer did not retain the saved Eye attachment");
+            self.appliedSettings=self.rejoinedSettings;self.combat=NativeHunterAccess.isCombatMode(player);self.mastery=PowerProgression.earned(player,"sans").name();
+        });
+        host.await("saved Eye decoded in the new client world",()->self.disconnected&&self.savedEpoch==1&&self.epoch==2&&self.rejoinedSession()&&self.savedWorld!=self.mc.level
+                &&self.wire!=null&&self.wire.epoch()==2&&self.wire.state().steady()&&self.wire.state().side()==SAVED.side());
+        host.action("observe persisted Eye without reapplying commands",()->{self.startView();self.commands=List.of();});
+        self.capture(host,"saved_rejoined",true,false,()->true);
+        host.action("Sans eye settings survive actual save and rejoin",()->host.check(self.serverRejoined&&self.disconnected&&self.savedEpoch==1&&self.epoch==2&&self.rejoinedSession(),
+                "Sans eye settings survive actual save and rejoin"));
+        self.restoreSettings(host);host.action("restore Eye reconnect viewport",self::stopView);
+    }
+    private static SololevelingModVariables.PlayerVariables vars(ServerPlayer player){
+        return player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+    }
+    private static void rate(ServerPlayer player,int rate){
+        require(rate==5||rate==20,"Invalid isolated Eye fixture tick rate");
+        try{require(player.server.getCommands().getDispatcher().execute("tick rate "+rate,player.createCommandSourceStack().withPermission(4).withSuppressedOutput())>0,
+                "Native Eye fixture tick rate command failed");}catch(Exception error){throw new IllegalStateException("Cannot set isolated Eye fixture rate",error);}
+    }
+    private static void require(boolean condition,String reason){if(!condition)throw new IllegalStateException(reason);}
+}

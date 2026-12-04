@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "single_original_windows_reader_log_intent",
+  "owner": "/root",
+  "run_id": 47441155354,
+  "job_id": 145418923096,
+  "attempt": 1,
+  "head": "4517f1e6eafa26232eebf45629cab0ca00ac0b22",
+  "terminal_metadata": "4e4760e8c6d6b6fc4c645c08eddf89236820fd75",
+  "one_request_only": true,
+  "no_retry": true,
+  "save_entire_decoded_string_before_analysis": true,
+  "preserve_bom_and_line_endings": true
+}

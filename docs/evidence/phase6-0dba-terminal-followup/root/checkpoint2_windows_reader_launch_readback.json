@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "windows_original_reader_branch_readback",
+  "launch_intent": "68268c40ce2813bf3738e12be88604c254083aaf",
+  "branch": "diagnostic/phase6-0dba-windows-core-inspection-20261204",
+  "expected_new_head": "4517f1e6eafa26232eebf45629cab0ca00ac0b22",
+  "tree": "cddd4c16db60bd0f8e14e98c188660f26301c8c0",
+  "exact_readback": true,
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-0dba-windows-core-inspection-20261204",
+    "node_id": "REF_kwDOWB8r6NoAQnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtMGRiYS13aW5kb3dzLWNvcmUtaW5zcGVjdGlvbi0yMDI2MTIwNA",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-0dba-windows-core-inspection-20261204",
+    "object": {
+      "sha": "4517f1e6eafa26232eebf45629cab0ca00ac0b22",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/4517f1e6eafa26232eebf45629cab0ca00ac0b22"
+    }
+  },
+  "original_zip_reserved_once": 15893564932,
+  "acceptance_granted": false
+}

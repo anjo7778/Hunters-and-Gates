@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "root_original_native_modern_xml_failure_selection",
+  "source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "original_run": 47420134157,
+  "original_job": 145346175797,
+  "original_event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "original_full_job_log_state": "retrieval_failed_consumed_no_retry",
+  "reader_log": {
+    "size_bytes": 175415,
+    "sha256": "bc7f48de963b4828080c7a35b9fd7725d8c7a55b1d7fe10bbcd62ef577394e2d",
+    "git_blob": "136a6f45b5d633296d8a852b06c515cb7b5c9146"
+  },
+  "recovery_proof": "0fe6d31ba051c43505b3195e54d846e57c174f0d",
+  "full_xml": {
+    "size_bytes": 133155,
+    "sha256": "cf2f0dd727af5c14a59728755e7ba98edfaf900489f348bdb3594b4f3186182c",
+    "git_blob": "8488841029057b134fc8fbaf3cd0a2c684a56707"
+  },
+  "absence_xml": {
+    "size_bytes": 82856,
+    "sha256": "06f75de49077976b53e40af81ad91950836cbbd21199cb1ef6606dca2543819a",
+    "git_blob": "8abd5076cd5926e8f426a0f2ac72595fec53f142"
+  },
+  "actual_xml_records": {
+    "absence_count": 681,
+    "full_count": 1111,
+    "absence_failed": [
+      "<testcase classname=\"huntersgates:empty\" name=\"coldfullsignalheadsstaygenerateduntilnativeentitytickingthencyclenormally\" time=\"2.263\"><failure message=\"(-14435990, -60, -4427636) Native signal entity-chunk readiness did not complete after the ordinary forced ticket\"/></testcase>",
+      "<testcase classname=\"huntersgates:empty\" name=\"huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket\" time=\"0.341\"><failure message=\"(-14436027, -60, -4427546) Native landmark must eventually finish, rather than being deferred forever\"/></testcase>"
+    ],
+    "full_failed": []
+  },
+  "record_count_scope": "Testcase XML records, not necessarily unique independently authored scenarios. Source and suite verifier acceptance are separate.",
+  "absence_skips": 0,
+  "full_skips": 0,
+  "rootcause_inferred": false,
+  "scope": "Exact complete originals were saved/read back before these literal failure selections. The two readiness failures alone do not identify why their native holder/ticket lifecycle did not complete."
+}

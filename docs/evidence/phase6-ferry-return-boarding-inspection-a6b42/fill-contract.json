@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "ready_false_frozen_proposal_pending_peer_and_root_tree",
+  "workflow_path": ".github/workflows/phase6-ferry-return-boarding-inspection.yml",
+  "helper_parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "helper_branch": "diagnostic/phase6-ferry-return-boarding-inspection-20261204",
+  "producer": {
+    "size_bytes": 25395,
+    "sha256": "0317c78830ebaff297d7d577ca315e89a27d07f647ab05723a9ebaa2103b4591",
+    "git_blob": "5a7f618454a9a79218f64f1e338b00d6e69571ae"
+  },
+  "workflow": {
+    "size_bytes": 33231,
+    "sha256": "ef6b25379168aab668c7075a9e318e5016a44abe4e281b4a44eeaaea8be63d75",
+    "git_blob": "bc36508010d86dd033742f723635884e9f640977"
+  },
+  "spec": {
+    "size_bytes": 1579,
+    "sha256": "8ab0c245a58c8d5e5114f77554b7e219c1f471e9465e063515f041d1ae5685af",
+    "git_blob": "6b5aa6a2056c0b8419f15a0e728376ced24dcf1d"
+  },
+  "decoder": {
+    "size_bytes": 24334,
+    "sha256": "ccb4300d3fa0731b1d624d599910b2e6be11c0a7a2c22a2df26a677d8e1268a7",
+    "git_blob": "e358f5312531ae55e4c64d5bbf40e4b9d54e81b7"
+  },
+  "derivation": {
+    "size_bytes": 100193,
+    "sha256": "e760053410196008c3c97c9bf8c6e639743f5a992b87bafe27cf0bcce15e685f",
+    "git_blob": "3e1007681f0b672bbd00a0132e80e2ab702dadee"
+  },
+  "static_proof": {
+    "size_bytes": 7821,
+    "sha256": "4db9bad2e326f51d10de03118c8106f1efeb1604edf174d24e1661bd3f818325",
+    "git_blob": "287cf0c79bcd9e58820170b1cbc3a9cc63cd6d34"
+  },
+  "readme": {
+    "size_bytes": 6308,
+    "sha256": "f5fca405b42e3be5bf286d31286a18f3fafddac92c62e193987648cce9ce4528",
+    "git_blob": "25442739450524ed39e9ee745ac328605fc8e39f"
+  },
+  "fill_contract": {
+    "only_intended_spec_change": {
+      "field": "ready",
+      "from": false,
+      "to": true
+    },
+    "producer_fixed_body_unchanged": true,
+    "workflow_embedded_python_unchanged": true,
+    "decoder_original_spec_argument": "Exact filled spec with ready=true; all other values identical",
+    "helper_commit": null,
+    "helper_tree": null,
+    "helper_run": null,
+    "helper_job": null,
+    "helper_log": null
+  },
+  "original_zip": {
+    "artifact_id": 15897865907,
+    "bytes": 1678414,
+    "sha256": "993007c03f660566f9f1d5411b0b4c453cef37df84013e4caf7ccda262beaff5",
+    "owner": "/root",
+    "preparation_requests": 0
+  },
+  "original_log": {
+    "git_blob": "072e4c8c471c37ea5c954ec8b523174a02a09b75",
+    "already_consumed": true,
+    "retry_allowed": false
+  },
+  "qualification": {
+    "native_or_visual_acceptance": false,
+    "source_qualified": false
+  }
+}

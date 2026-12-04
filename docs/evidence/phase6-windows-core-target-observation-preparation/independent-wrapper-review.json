@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "independent_windows_core_target_observation_wrapper_peer",
+  "reviewer": "/root/merge_client_acceptance",
+  "verdict": "CLEAR_WITH_SCOPE_LIMITS",
+  "workflow": {
+    "size_bytes": 8896,
+    "sha256": "0594941d92285c45c1b73ee9d0da70e882924c538e0862f7bf5cfc1be5a50519",
+    "git_blob": "0c639e39d6ec2052926b009899f1ac254c360c61"
+  },
+  "contract": {
+    "size_bytes": 4579,
+    "sha256": "db8e8ba4c76a7e86cc0a6ffc1cdcf76598c2db95cce2eff38726d1d53f504c7f",
+    "git_blob": "ea80a453718c877eb6967327ae92fa5362e552f8"
+  },
+  "proof": {
+    "size_bytes": 2191,
+    "sha256": "ace97e419565811f2155ea41fae03c8a4c6d9469925e5d24f3df738cb82be33e",
+    "git_blob": "c1cda71a2440e8256ef4f0718538e56f1554b4c4"
+  },
+  "scope": "Four-edit wrapper/copy/plumbing only; pending observer-source composition and actual candidate tree are separate root/CI review.",
+  "findings": [
+    "All four indexed edits independently apply to exact 7d769 and reverse byte-for-byte: display name, isolated push branch, noncancelling concurrency group, and one NPC-step env mapping.",
+    "The full canonical b4e9 Windows job is recovered exactly after removing its PR-only job condition, replacing the two PR-head expressions with github.sha, and removing only the new runtime env mapping. All 13 original steps, native NPC task, strict verifier, bounded collector, native workshop cases, save/restart unit commands, pins, 40-minute bound, profile and artifact settings remain exact.",
+    "The NPC runtime override repeats all existing -Xmx3g, ActiveProcessorCount=4 and MaxDirectMemorySize=256m options before appending only huntersgates.npcCoreTargetAssignments=true. Other Java steps retain their original job environment.",
+    "Source checkout still uses github.sha with persist-credentials false and the original exact-source assertion. Contents read-only, exact isolated branch and cancel-in-progress:false retained.",
+    "Contract ready=false is preparation metadata, not an executable workflow gate. Observer source map, peer, concrete commit/tree/run/job/outcome remain null pending root composition."
+  ],
+  "limits": [
+    "No separate observer source clearance, Java/Mixin execution, YAML parser execution, native test, new original endpoint or ref operation is asserted.",
+    "No target identity, cause, remedy sufficiency or successful native acceptance is inferred. The earlier actual failures remain failures."
+  ]
+}

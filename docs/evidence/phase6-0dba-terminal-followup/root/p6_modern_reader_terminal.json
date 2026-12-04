@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "root_original_native_modern_reader_terminal_binding",
+  "observed_at_utc": "2026-12-04T23:06:29.289Z",
+  "scope": "The exact fixed custody reader completed; this does not grant native-modern acceptance.",
+  "run": {
+    "id": 47441479594,
+    "head_sha": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+    "head_branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+    "path": ".github/workflows/phase6-0dba-modern-absence-inspection.yml",
+    "event": "push",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "job": {
+    "id": 145420051090,
+    "name": "inspect-original-failed-native-modern",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47441479594,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Validate the fixed terminal-evidence specification",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Preserve complete original native-modern reports and profile records",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Retain complete original ZIP and all selected original receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      }
+    ]
+  },
+  "original_request_state": "unconsumed; original log will be requested once only after durable consumed marker"
+}

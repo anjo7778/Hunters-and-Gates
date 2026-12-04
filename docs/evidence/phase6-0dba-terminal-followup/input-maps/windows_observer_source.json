@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kind": "windows_live_target_observer_final_evidence_elements",
+  "base_commit": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12515763509880cfcc08a92b1fc2f5762701fc60",
+      "size_bytes": 4444,
+      "sha256": "590d7f38f305ed7d9d993873314d660f4ac68200c7c397c4873580f99d0db4f0"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c8073493149e6688b3f8d638d2568ef14695345",
+      "size_bytes": 5798,
+      "sha256": "1d708980e6a824f604aac8deb1dcab91261a6780d10749a26bd589d9e63569fa"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/source-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ace1c2b0858d9dfbc6c590f257fa268f321b48d8",
+      "size_bytes": 1572,
+      "sha256": "901dc34e2ea7c21627881dbb9b62c8bbf4b632d1c2785c8e9ed5f6f8cf96d299"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e30f8dd727e457c29afd9024093599453f37caac",
+      "size_bytes": 19602,
+      "sha256": "817faaa4e85ce5be9d054436bf5549c3b33cd4ee34cbde98cc5ec4ab71738b1e"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/check-composition.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "103dba9fb2245422345def0dff7a80cf0b178b80",
+      "size_bytes": 5645,
+      "sha256": "ac653c6186b45d2c740b1a35a2075f27849553e6b9ab232025903d7e69f0efc8"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/composition-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e6d7f5d0fb4a21151432d08846207f33cb1235a",
+      "size_bytes": 4377,
+      "sha256": "652af6f8d72b4b60cc5216cae1c8e135bf8f4d37a005514fdbfd823a1cf6bcd9"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/reproduction-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0c60acdcc4585755308ad95c4de3fb2b9d8eb05",
+      "size_bytes": 5474,
+      "sha256": "e370f6535df1c6cc9f971b54163de25d4c8d9fba87dec56d02d75e0c643b4ab4"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcc3298260a133f6304b5625d9d733af810f7366",
+      "size_bytes": 7806,
+      "sha256": "c9e2309b5fa221c0938f2386ef1abfa58981ffed7988e695641e0398a7a81188"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/existing-artifact-coverage.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "644018a581a11dc773c90e211b5f1c3ace3d2e0d",
+      "size_bytes": 5528,
+      "sha256": "57de2f99b8ac357db19b39e74fa2b0f27ee9a6dcb44a3114eb66a35fda53ce69"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/prior-reviewed-observer-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bb806526548afddbbf8515cf765cb6bb27ada0d",
+      "size_bytes": 3906,
+      "sha256": "a13c83884a8c0175888a408e4ea75ecd7309e11784f7c1e87e964fef4014a3e6"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/prior-reviewed-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f053a23daabeac245a6715d92440307408bf1b4a",
+      "size_bytes": 10922,
+      "sha256": "ce1fd637887329a1d8046478c2dfd162f903483014f06e1de1c0ee4275e65d01"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/client-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73d908d8090a87662af492f4b9c1c03b1adb5f6a",
+      "size_bytes": 3122,
+      "sha256": "ce89ac1b7fb8eea6647924afc360e3a0341fc45dbe93adf928ad1e3542c1e432"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-live-target-observation/client-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf272a42d110cef01b5c64194df45d49052ee10f",
+      "size_bytes": 4462,
+      "sha256": "7a492cd13c9d2a2866d68afa586bea6af871d1bb83165d806a1515dfff3446b4"
+    }
+  ],
+  "files": 13,
+  "total_bytes": 82658,
+  "source_map": "ace1c2b0858d9dfbc6c590f257fa268f321b48d8",
+  "independent_composition_peer": "73d908d8090a87662af492f4b9c1c03b1adb5f6a"
+}

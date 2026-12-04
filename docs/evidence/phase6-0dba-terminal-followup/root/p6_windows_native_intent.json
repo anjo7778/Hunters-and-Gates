@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "single_original_windows_native_log_intent",
+  "owner": "/root",
+  "run_id": 47440668099,
+  "job_id": 145417253364,
+  "attempt": 1,
+  "head": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+  "terminal_metadata": "41e647f29369c72afea37592864744f342a3e951",
+  "one_request_only": true,
+  "no_retry": true,
+  "save_entire_decoded_string_before_analysis": true,
+  "preserve_bom_and_line_endings": true
+}

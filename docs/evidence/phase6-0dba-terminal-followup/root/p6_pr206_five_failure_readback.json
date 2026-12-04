@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "PR206_five_failure_status_exact_readback",
+  "intent": "c3228d532283dbcbb1c44663425629cde397483a",
+  "body": {
+    "size_bytes": 22998,
+    "sha256": "e87bb5a7999a6d24d82d65a6997f21483ea5e9f7eb5bbbd9982440ec1d0c9ff9",
+    "git_blob": "566679d3f3904efa4bfd64e32eca4b010b7eee74"
+  },
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "body_exact": true,
+  "preserved_suffix_exact": true,
+  "preserved_history_characters": 6179
+}

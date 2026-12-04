@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "fixed_ferry_return_reader_actual_terminal_binding",
+  "registration": "b45950d6e6eb190ea68e52b183aba97d270efac2",
+  "run": {
+    "id": 47444833166,
+    "head": "3ed1758c518017f37332f231415f6c3796dd5baf",
+    "event": "push",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "job": {
+    "id": 145431515539,
+    "name": "inspect-original-ferry-return-boarding",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47444833166,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Validate the fixed terminal-evidence specification",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Preserve exact failed report and original framebuffer bytes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Retain complete original ferry ZIP, report, PNGs and inspection receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      }
+    ]
+  },
+  "original_request_state": "unconsumed",
+  "scope": "Custody reader success only, not ferry native acceptance."
+}

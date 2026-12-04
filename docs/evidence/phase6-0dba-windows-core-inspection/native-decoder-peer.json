@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "reviewer": "merge_native_systems",
+  "kind": "independent_static_windows_original_archive_decoder_review",
+  "decision": "clear_with_explicit_scope_limits",
+  "decoder": {
+    "size_bytes": 20773,
+    "sha256": "4f6aa55864b645ef24989e47d5989e82a76f20fb91468256f1cbe009f919d336",
+    "git_blob": "206a0e4198b7440922706e3e4f6c092411556fbb"
+  },
+  "decoder_contract": {
+    "size_bytes": 3461,
+    "sha256": "d819ceaa80d87df20698c3beed4784003ac3d6b852d9c8108449c5b327a23639",
+    "git_blob": "8cbf3e1c5aa7c96dbad704c361fd56cf85834f5a"
+  },
+  "producer": {
+    "size_bytes": 23888,
+    "sha256": "c42bda56d0b95f23753f4da7a264591345b53d486910b193e3785e6d1405b703",
+    "git_blob": "a974ab414970d5bf2263640083d34a95a3c6bdab"
+  },
+  "workflow": {
+    "size_bytes": 31439,
+    "sha256": "6e0bbbec98aa6bd4682a0b582264e96ada1e0012ff00166ec71aa88042bf15ae",
+    "git_blob": "9bc030779371a034588f5b9075142355304c8139"
+  },
+  "unfilled_spec": {
+    "size_bytes": 1604,
+    "sha256": "55ddad9fede1fe56c8eb91cc5c8f081571982d6099963e9f674073988e097f2f",
+    "git_blob": "013504891c4a146c67e5de0435eb9e2a487a1243"
+  },
+  "byte_proof": {
+    "size_bytes": 4045,
+    "sha256": "6f6fd68fc7770fef1b296caeeaba5cfb6788481ec4a7b35f700b64da8fa7ef67",
+    "git_blob": "63a3c09384f3f67c4fae76170b0ef2b899269092"
+  },
+  "reviewed_pairing": {
+    "fixed_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "source_role": "pull_request_head",
+    "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "original_job": 145346175975,
+    "original_run": 47420134195,
+    "original_artifact": 15893564932,
+    "spec_ready": false,
+    "canonical_sources": 9,
+    "selected_originals": 11,
+    "binary_nbt_roles": 5,
+    "producer_scope_peer": "0e4c4bcbbfe66aee8154820ce9f9c7561ecaf333"
+  },
+  "findings": [
+    "The decoder's fixed spec equals the producer's entire unfilled spec. Runtime parsing requires exactly that spec with ready=true and caller-supplied immutable helper commit/run/job/log identities; it does not invent a PR-merge checkout.",
+    "All eleven exact member/output/cap/role/content-kind tuples match the producer and decoder contract. The nine source SHA mappings match the producer; their current-source binding remains covered by the prior producer peer.",
+    "Seven complete scalar/identity/frame utility functions and the 3,031-byte begin/omission/end/timestamp/BOM/base64 framing loop equal the cleared client decoder. Frame order, end identity, payload SHA256/Git, exact saved-log bytes and unfinished/error-marker rejection remain enforced.",
+    "The inspection receipt is bounded raw JSON; every transported selected original is decoded by the unchanged supplied gzip32 wrapper and rechecked against its full original length, SHA256 and Git identity. The selected per-file ceiling is separately enforced below the wrapper's 32MiB maximum.",
+    "The five NBT/data roles remain binary Uint8Array originals. The only originalText accessor explicitly requires an utf8_* role; it cannot text-decode those NBT roles. No XML, JSON or NBT normalization is applied to selected original bytes.",
+    "Missing paths, individual bound omissions, compressed bound omissions and aggregate omissions remain distinct and accounted for in exact output order. A complete original-byte state is emitted only after full gzip-original verification.",
+    "The original Windows failure remains failure; strict replay is explicitly not_requested/executed=false, and native_acceptance_granted remains false. Complete transport is not gameplay acceptance."
+  ],
+  "bounds": {
+    "saved_log_bytes": 16777216,
+    "saved_log_lines": 150000,
+    "header_chars": 16384,
+    "portable_payload_total_bytes": 4194304,
+    "receipt_bytes": 1048576,
+    "archive_profile": {
+      "zip_bytes": 134217728,
+      "member_bytes": 33554432,
+      "expanded_bytes": 536870912,
+      "members": 1024
+    },
+    "selected_native_receipt_bytes": 8388608,
+    "selected_diagnostics_bytes": 1048576,
+    "selected_scrubbed_log_bytes": 2097152
+  },
+  "dependencies": {
+    "utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "gzip_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+    "previous_decoder_peer": "1289f5597c099fc181f9af532df2993fb867db83"
+  },
+  "limits": [
+    "Static source/byte review only. No actual or synthetic accepted hosted log was parsed, and no decoder/native/Java runtime qualification is claimed.",
+    "The caller must independently bind actual helper terminal metadata and exact saved-log custody; numeric helper run/job IDs are not authenticated by framed contents alone.",
+    "ZIP CRC/member/source assertions are bound hosted receipts, not an independent second ZIP acquisition by this decoder. The original full ZIP remains with the hosted reader.",
+    "Gzip does not recover history or UUIDs omitted/scrubbed by the original collector. Missing target type, relationship or setter origin remains unobserved unless present in retained original bytes.",
+    "No original endpoint, ZIP, original log, JAR, native process, ref mutation, source edit, launch or acceptance change occurred."
+  ]
+}

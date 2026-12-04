@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "independent_eye_client_full_tree_review",
+  "decision": "clear",
+  "reviewer": "merge_native_systems",
+  "candidate": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+  "tree": "6ceb9ff40da3d9c7be73c216e61c0bb0251738e2",
+  "ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "plan": {
+    "size_bytes": 3277876,
+    "sha256": "a4172bf80f7563b4a477d5ecd93b25adcfedafa7605c0c70ce31559046c33fce",
+    "git_blob": "de361f504f469ab062282c7a91cd858eb9afaeec"
+  },
+  "proof": {
+    "size_bytes": 3015,
+    "sha256": "c78066702137179c194799f38340ffe7adb11cf72578b4c198a50414f11e5d31",
+    "git_blob": "a0702818dd9bed7abe990d37dec27083a1df7157"
+  },
+  "checker": {
+    "size_bytes": 4860,
+    "sha256": "33ae00641e066227e40c41e6b0e911a5a2ba710a78b4e3792e012107b7697d14",
+    "git_blob": "451459648c5ea57dde4688db9c153ffd24a40abe"
+  },
+  "findings": [
+    "Fresh complete recursive GitHub API responses for base and candidate are untruncated. Every leaf path/mode/type/SHA agrees with the fixed full plan: 7,504 baseline leaves and 7,505 candidate leaves.",
+    "All 941 directories, including each root, were independently reencoded from complete leaves for both trees and compared against both actual recursive API directory SHA values and plan directory maps.",
+    "Actual candidate commit has exactly one ordered parent, current 0dba. Its actual tree is 6ceb9ff40da3d9c7be73c216e61c0bb0251738e2.",
+    "Exactly 7,503 baseline leaves are preserved. Only SansEyeClientProbe changes from 27ee88c359c17b696304139044d57633a568b1cd to previously reviewed 0116a784d3a0c4c74d2ac1681a4e3412a3799b88; the sole addition is the previously reviewed bbc23161ab4b30a675db2e173a2fa1caf5421f12 standalone client workflow.",
+    "All 2,654 production leaves and all 19 existing workflows remain exact. There are no removals, production edits, hidden workflow replacements or evidence substitutions.",
+    "The separately reviewed source adds only the current held positive steady-draw prerequisite before the original COMBAT_ONLY-on window. The complete original client job, 35-minute job/25-minute command limits, resources, gallery and three strict gates remain preserved in its standalone wrapper."
+  ],
+  "prior_source_peer": "df8136e133f2de4afc787ca0ecb4ea02cadd545b",
+  "prior_wrapper_peer": "962ff5cacfa7423ffff5851e27034aa72bda142c",
+  "limitations": [
+    "Tree/source clearance is not native compilation, runtime success, resolution of all 28 prior draw gaps, or Phase6 acceptance.",
+    "No original logs, ZIPs, native execution, refs, branch creation, rerun or launch occurred in this review. Root owns the independently reviewed branch launch.",
+    "The candidate remains scoped to the existing Sans acceptance fixture; no production Sans feature or unrelated phase work is added."
+  ]
+}

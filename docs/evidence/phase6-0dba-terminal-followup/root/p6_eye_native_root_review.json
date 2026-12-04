@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "root_exact_eye_pre_window_source_and_complete_client_wrapper_review",
+  "base_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_before": {
+    "size_bytes": 37136,
+    "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+    "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+  },
+  "source_after": {
+    "size_bytes": 38192,
+    "sha256": "2e6d41201c117e4c95ba5d25324d399c8204400e266dd94f0f202d536b9d2a1e",
+    "git_blob": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+  },
+  "patch": {
+    "size_bytes": 2732,
+    "sha256": "bc3531801286f704555b40548549fda3b0e4dbb4816393564bdbe5d45c1b674b",
+    "git_blob": "146e86fa33324409279b51871b3692231c9de981"
+  },
+  "patch_hunks": 1,
+  "patch_old_lines": 13,
+  "patch_new_lines": 27,
+  "whole_forward_exact": true,
+  "whole_reverse_exact": true,
+  "complete_client_job": {
+    "size_bytes": 4451,
+    "sha256": "a70b9f72b0c0e6f23e2349451f283d354072286caa4a40a0adecc56235d8d384",
+    "git_blob": "f4e3e2dc87051e20d6d57e1f9df97fc3b0a44eed"
+  },
+  "complete_client_job_equal": true,
+  "canonical_workflow": {
+    "size_bytes": 4561,
+    "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+    "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+  },
+  "wrapper": {
+    "size_bytes": 4706,
+    "sha256": "058399fcbf5fd878f929e988a00224e13865fad55f8bf12798df0efb12b87fca",
+    "git_blob": "bbc23161ab4b30a675db2e173a2fa1caf5421f12"
+  },
+  "source_peer": "df8136e133f2de4afc787ca0ecb4ea02cadd545b",
+  "source_peer_proof": "c5b148144521dcbec1fb9e558a5ee4b39257aaec",
+  "wrapper_peer": "962ff5cacfa7423ffff5851e27034aa72bda142c",
+  "wrapper_peer_proof": "0cb36ec65b7f18230d09844128ff39ece2022702",
+  "semantic_review": [
+    "Only existing decoded-settings COMBAT_ONLY-on preparation wait gains the current actual draw correlation; original matches stays first and unchanged.",
+    "One added read-only helper checks current frame/epoch, actual quads/layer, native actor identity, side/steadyBONE/nonzero bounded alpha/RGB/core/head sizes/unchanged opacity range against held decoded state.",
+    "No server/world/packet/entity mutation, native query, forged rendering, started-window reset or sample deletion. All original per-window minima, gaps, pulse, always-on overlap and strict verifiers remain exact.",
+    "Existing120-second preparation bound and entire original20-step35-minute client job including25-minute native command and resources unchanged.",
+    "Old28zero-draw samples remain unexplained; preparing first rendered state is not proof of efficacy. Full complete native client run must pass."
+  ],
+  "scope": "Static evidence-backed preparation correction only; no native acceptance, production Sans changes, Phase4 or Phase7 changes."
+}

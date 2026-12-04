@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "pending_complete_original_rendered_client_changed_source_wrapper",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "expected_sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "branch": "diagnostic/phase6-client-eye-handoff-20261204",
+  "workflow_path": ".github/workflows/phase6-client-eye-handoff.yml",
+  "canonical_workflow_path": ".github/workflows/client.yml",
+  "canonical_workflow": {
+    "size_bytes": 4561,
+    "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+    "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+  },
+  "canonical_job": {
+    "size_bytes": 4451,
+    "sha256": "a70b9f72b0c0e6f23e2349451f283d354072286caa4a40a0adecc56235d8d384",
+    "git_blob": "f4e3e2dc87051e20d6d57e1f9df97fc3b0a44eed"
+  },
+  "workflow": {
+    "size_bytes": 4706,
+    "sha256": "058399fcbf5fd878f929e988a00224e13865fad55f8bf12798df0efb12b87fca",
+    "git_blob": "bbc23161ab4b30a675db2e173a2fa1caf5421f12"
+  },
+  "source_changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "before": {
+        "git_blob": "27ee88c359c17b696304139044d57633a568b1cd",
+        "size_bytes": 37136
+      },
+      "after": {
+        "size_bytes": 38192,
+        "sha256": "2e6d41201c117e4c95ba5d25324d399c8204400e266dd94f0f202d536b9d2a1e",
+        "git_blob": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+      },
+      "patch_blob": "146e86fa33324409279b51871b3692231c9de981",
+      "source_author": "/root/merge_client_acceptance",
+      "source_review_scope": "Source semantics are reserved for separate native/root review; this wrapper audit only binds the supplied immutable source identity."
+    }
+  ],
+  "source_peer_receipts": [
+    "df8136e133f2de4afc787ca0ecb4ea02cadd545b",
+    "962ff5cacfa7423ffff5851e27034aa72bda142c",
+    "9bda2e2812a0294cd19947bd4171a467adf6ecec"
+  ],
+  "candidate_commit": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+  "candidate_tree": "6ceb9ff40da3d9c7be73c216e61c0bb0251738e2",
+  "actual_run": null,
+  "actual_job": null,
+  "checkout": "Original unmodified checkout default: the actual standalone push candidate SHA, not the baseline parent. Root must bind the final source tree before branch creation.",
+  "modifications": "Replace only reusable/manual trigger header with exact standalone push header and noncancelling concurrency. The complete rendered-client job body is byte-identical.",
+  "unchanged": {
+    "declared_steps": 20,
+    "runner": "ubuntu-latest",
+    "job_timeout_minutes": 35,
+    "runtime_timeout_minutes": 25,
+    "term_kill_after_seconds": 30,
+    "profile": "fullPackRuntime=true",
+    "native_task": ":runClientSmoke",
+    "runtime_command": "timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true :runClientSmoke",
+    "strict_verifiers": [
+      "python tools/verify_client_smoke.py",
+      "python tools/verify_phase2_appearance.py",
+      "python tools/verify_history_client.py"
+    ],
+    "collector": "python tools/verify_client_smoke.py --collect-only",
+    "all_original_artifact_steps_and_retention": true,
+    "all_action_pins_and_env": true,
+    "original_power_branch_conditional_generation": true
+  },
+  "scope": "Complete original client acceptance, not a reduced gallery. The source proposal is authored/reviewed separately; this pending wrapper does not establish runtime efficacy or current-source qualification. No original endpoints, native execution, refs or launch.",
+  "full_tree_plan": "de361f504f469ab062282c7a91cd858eb9afaeec",
+  "root_full_tree_proof": "fb6cb5c580abcc3d64a844a51def477489d64b79",
+  "independent_full_tree_proof": "a0702818dd9bed7abe990d37dec27083a1df7157"
+}

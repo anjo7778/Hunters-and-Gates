@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "independent-windows-core-target-complete-tree-review",
+  "status": "CLEAR",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "candidate": {
+    "commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+    "tree": "27f7ccca1e77e7d4198544d48543b4c6ac2fce5d",
+    "ordered_parents": [
+      "333fb42b5c18312a88e1e7d1d9249a1efce7fe25"
+    ]
+  },
+  "base": {
+    "commit": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+    "tree": "2975be1ce61fe52ab91483f32fdf7ef2bffcf431",
+    "ordered_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ]
+  },
+  "plan": "33165d50360766e1768931cc9b6ba3c5959f294f",
+  "proof": "5a20938681f51b06a92158e6d81270d8e93086d1",
+  "checker": "31d24ad55bb7bb99cc9d63fb8fe12db43682689f",
+  "method": "Fresh Git commit and complete recursive tree APIs for both immutable commits; every path/mode/type/SHA tuple compared with the frozen complete plan; every directory, including both root trees, independently reencoded from the actual leaves.",
+  "counts": {
+    "base_leaves": 7505,
+    "candidate_leaves": 7507,
+    "base_directories_including_root": 941,
+    "candidate_directories_including_root": 941,
+    "preserved": 7500,
+    "replaced": 5,
+    "added": 2,
+    "removed": 0,
+    "preserved_production": 2654,
+    "preserved_prior_workflows": 20,
+    "candidate_workflows": 21
+  },
+  "findings": [
+    "The candidate has exactly the six previously reviewed target-observer source tuples from ace1c2b0858d9dfbc6c590f257fa268f321b48d8 and the one new 0c639e39d6ec2052926b009899f1ac254c360c61 workflow.",
+    "All other 7,500 parent leaves are exact. There are no removals or unplanned additions/replacements.",
+    "The NPC source is the reviewed observer-arguments composition onto the current one-time initialization correction; this receipt does not replace the scoped source peer.",
+    "The complete original Windows workflow content is covered by the separate copy peer; this receipt verifies the exact reviewed workflow reaches the candidate tree.",
+    "No production or pre-existing workflow leaf changes. The sole ordered parent is exact 333fb42b5c18312a88e1e7d1d9249a1efce7fe25."
+  ],
+  "prior_peers": {
+    "source": "73d908d8090a87662af492f4b9c1c03b1adb5f6a",
+    "wrapper": "fa1edcd9d896a34b9849cc356a5b246ddbc96a71"
+  },
+  "scope": "Static tree/source composition clearance for a purposeful diagnostic. Actual hosted compilation, Mixin application, native outcome and strict acceptance remain unmeasured. No ref was changed and no original log, archive or native runtime was requested."
+}

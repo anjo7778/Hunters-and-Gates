@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "base_commit": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+  "base_tree": "2975be1ce61fe52ab91483f32fdf7ef2bffcf431",
+  "source_manifest": "7c8073493149e6688b3f8d638d2568ef14695345",
+  "tree_elements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ce4ed9404d73434771c3d636532a3bb9f412934"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+    }
+  ]
+}

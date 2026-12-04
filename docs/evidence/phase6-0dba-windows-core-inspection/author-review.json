@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_windows_npc_artifact_reader_author_review",
+  "disposition": "ready_for_root_fill_and_independent_complete_tree_review_only",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "producer": {
+    "size_bytes": 23888,
+    "sha256": "c42bda56d0b95f23753f4da7a264591345b53d486910b193e3785e6d1405b703",
+    "git_blob": "a974ab414970d5bf2263640083d34a95a3c6bdab"
+  },
+  "workflow": {
+    "size_bytes": 31439,
+    "sha256": "6e0bbbec98aa6bd4682a0b582264e96ada1e0012ff00166ec71aa88042bf15ae",
+    "git_blob": "9bc030779371a034588f5b9075142355304c8139"
+  },
+  "spec": {
+    "size_bytes": 1604,
+    "sha256": "55ddad9fede1fe56c8eb91cc5c8f081571982d6099963e9f674073988e097f2f",
+    "git_blob": "013504891c4a146c67e5de0435eb9e2a487a1243"
+  },
+  "decoder": {
+    "size_bytes": 20773,
+    "sha256": "4f6aa55864b645ef24989e47d5989e82a76f20fb91468256f1cbe009f919d336",
+    "git_blob": "206a0e4198b7440922706e3e4f6c092411556fbb"
+  },
+  "decoder_contract": {
+    "size_bytes": 3461,
+    "sha256": "d819ceaa80d87df20698c3beed4784003ac3d6b852d9c8108449c5b327a23639",
+    "git_blob": "8cbf3e1c5aa7c96dbad704c361fd56cf85834f5a"
+  },
+  "proposed_workflow_path": ".github/workflows/phase6-0dba-windows-core-inspection.yml",
+  "branch": "diagnostic/phase6-0dba-windows-core-inspection-20261204",
+  "helper_sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "ready": false,
+  "original_zip_requested": false,
+  "original_log_requested": false,
+  "launched": false,
+  "reviewed_baselines": {
+    "producer": "535e09dc3d1a12121b04c55f4a176da52512f377",
+    "workflow": "7e005cf8a1150b66237621c0684d0b9e4cb175da",
+    "decoder": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+  },
+  "exact_derivation": {
+    "size_bytes": 87300,
+    "sha256": "e3d01594a440ae817f785c0cf3eb787305923f269f0717078ce4d08199779d95",
+    "git_blob": "c98517fe635067b39c4ca46d6342044b5a45dea4"
+  },
+  "checks": {
+    "producer_indexed_spans": 31,
+    "workflow_indexed_spans": 40,
+    "decoder_indexed_spans": 23,
+    "all_forward_and_reverse_exact": true,
+    "shared_complete_python_functions": 14,
+    "all_nine_canonical_sources_match_actual_86a2_tree": true,
+    "workflow_embedded_python_exact": true,
+    "workflow_embedded_spec_exact": true
+  },
+  "source_role": "Original Windows acquisition checked out PR head 0dba. Its sole source parent is 7bffa. The helper must be a new sole child of 0dba; no test-merge substitution.",
+  "original_failure": "The original windows-workshop-qualification job failed. This helper retains that failure and performs no native task, verifier replay, evidence collection or original job-log retrieval.",
+  "transport": {
+    "permissions": [
+      "contents:read",
+      "actions:read"
+    ],
+    "original_zip_attempts": 1,
+    "retries": 0,
+    "authorization_scope": "Fixed api.github.com API request only; redirected storage download receives no Authorization or cookies.",
+    "original_zip_retention_days": 90,
+    "complete_original_zip_independent_of_portable_exports": true,
+    "all_member_crc_and_hashes": true,
+    "post_read_member_rehash": true,
+    "exact_clean_source_before_and_after": true
+  },
+  "bounds": {
+    "zip_bytes": 134217728,
+    "member_bytes": 33554432,
+    "expanded_bytes": 536870912,
+    "members": 1024,
+    "canonical_selected_original_bytes": 8388608,
+    "diagnostics_bytes": 1048576,
+    "scrubbed_log_bytes": 2097152,
+    "inspection_receipt_bytes": 1048576,
+    "compressed_per_output_bytes": 4194304,
+    "aggregate_portable_payload_bytes": 4194304,
+    "decoder_log_bytes": 16777216
+  },
+  "selected_originals": {
+    "count": 11,
+    "canonical_receipt_paths": 9,
+    "additional_paths": [
+      "npc-aegis-acquisition/diagnostics.json",
+      "npc-aegis-acquisition/latest.scrubbed.log"
+    ],
+    "lossless_gzip": true,
+    "mtime": 0,
+    "normalized_or_recollected": false,
+    "missing_or_omitted_are_explicit": true,
+    "binary_nbt_never_utf8_decoded": true
+  },
+  "retained_evidence_limit": {
+    "uuid_scrubber_source": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+    "fact": "The canonical compatibility scrubber replaces UUID strings with [UUID] before latest.scrubbed.log is written. That original file cannot recover or join erased target UUIDs. Incidental entity-type or relationship text is only evidence if actually retained and independently tied to an event.",
+    "original_console_scope": "Old collection snapshots retain first/last target UUIDs and alive checks, not target type or relationship. No new observation is manufactured by this custody helper."
+  },
+  "peers": {
+    "producer": {
+      "size_bytes": 4406,
+      "sha256": "5bb87b9ebb73ac698eacf1fb6e1e4135a0d99a021e814b6b9b7dd8cddec03294",
+      "git_blob": "0e4c4bcbbfe66aee8154820ce9f9c7561ecaf333"
+    },
+    "producer_proof": {
+      "size_bytes": 10235,
+      "sha256": "1845a64bb1f1205dba4a050dc9a58ab345f2751dbb4983644d1299f41a37734d",
+      "git_blob": "122f14d131087241440c3e7596905bda6910cda0"
+    },
+    "decoder": {
+      "size_bytes": 5182,
+      "sha256": "6222eb912041b90956975abc9ea5a4a224f58c854b744f83841d9005b1afd5fc",
+      "git_blob": "75ceb82e6733b3e233dfe2416cbb38ead7ac6d28"
+    },
+    "decoder_proof": {
+      "size_bytes": 4045,
+      "sha256": "6f6fd68fc7770fef1b296caeeaba5cfb6788481ec4a7b35f700b64da8fa7ef67",
+      "git_blob": "63a3c09384f3f67c4fae76170b0ef2b899269092"
+    }
+  },
+  "validation_scope": "Pure V8 source-string derivation, hashing, fixed-schema and static review only. No Python/YAML execution, native/JVM work, downloaded original ZIP, actual/synthetic accepted hosted-log parse or gameplay acceptance.",
+  "next_required": [
+    "Root revalidates unused original-artifact budget and fixed terminal metadata.",
+    "Root changes only ready=false to true in the spec and its exact workflow embedding.",
+    "Root independently verifies a one-workflow-only complete tree with sole parent 0dba before launch.",
+    "Root owns the one future original ZIP acquisition and one future helper-log retrieval.",
+    "Readback must use the frozen decoder and exact actual helper/log identities; preserve omissions and failures."
+  ]
+}

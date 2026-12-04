@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "lossless_original_decoded_utf8_log_chunk_reconstruction",
+  "original": {
+    "size_bytes": 5109908,
+    "sha256": "5a77c0b90e1844e92154bbd2e508588ec1d4243bc356707f1990a94b516f61ea",
+    "git_blob": "fe3c538c70a87e575458c80cf81c68170f8d63b0"
+  },
+  "leading_bom_preserved": true,
+  "chunks": [
+    {
+      "index": 0,
+      "start_byte": 0,
+      "end_byte": 480095,
+      "original_slice": {
+        "size_bytes": 480095,
+        "sha256": "f753c0dc2e7fe33b6a05bbe723fb03dbdce0f2d0948f4403844b5a89be964858",
+        "git_blob": "2034db2fa105e501a8c83e33eeb3a79f888ed214"
+      },
+      "exact_readback_verified": true
+    },
+    {
+      "index": 1,
+      "start_byte": 480095,
+      "end_byte": 959771,
+      "original_slice": {
+        "size_bytes": 479676,
+        "sha256": "05571d72625fe978ee71aaaa98e855938096c67d594994f4f2b6f5b1f4b9a086",
+        "git_blob": "47cad6ebcc214f897451863c4ed5863f64e3e46b"
+      },
+      "exact_readback_verified": true
+    },
+    {
+      "index": 2,
+      "start_byte": 959771,
+      "end_byte": 1439058,
+      "original_slice": {
+        "size_bytes": 479287,
+        "sha256": "c303e5919498836986fb9f62593ed41d3bbcc3248591aa8fcb25a5eccf829619",
+        "git_blob": "31214bbf75f805e3ad7919799268e34f9193bbbe"
+      },
+      "exact_readback_verified": true
+    },
+    {
+      "index": 3,
+      "start_byte": 1439058,
+      "end_byte": 1918544,
+      "original_slice": {
+        "size_bytes": 479486,
+        "sha256": "969ff3c9f65b989d36436a998e344bb3a9bbfca1e9c46183596834e472cad263",
+        "git_blob": "653bfba4bda686733f2d2c255e5161f82b0a2218"
+      },
+      "exact_readback_verified": true
+    },
+    {
+      "index": 4,
+      "start_byte": 1918544,
+      "end_byte": 2397882,
+      "original_slice": {
+        "size_bytes": 479338,
+        "sha256": "7e5abfaa2084243fc2f0c0549c81cb8d4020610b9bf2af6bfdda1a5e39e61b2a",
+        "git_blob": "7845ae54070f69e22236530f2bf0d717c917c5ce"
+      },
+      "exact_readback_verified": true
+    },
+    {
+      "index": 5,
+      "start_byte": 2397882,
+      "end_byte": 2877168,
+      "original_slice": {
+        "size_bytes": 479286,
+        "sha256": "51ec94263733cebc3c8cc38c230a92c85694f1d36dd130fcde50d51f902c2a0e",
+        "git_blob": "2589ed42b72947538acf64ee71b82a5d53a8fe18"
+      },
+      "exact_readback_verified": true
+    },
+    {
+      "index": 6,
+      "start_byte": 2877168,
+      "end_byte": 3357013,
+      "original_slice": {
+        "size_bytes": 479845,
+        "sha256": "fc54314dd66617eef84ff53489010a7358a1ff65587a4f50b55bd84aa88fff47",
+        "git_blob": "0c0eca6ac85be45acbd2bdb1a45d66f41590b8a3"
+      },
+      "exact_readback_verified": true
+    },
+    {
+      "index": 7,
+      "start_byte": 3357013,
+      "end_byte": 3836116,
+      "original_slice": {
+        "size_bytes": 479103,
+        "sha256": "ec0912698f3a9241a8377988ead5571c41027ab73b7cc6344bfe923c5bfd850f",
+        "git_blob": "210e147465e0c079d315825eadc8db397dc18a1b"
+      },
+      "exact_readback_verified": true
+    },
+    {
+      "index": 8,
+      "start_byte": 3836116,
+      "end_byte": 4316021,
+      "original_slice": {
+        "size_bytes": 479905,
+        "sha256": "faa241195b0e972aeb7616e1d4b0a6637ba0935b663a12b670f9ec3e660ba548",
+        "git_blob": "7ba07adec13158332a2589ef00e34e83df2984f6"
+      },
+      "exact_readback_verified": true
+    },
+    {
+      "index": 9,
+      "start_byte": 4316021,
+      "end_byte": 4795364,
+      "original_slice": {
+        "size_bytes": 479343,
+        "sha256": "d9729b929d132ef687c4bb3b5bd34aa47fd3be67695e07cd430e9bd4c51de56b",
+        "git_blob": "3218ab72242242c49d344cf44bc7c6a89acc3a96"
+      },
+      "exact_readback_verified": true
+    },
+    {
+      "index": 10,
+      "start_byte": 4795364,
+      "end_byte": 5109908,
+      "original_slice": {
+        "size_bytes": 314544,
+        "sha256": "bda4f3698a7deaf930de6fd0b9ac620093ce48406ed61b45a7fae1f29043a517",
+        "git_blob": "2b0c7b4d5127b320e728598f62e52a2c12c0dbfb"
+      },
+      "exact_readback_verified": true
+    }
+  ],
+  "concatenate": "Order by index ascending; concatenate exact UTF-8 bytes without a separator. Result equals original in bytes, SHA256 and Git blob identity.",
+  "complete_coverage": true,
+  "full_original_uploaded": true,
+  "whole_blob_direct_readback": {
+    "verified": false,
+    "attempts": 2,
+    "result": "Transport closed"
+  },
+  "all_chunk_readbacks_exact": true,
+  "all_chunks_reassembled_exact_original": true,
+  "scope": "These are lossless pieces of the single already-consumed original response, not separate log requests or excerpts."
+}

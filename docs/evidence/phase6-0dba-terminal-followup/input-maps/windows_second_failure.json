@@ -1,0 +1,44 @@
+[
+  {
+    "path": "docs/evidence/phase6-windows-onetime-333fb-failure/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "969dcffff17b68fe11258b9d8ca4abe0306fcb83"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-onetime-333fb-failure/comparison-0dba-original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-onetime-333fb-failure/literal-complete-json-and-context.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ea3be3d1ef59175a9c356bdedc060dafed8a1fd8"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-onetime-333fb-failure/exact-source-coverage.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cc0875175c002a23499269a4b9f3799faa0179d8"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-onetime-333fb-failure/derived-records-and-comparison.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "774c38eedf36efcc3a1e5e9e9c33367987cde616"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-onetime-333fb-failure/analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1050f1fe8a0782fc9118e7d12e754b7e7495eea5"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-onetime-333fb-failure/actual-commit.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "46767d3f4e551730665bf7dfe91ddb1d5b68ed9b"
+  }
+]

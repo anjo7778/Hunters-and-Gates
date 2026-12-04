@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "windows_target_diagnostic_exact_ref_readback",
+  "intent": "bf6a68a7584c9645751c895e22385e46358abe4c",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-windows-core-target-observation-20261204",
+    "node_id": "REF_kwDOWB8r6NoARXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtd2luZG93cy1jb3JlLXRhcmdldC1vYnNlcnZhdGlvbi0yMDI2MTIwNA",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-windows-core-target-observation-20261204",
+    "object": {
+      "sha": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f"
+    }
+  },
+  "expected_commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "expected_tree": "27f7ccca1e77e7d4198544d48543b4c6ac2fce5d",
+  "exact_head_readback": true,
+  "run_and_job": "pending actual registration",
+  "native_acceptance_granted": false
+}

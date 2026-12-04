@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "exact_complete_original_client_job_header_derivation",
+  "canonical": {
+    "size_bytes": 4561,
+    "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+    "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+  },
+  "canonical_header": {
+    "size_bytes": 110,
+    "sha256": "e468da73cb17339f48fe29275f786e534e55ab51ab584e3a65a6cfb9d4e1d88f",
+    "git_blob": "3dced8c438d49ea8b5eaf5ae8a44445177872324"
+  },
+  "canonical_job": {
+    "size_bytes": 4451,
+    "sha256": "a70b9f72b0c0e6f23e2349451f283d354072286caa4a40a0adecc56235d8d384",
+    "git_blob": "f4e3e2dc87051e20d6d57e1f9df97fc3b0a44eed"
+  },
+  "candidate_header": {
+    "size_bytes": 255,
+    "sha256": "a66742957bf90b00e5cbdf55cd4618d1a52f2cde3abecb0cd2d664e62d30a2e0",
+    "git_blob": "b9f160b210aae6a5154984f2f6278cbca1516561"
+  },
+  "candidate_workflow": {
+    "size_bytes": 4706,
+    "sha256": "058399fcbf5fd878f929e988a00224e13865fad55f8bf12798df0efb12b87fca",
+    "git_blob": "bbc23161ab4b30a675db2e173a2fa1caf5421f12"
+  },
+  "full_forward_exact": true,
+  "full_reverse_exact": true,
+  "complete_job_suffix_exact": true,
+  "declared_step_count": 20,
+  "declared_step_lines": [
+    "      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6",
+    "      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6",
+    "      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5",
+    "      - name: Install virtual display and software OpenGL",
+    "      - name: Prepare verified complete client pack",
+    "      - name: Assemble source-only family PR contributions",
+    "      - name: Require current family sources and provider indexes",
+    "      - name: Inspect exact pinned SLS artwork resolver",
+    "      - name: Exercise rendered client and real native skill connection",
+    "      - name: Require current successful client evidence",
+    "      - name: Assemble indexed optional visual ZIP collection",
+    "      - name: Upload indexed optional visual ZIP collection",
+    "      - name: Upload verified optional SLR compatibility artwork",
+    "      - name: Upload verified optional Forgeworks materials",
+    "      - name: Upload verified optional combat skill artwork",
+    "      - name: Upload verified optional Hunter Society materials",
+    "      - name: Require current weighted body geometry and appearance evidence",
+    "      - name: Require current Phase 3.17 history gameplay and archive evidence",
+    "      - name: Collect bounded scrubbed client diagnostics",
+    "      - name: Upload bounded client evidence"
+  ],
+  "original_header": "name: Rendered hunter client\n\non:\n  workflow_call:\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n",
+  "candidate_header_text": "name: Phase 6 client Eye steady-draw handoff\n\non:\n  push:\n    branches: ['diagnostic/phase6-client-eye-handoff-20261204']\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: phase6-client-eye-handoff-${{ github.ref }}\n  cancel-in-progress: false\n\njobs:\n",
+  "actual_current_source_workflow_leaf": {
+    "path": ".github/workflows/client.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+    "size": 4561,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/4008ed238e8c46c01826d52243b318f09c5c1ed2"
+  },
+  "only_header_changes": true,
+  "scope": "V8 source-byte comparison only, no YAML/Python/native execution. Original job statements, conditionals and shell bodies unchanged."
+}

@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "kind": "exact_source_selection_eye_render_order",
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "sources": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/ClientEyeCues.java",
+      "size_bytes": 5179,
+      "sha256": "2577dfd630685f8cffe35cc90e27cfc305bd252605d5fc91e68d5b4dcfcf1e0c",
+      "git_blob": "8823a8d799c95062b27fc056b082613b6c78f11c"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/SansPlayerEyeLayer.java",
+      "size_bytes": 5075,
+      "sha256": "6b7b0cdc0610b8bd228fe3577da508753ca1e54035e21f2c0a0ded22b5715331",
+      "git_blob": "f92c65847b4c3ee164c2225c37416c212109f078"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/appearance/SansEyePulse.java",
+      "size_bytes": 2465,
+      "sha256": "69924a737554076719087aed2ba4eda8096d2cf95c2d0b3837861a6feedca5b3",
+      "git_blob": "9c5f89c726fac7c7510a614982071ade4d10e2d3"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/appearance/SansEyeStateNetwork.java",
+      "size_bytes": 4893,
+      "sha256": "5799e4dcfc2820105e366bf61b5af92b1438e2da16f554a70c3dd97890e026be",
+      "git_blob": "5adec5a479eea8d34988d4f7075cd63c817d5edb"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/AppearanceClient.java",
+      "size_bytes": 1563,
+      "sha256": "dc47f4368e5028ff3e34004b147503940221b8bbb2313401b96bc0e09585a09c",
+      "git_blob": "85044e57f1f4880de23cc7b1dc0051af06f1ac3c"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java",
+      "size_bytes": 9451,
+      "sha256": "108952dbecfa7fb4e8503b9f379cd3f2fad4e1ec0b91fc95befdc6aabaaca306",
+      "git_blob": "d418e7efe597321268bbf4aae5ef5439ff35a798"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/WorldPowerEffects.java",
+      "size_bytes": 10186,
+      "sha256": "1cd403c6742c1de30f6e8d13b5483faede430a856722bfcd03982d034266d0bb",
+      "git_blob": "a9e3c34b262782810680728ba5857e1fa929bd6a"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/PaintedEyeBridge.java",
+      "size_bytes": 964,
+      "sha256": "0a405d45aebedd33ef05dd5f09e5ee3d2b04e9f0679ff67493bab64fded60cb1",
+      "git_blob": "9149fa86880c603d748506fc6c64ec19cffc9937"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/EpicFightEyeBridge.java",
+      "size_bytes": 3903,
+      "sha256": "a7d10b0f1e94f9ff020ca24bf99f1a6dbe94642df51a864e0bdcd4d2f2518abf",
+      "git_blob": "894ee27a4eb9d6545c4facd0abffd001c5ab625f"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "size_bytes": 37136,
+      "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/mixin/SansEyeDrawObservationMixin.java",
+      "size_bytes": 2203,
+      "sha256": "031b8c8c30ba25404298bd69e1042cf5838ee8b8c5bb2f181e21015f794c386a",
+      "git_blob": "5fa51fbd90008a6ea6f0ec73f20b339086a1be64"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/mixin/SansEyeBillboardObservationMixin.java",
+      "size_bytes": 1255,
+      "sha256": "3fb42c88734c6711c905d78040224ae5d2c70bdf73f5724c337ecfe1c5a5901e",
+      "git_blob": "d44c2ac4174413cbf22872e7774242c8c502c5de"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/mixin/SansEyeWireObservationMixin.java",
+      "size_bytes": 842,
+      "sha256": "f57d6048dbe5b60001fa79c7cae19c0143d4c808b31f10b7cca29d8afd077579",
+      "git_blob": "b9b7a0d0a3a3e6f0ef63d767978092b7351619ae"
+    }
+  ],
+  "spans": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/ClientEyeCues.java",
+      "git_blob": "8823a8d799c95062b27fc056b082613b6c78f11c",
+      "first_line": 29,
+      "last_line": 75,
+      "text": "    private static void world(ClientLevel current){\n        if(level!=current){level=current;sources=Map.of();settings.clear();}\n    }\n    public static void receive(SansEyeStateNetwork.State state){\n        world(Minecraft.getInstance().level);\n        if(level==null)return;\n        if(!(level.getEntity(state.entityId()) instanceof AbstractClientPlayer player)\n                ||!player.getUUID().equals(state.owner()))return;\n        if(settings.size()>=256&&!settings.containsKey(player))return;\n        settings.put(player,new Snapshot(state,level.getGameTime()));\n    }\n    private ClientEyeCues() {}\n\n    @SubscribeEvent public static void tick(ClientTickEvent.Post event){\n        world(Minecraft.getInstance().level);\n        if(level==null)return;\n        long now=level.getGameTime();\n        settings.entrySet().removeIf(e->e.getKey()==null||e.getKey().isRemoved()||e.getKey().level()!=level\n                ||now<e.getValue().received()||now-e.getValue().received()>80);\n        Map<UUID,Entity> next=new HashMap<>();\n        for(Entity e:level.entitiesForRendering()){\n            var cue=sample(e);\n            if(cue==null||!cue.valid())continue;\n            UUID owner=e instanceof PowerConstructEntity construct?construct.visualOwner().orElse(null):\n                    e instanceof com.huntersandgates.entity.PowerFormationEntity formation?formation.visualOwner().orElse(null):\n                    ((PowerEffectEntity)e).visualOwner().orElse(null);\n            if(owner==null)continue;\n            Entity previous=next.get(owner);\n            if(SansEyePulse.preferred(sample(previous),cue)==cue)next.put(owner,e);\n        }\n        sources=Map.copyOf(next);\n    }\n\n    public static SansEyePulse.Cue current(AbstractClientPlayer player){\n        if(player==null||player.level()!=level||Minecraft.getInstance().level!=level\n                ||player.isRemoved()||!player.isAlive())return null;\n        var cue=sample(sources.get(player.getUUID()));\n        var snapshot=settings.get(player);\n        if(snapshot==null)return cue!=null&&cue.valid()?cue:null; // legacy cast-only clients/servers\n        var state=snapshot.state();\n        if(!state.pulses())return null;\n        long age=level.getGameTime()-snapshot.received();\n        boolean steady=state.steady()&&age>=0&&age<=45;\n        // Stable head-local shimmer, not a spawned construct or a world light source.\n        int phase=(int)Math.floorMod(level.getGameTime(),120L);\n        return SansEyePulse.selectForSettings(cue,steady,state.argb(),state.side(),phase,player.getId());\n    }\n"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/SansPlayerEyeLayer.java",
+      "git_blob": "f92c65847b4c3ee164c2225c37416c212109f078",
+      "first_line": 37,
+      "last_line": 87,
+      "text": "    /** Shared visibility policy for vanilla and alternate head renderers. */\n    public static boolean canRender(AbstractClientPlayer player){\n        return player!=null&&!player.isSpectator()&&!player.isInvisible()&&!player.isSleeping()\n                &&player.isAlive()&&player.getItemBySlot(EquipmentSlot.HEAD).isEmpty();\n    }\n\n    @Override public void render(PoseStack pose,MultiBufferSource buffers,int packedLight,AbstractClientPlayer player,\n                                 float limbSwing,float limbAmount,float partialTick,float age,float yaw,float pitch){\n        if(!canRender(player)||!getParentModel().head.visible)return;\n        var cue=ClientEyeCues.current(player);\n        if(SansEyePulse.opacity(cue,partialTick)<=0)return;\n        pose.pushPose();\n        try{\n            // Standard and slim models share the same 8px head geometry.\n            // Anchor to the animated head, not camera-facing world coordinates.\n            // The inflated skin overlay or custom hair can occlude the mask.\n            getParentModel().head.translateAndRotate(pose);\n            renderEyeForPlayer(player,pose,buffers,cue,partialTick,ClientVisualSettings.quality());\n        }finally{pose.popPose();}\n    }\n\n    /** Authored masks share the base front-head UV plane and normal depth testing.\n     * Ordinary skins retain the legacy flare; closed authored eyes never fall back.\n     */\n    public static int renderEyeForPlayer(AbstractClientPlayer player,PoseStack pose,MultiBufferSource buffers,\n                                         SansEyePulse.Cue cue,double partialTick,VisualQuality quality){\n        double opacity=SansEyePulse.opacity(cue,partialTick);\n        if(opacity<=0||quality==null)return 0;\n        var mask=PaintedEyeBridge.query(player,cue.side()==com.huntersandgates.appearance.SansEyeSettings.Side.LEFT);\n        if(!mask.handled())return renderEye(pose,buffers,cue,partialTick,quality);\n        if(mask.texture()==null)return 0;\n        return WorldPowerEffects.billboard(pose,buffers,mask.texture(),\n                new Vec3(0,-4.0/16,-4.04/16),RIGHT,UP,4.0/16,4.0/16,\n                EffectMotion.opacity(cue.argb(),opacity),true,LightTexture.FULL_BRIGHT);\n    }\n\n    /** Reusable head-local renderer; caller supplies the actual animated head transform. */\n    public static int renderEye(PoseStack pose,MultiBufferSource buffers,SansEyePulse.Cue cue,double partialTick,\n                                VisualQuality quality){\n        double opacity=SansEyePulse.opacity(cue,partialTick);\n        if(opacity<=0||quality==null)return 0;\n        int tint=EffectMotion.opacity(cue.argb(),opacity);\n        Vec3 center=cue.side()==com.huntersandgates.appearance.SansEyeSettings.Side.LEFT?CENTER:\n                new Vec3(-CENTER.x,CENTER.y,CENTER.z);\n        int count=0;\n        if(quality.glowPlanes()>0)\n            count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.EYE_FLARE.location(),\n                    center,RIGHT,UP,.085,.061,EffectMotion.opacity(tint,.55),true,LightTexture.FULL_BRIGHT);\n        count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.EYE_FLARE.location(),\n                center.add(0,0,-.001),RIGHT,UP,.048,.048,tint,true,LightTexture.FULL_BRIGHT);\n        return count;\n"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/appearance/SansEyePulse.java",
+      "git_blob": "9c5f89c726fac7c7510a614982071ade4d10e2d3",
+      "first_line": 17,
+      "last_line": 50,
+      "text": "        public boolean valid() {\n            return kind!=null&&side!=null&&(argb>>>24)>0&&age>=0&&lifetime>0\n                    &&lifetime<=200&&age<lifetime&&sourceId>0;\n        }\n    }\n\n    /** Prefer the blaster, then shortcut, then bone; stable tie-break on entity id. */\n    public static Cue preferred(Cue a,Cue b) {\n        if(a==null||!a.valid())return b!=null&&b.valid()?b:null;\n        if(b==null||!b.valid())return a;\n        if(a.kind()!=b.kind())return a.kind().ordinal()>b.kind().ordinal()?a:b;\n        if(a.age()!=b.age())return a.age()<b.age()?a:b;\n        return a.sourceId()>=b.sourceId()?a:b;\n    }\n\n    /** A steady mode keeps its world-time shimmer during casts while retaining the cast's identity and tint. */\n    public static Cue selectForSettings(Cue cast,boolean steady,int argb,SansEyeSettings.Side side,\n                                       int phase,int playerId) {\n        boolean hasCast=cast!=null&&cast.valid();\n        if(!steady)return hasCast?cast.withSide(side):null;\n        return new Cue(hasCast?cast.kind():Kind.BONE,hasCast?cast.argb():argb,\n                phase,121,hasCast?cast.sourceId():playerId,side,true);\n    }\n\n    public static double opacity(Cue cue,double partialTick) {\n        if(cue==null||!cue.valid()||!Double.isFinite(partialTick)\n                ||partialTick<0||partialTick>1)return 0;\n        double age=cue.age()+partialTick;\n        if(age>=cue.lifetime())return 0;\n        if(cue.steady())return .85+.1*Math.cos(age*.3);\n        double fadeIn=Math.min(1,age/2);\n        double fadeOut=Math.min(1,(cue.lifetime()-age)/4);\n        double shimmer=.90+.10*Math.cos(age*.65);\n        return fadeIn*fadeOut*shimmer;\n"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/appearance/SansEyeStateNetwork.java",
+      "git_blob": "5adec5a479eea8d34988d4f7075cd63c817d5edb",
+      "first_line": 54,
+      "last_line": 78,
+      "text": "    public static void register(RegisterPayloadHandlersEvent event){\n        event.registrar(\"sans-eye-1\").optional().playToClient(State.TYPE,State.CODEC,\n                (payload,context)->context.enqueueWork(()->receiver.accept(payload)));\n    }\n    public static void installClientReceiver(Consumer<State> value){receiver=value;}\n    @SubscribeEvent public static void tick(PlayerTickEvent.Post event){\n        if(!(event.getEntity() instanceof ServerPlayer player)||player.tickCount%20!=0\n                ||!(player.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;\n        boolean eligible=AppearanceProfiles.canCustomize(player)&&!player.isInvisible()&&!player.isSleeping();\n        if(!eligible){\n            if(PREVIOUS.remove(player)!=null)send(level,player,new State(player.getId(),player.getUUID(),false,false,0,SansEyeSettings.Side.LEFT));\n            return;\n        }\n        PREVIOUS.put(player,true);\n        var eye=AppearanceProfiles.eyeSettings(player);\n        boolean combat=NativeHunterAccess.isCombatMode(player);\n        boolean transcendent=PowerProgression.earned(player,\"sans\")==PowerMastery.TRANSCENDENT;\n        send(level,player,new State(player.getId(),player.getUUID(),eye.mode().allowsPulse(combat),\n                eye.mode().steady(combat,transcendent),AppearanceProfiles.saved(player).glowArgb(SansAppearance.Channel.EYE),eye.side()));\n    }\n    private static void send(ServerLevel level,ServerPlayer actor,State state){\n        // Same optional-channel/range boundary used by the existing Sans cast hints.\n        // The receiving client additionally requires the actual tracked player UUID and id.\n        for(var viewer:level.players())if(viewer.connection!=null&&viewer.connection.hasChannel(State.TYPE.id())\n                &&viewer.distanceToSqr(actor)<=128*128)PacketDistributor.sendToPlayer(viewer,state);\n"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/AppearanceClient.java",
+      "git_blob": "85044e57f1f4880de23cc7b1dc0051af06f1ac3c",
+      "first_line": 17,
+      "last_line": 22,
+      "text": "    @SubscribeEvent public static void setup(FMLClientSetupEvent event) {\n        event.enqueueWork(() -> {\n            AppearanceNetwork.installClientReceiver(AppearanceClient::receive);\n            com.huntersandgates.appearance.SansEyeStateNetwork.installClientReceiver(ClientEyeCues::receive);\n            EpicFightEyeBridge.register();\n        });\n"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java",
+      "git_blob": "d418e7efe597321268bbf4aae5ef5439ff35a798",
+      "first_line": 31,
+      "last_line": 37,
+      "text": "    private static long frame;\n    private SansCastClient(){}\n    @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(()->{\n        SansCastNetwork.installClientReceiver(SansCastClient::receive);SansEpicFightClient.install();\n        NeoForge.EVENT_BUS.addListener(SansCastClient::tick);NeoForge.EVENT_BUS.addListener(SansCastClient::beginFrame);\n        NeoForge.EVENT_BUS.addListener(SansCastClient::rendered);\n    });}\n"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java",
+      "git_blob": "d418e7efe597321268bbf4aae5ef5439ff35a798",
+      "first_line": 66,
+      "last_line": 67,
+      "text": "    private static void beginFrame(RenderLevelStageEvent event){if(event.getStage()==RenderLevelStageEvent.Stage.AFTER_SKY){frame++;PREPARED.clear();}}\n    private static float elapsed(LivingEntity actor,Active active,float partial){return actor.level().getGameTime()-active.began()+Math.max(0,Math.min(1,partial));}\n"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/WorldPowerEffects.java",
+      "git_blob": "a9e3c34b262782810680728ba5857e1fa929bd6a",
+      "first_line": 81,
+      "last_line": 87,
+      "text": "    /** Textured aura, charge, soul, impact, eye or other billboard; basis provided by caller. */\n    public static int billboard(PoseStack pose,MultiBufferSource buffers,ResourceLocation mask,\n                                Vec3 center,Vec3 right,Vec3 up,double halfWidth,double halfHeight,\n                                int argb,boolean emissive,int packedLight) {\n        return submit(pose,buffers,mask,EffectMesh.billboard(point(center),point(right),point(up),\n                halfWidth,halfHeight),argb,emissive,packedLight);\n    }\n"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/WorldPowerEffects.java",
+      "git_blob": "a9e3c34b262782810680728ba5857e1fa929bd6a",
+      "first_line": 151,
+      "last_line": 171,
+      "text": "    private static int submit(PoseStack pose,MultiBufferSource buffers,ResourceLocation texture,\n                              java.util.List<EffectMesh.Quad> quads,int argb,boolean emissive,int packedLight) {\n        if(quads.isEmpty()||(argb>>>24)==0)return 0;\n        RenderType type=emissive?RenderType.entityTranslucentEmissive(texture,false)\n                :RenderType.entityTranslucent(texture,false);\n        VertexConsumer out=buffers.getBuffer(type);\n        PoseStack.Pose transform=pose.last();\n        for(var quad:quads) {\n            vertex(out,transform,quad.a(),quad.normal(),0,0,argb,packedLight);\n            vertex(out,transform,quad.b(),quad.normal(),1,0,argb,packedLight);\n            vertex(out,transform,quad.c(),quad.normal(),1,1,argb,packedLight);\n            vertex(out,transform,quad.d(),quad.normal(),0,1,argb,packedLight);\n        }\n        return quads.size();\n    }\n\n    private static void vertex(VertexConsumer out,PoseStack.Pose pose,Point p,Point n,\n                               float u,float v,int color,int light) {\n        out.addVertex(pose,(float)p.x(),(float)p.y(),(float)p.z())\n                .setColor(color).setUv(u,v).setOverlay(OverlayTexture.NO_OVERLAY)\n                .setLight(light).setNormal(pose,(float)n.x(),(float)n.y(),(float)n.z());\n"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/PaintedEyeBridge.java",
+      "git_blob": "9149fa86880c603d748506fc6c64ec19cffc9937",
+      "first_line": 6,
+      "last_line": 21,
+      "text": "/** Optional bridge between the independent Sans and local HD-avatar features.\n * A handled null texture means the authored eye is closed or has no visible\n * pixels; callers must not draw a conventional flare in that case.\n */\npublic final class PaintedEyeBridge {\n    public record Result(boolean handled,ResourceLocation texture) {}\n    @FunctionalInterface public interface Provider {\n        Result query(AbstractClientPlayer player,boolean left);\n    }\n    private static final Result FALLBACK=new Result(false,null);\n    private static Provider provider;\n    private PaintedEyeBridge(){}\n    public static void install(Provider value){provider=value;}\n    public static Result query(AbstractClientPlayer player,boolean left){\n        return provider==null?FALLBACK:provider.query(player,left);\n    }\n"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/appearance/EpicFightEyeBridge.java",
+      "git_blob": "894ee27a4eb9d6545c4facd0abffd001c5ab625f",
+      "first_line": 48,
+      "last_line": 71,
+      "text": "        private static final class Eye extends PatchedLayer<AbstractClientPlayer,\n                AbstractClientPlayerPatch<AbstractClientPlayer>,PlayerModel<AbstractClientPlayer>,SansPlayerEyeLayer> {\n            @Override protected void renderLayer(AbstractClientPlayerPatch<AbstractClientPlayer> patch,\n                    AbstractClientPlayer player,SansPlayerEyeLayer originalLayer,PoseStack pose,\n                    MultiBufferSource buffers,int packedLight,OpenMatrix4f[] poses,float bob,\n                    float yaw,float pitch,float partialTick){\n                if(originalLayer==null||!SansPlayerEyeLayer.canRender(player)\n                        ||!originalLayer.getParentModel().head.visible)return;\n                var mc=Minecraft.getInstance();\n                if(mc.getCameraEntity()==player&&mc.options.getCameraType().isFirstPerson())return;\n                var cue=ClientEyeCues.current(player);\n                if(SansEyePulse.opacity(cue,partialTick)<=0||poses==null)return;\n                var armature=patch.getArmature();\n                if(armature==null||!armature.hasJoint(\"Head\"))return;\n                var head=armature.searchJointByName(\"Head\");\n                if(head==null||head.getId()<0||head.getId()>=poses.length||poses[head.getId()]==null)return;\n                pose.pushPose();\n                try{\n                    // The patched renderer supplies the current animated joint\n                    // matrices. Convert its head-local axes to vanilla head space.\n                    MathUtils.mulStack(pose,poses[head.getId()]);\n                    pose.scale(-1,-1,1);\n                    SansPlayerEyeLayer.renderEyeForPlayer(player,pose,buffers,cue,partialTick,ClientVisualSettings.quality());\n                }finally{pose.popPose();}\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd",
+      "first_line": 99,
+      "last_line": 122,
+      "text": "    private static final class Window {\n        final String reason;\n        long first,last;int samples,layerFrames,drawFrames,castFrames;double minimum=1;\n        Map<String,Object> firstLayerGap=Map.of(),firstGeometryGap=Map.of(),firstOpacityGap=Map.of();\n        Window(String reason){this.reason=reason;}\n        void observe(long frame,Draw draw){\n            if(frame==last)return;if(samples++==0)first=frame;last=frame;\n            if(draw!=null&&draw.frame==frame&&draw.layerCalls>0){\n                layerFrames++;if(draw.quads>0)drawFrames++;if(!draw.cast.isEmpty())castFrames++;\n                minimum=Math.min(minimum,draw.opacity);\n            }else minimum=0;\n        }\n        Map<String,Object> data(){return Map.of(\"first_frame\",first,\"last_frame\",last,\"samples\",samples,\n                \"layer_frames\",layerFrames,\"draw_frames\",drawFrames,\"cast_frames\",castFrames,\"minimum_opacity\",minimum);}\n        void diagnose(long frame,Draw draw,Wire wire){\n            boolean current=draw!=null&&draw.frame==frame;\n            if((!current||draw.layerCalls<1)&&firstLayerGap.isEmpty())firstLayerGap=gap(frame,draw,wire);\n            if((!current||draw.quads==0)&&firstGeometryGap.isEmpty())firstGeometryGap=gap(frame,draw,wire);\n            if((!current||draw.opacity<.749999)&&firstOpacityGap.isEmpty())firstOpacityGap=gap(frame,draw,wire);\n        }\n        private static Map<String,Object> gap(long frame,Draw draw,Wire wire){\n            return Map.of(\"frame\",frame,\"matching_draw\",draw!=null&&draw.frame==frame,\n                    \"draw\",draw==null?Map.of():draw.data(),\"wire\",wireData(wire));\n        }\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd",
+      "first_line": 160,
+      "last_line": 207,
+      "text": "    /** Called only by a passive test mixin at the unchanged decoded-state receiver. */\n    public static void received(SansEyeStateNetwork.State state){\n        if(instance==null)return;var self=instance;self.world();\n        if(self.mc.player==null||self.mc.level==null||state.entityId()!=self.mc.player.getId()\n                ||!state.owner().equals(self.mc.player.getUUID()))return;\n        self.wire=new Wire(state,++self.wireSequence,self.epoch,self.mc.level.getGameTime());\n    }\n    /** Entered by the actual ordinary or Epic Fight player eye layer, never by a test render. */\n    public static void beginLayer(AbstractClientPlayer player,String renderer){\n        if(instance==null||!instance.view||player!=instance.mc.player)return;var self=instance;\n        long frame=SansCastClient.frame();\n        if(self.building==null||self.building.frame!=frame){self.building=new Draw();self.building.frame=frame;}\n        var draw=self.building;draw.layerCalls++;draw.renderer=renderer;draw.player=player.getUUID().toString();draw.tick=player.level().getGameTime();\n        self.pass=new Layer(frame,renderer,player);\n    }\n    public static void endLayer(AbstractClientPlayer player){\n        if(instance!=null&&instance.pass!=null&&instance.pass.player()==player)instance.pass=null;\n    }\n    public static void eye(PoseStack pose,SansEyePulse.Cue cue,double partialTick){\n        if(instance==null||instance.pass==null||instance.building==null||cue==null)return;\n        var draw=instance.building;draw.steady=cue.steady();draw.kind=cue.kind().name();draw.sourceId=cue.sourceId();\n        draw.side=cue.side().name().toLowerCase(Locale.ROOT);draw.opacity=SansEyePulse.opacity(cue,partialTick);\n        draw.head=pose.last().pose().get(new float[16]);\n    }\n    /** Observes the real billboard return after its vertices have entered the production buffer. */\n    public static void billboard(ResourceLocation mask,Vec3 center,double width,int argb,int submitted){\n        if(instance==null||instance.pass==null||instance.building==null||submitted<=0\n                ||!mask.equals(SansEffectTexture.EYE_FLARE.location()))return;\n        var draw=instance.building;draw.quads+=submitted;\n        if(Math.abs(width-.048)<1e-9){draw.coreArgb=argb;draw.center=List.of(center.x,center.y,center.z);}\n    }\n    private static void frame(RenderLevelStageEvent event){\n        if(instance==null||event.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES)return;var self=instance;\n        if(!self.view||self.mc.level==null||self.mc.player==null||self.mc.screen!=null)return;\n        require(self.mc.options.getCameraType()==CameraType.THIRD_PERSON_FRONT,\"Eye fixture lost its actual front camera\");\n        long frame=SansCastClient.frame();var draw=self.building;\n        if(draw!=null&&draw.frame==frame){\n            draw.cast=self.cast();\n            // No submitted vertices is an actual no-eye frame, not a private cue assertion.\n            if(draw.quads==0){draw.kind=\"NONE\";draw.side=\"none\";draw.sourceId=0;draw.steady=false;draw.opacity=0;\n                draw.coreArgb=0;draw.center=List.of();draw.head=new float[0];}\n            self.lastDraw=draw;\n        }\n        if(self.window!=null&&(!self.pulseWindow||self.window.samples>0\n                ||draw!=null&&draw.frame==frame&&draw.quads>0&&!draw.cast.isEmpty())){\n            self.window.observe(frame,draw);\n            self.window.diagnose(frame,draw,self.wire);\n        }\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd",
+      "first_line": 292,
+      "last_line": 334,
+      "text": "    private void select(Host host,SansEyeSettings.Mode mode,SansEyeSettings.Side side,boolean nativeCombat){\n        var expected=new SansEyeSettings(mode,side);\n        host.serverAction(\"set native combat fixture for Eye \"+expected.encode(),player->{vars(player).combatmode=nativeCombat;vars(player).syncPlayerVariables(player);combat=nativeCombat;});\n        host.action(\"send owner Eye commands \"+expected.encode(),()->{\n            wireBefore=wireSequence;commands=List.of(\"hunterappearance eye mode \"+mode.name().toLowerCase(Locale.ROOT),\n                    \"hunterappearance eye side \"+side.name().toLowerCase(Locale.ROOT));\n            commands.forEach(mc.getConnection()::sendCommand);\n        });\n        host.serverAwait(\"owner Eye settings saved \"+expected.encode(),player->{\n            if(!AppearanceProfiles.eyeSettings(player).equals(expected))return false;appliedSettings=player.getData(AppearanceProfiles.SANS_EYE);return true;\n        });\n        host.await(\"decoded Eye settings synchronize \"+expected.encode(),()->matches(expected,nativeCombat));\n    }\n    private boolean matches(SansEyeSettings expected,boolean nativeCombat){\n        if(wire==null||wire.sequence()<=wireBefore||wire.epoch()!=epoch||!appliedSettings.equals(expected.encode()))return false;\n        var state=wire.state();return state.side()==expected.side()&&state.pulses()==expected.mode().allowsPulse(nativeCombat)\n                &&state.steady()==expected.mode().steady(nativeCombat,mastery.equals(\"TRANSCENDENT\"));\n    }\n    private void beginWindow(Host host,String reason){host.action(\"begin rendered Eye window \"+reason,()->{\n        window=new Window(reason);pulseWindow=reason.equals(\"cast-only native pulse\");\n    });}\n    private void capture(Host host,String name,boolean visible,boolean hasCast,BooleanSupplier condition){\n        beginWindow(host,name);arm(host,name,visible,hasCast,condition);host.awaitCapture(PREFIX+name);\n    }\n    private void arm(Host host,String name,boolean visible,boolean hasCast,BooleanSupplier condition){\n        host.armFrameCapture(PREFIX+name,SOURCE,()->ready(name,visible,hasCast)&&condition.getAsBoolean(),()->{\n            captured.add(name);return details(name);\n        });\n    }\n    private boolean ready(String name,boolean visible,boolean hasCast){\n        observeReadiness(name,visible,hasCast);\n        var draw=lastDraw;\n        if(!view||wire==null||window==null||draw==null||draw.frame!=SansCastClient.frame()||window.last!=draw.frame||window.samples<2\n                ||window.layerFrames!=window.samples||draw.layerCalls<1||draw.cast.isEmpty()==hasCast||(draw.quads>0)!=visible)return false;\n        if(hasCast&&payment.isEmpty())return false;\n        if(visible){\n            var state=wire.state();\n            if(draw.coreArgb>>>24==0||draw.center.size()!=3||draw.head.length!=16||draw.opacity<=0\n                    ||!draw.side.equals(state.side().name().toLowerCase(Locale.ROOT))||draw.steady!=state.steady())return false;\n            if(state.steady()&&(draw.opacity<.749999||window.minimum<.749999))return false;\n            if(hasCast&&(draw.sourceId!=(Integer)draw.cast.get(\"id\")||!draw.kind.equals(\"BLASTER\")))return false;\n        }\n        return true;\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd",
+      "first_line": 362,
+      "last_line": 382,
+      "text": "    private static Map<String,Object> wireData(Wire value){\n        if(value==null)return Map.of();var state=value.state();\n        return Map.of(\"sequence\",value.sequence(),\"world_epoch\",value.epoch(),\"received_tick\",value.tick(),\n                \"entity_id\",state.entityId(),\"owner\",state.owner().toString(),\"pulses\",state.pulses(),\"steady\",state.steady(),\n                \"argb\",state.argb(),\"side\",state.side().name().toLowerCase(Locale.ROOT));\n    }\n    /** Included in failure receipts even when no armed Eye framebuffer was accepted. */\n    public static Map<String,Object> diagnostic(){\n        var self=instance;if(self==null)return Map.of(\"planned\",false);\n        var out=new LinkedHashMap<String,Object>();out.put(\"planned\",true);out.put(\"frame\",SansCastClient.frame());\n        out.put(\"view\",self.view);out.put(\"world_epoch\",self.epoch);out.put(\"client_tick\",self.mc.level==null?-1:self.mc.level.getGameTime());\n        out.put(\"screen\",self.mc.screen==null?\"none\":self.mc.screen.getClass().getName());out.put(\"settings\",self.appliedSettings);\n        out.put(\"wire\",wireData(self.wire));out.put(\"last_draw\",self.lastDraw==null?Map.of():self.lastDraw.data());\n        out.put(\"readiness\",Map.copyOf(self.readiness));out.put(\"window_reason\",self.window==null?\"none\":self.window.reason);\n        out.put(\"window\",self.window==null?Map.of():self.window.data());\n        out.put(\"first_window_gaps\",self.window==null?Map.of():Map.of(\"layer\",self.window.firstLayerGap,\n                \"geometry\",self.window.firstGeometryGap,\"steady_opacity\",self.window.firstOpacityGap));\n        var cue=com.huntersandgates.client.appearance.ClientEyeCues.current(self.mc.player);\n        out.put(\"live_cue\",cue==null?Map.of():Map.of(\"kind\",cue.kind().name(),\"age\",cue.age(),\"lifetime\",cue.lifetime(),\n                \"source_id\",cue.sourceId(),\"side\",cue.side().name().toLowerCase(Locale.ROOT),\"steady\",cue.steady(),\"argb\",cue.argb()));\n        return Map.copyOf(out);\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/mixin/SansEyeDrawObservationMixin.java",
+      "git_blob": "5fa51fbd90008a6ea6f0ec73f20b339086a1be64",
+      "first_line": 16,
+      "last_line": 34,
+      "text": "/** Non-canceling observations of the real native player layer and shared eye renderer. */\n@Mixin(value=SansPlayerEyeLayer.class,remap=false)\npublic abstract class SansEyeDrawObservationMixin {\n    @Inject(method=\"render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V\",at=@At(\"HEAD\"))\n    private void huntersgates$beginEyeLayer(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,\n            float swing,float amount,float partial,float age,float yaw,float pitch,CallbackInfo ci){\n        SansEyeClientProbe.beginLayer(player,\"native_humanoid\");\n    }\n    @Inject(method=\"render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V\",at=@At(\"RETURN\"))\n    private void huntersgates$endEyeLayer(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,\n            float swing,float amount,float partial,float age,float yaw,float pitch,CallbackInfo ci){\n        SansEyeClientProbe.endLayer(player);\n    }\n    @Inject(method=\"renderEye\",at=@At(\"HEAD\"))\n    private static void huntersgates$observeEyePose(PoseStack pose,MultiBufferSource buffers,SansEyePulse.Cue cue,\n            double partial,VisualQuality quality,CallbackInfoReturnable<Integer> ci){\n        SansEyeClientProbe.eye(pose,cue,partial);\n    }\n}\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/mixin/SansEyeBillboardObservationMixin.java",
+      "git_blob": "d44c2ac4174413cbf22872e7774242c8c502c5de",
+      "first_line": 16,
+      "last_line": 25,
+      "text": "public abstract class SansEyeBillboardObservationMixin {\n    @Inject(method=\"billboard\",at=@At(\"RETURN\"))\n    private static void huntersgates$observeSubmittedEye(PoseStack pose,MultiBufferSource buffers,ResourceLocation mask,\n            Vec3 center,Vec3 right,Vec3 up,double halfWidth,double halfHeight,int argb,boolean emissive,int light,\n            CallbackInfoReturnable<Integer> ci){\n        SansEyeClientProbe.billboard(mask,center,halfWidth,argb,ci.getReturnValue());\n    }\n}\n\n"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/mixin/SansEyeWireObservationMixin.java",
+      "git_blob": "b9b7a0d0a3a3e6f0ef63d767978092b7351619ae",
+      "first_line": 13,
+      "last_line": 19,
+      "text": "public abstract class SansEyeWireObservationMixin {\n    @Inject(method=\"receive\",at=@At(\"RETURN\"))\n    private static void huntersgates$observeEyeState(SansEyeStateNetwork.State state,CallbackInfo ci){\n        SansEyeClientProbe.received(state);\n    }\n}\n\n"
+    }
+  ],
+  "scope": "Literal numbered source spans, each full source rehashed and bound to the already independently verified complete current head tree. Static read only; no source changes or runtime calls."
+}

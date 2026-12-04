@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "independent_eye_pre_window_preparation_source_peer",
+  "status": "clear_static_scope",
+  "base_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+  "base": {
+    "size_bytes": 37136,
+    "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+    "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+  },
+  "candidate": {
+    "size_bytes": 38192,
+    "sha256": "2e6d41201c117e4c95ba5d25324d399c8204400e266dd94f0f202d536b9d2a1e",
+    "git_blob": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+  },
+  "patch": {
+    "size_bytes": 2732,
+    "sha256": "bc3531801286f704555b40548549fda3b0e4dbb4816393564bdbe5d45c1b674b",
+    "git_blob": "146e86fa33324409279b51871b3692231c9de981"
+  },
+  "preservation_proof_blob": "c5b148144521dcbec1fb9e558a5ee4b39257aaec",
+  "checker_blob": "7239b2d6e48f26bad99c14bb2741ede829d74477",
+  "production_order_review_blob": "0377f8bae1101de146a48132d7c84b9d3fc40d57",
+  "checks": [
+    "Independently fetched/rehashed candidate and patch; exact base is the independently verified current tree leaf. One13-to27-line hunk reconstructs the entire38192-byte candidate and reverses to all37136 original bytes.",
+    "Independent literal removal of the single added helper and reversal of the one await predicate reproduces the entire original file. There is one helper invocation and one declaration.",
+    "The original matches(expected,nativeCombat) remains the first evaluated operand. The new helper is reached only for COMBAT_ONLY with nativeCombat=true; all other mode/combat selections short-circuit before it.",
+    "In the current scenario this is the combat_only_on selection before its existing beginWindow. SAVED is ALWAYS_ON/RIGHT, before-save select still short-circuits the new predicate, and restoreSettings continues to call the unchanged matches directly.",
+    "The helper reads held lastDraw, wire and view/epoch plus the existing frame scalar. It performs no world, server, packet, entity-selection, rendering, target, clock or native-authority query and makes no state writes.",
+    "The draw must be from the current frame with actual layer/quads, no captured cast, and draw tick at least the observed wire tick. Actor UUID/source entity ID, side, steadyBONE, RGB and nonzero bounded alpha, recorded core/head sizes and original .749999 minimum are correlated against that held wire.",
+    "Actual draw provenance remains the unchanged reference-scoped layer/eye/billboard observers. The helper does not manufacture a draw, clear a gap, replace an actor or alter production ClientEyeCues.",
+    "Window allocation, every Window.observe/diagnose call, all started-window samples and monotone minima, ready(), all continuous always_on overlap phases, pulse windows, save/rejoin and cleanup are byte-identical.",
+    "No new step or timeout is added. The same existing decoded-settings wait and its original120-second bound must satisfy both original wire agreement and the new preparation predicate."
+  ],
+  "limits": [
+    "This is preparation synchronization before measurement, not acceptance of a shortened or reset failed window.",
+    "Draw has no wire sequence; actor/frame/tick/value agreement does not prove which packet produced it. Same-tick agreement is not a within-tick ordering trace.",
+    "The old run had28 zero-draw samples with only the first gap retained. This change is not established as a cure for those samples or their unknown causes.",
+    "Only source-byte and static event/actor semantics were checked. No Java compilation, Mixin execution, native run, strict verifier replay, original endpoint or ref/launch action occurred.",
+    "Hosted full original client qualification remains necessary; no production Sans/Phase4/Phase7 feature changes are included."
+  ]
+}

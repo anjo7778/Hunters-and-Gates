@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_native_modern_absence_source_metadata_binding",
+  "spec": {
+    "size_bytes": 1719,
+    "sha256": "c630d93cd75a452b4eb5819a2eb579d4c5b79ad7cdcb1c595d3ef42dcde68bd4",
+    "git_blob": "04830e6f4f935c6ffd1975f95db5da8e5f5e133a"
+  },
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "source_checkout_role": "pull_request_test_merge",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "helper_sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_commit_api": {
+    "size_bytes": 2703,
+    "sha256": "2d7fa5fe71b6f4520577153f81cd0c1dc361ee899cd9ec0e3d526cb3350bcd48",
+    "git_blob": "3f4f184e7a48388f69dc724d9ff208c42cfe9a7c"
+  },
+  "event_head_api": {
+    "size_bytes": 1242,
+    "sha256": "8e77a3ed08bdaee897e3a2b383782da14402f4cc4dcc0af2015060ea80af388b",
+    "git_blob": "d0df0b4f34a8474d3bfc7acfd53ff9675bb1f352"
+  },
+  "original_run_api": {
+    "size_bytes": 14234,
+    "sha256": "a94e69156462f3d940c31776efecf93d63160245b0b41418888e09c8cf21b1cc",
+    "git_blob": "8599a7c7291a0f184b5e6fd6a8fe3ea7a2eac5a2"
+  },
+  "original_jobs_api": {
+    "size_bytes": 51001,
+    "sha256": "6106a6ab7db3dbfb95a7a1ecbf59cb0ec9d19d4083493ead10c32b22fa286988",
+    "git_blob": "49b5be4e3a26a4326ad1c85962b5685d71abd5d8"
+  },
+  "original_artifacts_api": {
+    "size_bytes": 9460,
+    "sha256": "0fce89200c2a22fafa191fc84178870a5355f97e82e90fc6a70ad4236a59ddca",
+    "git_blob": "a3f0ae8e9b50ea382d880e89d7815153e79d74c5"
+  },
+  "original_job": {
+    "run": 47420134157,
+    "attempt": 1,
+    "job": 145346175797,
+    "name": "modern-smoke / native-modern",
+    "conclusion": "failure",
+    "steps": {
+      "full_profile_6": "success",
+      "city_only_isolation_7": "success",
+      "society_absence_8": "failure",
+      "full_restore_9": "skipped",
+      "collector_10": "success",
+      "upload_11": "success"
+    }
+  },
+  "original_artifact": {
+    "id": 15894166469,
+    "name": "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "bytes": 55515,
+    "sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b"
+  },
+  "original_full_log": {
+    "state": "retrieval_failed",
+    "git_blob": null,
+    "bytes": null,
+    "sha256": null,
+    "original_request_count": 1,
+    "endpoint_consumed": true,
+    "retry_allowed": false,
+    "retrieval_receipt_blob": "ad5a3c07c41073d7b1633967c0561cde751a3053",
+    "scope": "The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint."
+  },
+  "canonical_sources": {
+    ".github/workflows/modern-world.yml": {
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    ".github/workflows/powers.yml": {
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    "addon/build.gradle": {
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    "tools/fetch_addon_dependencies.py": {
+      "size_bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+    }
+  },
+  "source_tuple_matches": true,
+  "selected_originals": [
+    [
+      "without-society.xml",
+      "original-without-society.xml.gz",
+      8388608,
+      "original_society_absence_native_report",
+      "utf8_xml"
+    ],
+    [
+      "source.json",
+      "original-source.json.gz",
+      8388608,
+      "original_collector_source_record",
+      "utf8_json"
+    ],
+    [
+      "full-native.xml",
+      "original-full-native.xml.gz",
+      8388608,
+      "original_full_profile_native_report",
+      "utf8_xml"
+    ],
+    [
+      "full-terrain-cost.json",
+      "original-full-terrain-cost.json.gz",
+      8388608,
+      "original_full_profile_terrain_cost",
+      "utf8_json"
+    ],
+    [
+      "full-coarse-survey-cost.json",
+      "original-full-coarse-survey-cost.json.gz",
+      8388608,
+      "original_full_profile_coarse_survey_cost",
+      "utf8_json"
+    ],
+    [
+      "without-society-terrain-cost.json",
+      "original-without-society-terrain-cost.json.gz",
+      8388608,
+      "original_absence_profile_terrain_cost",
+      "utf8_json"
+    ],
+    [
+      "without-society-coarse-survey-cost.json",
+      "original-without-society-coarse-survey-cost.json.gz",
+      8388608,
+      "original_absence_profile_coarse_survey_cost",
+      "utf8_json"
+    ],
+    [
+      "full-weapon-funds-observations.log",
+      "original-full-weapon-funds-observations.log.gz",
+      262144,
+      "original_full_profile_bounded_funds_observations",
+      "utf8_text"
+    ],
+    [
+      "without-society-weapon-funds-observations.log",
+      "original-without-society-weapon-funds-observations.log.gz",
+      262144,
+      "original_absence_profile_bounded_funds_observations",
+      "utf8_text"
+    ],
+    [
+      "weapon-funds-retention.json",
+      "original-weapon-funds-retention.json.gz",
+      1048576,
+      "original_collector_retention_record",
+      "utf8_json"
+    ]
+  ],
+  "collector_path_derivation": {
+    "workflow": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    "source_record": [
+      43,
+      43
+    ],
+    "xml_copies": [
+      44,
+      49
+    ],
+    "profile_names": [
+      "full",
+      "without-society"
+    ],
+    "cost_copy_loop": [
+      107,
+      111
+    ],
+    "funds_log_destinations": [
+      112,
+      114
+    ],
+    "retention_json": [
+      115,
+      118
+    ],
+    "upload_root": [
+      123,
+      126
+    ],
+    "all_possible_outputs_selected": 10
+  },
+  "archive_limits_source": {
+    "spec": "3bdfbdcd399e3b264ca42b366390713df4040270",
+    "lane": "native-modern",
+    "role": "evidence",
+    "bounds": {
+      "zip_bytes_max": 134217728,
+      "member_bytes_max": 33554432,
+      "expanded_bytes_max": 536870912,
+      "members_max": 1024
+    }
+  },
+  "checks": {
+    "run": true,
+    "job": true,
+    "step6_success": true,
+    "step7_success": true,
+    "step8_failure": true,
+    "step9_skipped": true,
+    "artifact": true,
+    "merge_and_parent_order": true,
+    "run_terminal_not_required": true,
+    "original_endpoint_requests": 0
+  },
+  "scope": "Source and actual terminal metadata only. The failing absence testcase and cause have not been recovered. No original log/ZIP request, replay, native execution, ref or launch occurred during preparation."
+}

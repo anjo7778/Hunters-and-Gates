@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "original_windows_reader_log_custody",
+  "owner": "/root",
+  "run_id": 47441155354,
+  "job_id": 145418923096,
+  "attempt": 1,
+  "head": "4517f1e6eafa26232eebf45629cab0ca00ac0b22",
+  "terminal_metadata": "4e4760e8c6d6b6fc4c645c08eddf89236820fd75",
+  "intent": "334ea6c9c6758c6d2986a282f21825230d056c84",
+  "consumed_ledger": "c7ac06ec8746f6c05504259b144faf25cb0dfc1e",
+  "original_log": {
+    "state": "present",
+    "git_blob": "304e08c0e7fae8635c238b84d45e3b74b8462f96",
+    "bytes": 528320,
+    "sha256": "7082328272a756807953b68c7564d02d99988a8472735ddf9d6f93af230b6ced"
+  },
+  "exact_readback_before_analysis": true,
+  "leading_bom_preserved": true,
+  "line_endings_preserved": true,
+  "original_requests": 1,
+  "retry_allowed": false,
+  "artifact_original_request_by_root": 0
+}

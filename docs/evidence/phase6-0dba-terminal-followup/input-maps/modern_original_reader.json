@@ -1,0 +1,98 @@
+[
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "54859e7868f29ab18ca97aa85c1bd69d951ffb38"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/inspect_original_modern_absence.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5d0b4adb18febf61031e665c933e535b796e9692"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/workflow-template.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5110c1bcb868cb27a0ac7a01cab78ea41e6abd74"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/terminal-spec.ready-false.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "04830e6f4f935c6ffd1975f95db5da8e5f5e133a"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/decode_original_modern_absence.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b0095d200902a70c5073fee79535d9f596326a54"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/decoder-contract.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d552c68274c33568a1a7512f211f4f8029956461"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/exact-source-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "01dcd8bafa8de14a3e500236ea293fbbdbb3c2c8"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2810e85f446aab4cdf12eaa0cfc487f68e19c615"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/author-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "13f47b92cedec90290ca429771001653f71d6ae4"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/native-peer.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4ad67595e2bc85a65ca613f9529aefdf079bc50a"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/native-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c13b5680106e178a35f36280ec4434856c4dd290"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/original-run-api.preparation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8599a7c7291a0f184b5e6fd6a8fe3ea7a2eac5a2"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/original-jobs-api.preparation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "49b5be4e3a26a4326ad1c85962b5685d71abd5d8"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/original-artifacts-api.preparation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a3f0ae8e9b50ea382d880e89d7815153e79d74c5"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/original-source-commit-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3f4f184e7a48388f69dc724d9ff208c42cfe9a7c"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-modern-absence-inspection/original-head-commit-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d0df0b4f34a8474d3bfc7acfd53ff9675bb1f352"
+  }
+]

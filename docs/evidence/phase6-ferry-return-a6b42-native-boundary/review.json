@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_return_admission_exit_and_floor_boundary",
+  "status": "source_boundary_established_actual_call_and_boat_floor_state_unobserved",
+  "source_commit": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "source_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "baseline_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "baseline_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "original_log": {
+    "size_bytes": 1004118,
+    "sha256": "598fb08c84290cca662fc9ccb1d03ccfca99db0365c846d03928b047c72a580c",
+    "git_blob": "072e4c8c471c37ea5c954ec8b523174a02a09b75"
+  },
+  "source_selection_blob": "f59470dcd989d98657119f0b265dfaec75611696",
+  "literal_selection_blob": "184c86ab6a9c93b4d6ec5e5d52329ef2a3184d08",
+  "sources": {
+    "guard": {
+      "size_bytes": 8402,
+      "sha256": "8913b8e48823c95978c62e8a433d9d6d3aea935417a71cb24cfd82db9a732542",
+      "git_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+    },
+    "packet_mixin": {
+      "size_bytes": 1083,
+      "sha256": "e891d6cd41ccd9fa7e76438a62db4d2ed7271e5ec8273cdff92cbf85d05de49c",
+      "git_blob": "1ecaab79114e9671fc0f0f407baf9e2798333c62"
+    },
+    "passenger_network": {
+      "size_bytes": 1996,
+      "sha256": "60095e3bba5f5c84951d6ea05fcef1ad95bf257d52fad167eec670b032f79cf6",
+      "git_blob": "9e2f4fd54d468d89d778225ad4fc196533a50202"
+    },
+    "passenger_client": {
+      "size_bytes": 1779,
+      "sha256": "23d32e887341209d94164aead341270d9c6e4cdd0ab696188c8bf1ea039268f0",
+      "git_blob": "15587756fc00671e14f5510018c749f076b7b2f5"
+    },
+    "transport_service": {
+      "size_bytes": 46829,
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+    },
+    "controller": {
+      "size_bytes": 124638,
+      "sha256": "7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5",
+      "git_blob": "b69168a474e6515d86a83573c27d42175ff4fd41"
+    },
+    "rail_observer": {
+      "size_bytes": 32725,
+      "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+      "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+    }
+  },
+  "findings": [
+    {
+      "id": "corrected_original_sequence",
+      "basis": "Saved original lines3484/3486/3488",
+      "fact": "Return sample55 records player[2954.866209742835,64,-1574.2080317405841] beside selected native oak_boat_medium_two_level doorway target[2954.875,64.05,-1574.1875], vehicle-2490113850556007274, door_multiplier1, movingfalse and platform_validtrue. Sample56 records playerY59.995018787895816/below water, door_multiplier-1, movingfalse and native_doors_opentrue. Sample57 still has movingfalse, with native_doors_openfalse.",
+      "limit": "Do not collapse the lost positive multiplier, height loss and later movement into one simultaneous departure/fall observation. Cached server fleet rows have their own older server ticks."
+    },
+    {
+      "id": "native_door_is_not_floor_or_admission",
+      "basis": "Controller479–555,627–639",
+      "fact": "The controller selects from the actual cached model doorways after original itinerary/open/stopped/platform predicates. It aims at the transformed doorway center with minY+.05 and applies ordinary yaw/forward/jump. FERRY has no rail or air supported-path guide in this branch.",
+      "limit": "Near-equality to the doorway-center target and native platform validity do not prove a full-footprint floor, native local rider state, packet dispatch, server acceptance or continued interior support. Below-player air alone does not prove absence of a native vehicle floor."
+    },
+    {
+      "id": "ferry_uses_guard",
+      "basis": "TransportService464–466; MtrPassengerPacketMixin13–19; MtrTicketGuard22–70",
+      "fact": "FERRY is a native transport mode. The existing packet mixin authenticates managed native passenger updates using the same MtrTicketGuard. Passenger identity/controls and ticket checks precede the original grouped route/platform/door guard. A dismount record returns true earlier; an already-materialized ticket can return based on its existing vehicle identity before the new-boarding door guard.",
+      "limit": "The actual received packet and trip-materialization branch are not recorded by these samples. No observed guard refusal is established."
+    },
+    {
+      "id": "closed_door_is_one_group_operand",
+      "basis": "MtrTicketGuard54–62",
+      "fact": "For the original unmaterialized boarding path, the grouped guard rejects on unavailable route, early departure cycle, missing/unready origin, excessive64-block distance, wrong current platform, door_multiplier<=0, missing/wrong destination platform, or both current/next route mismatch.",
+      "limit": "A client sample of multiplier-1 later in time does not prove the server evaluated that value, reached that branch, or rejected for that operand."
+    },
+    {
+      "id": "reject_and_exit_are_distinct",
+      "basis": "MtrTicketGuard72–90",
+      "fact": "reject attempts platform exit only when it finds the selected fleet vehicle with positive door multiplier and a matching current platform. Regardless of whether that attempted platform exit succeeds, reject then invokes native updateRidingEntity(true) and sends the first-party Exit. exit itself additionally requires a loaded boarding chunk, commissioned facility and collision-free platform volume before its dismount update, Exit and teleport.",
+      "limit": "No actual reject/exit call or return is retained for this boat sequence. This source cannot turn the water position into evidence of a delivered Exit or a failed exit relocation."
+    },
+    {
+      "id": "client_exit_scope",
+      "basis": "TransportPassengerNetwork20–29; TransportPassengerClient14–30",
+      "fact": "The server Exit transports the signed vehicle ID. Client code calls native stopRiding only if its current native ID matches that ID; if native state is then0, it clears the pending absolute-position replay. A different current vehicle is left alone.",
+      "limit": "The supplied rows do not contain this callback or its native result. A negative vehicle ID is valid data, not a dismount sentinel; the native unmounted ID here is0."
+    },
+    {
+      "id": "independent_client_native_boundary",
+      "basis": "Pinned VehicleRidingMovement source selection: startRiding offsets0–119; stopRiding0–16; movePlayer824–845",
+      "fact": "The pinned client startRiding checks canMountOn and containment in the actual passed AABB list before storing local riding fields. Native stopRiding sends a dismount update and clears IDs. The native movePlayer method also has a local clear path when its collected clamp candidates are empty.",
+      "limit": "These are possible native paths, not observed calls in this run. This review did not establish which list/cuboids or local coordinates were evaluated for the boat at failure."
+    },
+    {
+      "id": "separate_client_and_server_success",
+      "basis": "Controller479–498,316–327",
+      "fact": "FERRY keeps the bounded native wait. The controller's local riding shortcut still requires the separately obtained server native rider identity, followed by the original explicit trip-materialization and simulator.isRiding check before the boarded view/capture.",
+      "limit": "The current sample reaches door-selection diagnostics, not a retained successful authoritative boarding result. The report reader may recover additional native-wait history, but cannot create a missing actual-call trace."
+    },
+    {
+      "id": "rail_observer_excludes_boat",
+      "basis": "Controller482–486 and RailPassengerProtocolObservation67–74",
+      "fact": "The controller supplies rail=false for FERRY. The observer explicitly clears active when !rail, even if its optional property is enabled; its actual-call capture therefore does not arm for this BOAT context.",
+      "limit": "Absence of rail protocol events cannot distinguish a boat request that was never sent from an accepted/rejected request or an Exit."
+    },
+    {
+      "id": "available_model_limit",
+      "basis": "Retained selected-native-assets ae514732 and floor handoff424747645",
+      "fact": "The runtime model ID oak_boat_medium_two_level and actual doorway bounds[-1.5,1,-1,-1.125,1,.75] are recorded. The previously bound17-asset/floor reconstruction is specifically light_rail_3r_rht, not the boat.",
+      "limit": "No already-bound complete oak boat model/position/FLOOR-cuboid reconstruction was found among these retained inputs. Do not apply the Metro12-floor geometry, guess a .bbmodel path or infer the boat floor union from the zero-height doorway box."
+    }
+  ],
+  "rail_observer_exact_excerpt": {
+    "first_line": 67,
+    "last_line": 74,
+    "text": "    public static void select(boolean rail,LocalPlayer actor,UUID ticket,String journey,int leg,\n                              long vehicle,int car,String model){\n        if(!ENABLED||closed)return;\n        try{\n            synchronized(LOCK){\n                if(closed)return;\n                if(!rail||actor==null||ticket==null||vehicle==0||car<0){active=null;return;}\n                String player=actor.getUUID().toString(),paid=ticket.toString();\n"
+  },
+  "native_pin": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "size": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "prior_pinned_protocol_binding": "a997bff08227a2f61d37b54ad8710eca0ba5a935",
+  "prior_pinned_methods": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5",
+  "model_scope_inputs": {
+    "floor_handoff": "42474764551e5365576df015e93d58e7673d8cef",
+    "selected_assets": "ae514732c31f7342746c5b9dbba888515789e831",
+    "selected_model": "light_rail_3r_rht"
+  },
+  "conclusion": "The actual samples prove lost client door eligibility and water-height loss while the fleet is still sampled stationary. They do not establish an admission rejection, Exit delivery, native floor-clear event or exact boat-floor cause. No behavior correction is proposed from this source-only subtask.",
+  "limits": [
+    "Only immutable saved Git sources/disassembly and the already-preserved original log were read.",
+    "No original log endpoint, ZIP/JAR/native artifact download, new class extraction, native/JVM execution, source edit, ref change or launch.",
+    "No duplicated native original retrieval and no new model recovery requested.",
+    "The main CI analyst owns complete chronology; the client/root-owned original report reader owns further retained report/frame evidence."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "original_helper_job_log_custody_receipt",
+  "owner": "/root",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47444833166,
+  "job_id": 145431515539,
+  "head": "3ed1758c518017f37332f231415f6c3796dd5baf",
+  "attempt": 1,
+  "terminal": "8c07dcc7d9fc604654c0800daacdc1d5a90f13fc",
+  "intent": "394697c3afbcb0766131780f22e13355b6c1cb48",
+  "consumed_before_request": "5a9dbb52bef8e4a587a22e450fdee52a5b313b29",
+  "requests": 1,
+  "no_retry": true,
+  "result_state": "saved_whole_utf8_before_analysis",
+  "identity": {
+    "size_bytes": 2266164,
+    "sha256": "9ab5e359955694e8efae4baeb2781ad73a73340380cb0a7d8f47d05b8a99d31c",
+    "git_blob": "bc0ba762f34f392249267ff81816ed5328279738"
+  },
+  "whole_readback_exact": true,
+  "BOM_and_line_endings_preserved": true,
+  "native_acceptance_granted": false
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "windows_original_reader_run_registration",
+  "observed_at_utc": "2026-12-04 22:48:53 UTC",
+  "commit": "4517f1e6eafa26232eebf45629cab0ca00ac0b22",
+  "tree": "cddd4c16db60bd0f8e14e98c188660f26301c8c0",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "launch_intent": "68268c40ce2813bf3738e12be88604c254083aaf",
+  "branch_readback": "3a98779830001b7dbfc898d26a358912eeccdba6",
+  "run": {
+    "id": 47441155354,
+    "head_sha": "4517f1e6eafa26232eebf45629cab0ca00ac0b22",
+    "head_branch": "diagnostic/phase6-0dba-windows-core-inspection-20261204",
+    "path": ".github/workflows/phase6-0dba-windows-core-inspection.yml",
+    "event": "push",
+    "run_attempt": 1,
+    "status": "queued",
+    "conclusion": null,
+    "pull_requests": []
+  },
+  "job": {
+    "id": 145418923096,
+    "name": "inspect-original-failed-windows-npc",
+    "status": "queued",
+    "conclusion": null,
+    "run_id": 47441155354,
+    "logs_url": null,
+    "steps": null
+  },
+  "original_log_owner": "/root",
+  "original_log_state": "unconsumed until terminal",
+  "original_zip_budget_reserved": 15893564932,
+  "native_acceptance_granted": false
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_return_reader_complete_tree_and_fill_proof",
+  "plan": {
+    "size_bytes": 3278117,
+    "sha256": "5d1cfb8c201a21199319e05d3cecca1098af8ac334dea5ba5c620b18a2e2a100",
+    "git_blob": "84df61794e3e74e2f2bb84a6b4ef3429d0226096"
+  },
+  "inputs": {
+    "base_commit": {
+      "size_bytes": 1229,
+      "sha256": "d42d305205730d622250cd6567fcad68bdf8d2a3deba9842c9433b4937337513",
+      "git_blob": "87f424c8fca5bd579b2976552eac4191eabcbcc8"
+    },
+    "candidate_commit": {
+      "size_bytes": 1228,
+      "sha256": "adfaa35d65dd38b200958c8f5a12afce216de00374ded14c6df17ed4502039e1",
+      "git_blob": "955e5281831fb941a162f389947b972706bb6f2e"
+    },
+    "base_tree": {
+      "size_bytes": 2421136,
+      "sha256": "bbd69d775e9c2834f3ad7d79e7c0acc282af5ea7330e45a27057bddb123602e4",
+      "git_blob": "2dabb9d17383199e1f8e4af5835cec0f4195a32f"
+    },
+    "candidate_tree": {
+      "size_bytes": 2421416,
+      "sha256": "317581e3ca2489380b23a399c9a234fa5316e7d6596274100a64c3affd66bf7e",
+      "git_blob": "c2c4e2d805e242b20510fb9fe451d97c10a57be3"
+    },
+    "ready_workflow": {
+      "size_bytes": 33230,
+      "sha256": "39d264b20923ad511fc9be8259db19ff5c51914040f976ba736338dc5ec1f94b",
+      "git_blob": "268705c406809fcfecfe49e276123f46e4caf0a4"
+    },
+    "ready_spec": {
+      "size_bytes": 1578,
+      "sha256": "e0c5ed422bd82f8d9c8320ac16da0020346e737372efa8bfa1ae5d6a49062b8a",
+      "git_blob": "76f86e132ee20c0859767abff7fae2cffe9d623c"
+    },
+    "template_workflow": {
+      "size_bytes": 33231,
+      "sha256": "ef6b25379168aab668c7075a9e318e5016a44abe4e281b4a44eeaaea8be63d75",
+      "git_blob": "bc36508010d86dd033742f723635884e9f640977"
+    },
+    "template_spec": {
+      "size_bytes": 1579,
+      "sha256": "8ab0c245a58c8d5e5114f77554b7e219c1f471e9465e063515f041d1ae5685af",
+      "git_blob": "6b5aa6a2056c0b8419f15a0e728376ced24dcf1d"
+    },
+    "producer": {
+      "size_bytes": 25395,
+      "sha256": "0317c78830ebaff297d7d577ca315e89a27d07f647ab05723a9ebaa2103b4591",
+      "git_blob": "5a7f618454a9a79218f64f1e338b00d6e69571ae"
+    }
+  },
+  "candidate": "3ed1758c518017f37332f231415f6c3796dd5baf",
+  "tree": "49c534fe1d5fd2f572db316f11f5a320e922401d",
+  "ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "details": {
+    "base": {
+      "leaves": 7505,
+      "directories_including_root": 941,
+      "all_actual_tuples_match": true,
+      "all_directory_hashes_reencoded": true,
+      "api_untruncated": true,
+      "root": "eafe1d4addeb8996501a2e5364d3bed31dedbbef"
+    },
+    "candidate": {
+      "leaves": 7506,
+      "directories_including_root": 941,
+      "all_actual_tuples_match": true,
+      "all_directory_hashes_reencoded": true,
+      "api_untruncated": true,
+      "root": "49c534fe1d5fd2f572db316f11f5a320e922401d"
+    }
+  },
+  "preserved_base_leaves": 7505,
+  "added": [
+    {
+      "path": ".github/workflows/phase6-ferry-return-boarding-inspection.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "268705c406809fcfecfe49e276123f46e4caf0a4"
+    }
+  ],
+  "changed": [],
+  "removed": [],
+  "existing_workflows_preserved": 20,
+  "production_leaves_preserved": 2654,
+  "nine_actual_canonical_pins_verified": true,
+  "ready_only_fill": true,
+  "full_producer_embedding_exact": true,
+  "original_acquisition_or_log_request": false,
+  "ref_or_launch_action": false
+}

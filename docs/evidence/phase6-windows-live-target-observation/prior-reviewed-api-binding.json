@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "core_live_target_actual_call_and_optional_profile_binding",
+  "manifest": "4bb806526548afddbbf8515cf765cb6bb27ada0d",
+  "exact_existing_sources": [
+    {
+      "name": "NpcAegisEscrow",
+      "size_bytes": 19653,
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+    },
+    {
+      "name": "NativeAegisDiscovery",
+      "size_bytes": 22626,
+      "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+      "git_blob": "5417125541833abf18c2217062576a75a232580b"
+    },
+    {
+      "name": "TournamentHunterTargetMixin",
+      "size_bytes": 950,
+      "sha256": "297e3675e7bde8836203740e61c563f2ab4952463d44b02aef1989bb966d068c",
+      "git_blob": "5b648e23f02218fa2fbb1be0575c425a0c5d8075"
+    },
+    {
+      "name": "native_combat_disassembly",
+      "size_bytes": 191123,
+      "sha256": "465abd30a908d88b00499cfb0f850b72f1cbc7169d5d52d20e236c69ca5905fb",
+      "git_blob": "97d6733bb69f61d2c75b58269259cf5f9f05c878"
+    }
+  ],
+  "prior_actual_call_peer": "9357972e9a2f9451f40fcc181943036d6efe2a11",
+  "prior_actual_call_second_peer": "2285cc8ec2e7efec2c0c15b59bd440e280285b07",
+  "actual_existing_operations": [
+    {
+      "owner": "net/solocraft/entity/HunterEntity",
+      "method": "getTarget",
+      "descriptor": "()Lnet/minecraft/world/entity/LivingEntity;",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "required_sites": 4,
+      "change": "Original operation and its returned value remain unchanged; existing target(UUID) observer additionally retains the exact returned reference in the active Call."
+    },
+    {
+      "owner": "net/minecraft/world/entity/LivingEntity",
+      "method": "isAlive",
+      "descriptor": "()Z",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "required_sites": 2,
+      "change": "Original operation called once; identical boolean returned. Existing fact('target_alive') is retained; the first actual true result may capture held-reference scalar facts."
+    }
+  ],
+  "setter_target": {
+    "owner": "net/minecraft/world/entity/Mob",
+    "method": "setTarget",
+    "descriptor": "(Lnet/minecraft/world/entity/LivingEntity;)V",
+    "new_wrapper": "@WrapMethod(...,require=1); mapped vanilla target; exact original receiver supplied by the instance method, original argument forwarded once, original normal/exception result preserved by try/finally",
+    "original_production_injection": {
+      "git_blob": "5b648e23f02218fa2fbb1be0575c425a0c5d8075",
+      "text": "package com.huntersandgates.society.mixin;\n\nimport com.huntersandgates.tournament.TournamentService;\nimport net.minecraft.world.entity.LivingEntity;\nimport net.minecraft.world.entity.Mob;\nimport net.solocraft.entity.HunterEntity;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.injection.At;\nimport org.spongepowered.asm.mixin.injection.Inject;\nimport org.spongepowered.asm.mixin.injection.callback.CallbackInfo;\n\n/** Native identity maintenance cannot erase the pair owned by an active arena bout. */\n@Mixin(Mob.class)\npublic abstract class TournamentHunterTargetMixin {\n    @Inject(method = \"setTarget\", at = @At(\"HEAD\"), cancellable = true)\n    private void huntersgates$retainSanctionedTarget(LivingEntity target, CallbackInfo callback) {\n        if (target == null && (Object) this instanceof HunterEntity hunter\n                && TournamentService.opponents(hunter, hunter.getTarget())) callback.cancel();\n    }\n}\n"
+    },
+    "pinned_native_invocation_examples": [
+      {
+        "first_line": 1495,
+        "last_line": 1502,
+        "text": "     730: invokestatic  #168                // Method com/nexshey/huntersociety/combat/HunterVisibilityManager.canDetect:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Z\n     733: ifeq          742\n     736: aload         10\n     738: aload_1\n     739: invokevirtual #774                // Method net/minecraft/world/entity/Mob.setTarget:(Lnet/minecraft/world/entity/LivingEntity;)V\n     742: goto          699\n     745: aload_1\n     746: new           #308                // class net/minecraft/world/effect/MobEffectInstance\n"
+      },
+      {
+        "first_line": 2429,
+        "last_line": 2438,
+        "text": "      68: aload_0\n      69: aload         4\n      71: invokestatic  #168                // Method com/nexshey/huntersociety/combat/HunterVisibilityManager.canDetect:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)Z\n      74: ifne          80\n      77: goto          10\n      80: aload_0\n      81: aload         4\n      83: invokevirtual #174                // Method net/solocraft/entity/HunterEntity.setTarget:(Lnet/minecraft/world/entity/LivingEntity;)V\n      86: aload         4\n      88: areturn\n"
+      }
+    ],
+    "limit": "Existing production injection and retained pinned-native call descriptors establish the original API shape. No new class decoding, transformed-method inspection, Mixin application or Java compilation is claimed. Cancellable original injections can return normally without accepting the supplied argument; the diagnostic explicitly reports an attempt, not accepted target state."
+  },
+  "optional_profile": {
+    "unchanged_required_mods": {
+      "git_blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "first_line": 25,
+      "last_line": 37,
+      "text": "config=\"huntersgates.game_test.landmark.mixins.json\"\nrequiredMods=[\"slrdungeons\"]\n\n[[mixins]]\nconfig=\"huntersgates.game_test.workshop_restart.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrforge\"]\n\n[[mixins]]\nconfig=\"huntersgates.judgment-tests.mixins.json\"\n\n[[mixins]]\nconfig=\"huntersgates.game_test.npc_core_observation.mixins.json\"\nrequiredMods=[\"hunter_society\"]\n"
+    },
+    "unchanged_compile_exclusion": {
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "first_line": 132,
+      "last_line": 150,
+      "text": "sourceSets {\n    test { java.srcDir 'src/testSupport/java' }\n    gameTest {\n        java.srcDir 'src/testSupport/java'\n        java.srcDir 'src/nativeTestSupport/java'\n        java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)\n        // This separate smoke exercises the real optional-dependency contract.\n        if (withoutSociety) {\n            java.exclude '**/NativeSociety*GameTests.java'\n            java.exclude '**/NativeWeaponFundsObservation.java'\n            java.exclude '**/NativeTransportCityLifeGameTests.java'\n            java.exclude '**/NativeTransportNpcMtrGameTests.java'\n            java.exclude '**/NativeTransportDispatchGameTests.java'\n            java.exclude '**/NativeTransportWorldEventGameTests.java'\n            java.exclude '**/NativeTransportHunterCityTravelGameTests.java'\n            java.exclude '**/NativeTransportRecoveryGameTests.java'\n            java.exclude '**/NativeTransportAircraftGameTests.java'\n            java.exclude '**/NativeTransportOwnershipGameTests.java'\n        }\n"
+    },
+    "new_file": "NativeSocietyCoreTargetObservationGameTests.java",
+    "plugin": "Existing genuine-NPC property gates all mixins; new setter additionally requires huntersgates.npcCoreTargetAssignments. Existing requiredMods=[hunter_society] prevents this config in absence runtime. New NativeSociety*GameTests filename follows the existing withoutSociety compile exclusion. No build.gradle or TOML edit.",
+    "runtime_property": "Only the fresh NPC JavaExec runtime step receives JAVA_TOOL_OPTIONS=-Dhuntersgates.npcCoreTargetAssignments=true. This is independent of Gradle -D forwarding; original genuine-NPC task keeps its existing child property."
+  },
+  "getter_scope": {
+    "captured_after_actual_result": [
+      "Entity UUID",
+      "registry entity type and Java class name",
+      "tickCount",
+      "position",
+      "removed flag and removal enum",
+      "Java reference equality against already-held original fixture objects"
+    ],
+    "not_called": [
+      "target requery",
+      "isAlive re-evaluation",
+      "target setter from observer",
+      "world/entity/chunk lookup",
+      "npcParty/npcCoreOwner or other authority predicate",
+      "NBT getPersistentData or save callback",
+      "native or wall clock"
+    ],
+    "provenance": "Explicitly unavailable. No noninitializing existing-field accessor for unknown-target NBT was bound in preserved inputs.",
+    "stack": "Java21 StackWalker current-thread snapshot only, capped before traversal to eight frames and at most32 requests; no cross-thread suspension, native simulation tick, wait or scheduling."
+  },
+  "lifecycle": {
+    "arm": "Only the unchanged existing fixture arm site passes additional already-held boss/player/helper references. Successful held-context copy is flagged; failure leaves relations unavailable and retains the original observer.",
+    "live": "One attempt after the first actual true target-alive return within the original first256 escrow calls; retained independently of later success/failure. Body tick values are existing call entry / setter entry reads, not a new clock or equality guarantee.",
+    "setter": "Exact original watched body and arming thread only; all later nonnull attempts after first32 or after live snapshot are counted but not reconstructed. Null calls are count-only. Last captured attempt may be older than intervening uncaptured/null operations.",
+    "close": "Existing finish/finally/close remains authoritative. Added original actor/helper references and last assignment token clear on close; first-live record contains scalar/value data only. The existing Call is removed in finally. No asynchronous observer callback."
+  },
+  "bounds": {
+    "existing_escrow_calls": 256,
+    "held_helper_references": 16,
+    "nonnull_setter_stack_requests": 32,
+    "frames_per_stack": 8,
+    "frame_characters": 128,
+    "retained_setter_tokens": 1,
+    "live_target_records": 1,
+    "live_target_utf8_bytes": 4096,
+    "live_target_max_line_characters": 512,
+    "existing_collection_utf8_bytes": 8192,
+    "existing_collection_max_line_characters": 512
+  },
+  "limits": [
+    "Observer CPU/allocation and stack traversal may perturb execution; all work and retained storage are bounded.",
+    "Helper index -1 means no match among the at-most16 retained helper references, not proof against omitted helpers.",
+    "A stack is a captured call path for a setter attempt, not proof of semantic target ownership or source of every future assignment.",
+    "Uncaptured/failed/oversized records are explicit; no fallback requery or retry is introduced.",
+    "Unchanged genuine actor, original spawn/custody assertions, 4000 bound, target clearing, movement, geometry, loading and native behavior remain the acceptance requirements."
+  ]
+}

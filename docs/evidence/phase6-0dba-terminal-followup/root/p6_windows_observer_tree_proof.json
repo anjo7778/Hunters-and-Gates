@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "root_windows_target_observer_full_recursive_tree_proof",
+  "plan_blob": "33165d50360766e1768931cc9b6ba3c5959f294f",
+  "base_commit": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+  "base_tree": "2975be1ce61fe52ab91483f32fdf7ef2bffcf431",
+  "candidate_commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "candidate_tree": "27f7ccca1e77e7d4198544d48543b4c6ac2fce5d",
+  "ordered_parents": [
+    "333fb42b5c18312a88e1e7d1d9249a1efce7fe25"
+  ],
+  "base_leaf_count": 7505,
+  "candidate_leaf_count": 7507,
+  "directory_count_including_root": 941,
+  "preserved_leaf_count": 7500,
+  "replaced_leaf_count": 5,
+  "added_leaf_count": 2,
+  "removed_leaf_count": 0,
+  "every_actual_leaf_path_mode_type_SHA_exact": true,
+  "every_actual_directory_and_root_reencoded": true,
+  "recursive_API_untruncated": true,
+  "actual_ordered_parents_and_tree_exact": true,
+  "all2654production_leaves_and20existing_workflows_exact": true,
+  "original_one_time_initial_placement_and_original_native_rules_preserved": true,
+  "complete_original_windows_job_except_one_NPC_observation_env_exact": true,
+  "branch_created": false,
+  "native_acceptance_granted": false
+}

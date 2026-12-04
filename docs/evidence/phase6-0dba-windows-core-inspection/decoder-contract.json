@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "baseline_decoder": {
+    "size_bytes": 25271,
+    "sha256": "fd3ddafbf6211389979ea56fbbe998e63de5bb4609ba294105c6d5e9117090e1",
+    "git_blob": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+  },
+  "utility_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+  "gzip_wrapper_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+  "pako_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+  "producer": {
+    "size_bytes": 23888,
+    "sha256": "c42bda56d0b95f23753f4da7a264591345b53d486910b193e3785e6d1405b703",
+    "git_blob": "a974ab414970d5bf2263640083d34a95a3c6bdab"
+  },
+  "workflow": {
+    "size_bytes": 31439,
+    "sha256": "6e0bbbec98aa6bd4682a0b582264e96ada1e0012ff00166ec71aa88042bf15ae",
+    "git_blob": "9bc030779371a034588f5b9075142355304c8139"
+  },
+  "spec": {
+    "size_bytes": 1604,
+    "sha256": "55ddad9fede1fe56c8eb91cc5c8f081571982d6099963e9f674073988e097f2f",
+    "git_blob": "013504891c4a146c67e5de0435eb9e2a487a1243"
+  },
+  "selected": [
+    [
+      "npc-aegis-acquisition/native.xml",
+      "original-npc-native.xml.gz",
+      8388608,
+      "original_native_report",
+      "utf8_xml"
+    ],
+    [
+      "npc-aegis-acquisition/evidence.json",
+      "original-npc-evidence.json.gz",
+      8388608,
+      "original_success_evidence_if_present",
+      "utf8_json"
+    ],
+    [
+      "npc-aegis-acquisition/fresh-world.marker",
+      "original-npc-fresh-world.marker.gz",
+      8388608,
+      "original_fresh_world_marker",
+      "utf8_text"
+    ],
+    [
+      "npc-aegis-acquisition/source-manifest.json",
+      "original-npc-source-manifest.json.gz",
+      8388608,
+      "original_source_manifest",
+      "utf8_json"
+    ],
+    [
+      "npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt",
+      "original-npc-acquired-inventory.nbt.gz",
+      8388608,
+      "original_native_receipt_if_present",
+      "binary_nbt"
+    ],
+    [
+      "npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt",
+      "original-npc-funded-escrow.nbt.gz",
+      8388608,
+      "original_native_receipt_if_present",
+      "binary_nbt"
+    ],
+    [
+      "npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt",
+      "original-npc-restored-escrow.nbt.gz",
+      8388608,
+      "original_native_receipt_if_present",
+      "binary_nbt"
+    ],
+    [
+      "npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat",
+      "original-npc-restored-ledger.dat.gz",
+      8388608,
+      "original_native_receipt_if_present",
+      "binary_nbt"
+    ],
+    [
+      "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "original-npc-unique-ledger.dat.gz",
+      8388608,
+      "original_native_receipt_if_present",
+      "binary_nbt"
+    ],
+    [
+      "npc-aegis-acquisition/diagnostics.json",
+      "original-npc-diagnostics.json.gz",
+      1048576,
+      "original_collector_diagnostics",
+      "utf8_json"
+    ],
+    [
+      "npc-aegis-acquisition/latest.scrubbed.log",
+      "original-npc-latest.scrubbed.log.gz",
+      2097152,
+      "original_scrubbed_file_log",
+      "utf8_text"
+    ]
+  ],
+  "limits": {
+    "log": 16777216,
+    "payload_total": 4194304,
+    "receipt": 1048576,
+    "gzip_wrapper_maximum": 33554432,
+    "archive_profile": "preflight-windows"
+  },
+  "scope": "Syntax/factory parse only; no actual or synthetic accepted hosted log parsed, no original or native requests. Raw gzip originals verified byte-for-byte before optional strict UTF-8 text; binary NBT never text."
+}

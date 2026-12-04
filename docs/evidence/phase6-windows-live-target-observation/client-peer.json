@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "independent_narrow_windows_target_observer_composition_peer",
+  "reviewer": "/root/merge_client_acceptance",
+  "verdict": "CLEAR_WITH_SCOPE_LIMITS",
+  "manifest": {
+    "size_bytes": 5798,
+    "sha256": "1d708980e6a824f604aac8deb1dcab91261a6780d10749a26bd589d9e63569fa",
+    "git_blob": "7c8073493149e6688b3f8d638d2568ef14695345"
+  },
+  "source_map": {
+    "size_bytes": 1572,
+    "sha256": "901dc34e2ea7c21627881dbb9b62c8bbf4b632d1c2785c8e9ed5f6f8cf96d299",
+    "git_blob": "ace1c2b0858d9dfbc6c590f257fa268f321b48d8"
+  },
+  "patch": {
+    "size_bytes": 19602,
+    "sha256": "817faaa4e85ce5be9d054436bf5549c3b33cd4ee34cbde98cc5ec4ab71738b1e",
+    "git_blob": "e30f8dd727e457c29afd9024093599453f37caac"
+  },
+  "proof": {
+    "size_bytes": 4462,
+    "sha256": "7a492cd13c9d2a2866d68afa586bea6af871d1bb83165d806a1515dfff3446b4",
+    "git_blob": "cf272a42d110cef01b5c64194df45d49052ee10f"
+  },
+  "prior_reviewed_manifest": {
+    "size_bytes": 3906,
+    "sha256": "a13c83884a8c0175888a408e4ea75ecd7309e11784f7c1e87e964fef4014a3e6",
+    "git_blob": "4bb806526548afddbbf8515cf765cb6bb27ada0d"
+  },
+  "findings": [
+    "All six exact source/base blobs were fetched and rehashed. Independent strict application and reversal of all12 hunks reconstruct their complete current baselines and candidates.",
+    "Five observer files are exact prior-reviewed 4bb806 identities, including helper5dbb, escrow2a3f, plugin2ce4, config1dba and setter11f89. Their prior call-preservation, limits, diagnostic failure containment and optional-property scope are unchanged; this peer does not invent a new native ABI test.",
+    "The only current NPC change is the same33-byte extension with already-held boss,hunter.player,nativeHelpers at its existing arm call. Removing those arguments recovers complete baa136 byte-for-byte.",
+    "The existing one-time target-clear/teleport pair remains immediately after arm inside originalDrop==null. Applying that prior placement relocation before or after the observer extension yields exact986d661. No later repeated target clear/teleport is restored.",
+    "All other original NPC guards, damage, timer bounds, drop/reference custody, production collection path, cleanup and output semantics remain exact. Held-reference context is observer scope only; it is not authority validation and does not identify the unknown target before actual evidence.",
+    "The unchanged plugin requires the genuine NPC property; the optional Mob setter additionally requires npcCoreTargetAssignments. The separately reviewed0c639 Windows wrapper enables that property only on the original fresh NPC runtime step while preserving resource flags."
+  ],
+  "limits": [
+    "This is source composition and exact reconstruction, not a fresh full-tree/parent API audit; root retains that gate.",
+    "No Java/Mixin/native execution, new model tests, original log/ZIP request, source/ref mutation or target-cause/efficacy claim occurred.",
+    "The current and historical failures remain authoritative. No original acceptance rule, ticket, actor, motion, native clock or deadline is changed."
+  ]
+}

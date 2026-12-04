@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "pull_request": 206,
+  "source_event": "pull_request",
+  "source_branch": "integration/phase6-native-closeout-20261204",
+  "source_workflow": ".github/workflows/powers.yml",
+  "run_id": 47420134157,
+  "run_attempt": 1,
+  "run_terminal_required": false,
+  "job_id": 145346175797,
+  "job_name": "modern-smoke / native-modern",
+  "job_conclusion": "failure",
+  "artifact_id": 15894166469,
+  "artifact_name": "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "artifact_bytes": 55515,
+  "artifact_sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+  "helper_branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+  "helper_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "original_full_job_log": {
+    "state": "retrieval_failed",
+    "git_blob": null,
+    "bytes": null,
+    "sha256": null,
+    "original_request_count": 1,
+    "endpoint_consumed": true,
+    "retry_allowed": false,
+    "retrieval_receipt_blob": "ad5a3c07c41073d7b1633967c0561cde751a3053",
+    "scope": "The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint."
+  },
+  "source_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "source_checkout_role": "pull_request_test_merge"
+}

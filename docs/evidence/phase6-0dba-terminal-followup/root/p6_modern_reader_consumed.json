@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "original_job_log_request_budget_consumed",
+  "owner": "/root",
+  "run_id": 47441479594,
+  "job_id": 145420051090,
+  "intent_blob": "765a1c11bfec1e62ac1034d5509839f3f011ff3f",
+  "request_budget": 1,
+  "consumed_before_request": true,
+  "result_state": "pending_one_call",
+  "no_retry": true
+}

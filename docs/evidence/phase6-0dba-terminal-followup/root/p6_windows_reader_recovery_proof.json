@@ -1,0 +1,1067 @@
+{
+  "schema": 1,
+  "kind": "verified_original_failed_windows_npc_receipt_transport",
+  "native_acceptance_granted": false,
+  "inspection": {
+    "schema": 1,
+    "kind": "original_failed_windows_npc_custody_only",
+    "inspection_complete": true,
+    "native_acceptance_granted": false,
+    "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "source_parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "source_checkout_role": "pull_request_head",
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "inspection_commit": "4517f1e6eafa26232eebf45629cab0ca00ac0b22",
+    "fixed_original_spec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+      "source_parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "source_checkout_role": "pull_request_head",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "pull_request": 206,
+      "source_event": "pull_request",
+      "source_branch": "integration/phase6-native-closeout-20261204",
+      "source_workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "run_id": 47420134195,
+      "run_attempt": 1,
+      "run_terminal_required": false,
+      "job_id": 145346175975,
+      "job_name": "windows-workshop-qualification",
+      "job_conclusion": "failure",
+      "artifact_id": 15893564932,
+      "artifact_name": "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "artifact_bytes": 306713,
+      "artifact_sha256": "093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c",
+      "helper_branch": "diagnostic/phase6-0dba-windows-core-inspection-20261204",
+      "helper_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "original_full_job_log": {
+        "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c",
+        "bytes": 593687,
+        "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+        "scope": "Already retrieved exactly once by the native evidence owner; declared provenance only. This inspector never requests that log.",
+        "retrieval_receipt_blob": "1c7da619aef8fa890acda33df12fc10732ef3b92"
+      }
+    },
+    "original_run_snapshot": {
+      "status": "completed",
+      "conclusion": "failure",
+      "terminal_required": false,
+      "scope": "Run-level state is recorded only; the exact Windows job is terminal and failed."
+    },
+    "original_job_conclusion": "failure",
+    "original_steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-04T21:46:49Z",
+        "completed_at": "2026-12-04T21:46:50Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-04T21:46:50Z",
+        "completed_at": "2026-12-04T21:47:05Z"
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-04T21:47:05Z",
+        "completed_at": "2026-12-04T21:47:05Z"
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-04T21:47:05Z",
+        "completed_at": "2026-12-04T21:47:05Z"
+      },
+      {
+        "name": "Require Windows and the exact candidate source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-04T21:47:05Z",
+        "completed_at": "2026-12-04T21:47:08Z"
+      },
+      {
+        "name": "Prepare hash-verified pinned native dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-04T21:47:08Z",
+        "completed_at": "2026-12-04T21:47:17Z"
+      },
+      {
+        "name": "Compile exact combined production and fixture classes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-04T21:47:17Z",
+        "completed_at": "2026-12-04T21:50:38Z"
+      },
+      {
+        "name": "Exercise real Windows file locks, failed saves and separate-JVM restart",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-04T21:50:38Z",
+        "completed_at": "2026-12-04T21:50:55Z"
+      },
+      {
+        "name": "Acquire the NPC-first Aegis in its own fresh Windows native world",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 9,
+        "started_at": "2026-12-04T21:50:55Z",
+        "completed_at": "2026-12-04T21:52:25Z"
+      },
+      {
+        "name": "Independently require the single Windows NPC acquisition and original custody receipts",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 10,
+        "started_at": "2026-12-04T21:52:25Z",
+        "completed_at": "2026-12-04T21:52:25Z"
+      },
+      {
+        "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-04T21:52:25Z",
+        "completed_at": "2026-12-04T21:52:26Z"
+      },
+      {
+        "name": "Execute every required native workshop case including ordinary scheduler ticks",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-04T21:52:26Z",
+        "completed_at": "2026-12-04T21:53:45Z"
+      },
+      {
+        "name": "Require complete exact-source Windows and native evidence without skips",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-04T21:53:45Z",
+        "completed_at": "2026-12-04T21:53:46Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-04T21:53:46Z",
+        "completed_at": "2026-12-04T21:53:48Z"
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26,
+        "started_at": "2026-12-04T21:53:48Z",
+        "completed_at": "2026-12-04T21:53:48Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 27,
+        "started_at": "2026-12-04T21:53:48Z",
+        "completed_at": "2026-12-04T21:53:48Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 28,
+        "started_at": "2026-12-04T21:53:48Z",
+        "completed_at": "2026-12-04T21:53:50Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 29,
+        "started_at": "2026-12-04T21:53:50Z",
+        "completed_at": "2026-12-04T21:53:50Z"
+      }
+    ],
+    "original_zip": {
+      "bytes": 306713,
+      "sha256": "093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c",
+      "git_blob": "4b629da06b3efd28a1c3dd4cbbd4544f181cd2bb"
+    },
+    "original_zip_retained_in_inspection_artifact": "original.zip",
+    "members": [
+      {
+        "name": "gametest-results.xml",
+        "directory": false,
+        "crc32": "8e84b822",
+        "bytes": 6539,
+        "sha256": "4649948a98aefe1f3bab08501b99b6d967745c3b10c66281d543712dc782b6e0",
+        "git_blob": "0694e4a2c0bc04cc18de0d281e3b81d74b1996a3"
+      },
+      {
+        "name": "npc-aegis-acquisition/diagnostics.json",
+        "directory": false,
+        "crc32": "1890a618",
+        "bytes": 1276,
+        "sha256": "452cecafc993bc152d440a538b7a78ded05f3606f928aa746bcb1f4de5f6f97e",
+        "git_blob": "5016fa0d3719d09c0a753af67d7c2ba917227d10"
+      },
+      {
+        "name": "npc-aegis-acquisition/fresh-world.marker",
+        "directory": false,
+        "crc32": "d7dace38",
+        "bytes": 37,
+        "sha256": "72eebca383054e5976d5acee56258a13239ff814a9b22e417778fc5ad5fd0a16",
+        "git_blob": "80be345a487e761aa5584370df73a5e195e6eddc"
+      },
+      {
+        "name": "npc-aegis-acquisition/latest.scrubbed.log",
+        "directory": false,
+        "crc32": "a8b9d7e5",
+        "bytes": 162936,
+        "sha256": "50c2c995b2135b725c18018caf1d3e67d12f2dff5f49ae97e7163229fb7b1261",
+        "git_blob": "3d2b62b86725dfc40c96fd7bb572b3a78dfda4c3"
+      },
+      {
+        "name": "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+        "directory": false,
+        "crc32": "24279b5f",
+        "bytes": 242,
+        "sha256": "019932ef2787f37ecf6217668228a02a5226d1390c548d74602bf464163396bb",
+        "git_blob": "a45358dbb735c513384198aaf5001504608d3143"
+      },
+      {
+        "name": "npc-aegis-acquisition/native.xml",
+        "directory": false,
+        "crc32": "dacbdc93",
+        "bytes": 829,
+        "sha256": "30c78336b153439d8c73f7d94be29e923f5bfab0a636888b88549652bfcd642d",
+        "git_blob": "c87348c7fcbd8ab45b81a42fc77af9ee13411d87"
+      },
+      {
+        "name": "npc-aegis-acquisition/source-manifest.json",
+        "directory": false,
+        "crc32": "de058b2f",
+        "bytes": 1062278,
+        "sha256": "87c032a48a6991ff40e60e3cac25d9e3f6080d02238ce1acbc46eaea5fdaa1da",
+        "git_blob": "70184532359b7aa3c8321cce3f709395b8e5bdab"
+      },
+      {
+        "name": "qualification.json",
+        "directory": false,
+        "crc32": "22b20c67",
+        "bytes": 5048,
+        "sha256": "1f7e27db60651ea3cb0ffe557699179081a4bde3ce1a6b8dbd2c4eaeb91040b7",
+        "git_blob": "e5fb19c2fd8949cf0343af9526074ddba8e3d7f8"
+      },
+      {
+        "name": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+        "directory": false,
+        "crc32": "1746d46f",
+        "bytes": 1633,
+        "sha256": "817604e7fa222d0b3f60a4df3e1e9de8946d775245618574d097a4f6594a1bf3",
+        "git_blob": "fa49b23d4b211a1a71f6ebcd5e235b3b7b9f08c7"
+      },
+      {
+        "name": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+        "directory": false,
+        "crc32": "998cad50",
+        "bytes": 814,
+        "sha256": "94eb1d9c1e7ad37c67018181a862b592343ac0f1290975be6fcb7c14a69658b9",
+        "git_blob": "d7be87842b0a788cf7e20d9d16037fb1df8b6322"
+      },
+      {
+        "name": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+        "directory": false,
+        "crc32": "3d16aebd",
+        "bytes": 800,
+        "sha256": "2e8bdc7860facc1cc85a2c782bd855aa2560a6340786edaba1066191d7d71c22",
+        "git_blob": "cd256725911e4b51579c9d021b241281016428f7"
+      }
+    ],
+    "all_member_crcs_checked": true,
+    "canonical_collector_report_sources": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "bytes": 11691,
+        "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+        "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "bytes": 8330,
+        "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+        "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+        "bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      },
+      {
+        "path": ".github/workflows/phase6-workshop-preflight.yml",
+        "bytes": 17435,
+        "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+        "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+      },
+      {
+        "path": "tools/verify_npc_aegis_acquisition.py",
+        "bytes": 24023,
+        "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+        "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+      },
+      {
+        "path": "tools/verify_phase6_workshop_windows.py",
+        "bytes": 7392,
+        "sha256": "1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52",
+        "git_blob": "ff071835fe65d190c18e6490257e317d37f07ed7"
+      },
+      {
+        "path": "tools/compatibility.py",
+        "bytes": 7475,
+        "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+        "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+      }
+    ],
+    "all_original_member_hashes_unchanged_after_inspection": true,
+    "original_zip_hash_unchanged_after_inspection": true,
+    "source_checkout_clean_before_and_after": true,
+    "selected_original_exports": [
+      {
+        "name": "npc-aegis-acquisition/native.xml",
+        "output": "original-npc-native.xml.gz",
+        "role": "original_native_report",
+        "content_kind": "utf8_xml",
+        "limit": 8388608,
+        "original": {
+          "bytes": 829,
+          "sha256": "30c78336b153439d8c73f7d94be29e923f5bfab0a636888b88549652bfcd642d",
+          "git_blob": "c87348c7fcbd8ab45b81a42fc77af9ee13411d87"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 541,
+          "sha256": "2f0d4eff6fa2987b2680bc3b6f7def66feb7d47fbc3094f4b70df4aabd2dadd9",
+          "git_blob": "b7c2829000dafc64afc9522da055ba530417e367"
+        },
+        "payload_format": "gzip",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true
+      },
+      {
+        "name": "npc-aegis-acquisition/evidence.json",
+        "output": "original-npc-evidence.json.gz",
+        "role": "original_success_evidence_if_present",
+        "content_kind": "utf8_json",
+        "limit": 8388608,
+        "status": "missing",
+        "reason": "No exact regular member at the fixed original path"
+      },
+      {
+        "name": "npc-aegis-acquisition/fresh-world.marker",
+        "output": "original-npc-fresh-world.marker.gz",
+        "role": "original_fresh_world_marker",
+        "content_kind": "utf8_text",
+        "limit": 8388608,
+        "original": {
+          "bytes": 37,
+          "sha256": "72eebca383054e5976d5acee56258a13239ff814a9b22e417778fc5ad5fd0a16",
+          "git_blob": "80be345a487e761aa5584370df73a5e195e6eddc"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 57,
+          "sha256": "f63eb97c4d8f93f276f23e3a54e169128e6b5a2cf1cb6ccef2b243a739b51795",
+          "git_blob": "dc69e7578b635f357f8e8a32d459172a5b5abc7d"
+        },
+        "payload_format": "gzip",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true
+      },
+      {
+        "name": "npc-aegis-acquisition/source-manifest.json",
+        "output": "original-npc-source-manifest.json.gz",
+        "role": "original_source_manifest",
+        "content_kind": "utf8_json",
+        "limit": 8388608,
+        "original": {
+          "bytes": 1062278,
+          "sha256": "87c032a48a6991ff40e60e3cac25d9e3f6080d02238ce1acbc46eaea5fdaa1da",
+          "git_blob": "70184532359b7aa3c8321cce3f709395b8e5bdab"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 288449,
+          "sha256": "a05322084c6c50c9a1a6bbaab1ba2a8e57c77d4da73317c3d195895ed478f156",
+          "git_blob": "403ed4449726444105b5f8b1b13d7f58d9b88040"
+        },
+        "payload_format": "gzip",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true
+      },
+      {
+        "name": "npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt",
+        "output": "original-npc-acquired-inventory.nbt.gz",
+        "role": "original_native_receipt_if_present",
+        "content_kind": "binary_nbt",
+        "limit": 8388608,
+        "status": "missing",
+        "reason": "No exact regular member at the fixed original path"
+      },
+      {
+        "name": "npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt",
+        "output": "original-npc-funded-escrow.nbt.gz",
+        "role": "original_native_receipt_if_present",
+        "content_kind": "binary_nbt",
+        "limit": 8388608,
+        "status": "missing",
+        "reason": "No exact regular member at the fixed original path"
+      },
+      {
+        "name": "npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt",
+        "output": "original-npc-restored-escrow.nbt.gz",
+        "role": "original_native_receipt_if_present",
+        "content_kind": "binary_nbt",
+        "limit": 8388608,
+        "status": "missing",
+        "reason": "No exact regular member at the fixed original path"
+      },
+      {
+        "name": "npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat",
+        "output": "original-npc-restored-ledger.dat.gz",
+        "role": "original_native_receipt_if_present",
+        "content_kind": "binary_nbt",
+        "limit": 8388608,
+        "status": "missing",
+        "reason": "No exact regular member at the fixed original path"
+      },
+      {
+        "name": "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+        "output": "original-npc-unique-ledger.dat.gz",
+        "role": "original_native_receipt_if_present",
+        "content_kind": "binary_nbt",
+        "limit": 8388608,
+        "original": {
+          "bytes": 242,
+          "sha256": "019932ef2787f37ecf6217668228a02a5226d1390c548d74602bf464163396bb",
+          "git_blob": "a45358dbb735c513384198aaf5001504608d3143"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 265,
+          "sha256": "cdc095a0483fcf30b3043a5d620965afbc4383df31668c7e5bdb0a4cc9f18aa9",
+          "git_blob": "8343c3f50fcce26e6e5c7c25d99e7ef2f58cfed0"
+        },
+        "payload_format": "gzip",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true
+      },
+      {
+        "name": "npc-aegis-acquisition/diagnostics.json",
+        "output": "original-npc-diagnostics.json.gz",
+        "role": "original_collector_diagnostics",
+        "content_kind": "utf8_json",
+        "limit": 1048576,
+        "original": {
+          "bytes": 1276,
+          "sha256": "452cecafc993bc152d440a538b7a78ded05f3606f928aa746bcb1f4de5f6f97e",
+          "git_blob": "5016fa0d3719d09c0a753af67d7c2ba917227d10"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 574,
+          "sha256": "4c50bfb10df10612fc29d99705b2ad9a3e2bf314d85707862d7395e01e23b77d",
+          "git_blob": "6f62fb60ef8b036a22ce706322a4ff13e38575b5"
+        },
+        "payload_format": "gzip",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true
+      },
+      {
+        "name": "npc-aegis-acquisition/latest.scrubbed.log",
+        "output": "original-npc-latest.scrubbed.log.gz",
+        "role": "original_scrubbed_file_log",
+        "content_kind": "utf8_text",
+        "limit": 2097152,
+        "original": {
+          "bytes": 162936,
+          "sha256": "50c2c995b2135b725c18018caf1d3e67d12f2dff5f49ae97e7163229fb7b1261",
+          "git_blob": "3d2b62b86725dfc40c96fd7bb572b3a78dfda4c3"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 17671,
+          "sha256": "17d38f8e57f05918ed6f2590c3bf021014f41a1c0704900880fee9ac72a0e2e3",
+          "git_blob": "7d17a56db364753c2e631e104c8a9f45cc11ab15"
+        },
+        "payload_format": "gzip",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true
+      }
+    ],
+    "portable_aggregate_payload_limit": 4194304,
+    "archive_limits": {
+      "zip": 134217728,
+      "member": 33554432,
+      "expanded": 536870912,
+      "members": 1024
+    },
+    "archive_limit_provenance": "Exact reviewed final21 specification3bdfbdcd399e3b264ca42b366390713df4040270 preflight-windows evidence profile.",
+    "strict_replay": {
+      "status": "not_requested",
+      "executed": false,
+      "scope": "No verifier, collector, native task or original job-log request is executed by this custody reader."
+    },
+    "scope": [
+      "The original authentic NPC acquisition and its strict failure remain failed.",
+      "The original checkout is the explicit PR head, with its original sole source parent; it is not the PR test merge.",
+      "No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.",
+      "All archive members retain original bytes and CRC/hash custody. Every selected original is losslessly gzip-compressed without JSON, XML, text or NBT normalization.",
+      "The eleven fixed paths are the canonical nine NPC receipts plus diagnostics.json and latest.scrubbed.log. Missing receipts are reported, never synthesized.",
+      "Binary NBT receipts remain binary. Content-kind labels identify intended file roles, not a validation of their contents.",
+      "The file log is the original collector's bounded, scrubbed tail; raw world/entity-region files and omitted logger history cannot be reconstructed from it.",
+      "No target type, relationship, assignment origin, intermediate-call history or gameplay cause is inferred by this inspector.",
+      "Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.",
+      "Current0dba cannot qualify and its full21 reader is permanently retired. Future qualification requires a later corrected source and fresh original IDs."
+    ]
+  },
+  "scope": {
+    "archive": {
+      "bytes": 306713,
+      "git_blob": "4b629da06b3efd28a1c3dd4cbbd4544f181cd2bb",
+      "sha256": "093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c"
+    },
+    "members": 11,
+    "native_acceptance_granted": false,
+    "original_job": "failure",
+    "strict_replay": "not_requested"
+  },
+  "scope_line": 594,
+  "reader_log_identity": {
+    "bytes": 528320,
+    "sha256": "7082328272a756807953b68c7564d02d99988a8472735ddf9d6f93af230b6ced",
+    "git_blob": "304e08c0e7fae8635c238b84d45e3b74b8462f96"
+  },
+  "inspection_commit": "4517f1e6eafa26232eebf45629cab0ca00ac0b22",
+  "reader_run_id": 47441155354,
+  "reader_job_id": 145418923096,
+  "reader_job_binding_scope": "Actual helper terminal metadata and original-log custody are supplied and independently bound by the caller; numeric helper job IDs do not occur in the framed payload.",
+  "frames": [
+    {
+      "header": {
+        "artifact": 15893564932,
+        "job": 145346175975,
+        "name": "inspection.json",
+        "original": {
+          "bytes": 22158,
+          "git_blob": "ffff6f97ac78a9788b756a94f818c080017bd00a",
+          "sha256": "27bcd0b51baa04bca5e8479c9a46aa491806851990ee717bd64155114f043ae1"
+        },
+        "payload": {
+          "bytes": 22158,
+          "git_blob": "ffff6f97ac78a9788b756a94f818c080017bd00a",
+          "sha256": "27bcd0b51baa04bca5e8479c9a46aa491806851990ee717bd64155114f043ae1"
+        },
+        "payload_format": "raw",
+        "run": 47420134195,
+        "schema": 1,
+        "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15893564932,
+        "bytes": 22158,
+        "git_blob": "ffff6f97ac78a9788b756a94f818c080017bd00a",
+        "name": "inspection.json",
+        "sha256": "27bcd0b51baa04bca5e8479c9a46aa491806851990ee717bd64155114f043ae1"
+      },
+      "start_line": 595,
+      "end_line": 625,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15893564932,
+        "job": 145346175975,
+        "name": "original-npc-native.xml.gz",
+        "original": {
+          "bytes": 829,
+          "git_blob": "c87348c7fcbd8ab45b81a42fc77af9ee13411d87",
+          "sha256": "30c78336b153439d8c73f7d94be29e923f5bfab0a636888b88549652bfcd642d"
+        },
+        "payload": {
+          "bytes": 541,
+          "git_blob": "b7c2829000dafc64afc9522da055ba530417e367",
+          "sha256": "2f0d4eff6fa2987b2680bc3b6f7def66feb7d47fbc3094f4b70df4aabd2dadd9"
+        },
+        "payload_format": "gzip",
+        "run": 47420134195,
+        "schema": 1,
+        "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15893564932,
+        "bytes": 541,
+        "git_blob": "b7c2829000dafc64afc9522da055ba530417e367",
+        "name": "original-npc-native.xml.gz",
+        "sha256": "2f0d4eff6fa2987b2680bc3b6f7def66feb7d47fbc3094f4b70df4aabd2dadd9"
+      },
+      "start_line": 626,
+      "end_line": 628,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15893564932,
+        "job": 145346175975,
+        "name": "original-npc-fresh-world.marker.gz",
+        "original": {
+          "bytes": 37,
+          "git_blob": "80be345a487e761aa5584370df73a5e195e6eddc",
+          "sha256": "72eebca383054e5976d5acee56258a13239ff814a9b22e417778fc5ad5fd0a16"
+        },
+        "payload": {
+          "bytes": 57,
+          "git_blob": "dc69e7578b635f357f8e8a32d459172a5b5abc7d",
+          "sha256": "f63eb97c4d8f93f276f23e3a54e169128e6b5a2cf1cb6ccef2b243a739b51795"
+        },
+        "payload_format": "gzip",
+        "run": 47420134195,
+        "schema": 1,
+        "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15893564932,
+        "bytes": 57,
+        "git_blob": "dc69e7578b635f357f8e8a32d459172a5b5abc7d",
+        "name": "original-npc-fresh-world.marker.gz",
+        "sha256": "f63eb97c4d8f93f276f23e3a54e169128e6b5a2cf1cb6ccef2b243a739b51795"
+      },
+      "start_line": 629,
+      "end_line": 631,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15893564932,
+        "job": 145346175975,
+        "name": "original-npc-source-manifest.json.gz",
+        "original": {
+          "bytes": 1062278,
+          "git_blob": "70184532359b7aa3c8321cce3f709395b8e5bdab",
+          "sha256": "87c032a48a6991ff40e60e3cac25d9e3f6080d02238ce1acbc46eaea5fdaa1da"
+        },
+        "payload": {
+          "bytes": 288449,
+          "git_blob": "403ed4449726444105b5f8b1b13d7f58d9b88040",
+          "sha256": "a05322084c6c50c9a1a6bbaab1ba2a8e57c77d4da73317c3d195895ed478f156"
+        },
+        "payload_format": "gzip",
+        "run": 47420134195,
+        "schema": 1,
+        "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15893564932,
+        "bytes": 288449,
+        "git_blob": "403ed4449726444105b5f8b1b13d7f58d9b88040",
+        "name": "original-npc-source-manifest.json.gz",
+        "sha256": "a05322084c6c50c9a1a6bbaab1ba2a8e57c77d4da73317c3d195895ed478f156"
+      },
+      "start_line": 632,
+      "end_line": 1009,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15893564932,
+        "job": 145346175975,
+        "name": "original-npc-unique-ledger.dat.gz",
+        "original": {
+          "bytes": 242,
+          "git_blob": "a45358dbb735c513384198aaf5001504608d3143",
+          "sha256": "019932ef2787f37ecf6217668228a02a5226d1390c548d74602bf464163396bb"
+        },
+        "payload": {
+          "bytes": 265,
+          "git_blob": "8343c3f50fcce26e6e5c7c25d99e7ef2f58cfed0",
+          "sha256": "cdc095a0483fcf30b3043a5d620965afbc4383df31668c7e5bdb0a4cc9f18aa9"
+        },
+        "payload_format": "gzip",
+        "run": 47420134195,
+        "schema": 1,
+        "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15893564932,
+        "bytes": 265,
+        "git_blob": "8343c3f50fcce26e6e5c7c25d99e7ef2f58cfed0",
+        "name": "original-npc-unique-ledger.dat.gz",
+        "sha256": "cdc095a0483fcf30b3043a5d620965afbc4383df31668c7e5bdb0a4cc9f18aa9"
+      },
+      "start_line": 1010,
+      "end_line": 1012,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15893564932,
+        "job": 145346175975,
+        "name": "original-npc-diagnostics.json.gz",
+        "original": {
+          "bytes": 1276,
+          "git_blob": "5016fa0d3719d09c0a753af67d7c2ba917227d10",
+          "sha256": "452cecafc993bc152d440a538b7a78ded05f3606f928aa746bcb1f4de5f6f97e"
+        },
+        "payload": {
+          "bytes": 574,
+          "git_blob": "6f62fb60ef8b036a22ce706322a4ff13e38575b5",
+          "sha256": "4c50bfb10df10612fc29d99705b2ad9a3e2bf314d85707862d7395e01e23b77d"
+        },
+        "payload_format": "gzip",
+        "run": 47420134195,
+        "schema": 1,
+        "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15893564932,
+        "bytes": 574,
+        "git_blob": "6f62fb60ef8b036a22ce706322a4ff13e38575b5",
+        "name": "original-npc-diagnostics.json.gz",
+        "sha256": "4c50bfb10df10612fc29d99705b2ad9a3e2bf314d85707862d7395e01e23b77d"
+      },
+      "start_line": 1013,
+      "end_line": 1015,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15893564932,
+        "job": 145346175975,
+        "name": "original-npc-latest.scrubbed.log.gz",
+        "original": {
+          "bytes": 162936,
+          "git_blob": "3d2b62b86725dfc40c96fd7bb572b3a78dfda4c3",
+          "sha256": "50c2c995b2135b725c18018caf1d3e67d12f2dff5f49ae97e7163229fb7b1261"
+        },
+        "payload": {
+          "bytes": 17671,
+          "git_blob": "7d17a56db364753c2e631e104c8a9f45cc11ab15",
+          "sha256": "17d38f8e57f05918ed6f2590c3bf021014f41a1c0704900880fee9ac72a0e2e3"
+        },
+        "payload_format": "gzip",
+        "run": 47420134195,
+        "schema": 1,
+        "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15893564932,
+        "bytes": 17671,
+        "git_blob": "7d17a56db364753c2e631e104c8a9f45cc11ab15",
+        "name": "original-npc-latest.scrubbed.log.gz",
+        "sha256": "17d38f8e57f05918ed6f2590c3bf021014f41a1c0704900880fee9ac72a0e2e3"
+      },
+      "start_line": 1016,
+      "end_line": 1041,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    }
+  ],
+  "omissions": [],
+  "payload_bytes": 329715,
+  "expected_export_names": [
+    "inspection.json",
+    "original-npc-native.xml.gz",
+    "original-npc-fresh-world.marker.gz",
+    "original-npc-source-manifest.json.gz",
+    "original-npc-unique-ledger.dat.gz",
+    "original-npc-diagnostics.json.gz",
+    "original-npc-latest.scrubbed.log.gz"
+  ],
+  "selected_originals": [
+    {
+      "name": "npc-aegis-acquisition/native.xml",
+      "output": "original-npc-native.xml.gz",
+      "content_kind": "utf8_xml",
+      "state": "complete_original_bytes_verified",
+      "original": {
+        "bytes": 829,
+        "sha256": "30c78336b153439d8c73f7d94be29e923f5bfab0a636888b88549652bfcd642d",
+        "git_blob": "c87348c7fcbd8ab45b81a42fc77af9ee13411d87"
+      }
+    },
+    {
+      "name": "npc-aegis-acquisition/evidence.json",
+      "output": "original-npc-evidence.json.gz",
+      "content_kind": "utf8_json",
+      "state": "missing"
+    },
+    {
+      "name": "npc-aegis-acquisition/fresh-world.marker",
+      "output": "original-npc-fresh-world.marker.gz",
+      "content_kind": "utf8_text",
+      "state": "complete_original_bytes_verified",
+      "original": {
+        "bytes": 37,
+        "sha256": "72eebca383054e5976d5acee56258a13239ff814a9b22e417778fc5ad5fd0a16",
+        "git_blob": "80be345a487e761aa5584370df73a5e195e6eddc"
+      }
+    },
+    {
+      "name": "npc-aegis-acquisition/source-manifest.json",
+      "output": "original-npc-source-manifest.json.gz",
+      "content_kind": "utf8_json",
+      "state": "complete_original_bytes_verified",
+      "original": {
+        "bytes": 1062278,
+        "sha256": "87c032a48a6991ff40e60e3cac25d9e3f6080d02238ce1acbc46eaea5fdaa1da",
+        "git_blob": "70184532359b7aa3c8321cce3f709395b8e5bdab"
+      }
+    },
+    {
+      "name": "npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt",
+      "output": "original-npc-acquired-inventory.nbt.gz",
+      "content_kind": "binary_nbt",
+      "state": "missing"
+    },
+    {
+      "name": "npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt",
+      "output": "original-npc-funded-escrow.nbt.gz",
+      "content_kind": "binary_nbt",
+      "state": "missing"
+    },
+    {
+      "name": "npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt",
+      "output": "original-npc-restored-escrow.nbt.gz",
+      "content_kind": "binary_nbt",
+      "state": "missing"
+    },
+    {
+      "name": "npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat",
+      "output": "original-npc-restored-ledger.dat.gz",
+      "content_kind": "binary_nbt",
+      "state": "missing"
+    },
+    {
+      "name": "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "output": "original-npc-unique-ledger.dat.gz",
+      "content_kind": "binary_nbt",
+      "state": "complete_original_bytes_verified",
+      "original": {
+        "bytes": 242,
+        "sha256": "019932ef2787f37ecf6217668228a02a5226d1390c548d74602bf464163396bb",
+        "git_blob": "a45358dbb735c513384198aaf5001504608d3143"
+      }
+    },
+    {
+      "name": "npc-aegis-acquisition/diagnostics.json",
+      "output": "original-npc-diagnostics.json.gz",
+      "content_kind": "utf8_json",
+      "state": "complete_original_bytes_verified",
+      "original": {
+        "bytes": 1276,
+        "sha256": "452cecafc993bc152d440a538b7a78ded05f3606f928aa746bcb1f4de5f6f97e",
+        "git_blob": "5016fa0d3719d09c0a753af67d7c2ba917227d10"
+      }
+    },
+    {
+      "name": "npc-aegis-acquisition/latest.scrubbed.log",
+      "output": "original-npc-latest.scrubbed.log.gz",
+      "content_kind": "utf8_text",
+      "state": "complete_original_bytes_verified",
+      "original": {
+        "bytes": 162936,
+        "sha256": "50c2c995b2135b725c18018caf1d3e67d12f2dff5f49ae97e7163229fb7b1261",
+        "git_blob": "3d2b62b86725dfc40c96fd7bb572b3a78dfda4c3"
+      }
+    }
+  ],
+  "all_transported_original_gzip_bytes_verified": true,
+  "all_declared_exports_accounted_for": true,
+  "original_zip_bytes_independently_verified_by_this_parser": false,
+  "limitations": [
+    "ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.",
+    "Raw original bytes/hash identities are authoritative; binary NBT is never decoded as text.",
+    "Gzip transport does not restore log lines already omitted or scrubbed by the original collector.",
+    "Missing, individually oversized and aggregate-omitted outputs remain explicit.",
+    "No target identity, relationship, assignment cause, native gameplay, verifier replay or qualification is inferred."
+  ],
+  "saved_files": [
+    {
+      "name": "inspection.json",
+      "kind": "raw",
+      "identity": {
+        "bytes": 22158,
+        "sha256": "27bcd0b51baa04bca5e8479c9a46aa491806851990ee717bd64155114f043ae1",
+        "git_blob": "ffff6f97ac78a9788b756a94f818c080017bd00a"
+      }
+    },
+    {
+      "name": "original-npc-native.xml.gz",
+      "kind": "gzip",
+      "identity": {
+        "bytes": 541,
+        "sha256": "2f0d4eff6fa2987b2680bc3b6f7def66feb7d47fbc3094f4b70df4aabd2dadd9",
+        "git_blob": "b7c2829000dafc64afc9522da055ba530417e367"
+      }
+    },
+    {
+      "name": "original-npc-fresh-world.marker.gz",
+      "kind": "gzip",
+      "identity": {
+        "bytes": 57,
+        "sha256": "f63eb97c4d8f93f276f23e3a54e169128e6b5a2cf1cb6ccef2b243a739b51795",
+        "git_blob": "dc69e7578b635f357f8e8a32d459172a5b5abc7d"
+      }
+    },
+    {
+      "name": "original-npc-source-manifest.json.gz",
+      "kind": "gzip",
+      "identity": {
+        "bytes": 288449,
+        "sha256": "a05322084c6c50c9a1a6bbaab1ba2a8e57c77d4da73317c3d195895ed478f156",
+        "git_blob": "403ed4449726444105b5f8b1b13d7f58d9b88040"
+      }
+    },
+    {
+      "name": "original-npc-unique-ledger.dat.gz",
+      "kind": "gzip",
+      "identity": {
+        "bytes": 265,
+        "sha256": "cdc095a0483fcf30b3043a5d620965afbc4383df31668c7e5bdb0a4cc9f18aa9",
+        "git_blob": "8343c3f50fcce26e6e5c7c25d99e7ef2f58cfed0"
+      }
+    },
+    {
+      "name": "original-npc-diagnostics.json.gz",
+      "kind": "gzip",
+      "identity": {
+        "bytes": 574,
+        "sha256": "4c50bfb10df10612fc29d99705b2ad9a3e2bf314d85707862d7395e01e23b77d",
+        "git_blob": "6f62fb60ef8b036a22ce706322a4ff13e38575b5"
+      }
+    },
+    {
+      "name": "original-npc-latest.scrubbed.log.gz",
+      "kind": "gzip",
+      "identity": {
+        "bytes": 17671,
+        "sha256": "17d38f8e57f05918ed6f2590c3bf021014f41a1c0704900880fee9ac72a0e2e3",
+        "git_blob": "7d17a56db364753c2e631e104c8a9f45cc11ab15"
+      }
+    },
+    {
+      "name": "original-npc-native.xml",
+      "original_path": "npc-aegis-acquisition/native.xml",
+      "kind": "utf8_xml",
+      "identity": {
+        "bytes": 829,
+        "sha256": "30c78336b153439d8c73f7d94be29e923f5bfab0a636888b88549652bfcd642d",
+        "git_blob": "c87348c7fcbd8ab45b81a42fc77af9ee13411d87"
+      }
+    },
+    {
+      "name": "original-npc-fresh-world.marker",
+      "original_path": "npc-aegis-acquisition/fresh-world.marker",
+      "kind": "utf8_text",
+      "identity": {
+        "bytes": 37,
+        "sha256": "72eebca383054e5976d5acee56258a13239ff814a9b22e417778fc5ad5fd0a16",
+        "git_blob": "80be345a487e761aa5584370df73a5e195e6eddc"
+      }
+    },
+    {
+      "name": "original-npc-source-manifest.json",
+      "original_path": "npc-aegis-acquisition/source-manifest.json",
+      "kind": "utf8_json",
+      "identity": {
+        "bytes": 1062278,
+        "sha256": "87c032a48a6991ff40e60e3cac25d9e3f6080d02238ce1acbc46eaea5fdaa1da",
+        "git_blob": "70184532359b7aa3c8321cce3f709395b8e5bdab"
+      }
+    },
+    {
+      "name": "original-npc-unique-ledger.dat",
+      "original_path": "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "kind": "binary_nbt",
+      "identity": {
+        "bytes": 242,
+        "sha256": "019932ef2787f37ecf6217668228a02a5226d1390c548d74602bf464163396bb",
+        "git_blob": "a45358dbb735c513384198aaf5001504608d3143"
+      }
+    },
+    {
+      "name": "original-npc-diagnostics.json",
+      "original_path": "npc-aegis-acquisition/diagnostics.json",
+      "kind": "utf8_json",
+      "identity": {
+        "bytes": 1276,
+        "sha256": "452cecafc993bc152d440a538b7a78ded05f3606f928aa746bcb1f4de5f6f97e",
+        "git_blob": "5016fa0d3719d09c0a753af67d7c2ba917227d10"
+      }
+    },
+    {
+      "name": "original-npc-latest.scrubbed.log",
+      "original_path": "npc-aegis-acquisition/latest.scrubbed.log",
+      "kind": "utf8_text",
+      "identity": {
+        "bytes": 162936,
+        "sha256": "50c2c995b2135b725c18018caf1d3e67d12f2dff5f49ae97e7163229fb7b1261",
+        "git_blob": "3d2b62b86725dfc40c96fd7bb572b3a78dfda4c3"
+      }
+    }
+  ],
+  "text_original_readbacks_verified": 5,
+  "inspection_readback_verified": true,
+  "binary_originals_saved_with_git_content_hash_verification": true,
+  "original_source_failure_remains_failed": true
+}

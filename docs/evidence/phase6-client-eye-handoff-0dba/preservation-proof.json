@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "pure_v8_exact_source_preservation_proof",
+  "identities": {
+    "base": {
+      "size_bytes": 37136,
+      "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+    },
+    "candidate": {
+      "size_bytes": 38192,
+      "sha256": "2e6d41201c117e4c95ba5d25324d399c8204400e266dd94f0f202d536b9d2a1e",
+      "git_blob": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+    },
+    "patch": {
+      "size_bytes": 2732,
+      "sha256": "bc3531801286f704555b40548549fda3b0e4dbb4816393564bdbe5d45c1b674b",
+      "git_blob": "146e86fa33324409279b51871b3692231c9de981"
+    },
+    "client": {
+      "size_bytes": 447762,
+      "sha256": "431ac3f653ce0fa0cf4ee2cdfec95c0f4068ac53eb13a6ee7cfefef6170216c1",
+      "git_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391"
+    },
+    "verifier": {
+      "size_bytes": 19335,
+      "sha256": "389fbc3ddac37441ddda8d2fa89d79981309aac9df74799ec924b52b68b955cf",
+      "git_blob": "0b9aab9d68e4367d657715aa98258a7c897e14fc"
+    }
+  },
+  "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+  "mode": "100644",
+  "hunks": 1,
+  "forward_exact": true,
+  "reverse_exact": true,
+  "only_changed_operations": [
+    "extend existing decoded-settings boolean for COMBAT_ONLY and nativeCombat=true",
+    "add held-value currentSteadyDrawReady helper"
+  ],
+  "protected_spans": [
+    {
+      "name": "window",
+      "size_bytes": 1630,
+      "sha256": "23716fafc82df0badd99bfb7dbe1b4cfc151419b9765c0e06291eaa86e7a67fc",
+      "git_blob": "4d8dc2ddd291dc18ffb2b120260158b4c230d435"
+    },
+    {
+      "name": "passive-observation-and-scenarios",
+      "size_bytes": 13241,
+      "sha256": "269c69fe986c2729746be73872237475094ca1305608b875c7ea1b20f5fdc6c2",
+      "git_blob": "37704179fb678af3c07d997d34452d6f64264183"
+    },
+    {
+      "name": "window-capture-ready-diagnostics-save-restore-cleanup",
+      "size_bytes": 15590,
+      "sha256": "2ca5fd7638dd71a37d1b01018151240b0b0dd3f4f2270c0083343e505fa75c43",
+      "git_blob": "4decc5ff197809ceacb700748685785072afe40f"
+    }
+  ],
+  "matches": {
+    "size_bytes": 442,
+    "sha256": "925124731915fc2ccccf9c1a799001025e24cb35579ade3a14220e81adfd9035",
+    "git_blob": "34e41b928402a7a5cb5111d8987dd5faca88f8eb"
+  },
+  "single_existing_trigger_call": "select(host,SansEyeSettings.Mode.COMBAT_ONLY,SansEyeSettings.Side.LEFT,true)",
+  "original_wait_deadline_ns": "120000000000",
+  "new_wait_steps": 0,
+  "new_window_resets": 0,
+  "production_changes": 0,
+  "acceptance_changes": 0,
+  "scope": "Exact source/diff reconstruction and protected-byte checks only; no Java compilation, Mixin application, native execution or efficacy claim."
+}

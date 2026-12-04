@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "kind": "root_ferry_return_fixed_reader_ready_fill_review",
+  "source_commit": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "source_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "source_ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "helper_sole_parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "workflow_path": ".github/workflows/phase6-ferry-return-boarding-inspection.yml",
+  "branch": "diagnostic/phase6-ferry-return-boarding-inspection-20261204",
+  "producer": {
+    "size_bytes": 25395,
+    "sha256": "0317c78830ebaff297d7d577ca315e89a27d07f647ab05723a9ebaa2103b4591",
+    "git_blob": "5a7f618454a9a79218f64f1e338b00d6e69571ae"
+  },
+  "draft_workflow": {
+    "size_bytes": 33231,
+    "sha256": "ef6b25379168aab668c7075a9e318e5016a44abe4e281b4a44eeaaea8be63d75",
+    "git_blob": "bc36508010d86dd033742f723635884e9f640977"
+  },
+  "draft_spec": {
+    "size_bytes": 1579,
+    "sha256": "8ab0c245a58c8d5e5114f77554b7e219c1f471e9465e063515f041d1ae5685af",
+    "git_blob": "6b5aa6a2056c0b8419f15a0e728376ced24dcf1d"
+  },
+  "ready_workflow": {
+    "size_bytes": 33230,
+    "sha256": "39d264b20923ad511fc9be8259db19ff5c51914040f976ba736338dc5ec1f94b",
+    "git_blob": "268705c406809fcfecfe49e276123f46e4caf0a4"
+  },
+  "ready_spec": {
+    "size_bytes": 1578,
+    "sha256": "e0c5ed422bd82f8d9c8320ac16da0020346e737372efa8bfa1ae5d6a49062b8a",
+    "git_blob": "76f86e132ee20c0859767abff7fae2cffe9d623c"
+  },
+  "only_ready_false_to_true": true,
+  "full_ready_fill_reversal_exact": true,
+  "complete_embedded_python_exact": true,
+  "shared_complete_python_routines": [
+    {
+      "name": "require",
+      "identity": {
+        "size_bytes": 94,
+        "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+        "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+      }
+    },
+    {
+      "name": "unique",
+      "identity": {
+        "size_bytes": 167,
+        "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+        "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+      }
+    },
+    {
+      "name": "invalid_constant",
+      "identity": {
+        "size_bytes": 78,
+        "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+        "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+      }
+    },
+    {
+      "name": "decode",
+      "identity": {
+        "size_bytes": 103,
+        "sha256": "fff8814fd8c57536ca7a6bfe150a280ed18f1e58b9f43d7bce21d8402af13894",
+        "git_blob": "6b7b7ff58b34802f76593067b4a6c927b0c1beba"
+      }
+    },
+    {
+      "name": "identity",
+      "identity": {
+        "size_bytes": 192,
+        "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+        "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+      }
+    },
+    {
+      "name": "write_json",
+      "identity": {
+        "size_bytes": 151,
+        "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+        "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+      }
+    },
+    {
+      "name": "read_bounded",
+      "identity": {
+        "size_bytes": 290,
+        "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+        "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+      }
+    },
+    {
+      "name": "api",
+      "identity": {
+        "size_bytes": 516,
+        "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+        "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+      }
+    },
+    {
+      "name": "validate_spec",
+      "identity": {
+        "size_bytes": 566,
+        "sha256": "12aeb7647d6c68b014fccc4d8d7f5255fbeaff9bca688525300b31d851581ee0",
+        "git_blob": "4f1f3d7b868f0e916fad9cd2947e292cddb7fde3"
+      }
+    },
+    {
+      "name": "git",
+      "identity": {
+        "size_bytes": 160,
+        "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+        "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+      }
+    },
+    {
+      "name": "source_proof",
+      "identity": {
+        "size_bytes": 636,
+        "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+        "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+      }
+    },
+    {
+      "name": "download_original",
+      "identity": {
+        "size_bytes": 2131,
+        "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+        "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+      }
+    },
+    {
+      "name": "inspect_zip",
+      "identity": {
+        "size_bytes": 1978,
+        "sha256": "f616c8b5d805c938f9baa800ff5cad40401aa086f41140f743241e696cc52e90",
+        "git_blob": "3a15d67c050a997cab853df9717fa762d249f9df"
+      }
+    },
+    {
+      "name": "check_originals",
+      "identity": {
+        "size_bytes": 304,
+        "sha256": "e2d633b167f6ffc7e3110334af402c2908424650f05f4a6379ae7dbfdc04313d",
+        "git_blob": "97c9828467cbd514ae85d9ec272ee53620e01e00"
+      }
+    },
+    {
+      "name": "capture_binding",
+      "identity": {
+        "size_bytes": 2009,
+        "sha256": "3daafa990b4a06ae4306a282df754971d4a8e0cebfbd3f0d6cc8d0d7692673d1",
+        "git_blob": "b362dd56b2e4145600fbe03a8524eaef223b8fc3"
+      }
+    },
+    {
+      "name": "export_frames",
+      "identity": {
+        "size_bytes": 1155,
+        "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+        "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+      }
+    }
+  ],
+  "nine_canonical_source_pins_exact": [
+    {
+      "path": ".github/workflows/phase6-ferry-passenger-view.yml",
+      "sha": "15b56c27214cbf29422b76db056f6e30f3aeb1d5"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "sha": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "sha": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "sha": "b69168a474e6515d86a83573c27d42175ff4fd41"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "sha": "146cb14e51966dfe467262ddb5ec0d3722a20c76"
+    }
+  ],
+  "independent_reader_and_decoder_peer": "568d1cb3c481284bba7ec8a1cf1a4893e10ca765",
+  "peer_proof": "cb976c1f5dafe4711f5315deb16f145a86694b06",
+  "decoder": "e358f5312531ae55e4c64d5bbf40e4b9d54e81b7",
+  "original_log": "072e4c8c471c37ea5c954ec8b523174a02a09b75",
+  "scope": "Fixed one original failed push-source ferry archive, lossless report and four bound PNG originals. No native run/replay/log request/new acceptance. Original ZIP budget must be consumed before atomic branch creation; all actual helper IDs remain unfilled until observed."
+}

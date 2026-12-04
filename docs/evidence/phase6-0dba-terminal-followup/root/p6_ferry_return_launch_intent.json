@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "kind": "single_original_ferry_return_archive_reader_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-return-boarding-inspection-20261204",
+  "candidate_commit": "3ed1758c518017f37332f231415f6c3796dd5baf",
+  "candidate_tree": "49c534fe1d5fd2f572db316f11f5a320e922401d",
+  "ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "workflow": ".github/workflows/phase6-ferry-return-boarding-inspection.yml",
+  "ready_spec": "76f86e132ee20c0859767abff7fae2cffe9d623c",
+  "ready_workflow": "268705c406809fcfecfe49e276123f46e4caf0a4",
+  "full_tree_plan": "84df61794e3e74e2f2bb84a6b4ef3429d0226096",
+  "root_proof": "465c2ffd885953601e976535700c0b4ecc349842",
+  "independent_peer": "7b37335f05e1598f5b65d1b6cfe2b56333bb59ba",
+  "independent_proof": "8b992466fd567c479cd0f0fda33f3138b68f0617",
+  "original_run": {
+    "id": 47437098919,
+    "head": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "event": "push",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "original_job": {
+    "id": 145404958148,
+    "name": "rendered-coastal-ferry",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47437098919,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install native display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare verified complete runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 8
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 19
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "original_artifact": {
+    "id": 15897865907,
+    "name": "huntersgates-modern-coastal-ferry-a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "size_in_bytes": 1678414,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15897865907",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15897865907/zip",
+    "expired": false,
+    "created_at": "2026-12-04T22:44:02Z",
+    "expires_at": "2026-12-18T22:44:01Z",
+    "updated_at": "2026-12-04T22:44:02Z",
+    "digest": "sha256:993007c03f660566f9f1d5411b0b4c453cef37df84013e4caf7ccda262beaff5",
+    "workflow_run": {
+      "id": 47437098919,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-ferry-passenger-view-20261204",
+      "head_sha": "a6b42e2a63462857a99d275f15708bdb5a57675f"
+    }
+  },
+  "one_original_zip_acquisition_budget": 1,
+  "zip_budget_consumed_before_ref_creation": true,
+  "no_other_reader_may_acquire_original": true,
+  "original_job_log_already_saved": "072e4c8c471c37ea5c954ec8b523174a02a09b75",
+  "original_job_log_will_not_be_requested": true,
+  "reader_original_log_owner": "/root",
+  "reader_original_log_budget": 1,
+  "no_native_execution_or_acceptance_replay": true,
+  "fresh_branch_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  }
+}

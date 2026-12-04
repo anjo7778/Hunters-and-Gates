@@ -1,0 +1,915 @@
+{
+  "schema": 1,
+  "kind": "verified_original_failed_ferry_return_boarding_binary_transport",
+  "native_acceptance_granted": false,
+  "inspection": {
+    "schema": 1,
+    "kind": "original_failed_ferry_return_boarding_custody_only",
+    "inspection_complete": true,
+    "native_acceptance_granted": false,
+    "source": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "source_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+    "event_head": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "source_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "source_role": "push_head",
+    "inspection_commit": "3ed1758c518017f37332f231415f6c3796dd5baf",
+    "fixed_original_spec": {
+      "schema": 1,
+      "ready": true,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_commit": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+      "source_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+      "event_head": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+      "source_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "source_role": "push_head",
+      "source_event": "push",
+      "source_branch": "diagnostic/phase6-ferry-passenger-view-20261204",
+      "source_workflow": ".github/workflows/phase6-ferry-passenger-view.yml",
+      "run_id": 47437098919,
+      "run_attempt": 1,
+      "run_terminal_required": true,
+      "run_conclusion": "failure",
+      "job_id": 145404958148,
+      "job_name": "rendered-coastal-ferry",
+      "job_conclusion": "failure",
+      "artifact_id": 15897865907,
+      "artifact_name": "huntersgates-modern-coastal-ferry-a6b42e2a63462857a99d275f15708bdb5a57675f",
+      "artifact_bytes": 1678414,
+      "artifact_sha256": "993007c03f660566f9f1d5411b0b4c453cef37df84013e4caf7ccda262beaff5",
+      "expected_seed": 70,
+      "expected_country_size": 4096,
+      "helper_branch": "diagnostic/phase6-ferry-return-boarding-inspection-20261204",
+      "helper_parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+      "original_full_job_log": {
+        "git_blob": "072e4c8c471c37ea5c954ec8b523174a02a09b75",
+        "bytes": 1004118,
+        "sha256": "598fb08c84290cca662fc9ccb1d03ccfca99db0365c846d03928b047c72a580c",
+        "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+        "retrieval_receipt_blob": "e9662ed3bb307c7f0380a2637d32a8c863b9c9a1"
+      }
+    },
+    "original_run_snapshot": {
+      "status": "completed",
+      "conclusion": "failure",
+      "terminal_required": true,
+      "scope": "The fixed original push run and exact ferry job are terminal failures."
+    },
+    "original_job_conclusion": "failure",
+    "original_steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-04T22:25:05Z",
+        "completed_at": "2026-12-04T22:25:06Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-04T22:25:06Z",
+        "completed_at": "2026-12-04T22:25:14Z"
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-04T22:25:14Z",
+        "completed_at": "2026-12-04T22:25:14Z"
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-04T22:25:14Z",
+        "completed_at": "2026-12-04T22:25:14Z"
+      },
+      {
+        "name": "Install native display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-04T22:25:14Z",
+        "completed_at": "2026-12-04T22:25:23Z"
+      },
+      {
+        "name": "Prepare verified complete runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-04T22:25:23Z",
+        "completed_at": "2026-12-04T22:25:28Z"
+      },
+      {
+        "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-04T22:25:28Z",
+        "completed_at": "2026-12-04T22:44:00Z"
+      },
+      {
+        "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 8,
+        "started_at": "2026-12-04T22:44:00Z",
+        "completed_at": "2026-12-04T22:44:01Z"
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-04T22:44:01Z",
+        "completed_at": "2026-12-04T22:44:01Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-04T22:44:01Z",
+        "completed_at": "2026-12-04T22:44:02Z"
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-04T22:44:02Z",
+        "completed_at": "2026-12-04T22:44:02Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 19,
+        "started_at": "2026-12-04T22:44:02Z",
+        "completed_at": "2026-12-04T22:44:02Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-04T22:44:02Z",
+        "completed_at": "2026-12-04T22:44:02Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-04T22:44:02Z",
+        "completed_at": "2026-12-04T22:44:02Z"
+      }
+    ],
+    "original_zip": {
+      "bytes": 1678414,
+      "sha256": "993007c03f660566f9f1d5411b0b4c453cef37df84013e4caf7ccda262beaff5",
+      "git_blob": "c889e3593df560210c10f1c9117ed798a669653b"
+    },
+    "original_zip_retained_in_inspection_artifact": "original.zip",
+    "members": [
+      {
+        "name": "coastal_ferry_leg1_arrival.png",
+        "directory": false,
+        "crc32": "15438dc6",
+        "bytes": 622269,
+        "sha256": "a2e75d104ad31e155cdc9702d812a13a996ce3ee67f582d58b273f0c4af03b21",
+        "git_blob": "a91f5fea374d10ec1d5961cc85a122dd776a3afb"
+      },
+      {
+        "name": "coastal_ferry_leg1_moving.png",
+        "directory": false,
+        "crc32": "315fcadd",
+        "bytes": 289698,
+        "sha256": "a2655719774a59391335788c4da4fb8bb381128f5eed4eaebef06145256c1535",
+        "git_blob": "531b4d184d010ed3951418f8135fe66d6785d435"
+      },
+      {
+        "name": "coastal_ferry_leg1_boarded.png",
+        "directory": false,
+        "crc32": "7fa25b17",
+        "bytes": 554124,
+        "sha256": "c8c13551c05495ff9563a4e5d32d9121c9aeb36b939e4a75d2fe114c7725e379",
+        "git_blob": "b8e10f669957a3ad4811bb1fc563b7e8cadb0254"
+      },
+      {
+        "name": "coastal_ferry_ticket.png",
+        "directory": false,
+        "crc32": "b46098d1",
+        "bytes": 101829,
+        "sha256": "abe6a7216c0a30454ffb3955384226d4c6944d709b89da5514331a223d6d5ac3",
+        "git_blob": "90454a40cf263a8eecf6c7de54512eaf3cc2b1cd"
+      },
+      {
+        "name": "creation.png",
+        "directory": false,
+        "crc32": "b8eaa102",
+        "bytes": 97180,
+        "sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d",
+        "git_blob": "e16876d2ff07197a4cb33babb586cac791516d5f"
+      },
+      {
+        "name": "diagnostic-latest.log.txt",
+        "directory": false,
+        "crc32": "070329ac",
+        "bytes": 261596,
+        "sha256": "eee5cb120a19aae4a6435adeeebaec6e1cd8c8c6eb383d5eacf5f9f08ea80575",
+        "git_blob": "457d424392af1cd5839903d1174ba67d33a04fd3"
+      },
+      {
+        "name": "result.json",
+        "directory": false,
+        "crc32": "ec365c8f",
+        "bytes": 210571,
+        "sha256": "7711c3d0ac2bf90b81bd4df8535b0b35ef974c9315d1e70bc52bfb26f8927402",
+        "git_blob": "4ea03044c4c22122d060dd94ae017052bb430ae6"
+      },
+      {
+        "name": "return_ferry_ticket.png",
+        "directory": false,
+        "crc32": "45ce29ff",
+        "bytes": 88914,
+        "sha256": "1a36ac39137b9e72914460f936467f2f4f8bbf7cd6468d8cd6901cd6e20ceae1",
+        "git_blob": "6be5049d1d7d1ac55aaec6c9810d340135cb4b30"
+      }
+    ],
+    "all_member_crcs_checked": true,
+    "canonical_collector_report_sources": [
+      {
+        "path": ".github/workflows/phase6-ferry-passenger-view.yml",
+        "bytes": 2634,
+        "sha256": "0cb0c1758c88e1c3a37e38659f64f312ceec0a3ef4dd4bcedfbb317b4c5d5dbb",
+        "git_blob": "15b56c27214cbf29422b76db056f6e30f3aeb1d5"
+      },
+      {
+        "path": ".github/workflows/powers.yml",
+        "bytes": 12714,
+        "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      },
+      {
+        "path": ".github/workflows/modern-world.yml",
+        "bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      {
+        "path": "tools/verify_modern_ferry.py",
+        "bytes": 11589,
+        "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+        "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+      },
+      {
+        "path": "tools/verify_modern_smoke.py",
+        "bytes": 15951,
+        "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+        "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+      },
+      {
+        "path": "tools/verify_client_smoke.py",
+        "bytes": 154563,
+        "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+        "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "bytes": 124638,
+        "sha256": "7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5",
+        "git_blob": "b69168a474e6515d86a83573c27d42175ff4fd41"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+        "bytes": 1556,
+        "sha256": "7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154",
+        "git_blob": "146cb14e51966dfe467262ddb5ec0d3722a20c76"
+      }
+    ],
+    "original_result_summary": {
+      "present": true,
+      "original_report_identity": {
+        "bytes": 210571,
+        "sha256": "7711c3d0ac2bf90b81bd4df8535b0b35ef974c9315d1e70bc52bfb26f8927402",
+        "git_blob": "4ea03044c4c22122d060dd94ae017052bb430ae6"
+      },
+      "schema": 1,
+      "status": "failed",
+      "source_commit": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+      "recorded_at": "2026-12-04T22:43:03.907892117Z",
+      "current_step": "walk through the actual native open doors for return_ferry leg 1",
+      "error": "java.lang.IllegalStateException: The disposable native passenger died during boarding",
+      "fixture": "coastal_ferry",
+      "source_matches": true,
+      "fixture_matches": true,
+      "failure_status_matches": true
+    },
+    "all_original_member_hashes_unchanged_after_inspection": true,
+    "original_zip_hash_unchanged_after_inspection": true,
+    "source_checkout_clean_before_and_after": true,
+    "selected_original_exports": [
+      {
+        "name": "result.json",
+        "output": "original-result.json.gz",
+        "role": "original_report",
+        "report_pointer": null,
+        "limit": 16777216,
+        "original": {
+          "bytes": 210571,
+          "sha256": "7711c3d0ac2bf90b81bd4df8535b0b35ef974c9315d1e70bc52bfb26f8927402",
+          "git_blob": "4ea03044c4c22122d060dd94ae017052bb430ae6"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 17854,
+          "sha256": "a5b6f2ac310c005a4d046af35d1562ced3e819611b29a7f75b69f4a6dce0557b",
+          "git_blob": "e0c1f9296434adfc7251f06fb7db37f51cd9f2cc"
+        },
+        "payload_format": "gzip",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true
+      },
+      {
+        "name": "coastal_ferry_leg1_boarded.png",
+        "output": "original-coastal_ferry_leg1_boarded.png",
+        "role": "outbound_capture",
+        "report_pointer": "/screenshots/coastal_ferry_leg1_boarded",
+        "limit": 2097152,
+        "original": {
+          "bytes": 554124,
+          "sha256": "c8c13551c05495ff9563a4e5d32d9121c9aeb36b939e4a75d2fe114c7725e379",
+          "git_blob": "b8e10f669957a3ad4811bb1fc563b7e8cadb0254"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 554124,
+          "sha256": "c8c13551c05495ff9563a4e5d32d9121c9aeb36b939e4a75d2fe114c7725e379",
+          "git_blob": "b8e10f669957a3ad4811bb1fc563b7e8cadb0254"
+        },
+        "payload_format": "raw",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true,
+        "capture_binding": {
+          "report_parsed": true,
+          "report_pointer": "/screenshots/coastal_ferry_leg1_boarded",
+          "record_present": true,
+          "record": {
+            "filename": "coastal_ferry_leg1_boarded.png",
+            "width": 1280,
+            "height": 720,
+            "sampled_colors": 845,
+            "world_frame": 4588,
+            "sha256": "c8c13551c05495ff9563a4e5d32d9121c9aeb36b939e4a75d2fe114c7725e379",
+            "view": "native gameplay"
+          },
+          "normal_screenshot_entry_present": true,
+          "filename_matches": true,
+          "sha256_matches": true,
+          "png_signature_matches": true,
+          "png_ihdr_dimensions": {
+            "width": 1280,
+            "height": 720
+          },
+          "dimensions_match_png_ihdr": true,
+          "record_matches_original_png": true,
+          "scope": "Raw selected member remains an original even if its report binding is absent or inconsistent. A failed capture is never promoted into screenshots; no manual visual or gameplay acceptance is granted."
+        }
+      },
+      {
+        "name": "coastal_ferry_leg1_moving.png",
+        "output": "original-coastal_ferry_leg1_moving.png",
+        "role": "outbound_capture",
+        "report_pointer": "/screenshots/coastal_ferry_leg1_moving",
+        "limit": 2097152,
+        "original": {
+          "bytes": 289698,
+          "sha256": "a2655719774a59391335788c4da4fb8bb381128f5eed4eaebef06145256c1535",
+          "git_blob": "531b4d184d010ed3951418f8135fe66d6785d435"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 289698,
+          "sha256": "a2655719774a59391335788c4da4fb8bb381128f5eed4eaebef06145256c1535",
+          "git_blob": "531b4d184d010ed3951418f8135fe66d6785d435"
+        },
+        "payload_format": "raw",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true,
+        "capture_binding": {
+          "report_parsed": true,
+          "report_pointer": "/screenshots/coastal_ferry_leg1_moving",
+          "record_present": true,
+          "record": {
+            "filename": "coastal_ferry_leg1_moving.png",
+            "width": 1280,
+            "height": 720,
+            "sampled_colors": 663,
+            "world_frame": 4680,
+            "sha256": "a2655719774a59391335788c4da4fb8bb381128f5eed4eaebef06145256c1535",
+            "view": "native gameplay"
+          },
+          "normal_screenshot_entry_present": true,
+          "filename_matches": true,
+          "sha256_matches": true,
+          "png_signature_matches": true,
+          "png_ihdr_dimensions": {
+            "width": 1280,
+            "height": 720
+          },
+          "dimensions_match_png_ihdr": true,
+          "record_matches_original_png": true,
+          "scope": "Raw selected member remains an original even if its report binding is absent or inconsistent. A failed capture is never promoted into screenshots; no manual visual or gameplay acceptance is granted."
+        }
+      },
+      {
+        "name": "coastal_ferry_leg1_arrival.png",
+        "output": "original-coastal_ferry_leg1_arrival.png",
+        "role": "outbound_capture",
+        "report_pointer": "/screenshots/coastal_ferry_leg1_arrival",
+        "limit": 2097152,
+        "original": {
+          "bytes": 622269,
+          "sha256": "a2e75d104ad31e155cdc9702d812a13a996ce3ee67f582d58b273f0c4af03b21",
+          "git_blob": "a91f5fea374d10ec1d5961cc85a122dd776a3afb"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 622269,
+          "sha256": "a2e75d104ad31e155cdc9702d812a13a996ce3ee67f582d58b273f0c4af03b21",
+          "git_blob": "a91f5fea374d10ec1d5961cc85a122dd776a3afb"
+        },
+        "payload_format": "raw",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true,
+        "capture_binding": {
+          "report_parsed": true,
+          "report_pointer": "/screenshots/coastal_ferry_leg1_arrival",
+          "record_present": true,
+          "record": {
+            "filename": "coastal_ferry_leg1_arrival.png",
+            "width": 1280,
+            "height": 720,
+            "sampled_colors": 1944,
+            "world_frame": 4905,
+            "sha256": "a2e75d104ad31e155cdc9702d812a13a996ce3ee67f582d58b273f0c4af03b21",
+            "view": "native gameplay"
+          },
+          "normal_screenshot_entry_present": true,
+          "filename_matches": true,
+          "sha256_matches": true,
+          "png_signature_matches": true,
+          "png_ihdr_dimensions": {
+            "width": 1280,
+            "height": 720
+          },
+          "dimensions_match_png_ihdr": true,
+          "record_matches_original_png": true,
+          "scope": "Raw selected member remains an original even if its report binding is absent or inconsistent. A failed capture is never promoted into screenshots; no manual visual or gameplay acceptance is granted."
+        }
+      },
+      {
+        "name": "return_ferry_ticket.png",
+        "output": "original-return_ferry_ticket.png",
+        "role": "return_ticket_capture",
+        "report_pointer": "/screenshots/return_ferry_ticket",
+        "limit": 2097152,
+        "original": {
+          "bytes": 88914,
+          "sha256": "1a36ac39137b9e72914460f936467f2f4f8bbf7cd6468d8cd6901cd6e20ceae1",
+          "git_blob": "6be5049d1d7d1ac55aaec6c9810d340135cb4b30"
+        },
+        "retained_in_original_zip": true,
+        "payload": {
+          "bytes": 88914,
+          "sha256": "1a36ac39137b9e72914460f936467f2f4f8bbf7cd6468d8cd6901cd6e20ceae1",
+          "git_blob": "6be5049d1d7d1ac55aaec6c9810d340135cb4b30"
+        },
+        "payload_format": "raw",
+        "retained_in_inspection_artifact": true,
+        "status": "retained_in_inspection_artifact",
+        "portable_completion_requires_end_marker": true,
+        "capture_binding": {
+          "report_parsed": true,
+          "report_pointer": "/screenshots/return_ferry_ticket",
+          "record_present": true,
+          "record": {
+            "filename": "return_ferry_ticket.png",
+            "width": 1280,
+            "height": 720,
+            "sampled_colors": 379,
+            "world_frame": 4942,
+            "sha256": "1a36ac39137b9e72914460f936467f2f4f8bbf7cd6468d8cd6901cd6e20ceae1",
+            "view": "CityTerminalScreen"
+          },
+          "normal_screenshot_entry_present": true,
+          "filename_matches": true,
+          "sha256_matches": true,
+          "png_signature_matches": true,
+          "png_ihdr_dimensions": {
+            "width": 1280,
+            "height": 720
+          },
+          "dimensions_match_png_ihdr": true,
+          "record_matches_original_png": true,
+          "scope": "Raw selected member remains an original even if its report binding is absent or inconsistent. A failed capture is never promoted into screenshots; no manual visual or gameplay acceptance is granted."
+        }
+      }
+    ],
+    "portable_aggregate_payload_limit": 4194304,
+    "archive_limits": {
+      "zip": 134217728,
+      "member": 16777216,
+      "expanded": 536870912,
+      "members": 512
+    },
+    "archive_limit_provenance": "Unchanged reviewed final21 ferry archive profile; original report uses the same16MiB member ceiling.",
+    "strict_replay": {
+      "status": "not_requested",
+      "executed": false,
+      "scope": "No verifier, collector, native task or original job-log request is executed by this custody reader."
+    },
+    "scope": [
+      "The original failed result and original strict-step outcome remain unchanged.",
+      "No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.",
+      "All archive members retain original bytes and CRC/hash custody; no selected member is synthesized.",
+      "The complete original report is transported as lossless gzip with original and compressed identities kept separate.",
+      "Four fixed original PNG paths are transported as binary. Exact original report screenshot records, dimensions and hashes are recorded; missing or inconsistent binding is explicit.",
+      "PNG signature/IHDR inspection is not a pixel test, PNG-chunk CRC check, image reconstruction or visual/gameplay acceptance.",
+      "Outbound boarded/moving/arrival and return-ticket images are scoped to their recorded source sequence; their existence does not complete the failed return journey.",
+      "Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.",
+      "Once this original ferry ZIP is consumed, no full21 or other reader may download it again for this source."
+    ]
+  },
+  "scope": {
+    "archive": {
+      "bytes": 1678414,
+      "git_blob": "c889e3593df560210c10f1c9117ed798a669653b",
+      "sha256": "993007c03f660566f9f1d5411b0b4c453cef37df84013e4caf7ccda262beaff5"
+    },
+    "members": 8,
+    "native_acceptance_granted": false,
+    "original_job": "failure",
+    "strict_replay": "not_requested"
+  },
+  "scope_line": 624,
+  "reader_log_identity": {
+    "bytes": 2266164,
+    "sha256": "9ab5e359955694e8efae4baeb2781ad73a73340380cb0a7d8f47d05b8a99d31c",
+    "git_blob": "bc0ba762f34f392249267ff81816ed5328279738"
+  },
+  "inspection_commit": "3ed1758c518017f37332f231415f6c3796dd5baf",
+  "reader_run_id": 47444833166,
+  "reader_job_id": 145431515539,
+  "reader_job_binding_scope": "Actual helper terminal metadata and original-log custody are supplied and independently bound by the caller; numeric helper job IDs do not occur in the framed payload.",
+  "frames": [
+    {
+      "header": {
+        "artifact": 15897865907,
+        "job": 145404958148,
+        "name": "inspection.json",
+        "original": {
+          "bytes": 21893,
+          "git_blob": "b3f9e628d40deaaf8ab38211ef462605548ecbcf",
+          "sha256": "f3178f861bf4a02330ef0f1b195b9c67b58690eb330378c9cbf30022771400ad"
+        },
+        "payload": {
+          "bytes": 21893,
+          "git_blob": "b3f9e628d40deaaf8ab38211ef462605548ecbcf",
+          "sha256": "f3178f861bf4a02330ef0f1b195b9c67b58690eb330378c9cbf30022771400ad"
+        },
+        "payload_format": "raw",
+        "run": 47437098919,
+        "schema": 1,
+        "source": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15897865907,
+        "bytes": 21893,
+        "git_blob": "b3f9e628d40deaaf8ab38211ef462605548ecbcf",
+        "name": "inspection.json",
+        "sha256": "f3178f861bf4a02330ef0f1b195b9c67b58690eb330378c9cbf30022771400ad"
+      },
+      "start_line": 625,
+      "end_line": 655,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15897865907,
+        "job": 145404958148,
+        "name": "original-result.json.gz",
+        "original": {
+          "bytes": 210571,
+          "git_blob": "4ea03044c4c22122d060dd94ae017052bb430ae6",
+          "sha256": "7711c3d0ac2bf90b81bd4df8535b0b35ef974c9315d1e70bc52bfb26f8927402"
+        },
+        "payload": {
+          "bytes": 17854,
+          "git_blob": "e0c1f9296434adfc7251f06fb7db37f51cd9f2cc",
+          "sha256": "a5b6f2ac310c005a4d046af35d1562ced3e819611b29a7f75b69f4a6dce0557b"
+        },
+        "payload_format": "gzip",
+        "run": 47437098919,
+        "schema": 1,
+        "source": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15897865907,
+        "bytes": 17854,
+        "git_blob": "e0c1f9296434adfc7251f06fb7db37f51cd9f2cc",
+        "name": "original-result.json.gz",
+        "sha256": "a5b6f2ac310c005a4d046af35d1562ced3e819611b29a7f75b69f4a6dce0557b"
+      },
+      "start_line": 656,
+      "end_line": 681,
+      "payload_verified": true,
+      "header_original_bytes_verified": false
+    },
+    {
+      "header": {
+        "artifact": 15897865907,
+        "job": 145404958148,
+        "name": "original-coastal_ferry_leg1_boarded.png",
+        "original": {
+          "bytes": 554124,
+          "git_blob": "b8e10f669957a3ad4811bb1fc563b7e8cadb0254",
+          "sha256": "c8c13551c05495ff9563a4e5d32d9121c9aeb36b939e4a75d2fe114c7725e379"
+        },
+        "payload": {
+          "bytes": 554124,
+          "git_blob": "b8e10f669957a3ad4811bb1fc563b7e8cadb0254",
+          "sha256": "c8c13551c05495ff9563a4e5d32d9121c9aeb36b939e4a75d2fe114c7725e379"
+        },
+        "payload_format": "raw",
+        "run": 47437098919,
+        "schema": 1,
+        "source": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15897865907,
+        "bytes": 554124,
+        "git_blob": "b8e10f669957a3ad4811bb1fc563b7e8cadb0254",
+        "name": "original-coastal_ferry_leg1_boarded.png",
+        "sha256": "c8c13551c05495ff9563a4e5d32d9121c9aeb36b939e4a75d2fe114c7725e379"
+      },
+      "start_line": 682,
+      "end_line": 1405,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15897865907,
+        "job": 145404958148,
+        "name": "original-coastal_ferry_leg1_moving.png",
+        "original": {
+          "bytes": 289698,
+          "git_blob": "531b4d184d010ed3951418f8135fe66d6785d435",
+          "sha256": "a2655719774a59391335788c4da4fb8bb381128f5eed4eaebef06145256c1535"
+        },
+        "payload": {
+          "bytes": 289698,
+          "git_blob": "531b4d184d010ed3951418f8135fe66d6785d435",
+          "sha256": "a2655719774a59391335788c4da4fb8bb381128f5eed4eaebef06145256c1535"
+        },
+        "payload_format": "raw",
+        "run": 47437098919,
+        "schema": 1,
+        "source": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15897865907,
+        "bytes": 289698,
+        "git_blob": "531b4d184d010ed3951418f8135fe66d6785d435",
+        "name": "original-coastal_ferry_leg1_moving.png",
+        "sha256": "a2655719774a59391335788c4da4fb8bb381128f5eed4eaebef06145256c1535"
+      },
+      "start_line": 1406,
+      "end_line": 1785,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15897865907,
+        "job": 145404958148,
+        "name": "original-coastal_ferry_leg1_arrival.png",
+        "original": {
+          "bytes": 622269,
+          "git_blob": "a91f5fea374d10ec1d5961cc85a122dd776a3afb",
+          "sha256": "a2e75d104ad31e155cdc9702d812a13a996ce3ee67f582d58b273f0c4af03b21"
+        },
+        "payload": {
+          "bytes": 622269,
+          "git_blob": "a91f5fea374d10ec1d5961cc85a122dd776a3afb",
+          "sha256": "a2e75d104ad31e155cdc9702d812a13a996ce3ee67f582d58b273f0c4af03b21"
+        },
+        "payload_format": "raw",
+        "run": 47437098919,
+        "schema": 1,
+        "source": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15897865907,
+        "bytes": 622269,
+        "git_blob": "a91f5fea374d10ec1d5961cc85a122dd776a3afb",
+        "name": "original-coastal_ferry_leg1_arrival.png",
+        "sha256": "a2e75d104ad31e155cdc9702d812a13a996ce3ee67f582d58b273f0c4af03b21"
+      },
+      "start_line": 1786,
+      "end_line": 2598,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    },
+    {
+      "header": {
+        "artifact": 15897865907,
+        "job": 145404958148,
+        "name": "original-return_ferry_ticket.png",
+        "original": {
+          "bytes": 88914,
+          "git_blob": "6be5049d1d7d1ac55aaec6c9810d340135cb4b30",
+          "sha256": "1a36ac39137b9e72914460f936467f2f4f8bbf7cd6468d8cd6901cd6e20ceae1"
+        },
+        "payload": {
+          "bytes": 88914,
+          "git_blob": "6be5049d1d7d1ac55aaec6c9810d340135cb4b30",
+          "sha256": "1a36ac39137b9e72914460f936467f2f4f8bbf7cd6468d8cd6901cd6e20ceae1"
+        },
+        "payload_format": "raw",
+        "run": 47437098919,
+        "schema": 1,
+        "source": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+        "transport_encoding": "base64"
+      },
+      "end": {
+        "artifact": 15897865907,
+        "bytes": 88914,
+        "git_blob": "6be5049d1d7d1ac55aaec6c9810d340135cb4b30",
+        "name": "original-return_ferry_ticket.png",
+        "sha256": "1a36ac39137b9e72914460f936467f2f4f8bbf7cd6468d8cd6901cd6e20ceae1"
+      },
+      "start_line": 2599,
+      "end_line": 2716,
+      "payload_verified": true,
+      "header_original_bytes_verified": true
+    }
+  ],
+  "omissions": [],
+  "payload_bytes": 1594752,
+  "expected_export_names": [
+    "inspection.json",
+    "original-result.json.gz",
+    "original-coastal_ferry_leg1_boarded.png",
+    "original-coastal_ferry_leg1_moving.png",
+    "original-coastal_ferry_leg1_arrival.png",
+    "original-return_ferry_ticket.png"
+  ],
+  "capture_binding_replay": [
+    {
+      "name": "coastal_ferry_leg1_boarded.png",
+      "report_pointer": "/screenshots/coastal_ferry_leg1_boarded",
+      "raw_png_bytes_verified": true,
+      "report_record_replayed_from_raw": true,
+      "record_matches_original_png": true,
+      "normal_screenshot_entry_present": true,
+      "failed_capture": false,
+      "visual_acceptance_granted": false
+    },
+    {
+      "name": "coastal_ferry_leg1_moving.png",
+      "report_pointer": "/screenshots/coastal_ferry_leg1_moving",
+      "raw_png_bytes_verified": true,
+      "report_record_replayed_from_raw": true,
+      "record_matches_original_png": true,
+      "normal_screenshot_entry_present": true,
+      "failed_capture": false,
+      "visual_acceptance_granted": false
+    },
+    {
+      "name": "coastal_ferry_leg1_arrival.png",
+      "report_pointer": "/screenshots/coastal_ferry_leg1_arrival",
+      "raw_png_bytes_verified": true,
+      "report_record_replayed_from_raw": true,
+      "record_matches_original_png": true,
+      "normal_screenshot_entry_present": true,
+      "failed_capture": false,
+      "visual_acceptance_granted": false
+    },
+    {
+      "name": "return_ferry_ticket.png",
+      "report_pointer": "/screenshots/return_ferry_ticket",
+      "raw_png_bytes_verified": true,
+      "report_record_replayed_from_raw": true,
+      "record_matches_original_png": true,
+      "normal_screenshot_entry_present": true,
+      "failed_capture": false,
+      "visual_acceptance_granted": false
+    }
+  ],
+  "raw_report_parse": {
+    "state": "strict_utf8_json_parsed",
+    "gzip_original_bytes_verified": true,
+    "unrelated_numbers_rewritten": false
+  },
+  "gzip_original_bytes_verified": true,
+  "all_declared_exports_accounted_for": true,
+  "original_zip_bytes_independently_verified_by_this_parser": false,
+  "limitations": [
+    "ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.",
+    "Raw PNG base64/bytes/hash identities are authoritative; no UTF-8 decoding is applied to PNG data.",
+    "A report binding or a displayed PNG does not make the original failed capture pass.",
+    "Missing, individually oversized and aggregate-omitted outputs remain explicit.",
+    "No native gameplay, verifier replay, pixel acceptance or release qualification is granted."
+  ],
+  "saved_files": [
+    {
+      "name": "inspection.json",
+      "kind": "raw",
+      "identity": {
+        "bytes": 21893,
+        "sha256": "f3178f861bf4a02330ef0f1b195b9c67b58690eb330378c9cbf30022771400ad",
+        "git_blob": "b3f9e628d40deaaf8ab38211ef462605548ecbcf"
+      }
+    },
+    {
+      "name": "original-result.json.gz",
+      "kind": "gzip",
+      "identity": {
+        "bytes": 17854,
+        "sha256": "a5b6f2ac310c005a4d046af35d1562ced3e819611b29a7f75b69f4a6dce0557b",
+        "git_blob": "e0c1f9296434adfc7251f06fb7db37f51cd9f2cc"
+      }
+    },
+    {
+      "name": "original-coastal_ferry_leg1_boarded.png",
+      "kind": "raw",
+      "identity": {
+        "bytes": 554124,
+        "sha256": "c8c13551c05495ff9563a4e5d32d9121c9aeb36b939e4a75d2fe114c7725e379",
+        "git_blob": "b8e10f669957a3ad4811bb1fc563b7e8cadb0254"
+      }
+    },
+    {
+      "name": "original-coastal_ferry_leg1_moving.png",
+      "kind": "raw",
+      "identity": {
+        "bytes": 289698,
+        "sha256": "a2655719774a59391335788c4da4fb8bb381128f5eed4eaebef06145256c1535",
+        "git_blob": "531b4d184d010ed3951418f8135fe66d6785d435"
+      }
+    },
+    {
+      "name": "original-coastal_ferry_leg1_arrival.png",
+      "kind": "raw",
+      "identity": {
+        "bytes": 622269,
+        "sha256": "a2e75d104ad31e155cdc9702d812a13a996ce3ee67f582d58b273f0c4af03b21",
+        "git_blob": "a91f5fea374d10ec1d5961cc85a122dd776a3afb"
+      }
+    },
+    {
+      "name": "original-return_ferry_ticket.png",
+      "kind": "raw",
+      "identity": {
+        "bytes": 88914,
+        "sha256": "1a36ac39137b9e72914460f936467f2f4f8bbf7cd6468d8cd6901cd6e20ceae1",
+        "git_blob": "6be5049d1d7d1ac55aaec6c9810d340135cb4b30"
+      }
+    },
+    {
+      "name": "original-result.json",
+      "kind": "complete_original_json",
+      "identity": {
+        "size_bytes": 210571,
+        "sha256": "7711c3d0ac2bf90b81bd4df8535b0b35ef974c9315d1e70bc52bfb26f8927402",
+        "git_blob": "4ea03044c4c22122d060dd94ae017052bb430ae6"
+      }
+    }
+  ],
+  "original_report_readback_exact": true,
+  "inspection_readback_exact": true,
+  "raw_binary_creates_git_identities_exact": true
+}

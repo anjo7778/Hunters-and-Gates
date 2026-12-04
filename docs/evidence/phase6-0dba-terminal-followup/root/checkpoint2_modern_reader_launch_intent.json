@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_native_modern_absence_reader_launch_intent",
+  "observed_at_utc": "2026-12-04 22:48:49 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+  "commit": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+  "tree": "64d6788538b2d4d1a2118a21e6ebc6b904e64d8c",
+  "ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "workflow_path": ".github/workflows/phase6-0dba-modern-absence-inspection.yml",
+  "ready_spec": "41b0fa3d9e7dbda63cbd5d6cbc6e466277b2f1ab",
+  "ready_workflow": "02deeb225c07900d67cf33957197599569713196",
+  "full_tree_plan": "5544800c8ae5d60e91f4a228371cb4541a8e4d96",
+  "root_tree_proof": "42a9f0e049588de9561ace538d1522c351fe629e",
+  "root_fill_review": "7ce46a3b99b460c1cc7689644cef1c3e70df1384",
+  "independent_tree_peer": "4c2e274ead240579821446ac2ec0b96a1f82a819",
+  "independent_tree_proof": "ef5ea9d7768d966a25c15f47b5c1b5fcc91e6eba",
+  "content_and_decoder_peer": "4ad67595e2bc85a65ca613f9529aefdf079bc50a",
+  "fresh_branch_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "original_terminal_job": {
+    "id": 145346175797,
+    "name": "modern-smoke / native-modern",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47420134157,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Verify pinned complete native city and transport dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Reject stale transport test holders when switching to the city-only runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Verify optional Society absence with city and transport engines installed",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 8
+      },
+      {
+        "name": "Restore the full test profile without inheriting absence-run outputs",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9
+      },
+      {
+        "name": "Preserve exact-source native acceptance records",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 21
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23
+      }
+    ]
+  },
+  "original_artifact": {
+    "id": 15894166469,
+    "name": "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "size_in_bytes": 55515,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15894166469",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15894166469/zip",
+    "expired": false,
+    "created_at": "2026-12-04T22:06:30Z",
+    "expires_at": "2026-12-18T22:06:29Z",
+    "updated_at": "2026-12-04T22:06:30Z",
+    "digest": "sha256:7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+    "workflow_run": {
+      "id": 47420134157,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    }
+  },
+  "one_original_zip_budget": "reserved and consumed before branch creation; no repeat acquisition",
+  "future_helper_log_owner": "/root",
+  "original_job_log_retry_forbidden": true,
+  "full_original_zip_retention_days": 90,
+  "native_or_verifier_execution": false,
+  "acceptance_granted": false
+}

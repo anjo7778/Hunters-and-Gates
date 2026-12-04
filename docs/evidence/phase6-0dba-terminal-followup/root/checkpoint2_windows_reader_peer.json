@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "independent_windows_original_reader_complete_tree_peer",
+  "disposition": "clear",
+  "candidate": "4517f1e6eafa26232eebf45629cab0ca00ac0b22",
+  "tree": "cddd4c16db60bd0f8e14e98c188660f26301c8c0",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "plan": "18ce5b0332650cf1483adfe54f4437de2c32b002",
+  "proof": {
+    "size_bytes": 6024,
+    "sha256": "b89336b0fcf5390064d457dc38af2b7d299f73e993e6ad1a50176648f8f74b68",
+    "git_blob": "124700cdf6570d80e151db3a9a8a73388eb0da42"
+  },
+  "preserved": 7504,
+  "added": 1,
+  "replaced": 0,
+  "removed": 0,
+  "candidate_leaves": 7505,
+  "base_and_candidate_directories_each": 941,
+  "added_workflow": ".github/workflows/phase6-0dba-windows-core-inspection.yml",
+  "workflow_blob": "ff77b0433b3aa2f73879d3751f5045d45266bd8c",
+  "filled_spec": "feb1b93f04f2c2f04668e363f7709941d0308e15",
+  "only_ready_boolean_changed": true,
+  "embedded_python": "a974ab414970d5bf2263640083d34a95a3c6bdab",
+  "canonical9_exact": true,
+  "all19_baseline_workflows_and2654_addon_main_leaves_preserved": true,
+  "scope": "Launch-structure/source-fill review only. No original or native outcome is granted; consumed original Windows job log is never requested again. Root owns one original ZIP and one future helper log."
+}

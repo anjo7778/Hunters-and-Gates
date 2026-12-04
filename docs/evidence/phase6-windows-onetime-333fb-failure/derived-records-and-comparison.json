@@ -1,0 +1,821 @@
+{
+  "schema": 1,
+  "kind": "derived_complete_JSON_and_comparison_from_saved_windows_logs",
+  "source_logs": {
+    "new": {
+      "size_bytes": 612531,
+      "sha256": "83705cf03b08d0efafb0741773967b0a06a93189a5ee96606d78315e8fe11648",
+      "git_blob": "969dcffff17b68fe11258b9d8ca4abe0306fcb83"
+    },
+    "old": {
+      "size_bytes": 593687,
+      "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+      "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+    }
+  },
+  "derivation": "Only original log timestamp prefixes and CR before LF are removed from the JSON-view strings. All entire JSON objects are parsed; raw literal bytes remain authoritative. Distances below are Euclidean calculations from captured entry coordinates, not new native distance queries.",
+  "new": {
+    "lair": {
+      "line_start": 1545,
+      "line_end": 1629,
+      "json": {
+        "schema": 1,
+        "event": "original_successful_generation_callback_tail",
+        "scope": "Same authored lair pinned through original force(); held references only; no boss lookup or substitute acceptance",
+        "fresh_world_run": "4ea5be47-8086-4334-931d-c0b0243000af",
+        "fixture_property": "huntersgates.npcAegisAcquisition",
+        "gate_uuid": "511542d1-b7d4-48a5-8482-35952692f90f",
+        "binding_gate_uuid": "511542d1-b7d4-48a5-8482-35952692f90f",
+        "entrant_uuid": "cb9e4728-209f-4ecc-a5b0-022e7917a102",
+        "instance_uuid": "127f351d-a7bb-4abb-ad95-ac1eecac3313",
+        "generation_instance_uuid": "127f351d-a7bb-4abb-ad95-ac1eecac3313",
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "dungeon": "slrdungeons:the_absolute_being",
+        "held_context": {
+          "same_server": true,
+          "same_dungeon": true,
+          "matching_generation_record": true,
+          "same_entrant": true,
+          "same_gate": true
+        },
+        "fixture_stage": 2,
+        "cached_started_tick": 24,
+        "cached_stage_tick": 39,
+        "original_lair_min": [
+          4012,
+          96,
+          3998
+        ],
+        "original_lair_max": [
+          4042,
+          109,
+          4028
+        ],
+        "selected_chunks": [
+          {
+            "x": 250,
+            "z": 249,
+            "prior_forced": false
+          },
+          {
+            "x": 250,
+            "z": 250,
+            "prior_forced": false
+          },
+          {
+            "x": 250,
+            "z": 251,
+            "prior_forced": false
+          },
+          {
+            "x": 251,
+            "z": 249,
+            "prior_forced": false
+          },
+          {
+            "x": 251,
+            "z": 250,
+            "prior_forced": false
+          },
+          {
+            "x": 251,
+            "z": 251,
+            "prior_forced": false
+          },
+          {
+            "x": 252,
+            "z": 249,
+            "prior_forced": false
+          },
+          {
+            "x": 252,
+            "z": 250,
+            "prior_forced": false
+          },
+          {
+            "x": 252,
+            "z": 251,
+            "prior_forced": false
+          }
+        ],
+        "all_fixture_ticket_count": 9,
+        "original_spawn_observer_count": 0,
+        "held_original_spawns": [],
+        "held_original_spawns_omitted": 0
+      },
+      "json_text": "{\n  \"schema\": 1,\n  \"event\": \"original_successful_generation_callback_tail\",\n  \"scope\": \"Same authored lair pinned through original force(); held references only; no boss lookup or substitute acceptance\",\n  \"fresh_world_run\": \"4ea5be47-8086-4334-931d-c0b0243000af\",\n  \"fixture_property\": \"huntersgates.npcAegisAcquisition\",\n  \"gate_uuid\": \"511542d1-b7d4-48a5-8482-35952692f90f\",\n  \"binding_gate_uuid\": \"511542d1-b7d4-48a5-8482-35952692f90f\",\n  \"entrant_uuid\": \"cb9e4728-209f-4ecc-a5b0-022e7917a102\",\n  \"instance_uuid\": \"127f351d-a7bb-4abb-ad95-ac1eecac3313\",\n  \"generation_instance_uuid\": \"127f351d-a7bb-4abb-ad95-ac1eecac3313\",\n  \"dimension\": \"sololeveling:dungeon_dimension_s\",\n  \"dungeon\": \"slrdungeons:the_absolute_being\",\n  \"held_context\": {\n    \"same_server\": true,\n    \"same_dungeon\": true,\n    \"matching_generation_record\": true,\n    \"same_entrant\": true,\n    \"same_gate\": true\n  },\n  \"fixture_stage\": 2,\n  \"cached_started_tick\": 24,\n  \"cached_stage_tick\": 39,\n  \"original_lair_min\": [\n    4012,\n    96,\n    3998\n  ],\n  \"original_lair_max\": [\n    4042,\n    109,\n    4028\n  ],\n  \"selected_chunks\": [\n    {\n      \"x\": 250,\n      \"z\": 249,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 250,\n      \"z\": 250,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 250,\n      \"z\": 251,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 251,\n      \"z\": 249,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 251,\n      \"z\": 250,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 251,\n      \"z\": 251,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 252,\n      \"z\": 249,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 252,\n      \"z\": 250,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 252,\n      \"z\": 251,\n      \"prior_forced\": false\n    }\n  ],\n  \"all_fixture_ticket_count\": 9,\n  \"original_spawn_observer_count\": 0,\n  \"held_original_spawns\": [],\n  \"held_original_spawns_omitted\": 0\n}"
+    },
+    "records": [
+      {
+        "marker": "HG_NPC_CORE_COLLECTION",
+        "line_start": 2173,
+        "line_end": 2332,
+        "json": {
+          "schema": 1,
+          "status": "diagnostic_only",
+          "trigger": "post_discovery_deadline",
+          "original_body": "f7a8fb7c-98bd-46f0-b36c-0626364e7c47",
+          "original_drop": "fdeddd65-642e-4162-99e5-3bb6a5996a2a",
+          "expected_party": {
+            "finder": "b094e3d4-d873-468c-ba52-0f0049217ba4",
+            "player": "cb9e4728-209f-4ecc-a5b0-022e7917a102",
+            "gate": "511542d1-b7d4-48a5-8482-35952692f90f",
+            "party": "746323d4-eed8-4fc6-9e03-16a6928733d9",
+            "instance": "127f351d-a7bb-4abb-ad95-ac1eecac3313",
+            "body": "f7a8fb7c-98bd-46f0-b36c-0626364e7c47"
+          },
+          "armed_at_existing_fixture_tick": 3020,
+          "native_tick_calls": 200,
+          "same_uuid_other_body_calls": 0,
+          "observed_collection_returns": 0,
+          "observed_collection_true_returns": 0,
+          "capture_limit": 256,
+          "uncaptured_calls": 0,
+          "observation_errors": 0,
+          "semantics": "First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.",
+          "first": {
+            "body_tick": 2960,
+            "body_position": [
+              4031.821807449995,
+              97.0013052802411,
+              4020.779314363812
+            ],
+            "body_removed": false,
+            "body_no_ai": false,
+            "drop_tick": 6,
+            "drop_position": [
+              4031.8330760978924,
+              97.966522866688,
+              4020.528650137619
+            ],
+            "drop_removed": false,
+            "drop_alive": true,
+            "tick.eligible": true,
+            "last_recorded_native_call": "tick.target_alive",
+            "tick.discovery_present": true,
+            "tick.discovery_matches_expected": true,
+            "tick.issued": false,
+            "tick.services_present": true,
+            "tick.profile_present": true,
+            "tick.profile": {
+              "operation": "RAIDING",
+              "retirement_requested": false,
+              "finder_matches": true,
+              "status": "ACTIVE"
+            },
+            "tick.identity": true,
+            "tick.commerce_same_as_fixture": true,
+            "tick.actual_lot_at_commerce_return": false,
+            "tick.fixture_lot_at_commerce_return": false,
+            "tick.existing_authentic_cores": 0,
+            "tick.loaded_body_same_object": true,
+            "tick.loaded_body_present": true,
+            "tick.session_party_present": true,
+            "tick.session_party_matches_expected": true,
+            "tick.party_present": true,
+            "tick.party_matches_expected": true,
+            "tick.owner.entered": true,
+            "tick.owner.loaded_drop_same_object": true,
+            "tick.owner.loaded_drop_present": true,
+            "tick.owner.loaded_body_same_object": true,
+            "tick.owner.loaded_body_present": true,
+            "tick.owner.session_party_present": true,
+            "tick.owner.session_party_matches_expected": true,
+            "tick.owner.party_present": true,
+            "tick.owner.party_matches_expected": true,
+            "tick.owner.owner": "b094e3d4-d873-468c-ba52-0f0049217ba4",
+            "tick.query_bounds": [
+              4019.521807438074,
+              85.0013052802411,
+              4008.479314351891,
+              4044.121807461916,
+              110.80130523255738,
+              4033.079314375733
+            ],
+            "tick.filtered_drop_count": 1,
+            "tick.selected_drop_same_object": true,
+            "tick.selected_drop_uuid": "fdeddd65-642e-4162-99e5-3bb6a5996a2a",
+            "tick.target": "1669c6b9-25ac-400d-807d-1b80c866c9ba",
+            "tick.target_alive": true,
+            "native_tick_returned_normally": true,
+            "actual_lot_after": false,
+            "fixture_lot_after": false
+          },
+          "last": {
+            "body_tick": 6940,
+            "body_position": [
+              4028.1361438002987,
+              97.35909999847412,
+              4012.240279844589
+            ],
+            "body_removed": false,
+            "body_no_ai": false,
+            "drop_tick": 3986,
+            "drop_position": [
+              4032.0427358405254,
+              97,
+              4020.785928514553
+            ],
+            "drop_removed": false,
+            "drop_alive": true,
+            "tick.eligible": true,
+            "last_recorded_native_call": "tick.target_alive",
+            "tick.discovery_present": true,
+            "tick.discovery_matches_expected": true,
+            "tick.issued": false,
+            "tick.services_present": true,
+            "tick.profile_present": true,
+            "tick.profile": {
+              "operation": "RAIDING",
+              "retirement_requested": false,
+              "finder_matches": true,
+              "status": "ACTIVE"
+            },
+            "tick.identity": true,
+            "tick.commerce_same_as_fixture": true,
+            "tick.actual_lot_at_commerce_return": false,
+            "tick.fixture_lot_at_commerce_return": false,
+            "tick.existing_authentic_cores": 0,
+            "tick.loaded_body_same_object": true,
+            "tick.loaded_body_present": true,
+            "tick.session_party_present": true,
+            "tick.session_party_matches_expected": true,
+            "tick.party_present": true,
+            "tick.party_matches_expected": true,
+            "tick.owner.entered": true,
+            "tick.owner.loaded_drop_same_object": true,
+            "tick.owner.loaded_drop_present": true,
+            "tick.owner.loaded_body_same_object": true,
+            "tick.owner.loaded_body_present": true,
+            "tick.owner.session_party_present": true,
+            "tick.owner.session_party_matches_expected": true,
+            "tick.owner.party_present": true,
+            "tick.owner.party_matches_expected": true,
+            "tick.owner.owner": "b094e3d4-d873-468c-ba52-0f0049217ba4",
+            "tick.query_bounds": [
+              4015.8361437883777,
+              85.35909999847412,
+              3999.9402798326682,
+              4040.4361438122196,
+              111.1590999507904,
+              4024.54027985651
+            ],
+            "tick.filtered_drop_count": 1,
+            "tick.selected_drop_same_object": true,
+            "tick.selected_drop_uuid": "fdeddd65-642e-4162-99e5-3bb6a5996a2a",
+            "tick.target": "594b9913-8776-4017-b23c-a177cae7ae84",
+            "tick.target_alive": true,
+            "native_tick_returned_normally": true,
+            "actual_lot_after": false,
+            "fixture_lot_after": false
+          }
+        },
+        "json_text": "{\n  \"schema\": 1,\n  \"status\": \"diagnostic_only\",\n  \"trigger\": \"post_discovery_deadline\",\n  \"original_body\": \"f7a8fb7c-98bd-46f0-b36c-0626364e7c47\",\n  \"original_drop\": \"fdeddd65-642e-4162-99e5-3bb6a5996a2a\",\n  \"expected_party\": {\n    \"finder\": \"b094e3d4-d873-468c-ba52-0f0049217ba4\",\n    \"player\": \"cb9e4728-209f-4ecc-a5b0-022e7917a102\",\n    \"gate\": \"511542d1-b7d4-48a5-8482-35952692f90f\",\n    \"party\": \"746323d4-eed8-4fc6-9e03-16a6928733d9\",\n    \"instance\": \"127f351d-a7bb-4abb-ad95-ac1eecac3313\",\n    \"body\": \"f7a8fb7c-98bd-46f0-b36c-0626364e7c47\"\n  },\n  \"armed_at_existing_fixture_tick\": 3020,\n  \"native_tick_calls\": 200,\n  \"same_uuid_other_body_calls\": 0,\n  \"observed_collection_returns\": 0,\n  \"observed_collection_true_returns\": 0,\n  \"capture_limit\": 256,\n  \"uncaptured_calls\": 0,\n  \"observation_errors\": 0,\n  \"semantics\": \"First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.\",\n  \"first\": {\n    \"body_tick\": 2960,\n    \"body_position\": [\n      4031.821807449995,\n      97.0013052802411,\n      4020.779314363812\n    ],\n    \"body_removed\": false,\n    \"body_no_ai\": false,\n    \"drop_tick\": 6,\n    \"drop_position\": [\n      4031.8330760978924,\n      97.966522866688,\n      4020.528650137619\n    ],\n    \"drop_removed\": false,\n    \"drop_alive\": true,\n    \"tick.eligible\": true,\n    \"last_recorded_native_call\": \"tick.target_alive\",\n    \"tick.discovery_present\": true,\n    \"tick.discovery_matches_expected\": true,\n    \"tick.issued\": false,\n    \"tick.services_present\": true,\n    \"tick.profile_present\": true,\n    \"tick.profile\": {\n      \"operation\": \"RAIDING\",\n      \"retirement_requested\": false,\n      \"finder_matches\": true,\n      \"status\": \"ACTIVE\"\n    },\n    \"tick.identity\": true,\n    \"tick.commerce_same_as_fixture\": true,\n    \"tick.actual_lot_at_commerce_return\": false,\n    \"tick.fixture_lot_at_commerce_return\": false,\n    \"tick.existing_authentic_cores\": 0,\n    \"tick.loaded_body_same_object\": true,\n    \"tick.loaded_body_present\": true,\n    \"tick.session_party_present\": true,\n    \"tick.session_party_matches_expected\": true,\n    \"tick.party_present\": true,\n    \"tick.party_matches_expected\": true,\n    \"tick.owner.entered\": true,\n    \"tick.owner.loaded_drop_same_object\": true,\n    \"tick.owner.loaded_drop_present\": true,\n    \"tick.owner.loaded_body_same_object\": true,\n    \"tick.owner.loaded_body_present\": true,\n    \"tick.owner.session_party_present\": true,\n    \"tick.owner.session_party_matches_expected\": true,\n    \"tick.owner.party_present\": true,\n    \"tick.owner.party_matches_expected\": true,\n    \"tick.owner.owner\": \"b094e3d4-d873-468c-ba52-0f0049217ba4\",\n    \"tick.query_bounds\": [\n      4019.521807438074,\n      85.0013052802411,\n      4008.479314351891,\n      4044.121807461916,\n      110.80130523255738,\n      4033.079314375733\n    ],\n    \"tick.filtered_drop_count\": 1,\n    \"tick.selected_drop_same_object\": true,\n    \"tick.selected_drop_uuid\": \"fdeddd65-642e-4162-99e5-3bb6a5996a2a\",\n    \"tick.target\": \"1669c6b9-25ac-400d-807d-1b80c866c9ba\",\n    \"tick.target_alive\": true,\n    \"native_tick_returned_normally\": true,\n    \"actual_lot_after\": false,\n    \"fixture_lot_after\": false\n  },\n  \"last\": {\n    \"body_tick\": 6940,\n    \"body_position\": [\n      4028.1361438002987,\n      97.35909999847412,\n      4012.240279844589\n    ],\n    \"body_removed\": false,\n    \"body_no_ai\": false,\n    \"drop_tick\": 3986,\n    \"drop_position\": [\n      4032.0427358405254,\n      97.0,\n      4020.785928514553\n    ],\n    \"drop_removed\": false,\n    \"drop_alive\": true,\n    \"tick.eligible\": true,\n    \"last_recorded_native_call\": \"tick.target_alive\",\n    \"tick.discovery_present\": true,\n    \"tick.discovery_matches_expected\": true,\n    \"tick.issued\": false,\n    \"tick.services_present\": true,\n    \"tick.profile_present\": true,\n    \"tick.profile\": {\n      \"operation\": \"RAIDING\",\n      \"retirement_requested\": false,\n      \"finder_matches\": true,\n      \"status\": \"ACTIVE\"\n    },\n    \"tick.identity\": true,\n    \"tick.commerce_same_as_fixture\": true,\n    \"tick.actual_lot_at_commerce_return\": false,\n    \"tick.fixture_lot_at_commerce_return\": false,\n    \"tick.existing_authentic_cores\": 0,\n    \"tick.loaded_body_same_object\": true,\n    \"tick.loaded_body_present\": true,\n    \"tick.session_party_present\": true,\n    \"tick.session_party_matches_expected\": true,\n    \"tick.party_present\": true,\n    \"tick.party_matches_expected\": true,\n    \"tick.owner.entered\": true,\n    \"tick.owner.loaded_drop_same_object\": true,\n    \"tick.owner.loaded_drop_present\": true,\n    \"tick.owner.loaded_body_same_object\": true,\n    \"tick.owner.loaded_body_present\": true,\n    \"tick.owner.session_party_present\": true,\n    \"tick.owner.session_party_matches_expected\": true,\n    \"tick.owner.party_present\": true,\n    \"tick.owner.party_matches_expected\": true,\n    \"tick.owner.owner\": \"b094e3d4-d873-468c-ba52-0f0049217ba4\",\n    \"tick.query_bounds\": [\n      4015.8361437883777,\n      85.35909999847412,\n      3999.9402798326682,\n      4040.4361438122196,\n      111.1590999507904,\n      4024.54027985651\n    ],\n    \"tick.filtered_drop_count\": 1,\n    \"tick.selected_drop_same_object\": true,\n    \"tick.selected_drop_uuid\": \"fdeddd65-642e-4162-99e5-3bb6a5996a2a\",\n    \"tick.target\": \"594b9913-8776-4017-b23c-a177cae7ae84\",\n    \"tick.target_alive\": true,\n    \"native_tick_returned_normally\": true,\n    \"actual_lot_after\": false,\n    \"fixture_lot_after\": false\n  }\n}"
+      },
+      {
+        "marker": "HG_NPC_PHASE0_TERMINAL",
+        "line_start": 2333,
+        "line_end": 2401,
+        "json": {
+          "schema": 1,
+          "status": "diagnostic_only_original_guard_failed",
+          "scope": "First/last existing phase-0 wait returns; no current authority recheck",
+          "trigger": "post_discovery_deadline",
+          "frozen_guard_pass": false,
+          "original_bound_native_ticks": 4000,
+          "post_discovery_bound_evaluated_this_call": true,
+          "stage_tick": 3019,
+          "npc_phase": 0,
+          "home_game_time_at_failed_bound": 7019,
+          "elapsed_native_ticks": 4000,
+          "original_body": "f7a8fb7c-98bd-46f0-b36c-0626364e7c47",
+          "original_drop": "fdeddd65-642e-4162-99e5-3bb6a5996a2a",
+          "core_pickup_tick": 0,
+          "last_scoped_portal_count": -1,
+          "last_navigation_tick": 3018,
+          "navigation_steps": 243,
+          "waits": [
+            {
+              "observations": 3999,
+              "first": {
+                "homeGameTime": 3020,
+                "raidBodyTick": 2955,
+                "bodyX": 4031.706799345485,
+                "bodyY": 97.9143,
+                "bodyZ": 4020.373692979435,
+                "playerX": 4029.379729619234,
+                "playerY": 97.4375,
+                "playerZ": 4018.0313901486934,
+                "originalDropX": 4031.706799345485,
+                "originalDropY": 97.9143,
+                "originalDropZ": 4020.373692979435,
+                "scopedPortalCount": -1,
+                "corePickupTick": 0,
+                "portalQueryEvaluated": false
+              },
+              "branch": "missing_core_lot",
+              "last": {
+                "homeGameTime": 7018,
+                "raidBodyTick": 6953,
+                "bodyX": 4026.7734636524774,
+                "bodyY": 97,
+                "bodyZ": 4011.7886556607345,
+                "playerX": 4029.379729619234,
+                "playerY": 97.4375,
+                "playerZ": 4018.0313901486934,
+                "originalDropX": 4032.0427358405254,
+                "originalDropY": 97,
+                "originalDropZ": 4020.785928514553,
+                "scopedPortalCount": -1,
+                "corePickupTick": 0,
+                "portalQueryEvaluated": false
+              }
+            },
+            {
+              "observations": 0,
+              "first": {},
+              "branch": "empty_scoped_portal_query",
+              "last": {}
+            },
+            {
+              "observations": 0,
+              "first": {},
+              "branch": "bounded_party_movement_pending",
+              "last": {}
+            }
+          ]
+        },
+        "json_text": "{\n  \"schema\": 1,\n  \"status\": \"diagnostic_only_original_guard_failed\",\n  \"scope\": \"First/last existing phase-0 wait returns; no current authority recheck\",\n  \"trigger\": \"post_discovery_deadline\",\n  \"frozen_guard_pass\": false,\n  \"original_bound_native_ticks\": 4000,\n  \"post_discovery_bound_evaluated_this_call\": true,\n  \"stage_tick\": 3019,\n  \"npc_phase\": 0,\n  \"home_game_time_at_failed_bound\": 7019,\n  \"elapsed_native_ticks\": 4000,\n  \"original_body\": \"f7a8fb7c-98bd-46f0-b36c-0626364e7c47\",\n  \"original_drop\": \"fdeddd65-642e-4162-99e5-3bb6a5996a2a\",\n  \"core_pickup_tick\": 0,\n  \"last_scoped_portal_count\": -1,\n  \"last_navigation_tick\": 3018,\n  \"navigation_steps\": 243,\n  \"waits\": [\n    {\n      \"observations\": 3999,\n      \"first\": {\n        \"homeGameTime\": 3020,\n        \"raidBodyTick\": 2955,\n        \"bodyX\": 4031.706799345485,\n        \"bodyY\": 97.9143,\n        \"bodyZ\": 4020.373692979435,\n        \"playerX\": 4029.379729619234,\n        \"playerY\": 97.4375,\n        \"playerZ\": 4018.0313901486934,\n        \"originalDropX\": 4031.706799345485,\n        \"originalDropY\": 97.9143,\n        \"originalDropZ\": 4020.373692979435,\n        \"scopedPortalCount\": -1,\n        \"corePickupTick\": 0,\n        \"portalQueryEvaluated\": false\n      },\n      \"branch\": \"missing_core_lot\",\n      \"last\": {\n        \"homeGameTime\": 7018,\n        \"raidBodyTick\": 6953,\n        \"bodyX\": 4026.7734636524774,\n        \"bodyY\": 97.0,\n        \"bodyZ\": 4011.7886556607345,\n        \"playerX\": 4029.379729619234,\n        \"playerY\": 97.4375,\n        \"playerZ\": 4018.0313901486934,\n        \"originalDropX\": 4032.0427358405254,\n        \"originalDropY\": 97.0,\n        \"originalDropZ\": 4020.785928514553,\n        \"scopedPortalCount\": -1,\n        \"corePickupTick\": 0,\n        \"portalQueryEvaluated\": false\n      }\n    },\n    {\n      \"observations\": 0,\n      \"first\": {},\n      \"branch\": \"empty_scoped_portal_query\",\n      \"last\": {}\n    },\n    {\n      \"observations\": 0,\n      \"first\": {},\n      \"branch\": \"bounded_party_movement_pending\",\n      \"last\": {}\n    }\n  ]\n}"
+      }
+    ]
+  },
+  "old": {
+    "lair": {
+      "line_start": 1553,
+      "line_end": 1637,
+      "json": {
+        "schema": 1,
+        "event": "original_successful_generation_callback_tail",
+        "scope": "Same authored lair pinned through original force(); held references only; no boss lookup or substitute acceptance",
+        "fresh_world_run": "279a5e69-6bc9-4ae8-9e9d-01fd153d52e5",
+        "fixture_property": "huntersgates.npcAegisAcquisition",
+        "gate_uuid": "8dd6796c-b095-4a98-b3a3-5bbafb1037ea",
+        "binding_gate_uuid": "8dd6796c-b095-4a98-b3a3-5bbafb1037ea",
+        "entrant_uuid": "aadcd81c-e448-4292-9fea-987b8a173338",
+        "instance_uuid": "da6acc22-bca9-4ff5-a18e-e08cbe9ea14b",
+        "generation_instance_uuid": "da6acc22-bca9-4ff5-a18e-e08cbe9ea14b",
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "dungeon": "slrdungeons:the_absolute_being",
+        "held_context": {
+          "same_gate": true,
+          "same_server": true,
+          "same_dungeon": true,
+          "matching_generation_record": true,
+          "same_entrant": true
+        },
+        "fixture_stage": 2,
+        "cached_started_tick": 24,
+        "cached_stage_tick": 39,
+        "original_lair_min": [
+          3944,
+          96,
+          4106
+        ],
+        "original_lair_max": [
+          3974,
+          109,
+          4136
+        ],
+        "selected_chunks": [
+          {
+            "x": 246,
+            "z": 256,
+            "prior_forced": false
+          },
+          {
+            "x": 246,
+            "z": 257,
+            "prior_forced": false
+          },
+          {
+            "x": 246,
+            "z": 258,
+            "prior_forced": false
+          },
+          {
+            "x": 247,
+            "z": 256,
+            "prior_forced": false
+          },
+          {
+            "x": 247,
+            "z": 257,
+            "prior_forced": false
+          },
+          {
+            "x": 247,
+            "z": 258,
+            "prior_forced": false
+          },
+          {
+            "x": 248,
+            "z": 256,
+            "prior_forced": false
+          },
+          {
+            "x": 248,
+            "z": 257,
+            "prior_forced": false
+          },
+          {
+            "x": 248,
+            "z": 258,
+            "prior_forced": false
+          }
+        ],
+        "all_fixture_ticket_count": 9,
+        "original_spawn_observer_count": 0,
+        "held_original_spawns": [],
+        "held_original_spawns_omitted": 0
+      },
+      "json_text": "{\n  \"schema\": 1,\n  \"event\": \"original_successful_generation_callback_tail\",\n  \"scope\": \"Same authored lair pinned through original force(); held references only; no boss lookup or substitute acceptance\",\n  \"fresh_world_run\": \"279a5e69-6bc9-4ae8-9e9d-01fd153d52e5\",\n  \"fixture_property\": \"huntersgates.npcAegisAcquisition\",\n  \"gate_uuid\": \"8dd6796c-b095-4a98-b3a3-5bbafb1037ea\",\n  \"binding_gate_uuid\": \"8dd6796c-b095-4a98-b3a3-5bbafb1037ea\",\n  \"entrant_uuid\": \"aadcd81c-e448-4292-9fea-987b8a173338\",\n  \"instance_uuid\": \"da6acc22-bca9-4ff5-a18e-e08cbe9ea14b\",\n  \"generation_instance_uuid\": \"da6acc22-bca9-4ff5-a18e-e08cbe9ea14b\",\n  \"dimension\": \"sololeveling:dungeon_dimension_s\",\n  \"dungeon\": \"slrdungeons:the_absolute_being\",\n  \"held_context\": {\n    \"same_gate\": true,\n    \"same_server\": true,\n    \"same_dungeon\": true,\n    \"matching_generation_record\": true,\n    \"same_entrant\": true\n  },\n  \"fixture_stage\": 2,\n  \"cached_started_tick\": 24,\n  \"cached_stage_tick\": 39,\n  \"original_lair_min\": [\n    3944,\n    96,\n    4106\n  ],\n  \"original_lair_max\": [\n    3974,\n    109,\n    4136\n  ],\n  \"selected_chunks\": [\n    {\n      \"x\": 246,\n      \"z\": 256,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 246,\n      \"z\": 257,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 246,\n      \"z\": 258,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 247,\n      \"z\": 256,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 247,\n      \"z\": 257,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 247,\n      \"z\": 258,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 248,\n      \"z\": 256,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 248,\n      \"z\": 257,\n      \"prior_forced\": false\n    },\n    {\n      \"x\": 248,\n      \"z\": 258,\n      \"prior_forced\": false\n    }\n  ],\n  \"all_fixture_ticket_count\": 9,\n  \"original_spawn_observer_count\": 0,\n  \"held_original_spawns\": [],\n  \"held_original_spawns_omitted\": 0\n}"
+    },
+    "records": [
+      {
+        "marker": "HG_NPC_CORE_COLLECTION",
+        "line_start": 2091,
+        "line_end": 2250,
+        "json": {
+          "schema": 1,
+          "status": "diagnostic_only",
+          "trigger": "post_discovery_deadline",
+          "original_body": "af08e132-f57a-4df4-a90f-da90c2846578",
+          "original_drop": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+          "expected_party": {
+            "finder": "1818040a-39fb-4989-9fae-091683ac017f",
+            "player": "aadcd81c-e448-4292-9fea-987b8a173338",
+            "gate": "8dd6796c-b095-4a98-b3a3-5bbafb1037ea",
+            "party": "955ca7a3-7359-4d94-9eb7-b0dbfe78f59a",
+            "instance": "da6acc22-bca9-4ff5-a18e-e08cbe9ea14b",
+            "body": "af08e132-f57a-4df4-a90f-da90c2846578"
+          },
+          "armed_at_existing_fixture_tick": 2684,
+          "native_tick_calls": 200,
+          "same_uuid_other_body_calls": 0,
+          "observed_collection_returns": 0,
+          "observed_collection_true_returns": 0,
+          "capture_limit": 256,
+          "uncaptured_calls": 0,
+          "observation_errors": 0,
+          "semantics": "First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.",
+          "first": {
+            "body_tick": 2600,
+            "body_position": [
+              3962.797121770145,
+              97.75823663108704,
+              4127.926192253896
+            ],
+            "body_removed": false,
+            "body_no_ai": false,
+            "drop_tick": 3,
+            "drop_position": [
+              3962.786185966455,
+              97.988764,
+              4127.926192253896
+            ],
+            "drop_removed": false,
+            "drop_alive": true,
+            "tick.eligible": true,
+            "last_recorded_native_call": "tick.target_alive",
+            "tick.discovery_present": true,
+            "tick.discovery_matches_expected": true,
+            "tick.issued": false,
+            "tick.services_present": true,
+            "tick.profile_present": true,
+            "tick.profile": {
+              "operation": "RAIDING",
+              "retirement_requested": false,
+              "finder_matches": true,
+              "status": "ACTIVE"
+            },
+            "tick.identity": true,
+            "tick.commerce_same_as_fixture": true,
+            "tick.actual_lot_at_commerce_return": false,
+            "tick.fixture_lot_at_commerce_return": false,
+            "tick.existing_authentic_cores": 0,
+            "tick.loaded_body_same_object": true,
+            "tick.loaded_body_present": true,
+            "tick.session_party_present": true,
+            "tick.session_party_matches_expected": true,
+            "tick.party_present": true,
+            "tick.party_matches_expected": true,
+            "tick.owner.entered": true,
+            "tick.owner.loaded_drop_same_object": true,
+            "tick.owner.loaded_drop_present": true,
+            "tick.owner.loaded_body_same_object": true,
+            "tick.owner.loaded_body_present": true,
+            "tick.owner.session_party_present": true,
+            "tick.owner.session_party_matches_expected": true,
+            "tick.owner.party_present": true,
+            "tick.owner.party_matches_expected": true,
+            "tick.owner.owner": "1818040a-39fb-4989-9fae-091683ac017f",
+            "tick.query_bounds": [
+              3950.4971217582242,
+              85.75823663108704,
+              4115.626192241975,
+              3975.097121782066,
+              111.55823658340333,
+              4140.226192265817
+            ],
+            "tick.filtered_drop_count": 1,
+            "tick.selected_drop_same_object": true,
+            "tick.selected_drop_uuid": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+            "tick.target": "db172487-ed0a-42ba-8d5f-155ff8190e80",
+            "tick.target_alive": true,
+            "native_tick_returned_normally": true,
+            "actual_lot_after": false,
+            "fixture_lot_after": false
+          },
+          "last": {
+            "body_tick": 6580,
+            "body_position": [
+              3963.190136851075,
+              97,
+              4128.094549026831
+            ],
+            "body_removed": false,
+            "body_no_ai": false,
+            "drop_tick": 3983,
+            "drop_position": [
+              3963.301158450986,
+              97,
+              4128.190187045715
+            ],
+            "drop_removed": false,
+            "drop_alive": true,
+            "tick.eligible": true,
+            "last_recorded_native_call": "tick.target_alive",
+            "tick.discovery_present": true,
+            "tick.discovery_matches_expected": true,
+            "tick.issued": false,
+            "tick.services_present": true,
+            "tick.profile_present": true,
+            "tick.profile": {
+              "operation": "RAIDING",
+              "retirement_requested": false,
+              "finder_matches": true,
+              "status": "ACTIVE"
+            },
+            "tick.identity": true,
+            "tick.commerce_same_as_fixture": true,
+            "tick.actual_lot_at_commerce_return": false,
+            "tick.fixture_lot_at_commerce_return": false,
+            "tick.existing_authentic_cores": 0,
+            "tick.loaded_body_same_object": true,
+            "tick.loaded_body_present": true,
+            "tick.session_party_present": true,
+            "tick.session_party_matches_expected": true,
+            "tick.party_present": true,
+            "tick.party_matches_expected": true,
+            "tick.owner.entered": true,
+            "tick.owner.loaded_drop_same_object": true,
+            "tick.owner.loaded_drop_present": true,
+            "tick.owner.loaded_body_same_object": true,
+            "tick.owner.loaded_body_present": true,
+            "tick.owner.session_party_present": true,
+            "tick.owner.session_party_matches_expected": true,
+            "tick.owner.party_present": true,
+            "tick.owner.party_matches_expected": true,
+            "tick.owner.owner": "1818040a-39fb-4989-9fae-091683ac017f",
+            "tick.query_bounds": [
+              3950.890136839154,
+              85,
+              4115.79454901491,
+              3975.4901368629958,
+              110.79999995231628,
+              4140.394549038752
+            ],
+            "tick.filtered_drop_count": 1,
+            "tick.selected_drop_same_object": true,
+            "tick.selected_drop_uuid": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+            "tick.target": "37853d59-e324-4d42-91aa-bcd849c11a29",
+            "tick.target_alive": true,
+            "native_tick_returned_normally": true,
+            "actual_lot_after": false,
+            "fixture_lot_after": false
+          }
+        },
+        "json_text": "{\n  \"schema\": 1,\n  \"status\": \"diagnostic_only\",\n  \"trigger\": \"post_discovery_deadline\",\n  \"original_body\": \"af08e132-f57a-4df4-a90f-da90c2846578\",\n  \"original_drop\": \"45e84e5c-9460-4dfd-bb36-def8c6319545\",\n  \"expected_party\": {\n    \"finder\": \"1818040a-39fb-4989-9fae-091683ac017f\",\n    \"player\": \"aadcd81c-e448-4292-9fea-987b8a173338\",\n    \"gate\": \"8dd6796c-b095-4a98-b3a3-5bbafb1037ea\",\n    \"party\": \"955ca7a3-7359-4d94-9eb7-b0dbfe78f59a\",\n    \"instance\": \"da6acc22-bca9-4ff5-a18e-e08cbe9ea14b\",\n    \"body\": \"af08e132-f57a-4df4-a90f-da90c2846578\"\n  },\n  \"armed_at_existing_fixture_tick\": 2684,\n  \"native_tick_calls\": 200,\n  \"same_uuid_other_body_calls\": 0,\n  \"observed_collection_returns\": 0,\n  \"observed_collection_true_returns\": 0,\n  \"capture_limit\": 256,\n  \"uncaptured_calls\": 0,\n  \"observation_errors\": 0,\n  \"semantics\": \"First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.\",\n  \"first\": {\n    \"body_tick\": 2600,\n    \"body_position\": [\n      3962.797121770145,\n      97.75823663108704,\n      4127.926192253896\n    ],\n    \"body_removed\": false,\n    \"body_no_ai\": false,\n    \"drop_tick\": 3,\n    \"drop_position\": [\n      3962.786185966455,\n      97.988764,\n      4127.926192253896\n    ],\n    \"drop_removed\": false,\n    \"drop_alive\": true,\n    \"tick.eligible\": true,\n    \"last_recorded_native_call\": \"tick.target_alive\",\n    \"tick.discovery_present\": true,\n    \"tick.discovery_matches_expected\": true,\n    \"tick.issued\": false,\n    \"tick.services_present\": true,\n    \"tick.profile_present\": true,\n    \"tick.profile\": {\n      \"operation\": \"RAIDING\",\n      \"retirement_requested\": false,\n      \"finder_matches\": true,\n      \"status\": \"ACTIVE\"\n    },\n    \"tick.identity\": true,\n    \"tick.commerce_same_as_fixture\": true,\n    \"tick.actual_lot_at_commerce_return\": false,\n    \"tick.fixture_lot_at_commerce_return\": false,\n    \"tick.existing_authentic_cores\": 0,\n    \"tick.loaded_body_same_object\": true,\n    \"tick.loaded_body_present\": true,\n    \"tick.session_party_present\": true,\n    \"tick.session_party_matches_expected\": true,\n    \"tick.party_present\": true,\n    \"tick.party_matches_expected\": true,\n    \"tick.owner.entered\": true,\n    \"tick.owner.loaded_drop_same_object\": true,\n    \"tick.owner.loaded_drop_present\": true,\n    \"tick.owner.loaded_body_same_object\": true,\n    \"tick.owner.loaded_body_present\": true,\n    \"tick.owner.session_party_present\": true,\n    \"tick.owner.session_party_matches_expected\": true,\n    \"tick.owner.party_present\": true,\n    \"tick.owner.party_matches_expected\": true,\n    \"tick.owner.owner\": \"1818040a-39fb-4989-9fae-091683ac017f\",\n    \"tick.query_bounds\": [\n      3950.4971217582242,\n      85.75823663108704,\n      4115.626192241975,\n      3975.097121782066,\n      111.55823658340333,\n      4140.226192265817\n    ],\n    \"tick.filtered_drop_count\": 1,\n    \"tick.selected_drop_same_object\": true,\n    \"tick.selected_drop_uuid\": \"45e84e5c-9460-4dfd-bb36-def8c6319545\",\n    \"tick.target\": \"db172487-ed0a-42ba-8d5f-155ff8190e80\",\n    \"tick.target_alive\": true,\n    \"native_tick_returned_normally\": true,\n    \"actual_lot_after\": false,\n    \"fixture_lot_after\": false\n  },\n  \"last\": {\n    \"body_tick\": 6580,\n    \"body_position\": [\n      3963.190136851075,\n      97.0,\n      4128.094549026831\n    ],\n    \"body_removed\": false,\n    \"body_no_ai\": false,\n    \"drop_tick\": 3983,\n    \"drop_position\": [\n      3963.301158450986,\n      97.0,\n      4128.190187045715\n    ],\n    \"drop_removed\": false,\n    \"drop_alive\": true,\n    \"tick.eligible\": true,\n    \"last_recorded_native_call\": \"tick.target_alive\",\n    \"tick.discovery_present\": true,\n    \"tick.discovery_matches_expected\": true,\n    \"tick.issued\": false,\n    \"tick.services_present\": true,\n    \"tick.profile_present\": true,\n    \"tick.profile\": {\n      \"operation\": \"RAIDING\",\n      \"retirement_requested\": false,\n      \"finder_matches\": true,\n      \"status\": \"ACTIVE\"\n    },\n    \"tick.identity\": true,\n    \"tick.commerce_same_as_fixture\": true,\n    \"tick.actual_lot_at_commerce_return\": false,\n    \"tick.fixture_lot_at_commerce_return\": false,\n    \"tick.existing_authentic_cores\": 0,\n    \"tick.loaded_body_same_object\": true,\n    \"tick.loaded_body_present\": true,\n    \"tick.session_party_present\": true,\n    \"tick.session_party_matches_expected\": true,\n    \"tick.party_present\": true,\n    \"tick.party_matches_expected\": true,\n    \"tick.owner.entered\": true,\n    \"tick.owner.loaded_drop_same_object\": true,\n    \"tick.owner.loaded_drop_present\": true,\n    \"tick.owner.loaded_body_same_object\": true,\n    \"tick.owner.loaded_body_present\": true,\n    \"tick.owner.session_party_present\": true,\n    \"tick.owner.session_party_matches_expected\": true,\n    \"tick.owner.party_present\": true,\n    \"tick.owner.party_matches_expected\": true,\n    \"tick.owner.owner\": \"1818040a-39fb-4989-9fae-091683ac017f\",\n    \"tick.query_bounds\": [\n      3950.890136839154,\n      85.0,\n      4115.79454901491,\n      3975.4901368629958,\n      110.79999995231628,\n      4140.394549038752\n    ],\n    \"tick.filtered_drop_count\": 1,\n    \"tick.selected_drop_same_object\": true,\n    \"tick.selected_drop_uuid\": \"45e84e5c-9460-4dfd-bb36-def8c6319545\",\n    \"tick.target\": \"37853d59-e324-4d42-91aa-bcd849c11a29\",\n    \"tick.target_alive\": true,\n    \"native_tick_returned_normally\": true,\n    \"actual_lot_after\": false,\n    \"fixture_lot_after\": false\n  }\n}"
+      },
+      {
+        "marker": "HG_NPC_PHASE0_TERMINAL",
+        "line_start": 2251,
+        "line_end": 2319,
+        "json": {
+          "schema": 1,
+          "status": "diagnostic_only_original_guard_failed",
+          "scope": "First/last existing phase-0 wait returns; no current authority recheck",
+          "trigger": "post_discovery_deadline",
+          "frozen_guard_pass": false,
+          "original_bound_native_ticks": 4000,
+          "post_discovery_bound_evaluated_this_call": true,
+          "stage_tick": 2683,
+          "npc_phase": 0,
+          "home_game_time_at_failed_bound": 6683,
+          "elapsed_native_ticks": 4000,
+          "original_body": "af08e132-f57a-4df4-a90f-da90c2846578",
+          "original_drop": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+          "core_pickup_tick": 0,
+          "last_scoped_portal_count": -1,
+          "last_navigation_tick": 2682,
+          "navigation_steps": 232,
+          "waits": [
+            {
+              "last": {
+                "homeGameTime": 6682,
+                "raidBodyTick": 6596,
+                "bodyX": 3963.301158450986,
+                "bodyY": 97,
+                "bodyZ": 4128.190187045715,
+                "playerX": 3959.707130168445,
+                "playerY": 97.4375,
+                "playerZ": 4127.129527720272,
+                "originalDropX": 3963.301158450986,
+                "originalDropY": 97,
+                "originalDropZ": 4128.190187045715,
+                "scopedPortalCount": -1,
+                "corePickupTick": 0,
+                "portalQueryEvaluated": false
+              },
+              "observations": 3999,
+              "first": {
+                "homeGameTime": 2684,
+                "raidBodyTick": 2598,
+                "bodyX": 3962.730968583918,
+                "bodyY": 97.9143,
+                "bodyZ": 4127.897885690254,
+                "playerX": 3959.707130168445,
+                "playerY": 97.4375,
+                "playerZ": 4127.129527720272,
+                "originalDropX": 3962.730968583918,
+                "originalDropY": 97.9143,
+                "originalDropZ": 4127.897885690254,
+                "scopedPortalCount": -1,
+                "corePickupTick": 0,
+                "portalQueryEvaluated": false
+              },
+              "branch": "missing_core_lot"
+            },
+            {
+              "last": {},
+              "observations": 0,
+              "first": {},
+              "branch": "empty_scoped_portal_query"
+            },
+            {
+              "last": {},
+              "observations": 0,
+              "first": {},
+              "branch": "bounded_party_movement_pending"
+            }
+          ]
+        },
+        "json_text": "{\n  \"schema\": 1,\n  \"status\": \"diagnostic_only_original_guard_failed\",\n  \"scope\": \"First/last existing phase-0 wait returns; no current authority recheck\",\n  \"trigger\": \"post_discovery_deadline\",\n  \"frozen_guard_pass\": false,\n  \"original_bound_native_ticks\": 4000,\n  \"post_discovery_bound_evaluated_this_call\": true,\n  \"stage_tick\": 2683,\n  \"npc_phase\": 0,\n  \"home_game_time_at_failed_bound\": 6683,\n  \"elapsed_native_ticks\": 4000,\n  \"original_body\": \"af08e132-f57a-4df4-a90f-da90c2846578\",\n  \"original_drop\": \"45e84e5c-9460-4dfd-bb36-def8c6319545\",\n  \"core_pickup_tick\": 0,\n  \"last_scoped_portal_count\": -1,\n  \"last_navigation_tick\": 2682,\n  \"navigation_steps\": 232,\n  \"waits\": [\n    {\n      \"last\": {\n        \"homeGameTime\": 6682,\n        \"raidBodyTick\": 6596,\n        \"bodyX\": 3963.301158450986,\n        \"bodyY\": 97.0,\n        \"bodyZ\": 4128.190187045715,\n        \"playerX\": 3959.707130168445,\n        \"playerY\": 97.4375,\n        \"playerZ\": 4127.129527720272,\n        \"originalDropX\": 3963.301158450986,\n        \"originalDropY\": 97.0,\n        \"originalDropZ\": 4128.190187045715,\n        \"scopedPortalCount\": -1,\n        \"corePickupTick\": 0,\n        \"portalQueryEvaluated\": false\n      },\n      \"observations\": 3999,\n      \"first\": {\n        \"homeGameTime\": 2684,\n        \"raidBodyTick\": 2598,\n        \"bodyX\": 3962.730968583918,\n        \"bodyY\": 97.9143,\n        \"bodyZ\": 4127.897885690254,\n        \"playerX\": 3959.707130168445,\n        \"playerY\": 97.4375,\n        \"playerZ\": 4127.129527720272,\n        \"originalDropX\": 3962.730968583918,\n        \"originalDropY\": 97.9143,\n        \"originalDropZ\": 4127.897885690254,\n        \"scopedPortalCount\": -1,\n        \"corePickupTick\": 0,\n        \"portalQueryEvaluated\": false\n      },\n      \"branch\": \"missing_core_lot\"\n    },\n    {\n      \"last\": {},\n      \"observations\": 0,\n      \"first\": {},\n      \"branch\": \"empty_scoped_portal_query\"\n    },\n    {\n      \"last\": {},\n      \"observations\": 0,\n      \"first\": {},\n      \"branch\": \"bounded_party_movement_pending\"\n    }\n  ]\n}"
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "label": "old",
+      "body": "af08e132-f57a-4df4-a90f-da90c2846578",
+      "drop": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+      "arm": 2684,
+      "first_tick": 2600,
+      "last_tick": 6580,
+      "first_target": "db172487-ed0a-42ba-8d5f-155ff8190e80",
+      "last_target": "37853d59-e324-4d42-91aa-bcd849c11a29",
+      "target_types": "not_captured",
+      "same_uuid_other_body_calls": 0,
+      "native_tick_calls": 200,
+      "observed_collection_returns": 0,
+      "uncaptured": 0,
+      "errors": 0,
+      "first_body_drop_distance": 0.23078661057410407,
+      "last_body_drop_distance": 0.14653472729286357,
+      "first_phase0_body": [
+        3962.730968583918,
+        97.9143,
+        4127.897885690254
+      ],
+      "last_phase0_body": [
+        3963.301158450986,
+        97,
+        4128.190187045715
+      ],
+      "last_phase0_drop": [
+        3963.301158450986,
+        97,
+        4128.190187045715
+      ],
+      "last_phase0_distance": 0,
+      "first_native_capture_body_ticks_after_first_wait": 2,
+      "phase0_waits": 3999,
+      "phase": 0,
+      "stage_tick": 2683,
+      "failed_tick": 6683,
+      "elapsed": 4000,
+      "core_pickup_tick": 0,
+      "portal_query_count": 0
+    },
+    {
+      "label": "new",
+      "body": "f7a8fb7c-98bd-46f0-b36c-0626364e7c47",
+      "drop": "fdeddd65-642e-4162-99e5-3bb6a5996a2a",
+      "arm": 3020,
+      "first_tick": 2960,
+      "last_tick": 6940,
+      "first_target": "1669c6b9-25ac-400d-807d-1b80c866c9ba",
+      "last_target": "594b9913-8776-4017-b23c-a177cae7ae84",
+      "target_types": "not_captured",
+      "same_uuid_other_body_calls": 0,
+      "native_tick_calls": 200,
+      "observed_collection_returns": 0,
+      "uncaptured": 0,
+      "errors": 0,
+      "first_body_drop_distance": 0.9972986142097381,
+      "last_body_drop_distance": 9.4031125361828,
+      "first_phase0_body": [
+        4031.706799345485,
+        97.9143,
+        4020.373692979435
+      ],
+      "last_phase0_body": [
+        4026.7734636524774,
+        97,
+        4011.7886556607345
+      ],
+      "last_phase0_drop": [
+        4032.0427358405254,
+        97,
+        4020.785928514553
+      ],
+      "last_phase0_distance": 10.426703611294942,
+      "first_native_capture_body_ticks_after_first_wait": 5,
+      "phase0_waits": 3999,
+      "phase": 0,
+      "stage_tick": 3019,
+      "failed_tick": 7019,
+      "elapsed": 4000,
+      "core_pickup_tick": 0,
+      "portal_query_count": 0
+    }
+  ],
+  "whole_log_target_uuid_occurrences": [
+    {
+      "label": "new",
+      "targets": [
+        {
+          "uuid": "1669c6b9-25ac-400d-807d-1b80c866c9ba",
+          "occurrences": [
+            {
+              "line": 2258,
+              "text": "2026-12-04T22:50:52.7506427Z     \"tick.target\": \"1669c6b9-25ac-400d-807d-1b80c866c9ba\",\r"
+            }
+          ]
+        },
+        {
+          "uuid": "594b9913-8776-4017-b23c-a177cae7ae84",
+          "occurrences": [
+            {
+              "line": 2326,
+              "text": "2026-12-04T22:50:52.7534046Z     \"tick.target\": \"594b9913-8776-4017-b23c-a177cae7ae84\",\r"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "old",
+      "targets": [
+        {
+          "uuid": "db172487-ed0a-42ba-8d5f-155ff8190e80",
+          "occurrences": [
+            {
+              "line": 2176,
+              "text": "2026-12-04T21:52:22.5903880Z     \"tick.target\": \"db172487-ed0a-42ba-8d5f-155ff8190e80\",\r"
+            }
+          ]
+        },
+        {
+          "uuid": "37853d59-e324-4d42-91aa-bcd849c11a29",
+          "occurrences": [
+            {
+              "line": 2244,
+              "text": "2026-12-04T21:52:22.6048025Z     \"tick.target\": \"37853d59-e324-4d42-91aa-bcd849c11a29\",\r"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

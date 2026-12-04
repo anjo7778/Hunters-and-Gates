@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "kind": "actual_windows_one_time_placement_failure_analysis",
+  "state": "failed_after_reviewed_fixture_change_with_target_identity_gap",
+  "source_commit": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+  "tree": "2975be1ce61fe52ab91483f32fdf7ef2bffcf431",
+  "ordered_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "run_id": 47440668099,
+  "job_id": 145417253364,
+  "attempt": 1,
+  "source": {
+    "size_bytes": 85579,
+    "sha256": "7cd74535b7ce8634489f085bba208dd26d4bb9c62f763e1aa61311c6d29f0aff",
+    "git_blob": "baa1361b5343365684adc3072a26f8d6579e416a"
+  },
+  "original_log": {
+    "size_bytes": 612531,
+    "sha256": "83705cf03b08d0efafb0741773967b0a06a93189a5ee96606d78315e8fe11648",
+    "git_blob": "969dcffff17b68fe11258b9d8ca4abe0306fcb83"
+  },
+  "comparison_log": {
+    "size_bytes": 593687,
+    "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+    "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+  },
+  "literal_proof_blob": "ea3be3d1ef59175a9c356bdedc060dafed8a1fd8",
+  "source_proof_blob": "cc0875175c002a23499269a4b9f3799faa0179d8",
+  "parsed_comparison_blob": "774c38eedf36efcc3a1e5e9e9c33367987cde616",
+  "findings": [
+    {
+      "fact": "The genuine NPC native task fails the unchanged post-discovery guard at stage5/phase0, exactly4000 native ticks; both current and prior episodes record3999 missing_core_lot wait returns and no portal-query or party-movement wait.",
+      "basis": "new complete phase0 JSON2333–2401 and assertion2404; old2251–2322",
+      "implication": "The change does not qualify NPC acquisition in this new episode. The first failed downstream phase remains original core custody, before portal return."
+    },
+    {
+      "fact": "The collection observer counts200 native tick invocations,0 same-UUID-other-object calls,0 uncaptured calls,0 observer errors,0 observed collectCore returns and0 true returns. Its retained first and last invocations return normally and end at tick.target_alive=true.",
+      "basis": "new complete collection JSON2173–2332; unchanged3930 counter/output source",
+      "implication": "Do not call these200 false collectCore returns. Only first/last detailed maps are retained; no per-call target-alive histogram or collection-throw count exists."
+    },
+    {
+      "fact": "The first target is1669c6b9-25ac-400d-807d-1b80c866c9ba and the last is594b9913-8776-4017-b23c-a177cae7ae84. Each UUID occurs exactly once in the complete saved log, in its corresponding target field. No target type, class, pose, relationship or assignment stack is present.",
+      "basis": "whole612531-byte log scan and unchanged helper.target() lines129–131",
+      "implication": "The selected entities and their assignment cause cannot be identified from UUID alone. Absence of an extra marker does not establish lack of target assignments."
+    },
+    {
+      "fact": "Both retained calls observe the same original body and drop objects, valid discovery/party/session/owner identity, one filtered original drop, no issued ledger and no authentic existing core lot. The profile remains ACTIVE/RAIDING.",
+      "basis": "first/last complete collection maps",
+      "implication": "The immediate original refusing predicate is live target in these two retained calls. No failure of later distance, LOS, pickup delay or collectCore authority predicates is recorded."
+    },
+    {
+      "fact": "Native NpcAegisEscrow.tick returns at drops.size()!=1 OR live target, before its distance/LOS/native navigation/collectCore branches. helper.target() reads only the UUID of the actual returned entity.",
+      "basis": "unchanged productionc678 lines94–106; helper3930 lines129–131",
+      "implication": "Later unobserved predicates remain unknown. The observed live-target refusal is source-supported; the underlying target type and why it remains selected are not."
+    },
+    {
+      "fact": "The sole fixture edit moves the existing clear+teleport pair inside originalDrop==null, immediately after arm(). Whole source forward/reverse reconstruction is exact. Initial operation order and all original guard/timer/authority paths remain.",
+      "basis": "sourcebaa136 versus7276, patch26212, prior peer296f and current exact whole-file reversal",
+      "implication": "Later phase0 polls no longer clear targets or teleport the NPC. This comparison does not reintroduce either write."
+    },
+    {
+      "fact": "New first/last captured body-drop entry distances derive to~0.9973m and~9.4031m; final phase0 body-drop positions are~10.4267m apart. Old final phase0 positions coincide. The first retained new live target occurs5 body ticks after the first initialized wait; the assignment call is not captured.",
+      "basis": "actual first/last entry positions and first/last phase0 positions; derived Euclidean differences",
+      "implication": "The new episode visibly differs from repeated placement. Distances are derived from entry snapshots, not native guard re-queries or proof that distance was the refusing predicate. These distinct fresh worlds are not a deterministic causal ablation."
+    },
+    {
+      "fact": "The original authored lair retains9 chunks with matching held server/dungeon/gate/entrant context. Original boss death and native dungeon completion are logged; the failure is downstream after that encounter.",
+      "basis": "new retained-lair JSON1545–1629, completion/death1927–1930, stage5 progress",
+      "implication": "No substitute boss/entity or missing-chunk cause is inferred. The lair snapshot contains0 held spawn observations and cannot identify the later targets."
+    }
+  ],
+  "comparison": [
+    {
+      "label": "old",
+      "body": "af08e132-f57a-4df4-a90f-da90c2846578",
+      "drop": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+      "arm": 2684,
+      "first_tick": 2600,
+      "last_tick": 6580,
+      "first_target": "db172487-ed0a-42ba-8d5f-155ff8190e80",
+      "last_target": "37853d59-e324-4d42-91aa-bcd849c11a29",
+      "target_types": "not_captured",
+      "same_uuid_other_body_calls": 0,
+      "native_tick_calls": 200,
+      "observed_collection_returns": 0,
+      "uncaptured": 0,
+      "errors": 0,
+      "first_body_drop_distance": 0.23078661057410407,
+      "last_body_drop_distance": 0.14653472729286357,
+      "first_phase0_body": [
+        3962.730968583918,
+        97.9143,
+        4127.897885690254
+      ],
+      "last_phase0_body": [
+        3963.301158450986,
+        97,
+        4128.190187045715
+      ],
+      "last_phase0_drop": [
+        3963.301158450986,
+        97,
+        4128.190187045715
+      ],
+      "last_phase0_distance": 0,
+      "first_native_capture_body_ticks_after_first_wait": 2,
+      "phase0_waits": 3999,
+      "phase": 0,
+      "stage_tick": 2683,
+      "failed_tick": 6683,
+      "elapsed": 4000,
+      "core_pickup_tick": 0,
+      "portal_query_count": 0
+    },
+    {
+      "label": "new",
+      "body": "f7a8fb7c-98bd-46f0-b36c-0626364e7c47",
+      "drop": "fdeddd65-642e-4162-99e5-3bb6a5996a2a",
+      "arm": 3020,
+      "first_tick": 2960,
+      "last_tick": 6940,
+      "first_target": "1669c6b9-25ac-400d-807d-1b80c866c9ba",
+      "last_target": "594b9913-8776-4017-b23c-a177cae7ae84",
+      "target_types": "not_captured",
+      "same_uuid_other_body_calls": 0,
+      "native_tick_calls": 200,
+      "observed_collection_returns": 0,
+      "uncaptured": 0,
+      "errors": 0,
+      "first_body_drop_distance": 0.9972986142097381,
+      "last_body_drop_distance": 9.4031125361828,
+      "first_phase0_body": [
+        4031.706799345485,
+        97.9143,
+        4020.373692979435
+      ],
+      "last_phase0_body": [
+        4026.7734636524774,
+        97,
+        4011.7886556607345
+      ],
+      "last_phase0_drop": [
+        4032.0427358405254,
+        97,
+        4020.785928514553
+      ],
+      "last_phase0_distance": 10.426703611294942,
+      "first_native_capture_body_ticks_after_first_wait": 5,
+      "phase0_waits": 3999,
+      "phase": 0,
+      "stage_tick": 3019,
+      "failed_tick": 7019,
+      "elapsed": 4000,
+      "core_pickup_tick": 0,
+      "portal_query_count": 0
+    }
+  ],
+  "artifact_upload_only": {
+    "id": 15898323687,
+    "files_reported": 11,
+    "size_bytes": 307675,
+    "sha256": "e83ff3e79a4a9bbb9d75f30eb7ed1e6b0a5ceb097a5d1cd7f70c6041cb69d026",
+    "source_lines": [
+      3826,
+      3836
+    ],
+    "state": "Original upload literals only; no ZIP request by this analysis."
+  },
+  "conclusion": "The reviewed one-time placement change did not suffice in this fresh Windows run. Existing evidence identifies a live-target short-circuit in the two detailed native tick captures and a missing core lot through the exact4000-tick guard; it does not identify either target or the setter/caller origin. A bounded passive actual-getTarget/isAlive plus actual-setTarget observer is justified to close those exact gaps before a behavior correction.",
+  "proposed_observation_scope": "Reuse the separately reviewed CORE observer on this exact333fb parent: preserve actual getTarget/isAlive returns and original setTarget arguments/results/exceptions; capture bounded target registry/class/UUID/held-body/party relations and actual assignment stack. Preserve one-time placement, all original guards, world/actors/timers/room/reach and native authority. No observer source is included in this analysis.",
+  "limits": [
+    "No original Actions log or ZIP request; only immutable Git copies read.",
+    "No native/JVM execution, source/ref change or acceptance promotion.",
+    "A passing prior CORE observer run does not explain this Windows episode; no previous target identity or position is transplanted.",
+    "The old0dba artifact reader recovery will be assessed separately for any additional retained identity evidence; the present comparison is complete on the two original console logs and exact source."
+  ]
+}

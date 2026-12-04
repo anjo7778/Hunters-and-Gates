@@ -1,0 +1,114 @@
+[
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "25442739450524ed39e9ee745ac328605fc8e39f",
+    "bytes": 6308,
+    "sha256": "f5fca405b42e3be5bf286d31286a18f3fafddac92c62e193987648cce9ce4528"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/reader.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5a7f618454a9a79218f64f1e338b00d6e69571ae",
+    "bytes": 25395,
+    "sha256": "0317c78830ebaff297d7d577ca315e89a27d07f647ab05723a9ebaa2103b4591"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/workflow.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bc36508010d86dd033742f723635884e9f640977",
+    "bytes": 33231,
+    "sha256": "ef6b25379168aab668c7075a9e318e5016a44abe4e281b4a44eeaaea8be63d75"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/fixed-spec-ready-false.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6b5aa6a2056c0b8419f15a0e728376ced24dcf1d",
+    "bytes": 1579,
+    "sha256": "8ab0c245a58c8d5e5114f77554b7e219c1f471e9465e063515f041d1ae5685af"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/decode-original-frames.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e358f5312531ae55e4c64d5bbf40e4b9d54e81b7",
+    "bytes": 24334,
+    "sha256": "ccb4300d3fa0731b1d624d599910b2e6be11c0a7a2c22a2df26a677d8e1268a7"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/indexed-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3e1007681f0b672bbd00a0132e80e2ab702dadee",
+    "bytes": 100193,
+    "sha256": "e760053410196008c3c97c9bf8c6e639743f5a992b87bafe27cf0bcce15e685f"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/author-static-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "287cf0c79bcd9e58820170b1cbc3a9cc63cd6d34",
+    "bytes": 7821,
+    "sha256": "4db9bad2e326f51d10de03118c8106f1efeb1604edf174d24e1661bd3f818325"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/fill-contract.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9db5a14c599329f6a95b8545f70dddd641966794",
+    "bytes": 2523,
+    "sha256": "837a2897acc762712c68bc502c2c24eabefa928a826d73c175b1a96af1a52237"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/capture-path-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a9396a0cbfdb19a823481125aa0b877836d52741",
+    "bytes": 9126,
+    "sha256": "3da93577fb8fffa5ba4e5894971387d3fb9b2c9a35aa1883c4e148033a0e9f29"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/original-native-log-custody.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e9662ed3bb307c7f0380a2637d32a8c863b9c9a1",
+    "bytes": 817,
+    "sha256": "d5e9cd6c12b843a92619203356d78432283aa383b813bd22bb483937e955205e"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/original-terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "89fad29bbe5bfdd28048c7e3967a5caf8d8c81ca",
+    "bytes": 17695,
+    "sha256": "1938760c51bafbf33f6ce2e8d2262bfde0eb233030031a8a6f2b394fcfdd29a7"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/independent-peer.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "568d1cb3c481284bba7ec8a1cf1a4893e10ca765",
+    "bytes": 8492,
+    "sha256": "d264f1e652dddea0341d203a575cd7e09fdea1d0d729e5bb1e06ed3af318b7b9"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/independent-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cb976c1f5dafe4711f5315deb16f145a86694b06",
+    "bytes": 7475,
+    "sha256": "299a54f61bf70441fa63a78922ccc3febd7af249205c1521547a498e6a299fd7"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-return-boarding-inspection-a6b42/independent-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c34fc87f6f576ce36572d0ec0cfa21a0bb9326df",
+    "bytes": 5602,
+    "sha256": "46a48cccdb18d232e9a96dd9733d8861307f9870881e8377436079c2598e3a39"
+  }
+]

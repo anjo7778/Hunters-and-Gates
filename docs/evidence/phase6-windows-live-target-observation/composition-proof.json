@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "kind": "strict_source_composition_not_behavior_model",
+  "parent": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+  "parent_tree": "2975be1ce61fe52ab91483f32fdf7ef2bffcf431",
+  "ordered_parent": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "parent_leaves": 7505,
+  "parent_directories": 941,
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "base": {
+        "size_bytes": 11691,
+        "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+        "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+      },
+      "candidate": {
+        "size_bytes": 21231,
+        "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588",
+        "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+      },
+      "hunks": 7,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "reused_prior_observer_bytes": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "base": {
+        "size_bytes": 8330,
+        "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+        "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+      },
+      "candidate": {
+        "size_bytes": 8327,
+        "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+        "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+      },
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "reused_prior_observer_bytes": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base": {
+        "size_bytes": 85579,
+        "sha256": "7cd74535b7ce8634489f085bba208dd26d4bb9c62f763e1aa61311c6d29f0aff",
+        "git_blob": "baa1361b5343365684adc3072a26f8d6579e416a"
+      },
+      "candidate": {
+        "size_bytes": 85612,
+        "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+        "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+      },
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "reused_prior_observer_bytes": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "base": {
+        "size_bytes": 937,
+        "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61",
+        "git_blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4"
+      },
+      "candidate": {
+        "size_bytes": 1109,
+        "sha256": "82444fe8b4105698286e2f78b3d7793ccf85cea70e75fba033ccb223c8339d23",
+        "git_blob": "2ce4ed9404d73434771c3d636532a3bb9f412934"
+      },
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "reused_prior_observer_bytes": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "base": {
+        "size_bytes": 329,
+        "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239",
+        "git_blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00"
+      },
+      "candidate": {
+        "size_bytes": 376,
+        "sha256": "b3daa536d747a14c86e405cd5c77dd14d131a34fbbbfa9718c7282c329088dfb",
+        "git_blob": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a"
+      },
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "reused_prior_observer_bytes": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "base": null,
+      "candidate": {
+        "size_bytes": 1017,
+        "sha256": "71a2ef793cff905e4170400875c60a24c9d602ef9abc10d95a7c44a3e5ba9103",
+        "git_blob": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+      },
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "reused_prior_observer_bytes": true
+    }
+  ],
+  "hunks": 12,
+  "unchanged_five_observer_files": true,
+  "one_time_pair_location_preserved": true,
+  "only_current_caller_change": "33-byte already-held boss/player/helpers argument extension at the existing arm call",
+  "two_composition_orders_equal": true,
+  "exact_forward_reverse": true,
+  "no_runtime_execution": true
+}

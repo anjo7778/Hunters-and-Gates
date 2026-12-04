@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "kind": "derived_arithmetic_from_original_air_snapshot_timestamps",
+  "original": {
+    "size_bytes": 5109908,
+    "sha256": "5a77c0b90e1844e92154bbd2e508588ec1d4243bc356707f1990a94b516f61ea",
+    "git_blob": "fe3c538c70a87e575458c80cf81c68170f8d63b0"
+  },
+  "selection": {
+    "size_bytes": 231913,
+    "sha256": "9a6ea2ed46570b057639bc95becac7849117ce5a30cdd397a5f6581ecda4c9d9",
+    "git_blob": "c02a79e813c1d94a57edc77e184a915cc5e70a43"
+  },
+  "clock_scope": "Timestamp arithmetic uses each original recorded_at with integer nanosecond parsing. server_tick field is ServerLevel.getGameTime(), not a wall clock or JVM tick cost. Native millis remains separate.",
+  "first_line": 9629,
+  "last_line": 9896,
+  "wall_seconds": 743.481742978,
+  "server_ticks": 2229,
+  "native_millis": 111450,
+  "server_ticks_per_wall_second": 2.9980561339297838,
+  "all33_native_riding": true,
+  "all33_player_health20": true,
+  "all33_ticket_travelling": true,
+  "same_actor": true,
+  "same_vehicle": true,
+  "same_ticket": true,
+  "low_progress_pairs": [
+    {
+      "from_line": 9806,
+      "to_line": 9807,
+      "wall_seconds": 38.473011308,
+      "server_ticks": 1,
+      "native_millis": 50,
+      "body_from": "2026-12-04T22:55:08.206330285Z",
+      "body_to": "2026-12-04T22:55:46.679341593Z"
+    },
+    {
+      "from_line": 9808,
+      "to_line": 9809,
+      "wall_seconds": 18.678392382,
+      "server_ticks": 2,
+      "native_millis": 100,
+      "body_from": "2026-12-04T22:55:57.856356716Z",
+      "body_to": "2026-12-04T22:56:16.534749098Z"
+    },
+    {
+      "from_line": 9817,
+      "to_line": 9818,
+      "wall_seconds": 48.384424343,
+      "server_ticks": 2,
+      "native_millis": 100,
+      "body_from": "2026-12-04T22:56:27.469928168Z",
+      "body_to": "2026-12-04T22:57:15.854352511Z"
+    },
+    {
+      "from_line": 9823,
+      "to_line": 9824,
+      "wall_seconds": 31.082857348,
+      "server_ticks": 1,
+      "native_millis": 50,
+      "body_from": "2026-12-04T22:57:27.747954003Z",
+      "body_to": "2026-12-04T22:57:58.830811351Z"
+    },
+    {
+      "from_line": 9829,
+      "to_line": 9832,
+      "wall_seconds": 49.94115043,
+      "server_ticks": 4,
+      "native_millis": 200,
+      "body_from": "2026-12-04T22:58:47.895828240Z",
+      "body_to": "2026-12-04T22:59:37.836978670Z"
+    },
+    {
+      "from_line": 9841,
+      "to_line": 9842,
+      "wall_seconds": 20.016130726,
+      "server_ticks": 3,
+      "native_millis": 150,
+      "body_from": "2026-12-04T23:00:49.572187863Z",
+      "body_to": "2026-12-04T23:01:09.588318589Z"
+    },
+    {
+      "from_line": 9869,
+      "to_line": 9870,
+      "wall_seconds": 12.617217666,
+      "server_ticks": 1,
+      "native_millis": 50,
+      "body_from": "2026-12-04T23:02:43.790766653Z",
+      "body_to": "2026-12-04T23:02:56.407984319Z"
+    },
+    {
+      "from_line": 9884,
+      "to_line": 9885,
+      "wall_seconds": 53.084629763,
+      "server_ticks": 2,
+      "native_millis": 100,
+      "body_from": "2026-12-04T23:04:15.148535668Z",
+      "body_to": "2026-12-04T23:05:08.233165431Z"
+    },
+    {
+      "from_line": 9892,
+      "to_line": 9893,
+      "wall_seconds": 24.476395823,
+      "server_ticks": 2,
+      "native_millis": 100,
+      "body_from": "2026-12-04T23:05:35.164015613Z",
+      "body_to": "2026-12-04T23:05:59.640411436Z"
+    }
+  ],
+  "all_pairs": [
+    {
+      "from_line": 9629,
+      "to_line": 9797,
+      "wall_seconds": 10.148073829,
+      "server_ticks": 202,
+      "native_millis": 10100,
+      "body_from": "2026-12-04T22:54:00.289597273Z",
+      "body_to": "2026-12-04T22:54:10.437671102Z"
+    },
+    {
+      "from_line": 9797,
+      "to_line": 9800,
+      "wall_seconds": 11.937211413,
+      "server_ticks": 93,
+      "native_millis": 4650,
+      "body_from": "2026-12-04T22:54:10.437671102Z",
+      "body_to": "2026-12-04T22:54:22.374882515Z"
+    },
+    {
+      "from_line": 9800,
+      "to_line": 9803,
+      "wall_seconds": 35.391586069,
+      "server_ticks": 75,
+      "native_millis": 3750,
+      "body_from": "2026-12-04T22:54:22.374882515Z",
+      "body_to": "2026-12-04T22:54:57.766468584Z"
+    },
+    {
+      "from_line": 9803,
+      "to_line": 9806,
+      "wall_seconds": 10.439861701,
+      "server_ticks": 80,
+      "native_millis": 4000,
+      "body_from": "2026-12-04T22:54:57.766468584Z",
+      "body_to": "2026-12-04T22:55:08.206330285Z"
+    },
+    {
+      "from_line": 9806,
+      "to_line": 9807,
+      "wall_seconds": 38.473011308,
+      "server_ticks": 1,
+      "native_millis": 50,
+      "body_from": "2026-12-04T22:55:08.206330285Z",
+      "body_to": "2026-12-04T22:55:46.679341593Z"
+    },
+    {
+      "from_line": 9807,
+      "to_line": 9808,
+      "wall_seconds": 11.177015123,
+      "server_ticks": 119,
+      "native_millis": 5950,
+      "body_from": "2026-12-04T22:55:46.679341593Z",
+      "body_to": "2026-12-04T22:55:57.856356716Z"
+    },
+    {
+      "from_line": 9808,
+      "to_line": 9809,
+      "wall_seconds": 18.678392382,
+      "server_ticks": 2,
+      "native_millis": 100,
+      "body_from": "2026-12-04T22:55:57.856356716Z",
+      "body_to": "2026-12-04T22:56:16.534749098Z"
+    },
+    {
+      "from_line": 9809,
+      "to_line": 9817,
+      "wall_seconds": 10.93517907,
+      "server_ticks": 105,
+      "native_millis": 5250,
+      "body_from": "2026-12-04T22:56:16.534749098Z",
+      "body_to": "2026-12-04T22:56:27.469928168Z"
+    },
+    {
+      "from_line": 9817,
+      "to_line": 9818,
+      "wall_seconds": 48.384424343,
+      "server_ticks": 2,
+      "native_millis": 100,
+      "body_from": "2026-12-04T22:56:27.469928168Z",
+      "body_to": "2026-12-04T22:57:15.854352511Z"
+    },
+    {
+      "from_line": 9818,
+      "to_line": 9823,
+      "wall_seconds": 11.893601492,
+      "server_ticks": 32,
+      "native_millis": 1600,
+      "body_from": "2026-12-04T22:57:15.854352511Z",
+      "body_to": "2026-12-04T22:57:27.747954003Z"
+    },
+    {
+      "from_line": 9823,
+      "to_line": 9824,
+      "wall_seconds": 31.082857348,
+      "server_ticks": 1,
+      "native_millis": 50,
+      "body_from": "2026-12-04T22:57:27.747954003Z",
+      "body_to": "2026-12-04T22:57:58.830811351Z"
+    },
+    {
+      "from_line": 9824,
+      "to_line": 9825,
+      "wall_seconds": 10.188464492,
+      "server_ticks": 24,
+      "native_millis": 1200,
+      "body_from": "2026-12-04T22:57:58.830811351Z",
+      "body_to": "2026-12-04T22:58:09.019275843Z"
+    },
+    {
+      "from_line": 9825,
+      "to_line": 9826,
+      "wall_seconds": 11.61622246,
+      "server_ticks": 23,
+      "native_millis": 1150,
+      "body_from": "2026-12-04T22:58:09.019275843Z",
+      "body_to": "2026-12-04T22:58:20.635498303Z"
+    },
+    {
+      "from_line": 9826,
+      "to_line": 9829,
+      "wall_seconds": 27.260329937,
+      "server_ticks": 131,
+      "native_millis": 6550,
+      "body_from": "2026-12-04T22:58:20.635498303Z",
+      "body_to": "2026-12-04T22:58:47.895828240Z"
+    },
+    {
+      "from_line": 9829,
+      "to_line": 9832,
+      "wall_seconds": 49.94115043,
+      "server_ticks": 4,
+      "native_millis": 200,
+      "body_from": "2026-12-04T22:58:47.895828240Z",
+      "body_to": "2026-12-04T22:59:37.836978670Z"
+    },
+    {
+      "from_line": 9832,
+      "to_line": 9837,
+      "wall_seconds": 11.231779819,
+      "server_ticks": 40,
+      "native_millis": 2000,
+      "body_from": "2026-12-04T22:59:37.836978670Z",
+      "body_to": "2026-12-04T22:59:49.068758489Z"
+    },
+    {
+      "from_line": 9837,
+      "to_line": 9840,
+      "wall_seconds": 12.3810657,
+      "server_ticks": 39,
+      "native_millis": 1950,
+      "body_from": "2026-12-04T22:59:49.068758489Z",
+      "body_to": "2026-12-04T23:00:01.449824189Z"
+    },
+    {
+      "from_line": 9840,
+      "to_line": 9841,
+      "wall_seconds": 48.122363674,
+      "server_ticks": 217,
+      "native_millis": 10850,
+      "body_from": "2026-12-04T23:00:01.449824189Z",
+      "body_to": "2026-12-04T23:00:49.572187863Z"
+    },
+    {
+      "from_line": 9841,
+      "to_line": 9842,
+      "wall_seconds": 20.016130726,
+      "server_ticks": 3,
+      "native_millis": 150,
+      "body_from": "2026-12-04T23:00:49.572187863Z",
+      "body_to": "2026-12-04T23:01:09.588318589Z"
+    },
+    {
+      "from_line": 9842,
+      "to_line": 9852,
+      "wall_seconds": 12.28427794,
+      "server_ticks": 32,
+      "native_millis": 1600,
+      "body_from": "2026-12-04T23:01:09.588318589Z",
+      "body_to": "2026-12-04T23:01:21.872596529Z"
+    },
+    {
+      "from_line": 9852,
+      "to_line": 9864,
+      "wall_seconds": 10.068122846,
+      "server_ticks": 275,
+      "native_millis": 13750,
+      "body_from": "2026-12-04T23:01:21.872596529Z",
+      "body_to": "2026-12-04T23:01:31.940719375Z"
+    },
+    {
+      "from_line": 9864,
+      "to_line": 9868,
+      "wall_seconds": 30.41855586,
+      "server_ticks": 122,
+      "native_millis": 6100,
+      "body_from": "2026-12-04T23:01:31.940719375Z",
+      "body_to": "2026-12-04T23:02:02.359275235Z"
+    },
+    {
+      "from_line": 9868,
+      "to_line": 9869,
+      "wall_seconds": 41.431491418,
+      "server_ticks": 161,
+      "native_millis": 8050,
+      "body_from": "2026-12-04T23:02:02.359275235Z",
+      "body_to": "2026-12-04T23:02:43.790766653Z"
+    },
+    {
+      "from_line": 9869,
+      "to_line": 9870,
+      "wall_seconds": 12.617217666,
+      "server_ticks": 1,
+      "native_millis": 50,
+      "body_from": "2026-12-04T23:02:43.790766653Z",
+      "body_to": "2026-12-04T23:02:56.407984319Z"
+    },
+    {
+      "from_line": 9870,
+      "to_line": 9880,
+      "wall_seconds": 15.639938707,
+      "server_ticks": 41,
+      "native_millis": 2050,
+      "body_from": "2026-12-04T23:02:56.407984319Z",
+      "body_to": "2026-12-04T23:03:12.047923026Z"
+    },
+    {
+      "from_line": 9880,
+      "to_line": 9881,
+      "wall_seconds": 26.326979476,
+      "server_ticks": 61,
+      "native_millis": 3050,
+      "body_from": "2026-12-04T23:03:12.047923026Z",
+      "body_to": "2026-12-04T23:03:38.374902502Z"
+    },
+    {
+      "from_line": 9881,
+      "to_line": 9884,
+      "wall_seconds": 36.773633166,
+      "server_ticks": 106,
+      "native_millis": 5300,
+      "body_from": "2026-12-04T23:03:38.374902502Z",
+      "body_to": "2026-12-04T23:04:15.148535668Z"
+    },
+    {
+      "from_line": 9884,
+      "to_line": 9885,
+      "wall_seconds": 53.084629763,
+      "server_ticks": 2,
+      "native_millis": 100,
+      "body_from": "2026-12-04T23:04:15.148535668Z",
+      "body_to": "2026-12-04T23:05:08.233165431Z"
+    },
+    {
+      "from_line": 9885,
+      "to_line": 9890,
+      "wall_seconds": 11.874442397,
+      "server_ticks": 12,
+      "native_millis": 600,
+      "body_from": "2026-12-04T23:05:08.233165431Z",
+      "body_to": "2026-12-04T23:05:20.107607828Z"
+    },
+    {
+      "from_line": 9890,
+      "to_line": 9892,
+      "wall_seconds": 15.056407785,
+      "server_ticks": 89,
+      "native_millis": 4450,
+      "body_from": "2026-12-04T23:05:20.107607828Z",
+      "body_to": "2026-12-04T23:05:35.164015613Z"
+    },
+    {
+      "from_line": 9892,
+      "to_line": 9893,
+      "wall_seconds": 24.476395823,
+      "server_ticks": 2,
+      "native_millis": 100,
+      "body_from": "2026-12-04T23:05:35.164015613Z",
+      "body_to": "2026-12-04T23:05:59.640411436Z"
+    },
+    {
+      "from_line": 9893,
+      "to_line": 9896,
+      "wall_seconds": 24.130928815,
+      "server_ticks": 132,
+      "native_millis": 6600,
+      "body_from": "2026-12-04T23:05:59.640411436Z",
+      "body_to": "2026-12-04T23:06:23.771340251Z"
+    }
+  ]
+}

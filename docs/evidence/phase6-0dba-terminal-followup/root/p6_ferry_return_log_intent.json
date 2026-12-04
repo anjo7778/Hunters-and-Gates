@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "one_original_helper_job_log_request_intent",
+  "owner": "/root",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47444833166,
+  "job_id": 145431515539,
+  "head": "3ed1758c518017f37332f231415f6c3796dd5baf",
+  "attempt": 1,
+  "terminal_blob": "8c07dcc7d9fc604654c0800daacdc1d5a90f13fc",
+  "budget": 1,
+  "save_whole_utf8_including_BOM_before_analysis": true,
+  "no_retry_even_transport_failure": true
+}

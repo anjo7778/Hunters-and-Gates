@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "single_original_changed_source_ferry_camera_log_intent",
+  "owner": "/root",
+  "run_id": 47437098919,
+  "job_id": 145404958148,
+  "attempt": 1,
+  "head": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "terminal_metadata": "89fad29bbe5bfdd28048c7e3967a5caf8d8c81ca",
+  "one_request_only": true,
+  "no_retry": true,
+  "save_entire_decoded_string_before_analysis": true,
+  "preserve_bom_and_line_endings": true
+}

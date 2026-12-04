@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "independent_native_modern_original_reader_complete_tree_peer",
+  "disposition": "clear",
+  "candidate": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+  "tree": "64d6788538b2d4d1a2118a21e6ebc6b904e64d8c",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "plan": "5544800c8ae5d60e91f4a228371cb4541a8e4d96",
+  "proof": {
+    "size_bytes": 5451,
+    "sha256": "7486c13711de91a283a471a529961d900f8b679207ead5e913978f8344ab14af",
+    "git_blob": "ef5ea9d7768d966a25c15f47b5c1b5fcc91e6eba"
+  },
+  "preserved": 7504,
+  "added": 1,
+  "replaced": 0,
+  "removed": 0,
+  "candidate_leaves": 7505,
+  "base_and_candidate_directories_each": 941,
+  "added_workflow": ".github/workflows/phase6-0dba-modern-absence-inspection.yml",
+  "workflow_blob": "02deeb225c07900d67cf33957197599569713196",
+  "filled_spec": "41b0fa3d9e7dbda63cbd5d6cbc6e466277b2f1ab",
+  "only_ready_boolean_changed": true,
+  "embedded_python": "5d0b4adb18febf61031e665c933e535b796e9692",
+  "canonical4_exact": true,
+  "all19_baseline_workflows_and2654_addon_main_leaves_preserved": true,
+  "scope": "No failing native case/cause or acceptance inferred. Original full-job-log retrieval remains failed/consumed with no retry. Root owns one original ZIP and one future helper log."
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "original_changed_source_ferry_camera_log_custody",
+  "owner": "/root",
+  "run_id": 47437098919,
+  "job_id": 145404958148,
+  "attempt": 1,
+  "head": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "terminal_metadata": "89fad29bbe5bfdd28048c7e3967a5caf8d8c81ca",
+  "intent": "4643a9502560e1ed44ff8010cdf008ff1eec5518",
+  "consumed_ledger": "1a92dd0b75d1671b037ae941f2ce97ae75569789",
+  "original_log": {
+    "state": "present",
+    "git_blob": "072e4c8c471c37ea5c954ec8b523174a02a09b75",
+    "bytes": 1004118,
+    "sha256": "598fb08c84290cca662fc9ccb1d03ccfca99db0365c846d03928b047c72a580c"
+  },
+  "exact_readback_before_analysis": true,
+  "leading_bom_preserved": true,
+  "line_endings_preserved": true,
+  "original_requests": 1,
+  "retry_allowed": false,
+  "artifact_original_requests": 0
+}

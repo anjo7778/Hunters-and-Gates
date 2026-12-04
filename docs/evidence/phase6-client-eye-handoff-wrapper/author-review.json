@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "complete_original_rendered_client_wrapper_author_review",
+  "disposition": "clear_exact_workflow_copy_pending_source_and_candidate_review",
+  "ready": false,
+  "workflow": {
+    "size_bytes": 4706,
+    "sha256": "058399fcbf5fd878f929e988a00224e13865fad55f8bf12798df0efb12b87fca",
+    "git_blob": "bbc23161ab4b30a675db2e173a2fa1caf5421f12"
+  },
+  "contract": {
+    "size_bytes": 3468,
+    "sha256": "a539fd0f324734ad097d46fef9836ada5c539d0eff4fb0faa3633afad1b91342",
+    "git_blob": "55f6d112bc5fdb1070a1a8df6748134bcf8ec3bd"
+  },
+  "canonical_workflow": {
+    "size_bytes": 4561,
+    "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+    "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+  },
+  "canonical_job": {
+    "size_bytes": 4451,
+    "sha256": "a70b9f72b0c0e6f23e2349451f283d354072286caa4a40a0adecc56235d8d384",
+    "git_blob": "f4e3e2dc87051e20d6d57e1f9df97fc3b0a44eed"
+  },
+  "whole_job_reversal_proof": {
+    "size_bytes": 3576,
+    "sha256": "2c90c47efb0df45eca199220580dfdd6be2e379f6196e6d52d48b78e019bd8f9",
+    "git_blob": "c9d2835f8100890733f80b636a6e2e8ca70f387f"
+  },
+  "source_candidate": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "before": {
+        "git_blob": "27ee88c359c17b696304139044d57633a568b1cd",
+        "size_bytes": 37136
+      },
+      "after": {
+        "size_bytes": 38192,
+        "sha256": "2e6d41201c117e4c95ba5d25324d399c8204400e266dd94f0f202d536b9d2a1e",
+        "git_blob": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+      },
+      "patch_blob": "146e86fa33324409279b51871b3692231c9de981",
+      "source_author": "/root/merge_client_acceptance",
+      "source_review_scope": "Source semantics are reserved for separate native/root review; this wrapper audit only binds the supplied immutable source identity."
+    }
+  ],
+  "findings": [
+    "Entire4451-byte rendered-client job suffix is identical to canonical4008, including final newline. Removing only the standalone header and restoring the original header reproduces all4561 canonical workflow bytes.",
+    "All20 declared job steps remain present and byte-identical. Runner-generated setup/post steps are not counted as YAML source steps.",
+    "Original Ubuntu runner,software GL/audio environment,35-minute job limit,25-minute command limit and30-second TERM kill-after are unchanged.",
+    "Original full-pack preparation,conditional power-PR source generation,source/provider checks,pinned SLS artwork inspection and full :runClientSmoke invocation remain exact.",
+    "All three original strict verifiers remain in the job, together with optional visual bundle/resource uploads and always-run bounded diagnostic collection/client evidence upload.",
+    "Only the workflow name/trigger/header and noncancelling concurrency are standalone plumbing. Default checkout still binds the actual future push candidate SHA; no baseline-parent checkout or extra diagnostic property is inserted.",
+    "The external contract intentionally remains ready=false. The client-supplied one-file source path/baseline/candidate is identity-bound, not semantically cleared by this wrapper audit. No source code is authored or changed here.",
+    "Source candidate,tree,run and acceptance remain distinct. Root must compose and verify the source/candidate before creating the branch."
+  ],
+  "checks": {
+    "complete_job_exact": true,
+    "whole_forward_exact": true,
+    "whole_reverse_exact": true,
+    "canonical_current_tree_leaf_exact": true,
+    "source_candidate_hash_verified": true,
+    "source_semantics_reviewed_here": false,
+    "python_yaml_or_native_execution": false,
+    "original_requests": 0,
+    "ref_actions": 0,
+    "launches": 0
+  },
+  "scope": "Static full-client workflow-copy review only. No reduced gallery or acceptance shortcut, original endpoint, local JVM or native run. Future full-client native outcome remains required."
+}

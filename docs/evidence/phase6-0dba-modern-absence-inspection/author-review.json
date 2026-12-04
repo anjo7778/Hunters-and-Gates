@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "fixed_native_modern_absence_reader_author_review",
+  "disposition": "clear_static_only_ready_false_pending_root_fill_tree_and_launch",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "producer": {
+    "size_bytes": 23545,
+    "sha256": "175f2885012c6e478c0d9f96646aa2e803c50dffeae9b745a74d17e8e80ef288",
+    "git_blob": "5d0b4adb18febf61031e665c933e535b796e9692"
+  },
+  "workflow": {
+    "size_bytes": 31248,
+    "sha256": "7600b2e0d5782bfca09385d56f2d7ebee93562de30322b9ba00dce69a90ba9a4",
+    "git_blob": "5110c1bcb868cb27a0ac7a01cab78ea41e6abd74"
+  },
+  "spec": {
+    "size_bytes": 1719,
+    "sha256": "c630d93cd75a452b4eb5819a2eb579d4c5b79ad7cdcb1c595d3ef42dcde68bd4",
+    "git_blob": "04830e6f4f935c6ffd1975f95db5da8e5f5e133a"
+  },
+  "decoder": {
+    "size_bytes": 19497,
+    "sha256": "60ead681d4741b84a057ecb27ab7f69225bb8dbef13aeb90abac416b6d3417db",
+    "git_blob": "b0095d200902a70c5073fee79535d9f596326a54"
+  },
+  "exact_derivation": {
+    "size_bytes": 61066,
+    "sha256": "bbe84b38f0616f7192e0cae7f9a6eb2dc4933527fbc65e30ffe5511a45bd0cc3",
+    "git_blob": "01dcd8bafa8de14a3e500236ea293fbbdbb3c2c8"
+  },
+  "source_binding": {
+    "size_bytes": 6890,
+    "sha256": "3a050883d8bba7a731ea10ada859cec66f1716f101a77592ae80af86b2dc8fa3",
+    "git_blob": "2810e85f446aab4cdf12eaa0cfc487f68e19c615"
+  },
+  "native_peer": {
+    "size_bytes": 6045,
+    "sha256": "06522a8dfd524dc6980636109bb983d54821ce6e1347d77dc79dbf6a94a023db",
+    "git_blob": "4ad67595e2bc85a65ca613f9529aefdf079bc50a"
+  },
+  "native_proof": {
+    "size_bytes": 12378,
+    "sha256": "3e5866afdf8871eabd1aa30cf7d15f15ec5f0a2a1638ec3f78750c93b626a6f9",
+    "git_blob": "c13b5680106e178a35f36280ec4434856c4dd290"
+  },
+  "proposed_workflow_path": ".github/workflows/phase6-0dba-modern-absence-inspection.yml",
+  "proposed_branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+  "helper_sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_checkout_role": "pull_request_test_merge",
+  "ready": false,
+  "findings": [
+    "Actual failed original job145346175797 is bound to run47420134157/attempt1/eventhead0dba. The exact original checkout is merge d285 with ordered parents[86bfb,0dba] and tree86a2 equal to head0dba.",
+    "Fresh metadata identifies full native and isolation steps6/7 success, Society-absence step8 failure and restore9 skipped. No failing case or cause is inferred from those job-step facts.",
+    "The final5110 workflow changes only a stale display label from initial61363; producer5d0b/spec04830/decoderb009 did not change. Full derivations reverse exactly to reviewed Windows a974/9bc/206a baselines.",
+    "Fourteen complete shared Python source/custody/download/framing routines remain byte-identical. The exact final21 native-modern archive limits remain128MiB ZIP,32MiB member,512MiB expanded,1024members.",
+    "All ten possible canonical84b collector paths are selected. Each retained original is losslessly gzip-compressed in full; XML is not reduced to sampled testcases. Missing and individual/compressed/aggregate omissions are explicit.",
+    "Four canonical source files independently match the actual86a2 tree. API metadata, clean checkout, one fixed ZIP attempt, full CRC/member hashes and post-read byte checks preserve provenance.",
+    "The full original ZIP is retained under an always-upload90day artifact independently of portable exports. Per-output compressed and aggregate portable payload bounds remain4MiB.",
+    "The decoder preserves strict source/helper/spec/header/END/byte/hash identities and complete export accounting. It uses unchanged7852 byte utilities and pinned32MiB gzip wrapperf4d with pako1a98.",
+    "The original full-job-log request was already consumed and failed; receiptad5a is retained. No original log or alternate endpoint, native/verifier/collector work, ref or launch is performed."
+  ],
+  "validation": {
+    "producer_spans": 19,
+    "workflow_spans": 28,
+    "decoder_spans": 9,
+    "full_forward_and_reverse": true,
+    "source_checks_only": true,
+    "decoder_factory_syntax_checked": true,
+    "accepted_log_execution": false,
+    "python_or_native_execution": false,
+    "original_requests": 0
+  },
+  "limits": [
+    "The current0dba source remains unqualified and its full21 reader remains retired.",
+    "The original funds logs are bounded observations from the canonical collector. A complete copy of that retained file cannot restore its prior scan/line/cap omissions or unavailable full-job log.",
+    "Content-role labels do not establish XML/JSON semantic correctness or acceptance. The actual failed test and cause remain unknown until recovered original evidence is interpreted.",
+    "Root must fill only ready, independently verify the one-workflow candidate/sole parent, and own the sole original ZIP and helper-log retrieval."
+  ]
+}

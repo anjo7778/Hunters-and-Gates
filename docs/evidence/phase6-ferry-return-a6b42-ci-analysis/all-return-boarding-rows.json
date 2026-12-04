@@ -1,0 +1,5528 @@
+{
+  "schema": 1,
+  "kind": "derived_saved_log_ferry_return_boarding_rows",
+  "source": {
+    "size_bytes": 1004118,
+    "sha256": "598fb08c84290cca662fc9ccb1d03ccfca99db0365c846d03928b047c72a580c",
+    "git_blob": "072e4c8c471c37ea5c954ec8b523174a02a09b75"
+  },
+  "parsing": "Only the complete original single-line JSON after 'Native passenger boarding diagnostic ' is parsed. Signed native IDs remain original strings. Each row retains original line and timestamp; raw literal bytes remain authoritative.",
+  "all_boarding_row_count": 172,
+  "return_row_count": 69,
+  "return_selected_row_count": 2,
+  "return_rows": [
+    {
+      "line": 3376,
+      "timestamp": "2026-12-04T22:40:44.3291519Z",
+      "journey": "return_ferry",
+      "sample": 1,
+      "client_tick": 5296,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1601.1940940502445
+          ],
+          "next_route": "3507863179053775743",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5292,
+      "last_native_millis": 1796423809107,
+      "last_native_fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1601.085760716913
+          ],
+          "next_route": "3507863179053775743",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3378,
+      "timestamp": "2026-12-04T22:40:46.4151693Z",
+      "journey": "return_ferry",
+      "sample": 2,
+      "client_tick": 5334,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1618.502427383578
+          ],
+          "next_route": "3507863179053775743",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5333,
+      "last_native_millis": 1796423811157,
+      "last_native_fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1618.1690940502472
+          ],
+          "next_route": "3507863179053775743",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3380,
+      "timestamp": "2026-12-04T22:40:48.4136711Z",
+      "journey": "return_ferry",
+      "sample": 3,
+      "client_tick": 5375,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1635.477427383578
+          ],
+          "next_route": "3507863179053775743",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5373,
+      "last_native_millis": 1796423813157,
+      "last_native_fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1634.8357607169146
+          ],
+          "next_route": "3507863179053775743",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3382,
+      "timestamp": "2026-12-04T22:40:50.4139440Z",
+      "journey": "return_ferry",
+      "sample": 4,
+      "client_tick": 5415,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1652.0524273835779
+          ],
+          "next_route": "3507863179053775743",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5413,
+      "last_native_millis": 1796423815157,
+      "last_native_fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1651.502427383582
+          ],
+          "next_route": "3507863179053775743",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3384,
+      "timestamp": "2026-12-04T22:40:52.4139310Z",
+      "journey": "return_ferry",
+      "sample": 5,
+      "client_tick": 5455,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2946.393581825148,
+            63,
+            -1668.668330374359
+          ],
+          "next_route": "3507863179053775743",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5454,
+      "last_native_millis": 1796423817207,
+      "last_native_fleet": [
+        {
+          "head": [
+            2946.0628463507846,
+            63,
+            -1668.2500563537608
+          ],
+          "next_route": "3507863179053775743",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3386,
+      "timestamp": "2026-12-04T22:40:54.5160807Z",
+      "journey": "return_ferry",
+      "sample": 6,
+      "client_tick": 5497,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5494,
+      "last_native_millis": 1796423819207,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943.4162330841978,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3388,
+      "timestamp": "2026-12-04T22:40:56.5176824Z",
+      "journey": "return_ferry",
+      "sample": 7,
+      "client_tick": 5537,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5535,
+      "last_native_millis": 1796423821257,
+      "last_native_fleet": [
+        {
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3390,
+      "timestamp": "2026-12-04T22:40:58.5145315Z",
+      "journey": "return_ferry",
+      "sample": 8,
+      "client_tick": 5577,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5576,
+      "last_native_millis": 1796423823307,
+      "last_native_fleet": [
+        {
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": 1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3392,
+      "timestamp": "2026-12-04T22:41:00.6145333Z",
+      "journey": "return_ferry",
+      "sample": 9,
+      "client_tick": 5616,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5616,
+      "last_native_millis": 1796423825307,
+      "last_native_fleet": [
+        {
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": 1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3394,
+      "timestamp": "2026-12-04T22:41:02.6154874Z",
+      "journey": "return_ferry",
+      "sample": 10,
+      "client_tick": 5658,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5656,
+      "last_native_millis": 1796423827307,
+      "last_native_fleet": [
+        {
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3396,
+      "timestamp": "2026-12-04T22:41:04.6145084Z",
+      "journey": "return_ferry",
+      "sample": 11,
+      "client_tick": 5697,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5697,
+      "last_native_millis": 1796423829357,
+      "last_native_fleet": [
+        {
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3398,
+      "timestamp": "2026-12-04T22:41:06.7133844Z",
+      "journey": "return_ferry",
+      "sample": 12,
+      "client_tick": 5740,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5737,
+      "last_native_millis": 1796423831357,
+      "last_native_fleet": [
+        {
+          "head": [
+            2945.565604,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3400,
+      "timestamp": "2026-12-04T22:41:08.7175188Z",
+      "journey": "return_ferry",
+      "sample": 13,
+      "client_tick": 5780,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5779,
+      "last_native_millis": 1796423833457,
+      "last_native_fleet": [
+        {
+          "head": [
+            2945.007496332318,
+            63,
+            -1666.3039929724637
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3402,
+      "timestamp": "2026-12-04T22:41:10.8144445Z",
+      "journey": "return_ferry",
+      "sample": 14,
+      "client_tick": 5822,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5821,
+      "last_native_millis": 1796423835557,
+      "last_native_fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1648.8648319745178
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3404,
+      "timestamp": "2026-12-04T22:41:12.8130568Z",
+      "journey": "return_ferry",
+      "sample": 15,
+      "client_tick": 5863,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5861,
+      "last_native_millis": 1796423837557,
+      "last_native_fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1632.1981653078512
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3406,
+      "timestamp": "2026-12-04T22:41:14.8155919Z",
+      "journey": "return_ferry",
+      "sample": 16,
+      "client_tick": 5902,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5902,
+      "last_native_millis": 1796423839607,
+      "last_native_fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1615.1148319745196
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3408,
+      "timestamp": "2026-12-04T22:41:16.9143125Z",
+      "journey": "return_ferry",
+      "sample": 17,
+      "client_tick": 5943,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5944,
+      "last_native_millis": 1796423841707,
+      "last_native_fleet": [
+        {
+          "head": [
+            2944.5740008892762,
+            63,
+            -1597.6167699331236
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3410,
+      "timestamp": "2026-12-04T22:41:18.9134785Z",
+      "journey": "return_ferry",
+      "sample": 18,
+      "client_tick": 5984,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 5984,
+      "last_native_millis": 1796423843707,
+      "last_native_fleet": [
+        {
+          "head": [
+            2951.3202292972296,
+            63,
+            -1582.7412588676962
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3412,
+      "timestamp": "2026-12-04T22:41:20.9133976Z",
+      "journey": "return_ferry",
+      "sample": 19,
+      "client_tick": 6024,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6025,
+      "last_native_millis": 1796423845757,
+      "last_native_fleet": [
+        {
+          "head": [
+            2966.438601151259,
+            63,
+            -1575.5886935351432
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "2458193426022596655",
+          "current_route": "3507863179053775743",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3414,
+      "timestamp": "2026-12-04T22:41:23.0134473Z",
+      "journey": "return_ferry",
+      "sample": 20,
+      "client_tick": 6065,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2955.7642485303904,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "0",
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "destination": "0",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6065,
+      "last_native_millis": 1796423847757,
+      "last_native_fleet": [
+        {
+          "head": [
+            2955.4567794474056,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "0"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3416,
+      "timestamp": "2026-12-04T22:41:25.0135928Z",
+      "journey": "return_ferry",
+      "sample": 21,
+      "client_tick": 6107,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "0",
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "destination": "0",
+          "origin": "2359391336093625316",
+          "moving": false
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6106,
+      "last_native_millis": 1796423849807,
+      "last_native_fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "0",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "0"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3418,
+      "timestamp": "2026-12-04T22:41:27.1133728Z",
+      "journey": "return_ferry",
+      "sample": 22,
+      "client_tick": 6149,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6147,
+      "last_native_millis": 1796423851857,
+      "last_native_fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": 1,
+          "current_platform": "0",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "0"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3420,
+      "timestamp": "2026-12-04T22:41:29.2166258Z",
+      "journey": "return_ferry",
+      "sample": 23,
+      "client_tick": 6189,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6187,
+      "last_native_millis": 1796423853857,
+      "last_native_fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "0",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "0"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3422,
+      "timestamp": "2026-12-04T22:41:31.2132959Z",
+      "journey": "return_ferry",
+      "sample": 24,
+      "client_tick": 6230,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6227,
+      "last_native_millis": 1796423855857,
+      "last_native_fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "0",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "0"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3424,
+      "timestamp": "2026-12-04T22:41:33.2133523Z",
+      "journey": "return_ferry",
+      "sample": 25,
+      "client_tick": 6272,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6270,
+      "last_native_millis": 1796423858007,
+      "last_native_fleet": [
+        {
+          "head": [
+            2952.399196,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "0",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "0"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3426,
+      "timestamp": "2026-12-04T22:41:35.3164590Z",
+      "journey": "return_ferry",
+      "sample": 26,
+      "client_tick": 6312,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6311,
+      "last_native_millis": 1796423860057,
+      "last_native_fleet": [
+        {
+          "head": [
+            2942.706270238697,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "0",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "0"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3428,
+      "timestamp": "2026-12-04T22:41:37.3133266Z",
+      "journey": "return_ferry",
+      "sample": 27,
+      "client_tick": 6352,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6352,
+      "last_native_millis": 1796423862107,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3430,
+      "timestamp": "2026-12-04T22:41:39.4154865Z",
+      "journey": "return_ferry",
+      "sample": 28,
+      "client_tick": 6392,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6392,
+      "last_native_millis": 1796423864107,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3432,
+      "timestamp": "2026-12-04T22:41:41.4195258Z",
+      "journey": "return_ferry",
+      "sample": 29,
+      "client_tick": 6432,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6434,
+      "last_native_millis": 1796423866207,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3434,
+      "timestamp": "2026-12-04T22:41:43.4135356Z",
+      "journey": "return_ferry",
+      "sample": 30,
+      "client_tick": 6476,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6475,
+      "last_native_millis": 1796423868257,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3436,
+      "timestamp": "2026-12-04T22:41:45.5133526Z",
+      "journey": "return_ferry",
+      "sample": 31,
+      "client_tick": 6516,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6515,
+      "last_native_millis": 1796423870257,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3438,
+      "timestamp": "2026-12-04T22:41:47.5155597Z",
+      "journey": "return_ferry",
+      "sample": 32,
+      "client_tick": 6557,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6556,
+      "last_native_millis": 1796423872307,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3440,
+      "timestamp": "2026-12-04T22:41:49.7154781Z",
+      "journey": "return_ferry",
+      "sample": 33,
+      "client_tick": 6599,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6597,
+      "last_native_millis": 1796423874357,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3442,
+      "timestamp": "2026-12-04T22:41:51.7144590Z",
+      "journey": "return_ferry",
+      "sample": 34,
+      "client_tick": 6641,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6638,
+      "last_native_millis": 1796423876407,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3444,
+      "timestamp": "2026-12-04T22:41:53.7133067Z",
+      "journey": "return_ferry",
+      "sample": 35,
+      "client_tick": 6677,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6638,
+      "last_native_millis": 1796423876407,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3446,
+      "timestamp": "2026-12-04T22:41:55.7134935Z",
+      "journey": "return_ferry",
+      "sample": 36,
+      "client_tick": 6720,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6682,
+      "last_native_millis": 1796423878607,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3448,
+      "timestamp": "2026-12-04T22:41:57.7153792Z",
+      "journey": "return_ferry",
+      "sample": 37,
+      "client_tick": 6762,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6722,
+      "last_native_millis": 1796423880607,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3450,
+      "timestamp": "2026-12-04T22:41:59.8153268Z",
+      "journey": "return_ferry",
+      "sample": 38,
+      "client_tick": 6800,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6762,
+      "last_native_millis": 1796423882607,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": false,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3452,
+      "timestamp": "2026-12-04T22:42:01.9131539Z",
+      "journey": "return_ferry",
+      "sample": 39,
+      "client_tick": 6845,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6804,
+      "last_native_millis": 1796423884707,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2930.785404,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3454,
+      "timestamp": "2026-12-04T22:42:03.9159876Z",
+      "journey": "return_ferry",
+      "sample": 40,
+      "client_tick": 6883,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": false
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6845,
+      "last_native_millis": 1796423886757,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2946.6014385638277,
+            63,
+            -1671.5
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3456,
+      "timestamp": "2026-12-04T22:42:05.9135656Z",
+      "journey": "return_ferry",
+      "sample": 41,
+      "client_tick": 6924,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": true,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": 1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": false
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6885,
+      "last_native_millis": 1796423888757,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2952.5,
+            63,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3458,
+      "timestamp": "2026-12-04T22:42:08.1141952Z",
+      "journey": "return_ferry",
+      "sample": 42,
+      "client_tick": 6964,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": true,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": 1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": false
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6925,
+      "last_native_millis": 1796423890757,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2952.5,
+            63,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": 1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3460,
+      "timestamp": "2026-12-04T22:42:10.2137792Z",
+      "journey": "return_ferry",
+      "sample": 43,
+      "client_tick": 7006,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": true,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": false
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 6969,
+      "last_native_millis": 1796423892957,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2952.5,
+            63,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": 1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3462,
+      "timestamp": "2026-12-04T22:42:12.2134942Z",
+      "journey": "return_ferry",
+      "sample": 44,
+      "client_tick": 7050,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": false
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7011,
+      "last_native_millis": 1796423895057,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2952.5,
+            63,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3464,
+      "timestamp": "2026-12-04T22:42:14.2141537Z",
+      "journey": "return_ferry",
+      "sample": 45,
+      "client_tick": 7091,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2948.684279277524,
+            63,
+            -1670.5313766615423
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7051,
+      "last_native_millis": 1796423897057,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2952.5,
+            63,
+            -1671.4999996503086
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3466,
+      "timestamp": "2026-12-04T22:42:16.2130317Z",
+      "journey": "return_ferry",
+      "sample": 46,
+      "client_tick": 7132,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1655.9314986411857
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7092,
+      "last_native_millis": 1796423899107,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2948.35624416631,
+            63,
+            -1670.3431914694281
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3468,
+      "timestamp": "2026-12-04T22:42:18.3132007Z",
+      "journey": "return_ferry",
+      "sample": 47,
+      "client_tick": 7173,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1638.914831974519
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7132,
+      "last_native_millis": 1796423901107,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2944.5,
+            63,
+            -1655.7814986411856
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3470,
+      "timestamp": "2026-12-04T22:42:20.4136942Z",
+      "journey": "return_ferry",
+      "sample": 48,
+      "client_tick": 7207,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1622.0314986411856
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7174,
+      "last_native_millis": 1796423903207,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2944.5,
+            63,
+            -1638.2814986411856
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3472,
+      "timestamp": "2026-12-04T22:42:22.5142012Z",
+      "journey": "return_ferry",
+      "sample": 49,
+      "client_tick": 7255,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1604.6564986411856
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7216,
+      "last_native_millis": 1796423905307,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2944.5,
+            63,
+            -1620.7814986411854
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3474,
+      "timestamp": "2026-12-04T22:42:24.6145085Z",
+      "journey": "return_ferry",
+      "sample": 50,
+      "client_tick": 7296,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2947.462919712936,
+            63,
+            -1587.9483250145215
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7257,
+      "last_native_millis": 1796423907357,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2944.5,
+            63,
+            -1603.698165307852
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3476,
+      "timestamp": "2026-12-04T22:42:26.7136993Z",
+      "journey": "return_ferry",
+      "sample": 51,
+      "client_tick": 7340,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2957.4522548296136,
+            63,
+            -1578.1939621448987
+          ],
+          "next_route": "6456240991227426451",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "2359391336093625316",
+          "origin": "-5452990249116447131",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7299,
+      "last_native_millis": 1796423909457,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2948.0928244979077,
+            63,
+            -1586.8688034625568
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3478,
+      "timestamp": "2026-12-04T22:42:28.8137804Z",
+      "journey": "return_ferry",
+      "sample": 52,
+      "client_tick": 7380,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2960.011924585463,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7341,
+      "last_native_millis": 1796423911557,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2961.6972756330333,
+            63,
+            -1576.4842907993936
+          ],
+          "next_route": "6456240991227426451",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "2359391336093625316"
+        }
+      ]
+    },
+    {
+      "line": 3480,
+      "timestamp": "2026-12-04T22:42:30.9136873Z",
+      "journey": "return_ferry",
+      "sample": 53,
+      "client_tick": 7426,
+      "player": [
+        2960.5,
+        64,
+        -1572.5
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": false
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7384,
+      "last_native_millis": 1796423913707,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2957.8558559406324,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3482,
+      "timestamp": "2026-12-04T22:42:32.9160526Z",
+      "journey": "return_ferry",
+      "sample": 54,
+      "client_tick": 7462,
+      "player": [
+        2956.820295736032,
+        64,
+        -1573.6039094931114
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "native_doors_open": true,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": 1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": false
+        }
+      ],
+      "doors": [
+        {
+          "model": "oak_boat_medium_two_level",
+          "vertical_difference": 0.04999999999999716,
+          "target": [
+            2954.875,
+            64.05,
+            -1574.1875
+          ],
+          "platform_valid": true,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 4.127253380355683,
+          "native_bounds": [
+            -1.5,
+            1,
+            -1,
+            -1.125,
+            1,
+            0.75
+          ],
+          "vehicle": "-2490113850556007274"
+        },
+        {
+          "model": "oak_boat_medium_two_level",
+          "vertical_difference": 0.04999999999999716,
+          "target": [
+            2954.875,
+            64.05,
+            -1576.8125
+          ],
+          "platform_valid": false,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 14.081728541521045,
+          "native_bounds": [
+            1.125,
+            1,
+            -1,
+            1.5,
+            1,
+            0.75
+          ],
+          "vehicle": "-2490113850556007274"
+        }
+      ],
+      "selected": "-2490113850556007274",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 7426,
+      "last_native_millis": 1796423915807,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3484,
+      "timestamp": "2026-12-04T22:42:35.0138982Z",
+      "journey": "return_ferry",
+      "sample": 55,
+      "client_tick": 7507,
+      "player": [
+        2954.866209742835,
+        64,
+        -1574.2080317405841
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "native_doors_open": true,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": 1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": false
+        }
+      ],
+      "doors": [
+        {
+          "model": "oak_boat_medium_two_level",
+          "vertical_difference": 0.04999999999999716,
+          "target": [
+            2954.875,
+            64.05,
+            -1574.1875
+          ],
+          "platform_valid": true,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 0.0029988209924403176,
+          "native_bounds": [
+            -1.5,
+            1,
+            -1,
+            -1.125,
+            1,
+            0.75
+          ],
+          "vehicle": "-2490113850556007274"
+        },
+        {
+          "model": "oak_boat_medium_two_level",
+          "vertical_difference": 0.04999999999999716,
+          "target": [
+            2954.875,
+            64.05,
+            -1576.8125
+          ],
+          "platform_valid": false,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 6.7858321829256685,
+          "native_bounds": [
+            1.125,
+            1,
+            -1,
+            1.5,
+            1,
+            0.75
+          ],
+          "vehicle": "-2490113850556007274"
+        }
+      ],
+      "selected": "-2490113850556007274",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:air}",
+      "last_server_tick": 7466,
+      "last_native_millis": 1796423917807,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": 1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3486,
+      "timestamp": "2026-12-04T22:42:37.0146738Z",
+      "journey": "return_ferry",
+      "sample": 56,
+      "client_tick": 7548,
+      "player": [
+        2954.8023688515536,
+        59.995018787895816,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "native_doors_open": true,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": false
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": false,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:water}[level=0]",
+      "last_server_tick": 7508,
+      "last_native_millis": 1796423919907,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": 1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3488,
+      "timestamp": "2026-12-04T22:42:39.1135570Z",
+      "journey": "return_ferry",
+      "sample": 57,
+      "client_tick": 7585,
+      "player": [
+        2954.8023688515536,
+        59.0424041377827,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": false
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": false,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:water}[level=0]",
+      "last_server_tick": 7548,
+      "last_native_millis": 1796423921907,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3490,
+      "timestamp": "2026-12-04T22:42:41.1145906Z",
+      "journey": "return_ferry",
+      "sample": 58,
+      "client_tick": 7628,
+      "player": [
+        2954.8023688515536,
+        57.967403530601715,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2963.806868,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": false,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:water}[level=0]",
+      "last_server_tick": 7589,
+      "last_native_millis": 1796423923957,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2952.5,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3492,
+      "timestamp": "2026-12-04T22:42:43.2135981Z",
+      "journey": "return_ferry",
+      "sample": 59,
+      "client_tick": 7671,
+      "player": [
+        2954.8023688515536,
+        56.91740346797986,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2956.8173293521386,
+            63,
+            -1578.5353838926608
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": false,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:water}[level=0]",
+      "last_server_tick": 7630,
+      "last_native_millis": 1796423926007,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2964.167204,
+            63,
+            -1575.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3494,
+      "timestamp": "2026-12-04T22:42:45.3142881Z",
+      "journey": "return_ferry",
+      "sample": 60,
+      "client_tick": 7713,
+      "player": [
+        2954.8023688515536,
+        55.89240340688521,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2946.106438322846,
+            63,
+            -1590.8670196539294
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": false,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:water}[level=0]",
+      "last_server_tick": 7672,
+      "last_native_millis": 1796423928107,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2956.096579307425,
+            63,
+            -1578.9535872521565
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3496,
+      "timestamp": "2026-12-04T22:42:47.3152218Z",
+      "journey": "return_ferry",
+      "sample": 61,
+      "client_tick": 7752,
+      "player": [
+        2954.8023688515536,
+        54.867403345790564,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1607.3357607169112
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": false,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:water}[level=0]",
+      "last_server_tick": 7712,
+      "last_native_millis": 1796423930107,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2945.8202400577716,
+            63,
+            -1591.6496212319466
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3498,
+      "timestamp": "2026-12-04T22:42:49.3153788Z",
+      "journey": "return_ferry",
+      "sample": 62,
+      "client_tick": 7792,
+      "player": [
+        2954.8023688515536,
+        53.86740328618603,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1624.685760716911
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": false,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:sand}",
+      "last_server_tick": 7752,
+      "last_native_millis": 1796423932107,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2944.5,
+            63,
+            -1608.1690940502435
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3500,
+      "timestamp": "2026-12-04T22:42:51.4156408Z",
+      "journey": "return_ferry",
+      "sample": 63,
+      "client_tick": 7834,
+      "player": [
+        2954.8023688515536,
+        53,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1641.7690940502446
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:sand}",
+      "last_server_tick": 7793,
+      "last_native_millis": 1796423934157,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2944.5,
+            63,
+            -1625.2524273835763
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3502,
+      "timestamp": "2026-12-04T22:42:53.5135442Z",
+      "journey": "return_ferry",
+      "sample": 64,
+      "client_tick": 7874,
+      "player": [
+        2954.8023688515536,
+        53,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2944.5,
+            63,
+            -1659.4190940502444
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:sand}",
+      "last_server_tick": 7835,
+      "last_native_millis": 1796423936257,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2944.5,
+            63,
+            -1642.7524273835766
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3504,
+      "timestamp": "2026-12-04T22:42:55.6136061Z",
+      "journey": "return_ferry",
+      "sample": 65,
+      "client_tick": 7918,
+      "player": [
+        2954.8023688515536,
+        53,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [
+        {
+          "head": [
+            2951.797275257608,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "native_doors_open": false,
+          "route": "6456240991227426451",
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "destination": "-5452990249116447131",
+          "origin": "2359391336093625316",
+          "moving": true
+        }
+      ],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:sand}",
+      "last_server_tick": 7877,
+      "last_native_millis": 1796423938357,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2944.5,
+            63,
+            -1660.2524273835772
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "-3925405929054626209",
+          "current_route": "6456240991227426451",
+          "next_platform": "-5452990249116447131"
+        }
+      ]
+    },
+    {
+      "line": 3506,
+      "timestamp": "2026-12-04T22:42:57.6141862Z",
+      "journey": "return_ferry",
+      "sample": 66,
+      "client_tick": 7957,
+      "player": [
+        2954.8023688515536,
+        53,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:sand}",
+      "last_server_tick": 7919,
+      "last_native_millis": 1796423940457,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2950.8139419242743,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "0"
+        }
+      ]
+    },
+    {
+      "line": 3508,
+      "timestamp": "2026-12-04T22:42:59.6144944Z",
+      "journey": "return_ferry",
+      "sample": 67,
+      "client_tick": 8000,
+      "player": [
+        2954.8023688515536,
+        53,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:sand}",
+      "last_server_tick": 7959,
+      "last_native_millis": 1796423942457,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2937.6243056825565,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": -1,
+          "current_platform": "-5452990249116447131",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "0"
+        }
+      ]
+    },
+    {
+      "line": 3512,
+      "timestamp": "2026-12-04T22:43:01.6134348Z",
+      "journey": "return_ferry",
+      "sample": 68,
+      "client_tick": 8037,
+      "player": [
+        2954.8023688515536,
+        53,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:sand}",
+      "last_server_tick": 8000,
+      "last_native_millis": 1796423944507,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": 1,
+          "current_platform": "0",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "0"
+        }
+      ]
+    },
+    {
+      "line": 3514,
+      "timestamp": "2026-12-04T22:43:03.7133654Z",
+      "journey": "return_ferry",
+      "sample": 69,
+      "client_tick": 8080,
+      "player": [
+        2954.8023688515536,
+        53,
+        -1574.362321278298
+      ],
+      "origin_platform": "2359391336093625316",
+      "destination_platform": "-5452990249116447131",
+      "route": "6456240991227426451",
+      "counts": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{minecraft:sand}",
+      "last_server_tick": 8040,
+      "last_native_millis": 1796423946507,
+      "last_native_fleet": [
+        {
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_route": "1445749655785454749",
+          "on_route": false,
+          "vehicle": "-8641626508038348117",
+          "door_multiplier": -1,
+          "current_platform": "2359391336093625316",
+          "siding": "2458193426022596655",
+          "current_route": "0",
+          "next_platform": "2359391336093625316"
+        },
+        {
+          "head": [
+            2936.5,
+            63,
+            -1671.5
+          ],
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-2490113850556007274",
+          "door_multiplier": 1,
+          "current_platform": "0",
+          "siding": "-3925405929054626209",
+          "current_route": "0",
+          "next_platform": "0"
+        }
+      ]
+    }
+  ]
+}

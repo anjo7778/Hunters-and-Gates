@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_client_wrapper_header_comparison",
+  "canonical": {
+    "size_bytes": 4561,
+    "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+    "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+  },
+  "wrapper": {
+    "size_bytes": 4706,
+    "sha256": "058399fcbf5fd878f929e988a00224e13865fad55f8bf12798df0efb12b87fca",
+    "git_blob": "bbc23161ab4b30a675db2e173a2fa1caf5421f12"
+  },
+  "pending_contract": {
+    "size_bytes": 3468,
+    "sha256": "a539fd0f324734ad097d46fef9836ada5c539d0eff4fb0faa3633afad1b91342",
+    "git_blob": "55f6d112bc5fdb1070a1a8df6748134bcf8ec3bd"
+  },
+  "prior_pending_contract": {
+    "size_bytes": 2736,
+    "sha256": "5f601ca7171e4742e9790d562ffe92fac7ea704e2fff99886680f6246af95644",
+    "git_blob": "2ec154e5838ab37aff9ab022196d337956013622"
+  },
+  "only_contract_source_identity_fill": true,
+  "canonical_header": {
+    "size_bytes": 110,
+    "sha256": "e468da73cb17339f48fe29275f786e534e55ab51ab584e3a65a6cfb9d4e1d88f",
+    "git_blob": "3dced8c438d49ea8b5eaf5ae8a44445177872324"
+  },
+  "candidate_header": "name: Phase 6 client Eye steady-draw handoff\n\non:\n  push:\n    branches: ['diagnostic/phase6-client-eye-handoff-20261204']\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: phase6-client-eye-handoff-${{ github.ref }}\n  cancel-in-progress: false\n\njobs:\n",
+  "full_job": {
+    "size_bytes": 4451,
+    "sha256": "a70b9f72b0c0e6f23e2349451f283d354072286caa4a40a0adecc56235d8d384",
+    "git_blob": "f4e3e2dc87051e20d6d57e1f9df97fc3b0a44eed"
+  },
+  "whole_job_equal": true,
+  "header_forward_exact": true,
+  "header_reverse_exact": true,
+  "declared_step_count": 20,
+  "original_header": "name: Rendered hunter client\n\non:\n  workflow_call:\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n",
+  "canonical_leaf": {
+    "path": ".github/workflows/client.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+    "size": 4561,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/4008ed238e8c46c01826d52243b318f09c5c1ed2"
+  },
+  "contract_ready": false,
+  "source_and_run_pending": true,
+  "candidate_source_binding": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+    "before": {
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd",
+      "size_bytes": 37136
+    },
+    "after": {
+      "size_bytes": 38192,
+      "sha256": "2e6d41201c117e4c95ba5d25324d399c8204400e266dd94f0f202d536b9d2a1e",
+      "git_blob": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+    },
+    "patch_blob": "146e86fa33324409279b51871b3692231c9de981",
+    "source_author": "/root/merge_client_acceptance",
+    "source_review_scope": "Source semantics are reserved for separate native/root review; this wrapper audit only binds the supplied immutable source identity."
+  }
+}

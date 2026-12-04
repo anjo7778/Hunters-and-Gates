@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "fresh_branch_complete_client_changed_source_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-client-eye-handoff-20261204",
+  "workflow": ".github/workflows/phase6-client-eye-handoff.yml",
+  "commit": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+  "tree": "6ceb9ff40da3d9c7be73c216e61c0bb0251738e2",
+  "ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "plan": "de361f504f469ab062282c7a91cd858eb9afaeec",
+  "root_proof": "fb6cb5c580abcc3d64a844a51def477489d64b79",
+  "independent_peer": "9bda2e2812a0294cd19947bd4171a467adf6ecec",
+  "independent_proof": "a0702818dd9bed7abe990d37dec27083a1df7157",
+  "filled_contract": "30dc14b0d900a0e26e6724c5279fd44f518c23b6",
+  "ref_absence_observed": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "launch_action": "atomic create_branch from exact candidate commit",
+  "no_existing_ref_update": true,
+  "expected_event": "push",
+  "run_attempt": 1,
+  "whole_original_client_job_unchanged": true,
+  "no_acceptance_granted_before_actual_native_result": true,
+  "original_full_job_log_owner": "/root",
+  "original_full_job_log_request_budget": 1
+}

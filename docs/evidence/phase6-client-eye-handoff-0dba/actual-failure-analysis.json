@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "source_bound_actual_eye_failure_analysis",
+  "source": {
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "executed_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "run_id": 47420134157,
+    "job_id": 145346175787
+  },
+  "original": {
+    "report": {
+      "size_bytes": 1509692,
+      "sha256": "3bf65a878b3138ce60f79d0b97e28586b8e3bf38f2b87ee42ed813561ef2cf94",
+      "git_blob": "a2d418101a0d91889e7ab5a2dfb9f9b1fa893077"
+    },
+    "full_job_log": "47a6bb66575887023466ba1d1e9a22ecb55636da",
+    "full_job_log_custody": "b3bbd44b13d7f5091515e1ca66530c8a6d825b6b",
+    "artifact_recovery_proof": "c3cab7ef49e40d07dd962be4eb842bd11b14bc21",
+    "helper_log": "8d79fa4ce3d67413df7435c4f9a6eb523df71088",
+    "helper_log_custody": "0be0b3169f867c673e3a57503d489febb56ff4b5",
+    "new_original_requests": 0
+  },
+  "selected_original_values": {
+    "size_bytes": 24311,
+    "sha256": "2652b910f7b1acfe48adb0d85afe7bc816163367e56f65ae9fa5a14bc7482f26",
+    "git_blob": "3a2a23fef92bbfe79331508fa652446abfe57d95"
+  },
+  "literal_source_slices": {
+    "size_bytes": 44411,
+    "sha256": "09570d17805afd33434d515700d071be3035e8e44fc6c70d925f51270e47ec67",
+    "git_blob": "9cb7fc9145e1bfe27add2d5c3888361b9384618d"
+  },
+  "primary_source_identities": {
+    "eye": {
+      "size_bytes": 37136,
+      "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+    },
+    "client": {
+      "size_bytes": 447762,
+      "sha256": "431ac3f653ce0fa0cf4ee2cdfec95c0f4068ac53eb13a6ee7cfefef6170216c1",
+      "git_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391"
+    },
+    "verifier": {
+      "size_bytes": 19335,
+      "sha256": "389fbc3ddac37441ddda8d2fa89d79981309aac9df74799ec924b52b68b955cf",
+      "git_blob": "0b9aab9d68e4367d657715aa98258a7c897e14fc"
+    },
+    "cues": {
+      "size_bytes": 5179,
+      "sha256": "2577dfd630685f8cffe35cc90e27cfc305bd252605d5fc91e68d5b4dcfcf1e0c",
+      "git_blob": "8823a8d799c95062b27fc056b082613b6c78f11c"
+    },
+    "layer": {
+      "size_bytes": 5075,
+      "sha256": "6b7b0cdc0610b8bd228fe3577da508753ca1e54035e21f2c0a0ded22b5715331",
+      "git_blob": "f92c65847b4c3ee164c2225c37416c212109f078"
+    },
+    "wireMixin": {
+      "size_bytes": 842,
+      "sha256": "f57d6048dbe5b60001fa79c7cae19c0143d4c808b31f10b7cca29d8afd077579",
+      "git_blob": "b9b7a0d0a3a3e6f0ef63d767978092b7351619ae"
+    }
+  },
+  "established": [
+    "The original failed at the 120-second prerequisite-frame wait for probe_sans_twin_blasters_eye_combat_only_on. The requested capture was not accepted.",
+    "At diagnostic frame 15840, 21 of 22 retained readiness terms were true; only whole_window_steady_opacity was false. Its retained readiness frame equals the current diagnostic frame and last draw frame.",
+    "The exact window covers every frame 12248 through 15840: 3593 samples, 3593 layer frames, 3565 submitted-draw frames, zero cast frames, and minimum opacity 0. Thus 28 sampled frames had no observed Eye quads, despite the actual layer being called on every sample.",
+    "The first recorded gap is frame12248: a matching actual layer draw at tick9361 with no submitted Eye geometry, normalized NONE/zero opacity/steady false. The retained wire at that gap was sequence160, steady true, received at tick9361. Equal game ticks do not order packet receipt versus the layer call.",
+    "The final draw is real native_humanoid geometry: two quads, opacity0.9198125580294442, steady true, BONE/source1/left, correct player, core and head matrix, no cast; its tick11762 follows the then-current wire receipt11759.",
+    "Window.observe takes a running minimum and never raises it. The first zero alone makes the original current window unable to meet the unchanged steady minimum, even after actual current drawing recovers.",
+    "select() waits for owner settings and observed decoded state, then capture() creates the window before arming the framebuffer. The decoded-state predicate has no actual draw predicate. Draw observation itself runs with view active independently of whether a window exists.",
+    "The exact verifier requires every steady-window sample to contain a draw and minimum opacity>=0.749999; later always_on cast-boundary captures must share the same first frame and cannot reset away earlier samples.",
+    "The production steady cue is computed directly from the retained settings snapshot in current(). A normal accepted identical steady packet refreshes that snapshot; it does not clear the steady cue pending a tick rebuild.",
+    "The passive wire RETURN hook can also observe a normal early return from receive(). Its own local-ID/UUID checks do not record whether production settings.put occurred. The first gap alone does not establish production packet acceptance.",
+    "General capture code writes a named screenshot only after the original readiness predicate succeeds, then applies its original dimensions and >32-color requirement. The separate failure-frame PNG has no named-probe or exact-frame binding."
+  ],
+  "unknowns": [
+    "The distribution and exact production cause of the other27 zero-draw samples are not retained. They are not assumed to occur only before the first successful draw.",
+    "Production visibility, native head visibility, cue validity/age, partial-tick opacity and painted-mask gates are distinct; the first gap does not retain their individual results.",
+    "Draw has no wire-sequence field. Matching real draw frame/owner/values/timing to the current wire is correlation, not proof that a particular packet produced those vertices.",
+    "No current source is qualified by this analysis, and no production/Sans feature change or acceptance relaxation is justified.",
+    "The proposed preparation is not a claimed repair for unmeasured later gaps; a gap after the new window begins must retain the original failure behavior."
+  ],
+  "proposed_fixture_scope": {
+    "status": "proposal_only_not_implemented",
+    "action": "Extend only the existing COMBAT_ONLY-on decoded-settings wait with a positive current real steady-draw observation before the existing beginWindow action.",
+    "constraints": [
+      "same original120-second wait; no extra wait step or deadline",
+      "same exact actor and current frame/source/timing",
+      "same current wire owner/side/steady/color correlation",
+      "actual submitted geometry/core/head and no native cast",
+      "original minimum0.749999 retained",
+      "matches(), other modes, save/restore, Window.observe, ready(), continuous cast overlap, PNG guard and strict verifier unchanged",
+      "no cue/packet/actor/state writes and no reset or pruning of a started acceptance window"
+    ],
+    "runtime_sufficiency": "pending actual native qualification"
+  },
+  "validation_scope": "Read saved immutable source/report bytes and computed bounded arithmetic only; no new original endpoint, ZIP acquisition, native execution, JVM, screenshot acceptance or source/ref mutation."
+}

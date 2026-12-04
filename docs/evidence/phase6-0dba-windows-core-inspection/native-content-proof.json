@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "script": {
+    "size_bytes": 23888,
+    "sha256": "c42bda56d0b95f23753f4da7a264591345b53d486910b193e3785e6d1405b703",
+    "git_blob": "a974ab414970d5bf2263640083d34a95a3c6bdab"
+  },
+  "workflow": {
+    "size_bytes": 31439,
+    "sha256": "6e0bbbec98aa6bd4682a0b582264e96ada1e0012ff00166ec71aa88042bf15ae",
+    "git_blob": "9bc030779371a034588f5b9075142355304c8139"
+  },
+  "spec": {
+    "size_bytes": 1604,
+    "sha256": "55ddad9fede1fe56c8eb91cc5c8f081571982d6099963e9f674073988e097f2f",
+    "git_blob": "013504891c4a146c67e5de0435eb9e2a487a1243"
+  },
+  "baseline_reader": {
+    "size_bytes": 27035,
+    "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+    "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+  },
+  "embedded_python_exact": true,
+  "embedded_spec_exact": true,
+  "ready": false,
+  "source_commit": {
+    "sha": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "ordered_parents": [
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ]
+  },
+  "canonical_rows": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "size": 75821
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "size": 85575
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "size": 11691
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "size": 8330
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "sha": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "size": 19653
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "sha": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "size": 17435
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "sha": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "size": 24023
+    },
+    {
+      "path": "tools/verify_phase6_workshop_windows.py",
+      "sha": "ff071835fe65d190c18e6490257e317d37f07ed7",
+      "size": 7392
+    },
+    {
+      "path": "tools/compatibility.py",
+      "sha": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+      "size": 7475
+    }
+  ],
+  "shared_complete_functions": [
+    {
+      "name": "require",
+      "identity": {
+        "size_bytes": 94,
+        "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+        "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+      }
+    },
+    {
+      "name": "unique",
+      "identity": {
+        "size_bytes": 167,
+        "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+        "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+      }
+    },
+    {
+      "name": "invalid_constant",
+      "identity": {
+        "size_bytes": 78,
+        "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+        "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+      }
+    },
+    {
+      "name": "decode",
+      "identity": {
+        "size_bytes": 103,
+        "sha256": "fff8814fd8c57536ca7a6bfe150a280ed18f1e58b9f43d7bce21d8402af13894",
+        "git_blob": "6b7b7ff58b34802f76593067b4a6c927b0c1beba"
+      }
+    },
+    {
+      "name": "identity",
+      "identity": {
+        "size_bytes": 192,
+        "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+        "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+      }
+    },
+    {
+      "name": "write_json",
+      "identity": {
+        "size_bytes": 151,
+        "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+        "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+      }
+    },
+    {
+      "name": "read_bounded",
+      "identity": {
+        "size_bytes": 290,
+        "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+        "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+      }
+    },
+    {
+      "name": "api",
+      "identity": {
+        "size_bytes": 516,
+        "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+        "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+      }
+    },
+    {
+      "name": "git",
+      "identity": {
+        "size_bytes": 160,
+        "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+        "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+      }
+    },
+    {
+      "name": "source_proof",
+      "identity": {
+        "size_bytes": 636,
+        "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+        "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+      }
+    },
+    {
+      "name": "download_original",
+      "identity": {
+        "size_bytes": 2131,
+        "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+        "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+      }
+    },
+    {
+      "name": "inspect_zip",
+      "identity": {
+        "size_bytes": 1978,
+        "sha256": "f616c8b5d805c938f9baa800ff5cad40401aa086f41140f743241e696cc52e90",
+        "git_blob": "3a15d67c050a997cab853df9717fa762d249f9df"
+      }
+    },
+    {
+      "name": "check_originals",
+      "identity": {
+        "size_bytes": 304,
+        "sha256": "e2d633b167f6ffc7e3110334af402c2908424650f05f4a6379ae7dbfdc04313d",
+        "git_blob": "97c9828467cbd514ae85d9ec272ee53620e01e00"
+      }
+    },
+    {
+      "name": "export_frames",
+      "identity": {
+        "size_bytes": 1155,
+        "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+        "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+      }
+    }
+  ],
+  "changed_complete_functions": [
+    "validate_spec",
+    "main"
+  ],
+  "fixed_spec_fields_match": true,
+  "collector_paths": [
+    {
+      "export": "native.xml",
+      "source": "gametest-results.xml"
+    },
+    {
+      "export": "evidence.json",
+      "source": "npc-aegis-acquisition-evidence.json"
+    },
+    {
+      "export": "fresh-world.marker",
+      "source": "fresh-world.marker"
+    },
+    {
+      "export": "source-manifest.json",
+      "source": "npc-aegis-acquisition-source.json"
+    },
+    {
+      "export": "native-data/npc-aegis-acquired-inventory.nbt",
+      "source": "npc-aegis-acquired-inventory.nbt"
+    },
+    {
+      "export": "native-data/npc-aegis-funded-escrow.nbt",
+      "source": "npc-aegis-funded-escrow.nbt"
+    },
+    {
+      "export": "native-data/npc-aegis-restored-escrow.nbt",
+      "source": "npc-aegis-restored-escrow.nbt"
+    },
+    {
+      "export": "native-data/npc-aegis-restored-ledger.dat",
+      "source": "npc-aegis-restored-ledger.dat"
+    },
+    {
+      "export": "native-data/huntersgates_unique_aegis.dat",
+      "source": "world/data/huntersgates_unique_aegis.dat"
+    }
+  ],
+  "selected_paths": [
+    {
+      "member": "npc-aegis-acquisition/native.xml",
+      "output": "original-npc-native.xml.gz",
+      "limit": 8388608,
+      "role": "original_native_report",
+      "content_kind": "utf8_xml"
+    },
+    {
+      "member": "npc-aegis-acquisition/evidence.json",
+      "output": "original-npc-evidence.json.gz",
+      "limit": 8388608,
+      "role": "original_success_evidence_if_present",
+      "content_kind": "utf8_json"
+    },
+    {
+      "member": "npc-aegis-acquisition/fresh-world.marker",
+      "output": "original-npc-fresh-world.marker.gz",
+      "limit": 8388608,
+      "role": "original_fresh_world_marker",
+      "content_kind": "utf8_text"
+    },
+    {
+      "member": "npc-aegis-acquisition/source-manifest.json",
+      "output": "original-npc-source-manifest.json.gz",
+      "limit": 8388608,
+      "role": "original_source_manifest",
+      "content_kind": "utf8_json"
+    },
+    {
+      "member": "npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt",
+      "output": "original-npc-acquired-inventory.nbt.gz",
+      "limit": 8388608,
+      "role": "original_native_receipt_if_present",
+      "content_kind": "binary_nbt"
+    },
+    {
+      "member": "npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt",
+      "output": "original-npc-funded-escrow.nbt.gz",
+      "limit": 8388608,
+      "role": "original_native_receipt_if_present",
+      "content_kind": "binary_nbt"
+    },
+    {
+      "member": "npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt",
+      "output": "original-npc-restored-escrow.nbt.gz",
+      "limit": 8388608,
+      "role": "original_native_receipt_if_present",
+      "content_kind": "binary_nbt"
+    },
+    {
+      "member": "npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat",
+      "output": "original-npc-restored-ledger.dat.gz",
+      "limit": 8388608,
+      "role": "original_native_receipt_if_present",
+      "content_kind": "binary_nbt"
+    },
+    {
+      "member": "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "output": "original-npc-unique-ledger.dat.gz",
+      "limit": 8388608,
+      "role": "original_native_receipt_if_present",
+      "content_kind": "binary_nbt"
+    },
+    {
+      "member": "npc-aegis-acquisition/diagnostics.json",
+      "output": "original-npc-diagnostics.json.gz",
+      "limit": 1048576,
+      "role": "original_collector_diagnostics",
+      "content_kind": "utf8_json"
+    },
+    {
+      "member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "output": "original-npc-latest.scrubbed.log.gz",
+      "limit": 2097152,
+      "role": "original_scrubbed_file_log",
+      "content_kind": "utf8_text"
+    }
+  ],
+  "archive_bound_source_blob": "3bdfbdcd399e3b264ca42b366390713df4040270",
+  "archive_bounds": {
+    "zip_bytes_max": 134217728,
+    "member_bytes_max": 33554432,
+    "expanded_bytes_max": 536870912,
+    "members_max": 1024
+  },
+  "static_only": true,
+  "python_parse_or_execution_performed": false
+}

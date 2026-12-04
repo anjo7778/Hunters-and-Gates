@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "kind": "windows_live_target_observer_author_preservation_review",
+  "status": "clear_for_independent_source_review_not_runtime_acceptance",
+  "manifest": {
+    "size_bytes": 5798,
+    "sha256": "1d708980e6a824f604aac8deb1dcab91261a6780d10749a26bd589d9e63569fa",
+    "git_blob": "7c8073493149e6688b3f8d638d2568ef14695345"
+  },
+  "source_map": {
+    "size_bytes": 1572,
+    "sha256": "901dc34e2ea7c21627881dbb9b62c8bbf4b632d1c2785c8e9ed5f6f8cf96d299",
+    "git_blob": "ace1c2b0858d9dfbc6c590f257fa268f321b48d8"
+  },
+  "patch": {
+    "size_bytes": 19602,
+    "sha256": "817faaa4e85ce5be9d054436bf5549c3b33cd4ee34cbde98cc5ec4ab71738b1e",
+    "git_blob": "e30f8dd727e457c29afd9024093599453f37caac"
+  },
+  "strict_composition_proof": {
+    "size_bytes": 4377,
+    "sha256": "652af6f8d72b4b60cc5216cae1c8e135bf8f4d37a005514fdbfd823a1cf6bcd9",
+    "git_blob": "2e6d7f5d0fb4a21151432d08846207f33cb1235a"
+  },
+  "current_failure_analysis": "1050f1fe8a0782fc9118e7d12e754b7e7495eea5",
+  "existing_artifact_insufficiency": {
+    "size_bytes": 5528,
+    "sha256": "57de2f99b8ac357db19b39e74fa2b0f27ee9a6dcb44a3114eb66a35fda53ce69",
+    "git_blob": "644018a581a11dc773c90e211b5f1c3ace3d2e0d"
+  },
+  "original_call_scope": [
+    "The existing production NpcAegisEscrow c678 is unchanged. All actual original getTarget/isAlive and authority calls retain their existing receivers, arguments, evaluation order, returns and exceptions.",
+    "The observer retains the actual target object returned by the existing getTarget call. Its first actually true isAlive result can record that exact reference, registry type, Java class, entry pose/tick and already-held original-reference comparisons.",
+    "Mob.setTarget(LivingEntity)V uses the identical reviewed WrapMethod file. It calls original.call(target) once inside try/finally; original cancellation, normal return and exceptions are preserved. No post-call target getter is introduced.",
+    "The setter row is the last completed captured nonnull attempt, not proof of accepted target state or an entry-order latest assignment. Null calls, cap overflow and later calls are counted; the native original still executes.",
+    "Java reference relations cover only the exact held original boss, player, body and first16 helpers. No relationship, faction, ownership, hostility, NBT provenance or authority query is introduced.",
+    "All five reused observer files are byte-identical to the earlier reviewed six-file observer; only its NPC caller context is recomposed on the later one-time-placement source."
+  ],
+  "current_fixture_preservation": {
+    "base": "baa1361b5343365684adc3072a26f8d6579e416a",
+    "candidate": {
+      "size_bytes": 85612,
+      "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+      "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+    },
+    "exact_change": "Append ,boss,hunter.player,nativeHelpers at the single existing arm call; exactly33 UTF-8 bytes.",
+    "unchanged": "The same original actors, pre-arm copied-drop/missing-roster controls, discovery/custody/single-drop guards, originalDrop initialization, one-time target-clear/teleport pair,4000tick bound, movement, portal phases, aftercare and cleanup remain byte-exact.",
+    "literal_arm_window": {
+      "first_line": 686,
+      "last_line": 695,
+      "text": "                        &&!NpcAegisEscrow.collectCore(raidBody,drop);\n                    active.put(\"hs_active_gate_npcs\",exact);\n                    helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,\n                        \"Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority\");\n                    coreCollectionWatch=NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now,boss,hunter.player,nativeHelpers);\n                    raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());\n                }\n                core=commerce.lot(originalDrop);\n                if(core==null){\n                    observePhase0Wait(Phase0Wait.MISSING_CORE_LOT,now,drop,-1);\n"
+    },
+    "composition_orders": "Currentbaa136 plus prior arm extension equals prior3be7 plus current one-time pair relocation; full12-hunk forward/reverse also exact."
+  },
+  "optional_linkage": {
+    "current_toml": {
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    },
+    "current_build": {
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    "required_mods": "hunter_society",
+    "existing_property": "huntersgates.npcAegisAcquisition",
+    "extra_setter_property": "huntersgates.npcCoreTargetAssignments",
+    "without_society": "New filename NativeSocietyCoreTargetObservationGameTests follows unchanged **/NativeSociety*GameTests.java compile exclusion. Existing requiredMods config prevents runtime loading without Society.",
+    "runtime_environment": "FullWindows wrapper keeps original -Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m and appends the setter property only for the original freshNPC step."
+  },
+  "bounds": {
+    "existing_escrow_calls": 256,
+    "held_helper_references": 16,
+    "nonnull_setter_stack_requests": 32,
+    "frames_per_stack": 8,
+    "frame_characters": 128,
+    "retained_setter_tokens": 1,
+    "live_target_records": 1,
+    "live_target_utf8_bytes": 4096,
+    "live_target_max_line_characters": 512,
+    "existing_collection_utf8_bytes": 8192,
+    "existing_collection_max_line_characters": 512
+  },
+  "evidence_semantics": [
+    "First-live target output is HG_NPC_CORE_LIVE_TARGET or an explicit unavailable marker. It is independent of the existing HG_NPC_CORE_COLLECTION first/last maps.",
+    "One live-target attempt is retained within first256 exact-body/thread escrow calls. At most32 nonnull setter stacks,8frames each,128characters/frame; held helper references capped16.",
+    "First-live output refuses payloads over4096UTF-8 bytes or512characters/line; original collection output retains8192bytes/512line bound. Refusal does not create a replacement observation.",
+    "No type or assignment cause is inferred from current333fb or prior0dba UUID-only records. A fresh observed type alone would still not establish faction/hostility or a product defect.",
+    "Prior ef1936 success supports prior hook executability only; it neither qualifies this composed Windows source nor resolves prior or new blocked-target episodes."
+  ],
+  "validation": {
+    "fresh_parent_commit_and_full_recursive_tree": true,
+    "all_parent_directory_hashes_verified": 941,
+    "parent_leaves": 7505,
+    "source_files": 6,
+    "strict_patch_hunks": 12,
+    "whole_forward_reverse": true,
+    "five_full_prior_observer_files_identical": true,
+    "new_java_compilation": false,
+    "native_execution": false,
+    "behavior_model_simulation": false,
+    "new_original_requests": false,
+    "refs_changed": false
+  },
+  "limits": [
+    "Diagnostic CPU/allocation/stack snapshots can perturb timing; work and retained storage remain explicitly bounded.",
+    "The finite first-live/stack/helper coverage can leave later or omitted identity questions unknown.",
+    "No new native ABI disassembly or transformed-Mixin inspection was performed; existing reviewed bindings f053a and prior actual hosted episode remain separately attributed.",
+    "Final candidate tree, source/config JVM compilation, actual Windows Mixin application and native efficacy remain pending."
+  ]
+}

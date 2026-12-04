@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_return_reader_transport_review",
+  "reviewer": "merge_native_systems",
+  "decision": "clear_for_ready_fill_and_complete_tree_review",
+  "scope": "Read-only static peer of the frozen fixed original ferry-return artifact producer, unlaunched workflow and matching pure-V8 decoder. No original acquisition, accepted-log execution, verifier replay or native acceptance.",
+  "inputs": {
+    "producer": {
+      "size_bytes": 25395,
+      "sha256": "0317c78830ebaff297d7d577ca315e89a27d07f647ab05723a9ebaa2103b4591",
+      "git_blob": "5a7f618454a9a79218f64f1e338b00d6e69571ae"
+    },
+    "workflow": {
+      "size_bytes": 33231,
+      "sha256": "ef6b25379168aab668c7075a9e318e5016a44abe4e281b4a44eeaaea8be63d75",
+      "git_blob": "bc36508010d86dd033742f723635884e9f640977"
+    },
+    "decoder": {
+      "size_bytes": 24334,
+      "sha256": "ccb4300d3fa0731b1d624d599910b2e6be11c0a7a2c22a2df26a677d8e1268a7",
+      "git_blob": "e358f5312531ae55e4c64d5bbf40e4b9d54e81b7"
+    },
+    "spec": {
+      "size_bytes": 1579,
+      "sha256": "8ab0c245a58c8d5e5114f77554b7e219c1f471e9465e063515f041d1ae5685af",
+      "git_blob": "6b5aa6a2056c0b8419f15a0e728376ced24dcf1d"
+    },
+    "derivation": {
+      "size_bytes": 100193,
+      "sha256": "e760053410196008c3c97c9bf8c6e639743f5a992b87bafe27cf0bcce15e685f",
+      "git_blob": "3e1007681f0b672bbd00a0132e80e2ab702dadee"
+    },
+    "base_producer": {
+      "size_bytes": 24366,
+      "sha256": "24201504007c2882490143cd817a657ce25ca6e54a4bc1f82fad4433f446a110",
+      "git_blob": "5d1d36a0711d5244f954888486101a5fad174cc6"
+    },
+    "base_workflow": {
+      "size_bytes": 32016,
+      "sha256": "29d6895c0cd8fdb9d8ef4a8800a9d16ccec7650503ac6b29ee116e41dd868db4",
+      "git_blob": "9b44be9d0c19df4b2afbf38813fdd63df7f6f675"
+    },
+    "base_decoder": {
+      "size_bytes": 25271,
+      "sha256": "fd3ddafbf6211389979ea56fbbe998e63de5bb4609ba294105c6d5e9117090e1",
+      "git_blob": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+    },
+    "source_workflow": {
+      "size_bytes": 2634,
+      "sha256": "0cb0c1758c88e1c3a37e38659f64f312ceec0a3ef4dd4bcedfbb317b4c5d5dbb",
+      "git_blob": "15b56c27214cbf29422b76db056f6e30f3aeb1d5"
+    }
+  },
+  "proofs": {
+    "checker": {
+      "size_bytes": 5602,
+      "sha256": "46a48cccdb18d232e9a96dd9733d8861307f9870881e8377436079c2598e3a39",
+      "git_blob": "c34fc87f6f576ce36572d0ec0cfa21a0bb9326df"
+    },
+    "full_byte_pairing": {
+      "size_bytes": 7475,
+      "sha256": "299a54f61bf70441fa63a78922ccc3febd7af249205c1521547a498e6a299fd7",
+      "git_blob": "cb976c1f5dafe4711f5315deb16f145a86694b06"
+    }
+  },
+  "original_binding": {
+    "source_role": "push_head",
+    "source_commit": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "source_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+    "ordered_source_parents": [
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ],
+    "run_id": 47437098919,
+    "attempt": 1,
+    "job_id": 145404958148,
+    "job_name": "rendered-coastal-ferry",
+    "required_run_and_job_conclusion": "failure",
+    "artifact_id": 15897865907,
+    "artifact_bytes": 1678414,
+    "artifact_sha256": "993007c03f660566f9f1d5411b0b4c453cef37df84013e4caf7ccda262beaff5",
+    "helper_sole_parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "ready": false,
+    "preserved_original_log": "072e4c8c471c37ea5c954ec8b523174a02a09b75",
+    "original_log_retrieval_receipt": "e9662ed3bb307c7f0380a2637d32a8c863b9c9a1"
+  },
+  "verified_static_facts": [
+    "Independent indexed reconstruction and full reverse reproduction pass for all 18 producer edits, 10 workflow edits and 18 decoder edits, against the exact previously reviewed baselines. No bytes outside those deltas differ.",
+    "All 16 complete shared Python routines are byte-identical to the reviewed ferry producer. Complete workflow Python embedding and all three fixed specification copies agree. Producer and decoder agree on all nine canonical source Git identities; the original ferry push workflow full bytes/hash were independently checked.",
+    "The ready=false workflow refuses before checkout/acquisition. Production code checks the original exact push commit/tree/sole parent; exact event/head/branch/workflow/run/attempt and terminal failure; exact job/run/head/name/attempt/failure; fixed artifact identity/digest/name/size/head/branch/expiry; and helper sole-parent relation. It does not invent a PR test-merge source role.",
+    "API authentication is confined to the fixed GitHub API request path. The exactly-once original artifact API attempt allows the reviewed storage redirect only; storage is HTTPS, credential-free, redirect-disabled and hostname-constrained. No original-job-log endpoint, retry loop, native execution or verifier replay is present.",
+    "Complete original ZIP is saved before parsing. Extraction rejects original-name NUL truncation, traversal, controls, casefold duplicates, encrypted members, symlinks and unsupported compression, enforces finite member/expanded limits, and checks every extracted member CRC and hash. Post-inspection source cleanliness and original member/ZIP hashes remain mandatory.",
+    "Original result bytes are losslessly gzip-compressed and retain distinct original and compressed payload identities. A parse failure only disables derived JSON summaries; original bytes remain preserved. Missing, member-limit, compressed-limit and aggregate portable omissions are explicit.",
+    "The decoder reuses the strict utility and unchanged gzip32 wrapper, validates exact saved-helper-log identity, strict timestamp/BOM/frame ordering, begin/end hashes, canonical base64 chunks and aggregate accounting. It validates the receipt, fixed failure/no-replay scope, source pins, member map and exact selected-member order.",
+    "The report header's original identity is limited to 16 MiB before invoking gzip32; decoded original length/SHA256/Git identity are independently checked again. Payload and original identities cannot be interchanged. Strict JSON refusal remains explicit and raw verified report bytes remain available.",
+    "Four fixed PNG members remain raw binary. Binding is to normal report screenshot entries for outbound boarded/moving/arrival and return ticket; no failed-frame entry is fabricated. Signature/IHDR dimensions and exact original hash/filename bindings are replayed against the full parsed original report when available.",
+    "The original failure and no-native-acceptance scope remain explicit. Selected outbound images and a return ticket cannot establish completed return boarding or arrival."
+  ],
+  "limits": {
+    "archive": {
+      "zip": 134217728,
+      "member": 16777216,
+      "expanded": 536870912,
+      "members": 512
+    },
+    "portable": {
+      "aggregate_payload": 4194304,
+      "receipt": 1048576,
+      "report_original": 16777216,
+      "png_original_each": 2097152
+    },
+    "decoder": {
+      "saved_log": 16777216,
+      "lines": 150000,
+      "header_chars": 16384
+    },
+    "dependency_utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "dependency_gzip_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "dependency_pako": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "explicit_boundaries": [
+    "This peer does not assert that any new artifact or helper log was acquired or decoded. No actual or synthetic accepted hosted log was executed through the decoder.",
+    "Helper run/job metadata must be independently bound by the caller to the actual reviewed helper commit and saved log. Decoder integer arguments and framed helper-commit checks do not replace that metadata check.",
+    "The decoder validates the hosted receipt and transported originals; it does not independently possess or rehash the complete original ZIP in V8.",
+    "PNG signature/IHDR checks are not full PNG chunk-CRC validation, pixel reconstruction, image interpretation or gameplay acceptance.",
+    "Strict report JSON decoding may be unavailable for data outside its safe representation; exact decompressed original bytes are the authority.",
+    "The current spec remains ready=false. Actual ready fill, complete candidate tree/parent review and root-owned launch/custody are separate gates. Once acquired, this original ZIP must not be fetched again by another reader.",
+    "No source changes, refs, local/JVM/native execution, original endpoint requests, or clock/guard adjustments occurred in this review."
+  ],
+  "material_findings": []
+}

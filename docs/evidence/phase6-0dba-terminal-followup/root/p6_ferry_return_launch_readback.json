@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_ferry_return_reader_ref_readback",
+  "intent": "63301325b8411e9daac8bc8e8c838145a41ac604",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-ferry-return-boarding-inspection-20261204",
+    "node_id": "REF_kwDOWB8r6NoARnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtZmVycnktcmV0dXJuLWJvYXJkaW5nLWluc3BlY3Rpb24tMjAyNjEyMDQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ferry-return-boarding-inspection-20261204",
+    "object": {
+      "sha": "3ed1758c518017f37332f231415f6c3796dd5baf",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3ed1758c518017f37332f231415f6c3796dd5baf"
+    }
+  },
+  "expected_commit": "3ed1758c518017f37332f231415f6c3796dd5baf",
+  "expected_tree": "49c534fe1d5fd2f572db316f11f5a320e922401d",
+  "exact_head_readback": true,
+  "original_zip_budget_already_consumed": true,
+  "helper_run_and_job": "pending_registration"
+}

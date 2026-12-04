@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_windows_live_target_observer_existing_source_composition",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+  "base_tree": "2975be1ce61fe52ab91483f32fdf7ef2bffcf431",
+  "ordered_base_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "base_failure_analysis": "1050f1fe8a0782fc9118e7d12e754b7e7495eea5",
+  "prior_reviewed_observer_manifest": "4bb806526548afddbbf8515cf765cb6bb27ada0d",
+  "prior_reviewed_observer_source": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+  "prior_reviewed_api_binding": "f053a23daabeac245a6715d92440307408bf1b4a",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "size_bytes": 21231,
+      "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588",
+      "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f",
+      "hunks": 7,
+      "byte_identical_to_prior_observer": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "size_bytes": 8327,
+      "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+      "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d",
+      "hunks": 1,
+      "byte_identical_to_prior_observer": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "baa1361b5343365684adc3072a26f8d6579e416a",
+      "size_bytes": 85612,
+      "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+      "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db",
+      "hunks": 1,
+      "byte_identical_to_prior_observer": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "size_bytes": 1109,
+      "sha256": "82444fe8b4105698286e2f78b3d7793ccf85cea70e75fba033ccb223c8339d23",
+      "git_blob": "2ce4ed9404d73434771c3d636532a3bb9f412934",
+      "hunks": 1,
+      "byte_identical_to_prior_observer": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "size_bytes": 376,
+      "sha256": "b3daa536d747a14c86e405cd5c77dd14d131a34fbbbfa9718c7282c329088dfb",
+      "git_blob": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a",
+      "hunks": 1,
+      "byte_identical_to_prior_observer": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "base_blob": null,
+      "size_bytes": 1017,
+      "sha256": "71a2ef793cff905e4170400875c60a24c9d602ef9abc10d95a7c44a3e5ba9103",
+      "git_blob": "11f89db4f9526aaaffe936e50b771527a3ee7b2c",
+      "hunks": 1,
+      "byte_identical_to_prior_observer": true
+    }
+  ],
+  "patch": {
+    "size_bytes": 19602,
+    "sha256": "817faaa4e85ce5be9d054436bf5549c3b33cd4ee34cbde98cc5ec4ab71738b1e",
+    "git_blob": "e30f8dd727e457c29afd9024093599453f37caac"
+  },
+  "checker": {
+    "size_bytes": 5645,
+    "sha256": "ac653c6186b45d2c740b1a35a2075f27849553e6b9ab232025903d7e69f0efc8",
+    "git_blob": "103dba9fb2245422345def0dff7a80cf0b178b80"
+  },
+  "composition_proof": {
+    "size_bytes": 4377,
+    "sha256": "652af6f8d72b4b60cc5216cae1c8e135bf8f4d37a005514fdbfd823a1cf6bcd9",
+    "git_blob": "2e6d7f5d0fb4a21151432d08846207f33cb1235a"
+  },
+  "properties": {
+    "existing_call_observer": "huntersgates.npcAegisAcquisition",
+    "optional_setter_observer": "huntersgates.npcCoreTargetAssignments",
+    "delivery": "The original fresh-NPC runtime step repeats the unchanged Windows job JAVA_TOOL_OPTIONS (-Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m) and appends -Dhuntersgates.npcCoreTargetAssignments=true. No build.gradle change or Gradle -D forwarding assumption."
+  },
+  "bounds": {
+    "existing_escrow_calls": 256,
+    "held_helper_references": 16,
+    "nonnull_setter_stack_requests": 32,
+    "frames_per_stack": 8,
+    "frame_characters": 128,
+    "retained_setter_tokens": 1,
+    "live_target_records": 1,
+    "live_target_utf8_bytes": 4096,
+    "live_target_max_line_characters": 512,
+    "existing_collection_utf8_bytes": 8192,
+    "existing_collection_max_line_characters": 512
+  },
+  "composition": "Five prior observer files reused byte-for-byte. The current 333fb NPC fixture changes only by appending already-held boss,hunter.player,nativeHelpers arguments to its existing arm call. Its one-time setTarget(null)/teleportTo pair remains immediately after arm, inside originalDrop==null. Full twelve-hunk forward/reverse matches exact current baseline.",
+  "scope": "Passive observation only. The original four getTarget and two isAlive call sites remain once-only with unchanged returns/exceptions; the actual Mob.setTarget wrapper forwards the original argument once and reports attempt/normal-return only. No target clear, world/entity/authority query, actor mutation, production, timer, guard, reach, geometry, verifier, dependency or build change.",
+  "runtime_status": "not_run_on_windows_composed_source",
+  "source_qualification": false,
+  "candidate_commit": null,
+  "candidate_tree": null
+}

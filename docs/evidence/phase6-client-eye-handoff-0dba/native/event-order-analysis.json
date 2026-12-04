@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "independent_current_eye_production_render_order_review",
+  "status": "source_relation_established_no_runtime_fix_claim",
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_selection": {
+    "size_bytes": 36574,
+    "sha256": "07d7094e522662edc09f03ba66a9849396653438118ff73aabf8142f52e3e258",
+    "git_blob": "5fb2f91b3cbcbb704068334364436baf7c88a969"
+  },
+  "original_report": {
+    "size_bytes": 1509692,
+    "sha256": "3bf65a878b3138ce60f79d0b97e28586b8e3bf38f2b87ee42ed813561ef2cf94",
+    "git_blob": "a2d418101a0d91889e7ab5a2dfb9f9b1fa893077"
+  },
+  "actual_report_selection": {
+    "size_bytes": 11410,
+    "sha256": "7bfff319bb87f754962f5668335fce9e01efd5504998f791f61ed6f0859dfb05",
+    "git_blob": "f5c05205bc70bc4ad538c5c37b23c809e685ad41"
+  },
+  "prior_static_review": "9ab8ac38bb0b09075b237d71f6b78d03416d10e1",
+  "findings": [
+    {
+      "id": "actual_window",
+      "basis": "Original eye_acceptance_diagnostic",
+      "fact": "The failed combat_only_on window spans frames12248–15840 with3593 samples,3593 layer frames,3565 draw frames,0 cast frames and minimum opacity0. The report retains the first zero-geometry/opacity sample and the final good draw, not each zero-draw frame.",
+      "implication": "There are28 zero-draw samples. The other27 cannot be placed before or after the first positive draw from this report."
+    },
+    {
+      "id": "actual_last_readiness",
+      "basis": "Original readiness.combat_only_on and last_draw",
+      "fact": "At frame15840 every retained readiness predicate is true except whole_window_steady_opacity. The latest actual native_humanoid draw has2 quads, opacity0.9198125580294442, steadytrue, left side, source1 and an empty cast map.",
+      "implication": "The monotone window minimum is sufficient to explain continued rejection at the final sample. It does not explain why any zero-draw sample occurred."
+    },
+    {
+      "id": "receive_does_not_wait_for_cue_rebuild",
+      "basis": "ClientEyeCues.java29–75; AppearanceClient.java17–22; SansEyeStateNetwork.java54–78",
+      "fact": "The installed decoded receiver directly replaces a per-player Snapshot(state,currentClientGameTime). The renderer's current(player) directly reads that snapshot and constructs the steady cue. ClientTickEvent.Post rebuilds the independent cast-source map; it does not build or invalidate the steady settings cue.",
+      "implication": "An identical accepted pulses=true/steady=true update refreshes snapshot age and introduces no source-supported receive-to-next-tick null-cue interval. This rules out that specific mechanism, not every possible packet/render problem."
+    },
+    {
+      "id": "receiver_early_returns",
+      "basis": "ClientEyeCues.java32–39 and SansEyeWireObservationMixin.java13–19",
+      "fact": "Production receive returns without put when the current level is null, the entity ID does not resolve to AbstractClientPlayer with the payload UUID, or the256-entry capacity is reached and that player is not already a key. Its RETURN observer also runs on normal early returns and does not retain a put-success bit.",
+      "implication": "The probe's matching-local-ID/UUID wire receipt proves the decoded callback was reached, not by itself that production accepted this snapshot. Existing-player repeats do not fail the capacity test."
+    },
+    {
+      "id": "age_and_opacity",
+      "basis": "ClientEyeCues.java62–74; SansEyePulse.java17–50",
+      "fact": "The direct current read requires the same current ClientLevel and a live, nonremoved player. Settings steady is effective only for received age0–45 inclusive; a missing snapshot can fall back to a valid cast-only cue. Valid steady opacity is .85+.1*cos(age*.3), subject to cue validity and finite partial tick in[0,1].",
+      "implication": "The receiver does not establish render visibility, player validity, snapshot age or valid interpolation. No actual missing predicate is inferred here."
+    },
+    {
+      "id": "layer_is_not_submission",
+      "basis": "SansPlayerEyeLayer.java37–87; WorldPowerEffects.java81–87,151–171; PaintedEyeBridge.java6–21",
+      "fact": "Layer HEAD runs before spectator/invisible/sleeping/alive/head-slot/head-visible checks and before cue opacity. The shared path can select an optional authored mask; a handled null mask returns without a flare. The billboard submits real vertices and returns its quad count; the test counts only successful EYE_FLARE billboard returns.",
+      "implication": "A retained layer call with zero counted flare quads does not isolate an absent cue, a visibility failure or an authored-mask path. This review did not inspect a runtime provider result or claim one occurred."
+    },
+    {
+      "id": "zero_draw_normalization",
+      "basis": "SansEyeClientProbe.java191–207",
+      "fact": "At AFTER_ENTITIES, any same-frame Draw with zero counted quads is explicitly normalized to kindNONE, side none, source0, steadyfalse, opacity0 and empty core/head geometry before lastDraw/window capture.",
+      "implication": "Those zero-valued first-gap fields are observer normalization, not a direct record of ClientEyeCues.current returning null or an actual cue's steady bit."
+    },
+    {
+      "id": "pre_window_draw_is_observable",
+      "basis": "SansEyeClientProbe.java160–207,292–334; SansCastClient.java31–37,66",
+      "fact": "While view is active, beginLayer, eye and billboard observations and same-frame lastDraw adoption do not require a Window. Only window accumulation is conditional on window!=null. The frame counter is attached to AFTER_SKY and draw adoption to AFTER_ENTITIES.",
+      "implication": "The existing held real draw can be checked before allocating a new Window. A pre-window check need not render a synthetic draw or reset a measured window. This is source event configuration, not a new execution trace."
+    },
+    {
+      "id": "packet_identity_limit",
+      "basis": "SansEyeClientProbe.java85–96,160–165,178–201,362–366",
+      "fact": "Wire has sequence/epoch/received tick. Draw has frame/world tick/actor and rendered fields but no captured wire sequence.",
+      "implication": "Checking a current actor/frame/tick and side/steady/core/head against current wire is a value/time correlation. It must not be described as proving that a specific packet produced that draw."
+    },
+    {
+      "id": "preserve_scope_and_continuity",
+      "basis": "SansEyeClientProbe.java252–270,292–334 and existing before-save select path",
+      "fact": "The combat_only_on capture allocates a new Window after its decoded-state wait. The later always_on before/start/end/after captures share one continuous Window. select() also serves save/restore paths where view may be off.",
+      "implication": "Any separately reviewed synchronization should be restricted to the intended visible combat_only_on pre-window path, retain its existing deadline, and leave matches() behavior for hidden/save/restore paths and all Window/ready/continuous-overlap assertions intact."
+    }
+  ],
+  "conclusion": "A current real positive steady draw is observable before beginWindow, so a narrow existing-wait synchronization is source-feasible. No claim is made that it fixes all28 gaps or that identical packet updates caused them. Actual changed-source qualification is still required.",
+  "work_limits": [
+    "Read only immutable Git report/source bytes and the previously fully verified current tree; every selected full source was rehashed.",
+    "No source edit, new observer, production behavior change, clock or acceptance change.",
+    "No original endpoint, ZIP/JAR/image acquisition, ref/launch action, Java/native execution or synthetic accepted-log test.",
+    "Production provider outputs, original first-gap guard operands and the timing of the other27 zero-draw frames remain unobserved."
+  ]
+}

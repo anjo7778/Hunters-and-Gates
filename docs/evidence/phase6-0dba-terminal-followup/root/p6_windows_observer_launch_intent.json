@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "windows_target_actual_call_diagnostic_new_source_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-core-target-observation-20261204",
+  "workflow": ".github/workflows/phase6-windows-core-target-observation.yml",
+  "candidate_commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "candidate_tree": "27f7ccca1e77e7d4198544d48543b4c6ac2fce5d",
+  "ordered_parents": [
+    "333fb42b5c18312a88e1e7d1d9249a1efce7fe25"
+  ],
+  "full_plan": "33165d50360766e1768931cc9b6ba3c5959f294f",
+  "root_proof": "44dc9cb8a319650cbaefc9dd14219ca92a265dc6",
+  "source_and_job_root_review": "87d77324238a83d8c9e04d26394f746e114bcdf1",
+  "independent_tree_peer": "4355a2d178b9bc7231cb8ecf78c336178111f948",
+  "independent_tree_proof": "5a20938681f51b06a92158e6d81270d8e93086d1",
+  "filled_contract": "54504eb925b322e64b5839ce10dd9e34fc4aeda4",
+  "fresh_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "ref_action": "atomic create_branch at exact immutable source",
+  "root_original_full_job_log_owner": "/root",
+  "root_original_full_job_log_budget": 1,
+  "archive_acquisition": "No archive acquired or allocated until actual metadata exists and a reader is reviewed.",
+  "native_acceptance_granted": false,
+  "diagnostic_purpose": "Capture actual first refusing live target and bounded original setter history absent from two saved failed Windows episodes; do not change actor/custody/behavior/limits."
+}

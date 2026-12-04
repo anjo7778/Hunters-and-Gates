@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "root_full_recursive_ferry_return_reader_tree_proof",
+  "plan_blob": "84df61794e3e74e2f2bb84a6b4ef3429d0226096",
+  "base_commit": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "base_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "candidate_commit": "3ed1758c518017f37332f231415f6c3796dd5baf",
+  "candidate_tree": "49c534fe1d5fd2f572db316f11f5a320e922401d",
+  "ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "base_leaves": 7505,
+  "candidate_leaves": 7506,
+  "directory_count_including_root": 941,
+  "preserved_leaves": 7505,
+  "added": [
+    {
+      "path": ".github/workflows/phase6-ferry-return-boarding-inspection.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "268705c406809fcfecfe49e276123f46e4caf0a4"
+    }
+  ],
+  "changed": [],
+  "removed": [],
+  "every_actual_leaf_tuple_exact": true,
+  "every_directory_and_root_hash_recomputed_and_exact": true,
+  "recursive_api_untruncated": true,
+  "actual_ordered_parent_and_tree_exact": true,
+  "existing_ferry_source_and_every_original_workflow_and_validator_exact": true,
+  "native_acceptance_granted": false,
+  "original_zip_requested": false,
+  "branch_created": false
+}

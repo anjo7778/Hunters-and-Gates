@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "independent_full_windows_target_wrapper_byte_proof",
+  "reviewed_only_wrapper": true,
+  "baseline": {
+    "size_bytes": 8724,
+    "sha256": "cce22881e34f3d56a2c9140420dd955d9945af5c74610125c00046e49b44d041",
+    "git_blob": "7d769faa0d8f66045fa7bb04846e4133aa2a9248"
+  },
+  "canonical": {
+    "size_bytes": 17435,
+    "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+    "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+  },
+  "candidate": {
+    "size_bytes": 8896,
+    "sha256": "0594941d92285c45c1b73ee9d0da70e882924c538e0862f7bf5cfc1be5a50519",
+    "git_blob": "0c639e39d6ec2052926b009899f1ac254c360c61"
+  },
+  "indexed_derivation": {
+    "size_bytes": 3052,
+    "sha256": "b2623947382f42dc645614e159e54ccd2b8343b4dc2b76269dc5b24483da65dc",
+    "git_blob": "093d07bffb79bfbb780796fdff3b73f8f2d47045"
+  },
+  "independent_forward_and_reverse_exact": true,
+  "canonical_job": {
+    "size_bytes": 8632,
+    "sha256": "e063817ba37c6d0c558e9d7de67474a709d3f825925d20a5e885278c005f4b28",
+    "git_blob": "5b00a8765fcf172a32191b15968c8cba372019c3"
+  },
+  "baseline_job": {
+    "size_bytes": 8455,
+    "sha256": "8bc3ee6845e58e3d3f9fe25a6d1385d3a562a05a9f389ff470d8f282dbd5377f",
+    "git_blob": "28f1d44a32d750774050672b9f16b731b6064b4f"
+  },
+  "candidate_job": {
+    "size_bytes": 8607,
+    "sha256": "9ca7de26d9bc0e17659f15c8dfe499d2b4e30a2c8c26dd5cfaee8ffdc97d2346",
+    "git_blob": "59eb08d16d0ea0c9d7d5db208297f774847863ef"
+  },
+  "canonical_job_to_baseline": {
+    "pr_only_if_removed_once": true,
+    "event_head_expressions_replaced": 2,
+    "all_other_bytes_exact": true
+  },
+  "candidate_job_to_baseline": {
+    "one_npc_runtime_env_mapping_removed": true,
+    "whole_job_byte_exact": true
+  },
+  "steps": 13,
+  "all_original_commands_profiles_guards_collectors_timeouts_unchanged": true,
+  "job_resource_options_exact": true,
+  "observer_property_occurrences": 1,
+  "ready_false_contract": {
+    "size_bytes": 4579,
+    "sha256": "db8e8ba4c76a7e86cc0a6ffc1cdcf76598c2db95cce2eff38726d1d53f504c7f",
+    "git_blob": "ea80a453718c877eb6967327ae92fa5362e552f8"
+  },
+  "actual_candidate_source_compile_runtime_unknown": true
+}

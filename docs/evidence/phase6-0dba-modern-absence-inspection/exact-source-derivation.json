@@ -1,0 +1,912 @@
+{
+  "schema": 1,
+  "kind": "exact_reviewed_native_modern_reader_derivation",
+  "source_scope": "V8 exact source-string forward/reverse checks only; no Python, native, ZIP or accepted-log execution.",
+  "shared_complete_python_functions": [
+    {
+      "name": "require",
+      "identity": {
+        "size_bytes": 94,
+        "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+        "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+      },
+      "exact": true
+    },
+    {
+      "name": "unique",
+      "identity": {
+        "size_bytes": 167,
+        "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+        "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+      },
+      "exact": true
+    },
+    {
+      "name": "invalid_constant",
+      "identity": {
+        "size_bytes": 78,
+        "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+        "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+      },
+      "exact": true
+    },
+    {
+      "name": "decode",
+      "identity": {
+        "size_bytes": 103,
+        "sha256": "fff8814fd8c57536ca7a6bfe150a280ed18f1e58b9f43d7bce21d8402af13894",
+        "git_blob": "6b7b7ff58b34802f76593067b4a6c927b0c1beba"
+      },
+      "exact": true
+    },
+    {
+      "name": "identity",
+      "identity": {
+        "size_bytes": 192,
+        "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+        "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+      },
+      "exact": true
+    },
+    {
+      "name": "write_json",
+      "identity": {
+        "size_bytes": 151,
+        "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+        "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+      },
+      "exact": true
+    },
+    {
+      "name": "read_bounded",
+      "identity": {
+        "size_bytes": 290,
+        "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+        "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+      },
+      "exact": true
+    },
+    {
+      "name": "api",
+      "identity": {
+        "size_bytes": 516,
+        "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+        "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+      },
+      "exact": true
+    },
+    {
+      "name": "git",
+      "identity": {
+        "size_bytes": 160,
+        "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+        "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+      },
+      "exact": true
+    },
+    {
+      "name": "source_proof",
+      "identity": {
+        "size_bytes": 636,
+        "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+        "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+      },
+      "exact": true
+    },
+    {
+      "name": "download_original",
+      "identity": {
+        "size_bytes": 2131,
+        "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+        "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+      },
+      "exact": true
+    },
+    {
+      "name": "inspect_zip",
+      "identity": {
+        "size_bytes": 1978,
+        "sha256": "f616c8b5d805c938f9baa800ff5cad40401aa086f41140f743241e696cc52e90",
+        "git_blob": "3a15d67c050a997cab853df9717fa762d249f9df"
+      },
+      "exact": true
+    },
+    {
+      "name": "check_originals",
+      "identity": {
+        "size_bytes": 304,
+        "sha256": "e2d633b167f6ffc7e3110334af402c2908424650f05f4a6379ae7dbfdc04313d",
+        "git_blob": "97c9828467cbd514ae85d9ec272ee53620e01e00"
+      },
+      "exact": true
+    },
+    {
+      "name": "export_frames",
+      "identity": {
+        "size_bytes": 1155,
+        "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+        "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+      },
+      "exact": true
+    }
+  ],
+  "display_only_intermediate_correction": {
+    "before": {
+      "size_bytes": 31238,
+      "sha256": "b53d0d2880a625a8af176abe4041bcd84345d576d885fb72f61a3067e008704c",
+      "git_blob": "61363b76b88a30cf5bd1a20b00e46e8a64a1296a"
+    },
+    "after": {
+      "size_bytes": 31248,
+      "sha256": "7600b2e0d5782bfca09385d56f2d7ebee93562de30322b9ba00dce69a90ba9a4",
+      "git_blob": "5110c1bcb868cb27a0ac7a01cab78ea41e6abd74"
+    },
+    "old_label": "Preserve complete failed Windows NPC receipts and file log",
+    "new_label": "Preserve complete original native-modern reports and profile records",
+    "exact_reverse": true
+  },
+  "producer": {
+    "before": {
+      "size_bytes": 23888,
+      "sha256": "c42bda56d0b95f23753f4da7a264591345b53d486910b193e3785e6d1405b703",
+      "git_blob": "a974ab414970d5bf2263640083d34a95a3c6bdab"
+    },
+    "after": {
+      "size_bytes": 23545,
+      "sha256": "175f2885012c6e478c0d9f96646aa2e803c50dffeae9b745a74d17e8e80ef288",
+      "git_blob": "5d0b4adb18febf61031e665c933e535b796e9692"
+    },
+    "spans": [
+      {
+        "old_line_index": 0,
+        "new_line_index": 0,
+        "old_lines": [
+          "\"\"\"Inspect one fixed failed Windows NPC artifact and retained original receipts; never native qualification.\"\"\""
+        ],
+        "new_lines": [
+          "\"\"\"Inspect one fixed failed native-modern absence artifact; preserve originals without native qualification.\"\"\""
+        ]
+      },
+      {
+        "old_line_index": 18,
+        "new_line_index": 18,
+        "old_lines": [
+          "OUT = Path(\"windows-core-original-inspection\").resolve()",
+          "WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-windows-core-original-inspection\""
+        ],
+        "new_lines": [
+          "OUT = Path(\"modern-absence-original-inspection\").resolve()",
+          "WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-modern-absence-original-inspection\""
+        ]
+      },
+      {
+        "old_line_index": 24,
+        "new_line_index": 24,
+        "old_lines": [
+          "    \"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java\": \"c548a97404511d5f1ecc28c6c00846fc81d63260\",",
+          "    \"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\": \"72762d42e0120b09d013023c5249879dd668b4c2\",",
+          "    \"addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java\": \"3930e3b19ee6dedc187b17809a4490cfa7ad3671\",",
+          "    \"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java\": \"65f2254b408f835bf65c287b3cc448c08d25ad91\",",
+          "    \"addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java\": \"c678f5e3497408cb8939f076c4404ebe3dd35dad\",",
+          "    \".github/workflows/phase6-workshop-preflight.yml\": \"b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530\",",
+          "    \"tools/verify_npc_aegis_acquisition.py\": \"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c\",",
+          "    \"tools/verify_phase6_workshop_windows.py\": \"ff071835fe65d190c18e6490257e317d37f07ed7\",",
+          "    \"tools/compatibility.py\": \"a0b8837c2bd983e88f77b5c51f0abb7febec9206\""
+        ],
+        "new_lines": [
+          "    \".github/workflows/modern-world.yml\": \"84b0c23d80a6663a253d389ebda7ca4f2ba0026d\",",
+          "    \".github/workflows/powers.yml\": \"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\",",
+          "    \"addon/build.gradle\": \"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3\",",
+          "    \"tools/fetch_addon_dependencies.py\": \"33684b91aefb377c85268b5c0960a96a8ef04549\""
+        ]
+      },
+      {
+        "old_line_index": 94,
+        "new_line_index": 89,
+        "old_lines": [
+          "    \"source_commit\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\","
+        ],
+        "new_lines": [
+          "    \"source_commit\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\","
+        ]
+      },
+      {
+        "old_line_index": 96,
+        "new_line_index": 91,
+        "old_lines": [
+          "    \"source_parent\": \"7bffa218beb0731a061711d7f33fb78bca28f635\",",
+          "    \"source_checkout_role\": \"pull_request_head\","
+        ],
+        "new_lines": []
+      },
+      {
+        "old_line_index": 103,
+        "new_line_index": 96,
+        "old_lines": [
+          "    \"source_workflow\": \".github/workflows/phase6-workshop-preflight.yml\",",
+          "    \"run_id\": 47420134195,"
+        ],
+        "new_lines": [
+          "    \"source_workflow\": \".github/workflows/powers.yml\",",
+          "    \"run_id\": 47420134157,"
+        ]
+      },
+      {
+        "old_line_index": 107,
+        "new_line_index": 100,
+        "old_lines": [
+          "    \"job_id\": 145346175975,",
+          "    \"job_name\": \"windows-workshop-qualification\","
+        ],
+        "new_lines": [
+          "    \"job_id\": 145346175797,",
+          "    \"job_name\": \"modern-smoke / native-modern\","
+        ]
+      },
+      {
+        "old_line_index": 110,
+        "new_line_index": 103,
+        "old_lines": [
+          "    \"artifact_id\": 15893564932,",
+          "    \"artifact_name\": \"phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",",
+          "    \"artifact_bytes\": 306713,",
+          "    \"artifact_sha256\": \"093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c\",",
+          "    \"helper_branch\": \"diagnostic/phase6-0dba-windows-core-inspection-20261204\",",
+          "    \"helper_parent\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\""
+        ],
+        "new_lines": [
+          "    \"artifact_id\": 15894166469,",
+          "    \"artifact_name\": \"huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c\",",
+          "    \"artifact_bytes\": 55515,",
+          "    \"artifact_sha256\": \"7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b\",",
+          "    \"helper_branch\": \"diagnostic/phase6-0dba-modern-absence-inspection-20261204\",",
+          "    \"helper_parent\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",",
+          "    \"original_full_job_log\": {",
+          "        \"state\": \"retrieval_failed\",",
+          "        \"git_blob\": None,",
+          "        \"bytes\": None,",
+          "        \"sha256\": None,",
+          "        \"original_request_count\": 1,",
+          "        \"endpoint_consumed\": True,",
+          "        \"retry_allowed\": False,",
+          "        \"retrieval_receipt_blob\": \"ad5a3c07c41073d7b1633967c0561cde751a3053\",",
+          "        \"scope\": \"The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint.\"",
+          "    },",
+          "    \"source_parents\": [\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\", \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\"],",
+          "    \"source_checkout_role\": \"pull_request_test_merge\""
+        ]
+      },
+      {
+        "old_line_index": 121,
+        "new_line_index": 127,
+        "old_lines": [
+          "            \"Fixed original Windows NPC specification differs\")"
+        ],
+        "new_lines": [
+          "            \"Fixed original native-modern absence specification differs\")"
+        ]
+      },
+      {
+        "old_line_index": 218,
+        "new_line_index": 224,
+        "old_lines": [
+          "    (\"npc-aegis-acquisition/native.xml\", \"original-npc-native.xml.gz\", 8388608, \"original_native_report\", \"utf8_xml\"),",
+          "    (\"npc-aegis-acquisition/evidence.json\", \"original-npc-evidence.json.gz\", 8388608, \"original_success_evidence_if_present\", \"utf8_json\"),",
+          "    (\"npc-aegis-acquisition/fresh-world.marker\", \"original-npc-fresh-world.marker.gz\", 8388608, \"original_fresh_world_marker\", \"utf8_text\"),",
+          "    (\"npc-aegis-acquisition/source-manifest.json\", \"original-npc-source-manifest.json.gz\", 8388608, \"original_source_manifest\", \"utf8_json\"),",
+          "    (\"npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt\", \"original-npc-acquired-inventory.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),",
+          "    (\"npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt\", \"original-npc-funded-escrow.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),",
+          "    (\"npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt\", \"original-npc-restored-escrow.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),",
+          "    (\"npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat\", \"original-npc-restored-ledger.dat.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),",
+          "    (\"npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat\", \"original-npc-unique-ledger.dat.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),",
+          "    (\"npc-aegis-acquisition/diagnostics.json\", \"original-npc-diagnostics.json.gz\", 1048576, \"original_collector_diagnostics\", \"utf8_json\"),",
+          "    (\"npc-aegis-acquisition/latest.scrubbed.log\", \"original-npc-latest.scrubbed.log.gz\", 2097152, \"original_scrubbed_file_log\", \"utf8_text\"),)"
+        ],
+        "new_lines": [
+          "    (\"without-society.xml\", \"original-without-society.xml.gz\", 8388608, \"original_society_absence_native_report\", \"utf8_xml\"),",
+          "    (\"source.json\", \"original-source.json.gz\", 8388608, \"original_collector_source_record\", \"utf8_json\"),",
+          "    (\"full-native.xml\", \"original-full-native.xml.gz\", 8388608, \"original_full_profile_native_report\", \"utf8_xml\"),",
+          "    (\"full-terrain-cost.json\", \"original-full-terrain-cost.json.gz\", 8388608, \"original_full_profile_terrain_cost\", \"utf8_json\"),",
+          "    (\"full-coarse-survey-cost.json\", \"original-full-coarse-survey-cost.json.gz\", 8388608, \"original_full_profile_coarse_survey_cost\", \"utf8_json\"),",
+          "    (\"without-society-terrain-cost.json\", \"original-without-society-terrain-cost.json.gz\", 8388608, \"original_absence_profile_terrain_cost\", \"utf8_json\"),",
+          "    (\"without-society-coarse-survey-cost.json\", \"original-without-society-coarse-survey-cost.json.gz\", 8388608, \"original_absence_profile_coarse_survey_cost\", \"utf8_json\"),",
+          "    (\"full-weapon-funds-observations.log\", \"original-full-weapon-funds-observations.log.gz\", 262144, \"original_full_profile_bounded_funds_observations\", \"utf8_text\"),",
+          "    (\"without-society-weapon-funds-observations.log\", \"original-without-society-weapon-funds-observations.log.gz\", 262144, \"original_absence_profile_bounded_funds_observations\", \"utf8_text\"),",
+          "    (\"weapon-funds-retention.json\", \"original-weapon-funds-retention.json.gz\", 1048576, \"original_collector_retention_record\", \"utf8_json\"),",
+          ")"
+        ]
+      },
+      {
+        "old_line_index": 252,
+        "new_line_index": 258,
+        "old_lines": [
+          "    event_head = original_commit  # The original Windows checkout is the PR head, not its test merge."
+        ],
+        "new_lines": [
+          "    event_head = api(\"/git/commits/\" + SPEC[\"event_head\"])"
+        ]
+      },
+      {
+        "old_line_index": 255,
+        "new_line_index": 261,
+        "old_lines": [
+          "            \"Original API head tree differs\")",
+          "    require(SPEC[\"source_commit\"] == SPEC[\"event_head\"] and SPEC[\"source_checkout_role\"] == \"pull_request_head\"",
+          "            and [p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"source_parent\"]],",
+          "            \"Original tested head or its sole source parent differs\")"
+        ],
+        "new_lines": [
+          "            \"Original API merge tree differs\")",
+          "    require(SPEC[\"source_checkout_role\"] == \"pull_request_test_merge\"",
+          "            and SPEC[\"source_parents\"] == [SPEC[\"base_commit\"], SPEC[\"event_head\"]]",
+          "            and [p[\"sha\"] for p in original_commit[\"parents\"]] == SPEC[\"source_parents\"],",
+          "            \"Original test-merge ordered parents differ\")"
+        ]
+      },
+      {
+        "old_line_index": 260,
+        "new_line_index": 267,
+        "old_lines": [
+          "            \"Original tested head identity differs\")"
+        ],
+        "new_lines": [
+          "            \"Original head and tested merge trees differ\")"
+        ]
+      },
+      {
+        "old_line_index": 266,
+        "new_line_index": 273,
+        "old_lines": [
+          "    # Only the fixed failed Windows job is authoritative here; run-level state is recorded separately."
+        ],
+        "new_lines": [
+          "    # Only the fixed failed native-modern job is authoritative; shared run state is recorded separately."
+        ]
+      },
+      {
+        "old_line_index": 326,
+        "new_line_index": 333,
+        "old_lines": [
+          "    summary = {\"schema\": 1, \"kind\": \"original_failed_windows_npc_custody_only\","
+        ],
+        "new_lines": [
+          "    summary = {\"schema\": 1, \"kind\": \"original_failed_native_modern_absence_custody_only\","
+        ]
+      },
+      {
+        "old_line_index": 329,
+        "new_line_index": 336,
+        "old_lines": [
+          "               \"source_parent\": SPEC[\"source_parent\"], \"source_checkout_role\": SPEC[\"source_checkout_role\"],"
+        ],
+        "new_lines": [
+          "               \"source_parents\": SPEC[\"source_parents\"], \"source_checkout_role\": SPEC[\"source_checkout_role\"],"
+        ]
+      },
+      {
+        "old_line_index": 334,
+        "new_line_index": 341,
+        "old_lines": [
+          "                                         \"scope\": \"Run-level state is recorded only; the exact Windows job is terminal and failed.\"},"
+        ],
+        "new_lines": [
+          "                                         \"scope\": \"Shared powers-run state is recorded only; the exact native-modern job is terminal and failed.\"},"
+        ]
+      },
+      {
+        "old_line_index": 343,
+        "new_line_index": 350,
+        "old_lines": [
+          "               \"archive_limit_provenance\": \"Exact reviewed final21 specification3bdfbdcd399e3b264ca42b366390713df4040270 preflight-windows evidence profile.\","
+        ],
+        "new_lines": [
+          "               \"archive_limit_provenance\": \"Exact reviewed final21 specification3bdfbdcd399e3b264ca42b366390713df4040270 native-modern evidence profile.\","
+        ]
+      },
+      {
+        "old_line_index": 346,
+        "new_line_index": 353,
+        "old_lines": [
+          "               \"scope\": [\"The original authentic NPC acquisition and its strict failure remain failed.\",",
+          "                         \"The original checkout is the explicit PR head, with its original sole source parent; it is not the PR test merge.\",",
+          "                         \"No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.\",",
+          "                         \"All archive members retain original bytes and CRC/hash custody. Every selected original is losslessly gzip-compressed without JSON, XML, text or NBT normalization.\",",
+          "                         \"The eleven fixed paths are the canonical nine NPC receipts plus diagnostics.json and latest.scrubbed.log. Missing receipts are reported, never synthesized.\",",
+          "                         \"Binary NBT receipts remain binary. Content-kind labels identify intended file roles, not a validation of their contents.\",",
+          "                         \"The file log is the original collector's bounded, scrubbed tail; raw world/entity-region files and omitted logger history cannot be reconstructed from it.\",",
+          "                         \"No target type, relationship, assignment origin, intermediate-call history or gameplay cause is inferred by this inspector.\",",
+          "                         \"Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.\",",
+          "                         \"Current0dba cannot qualify and its full21 reader is permanently retired. Future qualification requires a later corrected source and fresh original IDs.\"]}"
+        ],
+        "new_lines": [
+          "               \"scope\": [\"The original native-modern job failure remains failed; metadata identifies its Society-absence step, not the failing case or cause.\", \"The original checkout is the ordered PR test merge [base86bfb,head0dba], with a tree equal to the original event head. The helper is a sole child of head0dba.\", \"No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.\", \"All archive members retain original bytes and CRC/hash custody. Every selected original is losslessly gzip-compressed without JSON, XML or text normalization.\", \"The ten fixed paths are every possible output of the exact canonical native-modern collector. Missing members are reported, never synthesized.\", \"Content-kind labels identify intended original file roles, not validation or replay of their contents. Complete XML is retained, not a sampled testcase summary.\", \"The two weapon-funds logs are the original collector's bounded retained observations; its retention report records original scan/line/cap losses. Raw full native logs and missing history cannot be reconstructed.\", \"The sole original full-job-log request already failed and is consumed. No retry or alternate endpoint is attempted.\", \"No failed test identity, predicate or gameplay cause is inferred by this inspector.\", \"Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.\", \"Current0dba cannot qualify and its full21 reader is permanently retired. Future qualification requires a later corrected source and fresh original IDs.\"]}"
+        ]
+      }
+    ],
+    "full_forward_exact": true,
+    "full_reverse_exact": true
+  },
+  "workflow": {
+    "before": {
+      "size_bytes": 31439,
+      "sha256": "6e0bbbec98aa6bd4682a0b582264e96ada1e0012ff00166ec71aa88042bf15ae",
+      "git_blob": "9bc030779371a034588f5b9075142355304c8139"
+    },
+    "after": {
+      "size_bytes": 31248,
+      "sha256": "7600b2e0d5782bfca09385d56f2d7ebee93562de30322b9ba00dce69a90ba9a4",
+      "git_blob": "5110c1bcb868cb27a0ac7a01cab78ea41e6abd74"
+    },
+    "spans": [
+      {
+        "old_line_index": 0,
+        "new_line_index": 0,
+        "old_lines": [
+          "name: Phase 6 original Windows NPC failure inspection"
+        ],
+        "new_lines": [
+          "name: Phase 6 original native-modern absence inspection"
+        ]
+      },
+      {
+        "old_line_index": 5,
+        "new_line_index": 5,
+        "old_lines": [
+          "    branches: ['diagnostic/phase6-0dba-windows-core-inspection-20261204']"
+        ],
+        "new_lines": [
+          "    branches: ['diagnostic/phase6-0dba-modern-absence-inspection-20261204']"
+        ]
+      },
+      {
+        "old_line_index": 10,
+        "new_line_index": 10,
+        "old_lines": [
+          "  group: phase6-windows-core-original-inspection-${{ github.ref }}"
+        ],
+        "new_lines": [
+          "  group: phase6-modern-absence-original-inspection-${{ github.ref }}"
+        ]
+      },
+      {
+        "old_line_index": 13,
+        "new_line_index": 13,
+        "old_lines": [
+          "  inspect-original-failed-windows-npc:"
+        ],
+        "new_lines": [
+          "  inspect-original-failed-native-modern:"
+        ]
+      },
+      {
+        "old_line_index": 19,
+        "new_line_index": 19,
+        "old_lines": [
+          "        {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"source_parent\":\"7bffa218beb0731a061711d7f33fb78bca28f635\",\"source_checkout_role\":\"pull_request_head\",\"event_head\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"base_commit\":\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"pull_request\":206,\"source_event\":\"pull_request\",\"source_branch\":\"integration/phase6-native-closeout-20261204\",\"source_workflow\":\".github/workflows/phase6-workshop-preflight.yml\",\"run_id\":47420134195,\"run_attempt\":1,\"run_terminal_required\":false,\"job_id\":145346175975,\"job_name\":\"windows-workshop-qualification\",\"job_conclusion\":\"failure\",\"artifact_id\":15893564932,\"artifact_name\":\"phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"artifact_bytes\":306713,\"artifact_sha256\":\"093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c\",\"helper_branch\":\"diagnostic/phase6-0dba-windows-core-inspection-20261204\",\"helper_parent\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"original_full_job_log\":{\"git_blob\":\"baa2db980b2b9b0f0b515776d1e152215b8b3b7c\",\"bytes\":593687,\"sha256\":\"936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04\",\"scope\":\"Already retrieved exactly once by the native evidence owner; declared provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"1c7da619aef8fa890acda33df12fc10732ef3b92\"}}"
+        ],
+        "new_lines": [
+          "        {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"event_head\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"base_commit\":\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"pull_request\":206,\"source_event\":\"pull_request\",\"source_branch\":\"integration/phase6-native-closeout-20261204\",\"source_workflow\":\".github/workflows/powers.yml\",\"run_id\":47420134157,\"run_attempt\":1,\"run_terminal_required\":false,\"job_id\":145346175797,\"job_name\":\"modern-smoke / native-modern\",\"job_conclusion\":\"failure\",\"artifact_id\":15894166469,\"artifact_name\":\"huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"artifact_bytes\":55515,\"artifact_sha256\":\"7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b\",\"helper_branch\":\"diagnostic/phase6-0dba-modern-absence-inspection-20261204\",\"helper_parent\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"original_full_job_log\":{\"state\":\"retrieval_failed\",\"git_blob\":null,\"bytes\":null,\"sha256\":null,\"original_request_count\":1,\"endpoint_consumed\":true,\"retry_allowed\":false,\"retrieval_receipt_blob\":\"ad5a3c07c41073d7b1633967c0561cde751a3053\",\"scope\":\"The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint.\"},\"source_parents\":[\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\"],\"source_checkout_role\":\"pull_request_test_merge\"}"
+        ]
+      },
+      {
+        "old_line_index": 28,
+        "new_line_index": 28,
+        "old_lines": [
+          "          for key in ('source_commit', 'source_tree', 'source_parent', 'event_head', 'base_commit'):"
+        ],
+        "new_lines": [
+          "          for key in ('source_commit', 'source_tree', 'event_head', 'base_commit'):"
+        ]
+      },
+      {
+        "old_line_index": 33,
+        "new_line_index": 33,
+        "old_lines": [],
+        "new_lines": [
+          "          assert spec.get('source_parents') == [spec['base_commit'], spec['event_head']]"
+        ]
+      },
+      {
+        "old_line_index": 42,
+        "new_line_index": 43,
+        "old_lines": [
+          "      - name: Preserve complete failed Windows NPC receipts and file log"
+        ],
+        "new_lines": [
+          "      - name: Preserve complete original native-modern reports and profile records"
+        ]
+      },
+      {
+        "old_line_index": 47,
+        "new_line_index": 48,
+        "old_lines": [
+          "          \"\"\"Inspect one fixed failed Windows NPC artifact and retained original receipts; never native qualification.\"\"\""
+        ],
+        "new_lines": [
+          "          \"\"\"Inspect one fixed failed native-modern absence artifact; preserve originals without native qualification.\"\"\""
+        ]
+      },
+      {
+        "old_line_index": 65,
+        "new_line_index": 66,
+        "old_lines": [
+          "          OUT = Path(\"windows-core-original-inspection\").resolve()",
+          "          WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-windows-core-original-inspection\""
+        ],
+        "new_lines": [
+          "          OUT = Path(\"modern-absence-original-inspection\").resolve()",
+          "          WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-modern-absence-original-inspection\""
+        ]
+      },
+      {
+        "old_line_index": 71,
+        "new_line_index": 72,
+        "old_lines": [
+          "              \"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java\": \"c548a97404511d5f1ecc28c6c00846fc81d63260\",",
+          "              \"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\": \"72762d42e0120b09d013023c5249879dd668b4c2\",",
+          "              \"addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java\": \"3930e3b19ee6dedc187b17809a4490cfa7ad3671\",",
+          "              \"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java\": \"65f2254b408f835bf65c287b3cc448c08d25ad91\",",
+          "              \"addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java\": \"c678f5e3497408cb8939f076c4404ebe3dd35dad\",",
+          "              \".github/workflows/phase6-workshop-preflight.yml\": \"b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530\",",
+          "              \"tools/verify_npc_aegis_acquisition.py\": \"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c\",",
+          "              \"tools/verify_phase6_workshop_windows.py\": \"ff071835fe65d190c18e6490257e317d37f07ed7\",",
+          "              \"tools/compatibility.py\": \"a0b8837c2bd983e88f77b5c51f0abb7febec9206\""
+        ],
+        "new_lines": [
+          "              \".github/workflows/modern-world.yml\": \"84b0c23d80a6663a253d389ebda7ca4f2ba0026d\",",
+          "              \".github/workflows/powers.yml\": \"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\",",
+          "              \"addon/build.gradle\": \"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3\",",
+          "              \"tools/fetch_addon_dependencies.py\": \"33684b91aefb377c85268b5c0960a96a8ef04549\""
+        ]
+      },
+      {
+        "old_line_index": 141,
+        "new_line_index": 137,
+        "old_lines": [
+          "              \"source_commit\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\","
+        ],
+        "new_lines": [
+          "              \"source_commit\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\","
+        ]
+      },
+      {
+        "old_line_index": 143,
+        "new_line_index": 139,
+        "old_lines": [
+          "              \"source_parent\": \"7bffa218beb0731a061711d7f33fb78bca28f635\",",
+          "              \"source_checkout_role\": \"pull_request_head\","
+        ],
+        "new_lines": []
+      },
+      {
+        "old_line_index": 150,
+        "new_line_index": 144,
+        "old_lines": [
+          "              \"source_workflow\": \".github/workflows/phase6-workshop-preflight.yml\",",
+          "              \"run_id\": 47420134195,"
+        ],
+        "new_lines": [
+          "              \"source_workflow\": \".github/workflows/powers.yml\",",
+          "              \"run_id\": 47420134157,"
+        ]
+      },
+      {
+        "old_line_index": 154,
+        "new_line_index": 148,
+        "old_lines": [
+          "              \"job_id\": 145346175975,",
+          "              \"job_name\": \"windows-workshop-qualification\","
+        ],
+        "new_lines": [
+          "              \"job_id\": 145346175797,",
+          "              \"job_name\": \"modern-smoke / native-modern\","
+        ]
+      },
+      {
+        "old_line_index": 157,
+        "new_line_index": 151,
+        "old_lines": [
+          "              \"artifact_id\": 15893564932,",
+          "              \"artifact_name\": \"phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",",
+          "              \"artifact_bytes\": 306713,",
+          "              \"artifact_sha256\": \"093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c\",",
+          "              \"helper_branch\": \"diagnostic/phase6-0dba-windows-core-inspection-20261204\",",
+          "              \"helper_parent\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\""
+        ],
+        "new_lines": [
+          "              \"artifact_id\": 15894166469,",
+          "              \"artifact_name\": \"huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c\",",
+          "              \"artifact_bytes\": 55515,",
+          "              \"artifact_sha256\": \"7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b\",",
+          "              \"helper_branch\": \"diagnostic/phase6-0dba-modern-absence-inspection-20261204\",",
+          "              \"helper_parent\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",",
+          "              \"original_full_job_log\": {",
+          "                  \"state\": \"retrieval_failed\",",
+          "                  \"git_blob\": None,",
+          "                  \"bytes\": None,",
+          "                  \"sha256\": None,",
+          "                  \"original_request_count\": 1,",
+          "                  \"endpoint_consumed\": True,",
+          "                  \"retry_allowed\": False,",
+          "                  \"retrieval_receipt_blob\": \"ad5a3c07c41073d7b1633967c0561cde751a3053\",",
+          "                  \"scope\": \"The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint.\"",
+          "              },",
+          "              \"source_parents\": [\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\", \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\"],",
+          "              \"source_checkout_role\": \"pull_request_test_merge\""
+        ]
+      },
+      {
+        "old_line_index": 168,
+        "new_line_index": 175,
+        "old_lines": [
+          "                      \"Fixed original Windows NPC specification differs\")"
+        ],
+        "new_lines": [
+          "                      \"Fixed original native-modern absence specification differs\")"
+        ]
+      },
+      {
+        "old_line_index": 265,
+        "new_line_index": 272,
+        "old_lines": [
+          "              (\"npc-aegis-acquisition/native.xml\", \"original-npc-native.xml.gz\", 8388608, \"original_native_report\", \"utf8_xml\"),",
+          "              (\"npc-aegis-acquisition/evidence.json\", \"original-npc-evidence.json.gz\", 8388608, \"original_success_evidence_if_present\", \"utf8_json\"),",
+          "              (\"npc-aegis-acquisition/fresh-world.marker\", \"original-npc-fresh-world.marker.gz\", 8388608, \"original_fresh_world_marker\", \"utf8_text\"),",
+          "              (\"npc-aegis-acquisition/source-manifest.json\", \"original-npc-source-manifest.json.gz\", 8388608, \"original_source_manifest\", \"utf8_json\"),",
+          "              (\"npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt\", \"original-npc-acquired-inventory.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),",
+          "              (\"npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt\", \"original-npc-funded-escrow.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),",
+          "              (\"npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt\", \"original-npc-restored-escrow.nbt.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),",
+          "              (\"npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat\", \"original-npc-restored-ledger.dat.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),",
+          "              (\"npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat\", \"original-npc-unique-ledger.dat.gz\", 8388608, \"original_native_receipt_if_present\", \"binary_nbt\"),",
+          "              (\"npc-aegis-acquisition/diagnostics.json\", \"original-npc-diagnostics.json.gz\", 1048576, \"original_collector_diagnostics\", \"utf8_json\"),",
+          "              (\"npc-aegis-acquisition/latest.scrubbed.log\", \"original-npc-latest.scrubbed.log.gz\", 2097152, \"original_scrubbed_file_log\", \"utf8_text\"),)"
+        ],
+        "new_lines": [
+          "              (\"without-society.xml\", \"original-without-society.xml.gz\", 8388608, \"original_society_absence_native_report\", \"utf8_xml\"),",
+          "              (\"source.json\", \"original-source.json.gz\", 8388608, \"original_collector_source_record\", \"utf8_json\"),",
+          "              (\"full-native.xml\", \"original-full-native.xml.gz\", 8388608, \"original_full_profile_native_report\", \"utf8_xml\"),",
+          "              (\"full-terrain-cost.json\", \"original-full-terrain-cost.json.gz\", 8388608, \"original_full_profile_terrain_cost\", \"utf8_json\"),",
+          "              (\"full-coarse-survey-cost.json\", \"original-full-coarse-survey-cost.json.gz\", 8388608, \"original_full_profile_coarse_survey_cost\", \"utf8_json\"),",
+          "              (\"without-society-terrain-cost.json\", \"original-without-society-terrain-cost.json.gz\", 8388608, \"original_absence_profile_terrain_cost\", \"utf8_json\"),",
+          "              (\"without-society-coarse-survey-cost.json\", \"original-without-society-coarse-survey-cost.json.gz\", 8388608, \"original_absence_profile_coarse_survey_cost\", \"utf8_json\"),",
+          "              (\"full-weapon-funds-observations.log\", \"original-full-weapon-funds-observations.log.gz\", 262144, \"original_full_profile_bounded_funds_observations\", \"utf8_text\"),",
+          "              (\"without-society-weapon-funds-observations.log\", \"original-without-society-weapon-funds-observations.log.gz\", 262144, \"original_absence_profile_bounded_funds_observations\", \"utf8_text\"),",
+          "              (\"weapon-funds-retention.json\", \"original-weapon-funds-retention.json.gz\", 1048576, \"original_collector_retention_record\", \"utf8_json\"),",
+          "          )"
+        ]
+      },
+      {
+        "old_line_index": 299,
+        "new_line_index": 306,
+        "old_lines": [
+          "              event_head = original_commit  # The original Windows checkout is the PR head, not its test merge."
+        ],
+        "new_lines": [
+          "              event_head = api(\"/git/commits/\" + SPEC[\"event_head\"])"
+        ]
+      },
+      {
+        "old_line_index": 302,
+        "new_line_index": 309,
+        "old_lines": [
+          "                      \"Original API head tree differs\")",
+          "              require(SPEC[\"source_commit\"] == SPEC[\"event_head\"] and SPEC[\"source_checkout_role\"] == \"pull_request_head\"",
+          "                      and [p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"source_parent\"]],",
+          "                      \"Original tested head or its sole source parent differs\")"
+        ],
+        "new_lines": [
+          "                      \"Original API merge tree differs\")",
+          "              require(SPEC[\"source_checkout_role\"] == \"pull_request_test_merge\"",
+          "                      and SPEC[\"source_parents\"] == [SPEC[\"base_commit\"], SPEC[\"event_head\"]]",
+          "                      and [p[\"sha\"] for p in original_commit[\"parents\"]] == SPEC[\"source_parents\"],",
+          "                      \"Original test-merge ordered parents differ\")"
+        ]
+      },
+      {
+        "old_line_index": 307,
+        "new_line_index": 315,
+        "old_lines": [
+          "                      \"Original tested head identity differs\")"
+        ],
+        "new_lines": [
+          "                      \"Original head and tested merge trees differ\")"
+        ]
+      },
+      {
+        "old_line_index": 313,
+        "new_line_index": 321,
+        "old_lines": [
+          "              # Only the fixed failed Windows job is authoritative here; run-level state is recorded separately."
+        ],
+        "new_lines": [
+          "              # Only the fixed failed native-modern job is authoritative; shared run state is recorded separately."
+        ]
+      },
+      {
+        "old_line_index": 373,
+        "new_line_index": 381,
+        "old_lines": [
+          "              summary = {\"schema\": 1, \"kind\": \"original_failed_windows_npc_custody_only\","
+        ],
+        "new_lines": [
+          "              summary = {\"schema\": 1, \"kind\": \"original_failed_native_modern_absence_custody_only\","
+        ]
+      },
+      {
+        "old_line_index": 376,
+        "new_line_index": 384,
+        "old_lines": [
+          "                         \"source_parent\": SPEC[\"source_parent\"], \"source_checkout_role\": SPEC[\"source_checkout_role\"],"
+        ],
+        "new_lines": [
+          "                         \"source_parents\": SPEC[\"source_parents\"], \"source_checkout_role\": SPEC[\"source_checkout_role\"],"
+        ]
+      },
+      {
+        "old_line_index": 381,
+        "new_line_index": 389,
+        "old_lines": [
+          "                                                   \"scope\": \"Run-level state is recorded only; the exact Windows job is terminal and failed.\"},"
+        ],
+        "new_lines": [
+          "                                                   \"scope\": \"Shared powers-run state is recorded only; the exact native-modern job is terminal and failed.\"},"
+        ]
+      },
+      {
+        "old_line_index": 390,
+        "new_line_index": 398,
+        "old_lines": [
+          "                         \"archive_limit_provenance\": \"Exact reviewed final21 specification3bdfbdcd399e3b264ca42b366390713df4040270 preflight-windows evidence profile.\","
+        ],
+        "new_lines": [
+          "                         \"archive_limit_provenance\": \"Exact reviewed final21 specification3bdfbdcd399e3b264ca42b366390713df4040270 native-modern evidence profile.\","
+        ]
+      },
+      {
+        "old_line_index": 393,
+        "new_line_index": 401,
+        "old_lines": [
+          "                         \"scope\": [\"The original authentic NPC acquisition and its strict failure remain failed.\",",
+          "                                   \"The original checkout is the explicit PR head, with its original sole source parent; it is not the PR test merge.\",",
+          "                                   \"No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.\",",
+          "                                   \"All archive members retain original bytes and CRC/hash custody. Every selected original is losslessly gzip-compressed without JSON, XML, text or NBT normalization.\",",
+          "                                   \"The eleven fixed paths are the canonical nine NPC receipts plus diagnostics.json and latest.scrubbed.log. Missing receipts are reported, never synthesized.\",",
+          "                                   \"Binary NBT receipts remain binary. Content-kind labels identify intended file roles, not a validation of their contents.\",",
+          "                                   \"The file log is the original collector's bounded, scrubbed tail; raw world/entity-region files and omitted logger history cannot be reconstructed from it.\",",
+          "                                   \"No target type, relationship, assignment origin, intermediate-call history or gameplay cause is inferred by this inspector.\",",
+          "                                   \"Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.\",",
+          "                                   \"Current0dba cannot qualify and its full21 reader is permanently retired. Future qualification requires a later corrected source and fresh original IDs.\"]}"
+        ],
+        "new_lines": [
+          "                         \"scope\": [\"The original native-modern job failure remains failed; metadata identifies its Society-absence step, not the failing case or cause.\", \"The original checkout is the ordered PR test merge [base86bfb,head0dba], with a tree equal to the original event head. The helper is a sole child of head0dba.\", \"No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.\", \"All archive members retain original bytes and CRC/hash custody. Every selected original is losslessly gzip-compressed without JSON, XML or text normalization.\", \"The ten fixed paths are every possible output of the exact canonical native-modern collector. Missing members are reported, never synthesized.\", \"Content-kind labels identify intended original file roles, not validation or replay of their contents. Complete XML is retained, not a sampled testcase summary.\", \"The two weapon-funds logs are the original collector's bounded retained observations; its retention report records original scan/line/cap losses. Raw full native logs and missing history cannot be reconstructed.\", \"The sole original full-job-log request already failed and is consumed. No retry or alternate endpoint is attempted.\", \"No failed test identity, predicate or gameplay cause is inferred by this inspector.\", \"Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.\", \"Current0dba cannot qualify and its full21 reader is permanently retired. Future qualification requires a later corrected source and fresh original IDs.\"]}"
+        ]
+      },
+      {
+        "old_line_index": 428,
+        "new_line_index": 427,
+        "old_lines": [
+          "          name: phase6-original-windows-npc-${{ github.run_id }}",
+          "          path: windows-core-original-inspection/"
+        ],
+        "new_lines": [
+          "          name: phase6-original-native-modern-${{ github.run_id }}",
+          "          path: modern-absence-original-inspection/"
+        ]
+      }
+    ],
+    "full_forward_exact": true,
+    "full_reverse_exact": true
+  },
+  "decoder": {
+    "before": {
+      "size_bytes": 20773,
+      "sha256": "4f6aa55864b645ef24989e47d5989e82a76f20fb91468256f1cbe009f919d336",
+      "git_blob": "206a0e4198b7440922706e3e4f6c092411556fbb"
+    },
+    "after": {
+      "size_bytes": 19497,
+      "sha256": "60ead681d4741b84a057ecb27ab7f69225bb8dbef13aeb90abac416b6d3417db",
+      "git_blob": "b0095d200902a70c5073fee79535d9f596326a54"
+    },
+    "spans": [
+      {
+        "old_line_index": 0,
+        "new_line_index": 0,
+        "old_lines": [
+          "/* Pure V8 fixed Windows NPC original-receipt transport decoder. No I/O or native execution."
+        ],
+        "new_lines": [
+          "/* Pure V8 fixed native-modern absence original transport decoder. No I/O or native execution."
+        ]
+      },
+      {
+        "old_line_index": 3,
+        "new_line_index": 3,
+        "old_lines": [
+          " * All selected original bytes, including NBT, remain authoritative; text is decoded only explicitly."
+        ],
+        "new_lines": [
+          " * All selected original bytes remain authoritative; XML/JSON/text is decoded only explicitly."
+        ]
+      },
+      {
+        "old_line_index": 5,
+        "new_line_index": 5,
+        "old_lines": [
+          "(function createWindowsNpcReceiptDecoder(U, decodeGzipBounded) {"
+        ],
+        "new_lines": [
+          "(function createModernAbsenceReceiptDecoder(U, decodeGzipBounded) {"
+        ]
+      },
+      {
+        "old_line_index": 8,
+        "new_line_index": 8,
+        "old_lines": [
+          "const FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"source_parent\":\"7bffa218beb0731a061711d7f33fb78bca28f635\",\"source_checkout_role\":\"pull_request_head\",\"event_head\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"base_commit\":\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"pull_request\":206,\"source_event\":\"pull_request\",\"source_branch\":\"integration/phase6-native-closeout-20261204\",\"source_workflow\":\".github/workflows/phase6-workshop-preflight.yml\",\"run_id\":47420134195,\"run_attempt\":1,\"run_terminal_required\":false,\"job_id\":145346175975,\"job_name\":\"windows-workshop-qualification\",\"job_conclusion\":\"failure\",\"artifact_id\":15893564932,\"artifact_name\":\"phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"artifact_bytes\":306713,\"artifact_sha256\":\"093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c\",\"helper_branch\":\"diagnostic/phase6-0dba-windows-core-inspection-20261204\",\"helper_parent\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"original_full_job_log\":{\"git_blob\":\"baa2db980b2b9b0f0b515776d1e152215b8b3b7c\",\"bytes\":593687,\"sha256\":\"936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04\",\"scope\":\"Already retrieved exactly once by the native evidence owner; declared provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"1c7da619aef8fa890acda33df12fc10732ef3b92\"}};",
+          "const CANONICAL={\"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java\":{\"bytes\":75821,\"sha256\":\"ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd\",\"git_blob\":\"c548a97404511d5f1ecc28c6c00846fc81d63260\"},\"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\":{\"bytes\":85575,\"sha256\":\"13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664\",\"git_blob\":\"72762d42e0120b09d013023c5249879dd668b4c2\"},\"addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java\":{\"bytes\":11691,\"sha256\":\"8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5\",\"git_blob\":\"3930e3b19ee6dedc187b17809a4490cfa7ad3671\"},\"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java\":{\"bytes\":8330,\"sha256\":\"528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003\",\"git_blob\":\"65f2254b408f835bf65c287b3cc448c08d25ad91\"},\"addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java\":{\"bytes\":19653,\"sha256\":\"e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9\",\"git_blob\":\"c678f5e3497408cb8939f076c4404ebe3dd35dad\"},\".github/workflows/phase6-workshop-preflight.yml\":{\"bytes\":17435,\"sha256\":\"962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4\",\"git_blob\":\"b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530\"},\"tools/verify_npc_aegis_acquisition.py\":{\"bytes\":24023,\"sha256\":\"3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94\",\"git_blob\":\"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c\"},\"tools/verify_phase6_workshop_windows.py\":{\"bytes\":7392,\"sha256\":\"1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52\",\"git_blob\":\"ff071835fe65d190c18e6490257e317d37f07ed7\"},\"tools/compatibility.py\":{\"bytes\":7475,\"sha256\":\"b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d\",\"git_blob\":\"a0b8837c2bd983e88f77b5c51f0abb7febec9206\"}};",
+          "const SELECTED=[[\"npc-aegis-acquisition/native.xml\",\"original-npc-native.xml.gz\",8388608,\"original_native_report\",\"utf8_xml\"],[\"npc-aegis-acquisition/evidence.json\",\"original-npc-evidence.json.gz\",8388608,\"original_success_evidence_if_present\",\"utf8_json\"],[\"npc-aegis-acquisition/fresh-world.marker\",\"original-npc-fresh-world.marker.gz\",8388608,\"original_fresh_world_marker\",\"utf8_text\"],[\"npc-aegis-acquisition/source-manifest.json\",\"original-npc-source-manifest.json.gz\",8388608,\"original_source_manifest\",\"utf8_json\"],[\"npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt\",\"original-npc-acquired-inventory.nbt.gz\",8388608,\"original_native_receipt_if_present\",\"binary_nbt\"],[\"npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt\",\"original-npc-funded-escrow.nbt.gz\",8388608,\"original_native_receipt_if_present\",\"binary_nbt\"],[\"npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt\",\"original-npc-restored-escrow.nbt.gz\",8388608,\"original_native_receipt_if_present\",\"binary_nbt\"],[\"npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat\",\"original-npc-restored-ledger.dat.gz\",8388608,\"original_native_receipt_if_present\",\"binary_nbt\"],[\"npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat\",\"original-npc-unique-ledger.dat.gz\",8388608,\"original_native_receipt_if_present\",\"binary_nbt\"],[\"npc-aegis-acquisition/diagnostics.json\",\"original-npc-diagnostics.json.gz\",1048576,\"original_collector_diagnostics\",\"utf8_json\"],[\"npc-aegis-acquisition/latest.scrubbed.log\",\"original-npc-latest.scrubbed.log.gz\",2097152,\"original_scrubbed_file_log\",\"utf8_text\"]];"
+        ],
+        "new_lines": [
+          "const FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"event_head\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"base_commit\":\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"pull_request\":206,\"source_event\":\"pull_request\",\"source_branch\":\"integration/phase6-native-closeout-20261204\",\"source_workflow\":\".github/workflows/powers.yml\",\"run_id\":47420134157,\"run_attempt\":1,\"run_terminal_required\":false,\"job_id\":145346175797,\"job_name\":\"modern-smoke / native-modern\",\"job_conclusion\":\"failure\",\"artifact_id\":15894166469,\"artifact_name\":\"huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"artifact_bytes\":55515,\"artifact_sha256\":\"7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b\",\"helper_branch\":\"diagnostic/phase6-0dba-modern-absence-inspection-20261204\",\"helper_parent\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"original_full_job_log\":{\"state\":\"retrieval_failed\",\"git_blob\":null,\"bytes\":null,\"sha256\":null,\"original_request_count\":1,\"endpoint_consumed\":true,\"retry_allowed\":false,\"retrieval_receipt_blob\":\"ad5a3c07c41073d7b1633967c0561cde751a3053\",\"scope\":\"The native evidence owner's sole original full-job-log request returned Transport closed and is consumed. This inspector never requests that log or an alternate endpoint.\"},\"source_parents\":[\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\"],\"source_checkout_role\":\"pull_request_test_merge\"};",
+          "const CANONICAL={\".github/workflows/modern-world.yml\":{\"bytes\":14277,\"sha256\":\"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f\",\"git_blob\":\"84b0c23d80a6663a253d389ebda7ca4f2ba0026d\"},\".github/workflows/powers.yml\":{\"bytes\":12714,\"sha256\":\"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb\",\"git_blob\":\"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\"},\"addon/build.gradle\":{\"bytes\":71260,\"sha256\":\"17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29\",\"git_blob\":\"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3\"},\"tools/fetch_addon_dependencies.py\":{\"bytes\":3247,\"sha256\":\"32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf\",\"git_blob\":\"33684b91aefb377c85268b5c0960a96a8ef04549\"}};",
+          "const SELECTED=[[\"without-society.xml\",\"original-without-society.xml.gz\",8388608,\"original_society_absence_native_report\",\"utf8_xml\"],[\"source.json\",\"original-source.json.gz\",8388608,\"original_collector_source_record\",\"utf8_json\"],[\"full-native.xml\",\"original-full-native.xml.gz\",8388608,\"original_full_profile_native_report\",\"utf8_xml\"],[\"full-terrain-cost.json\",\"original-full-terrain-cost.json.gz\",8388608,\"original_full_profile_terrain_cost\",\"utf8_json\"],[\"full-coarse-survey-cost.json\",\"original-full-coarse-survey-cost.json.gz\",8388608,\"original_full_profile_coarse_survey_cost\",\"utf8_json\"],[\"without-society-terrain-cost.json\",\"original-without-society-terrain-cost.json.gz\",8388608,\"original_absence_profile_terrain_cost\",\"utf8_json\"],[\"without-society-coarse-survey-cost.json\",\"original-without-society-coarse-survey-cost.json.gz\",8388608,\"original_absence_profile_coarse_survey_cost\",\"utf8_json\"],[\"full-weapon-funds-observations.log\",\"original-full-weapon-funds-observations.log.gz\",262144,\"original_full_profile_bounded_funds_observations\",\"utf8_text\"],[\"without-society-weapon-funds-observations.log\",\"original-without-society-weapon-funds-observations.log.gz\",262144,\"original_absence_profile_bounded_funds_observations\",\"utf8_text\"],[\"weapon-funds-retention.json\",\"original-weapon-funds-retention.json.gz\",1048576,\"original_collector_retention_record\",\"utf8_json\"]];"
+        ]
+      },
+      {
+        "old_line_index": 13,
+        "new_line_index": 13,
+        "old_lines": [
+          "function fail(code){throw new Error(\"WINDOWS_NPC_FRAME_\"+code);}"
+        ],
+        "new_lines": [
+          "function fail(code){throw new Error(\"MODERN_ABSENCE_FRAME_\"+code);}"
+        ]
+      },
+      {
+        "old_line_index": 50,
+        "new_line_index": 50,
+        "old_lines": [
+          " need(obj(r)&&r.schema===1&&r.kind===\"original_failed_windows_npc_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");",
+          " need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.base_commit===s.base_commit&&r.source_parent===s.source_parent&&r.source_checkout_role===\"pull_request_head\"&&r.source_checkout_role===s.source_checkout_role&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),\"RECEIPT_SOURCE\");"
+        ],
+        "new_lines": [
+          " need(obj(r)&&r.schema===1&&r.kind===\"original_failed_native_modern_absence_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");",
+          " need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.base_commit===s.base_commit&&same(r.source_parents,s.source_parents)&&same(r.source_parents,[s.base_commit,s.event_head])&&r.source_checkout_role===\"pull_request_test_merge\"&&r.source_checkout_role===s.source_checkout_role&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),\"RECEIPT_SOURCE\");"
+        ]
+      },
+      {
+        "old_line_index": 57,
+        "new_line_index": 57,
+        "old_lines": [
+          " need(same(r.archive_limits,{zip:LIMITS.zipBytes,member:LIMITS.memberBytes,expanded:LIMITS.expandedBytes,members:LIMITS.members}),\"REVIEWED_PREFLIGHT_ARCHIVE_LIMITS\");"
+        ],
+        "new_lines": [
+          " need(same(r.archive_limits,{zip:LIMITS.zipBytes,member:LIMITS.memberBytes,expanded:LIMITS.expandedBytes,members:LIMITS.members}),\"REVIEWED_NATIVE_MODERN_ARCHIVE_LIMITS\");"
+        ]
+      },
+      {
+        "old_line_index": 132,
+        "new_line_index": 132,
+        "old_lines": [
+          " return {schema:1,kind:\"verified_original_failed_windows_npc_receipt_transport\",native_acceptance_granted:false,"
+        ],
+        "new_lines": [
+          " return {schema:1,kind:\"verified_original_failed_native_modern_absence_transport\",native_acceptance_granted:false,"
+        ]
+      },
+      {
+        "old_line_index": 142,
+        "new_line_index": 142,
+        "old_lines": [
+          " need(obj(parsed)&&parsed.kind===\"verified_original_failed_windows_npc_receipt_transport\",\"PARSED_RESULT_REQUIRED\");"
+        ],
+        "new_lines": [
+          " need(obj(parsed)&&parsed.kind===\"verified_original_failed_native_modern_absence_transport\",\"PARSED_RESULT_REQUIRED\");"
+        ]
+      }
+    ],
+    "full_forward_exact": true,
+    "full_reverse_exact": true
+  }
+}

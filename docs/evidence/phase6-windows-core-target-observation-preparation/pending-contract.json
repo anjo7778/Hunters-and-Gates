@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "pending_full_windows_core_target_observation_workflow",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+  "base_tree": "2975be1ce61fe52ab91483f32fdf7ef2bffcf431",
+  "required_ordered_parent": [
+    "333fb42b5c18312a88e1e7d1d9249a1efce7fe25"
+  ],
+  "branch": "diagnostic/phase6-windows-core-target-observation-20261204",
+  "workflow_path": ".github/workflows/phase6-windows-core-target-observation.yml",
+  "workflow": {
+    "size_bytes": 8896,
+    "sha256": "0594941d92285c45c1b73ee9d0da70e882924c538e0862f7bf5cfc1be5a50519",
+    "git_blob": "0c639e39d6ec2052926b009899f1ac254c360c61"
+  },
+  "prior_standalone_workflow": {
+    "size_bytes": 8724,
+    "sha256": "cce22881e34f3d56a2c9140420dd955d9945af5c74610125c00046e49b44d041",
+    "git_blob": "7d769faa0d8f66045fa7bb04846e4133aa2a9248"
+  },
+  "canonical_preflight": {
+    "size_bytes": 17435,
+    "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+    "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+  },
+  "baseline_npc_source": {
+    "size_bytes": 85579,
+    "sha256": "7cd74535b7ce8634489f085bba208dd26d4bb9c62f763e1aa61311c6d29f0aff",
+    "git_blob": "baa1361b5343365684adc3072a26f8d6579e416a"
+  },
+  "derivation": {
+    "size_bytes": 3052,
+    "sha256": "b2623947382f42dc645614e159e54ccd2b8343b4dc2b76269dc5b24483da65dc",
+    "git_blob": "093d07bffb79bfbb780796fdff3b73f8f2d47045"
+  },
+  "preservation": {
+    "size_bytes": 1799,
+    "sha256": "3394db4e95360bc51b44fa96440f015d021ee9e2ac1144ef34e138900e088df1",
+    "git_blob": "3933cabeaa62beb485a4f123401aa69a1f946f0f"
+  },
+  "candidate_observer_source_map": null,
+  "observer_source_peer": null,
+  "wrapper_peer": null,
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "complete_tree_review": null,
+  "run_id": null,
+  "job_id": null,
+  "original_outcome": null,
+  "intent": "Exercise the complete original Windows preflight/workshop job with the separately reviewed passive NPC target-assignment observation composed onto the exact current once-only placement fixture. This is not a retry of unchanged source and does not change native acceptance.",
+  "preserved": {
+    "runner": "windows-latest",
+    "timeout_minutes": 40,
+    "steps": 13,
+    "default_shell": "pwsh",
+    "profile": [
+      "fullPackRuntime=true",
+      "cityRuntime=true",
+      "transportRuntime=true"
+    ],
+    "commands": "All original compile, unit/save/restart, fresh NPC acquisition, strict NPC, native workshop, complete Windows strict and collection/upload commands remain byte-identical.",
+    "resources": "Job-wide -Xmx3g, ActiveProcessorCount=4 and MaxDirectMemorySize=256m remain unchanged; the NPC step repeats them before the sole additional observation property.",
+    "collector": "Original nine fixed receipts; 8 MiB per-file bound, 2 MiB scrubbed log tail and 1024-character line policy unchanged.",
+    "artifact": "Original phase6-workshop-windows-${EXACT_SOURCE} name/output and 7-day retention unchanged.",
+    "source": "Exact candidate github.sha checkout and original exact-source assertion preserved."
+  },
+  "only_deltas": [
+    "Workflow name, isolated push branch and noncancelling concurrency group.",
+    "One NPC runtime-step JAVA_TOOL_OPTIONS override preserving all three existing resource options and appending -Dhuntersgates.npcCoreTargetAssignments=true."
+  ],
+  "launch_requirements": [
+    "Freeze/review the separate passive target observer source map against exact baa136 and current base; do not substitute the prior unmodified NPC fixture.",
+    "Bind the actual candidate commit/tree and ordered sole parent; independently review every complete tree tuple and directory hash.",
+    "Root alone creates the absent branch and owns the single terminal original log/artifact acquisition allocation."
+  ],
+  "limits": [
+    "ready=false is an explicit preparation contract; this metadata is not an extra executable workflow gate. No branch or run exists from this preparation.",
+    "No new observer source is authored or accepted by this wrapper proof. Actual target identity, cause, reproduction and native success remain unknown.",
+    "JAVA_TOOL_OPTIONS is set on the actual NPC step so Java subprocesses inherit it; no assumption that Gradle -D forwards to JavaExec is used.",
+    "No guards, body/provenance predicates, targets, AI, drop ownership, timer bounds or artificial collection behavior are changed by this workflow.",
+    "No source/ref/original endpoint/native/runtime action occurred."
+  ]
+}

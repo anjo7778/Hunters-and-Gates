@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "kind": "independent_static_windows_original_decoder_pairing",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "identities": {
+    "decoder": {
+      "size_bytes": 20773,
+      "sha256": "4f6aa55864b645ef24989e47d5989e82a76f20fb91468256f1cbe009f919d336",
+      "git_blob": "206a0e4198b7440922706e3e4f6c092411556fbb"
+    },
+    "contract": {
+      "size_bytes": 3461,
+      "sha256": "d819ceaa80d87df20698c3beed4784003ac3d6b852d9c8108449c5b327a23639",
+      "git_blob": "8cbf3e1c5aa7c96dbad704c361fd56cf85834f5a"
+    },
+    "producer": {
+      "size_bytes": 23888,
+      "sha256": "c42bda56d0b95f23753f4da7a264591345b53d486910b193e3785e6d1405b703",
+      "git_blob": "a974ab414970d5bf2263640083d34a95a3c6bdab"
+    },
+    "workflow": {
+      "size_bytes": 31439,
+      "sha256": "6e0bbbec98aa6bd4682a0b582264e96ada1e0012ff00166ec71aa88042bf15ae",
+      "git_blob": "9bc030779371a034588f5b9075142355304c8139"
+    },
+    "spec": {
+      "size_bytes": 1604,
+      "sha256": "55ddad9fede1fe56c8eb91cc5c8f081571982d6099963e9f674073988e097f2f",
+      "git_blob": "013504891c4a146c67e5de0435eb9e2a487a1243"
+    },
+    "baseline_decoder": {
+      "size_bytes": 25271,
+      "sha256": "fd3ddafbf6211389979ea56fbbe998e63de5bb4609ba294105c6d5e9117090e1",
+      "git_blob": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+    }
+  },
+  "fixed_spec_exact": true,
+  "unfilled_ready_false": true,
+  "expected_runtime_spec_all_keys_exact_except_ready_true": true,
+  "canonical_rows": 9,
+  "canonical_source_sha_mapping_matches_producer": true,
+  "selected_rows": 11,
+  "selected_path_output_cap_role_content_kind_exact": true,
+  "binary_selected_rows": 5,
+  "shared_complete_functions": [
+    {
+      "name": "need",
+      "identity": {
+        "size_bytes": 34,
+        "sha256": "aa4fee999b846863448df44d05976cf3e3fe6a24f362b37bb255381ea4a9ca84",
+        "git_blob": "9cc54c85ee0e0679c8a4cff9ff94091c939c715f"
+      }
+    },
+    {
+      "name": "obj",
+      "identity": {
+        "size_bytes": 73,
+        "sha256": "b42b551c76e17abd99d21f3d418583404594a4d14ea753de31888707120e467c",
+        "git_blob": "b7f788d322360fd53764bdf4a349d4932d49c8ad"
+      }
+    },
+    {
+      "name": "keys",
+      "identity": {
+        "size_bytes": 172,
+        "sha256": "be4358a19d7a7b81b6c42c370978e0be79b02b6cb9aab833768dc450fd05b995",
+        "git_blob": "231597d772a3b4400dc949f3894f02e3664b9ca7"
+      }
+    },
+    {
+      "name": "int",
+      "identity": {
+        "size_bytes": 75,
+        "sha256": "10f5216b2fcdc32691858ba462faf7adf7e5d6141935de41212a89c973b35314",
+        "git_blob": "788a2c61bfc2ce6fdd9f5303e3c19d9f89ac7efc"
+      }
+    },
+    {
+      "name": "same",
+      "identity": {
+        "size_bytes": 329,
+        "sha256": "04fd56923dbde4361bcf6fcccc5aae546333a124ba59cd80f85f9ecf62ee8cf4",
+        "git_blob": "e0a08e2a8d7c6a0d57bf0f4a428a1a737cb2de71"
+      }
+    },
+    {
+      "name": "checkId",
+      "identity": {
+        "size_bytes": 419,
+        "sha256": "c3f970dbbcb640b5b129472c336ec147c0622c11624be67a34777b03722ed972",
+        "git_blob": "79bff277db0e9cbecc73a70b29fb25b5da19f179"
+      }
+    },
+    {
+      "name": "rawFrame",
+      "identity": {
+        "size_bytes": 297,
+        "sha256": "931d965aef925d2e0f95d47eb690eacf8064fcc5d19a1f628bb653f9522a1607",
+        "git_blob": "d2f55a366dc5cd3c7bb32a6c6ac2aed45c5396ea"
+      }
+    }
+  ],
+  "framing_loop": {
+    "exact_baseline_bytes": true,
+    "identity": {
+      "size_bytes": 3031,
+      "sha256": "e61faeef1ec48e0f160625a9ff63fe3b91bd470216cd6ea355e38437bc398659",
+      "git_blob": "850a583cc6dfee856b16d1d23b4a05ecf07e6f64"
+    },
+    "scope": "begin/omission/end, Actions timestamp/BOM, payload-line bounds, order and no unfinished transport"
+  },
+  "producer_scope_review": "0e4c4bcbbfe66aee8154820ce9f9c7561ecaf333",
+  "producer_scope_proof": "122f14d131087241440c3e7596905bda6910cda0",
+  "prior_decoder_review": "1289f5597c099fc181f9af532df2993fb867db83",
+  "runtime_or_accepted_log_execution": false,
+  "original_requests": 0,
+  "source_or_ref_changes": 0
+}

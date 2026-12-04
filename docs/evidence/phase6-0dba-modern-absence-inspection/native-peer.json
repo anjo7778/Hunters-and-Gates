@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "independent_native_modern_failed_artifact_reader_and_decoder_peer",
+  "reviewer": "/root/merge_native_systems",
+  "decision": "clear_static_source_roles_custody_and_transport_with_limits",
+  "sources": {
+    "producer": {
+      "size_bytes": 23545,
+      "sha256": "175f2885012c6e478c0d9f96646aa2e803c50dffeae9b745a74d17e8e80ef288",
+      "git_blob": "5d0b4adb18febf61031e665c933e535b796e9692"
+    },
+    "workflow": {
+      "size_bytes": 31248,
+      "sha256": "7600b2e0d5782bfca09385d56f2d7ebee93562de30322b9ba00dce69a90ba9a4",
+      "git_blob": "5110c1bcb868cb27a0ac7a01cab78ea41e6abd74"
+    },
+    "spec": {
+      "size_bytes": 1719,
+      "sha256": "c630d93cd75a452b4eb5819a2eb579d4c5b79ad7cdcb1c595d3ef42dcde68bd4",
+      "git_blob": "04830e6f4f935c6ffd1975f95db5da8e5f5e133a"
+    },
+    "decoder": {
+      "size_bytes": 19497,
+      "sha256": "60ead681d4741b84a057ecb27ab7f69225bb8dbef13aeb90abac416b6d3417db",
+      "git_blob": "b0095d200902a70c5073fee79535d9f596326a54"
+    }
+  },
+  "proof": {
+    "size_bytes": 12378,
+    "sha256": "3e5866afdf8871eabd1aa30cf7d15f15ec5f0a2a1638ec3f78750c93b626a6f9",
+    "git_blob": "c13b5680106e178a35f36280ec4434856c4dd290"
+  },
+  "original": {
+    "run_id": 47420134157,
+    "job_id": 145346175797,
+    "conclusion": "failure",
+    "artifact_id": 15894166469,
+    "artifact_bytes": 55515,
+    "artifact_sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+    "original_log_state": "retrieval_failed",
+    "original_request_consumed": true,
+    "retrieval_receipt_blob": "ad5a3c07c41073d7b1633967c0561cde751a3053"
+  },
+  "findings": [
+    "The reader preserves the original test-merge role: source d285f20293a1d60d08a8604749ab5467f4c59d6c has ordered parents [86bfb6838065cc5703cf5fb989d1bc70b76e7c15,0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b] and tree86a2c743b6e956c8dd612bd84610eecc2d14b7ae, equal to the original event-head tree. Fresh Git commit APIs confirm these identities; the inspector requires its own sole parent to be0dba.",
+    "Original run/job/artifact API validation distinguishes event head0dba from actual source mergeD285, checks the exact original failed job/attempt/profile artifact, and records shared-run state without requiring its other jobs to be terminal.",
+    "All14 complete shared producer functions equal the cleared Windows reader, including API-only authorization, clean unauthenticated storage redirect, one ZIP download, safe names/CRC/full hashes, postinspection byte checks and portable framing. No original-job-log endpoint or fallback is added.",
+    "Final workflow5110 embeds the exact23,545-byte producer and exact ready=false spec. Its only change from draft61363 is the corrected native-modern step label. It uses Python/checkout only, retains ZIP and selected originals outside the clean source checkout, and always uploads the custody artifact for90days.",
+    "The four canonical source pins independently match their full byte/SHA256/Git identities. Exact modern-world collector84b has ten possible outputs; the selected set covers all ten, including complete full/absence XML and source record, both terrain/coarse-survey pairs, both original bounded funds logs and their retention record.",
+    "The native-modern inspector profile matches the reviewed final21 profile exactly:128MiB ZIP,32MiB member,512MiB expanded and1024 members. Selected XML/JSON caps are8MiB, original funds-log caps256KiB and retention-record cap1MiB; the portable aggregate is4MiB. Missing and individual/compressed/aggregate omissions remain explicit; the complete original ZIP remains retained.",
+    "Decoderb009 exactly matches the producer's fixed spec, four source identities and ten path/output/cap/role tuples. Eleven complete decoder functions and its3,031-byte framing loop equal reviewed206a, with unchanged timestamp/BOM handling, exact source/order/end matching and strict base64/full payload identities.",
+    "Each transported selected original is losslessly gzip verified through the unchanged reviewed32MiB wrapper and checked for complete original length/SHA256/Git identity. Optional strict UTF-8 decoding occurs afterward; XML is not sampled, parsed, normalized or granted acceptance by this transport.",
+    "The failed native outcome remains failed. strict_replay is not_requested/executed=false and native_acceptance_granted remains false. Existing full-job-log failure and no-retry custody are explicit."
+  ],
+  "dependency_peers": {
+    "windows_reader": "0e4c4bcbbfe66aee8154820ce9f9c7561ecaf333",
+    "windows_decoder": "75ceb82e6733b3e233dfe2416cbb38ead7ac6d28",
+    "strict_utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "gzip32": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "readiness": {
+    "source_and_transport_review": "clear",
+    "spec_ready": false,
+    "actual_helper_commit": null,
+    "actual_helper_tree": null,
+    "actual_helper_run": null,
+    "actual_helper_job": null,
+    "root_fill_and_full_tree_required": true
+  },
+  "limits": [
+    "Static byte/source review only. No Python/YAML execution, actual or synthetic accepted log parse, original endpoint, ZIP/native/JVM, ref or launch action occurred.",
+    "Fresh metadata identifies the original Society-absence step failure, not the case or predicate. This reader deliberately preserves complete originals before further analysis; no presence-guard cause is inferred.",
+    "The decoder binds hosted ZIP/member/source receipts and actual transported bytes; it does not independently acquire the ZIP or authenticate caller-supplied helper run/job metadata. Root must bind actual helper metadata and saved-log identity.",
+    "Four collector/build source hashes and exact Git checkout identity are custody checks, not an independent full source-manifest/compiled-byte verifier replay.",
+    "The original funds files already have scan/line/count/byte limits. Their retention record may show omitted original history, which gzip cannot restore."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kind": "fixed_ferry_return_export_path_binding",
+  "actual_source": {
+    "commit": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "event": "push",
+    "executed_checkout": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "size_bytes": 124638,
+    "sha256": "7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5",
+    "git_blob": "b69168a474e6515d86a83573c27d42175ff4fd41"
+  },
+  "original_workflow": {
+    "path": ".github/workflows/phase6-ferry-passenger-view.yml",
+    "size_bytes": 2634,
+    "sha256": "0cb0c1758c88e1c3a37e38659f64f312ceec0a3ef4dd4bcedfbb317b4c5d5dbb",
+    "git_blob": "15b56c27214cbf29422b76db056f6e30f3aeb1d5"
+  },
+  "exact_slices": [
+    {
+      "start_line": 70,
+      "end_line": 72,
+      "start_byte": 3822,
+      "end_byte": 4106,
+      "size_bytes": 284,
+      "sha256": "dec6551a059c92895710780a1e977098a4eaf77a3fab73e8ec8e83130587cd0c",
+      "git_blob": "fd5f24f092d3f9fb4e6917ca427d2dde81bd9084",
+      "text": "    private final Ride charter=new Ride(\"private_charter\",\"CHARTER\",Set.of(Mode.FLIGHT),1,true);\n    private final Ride ferry=new Ride(\"coastal_ferry\",\"FERRY\",Set.of(Mode.FERRY),1,false);\n    private final Ride returnFerry=new Ride(\"return_ferry\",\"FERRY\",Set.of(Mode.FERRY),1,false);\n"
+    },
+    {
+      "start_line": 234,
+      "end_line": 237,
+      "start_byte": 13296,
+      "end_byte": 13537,
+      "size_bytes": 241,
+      "sha256": "5be8745c009f7a2f6e766579bb0c224b21b040232849cb355ed9934b2c882640",
+      "git_blob": "2482fc8f5bf00658ba1ff779817b844a54a1837b",
+      "text": "    public void appendJourneys(){\n        append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);append(charter,flight);\n    }\n    public void appendFerryJourneys(){append(ferry,null);append(returnFerry,ferry);}\n"
+    },
+    {
+      "start_line": 293,
+      "end_line": 294,
+      "start_byte": 19144,
+      "end_byte": 19343,
+      "size_bytes": 199,
+      "sha256": "c6a4c07c8b79e9c8fa18e6753a3ac683476630ff59bb218bc33714b20b4523ac",
+      "git_blob": "0210d67670c0d48eddc0f94f474dfbd2a8f94ded",
+      "text": "        h.capture(ride.name+\"_ticket\",true,()->mc.screen instanceof com.huntersandgates.client.settings.CityTerminalScreen);\n        h.action(\"close \"+ride.name+\" ticket menu\",()->h.click(\"Close\"));\n"
+    },
+    {
+      "start_line": 316,
+      "end_line": 332,
+      "start_byte": 21597,
+      "end_byte": 23417,
+      "size_bytes": 1820,
+      "sha256": "93215ee9e5f31ea68bf073949b7ba51d5a5ce472a90fe01c1130303b6d3679e8",
+      "git_blob": "16a396d808e4b6dedc26f7e43f6430a45a82b9d5",
+      "text": "    private void appendLeg(Ride ride,int index){\n        String name=ride.name+\" leg \"+(index+1);\n        h.serverAwait(\"wait for the paid \"+name+\" departure\",p->{var trip=TransportService.trip(p.server,ride.ticket);return trip!=null&&trip.leg()==index&&TransportService.clock(p.server)>=trip.departureCycle();});\n        String boardingStep=\"walk through the actual native open doors for \"+name;\n        java.util.function.BooleanSupplier board=()->{var leg=ride.legs.get(index);leg.boardingStep=boardingStep;return walkIntoVehicle(ride,leg);};\n        if(boundedNativeWait(ride))h.nativeWaitFor(boardingStep,board);\n        else h.waitFor(boardingStep,board);\n        h.serverAwait(\"verify authenticated native boarding for \"+name,p->{\n            var leg=ride.legs.get(index);var trip=TransportService.trip(p.server,ride.ticket);var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();\n            if(trip==null||!trip.materialized()||!simulator.isRiding(p.getUUID(),leg.vehicle))return false;\n            require(trip.vehicle().equals(PrivateAirService.recordId(p.serverLevel(),leg.vehicle)),\"The actual native passenger identity differs from the paid ticket\");\n            leg.startTick=leg.lastTick=p.serverLevel().getGameTime();leg.previous=p.position();sample(p,leg);return true;\n        });\n        h.action(\"show actual native passenger view for \"+name,()->{mc.options.hideGui=true;mc.options.setCameraType(ride.filter.equals(\"FERRY\")?CameraType.FIRST_PERSON:CameraType.THIRD_PERSON_BACK);});\n        h.capture(ride.name+\"_leg\"+(index+1)+\"_boarded\",false,()->nativeScene(ride.legs.get(index)));\n        h.serverAwait(\"observe continuous native movement for \"+name,p->observe(p,ride,index,8));\n        h.capture(ride.name+\"_leg\"+(index+1)+\"_moving\",false,()->nativeScene(ride.legs.get(index)));\n"
+    },
+    {
+      "start_line": 346,
+      "end_line": 367,
+      "start_byte": 24369,
+      "end_byte": 26688,
+      "size_bytes": 2319,
+      "sha256": "50a9216889b13a319d453ab145f785d9b521891e91e6bf804df71f19a41fc188",
+      "git_blob": "9a4f8053151921894feaa8e60a70f8b805e933a9",
+      "text": "        h.serverAwait(\"native doors and destination alighting for \"+name,p->{observe(p,ride,index,Double.POSITIVE_INFINITY);return ride.legs.get(index).arrived;});\n        h.waitFor(name+\" native client disembarked\",()->{\n            var leg=ride.legs.get(index);\n            if(mc.player==null||mc.level==null||VehicleRidingMovement.isRiding(leg.vehicle))return false;\n            leg.clientExitPosition=mc.player.position();leg.clientExitTick=mc.level.getGameTime();return true;\n        });\n        h.serverAction(\"verify actual transfer platform for \"+name,p->{\n            var leg=ride.legs.get(index);var target=Vec3.atBottomCenterOf(leg.destination.boarding());\n            Map<String,Object> facts=new LinkedHashMap<>();facts.put(\"journey\",ride.name);facts.put(\"leg\",index+1);\n            facts.put(\"native_vehicle\",Long.toString(leg.vehicle));facts.put(\"destination_platform\",Long.toString(leg.destinationPlatform));\n            facts.put(\"expected_platform_position\",point(target));facts.put(\"server_position\",point(p.position()));\n            facts.put(\"server_tick\",p.serverLevel().getGameTime());facts.put(\"distance_squared\",p.distanceToSqr(target));\n            facts.put(\"client_position_after_exit\",point(leg.clientExitPosition));facts.put(\"client_tick_after_exit\",leg.clientExitTick);\n            facts.put(\"server_on_ground\",p.onGround());facts.put(\"server_vertical_velocity\",p.getDeltaMovement().y);\n            facts.put(\"below_player\",p.serverLevel().hasChunkAt(p.blockPosition())?p.serverLevel().getBlockState(p.blockPosition().below()).toString():\"unloaded\");\n            facts.put(\"below_destination\",p.serverLevel().hasChunkAt(leg.destination.boarding())?p.serverLevel().getBlockState(leg.destination.boarding().below()).toString():\"unloaded\");\n            leg.alighting=Map.copyOf(facts);LOG.info(\"Native passenger alighting diagnostic {}\",new com.google.gson.Gson().toJson(facts));\n            if(p.distanceToSqr(target)>=9)h.receipt(ride.name+\"_alighting_failure\",leg.alighting);\n            require(p.distanceToSqr(target)<9,\"Native alighting did not use the generated destination platform\");\n        });\n        h.capture(ride.name+\"_leg\"+(index+1)+\"_arrival\",false,()->mc.player!=null&&mc.level!=null&&mc.screen==null&&!VehicleRidingMovement.isRiding(ride.legs.get(index).vehicle));\n    }\n"
+    }
+  ],
+  "fixed_paths": [
+    {
+      "original_member": "result.json",
+      "output_name": "original-result.json.gz",
+      "limit": 16777216,
+      "role": "original_report",
+      "report_pointer": null,
+      "payload_format": "gzip"
+    },
+    {
+      "original_member": "coastal_ferry_leg1_boarded.png",
+      "output_name": "original-coastal_ferry_leg1_boarded.png",
+      "limit": 2097152,
+      "role": "outbound_capture",
+      "report_pointer": "/screenshots/coastal_ferry_leg1_boarded",
+      "payload_format": "raw"
+    },
+    {
+      "original_member": "coastal_ferry_leg1_moving.png",
+      "output_name": "original-coastal_ferry_leg1_moving.png",
+      "limit": 2097152,
+      "role": "outbound_capture",
+      "report_pointer": "/screenshots/coastal_ferry_leg1_moving",
+      "payload_format": "raw"
+    },
+    {
+      "original_member": "coastal_ferry_leg1_arrival.png",
+      "output_name": "original-coastal_ferry_leg1_arrival.png",
+      "limit": 2097152,
+      "role": "outbound_capture",
+      "report_pointer": "/screenshots/coastal_ferry_leg1_arrival",
+      "payload_format": "raw"
+    },
+    {
+      "original_member": "return_ferry_ticket.png",
+      "output_name": "original-return_ferry_ticket.png",
+      "limit": 2097152,
+      "role": "return_ticket_capture",
+      "report_pointer": "/screenshots/return_ferry_ticket",
+      "payload_format": "raw"
+    }
+  ],
+  "source_captures": "ride.name plus fixed single leg1 suffix boarded/moving/arrival; ticket ride.name plus _ticket. The selected return_ferry_ticket is distinct from the outbound coastal_ferry ticket.",
+  "limits": "Paths are source-derived expected members, not assertions of their existence. Full original ZIP/report preserve all other captures and observations. No failure-frame or return-completion image is fabricated."
+}

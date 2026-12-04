@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "root_native_modern_original_reader_complete_tree_verification",
+  "plan": "5544800c8ae5d60e91f4a228371cb4541a8e4d96",
+  "candidate_commit": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+  "candidate_tree": "64d6788538b2d4d1a2118a21e6ebc6b904e64d8c",
+  "ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "actual_recursive_untruncated": true,
+  "all_leaf_tuples_equal": true,
+  "all_directory_and_root_hashes_reencoded": true,
+  "leaves": 7505,
+  "directories": 941,
+  "preserved_base_leaves": 7504,
+  "added_workflows": 1,
+  "replacements": 0,
+  "removed_paths": 0,
+  "existing19_workflows_preserved": true,
+  "all2654_production_leaves_preserved": true,
+  "independent_concrete_peer_pending": true,
+  "launch_performed": false
+}

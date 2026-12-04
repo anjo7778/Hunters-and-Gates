@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "reproducible_source_only_check_inputs",
+  "checker": "103dba9fb2245422345def0dff7a80cf0b178b80",
+  "parent_commit": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+  "parent_tree": "2975be1ce61fe52ab91483f32fdf7ef2bffcf431",
+  "parent_commit_api_blob": "46767d3f4e551730665bf7dfe91ddb1d5b68ed9b",
+  "parent_recursive_tree_api_identity": {
+    "size_bytes": 2421138,
+    "sha256": "15897f848f6733b661a0c6211ad9588f59ac96ad1a86d679316fab928e76538f",
+    "git_blob": "f03ff500f48f312a788ae97bbea4597e7f9d5799"
+  },
+  "prior_patch": "2e4556539589da80010618c0b8d85255ff3c3611",
+  "current_patch": "e30f8dd727e457c29afd9024093599453f37caac",
+  "npc_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "old_call": "NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now)",
+  "new_call": "NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now,boss,hunter.player,nativeHelpers)",
+  "placement_before": "NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now,boss,hunter.player,nativeHelpers);\n                }\n                raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());",
+  "placement_after": "NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now,boss,hunter.player,nativeHelpers);\n                    raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());\n                }",
+  "current_sources": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "before": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "after": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "before": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "after": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "before": "baa1361b5343365684adc3072a26f8d6579e416a",
+      "after": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "before": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "after": "2ce4ed9404d73434771c3d636532a3bb9f412934"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "before": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "after": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "before": null,
+      "after": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+    }
+  ],
+  "prior_sources": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "before": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "after": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "before": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "after": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "before": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "after": "3be7c2e0cb1d043172108e4653b4a1449a0cce55"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "before": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "after": "2ce4ed9404d73434771c3d636532a3bb9f412934"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "before": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "after": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+      "before": null,
+      "after": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+    }
+  ],
+  "current_optional_linkage": [
+    {
+      "path": "addon/build.gradle",
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "size_bytes": 2391,
+      "sha256": "87c3b54a8c7f48fa913228b9d12fcc43e91772dc607bd849301a1bc6adad9e83",
+      "git_blob": "7aa19c2e1b855a8458b435b41fd202e2f9333d56"
+    }
+  ],
+  "reconstruction": "Fetch all immutable text blobs and the exact complete recursive parent tree. Populate check(G,input) using the source tables and literal operation strings; an absent before blob is empty text. Only patch/source/hash/tree controls execute, never Java or a gameplay model."
+}

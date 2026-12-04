@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "native_modern_original_reader_branch_readback",
+  "launch_intent": "bf59b0ead3f7771cb1e3c459dfd3075334f35f70",
+  "branch": "diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+  "expected_new_head": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+  "tree": "64d6788538b2d4d1a2118a21e6ebc6b904e64d8c",
+  "exact_readback": true,
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+    "node_id": "REF_kwDOWB8r6NoARHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtMGRiYS1tb2Rlcm4tYWJzZW5jZS1pbnNwZWN0aW9uLTIwMjYxMjA0",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-0dba-modern-absence-inspection-20261204",
+    "object": {
+      "sha": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/20456e643643a5f2f8cc6779d2e295c9e45225b3"
+    }
+  },
+  "original_zip_reserved_once": 15894166469,
+  "acceptance_granted": false
+}

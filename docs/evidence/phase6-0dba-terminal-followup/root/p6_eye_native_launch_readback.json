@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "fresh_eye_client_branch_readback",
+  "intent_blob": "5cca6d036fb74c83164e97b49a7ea20ef2e3c2a9",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-client-eye-handoff-20261204",
+    "node_id": "REF_kwDOWB8r6NoAOHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtY2xpZW50LWV5ZS1oYW5kb2ZmLTIwMjYxMjA0",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-client-eye-handoff-20261204",
+    "object": {
+      "sha": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/fffa432e3c01ecfe94c1ce3fc42331c6193a864b"
+    }
+  },
+  "exact_expected_head_readback": true,
+  "full_tree_plan": "de361f504f469ab062282c7a91cd858eb9afaeec",
+  "root_proof": "fb6cb5c580abcc3d64a844a51def477489d64b79",
+  "peer": "9bda2e2812a0294cd19947bd4171a467adf6ecec",
+  "native_result": "pending_actual_run_registration"
+}

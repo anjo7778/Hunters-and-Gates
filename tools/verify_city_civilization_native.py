@@ -35,6 +35,7 @@ def verify(result:Path,world:Path,source:str,reopen=False):
             or not isinstance(chunk.get('native_type'),str) or not chunk['native_type']):raise ValueError('Missing native shifted-ground/lot proof')
         if grade is None:grade=chunk['ground_y']
         if grade!=chunk['ground_y']:raise ValueError('One frozen city changed grades between chunks')
+        if chunk.get('metadata_api_ready') is not True:raise ValueError('Missing explicit native metadata API observation after process replacement')
         if type(chunk.get('native_road')) is not bool or any(type(chunk.get(key)) is not int or not 0<=chunk[key]<=256 for key in ['ground_support_blocks','first_floor_support_blocks']) or chunk['ground_support_blocks']+chunk['first_floor_support_blocks']<=0:
             raise ValueError('Actual native support planes were not measured')
         if chunk['native_road'] and chunk['ground_support_blocks']<=0:raise ValueError('An actual road lacks support at the saved grade')

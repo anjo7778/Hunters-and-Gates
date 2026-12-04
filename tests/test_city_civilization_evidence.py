@@ -9,7 +9,7 @@ class NativeCityEvidenceTests(unittest.TestCase):
         for name in MODULE.OWNERS:
             (self.world/'data'/f'{name}.dat').write_bytes(name.encode());self.data[name+'_sha256']=hashlib.sha256(name.encode()).hexdigest()
         self.data['checks']=[dict(name='hg_saved_sites_bound_before_native_planning',logical_sites=32,admitted_sites=4,loaded_chunks=0,native_platmaps=0,geometry='1'*64,survey='2'*64),dict(name='actual_detached_native_terrain_survey',coordinates=100,native_height_calls=200),dict(name='actual_saved_native_checkpoint_and_provider',schema=4,provider='huntersgates:country-aligned-cityworld/v1/native-7.3.1+hg.civilization.1',configuration='3'*64)]
-        self.data['checks'] += [dict(name=f'actual_native_chunk_{i}',chunk=[i%3-20,i//3+5],ground_y=77,logical_native_y=64,metadata_y=77,native_type='fixture',native_road=True,ground_support_blocks=256,first_floor_support_blocks=0) for i in range(9)]
+        self.data['checks'] += [dict(name=f'actual_native_chunk_{i}',chunk=[i%3-20,i//3+5],ground_y=77,logical_native_y=64,metadata_y=77,native_type='fixture',native_road=True,ground_support_blocks=256,first_floor_support_blocks=0,metadata_api_ready=True) for i in range(9)]
         self.data['checks'].append(dict(name='actual_native_road_surfaces_match_saved_grade',road_chunks=9))
         self.data['checks'].append(dict(name='actual_generated_city_blocks_persist',sha256='4'*64))
         self.data['checks'] += [dict(name='unbound_and_conflicting_native_policy_denied',random_height_calls=0),dict(name='frozen_native_policy_and_negative_coordinates',random_height_calls=0)]

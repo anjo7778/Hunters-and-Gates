@@ -35,6 +35,7 @@ public final class CityCivilizationNativeProbe {
     private static long began;private static int cursor,roadChunks;
     private static CityTerrainSurvey.Decision selected;private static String geometry,survey,configuration,physical;
     private static JsonObject original;
+    private static java.util.concurrent.CompletableFuture<java.util.Optional<CityGenerationProvider.Lot>> pendingMetadata;
     private CityCivilizationNativeProbe(){}
     private static void require(boolean value,String message){if(!value)throw new IllegalStateException(message);}
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void begin(LevelEvent.Load event){
@@ -103,11 +104,14 @@ public final class CityCivilizationNativeProbe {
             // One actual FULL chunk per real server tick; this never fabricates blocks or injects evidence.
             int dx=cursor%3-1,dz=cursor/3-1;
             int cx=Math.floorDiv(selected.selectedX(),16)+dx,cz=Math.floorDiv(selected.selectedZ(),16)+dz;
+            var position=new net.minecraft.world.level.ChunkPos(cx,cz);
+            var adapter=CityGenerationProviders.forWorld(level).orElseThrow();
+            if(pendingMetadata==null){pendingMetadata=adapter.planLot(level,position);return;}
+            if(!pendingMetadata.isDone())return;
+            var metadata=pendingMetadata.join().orElseThrow();pendingMetadata=null;
             var chunk=level.getChunk(cx,cz,ChunkStatus.FULL,true);
             var lot=CityWorldAPI.lotAtIfPlanned(level,chunk.getPos().getMiddleBlockPosition(64)).orElseThrow();
             int grade=com.huntersandgates.transport.roads.RoadConstructionPlan.initialCityGrade(selected);
-            var adapter=CityGenerationProviders.forWorld(level).orElseThrow();
-            var metadata=adapter.peekLot(level,chunk.getPos()).orElseThrow();
             int groundSupport=0,firstFloorSupport=0;
             for(int z=chunk.getPos().getMinBlockZ();z<=chunk.getPos().getMaxBlockZ();z++)for(int x=chunk.getPos().getMinBlockX();x<=chunk.getPos().getMaxBlockX();x++){
                 var ground=new BlockPos(x,grade,z);var floor=ground.above();
@@ -124,7 +128,7 @@ public final class CityCivilizationNativeProbe {
                 roadChunks++;
             }
             require(metadata.streetLevel()==grade,"Native lot metadata returned an unshifted street level");
-            CHECKS.add(Map.of("name","actual_native_chunk_"+cursor,"chunk",List.of(cx,cz),"ground_y",grade,"logical_native_y",lot.streetLevel(),"native_type",lot.lotClass(),"metadata_y",metadata.streetLevel(),"native_road",lot.isRoad(),"ground_support_blocks",groundSupport,"first_floor_support_blocks",firstFloorSupport));
+            CHECKS.add(Map.of("name","actual_native_chunk_"+cursor,"chunk",List.of(cx,cz),"ground_y",grade,"logical_native_y",lot.streetLevel(),"native_type",lot.lotClass(),"metadata_y",metadata.streetLevel(),"native_road",lot.isRoad(),"ground_support_blocks",groundSupport,"first_floor_support_blocks",firstFloorSupport,"metadata_api_ready",true));
             if(++cursor<9)return;
             require(roadChunks>0,"The physical proof must include actual native road-grade observations");
             CHECKS.add(Map.of("name","actual_native_road_surfaces_match_saved_grade","road_chunks",roadChunks));

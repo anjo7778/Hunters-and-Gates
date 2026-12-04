@@ -2,6 +2,8 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstruction;
+import com.huntersandgates.transport.roads.NativeProviderStreetObservation;
+import com.huntersandgates.transport.roads.NativeStreetStrip;
 import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.roads.RoadSurfacePalette;
@@ -79,11 +81,23 @@ public final class NativeTransportLayeredRoadsGameTests {
             int x=scene.x+40,z=scene.z+2;var column=scene.plan.surface(x,z).orElseThrow();var point=new Vec3(x+.5,column.surfaceY(),z+.5);
             h.assertTrue(AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3),"Actual newly paved native asphalt has production drive clearance");
             var floor=new BlockPos(x,column.floorY(),z);var top=floor.above();var beforeTop=scene.level.getBlockState(top);var beforeFloor=scene.level.getBlockState(floor);
+            var loaded=scene.level.getChunkSource().getChunkNow(x>>4,z>>4);
+            h.assertTrue(loaded!=null,"Native observation uses an already loaded road chunk");
+            var measured=NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY());
+            h.assertTrue(measured.reason()==NativeStreetStrip.Reason.CLEAR
+                    && measured.surface16()==Math.round(column.surfaceY()*16),"Native street observation uses actual asphalt collision elevation");
             scene.set(top,Blocks.CHEST.defaultBlockState());
+            h.assertTrue(NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY()).reason()==NativeStreetStrip.Reason.OBSTRUCTED,
+                    "Native provider street inspection does not accept an inventory obstruction");
             for(int n=0;n<3;n++)h.assertTrue(!AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3)&&scene.level.getBlockState(top).is(Blocks.CHEST),"Observing an actual inventory obstacle denies traffic without repairing/removing it");
             scene.set(top,beforeTop);scene.set(floor,Blocks.AIR.defaultBlockState());
             h.assertTrue(!AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3)&&scene.level.getBlockState(floor).isAir(),"Missing native asphalt denies traffic and remains missing");
-            scene.set(floor,beforeFloor);h.assertTrue(AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3),"Only restoring the exact native fixture block restores valid drive clearance");h.succeed();
+            h.assertTrue(NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY()).reason()==NativeStreetStrip.Reason.NO_PAVEMENT,
+                    "Native provider street inspection does not repair or accept missing pavement");
+            scene.set(floor,beforeFloor);
+            h.assertTrue(NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY()).equals(measured),
+                    "Only exact physical restoration restores the original observation");
+            h.assertTrue(AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3),"Only restoring the exact native fixture block restores valid drive clearance");h.succeed();
         }finally{scene.close();}
     }
 

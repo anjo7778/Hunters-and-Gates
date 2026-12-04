@@ -1,0 +1,79 @@
+package com.huntersandgates.transport.roads;
+
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.transport.RoadNetworkPlan.Point;
+import com.huntersandgates.worldgen.provider.CityGenerationProvider;
+import com.huntersandgates.worldgen.provider.CityProviderBinding;
+import com.huntersandgates.worldgen.provider.CityProviderServer;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import static com.huntersandgates.transport.roads.NativeStreetStrip.*;
+
+/** Loaded-only physical evidence, not persistent route identity, access or commissioning.
+ * CityWorld retains generation ownership; the existing transport owner may inspect its streets. */
+public final class NativeProviderStreetObservation {
+    private static final ResourceLocation ASPHALT = ResourceLocation.fromNamespaceAndPath("roads","asphalt");
+    private NativeProviderStreetObservation() {}
+    public record Observation(CityProviderBinding provider, Point start, Point end, int halfWidth, Result evidence) {}
+
+    public static Optional<Observation> observe(ServerLevel level, Point start, Point end, int halfWidth) {
+        CountryServer.requireThread(level.getServer());
+        var binding=CityProviderServer.bindingFor(level);
+        var selected=CityProviderServer.publishedProvider(level);
+        if(binding.isEmpty()||selected.isEmpty())return Optional.empty();
+        var provider=selected.orElseThrow();var exact=binding.orElseThrow();
+        if(!provider.supports(level))return Optional.empty();
+        exact.requireSame(new CityProviderBinding(provider.id().toString(),provider.version(),level.getSeed(),
+                level.dimension().location().toString(),provider.configurationHash(level)));
+        Map<ChunkPos,Optional<CityGenerationProvider.Lot>> lots=new HashMap<>();
+        var result=NativeStreetStrip.inspect(new NativeStreetStrip.Point(start.x(),start.z()),
+                new NativeStreetStrip.Point(end.x(),end.z()),halfWidth,(x,z)->{
+            var pos=new ChunkPos(x>>4,z>>4);
+            var chunk=level.getChunkSource().getChunkNow(pos.x,pos.z);
+            if(chunk==null||chunk.getPersistedStatus().isBefore(ChunkStatus.FULL))return Column.unavailable(Reason.UNLOADED);
+            var lot=lots.computeIfAbsent(pos,key->provider.peekLot(level,key)).orElse(null);
+            if(lot==null||!pos.equals(lot.chunk()))return Column.unavailable(Reason.UNPLANNED);
+            if(!lot.road())return Column.unavailable(Reason.NOT_ROAD);
+            return inspectColumn(chunk,x,z,lot.streetLevel());
+        });
+        return Optional.of(new Observation(exact,start,end,halfWidth,result));
+    }
+
+    /** A conservative asphalt-only column observation. No neighbor chunk requests, block edits,
+     * route registration, construction attachment, permission or live entity checks. */
+    public static Column inspectColumn(ChunkAccess chunk,int x,int z,int streetLevel) {
+        if(chunk==null||chunk.getPos().x!=(x>>4)||chunk.getPos().z!=(z>>4)
+                ||chunk.getPersistedStatus().isBefore(ChunkStatus.FULL))return Column.unavailable(Reason.UNLOADED);
+        if(streetLevel< -64||streetLevel>319)return Column.unavailable(Reason.UNSUPPORTED);
+        int lower=Math.max(chunk.getMinBuildHeight()+1,streetLevel-4),upper=Math.min(chunk.getMaxBuildHeight()-1,streetLevel+4);
+        for(int y=upper;y>=lower;y--){
+            var pos=new BlockPos(x,y,z);var state=chunk.getBlockState(pos);
+            if(!ASPHALT.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock())))continue;
+            if(!state.getFluidState().isEmpty()||state.hasBlockEntity())return Column.unavailable(Reason.UNSUPPORTED);
+            var boxes=state.getCollisionShape(chunk,pos).toAabbs();
+            if(boxes.size()!=1)return Column.unavailable(Reason.UNSUPPORTED);
+            var box=boxes.getFirst();int layers=(int)Math.round(box.maxY*16);
+            if(box.minX!=0||box.minY!=0||box.minZ!=0||box.maxX!=1||box.maxZ!=1
+                    ||layers<1||layers>16||Math.abs(box.maxY-layers/16.0)>1e-7)return Column.unavailable(Reason.UNSUPPORTED);
+            var below=pos.below();var support=chunk.getBlockState(below);
+            if(!support.getFluidState().isEmpty()||!support.isCollisionShapeFullBlock(chunk,below))return Column.unavailable(Reason.UNSUPPORTED);
+            if(y+RoadConstructionPlan.CLEARANCE>=chunk.getMaxBuildHeight())return Column.unavailable(Reason.UNSUPPORTED);
+            for(int offset=1;offset<=RoadConstructionPlan.CLEARANCE;offset++){
+                var above=chunk.getBlockState(pos.above(offset));
+                if(!above.isAir()||!above.getFluidState().isEmpty())return Column.unavailable(Reason.OBSTRUCTED);
+            }
+            int surface=y*16+layers;
+            if(surface< -1024||surface>5120)return Column.unavailable(Reason.UNSUPPORTED);
+            return new Column(Reason.CLEAR,surface);
+        }
+        return Column.unavailable(Reason.NO_PAVEMENT);
+    }
+}

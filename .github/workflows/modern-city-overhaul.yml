@@ -1,0 +1,95 @@
+name: Modern city overhaul (development only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/modern-city-overhaul]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modern-city-overhaul-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-regressions:
+    strategy:
+      fail-fast: false
+      matrix:
+        society: [present, absent]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify original generator and pack bytes
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Run Python regressions
+        run: python -m unittest discover -s tests
+      - name: Run JVM and real native regressions with replacement generators loaded
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test :compileCityProviderTestJava :runGameTestServer
+      - name: Preserve exact native reports, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: city-provider-native-${{ matrix.society }}-${{ github.sha }}
+          path: |
+            addon/build/test-results/
+            addon/build/gametest-world/logs/
+            addon/build/gametest-world/*results*.xml
+            addon/build/gametest-without-society/logs/
+            addon/build/gametest-without-society/*results*.xml
+          retention-days: 14
+  rendered-preview:
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [9, 24]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch verified experimental generator dependencies
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Generate actual finite cities and capture native interiors
+        working-directory: addon
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewSeed=${{ matrix.seed }} :runCityProviderPreview
+      - name: Independently reject missing, failed or stale preview evidence
+        run: python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed ${{ matrix.seed }}
+      - name: Preserve native screenshots and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: city-provider-preview-${{ matrix.seed }}-${{ github.sha }}
+          path: |
+            addon/build/city-provider-preview/provider-evidence/
+            addon/build/city-provider-preview/logs/
+            addon/build/city-provider-preview/crash-reports/
+          retention-days: 14

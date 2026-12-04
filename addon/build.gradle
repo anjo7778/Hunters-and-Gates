@@ -124,6 +124,11 @@ def hunterSociety = allMods.find { it.projectID == 1686831 }
 def slrDungeons = allMods.find { it.projectID == 1679201 }
 def transportMods = allMods.findAll { it.runtimeGroup == 'transport' }
 def lostCities = allMods.find { it.projectID == 269024 }
+// Isolated development profile. This does not change pack.lock.json or a user's world.
+def cityProviderPreviewEnabled = providers.gradleProperty('cityProviderPreview').map { it.toBoolean() }.getOrElse(false)
+def providerPins = new JsonSlurper().parse(file('modern-city-dependencies.lock.json')).mods
+if (cityProviderPreviewEnabled) runtimeMods = runtimeMods.findAll { it.projectID != 269024 }
+
 def parCool = allMods.find { it.projectID == 482378 }
 if (slr == null || epicFight == null || hunterSociety == null || slrDungeons == null || lostCities == null || parCool == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo_version) {
     throw new GradleException('The addon and pack.lock.json must target the same Minecraft, NeoForge and SLR versions.')
@@ -158,6 +163,10 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+    cityProviderTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
     clientTest {
         java.srcDir 'src/testSupport/java'
         java.srcDir 'src/nativeTestSupport/java'
@@ -168,6 +177,9 @@ sourceSets {
 
 configurations {
     localRuntime
+    cityProviderTestImplementation.extendsFrom implementation
+    cityProviderTestCompileOnly.extendsFrom compileOnly
+    cityProviderTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
     runtimeClasspath.extendsFrom localRuntime
     gameTestImplementation.extendsFrom implementation
     gameTestCompileOnly.extendsFrom compileOnly
@@ -207,6 +219,7 @@ def wukongSourcesJar = wukongProvider.tasks.named('sourcesJar', Jar)
 neoForge {
     version = neo_version
     addModdingDependenciesTo sourceSets.gameTest
+    addModdingDependenciesTo sourceSets.cityProviderTest
     addModdingDependenciesTo sourceSets.clientTest
     // Workshop persistence regressions use real Minecraft NBT and BlockPos.
     // Keep the ordinary JUnit runner; only add the pinned mapped dependencies.
@@ -219,12 +232,28 @@ neoForge {
         huntersgates_test {
             sourceSet sourceSets.gameTest
         }
+        huntersgates_city_preview {
+            sourceSet sourceSets.cityProviderTest
+        }
         huntersgates_client_test {
             sourceSet sourceSets.clientTest
         }
     }
 
     runs {
+        cityProviderPreview {
+            client()
+            sourceSet = sourceSets.cityProviderTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_city_preview]
+            gameDirectory = layout.buildDirectory.dir('city-provider-preview').get().asFile
+            jvmArgument '-Xms512m'
+            jvmArgument '-Xmx4096m'
+            systemProperty 'huntersgates.cityProviderPreview', 'true'
+            systemProperty 'huntersgates.cityPreviewSeed', providers.gradleProperty('cityPreviewSeed').getOrElse('9')
+            systemProperty 'huntersgates.cityPreviewKeepOpen', providers.gradleProperty('cityPreviewKeepOpen').getOrElse('false')
+            systemProperty 'huntersgates.cityPreviewSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            programArguments.addAll('--username', 'HG_City_Preview', '--width', '1280', '--height', '720')
+        }
         client {
             client()
             loadedMods = [mods.huntersgates]
@@ -375,6 +404,8 @@ neoForge {
 }
 
 dependencies {
+    providerPins.each { pin -> cityProviderTestCompileOnly files(".runtime-libs/${pin.filename}") }
+    if (cityProviderPreviewEnabled) providerPins.each { pin -> localRuntime files(".runtime-libs/${pin.filename}") }
     compileOnly files(".runtime-libs/${slr.filename}")
     compileOnly files(".runtime-libs/${epicFight.filename}")
     compileOnly files(".runtime-libs/${hunterSociety.filename}")
@@ -1152,3 +1183,23 @@ tasks.named('jar', Jar) {
     from(wukongRuntimeJar.flatMap { it.archiveFile }) { into 'META-INF/jarjar' }
     from(wukongSourcesJar.flatMap { it.archiveFile }) { into 'META-INF/sources' }
 }
+
+// A rerun never removes a previously generated preview save or evidence.
+// Use a new worktree/output directory if a fresh seed/run is required.
+def prepareCityProviderPreview = tasks.register('prepareCityProviderPreview') {
+    doLast {
+        if (!cityProviderPreviewEnabled) throw new GradleException('Use -PcityProviderPreview=true for the isolated generator profile.')
+        providerPins.each { pin ->
+            def artifact = file(".runtime-libs/${pin.filename}")
+            if (!artifact.isFile() || artifact.length() != pin.size ||
+                    MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != pin.sha256)
+                throw new GradleException('Missing/changed generator; run tools/fetch_city_provider_dependencies.py')
+        }
+        def directory = layout.buildDirectory.dir('city-provider-preview').get().asFile
+        if (new File(directory, 'saves').exists())
+            throw new GradleException('Preview world already exists; preserve it and select a fresh test worktree.')
+        directory.mkdirs()
+        new File(directory,'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:8\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+    }
+}
+tasks.named('runCityProviderPreview').configure { dependsOn prepareCityProviderPreview }

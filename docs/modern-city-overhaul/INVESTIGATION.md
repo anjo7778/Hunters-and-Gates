@@ -1,0 +1,36 @@
+# Modern city overhaul: verified investigation and acceptance scope
+
+Work is on `feature/modern-city-overhaul`, based on `99ecb067c0a97b97a584f575ce05d7f7e49fd158`. Main is not authorized for merge. Other family workers remain paused. The original requirements are preserved in USER_REQUIREMENTS.md.
+
+## Selected generator inputs
+
+The two user-supplied JARs were independently compared byte for byte with their original distributor downloads on 2026-12-04. Experimental hashes, sizes, download URLs, source repositories and examined source revisions are in `addon/modern-city-dependencies.lock.json`. Neither published `pack.lock.json` nor the live Test Studio instance has been changed.
+
+* CityWorld ReForged 7.3.1, Minecraft 1.21.1 / NeoForge `[21.1,21.2)`: https://www.curseforge.com/minecraft/mc-mods/cityworld-reforged/files/9787798 . GPL-3.0-only; original source https://github.com/Sablednah/CityWorld-ReForged/tree/96353dc12247ed15cefcc4385f59e9b03e29149c . The source branch declares version 7.3.1. An unmodified separately distributed JAR is used for this first audition; no donor implementation/assets are copied into the first-party addon.
+* Tellus 0.8.4, Minecraft 1.21.1 / NeoForge >=21.1.238: https://modrinth.com/mod/tellus/version/RW0TPkvS . LGPL-3.0-only; source https://github.com/Yucareux/Tellus/tree/c38a4d2f4d732056cdde79578920c8c66e4e189b . The selected NeoForge 21.1.259 meets both loader ranges. This metadata compatibility is not an in-game compatibility result.
+
+The licenses permit redistribution/modification subject to their conditions. Keep original notices and corresponding source available if distributing a modified generator. No modified generator is distributed by this checkpoint. Any additional schematic/furniture artwork must receive its own provenance review; the generator license alone is not permission for unrelated downloads.
+
+## Concrete API findings
+
+CityWorld has typed planned-lot/interior/district/shop metadata (`CityWorldAPI`, `LotInfo`), an explicitly nonblocking `lotAtIfPlanned` query, async planning, bounded find calls and persistent reserved sites. Cold planning can be expensive; server tick consumers must use a previously planned snapshot rather than synchronous broad searches. Its Sponge schematic library includes datapack/catalog fit-out and configurable external schematics. That is a useful integration seam, not proof that any particular imported schematic is permitted or navigable.
+
+CityWorld's finite-cities-on-terrain mode currently stores a `NoiseBasedChunkGenerator` and constructs it internally. Tellus uses `EarthChunkGenerator`, so merely placing both mods in a folder does not produce the requested combined world. A typed terrain adapter must cover noise fill, biome creation, surface, carvers, decorations, structure queries and height/column queries consistently. CityWorld's native city height/taper needs the actual Tellus height sampler, not the vanilla sampler. This boundary is still under implementation; the first visible audition is explicitly CityWorld on vanilla terrain.
+
+Tellus downloads geographic data on demand. Its own README warns of incomplete survival features, potential world incompatibility on updates, and limited official dedicated-server support: https://github.com/Yucareux/Tellus . Real-time clock/weather and experimental world height are not part of the requested integration. The combined terrain-only policy must disable Tellus OSM roads/buildings to avoid two infrastructure owners, preserve the game's native clock, retain standard height initially, and keep all task caches on E:.
+
+CityWorld's shops and automatic villagers are disabled in this audition: HG's existing population/economy remain the intended owners. No second economy is being introduced.
+
+## Existing Phase 4 audit
+
+`lost-cities-dependency-audit.json` inventories tracked direct and indirect references, separating archived evidence from active code. At the audited base there are 21 native-adapter files, 16 other production/resource files, 24 test files and 9 tooling/CI files containing references. Historical results are preserved; they must not be rewritten to claim a new provider passed.
+
+Current capitals are radius 96 and regionals radius 64 even when country size increases. Infrastructure facilities are explicitly kept outside native city cores with gaps. Many generic facility templates have sparse furniture spread across large open floors. These explain the user's actual preview and require architecture changes. Transport's current elevated metro geometry also requires a real underground route revision, not a cosmetic station label.
+
+## Safety, migration and pending work
+
+This experimental preview uses its own source set, test mod, output directory and newly created world. It refuses to replace an existing preview save. Published locks and the user's free-roam world remain intact. Existing Lost Cities worlds will remain on their saved generator and geometry; no automatic conversion is supported. A fresh world is required to audition the replacement. A final migration policy must preserve saved IDs and property ownership rather than rerolling existing ledgers.
+
+The requested final provider must persist provider/version/terrain policy, seed, stable city/district/facility identities and generated metadata, and integrate with existing service/property/population/transport records. Provider changes may not silently fall back or alter existing saved chunks. Final acceptance includes multiple seeds, actual furnished districts, entrances/navigation, working services, autonomous NPC journeys, national/international transport, Gates/break/evacuation/reconstruction, real save/reopen, bounded performance and prior-phase regressions.
+
+Neither a completed preview nor its screenshots certify this final acceptance. The existing Phase 4 full-travel jump failure and paid-charter boarding-window issue remain separate required regressions. No finished-city or whole-Phase-4 claim is made here.

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "status": "EXPERIMENTAL - not a published pack lock",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "mods": [
+    {
+      "modId": "cityworld",
+      "version": "7.3.1",
+      "filename": "cityworld-7.3.1-mc1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/9787/798/cityworld-7.3.1-mc1.21.1.jar",
+      "size": 2853534,
+      "sha256": "7997840cd9cd786730a665059cc59397d0f5a5d82aa486881d05fd5320cf2ada",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/Sablednah/CityWorld-ReForged",
+      "sourceRevision": "96353dc12247ed15cefcc4385f59e9b03e29149c"
+    },
+    {
+      "modId": "tellus",
+      "version": "0.8.4",
+      "filename": "Tellus-neoforge-1.21.1-0.8.4.jar",
+      "url": "https://cdn.modrinth.com/data/tTcL5uOD/versions/RW0TPkvS/Tellus-neoforge-1.21.1-0.8.4.jar",
+      "size": 21570241,
+      "sha256": "40ca366795e689f481e39a27cdab1aa4fef4e47de50585ee0cc0bd21b98adc3f",
+      "license": "LGPL-3.0-only",
+      "source": "https://github.com/Yucareux/Tellus",
+      "sourceRevision": "c38a4d2f4d732056cdde79578920c8c66e4e189b"
+    }
+  ]
+}

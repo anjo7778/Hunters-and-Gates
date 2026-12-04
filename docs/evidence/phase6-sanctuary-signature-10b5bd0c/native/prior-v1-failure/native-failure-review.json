@@ -1,0 +1,113 @@
+{
+  "kind": "derived_failure_review",
+  "source_commit": "96c10f1aa4fc9a34f1e7fe0f0863f5d61329368b",
+  "run_id": 47178919826,
+  "native_profiles": {
+    "society": {
+      "artifact_id": 15762846667,
+      "zip_bytes": 11405,
+      "sha256": "65ad63f16005d32bfae99df4641581b639350293a7947bd6ea0aff176733801f",
+      "job_id": 144512387077,
+      "original_job_log_blob": "eed51d33632112f50450e15eb59ce7581a36995a",
+      "source_hashes_verified": 9,
+      "compiled_hashes_recorded": 11,
+      "independent_native_xml": {
+        "scope": "diagnostic_workshop_only",
+        "release_acceptance": false,
+        "status": "fail",
+        "expected": 2,
+        "passed": 1,
+        "missing": [],
+        "unexpected": [],
+        "failed_or_duplicate": [
+          "actualnativesanctuaryentryprotectsresidenceandreturnstooriginallocation"
+        ]
+      },
+      "files": {
+        "original.zip": {
+          "sha256": "65ad63f16005d32bfae99df4641581b639350293a7947bd6ea0aff176733801f",
+          "bytes": 11405,
+          "git_blob": "40142f84b5ea1f948dbd155047e3213ad7d65874"
+        },
+        "originals/latest.scrubbed.log": {
+          "sha256": "937280c6336ae545a922cd8c8161b2e5d5edbe9a5ce8977209fe51a8dc80cafa",
+          "bytes": 60176,
+          "git_blob": "2b97962d04bdf0630065a3f59d03ffa5c5a7e7f4"
+        },
+        "originals/native.xml": {
+          "sha256": "413624020fb6b4179684845b547ccf3a3f2932fddcf683254b8368c2eb75b06f",
+          "bytes": 529,
+          "git_blob": "24667b645c368fc415406aa98106a52f26ce67ae"
+        },
+        "originals/source-and-diagnostics.json": {
+          "sha256": "32101584bba72650482cc117699aa9a9aee81418b4bade9e42a80df443b97bcc",
+          "bytes": 3985,
+          "git_blob": "ff1614e0b31eade1585208925e3f923a56dc04fb"
+        },
+        "originals/verification.json": {
+          "sha256": "b2239aeb2e49746429be89aa3c050089b8f87923834c711ee341971259ee0819",
+          "bytes": 378,
+          "git_blob": "c26e72c6be46004183acdb79c94c24d6719c07f5"
+        }
+      }
+    },
+    "without-society": {
+      "artifact_id": 15762497162,
+      "zip_bytes": 10839,
+      "sha256": "faf0ee20229992f2962410adcd3e4a56714aff2db1f6b3489a0c2571b44c8c0b",
+      "job_id": 144512387319,
+      "original_job_log_blob": "b7706225331a78ec0b03f1516abfeedfa0f38dd3",
+      "source_hashes_verified": 9,
+      "compiled_hashes_recorded": 11,
+      "independent_native_xml": {
+        "scope": "diagnostic_workshop_only",
+        "release_acceptance": false,
+        "status": "fail",
+        "expected": 2,
+        "passed": 1,
+        "missing": [],
+        "unexpected": [],
+        "failed_or_duplicate": [
+          "actualnativesanctuaryentryprotectsresidenceandreturnstooriginallocation"
+        ]
+      },
+      "files": {
+        "original.zip": {
+          "sha256": "faf0ee20229992f2962410adcd3e4a56714aff2db1f6b3489a0c2571b44c8c0b",
+          "bytes": 10839,
+          "git_blob": "bc7899d90a33ad51fe32cb2093b8b01a9436a430"
+        },
+        "originals/latest.scrubbed.log": {
+          "sha256": "5b210ba6bacca61f12ed3c809503c8ceb3d950250eb9c95bdec13016786c4ff5",
+          "bytes": 58684,
+          "git_blob": "6b736f8b623a199843c70ea63405d53c86505f93"
+        },
+        "originals/native.xml": {
+          "sha256": "156731a9ce8df909daa83b1a3237a74b998480d178df304d0e518b8f76fbd66b",
+          "bytes": 529,
+          "git_blob": "3868d8ad42658915d9c075378f954c87ee8bb6f3"
+        },
+        "originals/source-and-diagnostics.json": {
+          "sha256": "a4f7c27cd12ef2ffa923a3d45f2e3fce4ac0119e72ad188aec9356dcd888be64",
+          "bytes": 4008,
+          "git_blob": "a848494ffa3c6bd63b121db48d73dcb7a3dbc63f"
+        },
+        "originals/verification.json": {
+          "sha256": "a2a310a13f79db6f7772f1771c6910bc6e9f6db1a2c08e1ac12c0896e6d2ee10",
+          "bytes": 386,
+          "git_blob": "ba265d6da28b2c8531c2e2a96b97dd4f4eef7057"
+        }
+      }
+    }
+  },
+  "native_source_explanation": {
+    "artifact": "neoforge-21.1.259-sources.jar",
+    "artifact_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "member": "net/minecraft/world/entity/Entity.java",
+    "member_sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+    "excerpt_scope": "Pinned native source showing added server entities force their target chunk during setPosRaw; exact source excerpt, not execution trace."
+  },
+  "cause": "The fixture moved the registered same body to absent station chunks. Pinned Entity.setPosRaw acquires the destination chunk for added server entities, so the exact-one-FULL assertion correctly failed after the station calls. Production compilation and the earlier due-poll UNAVAILABLE retention/custody controls passed before that assertion.",
+  "correction": "Allocate independent real native station owners, each with its actual station chunk explicitly loaded before registration. Retain all exact partial-chunk, custody, authority and containment assertions. Production files remain byte-identical.",
+  "release_acceptance": false
+}

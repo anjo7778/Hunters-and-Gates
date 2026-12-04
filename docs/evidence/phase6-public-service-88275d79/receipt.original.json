@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "source_commit": "88275d79c8d4fda3ed1c30e97b1f2c65145c74ea",
+  "source_tree": "0f71461397f8e43bf4df82dd0ecf21e17a2deb19",
+  "status": "passed",
+  "errors": [],
+  "scope": "All ordinary unit tests plus two selected native saved-reservation controls. This is not full native, rendered flight, phone, final-source or release acceptance.",
+  "unit_tests": {
+    "status": "pass",
+    "tests": 815,
+    "failed": 0,
+    "skipped": 0
+  },
+  "required_unit_methods": [
+    "exclusiveAndSubsidizedNativeFlightsNeverBecomePublicStock",
+    "generatedNativePublicServicesKeepTheirStatusThroughPlanningAndClosures",
+    "provisionedRoadsAndUnrelatedNativeRecordsRemainOutsidePublicPlanning"
+  ],
+  "native_controls": {
+    "status": "pass",
+    "expected": 2,
+    "passed": 2,
+    "methods": [
+      "savedexclusiveflightrejectsforeignpaidpassengersandwrongaircraft",
+      "provisionednativecharterretainsoriginalpublicserviceandexclusivecustody"
+    ],
+    "missing": [],
+    "duplicate": [],
+    "nonpassing": [],
+    "invalid_reports": []
+  },
+  "source_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "bytes": 43980,
+      "sha256": "e0840eda46a160d5aa0f28faa67a710e9a4b62b048c8549224f3409c9e10b9a2",
+      "git_blob": "b376f083beac7e0ae854833910c9247dadfb500c"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java",
+      "bytes": 46829,
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+      "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/phone/PhoneTravelService.java",
+      "bytes": 23554,
+      "sha256": "950be3220d932f4a1ef0dc894988268b6a00a6b5cda3daeb417be9373e422203",
+      "git_blob": "08b6c84dda2535baa0a2dd9b183220d3238b9ed5"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/transport/service/TransportStateTest.java",
+      "bytes": 35199,
+      "sha256": "6a27a741bd1647fb7042fae5cfca2752c1c35ef3a87f5b269d1a3f94d461b48e",
+      "git_blob": "49ddf459c99ddd0614da8986c5fff16f9358dda1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java",
+      "bytes": 5934,
+      "sha256": "f217351d31bebf5248c453b304e2dec303b98c79bd91bbffb4f97003df66be9c",
+      "git_blob": "8886db04455e7d084a103947236c68801858f3de"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 55911,
+      "sha256": "4c054fce455fdc73d74b17d14ac05d44b288ff0e00395e5abfeada66abf1b07a",
+      "git_blob": "a65c598e05f3a311d33adeb62f7222326dd9e2f7"
+    },
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 5113,
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b"
+    }
+  ],
+  "compiled_files": [
+    {
+      "path": "addon/build/classes/java/main/com/huntersandgates/transport/service/TransportState.class",
+      "bytes": 45031,
+      "sha256": "e4164e9ae5e156e778ae0cdfe8ec62a73cf02761a7bd7185dce1328a8e05c560"
+    },
+    {
+      "path": "addon/build/classes/java/test/com/huntersandgates/transport/service/TransportStateTest.class",
+      "bytes": 35725,
+      "sha256": "d593e3e8b8d9e6420a1ee00ec9553c864d3e1a87135f0d7fca9a954d6b11f947"
+    },
+    {
+      "path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeTransportCharterGameTests.class",
+      "bytes": 10367,
+      "sha256": "27982a5fa5abd96f29619932f86ec0ac05a2130cb50c4840a774fc292e6fee62"
+    }
+  ],
+  "runtime_jars": [
+    {
+      "path": "addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+      "bytes": 110673298,
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+    },
+    {
+      "path": "addon/.runtime-libs/ParCool-1.21.1-3.4.3.3-NF.jar",
+      "bytes": 1146864,
+      "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db"
+    },
+    {
+      "path": "addon/.runtime-libs/SLHS-1.0.11.jar",
+      "bytes": 2664252,
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd"
+    },
+    {
+      "path": "addon/.runtime-libs/SLR1.3.3.jar",
+      "bytes": 42573194,
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+    },
+    {
+      "path": "addon/.runtime-libs/WeaponsOfMiracles-2.0.178.jar",
+      "bytes": 20941584,
+      "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc"
+    },
+    {
+      "path": "addon/.runtime-libs/automobility-0.5.0.b+1.21.1-neoforge-hg1.jar",
+      "bytes": 1238327,
+      "sha256": "ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e"
+    },
+    {
+      "path": "addon/.runtime-libs/curios-neoforge-9.5.1+1.21.1.jar",
+      "bytes": 410690,
+      "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde"
+    },
+    {
+      "path": "addon/.runtime-libs/epic x parcool-neoforge-21.0.0-1.21.1.jar",
+      "bytes": 387088,
+      "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d"
+    },
+    {
+      "path": "addon/.runtime-libs/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+      "bytes": 8578288,
+      "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526"
+    },
+    {
+      "path": "addon/.runtime-libs/geckolib-neoforge-1.21.1-4.9.5.jar",
+      "bytes": 638963,
+      "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca"
+    },
+    {
+      "path": "addon/.runtime-libs/lostcities-1.21-8.4.8.jar",
+      "bytes": 1433676,
+      "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b"
+    },
+    {
+      "path": "addon/.runtime-libs/simpleplanes-1.21.1-5.3.9.jar",
+      "bytes": 904148,
+      "sha256": "7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1"
+    },
+    {
+      "path": "addon/.runtime-libs/slrdungeons-0.34.1-beta.jar",
+      "bytes": 89310737,
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+    },
+    {
+      "path": "addon/.runtime-libs/slrforge-1.0.0.jar",
+      "bytes": 2177802,
+      "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79"
+    },
+    {
+      "path": "addon/.runtime-libs/sls-1.2.2.jar",
+      "bytes": 349626,
+      "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b"
+    }
+  ]
+}

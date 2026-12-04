@@ -17,7 +17,7 @@ public final class SmartphoneItem extends Item {
     private static final String OWNER = "hg_phone_owner";
     public SmartphoneItem(Properties properties) { super(properties); }
 
-    static boolean ownedBy(ItemStack stack, ServerPlayer player) {
+    public static boolean ownedBy(ItemStack stack, ServerPlayer player) {
         if (!stack.is(PhoneItems.SMARTPHONE.get())) return false;
         var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         return tag.hasUUID(OWNER) && player.getUUID().equals(tag.getUUID(OWNER));
@@ -40,12 +40,17 @@ public final class SmartphoneItem extends Item {
         // No client-provided identity, account ID, target or private-System request is accepted.
         owner.getCooldowns().addCooldown(this, 40);
         PhoneBankSessions.invalidate(owner);
-        if (ModList.get().isLoaded("hunter_society")) PhoneMarketService.invalidate(owner);
+        if (ModList.get().isLoaded("hunter_society")) { PhoneMarketService.invalidate(owner); PhoneEstateService.invalidate(owner); PhoneCredentialService.invalidate(owner); PhoneSafetyService.invalidate(owner); PhoneTravelService.invalidate(owner); PhoneFinanceService.invalidate(owner); PhoneChatService.invalidate(owner); }
         if (owner.isShiftKeyDown()) PhoneProfiles.toggle(owner);
         PhoneNetwork.Open view = ModList.get().isLoaded("hunter_society")
                 ? PhoneSociety.open(owner) : new PhoneNetwork.Open(PhoneFeed.unavailable(),
                 PhoneInbox.unavailable(PhoneProfiles.read(owner).map(PhoneInbox.State::alerts).orElse(false))).withBank(PhoneCredits.snapshot(owner));
-        PhoneNetwork.open(owner, view.withMap(PhoneMapService.snapshot(owner)));
+        if(ModList.get().isLoaded("hunter_society")){
+            PhoneCrisisAlerts.poll(owner,false);
+            view=view.withEstate(PhoneEstateService.open(owner)).withCredentials(PhoneCredentialService.open(owner)).withSafety(PhoneSafetyService.open(owner))
+                    .withTravel(PhoneTravelService.open(owner)).withFinance(PhoneFinanceService.open(owner)).withChat(PhoneChatService.open(owner));
+        }
+        PhoneNetwork.open(owner, view.withMap(PhoneMapService.snapshot(owner)).withPreferences(PhonePreferencesService.open(owner)));
         return InteractionResultHolder.sidedSuccess(stack, false);
     }
 }

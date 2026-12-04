@@ -7,14 +7,17 @@ existing payment system. This candidate reconciles:
 
 | Component | Source |
 | --- | --- |
-| Current published Sans baseline | `d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee` |
-| Latest Phase 4 candidate at reconciliation | `0eaeff5456563bf853feda9d4f492ae1a74ffce8` — PR #52, including current main, deferred-combat cleanup, native return safety coverage and read-only travel diagnostics |
+| Published Sans baseline | `d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee` |
+| Latest Phase 4 candidate at reconciliation | `0eaeff5456563bf853feda9d4f492ae1a74ffce8` — PR #52, including the Sans baseline, deferred-combat cleanup, native return safety coverage and read-only travel diagnostics |
+| Accepted Phase 6 main | `86bfb6838065cc5703cf5fb989d1bc70b76e7c15` — merged PR #190, retaining equipment, workshops, phone services and their original acceptance |
 | Completed isolated food/Credits source | `cd81a5cf1149fa64b028465dae60c226738b3818` — draft PR #192 |
 | Combined development branch | `integration/phase4-food-credits-20261203` |
 | Combined addon candidate | `0.6.0-alpha.3` |
 
-Phase 4's independently running branch and acceptance results are preserved.
-Its alpha.2 release candidate remains separate. Published Sans alpha.1 is
+Phase 4's independent branch and acceptance results are preserved.
+The separately accepted Phase 6/Phase 4 source is publishing alpha.2; its release
+branch has the same tree as accepted main. Preserve that publisher's current-main
+guard before merging alpha.3 source. The two release candidates remain separate. Published Sans alpha.1 is
 immutable. The combined alpha.3 candidate must pass its own native/rendered
 acceptance before publication and installed-pack activation. No prior isolated
 food result or Phase 4 result certifies the combined source.
@@ -69,20 +72,65 @@ Refund/revision capacity and private-air charter mutations are preflighted befor
 payment. Original successful fare, lease, deed, inventory and ownership behavior
 remains unchanged.
 
+## Reconciliation with accepted Phase 6 main
+
+While `7fd9ed69` was being tested against the Sans baseline, PR #190 merged to
+main. The cached PR base still reported the old commit; the actual main ref
+`86bfb683` is authoritative. This successor merges that accepted source and
+retains both histories, all distinct native tests, workshop/provider jobs,
+required mixins, licensed resources and the existing time budgets.
+
+Shared public services retain Phase 6 fixed-price offers, transfers, savings,
+workshops and expanded phone panels while respecting each world's saved currency.
+New public amount templates follow that authority; private System equipment and
+forge funds retain their original owner. Credits failure cannot fall back to
+private Gold. Existing native savings and escrow records are preserved.
+
+The new-world tab retains the original Society controls together with food,
+hunger and currency selection, and all five creation/cancellation handoffs.
+The accepted training commit and retiring-combat-session guards are retained.
+Curios API's exact accepted full-runtime pin is added to the inactive alpha.3
+definition, bringing it to 26 artifacts; active pack definitions remain unchanged.
+
+These are integration changes awaiting their own complete source-bound acceptance.
+The prior food screenshots, 745 JVM cases, 775 full native cases, 502 Society-absent
+cases and 880 preserved-wallet cases belong to `7fd9ed69`/`841ede9a`. They do not
+qualify this later source.
+
+### Combined archive size
+
+The accepted Phase 6 CI addon measures 20,762,813 bytes. A diagnostic combined
+archive built from that authenticated provider, actual recompiled production
+classes and the merged resources measures 21,101,753 bytes, exceeding the old
+20 MiB compressed limit by 130,233 bytes. Its 338,940-byte growth consists of
+303,021 compressed class bytes, 4,565 other compressed payload bytes and 31,354
+bytes of ZIP overhead. Both nested provider archives remain byte-identical.
+
+The publisher's compressed limit is therefore 21 MiB (22,020,096 bytes), leaving
+918,343 bytes above this measured archive. The independent 100 MiB expanded-size
+and 10,000-entry bounds and all class ownership, Java version, mod identity,
+mixin, license, provider and public-byte checks remain unchanged. The diagnostic
+archive is not a release artifact or installation pin. The complete CI build
+and the subsequently published bytes must pass the same strict inspector.
+
 ## Required acceptance
 
 | Gate | What it establishes |
 | --- | --- |
-| Existing powers/staff/city/modern matrix | Current main and Phase 4 behavior, original native assertions, complete paid travel, generation-order controls, save/rejoin and rendered captures. |
+| Existing powers/staff/city/modern matrix and Phase 6 providers | Accepted main and Phase 4 behavior, original native assertions, both workshop providers, complete paid travel, generation-order controls, save/rejoin and rendered captures. |
 | Full legacy native profile with Lightman installed | The original Gold tests still run against the real native wallet. A separate witness preserves fractional Gold and an independent bank balance, with no numeric mirror. |
 | Bank with and without Society | Actual pinned bank ownership, finite public transactions, private Gold separation, correct failure behavior and source-bound native evidence. |
-| Bank with city and native transport | Five native cases cover stock/items/property/lease, paid tickets and exactly-once refunds after native save/load, vehicle purchase/rental/capacity rejection, refund exhaustion and charter exhaustion. |
+| Bank with city and native transport | Eight native cases cover stock/items/property/lease, paid tickets and exactly-once refunds after native save/load, vehicle purchase/rental/capacity rejection, refund exhaustion, charter exhaustion, savings principal/replay, recipient-owned transfer escrow, and fixed-price original-item trades. |
 | Food present/absent profiles | Actual supported ingredients/equipment, finite food stocks, agriculture, workers, courier and diner ownership, persistence and optional-mod absence. |
 | Rendered Credits creation/purchase/rejoin | Native selector clicks, genuine fresh-world owner/path, production-created authority before fixture funding, actual item/price change, private Gold preservation and same saved authority after rejoin. |
 | Installed release and Windows delivery | The published JAR and exact external food/currency dependencies actually install, boot, save, update, roll back and repair while preserving saves and personal settings. |
 
 The food and currency workflows are reusable required dependencies of the powers
-publication job. Strict verifiers discover annotated methods from the current
+publication job. The two existing Phase 6 workshop workflows also admit this exact
+integration head, retaining their Linux/Windows preflight and restart providers.
+All four provider executions are required before source merge and release
+preparation; the PR has 21 combined jobs plus four providers and three companions.
+The workshop workflows remain separate source gates, as in accepted main. Strict verifiers discover annotated methods from the current
 source and reject missing/duplicate/skipped cases, stale source hashes, altered
 private Gold, changed bank pins and contradictory authority evidence. The
 rendered food/currency contract has 46 ordered checks and seven original captures.
@@ -99,16 +147,17 @@ gameplay assertion remain unchanged; pending-chunk diagnostics identify any
 remaining loading or ticking failure. This correction requires fresh combined
 native/rendered acceptance; the earlier partial success is not a release pass.
 
-### Local observations before the hosted integration run
+### Historical local observations before the preceding hosted run
 
-The reconciled main/client/focused-native source sets compile. The focused build
+Before the accepted Phase 6 merge, the main/client/focused-native source sets compiled. The focused build
 passed 745 JUnit cases in 155 reports with zero failures, errors or skips. The
 preceding complete repository run passed 753 Python cases; subsequent source
 reconciliation and delivery changes require the final repository run again.
 Canonical asset generation has no uncommitted generated drift, and 104 licensed
 asset records/notices pass their verifier. These observations are source-build
-and tooling evidence, not a claim of completed combined native gameplay or
-rendered acceptance. Exact final-source CI results must be recorded separately.
+and tooling evidence for the preceding candidate. They are not compilation or
+gameplay evidence for the accepted-main successor. Exact final-source CI results
+must be recorded separately.
 
 ## Food and delivery scope
 
@@ -125,7 +174,8 @@ by owned ingredients and saved permissions. This integration does not claim nati
 crop growth in unloaded chunks or vehicle-based food delivery.
 
 The inactive alpha.3 pack candidate adds the six reviewed food mods, their three
-required dependencies and Lightman to the exact Phase 4 runtime. Safe native
+required dependencies and Lightman to the exact Phase 4 runtime, retaining
+accepted Phase 6 Curios alongside them. Safe native
 currency templates suppress automatic issuance without forcing a world backend.
 Active manifest/lock/overrides remain on the last published accepted version until
 an immutable combined release, public-byte authentication and installed-pack gates

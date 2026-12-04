@@ -11,13 +11,14 @@ source `a24d3c655d9e85413fde96da434e3113888b6bec`. Source integration also inclu
 Phase 4 follow-up `0eaeff5456563bf853feda9d4f492ae1a74ffce8`, whose alpha.2 template
 and active artifact/override pins are byte-identical to that definition base.
 Its twelve exact CurseForge pins and both reviewed external transport runtimes
-are retained. The separate public
+are retained. Accepted Phase 6 main `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`
+adds the exact Curios API production pin described below. The separate public
 Sans release `0.6.0-alpha.1` remains immutable, and `0.6.0-alpha.2` remains reserved
-for Phase 4. The combined food/Credits addon uses `0.6.0-alpha.3`.
+for the separately accepted Phase 6/Phase 4 source. The combined food/Credits addon uses `0.6.0-alpha.3`.
 
 ## Complete artifact set
 
-The template contains **25 artifacts**: twelve CurseForge archives, twelve
+The template contains **26 artifacts**: thirteen CurseForge archives, twelve
 reviewed external runtimes and one first-party addon. The external runtimes are
 Automobility, Simple Planes, Lightman's Currency and the nine food artifacts below.
 The native staff provider remains bundled in the addon with its source companion
@@ -49,11 +50,28 @@ their recipes, models or textures.
 
 All nine food entries use `runtimeGroup: "food"`, and Lightman uses
 `runtimeGroup: "currency"`. Food records retain their real Modrinth project and
-version IDs; no CurseForge project or file ID is fabricated. Consequently the
-CurseForge manifest still lists its original twelve valid pairs, while the
+version IDs; no CurseForge project or file ID is fabricated. The
+CurseForge manifest lists the twelve preserved Phase 4 pairs plus the exact
+Curios pair, while the
 managed installer resolves the reviewed `external_runtime` records separately.
 The development fixture locks retain their isolated-test contracts; this
 candidate supplies the separate production packaging definition.
+
+## Accepted Phase 6 dependency
+
+Curios API **9.5.1+1.21.1**, CurseForge project **309927**, file **6529130**,
+is retained from accepted main's full native/client runtime. Its original JAR
+is `curios-neoforge-9.5.1+1.21.1.jar`, **410,690 bytes**, SHA-256
+`a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde`.
+The candidate copies the exact original record from `addon/dependencies.lock.json`;
+[the existing Curios audit](../../PHASE6_CURIOS.md) records its compatibility.
+This additional reviewed CurseForge record brings the full candidate to thirteen
+CurseForge archives, twelve external runtimes and one addon.
+
+The separate alpha.2 source has already merged through PR #190. Its publication
+is in progress on a release branch whose tree matches accepted main. Alpha.3
+source integration can be prepared and tested independently; advancing main or
+activating this candidate must preserve that earlier publisher's source guard.
 
 ## Currency defaults and candidate overrides
 

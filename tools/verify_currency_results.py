@@ -128,8 +128,9 @@ def attribution(root: Path, source_sha: str | None) -> dict:
     paths.update((root / "addon/src/main/java/com/huntersandgates/currency").rglob("*.java"))
     for folder in ("addon/src/main/java/com/huntersandgates/transport",
                    "addon/src/main/java/com/huntersandgates/city",
-                   "addon/src/main/java/com/huntersandgates/society/life",
-                   "addon/src/main/java/com/huntersandgates/society/mixin",
+                   "addon/src/main/java/com/huntersandgates/citylife",
+                   "addon/src/main/java/com/huntersandgates/phone",
+                   "addon/src/main/java/com/huntersandgates/society",
                    "addon/src/main/java/com/huntersandgates/food/compat",
                    "addon/currency-config"):
         paths.update(path for path in (root / folder).rglob("*") if path.is_file())

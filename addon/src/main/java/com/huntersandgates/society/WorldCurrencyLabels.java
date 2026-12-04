@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 
 /** Display text for the public Society economy; never rewrites persisted native keys. */
 public final class WorldCurrencyLabels {
-    private static final Pattern NUMERIC_GOLD = Pattern.compile("(?i)([0-9][0-9,.]*\\s+)(?:SLR\\s+)?gold\\b(?!\\s+(?:ingots?|nuggets?|ore|blocks?))");
+    private static final Pattern NUMERIC_GOLD = Pattern.compile("(?i)([0-9][0-9,.]*\\s+)(?:(?:SLR|native)\\s+)?gold\\b(?!\\s+(?:ingots?|nuggets?|ore|blocks?))");
     private WorldCurrencyLabels() {}
 
     public static String nativeLabel(String original) {

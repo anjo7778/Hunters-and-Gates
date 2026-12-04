@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "kind": "derived_preserved_failure_review",
+  "status": "FAILED_FULL_JOURNEY_GATE",
+  "reviewed_at_utc": "2026-12-03T19:07:44.488046+00:00",
+  "source": {
+    "commit": "0b7851a70f13073e8fed61ac6ab783e05d418ed2",
+    "tree": "34198e9ef564a95e0e2dc253f47ae95e4ee086eb",
+    "parents": [
+      "9a4ad0c0a9e08d8d88bbce5dc3b54b6f1942a78e"
+    ],
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/commit/0b7851a70f13073e8fed61ac6ab783e05d418ed2"
+  },
+  "run": {
+    "id": 47158185570,
+    "name": "Phase 6 strict rail posture diagnostic",
+    "head_sha": "0b7851a70f13073e8fed61ac6ab783e05d418ed2",
+    "head_branch": "diagnostic/phase6-rail-observation-20261203",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47158185570"
+  },
+  "job": {
+    "id": 144437934051,
+    "name": "rendered-journeys",
+    "conclusion": "failure",
+    "native_client_step": "failure",
+    "full_strict_verifier_step": "skipped_after_client_failure"
+  },
+  "artifact": {
+    "id": 15759423662,
+    "name": "huntersgates-rail-diagnostic-0b7851a70f13073e8fed61ac6ab783e05d418ed2",
+    "zip_bytes": 14236357,
+    "zip_sha256": "fe0fca7c37d7293a15b3d5cebdc462f8c25b5c96bf2b8e30a920615cdc532f2f",
+    "zip_independently_hashed": true,
+    "full_zip_in_bundle": false
+  },
+  "original_result": {
+    "status": "failed",
+    "recorded_at": "2026-12-03T18:22:57.605169884Z",
+    "current_step": "wait for a real empty charter aircraft with open doors",
+    "error": "Disposable city fixture watchdog: total deadline exceeded",
+    "completed_check_entries": 993,
+    "capture_keys": 46,
+    "selected_original_pngs": 5,
+    "watchdog": {
+      "reason": "total",
+      "step_sequence": 993,
+      "step_elapsed_ms": 972,
+      "total_elapsed_ms": 4500024,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 4500000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    }
+  },
+  "recorded_partial_results": {
+    "completed_paid_journeys": 4,
+    "recorded_arrival_legs": 5,
+    "total_paid_gold_for_these_four_tickets": 13,
+    "legs": [
+      {
+        "journey": "international_train",
+        "leg": 1,
+        "ticket": "5d2f6c1b-c6a2-4deb-ac85-805f7ed6e92e",
+        "journey_paid_gold": 2,
+        "paid_scope": "One ticket for this journey.",
+        "gold_before": 908321,
+        "gold_after": 908319,
+        "native_vehicle": "-8721423208195266066",
+        "native_model": "light_rail_3r_rht",
+        "mode": "INTERNATIONAL_RAIL",
+        "origin": "f/0/1/rail_station/0",
+        "destination": "f/1/0/rail_station/0",
+        "start_tick": 23271,
+        "arrival_tick": 24660,
+        "travelled_metres": 1558.3970147726018,
+        "final_native_ticket_status": "ARRIVED",
+        "arrived_observed": true,
+        "final_observed_at": "2026-12-03T17:38:06.275105391Z",
+        "native_platform_validation": true,
+        "original_client_server_alighting_matches_expected_platform": true,
+        "alighting_distance_squared": 0,
+        "arrival_capture_key": "international_train_leg1_arrival"
+      },
+      {
+        "journey": "return_train",
+        "leg": 1,
+        "ticket": "838e33fb-6763-465f-9d1c-ffdfb8d91a88",
+        "journey_paid_gold": 2,
+        "paid_scope": "One ticket for this journey.",
+        "gold_before": 908319,
+        "gold_after": 908317,
+        "native_vehicle": "-4918293864015281491",
+        "native_model": "light_rail_3r_rht",
+        "mode": "INTERNATIONAL_RAIL",
+        "origin": "f/1/0/rail_station/0",
+        "destination": "f/0/1/rail_station/0",
+        "start_tick": 35314,
+        "arrival_tick": 36691,
+        "travelled_metres": 1561.6890799212392,
+        "final_native_ticket_status": "ARRIVED",
+        "arrived_observed": true,
+        "final_observed_at": "2026-12-03T17:48:07.828407222Z",
+        "native_platform_validation": true,
+        "original_client_server_alighting_matches_expected_platform": true,
+        "alighting_distance_squared": 0,
+        "arrival_capture_key": "return_train_leg1_arrival"
+      },
+      {
+        "journey": "metro_transfer",
+        "leg": 1,
+        "ticket": "c3006577-c24b-4b8f-8820-e5326f1f2b28",
+        "journey_paid_gold": 4,
+        "paid_scope": "One four-gold ticket covers both metro legs.",
+        "gold_before": 908317,
+        "gold_after": 908313,
+        "native_vehicle": "-4918293864015281491",
+        "native_model": "light_rail_3r_rht",
+        "mode": "METRO",
+        "origin": "f/1/0/metro_station/0",
+        "destination": "f/1/0/rail_station/0",
+        "start_tick": 41815,
+        "arrival_tick": 42530,
+        "travelled_metres": 651.1318520898112,
+        "final_native_ticket_status": "TRANSFER",
+        "arrived_observed": true,
+        "final_observed_at": "2026-12-03T17:53:06.833369939Z",
+        "native_platform_validation": true,
+        "original_client_server_alighting_matches_expected_platform": true,
+        "alighting_distance_squared": 0,
+        "arrival_capture_key": "metro_transfer_leg1_arrival"
+      },
+      {
+        "journey": "metro_transfer",
+        "leg": 2,
+        "ticket": "c3006577-c24b-4b8f-8820-e5326f1f2b28",
+        "journey_paid_gold": 4,
+        "paid_scope": "One four-gold ticket covers both metro legs.",
+        "gold_before": 908317,
+        "gold_after": 908313,
+        "native_vehicle": "-4918293864015281491",
+        "native_model": "light_rail_3r_rht",
+        "mode": "METRO",
+        "origin": "f/1/0/rail_station/0",
+        "destination": "f/1/0/metro_station/1",
+        "start_tick": 44096,
+        "arrival_tick": 44572,
+        "travelled_metres": 284.2631531924086,
+        "final_native_ticket_status": "ARRIVED",
+        "arrived_observed": true,
+        "final_observed_at": "2026-12-03T17:54:48.940756334Z",
+        "native_platform_validation": true,
+        "original_client_server_alighting_matches_expected_platform": true,
+        "alighting_distance_squared": 0,
+        "arrival_capture_key": "metro_transfer_leg2_arrival"
+      },
+      {
+        "journey": "passenger_flight",
+        "leg": 1,
+        "ticket": "34f9600c-f7cc-451a-bb08-8dccdc6d46f9",
+        "journey_paid_gold": 5,
+        "paid_scope": "One ticket for this journey.",
+        "gold_before": 908313,
+        "gold_after": 908308,
+        "native_vehicle": "3766763401180907556",
+        "native_model": "a320",
+        "mode": "FLIGHT",
+        "origin": "f/0/1/airport/0",
+        "destination": "f/1/0/airport/0",
+        "start_tick": 47031,
+        "arrival_tick": 49741,
+        "travelled_metres": 9096.778471597698,
+        "final_native_ticket_status": "ARRIVED",
+        "arrived_observed": true,
+        "final_observed_at": "2026-12-03T18:19:50.545927099Z",
+        "native_platform_validation": true,
+        "original_client_server_alighting_matches_expected_platform": true,
+        "alighting_distance_squared": 0,
+        "arrival_capture_key": "passenger_flight_leg1_arrival"
+      }
+    ],
+    "scope": "Original runtime receipts record genuine paid native boarding, movement and physical arrival/alighting. These partial results do not turn the failed full-run gate into a pass."
+  },
+  "unfinished_acceptance": {
+    "private_charter_last_recorded_wait_millis": 146440,
+    "private_charter_wait_scope": "Boarding wall elapsed in the last completed native wait receipt; distinct from watchdog step_elapsed_ms=972, which is not the cumulative charter wait.",
+    "private_charter_ticket_recorded": false,
+    "private_charter_journey_recorded": false,
+    "reload_receipt": {},
+    "private_charter_accepted": false,
+    "save_reopen_accepted": false,
+    "full_gate_pass": false
+  },
+  "flight_gap_evidence": {
+    "retained_observation_count": 32,
+    "observations_total": 52,
+    "retained_limit": 32,
+    "examples": [
+      {
+        "from_observation": 38,
+        "to_observation": 39,
+        "recorded_at_from": "2026-12-03T18:13:23.115295449Z",
+        "recorded_at_to": "2026-12-03T18:14:17.624373657Z",
+        "wall_elapsed_millis_derived": 54509.078,
+        "server_tick_from": 49002,
+        "server_tick_to": 49003,
+        "server_ticks_advanced": 1,
+        "native_millis_advanced": 50
+      },
+      {
+        "from_observation": 21,
+        "to_observation": 22,
+        "recorded_at_from": "2026-12-03T18:06:25.799016415Z",
+        "recorded_at_to": "2026-12-03T18:07:19.498458159Z",
+        "wall_elapsed_millis_derived": 53699.442,
+        "server_tick_from": 48052,
+        "server_tick_to": 48054,
+        "server_ticks_advanced": 2,
+        "native_millis_advanced": 100
+      },
+      {
+        "from_observation": 33,
+        "to_observation": 34,
+        "recorded_at_from": "2026-12-03T18:10:32.083738110Z",
+        "recorded_at_to": "2026-12-03T18:11:19.339972245Z",
+        "wall_elapsed_millis_derived": 47256.234,
+        "server_tick_from": 48802,
+        "server_tick_to": 48804,
+        "server_ticks_advanced": 2,
+        "native_millis_advanced": 100
+      }
+    ],
+    "original_max_tickServer_head_return_nanos": 27438600165,
+    "limits": "These are wall intervals between original native observations, not direct tickServer duration measurements. The old HEAD/RETURN probe excludes outer event-loop work. The later total-deadline watchdog stack was sampled during charter waiting, not during these flight intervals. No terrain-generation culprit, continuous blocked stack or universal performance conclusion is proved."
+  },
+  "selected_image_review": [
+    {
+      "capture_key": "international_train_leg1_arrival",
+      "visible": "Third-person owner on a striped platform beside a rendered light-rail car and curved track.",
+      "limits": "Foreground track partly obscures the lower body; no ticket identity or destination label is visible.",
+      "original_file": "originals/international_train_leg1_arrival.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4e3c07f0ad3aedbc6071dc51dd090097da8f547d1cdf802f1c61708c9814d33c",
+      "inspection": "Viewed original unmodified PNG; no crop, redraw or enhancement."
+    },
+    {
+      "capture_key": "return_train_leg1_arrival",
+      "visible": "Owner is visible on the striped platform through the train window; seats and poles occupy the foreground.",
+      "limits": "The camera is inside or intersecting the train interior. This still alone cannot establish the alighting transition.",
+      "original_file": "originals/return_train_leg1_arrival.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "c5783f9916598c3108de254535805dca891cf1f8681158c7a392a1920928eba5",
+      "inspection": "Viewed original unmodified PNG; no crop, redraw or enhancement."
+    },
+    {
+      "capture_key": "metro_transfer_leg1_arrival",
+      "visible": "Train seats, handholds, door framing and striped platform are visible; part of the owner appears outside the doorway.",
+      "limits": "The door frame partly obscures the owner and feet. Native transfer/alighting evidence comes from the raw receipt.",
+      "original_file": "originals/metro_transfer_leg1_arrival.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2039bd2bf537048045c38521b236adbd933f54fbe9bdf5dd434d36a3e22f1607",
+      "inspection": "Viewed original unmodified PNG; no crop, redraw or enhancement."
+    },
+    {
+      "capture_key": "metro_transfer_leg2_arrival",
+      "visible": "Train interior and adjacent striped platform are rendered.",
+      "limits": "A large interior pillar/window frame obscures most of the owner. This is limited visual context, not standalone alighting proof.",
+      "original_file": "originals/metro_transfer_leg2_arrival.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "c6e303f4dd4a81f4ec2be46a824ca48ab6e64a6d3a87334afdc0f3407e6501f7",
+      "inspection": "Viewed original unmodified PNG; no crop, redraw or enhancement."
+    },
+    {
+      "capture_key": "passenger_flight_leg1_arrival",
+      "visible": "Third-person owner stands on the striped airport platform beside a rendered white passenger aircraft; fuselage, wing and engine are visible.",
+      "limits": "The still does not identify the paid native ticket, reproduce prior motion, or qualify private-charter/reload behavior.",
+      "original_file": "originals/passenger_flight_leg1_arrival.png",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ddc0a552c057121c761c8892cb9b7e2d7061a82b20903a7736bb81c3080717ce",
+      "inspection": "Viewed original unmodified PNG; no crop, redraw or enhancement."
+    }
+  ],
+  "preservation": {
+    "original_files": 8,
+    "all_selected_members_match_original_zip_bytes": true,
+    "all_selected_png_hashes_match_raw_result": true,
+    "all_selected_png_dimensions_match_raw_result": true,
+    "reused_existing_original_blobs": [
+      "9f49cc701cb4256602616b6b8d5b656d15ff99bd",
+      "a5de3afaed80755af1f3ae101adc6cd5164d439e",
+      "fe6eac1581f0eb7bf87a0d3896da12698adc13e8"
+    ],
+    "log_scope": "diagnostic-latest.log.txt is the exact originally uploaded bounded scrubbed diagnostic tail, not the full native log.",
+    "not_included": [
+      "Full artifact ZIP",
+      "Other41 original screenshots",
+      "Full worlds",
+      "Runtime jars",
+      "Unrelated logs"
+    ],
+    "no_original_rewritten": true
+  },
+  "source_refs_changed": false,
+  "source_files_changed": false,
+  "new_native_run_performed": false
+}

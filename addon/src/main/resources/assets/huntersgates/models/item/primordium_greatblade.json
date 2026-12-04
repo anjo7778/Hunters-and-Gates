@@ -1,0 +1,6 @@
+{
+  "parent": "huntersgates:item/adamantite_greatsword",
+  "textures": {
+    "palette": "huntersgates:item/phase6/astralite_palette"
+  }
+}

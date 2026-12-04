@@ -1,0 +1,5 @@
+2026-12-03T19:00:41.5531241Z HEAD is now at 701f13f diagnostic: retain bounded actual server stacks during native flight stalls
+2026-12-03T19:00:41.5593688Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T19:00:41.5614804Z 701f13fb844b7a0dc68930edaa070f261a8297e0
+2026-12-03T19:02:57.1710527Z [19:02:56] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.259, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.259, --fml.neoFormVersion, 20240808.144430, --username, HG_Modern_Test, --width, 1280, --height, 720]
+2026-12-03T19:03:03.1722456Z [19:03:03] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.259, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --assetIndex, 17, --username, HG_Modern_Test, --width, 1280, --height, 720]

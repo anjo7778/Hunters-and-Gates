@@ -123,6 +123,23 @@ class FamilyResearchTests(unittest.TestCase):
             "assets:food/models/block/coffee_crop_age5",
             "assets:food/models/block/coffee_crop_age6",
             "assets:food/models/block/coffee_crop_age7",
+            "assets:huntersgates/phone/hunter_license.json",
+            "assets:huntersgates/phone/passport.json",
+            "assets:huntersgates/phone/bank_card.json",
+            "assets:huntersgates/phone/vehicle_key.json",
+            "assets:huntersgates/phone/smartwatch.json",
+            "assets:huntersgates/phone/hunter_scanner.json",
+            "assets:huntersgates/phone/gate_detector.json",
+            "assets:huntersgates/modern/ambulance_siren.ogg",
+            "assets:huntersgates/phone/device_palette.png",
+            "assets:huntersgates/immersion/textures/item/hunter_license.png",
+            "assets:huntersgates/immersion/models/item/gate_scanner.json",
+            "assets:huntersgates/immersion/textures/item/gate_scanner.png",
+            "assets:huntersgates/immersion/models/item/slumber_elixir.json",
+            "assets:huntersgates/immersion/textures/item/slumber_elixir.png",
+            "assets:huntersgates/immersion/models/item/advanced_gate_scanner.json",
+            "assets:huntersgates/immersion/textures/item/advanced_gate_scanner.png",
+            "assets:huntersgates/immersion/sounds/emergency/gate_warning.ogg",
         })
         for key in originals:
             self.assertEqual(research.verified_asset(ROOT, key, index)[1]["license"], "PROJECT-ORIGINAL")

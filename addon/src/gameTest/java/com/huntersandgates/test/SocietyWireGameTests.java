@@ -23,6 +23,56 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class SocietyWireGameTests {
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void nativeWorkshopActivationHonorsDefaultsAndOptOut(GameTestHelper helper) {
+        String key = "huntersgates.experimentalNativeWorkshops";
+        String previous = System.getProperty(key);
+        boolean nativeOwners = ModList.get().isLoaded("hunter_society") && ModList.get().isLoaded("slrforge");
+        try {
+            System.clearProperty(key);
+            helper.assertTrue(com.huntersandgates.society.commerce.WorkshopScheduler.enabled() == nativeOwners,
+                    "Ordinary workshops default on only with both actual native owners; absent runtimes remain disabled");
+            for (String value : List.of("true", "TRUE")) {
+                System.setProperty(key, value);
+                helper.assertTrue(com.huntersandgates.society.commerce.WorkshopScheduler.enabled() == nativeOwners,
+                        "The retained opt-in cannot override either missing native owner");
+            }
+            for (String value : List.of("false", "FALSE", "", "invalid")) {
+                System.setProperty(key, value);
+                helper.assertTrue(!com.huntersandgates.society.commerce.WorkshopScheduler.enabled(),
+                        "Explicit opt-out and malformed legacy property values remain disabled");
+            }
+        } finally {
+            if (previous == null) System.clearProperty(key); else System.setProperty(key, previous);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void wardrobePropPacketUsesOnlyBoundedCosmeticFields(GameTestHelper helper) {
+        var role=com.huntersandgates.immersion.WardrobeLook.Role.ASSOCIATION;
+        var uuid=UUID.randomUUID();
+        var expected=new com.huntersandgates.immersion.WardrobeNetwork.Update(42,uuid,
+                new com.huntersandgates.immersion.WardrobeLook(role,-1,com.huntersandgates.immersion.DutyKit.GATE_SCANNER));
+        var b=buffer(helper);
+        try {
+            com.huntersandgates.immersion.WardrobeNetwork.Update.CODEC.encode(b,expected);
+            helper.assertTrue(b.writerIndex()==23&&expected.equals(
+                    com.huntersandgates.immersion.WardrobeNetwork.Update.CODEC.decode(b))
+                    &&b.readableBytes()==0,"Only bounded role, color, prop and incarnation identity cross the wire");
+        } finally {b.release();}
+        for(int invalid:new int[]{255,com.huntersandgates.immersion.DutyKit.MINING_TOOL.ordinal()}){
+            var malformed=buffer(helper);
+            try {
+                malformed.writeVarInt(42);malformed.writeUUID(uuid);malformed.writeByte(role.ordinal());
+                malformed.writeInt(-1);malformed.writeByte(invalid);
+                rejects(helper,()->com.huntersandgates.immersion.WardrobeNetwork.Update.CODEC.decode(malformed),
+                        "Unknown or incompatible prop is rejected before client mutation");
+            } finally {malformed.release();}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void tournamentLimitLeaseUsesBoundedClientOnlyCodec(GameTestHelper helper) {
         UUID match = UUID.randomUUID();
         for (Rank cap : Rank.values()) {

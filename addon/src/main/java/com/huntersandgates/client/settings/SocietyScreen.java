@@ -69,6 +69,7 @@ public final class SocietyScreen extends Screen {
         font=CivicTypography.body();
         layout = new CivicLayout(width,height,true,79,16,true);
         int contentWidth=layout.width,left=layout.left;
+        // Facility counters retain their authenticated subset in the same desktop/compact navigation.
         navigation=new SocietyNavigation(layout,availablePages.size());
         for (int index=0;index<availablePages.size();index++) {
             Page choice=availablePages.get(index);
@@ -219,7 +220,7 @@ public final class SocietyScreen extends Screen {
         CivicTheme.background(graphics,width,height);
         String subtitle=snapshot==null?"Loading authenticated records":page.label()+"  •  "+section.label()+"  •  Society day "+snapshot.cycle()
                 +"  •  "+(snapshot.healthy()?"Connected":"Unavailable");
-        CivicTheme.header(graphics,font,layout.left,4,layout.width,facility.isEmpty()?"HUNTER SOCIETY · HUNTERS & GATES":facilityTitle,subtitle);
+        CivicTheme.header(graphics,font,layout.left,4,layout.width,facility.isEmpty()?"HUNTER SOCIETY • HUNTERS & GATES":facilityTitle,subtitle);
         if(layout.wide) CivicTheme.panel(graphics,layout.left,40,layout.railWidth,layout.bottom-40,false);
         else CivicTheme.tabBar(graphics,navigation.tabs);
         int top=navigation.bodyTop();

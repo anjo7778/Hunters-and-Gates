@@ -89,6 +89,16 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
      */
     public NativeGrowthState observe(long sessions, long observedRaids, long observedWins,
                                      int gateRank, boolean mayGrow) {
+        return observe(sessions, observedRaids, observedWins, gateRank, mayGrow, true);
+    }
+
+    /**
+     * Reawakening permission is independent of earned human rank growth. When
+     * disabled, outcomes at a locked ceiling are still consumed and cannot
+     * be replayed as eligible reawakening events later.
+     */
+    public NativeGrowthState observe(long sessions, long observedRaids, long observedWins,
+                                     int gateRank, boolean mayGrow, boolean mayReawaken) {
         validateCounters(sessions, observedRaids, observedWins);
         if (gateRank < 0 || gateRank > 9) throw new IllegalArgumentException("Invalid native gate rank");
         if (sessions < trainingSessions || observedRaids < raids || observedWins < wins) return this;
@@ -137,7 +147,7 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                     && nextGrowth.unlockedCeiling() != nextGrowth.potentialCeiling();
             boolean eligible = !raid || (consumedRaids == observedRaids
                     && gateRank >= Math.min(nextGrowth.currentRank().ordinal() + 1, 6));
-            if (locked && eligible && awakens(nextSequence, raid)) {
+            if (mayReawaken && locked && eligible && awakens(nextSequence, raid)) {
                 // A reawakening event unlocks capacity only. Its training award
                 // is discarded; later native outcomes must earn the next rank.
                 nextGrowth = nextGrowth.unlockCapacity();
@@ -147,6 +157,17 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         }
         return with(nextGrowth, consumedTraining, consumedRaids, consumedWins,
                 lastEvaluationCycle, nextSequence);
+    }
+
+    /**
+     * Routine evaluation respects an eligible low-profile Hunter's choice only
+     * for a bounded interval. Explicit authoritative reassess() is unchanged.
+     */
+    public NativeGrowthState routineReassess(long cycle, boolean lowProfilePreference) {
+        if (cycle < 0) throw new IllegalArgumentException("Negative native evaluation cycle");
+        if (com.huntersandgates.immersion.RankConcealmentPolicy.suppresses(
+                growth,lowProfilePreference,lastEvaluationCycle,cycle)) return this;
+        return reassess(cycle);
     }
 
     /** Refresh public registration after seven native simulation cycles. */

@@ -1,0 +1,7 @@
+# Real native Mana Anvil acceptance
+
+The two-slot correction introduces 51 native recipe stages for 26 final products. The new nativeTwoSlotAnvilProducesSwordAndInfusedArmor GameTest physically places the exact Mana Anvil and adjacent Mana Pylon, uses a real native S mana crystal to power them, switches modes through the actual native menu's cycle button, and observes ordinary block-entity ticking. The test requires the real station's two input slots and separate pattern/output slots.
+
+Four timed stages use actual packed ingredients: Argentite Sword (two ingots in one slot and native D handle in the other), Mithril chestplate blank (eight ingots in one slot plus native chestplate pattern), Runefrost infused C lining (native lining and Frost Crystal), and final Runefrost chestplate (the actual collected blank and infused lining). Every stage checks exact elapsed native processing time, ingredient consumption, mana debit, native pattern retention, and output extraction. The final material balance requires precisely the collected sword and armor piece without unused intermediates or repeated output. No direct mana-field writes, direct recipe assembly calls, custom station or injected finished intermediate. This is representative physical evidence, not proof of all higher-rank station cycles. New test awaits CI; exact donor slot and pattern behavior must be confirmed by that run.
+
+The previous native alloying run remains verified. No release or main merge.

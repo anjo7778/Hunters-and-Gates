@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "derived_compile_and_link_review",
+  "status": "passed",
+  "source_commit": "598193634fbe7c1ba06d3a10f0530d094d333bd5",
+  "source_tree": "aedafd76ba2b344b3ee42386b5d415cb5683930e",
+  "production_base": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "run_id": 47174183746,
+  "job_id": 144495415027,
+  "artifact": {
+    "id": 15758699225,
+    "bytes": 5031,
+    "sha256": "3b1ff732b27d85dae2396d403820862dab5ea381e76d217174936cecd1765ff0"
+  },
+  "actual_sequence": [
+    "2026-12-03T18:30:33.7509485Z Linked 161 GameTest holders in pack-cities-transport-society-no-tacz using isolated compiled output.",
+    "2026-12-03T18:30:44.9062794Z Linked 102 GameTest holders in pack-cities-transport-no-society-no-tacz using isolated compiled output.",
+    "2026-12-03T18:30:45.0710171Z Separate output directories retain the full helper/fixture and contain no implicit absent-profile Society holder/helper.",
+    "2026-12-03T18:30:57.9982350Z Linked 161 GameTest holders in pack-cities-transport-society-no-tacz using isolated compiled output."
+  ],
+  "full_before_holders": 161,
+  "without_society_holders": 102,
+  "full_after_holders": 161,
+  "explicit_absence_assertion_before_restoration": true,
+  "minecraft_launched": false,
+  "independent_recompilation": false,
+  "post_restore_snapshot_is_not_absence_compile_proof": true,
+  "original_files": [
+    {
+      "name": "original-artifact.zip",
+      "bytes": 5031,
+      "git_blob": "63102f036b720104866d674c6e1ac8864de20f3b",
+      "sha256": "3b1ff732b27d85dae2396d403820862dab5ea381e76d217174936cecd1765ff0"
+    },
+    {
+      "name": "source.json",
+      "bytes": 1942,
+      "git_blob": "33328bf342b233ea8725720b745cdb20a53bc3e9",
+      "sha256": "db6eeb4d8519b6b92bd8ba91054b72b9c5eb58164a9fd92a97a3023ea7a87242"
+    },
+    {
+      "name": "full-before.log",
+      "bytes": 16432,
+      "git_blob": "f53cf226b058104a094a5c71a3ab5950c6244dc0",
+      "sha256": "a0bd252c000e4551de224bc3553f99f3dcfb26e142b50b49ba99f18e3c67a8bd"
+    },
+    {
+      "name": "without-society.log",
+      "bytes": 1471,
+      "git_blob": "2aec2c1e67996f8bfd718107521587f60a76a46a",
+      "sha256": "a2fbd25250342d58a09316bb7398a555deee08f4de196bc4388f8dca1debb94c"
+    },
+    {
+      "name": "full-after.log",
+      "bytes": 1351,
+      "git_blob": "d4e5ffb1bf07758f531c8d3b4345905a10177581",
+      "sha256": "a9e2c25118a95d0aaf98edc91c77bf018253cfb996ca5d76e772b4b5f55498be"
+    }
+  ],
+  "full_decoded_original_job_log_blob": "5edda788ca9b63dc98a027cb20fcce7902227b00",
+  "canonical_port": {
+    "addon/build.gradle": "a65c598e05f3a311d33adeb62f7222326dd9e2f7",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java": "66ebfe6e1cf997f74af0f61d9f50ab59cd2f6173",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeWeaponFundsObservation.java": "95e206e8d03842da0044cbbc106c5ca6dc94e40f",
+    ".github/workflows/modern-world.yml": "f495fd783966d49ecf7370ae989bd74f3d716033"
+  },
+  "scope": "Exact reviewed four-file observation/isolation port; no economy fix or later-tree acceptance claim"
+}

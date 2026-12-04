@@ -1,0 +1,7 @@
+# Young Dragon native prototype
+
+The command-only Young Dragon now has its own entity ID, attribute registration, native FlyingMoveControl and FlyingPathNavigation, aerial roaming goal, and the shared timed melee controller. It uses 140 vanilla health, 12 attack damage, 8 armor, 0.30 flying speed and 3.6-block center-distance attack reach, pending SLR balance. Its headbutt follows the reviewed 24-tick source animation duration and provisional 12-tick impact. No fire breath, boss phase, natural spawning, native gate assignment, loot or XP reward is enabled.
+
+The optional source-derived development resource pack provides the original 4,562-triangle dragon and 7,344-triangle orc meshes. Both renderers use the bounded loader when the exact canonical mesh and atlas hashes match; otherwise they use temporary native geometry. No original large rig is bundled into the production addon. Model scale, wing collision and orientation, actual aerial movement, target pursuit, attack alignment and resource-pack rendering need in-game verification. GameTests now cover dragon registration, flight-controller types and a real nearby native damage event; they do not establish flight pathfinding success. The current source must compile and pass CI before use.
+
+Once verified in the matching isolated development build, the test commands are /summon huntersgates:orc_warrior and /summon huntersgates:young_dragon. No main merge or pack promotion.

@@ -24,7 +24,9 @@ public final class TransportCodec {
         Options o = state.options; CompoundTag options = new CompoundTag(); options.putInt("density", o.trafficDensity());
         options.putBoolean("international", o.internationalTravel()); options.putBoolean("skip", o.skipTravel());
         options.putBoolean("fuel", o.fuel()); options.putBoolean("maintenance", o.maintenance());
-        options.putBoolean("licenses", o.licenses()); options.putBoolean("theft", o.theft()); root.put("options", options);
+        options.putBoolean("licenses", o.licenses()); options.putBoolean("theft", o.theft());
+        if(state.passportChecks)options.putBoolean("passports",true);
+        root.put("options", options);
         ListTag routes = new ListTag();
         for (Route r : state.routes.values()) {
             CompoundTag t = new CompoundTag(); t.putString("id", r.id()); t.putString("origin", r.origin());
@@ -70,7 +72,8 @@ public final class TransportCodec {
         exact(root, "schema", "clock", "changes", "cycle", "cursor", "options", "routes", "trips", "vehicles", "refunds", "revenue", "closed");
         if(!CLOCK.equals(string(root,"clock",64)))throw new IllegalArgumentException("Unsupported transport clock");
         TransportState state = new TransportState(); state.changes = number(root, "changes"); state.workCycle = number(root, "cycle"); state.cursor = integer(root, "cursor");
-        CompoundTag o = compound(root, "options"); exact(o, "density", "international", "skip", "fuel", "maintenance", "licenses", "theft");
+        CompoundTag o = compound(root, "options"); exactOptional(o,Set.of("passports"), "density", "international", "skip", "fuel", "maintenance", "licenses", "theft");
+        state.passportChecks=o.contains("passports")&&bool(o,"passports");
         state.options = new Options(integer(o, "density"), bool(o, "international"), bool(o, "skip"), bool(o, "fuel"), bool(o, "maintenance"), bool(o, "licenses"), bool(o, "theft"));
         for (Tag raw : list(root, "routes", Tag.TAG_COMPOUND, TransportState.MAX_ROUTES)) {
             CompoundTag t = (CompoundTag) raw; exact(t, "id", "origin", "destination", "mode", "country", "distance", "fare", "duration", "interval", "status", "proof", "roads");
@@ -116,8 +119,11 @@ public final class TransportCodec {
                 || state.routes.size() > TransportState.MAX_ROUTES || state.trips.size() > TransportState.MAX_TRIPS
                 || state.vehicles.size() > TransportState.MAX_VEHICLES || state.refunds.size() > TransportState.MAX_TRIPS
                 || state.revenue.size() > 32 || state.closedRoadEdges.size() > 16_384) throw new IllegalArgumentException("Transport bound exceeded");
-        var active = new HashSet<Actor>(); var entities = new HashSet<UUID>();
+        var active = new HashSet<Actor>(); var entities = new HashSet<UUID>();var activeClinicians=new HashSet<UUID>();
         for (Trip trip : state.trips.values()) {
+            if(trip.medicalDispatch()&&!TransportState.medicalItinerary(trip.routes().stream().map(state::route).toList())
+                    ||!trip.medicalDispatch()&&trip.routes().stream().anyMatch(MedicalPickup::privateRoute))
+                throw new IllegalArgumentException("Invalid saved medical dispatch itinerary");
             long cost = 0, unearned = 0; String previous = trip.origin();
             for (int i = 0; i < trip.routes().size(); i++) {
                 Route route = state.routes.get(trip.routes().get(i));
@@ -129,6 +135,8 @@ public final class TransportCodec {
                     || trip.terminal() && trip.refundable() != 0 || !trip.terminal() && trip.refundable() != unearned)
                 throw new IllegalArgumentException("Invalid ticket escrow or progress");
             if (!trip.terminal() && !active.add(trip.actor())) throw new IllegalArgumentException("Duplicate active traveler");
+            if(!trip.terminal()&&trip.clinician()!=null&&!activeClinicians.add(trip.clinician()))
+                throw new IllegalArgumentException("Duplicated active ambulance clinician");
             if (trip.materialized()) {
                 Vehicle vehicle = state.vehicles.get(trip.vehicle());
                 if (vehicle == null || !TransportState.shared(vehicle) && !trip.id().equals(vehicle.trip()) || vehicle.status() != VehicleStatus.TRAVELLING)

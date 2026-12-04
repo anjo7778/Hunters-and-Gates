@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "command": "python -m unittest discover -s tests -v",
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "integrated_main": "c5a29912ba7190cb4eb03986d059df53b72979d3",
+  "tests": 826,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "seconds": 104.946,
+  "original_output_bytes": 144336,
+  "original_output_sha256": "8d29aa8d3bb90798a3af5e80b0b6839ae027f4c5c2a4c056bbce6aff3ab33239",
+  "scope": "Pure Python/tooling regression on the assembled uncommitted candidate; before the later Babylon failure-only observation and rendered evidence port. No Java/Minecraft process, final-tree native acceptance or release/activation claim.",
+  "selected_changed_source_files": [
+    {
+      "path": "manifest.json",
+      "bytes": 1236,
+      "sha256": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f",
+      "git_blob": "d94f8a243f0aac7908213597e0fe888dfcebd6e0"
+    },
+    {
+      "path": "pack.lock.json",
+      "bytes": 5864,
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    },
+    {
+      "path": "tests/test_npc_aegis_evidence.py",
+      "bytes": 27770,
+      "sha256": "acee0c07e7f3b9f92104a98dcda96b9974399fec4dad43b7637a867b83bf2960",
+      "git_blob": "5c0232a8905956b25eed782d81aeafde14b392a2"
+    },
+    {
+      "path": "tools/migrate_wukong_staff_runtime.mjs",
+      "bytes": 16424,
+      "sha256": "0a737deec3c4eee13ceeb8f99e8fadcdd9b5ac352b4a02f6f2a46354cd388804",
+      "git_blob": "846f926548f207ca3852d962bad8c47d836db014"
+    },
+    {
+      "path": "tools/wukong_provider.py",
+      "bytes": 21848,
+      "sha256": "b4753ec6e5fb6f6cd56c5f63e52bfb9f8bced6a41c404d0b8257c45a03a85bac",
+      "git_blob": "460db018acdf82d3e196d72561cd38ca0da7f8e6"
+    },
+    {
+      "path": "tests/test_wukong_migration_paths.py",
+      "bytes": 6000,
+      "sha256": "6665782402d39d61ab9a1d3d58ee49f9d1ae48979ad92d27138c0e97d98938f7",
+      "git_blob": "1d71fc1b7b5d2d9f40c70a7188d3ddbd56258d7f"
+    },
+    {
+      "path": "tests/fixtures/wukong_staff_source_inventory.json",
+      "bytes": 13968,
+      "sha256": "8b410bbcf145d50412dc7bf0a30c67d9daa421f9911d0983d7ba209b8b50a289",
+      "git_blob": "a89eb07b0e82c9f676013160b24ac9b4c52fa0e6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "bytes": 78812,
+      "sha256": "38e6718a44c79f6471d62055d4684f362abb614530ac9762a883100b9b032121",
+      "git_blob": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "bytes": 9794,
+      "sha256": "2e2175619f1ce56aee4c7b251f26f31c0ad4343a68b2a409924d45f7de8001c1",
+      "git_blob": "32787084b16e73a01f67352abb9498efe1f2cf2e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "bytes": 14031,
+      "sha256": "cf9d6431f54abc1e742f23bc29f9168760772ffb26d15b4162932758c277fc06",
+      "git_blob": "b813a43991c8d0c13581cf769e6fcd1c013baf17"
+    }
+  ],
+  "test_execution_date": "2026-12-03"
+}

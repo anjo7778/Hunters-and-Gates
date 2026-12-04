@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    {
+      "item": "huntersgates:mana_crystal_ss"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:warheart_band",
+    "count": 1
+  }
+}

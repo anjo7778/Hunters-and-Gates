@@ -9,8 +9,8 @@ import com.huntersandgates.currency.WorldCredits;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 
-/** One Credits authority; pending commerce payments remain owned by their existing escrow. */
-final class PhoneBankService {
+/** The saved public currency authority pays existing commerce escrow; private System Gold stays separate. */
+public final class PhoneBankService {
     private PhoneBankService() {}
     private static PhoneBank.Quote quote(ServerPlayer viewer, SocietyServicesState services) {
         var id = viewer.getUUID();
@@ -18,14 +18,18 @@ final class PhoneBankService {
                 .filter(p -> p.owner.equals(CommerceState.Owner.player(id)))
                 .map(p -> new PhoneBank.Receipt(id, p.id, p.amount, p.reason)).toList());
     }
-    static PhoneBank.View open(ServerPlayer viewer, SocietyServicesState services) {
+    static PhoneBank.View refreshed(ServerPlayer viewer,SocietyServicesState services,String message){
+        if (services == null || !WorldCredits.available(viewer)) return PhoneCredits.snapshot(viewer);
+        return PhoneBank.view(quote(viewer,services),null,message);
+    }
+    public static PhoneBank.View open(ServerPlayer viewer, SocietyServicesState services) {
         CountryServer.requireThread(viewer.getServer());
         if (services == null || !WorldCredits.available(viewer)) return PhoneCredits.snapshot(viewer);
         var quote = quote(viewer, services);
         return PhoneBank.view(quote, PhoneBankSessions.issue(viewer, quote),
                 WorldCredits.unitLabel(viewer) + " account. Pending proceeds remain in existing escrow until collected.");
     }
-    static PhoneBank.View collect(ServerPlayer viewer, UUID token) {
+    public static PhoneBank.View collect(ServerPlayer viewer, UUID token) {
         CountryServer.requireThread(viewer.getServer());
         var lease = PhoneBankSessions.consume(viewer, token);
         if (lease == null) return PhoneBank.unavailable("Collection request expired or already used. Reopen your phone.");
@@ -40,6 +44,6 @@ final class PhoneBankService {
         if (!lease.permits(viewer.getUUID(), token, viewer.server.overworld().getGameTime(), current))
             return PhoneBank.view(current, null, "Balance or proceeds changed, or quote expired. Reopen your phone to review.");
         var result = CommerceService.claimProceeds(viewer, SocietyServices.nativeData(viewer.getServer()), services.commerce());
-        return PhoneBank.view(quote(viewer, services), null, com.huntersandgates.society.WorldCurrencyLabels.forCurrency(result.message(), WorldCredits.displaysCredits(viewer)));
+        return PhoneBank.view(quote(viewer, services), null, result.message());
     }
 }

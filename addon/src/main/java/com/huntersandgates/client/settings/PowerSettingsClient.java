@@ -71,6 +71,7 @@ public final class PowerSettingsClient {
         CountryClient.stageCreation(screen, access);
         com.huntersandgates.food.client.FoodCreationClient.stage(screen, access);
         com.huntersandgates.currency.client.CurrencyCreationClient.stage(screen, access);
+        SocietyCreationClient.stage(screen, access);
     }
 
     public static void cancelCreation(CreateWorldScreen screen) {
@@ -79,6 +80,7 @@ public final class PowerSettingsClient {
         CountryClient.cancelCreation(screen);
         com.huntersandgates.food.client.FoodCreationClient.cancel(screen);
         com.huntersandgates.currency.client.CurrencyCreationClient.cancel(screen);
+        SocietyCreationClient.cancel(screen);
     }
 
     static void read(PowerSettingsScreen screen) {

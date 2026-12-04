@@ -1,0 +1,153 @@
+{
+  "kind": "independent_read_only_activation_preparation_review",
+  "status": "no_material_issue_found",
+  "preparation_commit": "800057b123c03a28e0cff820d4c59fc52da4acdc",
+  "preparation_tree": "566f4a02879e13060ec515b4386d8f937527d673",
+  "sole_parent": "4809ae39e9b6a9d8835d8b7fbc6500a818ee91e4",
+  "parent_tree": "46dc9c3268be411b7dd28616564f0d1e3d5f7649",
+  "complete_remote_trees_untruncated": true,
+  "old_non_tree_entries": 3801,
+  "new_non_tree_entries": 3802,
+  "unchanged_non_tree_entries": 3793,
+  "delta": [
+    {
+      "path": "diagnostics/phase6-alpha2-activation-prep/CHECKPOINT.md",
+      "before": "23a6b9bc5a9376ad7ad34bc0ef20b5b32409d472",
+      "after": "fda007c06be528298a814424030894d9171bfa2b"
+    },
+    {
+      "path": "diagnostics/phase6-alpha2-activation-prep/README.md",
+      "before": "4896b1ee3ff92bf9f98d4cd5e65950f2db6cdb22",
+      "after": "df7e24c8dd052ef5f6ea97374bed22c36f791f60"
+    },
+    {
+      "path": "diagnostics/phase6-alpha2-activation-prep/base/manifest.json",
+      "before": "33cca899e38de823bf09070c4151d2dcda6f648b",
+      "after": "d94f8a243f0aac7908213597e0fe888dfcebd6e0"
+    },
+    {
+      "path": "diagnostics/phase6-alpha2-activation-prep/base/pack.lock.json",
+      "before": "531df55ca697fb4adb4a47d167181c62f5143e6b",
+      "after": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+    },
+    {
+      "path": "diagnostics/phase6-alpha2-activation-prep/finalize_activation.py",
+      "before": "afd3216c7012f8f2bfe6f432146ee14764acc50c",
+      "after": "7ad915d9e384c59e12f93d8024312af5f74a9272"
+    },
+    {
+      "path": "diagnostics/phase6-alpha2-activation-prep/incomplete/pack.lock.incomplete.json",
+      "before": "e43afef71906b2d2eefbfb411f5bb92525655dd6",
+      "after": "21102e72e41d11de3aac81d06615753bf83bc6d3"
+    },
+    {
+      "path": "diagnostics/phase6-alpha2-activation-prep/provenance.json",
+      "before": "c7792efe67b034ff6e23f72f21386b0e7fcb1f22",
+      "after": "34ccaae7e74e16221b6a5dd14449499419109e36"
+    },
+    {
+      "path": "diagnostics/phase6-alpha2-activation-prep/runtime-additions.INCOMPLETE.patch",
+      "before": "926afdda4dccc726026be221dce9622719ac0d68",
+      "after": "c43f532f46e2491413a436385e92f2f72873856a"
+    },
+    {
+      "path": "diagnostics/phase6-alpha2-activation-prep/alpha1-baseline-reconciliation.json",
+      "before": null,
+      "after": "b8f08d20f5a7b0e5998b4264c773fd4d1af0ad27"
+    }
+  ],
+  "all_changes_within_diagnostic_preparation": true,
+  "local_preparation_files_checked_against_remote_git_blob_ids": 20,
+  "main_before": "afc794a1a461afb365ed6c3cde3124da83328d0f",
+  "main_after": "c5a29912ba7190cb4eb03986d059df53b72979d3",
+  "candidate_definition_bytes_equal_actual_main": true,
+  "preserved_cf_records": 10,
+  "preserved_override_files": 6,
+  "planned_schema": 3,
+  "planned_installed_archives": {
+    "curseforge": 13,
+    "external": 2,
+    "first_party": 1,
+    "total": 16
+  },
+  "all_five_added_records_equal_current_addon_dependencies": true,
+  "dependency_pins_unchanged_from_parent": true,
+  "vendor_helpers_byte_identical_to_parent_and_current_canonical_tools": true,
+  "finalizer_change": "Only two error-message references changed from alpha.7 to active; executable predicates unchanged.",
+  "main_delta": [
+    "M\tmanifest.json",
+    "M\tpack.lock.json"
+  ],
+  "active_pin": {
+    "name": "Hunters & Gates powers",
+    "repository": "anjo7778/Hunters-and-Gates",
+    "modId": "huntersgates",
+    "version": "0.6.0-alpha.1",
+    "tag": "huntersgates-v0.6.0-alpha.1",
+    "filename": "huntersgates-0.6.0-alpha.1.jar",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.6.0-alpha.1/huntersgates-0.6.0-alpha.1.jar",
+    "size": 16887087,
+    "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+    "side": "both"
+  },
+  "delivery_helpers": {
+    "packlib.py": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+    "patch_automobility.py": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b"
+  },
+  "baseline_files": {
+    "manifest.json": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f",
+    "pack.lock.json": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"
+  },
+  "preserved_overrides": {
+    "overrides/config/fml.toml": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7",
+    "overrides/config/neoforge-client.toml": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0",
+    "overrides/config/neoforge-common.toml": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4",
+    "overrides/config/neoforge-server.toml": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f",
+    "overrides/config/slrdungeons-common.toml": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1",
+    "overrides/config/hunter_society/skin_library.json": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+  },
+  "additions": [
+    {
+      "name": "The Lost Cities",
+      "projectID": 269024,
+      "fileID": 9730707,
+      "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b",
+      "size": 1433676
+    },
+    {
+      "name": "Minecraft Transit Railway",
+      "projectID": 266707,
+      "fileID": 8371973,
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "size": 110673298
+    },
+    {
+      "name": "Curios API",
+      "projectID": 309927,
+      "fileID": 6529130,
+      "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+      "size": 410690
+    },
+    {
+      "name": "Automobility",
+      "projectID": 658286,
+      "fileID": null,
+      "sha256": "ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e",
+      "size": 1238327
+    },
+    {
+      "name": "Simple Planes",
+      "projectID": 388908,
+      "fileID": null,
+      "sha256": "7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1",
+      "size": 904148
+    }
+  ],
+  "release_pin": "Incomplete draft retains the actual current alpha.1 first-party record. No alpha.2 pin has been fabricated.",
+  "execution_scope": "Read-only Git tree/blob/content/structural comparison only. No finalizer, installer, native JVM, compatibility run, Windows delivery, CI dispatch or new tests performed.",
+  "limitations": [
+    "This is offline preparation only, not an accepted or installable alpha.2 candidate.",
+    "Finalization still requires the actual published alpha.2 JAR SHA256, byte size and native metadata, then all separate activation gates.",
+    "The preparation checkpoint does not change root pack definitions or current main."
+  ]
+}

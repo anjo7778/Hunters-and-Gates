@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.currency.WorldCredits;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.aircraft.SimplePlanesAdapter;
 import com.huntersandgates.transport.service.TransportState.*;
@@ -81,9 +82,9 @@ public final class PrivateAircraftService {
         UUID id = UUID.randomUUID(), nativeId = UUID.nameUUIDFromBytes(("vehicle:" + id).getBytes(StandardCharsets.UTF_8));
         var vehicle = new Vehicle(id, owner, model, facility.id(), VehicleStatus.STORED, nativeId, null, null, -1,
                 offer.price(), true, Set.of(), 0, 100, "");
-        if (!TransportService.spend(player.server, owner, offer.price())) return fail("The shared owner account needs " + offer.price() + " gold.");
+        if (!TransportService.spend(player.server, owner, offer.price())) return fail("The shared owner account needs " + offer.price() + " " + WorldCredits.unitLabel(player) + ".");
         state.registerVehicle(vehicle); state.revenue.merge(facility.countryId(), offer.price(), Math::addExact); state.changed(); SocietyServices.changed(player.server);
-        return ok("Aircraft registered for " + offer.price() + " gold. Collect it here with its native engine, sixteen coal, passenger seats and chest installed.", id);
+        return ok("Aircraft registered for " + offer.price() + " " + WorldCredits.unitLabel(player) + ". Collect it here with its native engine, sixteen coal, passenger seats and chest installed.", id);
     }
     public static TransportService.TripResult collect(ServerPlayer player, UUID id) {
         CountryServer.requireThread(player.server); if (!enabled()) return fail("The native private aircraft service is unavailable.");
@@ -116,23 +117,56 @@ public final class PrivateAircraftService {
             return fail("The saved native aircraft cannot be restored safely; its original parts and contents remain preserved.");
         }
     }
+    /** Read-only admission for the native storage action, shared by the
+     * phone and physical store operation. Never capture or publish a new body. */
+    public static boolean canStore(ServerPlayer player, UUID id, String facilityId) {
+        CountryServer.requireThread(player.server);
+        if(!enabled()||player.serverLevel()!=player.server.overworld())return false;
+        var level=player.serverLevel();var state=TransportService.state(player.server);
+        var vehicle=state==null?null:state.vehicle(id);
+        var facility=InfrastructureServer.facility(level,facilityId).orElse(null);
+        if(vehicle==null||!supported(vehicle.model())||!VehicleOwnershipService.mayManage(player,vehicle)
+                ||vehicle.trip()!=null||vehicle.status()!=VehicleStatus.PARKED&&vehicle.status()!=VehicleStatus.RENTED
+                ||facility==null||!supports(vehicle.model(),facility)||!mayUseFacility(player,facility)
+                ||vehicle.renter()!=null&&!facilityId.equals(vehicle.garage()))return false;
+        var raw=level.getEntity(vehicle.entityId());
+        return raw instanceof PlaneEntity plane&&managed(plane)&&current(level,plane,vehicle)
+                &&(player.distanceToSqr(plane)<=16*16||atFacility(player,facility))
+                &&plane.getPassengers().isEmpty()&&SimplePlanesAdapter.stoppedOnGround(plane)
+                &&plane.position().distanceToSqr(collectionPosition(facility))<=12*12;
+    }
     public static TransportService.TripResult store(ServerPlayer player, UUID id, String facilityId) {
         CountryServer.requireThread(player.server); if (!enabled()) return fail("The native private aircraft service is unavailable.");
         var level = player.serverLevel(); var state = TransportService.state(player.server); var vehicle = state == null ? null : state.vehicle(id);
         var facility = InfrastructureServer.facility(level, facilityId).orElse(null);
-        if (vehicle == null || !supported(vehicle.model()) || !VehicleOwnershipService.mayManage(player, vehicle) || vehicle.trip() != null
-                || vehicle.status() != VehicleStatus.PARKED && vehicle.status() != VehicleStatus.RENTED
-                || facility == null || !supports(vehicle.model(), facility) || !mayUseFacility(player, facility)
-                || vehicle.renter() != null && !facilityId.equals(vehicle.garage())) return fail("Store an owned or rented aircraft at an authorized compatible air facility.");
-        Entity raw = level.getEntity(vehicle.entityId());
-        if (!(raw instanceof PlaneEntity plane) || !current(level, plane, vehicle) || player.distanceToSqr(plane) > 16 * 16 && !atFacility(player, facility)
-                || !plane.getPassengers().isEmpty() || !SimplePlanesAdapter.stoppedOnGround(plane)
-                || plane.position().distanceToSqr(collectionPosition(facility)) > 12 * 12)
-            return fail("Land at the collection apron, stop the native engine and let every passenger leave before storage.");
+        if(!canStore(player,id,facilityId))return fail("Land at the authorized collection apron, stop the native engine and let every passenger leave before storage.");
+        var plane=(PlaneEntity)level.getEntity(vehicle.entityId());
         String nativeData = SimplePlanesAdapter.capture(plane).toString();
         var stored = copy(vehicle, facilityId, VehicleStatus.STORED, nativeData, distance(plane, vehicle), SimplePlanesAdapter.condition(plane));
         state.registerVehicle(stored); discard(plane); SocietyServices.changed(player.server);
         return ok("Aircraft, native fuel, installed upgrades and chest contents stored together.", id);
+    }
+    private static long repairCost(Vehicle vehicle,CompoundTag data){
+        int maximum=data.getInt("max_health"),health=data.getInt("health");
+        if(maximum<1||maximum>1000||health<1||health>maximum)return -1;
+        if(health==maximum)return 0;
+        int condition=Math.clamp(Math.round(100F*health/maximum),0,100);
+        return Math.max(1,vehicle.purchasePrice()*(100-condition)/500);
+    }
+    public static long repairQuote(ServerPlayer player,UUID id){
+        CountryServer.requireThread(player.server);
+        if(!enabled()||player.serverLevel()!=player.server.overworld())return -1;
+        var state=TransportService.state(player.server);var vehicle=state==null?null:state.vehicle(id);
+        var facility=vehicle==null?null:InfrastructureServer.facility(player.serverLevel(),vehicle.garage()).orElse(null);
+        if(vehicle==null||!supported(vehicle.model())||!VehicleOwnershipService.mayManage(player,vehicle)
+                ||vehicle.status()!=VehicleStatus.STORED||vehicle.trip()!=null||vehicle.renter()!=null
+                ||facility==null||!supports(vehicle.model(),facility)||!mayUseFacility(player,facility)||!atFacility(player,facility))return -1;
+        try{return vehicle.nativeData().isEmpty()?0:repairCost(vehicle,TagParser.parseTag(vehicle.nativeData()));}
+        catch(Exception malformed){return -1;}
+    }
+    public static TransportService.TripResult repairQuoted(ServerPlayer player,UUID id,long expected){
+        if(expected<1||repairQuote(player,id)!=expected)return fail("The exact aircraft repair quote changed; no charge.");
+        return repair(player,id);
     }
     public static TransportService.TripResult repair(ServerPlayer player, UUID id) {
         CountryServer.requireThread(player.server); if (!enabled()) return fail("The native private aircraft service is unavailable.");
@@ -144,17 +178,16 @@ public final class PrivateAircraftService {
             return fail("Repair a stored owned aircraft at its authorized air facility; a salvaged wreck cannot recreate its lost parts.");
         if (vehicle.nativeData().isEmpty()) return ok("This new aircraft is already in full native condition.", id);
         try {
-            var data = TagParser.parseTag(vehicle.nativeData()); int maximum = data.getInt("max_health"), health = data.getInt("health");
-            if (maximum < 1 || maximum > 1000 || health < 1 || health > maximum) return fail("The saved native health record cannot be repaired safely.");
-            if (health == maximum) return ok("The aircraft is already in full native condition.", id);
-            int condition = Math.clamp(Math.round(100F * health / maximum), 0, 100);
-            long fee = Math.max(1, vehicle.purchasePrice() * (100 - condition) / 500);
-            data.putInt("health", maximum);
+            var data = TagParser.parseTag(vehicle.nativeData());
+            long fee=repairCost(vehicle,data);
+            if(fee<0)return fail("The saved native health record cannot be repaired safely.");
+            if(fee==0)return ok("The aircraft is already in full native condition.",id);
+            data.putInt("health",data.getInt("max_health"));
             var repaired = copy(vehicle, vehicle.garage(), VehicleStatus.STORED, data.toString(), vehicle.odometer(), 100);
             if (state.changes() > Long.MAX_VALUE - 3 || state.revenue(facility.countryId()) > TransportState.MAX_MONEY - fee
-                    || !TransportService.spend(player.server, vehicle.owner(), fee)) return fail("The native aircraft repair costs " + fee + " gold from the registered owner account.");
+                    || !TransportService.spend(player.server, vehicle.owner(), fee)) return fail("The native aircraft repair costs " + fee + " " + WorldCredits.unitLabel(player) + " from the registered owner account.");
             state.registerVehicle(repaired); state.revenue.merge(facility.countryId(), fee, Math::addExact); state.changed(); SocietyServices.changed(player.server);
-            return ok("Repaired native aircraft health for " + fee + " gold; fuel, installed upgrades and cargo are unchanged.", id);
+            return ok("Repaired native aircraft health for " + fee + " " + WorldCredits.unitLabel(player) + "; fuel, installed upgrades and cargo are unchanged.", id);
         } catch (Exception malformed) { return fail("The original native aircraft record is preserved; its health could not be repaired safely."); }
     }
     public static Status status(ServerPlayer player, UUID id) {
@@ -241,7 +274,7 @@ public final class PrivateAircraftService {
         for (var upgrade : List.copyOf(plane.upgrades.values())) { upgrade.onRemoved(); var part = upgrade.getItemStack(); if (!part.isEmpty()) plane.spawnAtLocation(part); }
     }
     private static long distance(PlaneEntity plane, Vehicle vehicle) { double value = plane.getPersistentData().getDouble(SimplePlanesAdapter.DISTANCE); return Double.isFinite(value) && value >= vehicle.odometer() && value < 1e15 ? (long)value : vehicle.odometer(); }
-    private static boolean atFacility(ServerPlayer player, InfrastructurePlan.Facility facility) {
+    public static boolean atFacility(ServerPlayer player, InfrastructurePlan.Facility facility) {
         return player.distanceToSqr(Vec3.atCenterOf(facility.entrance())) <= 24 * 24
                 || facility.footprint().contains(player.getBlockX(), player.getBlockZ()) && Math.abs(player.getY() - facility.groundY()) <= 18;
     }

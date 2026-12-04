@@ -1,6 +1,8 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.NativeSocietyCountryBridge;
+import com.huntersandgates.society.raid.NativeEmergencyTactics;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -20,6 +22,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.gate.EmergencyOperationsManager", remap = false)
 public abstract class HunterCountryEmergencyMixin {
+    @WrapMethod(method="resolveOne",remap=false,require=1)
+    private static void hg$contextualEmergency(MinecraftServer server,GuildSavedData guilds,
+            HunterSocietySavedData data,GuildOperationRecord incident,long cycle,boolean notifyPlayers,Operation<Void> original) {
+        NativeEmergencyTactics.resolve(server,guilds,data,incident,cycle,notifyPlayers,original);
+    }
+
     @Inject(method = "resolveOne", at = @At("HEAD"), cancellable = true)
     private static void hg$deferUnresolvedPolicy(MinecraftServer server, GuildSavedData guilds,
             HunterSocietySavedData data, GuildOperationRecord incident, long cycle,
@@ -33,7 +41,8 @@ public abstract class HunterCountryEmergencyMixin {
             target = "Lnet/solocraft/guild/GuildSavedData;allGuilds()Ljava/util/Collection;"))
     private static Collection<GuildData> hg$lawfulCandidates(GuildSavedData data, Operation<Collection<GuildData>> original,
                                                             @Local(argsOnly = true) UUID excludedGuild) {
-        return NativeSocietyCountryBridge.emergencyCandidates(original.call(data), excludedGuild);
+        return NativeEmergencyTactics.prefer(
+                NativeSocietyCountryBridge.emergencyCandidates(original.call(data), excludedGuild),excludedGuild);
     }
     @WrapOperation(method = "resolveOne", at = @At(value = "INVOKE",
             target = "Lcom/nexshey/huntersociety/data/HunterSocietySavedData;recordOperation(Lcom/nexshey/huntersociety/data/GuildOperationRecord;)V"))

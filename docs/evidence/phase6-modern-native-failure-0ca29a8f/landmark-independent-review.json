@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "independent_static_review",
+  "reviewer": "merge_client_acceptance",
+  "reviewed_at_utc": "2026-12-03T22:45:00Z",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "outcome": "no_material_blocker_in_reviewed_delta",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "bytes": 9794,
+      "git_blob": "32787084b16e73a01f67352abb9498efe1f2cf2e",
+      "sha256": "2e2175619f1ce56aee4c7b251f26f31c0ad4343a68b2a409924d45f7de8001c1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "bytes": 14031,
+      "git_blob": "b813a43991c8d0c13581cf769e6fcd1c013baf17",
+      "sha256": "cf9d6431f54abc1e742f23bc29f9168760772ffb26d15b4162932758c277fc06"
+    }
+  ],
+  "qualified_reader_reference": {
+    "commit": "f106179c843c8543ec42dd9dea96a71397ba0fbb",
+    "git_blob": "c6caa00cf4b19273cc30bee04a53ef7737b25c3d",
+    "sha256": "a4c112206bee87c229e4ac14efe3687063404381ccad1c89d44c4ca66d340798"
+  },
+  "checks": [
+    "The existing fixture has exactly one failure-only call when builds==0 and ticks>=2300, directly before its unchanged ticks<2300 assertion.",
+    "No helper construction, observation or I/O occurs on a passing path; snapshot completion cannot turn the already-failed bound into success.",
+    "All 25 columns, original geometry, successful completion predicates, cleanup and 2300/2400/2301 tick bounds remain unchanged.",
+    "Existing holder/future and ticket-map lookups do not request or join a future, load or force a chunk, schedule generation, mutate a ticket or change clocks.",
+    "Eight reader bodies (holder, future, read, position, bounded, error, field, method) were independently compared byte-for-byte with the exact qualified F106 helper.",
+    "The native-ticket reader preserves the F106 lookup loop and removes the prior admission-time identity capture; original-ticket identity-at-admission is explicitly false.",
+    "One snapshot is bounded to 128 KiB; ticket traversal is capped at 256 entries and 16 retained details. Existing failure collectors already retain the output directory."
+  ],
+  "limitations": [
+    "Reads are not an atomic native snapshot. Object identity labels are diagnostic hints and do not establish original-ticket custody.",
+    "The capture duration records observation time and excludes setup, JSON serialization and output.",
+    "The helper observes a failure and does not fix, waive or diagnose the earlier landmark timeout.",
+    "This is source review only; no native execution or source/index/ref mutation was performed."
+  ]
+}

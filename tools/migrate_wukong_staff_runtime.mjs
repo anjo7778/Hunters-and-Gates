@@ -26,10 +26,7 @@ function method(source, name) {
     return source.slice(start, cursor);
 }
 
-export function migrateStaffRuntime(output) {
-    const root = join(output, 'src/main/java/com/p1nero/wukong');
-    const excluded = [], changed = [];
-    const exclusions = [
+const exclusions = [
         /^epicfight\/skill\/custom\/(?:fashu|guangzhi)\//,
         /^epicfight\/skill\/custom\/avatar\/(?!HeavyAttack\.java$)/,
         /^epicfight\/skill\/lizi\//,
@@ -42,15 +39,31 @@ export function migrateStaffRuntime(output) {
         /^mixin\/(?:BattleModeGuiMixin|PatchedLivingEntityRendererMixin)\.java$/,
         /^mixin\/animation_types_mixin\//,
         /^network\/packet\/client\/AddEntityAfterImageWithTextureParticle\.java$/,
-    ];
+];
+
+// Native Windows relative paths use backslashes; the reviewed source inventory
+// and exclusion rules use repository separators on every host.
+export function canonicalStaffSourcePath(name) {
+    return name.replaceAll('\\', '/');
+}
+
+export function isExcludedStaffSource(name) {
+    const path = canonicalStaffSourcePath(name);
+    return exclusions.some(pattern => pattern.test(path));
+}
+
+export function migrateStaffRuntime(output) {
+    const root = join(output, 'src/main/java/com/p1nero/wukong');
+    const excluded = [], changed = [];
     for (const path of files(root)) {
-        const name = relative(root, path).replaceAll('\\', '/');
-        if (exclusions.some(pattern => pattern.test(name))) {
+        const name = canonicalStaffSourcePath(relative(root, path));
+        if (isExcludedStaffSource(name)) {
             excluded.push({path: name, sha256: hash(readFileSync(path)), reason: 'Spell, clone, transformation or armor outside the approved staff moveset'});
             unlinkSync(path);
         }
     }
-    const edit = (name, change) => {
+    const edit = (relativeName, change) => {
+        const name = canonicalStaffSourcePath(relativeName);
         const path = join(root, name), before = readFileSync(path, 'utf8'), after = change(before);
         if (before !== after) { writeFileSync(path, after); changed.push(name); }
     };
@@ -136,7 +149,7 @@ ${retained.join('\n\n')}
         ['net.minecraftforge.client.event.ViewportEvent', 'net.neoforged.neoforge.client.event.ViewportEvent'],
     ];
     for (const path of files(root)) {
-        edit(relative(root, path).replaceAll('\\', '/'), source => {
+        edit(relative(root, path), source => {
             for (const [from, to] of replacements) source = source.split(from).join(to);
             source = source.replace(/new ResourceLocation\(([^,()\n]+),\s*([^()\n]+)\)/g, 'ResourceLocation.fromNamespaceAndPath($1, $2)');
             source = source.replace(/getWeaponInnatePosition\((?:screenWidth, screenHeight|width, height|window\.getGuiScaledWidth\(\), window\.getGuiScaledHeight\(\))\)/g, 'getWeaponInnatePosition()');

@@ -1,5 +1,11 @@
 # Hunters & Gates
 
+The managed pack currently selects **0.6.0-alpha.1**. The additional **Phase 6
+source is an unreleased 0.6.0-alpha.2 candidate** in
+[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190).
+Its [completion status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) records the
+required final qualification, immutable publication and separate pack activation.
+
 The published **0.5.0-alpha.1 society release** implements Phase 3.1–3.15
 around the native Hunter Society population: careers and academies, relationships
 and families, licensing and investigations, guild succession and regional

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "source_commit": "4719a744b66afc3e6dc47ad70250dc8eb86ab0a5",
+  "committed_source_clean": true,
+  "status": "pass",
+  "expected": 1,
+  "passed": 1,
+  "test": "worlduniqueaegishasoneidentityandguardedpaidtokentransitions",
+  "world_directory": "gametest-world",
+  "native_xml_sha256": "84c3dbfa72f5f41fbc678818dcfe70be61e85318842edfed15bdbd315761b005"
+}

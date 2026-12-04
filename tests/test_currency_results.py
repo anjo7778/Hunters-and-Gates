@@ -86,6 +86,25 @@ class CurrencyEvidenceTests(unittest.TestCase):
         self.write_xml(self.names + ["newlyrequired"])
         self.assertEqual(len(self.names) + 1, self.verify()["expected"])
 
+    def test_public_payment_changes_are_bound_to_the_evidence_inventory(self):
+        boundaries = ("phone/PhoneFinanceService.java", "society/SocietyPortal.java",
+                      "society/commerce/CommerceService.java", "society/civic/CivicContractsService.java",
+                      "citylife/CityLifeService.java")
+        prefix = "addon/src/main/java/com/huntersandgates/"
+        for relative in boundaries:
+            source = self.root / (prefix + relative)
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.write_bytes(b"// Original public payment boundary\n")
+        before = currency.attribution(self.root, SOURCE)
+        for relative in boundaries:
+            key = prefix + relative
+            self.assertEqual(currency.digest((self.root / key).read_bytes()), before["source_files"][key])
+        changed = prefix + boundaries[0]
+        (self.root / changed).write_bytes(b"// Changed public payment boundary\n")
+        after = currency.attribution(self.root, SOURCE)
+        self.assertNotEqual(before["source_files"][changed], after["source_files"][changed])
+        self.assertNotEqual(before["source_tree_sha256"], after["source_tree_sha256"])
+
     def test_comments_cannot_fake_tests_and_unsupported_annotations_fail_closed(self):
         source = self.root / next(iter(self.expected))
         source.write_text(source.read_text() + '\n// @GameTest(template="empty") public static void fake() {}\n')

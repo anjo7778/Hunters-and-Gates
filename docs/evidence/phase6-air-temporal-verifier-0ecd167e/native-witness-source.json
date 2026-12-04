@@ -1,0 +1,40 @@
+{
+  "schema": "phase6-air-final-platform-witness-producer-v1",
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "original_runtime_source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "file": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "bytes": 91052,
+    "git_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+    "sha256": "71425cbc5302041606b7aa157245f539f7cdbc2cf4a68bb7bb02326b96d568e5"
+  },
+  "patch": {
+    "path": "/home/agent/phase6-air-arrival-witness-review/candidate.patch",
+    "bytes": 4117,
+    "git_blob": "43c5995fcfe517c90991f31c7f873700661e86ad",
+    "sha256": "0f6e8beb619abe111eb9d0a2db34ef53bf7ecc93171b50743c5313faf83ccdc8"
+  },
+  "scope": [
+    "Only read-only client-test evidence producer; +27 lines.",
+    "Runs only on forced observed AIR arrival with all four current/next display platform and route IDs zero.",
+    "Uses exact selected vehicle and destination platform; existing NativePlatformArrival.matches and exactly two immutable path entries.",
+    "No production, movement, native authority, lifecycle, geometry, timetable, chunk/ticket request, clock, deadline or workflow change.",
+    "Observation failure retains existing error path and cannot change journey predicates."
+  ],
+  "numeric_contract": {
+    "dwell_millis": "PathData.getDwellTime ()J; Java signed long",
+    "completed_stop_index": "PathData.getStopIndex ()I via existing long-to-int conversion",
+    "current_stop_index": "VehicleExtraData.getStopIndex ()I direct field",
+    "stopping_and_distances": "Native double getters; finite valid witness required by verifier"
+  },
+  "validation": {
+    "diff_check": true,
+    "only_expected_path": true,
+    "native_jvm_run": false,
+    "independent_review": "Pending; exact source supplied to client peer and CI verifier author."
+  },
+  "limitations": [
+    "The observation adds evidence only; final combined compilation and native/rendered gates remain required.",
+    "Existing original 0ca observations exercise ordinary nonzero metadata and do not retroactively gain this witness."
+  ]
+}

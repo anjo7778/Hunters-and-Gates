@@ -13,6 +13,14 @@ import com.huntersandgates.society.commerce.CommerceState;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.commerce.GuildOrganizationService;
 import com.huntersandgates.society.life.LifeState;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.phone.PhoneChat;
+import com.huntersandgates.phone.PhoneChatService;
+import com.huntersandgates.phone.PhoneItems;
+import com.huntersandgates.phone.SmartphoneItem;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import com.nexshey.huntersociety.data.GuildMemberGrade;
 import com.nexshey.huntersociety.data.GuildStrategy;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
@@ -49,6 +57,55 @@ import net.solocraft.guild.GuildSavedData;
 public final class NativeSocietyGuildGameTests {
     private static final String BATCH="huntersgates_society_guilds";
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void nativeGuildLeaderInvitesOnlyEligibleKnownPlayer(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var viewer=TestHunters.awakened(helper)){
+            var guild=f.guild(null,"Phone recruiting master");
+            var leader=f.member(guild,"Phone recruiting master",GuildMemberGrade.GUILD_MASTER,5);
+            f.reconcile(guild,0);
+            helper.assertTrue(leader.hunterId.equals(GuildOrganizationService.leaderId(f.server,guild.id)),
+                    "The invitation comes from the real reconciled NPC master");
+            UUID player=viewer.player.getUUID();var services=SocietyServices.state(f.server);
+            var capital=f.countries.country(0).cities().getFirst();
+            f.countries.enroll(player,true,"",capital.x(),capital.z(),true,null,f.cycle);
+            f.countries.enroll(leader.hunterId,false,"",capital.x(),capital.z(),true,guild.id,f.cycle);
+            var account=new SocietyPlayerProfile(player);account.soloGateClears=1;
+            f.data.putPlayerProfile(account);f.players.add(account);
+            services.civic().observe(player,true,"Disclosed player",0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle);
+            services.civic().observe(leader.hunterId,false,leader.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle);
+            helper.assertTrue(services.life().playerConversation(leader.hunterId,player,f.cycle),
+                    "Fixture supplies an actual native conversation checkpoint, not a fabricated phone contact");
+            var phone=new ItemStack(PhoneItems.SMARTPHONE.get());
+            viewer.player.setItemSlot(EquipmentSlot.MAINHAND,phone);
+            phone.getItem().use(viewer.player.level(),viewer.player,InteractionHand.MAIN_HAND);
+            helper.assertTrue(SmartphoneItem.ownedBy(viewer.player.getMainHandItem(),viewer.player),"The authenticated phone is bound by actual item use");
+            helper.assertTrue(PhoneChatService.open(viewer.player).messages().stream().noneMatch(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION),
+                    "No same-day interview invitation is fabricated");
+            services.civic().conceal(leader.hunterId,true);
+            long day=f.data.nextSimulationCycle();
+            helper.assertTrue(day>f.cycle&&PhoneChatService.open(viewer.player).messages().stream().noneMatch(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION),
+                    "A concealed master cannot generate an incoming invitation");
+            services.civic().conceal(leader.hunterId,false);
+            var invitation=PhoneChatService.open(viewer.player);
+            helper.assertTrue(invitation.messages().stream().anyMatch(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION
+                    &&m.status()==PhoneChat.Status.INVITED&&m.reply().contains(guild.name)),
+                    "The real unfilled NPC guild issues a private invitation on the next native day");
+            helper.assertTrue(PhoneChatService.open(viewer.player).messages().stream()
+                    .filter(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION).count()==1,
+                    "Refreshing does not repeat the incoming encounter invitation");
+            helper.assertTrue(account.guildId==null,"The invitation itself never changes actual native membership");
+            account.guildId=guild.id;f.data.setDirty();
+            helper.assertTrue(PhoneChatService.open(viewer.player).messages().stream().anyMatch(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION
+                    &&m.status()==PhoneChat.Status.UNAVAILABLE),
+                    "An independently changed native guild membership invalidates the outstanding interview");
+            account.guildId=null;f.data.setDirty();
+            helper.assertTrue(PhoneChatService.open(viewer.player).messages().stream().noneMatch(m->m.topic()==PhoneChat.Topic.GUILD_INVITATION
+                    &&m.status()==PhoneChat.Status.INVITED),"Invalidated invitations do not revive on the same encounter");
+        }
+        helper.succeed();
+    }
+
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
     public static void canonicalLeaderIsPreservedThenDeadMasterGetsOneStableNativeSuccessor(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper)){
@@ -72,6 +129,31 @@ public final class NativeSocietyGuildGameTests {
                             &&restored.getHunterProfile(successor.hunterId).guildGrade==GuildMemberGrade.GUILD_MASTER
                             &&restoredGuild.ownerUUID.equals(owner)&&restoredGuild.ownerName.equals(successor.name),
                     "Native guild ownership and the native society's stable successor identity survive their actual serialization");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
+    public static void nativeGuildLiquidityRecoveryPreservesMembershipAndTreasury(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper)){
+            var guild=f.guild(null,"Recovery master");
+            var master=f.member(guild,"Recovery master",GuildMemberGrade.GUILD_MASTER,10);
+            master.dailySalary=100;
+            long balance=GuildTreasuryManager.balance(guild,f.data);
+            helper.assertTrue(GuildTreasuryManager.spend(guild,balance,f.data,GuildTreasuryManager.FlowKind.OPERATIONS),
+                    "Fixture drains only the real native treasury");
+            f.reconcile(guild,0);f.reconcile(guild,1);f.reconcile(guild,2);
+            var org=f.commerce.organizations().organization(guild.id);
+            helper.assertTrue(org.fiscal().freezesDiscretionarySpending()
+                            && !GuildOrganizationService.permitsDiscretionarySpending(f.server,f.data,guild,1),
+                    "Three actual observed payroll shortfalls place the guild into financial recovery");
+            helper.assertTrue(guild.hunters.size()==1&&master.slrGuildId.equals(guild.id)
+                            &&GuildTreasuryManager.balance(guild,f.data)==0,
+                    "No membership, property, salaries or money are created or deleted by financial review");
+            var before=f.commerce.toTag();f.reconcile(guild,2);
+            helper.assertTrue(before.equals(f.commerce.toTag()),"Same native day does not advance a fiscal checkpoint");
+            var restored=load(f.data.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+            var recovered=((SocietyServicesCarrier)(Object)restored).hg$getServices().commerce().organizations().organization(guild.id);
+            helper.assertTrue(recovered.fiscal().equals(org.fiscal()),"Native save/reload retains the recovery checkpoint");
         }helper.succeed();
     }
 
@@ -194,6 +276,39 @@ public final class NativeSocietyGuildGameTests {
                             &&restored.getHunterRecruitmentOffer(offer.id).status==HunterRecruitmentOfferStatus.ACCEPTED
                             &&restored.getGuildEconomyAccount(guild.id).treasury==after,
                     "Real treasury, signed native offer and branch replay checkpoint share the native society save");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void availableGuildAgentNegotiatesRealRecruitmentTermsWithoutPrepaying(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var player=TestHunters.unawakened(helper)){
+            GuildData guild=f.guild(player,"Contract management guild");
+            var agent=f.member(guild,"Contract manager",GuildMemberGrade.MEMBER,10);
+            agent.reliability=100;
+            var life=SocietyServices.state(f.server).life();
+            helper.assertTrue(life.changeCareer(agent.hunterId,LifeState.Career.CIVILIAN,f.cycle),"Native member takes contract management career");
+            var candidate=f.localRecruit("Negotiated applicant");
+            candidate.ambition=100;candidate.greed=100;candidate.salarySatisfaction=0;
+            long signing=Math.clamp(com.nexshey.huntersociety.market.FreeAgentMarket.askingPrice(candidate),1,CommerceState.MAX_PRICE);
+            long wage=HunterRecruitmentContractManager.expectedSalary(guild,candidate,GuildMemberGrade.MEMBER,f.data);
+            var expected=new com.huntersandgates.society.commerce.AgentRecruitmentTerms(signing,wage).propose(100,100,0,100);
+            long before=GuildTreasuryManager.balance(guild,f.data),wallet=candidate.marketGold;
+            helper.assertTrue(GuildOrganizationService.openBranch(player.player,f.data,f.commerce,guild.id,1).ok(),"Lawful branch is funded");
+            f.reconcile(guild,1);
+            var branch=f.commerce.organizations().organization(guild.id).branches().getFirst();
+            var offer=f.data.getHunterRecruitmentOffer(branch.offerId());
+            helper.assertTrue(offer!=null&&candidate.hunterId.equals(offer.hunterId)
+                            &&offer.status==HunterRecruitmentOfferStatus.THINKING
+                            &&offer.signingBonus==expected.signingBonus()&&offer.salaryOffer==expected.salaryOffer(),
+                    "The actual native offer contains the affordable negotiated terms");
+            helper.assertTrue(candidate.slrGuildId==null&&candidate.marketGold==wallet
+                            &&GuildTreasuryManager.balance(guild,f.data)==before-525,
+                    "No signing payment or employment is manufactured before the native decision");
+            helper.assertTrue(!life.canRecordProfessionalWork(agent.hunterId,f.cycle+1),
+                    "The actual negotiation consumes the agent's professional work for that native day");
+            f.reconcile(guild,1);
+            helper.assertTrue(branch.offerId().equals(offer.id)&&GuildTreasuryManager.balance(guild,f.data)==before-525,
+                    "A repeated reconciliation cannot generate a new offer or duplicate its cost");
         }helper.succeed();
     }
 

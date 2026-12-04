@@ -41,10 +41,31 @@ public final class TransportState {
             if (roadEdges.size() > 512 || new LinkedHashSet<>(roadEdges).size() != roadEdges.size())
                 throw new IllegalArgumentException("Invalid road references");
             roadEdges.forEach(TransportState::identifier);
+            if(MedicalPickup.privateRoute(id)||MedicalPickup.endpoint(origin)||MedicalPickup.endpoint(destination)){
+                if(!MedicalPickup.validRouteId(id)||MedicalPickup.endpoint(origin)==MedicalPickup.endpoint(destination)
+                        ||MedicalPickup.parse(MedicalPickup.endpoint(origin)?origin:destination)==null
+                        ||mode!=Mode.TAXI||distance>512||fare<1)
+                    throw new IllegalArgumentException("Invalid private medical road");
+            }
         }
         public Route withStatus(ServiceStatus next, String proof) {
             return new Route(id, origin, destination, mode, country, distance, fare, duration, interval, next, proof, roadEdges);
         }
+    }
+    public static final String MEDICAL_DISPATCH="medical_dispatch_v1";
+    public static final String STAFFED_DISPATCH="medical_dispatch_v2/";
+    public static String medicalCrewManifest(UUID clinician){
+        return STAFFED_DISPATCH+Objects.requireNonNull(clinician);
+    }
+    public static UUID medicalCrew(String manifest){
+        if(manifest==null||!manifest.startsWith(STAFFED_DISPATCH))return null;
+        try{
+            UUID id=UUID.fromString(manifest.substring(STAFFED_DISPATCH.length()));
+            return medicalCrewManifest(id).equals(manifest)?id:null;
+        }catch(IllegalArgumentException malformed){return null;}
+    }
+    public static boolean medicalDispatchManifest(String manifest){
+        return MEDICAL_DISPATCH.equals(manifest)||medicalCrew(manifest)!=null;
     }
     public record Trip(UUID id, Actor actor, Purpose purpose, String origin, String destination,
                        List<String> routes, int leg, Status status, long createdCycle, long departureCycle,
@@ -60,11 +81,18 @@ public final class TransportState {
                 throw new IllegalArgumentException("Invalid transport trip");
             routes.forEach(TransportState::identifier);
             if (cargo == null || cargo.length() > 512) throw new IllegalArgumentException("Invalid cargo manifest");
+            if(cargo.startsWith(STAFFED_DISPATCH)&&medicalCrew(cargo)==null
+                    ||medicalDispatchManifest(cargo)&&(actor.kind()!=ActorKind.PLAYER||purpose!=Purpose.EMERGENCY
+                    ||routes.size()!=2||!origin.equals(destination)||actor.id().equals(medicalCrew(cargo))))
+                throw new IllegalArgumentException("Invalid medical dispatch identity");
             if (materialized && vehicle == null) throw new IllegalArgumentException("Physical trip requires its authoritative vehicle");
             if (TransportState.terminal(status) != (completedCycle >= 0)) throw new IllegalArgumentException("Trip outcome missing");
         }
         public boolean terminal() { return TransportState.terminal(status); }
         public String currentRoute() { return routes.get(leg); }
+        public boolean medicalDispatch(){return medicalDispatchManifest(cargo);}
+        public UUID clinician(){return medicalCrew(cargo);}
+        public boolean dispatching(){return medicalDispatch()&&leg==0&&!terminal();}
     }
     public record Vehicle(UUID id, Actor owner, String model, String garage, VehicleStatus status,
                           UUID entityId, UUID trip, UUID renter, long rentalUntil, long purchasePrice,
@@ -96,6 +124,14 @@ public final class TransportState {
     final LinkedHashSet<String> closedRoadEdges = new LinkedHashSet<>();
     private Set<String> effectiveClosures;
     Options options = Options.defaults();
+    boolean passportChecks;
+    public boolean passportChecks(){return passportChecks;}
+    public void configurePassportChecks(boolean enabled){
+        if(passportChecks!=enabled){passportChecks=enabled;changed();}
+    }
+    public static boolean borderAdmission(boolean international,boolean checks,int from,int to,boolean passport){
+        return from>=0&&to>=0&&(from==to||international&&(!checks||passport));
+    }
     long changes, workCycle = -1;
     int cursor;
 
@@ -133,33 +169,71 @@ public final class TransportState {
                 && (options.internationalTravel || route.mode != Mode.INTERNATIONAL_RAIL);
     }
 
+    /** Public passenger routes cannot borrow a private vehicle reservation,
+     * a rescue subsidy, or another customer's exclusive charter. Generated MTR
+     * services retain PROVISIONED: native network and endpoint readiness is
+     * checked by their callers, independently of unexplored corridor terrain.
+     * Unfinished road services still require READY. */
+    public static boolean publicPassengerRoute(Route r){
+        return r!=null&&(r.status()==ServiceStatus.READY||provisionedNativePassengerRoute(r))
+                &&Set.of(Mode.TAXI,Mode.BUS,Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
+                        Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT).contains(r.mode())
+                &&!r.id().startsWith("rescue/")&&!r.id().startsWith("charter/")
+                &&!r.id().startsWith("owned/")&&!r.id().startsWith("ownedwalk/")
+                &&!MedicalPickup.privateRoute(r.id());
+    }
+    private static boolean provisionedNativePassengerRoute(Route r){
+        if(r.status()!=ServiceStatus.PROVISIONED
+                ||!Set.of(Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
+                        Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT).contains(r.mode())
+                ||r.roadEdges().size()!=1)return false;
+        String link=r.roadEdges().getFirst();
+        return link.startsWith("mtr/")&&link.length()>4
+                &&(r.id().equals(link+"/0")||r.id().equals(link+"/1"));
+    }
     /** Earliest-arrival planning on registered services. Ties are stable by ID; transfers are explicit legs. */
     public List<Route> itinerary(String origin, String destination, long now, long budget, Set<Mode> allowed) {
+        return itinerary(origin,destination,now,budget,allowed,r->true,MAX_LEGS);
+    }
+    /** The same native planner can restrict a consumer to a bounded subset of
+     * actual services, without inserting any speculative roads or tickets. */
+    public List<Route> itinerary(String origin,String destination,long now,long budget,Set<Mode> allowed,
+                                 java.util.function.Predicate<Route> admitted,int maximumLegs){
         identifier(origin); identifier(destination);
-        if (now < 0 || now > Long.MAX_VALUE - 1_000_000 || budget < 0 || origin.equals(destination)) return List.of();
+        if(admitted==null||maximumLegs<1||maximumLegs>MAX_LEGS)return List.of();
+        if (now < 0 || now > Long.MAX_VALUE - 1_000_000 || budget < 0 || allowed==null||origin.equals(destination)) return List.of();
         record Label(String stop, long arrival, long fare, List<Route> path) {}
         Comparator<Label> order = Comparator.comparingLong(Label::arrival).thenComparingLong(Label::fare)
                 .thenComparing(l -> l.path.stream().map(Route::id).reduce("", (a,b) -> a + "/" + b));
         var queue = new java.util.PriorityQueue<>(order);
         Map<String, List<Label>> labels = new HashMap<>();
         queue.add(new Label(origin, now, 0, List.of()));
-        List<Route> sorted = routes.values().stream().filter(this::available).filter(r -> allowed.contains(r.mode))
-                .sorted(Comparator.comparing(Route::id)).toList();
+        var outgoing=new HashMap<String,List<Route>>();
+        routes.values().stream().filter(this::available).filter(r -> !MedicalPickup.privateRoute(r.id()))
+                .filter(r -> allowed.contains(r.mode)).filter(admitted).sorted(Comparator.comparing(Route::id))
+                .forEach(r->outgoing.computeIfAbsent(r.origin,k->new ArrayList<>()).add(r));
         int expanded = 0;
         while (!queue.isEmpty() && expanded++ < MAX_ROUTES * 16) {
             Label current = queue.remove();
             if (current.stop.equals(destination)) return current.path;
-            if (current.path.size() >= MAX_LEGS) continue;
-            for (Route route : sorted) if (route.origin.equals(current.stop)) {
+            if (current.path.size() >= maximumLegs) continue;
+            for (Route route : outgoing.getOrDefault(current.stop,List.of())) {
                 if (current.path.stream().anyMatch(r -> r.origin.equals(route.destination))) continue;
                 long cost = current.fare + route.fare;
                 if (cost < 0 || cost > budget) continue;
+                if(current.arrival>Long.MAX_VALUE-route.interval-route.duration)continue;
                 long departure = departure(current.arrival, route.interval);
                 long arrival = departure + route.duration;
                 if (arrival < 0) continue;
                 var existing = labels.computeIfAbsent(route.destination, x -> new ArrayList<>());
-                if (existing.stream().anyMatch(l -> l.arrival <= arrival && l.fare <= cost)) continue;
-                existing.removeIf(l -> l.arrival >= arrival && l.fare >= cost);
+                // With an explicit smaller leg cap, a cheaper/faster path
+                // that has already used more legs cannot dominate a shorter
+                // path that still has enough transfers to reach the goal.
+                int used=current.path.size()+1;
+                if (existing.stream().anyMatch(l -> l.arrival <= arrival && l.fare <= cost
+                        &&(maximumLegs==MAX_LEGS||l.path.size()<=used))) continue;
+                existing.removeIf(l -> l.arrival >= arrival && l.fare >= cost
+                        &&(maximumLegs==MAX_LEGS||l.path.size()>=used));
                 if (existing.size() >= 16) continue;
                 var path = new ArrayList<>(current.path); path.add(route);
                 Label next = new Label(route.destination, arrival, cost, List.copyOf(path));
@@ -193,9 +267,32 @@ public final class TransportState {
         return true;
     }
 
+    /** Structural invariant of a two-leg medical dispatch, also checked on save restore. */
+    public static boolean medicalItinerary(List<Route> legs){
+        if(legs.size()!=2||legs.get(0)==null||legs.get(1)==null)return false;
+        var out=legs.get(0);var back=legs.get(1);
+        return out.mode()==Mode.TAXI&&back.mode()==Mode.TAXI&&out.country()==back.country()
+                &&out.origin().equals(back.destination())&&out.destination().equals(back.origin())
+                &&out.id().startsWith("road/")&&back.id().startsWith("road/")
+                &&MedicalPickup.privateRoute(out.id())==MedicalPickup.privateRoute(back.id())
+                &&(!MedicalPickup.privateRoute(out.id())||MedicalPickup.parse(out.destination())!=null&&!MedicalPickup.endpoint(out.origin()))
+                &&out.fare()>0&&back.fare()>0&&out.distance()<=512&&back.distance()<=512;
+    }
+
+    /** One physical medical worker cannot serve two active patients. */
+    public Trip activeMedicalCrew(UUID clinician){
+        if(clinician==null)return null;
+        return trips.values().stream().filter(t->!t.terminal()&&clinician.equals(t.clinician())).findFirst().orElse(null);
+    }
     /** Money is debited by the native wallet adapter after canBook and before this infallible commit. */
     public Trip book(UUID id, Actor actor, Purpose purpose, List<Route> itinerary, long cycle, String cargo) {
         if (trips.containsKey(id) || !canBook(actor, itinerary, cycle)) throw new IllegalStateException("Trip cannot be committed");
+        boolean dispatch=medicalDispatchManifest(cargo);UUID clinician=medicalCrew(cargo);
+        if(cargo!=null&&cargo.startsWith(STAFFED_DISPATCH)&&clinician==null
+                ||dispatch&&(!medicalItinerary(itinerary)||purpose!=Purpose.EMERGENCY||actor.kind()!=ActorKind.PLAYER
+                ||actor.id().equals(clinician)||activeMedicalCrew(clinician)!=null)
+                ||!dispatch&&itinerary.stream().anyMatch(r->MedicalPickup.privateRoute(r.id())))
+            throw new IllegalArgumentException("Invalid medical dispatch itinerary");
         long fare = 0;
         for (int i = 0; i < itinerary.size(); i++) {
             Route route = itinerary.get(i); fare = Math.addExact(fare, route.fare);
@@ -260,7 +357,7 @@ public final class TransportState {
         if(vehicle==null||vehicle.owner.kind!=ActorKind.PUBLIC)return false;
         List<Trip> occupants=passengers(vehicleId);if(occupants.size()!=1)return false;
         Trip shipment=occupants.getFirst();Route route=routes.get(shipment.currentRoute());
-        if(shipment.purpose!=Purpose.FREIGHT||shipment.actor.kind!=ActorKind.PLAYER||shipment.cargo.isBlank()
+        if(shipment.purpose!=Purpose.FREIGHT||(shipment.actor.kind!=ActorKind.PLAYER&&shipment.actor.kind!=ActorKind.GUILD)||shipment.cargo.isBlank()
                 ||route==null||route.mode!=Mode.FREIGHT_ROAD||!shipment.id.equals(vehicle.trip))return false;
         return interruptPhysicalTrips(vehicle,occupants,cycle,vehicle.garage,VehicleStatus.PARKED,nativeData);
     }
@@ -521,8 +618,13 @@ public final class TransportState {
                 finished ? route.duration : 0, trip.refundable - earned, null, false, finished ? cycle : -1)); changed();
     }
 
+    /** The physical dispatch must not retire if the authoritative refund ledger cannot accept its unused fare. */
+    public boolean canReserveRefund(Actor actor,long amount){
+        return actor!=null&&amount>=0&&amount<=MAX_MONEY&&refund(actor)<=MAX_MONEY-amount
+                &&(refunds.containsKey(actor)||refunds.size()<MAX_TRIPS);
+    }
     private boolean addRefund(Actor actor, long amount) {
-        if (refund(actor) > MAX_MONEY - amount || !refunds.containsKey(actor) && refunds.size() >= MAX_TRIPS) return false;
+        if (!canReserveRefund(actor,amount)) return false;
         if (amount > 0) refunds.put(actor, refund(actor) + amount); return true;
     }
     public static boolean sharedRoad(Vehicle vehicle){return vehicle.owner.kind==ActorKind.PUBLIC&&vehicle.renter==null&&vehicle.model.equals("huntersgates:city_bus");}

@@ -146,6 +146,8 @@ public final class MonsterPresences {
     boolean settle(MonsterSocietyState state, Region home, UUID id, boolean survived) {
         Lease lease = active.get(home);
         if (lease == null || !lease.id.equals(id)) return false;
+        if(lease.role==Role.EXCEPTIONAL&&survived)
+            state.objectives().suspended(profiles(lease.role).get(home).individualId);
         Colony c = state.colony(home).orElseThrow();
         if (survived && !c.extinct()) state.adjustExpeditionRoster(home, 1, 0);
         if (survived && c.extinct()) {

@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "slrforge:chestplate_plate_pattern"
+    }
+  ],
+  "type": "slrforge:shaping",
+  "ingredients": [
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:mithril_ingot"
+    },
+    {
+      "item": "huntersgates:mithril_ingot"
+    }
+  ],
+  "pattern": {
+    "item": "slrforge:chestplate_plate_pattern"
+  },
+  "tier": 3,
+  "mana": 160,
+  "time": 160,
+  "result": {
+    "id": "huntersgates:mithril_chestplate_blank",
+    "count": 1
+  }
+}

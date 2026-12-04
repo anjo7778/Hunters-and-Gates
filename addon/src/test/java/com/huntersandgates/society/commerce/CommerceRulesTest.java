@@ -17,6 +17,11 @@ final class CommerceRulesTest {
         assertTrue(CommerceRules.npcBidLimit(400,10000,0)<=100);
         assertTrue(CommerceRules.npcBidLimit(Long.MAX_VALUE,Long.MAX_VALUE,0)>0);
         assertTrue(CommerceRules.npcBidLimit(Long.MAX_VALUE,Long.MAX_VALUE,0)<=CommerceRules.MAX_PRICE);
+        long exceptional=100_000_000_000L;
+        assertEquals(120_000_000_000L,CommerceRules.npcBidLimit(800_000_000_000L,exceptional,50));
+        assertEquals(exceptional/4,CommerceRules.npcBidLimit(exceptional,exceptional,50));
+        assertEquals(CommerceRules.MAX_PRICE,CommerceRules.npcBidLimit(Long.MAX_VALUE,Long.MAX_VALUE,Integer.MIN_VALUE));
+        assertEquals(110,CommerceRules.npcBidLimit(1000,100,Integer.MAX_VALUE));
     }
     @Test void workIsFiniteAndExperiencedArtisansStillNeedTimeAndPayment() {
         assertEquals(1,CommerceRules.workDays(10000,3));

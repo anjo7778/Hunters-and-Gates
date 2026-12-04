@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MCM",
+    "MMM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:astralite_ingot"
+    },
+    "C": {
+      "item": "huntersgates:mana_crystal_sss"
+    }
+  },
+  "result": {
+    "id": "huntersgates:astralite_strider_chestplate",
+    "count": 1
+  }
+}

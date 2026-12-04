@@ -1,6 +1,9 @@
 package com.huntersandgates.society;
 
 import com.huntersandgates.society.NpcGrowthProfile.HumanRank;
+import com.huntersandgates.society.generation.SocietyGenerationCarrier;
+import com.huntersandgates.society.generation.SocietyGenerationPlan;
+import com.huntersandgates.society.generation.SocietyGenerationSettings;
 import com.mojang.logging.LogUtils;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -145,24 +148,43 @@ public final class NativeSocietyGrowthBridge {
     /** Observes committed native counters; never calls awardXp or changes its XP. */
     public static void onNativeAward(SocietyHunterProfile profile, long rawAmount) {
         if (profile == null || rawAmount <= 0 || !onServerThread()) return;
-        if (observe(profile)) {
+        // Only query the native save before observation when a growth extension
+        // exists. Native bootstrap previews otherwise retain the old behavior.
+        var server = ServerLifecycleHooks.getCurrentServer();
+        var owner = carrier(profile).hg$getGrowth() == null || server.overworld() == null
+                ? null : HunterSocietySavedData.get(server.overworld());
+        if (observe(profile, owner)) {
             HunterProgressionRules.recalculatePower(profile);
-            var server = ServerLifecycleHooks.getCurrentServer();
-            var owner = HunterSocietySavedData.get(server.overworld());
+            if (server.overworld() == null) return;
+            if (owner == null) owner = HunterSocietySavedData.get(server.overworld());
             if (owner.getHunterProfile(profile.hunterId) == profile) owner.setDirty();
         }
     }
 
-    private static boolean observe(SocietyHunterProfile profile) {
+    /** A verified configured original world may control the existing extension.
+     * Absent, legacy or unreadable settings keep published compatibility behavior.
+     * This does not disable native XP awards, native mastery or the player's System.
+     */
+    private static SocietyGenerationSettings originalSettings(HunterSocietySavedData owner,
+                                                              SocietyHunterProfile profile) {
+        if (owner == null || owner.getHunterProfile(profile.hunterId) != profile) return null;
+        var snapshot = ((SocietyGenerationCarrier) (Object) owner).hg$getGenerationSnapshot();
+        var settings = snapshot.settings();
+        return settings != null && settings.plan().mode() == SocietyGenerationPlan.Mode.ORIGINAL ? settings : null;
+    }
+
+    private static boolean observe(SocietyHunterProfile profile, HunterSocietySavedData owner) {
         boolean boundPending = NativePowerStorage.bindPending(profile);
         boundPending |= NativeSocietyPowerBridge.observeMastery(profile);
         var carrier = carrier(profile);
         var state = carrier.hg$getGrowth();
         if (state == null) return boundPending;
         try {
-            boolean active = mayGrow(profile);
+            var settings = originalSettings(owner, profile);
+            boolean active = mayGrow(profile) && (settings == null || settings.dynamicProgression());
+            boolean mayReawaken = settings == null || settings.exceptionalAwakenings();
             var next = state.observe(profile.trainingSessions, profile.raids, profile.wins,
-                    profile.lastGateRank, active);
+                    profile.lastGateRank, active, mayReawaken);
             if (next.equals(state)) return boundPending;
             carrier.hg$setGrowth(next);
             return true;
@@ -235,7 +257,7 @@ public final class NativeSocietyGrowthBridge {
                 enroll(profile);
                 changed = true;
             }
-            changed |= observe(profile);
+            changed |= observe(profile, data);
             var state = carrier(profile).hg$getGrowth();
             if (state == null) {
                 if (changed) data.setDirty();
@@ -243,7 +265,8 @@ public final class NativeSocietyGrowthBridge {
             }
             if (mayGrow(profile)
                     && profile.isOperationallyIdle()) {
-                var evaluated = state.reassess(Math.max(0, data.getSimulationCycle()));
+                var evaluated = state.routineReassess(Math.max(0, data.getSimulationCycle()),
+                        com.huntersandgates.immersion.NativeManaSignals.prefersLowProfile(profile));
                 if (!evaluated.equals(state)) {
                     state = evaluated;
                     carrier(profile).hg$setGrowth(state);

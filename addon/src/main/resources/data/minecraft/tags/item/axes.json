@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "huntersgates:argentite_battleaxe",
+    "huntersgates:mithril_waraxe",
+    "huntersgates:adamantite_cleaver",
+    "huntersgates:orichalcum_executioner",
+    "huntersgates:aetherium_battleaxe",
+    "huntersgates:abyssium_waraxe",
+    "huntersgates:astralite_cleaver",
+    "huntersgates:voidsteel_executioner",
+    "huntersgates:primordium_worldsplitter"
+  ]
+}

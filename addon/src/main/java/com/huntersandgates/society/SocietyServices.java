@@ -1,6 +1,7 @@
 package com.huntersandgates.society;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.history.NativeChronicleRuntime;
 import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.life.LifeService;
@@ -27,6 +28,7 @@ public final class SocietyServices {
             carrier.hg$setServices(new SocietyServicesState());
             data.setDirty();
         }
+        NativeChronicleRuntime.bind(server, data, carrier.hg$getServices().civic());
         return carrier.hg$getServices();
     }
 
@@ -48,6 +50,8 @@ public final class SocietyServices {
         CommerceService.advance(server, data, state.commerce(), cycle, DOMAIN_BUDGET);
         com.huntersandgates.citylife.CityLifeService.advance(server,data,state.cityLife(),cycle,DOMAIN_BUDGET);
         com.huntersandgates.transport.service.TransportService.advance(server,data,cycle,DOMAIN_BUDGET);
+        com.huntersandgates.society.commerce.WorkshopScheduler.tick(server,data,state.commerce(),cycle);
+        NativeChronicleRuntime.tick(server, data);
         if (lifeBefore != state.life().changes() || civicBefore != state.civic().changes()
                 || commerceBefore != state.commerce().changes() || cityBefore != state.cityLife().changes()
                 || transportBefore != state.transport().changes()) data.setDirty();

@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.transport.RoadNetworkPlan;
@@ -52,8 +53,16 @@ public final class NativeTransportRoadPlanGameTests {
             java.nio.file.Files.writeString(report, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(Map.of(
                     "seed", seed, "facilities", facilities.facilities().size(), "stops", rail.stops().size(), "links", rail.links(),
                     "omissions", rail.omissions(), "physicalRoutes", routes)));
-            helper.assertTrue(facilities.facilities().size() == 140 && access.size() == 140,
-                    "This proof includes every facility and actual registered native street in the full four-city layout");
+            long originalFacilities=facilities.facilities().stream().filter(f->!f.kind().immersionAnnex()).count();
+            long militaryBases=facilities.facilities().stream().filter(f->f.kind()==FacilityKind.MILITARY_BASE).count();
+            long resourceDepots=facilities.facilities().stream().filter(f->f.kind()==FacilityKind.RESOURCE_DEPOT).count();
+            helper.assertTrue(cities.sites().size()==4 && originalFacilities==140 && militaryBases==2 && resourceDepots==2
+                            && facilities.facilities().size()==144 && access.size()==144,
+                    "The full four-city proof retains all 140 original facilities and physical access to both countries' four additional immersion annexes: "
+                            + "original="+originalFacilities+", military="+militaryBases+", resource="+resourceDepots+", access="+access.size());
+            helper.assertTrue(access.stream().map(RoadConstructionPlan.AccessSpur::id).collect(java.util.stream.Collectors.toSet())
+                            .equals(facilities.facilities().stream().map(InfrastructurePlan.Facility::id).collect(java.util.stream.Collectors.toSet())),
+                    "Every original and annex facility has its own actual physical access route; a duplicate cannot replace a missing facility");
             helper.assertTrue(!rail.links().isEmpty() && rail.omissions().isEmpty(),
                     "All generated rail stations, metro stops and depots need real native route geometry: " + rail.omissions());
         }

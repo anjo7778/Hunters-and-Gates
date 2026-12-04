@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "scope": "Derived source-specific review of a failed full journey and bounded original stack samples; no full acceptance or awaited-producer attribution",
+  "source_commit": "701f13fb844b7a0dc68930edaa070f261a8297e0",
+  "source_tree": "c979d5046906bf0e6d18a876ca99db4f510d5b5e",
+  "workflow_run": 47180204992,
+  "job": 144517039172,
+  "artifact": {
+    "id": 15768013249,
+    "bytes": 14225167,
+    "sha256": "112a55037aa507895f80049de80dc8e9204672e3d554c8faeb7f1d3e73a84514"
+  },
+  "result": {
+    "status": "failed",
+    "error": "Disposable city fixture watchdog: total deadline exceeded",
+    "current_step": "wait for a real empty charter aircraft with open doors",
+    "checks": 993,
+    "capture_keys": 46,
+    "watchdog": {
+      "reason": "total",
+      "step_sequence": 993,
+      "step_elapsed_ms": 577,
+      "total_elapsed_ms": 4500050,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 4500000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "reload": {},
+    "recorded_journey_receipts": [
+      "border_taxi_journey",
+      "return_train_journey",
+      "metro_transfer_journey",
+      "international_train_journey",
+      "passenger_flight_journey",
+      "bus_journey"
+    ]
+  },
+  "charter_wait": {
+    "boarding_wall_elapsed_millis": 1051985,
+    "entry_tick": 45188,
+    "last_tick": 66227,
+    "native_delta_millis": 1051950,
+    "last_progress_wall_millis": 1051982,
+    "progress_records": 209,
+    "schedule_revalidations": 209,
+    "native_budget_millis": 2050250,
+    "boarding_wall_limit_millis": 2700000
+  },
+  "flight_observation_interval": {
+    "records": 40,
+    "first_at": "2026-12-03T19:44:31.936906757Z",
+    "last_at": "2026-12-03T19:59:53.653830207Z",
+    "wall_seconds": "921.716923450",
+    "server_tick_delta": 2693,
+    "native_delta_millis": 134650
+  },
+  "stack_samples": {
+    "records": 32,
+    "complete": 32,
+    "active_unchanged_boundaries": 32,
+    "trigger_phase_counts": {
+      "between_ticks": 31,
+      "inside_tick": 1
+    },
+    "file_bytes": 244947,
+    "max_capture_millis": 20,
+    "minimum_inventory": 32,
+    "maximum_inventory": 34,
+    "first_capture": "2026-12-03T19:44:59.940908684Z",
+    "last_capture": "2026-12-03T19:48:43.557478374Z",
+    "server_lifetime_cpu_delta_nanos": 10441121466,
+    "selected_worker_selection_blind_spot_confirmed": true,
+    "awaited_producer_identified": false,
+    "performance_repair_supported": false
+  },
+  "job_log_provenance": {
+    "job": 144517039172,
+    "full_decoded_log": {
+      "bytes": 3093166,
+      "sha256": "c1ac373e4175893af82272df501cc0912aa4599ee5a98826178ed2ea15ed39f9",
+      "git_blob": "91d034e133913e82390a847dfbc19da755f08efd"
+    },
+    "flight_selection_rule": "Unchanged whole lines containing HG_NATIVE_PASSENGER_MOVEMENT whose JSON journey equals passenger_flight; original order, LF join and final LF",
+    "flight_selection": {
+      "bytes": 176779,
+      "sha256": "1b7fbdf1ddfc6b2a9e37d091e2071d35b41f9be99f015b6a7125fdd9805386bd",
+      "git_blob": "f717e9fc0845b9ff51ff0a84e3ef9b979651057f"
+    },
+    "checkout_launch_selection": {
+      "bytes": 1032,
+      "sha256": "16e79ec622f62d892a970b09617faa33ef894b6805f1df1daf5918f5845391e1",
+      "git_blob": "307869556f360fbdde3d9b8937de2f799867852a"
+    },
+    "selections_are_not_zip_members": true
+  },
+  "files": {
+    "result.json": {
+      "bytes": 1456796,
+      "sha256": "c75f8c5b97e1a228d527d9af80b59378fd8745fadc13b7da04898fce250c7c5d",
+      "git_blob": "b99a542318dba29bb295b06289e6e168324d16d2"
+    },
+    "diagnostic-native-flight-stalls.txt": {
+      "bytes": 244947,
+      "sha256": "85f97481baa520c4809cf251e619724557f6c462f3da61ef0464874d95fa9db9",
+      "git_blob": "6235d85656959a9533dfe4968be5ffa3ccb5a786"
+    },
+    "diagnostic-watchdog-modern-smoke.txt": {
+      "bytes": 20858,
+      "sha256": "3540b8cfa49c939e092070127c95aefe6aad069cce117f2d63bc3ea864b1f75f",
+      "git_blob": "db417b4ae9506fefebb2d6bbea622a6a38f80880"
+    },
+    "diagnostic-latest.log.txt": {
+      "bytes": 255986,
+      "sha256": "1565c4a58cfd0bb2b8aefa1a3dc647d88218cefe821a1656edb3df38b15bd15e",
+      "git_blob": "0a3f3b21e353ee68115acf85a93652fa61d5b7ac"
+    },
+    "flight-original-job-lines.log": {
+      "bytes": 176779,
+      "sha256": "1b7fbdf1ddfc6b2a9e37d091e2071d35b41f9be99f015b6a7125fdd9805386bd",
+      "git_blob": "f717e9fc0845b9ff51ff0a84e3ef9b979651057f"
+    },
+    "original-member-manifest.json": {
+      "bytes": 2866,
+      "sha256": "0089bd3418c1129aa65b6ac6dcbb9bb63c84564d693ca3bc87d62e75079c7391",
+      "git_blob": "de4ca5a4e4ad354ca6571439276a00fb17a465a8"
+    }
+  },
+  "native_acceptance": false,
+  "full_journey_acceptance": false
+}

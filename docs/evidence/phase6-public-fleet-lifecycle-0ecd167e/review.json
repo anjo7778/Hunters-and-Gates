@@ -1,0 +1,549 @@
+{
+  "kind": "completed_public_air_fleet_lifecycle_audit_v1",
+  "scope": "Read-only pinned source and restored original report. No runtime replay, source change, verifier change or acceptance claim.",
+  "tested_source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "artifact": {
+    "id": 15781143975,
+    "run": 47210930214,
+    "job": 144627804838,
+    "bytes": 19187631,
+    "sha256": "41970a0e8494b11b5102d22cf7a620297c2e8d4d2ef8343b0484ee5eb90a4b87",
+    "download_verification_owner": "client peer; this audit did not redownload archive"
+  },
+  "original_result": {
+    "bytes": 1599450,
+    "sha256": "57582ad0ed3822bce511afac56033a0ceef17e950b5ac1d25958c03d152bb428",
+    "git_blob": "dea13582094e17503b2d7dab2a24acddf6e08360"
+  },
+  "failed_strict_check": {
+    "path": "tools/verify_modern_journeys.py",
+    "line_at_tested_source": 347,
+    "message": "The passenger native vehicle is absent from the original saved fleet."
+  },
+  "native_vehicle": "-5771424180040760284",
+  "ticket": "3b3179d7-756e-4205-890f-8a4568c2c03c",
+  "native_siding": "-1421784914162110817",
+  "standby_sibling": "-1434283016906327952",
+  "journey": {
+    "mode": "FLIGHT",
+    "model": "a320",
+    "board_tick": 43020,
+    "arrival_tick": 45720,
+    "origin": "f/0/1/airport/0",
+    "destination": "f/1/0/airport/0",
+    "movement_samples": 33,
+    "all_movement_sample_ids_match": true,
+    "last_sample": {
+      "arrived": true,
+      "native_vehicle": "-5771424180040760284",
+      "position": [
+        546.5,
+        75.0,
+        237.5
+      ],
+      "travelled": 9061.050864222043,
+      "tick": 45720
+    },
+    "last_original_native_observation": {
+      "native_car_pose_inputs": [
+        {
+          "model": "a320",
+          "length": 30.0,
+          "bogie2_position": -2.0,
+          "bogie1_position": -14.25,
+          "bogies": [
+            {
+              "second_tilt": -0.0,
+              "first_position": [
+                516.5010000000002,
+                72.0,
+                240.5
+              ],
+              "first_tilt": -0.0,
+              "second_position": [
+                518.0,
+                72.0,
+                240.5
+              ]
+            },
+            {
+              "second_tilt": -0.0,
+              "first_position": [
+                528.5,
+                72.0,
+                240.5
+              ],
+              "first_tilt": -0.0,
+              "second_position": [
+                530.5,
+                72.0,
+                240.5
+              ]
+            }
+          ],
+          "reversed": false,
+          "car": 0
+        }
+      ],
+      "destination_platform": "7238920621574046047",
+      "elapsed_ticks": 1,
+      "native_passenger_records": [
+        {
+          "on_vehicle": true,
+          "car": 0,
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "relative_position": [
+            2.123012837511027,
+            3.0,
+            -13.896178434322223
+          ],
+          "on_gangway": false
+        }
+      ],
+      "ticket_completed_cycle": 2286,
+      "destination_platform_present": true,
+      "native_fleet": [
+        {
+          "current_platform": "7238920621574046047",
+          "door_multiplier": 1,
+          "next_platform": "-1358129296099358633",
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "-5771424180040760284",
+          "current_route": "-6821857069838878450",
+          "head": [
+            516.5,
+            72.0,
+            240.5
+          ],
+          "siding": "-1421784914162110817",
+          "moving": false
+        },
+        {
+          "current_platform": "7238920621574046047",
+          "door_multiplier": -1,
+          "next_platform": "7238920621574046047",
+          "next_route": "-1400202229149188948",
+          "on_route": false,
+          "vehicle": "-3957995326085963608",
+          "current_route": "0",
+          "head": [
+            513.5,
+            72.0,
+            240.5
+          ],
+          "siding": "3327868111132099946",
+          "moving": false
+        },
+        {
+          "current_platform": "0",
+          "door_multiplier": -1,
+          "next_platform": "0",
+          "next_route": "0",
+          "on_route": false,
+          "vehicle": "-1434283016906327952",
+          "current_route": "0",
+          "head": [
+            -801.5,
+            72.0,
+            -79.5
+          ],
+          "siding": "-1421784914162110817",
+          "moving": false
+        },
+        {
+          "current_platform": "-8040068065921735125",
+          "door_multiplier": -1,
+          "next_platform": "-8040068065921735125",
+          "next_route": "9105535374381168281",
+          "on_route": false,
+          "vehicle": "-402220638239394059",
+          "current_route": "0",
+          "head": [
+            271.5,
+            84.0,
+            147.0
+          ],
+          "siding": "2921594125202570178",
+          "moving": false
+        },
+        {
+          "current_platform": "-8040068065921735125",
+          "door_multiplier": -1,
+          "next_platform": "-8562059536248437708",
+          "next_route": "0",
+          "on_route": true,
+          "vehicle": "5153609240861864932",
+          "current_route": "1752635760023450680",
+          "head": [
+            -539.3366627324557,
+            81.47661517756798,
+            -248.87802506184772
+          ],
+          "siding": "-7163214801003881094",
+          "moving": true
+        }
+      ],
+      "native_admission_ready": true,
+      "arrived_observed": true,
+      "server_tick": 45720,
+      "player_alive": true,
+      "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "leg": 1,
+      "server_position": [
+        546.5,
+        75.0,
+        237.5
+      ],
+      "ticket": "3b3179d7-756e-4205-890f-8a4568c2c03c",
+      "player_health": 20.0,
+      "recorded_at": "2026-12-03T22:44:23.159306511Z",
+      "native_plan_present": true,
+      "native_simulator_present": true,
+      "allowed_distance": 62.0,
+      "selected_native_state": {
+        "current_platform": "7238920621574046047",
+        "siding": "-1421784914162110817",
+        "current_route": "-6821857069838878450",
+        "head": [
+          516.5,
+          72.0,
+          240.5
+        ],
+        "stopping_point": 9158.323008447553,
+        "on_route": true,
+        "native_serialized_state": {
+          "nextStoppingIndexAto": 24,
+          "sidingDepartureTime": 600000,
+          "elapsedDwellTime": 1200,
+          "railProgress": 9158.323008447553,
+          "speed": 0.0,
+          "nextStoppingIndexManual": 24
+        },
+        "path_sections": 50,
+        "departure_index": 4,
+        "door_multiplier": 1,
+        "manual": false,
+        "moving": false,
+        "next_platform": "-1358129296099358633",
+        "next_route": "0",
+        "vehicle": "-5771424180040760284",
+        "reversed": false,
+        "stop_index": 1,
+        "speed_target": 0.0
+      },
+      "journey": "passenger_flight",
+      "travelled_metres": 9061.050864222043,
+      "native_vehicle": "-5771424180040760284",
+      "ticket_materialized": false,
+      "ticket_leg": 0,
+      "allowed_step": 20,
+      "ticket_route": "mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0",
+      "previous_position": [
+        519.6042675656778,
+        75.0,
+        238.98750001192093
+      ],
+      "ticket_departure_cycle": 2083,
+      "destination_exit": {
+        "native_exit_no_collision": true,
+        "feet": "Block{minecraft:air}",
+        "below": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "exit_facility_ready": true,
+        "nearby_entities": [
+          {
+            "bounds_intersect_exit": true,
+            "alive": true,
+            "type": "minecraft:player",
+            "position": [
+              546.5,
+              75.0,
+              237.5
+            ],
+            "id": "2c6c04d7-358b-3034-a651-77d6014b06da"
+          }
+        ],
+        "nearby_entity_limit": 8,
+        "arrival_facility_ready": true,
+        "nearby_entity_count": 1,
+        "arrival_player_distance_squared": 0.25,
+        "head": "Block{minecraft:air}",
+        "chunk_loaded": true,
+        "collision_query_chunks_loaded": true,
+        "position": [
+          546.5,
+          75.0,
+          237.5
+        ]
+      },
+      "fleet_snapshot_limit": 32,
+      "passenger_head_distance_squared": 918.0,
+      "sample_distance": 26.936834993445622,
+      "native_vehicle_present": true,
+      "transport_cycle": 2286,
+      "native_millis": 1796337146013,
+      "previous_tick": 45719,
+      "ticket_status": "ARRIVED",
+      "native_fleet_size": 5,
+      "destination_platform_matches_stop": true,
+      "ticket_last_cycle": 2286,
+      "observation": 33,
+      "native_riding": true,
+      "ticket_vehicle": "",
+      "ticket_present": true
+    }
+  },
+  "timeline": {
+    "last_initial_idle": {
+      "server_tick": 42716,
+      "native_millis": 1796336995813,
+      "native_fleet": [
+        {
+          "path_sections": 50,
+          "siding": "-1421784914162110817",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-5771424180040760284"
+        },
+        {
+          "path_sections": 96,
+          "siding": "3327868111132099946",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-3957995326085963608"
+        }
+      ]
+    },
+    "first_on_route": {
+      "server_tick": 42817,
+      "native_millis": 1796337000863,
+      "native_fleet": [
+        {
+          "path_sections": 50,
+          "siding": "-1421784914162110817",
+          "on_route": true,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-5771424180040760284"
+        },
+        {
+          "path_sections": 96,
+          "siding": "3327868111132099946",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-3957995326085963608"
+        }
+      ]
+    },
+    "last_present": {
+      "server_tick": 48694,
+      "native_millis": 1796337294713,
+      "native_fleet": [
+        {
+          "path_sections": 50,
+          "siding": "-1421784914162110817",
+          "on_route": true,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-5771424180040760284"
+        },
+        {
+          "path_sections": 96,
+          "siding": "3327868111132099946",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-3957995326085963608"
+        },
+        {
+          "path_sections": 50,
+          "siding": "-1421784914162110817",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-1434283016906327952"
+        }
+      ]
+    },
+    "first_absent": {
+      "server_tick": 48795,
+      "native_millis": 1796337299763,
+      "native_fleet": [
+        {
+          "path_sections": 96,
+          "siding": "3327868111132099946",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-3957995326085963608"
+        },
+        {
+          "path_sections": 50,
+          "siding": "-1421784914162110817",
+          "on_route": false,
+          "models": [
+            "a320"
+          ],
+          "vehicle": "-1434283016906327952"
+        }
+      ]
+    },
+    "absence_interval_ticks": [
+      48694,
+      48795
+    ],
+    "save_tick": 58882,
+    "save_native_millis": 1796337804113,
+    "native_transition_duration_interval_millis": [
+      293850,
+      303950
+    ],
+    "recorded_circuit_millis": 297662,
+    "saved_fleet": [
+      "-3957995326085963608",
+      "-1434283016906327952",
+      "-402220638239394059",
+      "5039054444887237592",
+      "5153609240861864932"
+    ],
+    "reopened_fleet": [
+      "-3957995326085963608",
+      "-1434283016906327952",
+      "-402220638239394059",
+      "5039054444887237592",
+      "5153609240861864932"
+    ],
+    "saved_equals_reopened": true,
+    "historical_id_absent_before_save": true,
+    "no_observed_removal_callback": true
+  },
+  "method_findings": [
+    {
+      "class": "Siding",
+      "method": "simulateVehicles",
+      "offsets": "103\u2013111;125\u2013130;241\u2013257;552\u2013568;lambda$simulateVehicles$10:0\u201312",
+      "finding": "Each body simulates first. The off-route branch increments a depot-occupant counter, queues occupants after the first, then removes their exact IDs from vehicleIdMap. Bootstrap11 resolves to the listed removal lambda."
+    },
+    {
+      "class": "Siding",
+      "method": "simulateVehicles",
+      "offsets": "403\u2013551",
+      "finding": "If path and cars exist, no body is close to the depot, and the bounded count permits it, native MTR creates a standby body and inserts its new ID."
+    },
+    {
+      "class": "Vehicle",
+      "method": "simulate",
+      "offsets": "89\u2013188",
+      "finding": "A nonrepeating completed circuit enters simulateInDepot under native distance/length checks."
+    },
+    {
+      "class": "Vehicle",
+      "method": "simulateInDepot",
+      "offsets": "0\u201349",
+      "finding": "Restores default rail position, zero speed, departureIndex\u22121, sidingDepartureTime\u22121 and closed doors."
+    },
+    {
+      "class": "Vehicle",
+      "method": "getIsOnRoute",
+      "offsets": "0\u201320",
+      "finding": "True only while railProgress is greater than the native default position."
+    },
+    {
+      "class": "Siding",
+      "method": "iterateVehicles / serializeFullData",
+      "offsets": "iterateVehicles:0\u201313;serializeFullData:25\u201335",
+      "finding": "The observed fleet and saved vehicles dataset both enumerate current vehicleIdMap.values(), not past passenger bodies."
+    },
+    {
+      "class": "Siding;Vehicle;VehicleSchema;NameColorDataBase;NameColorDataBaseSchema",
+      "method": "init / reader constructors / serializeData",
+      "finding": "Siding.init restores each saved reader through Vehicle reader construction and inserts its restored ID. NameColorDataBaseSchema reads and writes the serialized id unchanged."
+    }
+  ],
+  "first_party_bindings": [
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 5113,
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java",
+      "bytes": 7901,
+      "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8",
+      "git_blob": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+      "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeTrainDispatch.java",
+      "bytes": 5018,
+      "sha256": "1714e692e1ef21857e6761da43e29e350e978dbc23b3e89f98e1830419b2f5e9",
+      "git_blob": "5510725b64e4b31749847316a89b938581f4a566"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAircraftService.java",
+      "bytes": 26180,
+      "sha256": "50f17224c41a9c1b1631d59ad1a6e363ddb1a1664e5958e24753b1bcd9f779f1",
+      "git_blob": "f291ca42777253f27e0f665b848836e663f724c8"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "bytes": 43980,
+      "sha256": "e0840eda46a160d5aa0f28faa67a710e9a4b62b048c8549224f3409c9e10b9a2",
+      "git_blob": "b376f083beac7e0ae854833910c9247dadfb500c"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 31960,
+      "sha256": "47db2f66b13e3a0ddb47ef52468d67c0cc98396ec710fce509d18219e71bffcd",
+      "git_blob": "b7cd284517cc4c9c165c5be33a207dbacb2d1dd0"
+    },
+    {
+      "path": "tools/verify_air_timetable.py",
+      "bytes": 14016,
+      "sha256": "042d47dae12231246bce20a9658957a17119ff541908d50855121dcd989399a8",
+      "git_blob": "08a610987d70d119704aef316294fb01290e376d"
+    }
+  ],
+  "contracts": {
+    "public_trip": "Exact paid/boarded body through original native arrival, preserving every route/platform/door/rider/movement/clock/deadline check.",
+    "current_fleet_persistence": "Exact current saved fleet equals reopened fleet, plus exact arrived-ticket identities/paid state and zero duplicate outcomes.",
+    "completed_public_air": "A previous public ID need not survive native circuit retirement after its actual completed trip. Absence alone is not positive trip proof.",
+    "charter": "One exclusive paid direct flight; exact booked aircraft through active trip. No permanent public-aircraft title; missing active ID cancels/refunds, terminal reservation clears renter and guests.",
+    "owned_aircraft": "Preserve purchased registration/native UUID/owner/model/native saved-data and no-duplicate invariants through storage/reopen/recollection.",
+    "surface_services": "No broadening of existing max-one TRAIN/BOAT proofs proposed."
+  },
+  "causality_limit": "Observed disappearance precedes save. Native duplicate-depot retirement is source-supported and consistent with the full native-time window; no exact removal branch/callback was recorded.",
+  "native_source_manifest": {
+    "bytes": 2962,
+    "sha256": "3d527f14e2d30ae44eba11ebcbe41a88633d8d595609f9c8b9ecc17da6b7a103",
+    "git_blob": "5fc4d7e9d0f0cc52638f492df14e745664e533f7"
+  },
+  "native_bytecode": {
+    "bytes": 43721,
+    "sha256": "249ee8aaf7329e2b96af9fe11d94d565491d48368460596a23ebc187dc3b339d",
+    "git_blob": "69d9fe5e5919d04cb3993d4c92bc38df44b8935f"
+  }
+}

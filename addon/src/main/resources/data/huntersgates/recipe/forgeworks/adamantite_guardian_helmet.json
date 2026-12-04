@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:adamantite_helmet_blank"
+    },
+    {
+      "item": "huntersgates:adamantite_guardian_lining"
+    }
+  ],
+  "tier": 4,
+  "mana": 160,
+  "time": 160,
+  "result": {
+    "id": "huntersgates:adamantite_guardian_helmet",
+    "count": 1
+  }
+}

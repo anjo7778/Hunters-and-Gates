@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/agent/phase6-final-code/tools/verify_modern_journeys.py", line 424, in <module>
+    main()
+  File "/home/agent/phase6-final-code/tools/verify_modern_journeys.py", line 420, in main
+    print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/phase6-final-code/tools/verify_modern_journeys.py", line 402, in verify
+    journey_facts = validate_journeys(result)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/phase6-final-code/tools/verify_modern_journeys.py", line 347, in validate_journeys
+    require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
+  File "/home/agent/phase6-final-code/tools/verify_city_smoke.py", line 89, in require
+    raise ValueError(message)
+ValueError: The passenger native vehicle is absent from the original saved fleet.

@@ -103,6 +103,28 @@ public final class CivicService {
                     if (person.status == HunterLifeStatus.ACTIVE && person.isOperationallyIdle() && person.injuryDaysRemaining <= 0) present.add(candidate);
                 }
                 state.deliberate(country.id(),present,workers,workCycle);
+                if (services != null && services.civic() == state && workCycle >= NationalRecognitionRules.MIN_SERVICE_DAYS
+                        && workCycle % NationalRecognitionRules.REVIEW_PERIOD == 0) {
+                    Set<UUID> eligible = new LinkedHashSet<>();
+                    for (UUID id : candidates) {
+                        var person = nativeData.getHunterProfile(id);
+                        if (person != null && person.status == HunterLifeStatus.ACTIVE && !person.canonical
+                                && !person.nationalLevel && !person.retirementRequested && person.publicReputation >= 50)
+                            eligible.add(id);
+                    }
+                    state.recognizeNationalService(countries,country.id(),eligible,present,workCycle);
+                }
+            }
+            if (services != null && services.civic() == state && services.autonomousSummits()
+                    && workCycle > 0 && workCycle % RecognitionSummitRules.PERIOD == 0
+                    && services.policyRevision() < Long.MAX_VALUE - state.revision()) {
+                Set<UUID> delegates = new LinkedHashSet<>();
+                for (Council council : state.councils()) for (UUID id : council.members()) {
+                    var person = nativeData.getHunterProfile(id);
+                    if (person != null && person.status == HunterLifeStatus.ACTIVE && !person.retirementRequested
+                            && person.isOperationallyIdle() && person.injuryDaysRemaining <= 0) delegates.add(id);
+                }
+                state.holdRecognitionSummit(countries, delegates, workCycle);
             }
             state.investigate(workCycle, workers, Math.min(32, budget));
             if (services != null) for (Investigation reviewed : state.investigations())
@@ -152,7 +174,12 @@ public final class CivicService {
         };
         for (Office office : state.offices()) if (office.staff().contains(profile.hunterId)
                 && (target != office.department() || office.country() != person.country())) { state.removeStaff(profile.hunterId); break; }
-        if (target != null && person.status() == LicenseStatus.ACTIVE) state.assignStaff(person.country(), target, profile.hunterId);
+        if (target != null && person.status() == LicenseStatus.ACTIVE) {
+            if (state.assignStaff(person.country(), target, profile.hunterId))
+                com.huntersandgates.history.NativeChronicleRuntime.observeInstitution(server, SocietyServices.nativeData(server),
+                        person.country(), Math.max(0, state.workCycle()),
+                        com.huntersandgates.history.WorldChronicle.Kind.ASSOCIATION_STAFFED_OBSERVED);
+        }
     }
     public static String registerPlayer(ServerPlayer player) {
         MinecraftServer server = player.getServer(); requireThread(server);
@@ -174,7 +201,9 @@ public final class CivicService {
         long cycle = Math.max(0, SocietyServices.nativeData(server).getSimulationCycle());
         services.civic().observe(player.getUUID(), true, safeName(player.getGameProfile().getName()), citizen.residence(),
                 rank, LicenseStatus.ACTIVE, cycle);
-        SocietyServices.changed(server); return "Hunter license registered. Your native rank and independent career are preserved.";
+        SocietyServices.changed(server);
+        com.huntersandgates.history.NativeChronicleRuntime.registeredAwakening(player, services.civic());
+        return "Hunter license registered. Your native rank and independent career are preserved.";
     }
     public static Permit authorizePlayerGate(ServerPlayer player, Entity gate) {
         if (player == null || gate == null || player.getServer() == null) return Permit.allow();

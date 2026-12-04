@@ -1,0 +1,44 @@
+{
+  "status": "PASS_DIAGNOSTIC",
+  "scope": "Complete native core profile with pinned Society and optional pack mods, excluding city/transport runtime; exact compiled and launch-source manifests retained. Not a final-source release certificate.",
+  "source_head_for_context_only": "d2f3155f9788fe245b84a0679cbe8a2825f9f8dd",
+  "compiled_profile": "gameTest-pack-no-cities-no-transport-society-no-tacz",
+  "tests": 732,
+  "passed": 732,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "native_exit": 0,
+  "linked_holders": 126,
+  "runtime_mod_count": 11,
+  "max_rss_kib": 1822328,
+  "new_coverage": [
+    "All three paid material research processing/persistence cases.",
+    "Actual sanctuary native entry and finite trophy bounds.",
+    "Real red and hidden gate return and original marker consumption.",
+    "Original exceptional-objective completion retained exactly once in current or bounded history; casualty count1 and exact reload.",
+    "Opt-in restart scenario compiles; no interruption matrix execution is claimed."
+  ],
+  "files": {
+    "native-results.xml": {
+      "sha256": "7cdb964702ea965822bfcf2560901b12e4c7991ebbeef8774abb4168b4a9d2c2",
+      "original_sha256": "7cdb964702ea965822bfcf2560901b12e4c7991ebbeef8774abb4168b4a9d2c2",
+      "bytes": 84036
+    },
+    "native.log.gz": {
+      "sha256": "21e79fe1eb45034a29d253d90130f35076f4be443e5e3357b357c5b06041ac85",
+      "original_sha256": "2a7ab196fb2ec7ddba47bfd777ba09a3f0b2fe15980aad6c8c57ad58cf9e35ca",
+      "bytes": 31279
+    },
+    "launch-manifest.json.gz": {
+      "sha256": "881dd306aac9c0f8e1c656deb9a1f2cc47a7286c846c95276a0ae894fdc5a4f8",
+      "original_sha256": "2e8a1aa110eda7a247ddcb406f3af733de02b2006ccee65666461d7753321612",
+      "bytes": 282384
+    },
+    "compile.log.gz": {
+      "sha256": "5633cd5a548a6d6f54f184fe38789e9434f2c819f2744b9f4fa1bcc957aa89d6",
+      "original_sha256": "205d5434c5145df21f2c87142e3a96bb15352e3b8b0d668717cec3fe6a4a9bc2",
+      "bytes": 911
+    }
+  }
+}

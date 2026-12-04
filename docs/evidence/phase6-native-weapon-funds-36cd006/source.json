@@ -1,0 +1,42 @@
+{
+  "source_commit": "36cd0064198b8e5fd1f3884f46fac709f129c0ff",
+  "production_base": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "scope": "Read-only paid Tanker mace fund observations; all original native assertions and bounds retained",
+  "original_failed_run": 47162755180,
+  "original_failed_job": 144454493517,
+  "original_failed_artifact": 15756196821,
+  "original_failed_zip_sha256": "1764937f25bfc06358c9aa55e48c9db35e7db1b90f89ac3d4774c1ed55109cc8",
+  "cases": 846,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "target_cases": [
+    "<testcase classname=\"huntersgates:empty\" name=\"nativetankerusespaidwornmacethroughnativemelee\" time=\"0.37\" />"
+  ],
+  "observation_lines": 21,
+  "observation_snapshots": 21,
+  "observation_parse_errors": [],
+  "observation_unavailable_lines": 0,
+  "files": [
+    {
+      "name": "full-native.xml",
+      "bytes": 98380,
+      "sha256": "0f8a724534f426864b8c9d91f0903bb6b4f606359aeb3cd96922fd5da746c12f"
+    },
+    {
+      "name": "funds-observations.json",
+      "bytes": 88027,
+      "sha256": "6cfcd03d3b3f687c8e14f49203e8463551bb8537370973267adc5a4f358a23a5"
+    },
+    {
+      "name": "funds-observations.log",
+      "bytes": 64412,
+      "sha256": "6f2a26b7b0c8d46e173bc6467bb99590aeebb44c2fe810257e1ffc8a996def7e"
+    },
+    {
+      "name": "native-command.log",
+      "bytes": 6651427,
+      "sha256": "47a4b5d692c23b2294e00a2d0608e36c107a14f8879ca74da952e384bcf46689"
+    }
+  ]
+}

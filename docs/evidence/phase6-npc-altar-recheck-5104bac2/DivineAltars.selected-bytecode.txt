@@ -1,0 +1,1227 @@
+FIELD ALTAR_TAG Ljava/lang/String;
+  CONSTANT 'slrdungeons_divine_altar'
+FIELD OPEN_UNTIL_TAG Ljava/lang/String;
+  CONSTANT 'slrdungeons_divine_open_until'
+FIELD RECORD_TAG Ljava/lang/String;
+  CONSTANT 'slrdungeons_divine_altars'
+FIELD ALTARS I
+  CONSTANT 4
+FIELD OFFSETS [[I
+FIELD SEARCH_SIDEWAYS I
+  CONSTANT 3
+FIELD SEARCH_VERTICAL I
+  CONSTANT 4
+FIELD FALLBACK_NEAREST I
+  CONSTANT 2
+FIELD FALLBACK_FARTHEST I
+  CONSTANT 4
+FIELD FALLBACK_VERTICAL I
+  CONSTANT 3
+FIELD ALTAR_SPACING D
+  CONSTANT 2.0
+FIELD HIT_REACH D
+  CONSTANT 6.0
+FIELD TELL_RANGE D
+  CONSTANT 64.0
+FIELD SWEEP_RANGE D
+  CONSTANT 32.0
+FIELD HIT_POLL_TICKS I
+  CONSTANT 2
+FIELD BEAM_POLL_TICKS I
+  CONSTANT 20
+FIELD UPKEEP_POLL_TICKS I
+  CONSTANT 20
+FIELD BEAM_PARTICLES I
+  CONSTANT 24
+FIELD BEAM_SPACING D
+  CONSTANT 0.6
+FIELD DISPLAY_SCALE F
+  CONSTANT 0.8999999761581421
+FIELD INTERACTION_WIDTH F
+  CONSTANT 1.2999999523162842
+FIELD INTERACTION_HEIGHT F
+  CONSTANT 2.200000047683716
+FIELD GLOW_COLOUR I
+  CONSTANT 16771496
+FIELD DIMENSION Ljava/lang/String;
+  CONSTANT 'dim'
+FIELD LIST Ljava/lang/String;
+  CONSTANT 'altars'
+FIELD DISPLAY Ljava/lang/String;
+  CONSTANT 'display'
+FIELD INTERACTION Ljava/lang/String;
+  CONSTANT 'interaction'
+FIELD HITS Ljava/lang/String;
+  CONSTANT 'hits'
+FIELD SEEN_AT Ljava/lang/String;
+  CONSTANT 'seen_at'
+FIELD SEEN_BY Ljava/lang/String;
+  CONSTANT 'seen_by'
+FIELD ATTACK Ljava/lang/reflect/Field;
+FIELD ATTACK_PLAYER Ljava/lang/reflect/Method;
+FIELD ATTACK_TIMESTAMP Ljava/lang/reflect/Method;
+
+METHOD tickBoss(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;)V
+  SOURCE_LINE 284
+0000 aload_0 
+0001 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.level()Lnet/minecraft/world/level/Level;
+0004 astore_2 
+0005 aload_2 
+0006 instanceof net/minecraft/server/level/ServerLevel
+0009 ifeq 15
+0012 aload_2 
+0013 checkcast net/minecraft/server/level/ServerLevel
+0016 astore_1 
+0017 aload_0 
+0018 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.isAlive()Z
+0021 ifne 4
+  SOURCE_LINE 285
+0024 return 
+  SOURCE_LINE 287
+0025 aload_0 
+0026 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.getPersistentData()Lnet/minecraft/nbt/CompoundTag;
+0029 astore_2 
+  SOURCE_LINE 288
+0030 aload_2 
+0031 ldc 'slrdungeons_divine_altars'
+0033 bipush 10
+0035 invokevirtual net/minecraft/nbt/CompoundTag.contains(Ljava/lang/String;I)Z
+0038 istore_3 
+  SOURCE_LINE 290
+0039 iload_3 
+0040 ifne 24
+0043 aload_0 
+0044 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.tier()Lfr/saruki/slrdungeons/api/MobTier;
+0047 getstatic fr/saruki/slrdungeons/api/MobTier.BOSSLfr/saruki/slrdungeons/api/MobTier;
+0050 if_acmpne 13
+0053 aload_0 
+0054 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.dungeonRank()Lfr/saruki/slrdungeons/api/DungeonRank;
+0057 getstatic fr/saruki/slrdungeons/api/DungeonRank.GODLfr/saruki/slrdungeons/api/DungeonRank;
+0060 if_acmpeq 4
+  SOURCE_LINE 291
+0063 return 
+  SOURCE_LINE 293
+0064 aload_0 
+0065 iconst_2 
+0066 invokestatic fr/saruki/slrdungeons/util/SlrPoll.due(Lnet/minecraft/world/entity/Entity;I)Z
+0069 ifne 4
+  SOURCE_LINE 294
+0072 return 
+  SOURCE_LINE 296
+0073 invokestatic fr/saruki/slrdungeons/util/SlrProfiler.start()J
+0076 lstore 4
+  SOURCE_LINE 298
+0078 aload_0 
+0079 invokestatic fr/saruki/slrdungeons/progress/GodDominion.isDivine(Lnet/minecraft/world/entity/Entity;)Z
+0082 ifne 38
+  SOURCE_LINE 299
+0085 iload_3 
+0086 ifeq 26
+  SOURCE_LINE 300
+0089 aload_0 
+0090 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.retire(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;)V
+  SOURCE_LINE 301
+0093 ldc 'divine altars: {} is no longer divine, its altars are gone'
+0095 iconst_1 
+0096 anewarray 2
+0099 dup 
+0100 iconst_0 
+0101 aload_0 
+  SOURCE_LINE 302
+0102 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.definition()Lfr/saruki/slrdungeons/entity/CreatureDefinition;
+0105 invokevirtual fr/saruki/slrdungeons/entity/CreatureDefinition.id()Ljava/lang/String;
+0108 aastore 
+  SOURCE_LINE 301
+0109 invokestatic fr/saruki/slrdungeons/util/SlrLog.debug(Ljava/lang/String;[Ljava/lang/Object;)V
+  SOURCE_LINE 318
+0112 ldc 'divine_altars'
+0114 lload 4
+0116 invokestatic fr/saruki/slrdungeons/util/SlrProfiler.stop(Ljava/lang/String;J)V
+  SOURCE_LINE 304
+0119 return 
+  SOURCE_LINE 307
+0120 aload_0 
+0121 bipush 20
+0123 invokestatic fr/saruki/slrdungeons/util/SlrPoll.due(Lnet/minecraft/world/entity/Entity;I)Z
+0126 ifeq 8
+  SOURCE_LINE 308
+0129 aload_0 
+0130 aload_1 
+0131 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.upkeep(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)V
+  SOURCE_LINE 310
+0134 aload_2 
+0135 ldc 'slrdungeons_divine_altars'
+0137 bipush 10
+0139 invokevirtual net/minecraft/nbt/CompoundTag.contains(Ljava/lang/String;I)Z
+0142 ifne 11
+  SOURCE_LINE 318
+0145 ldc 'divine_altars'
+0147 lload 4
+0149 invokestatic fr/saruki/slrdungeons/util/SlrProfiler.stop(Ljava/lang/String;J)V
+  SOURCE_LINE 311
+0152 return 
+  SOURCE_LINE 313
+0153 aload_0 
+0154 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.pollHits(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;)I
+0157 pop 
+  SOURCE_LINE 314
+0158 aload_0 
+0159 bipush 20
+0161 invokestatic fr/saruki/slrdungeons/util/SlrPoll.due(Lnet/minecraft/world/entity/Entity;I)Z
+0164 ifeq 8
+  SOURCE_LINE 315
+0167 aload_0 
+0168 aload_1 
+0169 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.beams(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)V
+  SOURCE_LINE 318
+0172 ldc 'divine_altars'
+0174 lload 4
+0176 invokestatic fr/saruki/slrdungeons/util/SlrProfiler.stop(Ljava/lang/String;J)V
+  SOURCE_LINE 319
+0179 goto 15
+  SOURCE_LINE 318
+0182 astore 6
+0184 ldc 'divine_altars'
+0186 lload 4
+0188 invokestatic fr/saruki/slrdungeons/util/SlrProfiler.stop(Ljava/lang/String;J)V
+  SOURCE_LINE 319
+0191 aload 6
+0193 athrow 
+  SOURCE_LINE 320
+0194 return 
+
+METHOD upkeep(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)V
+  SOURCE_LINE 368
+0000 aload_0 
+0001 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.getPersistentData()Lnet/minecraft/nbt/CompoundTag;
+0004 astore_2 
+  SOURCE_LINE 369
+0005 aload_2 
+0006 ldc 'slrdungeons_divine_altars'
+0008 bipush 10
+0010 invokevirtual net/minecraft/nbt/CompoundTag.contains(Ljava/lang/String;I)Z
+0013 ifne 37
+  SOURCE_LINE 370
+0016 aload_0 
+0017 aload_1 
+0018 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.spawnSet(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)I
+0021 istore_3 
+  SOURCE_LINE 371
+0022 ldc_w 'divine altars: {} raised {} altars'
+0025 iconst_2 
+0026 anewarray 2
+0029 dup 
+0030 iconst_0 
+0031 aload_0 
+0032 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.definition()Lfr/saruki/slrdungeons/entity/CreatureDefinition;
+0035 invokevirtual fr/saruki/slrdungeons/entity/CreatureDefinition.id()Ljava/lang/String;
+0038 aastore 
+0039 dup 
+0040 iconst_1 
+0041 iload_3 
+0042 invokestatic java/lang/Integer.valueOf(I)Ljava/lang/Integer;
+0045 aastore 
+0046 invokestatic fr/saruki/slrdungeons/util/SlrLog.debug(Ljava/lang/String;[Ljava/lang/Object;)V
+  SOURCE_LINE 372
+0049 return 
+  SOURCE_LINE 374
+0050 aload_2 
+0051 ldc 'slrdungeons_divine_altars'
+0053 invokevirtual net/minecraft/nbt/CompoundTag.getCompound(Ljava/lang/String;)Lnet/minecraft/nbt/CompoundTag;
+0056 astore_3 
+  SOURCE_LINE 375
+0057 aload_1 
+0058 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.dimensionOf(Lnet/minecraft/server/level/ServerLevel;)Ljava/lang/String;
+0061 aload_3 
+0062 ldc_w 'dim'
+0065 invokevirtual net/minecraft/nbt/CompoundTag.getString(Ljava/lang/String;)Ljava/lang/String;
+0068 invokevirtual java/lang/String.equals(Ljava/lang/Object;)Z
+0071 ifne 16
+  SOURCE_LINE 378
+0074 aload_2 
+0075 ldc 'slrdungeons_divine_altars'
+0077 invokevirtual net/minecraft/nbt/CompoundTag.remove(Ljava/lang/String;)V
+  SOURCE_LINE 379
+0080 aload_0 
+0081 aload_1 
+0082 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.spawnSet(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)I
+0085 pop 
+  SOURCE_LINE 380
+0086 return 
+  SOURCE_LINE 382
+0087 aload_3 
+0088 ldc_w 'altars'
+0091 bipush 10
+0093 invokevirtual net/minecraft/nbt/CompoundTag.getList(Ljava/lang/String;I)Lnet/minecraft/nbt/ListTag;
+0096 astore 4
+  SOURCE_LINE 383
+0098 aload 4
+0100 invokevirtual net/minecraft/nbt/ListTag.isEmpty()Z
+0103 ifeq 16
+  SOURCE_LINE 384
+0106 aload_0 
+0107 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.isOpen(Lnet/minecraft/world/entity/Entity;)Z
+0110 ifne 8
+  SOURCE_LINE 385
+0113 aload_0 
+0114 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.restore(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;)I
+0117 pop 
+  SOURCE_LINE 387
+0118 return 
+  SOURCE_LINE 389
+0119 iconst_0 
+0120 istore 5
+0122 iload 5
+0124 aload 4
+0126 invokevirtual net/minecraft/nbt/ListTag.size()I
+0129 if_icmpge 166
+  SOURCE_LINE 390
+0132 aload 4
+0134 iload 5
+0136 invokevirtual net/minecraft/nbt/ListTag.getCompound(I)Lnet/minecraft/nbt/CompoundTag;
+0139 astore 6
+  SOURCE_LINE 391
+0141 aload 6
+0143 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.anchor(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/phys/Vec3;
+0146 astore 7
+  SOURCE_LINE 392
+0148 aload_1 
+0149 aload 7
+0151 invokestatic net/minecraft/core/BlockPos.containing(Lnet/minecraft/core/Position;)Lnet/minecraft/core/BlockPos;
+0154 invokestatic net/minecraft/world/level/ChunkPos.asLong(Lnet/minecraft/core/BlockPos;)J
+0157 invokevirtual net/minecraft/server/level/ServerLevel.areEntitiesLoaded(J)Z
+0160 ifne 6
+  SOURCE_LINE 393
+0163 goto 126
+  SOURCE_LINE 395
+0166 aload_1 
+0167 aload 6
+0169 ldc_w 'display'
+0172 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.piece(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/nbt/CompoundTag;Ljava/lang/String;)Lnet/minecraft/world/entity/Entity;
+0175 astore 8
+  SOURCE_LINE 396
+0177 aload_1 
+0178 aload 6
+0180 ldc_w 'interaction'
+0183 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.piece(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/nbt/CompoundTag;Ljava/lang/String;)Lnet/minecraft/world/entity/Entity;
+0186 astore 9
+  SOURCE_LINE 397
+0188 aload 8
+0190 ifnull 11
+0193 aload 9
+0195 ifnull 6
+  SOURCE_LINE 398
+0198 goto 91
+  SOURCE_LINE 400
+0201 aload 8
+0203 ifnull 8
+  SOURCE_LINE 401
+0206 aload 8
+0208 invokevirtual net/minecraft/world/entity/Entity.discard()V
+  SOURCE_LINE 403
+0211 aload 9
+0213 ifnull 8
+  SOURCE_LINE 404
+0216 aload 9
+0218 invokevirtual net/minecraft/world/entity/Entity.discard()V
+  SOURCE_LINE 406
+0221 aload_1 
+0222 aload_0 
+0223 aload 7
+0225 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.spawnAltar(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;
+0228 astore 10
+  SOURCE_LINE 407
+0230 aload 10
+0232 ifnull 57
+  SOURCE_LINE 408
+0235 aload 10
+0237 ldc_w 'hits'
+0240 aload 6
+0242 ldc_w 'hits'
+0245 invokevirtual net/minecraft/nbt/CompoundTag.getInt(Ljava/lang/String;)I
+0248 invokevirtual net/minecraft/nbt/CompoundTag.putInt(Ljava/lang/String;I)V
+  SOURCE_LINE 409
+0251 aload 4
+0253 iload 5
+0255 aload 10
+0257 invokevirtual net/minecraft/nbt/ListTag.set(ILnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;
+0260 pop 
+  SOURCE_LINE 410
+0261 ldc_w 'divine altars: {} replaced a lost altar at {}'
+0264 iconst_2 
+0265 anewarray 2
+0268 dup 
+0269 iconst_0 
+0270 aload_0 
+0271 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.definition()Lfr/saruki/slrdungeons/entity/CreatureDefinition;
+0274 invokevirtual fr/saruki/slrdungeons/entity/CreatureDefinition.id()Ljava/lang/String;
+0277 aastore 
+0278 dup 
+0279 iconst_1 
+0280 aload 7
+0282 invokestatic net/minecraft/core/BlockPos.containing(Lnet/minecraft/core/Position;)Lnet/minecraft/core/BlockPos;
+0285 aastore 
+0286 invokestatic fr/saruki/slrdungeons/util/SlrLog.debug(Ljava/lang/String;[Ljava/lang/Object;)V
+  SOURCE_LINE 389
+0289 iinc 5 | 1
+0292 goto -170
+  SOURCE_LINE 413
+0295 return 
+
+METHOD countHit(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/nbt/ListTag;I)Z
+  SOURCE_LINE 572
+0000 aload_2 
+0001 iload_3 
+0002 invokevirtual net/minecraft/nbt/ListTag.getCompound(I)Lnet/minecraft/nbt/CompoundTag;
+0005 astore 4
+  SOURCE_LINE 573
+0007 aload 4
+0009 ldc_w 'hits'
+0012 invokevirtual net/minecraft/nbt/CompoundTag.getInt(Ljava/lang/String;)I
+0015 iconst_1 
+0016 iadd 
+0017 istore 5
+  SOURCE_LINE 574
+0019 aload_1 
+0020 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.hitsNeeded(Lnet/minecraft/server/level/ServerLevel;)I
+0023 istore 6
+  SOURCE_LINE 575
+0025 aload 4
+0027 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.anchor(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/phys/Vec3;
+0030 astore 7
+  SOURCE_LINE 576
+0032 iload 5
+0034 iload 6
+0036 if_icmpge 104
+  SOURCE_LINE 577
+0039 aload 4
+0041 ldc_w 'hits'
+0044 iload 5
+0046 invokevirtual net/minecraft/nbt/CompoundTag.putInt(Ljava/lang/String;I)V
+  SOURCE_LINE 578
+0049 aload_1 
+0050 getstatic net/minecraft/core/particles/ParticleTypes.ENCHANTLnet/minecraft/core/particles/SimpleParticleType;
+0053 aload 7
+0055 getfield net/minecraft/world/phys/Vec3.xD
+0058 aload 7
+0060 getfield net/minecraft/world/phys/Vec3.yD
+0063 dconst_1 
+0064 dadd 
+0065 aload 7
+0067 getfield net/minecraft/world/phys/Vec3.zD
+0070 bipush 10
+0072 ldc2_w 0.4
+0075 ldc2_w 0.5
+0078 ldc2_w 0.4
+0081 ldc2_w 0.3
+0084 invokevirtual net/minecraft/server/level/ServerLevel.sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+0087 pop 
+  SOURCE_LINE 579
+0088 aload_1 
+0089 aconst_null 
+0090 aload 7
+0092 getfield net/minecraft/world/phys/Vec3.xD
+0095 aload 7
+0097 getfield net/minecraft/world/phys/Vec3.yD
+0100 dconst_1 
+0101 dadd 
+0102 aload 7
+0104 getfield net/minecraft/world/phys/Vec3.zD
+0107 getstatic fr/saruki/slrdungeons/registry/ModSounds.FX_CHIMELnet/neoforged/neoforge/registries/DeferredHolder;
+0110 invokevirtual net/neoforged/neoforge/registries/DeferredHolder.get()Ljava/lang/Object;
+0113 checkcast net/minecraft/sounds/SoundEvent
+0116 getstatic net/minecraft/sounds/SoundSource.HOSTILELnet/minecraft/sounds/SoundSource;
+0119 fconst_1 
+0120 ldc_w 0.800000011920929
+0123 ldc_w 0.5
+0126 iload 5
+0128 i2f 
+0129 fmul 
+0130 iload 6
+0132 i2f 
+0133 fdiv 
+0134 fadd 
+0135 invokevirtual net/minecraft/server/level/ServerLevel.playSound(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+  SOURCE_LINE 581
+0138 iconst_0 
+0139 ireturn 
+  SOURCE_LINE 583
+0140 aload_0 
+0141 aload_1 
+0142 aload_2 
+0143 iload_3 
+0144 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.breakAltar(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/nbt/ListTag;I)V
+  SOURCE_LINE 584
+0147 iconst_1 
+0148 ireturn 
+
+METHOD breakAltar(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/nbt/ListTag;I)V
+  SOURCE_LINE 588
+0000 aload_2 
+0001 iload_3 
+0002 invokevirtual net/minecraft/nbt/ListTag.getCompound(I)Lnet/minecraft/nbt/CompoundTag;
+0005 astore 4
+  SOURCE_LINE 589
+0007 aload 4
+0009 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.anchor(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/phys/Vec3;
+0012 astore 5
+  SOURCE_LINE 590
+0014 aload_1 
+0015 aload 4
+0017 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.discardPieces(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/nbt/CompoundTag;)V
+  SOURCE_LINE 591
+0020 aload_1 
+0021 getstatic net/minecraft/core/particles/ParticleTypes.END_RODLnet/minecraft/core/particles/SimpleParticleType;
+0024 aload 5
+0026 getfield net/minecraft/world/phys/Vec3.xD
+0029 aload 5
+0031 getfield net/minecraft/world/phys/Vec3.yD
+0034 dconst_1 
+0035 dadd 
+0036 aload 5
+0038 getfield net/minecraft/world/phys/Vec3.zD
+0041 bipush 30
+0043 ldc2_w 0.4
+0046 ldc2_w 0.6
+0049 ldc2_w 0.4
+0052 ldc2_w 0.12
+0055 invokevirtual net/minecraft/server/level/ServerLevel.sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+0058 pop 
+  SOURCE_LINE 592
+0059 aload_1 
+0060 getstatic net/minecraft/core/particles/ParticleTypes.ENCHANTLnet/minecraft/core/particles/SimpleParticleType;
+0063 aload 5
+0065 getfield net/minecraft/world/phys/Vec3.xD
+0068 aload 5
+0070 getfield net/minecraft/world/phys/Vec3.yD
+0073 dconst_1 
+0074 dadd 
+0075 aload 5
+0077 getfield net/minecraft/world/phys/Vec3.zD
+0080 bipush 40
+0082 ldc2_w 0.6
+0085 ldc2_w 0.8
+0088 ldc2_w 0.6
+0091 ldc2_w 0.8
+0094 invokevirtual net/minecraft/server/level/ServerLevel.sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I
+0097 pop 
+  SOURCE_LINE 593
+0098 aload_1 
+0099 aconst_null 
+0100 aload 5
+0102 getfield net/minecraft/world/phys/Vec3.xD
+0105 aload 5
+0107 getfield net/minecraft/world/phys/Vec3.yD
+0110 dconst_1 
+0111 dadd 
+0112 aload 5
+0114 getfield net/minecraft/world/phys/Vec3.zD
+0117 getstatic fr/saruki/slrdungeons/registry/ModSounds.FX_SHATTERLnet/neoforged/neoforge/registries/DeferredHolder;
+0120 invokevirtual net/neoforged/neoforge/registries/DeferredHolder.get()Ljava/lang/Object;
+0123 checkcast net/minecraft/sounds/SoundEvent
+0126 getstatic net/minecraft/sounds/SoundSource.HOSTILELnet/minecraft/sounds/SoundSource;
+0129 ldc_w 1.5
+0132 ldc_w 0.800000011920929
+0135 invokevirtual net/minecraft/server/level/ServerLevel.playSound(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+  SOURCE_LINE 594
+0138 aload_1 
+0139 aconst_null 
+0140 aload 5
+0142 getfield net/minecraft/world/phys/Vec3.xD
+0145 aload 5
+0147 getfield net/minecraft/world/phys/Vec3.yD
+0150 dconst_1 
+0151 dadd 
+0152 aload 5
+0154 getfield net/minecraft/world/phys/Vec3.zD
+0157 getstatic fr/saruki/slrdungeons/registry/ModSounds.FX_CHIMELnet/neoforged/neoforge/registries/DeferredHolder;
+0160 invokevirtual net/neoforged/neoforge/registries/DeferredHolder.get()Ljava/lang/Object;
+0163 checkcast net/minecraft/sounds/SoundEvent
+0166 getstatic net/minecraft/sounds/SoundSource.HOSTILELnet/minecraft/sounds/SoundSource;
+0169 fconst_1 
+0170 ldc_w 0.8199999928474426
+0173 invokevirtual net/minecraft/server/level/ServerLevel.playSound(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+  SOURCE_LINE 595
+0176 aload_2 
+0177 iload_3 
+0178 invokevirtual net/minecraft/nbt/ListTag.remove(I)Lnet/minecraft/nbt/Tag;
+0181 pop 
+  SOURCE_LINE 596
+0182 aload_2 
+0183 invokevirtual net/minecraft/nbt/ListTag.size()I
+0186 istore 6
+  SOURCE_LINE 597
+0188 ldc_w 'divine altars: an altar of {} broke, {} left'
+0191 iconst_2 
+0192 anewarray 2
+0195 dup 
+0196 iconst_0 
+0197 aload_0 
+0198 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.definition()Lfr/saruki/slrdungeons/entity/CreatureDefinition;
+0201 invokevirtual fr/saruki/slrdungeons/entity/CreatureDefinition.id()Ljava/lang/String;
+0204 aastore 
+0205 dup 
+0206 iconst_1 
+0207 iload 6
+0209 invokestatic java/lang/Integer.valueOf(I)Ljava/lang/Integer;
+0212 aastore 
+0213 invokestatic fr/saruki/slrdungeons/util/SlrLog.debug(Ljava/lang/String;[Ljava/lang/Object;)V
+  SOURCE_LINE 598
+0216 iload 6
+0218 ifle 35
+  SOURCE_LINE 599
+0221 aload_0 
+0222 aload_1 
+0223 ldc_w 'message.slrdungeons.god.altar_broken'
+0226 iconst_1 
+0227 anewarray 2
+0230 dup 
+0231 iconst_0 
+0232 iload 6
+0234 invokestatic java/lang/Integer.valueOf(I)Ljava/lang/Integer;
+0237 aastore 
+0238 invokestatic net/minecraft/network/chat/Component.translatable(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+0241 getstatic net/minecraft/ChatFormatting.LIGHT_PURPLELnet/minecraft/ChatFormatting;
+  SOURCE_LINE 600
+0244 invokevirtual net/minecraft/network/chat/MutableComponent.withStyle(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+  SOURCE_LINE 599
+0247 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.tell(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/network/chat/Component;)V
+0250 goto 7
+  SOURCE_LINE 602
+0253 aload_0 
+0254 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.openWindow(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;)V
+  SOURCE_LINE 604
+0257 return 
+
+METHOD isOpen(Lnet/minecraft/world/entity/Entity;)Z
+  SOURCE_LINE 620
+0000 aload_0 
+0001 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.windowTicksLeft(Lnet/minecraft/world/entity/Entity;)J
+0004 lconst_0 
+0005 lcmp 
+0006 ifle 7
+0009 iconst_1 
+0010 goto 4
+0013 iconst_0 
+0014 ireturn 
+
+METHOD windowTicksLeft(Lnet/minecraft/world/entity/Entity;)J
+  SOURCE_LINE 625
+0000 aload_0 
+0001 ifnonnull 5
+  SOURCE_LINE 626
+0004 lconst_0 
+0005 lreturn 
+  SOURCE_LINE 628
+0006 aload_0 
+0007 invokevirtual net/minecraft/world/entity/Entity.getPersistentData()Lnet/minecraft/nbt/CompoundTag;
+0010 astore_1 
+  SOURCE_LINE 629
+0011 aload_1 
+0012 ldc_w 'slrdungeons_divine_open_until'
+0015 iconst_4 
+0016 invokevirtual net/minecraft/nbt/CompoundTag.contains(Ljava/lang/String;I)Z
+0019 ifne 5
+  SOURCE_LINE 630
+0022 lconst_0 
+0023 lreturn 
+  SOURCE_LINE 632
+0024 lconst_0 
+0025 aload_1 
+0026 ldc_w 'slrdungeons_divine_open_until'
+0029 invokevirtual net/minecraft/nbt/CompoundTag.getLong(Ljava/lang/String;)J
+0032 aload_0 
+0033 invokevirtual net/minecraft/world/entity/Entity.level()Lnet/minecraft/world/level/Level;
+0036 invokevirtual net/minecraft/world/level/Level.getGameTime()J
+0039 lsub 
+0040 invokestatic java/lang/Math.max(JJ)J
+0043 lreturn 
+
+METHOD restore(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;)I
+  SOURCE_LINE 672
+0000 aload_0 
+0001 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.level()Lnet/minecraft/world/level/Level;
+0004 astore_2 
+0005 aload_2 
+0006 instanceof net/minecraft/server/level/ServerLevel
+0009 ifeq 11
+0012 aload_2 
+0013 checkcast net/minecraft/server/level/ServerLevel
+0016 astore_1 
+0017 goto 5
+  SOURCE_LINE 673
+0020 iconst_0 
+0021 ireturn 
+  SOURCE_LINE 675
+0022 aload_0 
+0023 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.isOpen(Lnet/minecraft/world/entity/Entity;)Z
+0026 istore_2 
+  SOURCE_LINE 676
+0027 aload_0 
+0028 aload_1 
+0029 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.discardAll(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)V
+  SOURCE_LINE 677
+0032 aload_0 
+0033 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.getPersistentData()Lnet/minecraft/nbt/CompoundTag;
+0036 ldc_w 'slrdungeons_divine_open_until'
+0039 invokevirtual net/minecraft/nbt/CompoundTag.remove(Ljava/lang/String;)V
+  SOURCE_LINE 678
+0042 iload_2 
+0043 ifeq 11
+  SOURCE_LINE 679
+0046 aload_0 
+0047 getstatic net/minecraft/world/effect/MobEffects.GLOWINGLnet/minecraft/core/Holder;
+0050 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.removeEffect(Lnet/minecraft/core/Holder;)Z
+0053 pop 
+  SOURCE_LINE 681
+0054 aload_0 
+0055 aload_1 
+0056 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.spawnSet(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)I
+0059 istore_3 
+  SOURCE_LINE 682
+0060 iload_3 
+0061 ifle 64
+  SOURCE_LINE 683
+0064 aload_1 
+0065 aconst_null 
+0066 aload_0 
+0067 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.getX()D
+0070 aload_0 
+0071 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.getY()D
+0074 aload_0 
+0075 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.getZ()D
+0078 getstatic fr/saruki/slrdungeons/registry/ModSounds.FX_POWER_UPLnet/neoforged/neoforge/registries/DeferredHolder;
+0081 invokevirtual net/neoforged/neoforge/registries/DeferredHolder.get()Ljava/lang/Object;
+0084 checkcast net/minecraft/sounds/SoundEvent
+0087 getstatic net/minecraft/sounds/SoundSource.HOSTILELnet/minecraft/sounds/SoundSource;
+0090 fconst_2 
+0091 ldc_w 0.800000011920929
+0094 invokevirtual net/minecraft/server/level/ServerLevel.playSound(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+  SOURCE_LINE 685
+0097 aload_0 
+0098 aload_1 
+0099 ldc_w 'message.slrdungeons.god.altars_return'
+0102 iconst_1 
+0103 anewarray 2
+0106 dup 
+0107 iconst_0 
+0108 aload_0 
+0109 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.displayName()Lnet/minecraft/network/chat/Component;
+0112 aastore 
+0113 invokestatic net/minecraft/network/chat/Component.translatable(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+0116 getstatic net/minecraft/ChatFormatting.DARK_PURPLELnet/minecraft/ChatFormatting;
+  SOURCE_LINE 686
+0119 invokevirtual net/minecraft/network/chat/MutableComponent.withStyle(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+  SOURCE_LINE 685
+0122 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.tell(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/network/chat/Component;)V
+  SOURCE_LINE 688
+0125 ldc_w 'divine altars: {} raised {} fresh altars'
+0128 iconst_2 
+0129 anewarray 2
+0132 dup 
+0133 iconst_0 
+0134 aload_0 
+0135 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.definition()Lfr/saruki/slrdungeons/entity/CreatureDefinition;
+0138 invokevirtual fr/saruki/slrdungeons/entity/CreatureDefinition.id()Ljava/lang/String;
+0141 aastore 
+0142 dup 
+0143 iconst_1 
+0144 iload_3 
+0145 invokestatic java/lang/Integer.valueOf(I)Ljava/lang/Integer;
+0148 aastore 
+0149 invokestatic fr/saruki/slrdungeons/util/SlrLog.debug(Ljava/lang/String;[Ljava/lang/Object;)V
+  SOURCE_LINE 689
+0152 iload_3 
+0153 ireturn 
+
+METHOD altarCount(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;)I
+  SOURCE_LINE 707
+0000 aload_0 
+0001 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.altars(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;)Lnet/minecraft/nbt/ListTag;
+0004 astore_1 
+  SOURCE_LINE 708
+0005 aload_1 
+0006 ifnonnull 7
+0009 iconst_0 
+0010 goto 7
+0013 aload_1 
+0014 invokevirtual net/minecraft/nbt/ListTag.size()I
+0017 ireturn 
+
+METHOD interaction(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;I)Lnet/minecraft/world/entity/Interaction;
+  SOURCE_LINE 720
+0000 aload_0 
+0001 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.altars(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;)Lnet/minecraft/nbt/ListTag;
+0004 astore_2 
+  SOURCE_LINE 721
+0005 aload_0 
+0006 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.level()Lnet/minecraft/world/level/Level;
+0009 astore 4
+0011 aload 4
+0013 instanceof net/minecraft/server/level/ServerLevel
+0016 ifeq 25
+0019 aload 4
+0021 checkcast net/minecraft/server/level/ServerLevel
+0024 astore_3 
+0025 aload_2 
+0026 ifnull 15
+0029 iload_1 
+0030 iflt 11
+0033 iload_1 
+0034 aload_2 
+0035 invokevirtual net/minecraft/nbt/ListTag.size()I
+0038 if_icmplt 5
+  SOURCE_LINE 722
+0041 aconst_null 
+0042 areturn 
+  SOURCE_LINE 724
+0043 aload_3 
+0044 aload_2 
+0045 iload_1 
+0046 invokevirtual net/minecraft/nbt/ListTag.getCompound(I)Lnet/minecraft/nbt/CompoundTag;
+0049 ldc_w 'interaction'
+0052 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.piece(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/nbt/CompoundTag;Ljava/lang/String;)Lnet/minecraft/world/entity/Entity;
+0055 astore 5
+0057 aload 5
+0059 instanceof net/minecraft/world/entity/Interaction
+0062 ifeq 15
+0065 aload 5
+0067 checkcast net/minecraft/world/entity/Interaction
+0070 astore 4
+0072 aload 4
+0074 goto 4
+0077 aconst_null 
+0078 areturn 
+
+METHOD spawnSet(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)I
+  SOURCE_LINE 814
+0000 new net/minecraft/nbt/ListTag
+0003 dup 
+0004 invokespecial net/minecraft/nbt/ListTag.<init>()V
+0007 astore_2 
+  SOURCE_LINE 815
+0008 new java/util/ArrayList
+0011 dup 
+0012 iconst_4 
+0013 invokespecial java/util/ArrayList.<init>(I)V
+0016 astore_3 
+  SOURCE_LINE 816
+0017 getstatic fr/saruki/slrdungeons/dungeon/DivineAltars.OFFSETS[[I
+0020 astore 4
+0022 aload 4
+0024 arraylength 
+0025 istore 5
+0027 iconst_0 
+0028 istore 6
+0030 iload 6
+0032 iload 5
+0034 if_icmpge 62
+0037 aload 4
+0039 iload 6
+0041 aaload 
+0042 astore 7
+  SOURCE_LINE 817
+0044 aload_1 
+0045 aload_0 
+0046 aload 7
+0048 iconst_0 
+0049 iaload 
+0050 aload 7
+0052 iconst_1 
+0053 iaload 
+0054 aload_3 
+0055 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.findSpot(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;
+0058 astore 8
+  SOURCE_LINE 818
+0060 aload_3 
+0061 aload 8
+0063 invokeinterface java/util/List.add(Ljava/lang/Object;)Z | 2 | 0
+0068 pop 
+  SOURCE_LINE 819
+0069 aload_1 
+0070 aload_0 
+0071 aload 8
+0073 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.spawnAltar(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;
+0076 astore 9
+  SOURCE_LINE 820
+0078 aload 9
+0080 ifnull 10
+  SOURCE_LINE 821
+0083 aload_2 
+0084 aload 9
+0086 invokevirtual net/minecraft/nbt/ListTag.add(Ljava/lang/Object;)Z
+0089 pop 
+  SOURCE_LINE 816
+0090 iinc 6 | 1
+0093 goto -63
+  SOURCE_LINE 824
+0096 new net/minecraft/nbt/CompoundTag
+0099 dup 
+0100 invokespecial net/minecraft/nbt/CompoundTag.<init>()V
+0103 astore 4
+  SOURCE_LINE 825
+0105 aload 4
+0107 ldc_w 'dim'
+0110 aload_1 
+0111 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.dimensionOf(Lnet/minecraft/server/level/ServerLevel;)Ljava/lang/String;
+0114 invokevirtual net/minecraft/nbt/CompoundTag.putString(Ljava/lang/String;Ljava/lang/String;)V
+  SOURCE_LINE 826
+0117 aload 4
+0119 ldc_w 'altars'
+0122 aload_2 
+0123 invokevirtual net/minecraft/nbt/CompoundTag.put(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;
+0126 pop 
+  SOURCE_LINE 827
+0127 aload_0 
+0128 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.getPersistentData()Lnet/minecraft/nbt/CompoundTag;
+0131 astore 5
+  SOURCE_LINE 828
+0133 aload 5
+0135 ldc 'slrdungeons_divine_altars'
+0137 aload 4
+0139 invokevirtual net/minecraft/nbt/CompoundTag.put(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;
+0142 pop 
+  SOURCE_LINE 829
+0143 aload_2 
+0144 invokevirtual net/minecraft/nbt/ListTag.isEmpty()Z
+0147 ifeq 41
+  SOURCE_LINE 832
+0150 aload 5
+0152 ldc_w 'slrdungeons_divine_open_until'
+0155 ldc2_w 9223372036854775807
+0158 invokevirtual net/minecraft/nbt/CompoundTag.putLong(Ljava/lang/String;J)V
+  SOURCE_LINE 833
+0161 ldc_w 'divine altars: none could be raised around {} at {}; it is left unguarded'
+0164 iconst_2 
+0165 anewarray 2
+0168 dup 
+0169 iconst_0 
+0170 aload_0 
+  SOURCE_LINE 834
+0171 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.definition()Lfr/saruki/slrdungeons/entity/CreatureDefinition;
+0174 invokevirtual fr/saruki/slrdungeons/entity/CreatureDefinition.id()Ljava/lang/String;
+0177 aastore 
+0178 dup 
+0179 iconst_1 
+0180 aload_0 
+0181 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.blockPosition()Lnet/minecraft/core/BlockPos;
+0184 aastore 
+  SOURCE_LINE 833
+0185 invokestatic fr/saruki/slrdungeons/util/SlrLog.warn(Ljava/lang/String;[Ljava/lang/Object;)V
+  SOURCE_LINE 836
+0188 aload_2 
+0189 invokevirtual net/minecraft/nbt/ListTag.size()I
+0192 ireturn 
+
+METHOD <clinit>()V
+0000 iconst_4 
+0001 anewarray 1096
+0004 dup 
+0005 iconst_0 
+0006 iconst_2 
+0007 newarray 10
+0009 dup 
+0010 iconst_0 
+0011 bipush 7
+0013 iastore 
+0014 dup 
+0015 iconst_1 
+0016 bipush 7
+0018 iastore 
+0019 aastore 
+0020 dup 
+0021 iconst_1 
+0022 iconst_2 
+0023 newarray 10
+0025 dup 
+0026 iconst_0 
+0027 bipush -7
+0029 iastore 
+0030 dup 
+0031 iconst_1 
+0032 bipush 7
+0034 iastore 
+0035 aastore 
+0036 dup 
+0037 iconst_2 
+0038 iconst_2 
+0039 newarray 10
+0041 dup 
+0042 iconst_0 
+0043 bipush 7
+0045 iastore 
+0046 dup 
+0047 iconst_1 
+0048 bipush -7
+0050 iastore 
+0051 aastore 
+0052 dup 
+0053 iconst_3 
+0054 iconst_2 
+0055 newarray 10
+0057 dup 
+0058 iconst_0 
+0059 bipush -7
+0061 iastore 
+0062 dup 
+0063 iconst_1 
+0064 bipush -7
+0066 iastore 
+0067 aastore 
+0068 putstatic fr/saruki/slrdungeons/dungeon/DivineAltars.OFFSETS[[I
+0071 aconst_null 
+0072 astore_0 
+0073 aconst_null 
+0074 astore_1 
+0075 aconst_null 
+0076 astore_2 
+0077 ldc net/minecraft/world/entity/Interaction
+0079 ldc_w 'attack'
+0082 invokevirtual java/lang/Class.getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+0085 astore_0 
+0086 aload_0 
+0087 iconst_1 
+0088 invokevirtual java/lang/reflect/Field.setAccessible(Z)V
+0091 aload_0 
+0092 invokevirtual java/lang/reflect/Field.getType()Ljava/lang/Class;
+0095 ldc_w 'player'
+0098 iconst_0 
+0099 anewarray 1099
+0102 invokevirtual java/lang/Class.getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+0105 astore_1 
+0106 aload_1 
+0107 iconst_1 
+0108 invokevirtual java/lang/reflect/Method.setAccessible(Z)V
+0111 aload_0 
+0112 invokevirtual java/lang/reflect/Field.getType()Ljava/lang/Class;
+0115 ldc_w 'timestamp'
+0118 iconst_0 
+0119 anewarray 1099
+0122 invokevirtual java/lang/Class.getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+0125 astore_2 
+0126 aload_2 
+0127 iconst_1 
+0128 invokevirtual java/lang/reflect/Method.setAccessible(Z)V
+0131 goto 27
+0134 astore_3 
+0135 aconst_null 
+0136 astore_0 
+0137 aconst_null 
+0138 astore_1 
+0139 aconst_null 
+0140 astore_2 
+0141 ldc_w 'divine altars: Interaction.attack cannot be read directly ({}); altar hits are read off the saved tag instead, which is slower but sees the same hits'
+0144 iconst_1 
+0145 anewarray 2
+0148 dup 
+0149 iconst_0 
+0150 aload_3 
+0151 invokevirtual java/lang/Exception.toString()Ljava/lang/String;
+0154 aastore 
+0155 invokestatic fr/saruki/slrdungeons/util/SlrLog.warn(Ljava/lang/String;[Ljava/lang/Object;)V
+0158 aload_0 
+0159 putstatic fr/saruki/slrdungeons/dungeon/DivineAltars.ATTACKLjava/lang/reflect/Field;
+0162 aload_1 
+0163 putstatic fr/saruki/slrdungeons/dungeon/DivineAltars.ATTACK_PLAYERLjava/lang/reflect/Method;
+0166 aload_2 
+0167 putstatic fr/saruki/slrdungeons/dungeon/DivineAltars.ATTACK_TIMESTAMPLjava/lang/reflect/Method;
+0170 return 
+
+METHOD altars(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;)Lnet/minecraft/nbt/ListTag;
+0000 aload_0 
+0001 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.getPersistentData()Lnet/minecraft/nbt/CompoundTag;
+0004 astore_1 
+0005 aload_1 
+0006 ldc 'slrdungeons_divine_altars'
+0008 bipush 10
+0010 invokevirtual net/minecraft/nbt/CompoundTag.contains(Ljava/lang/String;I)Z
+0013 ifne 5
+0016 aconst_null 
+0017 areturn 
+0018 aload_1 
+0019 ldc 'slrdungeons_divine_altars'
+0021 invokevirtual net/minecraft/nbt/CompoundTag.getCompound(Ljava/lang/String;)Lnet/minecraft/nbt/CompoundTag;
+0024 astore_2 
+0025 aload_2 
+0026 ldc_w 'altars'
+0029 bipush 9
+0031 invokevirtual net/minecraft/nbt/CompoundTag.contains(Ljava/lang/String;I)Z
+0034 ifne 18
+0037 aload_2 
+0038 ldc_w 'altars'
+0041 new net/minecraft/nbt/ListTag
+0044 dup 
+0045 invokespecial net/minecraft/nbt/ListTag.<init>()V
+0048 invokevirtual net/minecraft/nbt/CompoundTag.put(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;
+0051 pop 
+0052 aload_2 
+0053 ldc_w 'altars'
+0056 bipush 10
+0058 invokevirtual net/minecraft/nbt/CompoundTag.getList(Ljava/lang/String;I)Lnet/minecraft/nbt/ListTag;
+0061 areturn 
+
+METHOD piece(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/nbt/CompoundTag;Ljava/lang/String;)Lnet/minecraft/world/entity/Entity;
+0000 aload_1 
+0001 aload_2 
+0002 invokevirtual net/minecraft/nbt/CompoundTag.hasUUID(Ljava/lang/String;)Z
+0005 ifeq 15
+0008 aload_0 
+0009 aload_1 
+0010 aload_2 
+0011 invokevirtual net/minecraft/nbt/CompoundTag.getUUID(Ljava/lang/String;)Ljava/util/UUID;
+0014 invokevirtual net/minecraft/server/level/ServerLevel.getEntity(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;
+0017 goto 4
+0020 aconst_null 
+0021 areturn 
+
+METHOD spawnAltar(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;
+0000 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.displayTag()Lnet/minecraft/nbt/CompoundTag;
+0003 aload_0 
+0004 aload_2 
+0005 invokedynamic <InvokeDynamic(index=880,method_attr_index=3,name_and_type=<NameAndType(index=881,name=<UTF8(index=882, value='apply'>),descriptor=<UTF8(index=883, value='(Lnet/minecraft/world/phys/Vec3;)Ljava/util/function/Function;'>))>)> | 0 | 0
+0010 invokestatic net/minecraft/world/entity/EntityType.loadEntityRecursive(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/world/level/Level;Ljava/util/function/Function;)Lnet/minecraft/world/entity/Entity;
+0013 astore_3 
+0014 invokestatic fr/saruki/slrdungeons/dungeon/DivineAltars.interactionTag()Lnet/minecraft/nbt/CompoundTag;
+0017 aload_0 
+0018 aload_2 
+0019 invokedynamic <InvokeDynamic(index=893,method_attr_index=4,name_and_type=<NameAndType(index=881,name=<UTF8(index=882, value='apply'>),descriptor=<UTF8(index=883, value='(Lnet/minecraft/world/phys/Vec3;)Ljava/util/function/Function;'>))>)> | 0 | 0
+0024 invokestatic net/minecraft/world/entity/EntityType.loadEntityRecursive(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/world/level/Level;Ljava/util/function/Function;)Lnet/minecraft/world/entity/Entity;
+0027 astore 4
+0029 aload_3 
+0030 ifnull 8
+0033 aload 4
+0035 ifnonnull 34
+0038 ldc_w 'divine altars: could not build an altar for {} ({} / {})'
+0041 iconst_3 
+0042 anewarray 2
+0045 dup 
+0046 iconst_0 
+0047 aload_1 
+0048 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.definition()Lfr/saruki/slrdungeons/entity/CreatureDefinition;
+0051 invokevirtual fr/saruki/slrdungeons/entity/CreatureDefinition.id()Ljava/lang/String;
+0054 aastore 
+0055 dup 
+0056 iconst_1 
+0057 aload_3 
+0058 aastore 
+0059 dup 
+0060 iconst_2 
+0061 aload 4
+0063 aastore 
+0064 invokestatic fr/saruki/slrdungeons/util/SlrLog.warn(Ljava/lang/String;[Ljava/lang/Object;)V
+0067 aconst_null 
+0068 areturn 
+0069 aload_1 
+0070 invokevirtual fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.getUUID()Ljava/util/UUID;
+0073 invokevirtual java/util/UUID.toString()Ljava/lang/String;
+0076 astore 5
+0078 aload_3 
+0079 invokevirtual net/minecraft/world/entity/Entity.getPersistentData()Lnet/minecraft/nbt/CompoundTag;
+0082 ldc 'slrdungeons_divine_altar'
+0084 aload 5
+0086 invokevirtual net/minecraft/nbt/CompoundTag.putString(Ljava/lang/String;Ljava/lang/String;)V
+0089 aload 4
+0091 invokevirtual net/minecraft/world/entity/Entity.getPersistentData()Lnet/minecraft/nbt/CompoundTag;
+0094 ldc 'slrdungeons_divine_altar'
+0096 aload 5
+0098 invokevirtual net/minecraft/nbt/CompoundTag.putString(Ljava/lang/String;Ljava/lang/String;)V
+0101 aload_3 
+0102 ldc 'slrdungeons_divine_altar'
+0104 invokevirtual net/minecraft/world/entity/Entity.addTag(Ljava/lang/String;)Z
+0107 pop 
+0108 aload 4
+0110 ldc 'slrdungeons_divine_altar'
+0112 invokevirtual net/minecraft/world/entity/Entity.addTag(Ljava/lang/String;)Z
+0115 pop 
+0116 aload_3 
+0117 iconst_1 
+0118 invokevirtual net/minecraft/world/entity/Entity.setGlowingTag(Z)V
+0121 aload_0 
+0122 aload_3 
+0123 invokevirtual net/minecraft/server/level/ServerLevel.addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z
+0126 ifne 5
+0129 aconst_null 
+0130 areturn 
+0131 aload_0 
+0132 aload 4
+0134 invokevirtual net/minecraft/server/level/ServerLevel.addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z
+0137 ifne 9
+0140 aload_3 
+0141 invokevirtual net/minecraft/world/entity/Entity.discard()V
+0144 aconst_null 
+0145 areturn 
+0146 new net/minecraft/nbt/CompoundTag
+0149 dup 
+0150 invokespecial net/minecraft/nbt/CompoundTag.<init>()V
+0153 astore 6
+0155 aload 6
+0157 ldc_w 'x'
+0160 aload_2 
+0161 getfield net/minecraft/world/phys/Vec3.xD
+0164 invokevirtual net/minecraft/nbt/CompoundTag.putDouble(Ljava/lang/String;D)V
+0167 aload 6
+0169 ldc_w 'y'
+0172 aload_2 
+0173 getfield net/minecraft/world/phys/Vec3.yD
+0176 invokevirtual net/minecraft/nbt/CompoundTag.putDouble(Ljava/lang/String;D)V
+0179 aload 6
+0181 ldc_w 'z'
+0184 aload_2 
+0185 getfield net/minecraft/world/phys/Vec3.zD
+0188 invokevirtual net/minecraft/nbt/CompoundTag.putDouble(Ljava/lang/String;D)V
+0191 aload 6
+0193 ldc_w 'display'
+0196 aload_3 
+0197 invokevirtual net/minecraft/world/entity/Entity.getUUID()Ljava/util/UUID;
+0200 invokevirtual net/minecraft/nbt/CompoundTag.putUUID(Ljava/lang/String;Ljava/util/UUID;)V
+0203 aload 6
+0205 ldc_w 'interaction'
+0208 aload 4
+0210 invokevirtual net/minecraft/world/entity/Entity.getUUID()Ljava/util/UUID;
+0213 invokevirtual net/minecraft/nbt/CompoundTag.putUUID(Ljava/lang/String;Ljava/util/UUID;)V
+0216 aload 6
+0218 ldc_w 'hits'
+0221 iconst_0 
+0222 invokevirtual net/minecraft/nbt/CompoundTag.putInt(Ljava/lang/String;I)V
+0225 aload 6
+0227 areturn 
+
+METHOD place(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/entity/Entity;
+0000 aload_0 
+0001 aload_1 
+0002 getfield net/minecraft/world/phys/Vec3.xD
+0005 aload_1 
+0006 getfield net/minecraft/world/phys/Vec3.yD
+0009 aload_1 
+0010 getfield net/minecraft/world/phys/Vec3.zD
+0013 fconst_0 
+0014 fconst_0 
+0015 invokevirtual net/minecraft/world/entity/Entity.moveTo(DDDFF)V
+0018 aload_0 
+0019 areturn 
+
+METHOD interactionTag()Lnet/minecraft/nbt/CompoundTag;
+0000 new net/minecraft/nbt/CompoundTag
+0003 dup 
+0004 invokespecial net/minecraft/nbt/CompoundTag.<init>()V
+0007 astore_0 
+0008 aload_0 
+0009 ldc_w 'id'
+0012 getstatic net/minecraft/world/entity/EntityType.INTERACTIONLnet/minecraft/world/entity/EntityType;
+0015 invokestatic net/minecraft/world/entity/EntityType.getKey(Lnet/minecraft/world/entity/EntityType;)Lnet/minecraft/resources/ResourceLocation;
+0018 invokevirtual net/minecraft/resources/ResourceLocation.toString()Ljava/lang/String;
+0021 invokevirtual net/minecraft/nbt/CompoundTag.putString(Ljava/lang/String;Ljava/lang/String;)V
+0024 aload_0 
+0025 ldc_w 'width'
+0028 ldc_w 1.2999999523162842
+0031 invokevirtual net/minecraft/nbt/CompoundTag.putFloat(Ljava/lang/String;F)V
+0034 aload_0 
+0035 ldc_w 'height'
+0038 ldc_w 2.200000047683716
+0041 invokevirtual net/minecraft/nbt/CompoundTag.putFloat(Ljava/lang/String;F)V
+0044 aload_0 
+0045 ldc_w 'response'
+0048 iconst_1 
+0049 invokevirtual net/minecraft/nbt/CompoundTag.putBoolean(Ljava/lang/String;Z)V
+0052 aload_0 
+0053 areturn 

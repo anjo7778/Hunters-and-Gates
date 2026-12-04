@@ -36,4 +36,16 @@ class WorldCurrencyLabelsTest {
                 WorldCurrencyLabels.forCurrency("Gold Guild received 1,234 gold in its gold account.", true));
         assertEquals("System Gold", WorldCurrencyLabels.forCurrency("System Gold", true));
     }
+
+    @Test void numericNativePaymentFeedbackPreservesGoldItemsAndPrivateNames() {
+        assertEquals("Estate sale returned 1,250 Credits; fare 17 Credits.",
+                WorldCurrencyLabels.forCurrency("Estate sale returned 1,250 native gold; fare 17 SLR gold.", true));
+        assertEquals("Pay 25 Credits for 3 gold ingots and 2 native gold blocks.",
+                WorldCurrencyLabels.forCurrency("Pay 25 native gold for 3 gold ingots and 2 native gold blocks.", true));
+        assertEquals("Gold Guild · System Gold · minecraft:gold_ingot",
+                WorldCurrencyLabels.forCurrency("Gold Guild · System Gold · minecraft:gold_ingot", true));
+        assertEquals("Estate sale returned 1,250.25 native gold.",
+                WorldCurrencyLabels.forCurrency("Estate sale returned 1,250.25 native gold.", false));
+    }
+
 }

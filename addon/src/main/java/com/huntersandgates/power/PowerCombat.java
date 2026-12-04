@@ -105,12 +105,14 @@ public final class PowerCombat {
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {
         State state = STATES.get(player);
-        return !EntityDepartureCleanup.pending(player) && state != null && state.session.equals(session)
+        return !EntityDepartureCleanup.pending(player) && state != null && !state.retiring && state.session.equals(session)
                 &&(!(player instanceof HunterEntity hunter)||Objects.equals(state.nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null)));
     }
 
     public static boolean eligible(LivingEntity player, PowerFamily family) {
         if(family==null||EntityDepartureCleanup.pending(player))return false;
+        State current = STATES.get(player);
+        if(current != null && current.retiring)return false;
         if(!(player instanceof ServerPlayer serverPlayer))return player instanceof net.solocraft.entity.HunterEntity hunter
                 && player.isAlive()&&!player.isRemoved()
                 &&(!SocietyPowerAccess.isManaged(hunter)||SocietyPowerAccess.eligible(hunter))
@@ -122,6 +124,7 @@ public final class PowerCombat {
 
     /** NPC-only ability admission; the player's native progression and resource rules remain authoritative. */
     public static boolean canUseAbility(LivingEntity actor, String abilityId) {
+        if (actor==null||com.huntersandgates.endgame.PrivateSanctuary.isSanctuary(actor.level())) return false;
         if (EntityDepartureCleanup.pending(actor)) return false;
         if (!com.huntersandgates.tournament.TournamentSuppression.allowsAbility(actor, abilityId)) return false;
         if (!(actor instanceof HunterEntity hunter)) return true;
@@ -157,6 +160,7 @@ public final class PowerCombat {
 
     /** Public operation helpers cannot attach an unrelated operation to a permitted low-stage ability. */
     public static boolean canUseStep(LivingEntity actor, String abilityId, PowerCatalog.Step step) {
+        if (actor==null||com.huntersandgates.endgame.PrivateSanctuary.isSanctuary(actor.level())) return false;
         if (!com.huntersandgates.tournament.TournamentSuppression.allowsStep(actor, step)) return false;
         if (com.huntersandgates.tournament.TournamentSuppression.limited(actor)) {
             String parent = com.huntersandgates.platform.PowerEngine.authorizationId(actor, abilityId, step);
@@ -506,16 +510,20 @@ public final class PowerCombat {
     }
 
     @SubscribeEvent public static void npcLeaves(EntityLeaveLevelEvent event) {
-        if(!event.getLevel().isClientSide&&event.getEntity() instanceof HunterEntity hunter){
-            if(hunter.isAlwaysTicking())clear(hunter);
-            else {
-                State departing=STATES.get(hunter);
-                EntityDepartureCleanup.defer(hunter,EntityDepartureCleanup.Owner.COMBAT,()->{
-                    // An independent clear may already have retired this departure.
-                    // Its replacement session is not owned by the queued callback.
-                    if(STATES.get(hunter)==departing)clear(hunter);
-                });
-            }
+        if(!event.getLevel().isClientSide && event.getEntity() instanceof HunterEntity hunter) {
+            if(hunter.isAlwaysTicking()){clear(hunter);return;}
+            // Visibility loss runs inside the native section iterator. Removing a sibling
+            // construct here mutates that iterator. Revoke admission now; retire bodies
+            // through the shared native departure fence after that iteration has returned.
+            State departing = STATES.get(hunter);
+            if(departing!=null)departing.retiring = true;
+            EntityDepartureCleanup.defer(hunter,EntityDepartureCleanup.Owner.COMBAT,()->{
+                // The shared queue coalesces repeated departures of this exact body.
+                // Preserve a newer live State, but retire it if a second actual leave
+                // marked that newer State before this queued callback could drain.
+                State current = STATES.get(hunter);
+                if(current!=null&&current.retiring)clear(hunter);
+            });
         }
     }
 
@@ -643,6 +651,7 @@ public final class PowerCombat {
         long mantleUntil;
         long lastGuardTick = Long.MIN_VALUE;
         boolean kineticReleasing;
+        boolean retiring;
         State(LivingEntity actor) {
             charge = KineticCharge.standard(actor.level().getGameTime());
             npcFamily=actor instanceof HunterEntity hunter?NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null):null;

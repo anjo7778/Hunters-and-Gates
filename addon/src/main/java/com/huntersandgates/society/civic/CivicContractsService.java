@@ -27,11 +27,12 @@ final class CivicContractsService {
         if (!mayRead(player,pending)) return fail("This private case is not available to you.");
         long cycle = Math.max(0,SocietyServices.nativeData(server).getSimulationCycle());
         UUID id = CivicState.derived(player.getUUID(),"investigation_bounty:" + caseId,cycle);
-        if (amount < 1 || amount > 1_000_000 || !state.contracts().canFund(id,cycle)) return fail("Choose 1–1,000,000 Credits for one available investigation contract.");
+        if (amount < 1 || amount > 1_000_000 || !state.contracts().canFund(id,cycle)) return fail(money(player.server, "Choose 1–1,000,000 Credits for one available investigation contract."));
         Bounty bounty = new Bounty(id,player.getUUID(),caseId,amount,cycle,Status.OPEN,null,-1);
-        if (!WorldCredits.spend(player,amount)) return fail("You do not have enough Credits for this investigation bounty.");
+        if (!WorldCredits.spend(player,amount)) return fail(money(player.server, "You do not have enough Credits for this investigation bounty."));
         state.contracts().funded(bounty); SocietyServices.changed(server);
-        return ok("Funded " + amount + " Credits for actual investigation work. The verdict does not affect the reward.",id);
+        com.huntersandgates.history.NativeStoryObjectives.investigationChanged(server,id);
+        return ok("Funded " + amount + money(player.server, " Credits for actual investigation work. The verdict does not affect the reward."),id);
     }
     static CivicService.ContractResult refund(ServerPlayer player,UUID id) {
         var server = player.getServer(); CountryServer.requireThread(server); var services = SocietyServices.state(server);
@@ -45,9 +46,11 @@ final class CivicContractsService {
         if (WorldCredits.legacyActive(server) && WorldCredits.balance(player) > 9_007_199_254_740_991L - bounty.amount())
             return fail("Your native wallet cannot receive this exact refund yet.");
         long cycle = Math.max(0,SocietyServices.nativeData(server).getSimulationCycle());
-        if (!WorldCredits.add(player,bounty.amount())) return fail("Your Credits account cannot receive this refund yet; the escrow is retained.");
+        if (!WorldCredits.add(player,bounty.amount())) return fail(money(player.server, "Your Credits account cannot receive this refund yet; the escrow is retained."));
         services.civic().contracts().settled(id,Status.REFUNDED,null,cycle);
-        SocietyServices.changed(server); return ok("Returned the unspent investigation escrow to your Credits account.",id);
+        SocietyServices.changed(server);
+        com.huntersandgates.history.NativeStoryObjectives.investigationChanged(server,id);
+        return ok(money(player.server, "Returned the unspent investigation escrow to your Credits account."),id);
     }
     static void advance(MinecraftServer server,HunterSocietySavedData data,CivicState state,long cycle) {
         for (Bounty bounty : state.contracts().bounties()) {
@@ -57,6 +60,7 @@ final class CivicContractsService {
                 var investigator = data.getHunterProfile(work.investigator());
                 if (investigator != null && investigator.marketGold >= 0 && investigator.marketGold <= Long.MAX_VALUE - bounty.amount()) {
                     investigator.marketGold += bounty.amount(); state.contracts().settled(bounty.id(),Status.PAID,investigator.hunterId,cycle); data.setDirty();
+                    com.huntersandgates.history.NativeStoryObjectives.investigationChanged(server,bounty.id());
                 }
             } else if (state.crimeIntensity() == 0 || work == null || work.terminal() || cycle - bounty.createdCycle() >= 7)
                 state.contracts().settled(bounty.id(),Status.REFUNDABLE,null,cycle);
@@ -104,14 +108,14 @@ final class CivicContractsService {
         List<UUID> witnesses = CivicEvents.witnesses(player.serverLevel(),player,body.position()).stream()
                 .filter(w -> !w.equals(player.getUUID()) && !w.equals(officialId)).limit(8).toList();
         Bribe payment = new Bribe(id,player.getUUID(),officialId,caseId,200,cycle,witnesses,false);
-        if (!WorldCredits.spend(player,200)) return fail("This corrupt official asks for 200 Credits.");
+        if (!WorldCredits.spend(player,200)) return fail(money(player.server, "This corrupt official asks for 200 Credits."));
         official.marketGold += 200; state.contracts().bribed(payment); state.resolve(caseId,true,cycle);
         int country = state.registration(officialId).country();
         for (UUID witness : witnesses) {
             state.report(CivicState.derived(id,"bribed_official",cycle),officialId,country,Offense.BRIBERY,witness,Source.WITNESS,cycle);
             state.report(CivicState.derived(id,"bribe_payer",cycle),player.getUUID(),country,Offense.BRIBERY,witness,Source.WITNESS,cycle);
         }
-        SocietyServices.changed(server); return ok("The official took 200 Credits and dismissed the case. Witnessed corruption can reopen it and lead to new warrants.",id);
+        SocietyServices.changed(server); return ok(money(player.server, "The official took 200 Credits and dismissed the case. Witnessed corruption can reopen it and lead to new warrants."),id);
     }
     private static boolean receptive(ServerPlayer player,HunterSocietySavedData data,CivicState state,UUID id) {
         SocietyHunterProfile profile = data.getHunterProfile(id); Registration registration = state.registration(id);
@@ -128,4 +132,10 @@ final class CivicContractsService {
     }
     private static CivicService.ContractResult fail(String message) { return new CivicService.ContractResult(false,message,null); }
     private static CivicService.ContractResult ok(String message,UUID id) { return new CivicService.ContractResult(true,message,id); }
+    /** Format only payment-owned literal fragments before any name or identity is concatenated. */
+    private static String money(net.minecraft.server.MinecraftServer server, String template) {
+        return com.huntersandgates.society.WorldCurrencyLabels.forCurrency(template,
+                com.huntersandgates.currency.WorldCredits.displaysCredits(server));
+    }
+
 }

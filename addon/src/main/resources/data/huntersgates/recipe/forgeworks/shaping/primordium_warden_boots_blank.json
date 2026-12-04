@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:shaping",
+  "ingredients": [
+    {
+      "item": "huntersgates:primordium_ingot"
+    },
+    {
+      "item": "huntersgates:primordium_ingot"
+    },
+    {
+      "item": "huntersgates:primordium_ingot"
+    },
+    {
+      "item": "huntersgates:primordium_ingot"
+    }
+  ],
+  "tier": 6,
+  "mana": 960,
+  "time": 960,
+  "result": {
+    "id": "huntersgates:primordium_warden_boots_blank",
+    "count": 1
+  },
+  "pattern": {
+    "item": "slrforge:boots_plate_pattern"
+  }
+}

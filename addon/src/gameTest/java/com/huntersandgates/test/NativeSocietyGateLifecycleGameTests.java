@@ -80,7 +80,9 @@ public final class NativeSocietyGateLifecycleGameTests {
     private static final String NEIGHBORS = "huntersgates_native_gate_neighbors";
     private static final String RED = "huntersgates_native_red_gate_journey";
     private static final String HANDOFF = "huntersgates_native_gate_clear_handoff";
+    private static final String HIDDEN = "huntersgates_native_hidden_annex_journey";
     private static final ResourceLocation DUNGEON = ResourceLocation.parse("slrdungeons:blood_catacombs");
+    private static final ResourceLocation ANNEX = com.huntersandgates.society.gate.HiddenDungeonService.DUNGEON;
     private static final ResourceKey<Level> DESTINATION = ResourceKey.create(Registries.DIMENSION,
             ResourceLocation.parse("sololeveling:dungeon_dimension_d"));
 
@@ -96,6 +98,10 @@ public final class NativeSocietyGateLifecycleGameTests {
     public static void prepareRedRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
     @AfterBatch(batch = RED)
     public static void restoreRedRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level); }
+    @BeforeBatch(batch = HIDDEN)
+    public static void prepareHiddenRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
+    @AfterBatch(batch = HIDDEN)
+    public static void restoreHiddenRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level); }
 
     @BeforeBatch(batch = HANDOFF)
     public static void prepareHandoffRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
@@ -119,13 +125,18 @@ public final class NativeSocietyGateLifecycleGameTests {
 
     @GameTest(template = "empty", batch = HANDOFF, timeoutTicks = 30_000)
     public static void nativeCompletionSignalSurvivesCleanupUntilTheReturningRaidSettles(GameTestHelper helper) {
-        run(helper, true, false, true);
+        run(helper, true, false, false, true);
+    }
+
+    @GameTest(template = "empty", batch = HIDDEN, timeoutTicks = 30_000)
+    public static void nativeBuriedAnnexRevealsAndCompletesPrivateObjectiveThroughRealBossDeaths(GameTestHelper helper) {
+        run(helper, false, false, true, false);
     }
 
     private static void run(GameTestHelper helper, boolean red, boolean neighbors) {
-        run(helper, red, neighbors, false);
+        run(helper, red, neighbors, false, false);
     }
-    private static void run(GameTestHelper helper, boolean red, boolean neighbors, boolean forceNativeConsumption) {
+    private static void run(GameTestHelper helper, boolean red, boolean neighbors, boolean hidden, boolean forceNativeConsumption) {
         Fixture[] current = {null};
         boolean[] closed = {false};
         long started = System.nanoTime();
@@ -144,18 +155,18 @@ public final class NativeSocietyGateLifecycleGameTests {
         helper.onEachTick(() -> {
             if (closed[0]) return;
             try {
-                helper.assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(red ? 120 : 45),
+                helper.assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(red || hidden ? 120 : 45),
                         "The real native lifecycle finishes within its wall-clock bound; stage="
                                 + (current[0] == null ? "preparation" : current[0].stage));
                 if (current[0] == null) {
                     if (!capitalReady(helper.getLevel())) return;
                     current[0] = new Fixture(helper);
                     current[0].forceNativeConsumption = forceNativeConsumption;
-                    if (red) current[0].startRed(); else current[0].startDeadline();
+                    if (red || hidden) current[0].startDungeon(hidden); else current[0].startDeadline();
                     if (neighbors) current[0].addYoungGateNeighbors();
                     return;
                 }
-                if (red ? current[0].tickRed() : current[0].tickDeadline()) {
+                if ((red || hidden) ? current[0].tickDungeon() : current[0].tickDeadline()) {
                     close.run();
                     helper.succeed();
                 }
@@ -167,7 +178,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         });
     }
 
-    private static boolean capitalReady(ServerLevel level) {
+    static boolean capitalReady(ServerLevel level) {
         var city = new CountryState(56, new CountryConfig(1, 65_536, 0)).country(0).cities().getFirst();
         ChunkPos center = new ChunkPos(new BlockPos(city.x(), 80, city.z()));
         for (int x = center.x - 1; x <= center.x + 1; x++) for (int z = center.z - 1; z <= center.z + 1; z++) {
@@ -177,7 +188,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         return true;
     }
 
-    private static final class Fixture implements AutoCloseable, NativeGateClearObservation.Listener {
+    static final class Fixture implements AutoCloseable, NativeGateClearObservation.Listener {
         final GameTestHelper helper;
         final NativeSocietyGateRightsGameTests.Fixture civic;
         final ServerLevel overworld;
@@ -201,6 +212,8 @@ public final class NativeSocietyGateLifecycleGameTests {
         UUID instanceId;
         DungeonInstanceSavedData.Instance observedInstance;
         CompoundTag decisionBefore;
+        boolean hidden, objectiveAccepted, nativeReturnClearObserved;
+        ResourceLocation selectedDungeon=DUNGEON;
         double lifetime;
         long tickStarted;
         int stage;
@@ -421,17 +434,19 @@ public final class NativeSocietyGateLifecycleGameTests {
             return civic.data.operationHistory().stream().filter(record -> id.equals(record.gateId) && "GATE_BREAK".equals(record.type)).count();
         }
 
-        void startRed() throws Exception {
+        void startDungeon(boolean hidden) throws Exception {
+            this.hidden=hidden;selectedDungeon=hidden?ANNEX:DUNGEON;
             player();
+            if(hidden)hunter.state().Player=true; // Native System unlock is fixture setup only.
             hunter.state().golds = 1_000_000;
             dungeon = nativeDungeonLevel();
             for (var instance : DungeonInstanceSavedData.get(dungeon).listInstances()) previousInstances.add(instance.id());
             booleanRule(overworld, SololevelingModGameRules.SOLO_LEVELING_STORY_MODE, false);
             booleanRule(dungeon, SlrGameRules.DUNGEONS, true);
             booleanRule(dungeon, SlrGameRules.GOLDEN_GATES, false);
-            booleanRule(dungeon, SlrGameRules.SURPRISE_RED_GATES, true);
+            booleanRule(dungeon, SlrGameRules.SURPRISE_RED_GATES, !hidden);
             int percent = dungeon.getGameRules().getInt(SlrGameRules.SURPRISE_RED_GATE_PERCENT);
-            dungeon.getGameRules().getRule(SlrGameRules.SURPRISE_RED_GATE_PERCENT).set(100, server);
+            dungeon.getGameRules().getRule(SlrGameRules.SURPRISE_RED_GATE_PERCENT).set(hidden?0:100, server);
             cleanup.add(() -> dungeon.getGameRules().getRule(SlrGameRules.SURPRISE_RED_GATE_PERCENT).set(percent, server));
             DatapackGateEntity nativeGate = SololevelingModEntities.DATAPACK_GATE.get().create(overworld);
             helper.assertTrue(nativeGate != null, "The actual native datapack gate factory exists");
@@ -441,8 +456,8 @@ public final class NativeSocietyGateLifecycleGameTests {
             gate.setPos(Vec3.atBottomCenterOf(civic.fixtureOrigin.offset(1, 0, 0)));
             gate.setNoGravity(true); nativeGate.setNoAi(true);
             DatapackDungeonGateHandler.initializeSpawn(nativeGate, MobSpawnType.COMMAND);
-            helper.assertTrue(DatapackDungeonGateHandler.bind(nativeGate, DUNGEON, ProceduralDungeonRank.D),
-                    "The native owner validates and binds the shipped ordinary D-rank dungeon");
+            helper.assertTrue(DatapackDungeonGateHandler.bind(nativeGate, selectedDungeon, ProceduralDungeonRank.D),
+                    "The native owner validates and binds the actual selected D-rank dungeon");
             // Only choose a disposable fixture site; native entry owns planning,
             // structures, instance IDs, participants, encounters and the exit.
             gate.getPersistentData().putDouble("tpx", 24_000);
@@ -464,7 +479,7 @@ public final class NativeSocietyGateLifecycleGameTests {
             tickStarted = overworld.getGameTime();
         }
 
-        boolean tickRed() throws Exception {
+        boolean tickDungeon() throws Exception {
             if (stage == 0) {
                 if (hunter.player.serverLevel() != dungeon) return false;
                 String id = hunter.player.getPersistentData().getString("slr_dungeon_instance");
@@ -474,17 +489,34 @@ public final class NativeSocietyGateLifecycleGameTests {
                 observedInstance = instance;
                 helper.assertTrue(hunter.state().dungeoning && instance.participants().contains(hunter.player.getUUID())
                                 && id.equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
-                                && instance.dungeonId().equals(DUNGEON) && !instance.completed(),
+                                && instance.dungeonId().equals(selectedDungeon) && !instance.completed(),
                         "Actual gate entry teleports the Hunter into one native generated instance with matching ownership and participants");
                 helper.assertTrue(DungeonInstanceSavedData.get(dungeon).listInstances().stream()
                                 .filter(value -> !previousInstances.contains(value.id())).map(DungeonInstanceSavedData.Instance::id)
                                 .toList().equals(List.of(instanceId)),
                         "The real gate entry creates exactly one native instance");
+                helper.assertTrue(com.huntersandgates.immersion.NativeDungeonMaterialWork.guildForInstance(dungeon,instanceId)==null,
+                        "A real player-participating native dungeon cannot grant autonomous guild material collection");
+                boolean originalSystem = hunter.state().Player;
+                hunter.state().Player = true; // Controlled fixture unlock only, not a production grant.
+                try {
+                    helper.assertTrue(!com.huntersandgates.endgame.PrivateSystemArchive.observe(hunter.player)
+                        &&com.huntersandgates.endgame.PrivateSystemArchive.ownEntries(hunter.player).orElseThrow().isEmpty(),
+                        "Actual active native instance is not yet a System clear");
+                } finally { hunter.state().Player = originalSystem; }
                 for (var encounter : instance.encounters()) {
                     for (var marker : encounter.markers()) force(marker.position());
                     encounter.triggerBounds().ifPresent(bounds -> force(center(bounds)));
                 }
                 instance.exit().ifPresent(this::force); instance.playerStart().ifPresent(this::force);
+                if(hidden){
+                    helper.assertTrue(instance.rooms().size()==1,"Actual authored annex room");
+                    var origin=instance.rooms().getFirst().bounds().min();
+                    for(int x=13;x<=15;x++)force(origin.offset(x,1,19));
+                    helper.assertTrue(!com.huntersandgates.endgame.PrivateSystemObjectives.accept(hunter.player,
+                        com.huntersandgates.endgame.SystemObjectiveState.Kind.HIDDEN),
+                        "Actual native arrival cannot accept the secret before the first boss falls");
+                }
                 helper.assertTrue(dungeonTickets.size() <= 64, "The native dungeon fixture has a finite, bounded chunk footprint");
                 stage = 1;
             }
@@ -493,6 +525,14 @@ public final class NativeSocietyGateLifecycleGameTests {
                     "The native entry retains the same authoritative instance until its return");
             if (dungeonTickets.keySet().stream().anyMatch(key -> !dungeon.areEntitiesLoaded(key)
                     || !dungeon.isPositionEntityTicking(new ChunkPos(key).getMiddleBlockPosition(80)))) return false;
+            if(stage==1&&hidden){
+                var origin=instance.rooms().getFirst().bounds().min();
+                for(int x=13;x<=15;x++)for(int y=1;y<=4;y++)
+                    helper.assertTrue(dungeon.getBlockState(origin.offset(x,y,19)).is(Blocks.POLISHED_DEEPSLATE),
+                        "Native generated annex physically seals its second chamber");
+                helper.assertTrue(!SurpriseRedGates.holds(hunter.player),"Ordinary hidden gate is not a surprise red fixture");
+                stage=2;
+            }
             if (stage == 1) {
                 if (!SurpriseRedGates.holds(hunter.player)) {
                     enterNextEncounter(instance);
@@ -523,6 +563,34 @@ public final class NativeSocietyGateLifecycleGameTests {
             }
             if (stage == 2) {
                 if (!instance.completed()) {
+                    if(hidden){
+                        if(instance.encounter("r0:outer:warden").filter(DungeonInstanceSavedData.EncounterState::completed).isPresent()
+                                &&!objectiveAccepted){
+                            var origin=instance.rooms().getFirst().bounds().min();
+                            for(int x=13;x<=15;x++)for(int y=1;y<=4;y++)
+                                helper.assertTrue(dungeon.getBlockState(origin.offset(x,y,19)).isAir(),
+                                    "The actual first native boss callback opens the authored hidden seal");
+                            var kind=com.huntersandgates.endgame.SystemObjectiveState.Kind.HIDDEN;
+                            helper.assertTrue(com.huntersandgates.endgame.PrivateSystemObjectives.accept(hunter.player,kind)
+                                    &&!com.huntersandgates.endgame.PrivateSystemObjectives.accept(hunter.player,kind),
+                                "Only the actual revealed native hidden chamber offers one optional objective");
+                            objectiveAccepted=true;
+                        }
+                        var next=nextAnnexEncounter(instance);
+                        if(next==null)return false;
+                        moveToEncounter(next);
+                        // Trigger the actual native waves in their authored order.
+                        for(UUID id:List.copyOf(next.trackedMobs())){
+                            Entity entity=dungeon.getEntity(id);
+                            if(!(entity instanceof LivingEntity body)||!body.isAlive())continue;
+                            if(body instanceof Mob nativeMob)nativeMob.setNoAi(true);
+                            body.invulnerableTime=0;body.setHealth(1);
+                            helper.assertTrue(body.hurt(dungeon.damageSources().genericKill(),Float.MAX_VALUE),
+                                "Actual native annex encounter death");
+                            killed.add(id);
+                        }
+                        return false;
+                    }
                     enterNextEncounter(instance);
                     for (var encounter : instance.encounters()) for (UUID mob : List.copyOf(encounter.trackedMobs())) {
                         Entity entity = dungeon.getEntity(mob);
@@ -535,9 +603,9 @@ public final class NativeSocietyGateLifecycleGameTests {
                     }
                     return false;
                 }
-                helper.assertTrue(!killed.isEmpty() && decision(instanceId).getBoolean("released")
+                helper.assertTrue(!killed.isEmpty() && (hidden||decision(instanceId).getBoolean("released"))
                                 && !SurpriseRedGates.holds(hunter.player) && hunter.state().BossKilled,
-                        "Actual native boss deaths complete the one instance and release its persisted red lockout");
+                        "Actual native boss deaths complete the one instance and release any persisted red lockout");
                 List<Portal12Entity> portals = exits();
                 if (portals.isEmpty()) return false;
                 helper.assertTrue(portals.size() == 1, "Native completion creates exactly one scoped actual return portal");
@@ -549,6 +617,44 @@ public final class NativeSocietyGateLifecycleGameTests {
                     if (originalGate == null || originalGate.tickCount % 20 != 0) return false;
                     gate = originalGate;
                 }
+                // Native gameplay above, not a completion setter, owns the actual clear.
+                // Unlock only the fixture's native System capability for the archive acceptance.
+                boolean originalSystem = hunter.state().Player;
+                try {
+                    hunter.state().Player = false;
+                    helper.assertTrue(com.huntersandgates.endgame.PrivateSystemArchive.ownEntries(hunter.player).isEmpty()
+                        &&!com.huntersandgates.endgame.PrivateSystemArchive.observe(hunter.player),
+                        "Locked native System cannot view or create private entries");
+                    hunter.state().Player = true;
+                    var entryBefore = com.huntersandgates.endgame.PrivateSystemArchive.ownEntries(hunter.player).orElseThrow();
+                    com.huntersandgates.endgame.PrivateSystemArchive.observe(hunter.player);
+                    var archive = com.huntersandgates.endgame.PrivateSystemArchive.ownEntries(hunter.player).orElseThrow();
+                    helper.assertTrue(archive.size()==1&&archive.getFirst().instance().equals(instanceId)
+                            &&archive.getFirst().dungeon().equals(selectedDungeon.toString())
+                            &&archive.getFirst().completedBosses()>0
+                            &&(entryBefore.isEmpty()||entryBefore.equals(archive))
+                            &&!com.huntersandgates.endgame.PrivateSystemArchive.observe(hunter.player),
+                        "Actual native clear recorded once; no repeated achievement");
+                    if(hidden){
+                        var kind=com.huntersandgates.endgame.SystemObjectiveState.Kind.HIDDEN;
+                        var entries=com.huntersandgates.endgame.PrivateSystemObjectives.own(hunter.player).orElseThrow().entries();
+                        helper.assertTrue(objectiveAccepted&&entries.size()==1
+                                &&entries.getFirst().key().target().equals(instanceId)
+                                &&entries.getFirst().status()==com.huntersandgates.endgame.SystemObjectiveState.Status.COMPLETED
+                                &&archive.getFirst().completedBosses()==2
+                                &&!com.huntersandgates.endgame.PrivateSystemObjectives.accept(hunter.player,kind),
+                            "Actual second native boss and same-instance archive complete the accepted secret exactly once");
+                    }
+                    try(var outsider=TestHunters.awakened(helper)){
+                        outsider.state().Player=true;
+                        helper.assertTrue(com.huntersandgates.endgame.PrivateSystemArchive.ownEntries(outsider.player)
+                                .orElseThrow().isEmpty(),
+                            "An unrelated native System owner cannot read the other participant's archive");
+                    }
+                } finally {hunter.state().Player=originalSystem;}
+                String beforeReturn = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
+                helper.assertTrue(!beforeReturn.contains(gate.getStringUUID()),
+                        "The original gate has no completion token before its actual return interaction");
                 hunter.player.setPos(portals.getFirst().position());
                 actorTagBeforeReturn = hunter.player.getPersistentData().getString("dungeon_tag");
                 portalTagBeforeReturn = portals.getFirst().getPersistentData().getString("dungeon_tag");
@@ -556,6 +662,11 @@ public final class NativeSocietyGateLifecycleGameTests {
                 com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_RED_RETURN_BEFORE gate={} instance={} actorTag={} portalTag={} nativeCompleted={} nativeBoss={} priorClears={}",
                         gate.getUUID(), instanceId, actorTagBeforeReturn, portalTagBeforeReturn, instance.completed(), hunter.state().BossKilled, clearsBeforeReturn);
                 portals.getFirst().mobInteract(hunter.player, InteractionHand.MAIN_HAND);
+                String nativeClear = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
+                nativeReturnClearObserved = nativeClear.contains(gate.getStringUUID())
+                        && nativeClear.indexOf(gate.getStringUUID()) == nativeClear.lastIndexOf(gate.getStringUUID());
+                helper.assertTrue(nativeReturnClearObserved,
+                        "The actual scoped native return emits the original gate's completion token exactly once");
                 stage = 3;
             }
             if (stage == 3) {
@@ -563,6 +674,19 @@ public final class NativeSocietyGateLifecycleGameTests {
                 String cleared = SololevelingModVariables.MapVariables.get(overworld).GatesCleared;
                 com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_RED_RETURN_AFTER gate={} marks={} publications={} consumptions={} removed={} profileClears={}/{} queued={}",
                         gate.getUUID(), nativeMarkCalls, nativePublications, nativeConsumptions, gate.isRemoved(), nativeProfileClearsBefore, nativeProfileClears(), cleared);
+                var returnTarget = BlockPos.containing(hunter.state().DunX + 3,
+                        hunter.state().DunY, hunter.state().DunZ);
+                String returnState = "dungeoning=" + hunter.state().dungeoning
+                        + ", instanceTag=" + hunter.player.getPersistentData().getString("slr_dungeon_instance")
+                        + ", retainedParticipant=" + instance.participants().contains(hunter.player.getUUID())
+                        + ", position=" + hunter.player.position() + ", fixture=" + civic.fixtureOrigin
+                        + ", savedReturn=" + returnTarget
+                        + ", standingBlocks=" + List.of(overworld.getBlockState(returnTarget.below()),
+                                overworld.getBlockState(returnTarget), overworld.getBlockState(returnTarget.above()))
+                        + ", clearedFirst=" + cleared.indexOf(gate.getStringUUID())
+                        + ", clearedLast=" + cleared.lastIndexOf(gate.getStringUUID())
+                        + ", registeredInstance=" + DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).isPresent()
+                        + ", occupied=" + GateEntryManager.isOccupied(gate);
                 helper.assertTrue(!hunter.state().dungeoning
                                 && hunter.player.getPersistentData().getString("slr_dungeon_instance").isEmpty()
                                 && !instance.participants().contains(hunter.player.getUUID())
@@ -586,7 +710,8 @@ public final class NativeSocietyGateLifecycleGameTests {
                                 + ", clearsAfterReturn=" + cleared
                                 + ", nativeMarkCalls=" + nativeMarkCalls + ", nativePublications=" + nativePublications
                                 + ", nativeConsumptions=" + nativeConsumptions + ", gateRemoved=" + gate.isRemoved()
-                                + ", nativeProfileClears=" + nativeProfileClearsBefore + "/" + nativeProfileClears());
+                                + ", nativeProfileClears=" + nativeProfileClearsBefore + "/" + nativeProfileClears()
+                                + ", returnState=" + returnState);
                 if (nativeConsumptions == 0) {
                     Entity actualGate = overworld.getEntity(gate.getUUID());
                     if (actualGate == null || actualGate.tickCount % 20 != 0) return false;
@@ -595,7 +720,7 @@ public final class NativeSocietyGateLifecycleGameTests {
                     net.solocraft.procedures.IsGateClearedProcedure.execute(overworld, actualGate);
                     return false; // Observe the original removal on the next real tick.
                 }
-                helper.assertTrue(nativeConsumptions == 1
+                helper.assertTrue(nativeConsumptions == 1 && nativeReturnClearObserved && gate.isRemoved()
                                 && !net.solocraft.util.GateCompletionTokens.contains(SololevelingModVariables.MapVariables.get(overworld).GatesCleared, gate.getStringUUID())
                                 && overworld.getEntity(gate.getUUID()) == null
                                 && (!forceNativeConsumption || attemptedEarlyNativeCleanup),
@@ -603,8 +728,9 @@ public final class NativeSocietyGateLifecycleGameTests {
                 if (stableReturnAfter < 0) stableReturnAfter = overworld.getGameTime() + 20;
                 if (overworld.getGameTime() < stableReturnAfter) return false;
                 com.mojang.logging.LogUtils.getLogger().info(
-                        "HG_NATIVE_RED_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true elapsedNativeTicks={}",
-                        DUNGEON, instanceId, dungeonTickets.size(), killed.size(), overworld.getGameTime() - tickStarted);
+                        hidden?"HG_NATIVE_HIDDEN_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true nativeSeal=true objective=true nativeReturn=true nativeClearOnce=true nativeClearConsumed=true elapsedNativeTicks={}":
+                            "HG_NATIVE_RED_GATE_JOURNEY dungeon={} instance={} chunks={} killedNativeBodies={} entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true nativeClearOnce=true nativeClearConsumed=true elapsedNativeTicks={}",
+                        selectedDungeon, instanceId, dungeonTickets.size(), killed.size(), overworld.getGameTime() - tickStarted);
                 return true;
             }
             return false;
@@ -638,6 +764,18 @@ public final class NativeSocietyGateLifecycleGameTests {
                     hunter.player.getPersistentData().getBoolean("hs_active_gate_entered"));
         }
 
+        DungeonInstanceSavedData.EncounterState nextAnnexEncounter(DungeonInstanceSavedData.Instance instance){
+            for(String id:List.of("r0:outer:guards","r0:outer:warden","r0:inner:guards","r0:inner:keeper")){
+                var encounter=instance.encounter(id).orElseThrow();
+                if(!encounter.completed())return encounter;
+            }
+            return null;
+        }
+        void moveToEncounter(DungeonInstanceSavedData.EncounterState encounter){
+            BlockPos target=encounter.triggerBounds().map(NativeSocietyGateLifecycleGameTests::center)
+                .orElseGet(()->encounter.markers().getFirst().position());
+            hunter.player.setPos(Vec3.atBottomCenterOf(target));
+        }
         void enterNextEncounter(DungeonInstanceSavedData.Instance instance) {
             instance.encounters().stream().filter(encounter -> !encounter.completed())
                     .sorted(Comparator.comparing(DungeonInstanceSavedData.EncounterState::boss)

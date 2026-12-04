@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:orichalcum_ingot"
+    },
+    {
+      "item": "huntersgates:orichalcum_ingot"
+    },
+    {
+      "item": "huntersgates:hunters_mark_focus"
+    }
+  ],
+  "tier": 5,
+  "mana": 240,
+  "time": 240,
+  "result": {
+    "id": "huntersgates:hunters_mark",
+    "count": 1
+  }
+}

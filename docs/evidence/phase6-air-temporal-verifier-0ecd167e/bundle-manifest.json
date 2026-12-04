@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-air-temporal-verifier-0ecd167e",
+  "kind": "final_air_temporal_verifier_review_and_retrospective_validation",
+  "original_source_commit": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "original_hosted_gate_status": "FAILED",
+  "candidate_patch_sha256": "62c52c3fc57f795db6a3a45646409cf5bb951dbfdc76a17015012ec4d0678b78",
+  "self_entry_excluded": true,
+  "separately_preserved_initial_reviews": "Root-owned initial-* files are retained separately in this evidence prefix; they are superseded by final-* source reviews.",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/README.md",
+      "bytes": 4510,
+      "sha256": "69163ba42dbe7990d0b84832cd044c616a1263d0fc26b68e705b29bd2fff66e4",
+      "git_blob": "aa5d33947cd60ebd2ecb47c0e7cd5aad3a391474"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-candidate.patch",
+      "bytes": 45741,
+      "sha256": "62c52c3fc57f795db6a3a45646409cf5bb951dbfdc76a17015012ec4d0678b78",
+      "git_blob": "854be4ae827942ce77b1dd3a16416c8d9480ccca"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-client-review.json",
+      "bytes": 7872,
+      "sha256": "3399c57754d2584432effd57409df3768f32f9dd9a771918d85b73055d9befc5",
+      "git_blob": "7d5f3e7559d890b6a0c040a8895f80a18847f547"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-focused-tests.json",
+      "bytes": 2537,
+      "sha256": "dba7318d0dc3e649dd32434c1ee46f0fadf10029403f98ce9cb2abe10403a452",
+      "git_blob": "815aa2ac22a1efbc6fd46576066cc9484ea023ee"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-journey-tests.txt",
+      "bytes": 5871,
+      "sha256": "ff7d04069c8f414fd509382ec874d1f0ea3f32fe937c9089740fc18f20cd5ded",
+      "git_blob": "6598bdca1867d890c7f5a79941ce9b51b8f94820"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-native-review.json",
+      "bytes": 9117,
+      "sha256": "40f2f8d326c164f6dabcbc7b0d5eb354b621da767f811fe210ead4c6739c07e7",
+      "git_blob": "28d5147d49c737f60e585a8bda7fc9c349afa080"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-original-reverification.json",
+      "bytes": 3435,
+      "sha256": "49838e390511fcea1d6775a4999d6e158e664f841f0cf3425875c2d7e3c09018",
+      "git_blob": "8e4cd36c603b2aa3cc51164b2780c253f4c2e750"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-root-focused-tests.txt",
+      "bytes": 11957,
+      "sha256": "d658f5c9335b6332cfe9a6dea66421381f53fdabd82b5d2a72b86e75bdc01ced",
+      "git_blob": "1ed2f46676c39e94bce68eb23680a061a35bbe87"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-root-review.json",
+      "bytes": 3464,
+      "sha256": "828810a3528e46d8cc43068da28388a2113ac1102a02ed8910d7873219897b5b",
+      "git_blob": "3ac48dc134e8e19d0ab61a49ed2fcb04f3bc4940"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-source-manifest.json",
+      "bytes": 1719,
+      "sha256": "55ae0960ba6157b068259ac800f298b1e0779022513b91dfa60b7f05253e2ae6",
+      "git_blob": "4b3afd305038c551a6974bde45198cd43e83453c"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/producer-accessors.json",
+      "bytes": 10358,
+      "sha256": "52a25a94b4e2dc813edaa8c32745b0d237491de1b33d08535f4ff873a745892a",
+      "git_blob": "f9a7256690fa65b8473da4aef4e90aa4a4186385"
+    }
+  ]
+}

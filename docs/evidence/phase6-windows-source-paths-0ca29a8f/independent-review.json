@@ -1,0 +1,77 @@
+{
+  "scope": "Independent read-only static and actual Node path-policy review; no native Windows execution or qualification claimed.",
+  "base_commit": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+  "files": [
+    {
+      "path": "tools/migrate_wukong_staff_runtime.mjs",
+      "bytes": 16424,
+      "git_blob": "846f926548f207ca3852d962bad8c47d836db014",
+      "sha256": "0a737deec3c4eee13ceeb8f99e8fadcdd9b5ac352b4a02f6f2a46354cd388804"
+    },
+    {
+      "path": "tools/wukong_provider.py",
+      "bytes": 21848,
+      "git_blob": "460db018acdf82d3e196d72561cd38ca0da7f8e6",
+      "sha256": "b4753ec6e5fb6f6cd56c5f63e52bfb9f8bced6a41c404d0b8257c45a03a85bac"
+    },
+    {
+      "path": "tests/test_wukong_migration_paths.py",
+      "bytes": 6000,
+      "git_blob": "1d71fc1b7b5d2d9f40c70a7188d3ddbd56258d7f",
+      "sha256": "6665782402d39d61ab9a1d3d58ee49f9d1ae48979ad92d27138c0e97d98938f7"
+    },
+    {
+      "path": "tests/fixtures/wukong_staff_source_inventory.json",
+      "bytes": 13968,
+      "git_blob": "a89eb07b0e82c9f676013160b24ac9b4c52fa0e6",
+      "sha256": "8b410bbcf145d50412dc7bf0a30c67d9daa421f9911d0983d7ba209b8b50a289"
+    }
+  ],
+  "findings": {
+    "material_blockers": [],
+    "all_12_original_exclusion_regexes_unchanged": true,
+    "source_class_resource_and_license_trust_anchors_unchanged": true,
+    "corresponding_source_rebuild_hash_matches_edited_tool": true,
+    "native_paths_canonicalized_before_match_and_excluded_changed_receipts": true,
+    "unknown_retained_sources_still_rejected": true,
+    "only_four_intended_paths_changed": true
+  },
+  "independent_focused_execution": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_wukong_migration_paths.py -v",
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 0.247,
+    "meaning": "Executes actual exported production matcher/canonicalizer through Node win32 and posix path semantics plus production provider rejection and rebuild hash."
+  },
+  "fixture_original_binding": {
+    "artifact_id": 15774829724,
+    "run_id": 47210930214,
+    "api_run_head": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+    "original_native_and_client_receipt_source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+    "archive_bytes": 6778100,
+    "archive_sha256": "8635c8354426d1879da1c7c6de1aaf3ff349cb7ae907dd31194b3b3f5a69c243",
+    "zip_crc_check_passed": true,
+    "migration_member": "MIGRATION_STAGE.json",
+    "migration_sha256": "060b756414da27bb96a9555d65167c103a15dfdeb5bdf5d28f7343abdb1deb22",
+    "extracted_member_equal_zip": true,
+    "excluded_36_paths_hashes_reasons_equal_original": true,
+    "changed_30_paths_order_equal_original": true,
+    "retained_61_set_equals_existing_provider_inventory": true,
+    "upstream_pin_unchanged": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c"
+  },
+  "reviewed_peer_negative_control": {
+    "scope": "Reviewed peer result; not independently rerun",
+    "mutation": "Disable only canonical separator normalization",
+    "posix_retained_excluded": [
+      61,
+      36
+    ],
+    "windows_retained_excluded": [
+      97,
+      0
+    ],
+    "changed_windows_paths_have_backslashes": true
+  },
+  "remaining_acceptance": "Actual corrected Windows compilation/native provider gates and complete final combined-source acceptance remain required."
+}

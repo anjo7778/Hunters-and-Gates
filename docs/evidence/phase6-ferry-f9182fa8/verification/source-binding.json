@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "kind": "derived_exact_source_binding",
+  "executed_source": "f9182fa891d68eddec50366dff4e50169483ae5e",
+  "candidate_head": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "common_tree": "8d513c2ae5ea43ff0ee097f210125e3af34fdb73",
+  "immutable_commit_objects": [
+    {
+      "commit": "f9182fa891d68eddec50366dff4e50169483ae5e",
+      "tree": "8d513c2ae5ea43ff0ee097f210125e3af34fdb73",
+      "parents": [
+        "e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28",
+        "2978b98cfd25ae67502e6a6187fcdcc910671f3a"
+      ]
+    },
+    {
+      "commit": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+      "tree": "8d513c2ae5ea43ff0ee097f210125e3af34fdb73",
+      "parents": [
+        "61f9a8aa850899b1bca3b346394b35ce9f839cc2"
+      ]
+    }
+  ],
+  "job_id": 144454494211,
+  "original_result": {
+    "sha": "e6ea41bf4fca472f8093b587832bbf9ffc62d459",
+    "sha256": "700dcf578b2685e37ec3636d9a909bfc4351d2607de52266ac4c1206d142a363",
+    "bytes": 234704
+  },
+  "selected_source_files": [
+    {
+      "path": "tools/city_physical_evidence.py",
+      "bytes": 22036,
+      "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+      "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+    },
+    {
+      "path": "tools/city_terrain_evidence.py",
+      "bytes": 16434,
+      "sha256": "e5f5256bc421af26ed79da6ab4151cff6d5ecff31c12457c108e9de999aedeb5",
+      "git_blob": "8bb4be3b4167bff66d6fc28abbbe78d0cc292c83"
+    },
+    {
+      "path": "tools/compatibility.py",
+      "bytes": 7475,
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    },
+    {
+      "path": "tools/packlib.py",
+      "bytes": 36561,
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    {
+      "path": "tools/road_topology_evidence.py",
+      "bytes": 16692,
+      "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+      "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2"
+    },
+    {
+      "path": "tools/verify_air_timetable.py",
+      "bytes": 14016,
+      "sha256": "042d47dae12231246bce20a9658957a17119ff541908d50855121dcd989399a8",
+      "git_blob": "08a610987d70d119704aef316294fb01290e376d"
+    },
+    {
+      "path": "tools/verify_city_smoke.py",
+      "bytes": 34130,
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    {
+      "path": "tools/verify_city_terrain_audit.py",
+      "bytes": 38694,
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 118066,
+      "sha256": "6aefb8a30bc782058996031d030d5ffee9834345c6711814c9aba05a4c4edcb9",
+      "git_blob": "c7215ab0aba174d1493711fcfb05a22447dc2b96"
+    },
+    {
+      "path": "tools/verify_interface_journeys.py",
+      "bytes": 14631,
+      "sha256": "f259f42cd1e124f681684c4db5b0c28939779d1c93cd93e159c587670b05917d",
+      "git_blob": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed"
+    },
+    {
+      "path": "tools/verify_modern_costs.py",
+      "bytes": 11744,
+      "sha256": "20dc6fabc49234ae498f4f9370c1fc0ae5cc076c59a5e93058bc6f3a38f325c4",
+      "git_blob": "6b253f5566f5430c1e420af0ce7f981704d30422"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 31960,
+      "sha256": "47db2f66b13e3a0ddb47ef52468d67c0cc98396ec710fce509d18219e71bffcd",
+      "git_blob": "b7cd284517cc4c9c165c5be33a207dbacb2d1dd0"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_native_clock_pause.py",
+      "bytes": 3981,
+      "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4",
+      "git_blob": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696"
+    },
+    {
+      "path": "tools/verify_native_timetable.py",
+      "bytes": 14618,
+      "sha256": "82e29cf021cab8ad285f0e3895300e433ffe4cd1f6cb133f8b1b8a12d7bc3ff0",
+      "git_blob": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e"
+    },
+    {
+      "path": "tools/verify_tournament_enrollment.py",
+      "bytes": 9656,
+      "sha256": "c0c27c35481537635bceb5765ea47998db9d8cab0acb7d8332fefcbd7f56f649",
+      "git_blob": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeClockPauseProbe.java",
+      "bytes": 7775,
+      "sha256": "6ac389b0e50e4b0a599551261265f95d63b466d9ca1b69d4310fa2e95ef2a6c8",
+      "git_blob": "ce56287cf10eb9803247e2d37beeb62222e43e7d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "bytes": 55974,
+      "sha256": "2740d73a93dad2ef97ef5dcf0f95bd52468bd7c8395527311ab7cfd9d1adc448",
+      "git_blob": "e91d25c24029fc5c7a2853e721e4ed93bdea73e8"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "bytes": 88640,
+      "sha256": "b65f0785e02ea9eaaf91433464998d5be35bf580ff0cc838eba08adfbb13e27b",
+      "git_blob": "e22f5efd36d3974829f0cb6324a3c961f40bff4d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernObserverProtection.java",
+      "bytes": 5050,
+      "sha256": "93a9ab2b2720fcee2a242a53bcec0356ac839c9acdaf8dce3a39e7c0442d4289",
+      "git_blob": "f6600c975446c5c1fbbdf3b5b2d5d145a755fbb9"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/settings/CityTerminalScreen.java",
+      "bytes": 6336,
+      "sha256": "5c15ff33c3698588382a4cc0c42f8ff9e93409b96bbeec2f51f776880dd06519",
+      "git_blob": "d84417562e51f109c6ed0ab00c464f9b9dce22d3"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/ui/CityTerminalNetwork.java",
+      "bytes": 8619,
+      "sha256": "8bfebd25874851246c434f646ef12a36b3374ceed85331776395df1f60b8d823",
+      "git_blob": "681738274ed9be2d880c198c47f289ce2101c9f3"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeTransportClock.java",
+      "bytes": 2617,
+      "sha256": "0e49ac15bfdaf3d62e058ee5d140b0bd8c05318e106051873f44c4d49240a4aa",
+      "git_blob": "20ab0cb6cb42a9eb74b2361e607f112ed4cdfdf2"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeTransportClientClock.java",
+      "bytes": 1902,
+      "sha256": "25929081617b3fe266f06b1fc378ce9bb31cc6749d2fa6b596ef9a3adee12ef4",
+      "git_blob": "2c5396eae171aa866233415af5baae5d4ffc34b1"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativeVehicleClockSample.java",
+      "bytes": 249,
+      "sha256": "811f523948fcfe9623f31316df87df447e99479d5359c14af1f6cb8d447ae940",
+      "git_blob": "ab68874b061564cb8705936295ca1313310f0320"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportNativeClockNetwork.java",
+      "bytes": 2834,
+      "sha256": "d8daa1f357c159b3f0d1269aec1b7491910235c520b23c3aa5f4c51ca5ea72fc",
+      "git_blob": "482bb86b53a499b4ce242e8fa8ea6e5ee15b2450"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java",
+      "bytes": 46829,
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "bytes": 43197,
+      "sha256": "5955701b64d4f47ecddc2164ff5b5df06a0b7028d5a0cb1355d16770f68a6d0e",
+      "git_blob": "4cda738f96ed00069391b4ceaaede82f7cea6055"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+      "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 10559,
+      "sha256": "cfef23a8b58a1b13e96d1fef9b0b9004365cddf09d4af83433bd04123d3c677e",
+      "git_blob": "3b84458f97919450f000f407071c96fade3e3ffc"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 55847,
+      "sha256": "285c888ce88a51eb5ce8ca665271ba80618c609e0192ac8f6f7c70d5a0255587",
+      "git_blob": "94bf295ad531fde52bd01d6c01594d2cdeb188a6"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "bytes": 252,
+      "sha256": "3ccbfd30aadf46abe15a4c15209085be647192982d04b99082aaaee23173d526",
+      "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397"
+    },
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 5113,
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b"
+    },
+    {
+      "path": "asset-library/modern-infrastructure.json",
+      "bytes": 51737,
+      "sha256": "72c1caaefd9161949a1db4e529421ffd494cdf56f35b23174871af00cb85bd6b",
+      "git_blob": "75c643b7df40b615f3bde767f6e37416012a708c"
+    },
+    {
+      "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+      "bytes": 174941,
+      "sha256": "76c6dc50787164150e76af466498e326bbf50aadfacddc12a7caa27095ac5642",
+      "git_blob": "319f2679d401ccdc396b2001c5a0c2c8889d03da"
+    }
+  ],
+  "all_selected_local_raw_bytes_match_immutable_git_blobs": true,
+  "compiled_byte_manifest_claimed": false,
+  "log_source": {
+    "kind": "original_GitHub_decoded_job_log",
+    "source_bytes": 1017973,
+    "source_sha256": "141598f2d0f2ee7834304d0ff7c641bacc10d9cf9d5f0f9a9dd04f8610311490",
+    "retained_excerpt": "originals/checkout-and-endpoint-observations.txt",
+    "retained_line_numbers": [
+      134,
+      137,
+      2367,
+      2369,
+      2371,
+      2372,
+      2373,
+      2374,
+      2375,
+      2376,
+      2377,
+      2378,
+      2379,
+      2380,
+      2381,
+      2382,
+      2383,
+      2384,
+      2385,
+      2388,
+      2389,
+      2390,
+      2391,
+      2392,
+      2393,
+      2394,
+      2395,
+      2396,
+      2684,
+      2685,
+      2686,
+      2687,
+      2688,
+      2689,
+      2690,
+      2691,
+      2692,
+      2693,
+      2694,
+      2695,
+      2696,
+      2697,
+      2698,
+      2699,
+      2700,
+      2701,
+      2702,
+      2703,
+      2704,
+      2705,
+      2706,
+      2707,
+      2708,
+      2709,
+      4330,
+      4349
+    ],
+    "retained_sha256": "fa292116f3512188cbcb6074cc44e056ea0f27468fda40adebd04329192a4084"
+  },
+  "scope": "Thirty-six selected verifier/config/native ticket and clock source files are hash-bound to the executed tree. This is not a claim to have independently recompiled or reread the complete source tree."
+}

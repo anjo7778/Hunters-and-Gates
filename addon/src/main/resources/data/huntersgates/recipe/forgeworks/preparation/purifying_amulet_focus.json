@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:mana_crystal_x"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "tier": 6,
+  "mana": 960,
+  "time": 960,
+  "result": {
+    "id": "huntersgates:purifying_amulet_focus",
+    "count": 1
+  }
+}

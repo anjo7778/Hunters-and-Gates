@@ -11,6 +11,14 @@
     "SansNativeFoodRegenMixin",
     "SansShadowExchangeAccess",
     "PlayerPhaseMixin",
+    "NativeOreTrialGenerationMixin",
+    "NativeExpansionOutcropMixin",
+    "NativeGatePreparationMixin",
+    "NativePendingDungeonBiomeMixin",
+    "NativeUnlimitedLevelDefaultMixin",
+    "NativeSystemArchiveMixin",
+    "SanctuaryBlockMixin",
+    "GateOriginalOreMutationMixin",
     "ContributedCastCommitMixin",
     "ChargedDamageCommitMixin",
     "JudgmentVesselSelectionMixin",
@@ -29,16 +37,16 @@
     "TournamentTargetMixin",
     "TournamentSkillDispatchMixin",
     "TournamentSkillRegistryMixin",
+    "CityFireObservationMixin",
     "TournamentProjectileOwnerAccess",
-    "NativeActionCastMixin",
-    "CityFireObservationMixin"
+    "NativeActionCastMixin"
   ],
+  "injectors": {
+    "defaultRequire": 1
+  },
   "client": [
     "client.HumanoidCastPoseMixin",
     "client.OsteoforgeHeldItemMixin",
     "client.OsteoforgeMoonlessHeldMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+  ]
 }

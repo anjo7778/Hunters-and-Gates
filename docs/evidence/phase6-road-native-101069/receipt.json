@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "scope": "Native road crossing occupancy and pedestrian braking component; physical sweep and red/dark/real occupancy stops remain required.",
+  "status": "passed",
+  "source_commit": "0af715ad39d7a562304bdc8149dfddf2ac3c70a2",
+  "release_acceptance": false,
+  "final_combined_source_acceptance": false,
+  "reconstruction": {
+    "regenerated_after_environment_reset": true,
+    "reconstructed_on": "2026-12-03",
+    "kind": "New derived receipt regenerated from restored originals and authenticated source/artifact metadata",
+    "original_derived_receipt_bytes_recovered": false,
+    "prior_missing_derived_receipt": {
+      "git_blob": "8bc838578ad2941a8f1d37187662c09acc94eadd",
+      "bytes": 3618,
+      "sha256": "ff9eec9bc5bb014998a51e23c20a40e039d863f0301a3ae478b730b10a0295aa"
+    },
+    "restored_evidence_commit": "61f9a8aa850899b1bca3b346394b35ce9f839cc2",
+    "restored_evidence_tree": "8c5d4635eb9b7777bbb2ef7275b0a8a854e2f855",
+    "recovery_manifest": "https://github.com/anjo7778/Hunters-and-Gates/blob/55d183a/tools/phase6_evidence_recovery_manifest.json",
+    "restored_originals_verified_against_manifest": true,
+    "original_reports_modified": false,
+    "validation_scope": "Recounted retained XML, inspected original JSON and checked original file sizes/SHA-256. No Minecraft process or full native-disk verifier was rerun for this documentation reconstruction."
+  },
+  "artifacts": [
+    {
+      "id": 15737582088,
+      "name": "huntersgates-modern-native-0af715ad39d7a562304bdc8149dfddf2ac3c70a2",
+      "bytes": 25240,
+      "sha256": "800aed6c58ed772d64e8ec060caf30bf3a3ce68319e1c97c9a6e2442a77c682a",
+      "run_id": 47130204005,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47130204005",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    }
+  ],
+  "retained_original_files": [
+    {
+      "path": "full-native.xml",
+      "bytes": 70066,
+      "sha256": "6f339d4fc1dd71ad3f0046da5d84d3005abb38b0f85859e62a1522f87a181fd7",
+      "restored_git_blob": "82cb6d1d97982b97a846bbfa2d8f171f58259f1c"
+    },
+    {
+      "path": "source.json",
+      "bytes": 167,
+      "sha256": "9195dacbef501658b897072b0f6366c19cb6e63a6240e81047b38a3a92ea4898",
+      "restored_git_blob": "3e05a293a773634124ddb0c62ad075d21ed80724"
+    },
+    {
+      "path": "without-society.xml",
+      "bytes": 45096,
+      "sha256": "964405ec313b6196aaa780bbac0d574e98d6671f2e15e293b3cdd3525db42d92",
+      "restored_git_blob": "7792f675069f4a4ecbfe70718bc2cd3d002e3343"
+    }
+  ],
+  "requested_head": "101069c6897aff00c10f09414d36ace2cd2bc4b2",
+  "requested_head_tree": "eea25f507c9aaae6b05ae2e45b7c8f3db6e57858",
+  "checked_out_merge_commit": "0af715ad39d7a562304bdc8149dfddf2ac3c70a2",
+  "checked_out_tree": "fd48976993addfb8d324d2bb14096c82ac98cb69",
+  "source_tree_equivalence": false,
+  "run_id": 47130204005,
+  "job_id": 144337742651,
+  "native": {
+    "cases": 605,
+    "passed": 605,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "issues": []
+  },
+  "without_society": {
+    "cases": 402,
+    "passed": 402,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "issues": []
+  },
+  "workflow_jobs": [
+    {
+      "id": 144337741931,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144337742396,
+      "name": "client-smoke / rendered-client",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144337742398,
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144337742572,
+      "name": "build-and-test",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144337742599,
+      "name": "city-smoke / independent-city-orders (3)",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144337742603,
+      "name": "city-smoke / city-disabled-order-control",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144337742651,
+      "name": "modern-smoke / native-modern",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144337742685,
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144337742861,
+      "name": "city-smoke / rendered-cities",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144337742895,
+      "name": "city-smoke / independent-city-orders (23)",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "id": 144337742975,
+      "name": "modern-smoke / rendered-journeys",
+      "conclusion": "cancelled",
+      "status": "completed"
+    },
+    {
+      "id": 144364708708,
+      "name": "publish-prerelease",
+      "conclusion": "cancelled",
+      "status": "completed"
+    }
+  ],
+  "scope_limit": "The native XML identifies the merge checkout. Its tree differs from the PR head; no equal-tree or final-source claim is made. Other workflow components retain their actual outcomes."
+}

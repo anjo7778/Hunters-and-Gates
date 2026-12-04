@@ -1,0 +1,7 @@
+# Live native acquisition acceptance
+
+Add a native gate binding GameTest: a real DatapackGateEntity refuses E/C, accepts the authored D trial, exposes its real native binding and rank and refuses rebinding.
+
+A separate required integrated-client probe after the previous reconnect evidence creates a real D-dimension gallery using the native generator. It uses a disposable site and the actual online survival player, moves the participant into the saved arrival region, then waits for the real native tick/pool resolver. No manual encounter activation or material injection. Verify the normal pair spawns without the boss, a real ServerPlayerGameMode.destroyBlock operation with an iron pickaxe produces one raw Argentite, and real player-attributed deaths complete the normal wave and yield two residues. Check the native persisted 20-tick delay before the terminal Orc; its real death must produce one sigil and native instance completion. Require the native scoped return portal and five remaining ores. Temporary no-AI flags and wounded health isolate acquisition from combat tuning. Clean up the disposable site and return the test player.
+
+The live probe explicitly does not enter a portal. It uses test-only movement, site preparation and native deferred-return policy, and does not claim the native Society permit, physical portal-entry/exit interaction, player combat difficulty or full crash-atomic resource transactions. No production admission bypass or test hooks added to normal gameplay. New tests require fresh CI; no release, installed pack or main changes.

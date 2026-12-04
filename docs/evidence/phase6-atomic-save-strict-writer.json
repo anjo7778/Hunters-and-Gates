@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "scope": "Strict native Society checkpoint serialization, actual Linux provider failure/retry and failed-checkpoint child JVM restart; Windows qualification still pending",
+  "tested_workspace_parent": "79ff6d00e7dfef301cdc38f01c0363c9484c79f1",
+  "source_snapshot_kind": "uncommitted reviewed source; exact file hashes below",
+  "before": {
+    "file": "docs/evidence/phase6-atomic-save/before-v5-provider-failures.xml",
+    "sha256": "5736cb04cbf9138e72b13824be96bf196a89695680843e3acf74da34100e2703",
+    "tests": 4,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 1,
+    "cases": [
+      {
+        "name": "failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()",
+        "status": "failed"
+      },
+      {
+        "name": "failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()",
+        "status": "failed"
+      },
+      {
+        "name": "windowsDeleteSharingLockRejectsPublicationAndRecoversOriginal()",
+        "status": "skipped"
+      },
+      {
+        "name": "realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()",
+        "status": "passed"
+      }
+    ],
+    "cause": "NbtIo.writeCompressed silently replaced an over-limit modified-UTF value with an empty string through StringFallbackDataOutput and published the altered checkpoint."
+  },
+  "after": {
+    "all_junit": {
+      "suites": 161,
+      "tests": 736,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 735
+    },
+    "selected_reports": [
+      {
+        "file": "docs/evidence/phase6-atomic-save/after-v6-AtomicSocietySaveTest.xml",
+        "sha256": "268e61239145fba3e940cad6d4e368def7e0079f53f812c1408991cd53a3002f",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "validStrictCheckpointMatchesNativeCompressedBytesAndReader()",
+            "status": "passed"
+          },
+          {
+            "name": "completeNativeNbtIsAtomicallyReplacedWithoutSidecarLedger()",
+            "status": "passed"
+          },
+          {
+            "name": "failedAtomicReplacementDoesNotDeleteExistingDestination()",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "file": "docs/evidence/phase6-atomic-save/after-v6-AtomicSocietySaveProviderTest.xml",
+        "sha256": "281de3eefac81139a9926ef888a88ef6366d70fa57d1540708c53a486f7c3d57",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "cases": [
+          {
+            "name": "failedNativeSerializationKeepsCompleteOriginalAndAllowsRetry()",
+            "status": "passed"
+          },
+          {
+            "name": "failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry()",
+            "status": "passed"
+          },
+          {
+            "name": "windowsDeleteSharingLockRejectsPublicationAndRecoversOriginal()",
+            "status": "skipped"
+          },
+          {
+            "name": "realHostFileLockNeverExposesPartialReplacementAndAllowsRetry()",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "file": "docs/evidence/phase6-atomic-save/after-v6-WorkshopSaveCheckpointTest.xml",
+        "sha256": "10dcdde12ad162b5820336e21b3e43ba7dcbe56fdee89f4508664366d30e8342",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "exactSocietyFileReadbackRejectsOlderOrMissingCommerce()",
+            "status": "passed"
+          },
+          {
+            "name": "physicalReadbackRequiresExactControllerAndRejectsDuplicateOrStaleTags()",
+            "status": "passed"
+          }
+        ]
+      }
+    ],
+    "build_log": {
+      "name": "phase6-combined-build-v6.log",
+      "bytes": 1487,
+      "sha256": "c71c7a943ad94dc1587bbe174a0145441cc3a4e04c40ae20bc582bd25ca31da6"
+    },
+    "source_files": [
+      {
+        "file": "addon/src/main/java/com/huntersandgates/society/AtomicSocietySave.java",
+        "sha256": "d21649bc8ee32f5f9468c89e6426727ebd9667bc45d78cb93b09f923f908316e"
+      },
+      {
+        "file": "addon/src/main/java/com/huntersandgates/society/mixin/AtomicSocietyFileSaveMixin.java",
+        "sha256": "43c5d17b7ce1771972e8d101f4ea7b12e71fac9f1b8786bdb85cda6ca8228e1d"
+      },
+      {
+        "file": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpoint.java",
+        "sha256": "015e518ace707b49f9f052b4a84dce20a668b4f3abafb73f4e3219bc94a1183c"
+      },
+      {
+        "file": "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveTest.java",
+        "sha256": "437ee354013061791dbc7ba3a982347a025bfd47c0cbf61d3bba570167496b61"
+      },
+      {
+        "file": "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveProviderTest.java",
+        "sha256": "83bb1288a5904d6c938e07321adecb3c6060d31d62f919da4442655c88276ab1"
+      },
+      {
+        "file": "addon/src/test/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpointTest.java",
+        "sha256": "71c82053dc5acb0da776b175ddb0633835b9adac626c09fcf4d03066722c4663"
+      }
+    ],
+    "compiled_classes": [
+      {
+        "file": "addon/build/classes/java/main/com/huntersandgates/society/AtomicSocietySave.class",
+        "sha256": "c907f355e01b6f675ddf3c11ebbdaaf938c2fd27553e6b02def991b4e1242dd6"
+      },
+      {
+        "file": "addon/build/classes/java/main/com/huntersandgates/society/mixin/AtomicSocietyFileSaveMixin.class",
+        "sha256": "92c10551dd95c63fc89dd9941a7cad54eeb0474ea41569d9a4c5f255d4d0bd14"
+      },
+      {
+        "file": "addon/build/classes/java/main/com/huntersandgates/society/commerce/WorkshopSaveCheckpoint.class",
+        "sha256": "3eeaa51d3a7001308caf5a2dbcedda98b9e2d2a38451768e54fbd786a7e46bd1"
+      },
+      {
+        "file": "addon/build/classes/java/test/com/huntersandgates/society/AtomicSocietySaveProviderTest$RestartWorker.class",
+        "sha256": "890e6b21aac6b0d9c87b8cc72dcf476cc56f76f0f67f57b082520cc7e8e6f7d9"
+      },
+      {
+        "file": "addon/build/classes/java/test/com/huntersandgates/society/AtomicSocietySaveProviderTest.class",
+        "sha256": "06ce9c17a6052a72308b2ad28a762929752cb6e099b6be376f756b5e36560a8d"
+      },
+      {
+        "file": "addon/build/classes/java/test/com/huntersandgates/society/AtomicSocietySaveTest.class",
+        "sha256": "87564e7790450d1bfdc227c651ebbb9d3f510fe396037c754c1f5b43bc6add2e"
+      },
+      {
+        "file": "addon/build/classes/java/test/com/huntersandgates/society/commerce/WorkshopSaveCheckpointTest.class",
+        "sha256": "841aa7dd6e81e281abd85ace58e01599d08d23c2af63a7dd69c26499a5310eb4"
+      }
+    ]
+  },
+  "windows": {
+    "executed": false,
+    "reason": "Local host is Linux; the Windows-only NOSHARE_DELETE case is skipped. Adding the exact-source Windows job is not evidence of a Windows pass."
+  },
+  "native_after_strict_writer": {
+    "executed_in_this_receipt": false,
+    "reason": "Earlier scheduler native XML predates this production serialization change; retain it as evidence for its own compiled classes only."
+  },
+  "limits": [
+    "The child process restarts after a failed Society file checkpoint, not every cross-file workshop transition.",
+    "Atomic replacement and file force do not establish universal physical power-loss ordering across native Society and region files."
+  ],
+  "followup_native_after_strict_writer": {
+    "file": "docs/evidence/phase6-native-preflight-v8.json",
+    "sha256": "4e23b5ca8ba7e08eea8622e4e9199ff2efa995403d55a0dfe1495a1b7cdddaad",
+    "tests": 50,
+    "failed": 0,
+    "skipped": 0,
+    "process_exit": 0,
+    "scheduler_seconds": 11.446,
+    "scope": "Fresh Linux full city/transport/Society preflight; writer source hash matches this receipt. This is the specific captured v8 compiled snapshot, not later objective/Phase4 edits or Windows acceptance."
+  }
+}

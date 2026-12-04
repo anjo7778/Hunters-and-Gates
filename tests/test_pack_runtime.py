@@ -309,11 +309,20 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         extra = p.read_json(source / 'addon/dependencies.lock.json')
         p.write_json(self.root / 'addon/dependencies.lock.json', extra)
         valid = deepcopy(self.lock)
-        prepared = dependencies.dependencies(self.root, valid)
-        self.assertEqual(len(prepared), 19)
-        self.assertTrue({658286, 266707, 388908, 482378, 1259252}.issubset(
-            {mod.get('projectID') for mod in prepared}),
-            'Combined dependencies retain transport and accepted ParCool integrations')
+        combined = dependencies.dependencies(self.root, valid)
+        # The fixture and every reviewed development pin appear once, including
+        # Curios, Lightman and all nine food artifacts with Modrinth identities.
+        expected_projects = {1, 918614, 405076, 269024, 658286, 266707, 388908,
+                             482378, 1259252, 309927, 472521}
+        expected_food = {'R2OftAxM', '7RX5NJsV', 'YttyNOFA', 'Ohy0TgO2', 'LBa22RMa',
+                         'oNB5jhlA', 'lhGA9TYQ', 'HJetCzWo', 'fUmGbGfK'}
+        expected = {('curseforge', project) for project in expected_projects}
+        expected |= {('modrinth', project) for project in expected_food}
+        actual = {p.dependency_identity(mod): mod for mod in combined}
+        self.assertEqual(set(actual), expected)
+        self.assertEqual(len(combined), len(expected))
+        for mod in extra['mods']:
+            self.assertEqual(actual[p.dependency_identity(mod)], mod)
         changed = deepcopy(valid)
         changed['external_runtime'][0]['runtimeGroup'] = None
         with self.assertRaisesRegex(p.PackError, 'locks disagree'):

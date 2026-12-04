@@ -9,10 +9,25 @@ import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.currency.CreditsLedger;
 import com.huntersandgates.currency.WorldCredits;
 import com.huntersandgates.currency.WorldCreditsSavedData;
+import com.huntersandgates.currency.WorldCurrencyConfig;
 import com.huntersandgates.currency.compat.LightmanCredits;
+import com.huntersandgates.phone.PhoneBankService;
+import com.huntersandgates.phone.PhoneFinance;
+import com.huntersandgates.phone.PhoneFinanceService;
+import com.huntersandgates.phone.PhoneItems;
+import com.huntersandgates.phone.PhoneMarket;
+import com.huntersandgates.phone.PhoneMarketService;
+import com.huntersandgates.phone.PhoneNetwork;
+import com.huntersandgates.phone.PhoneProfiles;
+import com.huntersandgates.phone.SmartphoneItem;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.SocietyPortal;
+import com.huntersandgates.society.commerce.CommerceService;
+import com.huntersandgates.society.commerce.CommerceState;
+import com.huntersandgates.society.network.SocietyNetwork;
+import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
 import com.huntersandgates.transport.service.TransportCodec;
 import com.huntersandgates.transport.service.TransportService;
@@ -28,12 +43,17 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
@@ -198,6 +218,228 @@ public final class CreditsPhase4GameTests {
             wallet(helper, customer, 1_000);
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 160)
+    public static void phase6SavingsUseTheSelectedBankAndPreservePrincipalWhenAuthorityOrSchemaIsUnavailable(GameTestHelper helper) throws Exception {
+        try (var city = new Fixture(helper); var customer = TestHunters.unawakened(helper); var stranger = TestHunters.unawakened(helper)) {
+            fund(helper, customer, 1_000); fund(helper, stranger, 100);
+            city.online(customer.player, true); bindPhone(helper, customer);
+            var view = PhoneFinanceService.open(customer.player);
+            int deposit = financeAction(view, PhoneFinance.Action.DEPOSIT);
+            helper.assertTrue(view.available() && view.savingsAvailable() && view.token() != null && deposit >= 0,
+                    "The production finance app quotes savings against the configured public account");
+            var request = new PhoneNetwork.FinanceRequest(view.token(), deposit, PhoneFinance.Action.DEPOSIT, 400);
+            helper.assertTrue(!PhoneFinanceService.act(stranger.player, request).finance().available(),
+                    "Another real player cannot spend a savings quote belonging to the account owner");
+            var deposited = PhoneFinanceService.act(customer.player, request).finance();
+            helper.assertTrue(deposited.available() && deposited.wallet() == 600 && deposited.savings() == 400
+                            && customer.player.getData(PhoneProfiles.SAVINGS).equals("1:" + customer.player.getUUID() + ":400"),
+                    "Deposit reserves precisely the debited principal in its unchanged owner-bound native attachment");
+            wallet(helper, customer, 600); wallet(helper, stranger, 100); backingAccount(helper, customer, 600);
+            helper.assertTrue(!PhoneFinanceService.act(customer.player, request).finance().available(), "A deposit quote cannot be replayed");
+            wallet(helper, customer, 600);
+            view = PhoneFinanceService.open(customer.player);
+            int withdraw = financeAction(view, PhoneFinance.Action.WITHDRAW);
+            helper.assertTrue(withdraw >= 0 && view.token() != null, "Funded principal is available for withdrawal");
+            var withdrawn = PhoneFinanceService.act(customer.player,
+                    new PhoneNetwork.FinanceRequest(view.token(), withdraw, PhoneFinance.Action.WITHDRAW, 150)).finance();
+            helper.assertTrue(withdrawn.wallet() == 750 && withdrawn.savings() == 250
+                            && withdrawn.wallet() + withdrawn.savings() == 1_000,
+                    "Withdrawal returns existing principal to the same bank without interest or a second spendable balance");
+            wallet(helper, customer, 750); backingAccount(helper, customer, 750);
+            var quoted = PhoneFinanceService.open(customer.player);
+            var pausedRequest = new PhoneNetwork.FinanceRequest(quoted.token(), financeAction(quoted, PhoneFinance.Action.WITHDRAW),
+                    PhoneFinance.Action.WITHDRAW, 50);
+            String principal = customer.player.getData(PhoneProfiles.SAVINGS);
+            String configured = WorldCurrencyConfig.BACKEND.get(); double nativeGold = customer.state().golds;
+            try {
+                WorldCurrencyConfig.BACKEND.set(WorldCredits.data(city.level.getServer()).ledger().backend() == CreditsLedger.Backend.LEGACY ? "builtin" : "legacy");
+                var refused = PhoneFinanceService.act(customer.player, pausedRequest);
+                helper.assertTrue(!refused.finance().available() && !refused.bank().available()
+                                && !PhoneFinanceService.open(customer.player).available()
+                                && customer.player.getData(PhoneProfiles.SAVINGS).equals(principal) && customer.state().golds == nativeGold,
+                        "An authority mismatch pauses an already quoted withdrawal without discarding principal or falling back to native Gold");
+                backingAccount(helper, customer, 750);
+            } finally { WorldCurrencyConfig.BACKEND.set(configured); }
+            wallet(helper, customer, 750);
+            quoted = PhoneFinanceService.open(customer.player);
+            var stale = new PhoneNetwork.FinanceRequest(quoted.token(), financeAction(quoted, PhoneFinance.Action.DEPOSIT), PhoneFinance.Action.DEPOSIT, 1);
+            String corrupt = "2:" + customer.player.getUUID() + ":250";
+            customer.player.setData(PhoneProfiles.SAVINGS, corrupt);
+            PhoneFinanceService.act(customer.player, stale);
+            var blocked = PhoneFinanceService.open(customer.player);
+            helper.assertTrue(!blocked.savingsAvailable() && financeAction(blocked, PhoneFinance.Action.DEPOSIT) < 0
+                            && financeAction(blocked, PhoneFinance.Action.WITHDRAW) < 0
+                            && customer.player.getData(PhoneProfiles.SAVINGS).equals(corrupt),
+                    "A changed unknown principal schema is retained verbatim and cannot debit or withdraw through a stale quote");
+            wallet(helper, customer, 750); backingAccount(helper, customer, 750);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 160)
+    public static void phase6SelectedBankTransferRetainsRecipientEscrowAcrossReloadAndPausedCollection(GameTestHelper helper) throws Exception {
+        try (var city = new Fixture(helper); var sender = TestHunters.unawakened(helper); var recipient = TestHunters.unawakened(helper)) {
+            fund(helper, sender, 1_000); fund(helper, recipient, 100);
+            city.online(sender.player, true); city.online(recipient.player, true);
+            bindPhone(helper, sender); bindPhone(helper, recipient);
+            var server = city.level.getServer(); var services = SocietyServices.state(server);
+            var transfer = CommerceService.queuePlayerTransfer(sender.player, recipient.player, city.data, services.commerce(), 200);
+            helper.assertTrue(transfer.ok() && services.commerce().payments().size() == 1,
+                    "The new transfer service debits the selected authority into the original commerce escrow");
+            var pending = services.commerce().payments().getFirst();
+            helper.assertTrue(pending.owner.equals(CommerceState.Owner.player(recipient.player.getUUID())) && pending.amount == 200
+                            && !CommerceService.claimProceeds(sender.player, city.data, services.commerce()).ok(),
+                    "Only the named recipient owns the funded amount; the sender cannot recover another account's payment");
+            wallet(helper, sender, 800); wallet(helper, recipient, 100);
+            helper.assertTrue(!CommerceService.queuePlayerTransfer(sender.player, recipient.player, city.data, services.commerce(), 801).ok()
+                            && services.commerce().payments().size() == 1,
+                    "Insufficient selected-bank funds cannot use private Gold or create another unfunded transfer");
+            wallet(helper, sender, 800);
+            city.online(recipient.player, false); checkpoint(helper, city, recipient.player);
+            services = SocietyServices.state(server);
+            helper.assertTrue(services.commerce().payments().size() == 1 && services.commerce().payments().getFirst().id.equals(pending.id)
+                            && services.commerce().payments().getFirst().owner.equals(pending.owner)
+                            && services.commerce().payments().getFirst().amount == 200,
+                    "The actual native Society save retains the original recipient, payment identity and funded value while offline");
+            city.online(recipient.player, true);
+            var quote = PhoneBankService.open(recipient.player, services);
+            helper.assertTrue(quote.pending() == 200 && quote.wallet() == 100 && quote.token() != null,
+                    "The bank separates funded pending transfers from spendable money");
+            helper.assertTrue(!PhoneBankService.collect(sender.player, quote.token()).available(), "A recipient's collection quote cannot be used by the sender");
+            String configured = WorldCurrencyConfig.BACKEND.get(); double nativeGold = recipient.state().golds;
+            try {
+                WorldCurrencyConfig.BACKEND.set(WorldCredits.data(server).ledger().backend() == CreditsLedger.Backend.LEGACY ? "builtin" : "legacy");
+                helper.assertTrue(!PhoneBankService.collect(recipient.player, quote.token()).available()
+                                && services.commerce().payments().size() == 1
+                                && services.commerce().payments().getFirst().id.equals(pending.id) && recipient.state().golds == nativeGold,
+                        "A paused account retains its exact funded transfer and never collects through private Gold");
+                backingAccount(helper, recipient, 100);
+            } finally { WorldCurrencyConfig.BACKEND.set(configured); }
+            quote = PhoneBankService.open(recipient.player, services);
+            var paid = PhoneBankService.collect(recipient.player, quote.token());
+            helper.assertTrue(paid.wallet() == 300 && paid.pending() == 0 && services.commerce().payments().isEmpty()
+                            && !PhoneBankService.collect(recipient.player, quote.token()).available(),
+                    "Reopening after recovery settles the original recipient exactly once");
+            wallet(helper, sender, 800); wallet(helper, recipient, 300);
+            backingAccount(helper, sender, 800); backingAccount(helper, recipient, 300);
+            helper.assertTrue(WorldCredits.balance(sender.player) + WorldCredits.balance(recipient.player) == 1_100,
+                    "The two real selected accounts conserve the original transfer total");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 160)
+    public static void phase6FixedPricePhoneTradeUsesTheSelectedBankAndPreservesOriginalItemAndSellerProceeds(GameTestHelper helper) throws Exception {
+        try (var city = new Fixture(helper); var seller = TestHunters.unawakened(helper); var buyer = TestHunters.unawakened(helper)) {
+            fund(helper, seller, 100); fund(helper, buyer, 500);
+            city.online(seller.player, true); city.online(buyer.player, true);
+            bindPhone(helper, seller); bindPhone(helper, buyer);
+            seller.player.setItemSlot(EquipmentSlot.OFFHAND, seller.player.getMainHandItem().copy());
+            var original = new ItemStack(Items.DIAMOND_SWORD); original.setDamageValue(47);
+            original.set(DataComponents.CUSTOM_NAME, Component.literal("Credits Blade"));
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND, original.copy());
+            var server = city.level.getServer(); var services = SocietyServices.state(server);
+            var publicListing = SocietyPortal.handle(seller.player,
+                    new SocietyNetwork.Request(1, 0, SocietyView.Page.MARKET, 0, "browse", "auctions", ""));
+            helper.assertTrue(publicListing.rows().stream().anyMatch(row -> row.id().equals("fixed-listing")
+                            && row.lines().contains("Credits Blade ×1")),
+                    "The actual public market preserves an arbitrary held-item name containing Credits in every world currency");
+            var listing = PhoneMarketService.open(seller.player, services);
+            int index = marketAction(listing, PhoneMarket.Action.OPEN_FIXED_PRICE);
+            helper.assertTrue(index >= 0 && listing.token() != null, "The real offhand phone quotes the exact held original at fixed price");
+            PhoneMarketService.act(seller.player, new PhoneNetwork.MarketRequest(listing.token(), index, PhoneMarket.Action.OPEN_FIXED_PRICE, 175, 3));
+            helper.assertTrue(services.commerce().lots().size() == 1 && seller.player.getMainHandItem().isEmpty(),
+                    "Listing transfers one exact item into the existing native warehouse without moving money");
+            var lot = services.commerce().lots().getFirst(); UUID lotId = lot.id;
+            helper.assertTrue(lot.status == CommerceState.LotStatus.FIXED_PRICE && lot.reserve == 175
+                            && ItemStack.matches(original, ItemStack.parseOptional(server.registryAccess(), lot.stack)),
+                    "Fixed-price escrow preserves original components and the quoted total");
+            var publicPrice = SocietyPortal.handle(buyer.player,
+                    new SocietyNetwork.Request(2, 0, SocietyView.Page.MARKET, 0, "browse", "auctions", ""));
+            helper.assertTrue(publicPrice.rows().stream().anyMatch(row -> row.id().equals(lotId.toString())
+                            && row.title().equals("Credits Blade ×1")
+                            && row.lines().contains("Fixed price · 175 " + WorldCredits.unitLabel(buyer.player) + " total")),
+                    "The market formats only its price unit while preserving the original named item and appended metadata");
+            wallet(helper, seller, 100); wallet(helper, buyer, 500);
+            helper.assertTrue(!CommerceService.buyFixedPrice(buyer.player, city.data, services.commerce(), lotId, 174).ok()
+                            && !CommerceService.buyFixedPrice(seller.player, city.data, services.commerce(), lotId, 175).ok(),
+                    "A changed price or seller self-purchase is rejected before any selected-bank debit");
+            var offer = PhoneMarketService.open(buyer.player, services);
+            var buy = new PhoneNetwork.MarketRequest(offer.token(), marketAction(offer, PhoneMarket.Action.BUY_FIXED_PRICE), PhoneMarket.Action.BUY_FIXED_PRICE);
+            String configured = WorldCurrencyConfig.BACKEND.get(); double nativeGold = buyer.state().golds;
+            try {
+                WorldCurrencyConfig.BACKEND.set(WorldCredits.data(server).ledger().backend() == CreditsLedger.Backend.LEGACY ? "builtin" : "legacy");
+                var refused = PhoneMarketService.act(buyer.player, buy);
+                helper.assertTrue(!refused.bank().available() && lot.status == CommerceState.LotStatus.FIXED_PRICE
+                                && lot.owner.equals(CommerceState.Owner.player(seller.player.getUUID()))
+                                && services.commerce().payments().isEmpty() && buyer.state().golds == nativeGold,
+                        "A paused bank cannot buy the original, create seller proceeds or fall back to native Gold");
+                backingAccount(helper, buyer, 500);
+            } finally { WorldCurrencyConfig.BACKEND.set(configured); }
+            offer = PhoneMarketService.open(buyer.player, services);
+            buy = new PhoneNetwork.MarketRequest(offer.token(), marketAction(offer, PhoneMarket.Action.BUY_FIXED_PRICE), PhoneMarket.Action.BUY_FIXED_PRICE);
+            PhoneMarketService.act(buyer.player, buy);
+            helper.assertTrue(lot.status == CommerceState.LotStatus.STORED && lot.owner.equals(CommerceState.Owner.player(buyer.player.getUUID()))
+                            && services.commerce().payments().size() == 1 && services.commerce().payments().getFirst().amount == 175
+                            && services.commerce().payments().getFirst().owner.equals(CommerceState.Owner.player(seller.player.getUUID())),
+                    "One selected-bank debit transfers the original ownership and funds one seller-owned payable");
+            helper.assertTrue(!PhoneMarketService.act(buyer.player, buy).market().available(), "The phone purchase cannot replay");
+            wallet(helper, buyer, 325); wallet(helper, seller, 100);
+            checkpoint(helper, city, buyer.player); services = SocietyServices.state(server);
+            helper.assertTrue(services.commerce().lot(lotId).owner.equals(CommerceState.Owner.player(buyer.player.getUUID()))
+                            && ItemStack.matches(original, ItemStack.parseOptional(server.registryAccess(), services.commerce().lot(lotId).stack))
+                            && services.commerce().payments().size() == 1,
+                    "Native reload retains the bought original and the separately funded seller claim");
+            helper.assertTrue(CommerceService.claimLot(buyer.player, city.data, services.commerce(), lotId).ok()
+                            && !CommerceService.claimLot(buyer.player, city.data, services.commerce(), lotId).ok(),
+                    "Only one original item can leave the warehouse");
+            int originals = 0;
+            for (int slot = 0; slot < buyer.player.getInventory().getContainerSize(); slot++)
+                if (ItemStack.matches(original, buyer.player.getInventory().getItem(slot))) originals++;
+            helper.assertTrue(originals == 1, "The buyer receives exactly one original with its custom name and wear");
+            var proceeds = PhoneBankService.open(seller.player, services);
+            helper.assertTrue(proceeds.pending() == 175 && proceeds.token() != null, "The seller collects the funded original claim through Banking");
+            var paid = PhoneBankService.collect(seller.player, proceeds.token());
+            helper.assertTrue(paid.wallet() == 275 && paid.pending() == 0
+                            && !PhoneBankService.collect(seller.player, proceeds.token()).available(),
+                    "The selected seller bank is credited once, after its original payable is collected");
+            wallet(helper, buyer, 325); wallet(helper, seller, 275);
+            backingAccount(helper, buyer, 325); backingAccount(helper, seller, 275);
+            helper.assertTrue(services.commerce().payments().isEmpty()
+                            && WorldCredits.balance(buyer.player) + WorldCredits.balance(seller.player) == 600,
+                    "Completed fixed-price trade conserves both selected accounts and leaves no spendable escrow duplicate");
+        }
+        helper.succeed();
+    }
+
+    private static void bindPhone(GameTestHelper helper, TestHunters owner) {
+        var phone = new ItemStack(PhoneItems.SMARTPHONE.get());
+        owner.player.setItemSlot(EquipmentSlot.MAINHAND, phone);
+        phone.getItem().use(owner.player.level(), owner.player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(SmartphoneItem.ownedBy(owner.player.getMainHandItem(), owner.player),
+                "Actual held-item use binds the smartphone to the authenticated native player");
+    }
+    private static int financeAction(PhoneFinance.View view, PhoneFinance.Action action) {
+        for (int i = 0; i < view.rows().size(); i++) if (view.rows().get(i).action() == action) return i;
+        return -1;
+    }
+    private static int marketAction(PhoneMarket.View view, PhoneMarket.Action action) {
+        for (int i = 0; i < view.rows().size(); i++) if (view.rows().get(i).action() == action) return i;
+        return -1;
+    }
+    /** Inspect the actual selected authority even while the public entry point is paused. */
+    private static void backingAccount(GameTestHelper helper, TestHunters fixture, long expected) {
+        var saved = WorldCredits.data(helper.getLevel().getServer());
+        switch (saved.ledger().backend()) {
+            case LEGACY -> helper.assertTrue(fixture.state().golds == expected + 0.25, "The preserved native wallet retains its exact fractional amount");
+            case BUILTIN -> helper.assertTrue(saved.ledger().balance(fixture.player.getUUID()) == expected, "The persisted built-in authority retains its exact amount");
+            case LIGHTMANS_CURRENCY -> {
+                NativeBank.checkpoint(helper, fixture.player, expected);
+                helper.assertTrue(saved.ledger().accounts().isEmpty(), "Native bank payments cannot create a spendable built-in mirror");
+            }
+        }
     }
 
     private static void fund(GameTestHelper helper, TestHunters fixture, long amount) {

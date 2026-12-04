@@ -1,0 +1,88 @@
+{
+  "candidate": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "executed_source": "3726d7c709efcf73698f6be857a79bca257968d6",
+  "kind": "Independent source-specific archive, client strict replay, original receipt and representative visual review",
+  "limitations": [
+    "Only client received an additional full local strict replay here (all 3 unchanged verifiers); city/ferry retain successful original hosted strict checks plus independent archive, receipt and selected-frame review.",
+    "Selected 7 original PNGs are retained in this compact bundle. The other 704 PNGs remain in their original Actions archives and local originals; all 711 PNG identities are in complete member manifests.",
+    "All stored git_blob fields in verification/manifests are independently computed identities until separately confirmed in the immutable upload mapping.",
+    "This bundle does not qualify the still-separate full modern journey or any other required gate. No native process, source mutation, ref change or rerun was performed."
+  ],
+  "run_id": 47227833394,
+  "schema": 1,
+  "scopes": {
+    "city": {
+      "archive_bytes": 2253189,
+      "archive_members": 9,
+      "archive_sha256": "a313e6fc1247959f3279c95705b137fa973db1f2418f994ce284634c0a3dac07",
+      "artifact_id": 15785233513,
+      "checks": 58,
+      "hosted_outcome": "success",
+      "independent_archive_sha_crc_members": "pass",
+      "independent_full_verifier_replay": false,
+      "job_id": 144686737520,
+      "native_xml": {
+        "failures_errors_skips": 0,
+        "interpretation": "Raw testcase record count is not a unique-test identity count.",
+        "testcase_records": 1052,
+        "unique_classname_name_pairs": 1043
+      },
+      "original_pngs": 5,
+      "registered_capture_keys": 5,
+      "selected_original_pngs": [
+        "capital_skyline.png",
+        "city_rejoined.png"
+      ]
+    },
+    "client": {
+      "archive_bytes": 113030452,
+      "archive_members": 700,
+      "archive_sha256": "01fc051f94b40d278de378f4e62238175be9f6a5878cde96b4e94d902b1bf4c7",
+      "artifact_id": 15785323348,
+      "checks": 5687,
+      "hosted_outcome": "success",
+      "independent_archive_sha_crc_members": "pass",
+      "independent_full_verifier_replay": true,
+      "job_id": 144686737631,
+      "original_pngs": 697,
+      "registered_capture_keys": 653,
+      "selected_original_pngs": [
+        "phone_identity.png",
+        "sanctuary_vault_rejoined.png"
+      ]
+    },
+    "ferry": {
+      "archive_bytes": 2927402,
+      "archive_members": 11,
+      "archive_sha256": "339a43b6ea728db8ee50578a4c540585da3f28feb10a0828020182afce3f4390",
+      "artifact_id": 15787667048,
+      "checks": 179,
+      "hosted_outcome": "success",
+      "independent_archive_sha_crc_members": "pass",
+      "independent_full_verifier_replay": false,
+      "job_id": 144686737833,
+      "original_pngs": 9,
+      "registered_capture_keys": 9,
+      "selected_original_pngs": [
+        "coastal_ferry_ticket.png",
+        "coastal_ferry_leg1_moving.png",
+        "return_ferry_leg1_arrival.png"
+      ]
+    }
+  },
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "visual_observations": {
+    "city": [
+      "capital_skyline and city_rejoined: the dense skyline, streets and exterior geometry are visible before and after reopen. Two of five original frames were manually inspected."
+    ],
+    "client": [
+      "phone_identity: readable 12-tab phone and S-rank ACTIVE Hunter license; owner-bound physical-copy text is visible.",
+      "sanctuary_vault_rejoined: native 54-slot vault with one worn iron sword; player main inventory is empty, separate blue sword and phone remain in hotbar. Serial conservation is receipt/verifier evidence, not inferred from pixels."
+    ],
+    "ferry": [
+      "coastal_ferry_ticket: 2-gold reservation and wallet 999998 displayed; visible destination rows are not operational-route proof.",
+      "coastal_ferry_leg1_moving: original player stands inside the rendered native vessel near the waterfront terminal.",
+      "return_ferry_leg1_arrival: original player is back on the marked platform beside the native vessel."
+    ]
+  }
+}

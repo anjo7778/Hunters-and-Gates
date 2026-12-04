@@ -1,0 +1,262 @@
+{
+  "files": [
+    {
+      "archive_member": "diagnostic-latest.log.txt",
+      "artifact_id": 15785323348,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 261664,
+        "git_blob": "523d10a8c2208e7dd9c88a953ec2c734ad13d0b3",
+        "sha256": "df967585cbddcf5d790a154b1cb20ab4bfc79ecc990a5eea1d9df8add31fc3d7"
+      },
+      "path": "client/originals/diagnostic-latest.log.txt.gz",
+      "retained_bytes": {
+        "bytes": 20184,
+        "git_blob": "609005fd1f5dfe67081872c3478e9165d08ad270",
+        "sha256": "f032f8104ff2de239c9bbc151ae48339b2784bb6c0a3837b5694ca5493844efb"
+      }
+    },
+    {
+      "archive_member": "phase2_synthetic.appearance.json",
+      "artifact_id": 15785323348,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 56725,
+        "git_blob": "29fbe175ba7a92384a9027c0784a81e51eef74f5",
+        "sha256": "3274625e10925d3e110c6169f9e3611bc138a43c86f80978b4d2fec3857909cc"
+      },
+      "path": "client/originals/phase2_synthetic.appearance.json.gz",
+      "retained_bytes": {
+        "bytes": 2228,
+        "git_blob": "7d63dfcc08cf7f575bb2e169298fccac48496a65",
+        "sha256": "e119312860316839f4c6cd2efca7cf5f49f27f5126bc75b76927919888faf203"
+      }
+    },
+    {
+      "archive_member": "phone_identity.png",
+      "artifact_id": 15785323348,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 57365,
+        "git_blob": "6ad77c8db33c35c90bd1a8bb05242036d3a30c61",
+        "sha256": "c20d7046e8b675cdb7b21b5defc8dfcce5fa586ba74e3832e86242cb306cd9ac"
+      },
+      "path": "client/originals/phone_identity.png",
+      "retained_bytes": {
+        "bytes": 57365,
+        "git_blob": "6ad77c8db33c35c90bd1a8bb05242036d3a30c61",
+        "sha256": "c20d7046e8b675cdb7b21b5defc8dfcce5fa586ba74e3832e86242cb306cd9ac"
+      }
+    },
+    {
+      "archive_member": "result.json",
+      "artifact_id": 15785323348,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 1939247,
+        "git_blob": "dee0fc8063caa42f51fc341de3c9f251d68295a0",
+        "sha256": "c118b213f4119736e0660760ae2bb0588905f255e0cf1617b34d13d8d85c9058"
+      },
+      "path": "client/originals/result.json.gz",
+      "retained_bytes": {
+        "bytes": 183114,
+        "git_blob": "80a4a2c5b0ed1f7a5f7a1d032617c66d53714106",
+        "sha256": "e8d65ff33caf06040dac1efbda0170fd1fcc6c4ecd1ba54430702dfde2f64ff5"
+      }
+    },
+    {
+      "archive_member": "sanctuary_vault_rejoined.png",
+      "artifact_id": 15785323348,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 157090,
+        "git_blob": "444ca685029b41903eebb85d5abea6bdf9d609cd",
+        "sha256": "2a802da0c907ba65482857116dfb39770624b8f64dd5c085c8d12879dcebf345"
+      },
+      "path": "client/originals/sanctuary_vault_rejoined.png",
+      "retained_bytes": {
+        "bytes": 157090,
+        "git_blob": "444ca685029b41903eebb85d5abea6bdf9d609cd",
+        "sha256": "2a802da0c907ba65482857116dfb39770624b8f64dd5c085c8d12879dcebf345"
+      }
+    },
+    {
+      "archive_member": "capital_skyline.png",
+      "artifact_id": 15785233513,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 563355,
+        "git_blob": "7cd508a2592375681df3f218175a6fbaee691a0f",
+        "sha256": "ce97843dbfbca77628480cf62ac03bdba2da2db9ef1ef6a46fa4f5992c97bdda"
+      },
+      "path": "city/originals/capital_skyline.png",
+      "retained_bytes": {
+        "bytes": 563355,
+        "git_blob": "7cd508a2592375681df3f218175a6fbaee691a0f",
+        "sha256": "ce97843dbfbca77628480cf62ac03bdba2da2db9ef1ef6a46fa4f5992c97bdda"
+      }
+    },
+    {
+      "archive_member": "city_rejoined.png",
+      "artifact_id": 15785233513,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 564768,
+        "git_blob": "d0b3a003478b6bf7835547330c20707f5f92a09b",
+        "sha256": "974bb45a703ad2a9790068a1c323013b6c480a37503802900f28a7252847ff21"
+      },
+      "path": "city/originals/city_rejoined.png",
+      "retained_bytes": {
+        "bytes": 564768,
+        "git_blob": "d0b3a003478b6bf7835547330c20707f5f92a09b",
+        "sha256": "974bb45a703ad2a9790068a1c323013b6c480a37503802900f28a7252847ff21"
+      }
+    },
+    {
+      "archive_member": "diagnostic-latest.log.txt",
+      "artifact_id": 15785233513,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 262054,
+        "git_blob": "05d33fe8788b7a1c1f075be3990c738417493f2b",
+        "sha256": "0bda92308ae4680cfaac3783d35883fa1eb72b8527dfcad68bb5792e1cef7fd2"
+      },
+      "path": "city/originals/diagnostic-latest.log.txt.gz",
+      "retained_bytes": {
+        "bytes": 20551,
+        "git_blob": "0057e3c69cacefced26803e12267ba6dbd9472a4",
+        "sha256": "6dc56e5d3748c3a39fa7600fe4d8d0bd825709cc535729417d4038368f4659c5"
+      }
+    },
+    {
+      "archive_member": "native-city-tests.xml",
+      "artifact_id": 15785233513,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 125506,
+        "git_blob": "946fa8b8ec86b4721762bab33944176e6907e782",
+        "sha256": "58788ae8700742317a0e7eae8368e2695874f85b901506acd9728cbc4254714a"
+      },
+      "path": "city/originals/native-city-tests.xml.gz",
+      "retained_bytes": {
+        "bytes": 25419,
+        "git_blob": "bfadd8a3a99dd0beadd5182a6b1bad423ddce381",
+        "sha256": "dc56a5397402afb2e88697f6ff8e27ce8f70c9f1c45010b90876a0dc3ed28d37"
+      }
+    },
+    {
+      "archive_member": "result.json",
+      "artifact_id": 15785233513,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 5680990,
+        "git_blob": "7764a34b340ec526a123d9e1637563bfad6ae540",
+        "sha256": "c974a8b6cd0420144eed94cfedce315caec5d1620613deeab901f40634453ad6"
+      },
+      "path": "city/originals/result.json.gz",
+      "retained_bytes": {
+        "bytes": 85059,
+        "git_blob": "f9cd2b5ae95234c1820ff24c91b8c3bd2b1adacb",
+        "sha256": "ec88635cbb7ca380c0ca844080e6df38416ebf852490414df08120d38f1a5d21"
+      }
+    },
+    {
+      "archive_member": "terrain-calibration.json",
+      "artifact_id": 15785233513,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 133149,
+        "git_blob": "73973fd16c075329742fec69e13815d88384f7d0",
+        "sha256": "f1be6b330e9a63da3dfa9110988970fba90956f1e8924db420a99271de8489d1"
+      },
+      "path": "city/originals/terrain-calibration.json.gz",
+      "retained_bytes": {
+        "bytes": 7357,
+        "git_blob": "36b6fe98ef77e5c0a486c9d2814f15cca7273d66",
+        "sha256": "1e348dd7e4973699706334a4e484edc5d6b07b685f32ac631782d141ad844605"
+      }
+    },
+    {
+      "archive_member": "coastal_ferry_leg1_moving.png",
+      "artifact_id": 15787667048,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 459248,
+        "git_blob": "1bb819a077bced67da4c748402230f355f47d31a",
+        "sha256": "f04417501a5d0162be162b9e0780ba68c933dab7c8c55c94f2225f6885803c76"
+      },
+      "path": "ferry/originals/coastal_ferry_leg1_moving.png",
+      "retained_bytes": {
+        "bytes": 459248,
+        "git_blob": "1bb819a077bced67da4c748402230f355f47d31a",
+        "sha256": "f04417501a5d0162be162b9e0780ba68c933dab7c8c55c94f2225f6885803c76"
+      }
+    },
+    {
+      "archive_member": "coastal_ferry_ticket.png",
+      "artifact_id": 15787667048,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 108125,
+        "git_blob": "0ee31b617c59c827ef07f97f27bd5a3ba6d5d0aa",
+        "sha256": "82513ce1345e221e22e355958af112a837f574c07fc41ed78cff0f0e41595f21"
+      },
+      "path": "ferry/originals/coastal_ferry_ticket.png",
+      "retained_bytes": {
+        "bytes": 108125,
+        "git_blob": "0ee31b617c59c827ef07f97f27bd5a3ba6d5d0aa",
+        "sha256": "82513ce1345e221e22e355958af112a837f574c07fc41ed78cff0f0e41595f21"
+      }
+    },
+    {
+      "archive_member": "diagnostic-latest.log.txt",
+      "artifact_id": 15787667048,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 261544,
+        "git_blob": "edb08d5ba3b2a189a684407f4166a9fb35acaa2c",
+        "sha256": "4c0c65c7cfc3ac8861b2fe14f8d1af9412e87977e139c59bb24ded98bda21cb6"
+      },
+      "path": "ferry/originals/diagnostic-latest.log.txt.gz",
+      "retained_bytes": {
+        "bytes": 25160,
+        "git_blob": "9325d9a6949b6412bfb20a4f313e182da14d390f",
+        "sha256": "e6ec490606f1dcc21b739aaad527539ecb9b8b16b7397cbf986d8d546fae59f5"
+      }
+    },
+    {
+      "archive_member": "result.json",
+      "artifact_id": 15787667048,
+      "lossless_gzip": true,
+      "original_bytes": {
+        "bytes": 278667,
+        "git_blob": "6087f60ced74ac330064145618a9930032a0917a",
+        "sha256": "fb97f1cab12ee12e5447c69a32c67ff8aacbdef9a253798cfd83b45229b46d71"
+      },
+      "path": "ferry/originals/result.json.gz",
+      "retained_bytes": {
+        "bytes": 22290,
+        "git_blob": "260403f216a36c349c7555fe0d18201eb0136e24",
+        "sha256": "b50a5880cf0671411c97e3d9a76ff8181ed55810645eae20c19edf94f5c18d77"
+      }
+    },
+    {
+      "archive_member": "return_ferry_leg1_arrival.png",
+      "artifact_id": 15787667048,
+      "lossless_gzip": false,
+      "original_bytes": {
+        "bytes": 405551,
+        "git_blob": "272d9f00403575ee13a2f72d08918af43608c551",
+        "sha256": "8e658542d72953fb480790a63a94c9efdf850d280d3a7e7ab9b5d497759696e7"
+      },
+      "path": "ferry/originals/return_ferry_leg1_arrival.png",
+      "retained_bytes": {
+        "bytes": 405551,
+        "git_blob": "272d9f00403575ee13a2f72d08918af43608c551",
+        "sha256": "8e658542d72953fb480790a63a94c9efdf850d280d3a7e7ab9b5d497759696e7"
+      }
+    }
+  ],
+  "kind": "Mapping from retained original or lossless gzip bytes to complete original ZIP members",
+  "schema": 1
+}

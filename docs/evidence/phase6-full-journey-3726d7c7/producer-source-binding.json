@@ -1,0 +1,32 @@
+{
+  "candidate": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "executed_source": "3726d7c709efcf73698f6be857a79bca257968d6",
+  "files": [
+    {
+      "bytes": 14277,
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "path": ".github/workflows/modern-world.yml",
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f"
+    },
+    {
+      "bytes": 91052,
+      "git_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "sha256": "71425cbc5302041606b7aa157245f539f7cdbc2cf4a68bb7bb02326b96d568e5"
+    },
+    {
+      "bytes": 14559,
+      "git_blob": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "sha256": "7485276e789cd9d14752c3e71d240827612cf1e9f8d27cd3daa0e6d5d50ef21e"
+    },
+    {
+      "bytes": 2329,
+      "git_blob": "e181532bbf909b08ba305702571b2380f7ebc0ed",
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "sha256": "6affe373778e69eec392f85958f582f39d08d296ffdb6f60ac37cc393668fda8"
+    }
+  ],
+  "schema": 1,
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47"
+}

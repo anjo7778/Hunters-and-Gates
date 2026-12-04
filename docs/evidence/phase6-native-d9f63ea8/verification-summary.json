@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "kind": "independent_original_native_evidence_verification",
+  "status": "pass",
+  "candidate": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "executed_merge": "3726d7c709efcf73698f6be857a79bca257968d6",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "run_id": 47227833394,
+  "core_job_id": 144686736973,
+  "modern_job_id": 144686737924,
+  "archives": {
+    "core": {
+      "schema": 1,
+      "artifact_id": 15784664148,
+      "kind": "core",
+      "archive_bytes": 3014419,
+      "archive_sha256": "82b0b7015d5a0c5b85fb7a83c198dde7e82a50f82960b0d1a461a65027e72c82",
+      "archive_git_blob": "3a08d7b767ebf2c45a44edec92aaa96d0938509b",
+      "all_crcs_verified": true
+    },
+    "modern": {
+      "schema": 1,
+      "artifact_id": 15787353774,
+      "kind": "modern",
+      "archive_bytes": 47890,
+      "archive_sha256": "d841328ff334960818d1be20e3c5f39c27c2435bb09b3aafdf8459ef77299ce7",
+      "archive_git_blob": "7c0b6127bf1fdd16bc275fdc95e7c65113c68054",
+      "all_crcs_verified": true
+    }
+  },
+  "unit_summary": {
+    "xml_files": 232,
+    "testcase_records": 951,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "native_xml": [
+    {
+      "path": "core/originals/gametest-world/gametest-results.xml",
+      "sha256": "4069f7e0f0cd12b94978a96796cae08c57e6c5c85b6bcdbda7dbd754986aaa74",
+      "testcase_records": 1011,
+      "unique_classname_name_pairs": 1002,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "repeated_display_identities": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+          "records": 3
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "allsixstagesareearnedthroughauthorednativeoutcomes",
+          "records": 8
+        }
+      ],
+      "focused_cases": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "nativetankerusespaidwornwarhammerwithoutrankgrant",
+          "time": "0.234"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "huntersgates:family_npc_gate_of_babylon",
+          "time": "1.769"
+        }
+      ]
+    },
+    {
+      "path": "core/originals/gametest-without-society/gametest-results.xml",
+      "sha256": "5b5d01f7da61a95b78e376887e06bfb96edaafc077dee91d09b2a089943f45d5",
+      "testcase_records": 595,
+      "unique_classname_name_pairs": 586,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "repeated_display_identities": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+          "records": 3
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "allsixstagesareearnedthroughauthorednativeoutcomes",
+          "records": 8
+        }
+      ],
+      "focused_cases": []
+    },
+    {
+      "path": "core/originals/god-acquisition/native.xml",
+      "sha256": "8e11c2e8af6c91ddb918d2fd3b8642199cafdb3aab6324b2b52e1602d5cadcb7",
+      "testcase_records": 1,
+      "unique_classname_name_pairs": 1,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "repeated_display_identities": [],
+      "focused_cases": []
+    },
+    {
+      "path": "core/originals/npc-aegis-acquisition/native.xml",
+      "sha256": "28ecfe32b6b79aec6523126541a238c5ea8564712a23403b088b2d8e10e3a919",
+      "testcase_records": 1,
+      "unique_classname_name_pairs": 1,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "repeated_display_identities": [],
+      "focused_cases": []
+    },
+    {
+      "path": "modern/originals/full-native.xml",
+      "sha256": "f185646c34a2f562d2d55085dce523b3441be4791902abddd0b0785b70557762",
+      "testcase_records": 1111,
+      "unique_classname_name_pairs": 1102,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "repeated_display_identities": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+          "records": 3
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "allsixstagesareearnedthroughauthorednativeoutcomes",
+          "records": 8
+        }
+      ],
+      "focused_cases": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "nativetankerusespaidwornwarhammerwithoutrankgrant",
+          "time": "0.114"
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+          "time": "0.301"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "huntersgates:family_npc_gate_of_babylon",
+          "time": "0.914"
+        }
+      ]
+    },
+    {
+      "path": "modern/originals/without-society.xml",
+      "sha256": "edd7fd8af3737caf344fb5d77b12a95b3cdf90cf78bc57561191fdb171cd0e43",
+      "testcase_records": 681,
+      "unique_classname_name_pairs": 672,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "repeated_display_identities": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+          "records": 3
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "allsixstagesareearnedthroughauthorednativeoutcomes",
+          "records": 8
+        }
+      ],
+      "focused_cases": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+          "time": "0.168"
+        }
+      ]
+    }
+  ],
+  "acquisitions": [
+    {
+      "scope": "god-acquisition",
+      "strict_receipt_replay": "pass",
+      "original_hosted_result": {
+        "test": "huntersgates:god_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "xml_sha256": "8e11c2e8af6c91ddb918d2fd3b8642199cafdb3aab6324b2b52e1602d5cadcb7",
+        "source_manifest_sha256": "2a011471efd1d17f1299eeac9aceba54e2d24a30dd3cff009617596ee9e59752",
+        "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+        "source_files": 2924,
+        "compiled_files": 3150,
+        "workspace_bytes_verified": true,
+        "schema": 1,
+        "scope": "native_god_acquisition",
+        "status": "pass",
+        "live_discovery": true,
+        "fresh_world_run": "da65793d-8232-4506-99be-6a4240310948",
+        "crystal_outcome": "NONE",
+        "treasure_outcome": "NONE",
+        "evidence_sha256": "ea13bde77838146bfaf1fd7f7553bd523e69e460bed3a034cd88f89452068394",
+        "source_commit": "3726d7c709efcf73698f6be857a79bca257968d6",
+        "committed_source_clean": true
+      },
+      "independent_replay_result": {
+        "test": "huntersgates:god_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "xml_sha256": "8e11c2e8af6c91ddb918d2fd3b8642199cafdb3aab6324b2b52e1602d5cadcb7",
+        "source_manifest_sha256": "2a011471efd1d17f1299eeac9aceba54e2d24a30dd3cff009617596ee9e59752",
+        "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+        "source_files": 2924,
+        "compiled_files": 3150,
+        "workspace_bytes_verified": false,
+        "schema": 1,
+        "scope": "native_god_acquisition",
+        "status": "pass",
+        "live_discovery": true,
+        "fresh_world_run": "da65793d-8232-4506-99be-6a4240310948",
+        "crystal_outcome": "NONE",
+        "treasure_outcome": "NONE",
+        "evidence_sha256": "ea13bde77838146bfaf1fd7f7553bd523e69e460bed3a034cd88f89452068394"
+      },
+      "committed_source_files_independently_verified": 2924,
+      "compiled_hash_rows_retained": 3150,
+      "compiled_class_bytes_recompiled_or_locally_verified": false,
+      "compiled_scope": "Original hosted verifier checked its actual class bytes. This local replay checks retained manifests, original receipt/NBT hashes and every committed source byte; it performs no compilation.",
+      "selected_original_facts": {
+        "native_elapsed_ticks": 1003,
+        "fixture_loaded_chunks": 9,
+        "actual_death_events": 1,
+        "actual_drop_events": 1
+      }
+    },
+    {
+      "scope": "npc-aegis-acquisition",
+      "strict_receipt_replay": "pass",
+      "original_hosted_result": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "747ec949-4a39-4588-9dbf-96bf0aebe4ca",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "28ecfe32b6b79aec6523126541a238c5ea8564712a23403b088b2d8e10e3a919",
+          "evidence.json": "3f0bb1ba6434fb766cd4ad0b7bceec0ed3642ad3c5f97b7a83abb03f7b21ef4d",
+          "fresh-world.marker": "fde8668fdde0007c266b54efc6e25c83ab5e85754ab71e2155600c3a3ee5d365",
+          "source-manifest.json": "a7246e2aca5930c50d528dc61c0f737ecff8b73e05e6f609a26fcb43f55e397e",
+          "native-data/npc-aegis-acquired-inventory.nbt": "a347b83085aa5f91a264dfca04735e3c41a8d989050d027df1fb4069219bc082",
+          "native-data/huntersgates_unique_aegis.dat": "90bddf283f62cb3c9dad6dd2bf98bbce36edede55bc280c30a799537c4d43af0",
+          "native-data/npc-aegis-funded-escrow.nbt": "cccd7d99d36f11b6d11931e1ca9915bf11b69994ebcc8446b4bb51aae9d57ba0",
+          "native-data/npc-aegis-restored-escrow.nbt": "1396d561d4c62413a078e7b9d9ce0cec509e3c70602ae075b84e092ab0bcd6cd",
+          "native-data/npc-aegis-restored-ledger.dat": "d06b5ff8ffdb6913e7bc1a0630b81fe40662d9a30097656ef6dcb6c948374f04"
+        },
+        "source_manifest_sha256": "a7246e2aca5930c50d528dc61c0f737ecff8b73e05e6f609a26fcb43f55e397e",
+        "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+        "source_files": 2925,
+        "compiled_files": 3150,
+        "workspace_bytes_verified": true,
+        "source_commit": "3726d7c709efcf73698f6be857a79bca257968d6",
+        "committed_source_clean": true
+      },
+      "independent_replay_result": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "747ec949-4a39-4588-9dbf-96bf0aebe4ca",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "28ecfe32b6b79aec6523126541a238c5ea8564712a23403b088b2d8e10e3a919",
+          "evidence.json": "3f0bb1ba6434fb766cd4ad0b7bceec0ed3642ad3c5f97b7a83abb03f7b21ef4d",
+          "fresh-world.marker": "fde8668fdde0007c266b54efc6e25c83ab5e85754ab71e2155600c3a3ee5d365",
+          "source-manifest.json": "a7246e2aca5930c50d528dc61c0f737ecff8b73e05e6f609a26fcb43f55e397e",
+          "native-data/npc-aegis-acquired-inventory.nbt": "a347b83085aa5f91a264dfca04735e3c41a8d989050d027df1fb4069219bc082",
+          "native-data/huntersgates_unique_aegis.dat": "90bddf283f62cb3c9dad6dd2bf98bbce36edede55bc280c30a799537c4d43af0",
+          "native-data/npc-aegis-funded-escrow.nbt": "cccd7d99d36f11b6d11931e1ca9915bf11b69994ebcc8446b4bb51aae9d57ba0",
+          "native-data/npc-aegis-restored-escrow.nbt": "1396d561d4c62413a078e7b9d9ce0cec509e3c70602ae075b84e092ab0bcd6cd",
+          "native-data/npc-aegis-restored-ledger.dat": "d06b5ff8ffdb6913e7bc1a0630b81fe40662d9a30097656ef6dcb6c948374f04"
+        },
+        "source_manifest_sha256": "a7246e2aca5930c50d528dc61c0f737ecff8b73e05e6f609a26fcb43f55e397e",
+        "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+        "source_files": 2925,
+        "compiled_files": 3150,
+        "workspace_bytes_verified": false
+      },
+      "committed_source_files_independently_verified": 2925,
+      "compiled_hash_rows_retained": 3150,
+      "compiled_class_bytes_recompiled_or_locally_verified": false,
+      "compiled_scope": "Original hosted verifier checked its actual class bytes. This local replay checks retained manifests, original receipt/NBT hashes and every committed source byte; it performs no compilation.",
+      "selected_original_facts": {
+        "native_elapsed_ticks": 3087,
+        "npc_melee_geometry_unavailable_observations": 0,
+        "npc_melee_geometry_recoveries": 0,
+        "first_unavailable_melee_geometry": {},
+        "first_melee_geometry_recovery_elapsed_ticks": -1,
+        "npc_altar_geometry_unavailable_observations": 0,
+        "npc_altar_geometry_recoveries": 0,
+        "first_unavailable_altar_geometry": {},
+        "first_altar_geometry_recovery_elapsed_ticks": -1,
+        "actual_player_altar_strikes": 120,
+        "native_npc_attacks": 111,
+        "native_npc_damage_hits": 93,
+        "native_npc_damage": 5285.599216461182,
+        "native_combat_tick_limit": 10000,
+        "native_npc_attack_limit": 400,
+        "fixture_loaded_chunks": 10,
+        "peak_fixture_loaded_chunks": 12,
+        "navigation_tickets_released": 18,
+        "actual_death_events": 1,
+        "actual_drop_events": 1,
+        "npc_first_owner": true,
+        "sole_final_original": true
+      }
+    }
+  ],
+  "funds_log_retention_original": {
+    "kind": "bounded_native_weapon_funds_log_retention_v1",
+    "scope": "Observability only; native test, ownership and gold assertions remain authoritative",
+    "profiles": {
+      "full": {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "source_present": true,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 10638669,
+        "scanned_bytes": 10638669,
+        "matched_lines": 0,
+        "retained_lines": 0,
+        "retained_bytes": 0,
+        "oversized_matches_dropped": 0,
+        "capacity_matches_dropped": 0,
+        "partial_line_dropped": false,
+        "scan_limit_reached": false
+      },
+      "without-society": {
+        "source": "addon/build/gametest-without-society/logs/latest.log",
+        "source_present": true,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 14033391,
+        "scanned_bytes": 14033391,
+        "matched_lines": 0,
+        "retained_lines": 0,
+        "retained_bytes": 0,
+        "oversized_matches_dropped": 0,
+        "capacity_matches_dropped": 0,
+        "partial_line_dropped": false,
+        "scan_limit_reached": false
+      }
+    }
+  },
+  "no_local_jvm_or_native_execution": true,
+  "original_files_unchanged_after_verification": true,
+  "source_tracked_files_unchanged": true,
+  "limits": [
+    "Native XML testcase records and unique display identities are reported separately; duplicate generic method display names are not silently deduplicated.",
+    "The successful NPC acquisition observed zero unavailable altar candidates and zero recoveries; it does not exercise the retry branch.",
+    "The original modern funds collector retained no matching observation lines, so no new wallet snapshots are claimed.",
+    "Local receipt replay verifies original saved bytes and committed source hashes, not an independent recompilation of the hosted class manifest.",
+    "The separate first Linux preflight remains failed; these different successful jobs do not rewrite that outcome.",
+    "This native evidence does not qualify the remaining rendered journey or release gates."
+  ],
+  "full_per_xml_unit_manifest": "verification.json"
+}

@@ -1,0 +1,7 @@
+2026-12-04T00:48:49.2583830Z [00:48:49] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'native_blunt_tanker_x:0' (1 tests)...
+2026-12-04T00:48:49.2584835Z [00:48:49] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++  ]
+2026-12-04T00:48:49.4578469Z [00:48:49] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Bring Home the Beacon]
+2026-12-04T00:48:49.4608303Z [00:48:49] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_ ]
+2026-12-04T00:48:49.5538421Z [00:48:49] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++_ ]
+2026-12-04T00:48:49.5539716Z [00:48:49] [Server thread/INFO] [co.hu.te.NativeWeaponRollObservation/]: HG_NATIVE_AXE_ROLL class=Tanker skill=Tank Leap nativeHit=true accuracy=0.8875 distance=2.0 tick=8181
+2026-12-04T00:48:49.5541507Z [00:48:49] [Server thread/INFO] [co.hu.te.NativeSocietyExpandedWeaponGameTests/]: HG_NATIVE_MELEE_COMPAT item=primordium_earthshaker role=Tanker automaticSelection=true nativeHits=1 healthDamage=58.127213 nativeAttackAttribute=55.88095187975602 nativeSkill=Tank Leap originalWear=137 redrawExact=true brokenRegrowth=false

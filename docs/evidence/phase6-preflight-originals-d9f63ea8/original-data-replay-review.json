@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "kind": "independent_replay_of_original_first_attempt_preflight_artifacts",
+  "source_commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "original_run": 47227833447,
+  "original_run_attempt": 1,
+  "verifier_source_sha256": {
+    "verify_god_acquisition.py": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f",
+    "verify_npc_aegis_acquisition.py": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+    "verify_phase6_workshop_preflight.py": "2428c95abd7fabfaf8b219f95d6a236008a6c81f5ed5c2a4f9a27d701728303e",
+    "verify_phase6_workshop_windows.py": "1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52"
+  },
+  "results": {
+    "Linux": {
+      "archive": "linux-15785076880.original.zip",
+      "archive_sha256": "c2da3b7fd098b18660daf0516a27dd2f8fab76c28a185dea955074460f7bd89f",
+      "native_report_sha256": "84a7944ec1ddd6c6e05deed1f483ab42f175a2fb2da46d53a5e792fcbbced077",
+      "native": {
+        "scope": "diagnostic_workshop_only",
+        "release_acceptance": false,
+        "status": "fail",
+        "expected": 55,
+        "passed": 54,
+        "missing": [],
+        "unexpected": [],
+        "failed_or_duplicate": [
+          "nativetankerusespaidwornwarhammerwithoutrankgrant"
+        ]
+      },
+      "npc": {
+        "status": "pass",
+        "expected": 1,
+        "passed": 1,
+        "source_commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "fresh_world_run": "ecd95842-06ee-4380-a162-67292ff0783a",
+        "all_original_input_hashes_reverified": true,
+        "original_input_files": 9,
+        "source_manifest_sha256": "d36de72724b0481b90fd39a94aba44b7ce3764afb5653bc259aefe05df2609cf",
+        "all_source_file_bytes_match_exact_checkout": true,
+        "source_files": 2959,
+        "compiled_manifest_records": 3233,
+        "compiled_bytes_independently_available": false,
+        "runtime_profile": "pack-cities-transport-society-no-tacz"
+      },
+      "player": {
+        "status": "pass",
+        "expected": 1,
+        "passed": 1,
+        "source_commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "fresh_world_run": "11213bda-9a7b-4d85-9fa7-af8cdab97855",
+        "all_original_input_hashes_reverified": true,
+        "original_input_files": 9,
+        "source_manifest_sha256": "b0bb46f31b20bfc9810dd19c6401f4954f12cf28570ba5d16c6dc3ab1313cd66",
+        "all_source_file_bytes_match_exact_checkout": true,
+        "source_files": 2958,
+        "compiled_manifest_records": 3233,
+        "compiled_bytes_independently_available": false,
+        "runtime_profile": "pack-cities-transport-society-no-tacz"
+      }
+    },
+    "Windows": {
+      "archive": "windows-15784398382.original.zip",
+      "archive_sha256": "4285cfb4d96795b6d78f975ba6615524a8c329aad66b37cfaa1ce51c3f2ae83a",
+      "native_report_sha256": "15e1de1c14c0ee545bc0f53b7d23a3dfe061f3e5e8c0babb96c2e44279c5ce58",
+      "native": {
+        "scope": "diagnostic_workshop_only",
+        "release_acceptance": false,
+        "status": "pass",
+        "expected": 55,
+        "passed": 55,
+        "missing": [],
+        "unexpected": [],
+        "failed_or_duplicate": []
+      },
+      "npc": {
+        "status": "pass",
+        "expected": 1,
+        "passed": 1,
+        "source_commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "fresh_world_run": "52e31e9a-07b2-471c-a1f6-b8fb3bd90266",
+        "all_original_input_hashes_reverified": true,
+        "original_input_files": 9,
+        "source_manifest_sha256": "f35ed0ee07cb49f39813680991690fb4e1d74113d83c1a7bfc59e19e9a1e9771",
+        "all_source_file_bytes_match_exact_checkout": true,
+        "source_files": 2959,
+        "compiled_manifest_records": 3233,
+        "compiled_bytes_independently_available": false,
+        "runtime_profile": "pack-cities-transport-society-no-tacz"
+      },
+      "units": {
+        "status": "pass",
+        "expected": 9,
+        "passed": 9,
+        "provider": {
+          "os_name": "Windows Server 2025",
+          "java_specification": "21",
+          "java_version": "21.0.13.1",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store_type": "NTFS",
+          "windows_lock_outcome": "denied_then_recovered",
+          "original_bytes_preserved": true
+        },
+        "report_sha256": {
+          "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": "53c340a2b791cff3908f464790355f3577f33401f50222d9f4aa2975e72981e0",
+          "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": "30d5f2504799b3ba93bbc82d26555b3fbb9c7a1b29d8db8e1354143accedf276",
+          "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": "f5bd9e26562760194a9afd3ea6604afaf381f650941fdb35c378763363ee7205"
+        }
+      }
+    }
+  },
+  "limits": [
+    "This replays unchanged original artifacts through exact-source Python verifier functions; no Minecraft, JVM, Gradle or new native test ran.",
+    "Temporary acquisition directories only map original archive member bytes to the verifier's expected filenames; they are not native worlds.",
+    "Every declared source file was independently hashed against clean d9. Compiled class bytes were not retained in these artifacts; their declared manifest and original hosted workspace verification are preserved without a new independent compiled-byte claim.",
+    "The original Linux55 lane remains failed. The independently successful Windows execution is separate; the single authorized later Linux attempt is not included here."
+  ]
+}

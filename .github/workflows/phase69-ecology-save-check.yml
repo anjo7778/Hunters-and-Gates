@@ -1,0 +1,105 @@
+name: Phase 6.9 ecology save compatibility (focused)
+on:
+  push:
+    branches: ['diagnostic/phase69-ecology-save-check-20261203']
+permissions:
+  contents: read
+jobs:
+  ecology-migration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Authenticate exact checkpoint and diagnostic-only delta
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "6ab45cf19279fa44edf00d7f1d40be00ab730b5f"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/phase69-ecology-save-check.yml"
+          git diff --exit-code HEAD^ HEAD -- . ':!.github/workflows/phase69-ecology-save-check.yml'
+          printf 'Source: %s\nCandidate: %s\n' "$(git rev-parse HEAD^)" "$(git rev-parse HEAD)"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare exact existing full-pack dependency pins
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Execute original ecology and migration Java tests
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :test --tests 'com.huntersandgates.monster.*'
+      - name: Require every new migration and existing objective regression to execute
+        if: always()
+        shell: python
+        run: |
+          import json
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          root = pathlib.Path("addon/build/test-results/test")
+          required = {
+              "MonsterEcologyExtensionMigrationTest": {
+                  "releasedSchemaNineAndIdenticalEmptySchemaTenMigrateWithoutInventedRecords",
+                  "originalObjectiveLayoutKeepsExactNativeOwnerAndHistory",
+                  "originalIntelligenceLayoutKeepsFactAndReplayProtection",
+                  "combinedSchemaRoundTripRetainsBothIndependentExtensions",
+                  "malformedLegacyAndCombinedTailsAreNotSilentlyDiscarded",
+              },
+              "EliteObjectivesTest": {
+                  "schemaNineMigrationRetainsEveryExistingOwnerWithoutInventingGoals",
+                  "personalTargetSurvivesLeaseAndCheckpointWithoutChangingCampaignOrPopulation",
+                  "elapsedTimeMissingTargetsAndForeignCallbacksCannotManufactureVictory",
+                  "actualOutcomeIsIdempotentAndPerIndividualHistoryIsBounded",
+                  "recoveryUsesActualWoundsAndExistingPaidHealingAcrossPhysicalRelease",
+                  "nativeDeathAndCoreCollapseKeepTheirOriginalConservationAndRetirePlans",
+                  "malformedDuplicateForeignAndTruncatedPlanRecordsFailClosed",
+              },
+          }
+          observed = {k: set() for k in required}
+          all_cases = set()
+          failures = []
+          for path in sorted(root.glob("TEST-*.xml")):
+              for case in ET.parse(path).getroot().iter("testcase"):
+                  class_name = case.attrib["classname"]
+                  name = case.attrib["name"]
+                  key = (class_name,name)
+                  if key in all_cases:
+                      failures.append(f"Duplicate case {key}")
+                  all_cases.add(key)
+                  for marker in ("failure", "error", "skipped"):
+                      if case.find(marker) is not None:
+                          failures.append(f"{marker}: {key}")
+                  short = class_name.rsplit(".",1)[-1]
+                  if short in observed:
+                      observed[short].add(name.removesuffix("()"))
+          for group, names in required.items():
+              if not names.issubset(observed[group]):
+                  failures.append(f"Missing {group}: {sorted(names-observed[group])}")
+          receipt = {
+              "source_commit": "6ab45cf19279fa44edf00d7f1d40be00ab730b5f",
+              "scope": "focused Java ecology unit tests only; not native Minecraft or release acceptance",
+              "executed_cases": len(all_cases),
+              "required_cases": sum(map(len,required.values())),
+              "observed": {k: sorted(v) for k,v in observed.items()},
+              "failures": failures,
+          }
+          out = pathlib.Path("test-results/phase69-ecology")
+          out.mkdir(parents=True, exist_ok=True)
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(receipt,indent=2))
+          if not all_cases or failures:
+              raise SystemExit(1)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase69-ecology-unit-results
+          path: |
+            test-results/phase69-ecology/receipt.json
+            addon/build/test-results/test/TEST-*.xml
+          retention-days: 7
+          if-no-files-found: error

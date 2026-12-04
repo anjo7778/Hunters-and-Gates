@@ -30,8 +30,23 @@ public final class NativeSocietyCountryBridge {
     private static List<UUID> pending = List.of();
     private static int cursor;
     private static long nextSweep;
+    private static final Map<MinecraftServer, ReconciliationBudget> RECONCILIATION_BUDGETS = new java.util.WeakHashMap<>();
+    private static final class ReconciliationBudget { int tick = -1, used; }
     private NativeSocietyCountryBridge() {}
-    public static void reset() { pending = List.of(); cursor = 0; nextSweep = 0; }
+    public static void reset() { pending = List.of(); cursor = 0; nextSweep = 0; RECONCILIATION_BUDGETS.clear(); }
+    private static boolean claimReconciliationSlot(MinecraftServer server) {
+        CountryServer.requireThread(server);
+        var budget = RECONCILIATION_BUDGETS.computeIfAbsent(server, ignored -> new ReconciliationBudget());
+        int tick = server.getTickCount();
+        if (budget.tick != tick) { budget.tick = tick; budget.used = 0; }
+        if (budget.used >= PROFILES_PER_TICK) return false;
+        budget.used++; return true;
+    }
+    /** Both background owners share one native tick budget; a deferred civic observation grants no record or work credit. */
+    public static boolean reconcileScheduled(MinecraftServer server, CountryState state, SocietyHunterProfile profile, long cycle) {
+        if (!claimReconciliationSlot(server)) return false;
+        reconcile(server, state, profile, cycle); return true;
+    }
 
     /** The native initialized clock is the only history date authority. */
     public static long committedCycle(MinecraftServer server) {
@@ -62,6 +77,7 @@ public final class NativeSocietyCountryBridge {
         long deadline = System.nanoTime() + 1_000_000L;
         int processed = 0;
         while (cursor < pending.size() && processed < PROFILES_PER_TICK && (processed == 0 || System.nanoTime() < deadline)) {
+            if (!claimReconciliationSlot(server)) break;
             UUID id = pending.get(cursor++);
             SocietyHunterProfile profile = nativeData.getHunterProfile(id); processed++;
             if (profile != null) reconcile(server, state, profile, nativeData.getSimulationCycle());

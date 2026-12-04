@@ -131,10 +131,10 @@ public final class SansControlScreen extends Screen {
         button(matrixPage?"Variants / placement":"Formation / firing",left+panel-155,top+6,147,()->{matrixPage=!matrixPage;rebuild();});
         if(matrixPage){
             var c=state.controls();
-            var formation=control("Formation: "+label(c.formation()),0,0,1,()->send("huntersans blasters formation "+next(SansV2BlasterMatrix.Formation.class,c.formation(),c.formations()),false));
+            var formation=control("Formation: "+(c.authored()?"authored":label(c.formation())),0,0,1,()->send("huntersans blasters formation "+next(SansV2BlasterMatrix.Formation.class,c.formation(),c.formations()),false));
             hint(formation,c.authored()?"Authored technique geometry is selected. Click to choose independent settings.":"This formation retains its own learned prerequisite. Quantity and firing settings remain separate.");
-            control("Fire: "+label(c.firing()),0,1,2,()->send("huntersans blasters firing "+next(SansV2BlasterMatrix.Firing.class,c.firing(),c.firingModes()),false));
-            control("Aim: "+label(c.targeting()),1,1,2,()->send("huntersans blasters targeting "+next(SansV2BlasterMatrix.Targeting.class,c.targeting(),c.targetingModes()),false));
+            control("Fire: "+(c.authored()?"authored":label(c.firing())),0,1,2,()->send("huntersans blasters firing "+next(SansV2BlasterMatrix.Firing.class,c.firing(),c.firingModes()),false));
+            control("Aim: "+(c.authored()?"authored":label(c.targeting())),1,1,2,()->send("huntersans blasters targeting "+next(SansV2BlasterMatrix.Targeting.class,c.targeting(),c.targetingModes()),false));
             control("Quantity −",0,2,3,()->send("huntersans blasters quantity "+Math.max(0,c.blasterQuantity()-1),false));
             control(c.blasterQuantity()==0?"Authored count":c.blasterQuantity()+" skulls",1,2,3,()->{}).active=false;
             control("Quantity +",2,2,3,()->send("huntersans blasters quantity "+Math.min(24,c.blasterQuantity()+1),false));
@@ -174,6 +174,7 @@ public final class SansControlScreen extends Screen {
         control("Release Soul channel",1,4,2,()->send("huntersans release",false));
     }
     private void refinements(){
+        button("Release refinements",left+panel-155,top+6,147,()->send("huntersans refinement release",false));
         control("Preset "+presetSlot,0,0,3,()->{presetSlot=presetSlot%4+1;rebuild();});
         control("Save",1,0,3,()->send("huntersans preset save "+presetSlot,false));
         control("Load",2,0,3,()->send("huntersans preset load "+presetSlot,false));

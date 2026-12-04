@@ -61,6 +61,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     private SansBlasterPlacement.Director placementDirector;
     private SansBlasterPlacement.Placement[] placedBlasters;private Vec3[] directedTargets;private UUID placementTarget,matrixManualTarget;
     private final Map<UUID,BitSet> profileExposures=new HashMap<>();
+    private final Map<UUID,Double> matrixDamageSpent=new HashMap<>();
     private int count,columns,charge,duration,gap,age;
     private Shape shape;
     private Mode mode;
@@ -692,8 +693,11 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                     ||profileExposures.size()>=128&&!profileExposures.containsKey(target.getUUID()))continue;
             int[] indices=exposure.getValue().keySet().stream().mapToInt(Integer::intValue).toArray();
             double[] shares=java.util.Arrays.stream(indices).mapToDouble(i->blasters.damageMultiplier(i)/blasters.size()).toArray();
-            float submitted=(float)(damage*blasters.matrixDamageMultiplier()*(blasters.standardOnly()?1:java.util.Arrays.stream(shares).sum()));
+            double requested=damage*blasters.matrixDamageMultiplier()*(blasters.standardOnly()?1:java.util.Arrays.stream(shares).sum());
+            if(matrix.active())requested=Math.min(requested,Math.max(0,blasters.matrixDamageBudget(damage,duration)-matrixDamageSpent.getOrDefault(target.getUUID(),0.0)));
+            float submitted=(float)requested;if(submitted<=.0001)continue;
             if(blasters.aroundHits(actor,target,lease,indices,shares,()->PowerTargets.hit(actor,target,submitted,spec,lease))){
+                if(matrix.active())matrixDamageSpent.merge(target.getUUID(),(double)submitted,Double::sum);
                 damagedAt.put(target.getUUID(),age);FormationCombatBudget.hit(actor,target.getUUID());
                 var paid=profileExposures.computeIfAbsent(target.getUUID(),key->new BitSet());for(int phase:exposure.getValue().values())paid.set(phase);
             }

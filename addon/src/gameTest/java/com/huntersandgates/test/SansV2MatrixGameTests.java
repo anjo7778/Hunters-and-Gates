@@ -58,6 +58,8 @@ public final class SansV2MatrixGameTests {
             h.runAfterDelay(lastCharge+8,()->{try{
                 h.assertTrue(fired[0],"The actual matrix source completes its warning and emits a real clipped firing ray");
                 h.assertTrue(!intersected[0]||target.getHealth()<health,"A real observed intersection delivers native damage; legitimate manual misses are preserved");
+                double budget=quote.matrixDamageBudget(PowerEngine.damage(owner,a.steps().getFirst().number("damage",0)),a.steps().getFirst().integer("duration_ticks",20));
+                h.assertTrue(health-target.getHealth()<=budget+.05,"Changing firing geometry never copies the source's complete finite per-victim damage package");
                 h.assertTrue(HunterMana.current(owner)==balance-price&&AbilityCooldowns.isOnCooldown(owner,"huntersgates",a.id()),"Finite ordinary firing adds no recurring cost, refund or cleared clock");
                 PowerCombat.clear(owner);h.assertTrue(source.isRemoved(),"The exact native source retires all logical nodes on owner cleanup");h.succeed();
             }finally{cleanup.run();}});

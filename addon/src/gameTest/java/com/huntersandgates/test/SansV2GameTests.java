@@ -15,6 +15,24 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Real native survival fixtures; prior mastery is seeded and is not claimed as earned gameplay. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansV2GameTests {
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=240)
+    public static void sansV2RapidTwentyFourNodeFormationCannotCopyItsOriginalPerVictimPackage(GameTestHelper h){
+        var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var p=f.player;var target=FormationGameTests.enemy(h);
+        try{
+            f.state().Level=f.state().prevLevel=100;PowerProfiles.ensureAwakening(p);SansV2Loadouts.migrate(p);net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);f.state().MP=HunterMana.maximum(p);
+            h.assertTrue(SansV2BlasterMatrix.formation(p,"wall")&&SansV2BlasterMatrix.firing(p,"rapid_fire")&&SansV2BlasterMatrix.targeting(p,"tracking")&&SansBlasterProfiles.quantity(p,24),"The large earned combination is configured through real owner controls");
+            var a=PowerCatalog.get().abilities().get(SansV2Loadouts.selected(p,SansV2Powers.GASTER_BLASTER_MANIPULATION));var quote=SansBlasterProfiles.snapshot(p,a);
+            double mana=HunterMana.current(p);int price=NativeCastCommits.previewPlayerMana(p,a);float health=target.getHealth();
+            double budget=quote.matrixDamageBudget(PowerEngine.damage(p,a.steps().getFirst().number("damage",0)),a.steps().getFirst().integer("duration_ticks",20));
+            HunterAbilityRegistry.cast(p,a.name());var sources=h.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerFormationEntity.class,p.getBoundingBox().inflate(32),s->s.ownedBy(p));
+            h.assertTrue(sources.size()==1&&sources.getFirst().nodeCount()==24&&HunterMana.current(p)==mana-price,"One actual native payment owns all24skulls");
+            int finish=quote.chargeTicks(0,a.steps().getFirst().integer("charge_ticks",30))+23*4+a.steps().getFirst().integer("duration_ticks",20)+4;
+            h.runAfterDelay(finish,()->{try{
+                double actual=health-target.getHealth();h.assertTrue(actual>0&&actual<=budget+.05,"The complete staggered24-node sequence stays inside its original aggregate per-victim package: "+actual+" / "+budget);
+                h.assertTrue(sources.getFirst().isRemoved()&&HunterMana.current(p)==mana-price,"The finite paid sequence retires without refunds or free persistent shots");h.succeed();
+            }finally{target.discard();PowerCombat.clear(p);f.close();}});
+        }catch(RuntimeException|Error error){target.discard();PowerCombat.clear(p);f.close();throw error;}
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
     public static void sansV2ParallelSoulPresetPaysItsOwnAdmissionAndMovesThreeResistedTargets(GameTestHelper h) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var p=f.player;var targets=new java.util.ArrayList<net.minecraft.world.entity.LivingEntity>();

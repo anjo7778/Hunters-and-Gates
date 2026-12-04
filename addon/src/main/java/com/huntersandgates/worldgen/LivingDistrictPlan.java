@@ -109,8 +109,9 @@ public final class LivingDistrictPlan {
     }
 
     /** Only build the requested city's metadata, never enumerate a country's chunks. */
-    public static LivingDistrictPlan of(long seed, CitySitePlan plan, int countryId, int cityId) {
+    public static LivingDistrictPlan of(CitySitePlan plan, int countryId, int cityId) {
         Objects.requireNonNull(plan);
+        long seed = Long.parseUnsignedLong(plan.fingerprint().substring(0, 16), 16);
         var site = plan.sites().stream()
                 .filter(s -> s.countryId() == countryId && s.cityId() == cityId)
                 .findFirst().orElseThrow(() -> new IllegalArgumentException("Unknown canonical city"));

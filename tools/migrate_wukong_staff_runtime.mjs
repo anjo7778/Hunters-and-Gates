@@ -149,7 +149,7 @@ ${retained.join('\n\n')}
         ['net.minecraftforge.client.event.ViewportEvent', 'net.neoforged.neoforge.client.event.ViewportEvent'],
     ];
     for (const path of files(root)) {
-        edit(relative(root, path).replaceAll('\\', '/'), source => {
+        edit(relative(root, path), source => {
             for (const [from, to] of replacements) source = source.split(from).join(to);
             source = source.replace(/new ResourceLocation\(([^,()\n]+),\s*([^()\n]+)\)/g, 'ResourceLocation.fromNamespaceAndPath($1, $2)');
             source = source.replace(/getWeaponInnatePosition\((?:screenWidth, screenHeight|width, height|window\.getGuiScaledWidth\(\), window\.getGuiScaledHeight\(\))\)/g, 'getWeaponInnatePosition()');

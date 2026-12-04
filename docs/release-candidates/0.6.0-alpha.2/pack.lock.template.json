@@ -136,6 +136,17 @@
       "side": "both",
       "runtimeGroup": "transport",
       "source": "https://www.curseforge.com/minecraft/mc-mods/minecraft-transit-railway/files/8371973"
+    },
+    {
+      "name": "Curios API",
+      "projectID": 309927,
+      "fileID": 6529130,
+      "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+      "url": "https://edge.forgecdn.net/files/6529/130/curios-neoforge-9.5.1%2B1.21.1.jar",
+      "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+      "size": 410690,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/curios/files/6529130"
     }
   ],
   "overrides": {

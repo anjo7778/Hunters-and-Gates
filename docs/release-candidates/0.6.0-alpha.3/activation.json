@@ -23,7 +23,7 @@
   "remaining_gates": [
     "Final combined Phase4/current-main repository, JVM, full/absence native, rendered journey, native staff and relevant inherited Phase6 regression gates",
     "Reviewed PR52 merge preserving current main",
-    "Publish alpha.2 from accepted merged main; authenticate actual public bytes/tag/source/checksum",
+    "Publish alpha.3 from accepted merged main; authenticate actual public bytes/tag/source/checksum",
     "Installed-pack dedicated-server and Windows install/update/rollback/resync/repair",
     "Fresh preservation snapshot, activation in Test Studio and all 18 acceptance rows"
   ],

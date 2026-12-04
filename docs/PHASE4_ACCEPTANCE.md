@@ -1,6 +1,6 @@
 # Phase 4 completion and acceptance ledger
 
-This ledger follows every accepted Phase 4.1â€“4.18 row in `ROADMAP.md`. It is a
+This ledger follows every accepted Phase 4.1–4.18 row in `ROADMAP.md`. It is a
 completion checklist, not a release declaration. A source file, enum, synthetic
 test report or model declaration does not count as a completed gameplay feature.
 The final source commit and retained native/rendered artifacts must be recorded
@@ -348,7 +348,7 @@ gates, publication and installed-pack delivery still require fresh acceptance.
 The `fd7fe36` hosted full runtime passes 602 native cases. Its separate
 Society-absent profile retains a failed arrival-preview case: only one original
 siding yielded a usable read at hardcoded airport A within the unchanged
-64,000-tick bound. Public service is Aâ€“Bâ€“A, with separate home connectors; final
+64,000-tick bound. Public service is A–B–A, with separate home connectors; final
 return to A is not another departure. The preview regression now selects each
 original siding's exact native home hub and requires an actual onward public
 stop there. Both original sidings, same-vehicle forecasts, native A320/bogie

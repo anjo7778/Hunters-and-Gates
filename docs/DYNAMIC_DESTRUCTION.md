@@ -2,8 +2,9 @@
 
 > Development implementation for Minecraft 1.21.1 / NeoForge 21.1.259.
 > This guide covers the recorded-damage core and optional city funding bridge.
-> Exact-commit CI and native gameplay acceptance remain pending. This work does
-> not activate a new release in the live pack.
+> Current validation and integration status are tracked in
+> [PR #202](https://github.com/anjo7778/Hunters-and-Gates/pull/202).
+> This work does not activate a new release in the live pack.
 
 ## Enable it for a world
 
@@ -269,9 +270,10 @@ Rubble is a low static shape using the vanilla gravel texture; scorched masonry
 uses vanilla polished blackstone. Impact debris, smoke, cloud effects and
 crack overlays use Minecraft's built-in rendering resources.
 
-The current custom resource pack does not need a revision to make this core
-functional. It can later supply a different artistic treatment for these
-registered models and textures. Changing resource-pack visuals does not alter
+The addon supplies these defaults even when no optional resource pack is active.
+The visual starter's source and ZIP inventory include matching copies of all
+four new blockstate/model files. A later custom art pass can replace their
+gravel and blackstone appearance. Changing resource-pack visuals does not alter
 server damage, ownership, payment or repair rules. Bespoke destruction art,
 larger cinematic effects and a coordinated pack refresh are separate work.
 
@@ -319,25 +321,35 @@ complete every disaster, city-life or recovery feature in Phase 4.17.
 
 ## Verification status
 
-The first complete core was verified at commit
-`d40a97db4e420ae849e990b2a4f08765852a8a91` in
-[CI run 47232759481](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47232759481):
+The runtime and settings implementation was verified at commit
+`722e020c27e4beb580a8fc5ece553c52bc109646` in
+[CI run 47235976792](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47235976792):
 
-- The full addon build, unit tests, pack validation and asset verification passed.
-- All 23 destruction native tests appear in the native XML report with no
+- The full addon build, all 602 unit tests, pack validation and asset verification passed.
+- All 740 native tests with Hunter Society passed. All 24 destruction native
+  tests appear in the native XML report with no
   failures or skips, including actual paid casts, native wallet restoration,
   external block edits and public-refund NBT preservation.
-- The 17 applicable destruction tests also passed with optional Hunter Society
-  absent. The six native-wallet/gate tests are deliberately excluded in that mode.
+- All 490 native tests with optional Hunter Society absent passed, including
+  all 18 applicable destruction tests. The six native-wallet/gate tests are
+  deliberately excluded in that mode.
 - The focused pure Java suite contains 41 passing tests. The 20 asset tests and
   the complete 82-record asset verifier also passed.
 
 Settings use a session revision that advances only when the immutable policy
 changes. Ongoing attacks, block journals and payment records cannot make the
 owner's form perpetually stale during combat. A separate native settings test
-checks this behavior; consult the current exact-head checks on
-[PR #202](https://github.com/anjo7778/Hunters-and-Gates/pull/202) for that final
-revision and the rendered-client gates.
+checks this behavior and passed in both native modes.
+
+The independent [PR client run 47235985676](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47235985676)
+used merge commit `cd166a3e40b4d8986a16b01fa6397d9eb80cb21a`, whose complete Git
+tree matches `722e020c`. Its rendered gameplay suite passed 5,465 checks,
+including the Sans Eye probe that timed out in the push run. Its later optional
+ZIP assembly exposed the starter builder's stale file inventory. The builder
+now explicitly includes the four destruction blockstate/model files and retains
+the exact runtime-copy checks. This packaging correction changes no Java code
+or runtime resources. Consult [PR #202](https://github.com/anjo7778/Hunters-and-Gates/pull/202)
+for the final packaging revision and current workflow status.
 
 These results establish the tested core, not combined acceptance of the
 separate city-services branch or a live release. Public workshop integration,

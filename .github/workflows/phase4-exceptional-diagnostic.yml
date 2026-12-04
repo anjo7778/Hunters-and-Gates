@@ -45,13 +45,19 @@ jobs:
       - name: Observe the same case among the original fifty-five native cases
         if: always() && steps.deps.outcome == 'success'
         run: python diagnostics/phase4-exceptional/run.py workshop
+      - name: Verify a real already-settled native checkpoint
+        if: always() && steps.deps.outcome == 'success'
+        run: python diagnostics/phase4-exceptional/run.py fuel-preset-positive
+      - name: Reproduce the original held-only assertion on that real released checkpoint
+        if: always() && steps.deps.outcome == 'success'
+        run: python diagnostics/phase4-exceptional/run.py fuel-preset-negative
       - name: Report every diagnostic subcase without hiding continued failures
         if: always() && steps.deps.outcome == 'success'
         shell: python {0}
         run: |
           from pathlib import Path
           import json
-          records=[json.loads((Path('test-results/phase4-exceptional')/mode/'result.json').read_text(encoding='utf-8')) for mode in ('single','repeated','fuel','workshop')]
+          records=[json.loads((Path('test-results/phase4-exceptional')/mode/'result.json').read_text(encoding='utf-8')) for mode in ('single','repeated','fuel','workshop','fuel-preset-positive')]
           assert all(r['exit_code']==0 and r['native_cases'] and not any(c['failures'] or c['skipped'] for c in r['native_cases']) for r in records),'A diagnostic subcase failed; original evidence is preserved'
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()

@@ -1,0 +1,16 @@
+name: Phase 4.19 live ore trial site isolation qualification
+
+on:
+  push:
+    branches: ['fix/phase419-rendered-live-site-isolation-20261204']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase419-live-site-qualification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  original-rendered-client:
+    uses: ./.github/workflows/client.yml

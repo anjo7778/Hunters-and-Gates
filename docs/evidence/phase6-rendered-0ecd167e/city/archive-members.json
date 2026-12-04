@@ -1,0 +1,66 @@
+{
+  "kind": "independent_archive_validation",
+  "artifact_id": 15777337099,
+  "archive_bytes": 2215190,
+  "archive_sha256": "2ed1d11792fff76b2ea75e01eab5f7e7bd8b6821bf6cead5df046b0a5da07f90",
+  "run_id": 47210930214,
+  "source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "safe_unique_member_paths": true,
+  "all_crcs_valid": true,
+  "members": [
+    {
+      "path": "capital_skyline.png",
+      "bytes": 542225,
+      "sha256": "cbdb7d26fbdb38b9fc88fa03f26660bc4402549e6ea10d6224185aa366cb5256",
+      "git_blob": "9573ea4e064b88db1376e3a36f7a0b24700c798b"
+    },
+    {
+      "path": "city_rejoined.png",
+      "bytes": 565368,
+      "sha256": "e0d38690b4a62c26bce7a8bc25ed01fe78d051cb134d34e603c4b6afd5429d6c",
+      "git_blob": "763d8f9503811dce0cf6b2eb9b88153528cbd8c6"
+    },
+    {
+      "path": "cities_creation.png",
+      "bytes": 72828,
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa",
+      "git_blob": "6d1887e8fe6228b7734888da26eab5f18321adc3"
+    },
+    {
+      "path": "diagnostic-latest.log.txt",
+      "bytes": 262054,
+      "sha256": "2cf1db325fefc919e2c4cf8434074b25bbe06962c02fae6891dd277ffc79c8d4",
+      "git_blob": "217b747ce25d5a3544870116903883ea3ea2b646"
+    },
+    {
+      "path": "native-city-tests.xml",
+      "bytes": 125529,
+      "sha256": "de672fc02cef5dc0d778fb5acd2c13007d17ec7bdd724644fe9c1f13dd33efaf",
+      "git_blob": "ea44dacbb5cebff04686995006083c285cf9700c"
+    },
+    {
+      "path": "regional_skyline.png",
+      "bytes": 434610,
+      "sha256": "9ed54aa5cdf836f3b2dc5159691dade9ea06d74666b2ac5da79db0cb60366a03",
+      "git_blob": "b90f426a0de0886f119dec3bfbfc6fbd0535a471"
+    },
+    {
+      "path": "result.json",
+      "bytes": 5680988,
+      "sha256": "bcf204f96a3e5d35317957a83ac51c4010060d9200bb3f4b00e89dd56104f9d6",
+      "git_blob": "e0ea7969f32d84f800272b2e95497ad75a0d9ccd"
+    },
+    {
+      "path": "roads_status.png",
+      "bytes": 523608,
+      "sha256": "ffd4a1293d73b817b45ffa7f13799d622237305a35102d3fd31ee9a44c87502c",
+      "git_blob": "f58e34f33e2fa5fae1561ee1b5b03bd13caa03f4"
+    },
+    {
+      "path": "terrain-calibration.json",
+      "bytes": 133145,
+      "sha256": "675acc2a47b738d7adeb08f6fd39aeb6ab2a72b6915e401ae31baf0eefa66646",
+      "git_blob": "1bf55eda208b5d11028de4addf211bc2d72558b9"
+    }
+  ]
+}

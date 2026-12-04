@@ -1,0 +1,117 @@
+{
+  "kind": "independent_validation",
+  "scope": "ferry",
+  "source_commit": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "tree": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+  "run_id": 47210930214,
+  "artifact_id": 15778916089,
+  "job_id": 144627805285,
+  "archive_bytes": 3211661,
+  "archive_sha256": "c5dffe8436765116e4a2289776ba9ff3926938529799ad95c971771c531a0ae3",
+  "hosted_job_conclusion": "success",
+  "archive_sha256_and_size_verified": true,
+  "zip_crcs_verified": true,
+  "unique_safe_member_paths_verified": true,
+  "complete_original_members": 11,
+  "all_original_members_rechecked_after_verification": true,
+  "all_png_members": 9,
+  "registered_capture_keys": 9,
+  "recorded_checks": 179,
+  "strict_original_verification": "PASS",
+  "strict_verifier_exit_code": 0,
+  "retained_original_pngs": [
+    "coastal_ferry_ticket.png",
+    "coastal_ferry_leg1_moving.png",
+    "return_ferry_leg1_arrival.png"
+  ],
+  "unretained_png_count": 6,
+  "full_png_set_location": "Original Actions ZIP artifact 15778916089; complete member manifest retained here.",
+  "selected_frames_were_visually_inspected": true,
+  "human_visual_acceptance": "not_claimed",
+  "original_preservation": "Report/log gzip members decode to exact original ZIP bytes. Raw auxiliary files and selected PNGs are byte-identical. No lost earlier derived review was reconstructed as an original.",
+  "replay_scope": "Verifiers ran against the complete extracted original archive. This compact subset omits required images and cannot reproduce the complete strict replay without recovering the original ZIP.",
+  "local_command": [
+    "python3",
+    "tools/verify_modern_ferry.py",
+    "--evidence",
+    "COMPLETE_ORIGINAL_FERRY_DIRECTORY",
+    "--expected-source",
+    "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+    "--expected-seed",
+    "70",
+    "--countries",
+    "8",
+    "--country-size",
+    "4096",
+    "--regionals",
+    "3",
+    "--require-clock-pause"
+  ],
+  "paid_journeys": [
+    {
+      "origin": "f/5/1/island_estate/0",
+      "destination": "f/5/1/port/0",
+      "ticket": "2e4152ed-7084-4f58-9f7b-006149f63f2d",
+      "paid": 2,
+      "gold_before": 1000000,
+      "gold_after": 999998,
+      "route_preload_requests": 0
+    },
+    {
+      "origin": "f/5/1/port/0",
+      "destination": "f/5/1/island_estate/0",
+      "ticket": "b05427e5-26ec-4ad3-a175-c2a6bfa85da4",
+      "paid": 2,
+      "gold_before": 999998,
+      "gold_after": 999996,
+      "route_preload_requests": 0
+    }
+  ],
+  "pause": {
+    "kind": "controlled_integrated_server_pause_v1",
+    "observed_wall_millis": 24000,
+    "world_frames": 571,
+    "server_tick_before": 4827,
+    "server_tick_after": 4827,
+    "native_millis_before": 1796335218441,
+    "native_millis_after": 1796335218441,
+    "native_vehicle": "-1336792023840390231",
+    "server_position_before": [
+      2950.7112210217206,
+      63.5,
+      -1584.7046163395264
+    ],
+    "server_position_after": [
+      2950.7112210217206,
+      63.5,
+      -1584.7046163395264
+    ],
+    "native_head_before": [
+      2947.4368560877674,
+      63.0,
+      -1587.9959176510408
+    ],
+    "native_head_after": [
+      2947.4368560877674,
+      63.0,
+      -1587.9959176510408
+    ]
+  },
+  "pause_observation_count": 24,
+  "reopen": {
+    "game_tick_delta": 53,
+    "native_millis_delta": 2650,
+    "arrived_tickets": 2,
+    "duplicate_tickets": 0,
+    "city_terrain_resampled": false
+  },
+  "frame_notes": {
+    "coastal_ferry_ticket.png": "Two-gold reservation and resulting wallet visible. Post-purchase cards show other unavailable options; authenticated runtime receipt establishes purchased route.",
+    "coastal_ferry_leg1_moving.png": "Original native boat/rider visible over water; runtime samples establish motion continuity.",
+    "return_ferry_leg1_arrival.png": "Original rider visible at return dock beside coastal building."
+  },
+  "limits": [
+    "Pause and actual reopen are runtime receipt proofs, without a dedicated still.",
+    "These source/seed-specific ferry journeys do not qualify the separate full modern journey or establish universal performance."
+  ]
+}

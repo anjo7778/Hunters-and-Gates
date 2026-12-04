@@ -1,0 +1,17 @@
+{
+  "kind": "derived_independent_client_verification",
+  "source_commit": "96c10f1aa4fc9a34f1e7fe0f0863f5d61329368b",
+  "status": "pass",
+  "checks": 3528,
+  "screenshots": 400,
+  "strict_verifiers": [
+    "verify_client_smoke",
+    "verify_phase2_appearance",
+    "verify_history_client"
+  ],
+  "result_bytes": 1118000,
+  "result_sha256": "50a1de90eb9abb8fc204a5969404fc630e77a69249235f07eff1c53e3ca25419",
+  "result_git_blob": "91719eed522fd9c79b55711ed41e8515ff3c8a28",
+  "complete_observer_window": true,
+  "scope": "Exact96c rendered client; its separate native signature component jobs failed the preserved fixture-movement assertion."
+}

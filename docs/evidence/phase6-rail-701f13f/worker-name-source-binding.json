@@ -1,0 +1,55 @@
+{
+  "source_jar": "/home/agent/hunters-sans/build-addon_build/moddev/artifacts/neoforge-21.1.259-sources.jar",
+  "jar_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+  "entries": [
+    {
+      "path": "net/minecraft/SharedConstants.java",
+      "bytes": 9691,
+      "sha256": "85d4af70f8037f0f07da37c5b238bc7b1a53297bcb608499c96bc383c15a3a64"
+    },
+    {
+      "path": "net/minecraft/Util.java",
+      "bytes": 38789,
+      "sha256": "bf7105b1e651b7c93b1806b0b935bda060d668fb24f7c9813992c52f308a0471"
+    },
+    {
+      "path": "net/minecraft/util/thread/ProcessorMailbox.java",
+      "bytes": 4670,
+      "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkMap.java",
+      "bytes": 60373,
+      "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"
+    },
+    {
+      "path": "net/minecraft/server/level/ChunkTaskPriorityQueueSorter.java",
+      "bytes": 9401,
+      "sha256": "da2a616c658c29332599be75054026bf4643453cce137272e7bd88d701b5b167"
+    },
+    {
+      "path": "net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.java",
+      "bytes": 21478,
+      "sha256": "3305029a96de89d8928aadb89efc30a9f06ce8027928bd85106d75f75f304348"
+    },
+    {
+      "path": "net/minecraft/world/level/chunk/storage/IOWorker.java",
+      "bytes": 11438,
+      "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc"
+    }
+  ],
+  "scope": "Pinned source and original dev-launch binding for an observer selection limitation; no producer cost attribution",
+  "aliases": [
+    "worldgen",
+    "light",
+    "sorter",
+    "init_biomes",
+    "wgen_fill_noise",
+    "IOWorker-chunk",
+    "IOWorker-poi",
+    "IOWorker-entities"
+  ],
+  "launch_target": "forgeclientdev",
+  "source_binding_job_lines": "job-source-lines.log",
+  "fresh_fixture_excludes_world_upgrader_aliases": true
+}

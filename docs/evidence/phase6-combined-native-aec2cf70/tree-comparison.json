@@ -1,0 +1,24 @@
+{
+  "kind": "independent_complete_remote_tree_comparison",
+  "base_commit": "7d2602b8eb7800b7226f89d3e9e0d9c203000618",
+  "base_tree": "2c48faaccc7a106be097ebe4163c539d8e60790c",
+  "candidate_commit": "aec2cf708859576dfc4e46733d5f4bac5488fa8b",
+  "candidate_tree": "b8370ac1931451d74db3e4329c71359e284e382f",
+  "base_non_tree_entries": 3963,
+  "candidate_non_tree_entries": 3964,
+  "unchanged_non_tree_entries": 3963,
+  "added": [
+    {
+      "path": ".github/workflows/phase6-combined-native-diagnostic.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f44fd3c9d137c6fbca2224f26d07c3bc4ddfb1ea",
+      "size": 7211,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/f44fd3c9d137c6fbca2224f26d07c3bc4ddfb1ea"
+    }
+  ],
+  "removed": [],
+  "changed": [],
+  "all_original_entries_equal": true,
+  "recursive_tree_responses_truncated": false
+}

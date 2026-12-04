@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureSavedData;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.citylife.CityLifeCodec;
 import com.huntersandgates.citylife.CityFreightService;
 import com.huntersandgates.citylife.CityLifeService;
@@ -11,6 +12,11 @@ import com.huntersandgates.citylife.CityPropertyAccess;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.citylife.CityReconstruction;
 import com.huntersandgates.citylife.TrainingService;
+import com.huntersandgates.history.ChronicleCarrier;
+import com.huntersandgates.history.ChronicleStorage;
+import com.huntersandgates.history.CityChronicleSource;
+import com.huntersandgates.history.StoryObjectives;
+import com.huntersandgates.history.WorldChronicle;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
 import com.huntersandgates.society.SocietyServicesState;
@@ -102,9 +108,25 @@ public final class NativeSocietyCityLifeGameTests {
                     "A stale competing listing cannot charge a second buyer or duplicate ownership");
             BlockPos privateRoom=fixture.home.entrance().relative(Direction.SOUTH,2).atY(fixture.home.privateFloorY());
             helper.assertTrue(CityLifeService.mayUse(buyer.player,privateRoom,true)&&!CityLifeService.mayUse(stranger.player,privateRoom,false),"Actual world-volume access checks use registered owner identity");
-            helper.assertTrue(CityLifeService.access(buyer.player,id,stranger.player.getUUID(),true).ok()&&CityLifeService.mayUse(stranger.player,privateRoom,false)
-                    &&!CityLifeService.mayUse(stranger.player,privateRoom,true),"A guest may use the property without acquiring building alteration rights");
-            helper.assertTrue(CityLifeService.access(buyer.player,id,stranger.player.getUUID(),false).ok()&&!CityLifeService.mayUse(stranger.player,privateRoom,false),"Revoking access immediately invalidates copied or retained cards");
+            fixture.registerPlayer(buyer.player);fixture.registerPlayer(stranger.player);
+            long beforeGrant=property.version();
+            helper.assertTrue(CityLifeService.accessQuoted(buyer.player,id,beforeGrant,stranger.player.getUUID(),true).ok()
+                    &&CityLifeService.mayUse(stranger.player,privateRoom,false)&&!CityLifeService.mayUse(stranger.player,privateRoom,true),
+                    "An exact owner guest quote grants native entry, never building alteration");
+            helper.assertTrue(!CityLifeService.accessQuoted(buyer.player,id,beforeGrant,stranger.player.getUUID(),false).ok(),
+                    "Stale guest direction cannot revoke a later deed version");
+            helper.assertTrue(CityLifeService.replaceKeycard(stranger.player,id,property.version()).ok()
+                    &&CityLifeService.carriesCurrentKeycard(stranger.player,property)
+                    &&!CityLifeService.replaceKeycard(stranger.player,id,property.version()).ok(),"Named guest receives one current native keycard");
+            helper.assertTrue(CityLifeService.accessQuoted(buyer.player,id,property.version(),stranger.player.getUUID(),false).ok()
+                    &&!CityLifeService.mayUse(stranger.player,privateRoom,false)&&!CityLifeService.carriesCurrentKeycard(stranger.player,property)
+                    &&!CityLifeService.replaceKeycard(stranger.player,id,property.version()).ok(),"Revoked guest cannot reuse or replace a retained card");
+            var transport=SocietyServices.state(fixture.level.getServer()).transport();
+            transport.configurePassportChecks(true);
+            var nbt=com.huntersandgates.transport.service.TransportCodec.encode(transport);
+            helper.assertTrue(com.huntersandgates.transport.service.TransportCodec.decode(nbt).passportChecks(),"Opt-in passport policy survives native NBT");
+            nbt.getCompound("options").remove("passports");
+            helper.assertTrue(!com.huntersandgates.transport.service.TransportCodec.decode(nbt).passportChecks(),"Legacy transport saves retain their original permissive policy");
             String hotel=fixture.hotel.id();long original=PlayerGuildFunds.balance(buyer.player);
             helper.assertTrue(CityLifeService.rent(buyer.player,hotel,2,fixture.state.property(hotel).version()).ok()
                     &&PlayerGuildFunds.balance(buyer.player)==original-60,"An actual hotel stay pays the native wallet for its bounded society-cycle duration");
@@ -329,6 +351,147 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    public static void medicalDispatchCodecPreservesCrewPrivatePickupAndVehicleThroughBothLegs(GameTestHelper helper){
+        var s=new TransportState();
+        var pickup=new com.huntersandgates.transport.service.MedicalPickup(896,0);
+        String prefix=com.huntersandgates.transport.service.MedicalPickup.ROUTE;
+        var out=new TransportState.Route(prefix+UUID.randomUUID(),"hospital",pickup.id(),TransportState.Mode.TAXI,0,128,2,16,1,
+                TransportState.ServiceStatus.READY,"out-proof",List.of());
+        var back=new TransportState.Route(prefix+UUID.randomUUID(),pickup.id(),"hospital",TransportState.Mode.TAXI,0,128,2,16,1,
+                TransportState.ServiceStatus.READY,"back-proof",List.of());
+        s.register(out);s.register(back);
+        var patient=new TransportState.Actor(TransportState.ActorKind.PLAYER,UUID.randomUUID());
+        var another=new TransportState.Actor(TransportState.ActorKind.PLAYER,UUID.randomUUID());
+        UUID clinician=UUID.randomUUID(),registration=UUID.randomUUID(),entity=UUID.randomUUID();
+        String manifest=TransportState.medicalCrewManifest(clinician);
+        var ticket=s.book(UUID.randomUUID(),patient,TransportState.Purpose.EMERGENCY,List.of(out,back),0,manifest);
+        var restored=com.huntersandgates.transport.service.TransportCodec.decode(com.huntersandgates.transport.service.TransportCodec.encode(s));
+        helper.assertTrue(ticket.equals(restored.trip(ticket.id()))&&ticket.equals(restored.activeMedicalCrew(clinician))
+                &&restored.itinerary("hospital",pickup.id(),0,100,java.util.Set.of(TransportState.Mode.TAXI)).isEmpty(),
+                "The native NBT round trip retains the private pickup and the exact crew reservation");
+        var owner=new TransportState.Actor(TransportState.ActorKind.PUBLIC,new UUID(0,1));
+        restored.registerVehicle(new TransportState.Vehicle(registration,owner,"huntersgates:ambulance","hospital",TransportState.VehicleStatus.STORED,
+                entity,null,null,-1,0,true,java.util.Set.of(),0,100,""));
+        helper.assertTrue(restored.materialize(ticket.id(),registration,0)&&restored.arrivePhysical(ticket.id(),registration,16),
+                "The outbound physical ledger leg reaches transfer");
+        restored.registerVehicle(new TransportState.Vehicle(registration,owner,"huntersgates:ambulance",pickup.id(),TransportState.VehicleStatus.STORED,
+                entity,null,null,-1,0,true,java.util.Set.of(),128,100,"{original:1}"));
+        var reopened=com.huntersandgates.transport.service.TransportCodec.decode(com.huntersandgates.transport.service.TransportCodec.encode(restored));
+        helper.assertTrue(reopened.trip(ticket.id()).status()==TransportState.Status.TRANSFER&&clinician.equals(reopened.trip(ticket.id()).clinician())
+                &&entity.equals(reopened.vehicle(registration).entityId())&&"{original:1}".equals(reopened.vehicle(registration).nativeData()),
+                "The native save retains the same registered ambulance, crew and exact captured components at pickup");
+        helper.assertTrue(reopened.materialize(ticket.id(),registration,16)&&reopened.arrivePhysical(ticket.id(),registration,32)
+                &&!reopened.arrivePhysical(ticket.id(),registration,33)&&reopened.revenue(0)==4&&reopened.refund(patient)==0
+                &&reopened.activeMedicalCrew(clinician)==null,"Two physical ledger legs earn each fare once and release the crew");
+        var legacy=reopened.book(UUID.randomUUID(),another,TransportState.Purpose.EMERGENCY,List.of(out,back),33,TransportState.MEDICAL_DISPATCH);
+        var legacySaved=com.huntersandgates.transport.service.TransportCodec.decode(com.huntersandgates.transport.service.TransportCodec.encode(reopened));
+        helper.assertTrue(legacy.equals(legacySaved.trip(legacy.id()))&&legacySaved.trip(legacy.id()).clinician()==null,
+                "Unstaffed legacy manifests remain readable alongside the new staffed records");
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    public static void ambulanceAdmissionRejectsHealthyAndUnverifiedRequestsWithoutCharging(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var patient=TestHunters.unawakened(helper)){
+            var server=fixture.level.getServer();patient.state().golds=1000;
+            patient.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));patient.player.setHealth(patient.player.getMaxHealth());
+            helper.assertTrue(com.huntersandgates.citylife.CityMedicalResponse.ambulanceQuote(patient.player)==null,
+                    "A healthy player is not offered medical transportation");
+            patient.player.setHealth(5);
+            helper.assertTrue(com.huntersandgates.citylife.CityMedicalResponse.dispatchQuote(patient.player)==null,
+                    "No completed staffed ticking outbound route means no medical dispatch");
+            helper.assertTrue(com.huntersandgates.citylife.CityMedicalResponse.sceneQuote(patient.player)==null
+                    &&!com.huntersandgates.citylife.CityMedicalResponse.sceneCare(patient.player,null).ok()
+                    &&PlayerGuildFunds.balance(patient.player)==1000&&patient.player.getHealth()==5,
+                    "No physical assessed dispatch means no scene treatment, charge or healing");
+            helper.assertTrue(com.huntersandgates.citylife.CityMedicalResponse.stretcherQuote(patient.player)==null
+                    &&!com.huntersandgates.citylife.CityMedicalResponse.assistBoarding(patient.player,null).ok()
+                    &&!patient.player.isPassenger()&&PlayerGuildFunds.balance(patient.player)==1000,
+                    "Unassessed injured players cannot create a stretcher or mount through an untrusted request");
+            var dispatch=com.huntersandgates.transport.service.TransportService.requestMedicalDispatch(patient.player,null);
+            helper.assertTrue(!dispatch.ok()&&PlayerGuildFunds.balance(patient.player)==1000,"No authenticated dispatch quote means no charge");
+            var result=com.huntersandgates.transport.service.TransportService.requestMedicalTransport(patient.player,null);
+            helper.assertTrue(!result.ok()&&PlayerGuildFunds.balance(patient.player)==1000
+                    &&SocietyServices.state(server).transport().trips().isEmpty(),"No authenticated route quote means no ticket or fare");
+            var generic=com.huntersandgates.transport.service.TransportService.requestTrip(server,patient.player.getUUID(),
+                    TransportState.ActorKind.PLAYER,fixture.shop.id(),fixture.hospital.id(),TransportState.Purpose.EMERGENCY,1000);
+            helper.assertTrue(!generic.ok()&&PlayerGuildFunds.balance(patient.player)==1000&&patient.player.getHealth()==5,
+                    "A generic player emergency request cannot bypass the medical admission or heal a patient");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    public static void phoneFixedPriceCheckoutSharesNativeStockAndRejectsStaleQuotes(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper);var other=TestHunters.unawakened(helper)){
+            fixture.registerPlayer(customer.player);fixture.registerPlayer(other.player);
+            customer.state().golds=1000;other.state().golds=1000;
+            customer.player.setPos(Vec3.atCenterOf(fixture.shop.terminal()));other.player.setPos(customer.player.position());
+            var field=ModernWorldServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            @SuppressWarnings("unchecked") var active=(Map<ServerLevel,Boolean>)field.get(null);
+            Boolean previous=active.put(fixture.level,true);
+            try{
+                helper.assertTrue(com.huntersandgates.phone.PhoneShopService.offers(customer.player).isEmpty(),"No bank card, no phone checkout");
+                var card=new ItemStack(com.huntersandgates.phone.PhoneItems.BANK_CARD.get());var tag=new CompoundTag();
+                tag.putInt("credential_schema",1);tag.putUUID("holder",customer.player.getUUID());tag.putString("credential_target","wallet");
+                card.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));
+                customer.player.getInventory().setItem(8,card);
+                // Bind a disposable test device without opening unrelated apps.
+                var phone=new ItemStack(com.huntersandgates.phone.PhoneItems.SMARTPHONE.get());
+                var phoneTag=new CompoundTag();phoneTag.putUUID("hg_phone_owner",customer.player.getUUID());
+                phone.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(phoneTag));
+                customer.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,phone);
+                helper.assertTrue(com.huntersandgates.phone.SmartphoneItem.ownedBy(customer.player.getMainHandItem(),customer.player),
+                        "The checkout fixture holds its owner-bound device");
+                var offer=com.huntersandgates.phone.PhoneShopService.offers(customer.player).stream()
+                        .filter(q->q.stock().id().equals("bread")).findFirst().orElseThrow();
+                var services=SocietyServices.state(fixture.level.getServer());
+                var market=com.huntersandgates.phone.PhoneMarketService.open(customer.player,services);
+                int marketIndex=-1;
+                for(int i=0;i<market.rows().size();i++){
+                    var row=market.rows().get(i);
+                    if(row.action()==com.huntersandgates.phone.PhoneMarket.Action.BUY_SHOP
+                            &&row.shop().unitPrice()==4&&row.item().equals("minecraft:bread")){marketIndex=i;break;}
+                }
+                var banking=com.huntersandgates.phone.PhoneFinanceService.open(customer.player);
+                int bankingIndex=-1;
+                for(int i=0;i<banking.rows().size();i++){
+                    var row=banking.rows().get(i);
+                    if(row.action()==com.huntersandgates.phone.PhoneFinance.Action.BUY_GOODS
+                            &&row.title().equals("Buy Bread")&&row.unitPrice()==4){bankingIndex=i;break;}
+                }
+                helper.assertTrue(marketIndex>=0&&bankingIndex>=0&&market.token()!=null&&banking.token()!=null,
+                        "Both phone apps expose the same actual local native stock");
+                var request=new com.huntersandgates.phone.PhoneNetwork.MarketRequest(market.token(),marketIndex,
+                        com.huntersandgates.phone.PhoneMarket.Action.BUY_SHOP,3,0);
+                var staleBank=new com.huntersandgates.phone.PhoneNetwork.FinanceRequest(banking.token(),bankingIndex,
+                        com.huntersandgates.phone.PhoneFinance.Action.BUY_GOODS,1);
+                int before=fixture.state.business(fixture.shop.id()).stock().get(CityLifeState.Good.BREAD);
+                long cash=fixture.state.business(fixture.shop.id()).cash();
+                helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(other.player,offer,3).ok()
+                        &&!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,offer,17).ok(),"Reject foreign and oversized checkout");
+                helper.assertTrue(!com.huntersandgates.phone.PhoneMarketService.act(other.player,request).market().available(),
+                        "A foreign actor cannot consume the owner's phone checkout lease");
+                var reply=com.huntersandgates.phone.PhoneMarketService.act(customer.player,request);
+                helper.assertTrue(reply.market().message().startsWith("Purchased")
+                        &&PlayerGuildFunds.balance(customer.player)==988&&customer.player.getInventory().countItem(Items.BREAD)==3
+                        &&fixture.state.business(fixture.shop.id()).stock().get(CityLifeState.Good.BREAD)==before-3
+                        &&fixture.state.business(fixture.shop.id()).cash()==cash+12,"Exact native stock, wallet, items and shop proceeds settle once through Market");
+                helper.assertTrue(!com.huntersandgates.phone.PhoneMarketService.act(customer.player,request).market().available()
+                        &&!com.huntersandgates.phone.PhoneFinanceService.act(customer.player,staleBank).finance().available()
+                        &&PlayerGuildFunds.balance(customer.player)==988,
+                        "The consumed market token and the older banking token cannot settle a second purchase");
+                helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,offer,3).ok()
+                        &&PlayerGuildFunds.balance(customer.player)==988,"A changed stock quote cannot replay");
+                var fresh=com.huntersandgates.phone.PhoneShopService.offers(customer.player).stream()
+                        .filter(q->q.stock().id().equals("bread")).findFirst().orElseThrow();
+                customer.player.getInventory().setItem(8,ItemStack.EMPTY);
+                helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,fresh,1).ok()
+                        &&PlayerGuildFunds.balance(customer.player)==988,"Removing the actual card invalidates the quote");
+            }finally{if(previous==null)active.remove(fixture.level);else active.put(fixture.level,previous);}
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
             customer.state().golds=1_000;customer.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));
@@ -349,6 +512,44 @@ public final class NativeSocietyCityLifeGameTests {
             var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
             helper.assertTrue(restored.hg$getServices().cityLife().business(fixture.shop.id()).stock().equals(fixture.state.business(fixture.shop.id()).stock()),
                     "Actual supply stock survives the same native save as its funded revenues and households");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    public static void physicalPressCounterSellsExactExistingConsignmentOnce(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
+            var server=fixture.level.getServer();
+            var services=SocietyServices.state(server);
+            var clerk=fixture.state.civilians().stream().filter(c->c.workplace().isEmpty()
+                    &&c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            helper.assertTrue(fixture.state.employ(clerk.id(),fixture.shop.id()),"Existing city civilian staffs the real shop");
+            var feature=new com.huntersandgates.immersion.HunterPublicityService.Feature(UUID.randomUUID(),"Public fixture","E",
+                    new com.huntersandgates.immersion.PublicityRules.Counts(5,0,0,0),0);
+            var item=com.huntersandgates.immersion.HunterPublicityService.createCommissionEdition(feature,0,
+                    com.huntersandgates.immersion.PublicityOrder.Edition.CARD);
+            // Fixture supplies one already-produced exact consignment. It is not a native raid or production test.
+            var owner=UUID.randomUUID();var id=UUID.randomUUID();
+            CompoundTag row=new CompoundTag();row.putUUID("id",id);
+            CompoundTag seller=new CompoundTag();seller.putUUID("id",owner);seller.putString("kind","HUNTER");row.put("owner",seller);
+            row.put("stack",item.save(server.registryAccess()));row.putString("title","Recorded card");
+            row.putString("status","STORED");row.putLong("created",0);row.putLong("opened",0);row.putLong("ends",0);
+            row.putLong("reserve",12);row.putLong("bid",0);row.putInt("bids",0);row.putBoolean("equipped",false);
+            row.putString("previous_weapon","");row.putLong("last_action",-1);row.putString("press_shop",fixture.shop.id());
+            var tag=services.commerce().toTag();tag.getList("lots",Tag.TAG_COMPOUND).add(row);
+            var commerce=com.huntersandgates.society.commerce.CommerceState.fromTag(tag);
+            fixture.carrier.hg$setServices(new SocietyServicesState(services.life(),commerce,services.civic(),0,fixture.state,services.transport()));
+            customer.state().golds=1000;customer.player.setPos(Vec3.atCenterOf(fixture.hospital.entrance()));
+            helper.assertTrue(!com.huntersandgates.society.commerce.CityPressService.buy(customer.player,fixture.shop.id(),id).ok()
+                            &&PlayerGuildFunds.balance(customer.player)==1000,"Remote requests cannot buy physical stock");
+            customer.player.setPos(Vec3.atCenterOf(fixture.shop.terminal()));
+            helper.assertTrue(com.huntersandgates.society.commerce.CityPressService.buy(customer.player,fixture.shop.id(),id).ok()
+                            &&PlayerGuildFunds.balance(customer.player)==988
+                            &&commerce.payments().stream().anyMatch(p->p.owner.id().equals(owner)&&p.amount==12),
+                    "Physical purchase pays exactly the original owner through native escrow");
+            helper.assertTrue(customer.player.getInventory().items.stream().anyMatch(stack->ItemStack.matches(stack,item))
+                            &&commerce.lot(id).stack.isEmpty()&&commerce.lot(id).pressShop.isEmpty()
+                            &&!com.huntersandgates.society.commerce.CityPressService.buy(customer.player,fixture.shop.id(),id).ok(),
+                    "Original item transfers exactly once with its saved components");
         }helper.succeed();
     }
 
@@ -390,7 +591,7 @@ public final class NativeSocietyCityLifeGameTests {
         return (HunterSocietySavedData)method.invoke(null,tag,registries);
     }
 
-    @GameTest(template="empty",batch="huntersgates_citylife_ready_views",timeoutTicks=260)
+    @GameTest(template="empty",batch="huntersgates_citylife_ready_views",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
     public static void civilianViewsKeepOneIndependentIdentityAcrossProximityAndNativeReload(GameTestHelper helper)throws Exception{
         whenResidenceReady(helper,(fixture,observer)->{
             fixture.state.density(2);
@@ -415,7 +616,7 @@ public final class NativeSocietyCityLifeGameTests {
         });
     }
 
-    @GameTest(template="empty",batch="huntersgates_citylife_hidden_views",timeoutTicks=260)
+    @GameTest(template="empty",batch="huntersgates_citylife_hidden_views",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
     public static void hiddenNativeSectionsKeepCivilianIdentityWithoutAllocationOrChunkCopy(GameTestHelper helper)throws Exception{
         whenResidenceReady(helper,(fixture,observer)->{
             fixture.state.density(1);var person=fixture.state.civilians().iterator().next();
@@ -458,7 +659,7 @@ public final class NativeSocietyCityLifeGameTests {
     @FunctionalInterface interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
     static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
         var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
-        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};
+        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();var required=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};
         Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();
             for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};
         try{
@@ -471,19 +672,149 @@ public final class NativeSocietyCityLifeGameTests {
             var bounds=fixture.apartment.footprint();
             for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)
                 for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){
-                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
+                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);required.add(chunk);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
                 }
             observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);
-            helper.onEachTick(()->{
+            long readinessStarted=System.nanoTime();
+            NativeFixtureReadiness.run(helper,"native_residence",()->required.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
+                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))),20,()->{
                 if(done[0])return;
-                try{
-                    boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
-                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
-                    if(!ready){helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status");return;}
-                    assertion.check(fixture,observer);cleanup.run();helper.succeed();
-                }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
-            });
+                try{assertion.check(fixture,observer);cleanup.run();helper.succeed();}
+                catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
+            },cleanup,()->NativeFixtureReadiness.describe(fixture.level,required.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),81,readinessStarted));
         }catch(Exception|Error error){cleanup.run();throw error;}
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    public static void localSupplierFundsSeveralNativeRecipesAndActualForgePresentation(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var server=fixture.level.getServer();var services=SocietyServices.state(server);var ledger=services.commerce();
+            long cycle=fixture.data.getSimulationCycle();
+            var smith=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),null,"Local production smith","E","Fighter");
+            smith.level=1;smith.potential=50;smith.awakeningPower=100;smith.powerCeiling=500;smith.marketGold=1000;smith.markIndependent();
+            com.nexshey.huntersociety.hunter.HunterProgressionRules.recalculatePower(smith);fixture.data.putHunterProfile(smith);
+            net.solocraft.entity.HunterEntity smithBody=null;
+            try{
+                var life=services.life();
+                life.enroll(smith.hunterId,com.huntersandgates.society.life.LifeState.Career.BLACKSMITH,com.huntersandgates.society.life.LifeState.Specialty.FRONTLINE,"Native production",false,25,false,cycle,0,0);
+                life.observe(smith.hunterId,cycle,0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.WORKING);
+                var worker=fixture.state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
+                String workshop=fixture.workshop.id();
+                helper.assertTrue(fixture.state.employ(worker.id(),workshop),"Existing real civilian has the native workshop job");
+                var location=CityLifeState.Civilian.class.getDeclaredField("location");location.setAccessible(true);location.set(worker,workshop);
+                var routine=CityLifeState.Civilian.class.getDeclaredField("routine");routine.setAccessible(true);
+                var step=com.huntersandgates.society.commerce.CommerceService.class.getDeclaredMethod("autonomousBlacksmith",
+                        net.minecraft.server.MinecraftServer.class,HunterSocietySavedData.class,
+                        com.huntersandgates.society.commerce.CommerceState.class,com.nexshey.huntersociety.data.SocietyHunterProfile.class,long.class);
+                step.setAccessible(true);
+                helper.assertTrue(fixture.state.restock(workshop,cycle),"Ready workshop receives only its funded supplier stock");
+                var business=fixture.state.business(workshop);
+                long money=fixture.state.totalGold()+smith.marketGold;
+                step.invoke(null,server,fixture.data,ledger,smith,cycle);
+                helper.assertTrue(ledger.lots().isEmpty()&&smith.marketGold==1000,"Unstaffed workshop cannot supply a blacksmith");
+                routine.set(worker,CityLifeState.Routine.WORKING);
+                helper.assertTrue(fixture.state.creditCivilian(worker.id(),10_000)&&fixture.state.tryAcquireBusiness(worker.id(),workshop),
+                        "Existing employee buys the actual workshop from funded savings");
+                money=fixture.state.totalGold()+smith.marketGold;
+                var point=fixture.workshop.entrance().relative(Direction.SOUTH,3);
+                fixture.level.setBlock(point.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                fixture.level.setBlock(point,Blocks.AIR.defaultBlockState(),3);fixture.level.setBlock(point.above(),Blocks.AIR.defaultBlockState(),3);
+                smithBody=(net.solocraft.entity.HunterEntity)net.solocraft.init.SololevelingModEntities.HUNTER.get().create(fixture.level);
+                smithBody.setNoAi(true);smithBody.setNoGravity(true);smithBody.setPos(Vec3.atBottomCenterOf(point));
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(smith,smithBody,fixture.level.getGameTime());
+                helper.assertTrue(fixture.level.addFreshEntity(smithBody),"The original native blacksmith has a real local body");
+                smith.presenceEntityId=smithBody.getUUID();
+                // Direct individual decision controls use the real clock and recipe owner;
+                // actual scheduler cadence is a separate existing queue acceptance.
+                for(int i=0;i<6;i++)step.invoke(null,server,fixture.data,ledger,smith,cycle);
+                var products=ledger.lots().stream().filter(l->l.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.FIXED_PRICE)
+                        .map(l->ItemStack.parseOptional(server.registryAccess(),l.stack)).toList();
+                helper.assertTrue(products.size()==2&&products.stream().anyMatch(s->s.is(Items.IRON_SWORD))
+                        &&products.stream().anyMatch(s->s.is(Items.IRON_PICKAXE)),"Two different actual registered native recipes completed from paid finite stock");
+                helper.assertTrue(business.stock().get(CityLifeState.Good.IRON_INGOT)==3&&business.stock().get(CityLifeState.Good.STICK)==5
+                        &&smith.marketGold==954&&fixture.state.totalGold()+smith.marketGold==money,
+                        "Five ingots and three sticks consumed; 46 gold moved into the actual company without minting money");
+                var active=com.huntersandgates.citylife.ForgePresentation.class.getDeclaredField("ACTIVE");active.setAccessible(true);
+                var sequences=(Map<?,?>)active.get(null);
+                helper.assertTrue(sequences.containsKey(smithBody),"Completed production schedules visible work for the original loaded blacksmith");
+                com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
+                helper.assertTrue(sequences.containsKey(smithBody),"A native swing and sound/particle presentation leave a bounded continuation");
+                smithBody.setPos(Vec3.atBottomCenterOf(fixture.hotel.entrance()));
+                com.huntersandgates.citylife.ForgePresentation.tick(smithBody);
+                helper.assertTrue(!sequences.containsKey(smithBody),"Leaving the actual workshop cancels remaining visual swings");
+                var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());
+                helper.assertTrue(restored.hg$getServices().cityLife().property(workshop).owner().id().equals(worker.id())
+                        &&restored.hg$getServices().cityLife().business(workshop).stock().equals(business.stock())
+                        &&restored.hg$getServices().commerce().lots().stream().filter(l->l.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.FIXED_PRICE).count()==2,
+                        "Private deed, remaining finite supply and original products survive native save/load");
+            }finally{if(smithBody!=null)smithBody.discard();fixture.data.allHunterProfiles().remove(smith);}
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    public static void staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var source=TestHunters.unawakened(helper);var buyer=TestHunters.unawakened(helper)){
+            var server=fixture.level.getServer();var services=SocietyServices.state(server);
+            var ledger=services.commerce();long cycle=fixture.data.getSimulationCycle();
+            var seller=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),null,"Consigning Hunter","E","Fighter");
+            seller.level=1;seller.potential=50;seller.awakeningPower=100;seller.powerCeiling=500;seller.marketGold=1000;seller.markIndependent();
+            com.nexshey.huntersociety.hunter.HunterProgressionRules.recalculatePower(seller);
+            fixture.data.putHunterProfile(seller);
+            try{
+                var life=services.life();
+                life.enroll(seller.hunterId,com.huntersandgates.society.life.LifeState.Career.HUNTER,com.huntersandgates.society.life.LifeState.Specialty.FRONTLINE,"Test consignment",false,25,false,cycle,0,0);
+                life.observe(seller.hunterId,cycle,0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.AVAILABLE);
+                var sword=new ItemStack(Items.IRON_SWORD);sword.setDamageValue(7);
+                sword.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Real consigned sword"));
+                source.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,sword.copy());
+                var acquired=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(source.player,fixture.data,ledger,1,3);
+                helper.assertTrue(acquired.ok()&&com.huntersandgates.society.commerce.CommerceService.buyFixedPriceHunter(server,fixture.data,ledger,seller.hunterId,acquired.id(),1).ok()
+                        &&com.huntersandgates.society.commerce.CommerceService.claimProceeds(source.player,fixture.data,ledger).ok()
+                        &&com.huntersandgates.society.commerce.CommerceService.openHunterFixedPrice(server,fixture.data,ledger,seller.hunterId,acquired.id()).ok(),
+                        "The counter stock originates in an actual native Hunter-owned lot");
+                buyer.state().golds=1_000_000_000_000L;
+                var point=fixture.workshop.entrance().relative(Direction.SOUTH,2);
+                fixture.level.setBlock(point.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                fixture.level.setBlock(point,Blocks.AIR.defaultBlockState(),3);fixture.level.setBlock(point.above(),Blocks.AIR.defaultBlockState(),3);
+                buyer.player.setPos(Vec3.atBottomCenterOf(point));
+                helper.assertTrue(!com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id()).open(),"An empty building is not an operating counter");
+                var worker=fixture.state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
+                helper.assertTrue(fixture.state.employ(worker.id(),fixture.workshop.id()),"A real existing civilian is employed by the workshop");
+                // Disposable fixture establishes the saved arrival/work checkpoint and an actual local native body;
+                // this test does not certify the separate commuting scheduler.
+                var location=CityLifeState.Civilian.class.getDeclaredField("location");location.setAccessible(true);location.set(worker,fixture.workshop.id());
+                var routine=CityLifeState.Civilian.class.getDeclaredField("routine");routine.setAccessible(true);routine.set(worker,CityLifeState.Routine.WORKING);
+                var body=EntityType.VILLAGER.create(fixture.level);body.setUUID(worker.id());body.setNoAi(true);body.setNoGravity(true);
+                body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);body.setPos(Vec3.atBottomCenterOf(point));
+                helper.assertTrue(fixture.level.addFreshEntity(body),"The assigned employee has a real loaded body");
+                var view=com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id());
+                helper.assertTrue(view.open()&&view.rows().size()==1&&view.rows().getFirst().title().equals("Real consigned sword")&&view.token()!=null,"Only the exact local Hunter listing appears");
+                long balance=PlayerGuildFunds.balance(buyer.player),price=view.rows().getFirst().totalPrice(),hunterGold=seller.marketGold;
+                helper.assertTrue(!com.huntersandgates.citylife.CityEquipmentCounter.purchase(source.player,view.token(),0).ok(),"Foreign player cannot use the quote");
+                life.observe(seller.hunterId,cycle,0,0,true,false,1,com.huntersandgates.society.life.LifeState.Routine.AVAILABLE);
+                helper.assertTrue(!com.huntersandgates.citylife.CityEquipmentCounter.purchase(buyer.player,view.token(),0).ok()&&PlayerGuildFunds.balance(buyer.player)==balance,"Changed consignment region fails without debit");
+                life.observe(seller.hunterId,cycle,0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.AVAILABLE);
+                var staffed=com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id());
+                routine.set(worker,CityLifeState.Routine.HOME);
+                helper.assertTrue(!com.huntersandgates.citylife.CityEquipmentCounter.purchase(buyer.player,staffed.token(),0).ok()&&PlayerGuildFunds.balance(buyer.player)==balance,"Employee going off duty invalidates checkout");
+                routine.set(worker,CityLifeState.Routine.WORKING);
+                var fresh=com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id());
+                buyer.player.setPos(Vec3.atBottomCenterOf(fixture.hotel.entrance()));
+                helper.assertTrue(!com.huntersandgates.citylife.CityEquipmentCounter.purchase(buyer.player,fresh.token(),0).ok()&&PlayerGuildFunds.balance(buyer.player)==balance,"Leaving the actual counter invalidates checkout");
+                buyer.player.setPos(Vec3.atBottomCenterOf(point));
+                var finalQuote=com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id());
+                helper.assertTrue(com.huntersandgates.citylife.CityEquipmentCounter.purchase(buyer.player,finalQuote.token(),0).ok()
+                        &&!com.huntersandgates.citylife.CityEquipmentCounter.purchase(buyer.player,finalQuote.token(),0).ok()
+                        &&PlayerGuildFunds.balance(buyer.player)==balance-price,"One native price is paid; the one-use quote cannot replay");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimLot(buyer.player,fixture.data,ledger,acquired.id()).ok()
+                        &&ItemStack.matches(sword,buyer.player.getMainHandItem())&&ledger.payments().size()==1
+                        &&ledger.payments().getFirst().owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.hunter(seller.hunterId)),
+                        "Claim returns the original component-bearing item and actual NPC seller owns the sole payable");
+                com.huntersandgates.society.commerce.CommerceService.advance(server,fixture.data,ledger,cycle,8);
+                helper.assertTrue(seller.marketGold==hunterGold+price&&ledger.payments().isEmpty(),"Native seller wallet receives the exact sale once");
+                helper.assertTrue(com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id()).rows().isEmpty(),"Counter does not create replacement stock after purchase");
+            }finally{fixture.data.allHunterProfiles().remove(seller);}
+        }helper.succeed();
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
@@ -519,6 +850,329 @@ public final class NativeSocietyCityLifeGameTests {
             helper.assertTrue(restored.hg$getServices().cityLife().incident(incident).workers().equals(event.workers()),"Real responder identities and completed disaster outcome survive the native checkpoint");
         }helper.succeed();
     }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void historicalMemorialUsesRealParkBlocksAndDoesNotOverwrite(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,FacilityKind.PARK)){
+            var park=InfrastructureServer.planFor(fixture.level).orElseThrow().facilities().stream()
+                    .filter(f->f.kind()==FacilityKind.PARK).findFirst().orElseThrow();
+            long seed=7L;
+            UUID region=com.huntersandgates.history.CivicChronicleSource.countryRegion(seed,park.countryId());
+            var history=com.huntersandgates.history.WorldChronicle.existingWorld(seed,10,
+                    com.huntersandgates.history.WorldChronicle.Era.ESTABLISHED,List.of(region));
+            UUID incident=UUID.randomUUID();
+            var sourceType=com.huntersandgates.history.CityChronicleSource.IncidentType.FIRE;
+            var closedStage=com.huntersandgates.history.CityChronicleSource.Stage.CLOSED;
+            var closure=com.huntersandgates.history.CityChronicleSource.closureId(incident);
+            var placement=Class.forName("com.huntersandgates.citylife.CityHistoryRuntime").getDeclaredMethod(
+                    "placeMemorial",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,
+                    com.huntersandgates.history.WorldChronicle.class,UUID.class,UUID.class,CityLifeState.IncidentKind.class,long.class);
+            placement.setAccessible(true);
+            BlockPos pos=new BlockPos(park.footprint().minX()+7,park.groundY()+1,park.footprint().minZ()+7);
+            BlockPos sign=pos.above();
+            // Deliberately supplied test geometry and closed-incident input, not a claim of generated or played history.
+            fixture.level.setBlock(pos.below(),com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(
+                    park,pos.getX(),pos.getY()-1,pos.getZ()),3);
+            fixture.level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(sign,Blocks.AIR.defaultBlockState(),3);
+            java.util.function.BooleanSupplier place=()->{
+                try{return ((com.huntersandgates.history.CityChronicleSource.Update)placement.invoke(null,
+                        fixture.level,fixture.state,park,history,region,closure,CityLifeState.IncidentKind.FIRE,12L)).changed();}
+                catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+            };
+            helper.assertTrue(!place.getAsBoolean()&&fixture.level.getBlockState(pos).isAir(),"No native closure, no memorial");
+            UUID root=CityChronicleSource.rootId(incident,sourceType);
+            helper.assertTrue(history.enqueue(new WorldChronicle.Event(root,10,region,
+                    WorldChronicle.Kind.CITY_FIRE_REPORTED,WorldChronicle.Origin.COMMITTED,
+                    WorldChronicle.Visibility.PUBLIC,List.of(),List.of()))==WorldChronicle.Offer.QUEUED,
+                    "Disposable public city report queued");
+            helper.assertTrue(history.enqueue(new WorldChronicle.Event(closure,11,region,
+                    WorldChronicle.Kind.CITY_CLOSED_OBSERVED,WorldChronicle.Origin.COMMITTED,
+                    WorldChronicle.Visibility.PUBLIC,List.of(),List.of(root)))==WorldChronicle.Offer.QUEUED,
+                    "Disposable closure queued, not archived");
+            helper.assertTrue(!place.getAsBoolean()&&fixture.level.getBlockState(pos).isAir()&&
+                    fixture.level.getBlockState(sign).isAir(),"Pending evidence cannot authorize any physical memorial blocks");
+            helper.assertTrue(history.drain(1).recorded()==1&&!place.getAsBoolean()&&
+                    fixture.level.getBlockState(pos).isAir()&&fixture.level.getBlockState(sign).isAir(),
+                    "An archived report without an archived closure cannot place a memorial");
+            helper.assertTrue(history.drain(1).recorded()==1,"Closure now has its archived causal parent");
+            com.huntersandgates.history.CityChronicleSource.incident(history,incident,region,sourceType,closedStage,true,11);
+            fixture.level.setBlock(pos,Blocks.GOLD_BLOCK.defaultBlockState(),3);
+            helper.assertTrue(!place.getAsBoolean()&&fixture.level.getBlockState(pos).is(Blocks.GOLD_BLOCK),
+                    "Existing replacement block is preserved");
+            fixture.level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+            var occupant=EntityType.HUSK.create(fixture.level);occupant.setNoAi(true);occupant.setNoGravity(true);
+            occupant.setPos(Vec3.atBottomCenterOf(pos));fixture.level.addFreshEntity(occupant);
+            helper.assertTrue(!place.getAsBoolean()&&fixture.level.getBlockState(pos).isAir(),"Living body prevents placement");
+            occupant.discard();
+            helper.assertTrue(place.getAsBoolean()&&fixture.level.getBlockState(pos).is(Blocks.POLISHED_DEEPSLATE)&&
+                    fixture.level.getBlockEntity(sign) instanceof net.minecraft.world.level.block.entity.SignBlockEntity plaque&&
+                    plaque.isWaxed()&&plaque.getFrontText().getMessage(1,false).getString().equals("City fire"),
+                    "Actual public park memorial has a stone pedestal and waxed readable inscription");
+            int count=history.archivedCount();
+            helper.assertTrue(!place.getAsBoolean()&&history.archivedCount()==count,"Existing memorial cannot duplicate its receipt");
+            var restored=com.huntersandgates.history.ChronicleCodec.decode(com.huntersandgates.history.ChronicleCodec.encode(history));
+            helper.assertTrue(restored.retainedEvent(com.huntersandgates.history.CityChronicleSource.identity(
+                    park.identity(),com.huntersandgates.history.WorldChronicle.Kind.CITY_MEMORIAL_INSTALLED)).isPresent(),
+                    "Actual block placement receipt survives history serialization");
+            fixture.level.setBlock(sign,Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void individualHunterMemorialKeepsExactNameAndSeparateParkSlots(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,FacilityKind.PARK)){
+            var park=InfrastructureServer.planFor(fixture.level).orElseThrow().facilities().stream()
+                    .filter(f->f.kind()==FacilityKind.PARK).findFirst().orElseThrow();
+            long seed=7L;
+            UUID region=com.huntersandgates.history.CivicChronicleSource.countryRegion(seed,park.countryId());
+            var history=com.huntersandgates.history.WorldChronicle.existingWorld(seed,10,
+                    com.huntersandgates.history.WorldChronicle.Era.ESTABLISHED,List.of(region));
+            UUID hunter=UUID.randomUUID(),other=UUID.randomUUID();
+            var civic=SocietyServices.state(fixture.level.getServer()).civic();
+            // Explicit fixture identities: drive the real civic retirement/death publisher,
+            // without pretending a native battle occurred in this test.
+            civic.bindHistoryFactPublisher(fact -> history.observe(com.huntersandgates.history.CivicHistoryFacts.event(fact,seed)));
+            civic.observe(hunter,false,"Mira Vale",0,"A",
+                    com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,10);
+            civic.observe(hunter,false,"Mira Vale",0,"A",
+                    com.huntersandgates.society.civic.CivicState.LicenseStatus.DECEASED,11);
+            var death=history.snapshot().events().stream().filter(e->e.kind()==
+                    com.huntersandgates.history.WorldChronicle.Kind.HUNTER_DECEASED&&e.subjects().equals(List.of(hunter)))
+                    .findFirst().orElseThrow();
+            helper.assertTrue(civic.memorial(hunter).name().equals("Mira Vale"),"Real civic owner preserves disclosed name");
+            var placement=Class.forName("com.huntersandgates.citylife.CityHistoryRuntime").getDeclaredMethod(
+                    "placeHunterMemorial",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,
+                    com.huntersandgates.history.WorldChronicle.class,UUID.class,UUID.class,UUID.class,String.class,int.class,long.class);
+            placement.setAccessible(true);
+            BlockPos recovery=new BlockPos(park.footprint().minX()+7,park.groundY()+1,park.footprint().minZ()+7);
+            BlockPos named=new BlockPos(park.footprint().maxX()-7,park.groundY()+1,park.footprint().minZ()+7);
+            fixture.level.setBlock(recovery,Blocks.GOLD_BLOCK.defaultBlockState(),3);
+            fixture.level.setBlock(named.below(),com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(
+                    park,named.getX(),named.getY()-1,named.getZ()),3);
+            fixture.level.setBlock(named,Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(named.above(),Blocks.AIR.defaultBlockState(),3);
+            java.util.function.Function<String,Boolean> place=name->{
+                try{return ((com.huntersandgates.history.CityChronicleSource.Update)placement.invoke(null,
+                        fixture.level,fixture.state,park,history,region,hunter,death.id(),name,0,12L)).changed();}
+                catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+            };
+            helper.assertTrue(!place.apply("Anonymous Hunter")&&fixture.level.getBlockState(named).isAir(),
+                    "Anonymous or invalid inscription cannot place a named monument");
+            helper.assertTrue(place.apply("Mira Vale")&&fixture.level.getBlockState(named).is(Blocks.POLISHED_DEEPSLATE)&&
+                    fixture.level.getBlockEntity(named.above()) instanceof net.minecraft.world.level.block.entity.SignBlockEntity plaque&&
+                    plaque.isWaxed()&&plaque.getFrontText().getMessage(1,false).getString().equals("Mira Vale")&&
+                    plaque.getBackText().getMessage(1,false).getString().equals("Mira Vale")&&
+                    fixture.level.getBlockState(recovery).is(Blocks.GOLD_BLOCK),
+                    "Actual waxed named memorial preserves the independent city remembrance corner");
+            helper.assertTrue(!place.apply("Mira Vale"),"Repeat placement does not create a duplicate");
+            civic.observe(other,false,"Hidden Hunter",0,"A",
+                    com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE,10);
+            civic.conceal(other,true);
+            civic.observe(other,false,"Hidden Hunter",0,"A",
+                    com.huntersandgates.society.civic.CivicState.LicenseStatus.DECEASED,12);
+            helper.assertTrue(history.snapshot().events().stream().noneMatch(e->e.subjects().contains(other)),
+                    "Concealed civic death does not supply public memorial evidence");
+            var restored=com.huntersandgates.history.ChronicleCodec.decode(com.huntersandgates.history.ChronicleCodec.encode(history));
+            helper.assertTrue(restored.retainedEvent(com.huntersandgates.history.HunterMemorialSource.receiptId(hunter)).isPresent(),
+                    "Physical individual memorial receipt survives codec reload");
+            fixture.level.setBlock(named.above(),Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(named,Blocks.AIR.defaultBlockState(),3);
+            fixture.level.setBlock(recovery,Blocks.AIR.defaultBlockState(),3);
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void sponsoredReconstructionPaysActualWorkshopAndRestoresOneBlock(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+            actor.state().golds=100;
+            var level=fixture.level;long cycle=CityLifeService.cycle(level.getServer());
+            BlockPos point=fixture.workshop.entrance().relative(Direction.SOUTH,4);
+            level.setBlock(point,Blocks.BRICKS.defaultBlockState(),3);
+            CityReconstruction.observe(level,List.of(point)); // Explicit retained original-block fixture.
+            level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            var job=fixture.state.repairs().stream().filter(j->j.facility().equals(fixture.workshop.id())).findFirst().orElseThrow();
+            actor.player.setPos(Vec3.atBottomCenterOf(point.offset(2,0,0)));
+            var prepare=CityReconstruction.class.getDeclaredMethod("sponsorTarget",ServerLevel.class,CityLifeState.class,
+                    CityLifeState.RepairJob.class,long.class);prepare.setAccessible(true);
+            var target=prepare.invoke(null,level,fixture.state,job,cycle+1);
+            helper.assertTrue(target!=null,"Actual loaded original-block repair is eligible");
+            var sponsor=CityReconstruction.class.getDeclaredMethod("sponsor",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,target.getClass(),long.class);sponsor.setAccessible(true);
+            long wallet=PlayerGuildFunds.balance(actor.player),treasury=fixture.state.publicBalance(0),
+                    cityGold=fixture.state.totalGold(),provider=fixture.state.business(fixture.workshop.id()).cash();
+            var occupied=EntityType.HUSK.create(level);occupied.setNoAi(true);occupied.setNoGravity(true);
+            occupied.setPos(Vec3.atBottomCenterOf(point));level.addFreshEntity(occupied);
+            helper.assertTrue(!(boolean)sponsor.invoke(null,actor.player,fixture.state,target,cycle+1)&&
+                    PlayerGuildFunds.balance(actor.player)==wallet&&level.getBlockState(point).isAir()&&job.restored()==0,
+                    "Occupied repair fails and refunds the exact native payment");
+            occupied.discard();
+            helper.assertTrue((boolean)sponsor.invoke(null,actor.player,fixture.state,target,cycle+1)&&
+                    level.getBlockState(point).is(Blocks.BRICKS)&&job.restored()==1&&job.complete()&&
+                    PlayerGuildFunds.balance(actor.player)==wallet-1&&fixture.state.publicBalance(0)==treasury&&
+                    fixture.state.totalGold()==cityGold+1&&fixture.state.business(fixture.workshop.id()).cash()==provider+1,
+                    "One real sponsored block restoration transfers exact native gold and preserves public treasury");
+            helper.assertTrue(!(boolean)sponsor.invoke(null,actor.player,fixture.state,target,cycle+1)&&
+                    PlayerGuildFunds.balance(actor.player)==wallet-1,"Stale repair cannot spend or restore twice");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void sponsoredCivilianTreatmentPaysActualClinicAndPreservesEvacuation(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+            actor.state().golds=100;
+            var level=fixture.level;long cycle=CityLifeService.cycle(level.getServer());
+            var person=fixture.state.civilians().iterator().next();
+            var hospital=fixture.hospital;
+            // Explicit disposable patient/incident setup, no fabricated player rescue credit.
+            setCityField(person,"location",hospital.id());
+            setCityField(person,"routine",CityLifeState.Routine.SHELTERED);
+            setCityField(person,"health",8);
+            setCityField(person,"recoveryUntil",cycle);
+            UUID id=UUID.randomUUID();
+            BlockPos pos=new BlockPos(hospital.footprint().minX()+6,hospital.groundY()+1,hospital.footprint().minZ()+6);
+            var incident=fixture.state.reportIncident(id,CityLifeState.IncidentKind.FIRE,0,0,"disposable-care-fixture",
+                    new CityLifeState.Position(pos.getX(),pos.getY(),pos.getZ()),cycle);
+            setCityField(incident,"hospital",hospital.id());setCityField(incident,"status",CityLifeState.IncidentStatus.RESPONDING);
+            var affected=CityLifeState.Incident.class.getDeclaredField("affected");affected.setAccessible(true);
+            @SuppressWarnings("unchecked") var set=(java.util.Set<UUID>)affected.get(incident);set.add(person.id());
+            for(int x=0;x<=4;x++)for(int y=0;y<=2;y++)level.setBlock(pos.offset(x,y,0),Blocks.AIR.defaultBlockState(),3);
+            var patient=EntityType.VILLAGER.create(level);
+            patient.setUUID(person.id());patient.setNoAi(true);patient.setNoGravity(true);
+            patient.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+            patient.setPos(Vec3.atBottomCenterOf(pos));patient.setHealth(8);
+            helper.assertTrue(level.addFreshEntity(patient),"Original loaded civilian body joins");
+            actor.player.setPos(Vec3.atBottomCenterOf(pos.offset(3,0,0)));
+            var prepare=CityLifeService.class.getDeclaredMethod("aidTarget",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,CityLifeState.Incident.class,long.class);prepare.setAccessible(true);
+            var target=prepare.invoke(null,actor.player,fixture.state,incident,cycle);
+            helper.assertTrue(target!=null,"Actual arrived injured patient within line of sight is eligible");
+            var sponsor=CityLifeService.class.getDeclaredMethod("sponsorCivilianCare",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,target.getClass(),long.class);sponsor.setAccessible(true);
+            long wallet=PlayerGuildFunds.balance(actor.player),treasury=fixture.state.publicBalance(0),cash=fixture.state.business(hospital.id()).cash(),
+                    oldGold=person.gold(),cityGold=fixture.state.totalGold();
+            helper.assertTrue((boolean)sponsor.invoke(null,actor.player,fixture.state,target,cycle)&&
+                    patient.getHealth()==12&&person.health()==12&&person.routine()==CityLifeState.Routine.SHELTERED&&
+                    PlayerGuildFunds.balance(actor.player)==wallet-8&&fixture.state.business(hospital.id()).cash()==cash+8&&
+                    fixture.state.publicBalance(0)==treasury&&person.gold()==oldGold&&fixture.state.totalGold()==cityGold+8,
+                    "Real civilian care increases actual health and transfers only the sponsor's native gold");
+            helper.assertTrue(!(boolean)sponsor.invoke(null,actor.player,fixture.state,target,cycle)&&
+                    PlayerGuildFunds.balance(actor.player)==wallet-8&&patient.getHealth()==12,
+                    "Existing native recovery deadline prevents repeated paid care");
+            patient.discard();
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    public static void rescueUsesExactNativeCivilianJourneyAndSafeArrival(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+            var level=fixture.level;var server=level.getServer();long cycle=CityLifeService.cycle(server);
+            actor.state().golds=100;
+            var person=fixture.state.civilians().stream().filter(c->c.home().equals(fixture.apartment.id())).findFirst().orElseThrow();
+            setCityField(person,"location",fixture.apartment.id());
+            setCityField(person,"routine",CityLifeState.Routine.EVACUATING);
+            setCityField(person,"health",8);
+            setCityField(person,"nextTravelTick",0L);
+            var start=fixture.apartment.entrance();var finish=fixture.hospital.entrance();
+            UUID incidentId=UUID.randomUUID();
+            // A disposable chronology tracks the exact native ticket, not an invented completion.
+            UUID region=com.huntersandgates.history.CivicChronicleSource.countryRegion(7L,0);
+            var history=WorldChronicle.existingWorld(7L,cycle,WorldChronicle.Era.ESTABLISHED,List.of(region));
+            var root=CityChronicleSource.rootId(incidentId,CityChronicleSource.IncidentType.GATE_BREAK);
+            var type=StoryObjectives.Type.CIVILIAN_RESCUE;
+            UUID player=actor.player.getUUID();
+            var incident=fixture.state.reportIncident(incidentId,CityLifeState.IncidentKind.GATE_BREAK,0,0,"disposable-rescue-fixture",
+                    new CityLifeState.Position(start.getX(),start.getY(),start.getZ()),cycle);
+            setCityField(incident,"status",CityLifeState.IncidentStatus.EVACUATING);
+            setCityField(incident,"hospital",fixture.hospital.id());
+            setCityField(incident,"shelter",fixture.hotel.id());
+            helper.assertTrue(CityChronicleSource.incident(history,incidentId,region,CityChronicleSource.IncidentType.GATE_BREAK,
+                    CityChronicleSource.Stage.EVACUATING,false,cycle).changed()&&
+                    StoryObjectives.accept(history,player,root,type,cycle)==WorldChronicle.Result.ADDED,
+                    "Explicit player acceptance of the fixture incident before actual native booking");
+            var affected=CityLifeState.Incident.class.getDeclaredField("affected");affected.setAccessible(true);
+            @SuppressWarnings("unchecked") var ids=(java.util.Set<UUID>)affected.get(incident);ids.add(person.id());
+            var transport=SocietyServices.state(server).transport();
+            transport.register(new TransportState.Route("fixture/evacuation_walk",fixture.apartment.id(),fixture.hospital.id(),
+                    TransportState.Mode.WALK,0,160,0,1,1,TransportState.ServiceStatus.READY,"explicit_native_rescue_fixture",List.of()));
+            for(var pos:List.of(start,finish))for(int x=0;x<=4;x++)for(int y=0;y<=2;y++)
+                level.setBlock(pos.offset(x,y,0),Blocks.AIR.defaultBlockState(),3);
+            var body=EntityType.VILLAGER.create(level);body.setUUID(person.id());body.setNoAi(true);body.setNoGravity(true);
+            body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+            body.setPos(Vec3.atBottomCenterOf(start));body.setHealth(8);
+            helper.assertTrue(level.addFreshEntity(body),"The actual original civilian body is present at the source");
+            actor.player.setPos(Vec3.atBottomCenterOf(start.offset(3,0,0)));
+            var prepare=CityLifeService.class.getDeclaredMethod("rescueTarget",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,CityLifeState.Incident.class);prepare.setAccessible(true);
+            var target=prepare.invoke(null,actor.player,fixture.state,incident);
+            helper.assertTrue(target!=null,"Nearby affected living civilian is eligible for real dispatch");
+            var dispatch=CityLifeService.class.getDeclaredMethod("dispatchRescue",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,target.getClass());dispatch.setAccessible(true);
+            long wallet=PlayerGuildFunds.balance(actor.player),civilianGold=person.gold();
+            var trip=(TransportState.Trip)dispatch.invoke(null,actor.player,fixture.state,target);
+            helper.assertTrue(trip!=null&&trip.actor().id().equals(person.id())&&trip.id().equals(person.trip())&&
+                    trip.purpose()==TransportState.Purpose.EMERGENCY&&trip.destination().equals(fixture.hospital.id())&&
+                    PlayerGuildFunds.balance(actor.player)==wallet&&person.gold()==civilianGold&&trip.paid()==0,
+                    "Dispatch books the exact civilian through the ordinary free emergency route, not a second ticket");
+            helper.assertTrue(prepare.invoke(null,actor.player,fixture.state,incident)==null,"A booked civilian cannot be dispatched again");
+            var claim=new com.huntersandgates.history.StoryObjectives.RescueTicket(person.id(),trip.id(),
+                    com.huntersandgates.history.StoryObjectives.rescueDestination(trip.destination()));
+            var confirm=CityLifeService.class.getDeclaredMethod("rescueArrival",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,CityLifeState.Incident.class,com.huntersandgates.history.StoryObjectives.RescueTicket.class);
+            confirm.setAccessible(true);
+            helper.assertTrue(StoryObjectives.rescueDispatched(history,player,root,claim,cycle)==WorldChronicle.Result.ADDED&&
+                    StoryObjectives.status(history,player,root,type)==StoryObjectives.Status.DISPATCHED,
+                    "Real booked ticket is recorded privately as dispatched, never completed");
+            var dispatchSave=load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            ((ChronicleCarrier)(Object)dispatchSave).hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+            var dispatchReload=load(dispatchSave.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            var dispatchHistory=((ChronicleCarrier)(Object)dispatchReload).hg$getChronicleSnapshot().chronicle();
+            var dispatchServices=((SocietyServicesCarrier)(Object)dispatchReload).hg$getServices();
+            helper.assertTrue(dispatchServices!=null&&dispatchServices.cityLife().civilian(person.id()).trip().equals(trip.id())&&
+                    dispatchServices.transport().trips().stream().anyMatch(t->t.id().equals(trip.id()))&&
+                    StoryObjectives.rescueTicket(dispatchHistory,player,root).orElseThrow().equals(claim),
+                    "Actual transformed native save retains the matching city, transport and private dispatch receipt together");
+            helper.assertTrue(!(boolean)confirm.invoke(null,actor.player,fixture.state,incident,claim)&&
+                    !com.huntersandgates.transport.service.TransportService.completeWalk(server,trip.actor(),trip.id()),
+                    "A reservation and an actor at the wrong physical stop cannot complete evacuation");
+            // Explicit fixture relocation exercises the existing real arrival predicate; this is not proof of walked routing.
+            body.setPos(Vec3.atBottomCenterOf(finish));
+            actor.player.setPos(Vec3.atBottomCenterOf(finish.offset(3,0,0)));
+            helper.assertTrue(com.huntersandgates.transport.service.TransportService.completeWalk(server,trip.actor(),trip.id()),
+                    "Native arrival predicate accepts the original living civilian at the exact destination");
+            var update=CityLifeService.class.getDeclaredMethod("updateTrip",net.minecraft.server.MinecraftServer.class,
+                    CityLifeState.class,CityLifeState.Civilian.class);update.setAccessible(true);
+            update.invoke(null,server,fixture.state,person);
+            helper.assertTrue(person.trip()==null&&person.location().equals(fixture.hospital.id())&&
+                    person.routine()==CityLifeState.Routine.SHELTERED,"Native civilian owner records actual arrival");
+            helper.assertTrue((boolean)confirm.invoke(null,actor.player,fixture.state,incident,claim),
+                    "Player beside the original living body can confirm its retained arrived ticket");
+            var incorrect=new com.huntersandgates.history.StoryObjectives.RescueTicket(person.id(),UUID.randomUUID(),claim.destination());
+            helper.assertTrue(!(boolean)confirm.invoke(null,actor.player,fixture.state,incident,incorrect),"Unrelated journey never qualifies");
+            helper.assertTrue(StoryObjectives.rescueArrived(history,player,root,claim,cycle)==WorldChronicle.Result.ADDED&&
+                    StoryObjectives.rescueArrived(history,player,root,claim,cycle)==WorldChronicle.Result.CONFLICT,
+                    "After the native arrival predicate passes, exactly one private completion is recorded");
+            var completedSave=load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            ((ChronicleCarrier)(Object)completedSave).hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+            var completedReload=load(completedSave.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            var completedHistory=((ChronicleCarrier)(Object)completedReload).hg$getChronicleSnapshot().chronicle();
+            var completedServices=((SocietyServicesCarrier)(Object)completedReload).hg$getServices();
+            var recoveredPerson=completedServices.cityLife().civilian(person.id());
+            helper.assertTrue(recoveredPerson.trip()==null&&recoveredPerson.location().equals(fixture.hospital.id())&&
+                    recoveredPerson.routine()==CityLifeState.Routine.SHELTERED&&
+                    StoryObjectives.status(completedHistory,player,root,type)==StoryObjectives.Status.COMPLETED&&
+                    completedHistory.publicPage(0,128).stream().noneMatch(e->e.kind().name().startsWith("STORY_")),
+                    "Native shelter outcome and private completion survive one combined save without public identity leakage");
+            actor.player.setPos(Vec3.atBottomCenterOf(start));
+            helper.assertTrue(!(boolean)confirm.invoke(null,actor.player,fixture.state,incident,claim),"Remote confirmation never qualifies");
+            body.discard();
+        }helper.succeed();
+    }
+
+    private static void setCityField(Object target,String name,Object value)throws Exception{
+        var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);
+    }
+
     static final class Fixture implements AutoCloseable{
         final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;

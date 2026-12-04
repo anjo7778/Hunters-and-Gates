@@ -1,22 +1,62 @@
-# Phase 4 - combined acceptance and delivery
+# Phase 4 final integration - candidate, not published
 
-Current continuation, December 3, 2026: finish Phase 4.1-4.18 through the reviewed
-source merge, immutable publication and separate installed-pack activation.
-The previous Phase 4 source passed all eleven gates, including its complete
-1,376-check/58-capture journey. The first combination with current Sans passed
-ten of twelve jobs; its native return assertion and taxi checkpoint failed.
-The return fixture now remains inside its arena and has an actual obstructed-return
-negative plus fresh safe positive: eight affected native cases pass, with three
-registered affected cases passing without Society. The unchanged-physics focused
-bus/taxi replay passes 363 checks and 21 captures. These are component results;
-the updated combined twelve-job gate and actual new-pack delivery remain required.
-See [the follow-up evidence](docs/PHASE4_A24D_FAILURE_FOLLOWUP.md) and
-[the integration scope](docs/PHASE4_MAIN_AFC_INTEGRATION.md).
-The historical handoffs below describe superseded checkpoints, not the next action.
-Current main's immutable Sans alpha.1, active pack pins and guide are preserved.
-The six paused power workers remain paused.
+Phase 4 remains the active completion task. PR #52 is not merged or accepted.
+The previous candidate at 0eaeff54 retained the current published Sans alpha.1.
+Its native run failed three asynchronous fixture-readiness cases, and coastal
+endpoint preparation exceeded its unchanged 240-second step. The original
+reports remain preserved; passing components do not override these failures.
 
-## Current delivery: Sans 0.6.0-alpha.1
+Main advanced to 86bfb683 by merging Phase 6 during this acceptance attempt.
+The isolated integration preserves that work, the original native/payment and
+travel safety assertions, and the approved 75/78/90-minute complete journey
+bounds. The two readiness/endpoint component corrections require actual
+combined-source native/rendered acceptance. No alpha.2 publication, pack pin
+replacement or Test Studio activation is authorized by an incomplete test.
+
+The Phase 6 and earlier records below describe their named source checkpoints.
+They remain evidence and are not the acceptance receipt for this integration.
+
+# Phase 6 continuation — candidate, not released
+
+## Current Phase 6 acceptance checkpoint
+
+The active task remains **finish Phase 6**, target **0.6.0-alpha.2**, through
+source acceptance, immutable publication and separate managed-pack activation.
+[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190) remains in draft.
+The exact original `0ca29a8f` / `0ecd167e` combined trial is not accepted:
+Windows compilation failed its staff path filter; core NPC acquisition failed
+one altar approach observation; native-modern failed landmark completion and
+NPC Babylon target damage. The full journey completed its runtime and reopen,
+then failed strict verification because an earlier public aircraft had already
+left the native fleet before the save checkpoint. The original trial finished
+with seventeen passing and four failed execution leaves. Original reports and the detailed source-specific
+[completion status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) preserve those facts.
+Its runtime completion does not override the failed strict gate.
+
+The next source combines the reviewed Windows correction `5104bac2`, the
+bounded altar recheck and strict evidence validation, and failure-only landmark
+and Babylon observations. A reviewed verifier correction distinguishes
+actual aircraft identity through arrival from the later current fleet's exact
+save/reopen identity. A bounded read-only observation retains exact native path
+evidence for finite final stops whose display metadata is zero; ordinary
+arrival and finite-stop controls passed 64 focused Python tests. Purchased vehicle ownership and all paid-ticket checks
+remain required. Every native owner, target, geometry, clock and
+original acceptance bound remains authoritative. The assembled Python tooling
+passed 826 tests; this is separate from final-source native/rendered acceptance.
+Require all 21 final execution leaves, including both workshop providers, before
+merge. No alpha.2 publication or activation has occurred.
+
+Main has advanced through alpha.1 activation `c5a29912` and documentation/evidence
+`d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee`. The next source retains the exact
+active alpha.1 manifest and lock, all ten CF pins and six overrides, and the
+completed Sans release material below. Alpha.1 acceptance does not qualify
+Phase 6. Offline alpha.2 preparation is reconciled at `800057b1`; its actual
+published alpha.2 JAR hash/size remain mandatory before the separate activation.
+
+The earlier recovery record and preserved histories below apply to their named
+sources. Their previous active-pin and remaining-task statements are historical.
+
+## Delivered baseline: Sans 0.6.0-alpha.1
 
 The active managed release is **0.6.0-alpha.1**. Sans implementation is delivered
 through [source PR #165](https://github.com/anjo7778/Hunters-and-Gates/pull/165)
@@ -50,24 +90,210 @@ work in the [roadmap](docs/ROADMAP.md).
 The previous Phase 5 delivery record below is retained as historical release
 evidence. It is not the acceptance record for the current Sans release.
 
-## Historical Phase 4 handoffs
 
-# Phase 4 — finish acceptance, publication and activation
+## Earlier recovery checkpoint reconstructed on 2026-12-03
 
-## Current handoff to Codex — December 2, 2026
+This section was reconstructed after the execution environment reset from the
+restored source/evidence checkpoint `61f9a8aa850899b1bca3b346394b35ce9f839cc2`
+(tree `8c5d4635eb9b7777bbb2ef7275b0a8a854e2f855`), original retained reports
+and exact GitHub source/artifact records. It is a new status summary, not a
+claim that the lost local summary bytes were recovered.
 
-The user asked Codex to handle the remaining work. Start with
-[PHASE4_CODEX_HANDOFF.md](docs/PHASE4_CODEX_HANDOFF.md) on
-`checkpoint/phase4-codex-handoff-20261202`; it supersedes the historical pending
-state below. Canonical candidate `e5c9575` passed nine of eleven source jobs.
-The full normal journey reached metro boarding and failed the unchanged
-45-minute whole-fixture limit. The optional-Society test-fixture failure has a
-locally validated correction included here, together with read-only rolling
-boarding diagnostics and original failed-run evidence. No production metro fix
-has been demonstrated. The focused local replay was stopped during client
-loading for the user's handoff; it is interrupted, neither passed nor failed.
-Main and the active alpha.5 pack remain unchanged. Complete actual acceptance,
-publication and separate activation before calling Phase 4 finished.
+- Candidate addon: **0.6.0-alpha.2**. [PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190)
+  collects the combined candidate after original integration checkpoint
+  `779595a5a79f75ae678156d90376e2dbcc5beed4`. Component diagnostic passes remain
+  separate evidence; this combined source must pass its complete gates.
+- Active pack and published addon: **0.5.0-alpha.7**, with main at
+  `e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28` at this checkpoint. Preserve its ten
+  CurseForge pins and existing first-party pin until the separate release and
+  activation gates pass.
+- The restored working candidate includes the reviewed workshop default change
+  and component repairs. Neither restoration nor a component pass establishes
+  final combined-source, publication or installed-pack acceptance.
+
+## Evidence to continue from
+
+| Source | Observed result | Retained record |
+| --- | --- | --- |
+| `779595` | Both actual providers passed all six workshop process cuts; the separate combined powers trial failed. | [Restart](docs/evidence/phase6-workshop-restart-779595/receipt.json), [failed integration trial](docs/evidence/phase6-integration-trial-779595/receipt.json) |
+| `149a7e4c` | Default-on workshop source passed 55 required native cases on Linux and Windows, nine Windows checkpoint units, and six restart cuts on each provider. Its rendered client failed vault capture metadata after the real deposit. | [Workshop default](docs/evidence/phase6-workshop-default-149a7e4c/receipt.json), [original vault failure](docs/evidence/phase6-vault-capture-149a7e4c/receipt.json) |
+| `80a9b81f` | Corrected rendered client passed all three strict verifiers, 3,528 checks and 400 primary captures, including both genuine reconnect sequences. | [Original client evidence](docs/evidence/phase6-client-80a9b81f/receipt.json) |
+| `101069` / checkout `0af715ad` | Road occupancy source's actual native suite passed 605/605 and absence 402/402. | [Native road evidence](docs/evidence/phase6-road-native-101069/receipt.json) |
+| `407ecd30` / checkout `b9384e61` | Shrine reservation source's actual native suite passed 608/608 and absence 405/405. | [Native shrine evidence](docs/evidence/phase6-shrine-native-407ecd30/receipt.json) |
+| `1691583` | Strict coastal ferry component passed 179 checks, nine captures and real save/rejoin. Cold endpoint exploration took 236.398 seconds within the unchanged 240-second bound. The parallel rail component failed. | [Ferry originals and limits](docs/evidence/phase6-ferry-1691583/receipt.json) |
+| `8c88f00d` | Three actual embedded diagnostic collectors passed 18 tooling scenarios, including 2 MiB single-line stress and 1,024/1,025-character boundaries. This is Python tooling evidence, not native Windows qualification. | [Collector run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47153820244), original compact report blob `617729adc82608471f5e4ed5592c2762b6d06f27` |
+| `4719a744` | Dedicated genuine player, ordinary refusal and complete NPC-first acquisition/use/resale/reload each pass their strict native checks. Healthy return used zero injury-recovery cycles. | [Original NPC evidence](docs/evidence/phase6-npc-4719a744/receipt.json) |
+
+## Concrete remaining work
+
+1. Require the integrated NPC case to pass again. Source `4719a744` now passes
+   its complete original God kill/core/return, funded frame, two complete
+   native Society reloads, NPC-first ledger reload, ward, seven-cycle resale,
+   paid player claim and final cooldown/token/replay checks. Both full native
+   files preserve all 2,819 profiles within finite 64 MiB accounting and 8 MiB
+   compressed-file limits. Its healthy return used zero recovery cycles; the
+   conditional injured-return branch is not claimed as exercised. Earlier
+   `48c723c` failed the 16 MiB fixture reader and `ac0fd148` failed before melee
+   after one hit; those results stay failed. The integrated source adds only
+   bounded multiline formatting to the diagnostic's failed-guard snapshot.
+2. Finish the strict rail journey. Source `1691583` retained working native
+   door/clock observations but the observer drifted/fell during platform waiting.
+   The precise cause remains unproven. A test-only ordinary-crouch candidate is
+   pending; the full replay at `0b7851a`, [run 47158185570](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47158185570),
+   remains active at this checkpoint. Keep the original vehicle, travel
+   assertions and watchdogs.
+3. Integrate the reviewed component changes and require the final source's
+   complete native/absence, separate genuine player and NPC, two-provider
+   workshop, rendered client, city/modern journey and independent-order gates.
+   Preserve original failure artifacts and source-bound verifiers.
+4. Merge the passing reviewed source while leaving the active pack unchanged,
+   then create `release/huntersgates-v0.6.0-alpha.2` from exact reviewed main.
+   Keep main's entire tree stable while the release branch qualifies: the
+   publisher checks tree equality. The separate Phase 6 preflight/restart
+   workflows are not direct publisher dependencies and remain explicit gates.
+5. Use the actual published alpha.2 JAR's verified pin in a separate activation
+   change. Preserve the ten active CF archives, add reviewed Lost Cities, MTR
+   and Curios, and copy the exact Automobility/Simple Planes external records:
+   **13 CF + 2 external + 1 first-party = 16 installed archives**. Require
+   released-pack server compatibility and Windows update/rollback/repair before
+   activation. Studio 0.5.2 already ships byte-identical `packlib.py` and
+   `patch_automobility.py`; no new Studio build is required for this schema.
+
+See [current completion status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md),
+[workshop qualification](docs/PHASE6_NATIVE_WORKSHOP_RESTART.md),
+[modern repair limits](docs/PHASE6_MODERN_FIXTURE_REPAIRS.md) and
+[release instructions](docs/RELEASING.md). Physical input, visual polish and
+human visual acceptance remain separate from synthetic fixture evidence.
+
+## Historical records preserved from the restored checkpoint
+
+The sections below retain the earlier implementation and acceptance history.
+Their present-tense status, older version numbers, default-off policy and
+remaining-gate descriptions apply to those recorded sources; the current
+status above supersedes them without changing their original evidence.
+
+### Manhwa / Phase 2 / Phase 4 integration candidate — NOT RELEASED
+
+This frozen reconciliation combines stacked immersion a500e88ab65fdec504027bae947c993c68ef78f0 with main b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5. Preserve both acceptance histories. The retained 0.6.0-alpha.1 addon version is a development candidate only; no tag, publication, release or activation is authorized by this merge. See docs/MANHWA_CITY_INTEGRATION.md.
+
+#### Phase 2 continuation record from main
+
+### Current branch: Phase 2 continuation
+
+This branch continues combat, movement and appearance in PR #54. Start with
+[`docs/PHASE2_NEXT_CHAT_HANDOFF.md`](docs/PHASE2_NEXT_CHAT_HANDOFF.md) and the
+[source-specific development record](docs/PHASE2_COMBAT_MOVEMENT_APPEARANCE.md).
+Inspect the latest remote head and Actions results before editing. Phase 2 is
+not yet published or activated; the managed pack still selects `0.5.0-alpha.5`.
+
+The previous Phase 5 delivery record is retained below as historical release
+evidence. It is not the acceptance record for this branch's new source.
+
+### Phase 5 — historical release handoff and delivery guide
+
+#### Completed implementation and publication
+
+[Source PR #46](https://github.com/anjo7778/Hunters-and-Gates/pull/46) is merged.
+The release branch `release/huntersgates-v0.5.0-alpha.5` points to
+`e5af6e83639a168f9cc7299a0aeb35e7fe5e845d`, with tree
+`ee564a7654bd63ab2bfe09fdf94d4898c2318265`. This is exactly the verified
+candidate tree at `2281b764cdd2798c8d3dc84de77c1b27dc648867`.
+
+The [alpha.5 release](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.5.0-alpha.5)
+is published. [Release workflow 46819386983](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46819386983)
+passed all six prerequisite jobs and the publisher. The public JAR was
+downloaded and independently verified; the manifest and lock now select it.
+
+- Local verification passed **309 Java, 433 native, 281 optional-Society-absence,
+  467 city-native and 249 Python tests**, plus **76 required methods and
+  38 licensed assets**.
+- [Exact-head workflow 46817863029](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46817863029)
+  and [PR workflow 46817869670](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46817869670)
+  are fully green, including ordinary rendered, city native/rendered, both
+  generation-order seeds and the city-disabled control. Hosted core/client
+  counts match the local results.
+- Complete client8 and its strict verifier passed **2,462 checks, 309 originals
+  and real save/rejoin**, retaining the integrated Monster Society gallery and
+  persistence checks. Its actual local source is
+  `eabcbbdf81de5f33e2d95524a1d6d78cbd6429b8`, with the same verified tree.
+- Four unaltered tournament PNGs and their
+  [capture checkpoint](docs/evidence/phase5/capture-checkpoint.json) are retained
+  under `docs/evidence/phase5/`. The full local report/originals remain at
+  `/workspace/scratch/e04837175e06/phase5-client-8-evidence`.
+
+The [verification record](docs/PHASE5_VERIFICATION.md) contains exact source
+identities, client measurements, durable captures and the full publication
+receipt. The published JAR is `huntersgates-0.5.0-alpha.5.jar`, **2,676,633 bytes**,
+SHA-256 `922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419`.
+Release ID: `465874781`; JAR asset: `820840147`; checksum asset: `820840188`.
+
+#### Activation and use
+
+[Activation PR #50](https://github.com/anjo7778/Hunters-and-Gates/pull/50) records
+the selected published pin. Its [live checks](https://github.com/anjo7778/Hunters-and-Gates/pull/50/checks)
+must pass actual-pack compatibility and Windows installation, update, rollback,
+resynchronization and repair before merge. The merged review and successful
+checks form the activation receipt; no self-referential commit field is needed.
+
+Once that accepted definition reaches `main`, Studio's **Hunters & Gates →
+Get latest build** synchronizes it. The synchronized details should show
+**Pack 0.5.0-alpha.5** and **Powers 0.5.0-alpha.5** before **Launch test instance**.
+Open **Hunter Tablet → Tournaments** or **Hunter Society → Tournaments** to use
+the new system. The release and pin do not establish a user's local installation.
+
+For later maintenance, use the recorded release bytes and
+[release procedure](docs/RELEASING.md). A production change needs a new version;
+never republish different bytes under alpha.5. The [roadmap](docs/ROADMAP.md)
+continues to govern other phases, and historical Phase 3 evidence is preserved.
+
+#### Scope and evidence boundaries
+
+The owner explicitly builds and registers arenas on suitable loaded 27 × 27
+fields; city generation does not place them automatically. Guild championships
+use one representative per native guild in individual bouts. Phase 3's existing
+seven-day raid challenges remain separate.
+
+Client8 observes native/HUD mana maxima **11,000 → 1,000 → 11,000**, effective
+intelligence **100 → 5 → 100**, movement **0.6 → 0.12 → 0.6**, and spent mana
+**275 unchanged during lease apply/clear**. Native/civic S rank, the 10,000-gold
+wallet and country 5 remain unchanged through real E-ceiling entry/withdrawal.
+Regeneration was paused for that isolated comparison and restored; later
+reconnect fixture preparation refilled resources after the proof. Physical
+combat results have separate native evidence.
+
+
+---
+
+#### Phase 4 continuation record from immersion parent
+
+### Combined Phase 3.17 / Phase 4 / Phase 2 acceptance candidate
+
+This branch reconciles Phase 3.17 transport/history candidate
+`4cd31a896955fdbbae654b4f020bd8889d482c93` with the accepted Phase 2
+main commit `b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5` without
+changing active pack pins. Source candidate retains the existing Phase 4
+version 0.6.0-alpha.1; no release or activation is implied.
+
+Read [Phase 3.17 consolidated acceptance](docs/PHASE3_17_COMBINED_ACCEPTANCE.md),
+[Phase 2 implementation and verification](docs/PHASE2_COMBAT_MOVEMENT_APPEARANCE.md)
+and [Phase 2 handoff](docs/PHASE2_NEXT_CHAT_HANDOFF.md). Predecessor PR #89
+passed 505 Java, 525 native, 310 absent-Society, and 2,550 rendered-client
+checks (321 original screenshots), including the strict history verifier.
+PR #97 retains the rail/endpoint corrections; its compatibility and rendered
+city jobs passed, with remaining acceptance jobs incomplete at reconciliation.
+Those results apply only to their exact tested trees. Require fresh full
+combined build, native, rendered, asset, dependency and release acceptance,
+including the Phase 2 appearance verifier and Phase 3.17 history verifier.
+The original-world starting-era owner remains guarded and must be accepted
+with Phase 3.16 before claiming all of Phase 3.17 is playable. Preserve
+concurrent main changes and follow docs/RELEASING.md.
+
+The following previous Phase 4 and Phase 5 handoff is historical context,
+not a claim of acceptance or the latest repository/pack state.
+
+---
+
+### Phase 4 — finish acceptance, publication and activation
 
 The user explicitly requested complete Phase 4.1–4.18 delivery, most recently
 on 2026-12-02. Continue through publication and separate Test Studio activation.
@@ -80,7 +306,7 @@ continue in a new chat. Start with
 Phase 4 is **not finished, released, or activated**. Do not restart completed
 work or mistake the historical passing checks below for final-source acceptance.
 
-## Resumed continuation — road controls and native terminal correction
+#### Resumed continuation — road controls and native terminal correction
 
 The saved remote checkpoint `4a43b13adf19fdc373059fe4ef432bd16c6e57f9`
 was authenticated against its complete tree
@@ -141,7 +367,7 @@ shape neighbor reads. The actual missing-neighbor regression fails on the old
 loop and passes repeated reads on the correction without changing traffic or
 loading/forcing chunks; see [the original diagnostic evidence](docs/PHASE4_ROAD_DIAGNOSTIC_NO_LOAD.md).
 
-## Current Phase 4 checkpoint
+#### Current Phase 4 checkpoint
 
 Canonical candidate: `feature/phase4-final-acceptance`,
 [PR #52](https://github.com/anjo7778/Hunters-and-Gates/pull/52). Source version is
@@ -160,7 +386,7 @@ compatibility, but exposed the normal-ticket observer, intermittent native
 retreat preparation and coastal client-clock failures. Those results do not
 substitute for final-source acceptance.
 
-### Corrected and independently exercised
+##### Corrected and independently exercised
 
 - The normal journey observer now binds purchases to the actual current player
   and retains the authenticated mode/target/reply/wallet evidence. The precise
@@ -241,7 +467,7 @@ return movement. Its precise cause is not yet proven. Both original coastal
 archives and their separate outcomes are retained. No incomplete or failed
 journey grants Phase 4 acceptance.
 
-### Newer corrections saved for the next chat
+##### Newer corrections saved for the next chat
 
 The native traffic swept-box correction reproduced the diagonal false blockage
 on original bodies, then passed the same scenario in 147 ticks with zero
@@ -270,7 +496,7 @@ the ensuing terminal correction are recorded in the resumption section above;
 it cannot replace final-source acceptance. The next full canonical CI run has
 **not** been started.
 
-### Complete publication and activation
+##### Complete publication and activation
 
 After the combined source passes every required job, merge PR #52 and create
 `release/huntersgates-v0.6.0-alpha.1` at reviewed main. The existing publisher
@@ -289,24 +515,9 @@ to the actual final results, including cold-generation latency, single-track
 capacity and benchmark limits. A published active pin does not establish that
 the user has synchronized a local installation.
 
-## Accepted main integration and current full-travel budget
+#### Prior Phase 5 — release handoff and delivery guide
 
-This candidate preserves main b0b7cced6e407ecad6a3328b5ddba0fcda18ccd5,
-including the accepted Phase 2 combat, traversal, controls and appearance work.
-Its original [Phase 2 handoff](docs/PHASE2_NEXT_CHAT_HANDOFF.md) and
-[verification record](docs/PHASE2_COMBAT_MOVEMENT_APPEARANCE.md) remain intact.
-The combined source keeps the intended Phase 4 version 0.6.0-alpha.1.
-
-The user explicitly approved the [complete-travel test budget](docs/PHASE4_COMPLETE_TRAVEL_BUDGET.md):
-75 minutes for the full fixture, 78 for its process and 90 for that CI job.
-This supersedes older full-run limits in this historical handoff only.
-Other fixture budgets, native per-wait bounds and 240-second step/stall guards
-remain unchanged. Actual final combined acceptance, publication and activation
-are still pending; component proofs do not grant completion.
-
-## Prior Phase 5 — release handoff and delivery guide
-
-## Completed implementation and publication
+#### Completed implementation and publication
 
 [Source PR #46](https://github.com/anjo7778/Hunters-and-Gates/pull/46) is merged.
 The release branch `release/huntersgates-v0.5.0-alpha.5` points to
@@ -342,7 +553,7 @@ receipt. The published JAR is `huntersgates-0.5.0-alpha.5.jar`, **2,676,633 byte
 SHA-256 `922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419`.
 Release ID: `465874781`; JAR asset: `820840147`; checksum asset: `820840188`.
 
-## Activation and use
+#### Activation and use
 
 [Activation PR #50](https://github.com/anjo7778/Hunters-and-Gates/pull/50) records
 the selected published pin. Its [live checks](https://github.com/anjo7778/Hunters-and-Gates/pull/50/checks)
@@ -361,7 +572,7 @@ For later maintenance, use the recorded release bytes and
 never republish different bytes under alpha.5. The [roadmap](docs/ROADMAP.md)
 continues to govern other phases, and historical Phase 3 evidence is preserved.
 
-## Scope and evidence boundaries
+#### Scope and evidence boundaries
 
 The owner explicitly builds and registers arenas on suitable loaded 27 × 27
 fields; city generation does not place them automatically. Guild championships

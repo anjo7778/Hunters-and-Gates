@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class PowerClient {
     private PowerClient() {}
     @SubscribeEvent public static void reloaders(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event){
-        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)manager->{PowerMeshRenderer.clear();CreatureRenderer.clear();FamilyWingRenderer.clear();FamilyForms.clear();});
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)manager->{PowerMeshRenderer.clear();CreatureRenderer.clear();FamilyWingRenderer.clear();FamilyForms.clear();GreenSlimeRigRenderer.clear();LargeMonsterRigRenderer.clear();});
     }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         com.huntersandgates.client.extensions.FamilyClientModules.register(event);
@@ -27,6 +27,10 @@ public final class PowerClient {
         event.registerEntityRenderer(PowerEntities.SUMMON.get(),CreatureRenderer::new);
         event.registerEntityRenderer(PowerEntities.EFFECT.get(),PowerEffectRenderer::new);
         event.registerEntityRenderer(PowerEntities.DECOY.get(),PowerDecoyRenderer::new);
+        event.registerEntityRenderer(com.huntersandgates.bestiary.MonsterEntities.GREEN_SLIME.get(), GreenSlimeRigRenderer::new);
+        event.registerEntityRenderer(com.huntersandgates.bestiary.MonsterEntities.ORC_WARRIOR.get(), OrcWarriorPreviewRenderer::new);
+        event.registerEntityRenderer(com.huntersandgates.bestiary.MonsterEntities.YOUNG_DRAGON.get(), YoungDragonRenderer::new);
+        event.registerEntityRenderer(PowerEntities.STRETCHER.get(),MedicalStretcherRenderer::new);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(FamilyClientState::tick);
     }
 }

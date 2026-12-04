@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "source": "user-supplied archive audit",
+  "sources": [
+    {
+      "id": "quaternius_medieval_weapons",
+      "archive": "Medieval Weapons Pack by @Quaternius-20261201T170445Z-1-001.zip",
+      "sha256": "e5684f2d43254957fafc3d3984ad2521c6d5a341a49f423fdab0ab5b3b52ebbc",
+      "file_count": 98,
+      "license_path": "Medieval Weapons Pack by @Quaternius/License.txt",
+      "license_sha256": "d32abf5eb61a5d20c582525c2ee9d8d42d86401d6b3ea0a2d5283fcaecaa35b9",
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "redistribution_review": "bundled_license_present",
+      "runtime_imported": false
+    },
+    {
+      "id": "medieval_items",
+      "archive": "MedievalItems_FBX.zip",
+      "sha256": "464a5d12a03dce08827ac870dbd35e25777f2deb6505f61092322ff952ba8226",
+      "file_count": 650,
+      "license_path": "MedievalItems/LICENSE.txt",
+      "license_sha256": "8406adf774fb3cf27e58d48eb12ce9ba69e3dc79e38872a5ba528b2c2bac4ea5",
+      "license": "CC0-1.0",
+      "author": "Daniel Gruginski",
+      "redistribution_review": "bundled_license_present",
+      "runtime_imported": false
+    },
+    {
+      "id": "quaternius_outfits",
+      "archive": "Modular Character Outfits - Fantasy[Standard].zip",
+      "sha256": "c3468b18871cc8c8f05ab14df7712baf22cb9f389cbd870babf130e595187f70",
+      "file_count": 121,
+      "license_path": "Modular Character Outfits - Fantasy[Standard]/License_Standard.txt",
+      "license_sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "redistribution_review": "bundled_license_present",
+      "runtime_imported": false
+    },
+    {
+      "id": "binbun_rpg_weapons",
+      "archive": "RPGWeapons_Free.zip",
+      "sha256": "cfe4fcd96ebe2b7c0b0b3c836c1bc1c97843ee46726989e3bfbd1b9c44569440",
+      "file_count": 1544,
+      "license_path": null,
+      "license_sha256": null,
+      "license": null,
+      "author": "Binbun",
+      "redistribution_review": "hold_missing_bundled_license",
+      "runtime_imported": false
+    },
+    {
+      "id": "quaternius_monsters",
+      "archive": "Ultimate Monsters-20261201T170555Z-1-001.zip",
+      "sha256": "b661df3f6c24a10bafc9c613b2838e9c25eadc63992dac5127acc9c12c95be76",
+      "file_count": 260,
+      "license_path": "Ultimate Monsters/License.txt",
+      "license_sha256": "de990ef6fc68cffd7fd1ae342c4d0c823b541b8848d8f76bca5d3339f4de6f6e",
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "redistribution_review": "bundled_license_present",
+      "runtime_imported": false
+    },
+    {
+      "id": "quaternius_animations",
+      "archive": "Universal Animation Library[Standard].zip",
+      "sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
+      "file_count": 9,
+      "license_path": "Universal Animation Library[Standard]/License.txt",
+      "license_sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+      "license": "CC0-1.0",
+      "author": "Quaternius",
+      "redistribution_review": "bundled_license_present",
+      "runtime_imported": false
+    },
+    {
+      "id": "polyy_crystal_ore",
+      "archive": "crystal_and_ore_sprites_25_pack.zip",
+      "sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "file_count": 902,
+      "license_path": "crystal_and_ore_sprites_25_pack/LICENSE.txt",
+      "license_sha256": "5ae4a904eebe5860f4a566a340c74b1c62736c5410c26ffcb229c4a15005a0ca",
+      "license": "CC0-1.0",
+      "author": "Polyy",
+      "redistribution_review": "bundled_license_present",
+      "runtime_imported": false
+    },
+    {
+      "id": "cleannrooster",
+      "archive": "forg-cleannrooster-assets-main.zip",
+      "sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "file_count": 543,
+      "license_path": "forg-cleannrooster-assets-main/LICENSE",
+      "license_sha256": "9fd79dfe42f7eb23259081c0b8366b91a24b1d505c3690c878a72634f08af732",
+      "license": "MIT",
+      "author": "cleannrooster",
+      "redistribution_review": "bundled_license_present",
+      "runtime_imported": false
+    },
+    {
+      "id": "zaddy_voxel_loot",
+      "archive": "weapons-loot-free.zip",
+      "sha256": "0a778e544fb5b777f4a0bd1942508f25a7e2c2194f2cee78790adea257c5ef49",
+      "file_count": 688,
+      "license_path": "Voxel_Weapons_Loot_171_RPG_Items_Icon_Renders/LICENSE.txt",
+      "license_sha256": "20f97dea37f7a9a64f4c59eb5017c60b4630a7d7fe12a82ce113273f2fbc0233",
+      "license": "CC0-1.0",
+      "author": "zaddy99999",
+      "redistribution_review": "bundled_license_present",
+      "runtime_imported": false
+    }
+  ]
+}

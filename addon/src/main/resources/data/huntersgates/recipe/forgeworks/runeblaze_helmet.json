@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:mithril_helmet_blank"
+    },
+    {
+      "item": "huntersgates:runeblaze_lining"
+    }
+  ],
+  "tier": 3,
+  "mana": 80,
+  "time": 80,
+  "result": {
+    "id": "huntersgates:runeblaze_helmet",
+    "count": 1
+  }
+}

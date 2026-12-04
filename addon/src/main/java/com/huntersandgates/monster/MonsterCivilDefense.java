@@ -8,6 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import com.huntersandgates.entity.PowerSounds;
+import net.minecraft.sounds.SoundSource;
 
 /** Delegates civilian evacuation/recovery to the existing city owner when that optional lane is installed.
  * Without city life, the Association still publishes actual threat advisories; no civilians are invented. */
@@ -16,7 +18,10 @@ public final class MonsterCivilDefense {
     private static final class Session {
         int cursor;
         final Map<UUID,MonsterCivilRelay.Progress> progress = new HashMap<>();
-        final Map<UUID,MonsterDisasters.Phase> warned = new HashMap<>();
+        final GateEmergencyAdvisory.History alerts = new GateEmergencyAdvisory.History();
+        final GateWarningAudio warningAudio = new GateWarningAudio();
+        List<GateEmergencyAdvisory.Report> publicReports = List.of();
+        long reportedTick = -1;
     }
     private static final Map<MinecraftServer,Session> SESSIONS = new WeakHashMap<>();
     private static Method observe, resolve, cityState, cityIncident, nativeResolved;
@@ -40,6 +45,19 @@ public final class MonsterCivilDefense {
         }
         return observe != null && resolve != null && cityState != null && cityIncident != null && nativeResolved != null;
     }
+    /**
+     * Share the existing bounded public advisory projection with local responders.
+     * Missing/stale snapshots are not evidence that an incident is resolved.
+     */
+    public static Optional<List<GateEmergencyAdvisory.Report>> currentPublicReports(MinecraftServer server) {
+        if (server == null || !server.isSameThread() || server.overworld() == null) return Optional.empty();
+        Session session = SESSIONS.get(server);
+        long now = server.overworld().getGameTime();
+        if (session == null || session.reportedTick < 0 || now < session.reportedTick
+                || now - session.reportedTick > 40) return Optional.empty();
+        return Optional.of(session.publicReports);
+    }
+
     public static void tick(MinecraftServer server, MonsterSocietyState state) {
         if (!server.isSameThread()) throw new IllegalStateException("Civil defense requires server thread");
         Session session = SESSIONS.computeIfAbsent(server,ignored -> new Session());
@@ -54,15 +72,26 @@ public final class MonsterCivilDefense {
                 var anchor = state.disasters().anchor(home).orElseThrow();
                 areas.add(new Area(id,incident.civilEpisode(),anchor,state.totalRegionPopulation(home) > 0));
             }
-            MonsterDisasters.Phase reported = state.disasters().reportedPhase(incident.id());
-            MonsterDisasters.Phase previous = session.warned.put(incident.id(),reported);
-            if (previous != reported && active) for (var player : server.overworld().players()) {
-                double dx = player.getX() - incident.anchor().x(), dz = player.getZ() - incident.anchor().z();
-                if (dx * dx + dz * dz <= 512 * 512)
-                    player.displayClientMessage(Component.literal("Association: " + incident.name() + " · "
-                            + reported.name().toLowerCase(Locale.ROOT) + " · threat " + state.disasters().reportedSeverity(incident.id())
-                            + ". See Association reports for the affected area."),false);
-            }
+        }
+        // Keep the city relay and its existing incident IDs untouched. Only the
+        // public notification channel changes; recipients who arrive later are included.
+        var reports = GateEmergencyAdvisory.activeReports(state);
+        session.publicReports = reports;
+        session.reportedTick = server.overworld().getGameTime();
+        var online = new HashSet<UUID>();
+        for (var player : server.overworld().players()) online.add(player.getUUID());
+        session.alerts.prune(online,reports);
+        session.warningAudio.prune(online);
+        for (var player : server.overworld().players()) {
+            if (!player.isAlive() || player.isSpectator()) continue;
+            session.alerts.next(player.getUUID(),player.getX(),player.getZ(),reports).ifPresent(report -> {
+                player.displayClientMessage(Component.literal(report.message()),false);
+                // Only the recipient hears the warning; text is never suppressed
+                // when simultaneous incident updates share the audio interval.
+                if (session.warningAudio.allow(player.getUUID(),server.overworld().getGameTime()))
+                    player.playNotifySound(PowerSounds.GATE_WARNING.get(), SoundSource.BLOCKS, .7f, 1f);
+                session.alerts.delivered(player.getUUID(),report);
+            });
         }
         if (areas.isEmpty() || !cityIntegrationAvailable()) return;
         final Object city;

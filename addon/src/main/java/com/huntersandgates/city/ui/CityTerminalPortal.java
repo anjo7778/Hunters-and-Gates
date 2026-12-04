@@ -83,6 +83,7 @@ public final class CityTerminalPortal {
             case "vehicle_guest" -> vehicleGuest(player,r);
             case "vehicle_repair" -> TransportService.repairVehicle(player,UUID.fromString(r.target())).message();
             case "shop_buy" -> CityLifeService.buyGoods(player,f.id(),r.target(),Integer.parseInt(r.value())).message();
+            case "press_buy" -> com.huntersandgates.society.commerce.CityPressService.buy(player,f.id(),UUID.fromString(r.target())).message();
             case "medical_care" -> CityLifeService.medicalCare(player,f.id()).message();
             case "navigate" -> CityNavigationService.start(player,f.id(),r.target());
             case "stop_navigation" -> CityNavigationService.stop(player);
@@ -300,6 +301,9 @@ public final class CityTerminalPortal {
         List<Row> rows=new ArrayList<>(institutions(f));var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
         for(var offer:CityLifeService.shopOffers(player.server,f.id()))rows.add(new Row(offer.label(),List.of(offer.price()+" gold · "+offer.available()+" in stock"),offer.available()>0?List.of(new Action("Buy one","shop_buy",offer.id(),"1")):List.of()));
+        if(f.kind()==FacilityKind.SHOP)for(var print:com.huntersandgates.society.commerce.CityPressService.offers(player,f.id()))
+            rows.add(new Row(print.title(),List.of(print.price()+" gold · one original consigned print","Historical collectible; no power or membership bonus"),
+                    List.of(new Action("Buy print","press_buy",print.id().toString(),""))));
         business.ifPresent(b->rows.add(row("Business services",List.of("Staff "+b.employees().size()+" · "+label(b.job().name()),"Recorded sales "+b.totalSales()+" gold · wages paid "+b.totalWages()))));
         for(var report:state.reports())if(report.actor().equals(player.getUUID())&&report.facility().equals(f.id()))rows.add(row("Practice report · "+label(report.scenario().name()),List.of("Hits "+report.hits()+" · measured damage "+String.format(Locale.ROOT,"%.1f",report.damage()),report.reason())));
         for(var incident:state.incidents())if(incident.country()==f.countryId()&&incident.city()==f.cityId())rows.add(row(label(incident.kind().name()),List.of("Response "+label(incident.status().name()),"Affected residents "+incident.affected().size())));

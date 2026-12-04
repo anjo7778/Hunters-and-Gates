@@ -1,13 +1,9 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.transport.vehicle.RoadTrafficServer;
-import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodType;
-import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -29,16 +25,13 @@ public final class NativeTransportRoadDiagnosticsGameTests {
         var original=source.getBlockState(obstacle);
         var forced=java.util.Set.copyOf(level.getForcedChunks());
         var box=new AABB(obstacle.getX()-.25,y,obstacle.getZ(),obstacle.getX()+2.25,y+2,obstacle.getZ()+1);
-        // Resolve only this signature. Class.getDeclaredMethod also resolves unrelated
-        // optional Society signatures on RoadTrafficServer when Society is absent.
-        var sampler=MethodHandles.privateLookupIn(RoadTrafficServer.class,MethodHandles.lookup())
-                .findStatic(RoadTrafficServer.class,"blockDiagnostics",MethodType.methodType(Map.class,ServerLevel.class,AABB.class));
+        // Direct linkage does not enumerate unrelated optional-Society method signatures.
         try {
             source.setBlockState(obstacle,Blocks.STONE.defaultBlockState(),false);
             helper.assertTrue(level.getChunkSource().getChunkNow(absent.x,absent.z)==null,
                     "The native regression begins with the adjacent target chunk actually absent");
             for(int attempt=0;attempt<3;attempt++){
-                @SuppressWarnings("unchecked") var diagnostic=(Map<String,String>)sampler.invokeExact(level,box);
+                var diagnostic=RoadTrafficServer.blockDiagnostics(level,box);
                 helper.assertTrue(level.getChunkSource().getChunkNow(absent.x,absent.z)==null,
                         "Reading actual road diagnostics must not load the absent target chunk");
                 helper.assertTrue(diagnostic.getOrDefault("rigidBoxBlocks","").contains(obstacle.toShortString()+"=Block{minecraft:stone}"),
@@ -52,7 +45,7 @@ public final class NativeTransportRoadDiagnosticsGameTests {
                         "The observer preserves the exact loaded chunk, obstacle and existing forced-chunk ownership");
             }
             var loadedBox=new AABB(obstacle.getX()-.25,y,obstacle.getZ(),obstacle.getX()+.75,y+2,obstacle.getZ()+1);
-            @SuppressWarnings("unchecked") var complete=(Map<String,String>)sampler.invokeExact(level,loadedBox);
+            var complete=RoadTrafficServer.blockDiagnostics(level,loadedBox);
             helper.assertTrue("true".equals(complete.get("rigidBoxBlocksAvailable"))
                             &&"[]".equals(complete.get("rigidBoxUnloadedChunks"))
                             &&complete.getOrDefault("rigidBoxBlocks","").contains("minecraft:stone"),

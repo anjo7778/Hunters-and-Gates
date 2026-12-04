@@ -179,6 +179,26 @@ public final class ModernFacilityTemplates {
     }
     private static BlockState institution(InfrastructurePlan.Facility f,int x,int h,int z,int w,int d){
         int ly=(h-1)%5;if(ly>1)return AIR;
+        if(f.kind()==FacilityKind.MILITARY_BASE){
+            // Furnished rooms only. Native storage is empty at generation;
+            // an armament runtime must provide real owned equipment separately.
+            if(h==1&&z==16&&x>=6&&x<=16&&x%2==0)return Blocks.SMOOTH_STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,SlabType.TOP);
+            if(h==1&&z==19&&x>=6&&x<=16&&x%2==0)return Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.NORTH);
+            if(h==1&&x==11&&z==14)return Blocks.LECTERN.defaultBlockState();
+            if(h<=2&&x==w-4&&z>=14&&z<=d-5&&z%3==0)return Blocks.BARREL.defaultBlockState();
+            if(h==6&&x>=5&&x<=w-8&&x%4==1&&(z==d-7||z==d-6))
+                return Blocks.GREEN_BED.defaultBlockState().setValue(BedBlock.FACING,Direction.SOUTH)
+                        .setValue(BedBlock.PART,z==d-7?BedPart.FOOT:BedPart.HEAD);
+            if(h==6&&x>=5&&x<=w-8&&x%4==1&&z==d-9)return Blocks.BARREL.defaultBlockState();
+            if(h==6&&x==4&&z==12)return Blocks.BREWING_STAND.defaultBlockState();
+        }
+        if(f.kind()==FacilityKind.RESOURCE_DEPOT){
+            if(h<=2&&x==4&&z>=12&&z<=d-5&&z%3==0)return Blocks.BARREL.defaultBlockState();
+            if(h==1&&x>=8&&x<=16&&z==15&&x%4==0)return Blocks.CRAFTING_TABLE.defaultBlockState();
+            if(h==1&&x>=8&&x<=16&&z==20&&x%4==0)return Blocks.SMITHING_TABLE.defaultBlockState();
+            if(h<=2&&x==w-4&&z>=12&&z<=d-5&&z%3==0)return Blocks.BARREL.defaultBlockState();
+            if(h==1&&x==23&&z==16)return Blocks.LECTERN.defaultBlockState();
+        }
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC){
             if(ly==0&&x>=5&&x<w-8&&x%5==0&&(z==d-7||z==d-6))return Blocks.WHITE_BED.defaultBlockState().setValue(BedBlock.FACING,Direction.SOUTH).setValue(BedBlock.PART,z==d-7?BedPart.FOOT:BedPart.HEAD);
             if(ly==0&&x==4&&z==d-4)return Blocks.BREWING_STAND.defaultBlockState();

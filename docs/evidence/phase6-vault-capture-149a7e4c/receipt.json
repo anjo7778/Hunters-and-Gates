@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "scope": "Original rendered-client failure after real native vault deposit/custody, retained unchanged.",
+  "status": "failed",
+  "source_commit": "149a7e4c0e14068a0c9b9c27b3adb122b9822122",
+  "release_acceptance": false,
+  "final_combined_source_acceptance": false,
+  "reconstruction": {
+    "regenerated_after_environment_reset": true,
+    "reconstructed_on": "2026-12-03",
+    "kind": "New derived receipt regenerated from restored originals and authenticated source/artifact metadata",
+    "original_derived_receipt_bytes_recovered": false,
+    "prior_missing_derived_receipt": {
+      "git_blob": "15d9e8dc0fc1088e749b022ef6ddc07c02499592",
+      "bytes": 884,
+      "sha256": "ef12e311a2df4c3169ab4c053adc852a64ec871b2c11cd0a6344b7a5c2c01bb3"
+    },
+    "restored_evidence_commit": "61f9a8aa850899b1bca3b346394b35ce9f839cc2",
+    "restored_evidence_tree": "8c5d4635eb9b7777bbb2ef7275b0a8a854e2f855",
+    "recovery_manifest": "https://github.com/anjo7778/Hunters-and-Gates/blob/55d183a/tools/phase6_evidence_recovery_manifest.json",
+    "restored_originals_verified_against_manifest": true,
+    "original_reports_modified": false,
+    "validation_scope": "Recounted retained XML, inspected original JSON and checked original file sizes/SHA-256. No Minecraft process or full native-disk verifier was rerun for this documentation reconstruction."
+  },
+  "artifacts": [
+    {
+      "id": 15743748191,
+      "name": "huntersgates-rendered-client-149a7e4c0e14068a0c9b9c27b3adb122b9822122",
+      "bytes": 65395275,
+      "sha256": "b270f1b3b3dbbfb92af6ad2cb0cc1aaeb2bf2316c64a8af2801397062add80c6",
+      "run_id": 47140741449,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47140741449",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    }
+  ],
+  "retained_original_files": [
+    {
+      "path": "failure-frame.png",
+      "bytes": 181152,
+      "sha256": "ca669940d72563b2fed9009fdaf985eea9357c1187b7146cd2c89b5fdb4373ce",
+      "restored_git_blob": "bdea06ec34be26cd16236407cfa9825a8d883dff"
+    },
+    {
+      "path": "result.json",
+      "bytes": 949245,
+      "sha256": "99e0d18cf204a78a7b7000159959fd09c0f29739f42e7951c1a6487ea3723f52",
+      "restored_git_blob": "40a328f09dd5900fe5488505e9c6a53979944dde"
+    }
+  ],
+  "source_tree": "04171acb7b6e79c2b3b4f6fe4f5b831d486cbca5",
+  "run_id": 47140741449,
+  "job_id": 144375209995,
+  "original_error": "java.lang.IllegalStateException: Unsupported native screen cannot supply Hunter Society evidence",
+  "checks_before_failure": 3068,
+  "captures_before_failure": 342,
+  "last_original_checks": [
+    "deposited native vault slot reaches rendered client",
+    "capture sanctuary_vault_deposit native settings screen"
+  ],
+  "failure_boundary": "Native chest capture metadata fell through the Hunter Society screen guard after actual deposit/custody assertions.",
+  "repair_scope": "Explicit native-vault capture classification after the existing exact screen/menu/owner/original-item admission; original proof retained.",
+  "later_component_source": "80a9b81ffcc5a3f9ed1fb6a93d56737533cc2f89",
+  "later_component_receipt": "../phase6-client-80a9b81f/receipt.json",
+  "original_failure_reclassified_as_pass": false
+}

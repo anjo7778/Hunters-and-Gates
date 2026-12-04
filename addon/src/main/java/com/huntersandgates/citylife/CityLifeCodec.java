@@ -152,7 +152,7 @@ public final class CityLifeCodec {
         }
         int parcelBytes=0;
         for(JsonElement raw:array(root,"parcels",512)){
-            JsonObject row=object(raw);optionalFields(row,Set.of("recovery","returnFacility"),"id","sender","recipient","origin","destination","openedCycle","trip","item","status","completedCycle");
+            JsonObject row=object(raw);optionalFields(row,Set.of("recovery","returnFacility","guildCrystalRank"),"id","sender","recipient","origin","destination","openedCycle","trip","item","status","completedCycle");
             String item=primitiveString(row.get("item"));if(item.length()>65_536)throw invalid();parcelBytes=Math.addExact(parcelBytes,item.getBytes(StandardCharsets.UTF_8).length);
             if(parcelBytes>8*1024*1024)throw invalid();
             Parcel parcel=new Parcel(uuid(row,"id"),uuid(row,"sender"),uuid(row,"recipient"),text(row,"origin",128,false),text(row,"destination",128,false),item.isEmpty()?"{}":item,number(row,"openedCycle",0,Long.MAX_VALUE));
@@ -162,6 +162,10 @@ public final class CityLifeCodec {
                 parcel.recovery=new ParcelRecovery(uuid(recovery,"vehicle"),uuid(recovery,"incident"),number(recovery,"generation",1,Long.MAX_VALUE));
             }
             parcel.returnFacility=row.has("returnFacility")?text(row,"returnFacility",128,false):null;
+            if(row.has("guildCrystalRank")){
+                parcel.guildCrystalRank=integer(row,"guildCrystalRank",1,9);
+                if(!parcel.sender.equals(parcel.recipient))throw invalid();
+            }
             if(parcel.item.isEmpty()!=(parcel.status==ParcelStatus.CLAIMED)||parcel.completedCycle==-1!=(parcel.status==ParcelStatus.IN_TRANSIT)
                     ||parcel.completedCycle>=0&&parcel.completedCycle<parcel.openedCycle
                     ||parcel.returnFacility!=null&&(parcel.recovery==null||parcel.status!=ParcelStatus.RETURNED&&parcel.status!=ParcelStatus.CLAIMED)
@@ -202,7 +206,11 @@ public final class CityLifeCodec {
         for (Business b : s.businesses.values()) {
             Property facility = s.properties.get(b.facility);
             if (facility == null || !CityLifeState.BUSINESS.contains(facility.kind) || b.country != facility.country) throw invalid();
-            if(!b.stock.isEmpty()&&!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(facility.kind))throw invalid();
+            if(b.stock.keySet().stream().anyMatch(good->!good.admitted(facility.kind)))throw invalid();
+            if(Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(facility.kind)&&facility.owner.kind()==OwnerKind.CIVILIAN){
+                var owner=s.civilians.get(facility.owner.id());
+                if(owner==null||owner.country!=facility.country||owner.city!=facility.city||facility.locked||facility.listed||facility.renter!=null)throw invalid();
+            }
             for (UUID id : b.employees) { Civilian c = s.civilians.get(id); if (c == null || !c.workplace.equals(b.facility) || c.job != b.job) throw invalid(); }
         }
         for (Incident incident : s.incidents.values()) {
@@ -214,7 +222,9 @@ public final class CityLifeCodec {
         for (TrainingReservation reservation:s.trainingSessions.values()) if(!s.properties.containsKey(reservation.facility())||s.reports.containsKey(reservation.id())) throw invalid();
         for(RepairJob job:s.repairs.values())if(!s.properties.containsKey(job.facility))throw invalid();
         for(Parcel parcel:s.parcels.values())if(!s.properties.containsKey(parcel.origin)||!s.properties.containsKey(parcel.destination)
-                ||parcel.returnFacility!=null&&!s.properties.containsKey(parcel.returnFacility))throw invalid();
+                ||parcel.returnFacility!=null&&!s.properties.containsKey(parcel.returnFacility)
+                ||parcel.guildOwned()&&(!s.properties.get(parcel.destination).kind.equals("RESOURCE_DEPOT")
+                ||s.properties.get(parcel.origin).country!=s.properties.get(parcel.destination).country))throw invalid();
         Set<UUID> hunterViews=new HashSet<>(),hunterTrips=new HashSet<>();
         for(HunterJourney journey:s.hunterJourneys.values()){
             if(journey.view!=null&&!hunterViews.add(journey.view)||journey.trip!=null&&!hunterTrips.add(journey.trip))throw invalid();

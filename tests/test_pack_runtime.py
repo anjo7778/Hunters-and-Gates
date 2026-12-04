@@ -289,11 +289,16 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         extra = p.read_json(source / 'addon/dependencies.lock.json')
         p.write_json(self.root / 'addon/dependencies.lock.json', extra)
         valid = deepcopy(self.lock)
-        prepared = dependencies.dependencies(self.root, valid)
-        self.assertEqual(len(prepared), 9)
-        self.assertTrue({658286, 266707, 388908, 482378, 1259252}.issubset(
-            {mod['projectID'] for mod in prepared}),
-            'Combined dependencies retain transport and accepted ParCool integrations')
+        combined = dependencies.dependencies(self.root, valid)
+        # The original fixture plus the exact reviewed development pins, including
+        # Phase 2's ParCool and Epic ParCool. The external pack pins overlap the
+        # addon lock and must appear once, not be counted a second time.
+        expected = {1, 918614, 405076, 269024, 658286, 266707, 388908, 482378, 1259252, 309927}
+        self.assertEqual({mod['projectID'] for mod in combined}, expected)
+        self.assertEqual(len(combined), len(expected))
+        actual = {mod['projectID']: mod for mod in combined}
+        for mod in extra['mods']:
+            self.assertEqual(actual[mod['projectID']], mod)
         changed = deepcopy(valid)
         changed['external_runtime'][0]['runtimeGroup'] = None
         with self.assertRaisesRegex(p.PackError, 'locks disagree'):

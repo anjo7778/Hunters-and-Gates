@@ -1,0 +1,26 @@
+{
+  "scope": "Exact dedicated-tool results; no hosted log bytes were returned.",
+  "job_id": 144578538057,
+  "attempts": [
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+        }
+      ],
+      "isError": true
+    },
+    {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+        }
+      ],
+      "isError": true
+    }
+  ],
+  "other_supported_route": "Generic GitHub fetch rejected the job-log endpoint as outside its supported endpoint allowlist. No alternate host, credentials or ref changes were attempted.",
+  "further_attempts_stopped": "Root independently received the same immediate transport failure and instructed no repeated unchanged attempts."
+}

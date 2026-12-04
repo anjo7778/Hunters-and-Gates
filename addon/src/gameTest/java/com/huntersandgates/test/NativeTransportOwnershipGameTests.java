@@ -53,15 +53,42 @@ public final class NativeTransportOwnershipGameTests {
             }catch(Exception|Error error){done[0]=true;f.close();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
         });
     }
+    @SuppressWarnings("unchecked")
     private static void transactions(GameTestHelper h,Fixture f)throws Exception{
+        // The fixture explicitly supplies completed facilities in a disposable
+        // non-modern test world. Scope the normal modern activation receipt to
+        // this synchronous transaction test; never change production admission.
+        var activeField=ModernWorldServer.class.getDeclaredField("ACTIVE");activeField.setAccessible(true);
+        var modern=(Map<net.minecraft.server.level.ServerLevel,Boolean>)activeField.get(null);
+        Boolean previous=modern.put(f.city.level,true);
+        try{transactionsActive(h,f);}
+        finally{if(previous==null)modern.remove(f.city.level);else modern.put(f.city.level,previous);}
+    }
+    private static void transactionsActive(GameTestHelper h,Fixture f)throws Exception{
         var server=f.city.level.getServer();var state=TransportService.state(server);
         f.owner.state().golds=100_000;f.buyer.state().golds=100_000;
         f.owner.player.setPos(Vec3.atBottomCenterOf(f.dealer.entrance()));
-        var sale=TransportService.purchaseVehicle(f.owner.player,f.dealer.id(),f.parking.id(),"huntersgates:city_car");
-        h.assertTrue(sale.ok()&&f.owner.state().golds==98_800,"A real dealership acquisition debits exactly 1200 native gold");
+        var quoted=com.huntersandgates.phone.PhoneVehicleService.offers(f.owner.player).stream()
+                .filter(o->o.choice().action()==com.huntersandgates.phone.PhoneTravel.Action.BUY_VEHICLE
+                        &&o.choice().model().equals("huntersgates:city_car")).findFirst().orElseThrow();
+        h.assertTrue(quoted.row().fare()==1200&&state.vehicles().isEmpty()&&f.owner.state().golds==100_000,
+                "Opening the actual phone dealership catalogue is read-only and quotes the native price");
+        h.assertTrue(!com.huntersandgates.phone.PhoneVehicleService.execute(f.buyer.player,quoted).ok()
+                &&f.buyer.state().golds==100_000,"Another player cannot execute an owner-bound vehicle offer");
+        f.owner.player.setPos(Vec3.atBottomCenterOf(f.parking.entrance()));
+        h.assertTrue(!com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,quoted).ok()
+                &&f.owner.state().golds==100_000,"Leaving the real dealer invalidates its old offer");
+        f.owner.player.setPos(Vec3.atBottomCenterOf(f.dealer.entrance()));
+        var sale=com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,quoted);
+        h.assertTrue(sale.ok()&&f.owner.state().golds==98_800,"A real phone dealership acquisition debits exactly 1200 native gold");
         UUID id=sale.tripId(),bodyId=state.vehicle(id).entityId(),serial=UUID.randomUUID();
         f.owner.player.setPos(Vec3.atBottomCenterOf(f.parking.entrance()));
-        h.assertTrue(RoadTrafficServer.collect(f.owner.player,id).ok(),"The original purchased registration materializes through the actual garage");
+        var collection=com.huntersandgates.phone.PhoneVehicleService.offers(f.owner.player).stream()
+                .filter(o->o.choice().action()==com.huntersandgates.phone.PhoneTravel.Action.COLLECT_VEHICLE
+                        &&id.equals(o.choice().registration())).findFirst().orElseThrow();
+        h.assertTrue(com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,collection).ok()
+                &&!com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,collection).ok(),
+                "The phone collects the original registered body through its actual garage and refuses repeated collection");
         var body=(AutomobileEntity)f.city.level.getEntity(bodyId);h.assertTrue(body!=null,"The purchased car is a real native automobile");
         body.getPersistentData().putUUID("fixture_original_serial",serial);body.setRearAttachment(RearAttachmentType.CHEST);
         var item=new ItemStack(Items.DIAMOND,3);item.set(DataComponents.CUSTOM_NAME,Component.literal("Original vehicle cargo"));
@@ -85,7 +112,12 @@ public final class NativeTransportOwnershipGameTests {
         f.owner.player.setPos(Vec3.atBottomCenterOf(f.dealer.entrance()));long buyback=VehicleOwnershipService.buybackQuote(f.owner.player,f.dealer.id(),id);
         h.assertTrue(buyback==597&&!VehicleOwnershipService.sellUsed(f.owner.player,f.dealer.id(),id,buyback+1).ok(),"Condition-based buyback uses the exact displayed price and rejects a stale quote");
         publicMoney=f.city.state.publicBalance(0);sellerMoney=f.owner.state().golds;
-        h.assertTrue(VehicleOwnershipService.sellUsed(f.owner.player,f.dealer.id(),id,buyback).ok()
+        var buybackOffer=com.huntersandgates.phone.PhoneVehicleService.offers(f.owner.player).stream()
+                .filter(o->o.choice().action()==com.huntersandgates.phone.PhoneTravel.Action.SELL_VEHICLE
+                        &&id.equals(o.choice().registration())).findFirst().orElseThrow();
+        h.assertTrue(buybackOffer.row().fare()==buyback
+                &&com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,buybackOffer).ok()
+                &&!com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,buybackOffer).ok()
                 &&f.owner.state().golds==sellerMoney+buyback&&f.city.state.publicBalance(0)==publicMoney-buyback,
                 "The used dealership pays the actual owner from finite public funds without minting gold");
         var publicCar=state.vehicle(id);
@@ -94,6 +126,11 @@ public final class NativeTransportOwnershipGameTests {
                 "One existing registration becomes used stock, clearing old keys and refusing repeated sale");
         f.buyer.player.setPos(Vec3.atBottomCenterOf(f.dealer.entrance()));var offers=VehicleOwnershipService.used(f.buyer.player,f.dealer.id());
         h.assertTrue(offers.size()==1&&offers.getFirst().registration().equals(id)&&offers.getFirst().price()==846,"The used listing describes the exact existing car, wear and collection address");
+        var usedPhone=com.huntersandgates.phone.PhoneVehicleService.offers(f.buyer.player).stream()
+                .filter(o->o.choice().action()==com.huntersandgates.phone.PhoneTravel.Action.BUY_USED_VEHICLE
+                        &&id.equals(o.choice().registration())).findFirst().orElseThrow();
+        h.assertTrue(usedPhone.row().fare()==846&&usedPhone.original().entityId().equals(bodyId)
+                &&usedPhone.original().odometer()==777,"The phone used offer binds the exact original registration, mileage and native price");
         var guild=f.guild(f.buyer);long treasury=TransportService.balance(server,new Actor(ActorKind.GUILD,guild.id));double playerMoney=f.buyer.state().golds;
         var chosen=CityTerminalPortal.handle(f.buyer.player,new CityTerminalNetwork.Request(1,f.dealer.id(),CityTerminalNetwork.Section.GARAGE,0,"vehicle_owner",guild.id.toString(),"",0));
         h.assertTrue(chosen.message().contains("selected native guild treasury"),"The physical terminal's authenticated selector chooses the real owner guild");
@@ -103,6 +140,8 @@ public final class NativeTransportOwnershipGameTests {
         h.assertTrue(acquired.owner().equals(new Actor(ActorKind.GUILD,guild.id))&&TransportService.balance(server,acquired.owner())==treasury-846
                 &&f.buyer.state().golds==playerMoney&&f.city.state.publicBalance(0)==publicMoney+846,
                 "The terminal transfers the same used car into the native guild and debits only its actual treasury");
+        h.assertTrue(!com.huntersandgates.phone.PhoneVehicleService.execute(f.buyer.player,usedPhone).ok()
+                &&f.buyer.state().golds==playerMoney,"A used phone quote cannot purchase a registration already transferred to the guild");
         h.assertTrue(!VehicleOwnershipService.keys(f.owner.player,id,false,null,false).ok()&&!VehicleOwnershipService.mayUse(f.owner.player,acquired)
                 &&VehicleOwnershipService.mayManage(f.buyer.player,acquired)&&VehicleOwnershipService.used(f.buyer.player,f.dealer.id()).isEmpty(),
                 "Former ownership is revoked, native guild authority is effective, and sold stock cannot be bought twice");
@@ -131,6 +170,23 @@ public final class NativeTransportOwnershipGameTests {
                 "A civilian buys with its independent earned-wallet type, never a fabricated Hunter biography");
         h.assertTrue(!VehicleOwnershipService.purchaseFor(server,new Actor(ActorKind.CIVILIAN,person.id()),f.dealer.id(),f.parking.id(),"huntersgates:city_car").ok()
                 &&person.gold()==nativeCivilian-1200,"Repeated demand cannot acquire or charge for a second individual vehicle");
+        f.owner.player.setPos(Vec3.atBottomCenterOf(f.parking.entrance()));double rentalBalance=f.owner.state().golds;
+        var rentalQuote=com.huntersandgates.phone.PhoneVehicleService.offers(f.owner.player).stream()
+                .filter(o->o.choice().action()==com.huntersandgates.phone.PhoneTravel.Action.RENT_VEHICLE
+                        &&o.choice().model().equals("huntersgates:city_car")&&o.choice().days()==3).findFirst().orElseThrow();
+        var rental=com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,rentalQuote);
+        h.assertTrue(rentalQuote.row().fare()==180&&rental.ok()
+                &&f.owner.state().golds==rentalBalance-180
+                &&state.vehicle(rental.tripId()).renter().equals(f.owner.player.getUUID())
+                &&!com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,rentalQuote).ok(),
+                "The phone funds one exact three-day native rental and rejects a second simultaneous hire");
+        var returnQuote=com.huntersandgates.phone.PhoneVehicleService.offers(f.owner.player).stream()
+                .filter(o->o.choice().action()==com.huntersandgates.phone.PhoneTravel.Action.RETURN_RENTAL
+                        &&rental.tripId().equals(o.choice().registration())).findFirst().orElseThrow();
+        h.assertTrue(com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,returnQuote).ok()
+                &&state.vehicle(rental.tripId())==null&&f.owner.state().golds==rentalBalance-180
+                &&!com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,returnQuote).ok(),
+                "A real stored rental can be returned once without refunding its paid hire time");
     }
     private static HunterSocietySavedData load(CompoundTag tag,HolderLookup.Provider registries)throws Exception{
         var load=HunterSocietySavedData.class.getDeclaredMethod("load",CompoundTag.class,HolderLookup.Provider.class);load.setAccessible(true);return (HunterSocietySavedData)load.invoke(null,tag,registries);

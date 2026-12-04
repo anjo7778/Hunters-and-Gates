@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
+import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
@@ -69,14 +70,207 @@ public final class TransportService {
         return new Quote(true, message, total, departure, arrival, routes);
     }
 
+    public static final int PHONE_MAX_LEGS=3;
+    /** Read-only verified public endpoint and route policy for exact phone
+     * reservations. No remote chunk loads or route construction. */
+    public static boolean publicPassengerStop(ServerPlayer player,InfrastructurePlan.Facility facility){
+        if(facility==null||!InfrastructureServer.isReady(player.server.overworld(),facility.id()))return false;
+        var city=CityLifeService.state(player.server);var p=city==null?null:city.property(facility.id());
+        return p!=null&&p.owner().kind()==com.huntersandgates.citylife.CityLifeState.OwnerKind.PUBLIC
+                &&p.mayEnter(player.getUUID(),CityLifeService.cycle(player.server));
+    }
+    public static boolean publicPassengerRoute(ServerPlayer player,TransportState state,InfrastructurePlan plan,Route r){
+        if(!TransportState.publicPassengerRoute(r)||!r.equals(state.route(r.id()))||!state.available(r))return false;
+        if(nativeMode(r.mode())){
+            if(!ModList.get().isLoaded("mtr")||!RailInfrastructureServer.nativeReady(player.server.overworld()))return false;
+        }else if(!ModList.get().isLoaded("automobility"))return false;
+        var from=plan.facility(r.origin()).orElse(null);var to=plan.facility(r.destination()).orElse(null);
+        return publicPassengerStop(player,from)&&publicPassengerStop(player,to)
+                &&(state.options().internationalTravel()||from.countryId()==to.countryId());
+    }
+    /** Validate the exact displayed legs rather than searching a new path
+     * after consent. A public booking never consumes a charter or rescue route. */
+    public static Quote quoteRegisteredPassenger(ServerPlayer player,List<Route> legs){
+        CountryServer.requireThread(player.server);
+        if(player.serverLevel()!=player.server.overworld()||!player.isAlive()||player.isRemoved()||player.isSpectator()
+                ||player.isPassenger()||legs==null||legs.isEmpty()||legs.size()>PHONE_MAX_LEGS)
+            return unavailable("No eligible registered public itinerary.");
+        var state=state(player.server);var plan=InfrastructureServer.planFor(player.serverLevel()).orElse(null);
+        var city=CityLifeService.state(player.server);
+        if(state==null||plan==null||city==null||!plan.fingerprint().equals(city.infrastructureFingerprint()))
+            return unavailable("Transport records unavailable.");
+        var first=legs.getFirst();
+        if(first==null)return unavailable("Invalid departure service.");
+        var from=plan.facility(first.origin()).orElse(null);
+        if(!publicPassengerStop(player,from)||!player.serverLevel().hasChunkAt(from.entrance())
+                ||player.distanceToSqr(Vec3.atCenterOf(from.entrance()))>24*24
+                ||player.distanceToSqr(Vec3.atCenterOf(from.terminal()))>24*24)
+            return unavailable("Visit the real departure facility.");
+        long now=clock(player.server),arrival=now,fare=0,depart=-1;
+        if(now>Long.MAX_VALUE-20_000_000)return unavailable("Transport clock unavailable.");
+        var seen=new java.util.HashSet<String>();seen.add(first.origin());
+        String previous=first.origin();
+        for(var r:legs){
+            if(!publicPassengerRoute(player,state,plan,r)||!previous.equals(r.origin())
+                    ||!seen.add(r.destination())||r.fare()>TransportState.MAX_MONEY-fare)
+                return unavailable("A route, transfer or access permission changed.");
+            // Historical construction proof is checked without generating
+            // or forcing chunks. Actual road movement still owns live safety.
+            if(!nativeMode(r.mode())){
+                var path=roadPath(player.serverLevel(),r);
+                if(path==null||!RoadConstructionServer.isReady(player.serverLevel(),path.points()))
+                    return unavailable("The exact road is not commissioned.");
+            }
+            long next=TransportState.departure(arrival,r.interval());if(depart<0)depart=next;
+            arrival=next+r.duration();fare+=r.fare();previous=r.destination();
+        }
+        return new Quote(true,legs.size()==1?"Direct registered service":(legs.size()-1)+" registered transfer(s)",fare,depart,arrival,List.copyOf(legs));
+    }
+    /** One funded native ticket for the precise registered itinerary. */
+    public static TripResult requestRegisteredPassengerTrip(ServerPlayer player,List<Route> expected,long expectedFare){
+        CountryServer.requireThread(player.server);
+        if(player.server.getPlayerList().getPlayer(player.getUUID())!=player)return fail("No authenticated traveler.");
+        var quote=quoteRegisteredPassenger(player,expected);
+        if(!quote.available()||quote.fare()!=expectedFare)return fail("The exact public itinerary or fare changed; no charge.");
+        var state=state(player.server);
+        if(quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
+        var actor=new Actor(ActorKind.PLAYER,player.getUUID());long now=clock(player.server);
+        UUID id=UUID.randomUUID();
+        if(state.trip(id)!=null||!state.canBook(actor,quote.legs(),now)||!PlayerGuildFunds.spend(player,quote.fare()))
+            return fail("Finish your existing journey or fund the exact fare.");
+        state.book(id,actor,Purpose.PERSONAL,quote.legs(),now,"");SocietyServices.changed(player.server);
+        return new TripResult(true,"Ticket reserved for "+quote.fare()+" gold. "+quote.legs().size()+" leg(s); board each actual service in order. Unused fares are refundable.",id);
+    }
+
+    /** Preview an ordinary direct road route without registering services or constructing chunks. */
+    public static Route previewMedicalRoad(ServerLevel level,InfrastructurePlan.Facility from,InfrastructurePlan.Facility to){
+        CountryServer.requireThread(level.getServer());
+        if(from==null||to==null||from.id().equals(to.id())||!from.site().equals(to.site())||!ModList.get().isLoaded("automobility"))return null;
+        var state=state(level.getServer());var geometry=geometry(level);
+        if(state==null||geometry==null)return null;
+        var path=geometry.router.route(point(from),point(to),state.closedRoadEdges()).orElse(null);
+        if(path==null||path.distance()<1||path.distance()>4096||path.references().size()>512
+                ||!RoadConstructionServer.isReady(level,path.points()))return null;
+        String id="road/"+UUID.nameUUIDFromBytes((from.id()+">"+to.id()+":"+Mode.TAXI+":"+path.fingerprint()).getBytes(StandardCharsets.UTF_8));
+        Route candidate=new Route(id,from.id(),to.id(),Mode.TAXI,from.countryId(),path.distance(),Math.max(1,1+path.distance()/128),
+                Math.max(1,(path.distance()+7)/8),1,ServiceStatus.READY,path.fingerprint(),path.references());
+        var old=state.route(id);
+        if(old!=null&&!old.equals(candidate)&&!(old.status()==ServiceStatus.PROVISIONED&&old.withStatus(ServiceStatus.READY,old.verification()).equals(candidate)))return null;
+        return state.available(candidate)?candidate:null;
+    }
+    /** Resolve a private pickup only against the existing completed loaded road.
+     * The endpoint is not inserted into the infrastructure/facility registry. */
+    public static Vec3 medicalPickupPosition(ServerLevel level,String id){
+        var pickup=MedicalPickup.parse(id);
+        if(pickup==null)return null;
+        var plan=RoadConstructionServer.planFor(level).orElse(null);
+        if(plan==null)return null;
+        var column=plan.surface(pickup.x(),pickup.z()).orElse(null);
+        if(column==null||column.shoulder()||!RoadConstructionServer.traversableLoaded(level,pickup.x(),pickup.z()))return null;
+        var position=new Vec3(pickup.x()+.5,column.surfaceY(),pickup.z()+.5);
+        if(!level.getWorldBorder().isWithinBounds(net.minecraft.core.BlockPos.containing(position)))return null;
+        return position;
+    }
+    /** Two frozen private roads between the player's actual local road and a real hospital. */
+    public static List<Route> previewRoadsideMedical(ServerPlayer patient,InfrastructurePlan.Facility hospital){
+        CountryServer.requireThread(patient.server);
+        var level=patient.serverLevel();var geometry=geometry(level);var state=state(patient.server);
+        if(hospital==null||geometry==null||state==null||!ModList.get().isLoaded("automobility"))return List.of();
+        if(!RoadConstructionServer.traversableLoaded(level,patient.getBlockX(),patient.getBlockZ()))return List.of();
+        var path=geometry.router.routeFromRoad(new Point(patient.getBlockX(),patient.getBlockZ()),point(hospital),state.closedRoadEdges()).orElse(null);
+        if(path==null||path.distance()<16||path.distance()>CityMedicalResponse.MAX_DISPATCH_DISTANCE||path.references().size()>512
+                ||!RoadConstructionServer.isReady(level,path.points()))return List.of();
+        var start=path.points().getFirst();MedicalPickup pickup;
+        try{pickup=new MedicalPickup(start.x(),start.z());}catch(IllegalArgumentException invalid){return List.of();}
+        var at=medicalPickupPosition(level,pickup.id());
+        if(at==null||patient.distanceToSqr(at)>36)return List.of();
+        var returnRoad=privateMedicalRoad(state,pickup.id(),hospital.id(),hospital.countryId(),path);
+        var outbound=privateMedicalRoad(state,hospital.id(),pickup.id(),hospital.countryId(),path.reversed());
+        if(returnRoad==null||outbound==null)return List.of();
+        return List.of(outbound,returnRoad);
+    }
+    private static Route privateMedicalRoad(TransportState state,String from,String to,int country,RoadVehicleRoute.Path path){
+        String id=MedicalPickup.ROUTE+UUID.nameUUIDFromBytes((from+">"+to+":"+path.fingerprint()).getBytes(StandardCharsets.UTF_8));
+        var route=new Route(id,from,to,Mode.TAXI,country,path.distance(),Math.max(1,1+path.distance()/128),
+                Math.max(1,(path.distance()+7)/8),1,ServiceStatus.READY,path.fingerprint(),path.references());
+        var old=state.route(id);
+        return (old==null||old.equals(route))&&state.available(route)?route:null;
+    }
+
+    /** A dispatch preview may read only already loaded, entity-ticking road chunks. */
+    public static boolean loadedMedicalDispatchPath(ServerLevel level,Route route){
+        if(route==null||route.distance()>CityMedicalResponse.MAX_DISPATCH_DISTANCE)return false;
+        var path=roadPath(level,route);
+        if(path==null||!RoadConstructionServer.isReady(level,path.points()))return false;
+        for(long key:RoadConstructionServer.requiredChunks(path.points())){
+            int x=net.minecraft.world.level.ChunkPos.getX(key),z=net.minecraft.world.level.ChunkPos.getZ(key);
+            if(!level.hasChunk(x,z)||!level.isPositionEntityTicking(new net.minecraft.core.BlockPos(x*16+8,80,z*16+8)))return false;
+        }
+        return true;
+    }
+    public static TripResult requestMedicalDispatch(ServerPlayer player,CityMedicalResponse.DispatchQuote expected){
+        CountryServer.requireThread(player.server);
+        if(expected==null||player.server.getPlayerList().getPlayer(player.getUUID())!=player)return fail("No authenticated dispatch request.");
+        var quote=CityMedicalResponse.dispatchQuote(player);
+        if(quote==null||!quote.equals(expected))return fail("Pickup, hospital, staff or physical road changed; no fare taken.");
+        var state=state(player.server);var actor=new Actor(ActorKind.PLAYER,player.getUUID());
+        var legs=List.of(quote.outbound(),quote.ride().route());
+        if(state==null||state.activeMedicalCrew(quote.ride().clinician())!=null
+                ||state.trips().size()>=TransportState.MAX_TRIPS||state.vehicles().size()>=TransportState.MAX_VEHICLES
+                ||state.routes().size()+legs.stream().filter(r->state.route(r.id())==null).count()>TransportState.MAX_ROUTES)
+            return fail("Native dispatch capacity is full.");
+        long now=clock(player.server);
+        if(now>Long.MAX_VALUE-1_000_000)return fail("Native transport clock unavailable.");
+        for(var route:legs)state.register(route);
+        SocietyServices.changed(player.server);
+        UUID id=UUID.randomUUID();
+        if(state.trip(id)!=null||!state.canBook(actor,legs,now)||!PlayerGuildFunds.spend(player,quote.fare()))
+            return fail("The dispatch could not be funded; no additional fare taken.");
+        state.book(id,actor,Purpose.EMERGENCY,legs,now,TransportState.medicalCrewManifest(quote.ride().clinician()));
+        SocietyServices.changed(player.server);
+        return new TripResult(true,"Staffed ambulance reserved. Wait at pickup for the actual clinician; reopen Travel after assessment. Completed legs are paid; unused fare is refundable.",id);
+    }
+
+    /** Exactly one native ticket; the original wallet and native transport escrow remain authoritative. */
+    public static TripResult requestMedicalTransport(ServerPlayer player,CityMedicalResponse.AmbulanceQuote expected){
+        CountryServer.requireThread(player.server);
+        if(expected==null||player.server.getPlayerList().getPlayer(player.getUUID())!=player)return fail("No authenticated medical transport request.");
+        var current=CityMedicalResponse.ambulanceQuote(player);
+        if(current==null||!current.equals(expected))return fail("The patient, route or staffed hospital changed. No fare taken.");
+        var state=state(player.server);var route=current.route();var actor=new Actor(ActorKind.PLAYER,player.getUUID());
+        if(state==null||state.trips().size()>=TransportState.MAX_TRIPS
+                ||state.route(route.id())==null&&state.routes().size()>=TransportState.MAX_ROUTES)return fail("Native transport capacity is full.");
+        long cycle=clock(player.server);
+        state.register(route);SocietyServices.changed(player.server);
+        UUID id=UUID.randomUUID();
+        if(state.trip(id)!=null||!state.canBook(actor,List.of(route),cycle)||!PlayerGuildFunds.spend(player,route.fare()))
+            return fail("A medical ticket could not be funded. No additional fare taken.");
+        state.book(id,actor,Purpose.EMERGENCY,List.of(route),cycle,"");
+        SocietyServices.changed(player.server);
+        return new TripResult(true,"Ambulance ticket reserved for "+route.fare()+" gold. Reopen Travel to board at the departure entrance. Treatment costs 40 separately.",id);
+    }
+
     public static TripResult requestTrip(MinecraftServer server, UUID actorId, ActorKind kind,
                                          String origin, String destination, Purpose purpose, long budget) {
+        if(kind==ActorKind.PLAYER&&purpose==Purpose.EMERGENCY)return fail("Use the authenticated medical transport service.");
         return request(server, actorId, kind, origin, destination, purpose, budget, "", null);
     }
 
     public static TripResult requestFreight(ServerPlayer player, String origin, String destination, String cargoId, long maximumFare) {
         UUID.fromString(cargoId);
         return request(player.server, player.getUUID(), ActorKind.PLAYER, origin, destination, Purpose.FREIGHT, maximumFare, cargoId, null);
+    }
+
+    /** Internal freight owner books an exact guild parcel against the existing native treasury. */
+    public static TripResult requestGuildFreight(MinecraftServer server, UUID guildId, String origin,
+                                                 String destination, UUID cargoId, long maximumFare) {
+        if(server==null||!server.isSameThread()||guildId==null||cargoId==null||maximumFare<0)
+            return fail("Invalid guild freight request.");
+        var guild=net.solocraft.guild.GuildSavedData.get(server.overworld()).getGuild(guildId);
+        if(!com.huntersandgates.immersion.NativeMiningWork.autonomousGuild(server,SocietyServices.nativeData(server),guild))
+            return fail("Only an autonomous native guild can dispatch this shipment.");
+        return request(server,guildId,ActorKind.GUILD,origin,destination,Purpose.FREIGHT,maximumFare,
+                cargoId.toString(),EnumSet.of(Mode.FREIGHT_ROAD));
     }
 
     public static TripResult requestPassengerTrip(ServerPlayer player,String origin,String destination,Set<Mode> modes,long maximumFare) {
@@ -122,6 +316,7 @@ public final class TransportService {
             var entrance = InfrastructureServer.facility(server.overworld(), origin).orElseThrow().entrance();
             if (player == null || player.serverLevel() != server.overworld() || !InfrastructureServer.isReady(server.overworld(), origin) || player.distanceToSqr(Vec3.atCenterOf(entrance)) > 24 * 24)
                 return fail("Buy the ticket at the departure facility.");
+            if(purpose==Purpose.PERSONAL&&quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
         }
         if (!spend(server, actor, quote.fare())) return fail("The native gold account cannot pay that fare.");
         UUID id = UUID.randomUUID(); state.book(id, actor, purpose, quote.legs(), cycle, cargo); data.setDirty();
@@ -132,9 +327,13 @@ public final class TransportService {
         var state = state(server); Trip trip = state == null ? null : state.trip(tripId);
         if (trip == null || !trip.actor().id().equals(actorId)) return fail("That ticket does not belong to this traveler.");
         long cycle = clock(server);
+        if(trip.dispatching()&&trip.materialized())
+            return ModList.get().isLoaded("automobility")?RoadTrafficServer.cancelMedicalDispatch(server.overworld(),state,trip)
+                    :fail("The native ambulance engine is unavailable.");
         if (trip.purpose() == Purpose.FREIGHT && (trip.status() != Status.WAITING || trip.elapsed() > 0 || trip.leg() > 0))
             return fail("Goods already dispatched must be collected at the destination.");
         if (!state.cancel(trip.actor(), tripId, cycle)) return fail("Leave the vehicle before cancelling; an owned car already travelling must reach a safe stop first.");
+        CityMedicalResponse.releaseDispatchCrew(server,trip,false);
         claimRefund(server, trip.actor()); SocietyServices.changed(server);
         return new TripResult(true, "Unused travel refunded to its original account; completed legs remain paid.", tripId);
     }
@@ -143,6 +342,10 @@ public final class TransportService {
         var state = state(player.server); Trip trip = state == null ? null : state.trip(tripId);
         if (trip == null || !trip.actor().equals(new Actor(ActorKind.PLAYER, player.getUUID()))) return fail("That ticket does not belong to you.");
         Route route=state.route(trip.currentRoute());
+        if(!trip.materialized()&&!TravelBorder.permitsNewBoarding(player,state,trip))return fail(TravelBorder.denial());
+        if(trip.dispatching())return fail("The ambulance has not reached your pickup entrance yet.");
+        if(trip.purpose()==Purpose.EMERGENCY&&!trip.materialized()&&trip.elapsed()==0
+                &&!CityMedicalResponse.canBoardAmbulance(player,trip,route))return fail("Medical boarding is no longer eligible. Cancel the unused ticket to recover its fare.");
         if (route != null && nativeMode(route.mode())) return ModList.get().isLoaded("mtr") ? MtrJourneyServer.board(player,state,trip) : fail("The native public-transport engine is unavailable.");
         return ModList.get().isLoaded("automobility") ? RoadTrafficServer.board(player, state, trip) : fail("The native road vehicle engine is unavailable.");
     }
@@ -155,6 +358,12 @@ public final class TransportService {
         for (UUID id : state.work(cycle, budget)) {
             Trip trip = state.trip(id);
             if (trip == null || trip.terminal()) continue;
+            if(trip.medicalDispatch()&&!trip.materialized()){
+                var patient=server.getPlayerList().getPlayer(trip.actor().id());
+                if(!CityMedicalResponse.awaitingDispatch(patient,trip))cancelTrip(server,trip.actor().id(),trip.id());
+                // All medical dispatch movement and both arrivals belong to the physical road owner.
+                continue;
+            }
             if (trip.status() == Status.DISRUPTED) reroute(server, state, trip, cycle);
             Route route=state.route(trip.currentRoute());
             if(route!=null&&nativeMode(route.mode())&&trip.purpose()!=Purpose.FREIGHT
@@ -267,9 +476,20 @@ public final class TransportService {
         var existing = geometry.paths.get(route.id()); if (existing != null) return existing;
         var from = InfrastructureServer.facility(level, route.origin()).orElse(null);
         var to = InfrastructureServer.facility(level, route.destination()).orElse(null);
-        if (from == null || to == null) return null;
-        var result = route.roadEdges().stream().anyMatch(r -> r.startsWith("point/")) ? geometry.router.restore(route.roadEdges()).orElse(null) : geometry.router.route(point(from), point(to)).orElse(null);
-        if (result == null || !route.verification().equals(result.fingerprint())) return null;
+        RoadVehicleRoute.Path result;
+        if(MedicalPickup.privateRoute(route.id())){
+            boolean fromRoad=MedicalPickup.endpoint(route.origin());
+            var pickup=MedicalPickup.parse(fromRoad?route.origin():route.destination());
+            var hospital=fromRoad?to:from;
+            if(pickup==null||hospital==null||hospital.countryId()!=route.country()
+                    ||hospital.kind()!=FacilityKind.HOSPITAL&&hospital.kind()!=FacilityKind.CLINIC)return null;
+            var road=new Point(pickup.x(),pickup.z());var facility=point(hospital);
+            result=geometry.router.restoreMedicalPickup(route.roadEdges(),fromRoad?road:facility,fromRoad?facility:road,road).orElse(null);
+        }else{
+            if (from == null || to == null) return null;
+            result=route.roadEdges().stream().anyMatch(r -> r.startsWith("point/")) ? geometry.router.restore(route.roadEdges()).orElse(null) : geometry.router.route(point(from), point(to)).orElse(null);
+        }
+        if (result == null || !route.verification().equals(result.fingerprint())||MedicalPickup.privateRoute(route.id())&&result.distance()!=route.distance()) return null;
         if (geometry.paths.size() < TransportState.MAX_ROUTES) geometry.paths.put(route.id(), result);
         return result;
     }

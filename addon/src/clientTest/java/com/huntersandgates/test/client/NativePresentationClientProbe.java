@@ -45,6 +45,9 @@ import static com.huntersandgates.society.NpcGrowthProfile.HumanRank.*;
 
 /** Disposable native identities; actual entity sync, tablet requests, viewer and world save/rejoin. */
 public final class NativePresentationClientProbe {
+    private static final String PRESENTATION_GUILD_NAME = "HG public rank fixture";
+    private static final String PRESENTATION_GUILD_MARK = " • ["
+            + com.huntersandgates.immersion.GuildCrest.cleanName(PRESENTATION_GUILD_NAME, 24) + "]";
     private record Actor(UUID profile, UUID entity, String name, String rank, String skin,
                          NativeGrowthState growth, SocietyHunterProfile original) {}
     private static volatile List<Actor> actors = List.of();
@@ -65,7 +68,7 @@ public final class NativePresentationClientProbe {
         require(countries.healthy() && services != null,
                 "Public presentation fixtures require healthy native regional and Association records");
         var guilds = GuildSavedData.get(player.server.overworld());
-        var guild = guilds.createGuild("HG public rank fixture", player.getUUID(), player.getGameProfile().getName());
+        var guild = guilds.createGuild(PRESENTATION_GUILD_NAME, player.getUUID(), player.getGameProfile().getName());
         require(guild != null, "Native guild creation could not authorize the disposable roster viewer");
         guildId = guild.id;
         var created = new ArrayList<Actor>();
@@ -116,6 +119,9 @@ public final class NativePresentationClientProbe {
                     "Portrait fixture must publish the exact actual native identity and registered rank");
             // Native join may temporarily overwrite CustomName; its real baseTick
             // restores the public persistent label and skin before clientReady.
+            // The active disclosure above also authorizes the exact native guild
+            // mark; clientReady waits for that identity refresh instead of the
+            // temporary unbranded name left by the initial pre-license sync.
             String skin = HunterAppearanceResolver.skinKey(profile);
             require(HunterSkinLibrary.isPackSkin(profile.appearanceSkinId), "Presentation fixture must exercise a real packaged native skin");
             created.add(new Actor(profile.hunterId, hunter.getUUID(), profile.name, registered.name(), skin, growth, profile));
@@ -154,7 +160,7 @@ public final class NativePresentationClientProbe {
             if (hunter == null || hunter.getCustomName() == null) return false;
             String text = hunter.getCustomName().getString();
             if (!(text.startsWith("[" + actor.rank() + "]") || text.startsWith("[" + actor.rank() + " •"))
-                    || !text.endsWith("] " + actor.name()) || !hunter.isCustomNameVisible()
+                    || !text.endsWith("] " + actor.name() + PRESENTATION_GUILD_MARK) || !hunter.isCustomNameVisible()
                     || !actor.skin().equals(HunterAppearanceResolver.syncedSkinKey(hunter))) return false;
             require(hunter.getEntityData().get(HunterEntity.DATA_Rank).equals("S"),
                     "Synchronized presentation changed native functional rank");
@@ -165,7 +171,8 @@ public final class NativePresentationClientProbe {
     public static void observeClientNames() {
         require(clientReady(), "Four registered native labels have not synchronized");
         update(Map.of("client_nameplates_synced", true, "packaged_skin_identity_preserved", true,
-                "functional_rank_preserved", true));
+                "functional_rank_preserved", true, "guild_member_mark_preserved", true,
+                "guild_member_mark", PRESENTATION_GUILD_MARK));
     }
 
     public static void openTablet(ServerPlayer player) {

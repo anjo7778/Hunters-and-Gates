@@ -22,11 +22,11 @@ public final class CityLifeState {
     public static final long MAX_MONEY = 1_000_000_000_000_000L;
     public static final Set<String> RESIDENTIAL = Set.of("APARTMENT", "HOUSE", "PENTHOUSE", "MANSION", "ISLAND_ESTATE");
     public static final Set<String> PURCHASABLE = Set.of("APARTMENT", "HOUSE", "PENTHOUSE", "MANSION", "ISLAND_ESTATE", "GARAGE", "HANGAR", "HELIPAD", "TRAINING_CENTER", "LABORATORY");
-    public static final Set<String> BUSINESS = Set.of("HOTEL", "SHOP", "SUPERMARKET", "RESTAURANT", "CINEMA", "WORKSHOP", "BANK", "DEALERSHIP", "CLINIC", "HOSPITAL", "TRAINING_CENTER", "LABORATORY", "SCHOOL", "UNIVERSITY", "POLICE", "FIRE_STATION", "GOVERNMENT", "ACADEMY");
+    public static final Set<String> BUSINESS = Set.of("HOTEL", "SHOP", "SUPERMARKET", "RESTAURANT", "CINEMA", "WORKSHOP", "BANK", "DEALERSHIP", "CLINIC", "HOSPITAL", "TRAINING_CENTER", "LABORATORY", "SCHOOL", "UNIVERSITY", "POLICE", "FIRE_STATION", "GOVERNMENT", "ACADEMY", "MILITARY_BASE", "RESOURCE_DEPOT");
 
     public enum OwnerKind { PUBLIC, CIVILIAN, PLAYER }
     public enum Routine { HOME, COMMUTING, WORKING, STUDYING, SHOPPING, LEISURE, RECOVERING, EVACUATING, SHELTERED, RESPONDING, DECEASED }
-    public enum Job { CLERK, TEACHER, DOCTOR, NURSE, ENGINEER, DRIVER, COOK, POLICE, FIREFIGHTER, RESEARCHER, INSTRUCTOR, STUDENT, RETIRED }
+    public enum Job { CLERK, TEACHER, DOCTOR, NURSE, ENGINEER, DRIVER, COOK, POLICE, FIREFIGHTER, RESEARCHER, INSTRUCTOR, STUDENT, RETIRED, SOLDIER, RESOURCE_CLERK }
     public enum IncidentKind { GATE_BREAK, ESCAPED_MONSTER, FIRE, ROAD_ACCIDENT }
     public enum IncidentStatus { REPORTED, EVACUATING, RESPONDING, RECOVERY, CLOSED }
     public enum ParcelStatus { IN_TRANSIT, READY, RETURNED, CLAIMED }
@@ -36,11 +36,18 @@ public final class CityLifeState {
     public enum Grade { E, D, C, B, A, S, SS, SSS, X }
     public enum Good {
         BREAD("minecraft:bread","Bread",4), APPLE("minecraft:apple","Apple",3),
-        BAKED_POTATO("minecraft:baked_potato","Baked potato",5), COOKED_BEEF("minecraft:cooked_beef","Cooked beef",9);
+        BAKED_POTATO("minecraft:baked_potato","Baked potato",5), COOKED_BEEF("minecraft:cooked_beef","Cooked beef",9),
+        PRESS_PAPER("minecraft:paper","Printing paper",2), PRESS_BOOK("minecraft:book","Blank book",5),
+        PRESS_INK("minecraft:ink_sac","Printing ink",3), PRESS_MAP("minecraft:map","Blank map",8),
+        PRESS_FRAME("minecraft:item_frame","Display frame",5),
+        IRON_INGOT("minecraft:iron_ingot","Workshop iron ingot",8), STICK("minecraft:stick","Workshop stick",2);
+        public boolean pressSupply(){return name().startsWith("PRESS_");}
         private final String item,label;private final long price;
         Good(String item,String label,long price){this.item=item;this.label=label;this.price=price;}
         public String item(){return item;}public String label(){return label;}public long price(){return price;}
         public long supplierPrice(){return Math.max(1,price/2);}
+        public boolean workshopSupply(){return this==IRON_INGOT||this==STICK;}
+        public boolean admitted(String kind){return workshopSupply()?kind.equals("WORKSHOP"):pressSupply()?kind.equals("SHOP"):Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind);}
     }
     public record Owner(OwnerKind kind, UUID id) {
         public Owner { Objects.requireNonNull(kind); Objects.requireNonNull(id); }
@@ -255,6 +262,7 @@ public final class CityLifeState {
         long completedCycle=-1;
         ParcelRecovery recovery;
         String returnFacility;
+        Integer guildCrystalRank;
         Parcel(UUID id,UUID sender,UUID recipient,String origin,String destination,String item,long cycle){
             this.id=Objects.requireNonNull(id);this.sender=Objects.requireNonNull(sender);this.recipient=Objects.requireNonNull(recipient);
             this.origin=key(origin);this.destination=key(destination);if(origin.equals(destination))throw new IllegalArgumentException("Parcel must have a destination");
@@ -263,6 +271,8 @@ public final class CityLifeState {
         public UUID id(){return id;}public UUID sender(){return sender;}public UUID recipient(){return recipient;}
         public String origin(){return origin;}public String destination(){return destination;}public UUID trip(){return trip;}
         public ParcelStatus status(){return status;}public long openedCycle(){return openedCycle;}public long completedCycle(){return completedCycle;}
+        public boolean guildOwned(){return guildCrystalRank!=null;}
+        public Integer guildCrystalRank(){return guildCrystalRank;}
         public boolean recovering(){return recovery!=null&&status==ParcelStatus.IN_TRANSIT;}
         public ParcelRecovery recovery(){return recovery;}
         public String collectionFacility(){
@@ -370,7 +380,7 @@ public final class CityLifeState {
             long capital = Math.min(5_000, publicBalance(country));
             publicFunds.put(country, publicBalance(country) - capital);
             Business business=new Business(id,country,job(kind),capital);
-            if(Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind))for(Good good:Good.values())business.stock.put(good,16);
+            for(Good good:Good.values())if(good.admitted(kind)&&!good.pressSupply())business.stock.put(good,good.workshopSupply()?0:16);
             businesses.put(id,business);
         }
         if(kind.equals("TRAINING_CENTER")||kind.equals("ACADEMY")){
@@ -443,14 +453,81 @@ public final class CityLifeState {
     }
     /** Bounded supplier deliveries create ordinary retail stock once per native day, using the store's existing funds. */
     public boolean restock(String facility,long cycle){
-        Business b=businesses.get(facility);if(b==null||b.stock.isEmpty()||cycle<=b.lastRestockCycle||cycle<0)return false;
+        Business b=businesses.get(facility);Property p=properties.get(facility);
+        if(b==null||p==null||cycle<=b.lastRestockCycle||cycle<0
+                ||(!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)))return false;
         b.lastRestockCycle=cycle;boolean supplied=false;
         for(Good good:Good.values()){
+            if(!good.admitted(p.kind))continue;
             int missing=32-b.stock.getOrDefault(good,0);int units=(int)Math.min(8,Math.min(Math.max(0,missing),b.cash/good.supplierPrice()));
             long price=units*good.supplierPrice();if(units==0||publicBalance(b.country)>MAX_MONEY-price)continue;
             b.cash-=price;publicFunds.put(b.country,publicBalance(b.country)+price);b.stock.put(good,b.stock.getOrDefault(good,0)+units);supplied=true;
         }
+        // The existing saved daily restock checkpoint also bounds profit distributions.
+        // Preserve a working capital reserve; a private owner receives only real cash.
+        if(p.owner.kind()==OwnerKind.CIVILIAN){
+            Civilian owner=civilians.get(p.owner.id());
+            if(owner!=null&&owner.health>0&&b.cash>5000){
+                long dividend=Math.min(100,Math.min((b.cash-5000)/10,MAX_MONEY-owner.gold));
+                if(dividend>0){b.cash-=dividend;owner.gold+=dividend;}
+            }
+        }
         changed();return supplied;
+    }
+
+    /** An unlocked civic or operating civilian workshop may share its existing
+     * installed city bay with assigned native specialists. A deed is not a
+     * grant to install machines or to consume the owner's stock. */
+    public boolean sharedNativeWorkshop(String facility){
+        Property p=properties.get(facility);Business b=businesses.get(facility);
+        if(p==null||b==null||!"WORKSHOP".equals(p.kind)||b.country!=p.country
+                ||p.locked||p.listed||p.renter!=null)return false;
+        if(p.owner.equals(Owner.publicOwner(p.country)))return true;
+        if(p.owner.kind()!=OwnerKind.CIVILIAN)return false;
+        Civilian owner=civilians.get(p.owner.id());
+        return owner!=null&&owner.health>0&&owner.country==p.country&&owner.city==p.city
+            &&facility.equals(owner.workplace)&&b.employees.contains(owner.id);
+    }
+
+    /** An existing employee can buy the commercial property and its existing company.
+     * The capital is retained by the company, not paid to a second fictitious owner. */
+    public boolean tryAcquireBusiness(UUID actor,String facility){
+        Civilian c=civilians.get(actor);Business b=businesses.get(facility);Property p=properties.get(facility);
+        if(c==null||b==null||p==null||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
+                ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
+                ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
+                ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
+                ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN
+                    &&other.owner.id().equals(actor)&&Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(other.kind)))return false;
+        if(b.cash>MAX_MONEY-1000)return false;
+        long price=1000+b.cash;
+        if(c.gold<price+100||publicBalance(p.country)>MAX_MONEY-price)return false;
+        c.gold-=price;publicFunds.put(p.country,publicBalance(p.country)+price);
+        p.owner=new Owner(OwnerKind.CIVILIAN,actor);p.version++;changed();return true;
+    }
+    /** A ready public shop's real existing stock; no duplicate dynamic-item inventory. */
+    public long pressSupplyQuote(String facility,Good substrate,boolean display,boolean publicFunded){
+        Property p=properties.get(facility);Business b=businesses.get(facility);
+        if(p==null||b==null||!p.kind.equals("SHOP")||p.owner.kind()!=OwnerKind.PUBLIC||p.renter!=null
+                ||(display?substrate!=Good.PRESS_MAP:substrate!=Good.PRESS_PAPER&&substrate!=Good.PRESS_BOOK))return -1;
+        if(b.stock.getOrDefault(substrate,0)<1||b.stock.getOrDefault(Good.PRESS_INK,0)<1
+                ||display&&b.stock.getOrDefault(Good.PRESS_FRAME,0)<1)return -1;
+        long cost=substrate.price()+Good.PRESS_INK.price()+(display?Good.PRESS_FRAME.price():0);
+        if(b.cash>MAX_MONEY-cost||b.totalSales>Long.MAX_VALUE-cost
+                ||(publicFunded?publicBalance(p.country)<cost:externalInflow>MAX_MONEY-cost))return -1;
+        return cost;
+    }
+    /** Server transaction caller has already verified the native reporter's external wallet.
+     * Publicly funded displays transfer within this same city ledger. */
+    public boolean commitPressSupply(String facility,Good substrate,boolean display,boolean publicFunded,long expected){
+        if(expected<=0||pressSupplyQuote(facility,substrate,display,publicFunded)!=expected)return false;
+        Business b=businesses.get(facility);Property p=properties.get(facility);
+        b.stock.put(substrate,b.stock.get(substrate)-1);
+        b.stock.put(Good.PRESS_INK,b.stock.get(Good.PRESS_INK)-1);
+        if(display)b.stock.put(Good.PRESS_FRAME,b.stock.get(Good.PRESS_FRAME)-1);
+        if(publicFunded)publicFunds.put(p.country,publicBalance(p.country)-expected);
+        else externalInflow+=expected;
+        b.cash+=expected;b.totalSales+=expected;changed();return true;
     }
     public boolean grant(UUID owner, String id, UUID guest, boolean allow) {
         Property p = properties.get(id);
@@ -483,8 +560,8 @@ public final class CityLifeState {
         };
     }
     public static long rent(String kind) { return kind.equals("HOTEL") ? 30 : RESIDENTIAL.contains(kind) ? Math.max(20, price(kind) / 200) : 0; }
-    public static long wage(Job job) { return switch (job) { case DOCTOR, RESEARCHER -> 60; case TEACHER, ENGINEER, INSTRUCTOR -> 45; case POLICE, FIREFIGHTER, NURSE -> 40; case STUDENT, RETIRED -> 0; default -> 30; }; }
-    private static Job job(String kind) { return switch (kind) { case "HOSPITAL", "CLINIC" -> Job.DOCTOR; case "SCHOOL", "UNIVERSITY" -> Job.TEACHER; case "WORKSHOP" -> Job.ENGINEER; case "POLICE" -> Job.POLICE; case "FIRE_STATION" -> Job.FIREFIGHTER; case "LABORATORY" -> Job.RESEARCHER; case "ACADEMY", "TRAINING_CENTER" -> Job.INSTRUCTOR; case "RESTAURANT" -> Job.COOK; default -> Job.CLERK; }; }
+    public static long wage(Job job) { return switch (job) { case DOCTOR, RESEARCHER -> 60; case TEACHER, ENGINEER, INSTRUCTOR -> 45; case POLICE, FIREFIGHTER, NURSE, SOLDIER -> 40; case STUDENT, RETIRED -> 0; default -> 30; }; }
+    private static Job job(String kind) { return switch (kind) { case "HOSPITAL", "CLINIC" -> Job.DOCTOR; case "SCHOOL", "UNIVERSITY" -> Job.TEACHER; case "WORKSHOP" -> Job.ENGINEER; case "POLICE" -> Job.POLICE; case "MILITARY_BASE" -> Job.SOLDIER; case "RESOURCE_DEPOT" -> Job.RESOURCE_CLERK; case "FIRE_STATION" -> Job.FIREFIGHTER; case "LABORATORY" -> Job.RESEARCHER; case "ACADEMY", "TRAINING_CENTER" -> Job.INSTRUCTOR; case "RESTAURANT" -> Job.COOK; default -> Job.CLERK; }; }
     private static String firstName(int seed) { return List.of("Alex", "Morgan", "Sam", "Taylor", "Jordan", "Avery", "Riley", "Robin", "Casey", "Jamie", "Drew", "Quinn", "Reese", "Cameron", "Skyler", "Rowan").get(Math.floorMod(seed, 16)); }
     private static String surname(int seed) { return List.of("Park", "Silva", "Walker", "Kim", "Rivera", "Chen", "Singh", "Lee", "Brown", "Mori", "Stone", "Reed", "Khan", "Costa", "Woods", "Lin").get(Math.floorMod(seed, 16)); }
     public static UUID identity(String key) { return UUID.nameUUIDFromBytes(("huntersgates:citylife:" + key).getBytes(StandardCharsets.UTF_8)); }

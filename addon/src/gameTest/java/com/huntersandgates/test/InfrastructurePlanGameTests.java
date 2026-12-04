@@ -31,8 +31,15 @@ public final class InfrastructurePlanGameTests {
     @GameTest(template="empty",timeoutTicks=200) public static void originalAssetsReserveEntrancesAndFurnishedRoomsWithoutOverlappingCityShells(GameTestHelper helper){
         for(long seed:new long[]{3,9,23}){
             var config=new CountryConfig(2,4096,1);var plan=create(seed,config);
-            assertTrue(plan.omissions().isEmpty(),()->"Missing sites "+plan.omissions());
-            assertEquals(140,plan.facilities().size());
+            assertTrue(plan.omissions().stream().noneMatch(o->!o.kind().immersionAnnex()),()->"Missing original sites "+plan.omissions());
+            assertEquals(140,plan.facilities().stream().filter(f->!f.kind().immersionAnnex()).count());
+            assertEquals(4,plan.facilities().stream().filter(f->f.kind().immersionAnnex()).count()
+                    +plan.omissions().stream().filter(o->o.kind().immersionAnnex()).count());
+            for(var nation:CountryModel.generate(seed,config))for(var kind:List.of(FacilityKind.MILITARY_BASE,FacilityKind.RESOURCE_DEPOT)){
+                long reserved=plan.facilities().stream().filter(f->f.countryId()==nation.id()&&f.kind()==kind).count();
+                long omitted=plan.omissions().stream().filter(o->o.site().countryId()==nation.id()&&o.kind()==kind).count();
+                assertEquals(1,reserved+omitted);
+            }
             var countries=CountryModel.generate(seed,config);var cities=CitySitePlan.of(seed,countries);
             Set<String> ids=new HashSet<>();
             for(var f:plan.facilities()){
@@ -51,7 +58,10 @@ public final class InfrastructurePlanGameTests {
     }
     @GameTest(template="empty",timeoutTicks=200) public static void smallestCountriesStillProvideAllCoreServicesOrExplicitBoundedOmissions(GameTestHelper helper){
         var plan=create(23,new CountryConfig(1,1024,8));
-        assertEquals(252,plan.facilities().size()+plan.omissions().size());
+        assertEquals(252,plan.facilities().stream().filter(f->!f.kind().immersionAnnex()).count()
+                +plan.omissions().stream().filter(o->!o.kind().immersionAnnex()).count());
+        assertEquals(2,plan.facilities().stream().filter(f->f.kind().immersionAnnex()).count()
+                +plan.omissions().stream().filter(o->o.kind().immersionAnnex()).count());
         assertTrue(plan.facilities().size()<=InfrastructurePlan.MAX_FACILITIES);
         for(int city=0;city<9;city++){
             int id=city;var local=plan.facilities().stream().filter(f->f.cityId()==id).toList();
@@ -89,7 +99,8 @@ public final class InfrastructurePlanGameTests {
             assertTrue(plan.facilities().stream().noneMatch(f->f.countryId()==country.id()&&f.cityId()==0));
         }
         var repeated=InfrastructurePlan.create(seed,terrain.countries(),cities,terrain,roads);
-        assertEquals(plan.fingerprint(),repeated.fingerprint());assertTrue(plan.omissions().isEmpty());helper.succeed();
+        assertEquals(plan.fingerprint(),repeated.fingerprint());
+        assertTrue(plan.omissions().stream().noneMatch(o->!o.kind().immersionAnnex()));helper.succeed();
     }
     @GameTest(template="empty",timeoutTicks=200) public static void admittedBuildingsRequireExactFrozenRoomsAndDigest(GameTestHelper helper){
         var plan=create(5,new CountryConfig(1,4096,0));

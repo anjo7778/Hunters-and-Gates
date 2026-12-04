@@ -1,0 +1,4 @@
+2026-12-03T15:32:05.6113981Z [15:32:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only coastal_ferry endpoint footprints
+2026-12-03T15:36:02.0093430Z [15:36:01] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed coastal_ferry endpoints
+2026-12-03T15:38:09.0073188Z [15:38:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only return_ferry endpoint footprints
+2026-12-03T15:38:11.9173448Z [15:38:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed return_ferry endpoints

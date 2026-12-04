@@ -1,0 +1,222 @@
+{
+  "kind": "derived_original_f106_native_weapon_funds_analysis",
+  "source": "originals/full-weapon-funds-observations.log",
+  "row_count": 21,
+  "all_observed_live_funded_totals": 1000,
+  "source_bytes": 6902091,
+  "retained_bytes": 64999,
+  "dropped_matches": 0,
+  "scope": "Original paid-worn-mace component passes at f106; earlier f918 failure cause remains unproved. Detached fixture payable after install is not the installed live state.",
+  "rows": [
+    {
+      "stage": "before_purchase",
+      "native_observation_elapsed_ticks": -1,
+      "canonical_npc_gold": 1000,
+      "seller_native_gold": "0.0",
+      "live_payables": "0",
+      "selected_payables": "0",
+      "detached_fixture_payables": "0",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "after_purchase",
+      "native_observation_elapsed_ticks": -1,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "before_initial_native_draw",
+      "native_observation_elapsed_ticks": -1,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "after_initial_native_draw",
+      "native_observation_elapsed_ticks": -1,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "native_ticks_begin",
+      "native_observation_elapsed_ticks": 0,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "before_native_sheath",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "after_native_sheath",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "before_deserialization",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "after_deserialization_before_install",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "after_restored_state_install",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "before_restored_native_draw",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "after_restored_native_draw",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "before_native_break",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "after_native_break",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "before_broken_native_sheath",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "after_broken_native_sheath",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "before_broken_native_redraw",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "after_broken_native_redraw",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "before_native_claim",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "0.0",
+      "live_payables": "20",
+      "selected_payables": "20",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "first_wallet_or_payment_change",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "20.0",
+      "live_payables": "0",
+      "selected_payables": "0",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    },
+    {
+      "stage": "after_native_claim",
+      "native_observation_elapsed_ticks": 76,
+      "canonical_npc_gold": 980,
+      "seller_native_gold": "20.0",
+      "live_payables": "0",
+      "selected_payables": "0",
+      "detached_fixture_payables": "20",
+      "live_funded_total": "1000.0"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "MCN",
+    " S "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:voidsteel_ingot"
+    },
+    "C": {
+      "item": "huntersgates:mana_crystal_ex"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "huntersgates:voidsteel_dreadhammer",
+    "count": 1
+  }
+}

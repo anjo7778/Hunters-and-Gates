@@ -94,6 +94,9 @@ def validate(value,leg,ticket_start,*,offer_before_purchase=False):
     for key in ("origin_platform","destination_platform","native_route"):
         require(wait.get(key)==identity(leg.get(key),"Paid AIR "+key),"AIR observation differs from actual paid platforms/route")
     origin,destination,route=(wait[k] for k in ("origin_platform","destination_platform","native_route"));require(origin!=destination,"AIR platforms identical")
+    # A finite scheduled or chartered body may finish its circuit before the
+    # later world-save snapshot. Bind boarding to its contemporaneous native
+    # fleet below; saved-to-reopened fleet equality belongs to the reload gate.
     vehicle=identity(leg.get("native_vehicle"),"Actual boarded aircraft")
     alighting=mapping(leg.get("alighting"),"Actual native AIR alighting")
     require(alighting.get("destination_platform")==destination and alighting.get("native_vehicle")==vehicle,"AIR wait differs from actual destination/vehicle")
@@ -135,6 +138,7 @@ def validate(value,leg,ticket_start,*,offer_before_purchase=False):
     completed=_fleet(wait.get("final_fleet"),wait["final_schedules"],"active_at_capture",known,compact=False)
     require({v:{k:x[k] for k in COMPACT} for v,x in completed.items()}==last_fleet,"AIR final observation differs from actual boarded fleet")
     require(vehicle in completed and completed[vehicle]["on_route"] and any(x["siding"]==completed[vehicle]["siding"] and x["serves_itinerary"] for x in final),"Boarded aircraft not active on original paid itinerary")
+    require(leg.get("native_model") in completed[vehicle]["models"],"Boarded AIR model differs from actual native car definitions")
     require(len(final_active)==1 and final_active[0][0]==completed[vehicle]["siding"],"AIR boarded vehicle differs from sole active siding")
     require(completed[vehicle]["next_platform"]==destination and route in (completed[vehicle]["current_route"],completed[vehicle]["next_route"]),"Actual boarded AIR body differs from paid route/destination")
     require(wait.get("boarded_native_vehicle")==vehicle and type(wait.get("boarded_server_tick")) is int and wait["boarded_server_tick"]==previous_tick and type(wait.get("boarded_native_millis")) is int and wait["boarded_native_millis"]==previous_native,"AIR boarding differs from final native observation")

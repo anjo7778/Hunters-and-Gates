@@ -1,0 +1,122 @@
+{
+  "purpose": "Phase 6.5 persistent individual exceptional objectives: source and original local runtime evidence",
+  "context_head_only": "05738461fe233bff07ff08f79282ada89981d8f3",
+  "source_note": "These unchanged objective source files were hashed after v12; the pre-execution manifest records the actual compiled classes. This is a local source snapshot, not an exact committed-head hosted CI acceptance.",
+  "profile": "gameTest-pack-cities-transport-society-no-tacz",
+  "fresh_world": true,
+  "objective_native": {
+    "name": "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+    "tests": 1,
+    "passed": 1,
+    "skipped": 0,
+    "failures": 0,
+    "seconds": "0.603"
+  },
+  "unit": {
+    "name": "com.huntersandgates.monster.EliteObjectivesTest",
+    "tests": "7",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-03T08:34:53.963Z",
+    "time": "0.022"
+  },
+  "broader_native_run": {
+    "tests": 58,
+    "passed": 56,
+    "failures": [
+      {
+        "name": "bothoriginalairsidingssustainnativeroundtripswithoutopposingdeadlock",
+        "failure": "(11324322, -60, -6280177) Native aircraft fixture identity already exists"
+      },
+      {
+        "name": "nativeairarrivalpreviewmatchesactualbogiearrivalwithoutadvancingormutatingthevehicle",
+        "failure": "(11324335, -60, -6280149) Native aircraft fixture identity already exists"
+      }
+    ],
+    "mandatory_phase6_cases_passed": 51,
+    "overall_pass": false
+  },
+  "assertions": [
+    "Schema 1\u20139 migration preserves original owners and invents no goals.",
+    "The conserved elite chooses a specific actually observed target independently of colony campaign.",
+    "Native ticks cause actual approach and accepted melee damage; cancelled lethal damage cannot complete the plan.",
+    "A later genuine native death completes the exact objective and records the original disaster loss once.",
+    "Population, native costs, elite identity, bounded history and saved-state reload are conserved; later ticks cannot replay the outcome."
+  ],
+  "source_sha256": {
+    "addon/src/main/java/com/huntersandgates/monster/EliteObjectives.java": "a9a20da91df516059340aa21dc56c3a075f8c60c3248dd5bf006ff5f31b6be53",
+    "addon/src/main/java/com/huntersandgates/monster/EliteObjectiveRuntime.java": "86f682af36b42d8c59cb5658e133f38f805eaf909ba4c9743c370b881034f128",
+    "addon/src/main/java/com/huntersandgates/monster/MonsterSocietyState.java": "672af35edce238e963b59b6f750bf55938f3154bdd7a4149d5eef52f9f9a3615",
+    "addon/src/main/java/com/huntersandgates/monster/MonsterPresences.java": "1fecb2d529390b011cc3add0936167d65098f8569152d16fd8cdaf3e2b1a17f5",
+    "addon/src/main/java/com/huntersandgates/monster/MonsterGuardRuntime.java": "345f42f40e017cfbe90769e8bf9893b0a8ad82395b9c7becb240f120c47774b5",
+    "addon/src/main/java/com/huntersandgates/monster/MonsterGuardEntity.java": "9fc1dd623156d5f13f03bf1736c450a226d5cc64c8f67faebef9d1dca704807e",
+    "addon/src/testSupport/java/com/huntersandgates/test/ExceptionalObjectiveFixture.java": "a055e4f7e6ef4b920d3d8ff568093226b0e30ca93ee9615c105f8099a0f2a507",
+    "addon/src/test/java/com/huntersandgates/monster/EliteObjectivesTest.java": "e554b1b6eafe2a76dc2eeaa1ae93bfd6080b2e60dc50c88dc944221cf62f549f",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java": "af97c99ca857d2f43f6c349096fca8d0eb8ec78400481097081c9667d872eeb5"
+  },
+  "compiled_sha256": {
+    "build/classes/java/main/com/huntersandgates/monster/EliteObjectiveRuntime$1.class": "292e9f388b57c3e08e7f8a98ad7b39ac35eb1820ddd0203da25f4f0097adef95",
+    "build/classes/java/main/com/huntersandgates/monster/EliteObjectiveRuntime.class": "521382b0b93bee4a99937d5e3399291fd8e73abe277e42fae2af076a43401509",
+    "build/classes/java/main/com/huntersandgates/monster/EliteObjectives$Goal.class": "abe7ebd6f31f5aad60a009e16a510b1cf8cac4819508519c27dfbd2deb1d410c",
+    "build/classes/java/main/com/huntersandgates/monster/EliteObjectives$Observation.class": "cecd2feadeaa53a258b1dc22b4e2cda62e1b93a3369f43d0be16e5d38a9fb147",
+    "build/classes/java/main/com/huntersandgates/monster/EliteObjectives$Plan.class": "cf77d8a0eda25c5eb275f535c3481b292e19f6426b6ab9f402a0ef89a2845183",
+    "build/classes/java/main/com/huntersandgates/monster/EliteObjectives$Point.class": "5501c1268b8cefc9bf10449c4e29273c0d97cb2942d29bf00f414204b4d5f17d",
+    "build/classes/java/main/com/huntersandgates/monster/EliteObjectives$Status.class": "494422490fb7034b7d2487b45783372a6a52a16bf4714649b2480e568bb48a12",
+    "build/classes/java/main/com/huntersandgates/monster/EliteObjectives$Track.class": "5b98e8023f0560623b2d1da7d68e55de6d6d34276fdab4f9a6a86316b5d5153f",
+    "build/classes/java/main/com/huntersandgates/monster/EliteObjectives.class": "47ac733fd1b411be6a7e48dac0cea4e71bb8cfac0282257f0968e421947532f3",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity$1.class": "5326ea922b332897cc3a01e29547f0dee18f6322582882d4a3515cc716fdc7ba",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity$10.class": "97a72414e623e377a7b219699a223dc4d1566152937258a2224203ee58a164b4",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity$2.class": "28f20611eaaa9b89b1685b8d4eff9929ea2d4b4c4597cf7a85b4318a562333de",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity$3.class": "254f5b9f2c5b2e4e76418be3ecda9baa17cbcf0998307e0cf879bc9dd2ed01fb",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity$4.class": "4ec3f35ee24a761c6a80fa58d9262a8dedab7d5bc8182abca8b4fe95e305920f",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity$5.class": "17b19cd0d3fbf28582fd2737da7206bc89797ed3630c1fe8c405e96b3f55806f",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity$6.class": "0a9fa46e8d159bfdc200589161385aaaec2d6d173e111c27f29283a16ebe1297",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity$7.class": "e3fefa0503a4bfd230e307f02a5d970311305e1800587c5c0dba05b042828fb3",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity$8.class": "456bc3e08010c90544d37d981af122b53e0499e5a5db6e1d432264d7dce083ac",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity$9.class": "303c52c1731bb9d741182682ff8bb753b33093558c1cae92fa3e71393acfa86f",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardEntity.class": "147e6e8ae2fd4d0d02cf3de0935fe7c923c3236c52100777fe13e6215e1a4f5f",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardRuntime$Active.class": "d1e267b0f0172be8eed9c9efb5751ea2852107371d9b0d688930529b981b2f22",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardRuntime$Core.class": "4852e10854f87c431e02b79e130bf3fce44354c2ba010ff531b84309b37de29a",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterGuardRuntime.class": "bc7591ee0a0f80642049f0397e021d591ca7a52bf31fd13585b6c59270fa390b",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterPresences$1.class": "89585334b9485fac90194f6a12c892b7991bb8e17126101567120aa241503249",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterPresences$Lease.class": "bf848df384c28e4b847009998db85566c83f8e72c7fd8f96be52967269283e8c",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterPresences$Profile.class": "d5abc723de476aeb5ef08572977528d6d08c9edc15518f2b48200232eba17a87",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterPresences$Role.class": "38d20590668ad3d7a7e00fc00603f850385a26af51b5b78cf652f5f31ee06c5b",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterPresences$SeenOutcome.class": "522ce3aecfd2f2a2e4d80892778c118fbbb2da016a659e5ea43af5649b9c9df4",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterPresences$Sighting.class": "9d64ed9897dccc8bd373733a3579404e9d1ae5f721ba9f93647f781d07869a29",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterPresences$Vitals.class": "e30599019370e0c0d65b88a89835eabbfec6094be7022601547ab24b0c6787af",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterPresences.class": "99a2e3e8a68fe59ede5fe6484fa8c1b0ad170cb1ea3517dde7e61bc3cd5a926b",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState$Castes.class": "2136e2f85f25c0e24f520e091692dea6cc1fc84f8d388cf3756fe9cb82efa21e",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState$Colony.class": "763bc09cb325e6ff60ab974e4a91a89630acc373cfe9415533d1f710f941410d",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState$Elite.class": "7a272074b9709d0b09113a9588d3ad444a07f06cd164306ebc4bb7978313f2cb",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState$EliteTrait.class": "dd1955d4248808c012c41dc19cea607b865168c203f4393efe2f6731874c4ebc",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState$Habitat.class": "2ef4fdab70723bdfd9b1f2d299c53e678ff23ca4bc2e6cedb2101e136f36935b",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState$Region.class": "0f103139ba761086b26b48327fba4d6ea1bd4e41103304bdb482b5db03002081",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState$Resource.class": "d62d91da28670282f6e8c36e0fcdd0a85fde3de48d65e919c1921ce091191a26",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState$Species.class": "9f489eb0f33e1bba1dcc5b1f48693518a16e481d4be468500d0ee19a69541c7f",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState$Strategy.class": "c149d58efe6160e70591dde84f08a91874545d2fdd47cd990d8d6479aaff7a3b",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState$Summary.class": "3f1a0f8c49e6ec6256c8f2decbca3331736e4c1d90682a50f8086cd206649591",
+    "build/classes/java/main/com/huntersandgates/monster/MonsterSocietyState.class": "a09d477ab5f2e39cdea0e5ac686eb5f8907e2b6c0926fdb70e8e6c7ce64b2078",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/ExceptionalObjectiveFixture.class": "9781331282c2e0787aae92c298a8ad280faa530c434d5edfa27ba8ea80e36f81",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests$1.class": "e4f9c38c8784bf65dcdb84ed649f51c55adebbeec6572eb2c271c57c84dd5248",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests$Fixture.class": "01cfff7a2eb6df8038be1f7d15d17c3f1bfe0091c258e8a192c39cb18f62ca8a",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.class": "ea1108ab85a4736622505b1e9936ef339ac34025218a15ed95483ba2236f226d"
+  },
+  "original_sha256": {
+    "phase6-native-consolidated-v12.xml": "d9dfd04e31e937f6dcc5c389244f7eae51bbb5111ce754779342ae7e129e9f05",
+    "phase6-native-consolidated-v12-required.json": "def347ce22a918e32073a049690abcce7396419b036097e81368e9022eb0a150",
+    "TEST-com.huntersandgates.monster.EliteObjectivesTest.xml": "213f67c76f26c82b493cbe70a511ff82657135efe86475eef758f6605726a9e2",
+    "phase6-native-consolidated-v12-compiled.json": "c1d0633b04ce0d8c6bede8ec41056b3ff7371d52c56db72da42303a3d44ee12a",
+    "phase6-native-consolidated-v12.log": "2118c17456d72404d10e2b5c138c98de5a83479b3cbc992750e6badd6caab9bc",
+    "phase6-combined-build-v12.log": "b0b88d93608bfaea36e0d943333debca5673868a11c2fa897b584e5a2e58b16b"
+  },
+  "retained_sha256": {
+    "phase6-native-consolidated-v12-compiled.json.gz": "6ad38cac7226460845fa656a762635afb54e1bc7f3ff2e8523f2351f2036d915",
+    "phase6-combined-build-v12.log.gz": "02c76c5256d9a9acc00905cc4916194197dfe822d4abbd3d960e55d9e5b4b690",
+    "phase6-native-consolidated-v12-required.json": "def347ce22a918e32073a049690abcce7396419b036097e81368e9022eb0a150",
+    "phase6-native-consolidated-v12.xml": "d9dfd04e31e937f6dcc5c389244f7eae51bbb5111ce754779342ae7e129e9f05",
+    "TEST-com.huntersandgates.monster.EliteObjectivesTest.xml": "213f67c76f26c82b493cbe70a511ff82657135efe86475eef758f6605726a9e2",
+    "phase6-native-consolidated-v12.log.gz": "b1c1022b1a43dd60f7616d39f2badca3d3fa7cedc42bca296d52a6a34cd3041d"
+  }
+}

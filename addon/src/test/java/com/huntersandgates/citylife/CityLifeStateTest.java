@@ -37,6 +37,33 @@ final class CityLifeStateTest {
         assertFalse(state.payWork(person.id(),5));assertFalse(state.payWork(person.id(),4));assertEquals(total,state.totalGold());
         var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));assertFalse(restored.payWork(person.id(),5));assertEquals(total,restored.totalGold());
     }
+    @Test void printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths(){
+        var state=populated();String shop="f/0/0/shop/0",restaurant="f/0/0/restaurant/0";
+        state.registerFacility(restaurant,"RESTAURANT",0,0,"Dining hall");
+        long before=state.totalGold();
+        assertEquals(-1,state.pressSupplyQuote(shop,Good.PRESS_PAPER,false,false));
+        assertTrue(state.restock(shop,10));assertTrue(state.restock(restaurant,10));
+        assertEquals(before,state.totalGold());assertFalse(state.restock(shop,10));
+        assertTrue(state.business(restaurant).stock().keySet().stream().noneMatch(Good::pressSupply));
+        var stock=state.business(shop).stock();
+        long cost=state.pressSupplyQuote(shop,Good.PRESS_BOOK,false,false);
+        assertEquals(8,cost);
+        assertFalse(state.commitPressSupply(shop,Good.PRESS_BOOK,false,false,cost+1));
+        assertTrue(state.commitPressSupply(shop,Good.PRESS_BOOK,false,false,cost));
+        assertEquals(before+cost,state.totalGold());
+        assertEquals(cost,state.externalInflow());
+        assertEquals(stock.get(Good.PRESS_BOOK)-1,state.business(shop).stock().get(Good.PRESS_BOOK));
+        assertEquals(stock.get(Good.PRESS_INK)-1,state.business(shop).stock().get(Good.PRESS_INK));
+        long publicBefore=state.publicBalance(0),cityBefore=state.totalGold();
+        long display=state.pressSupplyQuote(shop,Good.PRESS_MAP,true,true);
+        assertEquals(16,display);
+        assertTrue(state.commitPressSupply(shop,Good.PRESS_MAP,true,true,display));
+        assertEquals(cityBefore,state.totalGold());assertEquals(publicBefore-display,state.publicBalance(0));
+        assertEquals(stock.get(Good.PRESS_FRAME)-1,state.business(shop).stock().get(Good.PRESS_FRAME));
+        assertEquals(-1,state.pressSupplyQuote(restaurant,Good.PRESS_MAP,true,true));
+        assertEquals(-1,state.pressSupplyQuote(shop,Good.BREAD,false,false));
+        assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(state))));
+    }
     @Test void realConsumerPurchasePaysBusinessOncePerDay(){
         var state=populated();var person=state.civilians().iterator().next();long total=state.totalGold();long buyer=person.gold();
         long business=state.business("f/0/0/shop/0").cash();
@@ -44,6 +71,77 @@ final class CityLifeStateTest {
         assertFalse(state.purchaseNecessities(person.id(),"f/0/0/shop/0",10));
         assertFalse(state.purchaseNecessities(person.id(),"f/0/0/hospital/0",11));
         assertEquals(buyer-8,person.gold());assertEquals(business+8,state.business("f/0/0/shop/0").cash());assertEquals(total,state.totalGold());
+    }
+    @Test void workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock(){
+        var state=populated();String workshop="f/0/0/workshop/0",shop="f/0/0/shop/0";
+        assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));
+        var business=state.business(workshop);long money=state.totalGold(),cash=business.cash(),treasury=state.publicBalance(0);
+        assertEquals(0,business.stock().get(Good.IRON_INGOT));
+        assertTrue(state.restock(workshop,1));
+        long paid=8*(Good.IRON_INGOT.supplierPrice()+Good.STICK.supplierPrice());
+        assertEquals(cash-paid,business.cash());assertEquals(treasury+paid,state.publicBalance(0));
+        assertEquals(8,business.stock().get(Good.IRON_INGOT));assertEquals(8,business.stock().get(Good.STICK));
+        assertFalse(state.restock(workshop,1));assertFalse(state.restock(workshop,0));
+        for(long cycle=2;cycle<=8;cycle++)state.restock(workshop,cycle);
+        assertEquals(32,business.stock().get(Good.IRON_INGOT));assertEquals(32,business.stock().get(Good.STICK));
+        assertTrue(state.restock(shop,8));assertFalse(state.business(shop).stock().containsKey(Good.STICK));
+        assertFalse(business.stock().containsKey(Good.BREAD));assertEquals(money,state.totalGold());
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(business.stock(),restored.business(workshop).stock());assertFalse(restored.restock(workshop,8));
+        assertEquals(money,restored.totalGold());
+        // A pre-expansion workshop with no stock remains a valid legacy record.
+        business.stock.clear();
+        var legacy=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertTrue(legacy.restock(workshop,9));assertEquals(8,legacy.business(workshop).stock().get(Good.IRON_INGOT));
+    }
+    @Test void installedSharedWorkshopPolicyFollowsPaidDeedAndRejectsPrivateOrInvalidOwnership(){
+        var state=populated();String workshop="f/0/0/workshop/0";
+        assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));
+        assertTrue(state.sharedNativeWorkshop(workshop));
+        assertFalse(state.sharedNativeWorkshop("f/0/0/shop/0"));
+        assertFalse(state.sharedNativeWorkshop("missing"));
+        var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT&&c.job()!=Job.RETIRED).findFirst().orElseThrow();
+        assertTrue(state.employ(person.id(),workshop));
+        person.location=workshop;person.routine=Routine.WORKING;
+        assertTrue(state.creditCivilian(person.id(),10_000));
+        var deed=state.property(workshop);long version=deed.version(),total=state.totalGold();
+        assertTrue(state.tryAcquireBusiness(person.id(),workshop));
+        assertEquals(person.id(),deed.owner().id());assertEquals(version+1,deed.version());
+        assertEquals(total,state.totalGold());assertTrue(state.sharedNativeWorkshop(workshop));
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertTrue(restored.sharedNativeWorkshop(workshop));assertEquals(total,restored.totalGold());
+        deed.locked=true;assertFalse(state.sharedNativeWorkshop(workshop));deed.locked=false;
+        person.health=0;assertFalse(state.sharedNativeWorkshop(workshop));person.health=20;
+        state.business(workshop).employees.remove(person.id());assertFalse(state.sharedNativeWorkshop(workshop));
+        state.business(workshop).employees.add(person.id());assertTrue(state.sharedNativeWorkshop(workshop));
+        deed.owner=Owner.player(UUID.randomUUID());assertFalse(state.sharedNativeWorkshop(workshop));
+    }
+    @Test void employedCivilianBuysExistingBusinessAndReceivesOnlyRealSurplus(){
+        var state=populated();String shop="f/0/0/shop/0";
+        var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();
+        var deed=state.property(shop);var business=state.business(shop);
+        assertTrue(state.employ(person.id(),shop));assertFalse(state.tryAcquireBusiness(person.id(),shop));
+        person.location=shop;person.routine=Routine.WORKING;
+        assertFalse(state.tryAcquireBusiness(person.id(),shop),"Unfunded employee cannot acquire the company");
+        assertTrue(state.creditCivilian(person.id(),10_000));
+        long balance=person.gold(),company=business.cash(),treasury=state.publicBalance(0),total=state.totalGold(),version=deed.version();
+        assertTrue(state.tryAcquireBusiness(person.id(),shop));
+        assertEquals(OwnerKind.CIVILIAN,deed.owner().kind());assertEquals(person.id(),deed.owner().id());
+        assertEquals(version+1,deed.version());assertEquals(balance-1000-company,person.gold());
+        assertEquals(treasury+1000+company,state.publicBalance(0));assertEquals(company,business.cash());
+        assertTrue(deed.mayEnter(UUID.randomUUID(),100));assertFalse(state.tryAcquireBusiness(person.id(),shop));
+        assertEquals(total,state.totalGold());
+        // Prepare real working capital in this isolated test by transferring, not minting, money.
+        state.publicFunds.put(0,state.publicBalance(0)-2000);business.cash+=2000;
+        long before=person.gold();
+        state.restock(shop,5);long dividend=person.gold()-before;
+        assertTrue(dividend>0&&dividend<=100);assertEquals(total,state.totalGold());
+        state.restock(shop,5);assertEquals(before+dividend,person.gold());
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(deed.owner(),restored.property(shop).owner());
+        assertEquals(business.employees(),restored.business(shop).employees());
+        assertEquals(business.cash(),restored.business(shop).cash());assertEquals(total,restored.totalGold());
+        assertFalse(restored.restock(shop,5));
     }
     @Test void sharedWalletBoundaryRejectsDebtOverflowAndNegativeTransfers(){
         var state=populated();var id=state.civilians().iterator().next().id();long balance=state.civilian(id).gold();
@@ -116,6 +214,24 @@ final class CityLifeStateTest {
         var badGeneration=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
         badGeneration.getAsJsonArray("parcels").get(0).getAsJsonObject().getAsJsonObject("recovery").addProperty("generation",0);
         assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(badGeneration.toString()));
+    }
+    @Test void guildCrystalParcelRetainsExactEscrowAndRejectsForeignOwnership(){
+        var state=populated();String origin="f/0/0/shop/0",destination="f/0/0/resource_depot/0";
+        state.registerFacility(destination,"RESOURCE_DEPOT",0,0,"Resource depot");
+        UUID guild=UUID.randomUUID();var parcel=new Parcel(UUID.randomUUID(),guild,guild,origin,destination,"{id:original,count:7}",3);
+        parcel.guildCrystalRank=3;parcel.trip=UUID.randomUUID();state.parcels.put(parcel.id(),parcel);
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state)).parcel(parcel.id());
+        assertTrue(restored.guildOwned());assertEquals(3,restored.guildCrystalRank().intValue());
+        assertEquals(guild,restored.sender());assertEquals(guild,restored.recipient());assertEquals(parcel.item,restored.item);
+        var foreign=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        foreign.getAsJsonArray("parcels").get(0).getAsJsonObject().addProperty("recipient",UUID.randomUUID().toString());
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(foreign.toString()));
+        var wrongDepot=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        wrongDepot.getAsJsonArray("parcels").get(0).getAsJsonObject().addProperty("destination","f/0/0/hospital/0");
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(wrongDepot.toString()));
+        var badRank=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();
+        badRank.getAsJsonArray("parcels").get(0).getAsJsonObject().addProperty("guildCrystalRank",10);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(badRank.toString()));
     }
     @Test void emptyLegacyMigrationIsAnExactStableEmptyState(){
         var state=new CityLifeState();var recovered=CityLifeCodec.decode(CityLifeCodec.encode(state));

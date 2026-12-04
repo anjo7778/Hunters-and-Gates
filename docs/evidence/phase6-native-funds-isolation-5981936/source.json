@@ -1,0 +1,51 @@
+{
+  "source_commit": "598193634fbe7c1ba06d3a10f0530d094d333bd5",
+  "production_base": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "separate_passing_native_source": "36cd0064198b8e5fd1f3884f46fac709f129c0ff",
+  "scope": "Full/absent/full compilation and original reflective holder isolation only; no Minecraft launch or native acceptance replay",
+  "profiles": {
+    "pack-cities-transport-society-no-tacz": {
+      "output_exists": true,
+      "class_count": 346,
+      "selected": [
+        {
+          "path": "com/huntersandgates/test/NativeSocietyCommerceGameTests$Fixture.class",
+          "sha256": "3ac1bdbf96d1185576585f1eb7acd36829547f7deec27fcdfb09f588ead544a2"
+        },
+        {
+          "path": "com/huntersandgates/test/NativeWeaponFundsObservation.class",
+          "sha256": "4e531bb31a66e00014cef6d3872dfe31ef79fc0b0ab09741d09693f10f360748"
+        }
+      ],
+      "society_holder_or_helper_count": 108
+    },
+    "pack-cities-transport-no-society-no-tacz": {
+      "output_exists": false,
+      "class_count": 0,
+      "selected": [],
+      "society_holder_or_helper_count": 0
+    }
+  },
+  "linked_holder_lines": [
+    "Linked 161 GameTest holders in pack-cities-transport-society-no-tacz using isolated compiled output.",
+    "Linked 161 GameTest holders in pack-cities-transport-society-no-tacz using isolated compiled output.",
+    "Linked 102 GameTest holders in pack-cities-transport-no-society-no-tacz using isolated compiled output."
+  ],
+  "files": [
+    {
+      "name": "full-after.log",
+      "bytes": 1351,
+      "sha256": "a9e2c25118a95d0aaf98edc91c77bf018253cfb996ca5d76e772b4b5f55498be"
+    },
+    {
+      "name": "full-before.log",
+      "bytes": 16432,
+      "sha256": "a0bd252c000e4551de224bc3553f99f3dcfb26e142b50b49ba99f18e3c67a8bd"
+    },
+    {
+      "name": "without-society.log",
+      "bytes": 1471,
+      "sha256": "a2fbd25250342d58a09316bb7398a555deee08f4de196bc4388f8dca1debb94c"
+    }
+  ]
+}

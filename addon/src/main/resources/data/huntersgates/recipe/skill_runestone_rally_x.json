@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:resonance_crystal"
+    },
+    {
+      "item": "huntersgates:mana_crystal_x"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:goat_horn"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:skill_runestone_rally_x",
+    "count": 1
+  }
+}

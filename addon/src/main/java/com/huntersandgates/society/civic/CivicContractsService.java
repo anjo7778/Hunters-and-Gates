@@ -31,6 +31,7 @@ final class CivicContractsService {
         Bounty bounty = new Bounty(id,player.getUUID(),caseId,amount,cycle,Status.OPEN,null,-1);
         if (!PlayerGuildFunds.spend(player,amount)) return fail("You do not have enough native gold for this investigation bounty.");
         state.contracts().funded(bounty); SocietyServices.changed(server);
+        com.huntersandgates.history.NativeStoryObjectives.investigationChanged(server,id);
         return ok("Funded " + amount + " gold for actual investigation work. The verdict does not affect the reward.",id);
     }
     static CivicService.ContractResult refund(ServerPlayer player,UUID id) {
@@ -45,7 +46,9 @@ final class CivicContractsService {
         if (PlayerGuildFunds.balance(player) > 9_007_199_254_740_991L - bounty.amount()) return fail("Your native wallet cannot receive this exact refund yet.");
         long cycle = Math.max(0,SocietyServices.nativeData(server).getSimulationCycle());
         PlayerGuildFunds.add(player,bounty.amount()); services.civic().contracts().settled(id,Status.REFUNDED,null,cycle);
-        SocietyServices.changed(server); return ok("Returned the unspent investigation escrow to your native wallet.",id);
+        SocietyServices.changed(server);
+        com.huntersandgates.history.NativeStoryObjectives.investigationChanged(server,id);
+        return ok("Returned the unspent investigation escrow to your native wallet.",id);
     }
     static void advance(MinecraftServer server,HunterSocietySavedData data,CivicState state,long cycle) {
         for (Bounty bounty : state.contracts().bounties()) {
@@ -55,6 +58,7 @@ final class CivicContractsService {
                 var investigator = data.getHunterProfile(work.investigator());
                 if (investigator != null && investigator.marketGold >= 0 && investigator.marketGold <= Long.MAX_VALUE - bounty.amount()) {
                     investigator.marketGold += bounty.amount(); state.contracts().settled(bounty.id(),Status.PAID,investigator.hunterId,cycle); data.setDirty();
+                    com.huntersandgates.history.NativeStoryObjectives.investigationChanged(server,bounty.id());
                 }
             } else if (state.crimeIntensity() == 0 || work == null || work.terminal() || cycle - bounty.createdCycle() >= 7)
                 state.contracts().settled(bounty.id(),Status.REFUNDABLE,null,cycle);

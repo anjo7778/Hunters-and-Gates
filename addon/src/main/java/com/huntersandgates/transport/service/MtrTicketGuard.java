@@ -50,6 +50,7 @@ public final class MtrTicketGuard {
             if(!PrivateAirService.mayBoard(state,trip,vehicleId,player.getUUID()))return reject(player,vehicleId,"This aircraft is reserved for its charter customer and named guests.");
             UUID recordId=UUID.nameUUIDFromBytes(("mtr:"+player.serverLevel().dimension().location()+":"+vehicleId).getBytes(StandardCharsets.UTF_8));
             if(trip.materialized())return recordId.equals(trip.vehicle())||reject(player,vehicleId,"This ticket is already aboard another vehicle.");
+            if(!TravelBorder.permitsNewBoarding(player,state,trip))return reject(player,vehicleId,TravelBorder.denial());
             long cycle=TransportService.clock(player.server);
             var stop=plan.stop(route.origin()).orElse(null);var platform=stop==null?null:simulator.platforms.stream().filter(p->p.containsPos(stop.inside())&&p.containsPos(stop.entrance())).findFirst().orElse(null);
             var target=plan.stop(route.destination()).orElse(null);var destination=target==null?null:simulator.platforms.stream().filter(p->p.containsPos(target.inside())&&p.containsPos(target.entrance())).findFirst().orElse(null);

@@ -30,6 +30,9 @@ final class CivicCodec {
             } else if (schema == 2) {
                 fields(root, "schema", "revision", "crimeIntensity", "laws", "people", "recognitions", "cases", "news", "offices",
                         "memorials", "councils", "events", "eventFloor", "completedCycle", "workCycle", "pending", "cursor", "untrackedPopulation", "underground", "contracts", "directives", "competitions", "gateRights");
+            } else if (schema == 3) {
+                fields(root, "schema", "revision", "crimeIntensity", "laws", "people", "recognitions", "cases", "news", "offices",
+                        "memorials", "councils", "events", "eventFloor", "completedCycle", "workCycle", "pending", "cursor", "untrackedPopulation", "underground", "contracts", "directives", "competitions", "gateRights", "nationalAwards");
             } else throw new IllegalArgumentException("Unsupported civil checkpoint schema");
             ints(root, "schema", "crimeIntensity", "cursor", "untrackedPopulation"); longs(root, "revision", "eventFloor", "completedCycle", "workCycle");
             for (JsonElement raw : array(root, "laws", 32)) {
@@ -133,6 +136,15 @@ final class CivicCodec {
                 rights.add("rules", new JsonArray()); rights.add("grants", new JsonArray());
                 root.add("gateRights", rights); root.addProperty("schema", 2);
             } else validateGateRights(required(root, "gateRights").getAsJsonObject());
+            if (schema < 3) {
+                root.add("nationalAwards",new JsonArray()); root.addProperty("schema",3);
+            } else for (JsonElement raw : array(root,"nationalAwards",CivicState.MAX_PEOPLE)) {
+                JsonObject value = raw.getAsJsonObject();
+                fields(value,"hunter","country","cycle","rank","clears","rescues","voters");
+                uuid(required(value,"hunter")); ints(value,"country"); strings(value,"rank");
+                longs(value,"cycle","clears","rescues");
+                for (JsonElement voter : array(value,"voters",5)) uuid(voter);
+            }
             return CivicState.restore(CivicState.JSON.fromJson(root, CivicState.Saved.class));
         } catch (Exception invalid) {
             throw new IllegalArgumentException("Invalid civil checkpoint: " + invalid.getMessage(), invalid);

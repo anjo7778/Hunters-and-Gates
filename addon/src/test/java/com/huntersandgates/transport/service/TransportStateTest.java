@@ -9,6 +9,17 @@ final class TransportStateTest {
     private static final Actor ACTOR=new Actor(ActorKind.CIVILIAN,UUID.fromString("00000000-0000-0000-0000-000000000001"));
     private static Route route(String id,String from,String to,long price,long duration){return new Route(id,from,to,Mode.BUS,0,100,price,duration,1,ServiceStatus.READY,"verified",List.of("cell/0/0"));}
     private static TransportState state(){var s=new TransportState();s.register(route("a","home","station",5,2));s.register(route("b","station","work",7,3));return s;}
+    @Test void domesticAndInternationalPassportPolicyAreIndependent(){
+        var s=new TransportState();
+        assertFalse(s.passportChecks());s.configurePassportChecks(true);assertTrue(s.passportChecks());
+        s.configure(Options.defaults());assertTrue(s.passportChecks());
+        assertTrue(TransportState.borderAdmission(false,true,0,0,false));
+        assertFalse(TransportState.borderAdmission(false,true,0,1,true));
+        assertFalse(TransportState.borderAdmission(true,true,0,1,false));
+        assertTrue(TransportState.borderAdmission(true,true,0,1,true));
+        assertTrue(TransportState.borderAdmission(true,false,0,1,false));
+        assertFalse(TransportState.borderAdmission(true,false,-1,1,true));
+    }
     @Test void multiLegFareEscrowIsConservedAcrossArrivalAndCancellation(){
         var s=state();var trip=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a"),s.route("b")),0,"");
         assertEquals(12,trip.paid());s.advanceOffscreen(trip.id(),2);assertEquals(Status.TRANSFER,s.trip(trip.id()).status());
@@ -39,6 +50,84 @@ final class TransportStateTest {
         s.clearIncidentClosures(one);assertFalse(s.available(s.route("a")));s.closeRoad("cell/0/0",true);s.clearIncidentClosures(two);assertFalse(s.available(s.route("a")));
         s.closeRoad("cell/0/0",false);assertTrue(s.available(s.route("a")));
     }
+    @Test void registeredPassengerPlannerExcludesPrivateSubsidiesAndHonorsExactTransferBounds(){
+        var s=new TransportState();
+        var first=new Route("road/public-a","home","station",Mode.TAXI,0,120,5,15,1,ServiceStatus.READY,"proof",List.of());
+        var second=new Route("mtr/public-b","station","work",Mode.METRO,0,200,7,10,1,ServiceStatus.READY,"proof",List.of());
+        s.register(first);s.register(second);
+        for(String id:List.of("rescue/free","charter/12/private","owned/private","ownedwalk/private"))
+            s.register(new Route(id,"home","work",Mode.TAXI,0,100,0,1,1,ServiceStatus.READY,"private",List.of()));
+        s.register(new Route("road/unbuilt","home","work",Mode.TAXI,0,100,1,1,1,ServiceStatus.PROVISIONED,"planned",List.of()));
+        var modes=Set.of(Mode.TAXI,Mode.METRO);
+        assertEquals(List.of(first,second),s.itinerary("home","work",0,12,modes,TransportState::publicPassengerRoute,3));
+        assertTrue(s.itinerary("home","work",0,11,modes,TransportState::publicPassengerRoute,3).isEmpty());
+        assertTrue(s.itinerary("home","work",0,12,modes,TransportState::publicPassengerRoute,1).isEmpty());
+        var player=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        var ticket=s.book(UUID.randomUUID(),player,Purpose.PERSONAL,List.of(first,second),0,"");
+        s.advanceOffscreen(ticket.id(),1000);assertEquals(Status.WAITING,s.trip(ticket.id()).status());
+        UUID vehicle=UUID.randomUUID();
+        s.registerVehicle(new Vehicle(vehicle,new Actor(ActorKind.PUBLIC,new UUID(0,1)),"huntersgates:city_taxi","home",
+                VehicleStatus.STORED,UUID.randomUUID(),null,null,-1,0,true,Set.of(),0,100,""));
+        assertTrue(s.materialize(ticket.id(),vehicle,0));assertTrue(s.arrivePhysical(ticket.id(),vehicle,15));
+        assertEquals(Status.TRANSFER,s.trip(ticket.id()).status());assertEquals(second.id(),s.trip(ticket.id()).currentRoute());
+        assertEquals(7,s.trip(ticket.id()).refundable());assertEquals(5,s.revenue(0));
+        assertTrue(s.cancel(player,ticket.id(),15));assertEquals(7,s.refund(player));
+    }
+    @Test void explicitTransferLimitRetainsSlowerPathWithEnoughRemainingLegs(){
+        var s=new TransportState();
+        s.register(new Route("road/a","home","short-hop",Mode.TAXI,0,8,1,1,1,ServiceStatus.READY,"proof",List.of()));
+        s.register(new Route("road/b","short-hop","hub",Mode.TAXI,0,8,1,1,1,ServiceStatus.READY,"proof",List.of()));
+        var direct=new Route("road/c","home","hub",Mode.TAXI,0,80,3,10,1,ServiceStatus.READY,"proof",List.of());
+        var connection=new Route("road/d","hub","work",Mode.BUS,0,80,1,10,1,ServiceStatus.READY,"proof",List.of());
+        s.register(direct);s.register(connection);
+        assertEquals(List.of(direct,connection),s.itinerary("home","work",0,10,Set.of(Mode.TAXI,Mode.BUS),TransportState::publicPassengerRoute,2),
+                "A fast two-leg arrival at the hub cannot prune the only itinerary with one remaining leg");
+    }
+    @Test void generatedNativePublicServicesKeepTheirStatusThroughPlanningAndClosures(){
+        for(var mode:List.of(Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
+                Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT)){
+            var s=new TransportState();String link="mtr/native-"+mode.name().toLowerCase(Locale.ROOT);
+            var outbound=new Route(link+"/0","origin","destination",mode,0,1500,25,45,1,
+                    ServiceStatus.PROVISIONED,"native-plan",List.of(link));
+            var returning=new Route(link+"/1","destination","origin",mode,0,1500,25,45,1,
+                    ServiceStatus.PROVISIONED,"native-plan",List.of(link));
+            s.register(outbound);s.register(returning);
+            assertTrue(TransportState.publicPassengerRoute(outbound));
+            assertEquals(List.of(outbound),s.itinerary("origin","destination",0,25,Set.of(mode),TransportState::publicPassengerRoute,1));
+            assertEquals(List.of(returning),s.itinerary("destination","origin",0,25,Set.of(mode),TransportState::publicPassengerRoute,1));
+            assertSame(outbound,s.route(outbound.id()));
+            assertEquals(ServiceStatus.PROVISIONED,s.route(outbound.id()).status(),"Classification must not promote or replace native service state");
+            s.closeRoad(link,true);
+            assertTrue(s.itinerary("origin","destination",0,25,Set.of(mode),TransportState::publicPassengerRoute,1).isEmpty(),
+                    "An existing corridor closure still blocks a provisioned native public service");
+            s.closeRoad(link,false);
+            assertEquals(List.of(outbound),s.itinerary("origin","destination",0,25,Set.of(mode),TransportState::publicPassengerRoute,1));
+        }
+    }
+    @Test void provisionedRoadsAndUnrelatedNativeRecordsRemainOutsidePublicPlanning(){
+        var nativeModes=Set.of(Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
+                Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT);
+        for(var mode:Mode.values())if(!nativeModes.contains(mode))
+            assertFalse(TransportState.publicPassengerRoute(new Route("mtr/link/0","origin","destination",mode,0,
+                    1500,25,45,1,ServiceStatus.PROVISIONED,"native-plan",List.of("mtr/link"))));
+        for(var status:ServiceStatus.values())if(status!=ServiceStatus.READY&&status!=ServiceStatus.PROVISIONED)
+            assertFalse(TransportState.publicPassengerRoute(new Route("mtr/link/0","origin","destination",Mode.FLIGHT,0,
+                    1500,25,45,1,status,"native-plan",List.of("mtr/link"))));
+        for(String id:List.of("mtr/link","mtr/link/2","mtr/other/0","road/link/0","rescue/mtr/link/0",
+                "charter/12/mtr/link/0","owned/mtr/link/0","ownedwalk/mtr/link/0"))
+            assertFalse(TransportState.publicPassengerRoute(new Route(id,"origin","destination",Mode.FLIGHT,0,
+                    1500,25,45,1,ServiceStatus.PROVISIONED,"native-plan",List.of("mtr/link"))));
+        for(var edges:List.of(List.<String>of(),List.of("road/link"),List.of("mtr/other"),List.of("mtr/link","mtr/other")))
+            assertFalse(TransportState.publicPassengerRoute(new Route("mtr/link/0","origin","destination",Mode.FLIGHT,0,
+                    1500,25,45,1,ServiceStatus.PROVISIONED,"native-plan",edges)));
+        assertFalse(TransportState.publicPassengerRoute(null));
+    }
+    @Test void exclusiveAndSubsidizedNativeFlightsNeverBecomePublicStock(){
+        for(var status:List.of(ServiceStatus.READY,ServiceStatus.PROVISIONED))
+            for(String id:List.of("rescue/free","charter/12/private","owned/private","ownedwalk/private"))
+                assertFalse(TransportState.publicPassengerRoute(new Route(id,"origin","destination",Mode.FLIGHT,0,
+                        1500,25,45,1,status,"native-plan",List.of("mtr/link"))));
+    }
     @Test void oneAuthoritativeTravelerCannotBookTwoActiveTickets(){
         var s=state();s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");assertFalse(s.canBook(ACTOR,List.of(s.route("b")),0));
         assertThrows(IllegalStateException.class,()->s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,""));
@@ -48,6 +137,115 @@ final class TransportStateTest {
         s.advanceOffscreen(trip.id(),99);assertEquals(Status.WAITING,s.trip(trip.id()).status());s.cancel(player,trip.id(),99);
         var cargo=s.book(UUID.randomUUID(),player,Purpose.FREIGHT,List.of(s.route("a")),100,"parcel");s.advanceOffscreen(cargo.id(),102);assertEquals(Status.ARRIVED,s.trip(cargo.id()).status());
         s.prune(1000);assertNotNull(s.trip(cargo.id()),"Cargo outcome remains until the escrow owner acknowledges collection");
+    }
+    @Test void patientAmbulanceTicketCannotCompleteAbstractlyOrRefundTwice(){
+        var s=new TransportState();
+        var road=new Route("road/medical-test","public-departure","hospital",Mode.TAXI,0,256,3,32,1,
+                ServiceStatus.READY,"verified",List.of("cell/0/0"));
+        s.register(road);
+        var patient=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        var t=s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(road),0,"");
+        s.advanceOffscreen(t.id(),10000);
+        assertEquals(Status.WAITING,s.trip(t.id()).status());
+        assertEquals(0,s.revenue(0));
+        assertFalse(s.canBook(patient,List.of(road),1));
+        assertFalse(s.cancel(ACTOR,t.id(),10000));
+        assertTrue(s.cancel(patient,t.id(),10000));
+        assertEquals(3,s.refund(patient));
+        assertTrue(s.claimRefund(patient,3));
+        assertFalse(s.claimRefund(patient,3));
+    }
+    @Test void medicalDispatchHasTwoPhysicalLegsAndOnlyCompletedFareIsEarned(){
+        var s=new TransportState();
+        var out=new Route("road/medical-out","hospital","pickup",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"out-proof",List.of("cell/0/0"));
+        var back=new Route("road/medical-back","pickup","hospital",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"back-proof",List.of("cell/0/0"));
+        s.register(out);s.register(back);
+        var patient=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        assertTrue(TransportState.medicalItinerary(List.of(out,back)));
+        assertFalse(TransportState.medicalItinerary(List.of(out,out)));
+        assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(out),0,TransportState.MEDICAL_DISPATCH));
+        var trip=s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(out,back),0,TransportState.MEDICAL_DISPATCH);
+        assertTrue(trip.dispatching());
+        s.advanceOffscreen(trip.id(),1000);assertEquals(Status.WAITING,s.trip(trip.id()).status());
+        UUID vehicleId=UUID.randomUUID();
+        s.registerVehicle(new Vehicle(vehicleId,new Actor(ActorKind.PUBLIC,new UUID(0,1)),"huntersgates:ambulance","hospital",
+                VehicleStatus.STORED,UUID.randomUUID(),null,null,-1,0,true,Set.of(),0,100,""));
+        assertTrue(s.materialize(trip.id(),vehicleId,0));
+        assertFalse(s.cancel(patient,trip.id(),1));
+        assertTrue(s.arrivePhysical(trip.id(),vehicleId,16));
+        var pickup=s.trip(trip.id());
+        assertTrue(pickup.medicalDispatch());assertFalse(pickup.dispatching());
+        assertEquals(Status.TRANSFER,pickup.status());assertEquals(2,pickup.refundable());assertEquals(2,s.revenue(0));
+        s.advanceOffscreen(trip.id(),1000);assertEquals(Status.TRANSFER,s.trip(trip.id()).status());
+        assertTrue(s.cancel(patient,trip.id(),17));assertEquals(2,s.refund(patient));assertEquals(2,s.revenue(0));
+        assertFalse(s.cancel(patient,trip.id(),18));
+    }
+    @Test void privateRoadsidePickupNeverAppearsInOrdinaryItineraries(){
+        var s=new TransportState();
+        var pickup=new MedicalPickup(896,0);
+        assertEquals(pickup,MedicalPickup.parse(pickup.id()));
+        assertNull(MedicalPickup.parse("medical-pickup/0896/0"));
+        assertNull(MedicalPickup.parse("medical-pickup/30000000/0"));
+        assertNull(MedicalPickup.parse("medical-pickup/1/2/3"));
+        var out=new Route(MedicalPickup.ROUTE+UUID.randomUUID(),"hospital",pickup.id(),Mode.TAXI,0,128,2,16,1,
+                ServiceStatus.READY,"out-proof",List.of());
+        var back=new Route(MedicalPickup.ROUTE+UUID.randomUUID(),pickup.id(),"hospital",Mode.TAXI,0,128,2,16,1,
+                ServiceStatus.READY,"back-proof",List.of());
+        s.register(out);s.register(back);
+        assertTrue(s.itinerary("hospital",pickup.id(),0,100,Set.of(Mode.TAXI)).isEmpty());
+        var patient=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),patient,Purpose.PERSONAL,List.of(out),0,""));
+        var ticket=s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(out,back),0,TransportState.MEDICAL_DISPATCH);
+        assertEquals(ticket,s.trip(ticket.id()));
+        assertTrue(s.trip(ticket.id()).dispatching());
+        assertThrows(IllegalArgumentException.class,()->new Route("road/ordinary","hospital",pickup.id(),Mode.TAXI,0,128,2,16,1,
+                ServiceStatus.READY,"proof",List.of()));
+    }
+    @Test void staffedDispatchReservesExactlyOneClinicianAndKeepsLegacyTicketsReadable(){
+        var s=new TransportState();
+        var out=new Route("road/crew-out","hospital","pickup",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"out-proof",List.of());
+        var back=new Route("road/crew-back","pickup","hospital",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"back-proof",List.of());
+        s.register(out);s.register(back);
+        UUID clinician=UUID.randomUUID();
+        var one=new Actor(ActorKind.PLAYER,UUID.randomUUID());var two=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        var manifest=TransportState.medicalCrewManifest(clinician);
+        var ticket=s.book(UUID.randomUUID(),one,Purpose.EMERGENCY,List.of(out,back),0,manifest);
+        assertTrue(ticket.medicalDispatch());assertTrue(ticket.dispatching());assertEquals(clinician,ticket.clinician());
+        assertEquals(ticket,s.activeMedicalCrew(clinician));
+        assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),two,Purpose.EMERGENCY,List.of(out,back),0,manifest));
+        assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),two,Purpose.EMERGENCY,List.of(out,back),0,"medical_dispatch_v2/invalid"));
+        assertEquals(ticket,s.activeMedicalCrew(clinician));
+        assertTrue(s.cancel(one,ticket.id(),0));assertNull(s.activeMedicalCrew(clinician));
+        var next=s.book(UUID.randomUUID(),two,Purpose.EMERGENCY,List.of(out,back),1,manifest);
+        assertEquals(clinician,next.clinician());
+        var legacy=s.book(UUID.randomUUID(),one,Purpose.EMERGENCY,List.of(out,back),1,TransportState.MEDICAL_DISPATCH);
+        assertTrue(legacy.medicalDispatch());assertNull(legacy.clinician());
+    }
+    @Test void medicalDispatchCanCompleteBothLegsWithTheSameNativeRegistration(){
+        var s=new TransportState();
+        var out=new Route("road/out","hospital","pickup",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"out-proof",List.of());
+        var back=new Route("road/back","pickup","hospital",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"back-proof",List.of());
+        s.register(out);s.register(back);
+        var patient=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        var trip=s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(out,back),0,TransportState.MEDICAL_DISPATCH);
+        UUID registration=UUID.randomUUID(),entity=UUID.randomUUID();
+        var publicOwner=new Actor(ActorKind.PUBLIC,new UUID(0,1));
+        s.registerVehicle(new Vehicle(registration,publicOwner,"huntersgates:ambulance","hospital",VehicleStatus.STORED,
+                entity,null,null,-1,0,true,Set.of(),0,100,""));
+        assertTrue(s.materialize(trip.id(),registration,0));
+        assertTrue(s.arrivePhysical(trip.id(),registration,16));
+        s.registerVehicle(new Vehicle(registration,publicOwner,"huntersgates:ambulance","pickup",VehicleStatus.STORED,
+                entity,null,null,-1,0,true,Set.of(),128,100,"{original:1}"));
+        var reopened=s;
+        assertEquals(Status.TRANSFER,reopened.trip(trip.id()).status());
+        assertEquals(entity,reopened.vehicle(registration).entityId());
+        assertEquals("{original:1}",reopened.vehicle(registration).nativeData());
+        assertTrue(reopened.materialize(trip.id(),registration,16));
+        assertTrue(reopened.arrivePhysical(trip.id(),registration,32));
+        assertEquals(Status.ARRIVED,reopened.trip(trip.id()).status());
+        assertEquals(4,reopened.revenue(0));assertEquals(0,reopened.refund(patient));
+        assertEquals(entity,reopened.vehicle(registration).entityId());
+        assertFalse(reopened.arrivePhysical(trip.id(),registration,33));
     }
     @Test void physicalAndOffscreenRepresentationsCannotBothAdvance(){
         var s=state();var t=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");UUID id=UUID.randomUUID();

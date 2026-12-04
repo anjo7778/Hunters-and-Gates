@@ -1,0 +1,53 @@
+{
+  "scope": "Root independent data-only review of amended verifier on original old-source report. Original hosted strict job remains failed; no decoded-image replay or native execution claimed here.",
+  "source_report_sha256": "57582ad0ed3822bce511afac56033a0ceef17e950b5ac1d25958c03d152bb428",
+  "facts": {
+    "passenger_journeys": 7,
+    "native_legs": 6,
+    "owned_original_frames": 6,
+    "owned_private_aircraft": 3,
+    "piloted_private_flights": 2,
+    "road_navigation_verified": true
+  },
+  "negative_controls": [
+    {
+      "name": "passenger_flight/body_missing",
+      "rejected": true,
+      "error": "AIR terminal observation lacks native_vehicle_present."
+    },
+    {
+      "name": "passenger_flight/selected_boolean_door",
+      "rejected": true,
+      "error": "Live original AIR arrival doors is absent, nonfinite or outside its physical bound."
+    },
+    {
+      "name": "passenger_flight/selected_wrong_body",
+      "rejected": true,
+      "error": "AIR arrival lacks one matching live original body in the complete native fleet."
+    },
+    {
+      "name": "private_charter/body_missing",
+      "rejected": true,
+      "error": "AIR terminal observation lacks native_vehicle_present."
+    },
+    {
+      "name": "private_charter/selected_boolean_door",
+      "rejected": true,
+      "error": "Live original AIR arrival doors is absent, nonfinite or outside its physical bound."
+    },
+    {
+      "name": "private_charter/selected_wrong_body",
+      "rejected": true,
+      "error": "AIR arrival lacks one matching live original body in the complete native fleet."
+    },
+    {
+      "name": "saved_body_lost_at_reopen",
+      "rejected": true,
+      "error": "Reopening changed or duplicated the native fleet identities."
+    }
+  ],
+  "verifier_files": {
+    "tools/verify_air_timetable.py": "6b3b3295a9a5b2af20f47e186c1a62802265bb309f308c273b1b7fc35ffce7da",
+    "tools/verify_modern_journeys.py": "c27c2a600db304f1426041811b3ee6109291be79567c698849ff5e0f22d34c72"
+  }
+}

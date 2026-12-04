@@ -33,6 +33,14 @@ public final class NativeSocietyCountryBridge {
     private NativeSocietyCountryBridge() {}
     public static void reset() { pending = List.of(); cursor = 0; nextSweep = 0; }
 
+    /** The native initialized clock is the only history date authority. */
+    public static long committedCycle(MinecraftServer server) {
+        CountryServer.requireThread(server);
+        var data = HunterSocietySavedData.get(server.overworld());
+        return NpcGuildBootstrap.isComplete(server) && data.isWorldAgeInitialized()
+                ? data.getSimulationCycle() : -1;
+    }
+
     public static void tick(MinecraftServer server) {
         var nativeData = HunterSocietySavedData.get(server.overworld());
         if (!NpcGuildBootstrap.isComplete(server) || !nativeData.isWorldAgeInitialized()) return;

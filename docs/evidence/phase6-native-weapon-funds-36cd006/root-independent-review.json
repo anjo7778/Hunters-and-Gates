@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "independent_replay_review",
+  "status": "passed_replay_original_failure_unresolved",
+  "source_commit": "36cd0064198b8e5fd1f3884f46fac709f129c0ff",
+  "source_tree": "8a8d77c76b8f9980bf76e3e6ba57ab3b3cd74e30",
+  "parent": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "run_id": 47168914903,
+  "job_id": 144476564396,
+  "artifact": {
+    "id": 15757462883,
+    "bytes": 135036,
+    "sha256": "f52160d99d0f803e62112860732573800991246f1d7a80f03bcbd5ccb09e89e8",
+    "original_zip_hash_verified": true,
+    "members": 5
+  },
+  "independent_xml": {
+    "cases": 846,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "target_cases": 1
+  },
+  "independent_observations": {
+    "snapshots": 21,
+    "purchase": {
+      "seller": 0,
+      "npc": 1000
+    },
+    "before_claim": {
+      "seller": 0,
+      "npc": 980,
+      "selected_escrow": 20,
+      "canonical_live_escrow": 20
+    },
+    "after_claim": {
+      "seller": 20,
+      "npc": 980,
+      "selected_escrow": 0,
+      "canonical_live_escrow": 0,
+      "claim_ok": true
+    },
+    "original_funded_total": 1000,
+    "native_elapsed_ticks": 76,
+    "native_cycle": 8,
+    "canonical_profile_is_fixture": true,
+    "seller_is_in_player_list": false
+  },
+  "limitations": [
+    "The original compound assertion failed on source f9182fa891d68eddec50366dff4e50169483ae5e. Its cause remains unproved because this strict replay passed.",
+    "No production behavior, money balance, item ownership, bounds or expected total was changed for this replay.",
+    "This report checks original XML and observations from the verified archive. It is not independent recompilation or later combined-source acceptance."
+  ]
+}

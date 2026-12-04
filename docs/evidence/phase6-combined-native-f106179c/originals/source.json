@@ -1,0 +1,4 @@
+{
+  "source_commit": "f106179c843c8543ec42dd9dea96a71397ba0fbb",
+  "scope": "Native tests only; rendered passenger and independent generation gates remain separate"
+}

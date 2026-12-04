@@ -1,0 +1,117 @@
+{
+  "format_version": 3,
+  "generation": "preset",
+  "display_name": "Orichalcum Dragon Den",
+  "ranks": [
+    "A"
+  ],
+  "structure": "huntersgates:gates/orichalcum_den",
+  "size": [
+    27,
+    15,
+    25
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "level": 45,
+  "shell": {
+    "enabled": true,
+    "block": "minecraft:bedrock",
+    "thickness": 1,
+    "cover_floor": true,
+    "cover_ceiling": true
+  },
+  "regions": [
+    {
+      "id": "gallery",
+      "type": "room",
+      "min": [
+        1,
+        1,
+        1
+      ],
+      "max": [
+        25,
+        13,
+        23
+      ]
+    }
+  ],
+  "sockets": [],
+  "markers": [
+    {
+      "id": "arrival",
+      "type": "player_start",
+      "position": [
+        13,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "return",
+      "type": "return_portal",
+      "position": [
+        13,
+        1,
+        23
+      ]
+    },
+    {
+      "id": "guard_west",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        9,
+        1,
+        12
+      ]
+    },
+    {
+      "id": "guard_east",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        17,
+        1,
+        12
+      ]
+    },
+    {
+      "id": "terminal_guardian",
+      "type": "boss_spawn",
+      "group": "guardian",
+      "position": [
+        13,
+        1,
+        20
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "gallery_defense",
+      "trigger_region": "gallery",
+      "waves": [
+        {
+          "id": "guards",
+          "marker_group": "guards",
+          "pool": "huntersgates:orichalcum_den/orcs",
+          "count": 2,
+          "boss": false
+        },
+        {
+          "id": "guardian",
+          "marker_group": "guardian",
+          "pool": "huntersgates:orichalcum_den/dragon",
+          "count": 1,
+          "boss": true,
+          "delay_ticks": 20
+        }
+      ]
+    }
+  ]
+}

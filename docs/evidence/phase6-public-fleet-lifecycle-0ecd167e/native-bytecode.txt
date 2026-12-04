@@ -1,0 +1,918 @@
+Derived bytecode inspection, not a runtime trace.
+Branch operands below are relative JVM instruction offsets.
+
+CLASS org/mtr/core/data/Siding extends org/mtr/core/generated/data/SidingSchema
+METHOD <init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+    0 aload_0 
+    1 aload_1 
+    2 invokestatic org/mtr/legacy/data/DataFixer.convertSiding(Lorg/mtr/core/serializer/ReaderBase;)Lorg/mtr/core/serializer/ReaderBase;
+    5 aload_2 
+    6 invokespecial org/mtr/core/generated/data/SidingSchema.<init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+    9 aload_0 
+   10 new org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList
+   13 dup 
+   14 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.<init>()V
+   17 putfield org/mtr/core/data/Siding.sidingPathFinderSidingToMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   20 aload_0 
+   21 new org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList
+   24 dup 
+   25 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.<init>()V
+   28 putfield org/mtr/core/data/Siding.sidingPathFinderMainRouteToSidingLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   31 aload_0 
+   32 new org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList
+   35 dup 
+   36 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.<init>()V
+   39 putfield org/mtr/core/data/Siding.pathMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   42 aload_0 
+   43 new org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList
+   46 dup 
+   47 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.<init>()V
+   50 putfield org/mtr/core/data/Siding.pathSidingToMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   53 aload_0 
+   54 new org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList
+   57 dup 
+   58 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.<init>()V
+   61 putfield org/mtr/core/data/Siding.pathMainRouteToSidingLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   64 aload_0 
+   65 new org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap
+   68 dup 
+   69 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.<init>()V
+   72 putfield org/mtr/core/data/Siding.vehicleIdMapLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+   75 aload_0 
+   76 new org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList
+   79 dup 
+   80 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.<init>()V
+   83 putfield org/mtr/core/data/Siding.tripsLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   86 aload_0 
+   87 new org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectAVLTreeMap
+   90 dup 
+   91 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectAVLTreeMap.<init>()V
+   94 putfield org/mtr/core/data/Siding.platformTripStopTimesLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectAVLTreeMap;
+   97 aload_0 
+   98 new org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList
+  101 dup 
+  102 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList.<init>()V
+  105 putfield org/mtr/core/data/Siding.departuresLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList;
+  108 aload_0 
+  109 new org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList
+  112 dup 
+  113 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList.<init>()V
+  116 putfield org/mtr/core/data/Siding.tempReturnTimesLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList;
+  119 aload_0 
+  120 new org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList
+  123 dup 
+  124 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.<init>()V
+  127 putfield org/mtr/core/data/Siding.timeSegmentsLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  130 aload_0 
+  131 new org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap
+  134 dup 
+  135 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.<init>()V
+  138 putfield org/mtr/core/data/Siding.vehicleTimesAlongRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+  141 aload_1 
+  142 ldc 'pathSidingToMainRoute'
+  144 aload_0 
+  145 getfield org/mtr/core/data/Siding.pathSidingToMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  148 dup 
+  149 invokestatic java/util/Objects.requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+  152 pop 
+  153 invokedynamic bootstrap=0, name=run, descriptor=(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)Ljava/lang/Runnable;, targets=['org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.clear()V'], 0, 0
+  158 aload_0 
+  159 invokedynamic bootstrap=1, name=accept, descriptor=(Lorg/mtr/core/data/Siding;)Ljava/util/function/Consumer;, targets=['org/mtr/core/data/Siding.lambda$new$0(Lorg/mtr/core/serializer/ReaderBase;)V'], 0, 0
+  164 invokevirtual org/mtr/core/serializer/ReaderBase.iterateReaderArray(Ljava/lang/String;Ljava/lang/Runnable;Ljava/util/function/Consumer;)V
+  167 aload_1 
+  168 ldc 'pathMainRouteToSiding'
+  170 aload_0 
+  171 getfield org/mtr/core/data/Siding.pathMainRouteToSidingLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  174 dup 
+  175 invokestatic java/util/Objects.requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+  178 pop 
+  179 invokedynamic bootstrap=0, name=run, descriptor=(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)Ljava/lang/Runnable;, targets=['org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.clear()V'], 0, 0
+  184 aload_0 
+  185 invokedynamic bootstrap=2, name=accept, descriptor=(Lorg/mtr/core/data/Siding;)Ljava/util/function/Consumer;, targets=['org/mtr/core/data/Siding.lambda$new$1(Lorg/mtr/core/serializer/ReaderBase;)V'], 0, 0
+  190 invokevirtual org/mtr/core/serializer/ReaderBase.iterateReaderArray(Ljava/lang/String;Ljava/lang/Runnable;Ljava/util/function/Consumer;)V
+  193 aload_0 
+  194 aload_1 
+  195 ldc 'vehicles'
+  197 invokestatic org/mtr/core/data/Siding.savePathDataReaderBase(Lorg/mtr/core/serializer/ReaderBase;Ljava/lang/String;)Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+  200 putfield org/mtr/core/data/Siding.vehicleReadersLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+  203 aload_0 
+  204 aload_1 
+  205 invokevirtual org/mtr/core/data/Siding.updateData(Lorg/mtr/core/serializer/ReaderBase;)V
+  208 aload_1 
+  209 aload_0 
+  210 getfield org/mtr/core/data/Siding.transportModeLorg/mtr/core/data/TransportMode;
+  213 aload_0 
+  214 getfield org/mtr/core/data/Siding.railLengthD
+  217 aload_0 
+  218 getfield org/mtr/core/data/Siding.vehicleCarsLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  221 invokestatic org/mtr/legacy/data/DataFixer.unpackSidingVehicleCars(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/TransportMode;DLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V
+  224 aload_1 
+  225 aload_0 
+  226 invokedynamic bootstrap=3, name=accept, descriptor=(Lorg/mtr/core/data/Siding;)Lorg/mtr/libraries/it/unimi/dsi/fastutil/ints/IntConsumer;, targets=['org/mtr/core/data/Siding.lambda$new$2(I)V'], 0, 0
+  231 invokestatic org/mtr/legacy/data/DataFixer.unpackSidingMaxVehicles(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/libraries/it/unimi/dsi/fastutil/ints/IntConsumer;)V
+  234 return 
+
+METHOD serializeFullData(Lorg/mtr/core/serializer/WriterBase;)V
+    0 aload_0 
+    1 aload_1 
+    2 invokespecial org/mtr/core/generated/data/SidingSchema.serializeFullData(Lorg/mtr/core/serializer/WriterBase;)V
+    5 aload_1 
+    6 aload_0 
+    7 getfield org/mtr/core/data/Siding.pathSidingToMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   10 ldc 'pathSidingToMainRoute'
+   12 invokevirtual org/mtr/core/serializer/WriterBase.writeDataset(Ljava/util/Collection;Ljava/lang/String;)V
+   15 aload_1 
+   16 aload_0 
+   17 getfield org/mtr/core/data/Siding.pathMainRouteToSidingLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   20 ldc 'pathMainRouteToSiding'
+   22 invokevirtual org/mtr/core/serializer/WriterBase.writeDataset(Ljava/util/Collection;Ljava/lang/String;)V
+   25 aload_1 
+   26 aload_0 
+   27 getfield org/mtr/core/data/Siding.vehicleIdMapLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+   30 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.values()Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectCollection;
+   33 ldc 'vehicles'
+   35 invokevirtual org/mtr/core/serializer/WriterBase.writeDataset(Ljava/util/Collection;Ljava/lang/String;)V
+   38 return 
+
+METHOD init()V
+    0 aload_0 
+    1 invokevirtual org/mtr/core/data/Siding.tick()Z
+    4 pop 
+    5 aload_0 
+    6 invokevirtual org/mtr/core/data/Siding.generatePathDistancesAndTimeSegments()V
+    9 aload_0 
+   10 getfield org/mtr/core/data/Siding.areaLorg/mtr/core/data/AreaBase;
+   13 ifnull 23
+   16 aload_0 
+   17 getfield org/mtr/core/data/Siding.defaultPathDataLorg/mtr/core/data/PathData;
+   20 ifnull 16
+   23 aload_0 
+   24 getfield org/mtr/core/data/Siding.vehicleReadersLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+   27 aload_0 
+   28 invokedynamic bootstrap=4, name=accept, descriptor=(Lorg/mtr/core/data/Siding;)Ljava/util/function/Consumer;, targets=['org/mtr/core/data/Siding.lambda$init$3(Lorg/mtr/core/serializer/ReaderBase;)V'], 0, 0
+   33 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList.forEach(Ljava/util/function/Consumer;)V
+   36 aload_0 
+   37 aload_0 
+   38 getfield org/mtr/core/data/Siding.accelerationD
+   41 invokevirtual org/mtr/core/data/Siding.setAcceleration(D)V
+   44 aload_0 
+   45 aload_0 
+   46 getfield org/mtr/core/data/Siding.decelerationD
+   49 invokevirtual org/mtr/core/data/Siding.setDeceleration(D)V
+   52 return 
+
+METHOD simulateVehicles(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V
+    0 aload_0 
+    1 getfield org/mtr/core/data/Siding.vehicleTimesAlongRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+    4 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.clear()V
+    7 aload_0 
+    8 getfield org/mtr/core/data/Siding.areaLorg/mtr/core/data/AreaBase;
+   11 ifnonnull 32
+   14 aload_0 
+   15 getfield org/mtr/core/data/Siding.vehicleIdMapLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+   18 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.clear()V
+   21 aload_0 
+   22 getfield org/mtr/core/data/Siding.pathMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   25 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.clear()V
+   28 aload_0 
+   29 getfield org/mtr/core/data/Siding.pathSidingToMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   32 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.clear()V
+   35 aload_0 
+   36 getfield org/mtr/core/data/Siding.pathMainRouteToSidingLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   39 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.clear()V
+   42 return 
+   43 iconst_0 
+   44 istore 4
+   46 iconst_1 
+   47 istore 5
+   49 new org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet
+   52 dup 
+   53 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet.<init>()V
+   56 astore 6
+   58 new org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongOpenHashSet
+   61 dup 
+   62 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongOpenHashSet.<init>()V
+   65 astore 7
+   67 aload_0 
+   68 getfield org/mtr/core/data/Siding.vehicleIdMapLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+   71 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.values()Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectCollection;
+   74 invokeinterface org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectCollection.iterator()Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectIterator;, 1, 0
+   79 astore 8
+   81 aload 8
+   83 invokeinterface java/util/Iterator.hasNext()Z, 1, 0
+   88 ifeq 315
+   91 aload 8
+   93 invokeinterface java/util/Iterator.next()Ljava/lang/Object;, 1, 0
+   98 checkcast org/mtr/core/data/Vehicle
+  101 astore 9
+  103 aload 9
+  105 lload_1 
+  106 aload_3 
+  107 aload_0 
+  108 getfield org/mtr/core/data/Siding.vehicleTimesAlongRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+  111 invokevirtual org/mtr/core/data/Vehicle.simulate(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;)V
+  114 aload 9
+  116 invokevirtual org/mtr/core/data/Vehicle.closeToDepot()Z
+  119 ifeq 6
+  122 iconst_0 
+  123 istore 5
+  125 aload 9
+  127 invokevirtual org/mtr/core/data/Vehicle.getIsOnRoute()Z
+  130 ifeq 111
+  133 aload_0 
+  134 invokevirtual org/mtr/core/data/Siding.getIsUnlimited()Z
+  137 ifne 67
+  140 aload 9
+  142 invokevirtual org/mtr/core/data/Vehicle.getDepartureIndex()J
+  145 lstore 10
+  147 lload 10
+  149 lconst_0 
+  150 lcmp 
+  151 ifge 10
+  154 aload_0 
+  155 invokevirtual org/mtr/core/data/Siding.getIsManual()Z
+  158 ifeq 27
+  161 lload 10
+  163 aload_0 
+  164 getfield org/mtr/core/data/Siding.departuresLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList;
+  167 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList.size()I
+  170 i2l 
+  171 lcmp 
+  172 ifge 13
+  175 aload 7
+  177 lload 10
+  179 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongOpenHashSet.contains(J)Z
+  182 ifeq 14
+  185 aload 6
+  187 aload 9
+  189 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet.add(Ljava/lang/Object;)Z
+  192 pop 
+  193 goto 11
+  196 aload 7
+  198 lload 10
+  200 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongOpenHashSet.add(J)Z
+  203 pop 
+  204 aload_0 
+  205 invokevirtual org/mtr/core/data/Siding.getIsManual()Z
+  208 ifeq 192
+  211 aload_0 
+  212 getfield org/mtr/core/data/Siding.departuresLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList;
+  215 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList.isEmpty()Z
+  218 ifeq 182
+  221 aload_0 
+  222 getfield org/mtr/core/data/Siding.departuresLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList;
+  225 aload 9
+  227 invokevirtual org/mtr/core/data/Vehicle.getSidingDepartureTime()J
+  230 ldc2_w 86400000
+  233 lsub 
+  234 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList.add(J)Z
+  237 pop 
+  238 goto 162
+  241 iinc 4, 1
+  244 iload 4
+  246 iconst_1 
+  247 if_icmple 14
+  250 aload 6
+  252 aload 9
+  254 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet.add(Ljava/lang/Object;)Z
+  257 pop 
+  258 goto 128
+  261 aload_0 
+  262 getfield org/mtr/core/data/Siding.pathSidingToMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  265 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.isEmpty()Z
+  268 ifne 118
+  271 aload_0 
+  272 invokevirtual org/mtr/core/data/Siding.getIsManual()Z
+  275 ifne 111
+  278 aload_0 
+  279 invokevirtual org/mtr/core/data/Siding.matchDeparture()I
+  282 istore 10
+  284 iload 10
+  286 iflt 100
+  289 iload 10
+  291 aload_0 
+  292 getfield org/mtr/core/data/Siding.departuresLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList;
+  295 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList.size()I
+  298 if_icmpge 88
+  301 aload_0 
+  302 getfield org/mtr/core/data/Siding.transportModeLorg/mtr/core/data/TransportMode;
+  305 getfield org/mtr/core/data/TransportMode.continuousMovementZ
+  308 ifne 61
+  311 aload_0 
+  312 getfield org/mtr/core/data/Siding.vehicleIdMapLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+  315 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.values()Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectCollection;
+  318 invokeinterface org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectCollection.stream()Ljava/util/stream/Stream;, 1, 0
+  323 iload 10
+  325 invokedynamic bootstrap=10, name=test, descriptor=(I)Ljava/util/function/Predicate;, targets=['org/mtr/core/data/Siding.lambda$simulateVehicles$9(ILorg/mtr/core/data/Vehicle;)Z'], 0, 0
+  330 invokeinterface java/util/stream/Stream.anyMatch(Ljava/util/function/Predicate;)Z, 2, 0
+  335 ifeq 34
+  338 lload_1 
+  339 ldc2_w 3600000
+  342 lcmp 
+  343 ifgt 43
+  346 getstatic org/mtr/core/data/Siding.logLorg/mtr/libraries/org/apache/logging/log4j/Logger;
+  349 ldc_w 'Already deployed vehicle from {} for departure index {}'
+  352 aload_0 
+  353 invokevirtual org/mtr/core/data/Siding.getDepotName()Ljava/lang/String;
+  356 iload 10
+  358 invokestatic java/lang/Integer.valueOf(I)Ljava/lang/Integer;
+  361 invokeinterface org/mtr/libraries/org/apache/logging/log4j/Logger.debug(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V, 4, 0
+  366 goto 20
+  369 aload 9
+  371 iload 10
+  373 i2l 
+  374 aload_0 
+  375 getfield org/mtr/core/data/Siding.departuresLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList;
+  378 iload 10
+  380 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList.getLong(I)J
+  383 invokevirtual org/mtr/core/data/Vehicle.startUp(JJ)V
+  386 aload_0 
+  387 invokevirtual org/mtr/core/data/Siding.getIsManual()Z
+  390 ifeq 10
+  393 aload_0 
+  394 getfield org/mtr/core/data/Siding.departuresLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList;
+  397 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongArrayList.clear()V
+  400 goto -319
+  403 aload_0 
+  404 getfield org/mtr/core/data/Siding.defaultPathDataLorg/mtr/core/data/PathData;
+  407 ifnull 145
+  410 aload_0 
+  411 getfield org/mtr/core/data/Siding.vehicleCarsLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  414 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.isEmpty()Z
+  417 ifne 135
+  420 iload 5
+  422 ifeq 130
+  425 aload_0 
+  426 invokevirtual org/mtr/core/data/Siding.getIsUnlimited()Z
+  429 ifne 19
+  432 aload_0 
+  433 getfield org/mtr/core/data/Siding.vehicleIdMapLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+  436 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.size()I
+  439 i2l 
+  440 aload_0 
+  441 invokevirtual org/mtr/core/data/Siding.getMaxVehicles()J
+  444 lcmp 
+  445 ifge 107
+  448 new org/mtr/core/data/Vehicle
+  451 dup 
+  452 aload_0 
+  453 getfield org/mtr/core/data/Siding.areaLorg/mtr/core/data/AreaBase;
+  456 checkcast org/mtr/core/data/Depot
+  459 invokevirtual org/mtr/core/data/Depot.getId()J
+  462 aload_0 
+  463 getfield org/mtr/core/data/Siding.idJ
+  466 aload_0 
+  467 getfield org/mtr/core/data/Siding.railLengthD
+  470 aload_0 
+  471 getfield org/mtr/core/data/Siding.vehicleCarsLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  474 aload_0 
+  475 getfield org/mtr/core/data/Siding.pathSidingToMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  478 aload_0 
+  479 getfield org/mtr/core/data/Siding.pathMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  482 aload_0 
+  483 getfield org/mtr/core/data/Siding.pathMainRouteToSidingLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  486 aload_0 
+  487 getfield org/mtr/core/data/Siding.defaultPathDataLorg/mtr/core/data/PathData;
+  490 aload_0 
+  491 getfield org/mtr/core/data/Siding.areaLorg/mtr/core/data/AreaBase;
+  494 checkcast org/mtr/core/data/Depot
+  497 invokevirtual org/mtr/core/data/Depot.getRepeatInfinitely()Z
+  500 aload_0 
+  501 getfield org/mtr/core/data/Siding.accelerationD
+  504 aload_0 
+  505 getfield org/mtr/core/data/Siding.decelerationD
+  508 aload_0 
+  509 invokevirtual org/mtr/core/data/Siding.getIsManual()Z
+  512 aload_0 
+  513 getfield org/mtr/core/data/Siding.maxManualSpeedD
+  516 aload_0 
+  517 getfield org/mtr/core/data/Siding.manualToAutomaticTimeJ
+  520 invokestatic org/mtr/core/data/VehicleExtraData.create(JJDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/core/data/PathData;ZDDZDJ)Lorg/mtr/core/data/VehicleExtraData;
+  523 aload_0 
+  524 aload_0 
+  525 getfield org/mtr/core/data/Siding.transportModeLorg/mtr/core/data/TransportMode;
+  528 aload_0 
+  529 getfield org/mtr/core/data/Siding.dataLorg/mtr/core/data/Data;
+  532 invokespecial org/mtr/core/data/Vehicle.<init>(Lorg/mtr/core/data/VehicleExtraData;Lorg/mtr/core/data/Siding;Lorg/mtr/core/data/TransportMode;Lorg/mtr/core/data/Data;)V
+  535 astore 8
+  537 aload_0 
+  538 getfield org/mtr/core/data/Siding.vehicleIdMapLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+  541 aload 8
+  543 invokevirtual org/mtr/core/data/Vehicle.getId()J
+  546 aload 8
+  548 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.put(JLjava/lang/Object;)Ljava/lang/Object;
+  551 pop 
+  552 aload 6
+  554 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet.isEmpty()Z
+  557 ifne 14
+  560 aload 6
+  562 aload_0 
+  563 invokedynamic bootstrap=11, name=accept, descriptor=(Lorg/mtr/core/data/Siding;)Ljava/util/function/Consumer;, targets=['org/mtr/core/data/Siding.lambda$simulateVehicles$10(Lorg/mtr/core/data/Vehicle;)V'], 0, 0
+  568 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet.forEach(Ljava/util/function/Consumer;)V
+  571 return 
+
+METHOD iterateVehicles(Ljava/util/function/Consumer;)V
+    0 aload_0 
+    1 getfield org/mtr/core/data/Siding.vehicleIdMapLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+    4 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.values()Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectCollection;
+    7 aload_1 
+    8 invokeinterface org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectCollection.forEach(Ljava/util/function/Consumer;)V, 2, 0
+   13 return 
+
+METHOD lambda$simulateVehicles$10(Lorg/mtr/core/data/Vehicle;)V
+    0 aload_0 
+    1 getfield org/mtr/core/data/Siding.vehicleIdMapLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+    4 aload_1 
+    5 invokevirtual org/mtr/core/data/Vehicle.getId()J
+    8 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.remove(J)Ljava/lang/Object;
+   11 pop 
+   12 return 
+
+METHOD lambda$simulateVehicles$9(ILorg/mtr/core/data/Vehicle;)Z
+    0 aload_1 
+    1 invokevirtual org/mtr/core/data/Vehicle.getDepartureIndex()J
+    4 iload_0 
+    5 i2l 
+    6 lcmp 
+    7 ifne 7
+   10 iconst_1 
+   11 goto 4
+   14 iconst_0 
+   15 ireturn 
+
+METHOD lambda$init$3(Lorg/mtr/core/serializer/ReaderBase;)V
+    0 new org/mtr/core/data/Vehicle
+    3 dup 
+    4 aload_0 
+    5 getfield org/mtr/core/data/Siding.areaLorg/mtr/core/data/AreaBase;
+    8 checkcast org/mtr/core/data/Depot
+   11 invokevirtual org/mtr/core/data/Depot.getId()J
+   14 aload_0 
+   15 getfield org/mtr/core/data/Siding.idJ
+   18 aload_0 
+   19 getfield org/mtr/core/data/Siding.railLengthD
+   22 aload_0 
+   23 getfield org/mtr/core/data/Siding.vehicleCarsLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   26 aload_0 
+   27 getfield org/mtr/core/data/Siding.pathSidingToMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   30 aload_0 
+   31 getfield org/mtr/core/data/Siding.pathMainRouteLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   34 aload_0 
+   35 getfield org/mtr/core/data/Siding.pathMainRouteToSidingLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+   38 aload_0 
+   39 getfield org/mtr/core/data/Siding.defaultPathDataLorg/mtr/core/data/PathData;
+   42 aload_0 
+   43 getfield org/mtr/core/data/Siding.areaLorg/mtr/core/data/AreaBase;
+   46 checkcast org/mtr/core/data/Depot
+   49 invokevirtual org/mtr/core/data/Depot.getRepeatInfinitely()Z
+   52 aload_0 
+   53 getfield org/mtr/core/data/Siding.accelerationD
+   56 aload_0 
+   57 getfield org/mtr/core/data/Siding.decelerationD
+   60 aload_0 
+   61 invokevirtual org/mtr/core/data/Siding.getIsManual()Z
+   64 aload_0 
+   65 getfield org/mtr/core/data/Siding.maxManualSpeedD
+   68 aload_0 
+   69 getfield org/mtr/core/data/Siding.manualToAutomaticTimeJ
+   72 invokestatic org/mtr/core/data/VehicleExtraData.create(JJDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/core/data/PathData;ZDDZDJ)Lorg/mtr/core/data/VehicleExtraData;
+   75 aload_0 
+   76 aload_1 
+   77 aload_0 
+   78 getfield org/mtr/core/data/Siding.dataLorg/mtr/core/data/Data;
+   81 invokespecial org/mtr/core/data/Vehicle.<init>(Lorg/mtr/core/data/VehicleExtraData;Lorg/mtr/core/data/Siding;Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+   84 astore_2 
+   85 aload_0 
+   86 getfield org/mtr/core/data/Siding.vehicleIdMapLorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+   89 aload_2 
+   90 invokevirtual org/mtr/core/data/Vehicle.getId()J
+   93 aload_2 
+   94 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.put(JLjava/lang/Object;)Ljava/lang/Object;
+   97 pop 
+   98 return 
+
+CLASS org/mtr/core/data/Vehicle extends org/mtr/core/generated/data/VehicleSchema
+METHOD <init>(Lorg/mtr/core/data/VehicleExtraData;Lorg/mtr/core/data/Siding;Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+    0 aload_0 
+    1 aload_3 
+    2 aload 4
+    4 invokespecial org/mtr/core/generated/data/VehicleSchema.<init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+    7 aload_0 
+    8 aload_2 
+    9 putfield org/mtr/core/data/Vehicle.sidingLorg/mtr/core/data/Siding;
+   12 aload_0 
+   13 aload_1 
+   14 putfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+   17 aload_0 
+   18 aload 4
+   20 instanceof org/mtr/core/simulation/Simulator
+   23 ifne 7
+   26 iconst_1 
+   27 goto 4
+   30 iconst_0 
+   31 putfield org/mtr/core/data/Vehicle.isClientsideZ
+   34 aload_0 
+   35 aload_3 
+   36 invokevirtual org/mtr/core/data/Vehicle.updateData(Lorg/mtr/core/serializer/ReaderBase;)V
+   39 return 
+
+METHOD <init>(Lorg/mtr/core/serializer/ReaderBase;)V
+    0 aload_0 
+    1 new org/mtr/core/data/VehicleExtraData
+    4 dup 
+    5 aload_1 
+    6 invokespecial org/mtr/core/data/VehicleExtraData.<init>(Lorg/mtr/core/serializer/ReaderBase;)V
+    9 aconst_null 
+   10 aload_1 
+   11 new org/mtr/core/data/ClientData
+   14 dup 
+   15 invokespecial org/mtr/core/data/ClientData.<init>()V
+   18 invokespecial org/mtr/core/data/Vehicle.<init>(Lorg/mtr/core/data/VehicleExtraData;Lorg/mtr/core/data/Siding;Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+   21 return 
+
+METHOD getIsOnRoute()Z
+    0 aload_0 
+    1 getfield org/mtr/core/data/Vehicle.railProgressD
+    4 aload_0 
+    5 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+    8 invokevirtual org/mtr/core/data/VehicleExtraData.getDefaultPosition()D
+   11 dcmpl 
+   12 ifle 7
+   15 iconst_1 
+   16 goto 4
+   19 iconst_0 
+   20 ireturn 
+
+METHOD closeToDepot()Z
+    0 aload_0 
+    1 invokevirtual org/mtr/core/data/Vehicle.getIsOnRoute()Z
+    4 ifeq 26
+    7 aload_0 
+    8 getfield org/mtr/core/data/Vehicle.railProgressD
+   11 aload_0 
+   12 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+   15 invokevirtual org/mtr/core/data/VehicleExtraData.getTotalVehicleLength()D
+   18 aload_0 
+   19 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+   22 invokevirtual org/mtr/core/data/VehicleExtraData.getRailLength()D
+   25 dadd 
+   26 dcmpg 
+   27 ifge 7
+   30 iconst_1 
+   31 goto 4
+   34 iconst_0 
+   35 ireturn 
+
+METHOD simulate(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;)V
+    0 aload_0 
+    1 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+    4 invokevirtual org/mtr/core/data/VehicleExtraData.containsDriverAndDoorOverride()Lorg/mtr/libraries/it/unimi/dsi/fastutil/booleans/BooleanBooleanImmutablePair;
+    7 astore 6
+    9 aload_0 
+   10 aload_0 
+   11 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+   14 invokevirtual org/mtr/core/data/VehicleExtraData.getIsManualAllowed()Z
+   17 ifeq 21
+   20 aload 6
+   22 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/booleans/BooleanBooleanImmutablePair.leftBoolean()Z
+   25 ifeq 13
+   28 aload_0 
+   29 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+   32 invokevirtual org/mtr/core/data/VehicleExtraData.getManualToAutomaticTime()J
+   35 goto 13
+   38 lconst_0 
+   39 aload_0 
+   40 getfield org/mtr/core/data/Vehicle.manualCooldownJ
+   43 lload_1 
+   44 lsub 
+   45 invokestatic java/lang/Math.max(JJ)J
+   48 putfield org/mtr/core/data/Vehicle.manualCooldownJ
+   51 aload_0 
+   52 aload_0 
+   53 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+   56 invokevirtual org/mtr/core/data/VehicleExtraData.getDoorMultiplier()I
+   59 ifgt 11
+   62 aload 6
+   64 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/booleans/BooleanBooleanImmutablePair.rightBoolean()Z
+   67 ifeq 9
+   70 ldc2_w 4200
+   73 goto 13
+   76 lconst_0 
+   77 aload_0 
+   78 getfield org/mtr/core/data/Vehicle.doorCooldownJ
+   81 lload_1 
+   82 lsub 
+   83 invokestatic java/lang/Math.max(JJ)J
+   86 putfield org/mtr/core/data/Vehicle.doorCooldownJ
+   89 aload_0 
+   90 invokevirtual org/mtr/core/data/Vehicle.getIsOnRoute()Z
+   93 ifeq 150
+   96 aload_0 
+   97 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  100 invokevirtual org/mtr/core/data/VehicleExtraData.getRepeatIndex2()I
+  103 ifne 88
+  106 aload_0 
+  107 getfield org/mtr/core/data/Vehicle.railProgressD
+  110 aload_0 
+  111 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  114 invokevirtual org/mtr/core/data/VehicleExtraData.getTotalDistance()D
+  117 aload_0 
+  118 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  121 invokevirtual org/mtr/core/data/VehicleExtraData.getRailLength()D
+  124 aload_0 
+  125 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  128 invokevirtual org/mtr/core/data/VehicleExtraData.getTotalVehicleLength()D
+  131 dsub 
+  132 ldc2_w 2.0
+  135 ddiv 
+  136 dsub 
+  137 dcmpl 
+  138 iflt 53
+  141 iconst_0 
+  142 istore 5
+  144 aload_0 
+  145 getfield org/mtr/core/data/Vehicle.isClientsideZ
+  148 ifne 21
+  151 aload_0 
+  152 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  155 aload_0 
+  156 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  159 invokevirtual org/mtr/core/data/VehicleExtraData.getPowerLevel()I
+  162 iconst_m1 
+  163 invokestatic java/lang/Math.min(II)I
+  166 invokevirtual org/mtr/core/data/VehicleExtraData.setPowerLevel(I)V
+  169 aload_0 
+  170 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  173 getfield org/mtr/core/data/VehicleExtraData.passengersLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+  176 invokedynamic bootstrap=0, name=accept, descriptor=()Ljava/util/function/Consumer;, targets=['org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet.clear()V'], 0, 0
+  181 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList.forEach(Ljava/util/function/Consumer;)V
+  184 aload_0 
+  185 invokevirtual org/mtr/core/data/Vehicle.simulateInDepot()V
+  188 goto 62
+  191 aload_0 
+  192 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  195 getfield org/mtr/core/data/VehicleExtraData.immutablePathLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+  198 aload_0 
+  199 getfield org/mtr/core/data/Vehicle.railProgressD
+  202 invokestatic org/mtr/core/tool/Utilities.getIndexFromConditionalList(Ljava/util/List;D)I
+  205 istore 5
+  207 aload_0 
+  208 getfield org/mtr/core/data/Vehicle.speedD
+  211 dconst_0 
+  212 dcmpg 
+  213 ifgt 19
+  216 aload_0 
+  217 dconst_0 
+  218 putfield org/mtr/core/data/Vehicle.speedD
+  221 aload_0 
+  222 lload_1 
+  223 aload_3 
+  224 iload 5
+  226 invokevirtual org/mtr/core/data/Vehicle.simulateStopped(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;I)V
+  229 goto 21
+  232 aload_0 
+  233 lload_1 
+  234 aload_3 
+  235 iload 5
+  237 invokevirtual org/mtr/core/data/Vehicle.simulateMoving(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;I)V
+  240 goto 10
+  243 iconst_0 
+  244 istore 5
+  246 aload_0 
+  247 invokevirtual org/mtr/core/data/Vehicle.simulateInDepot()V
+  250 aload_0 
+  251 lconst_0 
+  252 aload_0 
+  253 getfield org/mtr/core/data/Vehicle.stoppingCooldownJ
+  256 lload_1 
+  257 lsub 
+  258 invokestatic java/lang/Math.max(JJ)J
+  261 putfield org/mtr/core/data/Vehicle.stoppingCooldownJ
+  264 aload_3 
+  265 ifnull 25
+  268 aload_3 
+  269 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.size()I
+  272 iconst_1 
+  273 if_icmple 17
+  276 aload_0 
+  277 iload 5
+  279 aload_3 
+  280 iconst_1 
+  281 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.get(I)Ljava/lang/Object;
+  284 checkcast org/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2ObjectAVLTreeMap
+  287 invokevirtual org/mtr/core/data/Vehicle.writeVehiclePositions(ILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2ObjectAVLTreeMap;)V
+  290 aload 4
+  292 ifnull 40
+  295 aload_0 
+  296 aload_0 
+  297 getfield org/mtr/core/data/Vehicle.railProgressD
+  300 invokevirtual org/mtr/core/data/Vehicle.getTimeAlongRoute(D)J
+  303 lstore 7
+  305 lload 7
+  307 lconst_0 
+  308 lcmp 
+  309 ifle 23
+  312 aload 4
+  314 aload_0 
+  315 getfield org/mtr/core/data/Vehicle.departureIndexJ
+  318 new org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongObjectImmutablePair
+  321 dup 
+  322 lload 7
+  324 aload_0 
+  325 invokespecial org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongObjectImmutablePair.<init>(JLjava/lang/Object;)V
+  328 invokevirtual org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.put(JLjava/lang/Object;)Ljava/lang/Object;
+  331 pop 
+  332 aload_0 
+  333 getfield org/mtr/core/data/Vehicle.isClientsideZ
+  336 ifne 103
+  339 aload_0 
+  340 getfield org/mtr/core/data/Vehicle.dataLorg/mtr/core/data/Data;
+  343 astore 8
+  345 aload 8
+  347 instanceof org/mtr/core/simulation/Simulator
+  350 ifeq 78
+  353 aload 8
+  355 checkcast org/mtr/core/simulation/Simulator
+  358 astore 7
+  360 aload_0 
+  361 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  364 aload_0 
+  365 aload 7
+  367 invokedynamic bootstrap=1, name=test, descriptor=(Lorg/mtr/core/data/Vehicle;Lorg/mtr/core/simulation/Simulator;)Ljava/util/function/Predicate;, targets=['org/mtr/core/data/Vehicle.lambda$simulate$0(Lorg/mtr/core/simulation/Simulator;Lorg/mtr/core/data/VehicleRidingEntity;)Z'], 0, 0
+  372 invokevirtual org/mtr/core/data/VehicleExtraData.removeRidingEntitiesIf(Ljava/util/function/Predicate;)V
+  375 aload 7
+  377 invokevirtual org/mtr/core/simulation/Simulator.getCurrentMillis()J
+  380 aload_0 
+  381 getfield org/mtr/core/data/Vehicle.lastMovementMillisJ
+  384 lsub 
+  385 ldc2_w 300000
+  388 lcmp 
+  389 iflt 39
+  392 aload 7
+  394 aload_0 
+  395 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  398 invokevirtual org/mtr/core/data/VehicleExtraData.getPreviousRouteId()J
+  401 invokevirtual org/mtr/core/simulation/Simulator.markRouteJammed(J)V
+  404 aload 7
+  406 aload_0 
+  407 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  410 invokevirtual org/mtr/core/data/VehicleExtraData.getThisRouteId()J
+  413 invokevirtual org/mtr/core/simulation/Simulator.markRouteJammed(J)V
+  416 aload 7
+  418 aload_0 
+  419 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  422 invokevirtual org/mtr/core/data/VehicleExtraData.getNextRouteId()J
+  425 invokevirtual org/mtr/core/simulation/Simulator.markRouteJammed(J)V
+  428 aload_0 
+  429 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+  432 aload_0 
+  433 invokevirtual org/mtr/core/data/Vehicle.isCurrentlyManual()Z
+  436 invokevirtual org/mtr/core/data/VehicleExtraData.setIsCurrentlyManual(Z)V
+  439 return 
+
+METHOD simulateInDepot()V
+    0 aload_0 
+    1 aload_0 
+    2 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+    5 invokevirtual org/mtr/core/data/VehicleExtraData.getDefaultPosition()D
+    8 putfield org/mtr/core/data/Vehicle.railProgressD
+   11 aload_0 
+   12 iconst_0 
+   13 putfield org/mtr/core/data/Vehicle.reversedZ
+   16 aload_0 
+   17 dconst_0 
+   18 putfield org/mtr/core/data/Vehicle.speedD
+   21 aload_0 
+   22 lconst_0 
+   23 putfield org/mtr/core/data/Vehicle.nextStoppingIndexAtoJ
+   26 aload_0 
+   27 lconst_0 
+   28 putfield org/mtr/core/data/Vehicle.nextStoppingIndexManualJ
+   31 aload_0 
+   32 ldc2_w -1
+   35 putfield org/mtr/core/data/Vehicle.departureIndexJ
+   38 aload_0 
+   39 ldc2_w -1
+   42 putfield org/mtr/core/data/Vehicle.sidingDepartureTimeJ
+   45 aload_0 
+   46 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+   49 invokevirtual org/mtr/core/data/VehicleExtraData.closeDoors()V
+   52 aload_0 
+   53 getfield org/mtr/core/data/Vehicle.isClientsideZ
+   56 ifne 34
+   59 aload_0 
+   60 invokevirtual org/mtr/core/data/Vehicle.isCurrentlyManual()Z
+   63 ifeq 27
+   66 aload_0 
+   67 getfield org/mtr/core/data/Vehicle.vehicleExtraDataLorg/mtr/core/data/VehicleExtraData;
+   70 invokevirtual org/mtr/core/data/VehicleExtraData.getPowerLevel()I
+   73 ifle 17
+   76 aload_0 
+   77 ldc2_w -1
+   80 aload_0 
+   81 getfield org/mtr/core/data/Vehicle.dataLorg/mtr/core/data/Data;
+   84 invokevirtual org/mtr/core/data/Data.getCurrentMillis()J
+   87 invokevirtual org/mtr/core/data/Vehicle.startUp(JJ)V
+   90 return 
+
+CLASS org/mtr/core/generated/data/VehicleSchema extends org/mtr/core/data/NameColorDataBase
+METHOD <init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+    0 aload_0 
+    1 aload_1 
+    2 aload_2 
+    3 invokespecial org/mtr/core/data/NameColorDataBase.<init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+    6 aload_0 
+    7 ldc2_w -1
+   10 putfield org/mtr/core/generated/data/VehicleSchema.departureIndexJ
+   13 aload_0 
+   14 ldc2_w -1
+   17 putfield org/mtr/core/generated/data/VehicleSchema.sidingDepartureTimeJ
+   20 return 
+
+METHOD serializeData(Lorg/mtr/core/serializer/WriterBase;)V
+    0 aload_0 
+    1 aload_1 
+    2 invokespecial org/mtr/core/data/NameColorDataBase.serializeData(Lorg/mtr/core/serializer/WriterBase;)V
+    5 aload_0 
+    6 aload_1 
+    7 invokevirtual org/mtr/core/generated/data/VehicleSchema.serializeSpeed(Lorg/mtr/core/serializer/WriterBase;)V
+   10 aload_0 
+   11 aload_1 
+   12 invokevirtual org/mtr/core/generated/data/VehicleSchema.serializeRailProgress(Lorg/mtr/core/serializer/WriterBase;)V
+   15 aload_0 
+   16 aload_1 
+   17 invokevirtual org/mtr/core/generated/data/VehicleSchema.serializeElapsedDwellTime(Lorg/mtr/core/serializer/WriterBase;)V
+   20 aload_0 
+   21 aload_1 
+   22 invokevirtual org/mtr/core/generated/data/VehicleSchema.serializeNextStoppingIndexAto(Lorg/mtr/core/serializer/WriterBase;)V
+   25 aload_0 
+   26 aload_1 
+   27 invokevirtual org/mtr/core/generated/data/VehicleSchema.serializeNextStoppingIndexManual(Lorg/mtr/core/serializer/WriterBase;)V
+   30 aload_0 
+   31 aload_1 
+   32 invokevirtual org/mtr/core/generated/data/VehicleSchema.serializeReversed(Lorg/mtr/core/serializer/WriterBase;)V
+   35 aload_0 
+   36 aload_1 
+   37 invokevirtual org/mtr/core/generated/data/VehicleSchema.serializeDepartureIndex(Lorg/mtr/core/serializer/WriterBase;)V
+   40 aload_0 
+   41 aload_1 
+   42 invokevirtual org/mtr/core/generated/data/VehicleSchema.serializeSidingDepartureTime(Lorg/mtr/core/serializer/WriterBase;)V
+   45 return 
+
+CLASS org/mtr/core/data/NameColorDataBase extends org/mtr/core/generated/data/NameColorDataBaseSchema
+METHOD <init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+    0 aload_0 
+    1 aload_1 
+    2 aload_2 
+    3 invokespecial org/mtr/core/generated/data/NameColorDataBaseSchema.<init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+    6 return 
+
+CLASS org/mtr/core/generated/data/NameColorDataBaseSchema extends java/lang/Object
+METHOD <init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V
+    0 aload_0 
+    1 invokespecial java/lang/Object.<init>()V
+    4 aload_0 
+    5 ldc ''
+    7 putfield org/mtr/core/generated/data/NameColorDataBaseSchema.nameLjava/lang/String;
+   10 aload_0 
+   11 aload_1 
+   12 ldc 'id'
+   14 lconst_0 
+   15 invokevirtual org/mtr/core/serializer/ReaderBase.getLong(Ljava/lang/String;J)J
+   18 putfield org/mtr/core/generated/data/NameColorDataBaseSchema.idJ
+   21 aload_0 
+   22 invokestatic org/mtr/core/data/TransportMode.values()[Lorg/mtr/core/data/TransportMode;
+   25 iconst_0 
+   26 aaload 
+   27 aload_1 
+   28 ldc 'transportMode'
+   30 ldc ''
+   32 invokevirtual org/mtr/core/serializer/ReaderBase.getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   35 invokestatic org/mtr/core/tool/EnumHelper.valueOf(Ljava/lang/Enum;Ljava/lang/String;)Ljava/lang/Enum;
+   38 checkcast org/mtr/core/data/TransportMode
+   41 putfield org/mtr/core/generated/data/NameColorDataBaseSchema.transportModeLorg/mtr/core/data/TransportMode;
+   44 aload_0 
+   45 aload_2 
+   46 putfield org/mtr/core/generated/data/NameColorDataBaseSchema.dataLorg/mtr/core/data/Data;
+   49 return 
+
+METHOD serializeData(Lorg/mtr/core/serializer/WriterBase;)V
+    0 aload_1 
+    1 ldc 'id'
+    3 aload_0 
+    4 getfield org/mtr/core/generated/data/NameColorDataBaseSchema.idJ
+    7 invokevirtual org/mtr/core/serializer/WriterBase.writeLong(Ljava/lang/String;J)V
+   10 aload_1 
+   11 ldc 'transportMode'
+   13 aload_0 
+   14 getfield org/mtr/core/generated/data/NameColorDataBaseSchema.transportModeLorg/mtr/core/data/TransportMode;
+   17 invokevirtual org/mtr/core/data/TransportMode.toString()Ljava/lang/String;
+   20 invokevirtual org/mtr/core/serializer/WriterBase.writeString(Ljava/lang/String;Ljava/lang/String;)V
+   23 aload_0 
+   24 aload_1 
+   25 invokevirtual org/mtr/core/generated/data/NameColorDataBaseSchema.serializeName(Lorg/mtr/core/serializer/WriterBase;)V
+   28 aload_0 
+   29 aload_1 
+   30 invokevirtual org/mtr/core/generated/data/NameColorDataBaseSchema.serializeColor(Lorg/mtr/core/serializer/WriterBase;)V
+   33 return 
+

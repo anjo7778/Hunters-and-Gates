@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "reviewer": "merge_native_systems",
+  "scope": "Independent static Java/test/authority review; no source edits, JVM, hosted test execution, or actual-charter acceptance",
+  "candidate_commit": "88275d79c8d4fda3ed1c30e97b1f2c65145c74ea",
+  "candidate_tree": "0f71461397f8e43bf4df82dd0ecf21e17a2deb19",
+  "parent": "7d2602b8eb7800b7226f89d3e9e0d9c203000618",
+  "patch_sha256": "54df12903327d4961ecb8e643248996a069ede9b48185e4377f42b21bdc11f23",
+  "candidate_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "bytes": 43980,
+      "sha": "b376f083beac7e0ae854833910c9247dadfb500c",
+      "sha256": "e0840eda46a160d5aa0f28faa67a710e9a4b62b048c8549224f3409c9e10b9a2",
+      "remote_sha": "b376f083beac7e0ae854833910c9247dadfb500c",
+      "matches": true
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/transport/service/TransportStateTest.java",
+      "bytes": 35199,
+      "sha": "49ddf459c99ddd0614da8986c5fff16f9358dda1",
+      "sha256": "6a27a741bd1647fb7042fae5cfca2752c1c35ef3a87f5b269d1a3f94d461b48e",
+      "remote_sha": "49ddf459c99ddd0614da8986c5fff16f9358dda1",
+      "matches": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java",
+      "bytes": 5934,
+      "sha": "8886db04455e7d084a103947236c68801858f3de",
+      "sha256": "f217351d31bebf5248c453b304e2dec303b98c79bd91bbffb4f97003df66be9c",
+      "remote_sha": "8886db04455e7d084a103947236c68801858f3de",
+      "matches": true
+    }
+  ],
+  "findings": {
+    "blocking_issues": [],
+    "null_and_single_edge_guards": true,
+    "java_21_get_first_after_exact_size_check": true,
+    "only_six_native_passenger_modes_gain_provisioned_classification": true,
+    "exact_mtr_link_plus_direction_identity": true,
+    "ready_classification_preserved": true,
+    "road_unready_private_subsidized_exclusive_exclusions_preserved": true,
+    "predicate_does_not_promote_or_mutate_routes": true,
+    "availability_closure_international_and_live_aircraft_checks_remain": true,
+    "original_ready_native_case_preserved": true,
+    "additional_provisioned_native_case_preserves_nbt_reservation_guest_foreign_wrong_aircraft_cancel_and_refund_controls": true,
+    "unit_negative_controls_cover_modes_statuses_ids_edges_and_exclusivity": true
+  },
+  "limits": [
+    "Static launch review is not proof of native execution or a live empty-aircraft offer.",
+    "The native reservation cases exercise saved-state/native NBT and exact custody; full rendered boarding, actual private charter, flight continuity and common reopen remain separate required acceptance.",
+    "PublicPassengerRoute classifies registered routes; it is not a substitute for nativeReady, endpoint, actual platform/route/doors/empty-aircraft, wallet, border, reservation or boarding authority checks.",
+    "The new native case adds one executed test case in each applicable profile; the original READY case retains its identity."
+  ]
+}

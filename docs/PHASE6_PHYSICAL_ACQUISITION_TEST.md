@@ -1,0 +1,7 @@
+# Physical gate resource acquisition fixture
+
+The new GameTest locates a real SLR non-vanilla ServerLevel in the exact pinned pack, prepares a small disposable stone fixture with already loaded neighboring chunks, creates native SLR instance and room records, and invokes the reviewed successful-generation endpoint. It requires six actual Argentite ore blocks at D threat, unchanged neighboring structure, normal iron-pickaxe loot from one placed block, no refill after removing that block, and a persistent one-attempt receipt. It restores the changed block states and removes the temporary native instance.
+
+Chunk preparation is test-only. The production service remains bounded, cannot force-load chunks or scan arbitrary volumes, and has no automatic generator subscription. The fixture deliberately constructs a GenerationResult using real native records; it does not run the full dungeon generator, enter a portal, perform an actual player break transaction, or establish automatic survival availability. Native author-supplied gate rank and mining-cell selection still need an actual integration.
+
+The previous four armor sets passed 107 regression tests, 361 full-pack GameTests, 237 optional-society-absent GameTests and package verification in workflow 46738656426. The new species drop and physical placement tests are independent new acceptance gates. No active modpack, main branch, automatic monster spawn or new guild reward changes.

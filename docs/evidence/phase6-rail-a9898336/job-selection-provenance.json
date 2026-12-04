@@ -1,0 +1,14 @@
+{
+  "whole_decoded_job_log": {
+    "bytes": 2893324,
+    "characters": 2893218,
+    "sha256": "200fec531d9f3d6b2621c3cbadb1208215c2d23db1eb30f0334ecfe94eb1af34"
+  },
+  "selection": {
+    "rule": "Exact whole lines containing HG_NATIVE_PASSENGER_MOVEMENT followed by valid JSON with journey=passenger_flight; original order; LF join and final LF; original job-log selection, not ZIP member.",
+    "lines": 52,
+    "bytes": 230570,
+    "sha256": "b7b2edbae1158e7875d46afa4cf51e3774ec971450e12b2a874766c4210ac0e0",
+    "blob": "50fdb160b452437ef1955a7a9e043e764df734bf"
+  }
+}

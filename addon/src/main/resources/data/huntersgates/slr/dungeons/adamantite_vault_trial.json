@@ -1,0 +1,117 @@
+{
+  "format_version": 3,
+  "generation": "preset",
+  "display_name": "Adamantite Vault",
+  "ranks": [
+    "B"
+  ],
+  "structure": "huntersgates:gates/adamantite_vault",
+  "size": [
+    23,
+    11,
+    21
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "level": 25,
+  "shell": {
+    "enabled": true,
+    "block": "minecraft:bedrock",
+    "thickness": 1,
+    "cover_floor": true,
+    "cover_ceiling": true
+  },
+  "regions": [
+    {
+      "id": "gallery",
+      "type": "room",
+      "min": [
+        1,
+        1,
+        1
+      ],
+      "max": [
+        21,
+        9,
+        19
+      ]
+    }
+  ],
+  "sockets": [],
+  "markers": [
+    {
+      "id": "arrival",
+      "type": "player_start",
+      "position": [
+        11,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "return",
+      "type": "return_portal",
+      "position": [
+        11,
+        1,
+        19
+      ]
+    },
+    {
+      "id": "guard_west",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        8,
+        1,
+        10
+      ]
+    },
+    {
+      "id": "guard_east",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        14,
+        1,
+        10
+      ]
+    },
+    {
+      "id": "terminal_guardian",
+      "type": "boss_spawn",
+      "group": "guardian",
+      "position": [
+        11,
+        1,
+        16
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "gallery_defense",
+      "trigger_region": "gallery",
+      "waves": [
+        {
+          "id": "guards",
+          "marker_group": "guards",
+          "pool": "huntersgates:adamantite_vault/sentinels",
+          "count": 2,
+          "boss": false
+        },
+        {
+          "id": "guardian",
+          "marker_group": "guardian",
+          "pool": "huntersgates:adamantite_vault/guardian",
+          "count": 1,
+          "boss": true,
+          "delay_ticks": 20
+        }
+      ]
+    }
+  ]
+}

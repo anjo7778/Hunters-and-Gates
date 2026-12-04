@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.equipment.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NativeWorkshopInventoryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

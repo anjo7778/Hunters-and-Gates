@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "slrforge:dagger_blade_pattern"
+    }
+  ],
+  "type": "slrforge:shaping",
+  "ingredients": [
+    {
+      "item": "huntersgates:argentite_ingot"
+    }
+  ],
+  "pattern": {
+    "item": "slrforge:dagger_blade_pattern"
+  },
+  "tier": 2,
+  "mana": 35,
+  "time": 35,
+  "result": {
+    "id": "huntersgates:argentite_dagger_blade",
+    "count": 1
+  }
+}

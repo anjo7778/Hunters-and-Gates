@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bone",
+    "minecraft:rotten_flesh",
+    "minecraft:string",
+    "minecraft:spider_eye",
+    "minecraft:slime_ball",
+    "minecraft:magma_cream",
+    "minecraft:blaze_rod",
+    "minecraft:ghast_tear",
+    "minecraft:ender_pearl",
+    "minecraft:phantom_membrane",
+    "minecraft:leather",
+    "minecraft:rabbit_hide",
+    "minecraft:prismarine_shard",
+    "minecraft:prismarine_crystals",
+    "minecraft:shulker_shell",
+    "huntersgates:raw_argentite",
+    "huntersgates:raw_mithril",
+    "huntersgates:raw_adamantite",
+    "huntersgates:raw_orichalcum",
+    "huntersgates:raw_aetherium",
+    "huntersgates:raw_abyssium",
+    "huntersgates:raw_astralite",
+    "huntersgates:raw_voidsteel",
+    "huntersgates:raw_primordium"
+  ]
+}

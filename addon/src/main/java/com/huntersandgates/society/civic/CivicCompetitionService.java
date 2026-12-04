@@ -37,8 +37,13 @@ final class CivicCompetitionService {
             if(closed.status()==CivicCompetitionState.Status.FINISHED||closed.status()==CivicCompetitionState.Status.DRAW){
                 services.life().relationshipEvent(closed.first(),closed.second(),LifeState.Activity.COMPETITION,cycle,"raid_challenge",cycle);
                 UUID subject=closed.winner()==null?closed.first():closed.winner();
-                state.publish(CivicState.derived(closed.id(),"competition_result",cycle),CivicState.Topic.COMPETITION,subject,closed.country(),cycle,
+                boolean published = state.publish(CivicState.derived(closed.id(),"competition_result",cycle),CivicState.Topic.COMPETITION,subject,closed.country(),cycle,
                         closed.winner()==null?"A voluntary raid challenge ended in a verified draw.":"Won a voluntary challenge through recorded future raid clears.",true);
+                if (published) {
+                    com.huntersandgates.history.NativeChronicleRuntime.completedCompetition(server,data,state,closed.id(),cycle);
+                    if (closed.firstClears() > 0 || closed.secondClears() > 0)
+                        com.huntersandgates.history.NativeGuildPolitics.challenge(server,data,closed.first(),closed.second(),cycle);
+                }
             }
         }
         if(!state.competitions().enabled()||cycle%7!=0)return;

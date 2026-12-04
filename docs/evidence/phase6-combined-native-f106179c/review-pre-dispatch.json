@@ -1,0 +1,92 @@
+{
+  "kind": "independent_read_only_landmark_observer_review_v1",
+  "reviewer": "/root/merge_client_acceptance",
+  "conclusion": "No material source, bounded-observation or exact-tree issue blocks the authorized diagnostic run. This is not native execution acceptance or a production fix.",
+  "candidate_commit": "f106179c843c8543ec42dd9dea96a71397ba0fbb",
+  "candidate_tree": "aac2cca17ac3f1bb1a6792aced21750442cde0e1",
+  "parent_commit": "aec2cf708859576dfc4e46733d5f4bac5488fa8b",
+  "patch": {
+    "git_blob": "d290d866ace32caaf35c45c34152b97c1f93ec26",
+    "sha256": "27fcd0c1fa077df2d33fa2d56fc9419f819d49041c4590303feeefde99c6ed94",
+    "bytes": 17351
+  },
+  "source_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "git_blob": "47fa9c9cda14b6101fb79be9733440a94c6eb938",
+      "sha256": "4bcc0245f80507aadc13fd1f0eb2221c3c04a02bc6dc274820dc0f35ad5e9be0",
+      "bytes": 10214
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkPendingObservation.java",
+      "git_blob": "c6caa00cf4b19273cc30bee04a53ef7737b25c3d",
+      "sha256": "a4c112206bee87c229e4ac14efe3687063404381ccad1c89d44c4ca66d340798",
+      "bytes": 14222
+    }
+  ],
+  "tree_comparison": {
+    "kind": "independent_exact_remote_tree_comparison",
+    "parent_commit": "aec2cf708859576dfc4e46733d5f4bac5488fa8b",
+    "candidate_commit": "f106179c843c8543ec42dd9dea96a71397ba0fbb",
+    "parent_tree": "b8370ac1931451d74db3e4329c71359e284e382f",
+    "candidate_tree": "aac2cca17ac3f1bb1a6792aced21750442cde0e1",
+    "parent_entries": 3964,
+    "candidate_entries": 3965,
+    "unchanged_entries": 3963,
+    "changes": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "parent": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fdce6f44500ec32da8cfb68e22d3b3c7b3e549a6"
+        },
+        "candidate": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "47fa9c9cda14b6101fb79be9733440a94c6eb938"
+        }
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkPendingObservation.java",
+        "candidate": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c6caa00cf4b19273cc30bee04a53ef7737b25c3d"
+        }
+      }
+    ],
+    "wrapper": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f44fd3c9d137c6fbca2224f26d07c3bc4ddfb1ea"
+    },
+    "canonical_modern_workflow": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f495fd783966d49ecf7370ae989bd74f3d716033"
+    }
+  },
+  "verified_invariants": [
+    "Removing exactly six inserted fixture lines reproduces canonical/AEC fixture blob fdce6f44500ec32da8cfb68e22d3b3c7b3e549a6 byte-for-byte.",
+    "Observation bound 2300, GameTest timeout 2400, sequence 2301 and all original admission/completion/save assertions are unchanged.",
+    "Original listener cleanup, native ticket release, data restoration, ModernWorldServer activation restoration and fixture-volume removal are unchanged.",
+    "Copied native-modern workflow and original modern-world.yml are unchanged Git blobs. The canonical 35-minute job and all full/isolation/absence commands remain exact.",
+    "Only admission and seven fixed observation counts are sampled, with one possible terminal sample; no more than nine snapshots.",
+    "Each snapshot reads all 25 radius-two columns using getChunkNow and existing visible/updating holder maps.",
+    "Generation, full, ticking and entity futures are read through existing references using isDone/getNow; no future creation, joins, request APIs, task pumping or ticket-map computeIfAbsent.",
+    "Native ticket observation reads the existing DistanceManager tickets map, exact native TicketType and center ChunkPos key, then compares the admitted original Ticket object by identity.",
+    "Native pending kind/position, Data.firstUnraised and Data.where are read-only pinned donor lookups.",
+    "ModernFeatureCoordinator diagnostics copies existing counters/snapshots; lighting diagnostics reads an existing session and does not create one.",
+    "Monotonic elapsed/capture time, GameTest tick, level game time and server tick are separate fields.",
+    "Final pretty JSON is at most 1 MiB, with bounded strings and fixed finite structures; output is deferred to original terminal assertion/cleanup and the existing artifact directory."
+  ],
+  "limitations": [
+    "Review used exact pinned source/bytecode and Git objects, not a local native JVM or compilation.",
+    "Native getChunkNow may update its existing four-entry read cache and profiler counter. It does not acquire, schedule or force a chunk.",
+    "Snapshots are explicitly non-atomic across concurrent native future completion. Ticket-derived target FULL status is separately labeled from future completion.",
+    "Instrumentation consumes measurable wall time; early observations may change worker opportunity in the unpaced GameTest server. A pass with the observer alone is not a production fix or proof of the original failure cause.",
+    "Output errors are diagnostic only. The existing authoritative assertions still determine acceptance.",
+    "Original AEC failure had no pending/holder/readiness observation and remains unproved."
+  ]
+}

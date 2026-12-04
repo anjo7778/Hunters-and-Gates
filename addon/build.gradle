@@ -76,6 +76,29 @@ def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : 
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+// Isolated optional-currency trial only. The active pack/dependency locks are unchanged.
+def currencyCandidate = providers.gradleProperty('currencyCandidate').map { it.toBoolean() }.getOrElse(false)
+def currencyFile = file('.runtime-libs/lightmanscurrency-1.21-2.3.0.6.jar')
+def currencyHash = providers.gradleProperty('currencyCandidateSha256').getOrElse('')
+if(currencyCandidate && (withoutSociety || !(currencyHash ==~ /[0-9a-f]{64}/))) {
+    throw new GradleException('An isolated currency trial requires Hunter Society and its verified candidate SHA-256.')
+}
+// An explicitly supplied, independently hash-checked optional candidate.
+// This is not a pack dependency pin, download, or automatically enabled mod.
+def taczCandidatePath = providers.gradleProperty('taczRuntimeJar').getOrNull()
+def taczCandidateHash = providers.gradleProperty('taczRuntimeSha256').getOrNull()
+if ((taczCandidatePath == null) != (taczCandidateHash == null)) {
+    throw new GradleException('Supply both taczRuntimeJar and taczRuntimeSha256 for the isolated TaCZ trial.')
+}
+def taczCandidate = taczCandidatePath == null ? null : file(taczCandidatePath)
+if (taczCandidate != null && (taczCandidate.name != 'tacz-neoforge-1.21.1-1.2.0-hotfix.jar' ||
+        !(taczCandidateHash ==~ /[0-9a-fA-F]{64}/))) {
+    throw new GradleException('TaCZ trial requires the selected 1.21.1-1.2.0-hotfix candidate and a SHA-256 digest.')
+}
+if (currencyCandidate && taczCandidate != null) throw new GradleException('Keep the two optional runtime trials isolated.')
+def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
+        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
+        (withoutSociety ? 'gametest-without-society' : 'gametest-world')
 // Test holders are discovered from compiled mod output, not from Gradle's source
 // filters. Keep every optional-runtime combination in its own output directory
 // so a full-runtime compilation cannot leak stale holders into a later absence
@@ -83,7 +106,7 @@ def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoole
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society')
+        (withoutSociety ? '-no-society' : '-society') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -115,6 +138,7 @@ sourceSets {
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
+            java.exclude '**/NativeWeaponFundsObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
             java.exclude '**/NativeTransportNpcMtrGameTests.java'
             java.exclude '**/NativeTransportDispatchGameTests.java'
@@ -125,6 +149,11 @@ sourceSets {
             java.exclude '**/NativeTransportOwnershipGameTests.java'
         }
         if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
+        // The mandatory combined workshop-city fixture directly imports the
+        // genuine Phase 4 city types. Gear-only drafts do not own those
+        // sources yet; combined trees must compile and execute the fixture.
+        if (!file('src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java').isFile())
+            java.exclude '**/NativeSocietyWorkshopCityGameTests.java'
         if (!transportRuntime) java.exclude '**/NativeTransport*GameTests.java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
@@ -179,6 +208,9 @@ neoForge {
     version = neo_version
     addModdingDependenciesTo sourceSets.gameTest
     addModdingDependenciesTo sourceSets.clientTest
+    // Workshop persistence regressions use real Minecraft NBT and BlockPos.
+    // Keep the ordinary JUnit runner; only add the pinned mapped dependencies.
+    addModdingDependenciesTo sourceSets.test
 
     mods {
         huntersgates {
@@ -209,7 +241,38 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
-            gameDirectory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+            systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)
+            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
+        }
+        godAcquisitionGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.godAcquisition', 'true'
+            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:god_native_acquisition$'
+            gameDirectory = layout.buildDirectory.dir('gametest-god-acquisition').get().asFile
+        }
+        npcAegisAcquisitionGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.npcAegisAcquisition', 'true'
+            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_aegis_native_acquisition$'
+            gameDirectory = layout.buildDirectory.dir('gametest-npc-aegis-acquisition').get().asFile
+        }
+        workshopRestart {
+            // Normal dedicated Main reopens saved level.dat. GameTestServer
+            // creates new PrimaryLevelData and cannot prove process recovery.
+            server()
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            programArgument '--nogui'
+            gameDirectory = layout.buildDirectory.dir('workshop-restart/unused-direct-launch').get().asFile
+            systemProperty 'neoforge.enableGameTest', 'true'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.workshopRestart', 'true'
         }
         clientSmoke {
             client()
@@ -321,6 +384,8 @@ dependencies {
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     transportMods.each { mod -> compileOnly files(".runtime-libs/${mod.filename}") }
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
+    if(currencyCandidate) localRuntime files(currencyFile)
+    if (taczCandidate != null) gameTestRuntimeOnly files(taczCandidate)
     localRuntime files(wukongRuntimeJar.flatMap { it.archiveFile }).builtBy(wukongRuntimeJar)
     shaderTestMods.each { mod -> clientTestRuntimeOnly files(".shader-test-libs/${mod.filename}") }
     testImplementation platform('org.junit:junit-bom:5.11.4')
@@ -333,6 +398,11 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     group = 'verification'
     description = 'Checks external runtime mod bytes against the committed pack lock.'
     doLast {
+        if(currencyCandidate){
+            if(!currencyFile.isFile()||MessageDigest.getInstance('SHA-256').digest(currencyFile.bytes).encodeHex().toString()!=currencyHash
+                    ||MessageDigest.getInstance('SHA-1').digest(currencyFile.bytes).encodeHex().toString()!='bb16d428902b6d83c5203e9cf50984ef4b9f769a')
+                throw new GradleException('Isolated LC candidate integrity mismatch.')
+        }
         (runtimeMods + [hunterSociety, slrDungeons, lostCities, parCool] + transportMods).unique { it.projectID }.each { mod ->
             def artifact = file(".runtime-libs/${mod.filename}")
             if (!artifact.isFile()) {
@@ -349,6 +419,26 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
                 throw new GradleException("Pinned dependency integrity check failed: ${mod.filename}")
             }
         }
+    }
+}
+
+def verifyTaczCandidate = tasks.register('verifyTaczCandidate') {
+    group = 'verification'
+    description = 'Checks the explicitly selected optional TaCZ GameTest-only JAR.'
+    doLast {
+        if (taczCandidate == null) return
+        if (!taczCandidate.isFile()) throw new GradleException('Missing TaCZ trial JAR.')
+        def digest = MessageDigest.getInstance('SHA-256')
+        taczCandidate.withInputStream { stream ->
+            byte[] buffer = new byte[65536]
+            int count
+            while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+        }
+        if (!digest.digest().encodeHex().toString().equalsIgnoreCase(taczCandidateHash)) {
+            throw new GradleException('TaCZ trial JAR does not match the supplied SHA-256.')
+        }
+        // A correct filename/digest alone is not evidence that the candidate
+        // has the expected runtime ABI. The optional native-event fixture checks it.
     }
 }
 
@@ -376,8 +466,9 @@ def verifyShaderTestPins = tasks.register('verifyShaderTestPins') {
 def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     group = 'verification'
     description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
+    dependsOn verifyTaczCandidate
     doLast {
-        def directory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+        def directory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
@@ -402,6 +493,221 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
 
 tasks.named('runGameTestServer').configure {
     dependsOn prepareGameTestEnvironment
+}
+
+def prepareGodAcquisitionEnvironment = tasks.register('prepareGodAcquisitionEnvironment') {
+    group = 'verification'
+    description = 'Creates an always-fresh disposable native God acquisition world; never resets an existing player world.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')
+    doLast {
+        if (!fullPackRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Genuine God acquisition requires the pinned full pack with Hunter Society and no optional candidate runtime.')
+        def directory = layout.buildDirectory.dir('gametest-god-acquisition').get().asFile
+        // This test consumes a world-unique lineage. Retained full-suite worlds
+        // or old reports are never reused, reset or treated as a skipped pass.
+        delete directory
+        directory.mkdirs()
+        def freshWorldRun = UUID.randomUUID().toString()
+        new File(directory, 'fresh-world.marker').text = freshWorldRun + '\n'
+        new File(directory, 'server.properties').text =
+                'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes fresh God acquisition directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+        // The preparation task runs after main and test outputs exist. Bind
+        // the original selected test sources/resources and exact loaded class
+        // bytes to this fresh run, including uncommitted local diagnostics.
+        def repository = file('..').toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> files ->
+            def result = new TreeMap<String, String>()
+            files.findAll { it.isFile() }.each { source ->
+                def absolute = source.toPath().toAbsolutePath().normalize()
+                if (!absolute.startsWith(repository)) throw new GradleException('God acquisition evidence source escapes the repository.')
+                def name = repository.relativize(absolute).toString().replace(File.separatorChar, '/' as char)
+                def digest = MessageDigest.getInstance('SHA-256')
+                source.withInputStream { stream ->
+                    byte[] buffer = new byte[65536]
+                    int count
+                    while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+                }
+                result.put(name, digest.digest().encodeHex().toString())
+            }
+            result
+        }
+        def sources = new ArrayList<File>(sourceSets.main.allSource.files)
+        sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('dependencies.lock.json'), file('../pack.lock.json')])
+        def compiled = new ArrayList<File>(fileTree(sourceSets.main.java.destinationDirectory.get().asFile)
+                .matching { include '**/*.class' }.files)
+        compiled.addAll(fileTree(sourceSets.gameTest.java.destinationDirectory.get().asFile)
+                .matching { include '**/*.class' }.files)
+        if (compiled.isEmpty()) throw new GradleException('God acquisition has no actual compiled classes.')
+        def manifest = [schema: 1, fresh_world_run: freshWorldRun, runtime_profile: gameTestProfile,
+                        source_files: hashes(sources), compiled_files: hashes(compiled)]
+        new File(directory, 'god-acquisition-source.json').text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+    }
+}
+
+tasks.named('runGodAcquisitionGameTest').configure {
+    dependsOn prepareGodAcquisitionEnvironment
+}
+
+def prepareNpcAegisAcquisitionEnvironment = tasks.register('prepareNpcAegisAcquisitionEnvironment') {
+    group = 'verification'
+    description = 'Creates an always-fresh disposable native NPC first Aegis acquisition world; never resets an existing player world.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')
+    doLast {
+        if (!fullPackRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Genuine NPC first Aegis acquisition requires the pinned full pack with Hunter Society and no optional candidate runtime.')
+        def directory = layout.buildDirectory.dir('gametest-npc-aegis-acquisition').get().asFile
+        // This test consumes a world-unique lineage. Retained full-suite worlds
+        // or old reports are never reused, reset or treated as a skipped pass.
+        delete directory
+        directory.mkdirs()
+        def freshWorldRun = UUID.randomUUID().toString()
+        new File(directory, 'fresh-world.marker').text = freshWorldRun + '\n'
+        new File(directory, 'server.properties').text =
+                'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes fresh NPC first Aegis acquisition directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+        // The preparation task runs after main and test outputs exist. Bind
+        // the original selected test sources/resources and exact loaded class
+        // bytes to this fresh run, including uncommitted local diagnostics.
+        def repository = file('..').toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> files ->
+            def result = new TreeMap<String, String>()
+            files.findAll { it.isFile() }.each { source ->
+                def absolute = source.toPath().toAbsolutePath().normalize()
+                if (!absolute.startsWith(repository)) throw new GradleException('NPC first Aegis acquisition evidence source escapes the repository.')
+                def name = repository.relativize(absolute).toString().replace(File.separatorChar, '/' as char)
+                def digest = MessageDigest.getInstance('SHA-256')
+                source.withInputStream { stream ->
+                    byte[] buffer = new byte[65536]
+                    int count
+                    while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+                }
+                result.put(name, digest.digest().encodeHex().toString())
+            }
+            result
+        }
+        def sources = new ArrayList<File>(sourceSets.main.allSource.files)
+        sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json')])
+        def compiled = new ArrayList<File>(fileTree(sourceSets.main.java.destinationDirectory.get().asFile)
+                .matching { include '**/*.class' }.files)
+        compiled.addAll(fileTree(sourceSets.gameTest.java.destinationDirectory.get().asFile)
+                .matching { include '**/*.class' }.files)
+        if (compiled.isEmpty()) throw new GradleException('NPC first Aegis acquisition has no actual compiled classes.')
+        def manifest = [schema: 1, fresh_world_run: freshWorldRun, runtime_profile: gameTestProfile,
+                        source_files: hashes(sources), compiled_files: hashes(compiled)]
+        new File(directory, 'npc-aegis-acquisition-source.json').text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+    }
+}
+
+tasks.named('runNpcAegisAcquisitionGameTest').configure {
+    dependsOn prepareNpcAegisAcquisitionEnvironment
+}
+
+tasks.register('prepareWorkshopRestartEnvironment') {
+    group = 'verification'
+    description = 'Prepares exact-source inputs for the six-cut dedicated native restart host; never removes a retained world.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes'),
+              tasks.named('prepareWorkshopRestartRun')
+    doLast {
+        if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Workshop restart requires the pinned full Society, city and transport profile.')
+        def directory = layout.buildDirectory.dir('workshop-restart').get().asFile
+        def template = new File(directory, 'template')
+        // Only the reproducible launch template is refreshed. Case directories
+        // are created by the host with new UUIDs and reused unchanged for resume.
+        delete template
+        template.mkdirs()
+        new File(template, 'eula.txt').text = 'eula=true\n'
+        new File(template, 'server.properties').text =
+                'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
+                'level-name=native-world\nlevel-seed=606\nlevel-type=minecraft:flat\n' +
+                'generate-structures=false\nview-distance=2\nsimulation-distance=3\nmax-tick-time=-1\n' +
+                // Native SLR HunterEntity is a TamableAnimal. Disabling
+                // animals makes vanilla discard the original worker on tick.
+                // doMobSpawning=false in the fixture limits natural spawns.
+                'spawn-monsters=false\nspawn-animals=true\nspawn-npcs=true\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = template.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(template.toPath())) throw new GradleException('Pack override escapes restart template.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+        def root = projectDir.parentFile.toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> inputs ->
+            def result = new TreeMap<String, String>()
+            inputs.findAll { it.isFile() }.each { input ->
+                def path = input.toPath().toAbsolutePath().normalize()
+                if (!path.startsWith(root)) throw new GradleException('Restart manifest input escaped repository.')
+                result[root.relativize(path).toString().replace('\\', '/')] =
+                        MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+            }
+            result
+        }
+        def sources = new LinkedHashSet<File>()
+        sources.addAll(sourceSets.main.allSource.files)
+        sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
+                       file('../tools/run_workshop_restart.py'), file('../tools/verify_workshop_restart.py')])
+        def compiled = new LinkedHashSet<File>()
+        [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
+            output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }
+        }
+        def natives = runtimeMods.collect { mod ->
+            def path = file(".runtime-libs/${mod.filename}")
+            if (!path.isFile()) throw new GradleException("Missing pinned restart dependency: ${mod.filename}")
+            def digest = MessageDigest.getInstance('SHA-256').digest(path.bytes).encodeHex().toString()
+            if (digest != mod.sha256) throw new GradleException("Changed pinned restart dependency: ${mod.filename}")
+            [name: mod.filename, sha256: digest]
+        }
+        // ModDev adds these at JavaExec execution time; the generated VM and
+        // program argument files alone omit the run-owned classpath/mod roots.
+        def nativeRun = tasks.named('runWorkshopRestart').get()
+        def runClasspath = new LinkedHashSet<File>(nativeRun.classpath.files)
+        runClasspath.addAll(nativeRun.classpathProvider.files)
+        def providerArguments = nativeRun.jvmArgumentProviders.collectMany { provider -> provider.asArguments().toList() }
+        def modFolders = providerArguments.findAll { it.startsWith('-Dfml.modFolders=') }
+        if (modFolders.size() != 1 || runClasspath.isEmpty())
+            throw new GradleException('ModDev did not expose one exact native run classpath and mod-folder authority.')
+        def nativeVm = layout.buildDirectory.file('moddev/workshopRestartRunVmArgs.txt').get().asFile
+        def nativeProgram = layout.buildDirectory.file('moddev/workshopRestartRunProgramArgs.txt').get().asFile
+        def launch = [main_class: nativeRun.mainClass.get(),
+                      classpath: runClasspath.collect { it.toPath().toAbsolutePath().normalize().toString() },
+                      jvm_provider_arguments: providerArguments,
+                      mod_classes: modFolders.first().substring('-Dfml.modFolders='.length()),
+                      vm_file: nativeVm.toPath().toAbsolutePath().normalize().toString(),
+                      program_file: nativeProgram.toPath().toAbsolutePath().normalize().toString(),
+                      argument_files_sha256: hashes([nativeVm, nativeProgram])]
+        def manifest = [schema: 1, runtime_profile: gameTestProfile, runtime_mods: natives,
+                        source_files: hashes(sources), compiled_files: hashes(compiled), launch: launch]
+        new File(directory, 'prepared-source.json').text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+    }
 }
 
 // The environment packs are generated outside the real Prism profile. Only
@@ -770,6 +1076,17 @@ def verifyGameTestRuntimeIsolation = tasks.register('verifyGameTestRuntimeIsolat
     inputs.files sourceSets.gameTest.java
     inputs.files sourceSets.gameTest.runtimeClasspath
     doLast {
+        // The test mod and production mod are distinct named modules under NeoForge.
+        // A URLClassLoader link check alone cannot catch JPMS split packages.
+        def packageName = { source ->
+            def match = source.text =~ /(?m)^package\s+([\w.]+)\s*;/
+            if (!match.find()) throw new GradleException("Java source has no package: ${source}")
+            match.group(1)
+        }
+        def productionPackages = sourceSets.main.java.files.collect(packageName) as Set
+        def testPackages = sourceSets.gameTest.java.files.collect(packageName) as Set
+        def sharedPackages = productionPackages.intersect(testPackages)
+        if (!sharedPackages.isEmpty()) throw new GradleException("GameTest module shares production packages: ${sharedPackages}")
         def holders = sourceSets.gameTest.java.files.findAll { it.text.contains('@GameTestHolder(') }.collect { source ->
             def match = source.text =~ /(?m)^package\s+([\w.]+)\s*;/
             if (!match.find()) throw new GradleException("GameTest holder has no package: ${source}")
@@ -801,6 +1118,8 @@ def verifyGameTestRuntimeIsolation = tasks.register('verifyGameTestRuntimeIsolat
 }
 tasks.named('check').configure { dependsOn verifyGameTestRuntimeIsolation }
 tasks.named('runGameTestServer').configure { dependsOn verifyGameTestRuntimeIsolation }
+tasks.named('runGodAcquisitionGameTest').configure { dependsOn verifyGameTestRuntimeIsolation }
+tasks.named('runNpcAegisAcquisitionGameTest').configure { dependsOn verifyGameTestRuntimeIsolation }
 
 // No Minecraft launch: the parent checks independent disposable JVM timeouts,
 // atomic completion and bounded diagnostics. These classes stay in clientTest.

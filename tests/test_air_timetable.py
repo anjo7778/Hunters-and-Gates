@@ -27,7 +27,7 @@ def wait_for_leg(leg,elapsed=500):
 
 
 def example():
-    leg={"mode":"FLIGHT","native_vehicle":"123","origin_platform":"11","destination_platform":"12","native_route":"71","start_tick":200,
+    leg={"mode":"FLIGHT","native_vehicle":"123","native_model":"mtr:a320","origin_platform":"11","destination_platform":"12","native_route":"71","start_tick":200,
          "alighting":{"native_vehicle":"123","destination_platform":"12"}}
     return wait_for_leg(leg),leg
 
@@ -60,6 +60,14 @@ class NativeAirTimetableContractTest(unittest.TestCase):
         wait["progress"][-1]["native_fleet"].append(extra)
         body=deepcopy(wait["final_fleet"][0]);body.update(vehicle="124",on_route=False);wait["final_fleet"].append(body)
         self.assertEqual(self.check(wait,leg)["observed_native_identities"],2)
+    def test_actual_boarded_body_can_join_the_original_pool_after_wait_entry(self):
+        wait,leg=example()
+        wait["entry_fleet"][0]["vehicle"]="122"
+        wait["progress"][0]["native_fleet"][0]["vehicle"]="122"
+        standby=deepcopy(wait["final_fleet"][0]);standby.update(vehicle="122",on_route=False)
+        wait["final_fleet"].insert(0,standby)
+        wait["progress"][-1]["native_fleet"].insert(0,{k:deepcopy(standby[k]) for k in gate.COMPACT})
+        self.assertEqual(self.check(wait,leg)["observed_native_identities"],2)
     def test_native_wait_policy_mode_and_fixed_guard_cannot_be_relabeled(self):
         changes=[lambda w:w.update(policy="finite_native_train_rotation_v1"),lambda w:w.update(native_transport_mode="TRAIN"),lambda w:w.update(stall_wall_limit_millis=240001),lambda w:w.update(fixture_total_limit_millis=4500000),lambda w:w.update(plan_fingerprint="bad")]
         for change in changes:
@@ -67,7 +75,7 @@ class NativeAirTimetableContractTest(unittest.TestCase):
                 wait,leg=example();change(wait)
                 with self.assertRaises(ValueError):self.check(wait,leg)
     def test_changed_paid_route_platform_or_aircraft_fails(self):
-        for key,value in [("mode","FERRY"),("origin_platform","99"),("destination_platform","99"),("native_route","99"),("native_vehicle","124")]:
+        for key,value in [("mode","FERRY"),("origin_platform","99"),("destination_platform","99"),("native_route","99"),("native_vehicle","124"),("native_model","different")]:
             with self.subTest(key=key):
                 wait,leg=example();leg[key]=value
                 with self.assertRaises(ValueError):self.check(wait,leg)

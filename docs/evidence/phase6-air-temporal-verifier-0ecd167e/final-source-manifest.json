@@ -1,0 +1,39 @@
+{
+  "kind": "review_candidate_not_native_acceptance",
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "files": [
+    {
+      "path": "tools/verify_air_timetable.py",
+      "bytes": 14299,
+      "sha256": "6b3b3295a9a5b2af20f47e186c1a62802265bb309f308c273b1b7fc35ffce7da",
+      "git_blob": "40fb6021ba433f97c29dd382cd51f7abc89f46cd"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tests/test_air_timetable.py",
+      "bytes": 10285,
+      "sha256": "97c35094c8486b86d428ed3f1d2c8f75e88aa72b15ed89e148485257fcd2d328",
+      "git_blob": "4ef63ac239daa2c44f10196c8b5937ab6802e3b4"
+    },
+    {
+      "path": "tests/test_modern_journeys.py",
+      "bytes": 41893,
+      "sha256": "60f0b3753f3541651ce3a64e418190311149fb884e5af180205948da15ae4c27",
+      "git_blob": "e635c65389b0cc0cde02c5ff8afbfda2a5482b3d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "bytes": 91052,
+      "sha256": "71425cbc5302041606b7aa157245f539f7cdbc2cf4a68bb7bb02326b96d568e5",
+      "git_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0"
+    }
+  ],
+  "patch_sha256": "62c52c3fc57f795db6a3a45646409cf5bb951dbfdc76a17015012ec4d0678b78",
+  "scope": "Two Python verifiers, two synthetic control files, and one bounded read-only AIR terminal observation; no production lifecycle, workflow, budget or owned-vehicle reload change.",
+  "supersedes_ordinary_only_patch_sha256": "e61b74a759e288373e1d959be08bedd5a9e2f413f80f0439a30daaa1decd7a4f"
+}

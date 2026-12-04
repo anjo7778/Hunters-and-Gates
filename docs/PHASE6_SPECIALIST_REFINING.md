@@ -1,0 +1,7 @@
+# Native specialist refining commissions
+
+Extend the existing Society Services native gold and real item escrow, not a parallel economy. Blacksmiths and equipment engineers can quote the nine first-party ingots by exact recipe ID or actual output display name in the ordinary commission UI. Each order consumes one exact raw mineral and one real coal plus a normal native gold labor fee, and validates the registered ordinary smelting recipe, correct single input/output, exact native cooking duration and profession/reputation. The native recipe assembles the quoted result; the existing finite Society work-order lifecycle owns material escrow, labor, cancellation, refunds, completion and one-time collection. No early claim, duplicated output, combat XP or free fuel.
+
+This is the offscreen specialist abstraction already used for ordinary crafting commissions, not a claim that an NPC physically operates a furnace. Actual furnace/blast furnace refining remains independently verified. One whole coal is a conservative per-order fuel cost. CI and native commission verification are required. Native Forgeworks specialist station commissions, autonomous NPC ore extraction, transport and real city workshop operation remain separate work. No release or main merge.
+
+A mandatory native GameTest now exercises each of the nine orders with missing-fuel denial, read-only quotation, exact native gold/material debit, serialization of actual input/output stacks, early-claim rejection and exactly one collected ingot after paid work. This test awaits CI.

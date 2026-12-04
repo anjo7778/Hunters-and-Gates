@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "independent_read_only_fixture_review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "candidate": "Sanctuary signature native controls revision 3",
+  "helper": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/SanctuarySignatureControls.java",
+    "bytes": 23797,
+    "sha256": "627756815ea4fdf75e713304deb6de8add24ccd7bb9b17f1bb36947d3729512b",
+    "git_blob": "a7c9ac72af3fba3ee7cdd38194fbaee8a1162331"
+  },
+  "prior_helper_git_blob": "8b297d18c73b2c14faf9933485e40fd61795be03",
+  "outcome": "NO_MATERIAL_SOURCE_REVIEW_ISSUE",
+  "hosted_acceptance_claimed": false,
+  "source_changed_by_reviewer": false,
+  "basis": [
+    "Read the exact v2-to-v3 helper diff and independently computed all candidate source hashes.",
+    "Checked pinned NeoForge/Minecraft native source from sourcesAndCompiledWithNeoForge_d6d9e997f32eeb2067da1f58f56c71baf5a93631_output.jar.",
+    "ServerLevel.addEntity invokes onAddedToLevel after successful native manager registration.",
+    "PersistentEntitySectionManager.isLoaded is knownUuids membership; addEntityWithoutEvent stores the actual body in its native section before conditional visibility/tracking.",
+    "LevelEntityGetterAdapter UUID queries read the visible index, while EntitySectionStorage spatial queries scan accessible sections.",
+    "Entity.discard triggers native onRemove, which removes the same body from its section and UUID from knownUuids.",
+    "The existing ordinary travel test still independently requires exactly three physical displays via the native world query."
+  ],
+  "findings": [
+    "The helper reads the production-owned Gallery.bodies list and requires exactly three distinct UUIDs.",
+    "Each original must be alive, added to level, in the same level, non-always-ticking, known to the manager and present by object identity in its actual entity section, with original owner tag and intersecting bounds.",
+    "UUID queries and the complete owner-filtered world query must agree exactly with actual native section accessibility. No empty-query unconditional acceptance was introduced.",
+    "Course placement is exactly the first route bottom-center. beginCourse and retained owner lease are separate mandatory assertions.",
+    "The same original objects must be removed and their native UUID registrations absent after mismatch cleanup; the original course and practice-data refusal checks remain.",
+    "The new status log has three bounded UUID/status pairs and counts. It does not inspect arbitrary entities, promote sections, create ticks, acquire chunks or alter production authority.",
+    "The earlier v2 composite failure does not identify its subpredicate. This review does not claim its cause is proved; the next run must observe the split facts."
+  ],
+  "unchanged_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/endgame/PrivateSanctuary.java",
+      "git_blob": "3049bdce85a88f8d835eeb6178826a37b425ef36"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/endgame/SanctuaryLayout.java",
+      "git_blob": "6580ffd1822316db7ef1714ca6cc39967525c276"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SystemSanctuaryGameTests.java",
+      "git_blob": "7ebe6771964f394f99c3b887456eb4dea8a810fc"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "git_blob": "d265e8ba4542adaa34f4c5522bd5dd02ca040eb7"
+    }
+  ],
+  "limits": [
+    "No local JVM, native run or compilation was performed by this reviewer.",
+    "No production source, native visibility state, authority condition, movement, deadline or remote ref was changed.",
+    "Actual hosted compilation and both native profiles remain required."
+  ]
+}

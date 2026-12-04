@@ -1,0 +1,35 @@
+{
+  "source_commit": "05738461fe233bff07ff08f79282ada89981d8f3",
+  "source_tree": "2c7114b90d50d95f7f1989ba6b6da3aa133cb1d9",
+  "pull_request": 183,
+  "run_id": 47067460109,
+  "job_id": 144118016283,
+  "artifact_id": 15699884053,
+  "artifact_sha256": "44d07f9447cff1520c5f517e2a13d4bd71487b126e3ac321b7fa19e78a9c1450",
+  "qualification": "fail",
+  "unit": {
+    "tests": 9,
+    "pass": 8,
+    "failed": [
+      "failedCheckpointSurvivesAbruptJvmExitAndFreshProcessRetry"
+    ]
+  },
+  "native": {
+    "tests": 50,
+    "pass": 50,
+    "fail": 0,
+    "skip": 0,
+    "unique": 50
+  },
+  "host": {
+    "os": "Windows Server 2025",
+    "java_version": "21.0.13.1",
+    "provider": "sun.nio.fs.WindowsFileSystemProvider",
+    "file_store_type": "NTFS"
+  },
+  "passed_windows_lock_result": "denied_then_recovered",
+  "blocking_observation": "Separate JVM exited1 rather than73 after native NBT reader could not find Unicode society.dat target. Launcher/path encoding cause is under investigation.",
+  "release_acceptance": false,
+  "log_sha256": "927904b44b616bbd9f43f445d071dc4e74f44562a75f6bf622f361443bfa4bee",
+  "compressed_log_sha256": "51d5b28d6842906e46e1a7c7211338a36a33f4d92b3bc4496f65808d933ba280"
+}

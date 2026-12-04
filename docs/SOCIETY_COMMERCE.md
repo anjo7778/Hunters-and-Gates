@@ -47,13 +47,18 @@ Breaking or consuming a drawn item tombstones the lot instead of recreating a
 fresh copy on the following tick. Native unsafe/render-blocked weapon filters
 still apply.
 
-An unused NPC lot may be relisted after seven native days. Private broker trades
-can call `purchasePrivateLot` only for an actual non-equipped stored lot and an
-actual funded native buyer; the helper transfers that exact property and a real
-payment. The civic black-market layer cannot manufacture stock through this
-API. Death captures the item's final condition, removes the physical equipment
-view before the ordinary drop path, and retains its sole copy as the deceased
-character's property. The lineage system does not inherit this equipment or XP.
+An unused NPC lot may be relisted after seven native days of actual ownership
+or since its last failed auction, whichever is later. Private broker trades
+can call `purchasePrivateLot` only for an actual non-equipped stored lot of
+an active seller and a funded native buyer. Death captures the item's final
+condition and removes the verified physical view before the ordinary drop
+path. Unresolved equipped property remains locked. A sole existing registered
+adult child may inherit a stored, appraisable nonunique first-party equipment
+lot if both recorded parents are confirmed dead and no known partner claim
+or unresolved physical presence exists. Ambiguous or unregistered estates
+remain stored. No gold, XP, power, rank or unique relic inheritance is implied.
+The inherited exact item may be selected or sold using ordinary ownership
+rules. This limited estate rule requires native validation.
 
 ## Specialists and commissions
 

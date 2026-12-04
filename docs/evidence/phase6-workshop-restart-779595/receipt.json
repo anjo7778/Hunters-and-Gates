@@ -1,0 +1,464 @@
+{
+  "schema": 1,
+  "scope": "Exact-source actual six-cut workshop process recovery on Linux/ext4 and Windows/NTFS; not hardware power-loss atomicity or final combined-source acceptance.",
+  "status": "passed",
+  "source_commit": "779595a5a79f75ae678156d90376e2dbcc5beed4",
+  "release_acceptance": false,
+  "final_combined_source_acceptance": false,
+  "reconstruction": {
+    "regenerated_after_environment_reset": true,
+    "reconstructed_on": "2026-12-03",
+    "kind": "New derived receipt regenerated from restored originals and authenticated source/artifact metadata",
+    "original_derived_receipt_bytes_recovered": false,
+    "prior_missing_derived_receipt": {
+      "git_blob": "68d31cf75e442fcc6feaf19ad2c881f35825549a",
+      "bytes": 6493,
+      "sha256": "e7dde1bb53d958f1557cfb57b34a43a3fbb90805b6c82d12de2c0298e1a71779"
+    },
+    "restored_evidence_commit": "61f9a8aa850899b1bca3b346394b35ce9f839cc2",
+    "restored_evidence_tree": "8c5d4635eb9b7777bbb2ef7275b0a8a854e2f855",
+    "recovery_manifest": "https://github.com/anjo7778/Hunters-and-Gates/blob/55d183a/tools/phase6_evidence_recovery_manifest.json",
+    "restored_originals_verified_against_manifest": true,
+    "original_reports_modified": false,
+    "validation_scope": "Recounted retained XML, inspected original JSON and checked original file sizes/SHA-256. No Minecraft process or full native-disk verifier was rerun for this documentation reconstruction."
+  },
+  "artifacts": [
+    {
+      "id": 15734642118,
+      "name": "phase6-workshop-restart-Linux-779595a5a79f75ae678156d90376e2dbcc5beed4",
+      "bytes": 6046277,
+      "sha256": "bcb9c2992e280347c1db6e721d613c77e3794fbb700ce88c053b73f9f2a024b6",
+      "run_id": 47127224160,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47127224160",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    },
+    {
+      "id": 15734052750,
+      "name": "phase6-workshop-restart-Windows-779595a5a79f75ae678156d90376e2dbcc5beed4",
+      "bytes": 6047599,
+      "sha256": "0071509c7af876cace8534caa85b902516cec3519a549bb0dffb53b943889fcc",
+      "run_id": 47127224160,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47127224160",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    }
+  ],
+  "retained_original_files": [
+    {
+      "path": "Linux/capture_witness/fault-result.json",
+      "bytes": 5061,
+      "sha256": "11b011c0af8be6848238f2c682f895daa511d3fa80a5ebd3a65fc17b30d234c0",
+      "restored_git_blob": "fcdaf250e9221db861073a77bfb4254f4a10e3ab"
+    },
+    {
+      "path": "Linux/capture_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "d9fe24117c4a510ce662fba36e811928ca38be76903c13e831caba8e07ccf4c4",
+      "restored_git_blob": "1e58ab418c4ee50f74b1c0ca4d84e8b42f8791c8"
+    },
+    {
+      "path": "Linux/capture_witness/resume-result.json",
+      "bytes": 4517,
+      "sha256": "f6deaab1ebc4ff7d9dcc33d6f4f62b9c0cf9173209c9ab13359804d409fde8f5",
+      "restored_git_blob": "5f3112019f5a6ab832c0cb42a73dbe7172560a8c"
+    },
+    {
+      "path": "Linux/collecting_intent/fault-result.json",
+      "bytes": 4959,
+      "sha256": "05a7526134c1181cbe8964bd53c0aa47aadee332280fb07e9ae774f2c809c5ab",
+      "restored_git_blob": "8fa68d6976aa9c701ef1f6538a1a628d75a6e2d4"
+    },
+    {
+      "path": "Linux/collecting_intent/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "ada85f108cfef3ee47b7323df5a4db1268e6f701ff62a085a14a54c8eb4c56cf",
+      "restored_git_blob": "b4c1c85f2fcb4c687eca0932aa2d7be6abd2a560"
+    },
+    {
+      "path": "Linux/collecting_intent/resume-result.json",
+      "bytes": 4625,
+      "sha256": "35e6f7c353a914f34ad9c98d4ed2808d920826840a3e94db14e1170166f4aa73",
+      "restored_git_blob": "73c4761e0af9645f71d82e5259ead6fb72c91aa9"
+    },
+    {
+      "path": "Linux/fuel_witness/fault-result.json",
+      "bytes": 3517,
+      "sha256": "58052419f213a7f903adb4d9b9dcb9987d6c214cbe7b7507c21c2347c9a1dc28",
+      "restored_git_blob": "5322a6c87280a6848f4eeaba7833af44b7b31159"
+    },
+    {
+      "path": "Linux/fuel_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "d903a115aab04c3038889f54bfd38464d35be8c0003120ee3e3e88456611e52a",
+      "restored_git_blob": "dceba7e5016ce962bbd1454ad409c36f3f697f87"
+    },
+    {
+      "path": "Linux/fuel_witness/resume-result.json",
+      "bytes": 5991,
+      "sha256": "5967402951c7162854330f7320b1ff4a9d623c9597011eb9d347640146784b67",
+      "restored_git_blob": "f7b8edabc8b205d9c4f3a659d9f11790065a57f8"
+    },
+    {
+      "path": "Linux/furnishing_intent/fault-result.json",
+      "bytes": 2999,
+      "sha256": "b182bf995232d8b2695e8e2c4364f8c7a181e9f80fa9f3dd0cdff98e66b8e917",
+      "restored_git_blob": "5fc523788e05b97f2fb66008fece04ff67432c09"
+    },
+    {
+      "path": "Linux/furnishing_intent/gametest-results.xml",
+      "bytes": 256,
+      "sha256": "b3d65be560ea28e2ea863836fa5faa3edcccd153bc7fac246563c3babb307aac",
+      "restored_git_blob": "36fbf221adfd33d5c21c51ff0cbf21ae826f4894"
+    },
+    {
+      "path": "Linux/furnishing_intent/resume-result.json",
+      "bytes": 3505,
+      "sha256": "02818e707e19567bb69c56159e925d0a1f03f6ce16b18ea115ff23b766859c36",
+      "restored_git_blob": "6284a26061158e38f925108d1fc4bc3f6a5d3798"
+    },
+    {
+      "path": "Linux/host-result.json",
+      "bytes": 15103,
+      "sha256": "e7bb370c441896373489c483704be32a8857d8d94548843d0bafacd9f7d624f9",
+      "restored_git_blob": "31fdaafc9fff55d486616ab86898f5a6a45962db"
+    },
+    {
+      "path": "Linux/qualification.json",
+      "bytes": 2395,
+      "sha256": "0fb0857df23cb65e92fd8037ab4c6cba98ac6bca770e3ce822446dba35dbd2a0",
+      "restored_git_blob": "47faf95e1195d70f0eb0010581c8f2e74a20b981"
+    },
+    {
+      "path": "Linux/released_markers/fault-result.json",
+      "bytes": 5809,
+      "sha256": "47da879f980620d368892c951cab561f15eaaf4a0888c0b805ec6cc106c99a0b",
+      "restored_git_blob": "fbfc4df48372d651419ec820364eb21fdbe11972"
+    },
+    {
+      "path": "Linux/released_markers/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "4066fafe335a8b7f55758b664d052fd6eff46177acc576310a03ccbca7df4f84",
+      "restored_git_blob": "10b62cc3bdc4210b9bddf90943ca0429f61279e1"
+    },
+    {
+      "path": "Linux/released_markers/resume-result.json",
+      "bytes": 3980,
+      "sha256": "a3918da3367b61dd0bebaf2393d9a117bfd53986cdae49e566cd15517c3e9f82",
+      "restored_git_blob": "a4a857f8c429b8ab9cd2ac44dff9393554ee294e"
+    },
+    {
+      "path": "Linux/staged_witness/fault-result.json",
+      "bytes": 4742,
+      "sha256": "84237c42832d92e810ecde1c4c81ed384d05b2d2ee687e01f60cb87b698d1c3f",
+      "restored_git_blob": "700c14f69975099f67eb93338012981ec8aaa2fe"
+    },
+    {
+      "path": "Linux/staged_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "da67bcf22d02600cbf3834c952bb6ab1f1e203475eb7c84b7084c7322323e8de",
+      "restored_git_blob": "3b61bc7e55c4c76f1942224d524d6ae7f708e7d7"
+    },
+    {
+      "path": "Linux/staged_witness/resume-result.json",
+      "bytes": 4833,
+      "sha256": "08995d2fda856988ecf3d6bca2332cf13288b291e463e72e37b77eb5f86fa7f1",
+      "restored_git_blob": "e9755436229be64378678a2c982045123879f3c2"
+    },
+    {
+      "path": "Linux/verified-provider.json",
+      "bytes": 2395,
+      "sha256": "0fb0857df23cb65e92fd8037ab4c6cba98ac6bca770e3ce822446dba35dbd2a0",
+      "restored_git_blob": "47faf95e1195d70f0eb0010581c8f2e74a20b981"
+    },
+    {
+      "path": "Windows/capture_witness/fault-result.json",
+      "bytes": 5074,
+      "sha256": "4e941c08518df236227db84f0333a54f91c541807ffc0762fa73427bce8d8522",
+      "restored_git_blob": "b7247f1731dda9bd2b64da0ac505d9c70437880f"
+    },
+    {
+      "path": "Windows/capture_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "afcd1e4f07f6bb756800dbb13f2ddf1c103b92133eea9deb922641655b39e963",
+      "restored_git_blob": "c24462c65aff27681ac60a28697be6a0f4f4168a"
+    },
+    {
+      "path": "Windows/capture_witness/resume-result.json",
+      "bytes": 4530,
+      "sha256": "0d34083f5fdb63eb30067bfc035246ff5fd635c24e6fdd46f8269897537ed140",
+      "restored_git_blob": "c5e668aff8c3fd36111f22e66fcf5d685e0baf19"
+    },
+    {
+      "path": "Windows/collecting_intent/fault-result.json",
+      "bytes": 4973,
+      "sha256": "22b484137f900a7f61d623b1a138c0b53c9656e5d7cd545400194f63ceb8cc27",
+      "restored_git_blob": "af54868c2e8f4341016c02345daeb47632078977"
+    },
+    {
+      "path": "Windows/collecting_intent/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "e565d81d48aae964b13d575e037ac7b74c3e04a239a8dbf27f0c8508ac4e4eb6",
+      "restored_git_blob": "5e73a20f50bc21a650826b530097242084384a7e"
+    },
+    {
+      "path": "Windows/collecting_intent/resume-result.json",
+      "bytes": 4635,
+      "sha256": "12d953b3c2873f556a788cb63d30a8f10fc2e41e5a6472287d3fa1de674dc3ad",
+      "restored_git_blob": "ff6d218ccd08cf6bbde33fab22f0edf5efa178f8"
+    },
+    {
+      "path": "Windows/fuel_witness/fault-result.json",
+      "bytes": 3530,
+      "sha256": "f527722c2e1bbb55e9e8594a23d5b2b882c1d739784ae74e4441a52c16fd4902",
+      "restored_git_blob": "252297a80a27a2e8dd0b765d8153a76c03f58895"
+    },
+    {
+      "path": "Windows/fuel_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "5f9e3f6c189161e3f1c1f1ca3754481fda80fd349e2af58bf17e666b6849ceb2",
+      "restored_git_blob": "c260d6dbdf094b36e590fc867a328b093c12d4fa"
+    },
+    {
+      "path": "Windows/fuel_witness/resume-result.json",
+      "bytes": 6004,
+      "sha256": "2945442e7aada699d5398c4b8d0e7d12fa236e907298da31dd79b6e6d4bd0175",
+      "restored_git_blob": "eb81dd2b492dd4b60d392b93c66c8d4b51f2ee82"
+    },
+    {
+      "path": "Windows/furnishing_intent/fault-result.json",
+      "bytes": 3012,
+      "sha256": "8ac9ce46b4012bee846618bc3f7ace2bd5923316c6284267f3b2480db2986939",
+      "restored_git_blob": "1c548b7802e72e6bae020f7d195aabad42310ed1"
+    },
+    {
+      "path": "Windows/furnishing_intent/gametest-results.xml",
+      "bytes": 253,
+      "sha256": "9cb7092311abb99d4f27d5bf0436ab93f37b2b09a5b4cf0f2cf79f894f173abb",
+      "restored_git_blob": "4ca727eddf83bb2e8c6eb15feec7561c8546655b"
+    },
+    {
+      "path": "Windows/furnishing_intent/resume-result.json",
+      "bytes": 3518,
+      "sha256": "3fee092cc7071e0480875a16d1579eb074c656bb57da5ac4aec3cdd5892ec3ae",
+      "restored_git_blob": "7fe8b0ee3f20750e5176651b296017e80dcf4e35"
+    },
+    {
+      "path": "Windows/host-result.json",
+      "bytes": 15145,
+      "sha256": "2e861c146a5c895f5f7d97b5da91924130e2ee40082ebdbd0865bd00a0877f5c",
+      "restored_git_blob": "872dc19ffb840d1fa34c8d1031bf6f87c925675a"
+    },
+    {
+      "path": "Windows/qualification.json",
+      "bytes": 2407,
+      "sha256": "0f8a40e70a9bcacd2cc26a3abfe1f949b934a5846631a2c5b16d5976fbeb2e98",
+      "restored_git_blob": "4c2ef90d26d60fd2a577d04c1ea3f3d56fd47b38"
+    },
+    {
+      "path": "Windows/released_markers/fault-result.json",
+      "bytes": 5822,
+      "sha256": "21b7902f50499a648cd3fd5231549cbcca4cd7aa48172fdc5f992321547ec6b5",
+      "restored_git_blob": "980432e06056b3876e41d2291cc80f145c00a305"
+    },
+    {
+      "path": "Windows/released_markers/gametest-results.xml",
+      "bytes": 256,
+      "sha256": "54c3705a50f078eba018ae4a16087a73a576836d856402aa617f754ef64da9e6",
+      "restored_git_blob": "66e9ee41877708381f23b8d0803a77c614b9d551"
+    },
+    {
+      "path": "Windows/released_markers/resume-result.json",
+      "bytes": 3993,
+      "sha256": "960c2e6960fbff2dfaf95e2af815c4d5ef349fa85cb00c833cf157a3c4714832",
+      "restored_git_blob": "555240963746898d895ca7086f88373d3639eb4c"
+    },
+    {
+      "path": "Windows/staged_witness/fault-result.json",
+      "bytes": 4755,
+      "sha256": "c36004b02288d9065c166964596ca90f4cbe29fdb9afae3b123f780367981650",
+      "restored_git_blob": "fa2f5c3f39579189482080266821dc4628029257"
+    },
+    {
+      "path": "Windows/staged_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "d9d0a0e5d01b455677ce6bc4d8ce50aca343f41bb73aed251c3b667643f66278",
+      "restored_git_blob": "ef80fb4d548fbead70796f05d561a2a4a5b8ee73"
+    },
+    {
+      "path": "Windows/staged_witness/resume-result.json",
+      "bytes": 4846,
+      "sha256": "07b65fb8770d233c053b11109f875e5f584203334f47548fd11b4affba232435",
+      "restored_git_blob": "40f308a1ae9794f0b1c7195dfb0f4fb051e6e0e3"
+    },
+    {
+      "path": "Windows/verified-provider.json",
+      "bytes": 2484,
+      "sha256": "86e7ffec982928ea1ab96abb8ea20c819d7cee7965acc7d41218df44024ecbb2",
+      "restored_git_blob": "64d5086deef57e1cde2260786b9754ec24a35156"
+    }
+  ],
+  "source_tree": "11a07bbcc05f433dce3266c19ee82527a6933f40",
+  "production_policy_at_source": "Explicit opt-in, before the separate default-on change.",
+  "providers": {
+    "Linux": {
+      "status": "passed",
+      "expected": 6,
+      "passed": 6,
+      "source_mode": "exact_committed",
+      "cases": [
+        {
+          "cut": "furnishing_intent",
+          "run": "98e6c315-e622-4086-a083-d6e6a9475bb2",
+          "outcome": "protected_incomplete_furnishing",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 0,
+          "native_resume_ticks": 400,
+          "no_replay_ticks": 400
+        },
+        {
+          "cut": "fuel_witness",
+          "run": "0115898f-e3ce-471f-8569-e1656cc285e1",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "staged_witness",
+          "run": "6bd69c4e-6280-4a86-a951-009bd656680e",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1720,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "collecting_intent",
+          "run": "e298046a-147f-4e67-a35f-a2e9693f646c",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1501,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "capture_witness",
+          "run": "7472ba6b-c6e0-48c8-bcd8-13d230ebdaaf",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "released_markers",
+          "run": "746e9d4d-17da-4233-8c35-cd337afcf4d7",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1579,
+          "no_replay_ticks": 300
+        }
+      ],
+      "source_manifest": {
+        "sha256": "56de97ddeb8e896e687b8fb7fb17fe73e672598d3a40ce01f5908d15ce9dfc38",
+        "source_files": 2552,
+        "compiled_files": 3964,
+        "native_jars": 15
+      },
+      "host_report": "Linux/host-result.json",
+      "qualification_report": "Linux/qualification.json",
+      "verified_provider_report": "Linux/verified-provider.json"
+    },
+    "Windows": {
+      "status": "passed",
+      "expected": 6,
+      "passed": 6,
+      "source_mode": "exact_committed",
+      "cases": [
+        {
+          "cut": "furnishing_intent",
+          "run": "5bdde5e9-4a0c-4be8-829e-8c61de655571",
+          "outcome": "protected_incomplete_furnishing",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 0,
+          "native_resume_ticks": 400,
+          "no_replay_ticks": 400
+        },
+        {
+          "cut": "fuel_witness",
+          "run": "aa7a168a-3f58-49bd-83e4-3c6294ec3d91",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "staged_witness",
+          "run": "fac68585-3a4d-4d2e-98f6-0f74f07659b3",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "collecting_intent",
+          "run": "175df7d3-72a7-489b-baea-6e3dda6a0e6e",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1511,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "capture_witness",
+          "run": "d9f6c331-2bc3-4cb8-a5e2-98977c0f4e96",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1709,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "released_markers",
+          "run": "a069ad86-f376-4cd8-adf4-84ae3f8a44bb",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1579,
+          "no_replay_ticks": 300
+        }
+      ],
+      "source_manifest": {
+        "sha256": "c344b3468ddcb02199a4bc9106266ded2dfb27955a3927d60b21e5058f845e53",
+        "source_files": 2552,
+        "compiled_files": 3964,
+        "native_jars": 15
+      },
+      "host_report": "Windows/host-result.json",
+      "qualification_report": "Windows/qualification.json",
+      "verified_provider_report": "Windows/verified-provider.json"
+    }
+  },
+  "limits": {
+    "native_resume_deadline_ticks": 5500,
+    "productive_non_replay_ticks": 300,
+    "protected_furnishing_ticks": 400,
+    "clock_reassignment": false
+  },
+  "later_default_on_receipt": "../phase6-workshop-default-149a7e4c/receipt.json"
+}

@@ -1,0 +1,134 @@
+{
+  "kind": "independent_original_evidence_verification",
+  "reviewer": "/root/merge_client_acceptance",
+  "source_commit": "88275d79c8d4fda3ed1c30e97b1f2c65145c74ea",
+  "source_tree": "0f71461397f8e43bf4df82dd0ecf21e17a2deb19",
+  "run_id": 47201007243,
+  "job_id": 144592317250,
+  "artifact_id": 15772418938,
+  "artifact": {
+    "bytes": 132771,
+    "sha256": "a49f193186e2941ae4d169b0ed015fb1ae0acf1dea541b7883193f7e9bbb7097",
+    "git_blob": "02ba9b83143bd71645d1ca5edcaa70c45c046bba"
+  },
+  "all_183_extracted_members_equal_archive": true,
+  "unit_xml_files": 180,
+  "unit_counts": {
+    "status": "pass",
+    "tests": 815,
+    "failed": 0,
+    "skipped": 0
+  },
+  "unique_unit_case_identities": 815,
+  "transport_state_unit_cases": 32,
+  "three_required_new_methods_exactly_once": [
+    "exclusiveAndSubsidizedNativeFlightsNeverBecomePublicStock",
+    "generatedNativePublicServicesKeepTheirStatusThroughPlanningAndClosures",
+    "provisionedRoadsAndUnrelatedNativeRecordsRemainOutsidePublicPlanning"
+  ],
+  "native_controls": {
+    "status": "pass",
+    "expected": 2,
+    "passed": 2,
+    "methods": [
+      "savedexclusiveflightrejectsforeignpaidpassengersandwrongaircraft",
+      "provisionednativecharterretainsoriginalpublicserviceandexclusivecustody"
+    ],
+    "missing": [],
+    "duplicate": [],
+    "nonpassing": [],
+    "invalid_reports": []
+  },
+  "native_namespace": "huntersgates:empty",
+  "all_nine_source_rows_equal_immutable_reviewed_tree_and_local_bytes": true,
+  "source_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "bytes": 43980,
+      "sha256": "e0840eda46a160d5aa0f28faa67a710e9a4b62b048c8549224f3409c9e10b9a2",
+      "git_blob": "b376f083beac7e0ae854833910c9247dadfb500c"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java",
+      "bytes": 46829,
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+      "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/phone/PhoneTravelService.java",
+      "bytes": 23554,
+      "sha256": "950be3220d932f4a1ef0dc894988268b6a00a6b5cda3daeb417be9373e422203",
+      "git_blob": "08b6c84dda2535baa0a2dd9b183220d3238b9ed5"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/transport/service/TransportStateTest.java",
+      "bytes": 35199,
+      "sha256": "6a27a741bd1647fb7042fae5cfca2752c1c35ef3a87f5b269d1a3f94d461b48e",
+      "git_blob": "49ddf459c99ddd0614da8986c5fff16f9358dda1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java",
+      "bytes": 5934,
+      "sha256": "f217351d31bebf5248c453b304e2dec303b98c79bd91bbffb4f97003df66be9c",
+      "git_blob": "8886db04455e7d084a103947236c68801858f3de"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 55911,
+      "sha256": "4c054fce455fdc73d74b17d14ac05d44b288ff0e00395e5abfeada66abf1b07a",
+      "git_blob": "a65c598e05f3a311d33adeb62f7222326dd9e2f7"
+    },
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 5113,
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b"
+    }
+  ],
+  "reported_compiled_fields_preserved": [
+    {
+      "path": "addon/build/classes/java/main/com/huntersandgates/transport/service/TransportState.class",
+      "bytes": 45031,
+      "sha256": "e4164e9ae5e156e778ae0cdfe8ec62a73cf02761a7bd7185dce1328a8e05c560"
+    },
+    {
+      "path": "addon/build/classes/java/test/com/huntersandgates/transport/service/TransportStateTest.class",
+      "bytes": 35725,
+      "sha256": "d593e3e8b8d9e6420a1ee00ec9553c864d3e1a87135f0d7fca9a954d6b11f947"
+    },
+    {
+      "path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeTransportCharterGameTests.class",
+      "bytes": 10367,
+      "sha256": "27982a5fa5abd96f29619932f86ec0ac05a2130cb50c4840a774fc292e6fee62"
+    }
+  ],
+  "reported_runtime_fields_match_15_pinned_lock_entries": true,
+  "job_log": {
+    "decoded_utf8_bytes": 138089,
+    "sha256": "b7c6b878c5b46da94a7d402ae22052aab8130e27e58e13e889dbd630fcba2842",
+    "git_blob": "c344b5291758f6c54a6ce04eb5e1668cc55c9856",
+    "gzip_is_lossless": true,
+    "checkout_sha_in_original_log": "88275d79c8d4fda3ed1c30e97b1f2c65145c74ea",
+    "native_selected": 2,
+    "native_available": 847
+  },
+  "scope": "All ordinary unit tests and two selected native saved-reservation controls only.",
+  "limitations": [
+    "Compiled class and runtime jar bytes are not in the artifact; their original hosted path/size/hash fields are retained, not independently rehashed class or jar artifacts. Runtime reported values match committed lock entries.",
+    "Native controls exercise saved route status, native NBT codec and exclusive custody; they do not invoke a live PrivateAirService offer or prove physical aircraft, door boarding, movement, phone interaction or complete journey/reopen.",
+    "This isolated source-specific diagnostic does not qualify the canonical combined tree or release.",
+    "The decoded complete job log is a separate exact connector return encoded UTF-8 and losslessly gzipped; it is not a ZIP member. The artifact contains its separately labeled scrubbed native tail."
+  ]
+}

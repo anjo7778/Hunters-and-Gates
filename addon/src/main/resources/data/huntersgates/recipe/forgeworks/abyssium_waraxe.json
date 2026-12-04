@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    {
+      "item": "huntersgates:abyssium_waraxe_haft"
+    }
+  ],
+  "tier": 6,
+  "mana": 720,
+  "time": 720,
+  "result": {
+    "id": "huntersgates:abyssium_waraxe",
+    "count": 1
+  }
+}

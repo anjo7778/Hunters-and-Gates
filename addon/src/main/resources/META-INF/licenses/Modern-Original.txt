@@ -13,3 +13,7 @@ these newly created assets in Hunters & Gates. It does not grant rights in
 third-party material or change the project's existing rights declaration.
 Automobility and MTR remain separate, pinned dependencies with their own
 upstream licenses; their vehicles and rendering code are not copied here.
+
+The medical ambulance warning audio was synthesized specifically for Hunters & Gates
+from an original frequency sweep; no external recording, music or sample was used.
+The medical stretcher geometry reuses the project's original city palette.

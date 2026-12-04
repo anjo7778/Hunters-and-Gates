@@ -47,8 +47,11 @@ public final class TestHunters implements AutoCloseable {
     }
 
     private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level, boolean opposing) {
+        this(helper,level,opposing,null);
+    }
+    private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level, boolean opposing,GameProfile savedProfile) {
         opposingLogin=opposing;
-        var profile = new GameProfile(UUID.randomUUID(), opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
+        var profile = savedProfile!=null?savedProfile:new GameProfile(UUID.randomUUID(), opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
         var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
                 ConnectionType.NEOFORGE);
@@ -85,6 +88,16 @@ public final class TestHunters implements AutoCloseable {
 
     /** Unique display name for simultaneous genuine login fixtures; UUID remains the native identity. */
     static TestHunters opposing(GameTestHelper helper) {return awaken(helper,new TestHunters(helper,true));}
+    /** A new native player/listener loads the original UUID's real playerdata; no capability or balance is assigned. */
+    static TestHunters reconnect(GameTestHelper helper,GameProfile profile){
+        var fixture=new TestHunters(helper,helper.getLevel(),true,profile);fixture.observeNativePresences();return fixture;
+    }
+    /** Native PlayerList respawn has already replaced this object. Never save the old dead object over its replacement. */
+    void replacedBy(ServerPlayer replacement){
+        if(replacement==player||!replacement.getUUID().equals(player.getUUID())||player.server.getPlayerList().getPlayer(player.getUUID())!=replacement)
+            throw new AssertionError("Expected the actual native PlayerList replacement");
+        observing=false;
+    }
     private static TestHunters awaken(GameTestHelper helper, TestHunters fixture) {
         helper.assertTrue(HunterClassRegistry.assign(fixture.player, HunterClassRegistry.FIGHTER),
                 "Native class assignment must succeed in fixture setup");

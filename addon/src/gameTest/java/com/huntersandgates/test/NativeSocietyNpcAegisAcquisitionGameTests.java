@@ -599,14 +599,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");row.put("trigger",trigger);
             row.put("elapsed_native_ticks",home.getGameTime()-stageTick);
             row.put("player",coordinates(hunter.player.position()));row.put("npc",coordinates(raidBody.position()));
+            row.put("native_player_has_system",net.solocraft.util.SystemPlayerAccess.hasSystem(hunter.player));
+            row.put("native_exit",instance.exit().map(pos->java.util.List.of(pos.getX(),pos.getY(),pos.getZ())).orElse(java.util.List.of()));
             row.put("cached_instance_completed",instance.completed());
             row.put("cached_return_deferred",instance.returnPortalDeferred());
             row.put("cached_return_suppressed",instance.returnPortalSuppressed());
             row.put("boss_removed",boss.isRemoved());row.put("boss_alive",boss.isAlive());
             row.put("boss_tick_count",boss.tickCount);row.put("original_core_collected",core!=null);
-            var portals=new ArrayList<java.util.Map<String,Object>>();int inspected=0,scoped=0,total=0;
+            var portals=new ArrayList<java.util.Map<String,Object>>();var alternate=new ArrayList<java.util.List<Double>>();int inspected=0,scoped=0,total=0;
             for(var entity:dungeon.getAllEntities()){
                 if(++inspected>1024)break;
+                if(entity instanceof net.solocraft.entity.CartenonGateEntity&&alternate.size()<16)alternate.add(coordinates(entity.position()));
                 if(entity instanceof Portal12Entity portal){
                     total++;boolean exact=portal.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString());
                     if(exact)scoped++;
@@ -617,7 +620,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }
             row.put("loaded_entity_scan_limit",1024);row.put("loaded_entities_inspected",Math.min(inspected,1024));
             row.put("scan_truncated",inspected>1024);row.put("loaded_return_portals",total);
-            row.put("loaded_same_instance_portals",scoped);row.put("portal_details",portals);
+            row.put("loaded_native_cartenon_gate_positions",alternate);row.put("loaded_same_instance_portals",scoped);row.put("portal_details",portals);
             LogUtils.getLogger().info("HG_RETURN_PORTAL_OBSERVATION {}",new GsonBuilder().create().toJson(row));
         }
         @Override boolean afterDrops(long now)throws Exception{

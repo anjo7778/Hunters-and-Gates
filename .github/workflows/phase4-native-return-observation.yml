@@ -25,33 +25,46 @@ jobs:
           java-version: '21'
       - name: Prepare unchanged pinned native runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Observe the unchanged native NPC acquisition and return
-        id: native
-        continue-on-error: true
-        working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 20m ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -PfullPackRuntime=true :runNpcAegisAcquisitionGameTest
-      - name: Preserve bounded original native observations without granting acceptance
-        if: always()
+      - name: Observe four distinct fresh original native return journeys
         shell: python {0}
         run: |
           from pathlib import Path
-          import json, os, shutil, hashlib, sys, subprocess
-          sys.path.insert(0,'tools')
-          from compatibility import scrub
-          root=Path('addon/build/gametest-npc-aegis-acquisition');out=Path('test-results/native-return-observation');out.mkdir(parents=True,exist_ok=False)
-          record={'schema':1,'source':os.environ['GITHUB_SHA'],'release_acceptance':False,'scope':'Original native scenario with read-only loaded portal observations; no source correction or native outcome manufactured','files':{}}
-          if root.is_dir():
-              for p in root.iterdir():
-                  if p.is_file() and p.suffix in {'.xml','.json','.marker'} and p.stat().st_size<=8*1024*1024:
-                      raw=p.read_bytes();(out/p.name).write_bytes(raw);record['files'][p.name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
-              log=root/'logs/latest.log'
-              if log.is_file():
-                  with log.open('rb') as f:f.seek(max(0,log.stat().st_size-4*1024*1024));raw=f.read(4*1024*1024)
-                  text=scrub(raw.decode('utf-8',errors='replace'));(out/'native-bounded-scrubbed.log').write_text(text,encoding='utf-8');record['observations']=[line for line in text.splitlines() if 'HG_RETURN_PORTAL_OBSERVATION' in line]
-          record['changed_paths']=subprocess.check_output(['git','diff','--name-only','38c860df285979206fb953d67541f03864ba1b80','HEAD'],text=True).splitlines()
-          assert set(record['changed_paths'])=={'.github/workflows/phase4-native-return-observation.yml','addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java'}
-          (out/'diagnostic.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
-          print(json.dumps(record,indent=2))
+          import subprocess,xml.etree.ElementTree as ET,json
+          records=[]
+          for iteration in range(1,5):
+              native=subprocess.run(['./gradlew','--no-daemon','--max-workers=2','-Dorg.gradle.jvmargs=-Xmx1536m','-PfullPackRuntime=true',':runNpcAegisAcquisitionGameTest'],cwd='addon',timeout=1200)
+              from pathlib import Path
+              import json, os, shutil, hashlib, sys, subprocess
+              sys.path.insert(0,'tools')
+              from compatibility import scrub
+              root=Path('addon/build/gametest-npc-aegis-acquisition');out=Path('test-results/native-return-observation')/str(iteration);out.mkdir(parents=True,exist_ok=False)
+              record={'schema':1,'source':os.environ['GITHUB_SHA'],'release_acceptance':False,'scope':'Original native scenario with read-only loaded portal observations; no source correction or native outcome manufactured','files':{}}
+              if root.is_dir():
+                  for p in root.iterdir():
+                      if p.is_file() and p.suffix in {'.xml','.json','.marker'} and p.stat().st_size<=8*1024*1024:
+                          raw=p.read_bytes();(out/p.name).write_bytes(raw);record['files'][p.name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+                  log=root/'logs/latest.log'
+                  if log.is_file():
+                      with log.open('rb') as f:f.seek(max(0,log.stat().st_size-4*1024*1024));raw=f.read(4*1024*1024)
+                      text=scrub(raw.decode('utf-8',errors='replace'));(out/'native-bounded-scrubbed.log').write_text(text,encoding='utf-8');record['observations']=[line for line in text.splitlines() if 'HG_RETURN_PORTAL_OBSERVATION' in line]
+              record['changed_paths']=subprocess.check_output(['git','diff','--name-only','38c860df285979206fb953d67541f03864ba1b80','HEAD'],text=True).splitlines()
+              assert set(record['changed_paths'])=={'.github/workflows/phase4-native-return-observation.yml','addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java'}
+              (out/'diagnostic.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
+              report=root/'gametest-results.xml'
+              record['exit_code']=native.returncode
+              cases=list(ET.parse(report).getroot().iter('testcase')) if report.is_file() else []
+              record['native_pass']=native.returncode==0 and len(cases)==1 and not any(c.findall('failure')+c.findall('error')+c.findall('skipped') for c in cases)
+              record['native_failures']=[{'name':c.get('name'),'messages':[x.get('message') for x in c.findall('failure')+c.findall('error')]} for c in cases if c.findall('failure') or c.findall('error')]
+              marker=root/'fresh-world.marker'
+              record['fresh_marker']=marker.read_text(encoding='utf-8').strip() if marker.is_file() else None
+              (out/'diagnostic.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
+              records.append(record)
+              print(json.dumps(record,indent=2))
+          markers=[r['fresh_marker'] for r in records]
+          summary={'scope':'OBSERVATION_ONLY_NO_RELEASE_ACCEPTANCE','records':len(records),'all_native_pass':len(records)==4 and all(r['native_pass'] for r in records),'distinct_fresh_markers':len(set(markers)),'null_markers':markers.count(None)}
+          Path('test-results/native-return-observation/summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
+          assert summary['distinct_fresh_markers']==4 and summary['null_markers']==0,'Every repeated native journey requires an actual distinct fresh world'
+          assert summary['all_native_pass'],'Original native failure retained; see per-world observations'
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:

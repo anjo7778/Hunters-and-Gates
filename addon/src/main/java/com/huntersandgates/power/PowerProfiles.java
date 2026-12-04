@@ -62,7 +62,9 @@ public final class PowerProfiles {
         owned.stream().map(PowerFamily::fromId).flatMap(Optional::stream).forEach(family -> PowerAbilities.forFamily(family).forEach(ability -> {
             if(!com.huntersandgates.platform.PowerEvolution.canUse(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id())))return;
             if (NativeHunterAccess.learn(player, ability.name())) {
-                NativeHunterAccess.equipFirstFree(player, ability.name());
+                var parent=com.huntersandgates.families.sans.SansV2Powers.parent(ability.id());
+                if(family!=PowerFamily.SANS||parent.filter(power->com.huntersandgates.families.sans.SansV2Loadouts.selected(player,power).equals(ability.id())).isPresent())
+                    NativeHunterAccess.equipFirstFree(player, ability.name());
             }
         }));
         return newlyAssigned;

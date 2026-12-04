@@ -1,5 +1,7 @@
 # Sans — complete combat and progression design
 
+> **Sans V2 development:** The current branch's ten-power design, Colossus retirement and personal-combat migration supersede the V1 catalogue below. See [Sans V2 gameplay](SANS_V2_GAMEPLAY.md) and [the shared animation contract](SANS_V2_ANIMATION_CONTRACT.md). The retained V1 sections document historical identity and acceptance; they do not certify V2.
+
 **Design baseline 1.0 · 2 December 2026 (America/Toronto).** This is the implementation contract for the complete approved Sans design. The mechanics, ownership rules, progression, controls and initial tuning are specified here. New tuning is a first-playable balance baseline, not a claim that it has been measured in Minecraft. Existing working abilities retain their current native values until an explicitly reviewed balance migration.
 
 This document supersedes the unresolved proposals in the earlier 64-node handoff and incorporates the approved autonomous-combat expansion. It does not activate skills, alter production code, grant progression, merge gameplay branches or publish a build. The companion [ability and entitlement mapping](SANS_ABILITY_MAPPING.md) distinguishes existing registrations, new cast roots, reactions, passives, variants and commands.

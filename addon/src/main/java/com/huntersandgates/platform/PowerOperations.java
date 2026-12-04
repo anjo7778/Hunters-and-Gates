@@ -39,7 +39,7 @@ public final class PowerOperations {
     private record Echo(PowerCatalog.Ability ability,long until,PowerEngine.StepLease lease) {}
     private static final class Control {
         final LivingEntity owner;final String mode;final long until;final ServerLevel level;final Vec3 anchor;final boolean noAi;final PowerEngine.StepLease lease;
-        final PowerEffectEntity marker;long lastPulse=-100;
+        final PowerEffectEntity marker;long lastPulse=-100;int karmicOutcomes;
         Control(LivingEntity owner,LivingEntity target,String mode,int ticks,PowerEngine.StepLease lease){
             this.owner=owner;this.mode=mode;this.level=(ServerLevel)owner.level();this.until=level.getGameTime()+ticks;this.anchor=target.position();
             this.noAi=target instanceof Mob mob&&mob.isNoAi();this.lease=lease;
@@ -220,6 +220,8 @@ public final class PowerOperations {
         // This player-only heal is a paid percentage of real max health, not a
         // fixed eight-point legacy heal. Only the canonical committed cast may heal.
         if("sans_soul_restoration".equals(lease.abilityId())){
+            if(actor instanceof ServerPlayer p&&com.huntersandgates.families.sans.SansV2Restoration.selected(p))
+                return com.huntersandgates.families.sans.SansV2Restoration.request(p,lease);
             if(!(actor instanceof ServerPlayer)||!lease.valid(actor)||!actor.isAlive()
                     ||com.huntersandgates.families.sans.SansTechniqueRules.restoration(actor.getHealth(),actor.getMaxHealth())<=0)return false;
             return com.huntersandgates.power.NativeCastCommits.afterCommit(actor,lease,receipt->{
@@ -412,6 +414,10 @@ public final class PowerOperations {
         var c=(mode.equals("karma")?RETRIBUTIONS:CONTROLS).get(target);return c!=null&&c.owner==owner&&c.lease==lease&&c.mode.equals(mode)&&valid(target,c);
     }
     public static boolean cleanseRetribution(LivingEntity target){var c=RETRIBUTIONS.remove(target);if(c==null)return false;restore(target,c);return true;}
+    /** Owner-bound actual retribution outcomes; no other caster's mark can amplify a finisher. */
+    public static int karmicOutcomes(LivingEntity owner,LivingEntity target){
+        var c=RETRIBUTIONS.get(target);return c!=null&&c.owner==owner&&valid(target,c)?c.karmicOutcomes:0;
+    }
     private static void restore(LivingEntity target,Control control){
         com.huntersandgates.platform.extensions.NewControlAdmission.ended(target,control);
         if(control.marker!=null)control.marker.discard();
@@ -455,7 +461,7 @@ public final class PowerOperations {
             if(!valid(target,c)){restore(target,c);RETRIBUTIONS.remove(target,c);continue;}
             if(c.level.getGameTime()-c.lastPulse>=20){
                 c.lastPulse=c.level.getGameTime();float damage=Math.min(2,Math.max(0,target.getHealth()-1));
-                if(damage>0)PowerTargets.hit(c.owner,target,damage,c.lease.step(),c.lease);
+                  if(damage>0&&PowerTargets.hit(c.owner,target,damage,c.lease.step(),c.lease))c.karmicOutcomes=Math.min(8,c.karmicOutcomes+1);
             }
         }
         for(var entry:List.copyOf(STATES.entrySet())){

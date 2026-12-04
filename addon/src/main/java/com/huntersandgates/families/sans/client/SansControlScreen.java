@@ -17,12 +17,13 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 /** Server-observed native state and existing survival controls, with no client-side entitlement or cost calculation. */
 @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
 public final class SansControlScreen extends Screen {
-    public enum Page { LOADOUT, BLASTERS, AUTOMATION, COLOSSUS, APPEARANCE, PROGRESSION }
+    public enum Page { LOADOUT, BLASTERS, AUTOMATION, REFINEMENTS, APPEARANCE, PROGRESSION }
     private static final int INK=0xFFE8F0F8,MUTED=0xFFB1C2D3,ACCENT=0xFF67D6F3;
     private SansMenuNetwork.State state;
     private Page page=Page.LOADOUT;
     private int left,top,panel,listing,slot=1,age,refreshDelay;
     private String selected="gaster_blaster",notice="Server state loaded.";
+    private SansV2Powers selectedPower=SansV2Powers.GASTER_BLASTER_MANIPULATION;
     private boolean pending,compact;
     public SansControlScreen(SansMenuNetwork.State state){super(Component.literal("Sans controls"));this.state=state;}
     @SubscribeEvent public static void setup(FMLClientSetupEvent event){event.enqueueWork(()->SansMenuNetwork.installClient(SansControlScreen::receive));}
@@ -47,7 +48,7 @@ public final class SansControlScreen extends Screen {
         }
         switch(page){
             case LOADOUT->loadout();case BLASTERS->blasters();case AUTOMATION->automation();
-            case COLOSSUS->colossus();case APPEARANCE->appearance();case PROGRESSION->progression();
+            case REFINEMENTS->refinements();case APPEARANCE->appearance();case PROGRESSION->progression();
         }
         button("Refresh",left+8,top+203,80,()->refresh());
         button("Close",left+panel-88,top+203,80,this::onClose);
@@ -70,17 +71,22 @@ public final class SansControlScreen extends Screen {
     private void refresh(){
         if(minecraft!=null&&minecraft.player!=null){minecraft.player.connection.sendCommand("huntersans menu refresh");refreshDelay=0;}
     }
-    private SansMenuNetwork.Ability selected(){return state.abilities().stream().filter(a->a.id().equals(selected)).findFirst().orElse(null);}
+    private SansMenuNetwork.Ability selected(){
+        var ability=state.abilities().stream().filter(a->selectedPower.techniques().contains(a.id())).findFirst().orElse(null);
+        if(ability!=null)selected=ability.id();return ability;
+    }
     private void loadout(){
         int listWidth=Math.min(225,(panel-24)/2),right=left+listWidth+16,rw=panel-listWidth-24;
-        int pages=Math.max(1,(state.abilities().size()+3)/4);listing=Math.floorMod(listing,pages);
+        int pages=(SansV2Powers.values().length+3)/4;listing=Math.floorMod(listing,pages);
         for(int i=0;i<4;i++){
-            int index=listing*4+i;if(index>=state.abilities().size())break;var a=state.abilities().get(index);
-            var b=button(font.plainSubstrByWidth(a.name(),listWidth-10),left+8,top+70+i*24,listWidth,()->{selected=a.id();rebuild();});
-            b.active=!a.id().equals(selected);hint(b,a.name()+"\n"+a.id()+"\n"+(a.lock().isEmpty()?"Learned native skill":a.lock()));
+            int index=listing*4+i;if(index>=SansV2Powers.values().length)break;var power=SansV2Powers.values()[index];
+            var b=button(font.plainSubstrByWidth(power.title(),listWidth-10),left+8,top+70+i*24,listWidth,()->{selectedPower=power;rebuild();});
+            b.active=power!=selectedPower;hint(b,power.title()+"\nSelect techniques with the arrows. Each retains its earned qualification and native cost.");
         }
         button("<",left+8,top+169,24,()->{listing--;rebuild();});button(">",left+listWidth-16,top+169,24,()->{listing++;rebuild();});
         var ability=selected();
+        button("< technique",right,top+121,rw/2-2,()->send("huntersans power "+selectedPower.id()+" previous",false));
+        button("technique >",right+rw/2+2,top+121,rw/2-2,()->send("huntersans power "+selectedPower.id()+" next",false));
         button("< slot",right,top+143,rw/2-2,()->{slot=Math.floorMod(slot-2,16)+1;rebuild();});
         button("slot >",right+rw/2+2,top+143,rw/2-2,()->{slot=slot%16+1;rebuild();});
         var equip=button("Equip "+slot,right,top+169,rw/2-2,()->send("hunterpowers equip "+slot+" "+selected,false));
@@ -120,8 +126,8 @@ public final class SansControlScreen extends Screen {
         control("End combat stance",0,4,2,()->send("huntersans stance off",false));
         control("Release Soul channel",1,4,2,()->send("huntersans release",false));
     }
-    private void colossus(){
-        control("Colossus management",0,0,2,()->send("huntercolossus menu",false));
+    private void refinements(){
+        control("Load preset 1",0,0,2,()->send("huntersans preset load 1",false));
         control("Release refinements",1,0,2,()->send("huntersans refinement release",false));
         int i=0;for(var mode:SansSustainedProfiles.Mode.values())if(mode!=SansSustainedProfiles.Mode.NONE){
             boolean selected=(state.selectedProfiles()&(1<<mode.ordinal()))!=0,available=(state.availableProfiles()&(1<<mode.ordinal()))!=0;
@@ -174,9 +180,9 @@ public final class SansControlScreen extends Screen {
                 g.drawString(font,"Mana "+(a.mana()<0?"unavailable":a.mana())+" · CD "+a.cooldown()+"s",x,top+84,INK,false);
                 var occupied=new ArrayList<String>();for(int i=0;i<16;i++)if((a.slots()&(1<<i))!=0)occupied.add(String.valueOf(i+1));
                 g.drawString(font,font.plainSubstrByWidth("Slots: "+(occupied.isEmpty()?"not equipped":String.join(", ",occupied)),w),x,top+97,MUTED,false);
-                lines(g,a.lock().isEmpty()?"Learned · ready after native combat checks":a.lock(),x,top+111,w,3,a.lock().isEmpty()?0xFF90D9A0:0xFFF4BC77);
+                lines(g,a.lock().isEmpty()?"Learned · ready after native combat checks":a.lock(),x,top+110,w,1,a.lock().isEmpty()?0xFF90D9A0:0xFFF4BC77);
             }
-            g.drawCenteredString(font,(listing+1)+" / "+Math.max(1,(state.abilities().size()+3)/4),left+8+listWidth/2,top+174,MUTED);
+            g.drawCenteredString(font,(listing+1)+" / "+((SansV2Powers.values().length+3)/4),left+8+listWidth/2,top+174,MUTED);
         }else if(page==Page.PROGRESSION){
             g.drawString(font,"Branch certificates: "+Integer.bitCount(state.certificates())+" / 6",left+8,top+70,ACCENT,false);
             lines(g,state.progression(),left+8,top+85,panel-16,5,MUTED);

@@ -12,7 +12,9 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Three orthogonal native-drawn rings expose the actual spherical boundary and its one-second charge. */
 public final class SansSpatialFieldRenderer extends EntityRenderer<SansSpatialFieldController> {
-    public SansSpatialFieldRenderer(EntityRendererProvider.Context context){super(context);}
+    private final PowerConstructRenderer constructs;
+    private final java.util.Map<SansSpatialFieldController,java.util.List<com.huntersandgates.entity.PowerConstructEntity>> proxies=new java.util.WeakHashMap<>();
+    public SansSpatialFieldRenderer(EntityRendererProvider.Context context){super(context);constructs=new PowerConstructRenderer(context);}
     @Override public void render(SansSpatialFieldController field,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         if(!field.renderAdmitted())return;
         var mode=field.mode();float age=field.visualAge()+partial;
@@ -25,7 +27,16 @@ public final class SansSpatialFieldRenderer extends EntityRenderer<SansSpatialFi
             PowerGeometry.ring(pose,buffers,mode.radius,0,color,alpha*.55f,0,Math.PI*2);pose.popPose();
         }
         if(charge<1)PowerGeometry.ring(pose,buffers,mode.radius*charge,.04,color,alpha,0,Math.PI*2);
-        FamilyRenderAudit.drawn(field.sourceAbility(),"sans",mode==SansSpatialFieldController.Mode.PRISON?"spatial_prison":"absolute_dominion");
+        var nodes=field.visualNodes();var instances=proxies.computeIfAbsent(field,k->new java.util.ArrayList<>());
+        while(instances.size()<nodes.size())instances.add(new com.huntersandgates.entity.PowerConstructEntity(com.huntersandgates.entity.PowerEntities.CONSTRUCT.get(),field.level()));
+        for(int i=0;i<nodes.size();i++){
+            var node=nodes.get(i);var proxy=instances.get(i);
+            if(node.kind()==com.huntersandgates.entity.PowerConstructEntity.BONE)proxy.presentBoneFieldNode("sans",field.sourceAbility(),node.origin(),node.age(),12,field.appearance());
+            else proxy.presentFormationNode("sans",field.sourceAbility(),node.origin(),node.direction(),(float)node.length(),node.age(),12,field.appearance(),java.util.Optional.empty());
+            pose.pushPose();var offset=node.origin().subtract(field.position());pose.translate(offset.x,offset.y,offset.z);
+            constructs.render(proxy,proxy.getYRot(),partial,pose,buffers,light);pose.popPose();
+        }
+        FamilyRenderAudit.drawn(field.sourceAbility(),"sans",mode==SansSpatialFieldController.Mode.PRISON?"spatial_prison":mode==SansSpatialFieldController.Mode.LAST_CORRIDOR?"last_corridor":"absolute_dominion");
     }
     @Override public ResourceLocation getTextureLocation(SansSpatialFieldController entity){return TextureAtlas.LOCATION_BLOCKS;}
 }

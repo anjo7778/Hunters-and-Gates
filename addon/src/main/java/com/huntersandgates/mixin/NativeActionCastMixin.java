@@ -32,6 +32,15 @@ public abstract class NativeActionCastMixin {
         var ability=HunterAbilityRegistry.byName(name).orElse(null);
         if(ability==null||!ability.id().getNamespace().equals(HuntersGates.ID))return;
         var definition=PowerAbilities.byId(ability.id().getPath());
+        if(definition!=null&&com.huntersandgates.families.sans.SansV2Powers.retired(definition.id())){
+            NativeActionCastGate.refused(player,"This legacy technique is retired in Sans V2. Open /huntersans menu.");
+            callback.setReturnValue(true);return;
+        }
+        if(definition!=null&&com.huntersandgates.families.sans.SansV2Powers.parent(definition.id())
+                .filter(power->power==com.huntersandgates.families.sans.SansV2Powers.SOUL_RESTORATION).isPresent()
+                &&net.solocraft.api.AbilityCooldowns.isOnCooldown(player,HuntersGates.ID,"sans_v2_recovery")){
+            NativeActionCastGate.refused(player,"Soul Restoration profiles share the native recovery cooldown.");callback.setReturnValue(true);return;
+        }
         if(definition==null||!NativeHunterAccess.hasLearned(player,definition.name())||!PowerCombat.eligible(player,definition.family()))return;
         if(!com.huntersandgates.families.sans.JudgmentHall.permitsAbilityAdmission(player,definition.id())){
             NativeActionCastGate.refused(player,"The announced Judgment sanctuary protects its guardians. Hold offensive casts until it ends.");

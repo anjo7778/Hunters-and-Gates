@@ -29,6 +29,7 @@ public final class SansModule implements FamilyModule {
         SansCorridorController.register(registrar);
     }
     @Override public void bootstrap(net.neoforged.bus.api.IEventBus bus){
+        SansV2Loadouts.register(bus);
         SansNativeEvade.register(bus);
         SansNativeReactions.register(bus);
         SansSpatialReversal.register();
@@ -43,7 +44,6 @@ public final class SansModule implements FamilyModule {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(OsteoforgeRecoveryCommands.class);
         bus.addListener(ColossusMenuNetwork::register);
         com.huntersandgates.appearance.SansEyeStateNetwork.bootstrap(bus);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ColossusRenewalCommands.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SansReconstruction.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(JudgmentProgressCommands.class);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(SansGodQualification.class);
@@ -83,6 +83,6 @@ public final class SansModule implements FamilyModule {
         }
     }
     @Override public void afterExecution(LivingEntity actor,PowerCatalog.Ability ability){SansReconstruction.otherCast(actor,ability);SansCastMotions.start(actor,ability);}
-    @Override public void clearFeedback(LivingEntity actor){SansReconstruction.clear(actor);SansCastMotions.clear(actor);
+    @Override public void clearFeedback(LivingEntity actor){SansReconstruction.clear(actor);SansV2Restoration.clear(actor);SansCastMotions.clear(actor);
         if(actor instanceof ServerPlayer p)SansNativeReactions.clear(p);}
 }

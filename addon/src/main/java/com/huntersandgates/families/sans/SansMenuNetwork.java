@@ -75,7 +75,10 @@ public final class SansMenuNetwork {
     public static State snapshot(ServerPlayer p,boolean open){
         if(p==null||!p.server.isSameThread()||!PowerCombat.eligible(p,PowerFamily.SANS))throw new IllegalArgumentException("Owned native Sans required");
         var abilities=new ArrayList<Ability>();
-        for(var a:PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals("sans")).sorted(Comparator.comparing(PowerCatalog.Ability::name)).toList()){
+        for(var a:PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals("sans")&&SansV2Powers.visible(a.id()))
+                .sorted(Comparator.<PowerCatalog.Ability>comparingInt(a->SansV2Powers.parent(a.id()).map(Enum::ordinal).orElse(99))
+                    .thenComparingInt(a->SansV2Powers.parent(a.id()).filter(power->SansV2Loadouts.selected(p,power).equals(a.id())).isPresent()?0:1)
+                    .thenComparing(PowerCatalog.Ability::name)).toList()){
             boolean learned=NativeHunterAccess.hasLearned(p,a.name());int slots=0;
             for(int i=1;i<=16;i++)if(a.name().equals(NativeHunterAccess.equipped(p,i)))slots|=1<<(i-1);
             abilities.add(new Ability(a.id(),a.name(),learned,NativeCastCommits.previewPlayerMana(p,a),
@@ -95,6 +98,7 @@ public final class SansMenuNetwork {
         if(progress.isBlank())progress="Ready for the separate Transcendence trial.";
         progress+=" "+(SansQualification.trueAuthority(p)?"True Authority earned.":authorityLock(p));
         progress+=" "+(SansQualification.godQualified(p)?"God of Judgment earned.":godLock(p));
+        progress+=" "+SansV2Evolution.status(p);
         return new State(open,p.getUUID(),p.level().dimension().location(),p.level().getGameTime(),amount(HunterMana.current(p)),amount(HunterMana.maximum(p)),
                 NativeHunterAccess.level(p),PowerProgression.earned(p,"sans").displayName(),SansAutomaticControls.reserve(p),automation,variants,
                 quote.profile(0).id(),SansBlasterPlacement.snapshot(p).mode().id(),quote.extended(),selected,available,Math.max(0,Math.min(63,SansQualification.branchMask(p))),

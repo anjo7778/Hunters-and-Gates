@@ -34,9 +34,9 @@ public record SansGodQualificationQuest(UUID owner, UUID attempt, long startedAt
     private static final List<Goal> GOALS = List.of(
         branch("sans_god_quest_bone", "Bone: useful hostile damage", Set.of(HIT),
                 Set.of("bone_barrage", "sans_bone_lance", "sans_bone_spikes", "sans_bone_wave", "sans_bone_storm"), Set.of(UNDER_PRESSURE)),
-        branch("sans_god_quest_blaster", "Blaster / Colossus: useful hostile damage", Set.of(BEAM, SUMMON_ASSIST),
+        branch("sans_god_quest_blaster", "Blaster: useful hostile damage", Set.of(BEAM),
                 Set.of("gaster_blaster", "sans_twin_blasters", "sans_blaster_wall", "sans_blaster_formation",
-                    "sans_crossfire", "sans_concentrated_judgment", "sans_gaster_colossus"), Set.of(UNDER_PRESSURE)),
+                    "sans_crossfire", "sans_concentrated_judgment"), Set.of(UNDER_PRESSURE)),
         branch("sans_god_quest_soul", "Soul: successful control", Set.of(CONTROL),
                 Set.of("sans_blue_soul", "sans_soul_grip", "sans_soul_crush", "sans_soul_immobilization",
                     "sans_gravity_reversal", "sans_soul_slam", "sans_karmic_retribution"), Set.of(UNDER_PRESSURE)),

@@ -28,7 +28,8 @@ public final class SansFormationAdmission {
         if(owner==null||lease==null||source==null||source.isRemoved()||source.level()!=owner.level()
                 ||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
                 ||lease.nativeCastIdentity()==null||!lease.planningValid(owner)||blasters<0||blasters>64
-                ||!(source instanceof SansGasterController||source instanceof PowerFormationEntity||source instanceof PowerConstructEntity))return false;
+                ||!(source instanceof SansGasterController||source instanceof PowerFormationEntity||source instanceof PowerConstructEntity
+                    ||source instanceof SansSpatialFieldController field&&field.mode()==SansSpatialFieldController.Mode.LAST_CORRIDOR))return false;
         var ability=PowerCatalog.get().abilities().get(lease.abilityId());
         if(ability==null||!ability.family().equals("sans"))return false;
         RESERVED.keySet().removeIf(Entity::isRemoved);

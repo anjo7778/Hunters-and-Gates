@@ -626,5 +626,22 @@
   "key.huntersgates.soul_right": "Move Soul Right",
   "key.huntersgates.soul_up": "Move Soul Up",
   "key.huntersgates.soul_down": "Move Soul Down",
-  "message.huntersgates.soul_control_inputs": "Soul Control inputs · Release: %s"
+  "message.huntersgates.soul_control_inputs": "Soul Control inputs · Release: %s",
+  "key.categories.huntersgates.sans_v2": "Hunters & Gates: Sans V2",
+  "key.huntersgates.sans_v2.bone_manipulation": "Cast Bone Manipulation",
+  "key.huntersgates.sans_v2.bone_construction": "Cast Bone Construction",
+  "key.huntersgates.sans_v2.osteoforge": "Cast Osteoforge",
+  "key.huntersgates.sans_v2.gaster_blaster_manipulation": "Cast Gaster Blaster Manipulation",
+  "key.huntersgates.sans_v2.blue_soul_manipulation": "Cast Blue Soul Manipulation",
+  "key.huntersgates.sans_v2.shortcut": "Cast Shortcut",
+  "key.huntersgates.sans_v2.soul_restoration": "Cast Soul Restoration",
+  "key.huntersgates.sans_v2.last_corridor": "Cast Last Corridor",
+  "key.huntersgates.sans_v2.final_judgment": "Cast Final Judgment",
+  "key.huntersgates.sans_v2.gaster_armageddon": "Cast Gaster Armageddon",
+  "key.huntersgates.sans_v2.next_technique": "Next technique for last power",
+  "key.huntersgates.sans_v2.previous_technique": "Previous technique for last power",
+  "key.huntersgates.sans_v2.preset_1": "Load Sans preset 1",
+  "key.huntersgates.sans_v2.preset_2": "Load Sans preset 2",
+  "key.huntersgates.sans_v2.preset_3": "Load Sans preset 3",
+  "key.huntersgates.sans_v2.preset_4": "Load Sans preset 4"
 }

@@ -134,12 +134,14 @@ public final class NativeCastCommits {
         final List<Deferred> deferred=new ArrayList<>();
         final List<ProfileAllocation> profileAllocations=new ArrayList<>();
         final SansBlasterProfiles.Quote blasters;final SansSustainedProfiles.Quote refinement;
+        final double sansRefinement;
         ProfileFunding profileFunding;
         final boolean funded,profiled;final int fixedPlayerMana;Funding funding;boolean open=true,profileCommitted;
         AbilityExecutor.AbilityContext context;boolean executing,useful,executed,spent,cooldown,managedCommitted;int paid;
         Frame(LivingEntity actor,PowerCatalog.Ability ability,PowerHolder holder,Object nativeOwner,PaymentKind payment){
             this.actor=actor;this.level=(ServerLevel)actor.level();this.ability=ability;this.holder=holder;
             this.nativeOwner=nativeOwner;this.payment=payment;session=PowerCombat.castSession(actor);fingerprint=PowerCatalog.fingerprint();
+            sansRefinement=ability.family().equals("sans")&&actor instanceof ServerPlayer p?com.huntersandgates.families.sans.SansV2Evolution.refinement(p):0;
             funded=FamilyModules.requiresFunding(ability);
             refinement=payment==PaymentKind.PLAYER_MANA?SansSustainedProfiles.snapshot(actor,ability):SansSustainedProfiles.local(actor);
             blasters=payment==PaymentKind.PLAYER_MANA?SansBlasterProfiles.snapshot(actor,ability,refinement):SansBlasterProfiles.local(actor,ability);
@@ -299,7 +301,10 @@ public final class NativeCastCommits {
     public static int playerCooldownTicks(AbilityExecutor.AbilityContext context,Entity actor,String namespace,String path,int ticks){
         if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cooldown boundary required");
         var frame=current();if(frame==null||frame.actor!=actor||frame.context!=context||!namespace.equals(HuntersGates.ID)
-                ||!path.equals(frame.ability.id())||frame.refinement.minimumCooldownTicks()==0)return ticks;
+                ||!path.equals(frame.ability.id()))return ticks;
+        if(ticks>0&&frame.ability.family().equals("sans")&&actor instanceof ServerPlayer)
+            ticks=com.huntersandgates.families.sans.SansV2Scaling.ticks(ticks,frame.sansRefinement);
+        if(frame.refinement.minimumCooldownTicks()==0)return Math.max(ticks,AbilityCooldowns.remainingTicks(actor,namespace,path));
         return Math.max(Math.max(ticks,frame.refinement.minimumCooldownTicks()),AbilityCooldowns.remainingTicks(actor,namespace,path));
     }
     public static boolean funded(PowerCatalog.Ability ability){return FamilyModules.requiresFunding(ability);}
@@ -392,7 +397,12 @@ public final class NativeCastCommits {
         var frame=current();if(frame!=null&&frame.context==context&&ticks>0
                 &&HunterAbilityRegistry.byName(frame.ability.name()).orElse(null)==context.ability()
                 &&namespace.equals(HuntersGates.ID)&&path.equals(frame.ability.id())
-                &&AbilityCooldowns.remainingTicks(frame.actor,namespace,path)>0)frame.cooldown=true;
+                &&AbilityCooldowns.remainingTicks(frame.actor,namespace,path)>0){
+            frame.cooldown=true;
+            if(com.huntersandgates.families.sans.SansV2Powers.parent(frame.ability.id())
+                    .filter(p->p==com.huntersandgates.families.sans.SansV2Powers.SOUL_RESTORATION).isPresent())
+                AbilityCooldowns.set(frame.actor,HuntersGates.ID,"sans_v2_recovery",Math.max(ticks,AbilityCooldowns.remainingTicks(frame.actor,HuntersGates.ID,"sans_v2_recovery")));
+        }
     }
     /** Native society bridge only; its existing CASTING lock remains the sole reentrancy owner. */
     public static boolean managedCast(HunterEntity actor,PowerCatalog.Ability ability,Object nativeOwner,BooleanSupplier original){

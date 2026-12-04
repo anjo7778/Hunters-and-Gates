@@ -41,12 +41,14 @@ public final class PowerCommands {
                 .then(PowerControlCommands.tree())
                 .then(Commands.literal("cast").then(Commands.argument("ability", StringArgumentType.word())
                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(PowerAbilities.all().stream()
+                                .filter(a->com.huntersandgates.families.sans.SansV2Powers.visible(a.id()))
                                 .map(PowerAbilities.Definition::id), builder))
                         .executes(context -> cast(context.getSource(), StringArgumentType.getString(context, "ability")))))
                 .then(Commands.literal("equip")
                         .then(Commands.argument("slot", IntegerArgumentType.integer(1, NativeHunterAccess.SKILL_SLOTS))
                                 .then(Commands.argument("ability", StringArgumentType.word())
                                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(PowerAbilities.all().stream()
+                                                .filter(a->com.huntersandgates.families.sans.SansV2Powers.visible(a.id()))
                                                 .map(PowerAbilities.Definition::id), builder))
                                         .executes(context -> {
                                             ServerPlayer player = context.getSource().getPlayerOrException();
@@ -121,6 +123,8 @@ public final class PowerCommands {
                 + " | Kinetic energy: " + Math.round(PowerCombat.kineticEnergy(player)));
         if (family.isPresent()) {
             for (var ability : PowerAbilities.forFamily(family.get())) {
+                if(family.get()==PowerFamily.SANS&&!com.huntersandgates.families.sans.SansV2Powers.parent(ability.id())
+                        .filter(power->com.huntersandgates.families.sans.SansV2Loadouts.selected(player,power).equals(ability.id())).isPresent())continue;
                 String slots = IntStream.rangeClosed(1, NativeHunterAccess.SKILL_SLOTS)
                         .filter(slot -> ability.name().equals(NativeHunterAccess.equipped(player, slot)))
                         .mapToObj(String::valueOf).collect(Collectors.joining(", "));
@@ -171,6 +175,7 @@ public final class PowerCommands {
 
     private static String ownershipBlocker(ServerPlayer player, PowerAbilities.Definition ability) {
         if (ability == null) return "Unknown hunter ability. Use command suggestions or /hunterpowers status for ability ids.";
+        if(ability.family()==PowerFamily.SANS&&com.huntersandgates.families.sans.SansV2Powers.retired(ability.id()))return "This legacy technique is retired in Sans V2. Use /huntersans menu.";
         String blocker = hunterBlocker(player);
         if (blocker != null) return blocker;
         if (!PowerCombat.eligible(player, ability.family())) {

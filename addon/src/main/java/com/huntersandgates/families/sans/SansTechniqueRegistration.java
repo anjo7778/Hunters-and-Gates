@@ -30,13 +30,17 @@ public final class SansTechniqueRegistration {
         for(var mode:SansSpatialFieldController.Mode.values())registrar.handler(mode.handler,new FieldHandler(mode));
     }
     private record FieldHandler(SansSpatialFieldController.Mode mode) implements FamilyModule.Handler {
-        public Set<String> parameters(){return Set.of("range","radius","duration_ticks");}
-        public FamilyModule.Limits limits(){return new FamilyModule.Limits(1,0,mode.lifetime(),48);}
+        public Set<String> parameters(){return mode==SansSpatialFieldController.Mode.LAST_CORRIDOR?Set.of("range","radius","duration_ticks","damage"):Set.of("range","radius","duration_ticks");}
+        public FamilyModule.Limits limits(){return new FamilyModule.Limits(1,mode==SansSpatialFieldController.Mode.LAST_CORRIDOR?16:0,mode.lifetime(),48);}
         public boolean fundedControllerAdmission(){return true;}
         public double nativeManaPercent(PowerCatalog.Step step){return mode.percent;}
+        public Set<String> controls(){return mode==SansSpatialFieldController.Mode.LAST_CORRIDOR?Set.of("interrupt"):Set.of();}
+        public Map<String,FamilyModule.SpendRule> nativeSpends(){return mode==SansSpatialFieldController.Mode.LAST_CORRIDOR?Map.of("pulse",new FamilyModule.SpendRule(1,20)):Map.of();}
+        public Map<String,Double> damageBudgets(){return mode==SansSpatialFieldController.Mode.LAST_CORRIDOR?Map.of("pulse",.25):Map.of();}
         public void validate(PowerCatalog.Step step){
             if(step.number("range",0)!=24||step.number("radius",0)!=mode.radius||step.integer("duration_ticks",0)!=mode.lifetime())
                 throw new IllegalArgumentException("Unreviewed Sans spatial field geometry or lifetime");
+            if(mode==SansSpatialFieldController.Mode.LAST_CORRIDOR&&step.number("damage",0)!=12)throw new IllegalArgumentException("Unreviewed Corridor damage");
         }
         public boolean execute(FamilyExecution e){return e.actor() instanceof ServerPlayer&&e.spawnFunded(new SansSpatialFieldController(FIELDS.get(),e.level()));}
     }
@@ -61,7 +65,8 @@ public final class SansTechniqueRegistration {
         public int exitCooldownTicks(){return mode==SansSoulController.Mode.LEVITATION?40:0;}
         public double maxRefundFraction(){return mode==SansSoulController.Mode.DRAIN?.5:0;}
         public Set<String> controls(){return mode==SansSoulController.Mode.MARIONETTE?Set.of("interrupt"):Set.of();}
-        public Map<String,FamilyModule.SpendRule> nativeSpends(){return mode==SansSoulController.Mode.DRAIN?Map.of():Map.of("upkeep",new FamilyModule.SpendRule(1,20));}
+        public Map<String,FamilyModule.SpendRule> nativeSpends(){return mode==SansSoulController.Mode.DRAIN?Map.of():mode==SansSoulController.Mode.MARIONETTE
+                ?Map.of("upkeep",new FamilyModule.SpendRule(1,20),"parallel",new FamilyModule.SpendRule(3,20)):Map.of("upkeep",new FamilyModule.SpendRule(1,20));}
         public void validate(PowerCatalog.Step step){
             if(step.number("range",0)!=(mode==SansSoulController.Mode.MARIONETTE?24:16)||step.integer("duration_ticks",0)!=mode.lifetime
                     ||step.number("damage",0)!=(mode==SansSoulController.Mode.DRAIN?7:0))

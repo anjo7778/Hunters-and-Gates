@@ -174,6 +174,9 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         if(ability==null||!PowerCombat.canUseStep(actor,abilityId,step)||PowerOperations.suppressed(actor)
                 ||!PowerEvolution.canUse(actor,ability)||!PowerProgression.owns(actor,ability.family()))return reject(actor,"ability admission");
         int requested=step.integer("node_count",1);
+        if(ability.family().equals("sans")&&step.type()==PowerCatalog.Operator.BEAM&&actor instanceof net.minecraft.server.level.ServerPlayer
+                &&!step.text("behavior","").equals("absolute_judgment"))
+            requested=Math.min(requested,NativeCastCommits.blasterQuote(actor,abilityId).size());
         boolean autonomous=step.text("behavior","").equals("absolute_judgment");
         if(autonomous&&actor instanceof net.minecraft.server.level.ServerPlayer player
                 &&com.huntersandgates.families.sans.SansCombatStates.hasPaidActive(player))return reject(actor,"exclusive combat stance active; finish stance first");

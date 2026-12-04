@@ -19,7 +19,10 @@ public final class PowerArchive {
         var saved=PowerProgression.get(player).orElse(null);if(saved==null)return List.of();var result=new ArrayList<Family>();
         for(var entry:saved.families().entrySet()){
             String id=entry.getKey();var progress=entry.getValue();var definition=PowerCatalog.get().families().get(id);
-            var abilities=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id)).map(a->new Technique(a.id(),a.name(),a.tier(),a.requiredMastery(),
+            var abilities=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id))
+                    .filter(a->!id.equals("sans")||com.huntersandgates.families.sans.SansV2Powers.parent(a.id())
+                        .filter(power->com.huntersandgates.families.sans.SansV2Loadouts.selected(player,power).equals(a.id())).isPresent())
+                    .map(a->new Technique(a.id(),id.equals("sans")?com.huntersandgates.families.sans.SansV2Powers.parent(a.id()).orElseThrow().title():a.name(),a.tier(),a.requiredMastery(),
                     NativeHunterAccess.hasLearned(player,a.name()),PowerEvolution.canUse(player,a),java.util.stream.IntStream.rangeClosed(1,NativeHunterAccess.SKILL_SLOTS)
                         .filter(slot->a.name().equals(NativeHunterAccess.equipped(player,slot))).boxed().toList())).toList();
             var milestones=PowerMasteryCatalog.entries(id).stream().map(e->new Milestone(e.challenge().id(),e.name(),e.objective(),e.challenge().unlocks(),

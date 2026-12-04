@@ -68,6 +68,8 @@ public final class NativeHunterAccess {
         double level = variables(entity).map(value -> value.Level).orElse(0.0);
         return (int) Math.min(Integer.MAX_VALUE, Math.floor(nonNegativeFinite(level)));
     }
+    /** Full finite native level for uncapped refinements; integer readers remain milestone/UI compatibility. */
+    public static double refinementLevel(Entity entity){return nonNegativeFinite(variables(entity).map(value->value.Level).orElse(0.0));}
 
     public static double strength(Entity entity) {
         return effective(entity, HunterStats::strength);
@@ -145,6 +147,13 @@ public final class NativeHunterAccess {
     public static String equipped(Entity entity, int slot) {
         if (slot < 1 || slot > SKILL_SLOTS) return "";
         return variables(entity).map(state -> SkillSlotHelper.getSlot(state, slot)).orElse("");
+    }
+
+    /** Migration-only removal of an exact obsolete native slot. Learned ownership and resources are retained. */
+    public static boolean clearObsoleteSlot(ServerPlayer player,int slot,String expectedName){
+        if(!player.server.isSameThread()||slot<1||slot>SKILL_SLOTS||!equipped(player,slot).equals(expectedName))return false;
+        var state=variables(player).orElse(null);if(state==null)return false;
+        SkillSlotHelper.setSlot(state,slot,"");state.syncPlayerVariables(player);return true;
     }
 
     /**

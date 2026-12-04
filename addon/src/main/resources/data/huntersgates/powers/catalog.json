@@ -7064,7 +7064,7 @@
       "family": "sans",
       "name": "Hunter Bone Wall",
       "summary": "Bone Wall \u2014 Sans",
-      "detail": "A temporary bone rampart binds hostile contact and intercepts finite supported attacks/projectiles. Allies are protected and no physical blocks or inventory items are created.",
+      "detail": "A paid, temporary physical bone rampart. Its real destructible collision panel is oriented across the dominant cardinal aim, placed three blocks ahead on loaded support and rejected on obstruction or a living occupant. Build 12 ticks, then last 100 ticks; durability derives from the owner and earned refinement. Uses the original native HIGH price and cooldown. Dismissal, death and invalid ownership clean up only its own panel. Restraint remains the separate Prison technique.",
       "color": "LIGHT_PURPLE",
       "cost": "HIGH",
       "cooldown_ticks": 200,
@@ -7072,16 +7072,10 @@
       "npc_mastery": "advanced",
       "operators": [
         {
-          "type": "bone_field",
-          "node_count": 8,
-          "bone_pattern": "wall",
-          "mode": "root",
-          "behavior": "shield",
+          "type": "extension",
+          "handler": "sans:bone_wall",
           "range": 16,
-          "charge_ticks": 12,
-          "duration_ticks": 100,
-          "damage": 0,
-          "capacity": 8
+          "duration_ticks": 112
         }
       ]
     },
@@ -8583,8 +8577,8 @@
       "id": "sans_causality_lock",
       "family": "sans",
       "name": "Causality Lock",
-      "summary": "Mark one hostile safe position and purchase one resisted spatial recall.",
-      "detail": "Requires earned Transcendent mastery, all six Master certificates, the Transcendence trial and effective level 100; no job gate. Native 5% mark, six-second life and 25-second root cooldown. /huntersans recall spends another 5% once, then warns for 0.6 seconds before current resistance, safe-volume and link checks. Transcendent acquisition 96 blocks and displacement at most 16; genuinely qualified Authority/God increase these bounds.",
+      "summary": "Retired in Sans V2; legacy ownership remains readable.",
+      "detail": "This legacy stable ID is retained for save compatibility. Sans V2 rejects it before native payment, retires its sources and clears obsolete equipped slots. Existing learned records, legitimate progression, items and resources are preserved. Use the ten-power Sans panel for retained techniques.",
       "color": "DARK_PURPLE",
       "cost": "LOW",
       "cooldown_ticks": 500,
@@ -8623,7 +8617,7 @@
       "family": "sans",
       "name": "Final Judgment",
       "summary": "Requires true native Authority qualification.",
-      "detail": "Requires true native Authority. Pay 30% native mana for one twelve-second sequence against an observed target within 64 blocks, or 128 at qualified God. The initial 0.8-second native commitment precedes brief resisted seizure, six warned bone lanes, six charged blasters and a converging finish. Three Standard Gaster damage budgets are divided 30/40/30 across stages. Profiles are cosmetic for this fixed package. Target death, invalid detection or ownership loss ends the sequence.",
+      "detail": "Requires claimed True Authority. The existing paid single-target 240-tick sequence retains its native 16-tick initial commitment, warned bone stages, charged ring and converging finish. Its effectiveness is a bounded fraction of the original finite package, determined by actual owner-bound Karmic outcomes, soul-vulnerability stacks and target wounds. No health assignment or unconditional kill is performed; target protections, terrain and native defenses remain authoritative.",
       "color": "AQUA",
       "cost": "APEX",
       "cooldown_ticks": 2400,
@@ -8645,7 +8639,7 @@
       "family": "sans",
       "name": "Gaster Armageddon",
       "summary": "Requires actual native God qualification and completed Ascension.",
-      "detail": "Requires actual native God qualification and completed Ascension. A 30% Standard opening, weighted by the captured composition, funds 48 finite skulls across eight waves of six. Each fires once; 2% upkeep per second through the twelve-second coordination phase keeps the source active. The entire Standard package shares four Gaster damage budgets. Every admitted shot ends within eighteen seconds. Other owned summons and spells retain their own costs and sources.",
+      "detail": "Requires the earned God quest and claimed Ascension. The paid 48-node personal package launches eight waves of four skulls and two warned bone eruptions, with resisted gravity and owner-bound Karma. Preserve the 30% variant-weighted native entry, 2% per-second coordination upkeep and finite per-victim exposure. Normal Osteoforge combat and independently paid Shortcut traversal continue. No creature, Colossus ownership, summon slot or idle ultimate commitment is required.",
       "color": "AQUA",
       "cost": "APEX",
       "cooldown_ticks": 2400,
@@ -8666,8 +8660,8 @@
       "id": "sans_gaster_colossus",
       "family": "sans",
       "name": "Hunter Gaster Colossus",
-      "summary": "Gaster Colossus \u2014 Sans",
-      "detail": "Level 50 and Advanced mastery. Summon a sustained skeletal dragon for 18% of maximum mana, plus 1%/second upkeep. Physical attacks are mana-free; beam costs 4%. Paid repair and reconstruction respect owner controls. /huntercolossus status and commands control the construct.",
+      "summary": "Retired in Sans V2; legacy ownership remains readable.",
+      "detail": "This legacy stable ID is retained for save compatibility. Sans V2 rejects it before native payment, retires its sources and clears obsolete equipped slots. Existing learned records, legitimate progression, items and resources are preserved. Use the ten-power Sans panel for retained techniques.",
       "color": "AQUA",
       "cost": "NOMINAL",
       "cooldown_ticks": 600,
@@ -8709,7 +8703,7 @@
       "family": "sans",
       "name": "Infinite Corridor",
       "summary": "Connect observed safe apertures through one paid, finite source.",
-      "detail": "Requires true Authority. Select a loaded safe entrance and exit within 32 blocks with /huntersans corridor entrance and exit, then cast to pay 10% native mana per pair. Each pair costs 1% upkeep per second and lasts at most 20 seconds. Native God qualification permits two pairs and 64-block endpoint range. Owners, consenting allies, fitting owned Colossi and eligible owned attacks preserve their native permissions. Attack paths spend their original range across at most two distinct portal transitions. Forty-five-second shared native cooldown.",
+      "detail": "Requires true Authority. Select a loaded safe entrance and exit within 32 blocks with /huntersans corridor entrance and exit, then cast to pay 10% native mana per pair. Each pair costs 1% upkeep per second and lasts at most 20 seconds. Native God qualification permits two pairs and 64-block endpoint range. Owners, consenting allies and eligible owned attacks preserve their native permissions. Attack paths spend their original range across at most two distinct portal transitions. Forty-five-second shared native cooldown.",
       "color": "AQUA",
       "cost": "HIGH",
       "cooldown_ticks": 900,
@@ -8721,6 +8715,28 @@
           "handler": "sans:infinite_corridor",
           "range": 128,
           "duration_ticks": 400
+        }
+      ]
+    },
+    {
+      "id": "sans_last_corridor",
+      "family": "sans",
+      "name": "Last Corridor",
+      "summary": "Maintain a personal Transcendent territory while fighting normally.",
+      "detail": "Requires new Transcendence. Pay 20% native mana for a loaded radius-12 territory: 20-tick charge, 400 active ticks, 1% upkeep each second preserving reserves. Warned bone and blaster lanes charge 12 ticks and divide one finite pulse budget per target. Four targets at Transcendence, eight at claimed Authority. Resisted gravity, hostile teleport suppression and owner-bound Karma retain native protections. Fight normally inside. Leaving, failed payment or invalid ownership ends it.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 1200,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sans:last_corridor",
+          "range": 24,
+          "radius": 12,
+          "damage": 12,
+          "duration_ticks": 420
         }
       ]
     },
@@ -8896,8 +8912,8 @@
       "id": "sans_soul_drain",
       "family": "sans",
       "name": "Soul Drain",
-      "summary": "Interruptible three-second soul link.",
-      "detail": "Level 70 and Expert mastery. Native 10% mana; six half-second pulses share one Soul Impact damage budget. Confirmed hostile damage proportionally returns at most half this source's actual initial payment. Movement, injury, lost sight, another cast or death ends the channel.",
+      "summary": "Retired in Sans V2; legacy ownership remains readable.",
+      "detail": "This legacy stable ID is retained for save compatibility. Sans V2 rejects it before native payment, retires its sources and clears obsolete equipped slots. Existing learned records, legitimate progression, items and resources are preserved. Use the ten-power Sans panel for retained techniques.",
       "color": "AQUA",
       "cost": "LOW",
       "cooldown_ticks": 360,

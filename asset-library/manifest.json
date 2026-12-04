@@ -846,12 +846,13 @@
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "32f71fba431e43f51842b3f4f3c359559f4dd5a17bc1a5a0848ff14278aaa16b",
+      "sha256": "1ac03573de9d3fba645115bda9c571bb120985a7cce843fb3ab1375f8355d27b",
       "modifications": [
         "Combined independent first-party translation dictionaries; no duplicate keys or donor text.",
         "Combined project-original Phase 2 appearance and immersion localization; both license notices retained.",
         "Combined project-original appearance, Sans and smartphone localization keys; both original notices retained.",
-        "Preserved every Phase 6 and Sans key/value; the independent closed key list and original input bounds remain verified."
+        "Preserved every Phase 6 and Sans key/value; the independent closed key list and original input bounds remain verified.",
+        "Added original Sans V2 quick-power, technique cycling and preset labels; preserved every existing translation."
       ],
       "purpose": "Combined original English resources, including Phase 6 equipment translations, smartphone, medical, appearance and immersion localization; all original notices retained. Native appearance, Osteoforge and Sans reaction/input labels, and the original smartphone item name; existing translations are preserved."
     },

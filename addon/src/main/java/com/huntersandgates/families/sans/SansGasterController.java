@@ -44,6 +44,7 @@ public final class SansGasterController extends LeasedFamilyController {
     private SansBlasterPlacement.Director director;
     private final List<Shot> shots=new ArrayList<>();private int nextVolley,nextNode;private FamilyExecution.Exposure packageExposure;
     private float startHealth;private Vec3 startPosition,cachedPosition;private CompoundTag cachedFrame;private List<VisualNode> cached=List.of();
+    private double judgmentWeight=1;
     public SansGasterController(EntityType<? extends SansGasterController> type,Level level){super(type,level);}
     @Override protected void defineFamilyData(SynchedEntityData.Builder b){b.define(FRAME,new CompoundTag());b.define(APPEARANCE,"");b.define(OWNER,Optional.empty());}
     @Override protected boolean followsOwner(){return true;}
@@ -116,6 +117,9 @@ public final class SansGasterController extends LeasedFamilyController {
         var owner=(ServerPlayer)e.actor();var victim=mode==Mode.CONSTELLATION?null:target(e,targetId);
         if(mode!=Mode.CONSTELLATION&&victim==null){discard();return;}
         if(age==1){
+            if(mode==Mode.FINAL)judgmentWeight=SansV2FinisherRules.effectiveness(
+                    com.huntersandgates.platform.PowerOperations.karmicOutcomes(owner,victim),SansSoulRefinements.stacks(victim),
+                    victim.getHealth(),victim.getMaxHealth());
             if(mode!=Mode.CONSTELLATION){packageExposure=e.claimBlasterExposure("entry",java.util.stream.IntStream.range(0,mode.nodes).toArray());if(packageExposure==null){discard();return;}}
             if(mode==Mode.FINAL&&!SansNativeEvade.beginJudgmentCommitment(owner,getUUID(),()->!isRemoved()&&leaseValid())){discard();return;}
             if(mode==Mode.FINAL)e.controlNew(victim,"interrupt",12);
@@ -137,6 +141,11 @@ public final class SansGasterController extends LeasedFamilyController {
                 int wave=(age-30)/25;
                 double weights=java.util.stream.IntStream.range(0,48).mapToDouble(profiles::damageMultiplier).sum();
                 for(int i=0;i<6;i++){int index=wave*6+i,charge=Math.min(42,profiles.chargeTicks(index,24));
+                    if(i>=4){
+                        double angle=(wave*2+i)*Math.PI/4;Vec3 marker=victim.position().add(Math.cos(angle)*.3,0,Math.sin(angle)*.3);
+                        var bone=new Shot(index,age,12,10,PowerConstructEntity.BONE,marker,victim,packageExposure,profiles.damageMultiplier(index)/weights);
+                        if(clearShot(e,bone))shots.add(bone);continue;
+                    }
                     var placement=director.place(owner,victim,index,48,muzzle(owner,index,48),nodeRange(index),acquisition(),profiles.width(index),charge);
                     if(placement!=null&&clearMuzzle(e,placement.origin())){
                         var shot=new Shot(index,age,charge,30,PowerConstructEntity.BLASTER,placement.origin(),victim,packageExposure,profiles.damageMultiplier(index)/weights);
@@ -189,16 +198,19 @@ public final class SansGasterController extends LeasedFamilyController {
         }
         for(var allocation:groups.entrySet())for(var entry:allocation.getValue().entrySet()){
             if(!com.huntersandgates.formation.FormationCombatBudget.mayHit(e.actor(),entry.getKey().getUUID()))continue;
-            double fraction=entry.getValue().stream().mapToDouble(s->s.fraction).sum();
+            double fraction=entry.getValue().stream().mapToDouble(s->s.fraction).sum()*(mode==Mode.FINAL?judgmentWeight:1);
+            if(mode==Mode.ARMAGEDDON)fraction*=.8+.2*Math.min(8,com.huntersandgates.platform.PowerOperations.karmicOutcomes(e.actor(),entry.getKey()))/8.0;
             int[] indices=entry.getValue().stream().mapToInt(s->s.index).toArray();
             double[] weights=entry.getValue().stream().mapToDouble(s->s.fraction).toArray();
+            final double admittedFraction=Math.min(1,fraction);
             boolean landed=profiles.aroundHits(e.actor(),entry.getKey(),e.lease(),indices,weights,
-                    ()->e.hitExposure(allocation.getKey(),entry.getKey(),Math.min(1,fraction)));
+                    ()->e.hitExposure(allocation.getKey(),entry.getKey(),admittedFraction));
             for(var shot:entry.getValue())shot.attempted.add(entry.getKey().getUUID());
             if(landed){
                 for(var shot:entry.getValue()){
-                    if(mode==Mode.FINAL&&shot.kind==PowerConstructEntity.BONE&&!shot.impulse){
-                        shot.impulse=true;double angle=shot.index*Math.PI/3;e.moveTarget(entry.getKey(),new Vec3(Math.cos(angle)*2,.3,Math.sin(angle)*2),8);
+                    if((mode==Mode.FINAL||mode==Mode.ARMAGEDDON)&&shot.kind==PowerConstructEntity.BONE&&!shot.impulse){
+                        shot.impulse=true;double angle=shot.index*Math.PI/3;
+                        e.moveTarget(entry.getKey(),mode==Mode.ARMAGEDDON?new Vec3(0,-1.2,0):new Vec3(Math.cos(angle)*2,.3,Math.sin(angle)*2),8);
                     }
                 }
             }

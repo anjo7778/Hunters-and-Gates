@@ -34,6 +34,8 @@ on:
       - 'wukong-port-compile/**'
       - '.github/workflows/wukong-staff-port.yml'
       - 'tools/packlib.py'
+      - 'tools/integration_preflight.py'
+      - 'tools/integration_acceptance.py'
       - 'tools/patch_automobility.py'
       - 'tests/**'
       - 'manifest.json'

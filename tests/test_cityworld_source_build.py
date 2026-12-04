@@ -65,13 +65,18 @@ class CityWorldSourceBuildTests(unittest.TestCase):
             BUILDER.extract_source(self.archive, self.output)
         self.assertFalse(self.output.exists())
 
-    def test_both_native_profiles_have_distinct_complete_verified_source(self):
+    def test_all_native_profiles_have_distinct_complete_verified_source(self):
         default=BUILDER.verified_inputs()
         civilization=BUILDER.verified_inputs(BUILDER.SOURCE.parent/'cityworld-civilization')
         self.assertEqual('7.3.1+hg.terrain.1',default['version'])
         self.assertEqual('7.3.1+hg.civilization.1',civilization['version'])
         self.assertNotEqual(default['patch_sha256'],civilization['patch_sha256'])
         self.assertTrue(set(default['modified_source_sha256']).issubset(civilization['modified_source_sha256']))
+        construction=BUILDER.verified_inputs(BUILDER.SOURCE.parent/'cityworld-construction')
+        self.assertEqual('7.3.1+hg.civilization.2',construction['version'])
+        self.assertNotEqual(civilization['patch_sha256'],construction['patch_sha256'])
+        self.assertTrue(set(civilization['modified_source_sha256']).issubset(construction['modified_source_sha256']))
+        self.assertIn('src/main/java/me/daddychurchill/CityWorld/worldgen/ExternalConstructionMask.java',construction['modified_source_sha256'])
 
     def test_changed_patch_is_rejected_against_its_exact_source_manifest(self):
         (self.root / 'terrain.patch').write_bytes(b'changed')

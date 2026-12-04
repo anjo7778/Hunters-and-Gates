@@ -11,6 +11,11 @@ public interface CityPlanningIntegration {
     String policy();
     /** Captures detached generator/random/height inputs; must never retain a world or request chunks. */
     HeightSource captureRawTerrain(ServerLevel level);
+    /** Original unmodified terrain block columns. Height-only/metadata adapters do not admit water corridors. */
+    default java.util.Optional<ColumnSource> captureRawColumns(ServerLevel level){return java.util.Optional.empty();}
+    @FunctionalInterface interface ColumnSource {
+        net.minecraft.world.level.NoiseColumn column(int x,int z);
+    }
     /** Installs only the validated, saved HG geometry before any native planning or loaded chunks. */
     void bind(ServerLevel level, CitySitePlan plan, CityTerrainSurvey.Result terrain);
     /** Only an explicit full native codec can opt into the existing infrastructure transaction. */

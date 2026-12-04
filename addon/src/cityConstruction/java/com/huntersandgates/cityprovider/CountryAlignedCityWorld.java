@@ -37,6 +37,15 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
         var random=level.getChunkSource().randomState();var height=LevelHeightAccessor.create(level.getMinBuildHeight(),level.getHeight());
         return (x,z,type)->generator.getBaseHeight(x,z,type,height,random);
     }
+    @Override public Optional<ColumnSource> captureRawColumns(ServerLevel level){
+        if(!construction)return Optional.empty();
+        var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+        // CityWorld's own base-column method describes its vanilla shaper. Water must use
+        // the actual decoded Tellus delegate, including its native fluid/air blocks.
+        var terrain=generator.terrainDelegate().orElseThrow(()->new IllegalStateException("Native water corridors require their reviewed Tellus terrain delegate"));
+        var random=level.getChunkSource().randomState();var height=LevelHeightAccessor.create(level.getMinBuildHeight(),level.getHeight());
+        return Optional.of((x,z)->terrain.getBaseColumn(x,z,height,random));
+    }
     @Override public int streetLevel(ServerLevel level,net.minecraft.world.level.ChunkPos chunk,int logicalNativeHeight){
         var site=((CityWorldChunkGenerator)level.getChunkSource().getGenerator()).getContext(level).citySites.siteAt(chunk.getMiddleBlockX(),chunk.getMiddleBlockZ());
         return site==null?logicalNativeHeight:site.level();

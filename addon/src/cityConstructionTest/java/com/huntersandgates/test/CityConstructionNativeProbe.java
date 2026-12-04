@@ -58,6 +58,17 @@ public final class CityConstructionNativeProbe {
             }
             CHECKS.add(Map.of("name","existing_owners_and_final_native_grades_active","city_sites",geometry.siteCount(),"admitted",terrain.admittedSiteCount(),"facilities",facilities.facilities().size(),"roads",roads.fingerprint(),"rail",rail.fingerprint(),"infrastructure",facilities.fingerprint()));
             hospital=facilities.facilities().stream().filter(f->f.kind()==FacilityKind.HOSPITAL&&!InfrastructureServer.isReady(level,f.id())).findFirst().orElseThrow(()->new IllegalStateException("Fixture has no genuinely unbuilt hospital to exercise"));
+            var waterways=com.huntersandgates.transport.service.WaterwayPlan.initialize(level,facilities,false);
+            var raw=planning.captureRawColumns(level).orElseThrow();
+            var probe=waterways.probes().isEmpty()?null:waterways.probes().getFirst();
+            int rawX=probe==null?hospital.footprint().minX():probe.x(),rawZ=probe==null?hospital.footprint().minZ():probe.z();
+            int loaded=level.getChunkSource().getLoadedChunksCount();
+            var actual=raw.column(rawX,rawZ);
+            var original=nativeGenerator.terrainDelegate().orElseThrow().getBaseColumn(rawX,rawZ,
+                    net.minecraft.world.level.LevelHeightAccessor.create(level.getMinBuildHeight(),level.getHeight()),level.getChunkSource().randomState());
+            int matching=0;for(int y=level.getMinBuildHeight();y<level.getMaxBuildHeight();y++)if(actual.getBlock(y).equals(original.getBlock(y)))matching++;
+            require(matching==level.getHeight()&&level.getChunkSource().getLoadedChunksCount()==loaded,"Water admission must retain actual original native fluid/air columns without loading chunks");
+            CHECKS.add(Map.of("name","original_native_water_columns_retained","matching_blocks",matching,"height",level.getHeight(),"waterway_probes",waterways.probes().size(),"accepted_connections",waterways.connections().size(),"waterway_fingerprint",waterways.fingerprint()));
             var box=hospital.footprint();
             for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new net.minecraft.world.level.ChunkPos(x,z));
             CHECKS.add(Map.of("name","facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));

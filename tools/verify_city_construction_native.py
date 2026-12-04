@@ -13,9 +13,11 @@ def verify(result:Path,world:Path,source:str):
     for name,sha in saved.items():
         if not re.fullmatch(r'huntersgates_[a-z_]+\.dat',name):raise ValueError('Invalid saved owner path')
         if hashlib.sha256((world/'data'/name).read_bytes()).hexdigest()!=sha:raise ValueError('Actual owner bytes differ from final native save')
-    expected={'existing_owners_and_final_native_grades_active','facility_is_not_ready_from_metadata','actual_original_hospital_constructed_and_ready'}
+    expected={'existing_owners_and_final_native_grades_active','facility_is_not_ready_from_metadata','actual_original_hospital_constructed_and_ready','original_native_water_columns_retained'}
     checks=data.get('checks',[])
     if len(checks)!=len(expected) or {x.get('name') for x in checks}!=expected:raise ValueError('Missing or duplicate physical construction checks')
+    water=next(x for x in checks if x['name']=='original_native_water_columns_retained')
+    if water.get('height')!=384 or water.get('matching_blocks')!=384 or type(water.get('waterway_probes')) is not int or not 0<=water['waterway_probes']<=32768 or type(water.get('accepted_connections')) is not int or not 0<=water['accepted_connections']<=576 or not re.fullmatch('[0-9a-f]{64}',water.get('waterway_fingerprint','')):raise ValueError('Missing actual original native block-column proof')
     values={x['name']:x for x in checks};active=values['existing_owners_and_final_native_grades_active'];before=values['facility_is_not_ready_from_metadata'];built=values['actual_original_hospital_constructed_and_ready']
     if any(type(active.get(k)) is not int or active[k]<=0 for k in ['city_sites','admitted','facilities']) or not active['admitted']<=active['city_sites']<=288:raise ValueError('No actual finite original city/facility plan')
     for key in ['roads','rail','infrastructure']:

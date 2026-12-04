@@ -36,6 +36,7 @@ public final class SansBlasterProfiles {
         private final boolean extended,cosmetic,supported;
         private final SansBlasterPlacement.Settings placement;
         private final double refinement;
+        private final SansV2BlasterMatrix.Settings matrix;
         private Quote(UUID owner,String ability,List<Profile> profiles,List<Double> ranges,boolean extended,boolean cosmetic,boolean supported){
             this(owner,ability,profiles,ranges,extended,cosmetic,supported,SansBlasterPlacement.Settings.PERSONAL);
         }
@@ -43,16 +44,21 @@ public final class SansBlasterProfiles {
             this(owner,ability,profiles,ranges,extended,cosmetic,supported,placement,0);
         }
         private Quote(UUID owner,String ability,List<Profile> profiles,List<Double> ranges,boolean extended,boolean cosmetic,boolean supported,SansBlasterPlacement.Settings placement,double refinement){
+            this(owner,ability,profiles,ranges,extended,cosmetic,supported,placement,refinement, SansV2BlasterMatrix.NONE);
+        }
+        private Quote(UUID owner,String ability,List<Profile> profiles,List<Double> ranges,boolean extended,boolean cosmetic,boolean supported,SansBlasterPlacement.Settings placement,double refinement,SansV2BlasterMatrix.Settings matrix){
             if(profiles.isEmpty()||profiles.size()>64||profiles.size()!=ranges.size()||ranges.stream().anyMatch(r->!Double.isFinite(r)||r<1||r>1024))throw new IllegalArgumentException("Unbounded blaster composition");
             this.owner=owner;this.ability=ability;this.profiles=List.copyOf(profiles);this.ranges=List.copyOf(ranges);this.extended=extended;this.cosmetic=cosmetic;this.supported=supported;
             this.placement=Objects.requireNonNull(placement);
             this.refinement=refinement;
+            this.matrix=Objects.requireNonNull(matrix);
         }
         public int size(){return profiles.size();}public Profile profile(int index){return profiles.get(index);}
         public boolean supported(){return supported;}public boolean extended(){return extended;}public boolean cosmetic(){return cosmetic;}
         public boolean standardOnly(){return profiles.stream().allMatch(p->p==Profile.STANDARD);}
         public String abilityId(){return ability;}
-        public boolean modified(){return supported&&(profiles.size()!=nodeCount(PowerCatalog.get().abilities().get(ability))||refinement>0||extended||placement.mode()!=SansBlasterPlacement.Mode.PERSONAL||profiles.stream().anyMatch(p->p!=Profile.STANDARD));}
+        public boolean modified(){return supported&&(matrix.active()||profiles.size()!=nodeCount(PowerCatalog.get().abilities().get(ability))||refinement>0||extended||placement.mode()!=SansBlasterPlacement.Mode.PERSONAL||profiles.stream().anyMatch(p->p!=Profile.STANDARD));}
+        public SansV2BlasterMatrix.Settings matrix(){return matrix;}
         public SansBlasterPlacement.Settings placement(){return placement;}
         public double range(LivingEntity actor,int index){return eligible(actor)?ranges.get(index):0;}
         public double maximumRange(LivingEntity actor){return eligible(actor)?ranges.stream().mapToDouble(Double::doubleValue).max().orElse(0):0;}
@@ -62,9 +68,10 @@ public final class SansBlasterProfiles {
             return Arrays.stream(indices).mapToDouble(i->profile(i).price).average().orElseThrow();
         }
         /** Deployment and the fixed finisher are unweighted; the finite Armageddon opening owns every node. */
-        public double entryPriceMultiplier(){return cosmetic||ability.equals("sans_gaster_constellation")?1:priceMultiplier()*SansV2Scaling.efficiency(refinement);}
+        public double entryPriceMultiplier(){return cosmetic||ability.equals("sans_gaster_constellation")?1:Math.min(2.75,priceMultiplier()*matrix.price()*SansV2Scaling.efficiency(refinement));}
         public double damageMultiplier(int index){return cosmetic?1:profile(index).damage;}
         public int chargeTicks(int index,int base){
+            if(matrix.active())base=matrix.charge(base);
             var profile=profile(index);if(cosmetic)return base;
             int ordinary=profile==Profile.STANDARD?base:Math.max(profile.minimumCharge,(int)Math.ceil(base*profile.charge));
             return Math.max(Math.min(ordinary,4),SansV2Scaling.ticks(ordinary,refinement));
@@ -78,6 +85,7 @@ public final class SansBlasterProfiles {
         }
         public boolean eligible(LivingEntity actor){
             if(actor==null||!actor.getUUID().equals(owner))return false;
+            if(!matrix.eligible(actor))return false;
             if(!supported)return true;
             return profilesEligible(profiles,ranges,extended,p->available(actor,p),p->scaleRange(generalRange(actor),p));
         }
@@ -162,7 +170,8 @@ public final class SansBlasterProfiles {
         boolean cosmetic=ability.id().equals("sans_final_judgment");boolean extended=!cosmetic&&(preferences.getBoolean("extended")||NEW_FORMATIONS.contains(ability.id()));
         var ranges=new ArrayList<Double>();for(int i=0;i<count;i++)ranges.add(extended?Math.max(1,variantRange(actor,profiles.get(i))):fallback.ranges.get(i));
         return new Quote(actor.getUUID(),ability.id(),profiles,ranges,extended,cosmetic,true,
-                cosmetic?SansBlasterPlacement.Settings.PERSONAL:SansBlasterPlacement.snapshot(player),cosmetic?0:SansV2Evolution.refinement(player));
+                cosmetic?SansBlasterPlacement.Settings.PERSONAL:SansBlasterPlacement.snapshot(player),cosmetic?0:SansV2Evolution.refinement(player),
+                refinement.active()?SansV2BlasterMatrix.NONE:SansV2BlasterMatrix.snapshot(player,ability));
     }
     public static List<Profile> parseMix(String value){
         if(value==null||value.length()>1024)return List.of();var pieces=value.split(",",-1);if(pieces.length<1||pieces.length>64)return List.of();

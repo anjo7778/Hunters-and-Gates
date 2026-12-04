@@ -73,11 +73,15 @@ public final class SansV2Loadouts {
         if(save){
             var choices=new CompoundTag();for(var power:SansV2Powers.values())choices.putString(power.id(),selected(p,power));
             choices.put("blasters",SansBlasterProfiles.settingsSnapshot(p));choices.putString("placement",SansBlasterPlacement.snapshot(p).mode().id());
+            choices.put("bones",p.getData(DATA).getCompound("bones").copy());
+            choices.put("blaster_matrix",p.getData(DATA).getCompound("blaster_matrix").copy());
             choices.putInt("reserve",SansAutomaticControls.reserve(p));choices.putBoolean("automatic_blasters",SansAutomaticControls.blasters(p));choices.putBoolean("automatic_bones",SansAutomaticControls.bones(p));
             presets.put(key,choices);next.put("presets",presets);
         }else{
             if(!presets.contains(key,10))return false;var choices=presets.getCompound(key);
             if(choices.contains("blasters")&&!SansBlasterProfiles.canRestoreSettings(p,choices.getCompound("blasters"))
+                    ||choices.contains("bones")&&!SansV2BoneProfiles.canRestore(p,choices.getCompound("bones"))
+                    ||choices.contains("blaster_matrix")&&!SansV2BlasterMatrix.canRestore(p,choices.getCompound("blaster_matrix"))
                     ||choices.contains("placement")&&SansBlasterPlacement.Mode.parse(choices.getString("placement")).isEmpty()
                     ||choices.contains("reserve")&&(choices.getInt("reserve")<0||choices.getInt("reserve")>90))return false;
             // Whole-preset preflight: a stale qualification never partially changes a combat loadout.
@@ -88,6 +92,8 @@ public final class SansV2Loadouts {
                 }
             }
             next.put("selected",choices.copy());next.putInt("preset",index);
+            if(choices.contains("bones"))next.put("bones",choices.getCompound("bones").copy());
+            if(choices.contains("blaster_matrix"))next.put("blaster_matrix",choices.getCompound("blaster_matrix").copy());
         }
         p.setData(DATA,next);
         if(!save){

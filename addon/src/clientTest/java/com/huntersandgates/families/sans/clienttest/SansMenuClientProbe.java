@@ -46,6 +46,22 @@ final class SansMenuClientProbe {
                 .filter(Button.class::isInstance).map(Button.class::cast).anyMatch(button->button.getMessage().getString().contains("Judgment")&&!button.active),
                 "The actual unavailable Judgment variant widget is disabled"));
         capture(host,SansControlScreen.Page.BLASTERS);
+        host.action("open independent V2 formation and firing controls",()->click("Formation / firing"));
+        host.await("server-derived V2 configuration widgets are visible",()->screen()!=null&&screen().children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .anyMatch(b->b.getMessage().getString().startsWith("Formation: ")));
+        host.captureScreen(PREFIX+"blaster_matrix",ID,()->screen()!=null&&screen().page()==SansControlScreen.Page.BLASTERS,()->{
+            var c=screen().observedState().controls();return Map.of("actual_server_packet",true,"formation",c.formation(),"firing",c.firing(),"targeting",c.targeting(),"quantity",c.blasterQuantity(),"earned_formations",c.formations());
+        });
+        host.action("choose one skull through the real V2 quantity widget",()->click("Quantity +"));
+        host.await("actual native command refresh confirms the one-skull setting",()->screen()!=null&&screen().observedState().controls().blasterQuantity()==1);
+        host.action("restore authored quantity through the real V2 widget",()->click("Quantity −"));
+        host.await("actual native command confirms authored quantity",()->screen()!=null&&screen().observedState().controls().blasterQuantity()==0);
+        page(host,SansControlScreen.Page.LOADOUT,"Loadout");
+        host.action("choose the real Bone Manipulation power",()->click(com.huntersandgates.families.sans.SansV2Powers.BONE_MANIPULATION.title()));
+        host.action("open the actual Bone profile controls",()->click("Options"));
+        host.captureScreen(PREFIX+"bone_profiles",ID,()->screen()!=null&&screen().page()==SansControlScreen.Page.LOADOUT,()->{
+            var c=screen().observedState().controls();return Map.of("actual_server_packet",true,"quantity",c.boneQuantity(),"size",c.boneSize(),"trajectory",c.boneTrajectory(),"targeting",c.boneTargeting(),"valid",c.valid());
+        });
         page(host,SansControlScreen.Page.REFINEMENTS,"Refinements");
         host.action("assert original-root refinements are visible as real controls",()->host.check(screen().children().stream()
                 .filter(Button.class::isInstance).map(Button.class::cast).anyMatch(button->button.getMessage().getString().startsWith("Armor:")),

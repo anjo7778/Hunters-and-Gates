@@ -25,11 +25,11 @@ public final class SansBoneStructureController extends LeasedFamilyController {
     @Override protected void defineFamilyData(SynchedEntityData.Builder builder){}
     @Override protected boolean initialize(FamilyExecution e){
         kind=SansBoneStructureLayout.Kind.fromHandler(e.step().text("handler",""));
-        if(kind==null||!(e.actor() instanceof ServerPlayer))return false;
+        if(kind==null||!(e.actor() instanceof ServerPlayer)&&kind!=SansBoneStructureLayout.Kind.WALL)return false;
         layout=kind.panels();
         initialHealth=(float)(e.actor().getMaxHealth()*kind.healthFraction);
         if(!Float.isFinite(initialHealth)||initialHealth<=0)return false;
-        initialHealth=(float)SansV2Scaling.durability(initialHealth, SansV2Evolution.refinement((ServerPlayer)e.actor()));
+        initialHealth=(float)SansV2Scaling.durability(initialHealth,e.actor() instanceof ServerPlayer p?SansV2Evolution.refinement(p):0);
         if(kind==SansBoneStructureLayout.Kind.CAGE){
             var target=PowerTargets.aimed(e.actor(),kind.placement);if(target==null)return false;center=target.position();
         }else if(kind==SansBoneStructureLayout.Kind.FORTRESS)center=e.actor().position();
@@ -72,7 +72,7 @@ public final class SansBoneStructureController extends LeasedFamilyController {
             if(!available(e)){discard();return;}admitted=true;
             for(var plan:layout){
                 var panel=new SansBonePanel(SansBoneRegistration.PANEL.get(),e.level());panels.add(panel);
-                if(!panel.bind(this,(ServerPlayer)e.actor(),center,plan,initialHealth/kind.panels().size(),kind.buildTicks,kind.duration())
+                if(!panel.bind(this,e.actor(),center,plan,initialHealth/kind.panels().size(),kind.buildTicks,kind.duration())
                         ||!e.level().addFreshEntity(panel)){discard();return;}
             }
         }

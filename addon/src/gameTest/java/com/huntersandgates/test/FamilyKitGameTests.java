@@ -78,7 +78,7 @@ public final class FamilyKitGameTests {
         final boolean large,opposing;boolean closed;int cleanupIndex=-1;
         Runnable abilityCleanup=()->{};PvpBatchFixture.Registration registration;
         double nativeLevel;String nativeRank,nativeClass;Vec3 start,targetStart;float beforeHealth,beforeTarget;int beforeRepair;double beforeAttack,beforeSpeed,beforeArmor,beforeScale,beforeAttackSpeed;
-        Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||!a.tier().equals("authority")&&!PowerEvolution.playerOnly(a))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);opposing=!npc&&kit.stream().anyMatch(com.huntersandgates.test.extensions.FamilyGameTestProbes::opposingPlayers);}
+        Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&!com.huntersandgates.families.sans.SansV2Powers.retired(a.id())&&(!npc||!a.tier().equals("authority")&&!PowerEvolution.playerOnly(a))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);opposing=!npc&&kit.stream().anyMatch(com.huntersandgates.test.extensions.FamilyGameTestProbes::opposingPlayers);}
         void start(){
             registration=PvpBatchFixture.observe(h,opposing,this::close);
             fixture=opposing?TestHunters.opposing(h):TestHunters.awakened(h);

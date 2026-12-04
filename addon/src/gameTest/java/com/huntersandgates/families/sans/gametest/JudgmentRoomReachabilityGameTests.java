@@ -53,7 +53,7 @@ public final class JudgmentRoomReachabilityGameTests {
     @GameTest(template="formation_arena",batch="judgment_transcendent_bones",setupTicks=4,timeoutTicks=1800)
     public static void transcendentTrialBonesNeedsSixPaidOutcomesAndThreeActualWaveEscapes(GameTestHelper h){new Room(h,0,true).start();}
     @GameTest(template="formation_arena",batch="judgment_transcendent_blasters",setupTicks=4,timeoutTicks=1600)
-    public static void transcendentTrialBlastersUsesActualFormationsAndSinglePaidColossusUpkeep(GameTestHelper h){new Room(h,1,true).start();}
+    public static void transcendentTrialBlastersUsesActualPaidFormationsAndPersonalCombat(GameTestHelper h){new Room(h,1,true).start();}
     @GameTest(template="formation_arena",batch="judgment_transcendent_soul",setupTicks=4,timeoutTicks=1400)
     public static void transcendentTrialSoulInterruptsTheActualAuthoredChannel(GameTestHelper h){new Room(h,2,true).start();}
     @GameTest(template="formation_arena",batch="judgment_transcendent_space",setupTicks=4,timeoutTicks=1200)
@@ -319,6 +319,15 @@ public final class JudgmentRoomReachabilityGameTests {
                     +", fallDistance="+p.fallDistance+", observed="+observed+", readiness="+readiness();
             if(room()==8)LOGGER.info("JUDGMENT_VITALITY_NATIVE actual incoming damage: {}",lastDamage);
         }
+        Object personalProof(){try{
+            var field=Class.forName("com.huntersandgates.families.sans.JudgmentHall$Session").getDeclaredField("proof");field.setAccessible(true);return field.get(session());
+        }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
+        @SuppressWarnings("unchecked") Set<UUID> personalTargets(){try{
+            var proof=personalProof();var field=proof.getClass().getDeclaredField("personalTargets");field.setAccessible(true);return Set.copyOf((Set<UUID>)field.get(proof));
+        }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
+        boolean personalObjectivesReady(){try{
+            var proof=personalProof();var method=proof.getClass().getDeclaredMethod("objectivesBeforeDefeat");method.setAccessible(true);return (Boolean)method.invoke(proof);
+        }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
         int count(String prefix,int denominator){
             var matcher=java.util.regex.Pattern.compile(java.util.regex.Pattern.quote(prefix)+"(\\d+)/"+denominator).matcher(JudgmentHallTestAccess.status(f.player));
             return matcher.find()?Integer.parseInt(matcher.group(1)):0;
@@ -334,19 +343,16 @@ public final class JudgmentRoomReachabilityGameTests {
                     }else attack(mobs,now);
                 }
                 case 6 -> {
-                    var anchors=p.serverLevel().getEntitiesOfClass(ColossusLeaseAnchor.class,p.getBoundingBox().inflate(32),a->a.ownedBy(p));
-                    if(anchors.isEmpty()){if(now-castAt>=20)cast("sans_gaster_colossus",mobs.getFirst(),false);return;}
-                    var bodies=p.serverLevel().getEntitiesOfClass(ColossusBody.class,p.getBoundingBox().inflate(32),b->b.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString()));
-                    if(bodies.isEmpty()||bodies.getFirst().visualFrame().getString("phase").equals("assemble"))return;
-                    if(!colossusCommanded){command("huntercolossus repair false");command("huntercolossus beam disabled");command("huntercolossus guard");colossusCommanded=true;}
-                    if(!bodies.isEmpty()){
-                        var body=bodies.getFirst();var frame=body.visualFrame();var facing=new Vec3(frame.getDouble("look_x"),0,frame.getDouble("look_z")).normalize();
-                        if(facing.lengthSqr()<.1)facing=new Vec3(0,0,1);
-                        for(int i=0;i<mobs.size();i++)mobs.get(i).setPos(body.position().add(facing.scale(3.7)).add((i%2)*1.2,0,(i/2)*1.2));
+                    var target=mobs.stream().filter(m->!personalTargets().contains(m.getUUID())).findFirst().orElse(mobs.get(boneCast%mobs.size()));
+                    if(s.formationOutcomes()<3&&now-castAt>=35&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","sans_blaster_formation")&&nativeCastReady()){
+                        line(target,5);cast("sans_blaster_formation",target,false);boneCast++;return;
                     }
-                    if(s.formationOutcomes()<3&&now-castAt>=35&&!AbilityCooldowns.isOnCooldown(p,"huntersgates","sans_blaster_formation"))
-                        cast("sans_blaster_formation",mobs.getFirst(),false);
-                    if(s.formationOutcomes()>=3&&count("single Colossus ",20)>=20&&count("combat seconds and ",3)>=3)attack(mobs,now);
+                    if(!personalObjectivesReady()){
+                        String id=List.of("bone_barrage","sans_bone_lance","sans_bone_spikes").get(boneCast%3);
+                        if(now-castAt>=25&&!AbilityCooldowns.isOnCooldown(p,"huntersgates",id)&&nativeCastReady()){
+                            line(target,5);cast(id,target,id.equals("sans_bone_spikes"));boneCast++;
+                        }
+                    }else attack(mobs,now);
                 }
                 case 4 -> {
                     var channel=s.channelTarget()==null?null:s.enemies().get(s.channelTarget());

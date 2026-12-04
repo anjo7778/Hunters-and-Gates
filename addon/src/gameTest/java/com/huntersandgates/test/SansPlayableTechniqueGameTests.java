@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.families.sans.*;
+import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.*;
@@ -125,19 +126,15 @@ public final class SansPlayableTechniqueGameTests {
         }catch(RuntimeException|Error error){close(f,target);throw error;}
     }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
-    public static void drainUsesActualDamageAndNeverRefundsMoreThanHalfItsOwnPayment(GameTestHelper h){
+    public static void sansV2RetiredDrainCannotDamageStealHealOrRefundNativeMana(GameTestHelper h){
         var f=prepare(h);var target=FormationGameTests.enemy(h);
-        try{
-            float health=target.getHealth();int price=paid(h,f,"sans_soul_drain",10);double balance=HunterMana.current(f.player);
-            double budget=PowerEngine.damage(f.player,PowerCatalog.get().abilities().get("sans_soul_impact").steps().getFirst().number("damage",0));
-            h.runAfterDelay(65,()->{
-                try{
-                    double actual=health-target.getHealth(),refund=HunterMana.current(f.player)-balance;
-                    h.assertTrue(actual>0&&actual<=budget+.01&&refund>=0&&refund<=price*.5+.01,"Six paid pulses share one scaled Impact; only actual damage returns at most half the receipt cost");
-                    h.assertTrue(h.getLevel().getEntitiesOfClass(SansSoulController.class,f.player.getBoundingBox().inflate(24),c->c.ownedBy(f.player)).isEmpty(),"Finite drain releases its source and link");
-                    close(f,target);h.succeed();
-                }catch(RuntimeException|Error error){close(f,target);throw error;}
-            });
+        try{var a=PowerCatalog.get().abilities().get("sans_soul_drain");NativeHunterAccess.learn(f.player,a.name());
+            float health=target.getHealth(),ownerHealth=f.player.getHealth();double balance=HunterMana.current(f.player);
+            HunterAbilityRegistry.cast(f.player,a.name());
+            h.runAfterDelay(65,()->{try{
+                h.assertTrue(target.getHealth()==health&&f.player.getHealth()==ownerHealth&&HunterMana.current(f.player)==balance,"No retained ID can cause drain damage, life stealing, payment or refund");
+                h.assertTrue(!AbilityCooldowns.isOnCooldown(f.player,"huntersgates",a.id())&&h.getLevel().getEntitiesOfClass(SansSoulController.class,f.player.getBoundingBox().inflate(24),c->c.ownedBy(f.player)).isEmpty(),"No saved native drain lease or cooldown is created");close(f,target);h.succeed();
+            }catch(RuntimeException|Error error){close(f,target);throw error;}});
         }catch(RuntimeException|Error error){close(f,target);throw error;}
     }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)

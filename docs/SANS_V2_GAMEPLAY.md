@@ -57,25 +57,38 @@ their captured composition, costs, range and timing.
 ```
 
 There are four saved preset slots and four optional quick-load bindings. Presets
-include selected techniques, variant/mixes, quantity, placement mode, reserve and
+include selected techniques, variant/mixes, quantity, independent blaster matrix,
+bone projectile profiles, placement mode, reserve and
 independent bone/blaster offense permissions. Loading does not cast, pay, refund
 or reset a clock. A stale advanced entitlement rejects the preset before mutation.
 An unearned baseline stays locked. The actual manually marked placement point
 remains the current observed marker; a preset cannot invent coordinates.
 
 Blaster formation names: `single`, `twin`, `quad`, `wall`, `crossfire`, `circle`,
-`orbital`, `tunnel`, `dome`, `aerial`, `surround`, `converging`. These select an
-existing reviewed technique and placement. Firing names select the appropriate
-reviewed source: `continuous`, `sweeping`, `rapid_fire`, `charged`, `delayed`,
-`converging`, `pursuit`, `manual`. They are technique presets, **not a verified
-arbitrary Cartesian product of every formation and firing behavior**.
+`orbital`, `tunnel`, `dome`, `aerial`, `surround`, `converging`. Ordinary offensive
+sources now capture formation, firing and targeting independently. Firing modes
+are `continuous`, `sweeping`, `rapid_fire`, `charged`, `delayed`, `converging`,
+`pursuit`, `manual`; targeting is `manual`, `tracking`, `predictive`, `execution`.
+Each selection requires its own learned, usable native technique. Execution
+prioritizes observed wounded targets; it never grants an instant kill. Rapid
+fire staggers releases four ticks apart. Charged and delayed modes lengthen the
+native warning; charged costs 15% more within the existing positive price bound.
+They preserve the source's finite per-victim damage windows rather than adding
+unbounded repeat attacks. Balance and all384 rendered combinations remain acceptance work.
+
+The offensive Dome uses the learned Formation damage/payment owner and also
+requires learned Dome geometry. The original zero-damage defensive Dome keeps
+its shield contract. Advanced extension controllers and sustained refinements
+retain their separately reviewed fixed allocations and behavior.
 
 ```text
 /huntersans blasters formation wall
 /huntersans blasters quantity 17
 /huntersans blasters firing sweeping
+/huntersans blasters targeting predictive
 /huntersans blasters position predictive
 /huntersans blasters variant phantom
+/huntersans blasters authored
 ```
 
 Quantity accepts 1–24 and requires an owned authored formation that can support
@@ -83,6 +96,35 @@ that count. Zero restores authored quantities. A smaller selected quantity never
 unlocks a larger formation, duplicates an exposure budget or changes an existing
 deployment. Constellation, Armageddon, Final Judgment and sustained refinements
 retain their own fixed reviewed allocations.
+
+**Formation / firing** in Blasters displays actual server configuration and
+cycles only choices currently admitted by the server's earned-option masks.
+The original **Variants / placement** view remains available. The menu uses
+the optional `sans_menu_state_v2` readout protocol; commands still own every
+mutation and native casting still owns payment. Existing V1 menu clients do
+not decode the new payload as the old packet.
+
+Bone Manipulation's **Options** controls configure the original Barrage and
+Lance projectile paths. Other bone fields keep their authored patterns and
+their own technique selection. Quantity0 restores authored count;1–16 and
+size0.5–2 are further limited by earned mastery. Arced needs Intermediate and
+predictive needs Advanced; assisted targeting chooses an actually observed
+hostile. Additional nodes divide the original total damage budget and pay a
+positive size/quantity-weighted native price. The quote captures physical hit
+width and rendered scale; later preference edits cannot resize an active volley.
+Malformed saved profiles refuse casting before payment.
+
+```text
+/huntersans bones quantity 6
+/huntersans bones size 1.4
+/huntersans bones trajectory predictive
+/huntersans bones targeting assisted
+/huntersans bones authored
+```
+
+Recovery **Options** selects instant, sustained or advanced recovery. Preset
+selection/save/load is available from Blasters and Refinements as well as the
+four optional quick-load bindings. Configuration never purchases a cast.
 
 Existing reserve and automation controls remain available on Automation. The
 former Colossus page is now Refinements. Existing eye configuration and native

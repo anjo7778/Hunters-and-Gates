@@ -9,18 +9,34 @@ The shared animation contract was published as `4a5ab0c0`.
 
 ## Executed development checks
 
-- Full Java unit suite: 979 cases, zero failures/errors/skips on the most recent
+- Full Java unit suite: 980 cases, zero failures/errors/skips on the most recent
   completed development run. The earlier deliberately retained red runs exposed
   an obsolete Colossus witness fixture and an overlength new catalogue detail;
   those inputs were corrected without relaxing the witness rules or parser.
 - Production, unit, native-test and client-test compilation passed with Java21,
   MC1.21.1 and the pinned NeoForge dependencies.
-- Six focused actual native survival cases passed: retired-slot/save migration,
+- Seven focused actual native survival cases initially passed: retired-slot/save migration,
   original-resource preservation and retired native-cast rejection; sibling
   qualification denial/preset configuration; one paid three-node formation with
   immutable active quantity; real physical Bone Wall collision/cleanup; paid
   sustained healing/shared recovery/interruption; paid Last Corridor, measured
   warned damage, visible node publication and failed-upkeep cleanup.
+- Expanded focused native run:22 cases,21 passed and one failed the new personal
+  certificate's partial-evidence assertion. The shared anti-farming owner permits
+  only one outcome per target/encounter pair; the fixture was correctly denied
+  repeat credit. Its next revision uses distinct targets in each encounter;
+  acceptance must use the rerun result, not assume that change passes.
+  Passing cases include one exact native payment for six size-captured bones,
+  malformed-profile refusal, two separately paid simultaneous matrix formations,
+  immutable settings, native preset restoration, and retired save/entity/packet
+  refusal. The separate original staff provider's five cases also passed.
+- Pure checks enumerate all384 ordinary blaster geometry/firing/targeting
+  combinations with finite coordinates and existing entitlement identities.
+  This does not establish native or rendered behavior for every combination.
+- Licensed asset validation passed for739 licensed files/notices with an exact
+  allowlist for the17 V2 translation additions. Python asset13/13, content14/14
+  and NPC Aegis14/14 targeted cases passed. Three staff-generator cases passed;
+  its real symlink case is blocked by Windows privilege1314. No skip was added.
 - The mandatory original staff provider's separate five native cases passed.
 - Source generation check passed: 74 families, 323 technical registrations,
   including three inert compatibility IDs and67 retained Sans technique IDs
@@ -30,24 +46,38 @@ These are development checks. Seeded prior mastery/Transcendence in native
 fixtures is disclosed and is not a natural earned progression playthrough.
 The earlier class-name native diagnostic selected no V2 cases despite Gradle's
 zero exit; it is not accepted evidence. Subsequent named-case XML was inspected.
-An unfiltered Python run encountered sandbox temporary-directory failures; a
-workspace-temporary rerun is pending. Full native and optional-mod acceptance
-must be assessed independently of these focused cases.
+The initial full native run on candidate43f0866b had1036 cases and21 failures.
+The next development run had1037 cases and23 failures: obsolete positive
+Colossus/Drain/Causality expectations, unfinished Blasters room reachability,
+two Sans family matrix issues, and six failures associated with persisted
+unique-world/facility state. Current development changes replace retired
+positive cases with strict retirement cases, preserve hostile/shared-rig cases,
+give the physical NPC Wall an explicit native utility admission, and make the
+retained-technique family sweep exclude the three separately tested inert IDs.
+The latest full native rerun uses a fresh disposable world; its result is pending.
+No CI workflow or suite selector was changed.
+
+The first full Python workspace-temp rerun had842 cases,3 failures,10 errors
+and5 existing skips. Exact asset allowlisting, design metadata and a Windows
+fixture newline issue were corrected; a fresh complete rerun is pending.
+Full native and optional-mod acceptance remain independent of focused checks.
 
 ## Required remaining work
 
-- Complete the full formation/firing/targeting configuration matrix. Current
-  named formation and firing selections use reviewed technique presets, not an
-  arbitrary cross product. Bone quantity/size/trajectory configuration beyond
-  existing authored techniques needs its own implementation and paid tests.
+- Validate the implemented independent ordinary formation/firing/targeting
+  matrix and its new menu controls across all combinations, range/terrain,
+  protected targets, training, tournament restrictions and crowded encounters.
+  Bone Barrage/Lance quantity/size/trajectory has paid native coverage; other
+  authored field patterns need complete retained-profile acceptance.
 - Finish the broader post-God refinement axes and validate natural earned
   Supreme→Boundless and repeatable refinement journeys. Current stable scaling
   drives cooldowns, compatible blaster efficiency/charge/precision, construct
   durability and bounded regeneration; a helper is not evidence for all axes.
 - Verify all ten powers and every retained profile against protected targets,
   training provenance, tournament rules, native weapons and simultaneous use.
-  Reconcile obsolete Colossus-specific positive acceptance fixtures into strict
-  retirement/migration acceptance, retaining shared rig and hostile-boss tests.
+  Complete equivalent personal certificate and trial-room reachability against
+  strict native clocks, unique target/encounter pairs and real payment. Shared
+  rig and hostile-boss acceptance remains unchanged.
 - Execute actual save/reopen, death, disconnect and server-process restart;
   full pack and optional-mod absence; rendered client/camera and native staff
   parity; crowded-battle performance; all-family regressions.

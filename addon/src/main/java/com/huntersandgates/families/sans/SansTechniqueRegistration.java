@@ -75,6 +75,11 @@ public final class SansTechniqueRegistration {
         public boolean execute(FamilyExecution e){return e.actor() instanceof ServerPlayer&&e.spawnFunded(new SansSoulController(SOUL.get(),e.level(),mode));}
     }
     private record BoneHandler(SansBoneStructureLayout.Kind kind) implements FamilyModule.Handler {
+        public boolean npcUseful(net.solocraft.entity.HunterEntity hunter,PowerCatalog.Step step){
+            return kind==SansBoneStructureLayout.Kind.WALL&&hunter.getTarget()!=null
+                    &&com.huntersandgates.integration.NativeHunterAccess.isValidTarget(hunter,hunter.getTarget())
+                    &&hunter.distanceToSqr(hunter.getTarget())<=kind.placement*kind.placement;
+        }
         public Set<String> parameters(){return Set.of("range","duration_ticks");}
         public FamilyModule.Limits limits(){return new FamilyModule.Limits(1,kind.panels().size(),kind.duration(),32);}
         public boolean fundedControllerAdmission(){return true;}
@@ -83,7 +88,8 @@ public final class SansTechniqueRegistration {
             if(step.number("range",0)!=kind.placement||step.integer("duration_ticks",0)!=kind.duration())
                 throw new IllegalArgumentException("Unreviewed bone structure geometry or lifetime");
         }
-        public boolean execute(FamilyExecution e){return e.actor() instanceof ServerPlayer&&e.spawnFunded(new SansBoneStructureController(BONES.get(),e.level()));}
+        public boolean execute(FamilyExecution e){return (e.actor() instanceof ServerPlayer||kind==SansBoneStructureLayout.Kind.WALL)
+                &&e.spawnFunded(new SansBoneStructureController(BONES.get(),e.level()));}
     }
     private record SpatialHandler(SansSpatialController.Mode mode) implements FamilyModule.Handler {
         public Set<String> parameters(){return Set.of("range","duration_ticks");}

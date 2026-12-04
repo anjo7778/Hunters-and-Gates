@@ -8,6 +8,24 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class SansV2Test {
+    @Test void everyOrdinaryBlasterMatrixCombinationHasFiniteGeometryAndItsOwnEntitlement(){
+        int combinations=0;
+        for(var formation:SansV2BlasterMatrix.Formation.values())for(var firing:SansV2BlasterMatrix.Firing.values())for(var targeting:SansV2BlasterMatrix.Targeting.values()){
+            var settings=new SansV2BlasterMatrix.Settings(formation,firing,targeting,true,true);
+            assertNotNull(PowerCatalog.get().abilities().get(formation.ability));assertNotNull(PowerCatalog.get().abilities().get(firing.ability));
+            assertTrue(SansV2BlasterMatrix.supports(PowerCatalog.get().abilities().get(formation.ability)),formation.name());
+            assertFalse(settings.eligible(null));assertTrue(settings.charge(24)>=1&&settings.charge(24)<=400);
+            assertTrue(Double.isFinite(settings.price())&&settings.price()>=1);
+            for(int i=0;i<24;i++){
+                var offset=com.huntersandgates.formation.FormationLayout.offset(formation.shape,i,24,6,1.25,new com.huntersandgates.formation.FormationLayout.Point(0,0,1),100);
+                assertTrue(Double.isFinite(offset.lengthSquared())&&offset.lengthSquared()<=256.000001);
+            }
+            combinations++;
+        }
+        assertEquals(384,combinations);assertTrue(SansV2BlasterMatrix.NONE.eligible(null));
+        assertFalse(SansV2BlasterMatrix.supports(PowerCatalog.get().abilities().get("sans_gaster_armageddon")));
+        assertFalse(SansV2BlasterMatrix.supports(PowerCatalog.get().abilities().get("sans_blaster_shield")));
+    }
     @Test void tenPowersPartitionEveryRetainedNativeTechniqueWithoutGrantingSiblings(){
         assertEquals(10,SansV2Powers.values().length);var seen=new HashSet<String>();
         for(var power:SansV2Powers.values())for(String id:power.techniques()){

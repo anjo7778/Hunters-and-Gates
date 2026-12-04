@@ -290,16 +290,18 @@ public final class SansAuthorityTechniqueGameTests {
         var t=new Fixture(h,true);t.afterQualification(()->{
             var selected=t.enemy(8,18);double budget=4*t.gasterBudget(),paid=t.cast(ARMAGEDDON,30,2400);
             double upkeep=Math.ceil(HunterMana.maximum(t.f.player)*.02);var source=t.gaster(SansGasterController.Mode.ARMAGEDDON);
-            var origins=new HashSet<Vec3>();var waves=new TreeMap<Integer,Integer>();
-            t.observe=()->{if(!source.isRemoved())for(var node:source.visualNodes())if(node.kind()==PowerConstructEntity.BLASTER&&origins.add(node.position()))
-                waves.merge(source.controllerAge(),1,Integer::sum);};
-            t.later(50,()->h.assertTrue(selected.getHealth()==TARGET_HEALTH,"Deployment and each node's actual charge precede the first damaging ray"));
+            var seen=new HashSet<String>();var waves=new TreeMap<Integer,int[]>();
+            t.observe=()->{if(!source.isRemoved())for(var node:source.visualNodes()){
+                int started=source.controllerAge()-node.age();String key=started+":"+node.kind()+":"+node.position();
+                if(seen.add(key))waves.computeIfAbsent(started,k->new int[2])[node.kind()==PowerConstructEntity.BLASTER?0:1]++;
+            }};
+            t.later(40,()->h.assertTrue(selected.getHealth()==TARGET_HEALTH,"Deployment and both skull and bone warning windows precede actual damage"));
             t.later(285,()->{
                 double actual=TARGET_HEALTH-selected.getHealth();
-                h.assertTrue(origins.size()==48&&waves.size()==8&&waves.values().stream().allMatch(count->count==6),
-                        "Eight distinct six-skull waves are really admitted: "+waves);
+                h.assertTrue(seen.size()==48&&waves.size()==8&&waves.values().stream().allMatch(count->count[0]==4&&count[1]==2),
+                        "Eight distinct four-skull and two-bone waves are really admitted: "+waves.size()+" / "+seen.size());
                 var ages=new ArrayList<>(waves.keySet());for(int i=1;i<ages.size();i++)h.assertTrue(ages.get(i)-ages.get(i-1)==25,"Successive wave admissions retain the authored1.25-second spacing");
-                h.assertTrue(actual>0&&actual<=budget+.05,"All48Standardskulls share at most four same-caster native Gaster budgets: "+actual+" / "+budget);
+                h.assertTrue(actual>0&&actual<=budget+.05,"All32Standard skulls and16bone attacks share at most four same-caster native Gaster budgets: "+actual+" / "+budget);
                 h.assertTrue(HunterMana.current(t.f.player)==paid-12*upkeep,"The twelve-second coordination pays exactly twelve actual2%upkeep debits");
                 h.assertTrue(source.isRemoved()&&source.visualNodes().isEmpty()&&AbilityCooldowns.isOnCooldown(t.f.player,"huntersgates",ARMAGEDDON),
                         "All finite shots retire without a free persistent formation or cleared cooldown");

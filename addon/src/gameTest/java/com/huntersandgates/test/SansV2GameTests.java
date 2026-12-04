@@ -15,6 +15,56 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Real native survival fixtures; prior mastery is seeded and is not claimed as earned gameplay. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansV2GameTests {
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=110)
+    public static void sansV2BlasterMatrixKeepsFormationFiringAndTargetingIndependentAcrossPaidSources(GameTestHelper h){
+        var f=FormationGameTests.prepare(h,PowerMastery.MASTER);var p=f.player;var target=FormationGameTests.enemy(h);
+        try{
+            f.state().Level=f.state().prevLevel=100;PowerProfiles.ensureAwakening(p);SansV2Loadouts.migrate(p);
+            net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);f.state().MP=HunterMana.maximum(p);
+            h.assertTrue(SansV2BlasterMatrix.formation(p,"wall")&&SansV2BlasterMatrix.firing(p,"charged")&&SansV2BlasterMatrix.targeting(p,"tracking")
+                    &&SansBlasterProfiles.quantity(p,3),"Individually earned formation, firing and targeting compose without changing their entitlement owners");
+            String id=SansV2Loadouts.selected(p,SansV2Powers.GASTER_BLASTER_MANIPULATION);var a=PowerCatalog.get().abilities().get(id);
+            var quote=SansBlasterProfiles.snapshot(p,a);double mana=HunterMana.current(p);int price=NativeCastCommits.previewPlayerMana(p,a);float health=target.getHealth();
+            HunterAbilityRegistry.cast(p,a.name());
+            var sources=h.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerFormationEntity.class,p.getBoundingBox().inflate(32),s->s.ownedBy(p));
+            h.assertTrue(sources.size()==1&&sources.getFirst().renderAdmitted()&&sources.getFirst().nodeCount()==3&&HunterMana.current(p)==mana-price,"Three-node matrix admits only after one exact native payment");
+            var first=sources.getFirst();int charge=first.visualCharge(0);
+            h.assertTrue(quote.matrix().formation()==SansV2BlasterMatrix.Formation.WALL&&quote.matrix().firing()==SansV2BlasterMatrix.Firing.CHARGED
+                    &&charge>=a.steps().getFirst().integer("charge_ticks",30),"Quantity changes preserve the selected independent wall and longer charged warning");
+            h.assertTrue(SansV2Loadouts.preset(p,2,true)&&SansV2BlasterMatrix.formation(p,"twin")&&SansV2BlasterMatrix.firing(p,"continuous"),"Future formation and firing preferences can change independently");
+            var second=PowerCatalog.get().abilities().get(SansV2Loadouts.selected(p,SansV2Powers.GASTER_BLASTER_MANIPULATION));int secondPrice=NativeCastCommits.previewPlayerMana(p,second);
+            HunterAbilityRegistry.cast(p,second.name());
+            h.assertTrue(h.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerFormationEntity.class,p.getBoundingBox().inflate(32),s->s.ownedBy(p)).size()==2
+                    &&HunterMana.current(p)==mana-price-secondPrice&&first.nodeCount()==3&&first.visualCharge(0)==charge,"Separately paid simultaneous formations preserve each original immutable composition");
+            h.assertTrue(SansV2Loadouts.preset(p,2,false)&&SansBlasterProfiles.snapshot(p,a).matrix().firing()==SansV2BlasterMatrix.Firing.CHARGED,"Preset restores the matrix without recasting either source");
+            h.runAfterDelay(75,()->{try{h.assertTrue(target.getHealth()<health,"Composed charged/tracking and continuous formations cause actual native hostile damage");h.succeed();}finally{target.discard();PowerCombat.clear(p);f.close();}});
+        }catch(RuntimeException|Error error){target.discard();PowerCombat.clear(p);f.close();throw error;}
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void sansV2BoneProfilesQuoteOnePaymentAndCannotMutateAnAdmittedVolley(GameTestHelper h) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var f=FormationGameTests.prepare(h,PowerMastery.ADVANCED);var p=f.player;
+        var target=FormationGameTests.enemy(h);
+        try{
+            SansV2Loadouts.migrate(p);var a=PowerCatalog.get().abilities().get("bone_barrage");
+            var command=p.createCommandSourceStack().withPermission(0).withSuppressedOutput();
+            h.assertTrue(p.server.getCommands().getDispatcher().execute("huntersans bones quantity 6",command)==1
+                    &&p.server.getCommands().getDispatcher().execute("huntersans bones size 1.4",command)==1,"Earned owner controls configure six larger projectiles");
+            h.assertTrue(p.server.getCommands().getDispatcher().execute("huntersans bones quantity 16",command)==0,"A quantity setting cannot purchase unearned control capacity");
+            var quote=SansV2BoneProfiles.snapshot(p,a);int price=NativeCastCommits.previewPlayerMana(p,a);double mana=HunterMana.current(p);float health=target.getHealth();
+            var receipts=new java.util.ArrayList<NativeCastCommits.Receipt>();
+            try(var watch=NativeCastCommits.observe(p,40,receipts::add).orElseThrow()){HunterAbilityRegistry.cast(p,a.name());}
+            var volley=h.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerConstructEntity.class,p.getBoundingBox().inflate(32),e->e.ownedBy(p)&&e.kind()==com.huntersandgates.entity.PowerConstructEntity.BONE);
+            h.assertTrue(volley.size()==6&&volley.stream().allMatch(e->Math.abs(e.boneScale()-1.4)<.001&&e.renderAdmitted()),"Every paid projectile captures its own admitted physical and rendered size");
+            h.assertTrue(receipts.size()==1&&receipts.getFirst().paidAmount()==price&&price>0&&HunterMana.current(p)==mana-price,"The complete volley has one exact native price and receipt");
+            h.assertTrue(p.server.getCommands().getDispatcher().execute("huntersans bones size 0.5",command)==1&&volley.stream().allMatch(e->Math.abs(e.boneScale()-1.4)<.001),"Future settings cannot mutate admitted geometry");
+            h.assertTrue(quote.damageShare()<=1&&quote.quantity()*quote.damageShare()<=quote.original(),"Additional nodes divide the original aggregate damage budget");
+            AbilityCooldowns.clear(p,"huntersgates",a.id());var corrupted=p.getData(SansV2Loadouts.DATA).copy();var bones=corrupted.getCompound("bones");bones.putDouble("size",Double.NaN);corrupted.put("bones",bones);p.setData(SansV2Loadouts.DATA,corrupted);
+            HunterAbilityRegistry.cast(p,a.name());h.assertTrue(HunterMana.current(p)==mana-price&&!AbilityCooldowns.isOnCooldown(p,"huntersgates",a.id()),"Malformed persisted profiles fail before native payment or cooldown");
+            // Restore valid future intent; the existing quote remains independent of that preference.
+            bones.putDouble("size",.5);corrupted.put("bones",bones);p.setData(SansV2Loadouts.DATA,corrupted);
+            h.runAfterDelay(25,()->{try{h.assertTrue(target.getHealth()<health,"Actual paid projectiles hit a real hostile through the native damage boundary");h.succeed();}finally{target.discard();PowerCombat.clear(p);f.close();}});
+        }catch(RuntimeException|Error error){target.discard();PowerCombat.clear(p);f.close();throw error;}
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
     public static void sansV2SustainedRecoverySharesItsNativeCooldownAndDamageCancelsRemainingDelivery(GameTestHelper h) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var f=FormationGameTests.prepare(h,PowerMastery.MASTER);var p=f.player;

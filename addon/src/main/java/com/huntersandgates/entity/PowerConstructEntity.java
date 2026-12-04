@@ -45,6 +45,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private static final EntityDataAccessor<Integer> CHARGE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> PROFILE=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> PROFILE_ADMITTED=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Float> BONE_SCALE=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> AIM_X=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),AIM_Y=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),AIM_Z=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> MUZZLE_X=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),MUZZLE_Y=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),MUZZLE_Z=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT);
     // Immutable appearance snapshot, sent as ordinary tracked entity data once.
@@ -145,6 +146,14 @@ public final class PowerConstructEntity extends Entity implements software.berni
         lifetime=spec.integer("lifetime",70);chargeTicks=spec.integer("charge_ticks",kind()==SWORD?16:24);
         durationTicks=spec.integer("duration_ticks",7);intervalTicks=spec.integer("interval_ticks",7);
         beamRange=spec.number("range",24);projectileSpeed=spec.number("speed",kind()==BONE?1.1:1.25);
+        if(kind()==BONE&&lease!=null&&lease.bones().supported()&&owner instanceof LivingEntity actor){
+            if(!lease.bones().eligible(actor)){discard();return this;}
+            entityData.set(BONE_SCALE,(float)lease.bones().size());
+            if(lease.bones().modified()){
+                profiled=true;entityData.set(PROFILE_ADMITTED,false);
+                if(!NativeCastCommits.stageProfile(actor,lease,this,()->entityData.set(PROFILE_ADMITTED,true))){discard();return this;}
+            }
+        }
         if(kind()==BLASTER&&familyId.equals("sans")&&lease!=null&&owner instanceof LivingEntity actor){
             blasters=lease.blasters();profiled=blasters.modified();
             if(profiled){
@@ -197,6 +206,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
         builder.define(AGE,0);builder.define(BEAM_LENGTH,0f);
         builder.define(CHARGE,24);
         builder.define(PROFILE,0);builder.define(PROFILE_ADMITTED,true);
+        builder.define(BONE_SCALE,1f);
         builder.define(SANS_VISUAL,SansAppearance.CLASSIC.encode());
         builder.define(VISUAL_OWNER,java.util.Optional.empty());
         builder.define(EYE_LIFE,0);
@@ -216,6 +226,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
     public boolean beam(){return kind()==BLASTER||kind()==SPELL_BEAM;}
     public int chargeTicks(){return entityData.get(CHARGE);}
     public boolean renderAdmitted(){return entityData.get(PROFILE_ADMITTED)&&!isRemoved();}
+    public float boneScale(){return Math.clamp(entityData.get(BONE_SCALE),.5f,2f);}
     public SansBlasterProfiles.Profile blasterProfile(){return SansBlasterProfiles.Profile.values()[Math.max(0,Math.min(3,entityData.get(PROFILE)))];}
     public double blasterWidth(){return presentationWidth>0?presentationWidth:blasterProfile().width;}
     public void presentBlasterProfile(int ordinal){if(!level().isClientSide)throw new IllegalStateException("Presentation-only profile");entityData.set(PROFILE,Math.max(0,Math.min(3,ordinal)));presentationWidth=-1;}
@@ -352,18 +363,22 @@ public final class PowerConstructEntity extends Entity implements software.berni
     }
 
     private void tickProjectile(ServerLevel level, LivingEntity player) {
+        if(kind()==BONE&&lease!=null&&lease.bones().trajectory()==com.huntersandgates.families.sans.SansV2BoneProfiles.Trajectory.ARCED){
+            Vec3 velocity=getDeltaMovement().add(0,-.02,0);setDeltaMovement(velocity.lengthSqr()>16?velocity.normalize().scale(4):velocity);
+        }
         if(kind()==BONE&&familyId.equals("sans")&&lease!=null&&(com.huntersandgates.families.sans.SansCorridorController.hasActiveRoute(player,lease)||!projectileCorridors.isEmpty())){
             tickCorridorProjectile(level,player);return;
         }
         Vec3 start = position();
         Vec3 fullEnd = start.add(getDeltaMovement());
         Vec3 end = PowerCombat.blockedEnd(level, this, start, fullEnd);
-        java.util.List<LivingEntity> hits = level.getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(.4),
+        double boneScale=kind()==BONE?boneScale():1;
+        java.util.List<LivingEntity> hits = level.getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(.4*boneScale),
                         target -> NativeHunterAccess.isValidTarget(player, target)
                                 && !struck.contains(target.getUUID())
-                                && target.getBoundingBox().inflate(.18).clip(start, end).isPresent()
+                                && target.getBoundingBox().inflate(.18*boneScale).clip(start, end).isPresent()
                                 && clearLineTo(level, start, target))
-                .stream().sorted(Comparator.comparingDouble(target -> target.getBoundingBox().inflate(.18)
+                .stream().sorted(Comparator.comparingDouble(target -> target.getBoundingBox().inflate(.18*boneScale)
                         .clip(start, end).orElse(end).distanceToSqr(start))).limit(pierce).toList();
         for(LivingEntity hit:hits){
             struck.add(hit.getUUID());
@@ -381,13 +396,13 @@ public final class PowerConstructEntity extends Entity implements software.berni
 
     private void tickCorridorProjectile(ServerLevel level,LivingEntity player){
         double speed=getDeltaMovement().length();if(speed<.000001||projectilePathLeft<.000001){discard();return;}
-        var route=com.huntersandgates.families.sans.SansCorridorController.trace(player,lease,position(),getDeltaMovement().normalize(),projectilePathLeft,.4,projectileCorridors);
+        var route=com.huntersandgates.families.sans.SansCorridorController.trace(player,lease,position(),getDeltaMovement().normalize(),projectilePathLeft,.4*boneScale(),projectileCorridors);
         var advance=com.huntersandgates.families.sans.SansCorridorProjectile.advance(route,getDeltaMovement().normalize(),speed,projectilePathLeft);
         for(var segment:advance.segments()){
             Vec3 start=segment.start(),end=segment.end();
-            var hits=level.getEntitiesOfClass(LivingEntity.class,new AABB(start,end).inflate(.4),target->NativeHunterAccess.isValidTarget(player,target)
-                    &&!struck.contains(target.getUUID())&&target.getBoundingBox().inflate(.18).clip(start,end).isPresent()&&clearLineTo(level,start,target))
-                    .stream().sorted(Comparator.comparingDouble(target->target.getBoundingBox().inflate(.18).clip(start,end).orElse(end).distanceToSqr(start))).limit(pierce).toList();
+            var hits=level.getEntitiesOfClass(LivingEntity.class,new AABB(start,end).inflate(.4*boneScale()),target->NativeHunterAccess.isValidTarget(player,target)
+                    &&!struck.contains(target.getUUID())&&target.getBoundingBox().inflate(.18*boneScale()).clip(start,end).isPresent()&&clearLineTo(level,start,target))
+                    .stream().sorted(Comparator.comparingDouble(target->target.getBoundingBox().inflate(.18*boneScale()).clip(start,end).orElse(end).distanceToSqr(start))).limit(pierce).toList();
             for(var hit:hits){
                 struck.add(hit.getUUID());if(specification==null)NativeHunterAccess.hurt(player,hit,damage);else com.huntersandgates.platform.PowerTargets.hit(player,hit,damage,specification,lease);
                 level.sendParticles(ParticleTypes.CRIT,hit.getX(),hit.getY()+.8,hit.getZ(),6,.2,.3,.2,.03);

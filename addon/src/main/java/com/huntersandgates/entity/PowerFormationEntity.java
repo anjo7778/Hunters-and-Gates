@@ -202,6 +202,10 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         entity.range=step.number("range",32);entity.damage=PowerEngine.damage(actor,step.number("damage",12));
         entity.maximumCharge=entity.charge;
         entity.blasters=entity.lease.blasters();entity.profiled=!bone&&entity.blasters.modified();
+        if(!bone&&entity.blasters.matrix().active()){
+            entity.shape=entity.blasters.matrix().formation().shape;entity.mode=entity.blasters.matrix().firing().mode;
+            if(entity.blasters.matrix().firing()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Firing.RAPID_FIRE)entity.gap=4;
+        }
         if(entity.profiled){
             if(entity.blasters.size()!=requested||!entity.blasters.eligible(actor))return reject(actor,"quoted profile composition changed");
             entity.range=entity.blasters.maximumRange(actor);entity.profiledAim=new Vec3[requested];
@@ -599,13 +603,14 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         boolean routing=family().equals("sans")&&com.huntersandgates.families.sans.SansCorridorController.hasActiveRoute(actor,lease);
         beamPaths.clear();var continuations=new ArrayList<CorridorBeam>();
         int[] packed=new int[count*STRIDE],profiles=new int[count],charges=new int[count];
-        Vec3 root=shape==Shape.ORBIT||shape==Shape.DOME?actor.getEyePosition().add(0,.4,0):anchor;
+        var matrix=blasters.matrix();
+        Vec3 root=matrix.active()?(matrix.follows()?actor.getEyePosition().add(0,.4,0):anchor):shape==Shape.ORBIT||shape==Shape.DOME?actor.getEyePosition().add(0,.4,0):anchor;
         var forward=point(initialAim);Map<LivingEntity,Map<Integer,Integer>> exposed=new LinkedHashMap<>();boolean firing=false;
         int windows=Math.max(1,(duration+9)/10);
         for(int i=0;i<count;i++){
             int nodeCharge=blasters.chargeTicks(i,charge);profiles[i]=blasters.profile(i).ordinal();charges[i]=nodeCharge;
             double nodeRange=blasters.range(actor,i),width=blasters.width(i),bodyRadius=.35*Math.max(1,width);
-            Vec3 origin=root.add(vector(FormationLayout.offset(shape,i,count,columns,spacing,forward,age)));
+            Vec3 origin=root.add(vector(FormationLayout.offset(shape,i,count,columns,spacing,forward,matrix.active()&&!matrix.follows()?0:age)));
             int local=age-FormationLayout.offsetTicks(mode,i,gap);
             LivingEntity selected=placementTarget!=null&&level.getEntity(placementTarget) instanceof LivingEntity living?living:null;
             SansBlasterPlacement.Placement placed=null;
@@ -634,12 +639,21 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                 }
                 target=directedTargets[i];
             }
-            var nodeForward=placed==null?forward:point(target.subtract(origin).normalize());
+            if(matrix.active()){
+                var candidates=targets.stream().filter(t->SansBlasterProfiles.observed(actor,t,nodeRange));
+                var pool=matrix.targeting()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Targeting.EXECUTION
+                        ?candidates.sorted(Comparator.comparingDouble(LivingEntity::getHealth)).toList():candidates.toList();
+                selected=matrix.targeting()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Targeting.MANUAL||pool.isEmpty()?null:
+                        pool.get(matrix.targeting()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Targeting.EXECUTION?0:i%pool.size());
+                Vec3 manual=matrix.firing()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Firing.MANUAL&&local<nodeCharge-4?PowerTargets.aim(actor):initialAim;
+                target=origin.add(matrix.aim(actor,selected,origin,manual,nodeCharge-local).scale(nodeRange));
+            }
+            var nodeForward=placed==null&&!matrix.active()?forward:point(target.subtract(origin).normalize());
             Vec3 desired=vector(FormationLayout.direction(mode,point(origin),nodeForward,point(target),i,count,Math.max(0,local-nodeCharge)));
             boolean authoredSweep=mode==Mode.SWEEP||mode==Mode.STAGGERED_SWEEP;
             if(profiledAim[i]==null)profiledAim[i]=desired;
             else if(authoredSweep&&local>=nodeCharge)profiledAim[i]=desired;
-            else if(local<nodeCharge-4||(mode==Mode.TRACKING||mode==Mode.INDEPENDENT)&&local>=nodeCharge)
+            else if(local<nodeCharge-4||(mode==Mode.TRACKING||mode==Mode.INDEPENDENT||matrix.active()&&matrix.targeting()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Targeting.TRACKING)&&local>=nodeCharge)
                 profiledAim[i]=SansBlasterProfiles.turn(profiledAim[i],desired,blasters.aimRadiansPerTick(i,local>=nodeCharge)*2);
             Vec3 direction=profiledAim[i],end=origin;
             boolean active=clear&&local>=nodeCharge&&local<nodeCharge+duration&&(behavior.equals("offense")||age<counterUntil);

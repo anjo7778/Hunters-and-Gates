@@ -38,6 +38,26 @@ OSTEOFORGE_KEYS = {
     'item.huntersgates.smartphone',
 }
 
+SANS_V2_LANGUAGE = {
+    'key.categories.huntersgates.sans_v2': 'Hunters & Gates: Sans V2',
+    'key.huntersgates.sans_v2.bone_manipulation': 'Cast Bone Manipulation',
+    'key.huntersgates.sans_v2.bone_construction': 'Cast Bone Construction',
+    'key.huntersgates.sans_v2.osteoforge': 'Cast Osteoforge',
+    'key.huntersgates.sans_v2.gaster_blaster_manipulation': 'Cast Gaster Blaster Manipulation',
+    'key.huntersgates.sans_v2.blue_soul_manipulation': 'Cast Blue Soul Manipulation',
+    'key.huntersgates.sans_v2.shortcut': 'Cast Shortcut',
+    'key.huntersgates.sans_v2.soul_restoration': 'Cast Soul Restoration',
+    'key.huntersgates.sans_v2.last_corridor': 'Cast Last Corridor',
+    'key.huntersgates.sans_v2.final_judgment': 'Cast Final Judgment',
+    'key.huntersgates.sans_v2.gaster_armageddon': 'Cast Gaster Armageddon',
+    'key.huntersgates.sans_v2.next_technique': 'Next technique for last power',
+    'key.huntersgates.sans_v2.previous_technique': 'Previous technique for last power',
+    'key.huntersgates.sans_v2.preset_1': 'Load Sans preset 1',
+    'key.huntersgates.sans_v2.preset_2': 'Load Sans preset 2',
+    'key.huntersgates.sans_v2.preset_3': 'Load Sans preset 3',
+    'key.huntersgates.sans_v2.preset_4': 'Load Sans preset 4',
+}
+
 PHASE6_LANGUAGE_KEYS = "asset-library/phase6-localization-keys.json"
 PHASE6_LANGUAGE_KEYS_SHA256 = "e4ad271b551a521802715e12530667608f84086df5425f7c22063ffe4eeb1ff2"
 
@@ -52,6 +72,7 @@ def verify_osteoforge_language(root):
         checked_hash(declared, PHASE6_LANGUAGE_KEYS_SHA256,
                      "Phase 6 localization key catalog integrity mismatch")
         expected.update(json.loads(declared)["keys"])
+        expected.update(SANS_V2_LANGUAGE)
     if len(data) > (65536 if has_phase6 else 2048):
         raise ValueError("Oversized Osteoforge localization")
 
@@ -68,6 +89,7 @@ def verify_osteoforge_language(root):
     except (UnicodeError, json.JSONDecodeError) as error:
         raise ValueError("Invalid Osteoforge localization") from error
     if (not isinstance(values, dict) or set(values) != expected
+            or has_phase6 and any(values.get(key) != value for key,value in SANS_V2_LANGUAGE.items())
             or any(not isinstance(value, str) or not value.strip()
                    or len(value) > (128 if key in OSTEOFORGE_KEYS else 256) or not value.isprintable()
                    for key, value in values.items())):

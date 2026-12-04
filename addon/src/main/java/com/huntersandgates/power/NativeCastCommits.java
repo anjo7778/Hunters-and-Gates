@@ -3,6 +3,7 @@ package com.huntersandgates.power;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.families.sans.SansBlasterProfiles;
 import com.huntersandgates.families.sans.SansSustainedProfiles;
+import com.huntersandgates.families.sans.SansV2BoneProfiles;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.platform.extensions.*;
 import com.huntersandgates.policy.*;
@@ -134,6 +135,7 @@ public final class NativeCastCommits {
         final List<Deferred> deferred=new ArrayList<>();
         final List<ProfileAllocation> profileAllocations=new ArrayList<>();
         final SansBlasterProfiles.Quote blasters;final SansSustainedProfiles.Quote refinement;
+        final SansV2BoneProfiles.Quote bones;
         final double sansRefinement;
         ProfileFunding profileFunding;
         final boolean funded,profiled;final int fixedPlayerMana;Funding funding;boolean open=true,profileCommitted;
@@ -145,8 +147,9 @@ public final class NativeCastCommits {
             funded=FamilyModules.requiresFunding(ability);
             refinement=payment==PaymentKind.PLAYER_MANA?SansSustainedProfiles.snapshot(actor,ability):SansSustainedProfiles.local(actor);
             blasters=payment==PaymentKind.PLAYER_MANA?SansBlasterProfiles.snapshot(actor,ability,refinement):SansBlasterProfiles.local(actor,ability);
-            profiled=payment==PaymentKind.PLAYER_MANA&&!funded&&(blasters.modified()||refinement.active());
-            fixedPlayerMana=payment!=PaymentKind.PLAYER_MANA?-1:quotedPlayerMana(actor,ability,blasters,refinement,profiled);
+            bones=payment==PaymentKind.PLAYER_MANA?SansV2BoneProfiles.snapshot(actor,ability):SansV2BoneProfiles.local(actor,ability);
+            profiled=payment==PaymentKind.PLAYER_MANA&&!funded&&(bones.modified()||blasters.modified()||refinement.active());
+            fixedPlayerMana=payment!=PaymentKind.PLAYER_MANA?-1:quotedPlayerMana(actor,ability,blasters,bones,refinement,profiled);
             audience=WATCHES.getOrDefault(level.getServer(),List.of()).stream()
                     .filter(w->w.live()&&w.source==actor&&w.session.equals(session)&&w.qualifies()).toList();
         }
@@ -174,6 +177,10 @@ public final class NativeCastCommits {
         var frame=current();return frame!=null&&frame.actor==actor&&frame.ability.id().equals(id)&&frame.open&&valid(frame)
                 ?frame.blasters:SansBlasterProfiles.local(actor,PowerCombat.operationAbility(id));
     }
+    public static SansV2BoneProfiles.Quote boneQuote(LivingEntity actor,String id){
+        var frame=current();return frame!=null&&frame.actor==actor&&frame.ability.id().equals(id)&&frame.open&&valid(frame)
+                ?frame.bones:SansV2BoneProfiles.local(actor,PowerCombat.operationAbility(id));
+    }
     public static SansSustainedProfiles.Quote refinementQuote(LivingEntity actor,String id){
         var frame=current();return frame!=null&&frame.actor==actor&&frame.ability.id().equals(id)&&frame.open&&valid(frame)
                 ?frame.refinement:SansSustainedProfiles.local(actor);
@@ -196,9 +203,9 @@ public final class NativeCastCommits {
     /** A new profile can allocate inert geometry during the native executor, then admit it only after actual payment and cooldown. */
     public static boolean stageProfile(LivingEntity actor,PowerEngine.StepLease lease,Entity entity,Runnable committed){
         if(lease==null||entity==null||committed==null||!lease.planningValid(actor))return false;
-        if(!lease.blasters().modified()&&!lease.refinement().active())return true;
+        if(!lease.bones().modified()&&!lease.blasters().modified()&&!lease.refinement().active())return true;
         var frame=current();
-        if(frame==null||!frame.profiled||!frame.open||!frame.executing||frame.actor!=actor||lease.blasters()!=frame.blasters
+        if(frame==null||!frame.profiled||!frame.open||!frame.executing||frame.actor!=actor||lease.blasters()!=frame.blasters||lease.bones()!=frame.bones
                 ||!valid(frame)||!lease.abilityId().equals(frame.ability.id())||frame.profileAllocations.size()>=64||entity.level()!=frame.level||entity.isRemoved())return false;
         frame.profileAllocations.add(new ProfileAllocation(lease,entity,committed));return true;
     }
@@ -248,20 +255,21 @@ public final class NativeCastCommits {
         int nativePrice=NativePercentRules.quote(HunterMana.maximum(actor),FamilyModules.nativeManaPercent(ability));
         return nativePrice>0?SansBlasterProfiles.weightedPrice(nativePrice,quote.entryPriceMultiplier()):nativePrice;
     }
-    private static int quotedPlayerMana(LivingEntity actor,PowerCatalog.Ability ability,SansBlasterProfiles.Quote blasters,
+    private static int quotedPlayerMana(LivingEntity actor,PowerCatalog.Ability ability,SansBlasterProfiles.Quote blasters,SansV2BoneProfiles.Quote bones,
                                        SansSustainedProfiles.Quote refinement,boolean profiled){
         return refinement.active()?refinement.admissionPercent()>0
                 ?NativePercentRules.quote(HunterMana.maximum(actor),refinement.admissionPercent()):HunterMana.cost(actor,AbilityCost.valueOf(ability.cost()))
                 :percentPriced(ability)?exactPrice(ability,actor,blasters):profiled
-                ?SansBlasterProfiles.weightedPrice(HunterMana.cost(actor,AbilityCost.valueOf(ability.cost())),blasters.entryPriceMultiplier()):-1;
+                ?SansBlasterProfiles.weightedPrice(HunterMana.cost(actor,AbilityCost.valueOf(ability.cost())),bones.modified()?bones.price():blasters.entryPriceMultiplier()):-1;
     }
     /** Read-only native quote for the next cast. It creates no frame, reservation, payment or entitlement. */
     public static int previewPlayerMana(ServerPlayer actor,PowerCatalog.Ability ability){
         if(actor==null||ability==null||!actor.server.isSameThread()||PowerCatalog.get().abilities().get(ability.id())!=ability)return -1;
         var refinement=SansSustainedProfiles.snapshot(actor,ability);
         var blasters=SansBlasterProfiles.snapshot(actor,ability,refinement);
-        boolean profiled=!FamilyModules.requiresFunding(ability)&&(blasters.modified()||refinement.active());
-        int quoted=quotedPlayerMana(actor,ability,blasters,refinement,profiled);
+        var bones=SansV2BoneProfiles.snapshot(actor,ability);
+        boolean profiled=!FamilyModules.requiresFunding(ability)&&(bones.modified()||blasters.modified()||refinement.active());
+        int quoted=quotedPlayerMana(actor,ability,blasters,bones,refinement,profiled);
         return quoted<0&&!percentPriced(ability)&&!profiled?HunterMana.cost(actor,AbilityCost.valueOf(ability.cost())):quoted;
     }
     public static int playerManaCost(Entity actor,int original){
@@ -368,7 +376,7 @@ public final class NativeCastCommits {
                 &&depth<MAX_DEPTH?new Frame(player,ability,holder(player),null,PaymentKind.PLAYER_MANA):null;
         // Even an unsupported/refused nested cast must hide its parent's context.
         if(frame==null){var hidden=CALLS.get();CALLS.set(new ArrayDeque<>());try{return original.call(actor,name);}finally{CALLS.set(hidden);}}
-        if(!frame.blasters.eligible(frame.actor)||!frame.refinement.mayBegin(frame.actor)||frame.profiled&&HunterMana.isFree(frame.actor)||!exactManaReady(frame))return false;
+        if(!frame.bones.eligible(frame.actor)||!frame.blasters.eligible(frame.actor)||!frame.refinement.mayBegin(frame.actor)||frame.profiled&&HunterMana.isFree(frame.actor)||!exactManaReady(frame))return false;
         return invoke(frame,()->original.call(actor,name));
         }finally{if(depth==0)DEPTH.remove();else DEPTH.set(depth);}
     }
@@ -444,7 +452,7 @@ public final class NativeCastCommits {
                 com.huntersandgates.citylife.TrainingService.executed(frame.actor,frame.ability);
             // Funded plans produce no cast cosmetics before payment. Commit
             // observers still run first, before any optional feedback callback.
-            if(frame.funded&&valid(frame)&&frame.funding!=null&&frame.funding.active()){
+            if(valid(frame)&&(frame.profileCommitted||frame.funded&&frame.funding!=null&&frame.funding.active())){
                 if(!frame.ability.family().equals("sans"))FamilySounds.cast(frame.actor,frame.ability.family());
                 FamilyModules.afterExecution(frame.actor,frame.ability);
             }

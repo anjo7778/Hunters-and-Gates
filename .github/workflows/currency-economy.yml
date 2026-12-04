@@ -216,5 +216,14 @@ jobs:
             test-results/currency/legacy-weapon-funds/
             addon/build/gametest-food-world/gametest-results.xml
             addon/build/gametest-food-world/legacy-currency-runtime.json
+            addon/build/modern-native-evidence/full-treasury-npc-failure.json
+            addon/build/modern-native-evidence/full-treasury-player-failure.json
+            addon/build/modern-native-evidence/without-society-treasury-npc-failure.json
+            addon/build/modern-native-evidence/without-society-treasury-player-failure.json
+            addon/build/modern-native-evidence/other-treasury-npc-failure.json
+            addon/build/modern-native-evidence/other-treasury-player-failure.json
+            addon/build/modern-native-evidence/full-treasury-npc-damage-trace.json
+            addon/build/modern-native-evidence/without-society-treasury-npc-damage-trace.json
+            addon/build/modern-native-evidence/other-treasury-npc-damage-trace.json
           if-no-files-found: warn
           retention-days: 14

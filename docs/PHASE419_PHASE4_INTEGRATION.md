@@ -333,6 +333,76 @@ Linux/Windows acquisition and six-cut restart checks; these do not explain the
 older custody timeout or qualify this later edited source. The corrected
 transaction checks and injected observer require fresh complete hosted acceptance.
 
+### NPC-first pickup correction after `88998fed`
+
+The Linux preflight on `88998fed` passed exact-source compilation, ordinary unit
+tests, the original God acquisition and all 55 native workshop cases, including
+the real funded spear/Tanker resale control. Its separate fresh NPC acquisition
+failed in the original 4,000-tick post-discovery bound. The four retained custody
+snapshots identify the failed branch as original core escrow, before any return
+portal query. The exit remained ticketed, entity-loaded and entity-ticking; the
+original raid body remained alive and loaded.
+
+At the first snapshot, the NPC's entity tick was 2,404 and the original drop was
+two ticks old with its normal pickup delay. Later snapshots show that drop
+discarded at age 10, one core in the nearby test player's inventory, and no NPC
+escrow. The unchanged NPC collection hook runs on each twentieth body tick.
+Vanilla player pickup checks its expanded physical bounding box every ordinary
+tick after the original ten-tick item delay. The fixture had left the player
+about one block from the drop after assisting in combat, so the player could
+collect it before the NPC's next normal opportunity. The retained nonempty stack
+on the discarded entity also matches vanilla's post-pickup count restoration.
+This explains this source's observed failure; the older Windows timeout lacked
+the corresponding fields and is not retroactively attributed to this cause.
+
+The fixture now keeps the same unmounted player outside the original core's
+actual pickup volume while its original delay is active. It selects from eight
+bounded points in the existing room, requiring collision-free space, a loaded
+and ticking chunk, separation of the translated pickup box from the actual item
+box, and a distance of at most four blocks from both the player and the drop.
+The existing one-step party navigation helper performs the move and preserves
+the original live body and party. The original code then positions that same
+NPC at the unchanged drop and waits for production entity-tick collection.
+
+If the player already owns the core, or overlapping pickup geometry is first
+encountered after the delay expires, the fixture fails explicitly. It never
+repairs lost custody. The original drop, delay, every-twentieth-tick collection,
+copied-drop and missing-roster negatives, inventory and escrow ownership checks,
+4,000-tick stage bound, sixteen-ticket cap and four-block navigation bound remain.
+There is no direct successful collection, inventory grant, pickup suppression,
+game-mode change or production edit. The narrow Java 21 API compile passed.
+
+The first focused native run of this correction then failed at the unchanged
+4,000-tick custody bound. All four new snapshots showed zero player-owned cores
+and the original loaded drop surviving to age 4,001 with its pickup delay expired.
+The living original NPC remained beside the drop, but no escrow was created.
+The original verifier correctly rejected the failed native XML. Its separate
+source manifest check authenticated 3,047 source/resource files and 3,371 compiled
+classes. This resolves the observed player race in that run and leaves another
+collection refusal to diagnose; it is not successor acceptance.
+
+The failed-source artifact, original message, all four snapshot observations and
+correction scope are retained in [the NPC pickup failure record](verification/food-credits-native-88998.json).
+
+### Babylon NPC projectile fixture after `88998fed`
+
+The original hosted failure remains recorded against head `88998fed9c189b44e495499c766c185612b13a63`, tested merge `96f8c28b2d83473bb9a2912013f986d301998204`, Powers run `47275474487`, and legacy job `144848186785`. Its 1,122-case XML has one failure: the original Babylon NPC predicate required both a positive Treasury hit count and reduced target health. The target fell from 500 to 487.98077, but hits remained zero and the controller was discarded at age 20 after one volley. The recovered original terminal trace shows 16 retired published channels and live, loaded actor/target bodies. It does not retain the earlier damage-event order or prove which source caused that health loss.
+
+Two focused local comparisons kept the full native dependency profile, the original single family case, native actor AI, and the 85-tick predicate:
+
+| Comparison | Observed native damage | Original verdict |
+| --- | --- | --- |
+| Original geometry, read-only observer | One Mage incoming 10 at age 26 with zero initial iframes; one Post damage 9.84; Treasury hits 1. No melee or other-source events. | Passed, 3.888 seconds. |
+| Temporary controlled melee before the volley | One deliberate original `HunterEntity.doHurtTarget` at age 15 returned true: incoming 13.094657, Post damage 12.885142, iframes 0 to 20. All 16 subsequent Mage-10 attempts at ages 18–20 had iframes 17/16/15, no cooldown bypass, no cancellation, and no Mage Post damage. | Failed the unchanged original predicate, 2.176 seconds: hits 0, health 487.11487, controller removed at age 20. |
+
+The second comparison retained 19 events with no drops, observer errors, or other damage sources. Its later natural melee attempt at elapsed tick 21 was also rejected; only one action was deliberately invoked. Together with the pinned native damage implementation, this establishes that real melee can consume the projected volley through normal invulnerability frames. It reproduces the hosted failure shape, but does not retrospectively identify the hosted damage writer.
+
+The proposed 18-line correction qualifies the existing suspended target for this NPC crossfire fixture by placing that same body six metres higher before the native cast. It checks the complete body against the original arena, native loading/ticking and collision state, width-derived melee separation, the authored projectile range, exact loaded identity, native target eligibility, and actual line of sight. It changes no health, iframes, AI, resources, native damage behavior, timing, or original assertion. The deliberate counterexample action is absent.
+
+The proposal passed a narrow Java 21 API compile in 2.141 seconds with six class outputs and no diagnostics, using the unchanged probe interface, authenticated current production JAR, and the same 159 cached classpath entries. This verifies source/API compatibility only. A native run of the geometry proposal and eventual exact-source hosted acceptance remain separate requirements.
+
+Evidence identities: positive trace `4f26556cd6e6a8f41795ed057c40d3c1c68c1cb5a5e0ba6e7729007b73992542`; controlled trace `2d73d4e2a1384c8ff32a3bec61a0707357032afa243155806e5184c407f5ac7a`; controlled XML `1b627a68a3ab3858b61c86cd6cb499912e27d468ed44c6af386743f6626dd58a`; proposed holder SHA256 `3914fe7ce9b03ed02447be709ea4265daedcd1d194d6d6e0306ad63083ebdd8e`.
+
 ### Historical local observations before the preceding hosted run
 
 Before the accepted Phase 6 merge, the main/client/focused-native source sets compiled. The focused build

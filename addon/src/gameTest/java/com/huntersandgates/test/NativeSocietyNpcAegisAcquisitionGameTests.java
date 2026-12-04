@@ -612,6 +612,42 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
+        void keepPlayerClearOfOriginalCore(ItemEntity drop)throws Exception{
+            helper.assertTrue(hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0,
+                "The original NPC-first core has not already entered the player's inventory; custody is never repaired");
+            if(drop.isRemoved())return;
+            helper.assertTrue(!hunter.player.isPassenger(),"Original NPC-first pickup uses the entrant's actual unmounted pickup volume");
+            // Player.aiStep scans this actual volume every tick. The unchanged
+            // original drop delay is ten ticks, while production NPC escrow
+            // runs every twentieth body tick. Clear the entrant during that
+            // delay instead of leaving the melee partner in competing reach.
+            var pickup=hunter.player.getBoundingBox().inflate(1,.5,1);
+            if(!pickup.intersects(drop.getBoundingBox()))return;
+            helper.assertTrue(drop.hasPickUpDelay(),
+                "Player pickup clearance precedes expiry of the original delay: player="+hunter.player.position()
+                    +" drop="+drop.position()+" age="+drop.tickCount+" bodyTick="+raidBody.tickCount);
+            var before=hunter.player.position();
+            var candidates=new ArrayList<Vec3>();
+            for(var offset:List.of(new Vec3(3,0,0),new Vec3(-3,0,0),new Vec3(0,0,3),new Vec3(0,0,-3),
+                    new Vec3(2,0,2),new Vec3(-2,0,2),new Vec3(2,0,-2),new Vec3(-2,0,-2))){
+                var position=new Vec3(drop.getX()+offset.x,before.y,drop.getZ()+offset.z);
+                if(position.distanceToSqr(before)>16||position.distanceToSqr(drop.position())>16
+                        ||!lair.bounds().contains(BlockPos.containing(position)))continue;
+                var moved=hunter.player.getBoundingBox().move(position.subtract(before));
+                if(moved.inflate(1,.5,1).intersects(drop.getBoundingBox())||!dungeon.noCollision(hunter.player,moved))continue;
+                long chunk=new ChunkPos(BlockPos.containing(position)).toLong();
+                if(dungeon.areEntitiesLoaded(chunk)&&dungeon.isPositionEntityTicking(BlockPos.containing(position)))candidates.add(position);
+            }
+            var clear=candidates.stream().min(java.util.Comparator.comparingDouble(position->position.distanceToSqr(before)))
+                .orElse(null);
+            helper.assertTrue(clear!=null&&moveWithinOriginalParty(clear),
+                "An original ready collision-free room point clears player pickup in one existing bounded party step: player="
+                    +before+" drop="+drop.position()+" age="+drop.tickCount);
+            helper.assertTrue(!hunter.player.getBoundingBox().inflate(1,.5,1).intersects(drop.getBoundingBox())
+                    &&dungeon.noCollision(hunter.player,hunter.player.getBoundingBox())
+                    &&lair.bounds().contains(hunter.player.blockPosition())&&raidBody.distanceToSqr(drop)<=16,
+                "Actual player pickup volume is disjoint from the unchanged original core, with its exact admitted body within four blocks");
+        }
         @Override boolean afterDrops(long now)throws Exception{
             if(custodyDiagnosticStarted<0)custodyDiagnosticStarted=System.nanoTime();
             if(now-stageTick>=4000)custodySnapshot(now,true);
@@ -638,6 +674,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
                         "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
                 }
+                keepPlayerClearOfOriginalCore(drop);
                 raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
                 core=commerce.lot(originalDrop);
                 if(core==null){observeCustodyWait("original_core_escrow",now);return false;} // The production native entity tick performs collection.

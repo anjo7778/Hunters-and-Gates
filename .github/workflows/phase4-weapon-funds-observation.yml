@@ -32,10 +32,18 @@ jobs:
       - name: Observe only the original failed X-grade Tanker case
         continue-on-error: true
         run: python diagnostics/phase4-weapon-funds/run.py focused
-      - name: Observe the same unchanged assertion in the original full native context
+      - name: Observe eight fixed original X-grade Tanker scenarios
         if: always() && steps.deps.outcome == 'success'
         continue-on-error: true
-        run: python diagnostics/phase4-weapon-funds/run.py full
+        run: python diagnostics/phase4-weapon-funds/run.py repeated
+      - name: Reject any continued failed native observation
+        if: always() && steps.deps.outcome == 'success'
+        shell: python {0}
+        run: |
+          import json
+          from pathlib import Path
+          records=[json.loads((Path('test-results/weapon-funds-observation')/mode/'result.json').read_text(encoding='utf-8')) for mode in ('focused','repeated')]
+          assert all(r['exit_code']==0 and r['native_pass'] for r in records), 'Original native failure retained; inspect records'
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:

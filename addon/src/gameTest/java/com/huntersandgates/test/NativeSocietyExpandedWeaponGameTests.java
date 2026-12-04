@@ -47,6 +47,17 @@ import net.solocraft.entity.HunterEntity;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyExpandedWeaponGameTests {
+    /** Eight fixed original scenarios, observation only; ordinary registration is unchanged. */
+    @net.minecraft.gametest.framework.GameTestGenerator
+    public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> observedXGradeTankerRepeats(){
+        if(!"^huntersgates:observed_xaxe_repeat_".equals(System.getProperty("huntersgates.gameTestFilter","")))return List.of();
+        var tests=new java.util.ArrayList<net.minecraft.gametest.framework.TestFunction>();
+        for(int index=0;index<8;index++)tests.add(new net.minecraft.gametest.framework.TestFunction("observed_xaxe_repeat_"+index,
+                "huntersgates:observed_xaxe_repeat_"+index,"huntersgates:empty",800,0,true,
+                NativeSocietyExpandedWeaponGameTests::nativeTankerUsesPaidWornXGradeBattleaxeWithoutRankGrant));
+        return tests;
+    }
+
     @GameTest(template = "empty", batch = "native_axe_fighter_d", timeoutTicks = 800)
     public static void nativeFighterUsesPaidWornBattleaxeWithoutReplacingItsCustody(GameTestHelper helper) {
         run(helper, "argentite_battleaxe", "Fighter");

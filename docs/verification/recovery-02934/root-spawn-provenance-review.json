@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "source_base": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+  "proposal_tree": "beec81633f001c7f84a18085a67f8809fb6cb55c",
+  "reviewer": "root",
+  "review_kind": "independent_static_source_review",
+  "files": [
+    {
+      "name": "NpcNativeSpawnProvenanceObservation.java",
+      "sha": "5d975027cf9dc83bb16e678b0020fdd1cdecca75"
+    },
+    {
+      "name": "NpcNativeAbilitySpawnObservationMixin.java",
+      "sha": "f4b962ccf20ade0682370a07cb07bf7858788f66"
+    },
+    {
+      "name": "huntersgates.game_test.diagnostic.mixins.json",
+      "sha": "1c2188f51e95117ed257ac2cc2187efeb3a1a29d"
+    }
+  ],
+  "git_blob_hashes_recomputed": true,
+  "approved": true,
+  "findings": [
+    "Each original native insertion is called once with the same receiver/child and original caster argument observed.",
+    "Original primitive return and same original Throwable are preserved; observation hook failures do not replay or replace the operation.",
+    "Exact original level/thread, immutable captured native origin, identity maps and bounded observed parent chains prevent UUID replacement/proximity authorization.",
+    "Successful original insertion is distinct from an attempt, false return and throw.",
+    "The fixture must additionally validate captured root origin against the actual original instance/encounter/marker.",
+    "Errors and overflow make future lookups fail closed; map/chain/attempt and 64-KiB output bounds remain explicit.",
+    "No native tags, health, AI, target, insertion, authority or production metadata are written."
+  ],
+  "limits": [
+    "No post-outage local Java compilation; hosted compilation and both native target injections remain required.",
+    "Focused mixin JSON must be unioned with later Arsenal/Rain entries in final composition."
+  ]
+}

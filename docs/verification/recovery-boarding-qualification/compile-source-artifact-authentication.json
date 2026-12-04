@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "kind": "authenticated_compile_only_source_bound_job_log",
+  "head": "b0de2a7688a0a0d3848fc5a9be5040220109ecab",
+  "tree": "e77486c2c87dff204ea3e48e9ab86d5a9c629bf7",
+  "run_id": 47354496982,
+  "attempt": 1,
+  "job_id": 145115306470,
+  "event": "push",
+  "head_branch": "diagnostic/food-credits-boarding-compile-20261204",
+  "workflow_blob": "f2c87d62235fd26ec820daafa3ba69a7a66672a5",
+  "source_manifest": {
+    "source_commit": "b0de2a7688a0a0d3848fc5a9be5040220109ecab",
+    "source_tree": "e77486c2c87dff204ea3e48e9ab86d5a9c629bf7",
+    "files": 27
+  },
+  "controls": {
+    "schema": 1,
+    "kind": "boarding_compile_validator_controls",
+    "source_commit": "b0de2a7688a0a0d3848fc5a9be5040220109ecab",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "scope": "Synthetic validator controls; not native or network execution evidence."
+  },
+  "outputs": {
+    "source_commit": "b0de2a7688a0a0d3848fc5a9be5040220109ecab",
+    "available_pins": 25,
+    "compiled_top_level_classes": 10,
+    "provider_upstream": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+    "native_execution_requested": false,
+    "mixin_runtime_application_verified": false
+  },
+  "retention": {
+    "schema": 1,
+    "kind": "boarding_compile_retention",
+    "source_commit": "b0de2a7688a0a0d3848fc5a9be5040220109ecab",
+    "scope": "Compile-only source/linkage and synthetic verifier controls; no native mixin application or gameplay acceptance.",
+    "outcomes": {
+      "SOURCE_OUTCOME": "success",
+      "CONTROLS_OUTCOME": "success",
+      "DEPENDENCIES_OUTCOME": "success",
+      "COMPILE_OUTCOME": "success",
+      "OUTPUTS_OUTCOME": "success"
+    },
+    "receipts": [
+      {
+        "path": "source.json",
+        "status": "retained",
+        "size": 7190,
+        "sha256": "cfe9f2b8cf929cbec16295f3e616967d08193bee683f8a3bb43fc5f3f3e8428f"
+      },
+      {
+        "path": "validator-controls.json",
+        "status": "retained",
+        "size": 334,
+        "sha256": "66509776ced04d155e561e4c38f21cff1e28292c1a8caf198bdaafa2a2741d02"
+      },
+      {
+        "path": "compiled.json",
+        "status": "retained",
+        "size": 9631,
+        "sha256": "c9e6bfe79e0bc1f147385e4c0aac04b9ca52d19fc2f91c759f396d612fcdd30d"
+      }
+    ],
+    "compile_log": {
+      "status": "bounded_scrubbed_tail",
+      "original_bytes": 66733,
+      "retained_bytes": 66733,
+      "sha256": "bac5ab5a843881f2bc73bf7919e733a1c7fc1066cdfd18baad9f5c3e2e6485b6",
+      "overlong_lines_omitted": 0
+    },
+    "limits": {
+      "json_files": 4,
+      "json_file_bytes": 65536,
+      "log_files": 1,
+      "log_file_bytes": 2097152,
+      "max_files": 5,
+      "max_total_bytes": 2359296
+    }
+  },
+  "job_log": {
+    "size": 143104,
+    "sha256": "9cca48fe71c45b16963b08c98a02b1dd5666d1f48efa094d8a3c3e0d87199eb3"
+  },
+  "artifact": {
+    "id": 15851338628,
+    "name": "food-credits-boarding-compile-b0de2a7688a0a0d3848fc5a9be5040220109ecab",
+    "size_in_bytes": 12900,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15851338628",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15851338628/zip",
+    "expired": false,
+    "created_at": "2026-12-04T14:32:34Z",
+    "expires_at": "2026-12-18T14:32:33Z",
+    "updated_at": "2026-12-04T14:32:34Z",
+    "digest": "sha256:854ea550643337fbf10c2ea312c7111c40b24428bda7c26a256f53be9f5c552d",
+    "workflow_run": {
+      "id": 47354496982,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/food-credits-boarding-compile-20261204",
+      "head_sha": "b0de2a7688a0a0d3848fc5a9be5040220109ecab"
+    }
+  },
+  "limits": {
+    "local_zip_download": false,
+    "independent_zip_digest_replay": false,
+    "individual_compiled_class_hashes_replayed_locally": false,
+    "native_mixin_application": false,
+    "full_journey_acceptance": false
+  },
+  "conclusion": "Original prelaunch compiles successfully,12 validator controls execute/pass, hosted exact source/pin/ten-class/resource/clean-provider authenticator succeeds. Native application remains unqualified.",
+  "build": {
+    "outcome": "success",
+    "duration": "2m39s",
+    "compiler_errors": 0,
+    "control_duration_seconds": 0.035
+  },
+  "prepared_from_source_files": 27
+}

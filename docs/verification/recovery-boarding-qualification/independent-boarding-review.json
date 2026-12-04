@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "kind": "independent_actual_native_boarding_rejection_static_review",
+  "verdict": "approved_for_hosted_compile_and_original_complete_journey_qualification",
+  "base_tree": "e68feb3d23a84e783235afe5330127ef37be8a9d",
+  "candidate_tree": "3814151415a07a1e8974de4e0cedf06e338d5f4a",
+  "changed_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+      "after": "0e29116ca272d84351c3d9205a76e6a4403bb88b",
+      "mode": "100644"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "before": "9643faa6118ea19c90781f4d4ae31dfdd8fd5137",
+      "after": "d1accebc6285489b419e07f9eb1afdbe7b684942",
+      "mode": "100644"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/ModernRuntimeCostMixinPlugin.java",
+      "before": "dc07b1433578e932b3666ce11b51cbd797c8a574",
+      "after": "e71884898217297e76aad53526977df49bccf792",
+      "mode": "100644"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingClientObservationMixin.java",
+      "after": "69eec053d46aeade19283af43001978648700ac6",
+      "mode": "100644"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingGuardObservationMixin.java",
+      "after": "4b92c5ea8a2da18b27b2bfb316aeef04e1c5b9a2",
+      "mode": "100644"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingMovementObservationMixin.java",
+      "after": "70919fb5b44d43d9e9faaa239c2c509caf9d946b",
+      "mode": "100644"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingNetworkObservationMixin.java",
+      "after": "5d254a5700a9f32372e3ed3681909e67a7cb9fec",
+      "mode": "100644"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingPacketObservationMixin.java",
+      "after": "961ce48d85d7f8cc441c64df58809f91c83f7844",
+      "mode": "100644"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingPositionObservationMixin.java",
+      "after": "f23d0018323a03a39a28fb328d223cbd5c54cf8f",
+      "mode": "100644"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeBoardingTeleportAckObservationMixin.java",
+      "after": "7094402d1e56313af90b7c09d0fbaffeb1447b41",
+      "mode": "100644"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.modern_cost.mixins.json",
+      "before": "c43e160500045f0630955c6106db76cd3641bf2b",
+      "after": "ca420ff9939fe786d902891c4c7eed58b4d940b3",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_native_boarding_rejection.py",
+      "after": "99984e772e737df3398bb5d06356797d4d0f4ac1",
+      "mode": "100644"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "before": "5859da6dfb94583505de733adb4b147f4972c366",
+      "after": "b9ebcc11f454df851c1175e49684d22fadad6f3d",
+      "mode": "100644"
+    },
+    {
+      "path": "tools/verify_native_boarding_rejection.py",
+      "after": "5d3b7f3db94db53b16a59f0b3fe0ed1b4b3483f3",
+      "mode": "100644"
+    }
+  ],
+  "contract": {
+    "blob": "09f9c1a9cc294feafe8c30162f535dd52417ef9f",
+    "run_id": 47347437213,
+    "identity": {
+      "bytes": 15908,
+      "sha256": "29005bddf386e585c800b1cd56c99edc769271018f4b7c1225591715325ce4b1",
+      "git_blob": "09f9c1a9cc294feafe8c30162f535dd52417ef9f",
+      "sha1": "fe34817f62e2ab77c065fd3210d9aaef3af2f0f4"
+    }
+  },
+  "primary_sources": [
+    {
+      "path": "MtrTicketGuard.java",
+      "blob": "99600a01cc8d13634f51f2ed4f43ae3cec23ca44"
+    },
+    {
+      "path": "TransportPassengerNetwork.java",
+      "blob": "76e8abb7fc1bc643b2422647623acca755c2dcce"
+    },
+    {
+      "path": "TransportPassengerClient.java",
+      "blob": "b9be6ffae6c5997824d01e643d895f432abbd769"
+    },
+    {
+      "path": "MtrClientBoardingMixin.java",
+      "blob": "3010fad8e001083c9c93fe3e4393979ba2c46c61"
+    },
+    {
+      "path": "MtrPassengerPacketMixin.java",
+      "blob": "1ecaab79114e9671fc0f0f407baf9e2798333c62"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "blob": "f0305bcb2ff29bc0d58231bc2a04ec1b9a397f96"
+    },
+    {
+      "path": "RenderedModernWorldSmoke.java",
+      "blob": "88fa9927d5522bc83e7281178e65fc33ee4a7ba9"
+    }
+  ],
+  "findings": [
+    "Exactly 14 file deltas on the supplied e68 tree; no removed entry or production-source change in this proposal.",
+    "All 1204 original RenderedModernTransitJourneys lines are retained in order; the candidate adds exactly 23 lines, including five ordinary control steps after the first original train arrival screenshot and failure-observation cleanup.",
+    "The driver starts with the exact original arrived ticket, player and native body at its open destination platform. It only aims and presses ordinary movement keys for re-entry; it does not invoke a native mount, construct/send a riding packet, install a receiver, relocate the player or mutate tickets/funds.",
+    "The seven test-only mixins delegate each wrapped original call once with unchanged operands and propagate the original return. The native startRiding, sendUpdate, canMountOn and scheduleMovePlayer descriptors match the authenticated pinned contract. Owned source contains the single selected rejection teleport, exit, stopRiding, replay-clear and BiConsumer.accept callsites, with require/allow=1 on operation selectors.",
+    "The observer binds actual native request contents to the original player/vehicle/siding, retains pre-registration admission/rejection facts, witnesses the registered rejection receiver on the current client connection, and correlates original mountBlocked true with the same original canMountOn false return.",
+    "Actual vanilla client packet application and server-received matching teleport acknowledgement are retained; correction operands must equal the authoritative position at the original server call. No free destination exit is accepted.",
+    "Original ticket equality, the complete original player-ticket set, zero active trips, original wallet, exact native body reference, native unregistration and movement flags are verified on the original server player before completion. The wallet is the same native PlayerGuildFunds authority already used by this unchanged full-journey profile.",
+    "Fixed-kind first/last facts and a 48-row tail are retained under a 65536-byte ceiling. Observation RuntimeExceptions are recorded as errors; strict completion rejects errors, incomplete stages, duplicate mounts and any server exit call. Failure cleanup stops existing movement controls, retains an incomplete receipt and releases the active holder.",
+    "The reader is added to the original full journey verifier after its unchanged foundation, paid-leg and screenshot checks. It binds source, original ticket/body/platform/owner/post-fare wallet, exact five added step order, real wire stage order, matching connection/teleport identity, same-call native remount denial within the unchanged 3-second window, and bounded counts/retention.",
+    "The 12 synthetic validator controls cover absence, foreign source/owner/body/ticket/wallet, authority mutation, fake/missing wire stages, native remount/replay predicates, correction/ack mismatch, reordered steps, incomplete/error/count states, timer substitution and oversized/nonfinite data. They were read, not executed.",
+    "Modern workflow default checkout and GITHUB_SHA identify the same tested checkout used by its existing strict verifier; no NPC-specific head-versus-merge source-label mismatch exists in this candidate.",
+    "Existing 75-minute fixture, 240-second ordinary step, 78-minute native process, 90-minute job, original dwell and 3-second revocation policy remain unchanged. Mixin applicability keeps the existing modernSmoke plus Society gate and adds the MTR-presence guard for the new entries."
+  ],
+  "concrete_blockers": [],
+  "limits": [
+    "No Java compilation, Python test execution, native/client run, artifact replay or workflow dispatch was performed in this review; executor is unavailable.",
+    "Actual Mixin linkage and ordering of the test wrappers around the production wrapper/cancellable injections must be established by the original hosted complete journey. Static priority/descriptor review is not runtime proof.",
+    "This approves the supplied proposal for qualification only. It does not change the frozen 2abc 28-job result or carry any diagnostic acceptance forward."
+  ]
+}

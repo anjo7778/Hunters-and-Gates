@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "pinned_mtr_lifecycle_evidence_binding",
+  "run_id": 47336857381,
+  "job_id": 145054335349,
+  "attempt": 1,
+  "workflow_commit": "64a11b75ffc6696b7f3c3a1723e5e4270e6f4fbf",
+  "workflow_tree": "eda31a8663517f9eed169d2bb4f41cab030b1328",
+  "workflow_path": ".github/workflows/food-credits-mtr-lifecycle-contract.yml",
+  "workflow_blob": "499bdf784f0c774170ccecac6fdc4c2d2a7ed56b",
+  "source_commit": "3c2b18052fe1e69a49f22536bf0b985fea2ffc71",
+  "source_tree": "5731521ef56f23307d6c67cf9fff1acc07b3e021",
+  "conclusion": "success",
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47336857381/job/145054335349",
+  "started_at": "2026-12-04T12:43:18Z",
+  "completed_at": "2026-12-04T12:43:36Z",
+  "summary_bytes": 65358,
+  "summary_sha256": "78f90956654560c1f8b44f8c60821f560429dd519c55dec1c99ba6db2b1762b4",
+  "log_bytes": 108219,
+  "log_sha256": "95516663cbcec210a6bcc70a6e7cf9f2d5efa7dbca29f6bacd0e22e743dbefbe",
+  "artifact": {
+    "id": 15840094142,
+    "name": "mtr-lifecycle-contract-64a11b75ffc6696b7f3c3a1723e5e4270e6f4fbf",
+    "size": 36119,
+    "api_sha256": "a3ec86f0bc282cc067712c96531bb60aaf6dad139d6ce58f8ee753c22565b713",
+    "archive_downloaded_locally": false,
+    "archive_rehashed_locally": false
+  },
+  "jar_identity": {
+    "projectID": 266707,
+    "fileID": 8371973,
+    "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "url": "https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar",
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "size": 110673298,
+    "side": "both",
+    "actual_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "actual_size": 110673298
+  },
+  "classes": {
+    "org.mtr.core.simulation.Simulator": {
+      "entry": "org/mtr/core/simulation/Simulator.class",
+      "bytes": 28207,
+      "sha256": "a3127b0d381fcf059915914f6e77091e7cfbb13d4a57584492c92de82ee3464b",
+      "javap_sha256": "e904b16737ffbc57017ccd0dd8b8e4b753650de979d794598293d1405dbbeb16",
+      "javap_bytes": 78584
+    },
+    "org.mtr.core.data.Data": {
+      "entry": "org/mtr/core/data/Data.class",
+      "bytes": 21655,
+      "sha256": "8d7c84e44ff48bd8e4351e114ccd81833787050333ff02fe79091a7df8f48989",
+      "javap_sha256": "ba19125d4381c6f2e244baf3db1d3b44a365a0e6dc2cb77fe16ac30fd4d54452",
+      "javap_bytes": 60551
+    }
+  },
+  "source_hashes_independently_compared": [
+    "addon/dependencies.lock.json",
+    "docs/release-candidates/0.6.0-alpha.4/pack.lock.template.json",
+    "tools/packlib.py",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+    "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrServerClockMixin.java"
+  ],
+  "findings": [
+    {
+      "method": "Simulator.stop()V",
+      "bytecode": "aload_0; iconst_0; invokevirtual save:(Z)V; return",
+      "conclusion": "The method itself delegates save(false); no stop flag, thread shutdown, collection clear or tick occurs directly."
+    },
+    {
+      "method": "Simulator.tick(J)V",
+      "conclusion": "Sets this.lastMillis from getCurrentMillis, adds the supplied quantum to this instance, then processes this instance's vehicle positions, rails, depots, sidings, clients and queues. No stopped/running guard occurs in the complete method."
+    },
+    {
+      "method": "Simulator constructor",
+      "conclusion": "Allocates its clients, directions finder, queues and vehicle-position caches; creates file loaders, invokes sync and restores Settings.lastSimulationMillis. The complete constructor contains no tick or scheduler/thread start call."
+    },
+    {
+      "method": "MtrServerClockMixin",
+      "conclusion": "The exact source injects at public tick() HEAD, delegates private tick(50) and cancels original wall-clock catch-up only when threaded simulation is disabled."
+    }
+  ],
+  "limits": [
+    "This is static binary contract evidence, not observation of the failing AIR return state.",
+    "save(false) delegates helpers and FileLoader; complete side effects of those unlogged methods are not established by the visible subset.",
+    "The direct superclass and some optional helpers were retained in the hashed hosted artifact but omitted from the bounded job-log JSON. The mandatory Simulator constructor/stop/both tick methods are complete.",
+    "Artifact metadata digest is retained; no local ZIP replay occurred while executor is unavailable.",
+    "No new native test, simulator instance, mutation or retry was performed."
+  ]
+}

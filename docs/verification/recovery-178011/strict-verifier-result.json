@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-12-04T11:41:07.709232+00:00",
+  "completed_at": "2026-12-04T11:42:11.278774+00:00",
+  "command": [
+    "python",
+    "-B",
+    "/tmp/hg-train-ci-source-17801151/tools/verify_modern_journeys.py",
+    "--evidence",
+    "/tmp/hg-train-178011-ci-evidence/artifact-15837606738/extracted",
+    "--expected-source",
+    "17801151356457721a21fdf37fe162fc7c46aca2",
+    "--expected-seed",
+    "24"
+  ],
+  "returncode": 0,
+  "verifier_sha256": "0cbf9cd81e2513f5729a5671ed5f08ae65dec35fa332ed16fa717436724ac175",
+  "source_head": "17801151356457721a21fdf37fe162fc7c46aca2",
+  "source_tree": "88f6612240e4fc5cb425b591ec8dafb095ec2420",
+  "source_clean_after": true,
+  "stdout": "{\n  \"source_commit\": \"17801151356457721a21fdf37fe162fc7c46aca2\",\n  \"seed\": 24,\n  \"facilities\": 8,\n  \"identities\": {\n    \"roads\": \"3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95\",\n    \"construction\": \"096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0\",\n    \"rail\": \"9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345\",\n    \"cities\": \"22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882\",\n    \"facilities\": \"f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19\"\n  },\n  \"native_vehicles\": 5,\n  \"checks\": 1376,\n  \"runtime_cost\": {\n    \"server_ticks\": 62348,\n    \"transport_passes\": 62251,\n    \"returned_work_items\": 202729,\n    \"resource_samples\": 3120,\n    \"sampled_chunk_holders_max\": 5894,\n    \"sampled_visible_entities_max\": 82,\n    \"sampled_jvm_heap_used_max_bytes\": 8337342816,\n    \"sampled_jvm_heap_committed_max_bytes\": 8589934592,\n    \"server_tick_mean_nanos\": 14194970.036408545,\n    \"server_tick_max_nanos\": 38432054505\n  },\n  \"screenshots\": 58,\n  \"passenger_journeys\": 7,\n  \"native_legs\": 6,\n  \"owned_original_frames\": 6,\n  \"owned_private_aircraft\": 3,\n  \"piloted_private_flights\": 2,\n  \"road_navigation_verified\": true\n}\n",
+  "stderr": ""
+}

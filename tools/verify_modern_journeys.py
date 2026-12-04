@@ -19,6 +19,7 @@ from uuid import UUID
 import verify_modern_smoke as foundation
 import verify_native_timetable
 import verify_air_timetable
+import verify_native_boarding_rejection
 from verify_city_smoke import _capture, _invalid_constant, _read_file, _unique_object, digest, finite_vector, integer, mapping, require
 
 MODELS = {
@@ -533,6 +534,7 @@ def verify(evidence=foundation.EVIDENCE, expected_source=None, expected_seed=24,
                 "A required native journey capture is absent or shows the wrong surface: " + name)
         require(result["checks"].count(name + " screenshot captured") == 1, "Required native capture is missing from completed steps: " + name)
     facts.update(journey_facts)
+    facts.update(verify_native_boarding_rejection.validate(result))
     return facts
 
 

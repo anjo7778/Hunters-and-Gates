@@ -1,5 +1,13 @@
 # Phase 4 food and Credits integration
 
+## Native qualification follow-up
+
+The follow-up to `2abcac58` records the failed original gates, source-specific
+native corrections, complete rendered travel qualification and evidence recovery
+in [PHASE419_NATIVE_QUALIFICATION_FOLLOWUP.md](PHASE419_NATIVE_QUALIFICATION_FOLLOWUP.md).
+Its focused results do not certify a later combined source. Merge, publication
+and active-pack installation require the complete acceptance sequence below.
+
 ## Source and release boundary
 
 The user authorized integration after raising the risk of changing Phase 4's

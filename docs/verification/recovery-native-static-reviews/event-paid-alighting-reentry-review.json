@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "kind": "independent_event_driven_paid_alighting_and_unpaid_reentry_review",
+  "observed_at": "2026-12-04 15:39:52 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "45577f024d52feb2871c95f86ac47dce8ab17114",
+  "base_tree": "a14538cf93ae9960f059bee474c068c71775076a",
+  "review_tree": "af93a10321a0d892252d4b46b8b7c29c28208306",
+  "disposition": "approved_for_parent_composition_and_hosted_qualification",
+  "validation_scope": "Independent exact-text and complete-tree static review only. No Java compilation, Python execution, native run, workflow dispatch or reference mutation performed.",
+  "source_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+      "base_blob": "0e29116ca272d84351c3d9205a76e6a4403bb88b",
+      "blob": "cc58ea346f429796fcb7719caff1c483893dcebb",
+      "bytes": 40109,
+      "sha256": "5de245450008ffc5c34bc004de032d0546ca5281ac59695d0e5eaf2008704935"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "base_blob": "d1accebc6285489b419e07f9eb1afdbe7b684942",
+      "blob": "4430d4f5c9ee27359c2e24fb7be47050cb616c65",
+      "bytes": 103008,
+      "sha256": "637b927506a33afb776ce54ccc6d8a57ee7c80bc940063635de445c2e35bead2"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "base_blob": "88fa9927d5522bc83e7281178e65fc33ee4a7ba9",
+      "blob": "0272d95f95817ac17620c11b22aec7ba5d1ea19e",
+      "bytes": 57164,
+      "sha256": "46f4eb59bcf49ed8e9a4be0434ed342551087adfba62d1da90df925dd5f5c82d"
+    },
+    {
+      "path": "tools/verify_native_boarding_rejection.py",
+      "base_blob": "5d3b7f3db94db53b16a59f0b3fe0ed1b4b3483f3",
+      "blob": "8d06cae6722a4e7e7773d17788b799befee567f9",
+      "bytes": 23172,
+      "sha256": "83eb1c860c12777cdf35215fc184b644af1a963b102c90633ddd1861e684d66d"
+    },
+    {
+      "path": "tests/test_native_boarding_rejection.py",
+      "base_blob": "99984e772e737df3398bb5d06356797d4d0f4ac1",
+      "blob": "ae9abff73b83a277e64d11377dc749921be1e022",
+      "bytes": 15559,
+      "sha256": "21ca25af35b01a604a2f53a36a0405e8545a022a5bf2671255b0645d07837773"
+    }
+  ],
+  "tree_authentication": {
+    "base": "a14538cf93ae9960f059bee474c068c71775076a",
+    "tree": "af93a10321a0d892252d4b46b8b7c29c28208306",
+    "from45577": {
+      "before_entries": 5862,
+      "after_entries": 5862,
+      "changes": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+          "before": "0e29116ca272d84351c3d9205a76e6a4403bb88b",
+          "after": "cc58ea346f429796fcb7719caff1c483893dcebb"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+          "before": "d1accebc6285489b419e07f9eb1afdbe7b684942",
+          "after": "4430d4f5c9ee27359c2e24fb7be47050cb616c65"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+          "before": "88fa9927d5522bc83e7281178e65fc33ee4a7ba9",
+          "after": "0272d95f95817ac17620c11b22aec7ba5d1ea19e"
+        },
+        {
+          "path": "tests/test_native_boarding_rejection.py",
+          "before": "99984e772e737df3398bb5d06356797d4d0f4ac1",
+          "after": "ae9abff73b83a277e64d11377dc749921be1e022"
+        },
+        {
+          "path": "tools/verify_native_boarding_rejection.py",
+          "before": "5d3b7f3db94db53b16a59f0b3fe0ed1b4b3483f3",
+          "after": "8d06cae6722a4e7e7773d17788b799befee567f9"
+        }
+      ],
+      "removed": []
+    },
+    "fromFirstCandidate": {
+      "before_entries": 5862,
+      "after_entries": 5862,
+      "changes": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+          "before": "b7e97f44c5490e982b53db964e789d8f42dd05a8",
+          "after": "cc58ea346f429796fcb7719caff1c483893dcebb"
+        },
+        {
+          "path": "tests/test_native_boarding_rejection.py",
+          "before": "4be75bc683642864e27546979cd3d67d653d5485",
+          "after": "ae9abff73b83a277e64d11377dc749921be1e022"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "protected_predicate_comparison": {
+    "paid_client_original_predicate_exact_after_only_once_flag_removal": true,
+    "paid_server_original_predicate_exact_after_only_once_flag_removal": true,
+    "protected_methods": [
+      {
+        "declaration": "private boolean observePassenger(",
+        "unchanged": true,
+        "sha256": "dd8f91493896908593ac0f2c4963f2509c3e8b70e53c80de4374637bbe2c447b"
+      },
+      {
+        "declaration": "private void observeMovement(",
+        "unchanged": true,
+        "sha256": "e07e8f61ccf90716b0ece3b94049e2ad7e9914a3f58484f3e008b5b7c32f2daa"
+      },
+      {
+        "declaration": "private boolean walkIntoVehicle(",
+        "unchanged": true,
+        "sha256": "ef182974eac6ecafe1a3f82c89cd3ced4064c42f93ba4236e7cd4e7b95e94eb2"
+      },
+      {
+        "declaration": "void abandonEndpointExploration(",
+        "unchanged": true,
+        "sha256": "4f28a68ef2321c1fa8d63e8683ebf6dd224641e9f4d73badd7be42c76290cba6"
+      }
+    ],
+    "base_tree": "a14538cf93ae9960f059bee474c068c71775076a",
+    "tree": "94290ce1bc4a2b4d266e624361e4eb8392a33683"
+  },
+  "event_field_bounds": {
+    "fields_added_by_record": [
+      "sequence",
+      "kind",
+      "elapsed_nanos",
+      "arrival_elapsed_nanos",
+      "thread"
+    ],
+    "events": [
+      {
+        "kind": "client_ready",
+        "fact_keys": [
+          "current_connection",
+          "unmounted",
+          "clock_session"
+        ],
+        "row_fields": 8
+      },
+      {
+        "kind": "native_mount",
+        "fact_keys": [
+          "vehicle",
+          "original_unmounted",
+          "original_mounted"
+        ],
+        "row_fields": 8
+      },
+      {
+        "kind": "native_update",
+        "fact_keys": [
+          "vehicle",
+          "dismount"
+        ],
+        "row_fields": 7
+      },
+      {
+        "kind": "native_packet",
+        "fact_keys": [
+          "vehicle",
+          "siding",
+          "player"
+        ],
+        "row_fields": 8
+      },
+      {
+        "kind": "admission",
+        "fact_keys": [
+          "allowed",
+          "registered_after"
+        ],
+        "row_fields": 7
+      },
+      {
+        "kind": "server_reject",
+        "fact_keys": [
+          "vehicle",
+          "reason",
+          "registered",
+          "position"
+        ],
+        "row_fields": 9
+      },
+      {
+        "kind": "server_payload",
+        "fact_keys": [
+          "vehicle",
+          "dimension",
+          "has_connection"
+        ],
+        "row_fields": 8
+      },
+      {
+        "kind": "position_correction",
+        "fact_keys": [
+          "operands",
+          "authoritative_position",
+          "yaw",
+          "pitch",
+          "original_connection"
+        ],
+        "row_fields": 10
+      },
+      {
+        "kind": "exit_called",
+        "fact_keys": [
+          "position"
+        ],
+        "row_fields": 6
+      },
+      {
+        "kind": "client_dispatch",
+        "fact_keys": [
+          "vehicle",
+          "dimension",
+          "current_connection",
+          "client_thread"
+        ],
+        "row_fields": 9
+      },
+      {
+        "kind": "client_leave",
+        "fact_keys": [
+          "vehicle",
+          "matched_before",
+          "unmounted_after"
+        ],
+        "row_fields": 8
+      },
+      {
+        "kind": "native_stop",
+        "fact_keys": [
+          "unmounted_after"
+        ],
+        "row_fields": 6
+      },
+      {
+        "kind": "replay_clear",
+        "fact_keys": [
+          "original_argument_null",
+          "unmounted"
+        ],
+        "row_fields": 7
+      },
+      {
+        "kind": "mount_blocked",
+        "fact_keys": [
+          "vehicle",
+          "original_return"
+        ],
+        "row_fields": 7
+      },
+      {
+        "kind": "can_mount_denied",
+        "fact_keys": [
+          "vehicle",
+          "original_return",
+          "same_call_blocked",
+          "unmounted"
+        ],
+        "row_fields": 9
+      },
+      {
+        "kind": "client_position",
+        "fact_keys": [
+          "teleport_id",
+          "packet_position",
+          "applied_position",
+          "absolute"
+        ],
+        "row_fields": 9
+      },
+      {
+        "kind": "server_ack",
+        "fact_keys": [
+          "teleport_id",
+          "position"
+        ],
+        "row_fields": 7
+      }
+    ],
+    "max_fields": 10,
+    "reader_cap": 16
+  },
+  "findings": [
+    {
+      "topic": "Actual first ARRIVED boundary",
+      "finding": "observe() returns immediately for an already-arrived leg. The new witness executes only when the original observePassenger first marks that leg arrived; the original paid end tick and distance are frozen before publication. Original status/actor/body/stop facts remain required."
+    },
+    {
+      "topic": "Natural alighting before input",
+      "finding": "Client readiness reads the original client and dimension, existing connection and clock session, native unmounted state, original body and open stopped destination. Server readiness independently requires original player/connection/ticket/body, no active ticket, native and public rider registrations cleared, original exit distance<9, and the original body at the original open stopped destination. No mount/unmount, packet, door, clock or ticket authority is invoked to obtain readiness."
+    },
+    {
+      "topic": "Original paid predicates",
+      "finding": "After removing only once-only flags, the extracted paid client and server bodies exactly reproduce the original45577 bodies. First-train evaluation intentionally happens earlier on the event driver; existing named queued steps confirm those retained results. Other journeys still evaluate at their original queued steps. This is not a claim that the first-train predicate execution time is unchanged."
+    },
+    {
+      "topic": "Thread handoffs",
+      "finding": "The existing client Post tick owns client observation and ordinary input. At most one server future is outstanding; the original UUID and client-ready boolean are captured before submission. Server body/ticket/rider reads run on the actual integrated server. The paid exit flags and immutable alighting map use volatile publication. The driver does not block a client tick waiting on an incomplete future."
+    },
+    {
+      "topic": "Paid progress isolation",
+      "finding": "The original observePassenger body is byte-identical and returns immediately once arrived; unpaid motion cannot increment the paid leg. arm and final verify require the stored original distance and tick to remain exact. The reader matches this frozen progress to the final original paid-leg receipt."
+    },
+    {
+      "topic": "Actual wire authority",
+      "finding": "The seven actual-call observer wrappers, production transport admission, payload handler, vanilla correction/ack path and native remount timer are all outside the five changed paths and remain byte-identical. The existing walker still requests native boarding only through ordinary orientation/forward/jump input."
+    },
+    {
+      "topic": "Strict receipt order",
+      "finding": "The reader binds original source/player/body/platform/ticket/clock, first ARRIVED, natural client/server readiness, once-only paid predicates and first actual input in a shared monotonic timeline. Both paid predicates must precede input; all native events follow arming; native mount/update follow the first input. The original negative-control checks complete before the original arrival screenshot and paid return. Existing3-second same-call remount denial remains required."
+    },
+    {
+      "topic": "Bounds and source",
+      "finding": "Normal workflow f0305bcb2ff29bc0d58231bc2a04ec1b9a397f96 remains unchanged, uses the default exact event checkout and its original GITHUB_SHA strict source argument. Dependency pins, seed24, original process78m/job90m/fixture75m and ordinary240s limits are unchanged. The pending driver also enforces240s from actual ARRIVED. Receipt stays64KiB with bounded first/last readiness and48 wire-tail rows; all native event rows have6–10 fields under16."
+    }
+  ],
+  "resolved_findings": [
+    {
+      "initial_tree": "94290ce1bc4a2b4d266e624361e4eb8392a33683",
+      "issue": "An in-flight server arm could capture Arrival, race with client abandon clearing pending/active, and publish a new active scope after failure cleanup.",
+      "resolution": "Final helpercc58ea34 uses one private LIFECYCLE guard for atomic publication/closure. Both initial witness and arm reject publication after observationClosed; abandon closes/clears while holding that guard, then snapshots retained references after releasing it. No shared/native future is cancelled.",
+      "lock_review": "arm acquires Arrival then LIFECYCLE; finish acquires Scope then LIFECYCLE; snapshot acquires Scope then Arrival; abandon never holds LIFECYCLE while acquiring either. There is no LIFECYCLE→Arrival/Scope edge, and publication cannot occur after closure."
+    },
+    {
+      "issue": "The existing remount-timer negative changed scope-relative times without changing the new arrival-relative field, causing an earlier consistency rejection.",
+      "resolution": "Final testsae9abff7 advances the paired arrival-relative times by the same fixed origin offset, preserving the original negative's3-second timer coverage without a new test method."
+    }
+  ],
+  "tests": {
+    "method_count": 12,
+    "old_method_names_preserved": true,
+    "additional_negative_subcases": true,
+    "executed": false
+  },
+  "historical_evidence": {
+    "failed_original_run": 47355613157,
+    "failed_original_job": 145119185772,
+    "binding_blob": "dd1aa44bd320fff59de349b73fe98f6748134cdb",
+    "limit": "Original failure occurred before arming; the false compound conjunct was not retained and no unpaid wire sequence passed.",
+    "pinned_dwell_report_blob": "9de17cd24eb9d714a195aeafa4bd5aa38322e86d",
+    "pinned_dwell_binding_blob": "06afb4d5ec94bcff89169047d0904c1ace7ba85c",
+    "dwell_report_scope": "Pack and root independently authenticated the read-only pinned-JAR audit. This review does not infer the original missing conjunct from that contract."
+  },
+  "owner_manifest_blob": "cc4eca1ed307c011784b50e7004f1ebc7cb781ed",
+  "owner_patch_blob": "9181de6870730ea1c67a5dcc44d03f9710be9d03",
+  "limitations": [
+    "This static review does not certify Java compilation, Mixin application or successful native wire behavior.",
+    "Historical compile-onlyb0de and earlier journey results do not transfer to the changed five files.",
+    "The final assembled source must execute its original complete native/rendered gates; no deadline/predicate relaxation is approved."
+  ]
+}

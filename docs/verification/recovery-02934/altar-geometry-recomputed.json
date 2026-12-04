@@ -1,0 +1,522 @@
+{
+  "schema": 1,
+  "recovery_status": "Recomputed from exact numeric inputs and unchanged candidate formula retained in the conversation; not the original unavailable local JSON file.",
+  "source": {
+    "head": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+    "tree": "589baa4ef7673a5f8bc1bba283aa04e4fc1a8092",
+    "run_id": 47325138205,
+    "run_attempt": 1
+  },
+  "artifact_id": 15836447676,
+  "artifact_sha256": "dc52a391d6095a011f999f3d68769af28a85fde34c14029aec38179b917597a6",
+  "basis": "Read-only arithmetic; no world/collision/ray/cast evaluation. Original27 candidate offsets, actual player eye height and original first-unavailable altar snapshot.",
+  "altar_position_and_eye": [
+    4115.5,
+    97,
+    4283.5
+  ],
+  "altar_bounds": [
+    4114.850000023842,
+    97,
+    4282.850000023842,
+    4116.149999976158,
+    99.20000004768372,
+    4284.149999976158
+  ],
+  "boss_bounds": [
+    4113.9263105246755,
+    97.375,
+    4281.984941005707,
+    4117.941369518969,
+    103.86086463928223,
+    4286
+  ],
+  "observed_candidate_counts": {
+    "positions": 27,
+    "outside_room": 0,
+    "outside_eye_reach": 9,
+    "player_collision": 6,
+    "eye_ray_blocked": 12,
+    "clear": 0
+  },
+  "counts": {
+    "original_eye_reach_rejects": 9,
+    "native_body_reach_accepts": 27,
+    "eyes_inside_recorded_boss_box": 27
+  },
+  "candidates": [
+    {
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "eye": [
+        4115.5,
+        98.62000000476837,
+        4283.5
+      ],
+      "eye_to_feet_squared": 2.624400015449524,
+      "eye_to_body_squared": 0,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        1.2,
+        0,
+        0
+      ],
+      "eye": [
+        4116.7,
+        98.62000000476837,
+        4283.5
+      ],
+      "eye_to_feet_squared": 4.064400015449087,
+      "eye_to_body_squared": 0.30250002622584415,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        -1.2,
+        0,
+        0
+      ],
+      "eye": [
+        4114.3,
+        98.62000000476837,
+        4283.5
+      ],
+      "eye_to_feet_squared": 4.064400015449087,
+      "eye_to_body_squared": 0.30250002622584415,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        0,
+        0,
+        1.2
+      ],
+      "eye": [
+        4115.5,
+        98.62000000476837,
+        4284.7
+      ],
+      "eye_to_feet_squared": 4.064400015449087,
+      "eye_to_body_squared": 0.30250002622584415,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        0,
+        0,
+        -1.2
+      ],
+      "eye": [
+        4115.5,
+        98.62000000476837,
+        4282.3
+      ],
+      "eye_to_feet_squared": 4.064400015449087,
+      "eye_to_body_squared": 0.30250002622584415,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        1.2,
+        0,
+        1.2
+      ],
+      "eye": [
+        4116.7,
+        98.62000000476837,
+        4284.7
+      ],
+      "eye_to_feet_squared": 5.504400015448651,
+      "eye_to_body_squared": 0.6050000524516883,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        -1.2,
+        0,
+        1.2
+      ],
+      "eye": [
+        4114.3,
+        98.62000000476837,
+        4284.7
+      ],
+      "eye_to_feet_squared": 5.504400015448651,
+      "eye_to_body_squared": 0.6050000524516883,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        1.2,
+        0,
+        -1.2
+      ],
+      "eye": [
+        4116.7,
+        98.62000000476837,
+        4282.3
+      ],
+      "eye_to_feet_squared": 5.504400015448651,
+      "eye_to_body_squared": 0.6050000524516883,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        -1.2,
+        0,
+        -1.2
+      ],
+      "eye": [
+        4114.3,
+        98.62000000476837,
+        4282.3
+      ],
+      "eye_to_feet_squared": 5.504400015448651,
+      "eye_to_body_squared": 0.6050000524516883,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        0,
+        0.75,
+        0
+      ],
+      "eye": [
+        4115.5,
+        99.37000000476837,
+        4283.5
+      ],
+      "eye_to_feet_squared": 5.616900022602081,
+      "eye_to_body_squared": 0.0288999854087848,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        1.2,
+        0.75,
+        0
+      ],
+      "eye": [
+        4116.7,
+        99.37000000476837,
+        4283.5
+      ],
+      "eye_to_feet_squared": 7.056900022601645,
+      "eye_to_body_squared": 0.33140001163462895,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        -1.2,
+        0.75,
+        0
+      ],
+      "eye": [
+        4114.3,
+        99.37000000476837,
+        4283.5
+      ],
+      "eye_to_feet_squared": 7.056900022601645,
+      "eye_to_body_squared": 0.33140001163462895,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        0,
+        0.75,
+        1.2
+      ],
+      "eye": [
+        4115.5,
+        99.37000000476837,
+        4284.7
+      ],
+      "eye_to_feet_squared": 7.056900022601645,
+      "eye_to_body_squared": 0.33140001163462895,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        0,
+        0.75,
+        -1.2
+      ],
+      "eye": [
+        4115.5,
+        99.37000000476837,
+        4282.3
+      ],
+      "eye_to_feet_squared": 7.056900022601645,
+      "eye_to_body_squared": 0.33140001163462895,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        1.2,
+        0.75,
+        1.2
+      ],
+      "eye": [
+        4116.7,
+        99.37000000476837,
+        4284.7
+      ],
+      "eye_to_feet_squared": 8.496900022601208,
+      "eye_to_body_squared": 0.6339000378604731,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        -1.2,
+        0.75,
+        1.2
+      ],
+      "eye": [
+        4114.3,
+        99.37000000476837,
+        4284.7
+      ],
+      "eye_to_feet_squared": 8.496900022601208,
+      "eye_to_body_squared": 0.6339000378604731,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        1.2,
+        0.75,
+        -1.2
+      ],
+      "eye": [
+        4116.7,
+        99.37000000476837,
+        4282.3
+      ],
+      "eye_to_feet_squared": 8.496900022601208,
+      "eye_to_body_squared": 0.6339000378604731,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        -1.2,
+        0.75,
+        -1.2
+      ],
+      "eye": [
+        4114.3,
+        99.37000000476837,
+        4282.3
+      ],
+      "eye_to_feet_squared": 8.496900022601208,
+      "eye_to_body_squared": 0.6339000378604731,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": true,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        0,
+        1.5,
+        0
+      ],
+      "eye": [
+        4115.5,
+        100.12000000476837,
+        4283.5
+      ],
+      "eye_to_feet_squared": 9.734400029754639,
+      "eye_to_body_squared": 0.8463999210357684,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": false,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        1.2,
+        1.5,
+        0
+      ],
+      "eye": [
+        4116.7,
+        100.12000000476837,
+        4283.5
+      ],
+      "eye_to_feet_squared": 11.174400029754203,
+      "eye_to_body_squared": 1.1488999472616126,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": false,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        -1.2,
+        1.5,
+        0
+      ],
+      "eye": [
+        4114.3,
+        100.12000000476837,
+        4283.5
+      ],
+      "eye_to_feet_squared": 11.174400029754203,
+      "eye_to_body_squared": 1.1488999472616126,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": false,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        0,
+        1.5,
+        1.2
+      ],
+      "eye": [
+        4115.5,
+        100.12000000476837,
+        4284.7
+      ],
+      "eye_to_feet_squared": 11.174400029754203,
+      "eye_to_body_squared": 1.1488999472616126,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": false,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        0,
+        1.5,
+        -1.2
+      ],
+      "eye": [
+        4115.5,
+        100.12000000476837,
+        4282.3
+      ],
+      "eye_to_feet_squared": 11.174400029754203,
+      "eye_to_body_squared": 1.1488999472616126,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": false,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        1.2,
+        1.5,
+        1.2
+      ],
+      "eye": [
+        4116.7,
+        100.12000000476837,
+        4284.7
+      ],
+      "eye_to_feet_squared": 12.614400029753767,
+      "eye_to_body_squared": 1.4513999734874568,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": false,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        -1.2,
+        1.5,
+        1.2
+      ],
+      "eye": [
+        4114.3,
+        100.12000000476837,
+        4284.7
+      ],
+      "eye_to_feet_squared": 12.614400029753767,
+      "eye_to_body_squared": 1.4513999734874568,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": false,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        1.2,
+        1.5,
+        -1.2
+      ],
+      "eye": [
+        4116.7,
+        100.12000000476837,
+        4282.3
+      ],
+      "eye_to_feet_squared": 12.614400029753767,
+      "eye_to_body_squared": 1.4513999734874568,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": false,
+      "native_body_reach_allows": true
+    },
+    {
+      "offset": [
+        -1.2,
+        1.5,
+        -1.2
+      ],
+      "eye": [
+        4114.3,
+        100.12000000476837,
+        4282.3
+      ],
+      "eye_to_feet_squared": 12.614400029753767,
+      "eye_to_body_squared": 1.4513999734874568,
+      "eye_inside_recorded_boss_box": true,
+      "original_reach_allows": false,
+      "native_body_reach_allows": true
+    }
+  ],
+  "untried_reach_example": {
+    "feet": [
+      4112.5,
+      97,
+      4283.5
+    ],
+    "eye": [
+      4112.5,
+      98.62000000476837,
+      4283.5
+    ],
+    "native_eye_to_body_distance": 2.350000023842,
+    "collision_free_or_visible_claimed": false
+  }
+}

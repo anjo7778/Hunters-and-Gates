@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "7c0a346224596cc393c461975fdf9851b160afb0",
+  "tree": "538c292a62719b6bb23a6068f3a6a31aaae52cde",
+  "run": 47362906121,
+  "reported_by": "root",
+  "original_completed_job_logs_retrieved": true,
+  "results": [
+    {
+      "provider": "ubuntu",
+      "job": 145144908371,
+      "log": {
+        "sha256": "723ac21218259b8d514349143f3a08d317e5c37dd643fe524553d8091875ce24",
+        "bytes": 151604
+      },
+      "compile_errors": [
+        "##[error]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java:178: error: variable lastGroundFallSearch is already defined in class Fixture",
+        "##[error]/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java:910: error: incompatible types: LinkedHashMap<String,Object> cannot be converted to long",
+        "##[error]  /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java:910: error: incompatible types: LinkedHashMap<String,Object> cannot be converted to long",
+        "##[error]  /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java:178: error: variable lastGroundFallSearch is already defined in class Fixture"
+      ],
+      "control_lines": [
+        "2026-12-04T15:16:11.4488660Z Ran 20 tests in 0.084s",
+        "2026-12-04T15:16:11.5701462Z Ran 17 tests in 0.012s",
+        "2026-12-04T15:16:11.6815229Z Ran 6 tests in 0.007s"
+      ],
+      "zip_independently_replayed": false
+    },
+    {
+      "provider": "windows",
+      "job": 145144907749,
+      "log": {
+        "sha256": "741012aee8ad2c89c99b69b8331be1dd11c11dc38df82d6cf59f534c948d9a9f",
+        "bytes": 154552
+      },
+      "compile_errors": [
+        "D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\src\\gameTest\\java\\com\\huntersandgates\\test\\NativeSocietyNpcAegisAcquisitionGameTests.java:178: error: variable lastGroundFallSearch is already defined in class Fixture",
+        "D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\src\\gameTest\\java\\com\\huntersandgates\\test\\NativeSocietyNpcAegisAcquisitionGameTests.java:910: error: incompatible types: LinkedHashMap<String,Object> cannot be converted to long",
+        "  D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\src\\gameTest\\java\\com\\huntersandgates\\test\\NativeSocietyNpcAegisAcquisitionGameTests.java:910: error: incompatible types: LinkedHashMap<String,Object> cannot be converted to long",
+        "  D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\src\\gameTest\\java\\com\\huntersandgates\\test\\NativeSocietyNpcAegisAcquisitionGameTests.java:178: error: variable lastGroundFallSearch is already defined in class Fixture"
+      ],
+      "control_lines": [
+        "2026-12-04T15:16:24.2026397Z Ran 20 tests in 0.142s",
+        "2026-12-04T15:16:24.6831272Z Ran 17 tests in 0.016s",
+        "2026-12-04T15:16:25.1197930Z Ran 6 tests in 0.010s"
+      ],
+      "zip_independently_replayed": false
+    }
+  ],
+  "native_gameplay_executed": false
+}

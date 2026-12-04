@@ -65,7 +65,7 @@ public final class SupernaturalCombatRuntime {
         return actor != null && actor.level() instanceof ServerLevel level && level.getServer().isSameThread()
                 && EvolutionPolicyServer.supernaturalEnabled(level.getServer());
     }
-    public static boolean pressure(String id) { return PRESSURE.contains(id); }
+    public static boolean pressure(String id) { return id != null && PRESSURE.contains(id); }
     public static boolean limitBreak(String id) { return LIMIT_BREAK.equals(id); }
 
     /** Acquisition and casting both use PowerEvolution. Existing skills retain their original gates. */

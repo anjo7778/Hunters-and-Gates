@@ -173,7 +173,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         static final int ALTAR_FALL_WINDOWS=16,ALTAR_FALL_SEGMENTS=16;
         GroundFallRecovery altarFallRecovery;
         int groundFallSearches,groundFallQueries,groundFallMaxQueries,groundFallStarted,groundFallCompleted,groundFallInvalidations,groundFallMoves;
-        long lastGroundFallSearch=Long.MIN_VALUE,lastGroundFallMove=Long.MIN_VALUE,minimumGroundFallSearch=Long.MAX_VALUE,minimumGroundFallMove=Long.MAX_VALUE;
+        long lastGroundFallSearchTick=Long.MIN_VALUE,lastGroundFallMove=Long.MIN_VALUE,minimumGroundFallSearch=Long.MAX_VALUE,minimumGroundFallMove=Long.MAX_VALUE;
         double groundFallMaximumSegment,groundFallMaximumDistance;
         java.util.Map<String,Object> firstGroundFallSearch=java.util.Map.of(),lastGroundFallSearch=java.util.Map.of();
         java.util.Map<String,Object> firstGroundFallSegment=java.util.Map.of(),lastGroundFallSegment=java.util.Map.of();
@@ -872,9 +872,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }finally{groundRecoveryObservation=null;}
         }
         boolean prepareAltarGroundFall(Vec3 from,long now){
-            if(lastGroundFallSearch!=Long.MIN_VALUE&&now-lastGroundFallSearch<20)return false;
-            if(lastGroundFallSearch!=Long.MIN_VALUE)minimumGroundFallSearch=Math.min(minimumGroundFallSearch,now-lastGroundFallSearch);
-            lastGroundFallSearch=now;groundFallSearches++;
+            if(lastGroundFallSearchTick!=Long.MIN_VALUE&&now-lastGroundFallSearchTick<20)return false;
+            if(lastGroundFallSearchTick!=Long.MIN_VALUE)minimumGroundFallSearch=Math.min(minimumGroundFallSearch,now-lastGroundFallSearchTick);
+            lastGroundFallSearchTick=now;groundFallSearches++;
             // Window one is the already evaluated, empty original query above.
             int queries=1;GroundSupport landing=null;double upper=from.y-1;
             while(queries<ALTAR_FALL_WINDOWS&&upper>lair.bounds().min().getY()){

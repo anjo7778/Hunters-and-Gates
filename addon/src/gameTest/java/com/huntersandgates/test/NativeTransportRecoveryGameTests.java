@@ -41,11 +41,11 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeTransportRecoveryGameTests {
-    @GameTest(template = "empty", timeoutTicks = 2200, batch = "huntersgates_native_transport_recovery")
+    @GameTest(template = "empty", timeoutTicks = NativeFixtureReadiness.SETUP_TICK_BACKSTOP + 2200, batch = "huntersgates_native_transport_recovery")
     public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {
         var fixture = new Fixture(helper); boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};
         long readinessStarted = System.nanoTime();
-        helper.onEachTick(() -> {
+        NativeFixtureReadiness.run(helper, "native_roadside_recovery", fixture::entityChunksReady, 2200, () -> {
             if (finished[0]) return;
             try {
                 if (!published[0]) {
@@ -141,7 +141,7 @@ public final class NativeTransportRecoveryGameTests {
                 if (failure instanceof Error error) throw error;
                 throw new AssertionError(failure);
             }
-        });
+        }, () -> { finished[0] = true; fixture.close(); }, () -> NativeFixtureReadiness.describe(fixture.level, fixture.chunks, fixture.garage.groundY() + 1, readinessStarted));
     }
 
     static final class Fixture implements AutoCloseable {

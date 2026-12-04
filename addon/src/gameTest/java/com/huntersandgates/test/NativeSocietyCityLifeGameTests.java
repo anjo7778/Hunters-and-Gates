@@ -390,7 +390,7 @@ public final class NativeSocietyCityLifeGameTests {
         return (HunterSocietySavedData)method.invoke(null,tag,registries);
     }
 
-    @GameTest(template="empty",batch="huntersgates_citylife_ready_views",timeoutTicks=260)
+    @GameTest(template="empty",batch="huntersgates_citylife_ready_views",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
     public static void civilianViewsKeepOneIndependentIdentityAcrossProximityAndNativeReload(GameTestHelper helper)throws Exception{
         whenResidenceReady(helper,(fixture,observer)->{
             fixture.state.density(2);
@@ -415,7 +415,7 @@ public final class NativeSocietyCityLifeGameTests {
         });
     }
 
-    @GameTest(template="empty",batch="huntersgates_citylife_hidden_views",timeoutTicks=260)
+    @GameTest(template="empty",batch="huntersgates_citylife_hidden_views",timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+260)
     public static void hiddenNativeSectionsKeepCivilianIdentityWithoutAllocationOrChunkCopy(GameTestHelper helper)throws Exception{
         whenResidenceReady(helper,(fixture,observer)->{
             fixture.state.density(1);var person=fixture.state.civilians().iterator().next();
@@ -458,7 +458,7 @@ public final class NativeSocietyCityLifeGameTests {
     @FunctionalInterface interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
     static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
         var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
-        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};
+        var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();var required=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};
         Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();
             for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};
         try{
@@ -471,19 +471,16 @@ public final class NativeSocietyCityLifeGameTests {
             var bounds=fixture.apartment.footprint();
             for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)
                 for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){
-                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
+                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);required.add(chunk);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
                 }
             observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);
             long readinessStarted=System.nanoTime();
-            helper.onEachTick(()->{
+            NativeFixtureReadiness.run(helper,"native_residence",()->required.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
+                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))),20,()->{
                 if(done[0])return;
-                try{
-                    boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
-                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
-                    if(!ready){helper.assertTrue(++ticks[0]<240,"Residence native entity IO not ready: "+NativeFixtureReadiness.describe(fixture.level,forced.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),81,readinessStarted));return;}
-                    assertion.check(fixture,observer);cleanup.run();helper.succeed();
-                }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
-            });
+                try{assertion.check(fixture,observer);cleanup.run();helper.succeed();}
+                catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
+            },cleanup,()->NativeFixtureReadiness.describe(fixture.level,required.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),81,readinessStarted));
         }catch(Exception|Error error){cleanup.run();throw error;}
     }
 

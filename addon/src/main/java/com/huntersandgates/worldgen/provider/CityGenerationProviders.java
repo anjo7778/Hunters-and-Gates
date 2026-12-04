@@ -16,6 +16,16 @@ public final class CityGenerationProviders {
         if(PROVIDERS.putIfAbsent(provider.id(),provider)!=null)
             throw new IllegalStateException("A city generation provider cannot replace an existing registration: "+provider.id());
     }
+    public static synchronized Optional<CityGenerationProvider.CreationSelection> forCreation(net.minecraft.world.level.chunk.ChunkGenerator generator){
+        if(generator==null)throw new IllegalArgumentException("Missing selected world generator");
+        CityGenerationProvider.CreationSelection selected=null;
+        for(var provider:PROVIDERS.values()){
+            var choice=provider.creation(generator);if(choice.isEmpty())continue;
+            if(selected!=null)throw new IllegalStateException("Multiple city providers claim the selected creation generator");
+            selected=choice.orElseThrow();
+        }
+        return Optional.ofNullable(selected);
+    }
     public static synchronized Optional<CityGenerationProvider> forWorld(ServerLevel level){
         CityGenerationProvider selected=null;
         for(var provider:PROVIDERS.values())if(provider.supports(level)){

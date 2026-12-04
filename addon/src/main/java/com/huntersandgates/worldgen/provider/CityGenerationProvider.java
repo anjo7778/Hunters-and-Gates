@@ -24,6 +24,12 @@ public interface CityGenerationProvider {
     /** Plans native metadata off thread. The result does not prove generated blocks, access or occupancy. */
     CompletableFuture<Optional<Lot>> planLot(ServerLevel level, ChunkPos chunk);
 
+    /** Actual selected generator intent, available before a server exists. No global preset-name cache. */
+    default Optional<CreationSelection> creation(net.minecraft.world.level.chunk.ChunkGenerator generator){return Optional.empty();}
+    record CreationSelection(String description,boolean infrastructure){
+        public CreationSelection{if(description==null||description.isBlank()||description.length()>120)throw new IllegalArgumentException("Invalid native city creation description");}
+    }
+
     /** Default denial: metadata adapters cannot activate country-aligned native generation. */
     default Optional<CityPlanningIntegration> planning(ServerLevel level){return Optional.empty();}
 

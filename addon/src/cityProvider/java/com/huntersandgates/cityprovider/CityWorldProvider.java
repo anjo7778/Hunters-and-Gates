@@ -25,6 +25,15 @@ public final class CityWorldProvider implements CityGenerationProvider {
     public interface PlanningAdapter {
         Optional<com.huntersandgates.worldgen.provider.CityPlanningIntegration> forWorld(ServerLevel level);
     }
+    public interface CreationAdapter{Optional<CityGenerationProvider.CreationSelection> forGenerator(ChunkGenerator generator);}
+    private static volatile CreationAdapter creationAdapter;
+    public static synchronized void installCreationAdapter(CreationAdapter adapter){
+        if(adapter==null||creationAdapter!=null)throw new IllegalStateException("Native city creation adapter cannot be replaced");
+        creationAdapter=adapter;
+    }
+    @Override public Optional<CityGenerationProvider.CreationSelection> creation(ChunkGenerator generator){
+        var adapter=creationAdapter;return adapter==null?Optional.empty():adapter.forGenerator(generator);
+    }
     private static volatile PlanningAdapter planningAdapter;
     public static synchronized void installPlanningAdapter(PlanningAdapter adapter){
         if(adapter==null || planningAdapter!=null)throw new IllegalStateException("Native city planning adapter cannot be replaced");

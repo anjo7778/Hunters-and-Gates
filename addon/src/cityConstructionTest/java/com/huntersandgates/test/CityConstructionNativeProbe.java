@@ -29,6 +29,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /** First physical construction component, not full transportation/city acceptance. No existing player save is admitted. */
 @EventBusSubscriber(modid=HuntersGatesTestMod.MOD_ID,value=Dist.DEDICATED_SERVER)
 public final class CityConstructionNativeProbe {
+    private static final boolean REOPEN=Boolean.getBoolean("huntersgates.cityConstructionReopen");
+    private static com.google.gson.JsonObject previous;
+    private static String previousHash;
     private static final List<Map<String,Object>> CHECKS=new ArrayList<>();
     private static final List<net.minecraft.world.level.ChunkPos> chunks=new ArrayList<>();
     private static ServerLevel level;private static InfrastructurePlan.Facility hospital;
@@ -59,7 +62,18 @@ public final class CityConstructionNativeProbe {
                 require(nativeSite!=null&&nativeSite.level()==roads.cityGrade(site.countryId(),site.cityId()).orElseThrow(),"Final native city ground must use the original road owner's reconciled tier");
             }
             CHECKS.add(Map.of("name","existing_owners_and_final_native_grades_active","city_sites",geometry.siteCount(),"admitted",terrain.admittedSiteCount(),"facilities",facilities.facilities().size(),"roads",roads.fingerprint(),"rail",rail.fingerprint(),"infrastructure",facilities.fingerprint()));
-            hospital=facilities.facilities().stream().filter(f->f.kind()==FacilityKind.HOSPITAL&&!InfrastructureServer.isReady(level,f.id())).findFirst().orElseThrow(()->new IllegalStateException("Fixture has no genuinely unbuilt hospital to exercise"));
+            if(REOPEN){
+                byte[] previousBytes=Files.readAllBytes(FMLPaths.GAMEDIR.get().resolve("city-construction-native-result.json"));
+                previousHash=java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(previousBytes));
+                previous=com.google.gson.JsonParser.parseString(new String(previousBytes,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                require(previous.get("status").getAsString().equals("passed")&&previous.get("native_stop_completed").getAsBoolean()
+                        &&previous.get("mode").getAsString().equals("fresh")&&previous.get("source").getAsString().equals(System.getProperty("huntersgates.cityProviderNativeSource","local")),"Real reopen requires source-matched original successful fresh completion");
+                require(WorldCityServer.terrainDiagnosticsFor(level).isEmpty(),"Reopen must restore the frozen city survey without sampling it again");
+                String id="";for(var check:previous.getAsJsonArray("checks"))if(check.getAsJsonObject().get("name").getAsString().equals("actual_original_hospital_constructed_and_ready"))id=check.getAsJsonObject().get("facility").getAsString();
+                final String originalId=id;hospital=facilities.facilities().stream().filter(f->f.id().equals(originalId)).findFirst().orElseThrow();
+                require(InfrastructureServer.isReady(level,hospital.id()),"The actually built facility must restore through the original readiness owner");
+                CHECKS.add(Map.of("name","real_reopen_restores_frozen_city_construction","same_facility",hospital.id(),"resurveyed_city_terrain",false));
+            }else hospital=facilities.facilities().stream().filter(f->f.kind()==FacilityKind.HOSPITAL&&!InfrastructureServer.isReady(level,f.id())).findFirst().orElseThrow(()->new IllegalStateException("Fixture has no genuinely unbuilt hospital to exercise"));
             var waterways=com.huntersandgates.transport.service.WaterwayPlan.initialize(level,facilities,false);
             var raw=planning.captureRawColumns(level).orElseThrow();
             var probe=waterways.probes().isEmpty()?null:waterways.probes().getFirst();
@@ -73,7 +87,7 @@ public final class CityConstructionNativeProbe {
             CHECKS.add(Map.of("name","original_native_water_columns_retained","matching_blocks",matching,"height",level.getHeight(),"waterway_probes",waterways.probes().size(),"accepted_connections",waterways.connections().size(),"waterway_fingerprint",waterways.fingerprint()));
             var box=hospital.footprint();
             for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new net.minecraft.world.level.ChunkPos(x,z));
-            CHECKS.add(Map.of("name","facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));
+            CHECKS.add(Map.of("name",REOPEN?"facility_ready_from_actual_previous_construction":"facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));
             started=true;
             var progress=new LinkedHashMap<String,Object>();progress.put("schema",1);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
             progress.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));write(progress);
@@ -103,16 +117,20 @@ public final class CityConstructionNativeProbe {
             var entrance=hospital.entrance();
             var surface=RoadConstructionServer.planFor(level).orElseThrow().surface(entrance.getX(),entrance.getZ());
             require(surface.isPresent(),"The actual facility entrance is disconnected from the original road access plan");
-            CHECKS.add(Map.of("name","actual_original_hospital_constructed_and_ready","facility",hospital.id(),"full_chunks",chunks.size(),"beds",beds,"doors",doors,"rooms",hospital.rooms().size(),"block_sha256",java.util.HexFormat.of().formatHex(digest.digest())));
+            String physical=java.util.HexFormat.of().formatHex(digest.digest());
+            if(REOPEN)for(var check:previous.getAsJsonArray("checks"))if(check.getAsJsonObject().get("name").getAsString().equals("actual_original_hospital_constructed_and_ready"))require(check.getAsJsonObject().get("block_sha256").getAsString().equals(physical),"Actual hospital blocks changed across save/new-server reopen");
+            CHECKS.add(Map.of("name","actual_original_hospital_constructed_and_ready","facility",hospital.id(),"full_chunks",chunks.size(),"beds",beds,"doors",doors,"rooms",hospital.rooms().size(),"block_sha256",physical));
             finish(event.getServer(),null);
         }catch(Throwable failure){finish(event.getServer(),failure);}
     }
     private static void write(Map<String,Object> data)throws java.io.IOException{
-        Files.writeString(FMLPaths.GAMEDIR.get().resolve("city-construction-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
+        Files.writeString(FMLPaths.GAMEDIR.get().resolve(REOPEN?"city-construction-reopen-result.json":"city-construction-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
     }
     private static void finish(MinecraftServer server,Throwable failure){
         if(finished)return;finished=true;
-        var data=new LinkedHashMap<String,Object>();data.put("schema",1);data.put("native_version","7.3.1+hg.civilization.2");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
+        var data=new LinkedHashMap<String,Object>();data.put("schema",1);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
+        data.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));
+        if(REOPEN&&previousHash!=null)data.put("previous_result_sha256",previousHash);
         if(failure!=null){data.put("error",failure.toString());failure.printStackTrace();}
         try{
             if(failure==null)NativeStopEvidence.observe(server,()->{

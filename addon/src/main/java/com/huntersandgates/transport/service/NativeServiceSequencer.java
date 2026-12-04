@@ -20,7 +20,7 @@ public final class NativeServiceSequencer {
                 result.add(connector(plan, depot, current, service.from(), sequence++, platforms, data, register));
             }
             result.add(MtrNativeAdapter.stableId("route/" + service.id()));
-            current = service.from(); // Every public service is an Aâ€“Bâ€“A native route.
+            current = service.from(); // Every public service is an A to B and back to A native route.
         }
         if (!current.equals(home)) result.add(connector(plan, depot, current, home, sequence, platforms, data, register));
         if (result.size() > RailInfrastructurePlan.MAX_LINKS * 2 + 1) throw new IllegalArgumentException("Native dispatch exceeds its route bound");

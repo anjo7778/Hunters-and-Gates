@@ -120,6 +120,7 @@ if ((cityTerrainPath == null) != (cityTerrainHash == null))
     throw new GradleException('Supply both cityTerrainJar and cityTerrainSha256 for the isolated terrain trial.')
 def cityConstructionEnabled = providers.gradleProperty('cityConstruction').map { it.toBoolean() }.getOrElse(false)
 def cityConstructionProof = providers.gradleProperty('cityConstructionProof').map { it.toBoolean() }.getOrElse(false)
+def cityConstructionReopen = providers.gradleProperty('cityConstructionReopen').map { it.toBoolean() }.getOrElse(false)
 def cityCivilizationEnabled = cityConstructionEnabled || providers.gradleProperty('cityCivilization').map { it.toBoolean() }.getOrElse(false)
 if (cityConstructionEnabled && (!fullPackRuntime || !transportRuntime)) throw new GradleException('Native construction requires its full reviewed physical runtime profile.')
 if (cityConstructionProof && !cityConstructionEnabled) throw new GradleException('Construction proof requires the explicit construction source profile.')
@@ -383,6 +384,7 @@ neoForge {
             systemProperty 'huntersgates.cityFacilityReopen', cityFacilityReopen.toString()
             systemProperty 'huntersgates.cityCivilizationNative', (cityCivilizationEnabled && !cityConstructionEnabled).toString()
             systemProperty 'huntersgates.cityConstructionNative', cityConstructionProof.toString()
+            systemProperty 'huntersgates.cityConstructionReopen', cityConstructionReopen.toString()
             systemProperty 'huntersgates.cityCivilizationReopen', cityCivilizationReopen.toString()
             systemProperty 'huntersgates.cityProviderNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
         }
@@ -1347,6 +1349,13 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
         if (!cityProviderPreviewEnabled) throw new GradleException('Native provider proof requires the isolated city provider runtime.')
         def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
         if (cityConstructionEnabled && (!cityConstructionProof || !file('src/cityConstructionTest/java/com/huntersandgates/test/CityConstructionNativeProbe.java').isFile())) throw new GradleException('Full construction native proof requires its implemented dedicated fixture; no unbounded ordinary server is launched.')
+        if (cityConstructionReopen) {
+            if (!cityConstructionProof || !new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile()
+                    || !new File(directory,'city-construction-native-result.json').isFile()) throw new GradleException('Construction reopen requires its original completed marked native world.')
+            def earlier = new JsonSlurper().parse(new File(directory,'city-construction-native-result.json'))
+            if (earlier.status != 'passed' || earlier.native_stop_completed != true || earlier.mode != 'fresh') throw new GradleException('Construction reopen requires successful original fresh native completion.')
+            return
+        }
         if (cityCivilizationReopen) {
             if (!new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile()
                     || !new File(directory,'city-civilization-native-result.json').isFile())

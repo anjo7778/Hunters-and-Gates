@@ -8,11 +8,11 @@ class ConstructionEvidenceTests(unittest.TestCase):
         owners={}
         for owner in M.OWNERS:
             name=owner+'.dat';(self.world/'data'/name).write_bytes(owner.encode());owners[name]=hashlib.sha256(owner.encode()).hexdigest()
-        self.result=self.root/'result.json';self.data=dict(schema=1,status='passed',source='a'*40,native_version='7.3.1+hg.civilization.2',native_stop_completed=True,elapsed_ms=1000,saved_owner_sha256=owners,checks=[dict(name='existing_owners_and_final_native_grades_active',city_sites=32,admitted=19,facilities=100,roads='1'*64,rail='2'*64,infrastructure='3'*64),dict(name='facility_is_not_ready_from_metadata',facility='hospital-1',required_chunks=9),dict(name='actual_original_hospital_constructed_and_ready',facility='hospital-1',full_chunks=9,beds=8,doors=4,rooms=2,block_sha256='4'*64)])
+        self.result=self.root/'result.json';self.data=dict(schema=1,status='passed',mode='fresh',source='a'*40,native_version='7.3.1+hg.civilization.2',native_stop_completed=True,elapsed_ms=1000,saved_owner_sha256=owners,checks=[dict(name='existing_owners_and_final_native_grades_active',city_sites=32,admitted=19,facilities=100,roads='1'*64,rail='2'*64,infrastructure='3'*64),dict(name='facility_is_not_ready_from_metadata',facility='hospital-1',required_chunks=9),dict(name='actual_original_hospital_constructed_and_ready',facility='hospital-1',full_chunks=9,beds=8,doors=4,rooms=2,block_sha256='4'*64)])
         self.data['checks'].append(dict(name='original_native_water_columns_retained',matching_blocks=384,height=384,waterway_probes=20,accepted_connections=0,waterway_fingerprint='5'*64))
         self.data['checks'].append(dict(name='native_fleet_assignments_reject_disconnected_country_hubs',physical_movement_claim=False))
-    def verify(self):
-        self.result.write_text(json.dumps(self.data));return M.verify(self.result,self.world,'a'*40)
+    def verify(self,reopen=False,original=None):
+        self.result.write_text(json.dumps(self.data));return M.verify(self.result,self.world,'a'*40,reopen,original)
     def test_complete_reader_fixture_and_missing_original_owner(self):
         self.verify();self.data['saved_owner_sha256'].pop('huntersgates_infrastructure.dat')
         with self.assertRaises(ValueError):self.verify()
@@ -33,4 +33,19 @@ class ConstructionEvidenceTests(unittest.TestCase):
     def test_owner_path_escape_is_denied(self):
         self.data['saved_owner_sha256']['../level.dat']='0'*64
         with self.assertRaises(ValueError):self.verify()
+    def reopen_fixture(self):
+        self.verify();original=self.root/'original.json';original.write_bytes(self.result.read_bytes())
+        self.data['mode']='reopen';self.data['previous_result_sha256']=hashlib.sha256(original.read_bytes()).hexdigest()
+        self.data['checks'][1]['name']='facility_ready_from_actual_previous_construction'
+        self.data['checks'].append(dict(name='real_reopen_restores_frozen_city_construction',same_facility='hospital-1',resurveyed_city_terrain=False))
+        return original
+    def test_reopen_requires_exact_original_bytes_and_unchanged_actual_blocks(self):
+        original=self.reopen_fixture();self.verify(True,original)
+        self.data['checks'][2]['block_sha256']='6'*64
+        with self.assertRaises(ValueError):self.verify(True,original)
+    def test_reopen_cannot_substitute_resurveyed_terrain_or_another_fresh_receipt(self):
+        original=self.reopen_fixture();self.data['checks'][-1]['resurveyed_city_terrain']=True
+        with self.assertRaises(ValueError):self.verify(True,original)
+        self.data['checks'][-1]['resurveyed_city_terrain']=False;original.write_bytes(original.read_bytes()+b' ')
+        with self.assertRaises(ValueError):self.verify(True,original)
 if __name__=='__main__':unittest.main()

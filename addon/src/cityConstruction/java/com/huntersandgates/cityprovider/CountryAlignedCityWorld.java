@@ -25,9 +25,14 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
     private final boolean construction;
     private CountryAlignedCityWorld(boolean construction){this.construction=construction;}
     @SubscribeEvent public static void setup(FMLCommonSetupEvent event){
-        event.enqueueWork(()->CityWorldProvider.installPlanningAdapter(level->
+        event.enqueueWork(()->{
+            CityWorldProvider.installCreationAdapter(generator->generator instanceof CityWorldChunkGenerator city&&city.externalCities()
+                    ?Optional.of(new com.huntersandgates.worldgen.provider.CityGenerationProvider.CreationSelection(
+                            city.externalConstruction()?"Tellus + CityWorld with HG infrastructure (development)":"Tellus + CityWorld country cities (development)",city.externalConstruction())):Optional.empty());
+            CityWorldProvider.installPlanningAdapter(level->
                 level.getChunkSource().getGenerator() instanceof CityWorldChunkGenerator city && city.externalCities()
-                ? Optional.of(new CountryAlignedCityWorld(city.externalConstruction())) : Optional.empty()));
+                ? Optional.of(new CountryAlignedCityWorld(city.externalConstruction())) : Optional.empty());
+        });
     }
     @Override public String policy(){return "huntersgates:country-aligned-cityworld/v2/native-7.3.1+hg.civilization.2/"+(construction?"infrastructure":"cities");}
     @Override public boolean fullInfrastructure(ServerLevel level){return construction;}

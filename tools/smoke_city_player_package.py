@@ -6,11 +6,13 @@ ROOT=Path(__file__).resolve().parents[1]
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def dedicated_arguments(values, game):
+    if not values or values[0]!="cpw.mods.bootstraplauncher.BootstrapLauncher":
+        raise ValueError("Expected the exact native BootstrapLauncher entrypoint")
     if "--launchTarget" not in values or values[values.index("--launchTarget")+1] != "forgeclientdev":
         raise ValueError("Expected the staged native client launcher")
     if "--gameDir" not in values:
         raise ValueError("Missing staged client game directory")
-    result=["--launchTarget","forgeserverdev"]
+    result=[values[0],"--launchTarget","forgeserverdev"]
     for flag in ("--fml.fmlVersion","--fml.mcVersion","--fml.neoForgeVersion","--fml.neoFormVersion"):
         if flag not in values or values.index(flag)+1 >= len(values):
             raise ValueError("Missing native platform version: "+flag)
@@ -97,7 +99,10 @@ def run(runtime, output, export):
         try:code=process.wait(timeout=240)
         except subprocess.TimeoutExpired:
             process.terminate();process.wait(timeout=15);raise
-    result=json.loads((game/"player-package-result.json").read_text())
+    result_path=game/"player-package-result.json"
+    if code!=0 or not result_path.is_file():
+        raise RuntimeError("Normal packaged startup failed before its native result; process exit="+str(code)+"; inspect "+str(OUT/"server.log"))
+    result=json.loads(result_path.read_text())
     assert code==0 and result["status"]=="PASSED" and result["source"]==record["source"],result
     (OUT/"receipt.json").write_text(json.dumps({"status":"PASSED","native_result":result,"resource_jar_sha256":digest(subject),"original_world_archive_sha256":manifest["archive_sha256"],"observer_source_sha256":digest(source),"log_sha256":digest(OUT/"server.log"),"uses_immutable_player_runtime":True,"user_saves_modified":False},indent=2)+"\n")
     print(json.dumps(result,indent=2))

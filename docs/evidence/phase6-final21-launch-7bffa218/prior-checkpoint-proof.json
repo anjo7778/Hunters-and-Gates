@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "kind": "executed_pure_v8_complete_git_tree_verification",
+  "observed_at_utc": "2026-12-04 16:14:54 UTC",
+  "result": {
+    "result": "PASS",
+    "candidate": "4ff5aa6272bdf494510c57d86bb2926c21dec2ae",
+    "parent": "40269b0bc495097153ccbdf3a19a5235267fd663",
+    "parent_tree": {
+      "root": "63d44ccb5fb0a0823747740b01db22f2dca70232",
+      "directories_including_root": 924
+    },
+    "candidate_tree": {
+      "root": "710d61dbbeb20c528ca52c972c36dc8ef2992466",
+      "directories_including_root": 940
+    },
+    "expected_leaves_reencoded_root": "710d61dbbeb20c528ca52c972c36dc8ef2992466",
+    "preserved_leaves": 7376,
+    "added_leaves": 102,
+    "total_leaves": 7478,
+    "removed_or_replaced_leaves": 0,
+    "all_actual_and_expected_tuples_equal": true,
+    "all_prior_workflow_leaves_unchanged": 19,
+    "all_prior_addon_main_leaves_unchanged": 2653,
+    "additions_only_docs_evidence": true,
+    "additions_bytes": 11191407
+  },
+  "plan": {
+    "size_bytes": 1557343,
+    "sha256": "14da6ddb1606e2c4cf3d8283f63f83e3942143c588e050894a1c34927db41575",
+    "git_blob": "54e5b3b93001db98b8c708fe720f9a3a298bec7a"
+  },
+  "hash_tree_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "inputs": {
+    "candidate_commit": {
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/4ff5aa6272bdf494510c57d86bb2926c21dec2ae",
+      "serialized_api_response_identity": {
+        "size_bytes": 1235,
+        "sha256": "2f6ae3eb4fb611f3ffbc530b5079223ddc9f7766d42cd4bea96a2227d7f9d286",
+        "git_blob": "ca3441aa0cf7dee97367be5cf9bfdf0468c6b1b1"
+      },
+      "scope": "Fresh immutable Git API read; this computed response identity is not a claim that the entire API response was separately uploaded."
+    },
+    "candidate_tree": {
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/710d61dbbeb20c528ca52c972c36dc8ef2992466",
+      "serialized_api_response_identity": {
+        "size_bytes": 2412549,
+        "sha256": "f27c3cb9c40dfcb7301ec1e6cc00371679b4967e4202f1df9e500bdd1c24720c",
+        "git_blob": "1325b63350bc0e1d64be3f01e6fcb0d90a83b946"
+      },
+      "scope": "Fresh immutable Git API read; this computed response identity is not a claim that the entire API response was separately uploaded."
+    },
+    "parent_commit": {
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/40269b0bc495097153ccbdf3a19a5235267fd663",
+      "serialized_api_response_identity": {
+        "size_bytes": 1230,
+        "sha256": "a01cda54c878141de62a99d1fdcd3c462d4f35a155b63467ab6229385964a2d3",
+        "git_blob": "1e96756ec0b26ede26067b5ddb61315f4d3c03cd"
+      },
+      "scope": "Fresh immutable Git API read; this computed response identity is not a claim that the entire API response was separately uploaded."
+    },
+    "parent_tree": {
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/63d44ccb5fb0a0823747740b01db22f2dca70232",
+      "serialized_api_response_identity": {
+        "size_bytes": 2377653,
+        "sha256": "0d868264546b62b00466809ced37275b6103a0e09d7575ccaa82113f1f37178e",
+        "git_blob": "5ec6251029f2e5da98f39e99383a59395ad18674"
+      },
+      "scope": "Fresh immutable Git API read; this computed response identity is not a claim that the entire API response was separately uploaded."
+    }
+  },
+  "custody_crosscheck": {
+    "original_zip": {
+      "bytes": 11529122,
+      "sha256": "c695adbfe4af017b1343d1ad00d2e47765b955797af7b217b956b9838a35d0e8",
+      "git_blob": "621bbbad13ea9f9381b2b55ade7509807728f5cd"
+    },
+    "member_count": 39,
+    "all_member_crcs_checked_by_reader": true,
+    "all_original_member_hashes_unchanged_after_replay_by_reader": true,
+    "original_job_conclusion": "failure",
+    "unchanged_strict_status": "failed",
+    "reader_custody_artifact": {
+      "id": 15856882245,
+      "name": "phase6-rail-original-inspection-47365699395",
+      "size_in_bytes": 11652848,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15856882245",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15856882245/zip",
+      "expired": false,
+      "created_at": "2026-12-04T15:32:07Z",
+      "expires_at": "2027-03-04T15:31:08Z",
+      "updated_at": "2026-12-04T15:32:07Z",
+      "digest": "sha256:f61f199511b43e1a7c727b7fff3d421a8d4beb8b9b4ccc7f18b0999c2cc88593",
+      "workflow_run": {
+        "id": 47365699395,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase6-rail-air-stall-evidence-reader-20261204",
+        "head_sha": "a2b89e423588c1d901721e4e96583058c2978ddd"
+      }
+    },
+    "root_portable_frame_count": 5,
+    "root_portable_omissions": 0,
+    "zip_location_scope": "The complete original ZIP is retained in the separately named reader custody artifact, not as a ZIP leaf in this Git checkpoint. The inspection's ZIP Git hash is a computed identity, not a claim that blob621bbbad was uploaded. Root did not download the original ZIP separately."
+  },
+  "scope": "Tree/hash checks executed here in V8; original ZIP inspection and portable decoding are prior separately bound receipts, not repeated by this peer."
+}

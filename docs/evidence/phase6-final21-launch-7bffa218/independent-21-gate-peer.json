@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "kind": "independent_static_final_source_21_workflow_expansion",
+  "candidate_context": {
+    "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "scope": "Candidate identity supplied by CI. This review does not fetch or validate its complete tree; CI owns that independent task. No launch or allocation is claimed."
+  },
+  "inputs": [
+    {
+      "name": "powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "name": "client.yml",
+      "size_bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "name": "city-client.yml",
+      "size_bytes": 7185,
+      "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9",
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+    },
+    {
+      "name": "modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "name": "wukong-staff-port.yml",
+      "size_bytes": 7715,
+      "sha256": "461937b66b1dac0780e3efd754816191bc8d9625cdb5837ee1791565d18b12e8",
+      "git_blob": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+    },
+    {
+      "name": "phase6-workshop-preflight.yml",
+      "size_bytes": 17435,
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+    },
+    {
+      "name": "phase6-workshop-restart.yml",
+      "size_bytes": 3442,
+      "sha256": "4258cb4eec94423a06e23d06f2769d4bda19d9ce07b8be7322dafc23658a30db",
+      "git_blob": "25074473744e00f55d64fafc54136238db8408f6"
+    },
+    {
+      "name": "compatibility.yml",
+      "size_bytes": 2311,
+      "sha256": "50d92c98a441e9418e9567a4221d78320f28918e000fe357965ad8f516a6304e",
+      "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374"
+    },
+    {
+      "name": "delivery-smoke.yml",
+      "size_bytes": 6967,
+      "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+      "git_blob": "124576414498e24cf13942f2387e35ca65e62f61"
+    },
+    {
+      "name": "currency-candidate.yml",
+      "size_bytes": 1592,
+      "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+      "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+    },
+    {
+      "name": "history-rules.yml",
+      "size_bytes": 3293,
+      "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+      "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+    },
+    {
+      "name": "curios-dependency-audit.yml",
+      "size_bytes": 2769,
+      "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+      "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+    }
+  ],
+  "reader": {
+    "size_bytes": 78372,
+    "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+    "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+  },
+  "root_workflows": [
+    ".github/workflows/powers.yml",
+    ".github/workflows/phase6-workshop-preflight.yml",
+    ".github/workflows/phase6-workshop-restart.yml",
+    ".github/workflows/compatibility.yml",
+    ".github/workflows/delivery-smoke.yml",
+    ".github/workflows/currency-candidate.yml",
+    ".github/workflows/history-rules.yml",
+    ".github/workflows/curios-dependency-audit.yml"
+  ],
+  "reusable_jobs": {
+    "client.yml": [
+      "rendered-client"
+    ],
+    "city-client.yml": [
+      "rendered-cities",
+      "independent-city-orders",
+      "city-disabled-order-control"
+    ],
+    "modern-world.yml": [
+      "native-modern",
+      "rendered-journeys",
+      "rendered-coastal-ferry",
+      "independent-modern-orders"
+    ],
+    "wukong-staff-port.yml": [
+      "native-staff-candidate"
+    ]
+  },
+  "matrices": {
+    "city-client.yml": [
+      3,
+      23
+    ],
+    "modern-world.yml": [
+      24,
+      29
+    ],
+    "phase6-workshop-restart.yml": [
+      {
+        "runner": "ubuntu-latest",
+        "provider": "Linux"
+      },
+      {
+        "runner": "windows-latest",
+        "provider": "Windows"
+      }
+    ]
+  },
+  "powers_prerequisite_leaves": [
+    "build-and-test",
+    "native-staff / native-staff-candidate",
+    "client-smoke / rendered-client",
+    "city-smoke / rendered-cities",
+    "modern-smoke / rendered-journeys",
+    "modern-smoke / rendered-coastal-ferry",
+    "city-smoke / independent-city-orders (3)",
+    "city-smoke / independent-city-orders (23)",
+    "modern-smoke / independent-modern-orders (24)",
+    "modern-smoke / independent-modern-orders (29)",
+    "city-smoke / city-disabled-order-control",
+    "modern-smoke / native-modern"
+  ],
+  "counts": {
+    "powers_prerequisite_leaves": 12,
+    "preflight": 2,
+    "restart": 2,
+    "ancillary": 5,
+    "total_required_source_leaves": 21,
+    "root_workflows": 8
+  },
+  "source_roles": {
+    "core": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "build-and-test",
+      "role": "merge"
+    },
+    "staff": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "native-staff / native-staff-candidate",
+      "role": "merge"
+    },
+    "client": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "client-smoke / rendered-client",
+      "role": "merge"
+    },
+    "city": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "city-smoke / rendered-cities",
+      "role": "merge"
+    },
+    "journey": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "modern-smoke / rendered-journeys",
+      "role": "merge"
+    },
+    "ferry": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "modern-smoke / rendered-coastal-ferry",
+      "role": "merge"
+    },
+    "city-order-3": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "city-smoke / independent-city-orders (3)",
+      "role": "merge"
+    },
+    "city-order-23": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "city-smoke / independent-city-orders (23)",
+      "role": "merge"
+    },
+    "modern-order-24": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "modern-smoke / independent-modern-orders (24)",
+      "role": "merge"
+    },
+    "modern-order-29": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "modern-smoke / independent-modern-orders (29)",
+      "role": "merge"
+    },
+    "city-disabled": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "city-smoke / city-disabled-order-control",
+      "role": "merge"
+    },
+    "native-modern": {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "modern-smoke / native-modern",
+      "role": "merge"
+    },
+    "preflight-linux": {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "exact-workshop-preflight",
+      "role": "head"
+    },
+    "preflight-windows": {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "windows-workshop-qualification",
+      "role": "head"
+    },
+    "restart-linux": {
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job": "native-process-restart (ubuntu-latest, Linux)",
+      "role": "head"
+    },
+    "restart-windows": {
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job": "native-process-restart (windows-latest, Windows)",
+      "role": "head"
+    },
+    "compatibility": {
+      "workflow": ".github/workflows/compatibility.yml",
+      "job": "compatibility",
+      "role": "merge"
+    },
+    "currency": {
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "job": "currency-trial",
+      "role": "merge"
+    },
+    "history": {
+      "workflow": ".github/workflows/history-rules.yml",
+      "job": "history-rules",
+      "role": "merge"
+    },
+    "delivery": {
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "job": "upgrade",
+      "role": "head_and_base"
+    },
+    "curios": {
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "job": "audit",
+      "role": "no_checkout"
+    }
+  },
+  "source_mapping_rules": [
+    "All12 powers reusable/core leaves, compatibility, currency and history use default PR test-merge checkout. Original run head_sha remains PR head and must not be confused with executed merge source.",
+    "Both preflight jobs and both restart providers explicitly checkout github.event.pull_request.head.sha and set EXACT_SOURCE to that same head.",
+    "Delivery explicitly checks out both PR head(candidate) and PR base(previous). Curios performs no checkout and must not be assigned a fabricated executed-source receipt.",
+    "The final reader must separately bind actual head/base/test-merge identities and prove merge ordered parents and expected tree relation after actual allocation. Static definitions do not establish that future execution."
+  ],
+  "required_closeout_path_triggers": {
+    "path": "docs/evidence/phase6-native-closeout-source-review/**",
+    "workflows": [
+      ".github/workflows/delivery-smoke.yml",
+      ".github/workflows/history-rules.yml",
+      ".github/workflows/currency-candidate.yml",
+      ".github/workflows/curios-dependency-audit.yml"
+    ],
+    "exact_occurrences_each": 1,
+    "scope": "These four existing PR path entries are present. Actual PR registration still requires matching PR changed paths and will be confirmed separately; no run API was read."
+  },
+  "publisher": {
+    "job": "publish-prerelease",
+    "needs": [
+      "build-and-test",
+      "client-smoke",
+      "city-smoke",
+      "modern-smoke",
+      "native-staff"
+    ],
+    "condition": "github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')",
+    "excluded_from_pr_required_21": true
+  },
+  "outcome": "CLEAR_STATIC_CONTRACT",
+  "limits": [
+    "Only exact source blobs and existing final reader definitions were read; no original logs/artifacts/runs/ZIPs.",
+    "No YAML runner/parser or native runtime was executed.",
+    "No workflow, source, ref or index was changed; actual final gate conclusions remain pending."
+  ]
+}

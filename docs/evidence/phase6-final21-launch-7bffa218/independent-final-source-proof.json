@@ -1,0 +1,564 @@
+{
+  "schema": 1,
+  "kind": "independent_final_source_full_tree_and_gate_proof",
+  "reviewed_at_utc": "2026-12-04T16:21:54Z",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr_number": 206,
+  "candidate": {
+    "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "ordered_parents": [
+      "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+    ],
+    "plan": {
+      "git_blob": "f13571cec3a67177545f7b8886291430c515a143",
+      "bytes": 1898810,
+      "sha256": "2e90ce8232a93c1c822b6019c55af8dfff8a972079bbad3dbad045914c40c416"
+    }
+  },
+  "source_inputs": {
+    "deferred_plan": "9b57f5c93885a3e651ef3a9d83dad86b83b9d06d",
+    "checkpoint_commit": "4ff5aa6272bdf494510c57d86bb2926c21dec2ae",
+    "checkpoint_tree": "710d61dbbeb20c528ca52c972c36dc8ef2992466",
+    "source_selection": "6b5609d8a05472dd44509b5004894f7a80249bde",
+    "controller_source_review": "20fcf8a8666e333a5850809c7c4b6f14606fa016",
+    "controller_patch_proof": "497f2f1a35efdbc7389541a360d8829a3147dbb5"
+  },
+  "actual_recursive_api": {
+    "all_three_trees_nontruncated": true,
+    "all_actual_leaf_tuples_equal_plan": true,
+    "all_delta_elements_equal_actual_changes": true,
+    "duplicate_paths_or_elements": false
+  },
+  "recomputed_git_trees": {
+    "base": {
+      "root": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "leaves": 5812,
+      "directories_including_root": 679,
+      "all_api_directory_hashes_matched": true
+    },
+    "checkpoint": {
+      "root": "710d61dbbeb20c528ca52c972c36dc8ef2992466",
+      "leaves": 7478,
+      "directories_including_root": 940,
+      "all_api_directory_hashes_matched": true
+    },
+    "candidate": {
+      "root": "eb93802788290244bbd828dc177cac9c4586bbc6",
+      "leaves": 7500,
+      "directories_including_root": 941,
+      "all_api_directory_hashes_matched": true
+    }
+  },
+  "reencoding_method": "Independently reconstruct every Git tree from raw UTF-8 names, Git directory-slash sort, canonical modes, binary 20-byte child SHA values and tree-length header. Compare every directory identity, including root, against the fresh complete API trees. No local executor or native code.",
+  "reencoder_source": "function reencodeGitTree(api,sha1,utf8){\n const root={children:new Map()},seen=new Set(),apiDirs=new Map([[\"\",api.sha]]);\n const leaves=[];\n for(const e of api.tree){if(seen.has(e.path))throw Error(\"Duplicate API path \"+e.path);seen.add(e.path);if(e.type===\"tree\"){apiDirs.set(e.path,e.sha);continue;}leaves.push(e);\n  const parts=e.path.split(\"/\");if(parts.some(p=>!p||p===\".\"||p===\"..\"||p.includes(\"\\\\\")||p.includes(\"\\0\")))throw Error(\"Unsafe path\");\n  let node=root;for(let i=0;i<parts.length-1;i++){const key=parts[i];let child=node.children.get(key);if(child&&!child.children)throw Error(\"File/directory conflict\");if(!child){child={children:new Map()};node.children.set(key,child);}node=child;}\n  if(node.children.has(parts.at(-1)))throw Error(\"Duplicate leaf\");if(![\"100644\",\"100755\",\"120000\",\"160000\"].includes(e.mode)||![\"blob\",\"commit\"].includes(e.type)||!/^[0-9a-f]{40}$/.test(e.sha))throw Error(\"Unexpected leaf\");\n  node.children.set(parts.at(-1),{mode:e.mode,sha:e.sha,type:e.type});\n }\n const hashes={};function bytesHex(hex){const a=new Uint8Array(20);for(let i=0;i<20;i++)a[i]=parseInt(hex.slice(i*2,i*2+2),16);return a;}\n function compare(a,b){const x=utf8(a.name+(a.dir?\"/\":\"\")),y=utf8(b.name+(b.dir?\"/\":\"\"));for(let i=0;i<Math.min(x.length,y.length);i++)if(x[i]!==y[i])return x[i]-y[i];return x.length-y.length;}\n function visit(node,path){const entries=[];for(const[name,v]of node.children){const dir=!!v.children,childPath=path?path+\"/\"+name:name;entries.push({name,dir,mode:dir?\"40000\":v.mode,sha:dir?visit(v,childPath):v.sha});}\n entries.sort(compare);const rows=entries.map(e=>{const h=utf8(e.mode+\" \"+e.name+\"\\0\"),a=new Uint8Array(h.length+20);a.set(h);a.set(bytesHex(e.sha),h.length);return a;}),len=rows.reduce((a,b)=>a+b.length,0),header=utf8(\"tree \"+len+\"\\0\"),all=new Uint8Array(header.length+len);all.set(header);let pos=header.length;for(const r of rows){all.set(r,pos);pos+=r.length;}\n const actual=sha1(all);if(apiDirs.get(path)!==actual)throw Error(\"Git tree mismatch \"+path+\" \"+actual+\" expected \"+apiDirs.get(path));hashes[path]=actual;return actual;}\n const sha=visit(root,\"\");if(Object.keys(hashes).length!==apiDirs.size)throw Error(\"Directory inventory mismatch\");return{root:sha,leaves:leaves.length,directories_including_root:apiDirs.size,all_api_directory_hashes_matched:true,hashes};\n}",
+  "selection": {
+    "unchanged_base_leaves": 5805,
+    "source_replacements": 7,
+    "source_additions": 9,
+    "evidence_additions": 1679,
+    "no_removed_paths": true,
+    "source_files": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6acf8c9fcae664b90078bcd3ff3923443964ae63"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      {
+        "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "92ed8dc275135acd6e50191d166c07599bd49efe"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "862c667595f2e89c161df91696290dd648de69e0"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "72436487192a08f1359043fcc698c80a9c5258bf"
+      },
+      {
+        "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+      }
+    ],
+    "checkpoint_selected_evidence_leaves": 2906,
+    "checkpoint_overlay_docs_only": true,
+    "extra_preparation_files": [
+      {
+        "path": "docs/evidence/phase6-final-source-qualification-preparation/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "179d3b7f2f6201c78aaffb2b4bc159f2c81d21f0"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-qualification-preparation/checkpoint-full-leaf-plan.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54e5b3b93001db98b8c708fe720f9a3a298bec7a"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-qualification-preparation/checkpoint-root-recursive-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9f297ded31ea225f866f10451d45b8de5e63516f"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-qualification-preparation/source-selection.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b5609d8a05472dd44509b5004894f7a80249bde"
+      }
+    ]
+  },
+  "preserved": {
+    "production_leaves": 2653,
+    "all_production_tuples_exact": true,
+    "canonical_workflows": 19,
+    "all_canonical_workflow_tuples_exact": true,
+    "canonical_verifier_import_asset_count": 50,
+    "all_canonical_ids_exact": true,
+    "diagnostic_wrappers": 0,
+    "canonical_workflow_tuples": [
+      {
+        "path": ".github/workflows/city-client.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+      },
+      {
+        "path": ".github/workflows/client.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+      },
+      {
+        "path": ".github/workflows/compatibility.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d60ee61124a1914326b87b836acc55a21f88d374"
+      },
+      {
+        "path": ".github/workflows/curios-dependency-audit.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+      },
+      {
+        "path": ".github/workflows/currency-candidate.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+      },
+      {
+        "path": ".github/workflows/delivery-smoke.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "124576414498e24cf13942f2387e35ca65e62f61"
+      },
+      {
+        "path": ".github/workflows/history-rules.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+      },
+      {
+        "path": ".github/workflows/manhwa-native-trial.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8839442935bb27c4f5cfeed859b8ea0d1a7102c"
+      },
+      {
+        "path": ".github/workflows/modern-world.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      {
+        "path": ".github/workflows/phase6-workshop-preflight.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+      },
+      {
+        "path": ".github/workflows/phase6-workshop-restart.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "25074473744e00f55d64fafc54136238db8408f6"
+      },
+      {
+        "path": ".github/workflows/powers.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      },
+      {
+        "path": ".github/workflows/shader-audit.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0b643f43b6f25e940d708de1c1e4e1803928c431"
+      },
+      {
+        "path": ".github/workflows/shader-client.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f5963808c0cf08c84e90f715d5e028906b321b2c"
+      },
+      {
+        "path": ".github/workflows/shader-toggle-preflight.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea52ff7fd0f0073475257049162716aa0bbb1286"
+      },
+      {
+        "path": ".github/workflows/society-bootstrap-audit.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "109fe2fe762297703c65ba68ae934353f3213581"
+      },
+      {
+        "path": ".github/workflows/standalone-environment-visuals.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3201e755be858279aa3dc1e9c5f984b0007660d9"
+      },
+      {
+        "path": ".github/workflows/visuals.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1c6c4e77a2780c613d56716a4fec2e22631a40b4"
+      },
+      {
+        "path": ".github/workflows/wukong-staff-port.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+      }
+    ],
+    "canonical_verifier_import_assets": {
+      "addon/src/main/resources/data/huntersgates/powers/catalog.json": "cd7df4fbc2b4b39a62b7309a6f7aa0e497811990",
+      "asset-library/modern-infrastructure.json": "75c643b7df40b615f3bde767f6e37416012a708c",
+      "tools/city_physical_evidence.py": "f51b52aa8844fe98021234ae5847cd07f6daae34",
+      "tools/city_terrain_evidence.py": "d64307545e026ccadd3f8447386feb908b08dc5f",
+      "tools/compatibility.py": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+      "tools/family_evidence.py": "66226773f280865247c120dda8bdcb38a4597a50",
+      "tools/osteoforge_evidence.py": "20ba2196b6931670e65df645adf9232bb70dd273",
+      "tools/packlib.py": "30975695503c6c91a8e39ff98be6fd88c225478c",
+      "tools/road_topology_evidence.py": "2f3cc1d0162e079346355be223f3875e120194d2",
+      "tools/sans_eye_evidence.py": "0b9aab9d68e4367d657715aa98258a7c897e14fc",
+      "tools/sans_menu_evidence.py": "45bb3744269127f0517af377707b243361112851",
+      "tools/sans_remote_evidence.py": "7ab6fa7310ebcc5f14c842a8d7d654b3fb87316d",
+      "tools/verify_air_timetable.py": "40fb6021ba433f97c29dd382cd51f7abc89f46cd",
+      "tools/verify_city_smoke.py": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+      "tools/verify_city_terrain_audit.py": "92dce9695a6922b485e1f6c3bf85564d82776fcf",
+      "tools/verify_client_smoke.py": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "tools/verify_history_client.py": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+      "tools/verify_interface_journeys.py": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed",
+      "tools/verify_modern_costs.py": "6b253f5566f5430c1e420af0ce7f981704d30422",
+      "tools/verify_modern_ferry.py": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "tools/verify_modern_journeys.py": "1f477cf9b994b527462edb7785f4c31883420d8d",
+      "tools/verify_modern_smoke.py": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "tools/verify_native_clock_pause.py": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696",
+      "tools/verify_native_gui_text.py": "3e85d86a8438e99fbe24b75762243267533d0aa6",
+      "tools/verify_native_timetable.py": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e",
+      "tools/verify_phase2_appearance.py": "824b3582ca784a42cccb338f97566e90632f6764",
+      "tools/verify_phase2_controls.py": "16989c92a47464b8a6b01f94e5165014bfe17f46",
+      "tools/verify_phase2_render_budget.py": "b94e01141befd499fc5af465eb5d3e657381cdaf",
+      "tools/verify_tournament_enrollment.py": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631",
+      ".github/workflows/currency-candidate.yml": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      ".github/workflows/history-rules.yml": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      ".github/workflows/delivery-smoke.yml": "124576414498e24cf13942f2387e35ca65e62f61",
+      ".github/workflows/compatibility.yml": "d60ee61124a1914326b87b836acc55a21f88d374",
+      ".github/workflows/curios-dependency-audit.yml": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      ".github/workflows/city-client.yml": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      ".github/workflows/modern-world.yml": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      ".github/workflows/phase6-workshop-preflight.yml": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      ".github/workflows/phase6-workshop-restart.yml": "25074473744e00f55d64fafc54136238db8408f6",
+      "tools/compare_city_order_control.py": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9",
+      "tools/compare_modern_generation_order.py": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419",
+      ".github/workflows/client.yml": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      ".github/workflows/wukong-staff-port.yml": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      "addon/shader-test.lock.json": "d84e38a310878e372e0ea4a1b5555ab507baf0b6",
+      "tools/verify_god_acquisition.py": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "tools/verify_npc_aegis_acquisition.py": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "tools/verify_phase6_workshop_preflight.py": "fa833cdff410db72f37397105ffa53f116e2cdb9",
+      "tools/verify_phase6_workshop_windows.py": "ff071835fe65d190c18e6490257e317d37f07ed7",
+      "tools/verify_workshop_restart.py": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+      "tools/verify_wukong_staff_client.py": "97dcd7033cb3a204ab54d03a7cf81399a55648a1"
+    }
+  },
+  "required_gates": {
+    "count": 21,
+    "root_workflows": [
+      ".github/workflows/powers.yml",
+      ".github/workflows/phase6-workshop-preflight.yml",
+      ".github/workflows/phase6-workshop-restart.yml",
+      ".github/workflows/compatibility.yml",
+      ".github/workflows/delivery-smoke.yml",
+      ".github/workflows/currency-candidate.yml",
+      ".github/workflows/history-rules.yml",
+      ".github/workflows/curios-dependency-audit.yml"
+    ],
+    "leaf_definitions": {
+      "core": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "build-and-test",
+        "role": "merge"
+      },
+      "staff": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "native-staff / native-staff-candidate",
+        "role": "merge"
+      },
+      "client": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "client-smoke / rendered-client",
+        "role": "merge"
+      },
+      "city": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "city-smoke / rendered-cities",
+        "role": "merge"
+      },
+      "journey": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "modern-smoke / rendered-journeys",
+        "role": "merge"
+      },
+      "ferry": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "modern-smoke / rendered-coastal-ferry",
+        "role": "merge"
+      },
+      "city-order-3": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "city-smoke / independent-city-orders (3)",
+        "role": "merge"
+      },
+      "city-order-23": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "city-smoke / independent-city-orders (23)",
+        "role": "merge"
+      },
+      "modern-order-24": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "modern-smoke / independent-modern-orders (24)",
+        "role": "merge"
+      },
+      "modern-order-29": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "modern-smoke / independent-modern-orders (29)",
+        "role": "merge"
+      },
+      "city-disabled": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "city-smoke / city-disabled-order-control",
+        "role": "merge"
+      },
+      "native-modern": {
+        "workflow": ".github/workflows/powers.yml",
+        "job": "modern-smoke / native-modern",
+        "role": "merge"
+      },
+      "preflight-linux": {
+        "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+        "job": "exact-workshop-preflight",
+        "role": "head"
+      },
+      "preflight-windows": {
+        "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+        "job": "windows-workshop-qualification",
+        "role": "head"
+      },
+      "restart-linux": {
+        "workflow": ".github/workflows/phase6-workshop-restart.yml",
+        "job": "native-process-restart (ubuntu-latest, Linux)",
+        "role": "head"
+      },
+      "restart-windows": {
+        "workflow": ".github/workflows/phase6-workshop-restart.yml",
+        "job": "native-process-restart (windows-latest, Windows)",
+        "role": "head"
+      },
+      "compatibility": {
+        "workflow": ".github/workflows/compatibility.yml",
+        "job": "compatibility",
+        "role": "merge"
+      },
+      "currency": {
+        "workflow": ".github/workflows/currency-candidate.yml",
+        "job": "currency-trial",
+        "role": "merge"
+      },
+      "history": {
+        "workflow": ".github/workflows/history-rules.yml",
+        "job": "history-rules",
+        "role": "merge"
+      },
+      "delivery": {
+        "workflow": ".github/workflows/delivery-smoke.yml",
+        "job": "upgrade",
+        "role": "head_and_base"
+      },
+      "curios": {
+        "workflow": ".github/workflows/curios-dependency-audit.yml",
+        "job": "audit",
+        "role": "no_checkout"
+      }
+    },
+    "focused_expansion_peer": {
+      "git_blob": "7a8e07f8dc44294442cdde2093f23dcfc743424f",
+      "bytes": 10478,
+      "sha256": "724bf8569a8e91258a9a879c47643fbe079677d70d8ab5e73419161972ff0983"
+    },
+    "publisher_excluded_from_PR": true,
+    "release_graph": "12 expanded prerequisites plus 1 publisher; not the PR21 set",
+    "explicit_review_trigger": "docs/evidence/phase6-native-closeout-source-review/**",
+    "trigger_present_once_in_each_of_four_filtered_workflows": true,
+    "candidate_closeout_paths": [
+      "docs/evidence/phase6-native-closeout-source-review/20261204-adjacent-floor-handoff.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-adjacent-native-floor-root-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-arsenal-sans-handoff.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-arsenal-sans-root-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-evidence-34d1-peer-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-initial-12-composition-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-native-floor-binding-handoff.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-next-source-manifest.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-next-source-review.md",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-original-30de-handoff.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-original-30de-root-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-previous-21-terminal-ledger.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-readiness-handoff.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-21-job-graph.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-case-isolation.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-delta.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-remote-blobs.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-review.json",
+      "docs/evidence/phase6-native-closeout-source-review/20261204-source19-ci-trigger-scan.json",
+      "docs/evidence/phase6-native-closeout-source-review/README.md",
+      "docs/evidence/phase6-native-closeout-source-review/adjacent-floor-composition-19.json",
+      "docs/evidence/phase6-native-closeout-source-review/source-review.json"
+    ],
+    "PR_base_directory_lookup": {
+      "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "path": "docs/evidence/phase6-native-closeout-source-review",
+      "result": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+          "status": "404"
+        }
+      },
+      "error_is_not_a_runtime_result": true
+    },
+    "PR_vs_parent_distinction": "These closeout paths are already present in the integration parent60b but absent from current PR base86b. Qualification triggers are evaluated on the PR changed-path set, not only the parent60b-to-candidate delta. Actual registration remains pending.",
+    "preflight_restart_same_repository_and_integration_branch_guards_preserved": true
+  },
+  "pre_update_pr_snapshot": {
+    "number": 206,
+    "state": "open",
+    "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "head_ref": "integration/phase6-native-closeout-20261204",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "base_ref": "main",
+    "old_merge_commit": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc"
+  },
+  "reporting": {
+    "readme": {
+      "git_blob": "179d3b7f2f6201c78aaffb2b4bc159f2c81d21f0",
+      "bytes": 2239,
+      "sha256": "a5165ba094822b96f47bf5a4326e326697bb92c9b9c7bfa6017b449b2cfd35c8"
+    },
+    "future_source_merge_21_release_activation_fields_null": true,
+    "source_review_not_native_qualification": true,
+    "prior_9e_failure_and_unknown_short_circuit_operands_preserved": true,
+    "component_site_pass_not_promoted": true,
+    "canonical_opt_in_observations_not_enabled": true
+  },
+  "limitations": {
+    "new_PR_test_merge": null,
+    "new_workflow_runs": null,
+    "new_21_job_outcomes": null,
+    "compiled_or_native_execution": false,
+    "reference_changes": false,
+    "original_log_or_artifact_requests": false,
+    "qualification": false
+  }
+}

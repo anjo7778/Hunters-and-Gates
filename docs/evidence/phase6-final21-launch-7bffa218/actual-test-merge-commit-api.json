@@ -1,0 +1,40 @@
+{
+  "sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "node_id": "C_kwDOWB8r6NoAKGE0ZGRiYjIyYjk0ODA0Y2VjMzBhNTg1NTBjNjg5NjgzNGQ2NjFlMzQ",
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/a4ddbb22b94804cec30a58550c6896834d661e34",
+  "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/a4ddbb22b94804cec30a58550c6896834d661e34",
+  "author": {
+    "name": "Jonatan",
+    "email": "58578469+anjo7778@users.noreply.github.com",
+    "date": "2026-12-04T16:23:19Z"
+  },
+  "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-12-04T16:23:19Z"
+  },
+  "tree": {
+    "sha": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "message": "Merge 7bffa218beb0731a061711d7f33fb78bca28f635 into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "parents": [
+    {
+      "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    },
+    {
+      "sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/7bffa218beb0731a061711d7f33fb78bca28f635",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/7bffa218beb0731a061711d7f33fb78bca28f635"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEuj3CRC1aQ7uu5UhlAAAmyIQABLUPmhGeRzRgF0AQG5s0GXs\n0NgT3Vbbxqnca6vq1JrZZy13Lvjgvdbc7u0W7fBxxOQjkq78KwBvLpCwPs2cIDY0\ngZOyYEC/JMfzpdvPEk4/LXCnOrbsvoMuvtlAuxo1ZqHybU5p6ovcaPm6M+DWDDhU\nFzzTvqGVp0SQrEQEjDgLe+Uj19ZXcV5zk9VrcaGa0eXVe2EdUYPKmjHCyu75hIT2\nCnx60PkbeG8cCdcxs9ffF/bguqbMN4pV07mnEGiKvWsDUSP/Id9r7b7reSEkEfQx\nKtu9npSL2rITjcnOJmqeY21V5Q1fB7LB5/4Bw7C2gUvCvmfFs4vWz8hTMe77OfT8\nkPKf4mvffWCUWxkFtgy+2ODr/ZpnGWDfB5XFITU+fJAzYlm6/BDHm/AlXrST1+cL\nIWdExGeQdsbpnRN+cERWvPriHariUVe312laVhHBH219dM/6ZqXMSKOEo8sqh5rB\nYxGszjf/uDM7tCiKYjpShcSl+Q1uIdZ5xkTiacgyGDTXfePXdAJEa6IehhzrTc5a\n8X/+68gtnf8Hfnx3Wq+lHT3sZbZqSmJvMZSslaiaWIsmg/IAHA3tke9DHsM6Cm4V\n1YcsQMdxPjbLz/vfV6XRlc1CM3FZMAhbsyR44CmRmRxaHEiO0LmNwBMgRFiX/UYA\njN+R0S0GoCvAqe4rz/fv\n=J6FK\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree eb93802788290244bbd828dc177cac9c4586bbc6\nparent 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\nparent 7bffa218beb0731a061711d7f33fb78bca28f635\nauthor Jonatan <58578469+anjo7778@users.noreply.github.com> 1796401399 +0000\ncommitter GitHub <noreply@github.com> 1796401399 +0000\n\nMerge 7bffa218beb0731a061711d7f33fb78bca28f635 into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\n",
+    "verified_at": "2026-12-04T16:23:19Z"
+  }
+}

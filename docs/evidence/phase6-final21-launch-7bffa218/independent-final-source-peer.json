@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "independent_final_source_tree_and_21_gate_peer",
+  "outcome": "CLEAR_STATIC_SOURCE_TREE_AND_GATE_CONTRACT",
+  "candidate": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "ordered_parents": [
+    "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+  ],
+  "proof": {
+    "git_blob": "120bbd833139093f31828af11bff439c0bc8422c",
+    "bytes": 26537,
+    "sha256": "02ae85ecdbb63f8d19e820d18f8fde9b0b61ce13443cf15209c76f4956c05228"
+  },
+  "plan": {
+    "git_blob": "f13571cec3a67177545f7b8886291430c515a143",
+    "bytes": 1898810,
+    "sha256": "2e90ce8232a93c1c822b6019c55af8dfff8a972079bbad3dbad045914c40c416"
+  },
+  "full_tree_findings": [
+    "Fresh nontruncated API trees were independently read for candidate, baseline60b and checkpoint4ff; all7,500 actual candidate path/mode/type/SHA tuples exactly equal the frozen full plan.",
+    "Every candidate Git directory was independently re-encoded from binary Git tree bytes:941/941 including root match. Baseline679/679 and checkpoint940/940 also match.",
+    "Relative60b:5,805 unchanged leaves,7 clientTest replacements,9 clientTest additions,1,679 docs/evidence additions; no removals. Exact1695 planned deltas equal actual changes.",
+    "The deferred7,364-leaf selection plus ONLY checkpoint docs/evidence, the sole69ee-to11acf journey override, and exactly four named preparation documents reproduce the complete actual candidate.",
+    "All2,653 production leaves, all19 canonical workflow leaves and all50 canonical verifier/import/assets remain exact. No historical diagnostic wrapper or source is imported from the evidence checkpoint."
+  ],
+  "source_findings": {
+    "accepted_site_sources": [
+      "6acf8c9fcae664b90078bcd3ff3923443964ae63",
+      "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+    ],
+    "fresh_opening_source": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+    "final_controller_peer": "20fcf8a8666e333a5850809c7c4b6f14606fa016",
+    "controller_exact_patch_proof": "497f2f1a35efdbc7389541a360d8829a3147dbb5",
+    "scope": "All16 changed/additional source leaves are clientTest. Existing production authority, native guards, commands and bounds remain unchanged. Dedicated diagnostic observation properties remain off under the unchanged canonical workflows."
+  },
+  "gates": {
+    "required_leaves": 21,
+    "root_workflows": 8,
+    "powers_expansion": 12,
+    "preflight": 2,
+    "restart": 2,
+    "ancillary": 5,
+    "focused_independent_expansion_peer": {
+      "git_blob": "7a8e07f8dc44294442cdde2093f23dcfc743424f",
+      "bytes": 10478,
+      "sha256": "724bf8569a8e91258a9a879c47643fbe079677d70d8ab5e73419161972ff0983"
+    },
+    "source_roles": "Powers12 plus compatibility/currency/history use the actual PR test-merge checkout; preflight/restart explicitly use PR head; delivery uses head and base; Curios has no checkout.",
+    "triggers": "All four closeout-review PR path filters remain present exactly once. The22 matching candidate evidence paths are inherited from60b, but the directory is absent at current PR base86b (exact-base API404 retained in proof). No false requirement for a new parent60b path delta is imposed. Actual eight-run registration is still required.",
+    "publisher": "Push-only publisher is excluded from the PR21; later release graph has12 expanded prerequisites plus1 publisher."
+  },
+  "reporting": {
+    "preparation_readme": {
+      "git_blob": "179d3b7f2f6201c78aaffb2b4bc159f2c81d21f0",
+      "bytes": 2239,
+      "sha256": "a5165ba094822b96f47bf5a4326e326697bb92c9b9c7bfa6017b449b2cfd35c8"
+    },
+    "source_selection": "6b5609d8a05472dd44509b5004894f7a80249bde",
+    "all_future_acceptance_fields_null": true,
+    "prior_failed_source_and_component_scope_preserved": true,
+    "current_qualification_not_complete": true,
+    "no_publication_or_activation_claim": true
+  },
+  "last_pre_update_pr": {
+    "number": 206,
+    "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "branch": "integration/phase6-native-closeout-20261204",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "old_merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc"
+  },
+  "required_after_root_update": [
+    "Bind actual new generated PR test merge, ordered parents and tree to actual head/base.",
+    "Record all eight actual workflow runs and21 required leaf identities/outcomes separately from all prior sources.",
+    "Original native execution, unchanged strict evidence, later release/activation/Windows gates remain mandatory."
+  ],
+  "limits": {
+    "local_executor_or_JVM": false,
+    "native_execution": false,
+    "original_log_or_ZIP_retrieval": false,
+    "source_or_ref_mutation": false,
+    "new_head_qualified": false,
+    "scope": "Static source/tree/trigger review only; no behavior-model simulation or old-result promotion."
+  }
+}

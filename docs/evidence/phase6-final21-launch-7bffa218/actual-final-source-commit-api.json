@@ -1,0 +1,35 @@
+{
+  "sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "node_id": "C_kwDOWB8r6NoAKDdiZmZhMjE4YmViMDczMWEwNjE3MTFkN2YzM2ZiNzhiY2EyOGY2MzU",
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/7bffa218beb0731a061711d7f33fb78bca28f635",
+  "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/7bffa218beb0731a061711d7f33fb78bca28f635",
+  "author": {
+    "name": "Jonatan",
+    "email": "58578469+anjo7778@users.noreply.github.com",
+    "date": "2026-12-04T16:16:07Z"
+  },
+  "committer": {
+    "name": "Jonatan",
+    "email": "58578469+anjo7778@users.noreply.github.com",
+    "date": "2026-12-04T16:16:07Z"
+  },
+  "tree": {
+    "sha": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "message": "Prepare supported fresh-door boarding and preserve native S-site leases",
+  "parents": [
+    {
+      "sha": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

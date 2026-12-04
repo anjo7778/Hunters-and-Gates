@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_docs_only_checkpoint_peer",
+  "status": "CLEAR",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "candidate_commit": "4ff5aa6272bdf494510c57d86bb2926c21dec2ae",
+  "candidate_tree": "710d61dbbeb20c528ca52c972c36dc8ef2992466",
+  "ordered_parents": [
+    "40269b0bc495097153ccbdf3a19a5235267fd663"
+  ],
+  "parent_tree": "63d44ccb5fb0a0823747740b01db22f2dca70232",
+  "plan": {
+    "size_bytes": 1557343,
+    "sha256": "14da6ddb1606e2c4cf3d8283f63f83e3942143c588e050894a1c34927db41575",
+    "git_blob": "54e5b3b93001db98b8c708fe720f9a3a298bec7a"
+  },
+  "checker": {
+    "size_bytes": 4534,
+    "sha256": "273f29d765e99c67234fa8a267ccc087112a2c41316c7055f0f1eb6097ba8b9e",
+    "git_blob": "10760a793fd81e8371ab526ee3dbfcad3587747b",
+    "actually_uploaded": true
+  },
+  "proof": {
+    "size_bytes": 5408,
+    "sha256": "ce3eef05749295fd8f008936187f052a1b706623e86bf1a06527599d5b96c067",
+    "git_blob": "92f5edc01475eab95240e93eb49871a87817c612",
+    "actually_uploaded": true
+  },
+  "checked_at_utc": "2026-12-04 16:14:54 UTC",
+  "full_tree_result": {
+    "result": "PASS",
+    "candidate": "4ff5aa6272bdf494510c57d86bb2926c21dec2ae",
+    "parent": "40269b0bc495097153ccbdf3a19a5235267fd663",
+    "parent_tree": {
+      "root": "63d44ccb5fb0a0823747740b01db22f2dca70232",
+      "directories_including_root": 924
+    },
+    "candidate_tree": {
+      "root": "710d61dbbeb20c528ca52c972c36dc8ef2992466",
+      "directories_including_root": 940
+    },
+    "expected_leaves_reencoded_root": "710d61dbbeb20c528ca52c972c36dc8ef2992466",
+    "preserved_leaves": 7376,
+    "added_leaves": 102,
+    "total_leaves": 7478,
+    "removed_or_replaced_leaves": 0,
+    "all_actual_and_expected_tuples_equal": true,
+    "all_prior_workflow_leaves_unchanged": 19,
+    "all_prior_addon_main_leaves_unchanged": 2653,
+    "additions_only_docs_evidence": true,
+    "additions_bytes": 11191407
+  },
+  "index": {
+    "path": "docs/evidence/phase6-9e120-failure-and-fresh-opening-preparation/README.md",
+    "size_bytes": 4116,
+    "sha256": "a3c9444c9324c7ab7c983844da22d5f6d79e0b424dc0799a80826c07a960902d",
+    "git_blob": "1d3017664dec54e880dbdafb97290c438a22f087"
+  },
+  "reporting_findings": [
+    "The index accurately states documentation-only preservation with no source application, qualification, merge, publication or pack activation.",
+    "Actual9e failure before AIR and failed unchanged strict replay remain explicit. Successful execution of the read-only inspector is not represented as native acceptance.",
+    "The proposed11acf controller is described as source-reviewed with runtime qualification pending. Its exact final patch/native peer/CI peer are present. Historical source-manifest CI=null is explicitly qualified by the additive final CI review; it is not silently rewritten.",
+    "The index preserves the unchanged native authority, geometry, timer, no-door-height, deadline and server-riding requirements, and states that waiting another opening may consume the original global budget.",
+    "The complete native log, original report/watchdog and lossless collector gzip are reachable by their exact known Git blobs. Original/derived files and their scopes are separately named.",
+    "The complete original ZIP is retained by reader custody artifact15856882245; it is not added as a Git ZIP leaf. The computed ZIP Git identity is not treated as an uploaded blob. The retained artifact metadata records expiry2027-03-04 and digest; no manual PNG acceptance is claimed.",
+    "The dormant final21 specification is ready=false, with21 lanes and all actual lane run/job/artifact/log identity fields null. Python/workflow templates are only under docs/evidence; all19 existing workflow leaves are unchanged.",
+    "The proposed future final source qualification, ordinary merge, release,16-archive activation, released-pack server/Windows checks and documentation are future gates, not completed results."
+  ],
+  "reviewed_companion_identities": {
+    "fresh_readme": {
+      "size_bytes": 4455,
+      "sha256": "a57fba5be0cc23a9c8ded4ed5c6bcc0988c8552498c2784a84f59a93bd4aabb6",
+      "git_blob": "b85c74a9a0cb696d26e149fdec6194d1da3cc2c3"
+    },
+    "inspection_readme": {
+      "size_bytes": 2545,
+      "sha256": "f01fd45a12cf4a09a705279371d59698468e706efca4c36bef3554a28255a3a7",
+      "git_blob": "3c3ccc5509ad96dfb8eaa7c08af0f7b7873f78cf"
+    },
+    "native_log_readme": {
+      "size_bytes": 3334,
+      "sha256": "d6ce9ec041e0ae03a9e4b61c0fc429f4913b0b6709aa80d7dd789572f770d95a",
+      "git_blob": "8359e0916209067437a36e1030ffcee3f8cbc22f"
+    },
+    "reader_readme": {
+      "size_bytes": 14838,
+      "sha256": "0f353b4736d516ab2c0fff859e0366412c4dbafc8a4c5a1b2396935b52d83876",
+      "git_blob": "df8e487b91f8ed500ad89ba282161a5ae814d74d"
+    },
+    "reader_unfilled": {
+      "size_bytes": 16396,
+      "sha256": "82182a75741cab2940701deb5da37db1f959f09d511f9c0158519bc2ff8e5314",
+      "git_blob": "3bdfbdcd399e3b264ca42b366390713df4040270"
+    },
+    "fresh_manifest": {
+      "size_bytes": 1838,
+      "sha256": "eb723bb7cdfdad6257bd9afb62c2b57064e8d413e203fff22751da63a16b4d7f",
+      "git_blob": "a8a0b04118453e09836975abbc43390287f97900"
+    },
+    "inspection": {
+      "size_bytes": 22972,
+      "sha256": "8b76b8049e6b0d9b3417d9234bfdec1361a7f2b297aba4d1f3e7017c31b207c3",
+      "git_blob": "e87ae2e9147203ff19baf00ec67859277ab1b2af"
+    },
+    "readback": {
+      "size_bytes": 7731,
+      "sha256": "b9914bf7f92c8a8cb940961df18102fec0b36e0e3d24cb7933ffbd63bc5edc8f",
+      "git_blob": "14c60a65bb2976158ec5c23b338ad682543f30be"
+    },
+    "reader_artifacts": {
+      "size_bytes": 913,
+      "sha256": "750debc530d85fd8498852321a53d63afda121f5140f557a1086efb1ad2fb6dc",
+      "git_blob": "928605c462efbdbb650996188d58144341d6d6f3"
+    },
+    "ci_peer": {
+      "size_bytes": 6307,
+      "sha256": "8e2a31283c26f09ea9c47ab96dcce60606780ceb004501caa9bc830a889f578d",
+      "git_blob": "20fcf8a8666e333a5850809c7c4b6f14606fa016"
+    }
+  },
+  "exact_prior_owned_evidence": {
+    "final_native_identity_peer": "51ac7facd2e57a0a5fe96efa9077316311916e45",
+    "actual_slow_tick_review": "609e5f8f47f472aa5c54ee0bc5d539b37bef204b",
+    "native_post_exit_scope": "03b4814b135427725f5b628fdbd9e040f1e50806",
+    "original_report": "4c9239e6e81711e31002952c567da549c1bcbe37",
+    "original_watchdog": "2c454d34ea86313a8363787ed842c2855bf2e7fb"
+  },
+  "limits": [
+    "Complete tree tuple/directory/root checks and source/index scope checks were performed; no new native or Java execution occurred.",
+    "This is a checkpoint peer, not a repeated full review of every preserved historical document or a new replay of the original archive.",
+    "Raw original log/ZIP endpoints were not requested. Only immutable Git objects and previously preserved custody receipts were read.",
+    "No ref, source checkout, workflow launch, merge, publication or activation was performed by this reviewer. Root retains fresh expected-SHA CAS ownership."
+  ]
+}

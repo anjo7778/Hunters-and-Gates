@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "root_final_source_full_recursive_verification",
+  "candidate": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "ordered_parents": [
+    "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+  ],
+  "full_leaf_plan": "f13571cec3a67177545f7b8886291430c515a143",
+  "counts": {
+    "base_leaves": 5812,
+    "expected_leaves": 7500,
+    "source_replacements": 7,
+    "source_additions": 9,
+    "evidence_additions": 1679,
+    "unchanged_base_leaves": 5805,
+    "production_preserved": 2653,
+    "canonical_workflows_preserved": 19,
+    "removed": 0,
+    "directory_count_including_root": 941
+  },
+  "actual_all_leaves_equal_expected": true,
+  "all_directory_hashes_equal": true,
+  "all_original_base_leaves_except7_source_replacements_preserved": true,
+  "source_scope": "16 clientTest source/resource files; final journey11acf and accepted twoS-site files",
+  "evidence_import": "docs/evidence only from4ff checkpoint plus4prep documents",
+  "reference_updated": false,
+  "qualification": "NOT_YET_RUN",
+  "release": "NOT_PUBLISHED",
+  "activation": "NOT_ACTIVATED"
+}

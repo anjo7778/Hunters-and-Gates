@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "docs_checkpoint_expected_sha_cas_readback",
+  "time": "2026-12-04 16:17:36 UTC",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_old": "40269b0bc495097153ccbdf3a19a5235267fd663",
+  "new": "4ff5aa6272bdf494510c57d86bb2926c21dec2ae",
+  "tree": "710d61dbbeb20c528ca52c972c36dc8ef2992466",
+  "plan": "54e5b3b93001db98b8c708fe720f9a3a298bec7a",
+  "root_proof": "9f297ded31ea225f866f10451d45b8de5e63516f",
+  "independent_peer": "c46befc1864b894330da01c2eb4f7ac23a46ceaa",
+  "checker": "10760a793fd81e8371ab526ee3dbfcad3587747b",
+  "proof": "92f5edc01475eab95240e93eb49871a87817c612",
+  "force": false,
+  "readback_exact": true,
+  "scope": "Documentation checkpoint only. No qualification, release or activation."
+}

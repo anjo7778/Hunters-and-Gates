@@ -270,7 +270,48 @@ class ReleaseTests(unittest.TestCase):
         config = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
         for name in [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]:
             files[name.replace(".", "/") + ".class"] = CLASS
+        for definition in release.STORY_MIXIN_DEFINITIONS.values():
+            for item in definition.get("mixins", []) + definition.get("client", []):
+                files[(definition["package"] + "." + item).replace(".", "/") + ".class"] = CLASS
         release.inspect_jar(make_jar(files, metadata), VERSION)
+
+    def test_story_mixin_groups_require_exact_owned_classes_conditions_and_definition(self):
+        for name, definition in release.STORY_MIXIN_DEFINITIONS.items():
+            declaration = release.REVIEWED_MIXIN_DECLARATIONS[name]
+            metadata = METADATA + '\n[[mixins]]\nconfig="' + name + '"\n'
+            if "requiredMods" in declaration:
+                metadata += "requiredMods=" + json.dumps(declaration["requiredMods"]) + "\n"
+            files = {name: json.dumps(definition)}
+            classes = [(definition["package"] + "." + item).replace(".", "/") + ".class"
+                       for item in definition.get("mixins", []) + definition.get("client", [])]
+            files.update({item: CLASS for item in classes})
+            release.inspect_jar(make_jar(files, metadata), VERSION)
+            for missing in [name] + classes:
+                with self.subTest(config=name, missing=missing), self.assertRaisesRegex(release.ReleaseError, "must agree"):
+                    release.inspect_jar(make_jar({key: value for key, value in files.items() if key != missing}, metadata), VERSION)
+            altered = deepcopy(definition)
+            altered["injectors"]["defaultRequire"] = 0
+            with self.subTest(config=name), self.assertRaisesRegex(release.ReleaseError, "Unexpected story mixin"):
+                release.inspect_jar(make_jar(dict(files, **{name: json.dumps(altered)}), metadata), VERSION)
+            with self.assertRaisesRegex(release.ReleaseError, "must agree"):
+                release.inspect_jar(make_jar(files), VERSION)
+
+    def test_story_audio_and_optional_runtime_are_exact_reviewed_files(self):
+        resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        files = {name: (resources / name).read_bytes() for name in release.story_assets.PACKAGED_PATHS}
+        files.update({name: (resources / name).read_bytes() for name in release.story_assets.RUNTIME_FILES})
+        files["META-INF/licenses/Story-Original.txt"] = (resources / "META-INF/licenses/Story-Original.txt").read_bytes()
+        release.inspect_jar(make_jar(files), VERSION)
+        for name in ("assets/huntersgates/sounds/story/unreviewed.ogg", "assets/huntersgates/sounds/story/model.onnx",
+                     "assets/huntersgates/sounds/story/engine.jar", "assets/huntersgates/sounds/story/other.json",
+                     "META-INF/licenses/Story-Unreviewed.txt", "huntersgates/local_piper_other.py"):
+            with self.subTest(name=name), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar({name: b"unreviewed"}), VERSION)
+        for name in release.story_assets.RUNTIME_FILES:
+            with self.assertRaisesRegex(release.ReleaseError, "unreviewed local speech"):
+                release.inspect_jar(make_jar({name: (resources / name).read_bytes() + b"\nprint('changed')"}), VERSION)
+        with self.assertRaisesRegex(release.ReleaseError, "exact reviewed runtime wrapper"):
+            release.inspect_jar(make_jar({"com/huntersandgates/story/voice/LocalPiperSpeech.class": CLASS}), VERSION)
 
     def test_native_mixin_metadata_rejects_unreviewed_conditions_fields_and_duplicates(self):
         declarations = (

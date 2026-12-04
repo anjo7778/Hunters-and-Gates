@@ -16,6 +16,42 @@ class AssetTests(unittest.TestCase):
     def test_real_library_permissions_hashes_and_notices(self):
         self.assertGreaterEqual(assets.verify(),23)
 
+    def test_story_audio_has_exact_provenance_notices_and_complete_recorded_coverage(self):
+        import story_asset_paths as story
+        manifest=json.loads((ROOT/"asset-library/manifest.json").read_text())
+        records=[row for row in manifest["assets"] if row.get("source")==story.SOURCE]
+        self.assertEqual(len(records),72)
+        self.assertEqual({row["path"] for row in records},story.PATHS)
+        self.assertEqual(len(story.SPEECH_RESOURCES),65)
+        self.assertEqual(len(story.MUSIC_RESOURCES),3)
+        notice=(ROOT/story.NOTICE_PATH).read_bytes()
+        self.assertEqual(notice,(ROOT/"asset-library/licenses"/story.NOTICE).read_bytes())
+        self.assertEqual(notice,(ROOT/"addon/src/main/resources/META-INF/licenses"/story.NOTICE).read_bytes())
+        self.assertIn(b"public domain",notice)
+        self.assertGreater(assets.verify(),len(records))
+
+    def test_story_permission_cannot_authorize_an_extra_recording_or_unreviewed_notice(self):
+        import story_asset_paths as story
+        manifest=json.loads((ROOT/"asset-library/manifest.json").read_text())
+        original=next(row for row in manifest["assets"] if row.get("source")==story.SOURCE)
+        for path in ("addon/src/main/resources/assets/huntersgates/sounds/story/unreviewed.ogg",
+                     "addon/src/main/resources/assets/huntersgates/sounds/story/NOTICE-other.md",
+                     "addon/src/main/resources/assets/huntersgates/textures/unreviewed.png"):
+            self.assertFalse(assets.original_asset_allowed(dict(original,path=path),path))
+
+    def test_story_sound_event_cannot_redirect_a_verified_recording(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            shutil.copytree(ROOT/"asset-library",root/"asset-library")
+            shutil.copytree(ROOT/"addon/src/main/resources",root/"addon/src/main/resources")
+            shutil.copytree(ROOT/"visuals/resourcepack",root/"visuals/resourcepack")
+            path=root/"addon/src/main/resources/assets/huntersgates/sounds.json"
+            sounds=json.loads(path.read_text())
+            sounds["story.music.exploration"]={"sounds":[{"name":"huntersgates:medical/ambulance_siren","stream":True}]}
+            path.write_text(json.dumps(sounds))
+            with self.assertRaisesRegex(ValueError,"exact reviewed recording"):
+                assets.verify(root)
+
     def test_original_art_cannot_authorize_an_unrelated_donor_asset(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)

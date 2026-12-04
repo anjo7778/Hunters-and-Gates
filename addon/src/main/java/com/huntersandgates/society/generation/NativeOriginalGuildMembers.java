@@ -1,7 +1,9 @@
 package com.huntersandgates.society.generation;
 
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.hunter.HunterProfileBootstrap;
 import java.util.*;
+import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.solocraft.guild.GuildData;
 import net.solocraft.guild.GuildHunter;
@@ -9,6 +11,31 @@ import net.solocraft.guild.GuildHunter;
 /** Experimental pre-registration adapter. The native guild roster and profiles remain the owners. */
 public final class NativeOriginalGuildMembers {
     private NativeOriginalGuildMembers() {}
+
+    /** Keep native registration authoritative and project only profiles born in this call. */
+    public static int ensureProfiles(ServerLevel level, GuildData guild, HunterSocietySavedData owner,
+                                     String definitionId) {
+        var snapshot = NativeOriginalPopulationGuard.snapshot(owner);
+        boolean founding = snapshot.settings() != null && snapshot.settings().eraPolicy() != null
+                && snapshot.guildMembers() != null && snapshot.guilds().names().containsKey(definitionId)
+                && !owner.isWorldAgeInitialized() && owner.getSimulationCycle() == 0;
+        var existing = new HashSet<UUID>();
+        if (founding) for (var recruit : guild.hunters)
+            if (recruit != null && owner.getHunterProfile(recruit.id) != null) existing.add(recruit.id);
+        int created = HunterProfileBootstrap.ensureGuildProfiles(level, guild, owner);
+        if (founding) {
+            for (var recruit : guild.hunters) {
+                if (recruit == null || existing.contains(recruit.id)) continue;
+                var profile = owner.getHunterProfile(recruit.id);
+                if (profile == null || !guild.id.equals(profile.slrGuildId))
+                    throw new IllegalStateException("Native founding guild profile was not registered");
+                NativeOriginalEliteFactory.applyEraStartingExperience(snapshot.settings().eraPolicy(), profile);
+            }
+            NativeEraFoundingHistory.guildRegistered(level.getServer(), owner, guild, definitionId);
+            if (created > 0) owner.setDirty();
+        }
+        return created;
+    }
 
     public static FoundingGuildMemberRoster prepare(SocietyGenerationPlan plan, FoundingGuildManifest guilds,
             FoundingIndependentRoster independents, Map<String, Integer> confirmedNonLeaderSlots,

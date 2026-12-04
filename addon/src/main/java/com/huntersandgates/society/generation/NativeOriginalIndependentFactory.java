@@ -7,6 +7,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Random;
 import net.solocraft.guild.GuildHunter;
+import com.nexshey.huntersociety.hunter.IndependentHunterPopulation;
 
 /** Adapter for native ensureBatch only; no extra tick loop or population owner. */
 public final class NativeOriginalIndependentFactory {
@@ -29,11 +30,21 @@ public final class NativeOriginalIndependentFactory {
 
     /** Negative means ordinary native behavior. Only founding vacancies have this explicit cap. */
     public static int room(HunterSocietySavedData owner) {
+        if (owner == null) return -1;
         if (NativeOriginalPopulationGuard.quarantined(owner)) return 0;
         var snapshot = active(owner);
         if (snapshot == null) return -1;
         return Math.max(0, Math.min(snapshot.independents().remaining(),
                 snapshot.settings().plan().population().target() - owner.allHunterProfiles().size()));
+    }
+
+    /** Native batch and bootstrap readiness share the same persisted founding reservation. */
+    public static int target(HunterSocietySavedData owner) {
+        if (owner == null) return IndependentHunterPopulation.TARGET_INDEPENDENT_HUNTERS;
+        var snapshot = active(owner);
+        return snapshot != null && snapshot.settings().eraPolicy() != null
+                ? snapshot.independents().roster().names().size()
+                : IndependentHunterPopulation.TARGET_INDEPENDENT_HUNTERS;
     }
 
     public static SocietyHunterProfile create(HunterSocietySavedData owner, GuildHunter recruit, String rank,
@@ -52,8 +63,10 @@ public final class NativeOriginalIndependentFactory {
             throw new IllegalStateException("Reserved founding identity is already occupied");
         // The native vacancy selects origin/class and ordinary rank. Only the
         // explicitly planned elite band overrides native E..S rank selection.
-        return NativeOriginalEliteFactory.createFoundingProfile(plan, slot, name, country, rank,
+        var profile = NativeOriginalEliteFactory.createFoundingProfile(plan, slot, name, country, rank,
                 recruit.hunterClass, random, progress.roster().eliteRank(plan, slot));
+        NativeOriginalEliteFactory.applyEraStartingExperience(snapshot.settings().eraPolicy(), profile);
+        return profile;
     }
 
     public static void register(HunterSocietySavedData owner, SocietyHunterProfile profile) {

@@ -78,7 +78,8 @@ public final class StorySceneScreen extends Screen {
         if (StorySceneDirector.otherDirectorBusy()) {
             // Native ownership takes priority even if its teleport also changed
             // our player/dimension guard in this same tick.
-            if (minecraft.screen == this) minecraft.setScreen(null);
+            if (!StorySceneDirector.otherDirectorOwnsCamera()) yieldForNative();
+            else if (minecraft.screen == this) minecraft.setScreen(null);
             return;
         }
         if (minecraft.player == null || minecraft.level == null || !minecraft.player.getUUID().equals(player)
@@ -146,7 +147,13 @@ public final class StorySceneScreen extends Screen {
     }
 
     @Override public boolean isPauseScreen() { return false; }
-    @Override public void onClose() { if (minecraft != null && minecraft.screen == this) minecraft.setScreen(parent); }
+    @Override public void onClose() {
+        if (minecraft == null || minecraft.screen != this) return;
+        if (StorySceneDirector.otherDirectorBusy()) {
+            if (!StorySceneDirector.otherDirectorOwnsCamera()) yieldForNative();
+            else minecraft.setScreen(null);
+        } else minecraft.setScreen(parent);
+    }
     private void abortToWorld() {
         StoryVoiceClient.cancelScene(sceneId);
         restoreOwnedPresentation();
@@ -167,7 +174,7 @@ public final class StorySceneScreen extends Screen {
         StoryVoiceClient.cancelScene(sceneId);
         if (ownedCamera && minecraft != null) {
             // A native director that already took ownership retains its state.
-            if (!StorySceneDirector.otherDirectorBusy()) {
+            if (!StorySceneDirector.otherDirectorOwnsCamera()) {
                 restoreOwnedPresentation();
             }
             ownedCamera = false;

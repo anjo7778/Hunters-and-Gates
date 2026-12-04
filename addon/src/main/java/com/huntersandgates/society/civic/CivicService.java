@@ -93,6 +93,8 @@ public final class CivicService {
             }
             var services = SocietyServices.state(server);
             for (var country : countries.countries()) {
+                // This council is the Hunter Association's governance, not the city's civil government.
+                if (!EraInstitutionAvailability.forCountry(server, country.id()).licensing()) continue;
                 var candidates = state.registrations().stream().filter(p -> p.country() == country.id()).map(Registration::id)
                         .filter(id -> { var profile = nativeData.getHunterProfile(id); return profile != null && profile.publicReputation >= 0 && profile.morality >= 50; })
                         .sorted(Comparator.<UUID>comparingInt(id -> nativeData.getHunterProfile(id).publicReputation).reversed().thenComparing(Comparator.naturalOrder())).toList();
@@ -175,11 +177,30 @@ public final class CivicService {
         for (Office office : state.offices()) if (office.staff().contains(profile.hunterId)
                 && (target != office.department() || office.country() != person.country())) { state.removeStaff(profile.hunterId); break; }
         if (target != null && person.status() == LicenseStatus.ACTIVE) {
-            if (state.assignStaff(person.country(), target, profile.hunterId))
+            boolean assigned = state.assignStaff(person.country(), target, profile.hunterId);
+            var era = com.huntersandgates.society.generation.EraFoundingPolicy.configured(server).orElse(null);
+            boolean qualified = era == null || qualifiedAssociationWorker(profile, life.career());
+            if (qualified && (assigned || era != null && state.offices().stream().anyMatch(o ->
+                    o.country() == person.country() && o.department() == target && o.staff().contains(profile.hunterId)))) {
+                com.huntersandgates.society.generation.NativeEraFoundingHistory.institutionRegistered(server,
+                        SocietyServices.nativeData(server), com.huntersandgates.society.generation.NativeEraFoundingHistory.Institution.ASSOCIATION,
+                        person.country());
                 com.huntersandgates.history.NativeChronicleRuntime.observeInstitution(server, SocietyServices.nativeData(server),
                         person.country(), Math.max(0, state.workCycle()),
                         com.huntersandgates.history.WorldChronicle.Kind.ASSOCIATION_STAFFED_OBSERVED);
+            }
         }
+    }
+    private static boolean qualifiedAssociationWorker(SocietyHunterProfile profile, LifeState.Career career) {
+        if (profile.status != HunterLifeStatus.ACTIVE || profile.retirementRequested || profile.injuryDaysRemaining > 0)
+            return false;
+        return switch (career) {
+            case ASSOCIATION -> profile.morality >= 75 && profile.reliability >= 65;
+            case INSTRUCTOR -> profile.level >= 15 && profile.discipline >= 65 && profile.reliability >= 65;
+            case RESEARCHER -> profile.discipline >= 70 && profile.reliability >= 65;
+            case ALCHEMIST -> profile.level >= 15 && profile.reliability >= 65;
+            default -> false;
+        };
     }
     public static String registerPlayer(ServerPlayer player) {
         MinecraftServer server = player.getServer(); requireThread(server);
@@ -203,6 +224,8 @@ public final class CivicService {
                 rank, LicenseStatus.ACTIVE, cycle);
         SocietyServices.changed(server);
         com.huntersandgates.history.NativeChronicleRuntime.registeredAwakening(player, services.civic());
+        if (EraInstitutionAvailability.forCountry(server, citizen.residence()).provisional())
+            return "Provisional Hunter registration recorded. Your assessed rank still controls Gate eligibility while the regional Association develops.";
         return "Hunter license registered. Your native rank and independent career are preserved.";
     }
     public static Permit authorizePlayerGate(ServerPlayer player, Entity gate) {
@@ -309,6 +332,7 @@ public final class CivicService {
         requireThread(server); var services = SocietyServices.state(server); var data = SocietyServices.nativeData(server);
         if (services == null || data == null) return List.of();
         return state.registrations().stream().filter(p -> !p.player() && !p.concealed() && p.status() == LicenseStatus.ACTIVE)
+                .filter(p -> EraInstitutionAvailability.forCountry(server, p.country()).advancedServices())
                 .filter(p -> {
                     var profile = data.getHunterProfile(p.id()); var life = services.life().person(p.id());
                     return profile != null && profile.status == HunterLifeStatus.ACTIVE && profile.isOperationallyIdle()
@@ -416,9 +440,14 @@ public final class CivicService {
                 n.country(), n.cycle(), n.name(), n.detail(), n.anonymous(), n.verified())).toList();
         var warrants = state.investigations().stream().filter(c -> c.status() == CaseStatus.WARRANT && c.warrantUntil() >= cycle)
                 .map(c -> new PublicWarrant(c.id(), c.subject(), safeName(state.registration(c.subject()).name()), c.country(), c.offense(), c.warrantUntil())).toList();
-        var offices = state.offices().stream().map(o -> new DepartmentView(o.country(), o.department(), o.staff().stream()
+        var offices = state.offices().stream().filter(o -> o.department() != Department.TRAINING
+                        || EraInstitutionAvailability.forCountry(viewer.getServer(), o.country()).academy())
+                .filter(o -> o.department() != Department.INTELLIGENCE
+                        || EraInstitutionAvailability.forCountry(viewer.getServer(), o.country()).advancedServices())
+                .map(o -> new DepartmentView(o.country(), o.department(), o.staff().stream()
                 .map(state::registration).filter(Objects::nonNull).filter(p -> !p.concealed()).map(Registration::name).toList(), o.completedCases())).toList();
-        var councils = state.councils().stream().map(c -> new CouncilView(c.country(), c.members().stream().map(state::registration)
+        var councils = state.councils().stream().filter(c -> EraInstitutionAvailability.forCountry(viewer.getServer(), c.country()).licensing())
+                .map(c -> new CouncilView(c.country(), c.members().stream().map(state::registration)
                 .filter(Objects::nonNull).filter(p -> !p.concealed()).map(Registration::name).toList(), c.electedCycle())).toList();
         return new Snapshot(state.revision(), state.crimeIntensity(), CountryServer.canEdit(viewer), state.registration(viewer.getUUID()),
                 state.laws(), state.recognitions(), state.publicProfiles(-1, 128), news, warrants, offices, councils,

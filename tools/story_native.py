@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+from fnmatch import fnmatchcase
 import hashlib
 import json
 import os
@@ -17,21 +18,72 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
 METHOD = re.compile(r"@GameTest\s*\([^)]*\)\s*public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(")
+STORY_MINIMUM = 29
+# Explicit inclusion keeps this diagnostic focused. The minima prevent a lost
+# annotation or deleted suite from being hidden by the other selected tests.
+SOCIETY_SUITES = {
+    "NativeEraFoundingPolicyGameTests.java": 3,
+    "NativeSocietyEraFoundingGameTests.java": 4,
+    "EraInstitutionNativeGameTests.java": 3,
+    "NativeSocietyOriginalFoundingCoordinatorGameTests.java": 2,
+    "NativeSocietyOriginalGuildGameTests.java": 2,
+    "NativeSocietyOriginalGuildMemberGameTests.java": 2,
+    "NativeSocietyOriginalIndependentGameTests.java": 1,
+    "NativeSocietyOriginalPopulationGuardGameTests.java": 2,
+    "NativeSocietyEliteFactoryGameTests.java": 1,
+}
 
 
-def methods(root=ROOT):
-    directory = Path(root) / "addon/src/gameTest/java/com/huntersandgates/test"
-    sources = sorted(directory.glob("Story*GameTests.java")) + [directory / "CampaignQuestGameTests.java"]
+def without_society_exclusions(root=ROOT):
+    """Read the narrow, flat Gradle source filter; reject unfamiliar syntax."""
+    source = (Path(root) / "addon/build.gradle").read_text()
+    source = COMMENTS.sub(lambda match: "" if match.group().startswith(("//", "/*")) else match.group(), source)
+    blocks = re.findall(r"\bif\s*\(\s*withoutSociety\s*\)\s*\{([^{}]*)\}", source)
+    if len(blocks) != 1:
+        raise ValueError("Cannot identify the Gradle withoutSociety GameTest exclusion block")
+    rule = re.compile(r"\s*java\.exclude\s+(['\"])([^'\"\n]+)\1\s*;?\s*")
+    patterns = []
+    for line in blocks[0].splitlines():
+        if not line.strip():
+            continue
+        match = rule.fullmatch(line)
+        if match is None:
+            raise ValueError("Unsupported Gradle withoutSociety GameTest exclusion syntax")
+        patterns.append(match.group(2))
+    if not patterns:
+        raise ValueError("Missing Gradle withoutSociety GameTest source exclusions")
+    return tuple(patterns)
+
+
+def methods(root=ROOT, *, without_society=False):
+    root = Path(root)
+    java_root = root / "addon/src/gameTest/java"
+    directory = java_root / "com/huntersandgates/test"
+    story_sources = sorted(directory.glob("Story*GameTests.java")) + [directory / "CampaignQuestGameTests.java"]
+    society_sources = [directory / name for name in SOCIETY_SUITES]
+    sources = story_sources + society_sources
+    if without_society:
+        patterns = without_society_exclusions(root)
+        excluded = lambda path: any(fnmatchcase(path.relative_to(java_root).as_posix(), pattern) for pattern in patterns)
+        leaked = [path.name for path in society_sources if not excluded(path)]
+        if leaked:
+            raise ValueError("Society-only suites remain compiled without their provider: " + ", ".join(leaked))
+        sources = [path for path in sources if not excluded(path)]
     names, identities = [], {}
+    story_count = 0
     for path in sources:
         raw = path.read_bytes()
         source = COMMENTS.sub(lambda match: "" if match.group().startswith(("//", "/*")) else match.group(), raw.decode())
         current = [name.lower() for name in METHOD.findall(source)]
         if not current or len(current) != len(re.findall(r"@GameTest\b", source)):
             raise ValueError("Unsupported or missing story GameTests in " + path.name)
+        if len(current) < SOCIETY_SUITES.get(path.name, 1):
+            raise ValueError("Missing required era/founding GameTests in " + path.name)
+        if path in story_sources:
+            story_count += len(current)
         names.extend(current)
         identities[str(path.relative_to(root))] = hashlib.sha256(raw).hexdigest()
-    if len(names) < 25 or len(set(names)) != len(names):
+    if story_count < STORY_MINIMUM or len(set(names)) != len(names):
         raise ValueError("Missing or duplicate story native methods")
     expression = "^(?:huntersgates:)?(?:" + "|".join(sorted(names)) + ")$"
     if len(expression) > 4096:
@@ -56,13 +108,13 @@ def verify_report(path, expected):
     return len(cases)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--without-society", action="store_true")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--filter-only", action="store_true")
-    args = parser.parse_args()
-    expected, expression, identities = methods()
+    args = parser.parse_args(argv)
+    expected, expression, identities = methods(ROOT, without_society=args.without_society)
     if args.filter_only:
         print(expression)
         return 0
@@ -77,8 +129,9 @@ def main():
     returned = 0 if args.verify_only else subprocess.run(command, cwd=ROOT / "addon", check=False).returncode
     report = {"schema": 1, "source_commit": os.environ.get("GITHUB_SHA", "local"), "profile": profile,
               "recorded_at": datetime.now(timezone.utc).isoformat(), "status": "failed",
-              "scope": "focused story diagnostics; full native acceptance remains separately required",
+              "scope": "focused story and era founding diagnostics; full native acceptance remains separately required",
               "expected": expected, "test_sources_sha256": identities, "process_exit_code": returned,
+              "game_test_build_sha256": hashlib.sha256((ROOT / "addon/build.gradle").read_bytes()).hexdigest(),
               "existing_era_fixture": "persisted native existing-world contexts; fresh-world founding is separate"}
     xml = world / "gametest-results.xml"
     try:

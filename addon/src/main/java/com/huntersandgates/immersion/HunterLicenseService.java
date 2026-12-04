@@ -37,6 +37,8 @@ public final class HunterLicenseService {
             if (inventory.getItem(i).isEmpty()) {
                 inventory.setItem(i, HunterLicenseCard.issueTo(player.getUUID()));
                 inventory.setChanged();
+                if (com.huntersandgates.society.civic.EraInstitutionAvailability.forCountry(player.getServer(),record.country()).provisional())
+                    return new Result(true, "Provisional Hunter credential issued. Native rank and entry rules still apply; the regional Association is developing.");
                 return new Result(true, "Physical Hunter license issued. Right-click it to check your current registration.");
             }
         }
@@ -53,6 +55,9 @@ public final class HunterLicenseService {
         if (record.status() != CivicState.LicenseStatus.ACTIVE)
             return "Hunter license: " + record.status().name();
         if (!NativeHunterAccess.isAwakened(player)) return "Native awakening could not be verified.";
+        if (com.huntersandgates.society.civic.EraInstitutionAvailability.forCountry(player.getServer(),record.country()).provisional())
+            return "Provisional Hunter credential • " + record.name() + " • Assessed " + record.rank()
+                    + " • Region " + (record.country() + 1) + " • Native Gate eligibility remains in force";
         return "Hunter license • " + record.name() + " • Registered " + record.rank()
                 + " • Association region " + (record.country() + 1) + " • ACTIVE";
     }

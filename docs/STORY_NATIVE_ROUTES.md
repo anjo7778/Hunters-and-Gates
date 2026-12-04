@@ -160,8 +160,13 @@ The reconciled main source `86bfb6838065cc5703cf5fb989d1bc70b76e7c15` contains
 those exact APIs and the existing founding owner. Its creation screen now retains
 the selected era through its local draft and the existing atomic generation/history
 transaction. The original `huntersgates.test.originalSociety` development gate
-remains in place. The picker does not establish era-conditioned roster ages,
-institutional resources, generations or world-creation acceptance by itself.
+remains in place until actual founding acceptance. New original drafts now freeze
+`EraFoundingPolicy` in the existing native generation transaction. Its saved
+values drive the native actor/guild and Civic/Life projections; the picker alone
+is not evidence that those projections have passed fresh-world acceptance.
+Existing version-one settings retain their exact bytes and policy-free behavior.
+See [ERA_FOUNDING_POLICY.md](ERA_FOUNDING_POLICY.md) for the binary contract,
+actual source ownership, generated-history provenance and acceptance limits.
 
 `StoryEraNativeGameTests` covers four explicitly labelled persisted-existing-world
 contexts on the real `HunterSocietySavedData` owner. Each fixture installs the real
@@ -170,6 +175,14 @@ loads through the native save codec, then checks the genuinely deserialized reco
 through the same production adapter. It restores the previous native snapshot in
 `finally`. These fixtures prove neither original-world roster founding nor its UI
 authorization. They do not seed synthetic classes under the history owner's API.
+
+`NativeEraFoundingPolicyGameTests` separately exercises new policy-bearing
+generation/history transactions and the real native save codec for all four
+eras, rejects a mismatched history before either owner changes, and preserves
+unknown future policy bytes. Its native identity fixture verifies exact saved
+UUID and committed founding cursor membership, including reload and foreign
+same-name rejection. These are explicitly detached save-owner fixtures; they do
+not substitute for a rendered new-world creation or population test.
 
 ## What this adapter does and does not certify
 

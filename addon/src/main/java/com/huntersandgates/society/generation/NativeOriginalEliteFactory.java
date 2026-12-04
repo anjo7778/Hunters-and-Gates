@@ -62,6 +62,32 @@ public final class NativeOriginalEliteFactory {
         if (server == null || !server.isSameThread()) throw new IllegalStateException("Native elite factory requires server thread");
     }
 
+    /** Called once for a new native founder, never while repairing an existing profile. */
+    static void applyEraStartingExperience(EraFoundingPolicy policy, SocietyHunterProfile profile) {
+        if (policy == null) return;
+        requireThread();
+        if (profile == null || profile.canonical || profile.nationalLevel || profile.createdCycle != 0
+                || profile.trainingSessions != 0 || profile.raids != 0 || profile.wins != 0 || profile.losses != 0)
+            throw new IllegalStateException("Era projection requires a newly created native founder");
+        HunterProgressionRules.ensureAwakeningPowerModel(profile);
+        long innate = profile.awakeningPower, ceiling = profile.powerCeiling;
+        int potential = profile.potential;
+        String rank = profile.rank, hunterClass = profile.hunterClass;
+        // The native rank floor is intrinsic combat competence. Only randomized
+        // mastery above it and current XP belong to these starting conditions.
+        int floor = Math.max(1, HunterProgressionRules.naturalMinLevel(profile.rank));
+        profile.level = floor + (int) NativeOriginalGuildDefinitions.scale(
+                Math.max(0, profile.level - floor), policy.hunterExperiencePercent());
+        profile.xp = Math.min(NativeOriginalGuildDefinitions.scale(profile.xp, policy.hunterExperiencePercent()),
+                Math.max(0, HunterProgressionRules.xpForNextLevel(profile.level) - 1));
+        profile.publicReputation = (int) NativeOriginalGuildDefinitions.scale(
+                Math.max(0, profile.publicReputation), policy.hunterReputationPercent());
+        HunterProgressionRules.recalculatePower(profile);
+        if (profile.awakeningPower != innate || profile.powerCeiling != ceiling || profile.potential != potential
+                || !rank.equals(profile.rank) || !hunterClass.equals(profile.hunterClass))
+            throw new IllegalStateException("Era projection changed intrinsic native Hunter attributes");
+    }
+
     /** Build exactly one unregistered profile; the native scheduler owns its registration. */
     static SocietyHunterProfile createFoundingProfile(SocietyGenerationPlan plan, int slot, String name,
             String country, String rank, String hunterClass, Random random, OriginalEliteCandidates.Rank elite) {
@@ -137,7 +163,7 @@ public final class NativeOriginalEliteFactory {
             var profile = createFoundingProfile(plan, slot, candidate.name(), candidate.nativeOrigin(),
                     "S", nativeVacancy.hunterClass, new Random(id.getMostSignificantBits() ^ id.getLeastSignificantBits()),
                     candidate.proposedRank());
-
+            applyEraStartingExperience(founding.settings().eraPolicy(), profile);
             owner.putHunterProfile(profile);
             owner.setDirty();
             return true;

@@ -42,7 +42,7 @@ public final class StoryTempleRecoveryGameTests {
 
     @GameTest(template = "formation_arena", timeoutTicks = 60)
     public static void destroyedNativeOfferRestoresItsAudienceAndRejectsStaleDuplicate(GameTestHelper helper) {
-        try (var fixture = TestHunters.awakened(helper)) {
+        try (var fixture = TestHunters.awakened(StoryTestDimensions.prepare(helper))) {
             var player = fixture.player; prepareFloor(helper, player);
             var progress = CartenonProgressSavedData.get(helper.getLevel());
             int instance = progress.allocateInstance();
@@ -94,7 +94,7 @@ public final class StoryTempleRecoveryGameTests {
 
     @GameTest(template = "formation_arena", timeoutTicks = 60)
     public static void unloadedNativeOfferCannotRecoverAndRejoinsAsTheSameGate(GameTestHelper helper) {
-        try (var fixture = TestHunters.awakened(helper)) {
+        try (var fixture = TestHunters.awakened(StoryTestDimensions.prepare(helper))) {
             var player = fixture.player; prepareFloor(helper, player);
             var progress = CartenonProgressSavedData.get(helper.getLevel());
             int instance = progress.allocateInstance(); progress.markGateOffered(player.getUUID(), instance);
@@ -121,8 +121,8 @@ public final class StoryTempleRecoveryGameTests {
 
     @GameTest(template = "formation_arena", timeoutTicks = 60)
     public static void nativeOfferRecoveryRejectsForeignAudienceSystemAndRecordedDecline(GameTestHelper helper) {
-        try (var owner = TestHunters.awakened(helper); var invited = TestHunters.awakened(helper);
-             var stranger = TestHunters.awakened(helper)) {
+        try (var owner = TestHunters.awakened(StoryTestDimensions.prepare(helper)); var invited = TestHunters.awakened(StoryTestDimensions.prepare(helper));
+             var stranger = TestHunters.awakened(StoryTestDimensions.prepare(helper))) {
             prepareFloor(helper, owner.player);
             invited.player.setPos(owner.player.position()); stranger.player.setPos(owner.player.position());
             var progress = CartenonProgressSavedData.get(helper.getLevel());
@@ -151,7 +151,7 @@ public final class StoryTempleRecoveryGameTests {
 
     @GameTest(template = "formation_arena", timeoutTicks = 60)
     public static void distantOrOccludedNativeGateDoesNotBecomeARecoveryOffer(GameTestHelper helper) {
-        try (var fixture = TestHunters.awakened(helper)) {
+        try (var fixture = TestHunters.awakened(StoryTestDimensions.prepare(helper))) {
             var player = fixture.player; prepareFloor(helper, player);
             var progress = CartenonProgressSavedData.get(helper.getLevel());
             int instance = progress.allocateInstance(); progress.markGateOffered(player.getUUID(), instance);
@@ -174,7 +174,7 @@ public final class StoryTempleRecoveryGameTests {
 
     @GameTest(template = "formation_arena", timeoutTicks = 60)
     public static void instanceAssociationWithoutNativeOfferCannotAuthorizeReplacement(GameTestHelper helper) {
-        try (var fixture = TestHunters.awakened(helper)) {
+        try (var fixture = TestHunters.awakened(StoryTestDimensions.prepare(helper))) {
             var player = fixture.player; prepareFloor(helper, player);
             var progress = CartenonProgressSavedData.get(helper.getLevel());
             int instance = progress.allocateInstance(); progress.associateInstance(player.getUUID(), instance);
@@ -193,7 +193,7 @@ public final class StoryTempleRecoveryGameTests {
 
     @GameTest(template = "formation_arena", timeoutTicks = 60)
     public static void deniedNativeRecoverySpawnPreservesTheOriginalReceiptForRetry(GameTestHelper helper) {
-        try (var fixture = TestHunters.awakened(helper)) {
+        try (var fixture = TestHunters.awakened(StoryTestDimensions.prepare(helper))) {
             var player = fixture.player; prepareFloor(helper, player);
             var progress = CartenonProgressSavedData.get(helper.getLevel());
             int instance = progress.allocateInstance(); progress.markGateOffered(player.getUUID(), instance);
@@ -222,13 +222,15 @@ public final class StoryTempleRecoveryGameTests {
 
     @GameTest(template = "empty", timeoutTicks = 60)
     public static void pendingNativeTemplePromptReopensAfterSerializedPlayerReconnectWithoutResolving(GameTestHelper helper) {
+        StoryTestDimensions.prepare(helper);
         CompoundTag saved;
         UUID owner;
+        com.mojang.authlib.GameProfile identity;
         int instance;
         var temple = helper.getLevel().getServer().getLevel(CartenonTempleManager.CARTENON_DIMENSION);
         helper.assertTrue(temple != null, "Locked native temple dimension must exist for continuation");
-        try (var fixture = TestHunters.awakened(helper)) {
-            var player = fixture.player; owner = player.getUUID();
+        try (var fixture = TestHunters.awakened(StoryTestDimensions.prepare(helper))) {
+            var player = fixture.player; owner = player.getUUID(); identity = player.getGameProfile();
             var progress = CartenonProgressSavedData.get(helper.getLevel());
             instance = progress.allocateInstance(); progress.markGateOffered(owner, instance);
             var origin = StoryModeIntroManager.cartenonInstanceOrigin(instance);
@@ -238,13 +240,14 @@ public final class StoryTempleRecoveryGameTests {
             verifyOriginalPrompt(helper, fixture);
             saved = player.saveWithoutId(new CompoundTag());
         }
-        try (var rejoined = TestHunters.unawakened(helper)) {
+        try (var rejoined = TestHunters.reconnecting(helper, identity)) {
             rejoined.player.load(saved);
             var origin = StoryModeIntroManager.cartenonInstanceOrigin(instance);
             rejoined.player.teleportTo(temple, origin.getX() + 0.5, origin.getY() + 1, origin.getZ() + 8.5, 0, 0);
-            helper.assertTrue(rejoined.player.getUUID().equals(owner)
-                            && rejoined.player.getPersistentData().getBoolean("slr_cartenon_awakening_pending"),
-                    "Serialized native identity and pending choice survive the reconnect fixture");
+            helper.assertTrue(rejoined.player.getUUID().equals(owner),
+                    "The returning authenticated profile retains its original native identity");
+            helper.assertTrue(rejoined.player.getPersistentData().getBoolean("slr_cartenon_awakening_pending"),
+                    "The serialized native pending choice survives the reconnect fixture");
             verifyOriginalPrompt(helper, rejoined);
         }
         helper.succeed();

@@ -3,6 +3,7 @@ package com.huntersandgates.test.client;
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.client.settings.StorySceneDirector;
 import com.huntersandgates.client.settings.StorySceneScreen;
+import com.huntersandgates.client.settings.StoryScore;
 import com.huntersandgates.client.settings.StoryScreen;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.story.NativeStoryBridge;
@@ -152,6 +153,7 @@ public final class RenderedStorySmoke {
             mc.options.hideGui = false;
             mc.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(1.0);
             mc.options.getSoundSourceOptionInstance(SoundSource.VOICE).set(1.0);
+            mc.options.getSoundSourceOptionInstance(SoundSource.MUSIC).set(1.0);
             CreateWorldScreen.openFresh(mc, new TitleScreen());
         });
         waitFor("native creation screen ready", () -> mc.screen instanceof CreateWorldScreen);
@@ -245,6 +247,11 @@ public final class RenderedStorySmoke {
             check(view().stage().permitted(), "Server did not permit the safe scene"); click("Watch scene");
         });
         waitFor("story camera renders an actual world frame", () -> mc.screen instanceof StorySceneScreen scene && scene.hasRenderedCamera());
+        waitFor("original story score starts in SoundManager", StoryScore::isPlaying);
+        action("record actual original score ownership", () -> {
+            check(StoryScore.activeTheme().equals("exploration"), "Wrong original score cue");
+            audio.put("original_score_started", true);
+        });
         action("pause scene automatic advance through its control", () -> click("Auto: on"));
         capture("scene_camera", () -> mc.screen instanceof StorySceneScreen scene && scene.hasRenderedCamera());
         action("Escape restores the prior camera and journal", () -> {
@@ -383,7 +390,7 @@ public final class RenderedStorySmoke {
     private void openJournal(String phase) {
         action("open " + phase + " journal through actual client command", () -> {
             check(mc.screen == null && mc.player != null, "Journal command needs the unobstructed game");
-            mc.player.connection.sendCommand("hunterstory");
+            mc.player.connection.sendCommand("hunterstory campaign");
         });
         waitFor(phase + " journal receives private server projection", this::journalReady);
     }
@@ -488,6 +495,8 @@ public final class RenderedStorySmoke {
         check(nullBeforeNative && mc.screen == null && nativeCameraTaken(), "Story did not yield to null before native camera capture");
         check(readStatic(NATIVE_CAMERA, "previousType") == originalCamera, "Native camera captured Story's temporary camera type");
         check(!StoryVoiceClient.isPlayingAudio(), "Native takeover left owned story voice playing");
+        check(!StoryScore.isPlaying() && StoryScore.activeTheme().isEmpty(), "Native takeover left owned original music playing");
+        audio.put("original_score_yielded", true);
         camera.put("null_screen_before_native_capture", true); camera.put("native_current_absent_at_null_screen", true);
         camera.put("original_camera_restored_before_native_capture", true); camera.put("native_camera_taken", true);
         camera.put("native_previous_camera", originalCamera.name()); camera.put("native_kind", "GATE");

@@ -66,7 +66,9 @@ public final class WorldChronicle {
         HUNTER_MEMORIAL_INSTALLED, CITY_REPAIR_NEEDED,
         STORY_CITY_AID_ACCEPTED, STORY_CITY_AID_COMPLETED, STORY_CITY_AID_ABANDONED,
         STORY_CITY_REPAIR_ACCEPTED, STORY_CITY_REPAIR_COMPLETED, STORY_CITY_REPAIR_ABANDONED,
-        STORY_CITY_RESCUE_ACCEPTED, STORY_CITY_RESCUE_DISPATCHED, STORY_CITY_RESCUE_COMPLETED, STORY_CITY_RESCUE_ABANDONED
+        STORY_CITY_RESCUE_ACCEPTED, STORY_CITY_RESCUE_DISPATCHED, STORY_CITY_RESCUE_COMPLETED, STORY_CITY_RESCUE_ABANDONED,
+        GENERATED_HUNTER_BACKGROUND, GENERATED_GUILD_BACKGROUND, GENERATED_INSTITUTION_BACKGROUND,
+        HUNTER_INDUSTRY_OBSERVED
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
     public enum Offer { QUEUED, ALREADY_QUEUED, ALREADY_RECORDED, CONFLICT, FULL }
@@ -113,12 +115,19 @@ public final class WorldChronicle {
                     (origin != Origin.COMMITTED || visibility != Visibility.PUBLIC ||
                             (subjects.size() != 2 && !subjects.isEmpty()) || (causes.size() != 1 && !causes.isEmpty())))
                 throw new IllegalArgumentException("Invalid Hunter memorial receipt");
-            boolean historicalTopic = kind.ordinal() <= Kind.PAST_GENERATIONS.ordinal();
+            boolean generatedContext = generatedFoundingKind(kind);
+            boolean historicalTopic = kind.ordinal() <= Kind.PAST_GENERATIONS.ordinal() || generatedContext;
             if ((origin == Origin.BACKSTORY) != historicalTopic)
                 throw new IllegalArgumentException("Backstory topic/origin mismatch");
-            if (origin == Origin.BACKSTORY &&
-                    (!subjects.isEmpty() || visibility != Visibility.PUBLIC))
+            if (origin == Origin.BACKSTORY && (visibility != Visibility.PUBLIC ||
+                    !generatedContext && !subjects.isEmpty()))
                 throw new IllegalArgumentException("Backstory cannot assert live actors or private facts");
+            if (generatedContext && !subjects.isEmpty() && subjects.size() !=
+                    (kind == Kind.GENERATED_GUILD_BACKGROUND ? 2 : 1))
+                throw new IllegalArgumentException("Invalid generated founding identity context");
+            if (kind == Kind.HUNTER_INDUSTRY_OBSERVED && (origin != Origin.COMMITTED ||
+                    visibility != Visibility.PUBLIC || subjects.size() > 1 || !causes.isEmpty()))
+                throw new IllegalArgumentException("Invalid committed Hunter industry observation");
         }
     }
 
@@ -289,6 +298,24 @@ public final class WorldChronicle {
     public Era initialEra() { return initialEra; }
     public boolean migrated() { return migrated; }
 
+    public static boolean generatedFoundingKind(Kind kind) {
+        return kind == Kind.GENERATED_HUNTER_BACKGROUND || kind == Kind.GENERATED_GUILD_BACKGROUND ||
+                kind == Kind.GENERATED_INSTITUTION_BACKGROUND;
+    }
+
+    /**
+     * Link the persisted founding plan to identities only after their native owner
+     * really creates them. The adapter authenticates that saved plan and owner.
+     * This is generated context, never a live achievement or institution milestone.
+     */
+    public Result attachGeneratedFoundingContext(Event event) {
+        Objects.requireNonNull(event);
+        if (migrated || event.origin() != Origin.BACKSTORY || !generatedFoundingKind(event.kind()) ||
+                event.subjects().size() != (event.kind() == Kind.GENERATED_GUILD_BACKGROUND ? 2 : 1))
+            throw new IllegalArgumentException("Not authenticated generated founding context");
+        return insert(event);
+    }
+
     /**
      * Record an explicit gap if a native publication cannot be retained.
      * Native activity must continue even when the historical archive is full.
@@ -367,6 +394,8 @@ public final class WorldChronicle {
             throw new IllegalArgumentException("Backstory can only be initialized");
         if ((event.kind() == Kind.GUILD_COOPERATION_OBSERVED || event.kind() == Kind.GUILD_CONTEST_OBSERVED) && event.subjects().size() != 2)
             throw new IllegalArgumentException("Cannot queue a redacted guild signal");
+        if (event.kind() == Kind.HUNTER_INDUSTRY_OBSERVED && event.subjects().size() != 1)
+            throw new IllegalArgumentException("Cannot queue industrial activity without its native receipt");
         if (event.kind() == Kind.HUNTER_MEMORIAL_INSTALLED &&
                 (event.subjects().size() != 2 || event.causes().size() != 1))
             throw new IllegalArgumentException("Cannot queue redacted Hunter memorial evidence");
@@ -387,6 +416,11 @@ public final class WorldChronicle {
 
     private Result insert(Event event) {
         if (!regionSet.contains(event.region())) throw new IllegalArgumentException("Unknown region");
+        if (generatedFoundingKind(event.kind()) && event.subjects().size() !=
+                (event.kind() == Kind.GENERATED_GUILD_BACKGROUND ? 2 : 1))
+            throw new IllegalArgumentException("Cannot archive a redacted generated founding identity");
+        if (event.kind() == Kind.HUNTER_INDUSTRY_OBSERVED && event.subjects().size() != 1)
+            throw new IllegalArgumentException("Cannot archive industrial activity without its native receipt");
         if (event.kind() == Kind.HUNTER_MEMORIAL_INSTALLED &&
                 (event.subjects().size() != 2 || event.causes().size() != 1))
             throw new IllegalArgumentException("Cannot archive redacted Hunter memorial evidence");
@@ -453,6 +487,13 @@ public final class WorldChronicle {
 
     private static boolean either(Set<Kind> facts, Kind one, Kind other) {
         return facts.contains(one) || facts.contains(other);
+    }
+
+    /** First verified public event for a regional milestone; no second fabricated event. */
+    public boolean hasMilestone(UUID region, Kind kind) {
+        var milestones = publicMilestones.get(Objects.requireNonNull(region));
+        if (milestones == null) throw new IllegalArgumentException("Unknown region");
+        return milestones.contains(Objects.requireNonNull(kind));
     }
 
     /** First verified public event for a regional milestone; no second fabricated event. */

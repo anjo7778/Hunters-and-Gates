@@ -2,6 +2,9 @@ package com.huntersandgates.society.life;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.civic.EraInstitutionAvailability;
+import com.huntersandgates.society.generation.EraFoundingPolicy;
+import com.huntersandgates.society.generation.NativeEraFoundingHistory;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.life.LifeState.Activity;
 import com.huntersandgates.society.life.LifeState.Career;
@@ -69,18 +72,27 @@ public final class LifeService {
         int seed = Math.floorMod(profile.hunterId.hashCode(), 10_000);
         FamilyState.Dependent child = state.families().dependent(profile.hunterId);
         int age = profile.canonical ? 0 : child == null ? 21 + seed % 30 : child.age(cycle);
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        EraFoundingPolicy founding = null;
+        if (server != null && server.isSameThread() && !profile.canonical && child == null
+                && NativeEraFoundingHistory.isFounder(server, SocietyServices.nativeData(server), profile)) {
+            founding = EraFoundingPolicy.configured(server).orElse(null);
+            if (founding != null) age = EraInstitutionAvailability.founderAge(founding, profile.hunterId);
+        }
         boolean nativeStaff = profile.staffRole != null && !profile.staffRole.isBlank();
         Career career = nativeStaff ? Career.NATIVE_STAFF : Career.HUNTER;
         // Existing characters and canon are adopted as-is; only newly awakened generic identities make a new decision.
         boolean newAwakening = state.establishedCycle() >= 0 && profile.createdCycle > state.establishedCycle()
                 && profile.raids == 0 && profile.trainingSessions == 0;
-        if (state.autonomousCareers() && newAwakening && !profile.canonical && !profile.operatorAffiliationOverride
+        boolean originalInstitutionStart = founding != null && founding.licensingAvailable();
+        if (state.autonomousCareers() && (newAwakening || originalInstitutionStart) && !profile.canonical && !profile.operatorAffiliationOverride
                 && !profile.careerAffiliationOverride && !nativeStaff && rawIdle(profile)
                 && profile.slrGuildId == null && seed % 5 == 0 && age >= 18) {
             Career fallback = preferredCareer(profile, seed);
             career = com.huntersandgates.immersion.ImmersionCareers.initialChoice(fallback, seed,
                     profile.morality, profile.discipline, profile.reliability, profile.bravery,
                     specialty(profile.hunterClass));
+            if (originalInstitutionStart && career == Career.INSTRUCTOR && !founding.academyAvailable()) career = Career.HUNTER;
         }
         String ambition = profile.morality >= 70 ? "Protect others" : profile.greed >= 70 ? "Build a prosperous career"
                 : profile.ambition >= 70 ? "Earn distinction" : profile.discipline >= 70 ? "Master a specialty" : "Build a stable life";
@@ -97,11 +109,34 @@ public final class LifeService {
             case 2 -> Career.ALCHEMIST; case 3 -> Career.ENGINEER; default -> Career.RESEARCHER; };
     }
 
+    /** A new original worker may organize a nascent Association after a real native success. */
+    private static void considerEarlyAssociationWork(MinecraftServer server, HunterSocietySavedData data,
+            LifeState state, SocietyHunterProfile profile, long cycle) {
+        var policy = EraFoundingPolicy.configured(server).orElse(null);
+        var person = state.person(profile.hunterId);
+        int country = residence(server, profile.hunterId);
+        if (policy == null || policy.licensingAvailable() || country < 0
+                || EraInstitutionAvailability.forCountry(server, country).licensing()
+                || !state.autonomousCareers() || person == null || person.career() != Career.HUNTER
+                || profile.canonical || !rawIdle(profile) || profile.careerAffiliationOverride
+                || profile.operatorAffiliationOverride || profile.hasIndependentWorldActivity()
+                || profile.hasActivePublicContractReservation(server.overworld().getGameTime())
+                || profile.morality < 75 || profile.reliability < 65 || profile.discipline < 55
+                || Math.floorMod(profile.hunterId.hashCode(), 5) != 0) return;
+        if (state.changeCareer(profile.hunterId, Career.ASSOCIATION, cycle)) {
+            profile.addCareerEvent("Chose regional Hunter registration work after a completed native field operation.");
+            data.setDirty();
+        }
+    }
+
     private static void process(MinecraftServer server, HunterSocietySavedData data, LifeState state,
                                 SocietyHunterProfile profile, Person person, long cycle) {
         boolean dead = profile.status == HunterLifeStatus.DEAD;
         boolean active = !dead && profile.status != HunterLifeStatus.RETIRED && !profile.retirementRequested;
         int country = residence(server, profile.hunterId);
+        // Links actual saved founders only after their country enrollment exists.
+        NativeEraFoundingHistory.hunterEnrolled(server, data, profile);
+        boolean academyAvailable = EraInstitutionAvailability.forCountry(server, country).academy();
         if (person.lastCycle() < cycle && active && rawIdle(profile)) {
             state.working(profile.hunterId, cycle);
             placeAdvancedGraduate(server,data,state,profile,person,country,cycle);
@@ -133,11 +168,14 @@ public final class LifeService {
         if (!active) return;
         if (rawIdle(profile))
             com.huntersandgates.immersion.ProfessionDutyService.observeDaily(server, data, profile.hunterId, cycle);
-        state.registerInstructor(profile.hunterId);
-        if (country >= 0 && person.career() == Career.INSTRUCTOR &&
+        if (academyAvailable) state.registerInstructor(profile.hunterId);
+        if (academyAvailable && country >= 0 && person.career() == Career.INSTRUCTOR &&
                 state.academies().stream().anyMatch(a -> a.country() == country && a.instructors().contains(profile.hunterId)))
+        {
+            NativeEraFoundingHistory.institutionRegistered(server, data, NativeEraFoundingHistory.Institution.ACADEMY, country);
             com.huntersandgates.history.NativeChronicleRuntime.observeInstitution(server, data, country, cycle,
                     com.huntersandgates.history.WorldChronicle.Kind.ACADEMY_STAFFED_OBSERVED);
+        }
         if (person.mentor() != null && AcademyQualifications.next(person.credential()) == null)
             state.releaseMentor(profile.hunterId,cycle);
         if (person.mentor() != null) {
@@ -147,7 +185,7 @@ public final class LifeService {
             if (teacher == null || biography == null || !alive(teacher) || biography.career() != Career.INSTRUCTOR
                     || country >= 0 && teacherCountry >= 0 && teacherCountry != country) state.releaseMentor(profile.hunterId, cycle);
         }
-        if (person.mentor() == null && AcademyQualifications.next(person.credential()) != null
+        if (academyAvailable && person.mentor() == null && AcademyQualifications.next(person.credential()) != null
                 && profile.discipline >= 55 && profile.level < 70 && rawIdle(profile)
                 && profile.combatFatigue <= 75 && person.career() == Career.HUNTER) {
             for (UUID candidate : state.candidateMentors(country, person.specialty())) {
@@ -157,7 +195,7 @@ public final class LifeService {
                         && state.assignMentor(profile.hunterId, candidate, cycle)) break;
             }
         }
-        if (!alreadyTrained && person.mentor() != null) lesson(server, data, state, profile, cycle);
+        if (academyAvailable && !alreadyTrained && person.mentor() != null) lesson(server, data, state, profile, cycle);
         supportPartner(data, state, profile, cycle);
         LifeFamilyService.considerHousehold(server, data, state, profile, cycle);
         if (rawIdle(profile) && state.relationshipsEnabled()) socialVisit(server, data, state, profile, cycle);
@@ -214,6 +252,7 @@ public final class LifeService {
         Person biography = state.person(pupil.hunterId);
         SocietyHunterProfile teacher = biography == null || biography.mentor() == null ? null : data.getHunterProfile(biography.mentor());
         int country = residence(server, pupil.hunterId);
+        if (!EraInstitutionAvailability.forCountry(server, country).academy()) return false;
         if (teacher == null || !rawIdle(pupil) || !rawIdle(teacher) || pupil.combatFatigue > 75
                 || teacher.combatFatigue > 85 || teacher.level < pupil.level + 5
                 || country < 0 || residence(server, teacher.hunterId) != country
@@ -274,6 +313,8 @@ public final class LifeService {
             if (changed && enroll(state, p, cycle) != null) {
                 actual.add(p);
                 if (activity == Activity.TRAINING) state.recordNativeTraining(id, cycle, p.trainingSessions);
+                if (activity == Activity.RAID_SUCCESS && p.wins > previous.wins())
+                    considerEarlyAssociationWork(server, data, state, p, cycle);
             }
         }
         for (int i = 0; i < actual.size(); i++) for (int j = i + 1; j < Math.min(actual.size(), i + 5); j++) {
@@ -337,6 +378,7 @@ public final class LifeService {
         requireThread(server); var services = SocietyServices.state(server); if (services == null) return false;
         var data = HunterSocietySavedData.get(server.overworld()); var pupil = data.getHunterProfile(pupilId); var teacher = data.getHunterProfile(teacherId);
         int country = residence(server, pupilId);
+        if (!EraInstitutionAvailability.forCountry(server, country).academy()) return false;
         if (pupil == null || teacher == null || !rawIdle(pupil) || !rawIdle(teacher) || teacher.level < pupil.level + 5
                 || country < 0 || residence(server, teacherId) != country) return false;
         boolean accepted = services.life().assignMentor(pupilId, teacherId, Math.max(0, data.getSimulationCycle()));
@@ -353,7 +395,8 @@ public final class LifeService {
     public static List<AcademyView> academyViews(MinecraftServer server) {
         var services = SocietyServices.state(server); if (services == null) return List.of();
         var data = HunterSocietySavedData.get(server.overworld()); LifeState state = services.life();
-        return state.academies().stream().map(a -> new AcademyView(a.country(), a.name(), a.instructors().stream()
+        return state.academies().stream().filter(a -> EraInstitutionAvailability.forCountry(server, a.country()).academy())
+                .map(a -> new AcademyView(a.country(), a.name(), a.instructors().stream()
                 .filter(id -> publishedInstructor(server,state,a.country(),id))
                 .map(data::getHunterProfile).filter(java.util.Objects::nonNull).map(p -> boundedName(p.name)).limit(32).toList(),
                 (int) state.people().stream().filter(p -> p.active() && p.country() == a.country() && p.mentor() != null).count(), a.completedLessons(),
@@ -378,6 +421,7 @@ public final class LifeService {
     }
     public static boolean hasAvailablePlayerInstructor(MinecraftServer server,int country){
         requireThread(server);
+        if (!EraInstitutionAvailability.forCountry(server, country).academy()) return false;
         var services=SocietyServices.state(server);if(services==null)return false;
         var state=services.life();
         var academy=state.academies().stream().filter(a->a.country()==country).findFirst().orElse(null);
@@ -397,6 +441,7 @@ public final class LifeService {
     }
     public static SocietyView.AcademyPanel academyPanel(ServerPlayer viewer,int country,String region){
         var server=viewer.getServer();requireThread(server);
+        if (!EraInstitutionAvailability.forCountry(server, country).academy()) return null;
         var services=SocietyServices.state(server);if(services==null)return null;
         var data=HunterSocietySavedData.get(server.overworld());var state=services.life();
         var academy=state.academies().stream().filter(a->a.country()==country).findFirst().orElse(null);
@@ -417,6 +462,7 @@ public final class LifeService {
     public static boolean assignAcademyMentor(ServerPlayer viewer,int country,UUID instructor,String pupilName){
         if(viewer==null||!CountryServer.canEdit(viewer)||!viewer.isAlive()||viewer.isRemoved()||pupilName==null||pupilName.isBlank())return false;
         var server=viewer.getServer();requireThread(server);
+        if (!EraInstitutionAvailability.forCountry(server, country).academy()) return false;
         var services=SocietyServices.state(server);if(services==null)return false;
         var state=services.life();var academy=state.academies().stream().filter(a->a.country()==country).findFirst().orElse(null);
         if(academy==null||!academy.instructors().contains(instructor)||!publishedInstructor(server,state,country,instructor))return false;

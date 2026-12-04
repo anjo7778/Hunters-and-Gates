@@ -50,22 +50,32 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
 
     @Override public boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
             FoundingIndependentRoster roster, FoundingGuildMemberRoster members) {
+        // A new era policy cannot exist without the matching authoritative chronology.
+        if (settings == null || settings.eraPolicy() != null) return false;
+        var ready = huntersgates$prepareGeneration(settings, guilds, roster, members);
+        if (ready == null) return false;
+        huntersgates$generation = ready;
+        ((HunterSocietySavedData) (Object) this).setDirty();
+        return true;
+    }
+
+    @Unique private SocietyGenerationStorage.Snapshot huntersgates$prepareGeneration(
+            SocietyGenerationSettings settings, FoundingGuildManifest guilds,
+            FoundingIndependentRoster roster, FoundingGuildMemberRoster members) {
         var data = (HunterSocietySavedData) (Object) this;
         if (settings == null || huntersgates$nativeLoaded
                 || hg$getGenerationSnapshot().status() != SocietyGenerationStorage.Status.ABSENT
                 || data.isWorldAgeInitialized() || data.getSimulationCycle() != 0
                 || !data.allProfiles().isEmpty() || !data.allHunterProfiles().isEmpty()
                 || !data.allPlayerProfiles().isEmpty() || huntersgates$services != null
-                || huntersgates$quarantinedServices != null) return false;
-        if (guilds != null && !guilds.matches(settings.plan())) return false;
+                || huntersgates$quarantinedServices != null) return null;
+        if (guilds != null && !guilds.matches(settings.plan())) return null;
         if (roster != null && (guilds == null || !roster.matches(settings.plan())
-                || settings.plan().population().target() > FoundingIndependentRoster.MAX_SLOTS)) return false;
+                || settings.plan().population().target() > FoundingIndependentRoster.MAX_SLOTS)) return null;
         if (roster != null) SocietyGenerationStorage.validateNames(guilds, roster);
         if (members != null) members.validateAgainst(settings.plan(), guilds, roster);
-        huntersgates$generation = SocietyGenerationStorage.Snapshot.configured(settings, guilds,
+        return SocietyGenerationStorage.Snapshot.configured(settings, guilds,
                 roster == null ? null : new FoundingIndependentRoster.Progress(roster, 0), members);
-        data.setDirty();
-        return true;
     }
 
     @Override public boolean hg$initializeGenerationWithHistory(SocietyGenerationSettings settings,
@@ -82,10 +92,13 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
                 0, com.huntersandgates.history.WorldChronicle.Era.valueOf(settings.plan().era().name()), history.regions());
         if (!expected.snapshot().equals(history.snapshot())) return false;
         var ready = com.huntersandgates.history.ChronicleStorage.Snapshot.configured(history);
-        if (!hg$initializeGeneration(settings,guilds,roster,members)) return false;
+        var generation = huntersgates$prepareGeneration(settings, guilds, roster, members);
+        if (generation == null) return false;
         // Both owners are fields on this same native SavedData object. No asynchronous handoff,
         // extra persistence owner or fallible generation work follows the prepared assignment.
+        huntersgates$generation = generation;
         chronicle.hg$setChronicleSnapshot(ready);
+        ((HunterSocietySavedData) (Object) this).setDirty();
         return true;
     }
 

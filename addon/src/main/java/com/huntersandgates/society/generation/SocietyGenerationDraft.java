@@ -20,6 +20,7 @@ public record SocietyGenerationDraft(Mode mode, Long seedOverride, Era era, Popu
                 ? SocietyGenerationPlan.original(worldSeed, seedOverride, era, population)
                 : new SocietyGenerationPlan(VERSION, Mode.LEGACY, worldSeed, era, population);
         return new SocietyGenerationSettings(plan, dynamicProgression, permanentNpcDeaths,
-                dynamicGuildFormation, eventIntensity, exceptionalAwakenings);
+                dynamicGuildFormation, eventIntensity, exceptionalAwakenings,
+                mode == Mode.ORIGINAL ? EraFoundingPolicy.forEra(era) : null);
     }
 }

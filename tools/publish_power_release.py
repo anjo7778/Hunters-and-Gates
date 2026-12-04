@@ -16,6 +16,7 @@ import urllib.request
 import zipfile
 
 import wukong_provider
+import story_asset_paths as story_assets
 
 
 REPOSITORY = "anjo7778/Hunters-and-Gates"
@@ -42,6 +43,19 @@ LOST_CITIES_MIXIN_DEFINITION = {
                "LostCitiesServerStoppingMixin", "MinecraftServerCityCleanupMixin"],
     "injectors": {"defaultRequire": 1},
 }
+STORY_MIXIN_DEFINITIONS = {
+    "huntersgates.story-native.mixins.json": {
+        "required": True, "minVersion": "0.8", "package": "com.huntersandgates.story.recovery.mixin",
+        "compatibilityLevel": "JAVA_21",
+        "mixins": ["CartenonPlayerProgressAccess", "CartenonProgressReadMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
+    "huntersgates.story-client.mixins.json": {
+        "required": True, "minVersion": "0.8", "package": "com.huntersandgates.client.mixin",
+        "compatibilityLevel": "JAVA_21", "client": ["StoryNativeCinematicHandoffMixin"],
+        "injectors": {"defaultRequire": 1},
+    },
+}
 REVIEWED_MIXIN_DECLARATIONS = {
     "huntersgates.mixins.json": {"config": "huntersgates.mixins.json"},
     "huntersgates.society.mixins.json": {
@@ -54,6 +68,9 @@ REVIEWED_MIXIN_DECLARATIONS = {
         "config": "huntersgates.workshop.mixins.json", "requiredMods": ["hunter_society", "slrforge"]},
     "huntersgates.dungeons.mixins.json": {
         "config": "huntersgates.dungeons.mixins.json", "requiredMods": ["slrdungeons"]},
+    "huntersgates.story-native.mixins.json": {"config": "huntersgates.story-native.mixins.json"},
+    "huntersgates.story-client.mixins.json": {
+        "config": "huntersgates.story-client.mixins.json", "requiredMods": ["slrdungeons"]},
     LOST_CITIES_MIXIN_CONFIG: {"config": LOST_CITIES_MIXIN_CONFIG},
     SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
 }
@@ -158,6 +175,10 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                 seen.add(name.lower())
                 if entry.is_dir():
                     continue
+                if name.startswith("assets/huntersgates/sounds/story/") and name not in story_assets.PACKAGED_PATHS:
+                    raise ReleaseError("Production JAR contains an unreviewed story audio or metadata file.")
+                if name in story_assets.RUNTIME_FILES and digest(jar.read(name)) != story_assets.RUNTIME_FILES[name]:
+                    raise ReleaseError("Production JAR contains an unreviewed local speech runtime wrapper.")
                 if name.endswith(".class"):
                     if (not name.startswith("com/huntersandgates/") or name.startswith("com/huntersandgates/test/")
                             or re.search(r"(?:GameTests|ClientProbe|Test)(?:\$[^/]*)?\.class$", name)):
@@ -165,7 +186,7 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                     header = jar.read(name)[:8]
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
-                elif name not in PROVIDER_FILES | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
+                elif name not in PROVIDER_FILES | set(STORY_MIXIN_DEFINITIONS) | set(story_assets.RUNTIME_FILES) | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
                                  "huntersgates.mixins.json",
                                  "huntersgates.society.mixins.json",
                                  "huntersgates.client.mixins.json",
@@ -197,6 +218,7 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                                  "huntersgates.dungeons.mixins.json",
                                  "META-INF/licenses/Smartphone-Original.txt",
                                  "META-INF/licenses/Modern-Original.txt",
+                                 "META-INF/licenses/Story-Original.txt",
                                  "huntersgates.workshop.mixins.json", "META-INF/licenses/Immersion-Original.txt", "META-INF/licenses/Appearance-Original.txt"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
@@ -266,6 +288,21 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                 for name in LOST_CITIES_MIXIN_DEFINITION["mixins"]]
             lost_paths = [name.replace(".", "/") + ".class" for name in lost_classes]
             archive_paths = set(jar.namelist())
+            if ("com/huntersandgates/story/voice/LocalPiperSpeech.class" in archive_paths
+                    and not set(story_assets.RUNTIME_FILES) <= archive_paths):
+                raise ReleaseError("The optional local speech adapter requires its exact reviewed runtime wrapper.")
+            for name, expected in STORY_MIXIN_DEFINITIONS.items():
+                declarations = [entry for entry in mixins if entry["config"] == name]
+                members = expected.get("mixins", []) + expected.get("client", [])
+                owned_classes = [(expected["package"] + "." + item).replace(".", "/") + ".class" for item in members]
+                if declarations or name.lower() in seen or any(path.lower() in seen for path in owned_classes):
+                    if (declarations != [REVIEWED_MIXIN_DECLARATIONS[name]] or name not in archive_paths
+                            or any(path not in archive_paths for path in owned_classes)):
+                        raise ReleaseError("Story mixin configuration, owned classes and metadata must agree.")
+                    actual = mixin_configuration(jar, name)
+                    if (actual != expected or actual.get("required") is not True
+                            or type(actual["injectors"]["defaultRequire"]) is not int):
+                        raise ReleaseError("Unexpected story mixin configuration.")
             if (lost_mixins or LOST_CITIES_MIXIN_CONFIG.lower() in seen
                     or any(name.lower() in seen for name in lost_paths)):
                 if (lost_mixins != [{"config": LOST_CITIES_MIXIN_CONFIG}]

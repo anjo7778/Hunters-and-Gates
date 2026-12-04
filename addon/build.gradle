@@ -76,6 +76,10 @@ def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : 
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+def eraSmokeEra = providers.gradleProperty('eraSmokeEra').getOrElse('FIRST_AWAKENING')
+if (!(eraSmokeEra in ['FIRST_AWAKENING', 'DEVELOPING', 'ESTABLISHED', 'VETERAN'])) {
+    throw new GradleException('eraSmokeEra must name one of the four authoritative starting eras.')
+}
 // Isolated optional-currency trial only. The active pack/dependency locks are unchanged.
 def currencyCandidate = providers.gradleProperty('currencyCandidate').map { it.toBoolean() }.getOrElse(false)
 def currencyFile = file('.runtime-libs/lightmanscurrency-1.21-2.3.0.6.jar')
@@ -138,6 +142,8 @@ sourceSets {
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
+            java.exclude '**/NativeEraFoundingPolicyGameTests.java'
+            java.exclude '**/EraInstitutionNativeGameTests.java'
             java.exclude '**/NativeWeaponFundsObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
             java.exclude '**/NativeTransportNpcMtrGameTests.java'
@@ -297,6 +303,20 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir('story-test-world').get().asFile
             systemProperty 'huntersgates.storySmoke', 'true'
             programArguments.addAll('--username', 'HG_Story_Test', '--width', '960', '--height', '540')
+        }
+        eraClientSmoke {
+            client()
+            jvmArgument '-Xms512m'
+            jvmArgument "-Xmx${modernClientHeapMiB}m"
+            jvmArgument '-Xlog:gc:file=era-gc.log:time,uptime,level,tags:filecount=2,filesize=4M'
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('era-test-world').get().asFile
+            systemProperty 'huntersgates.eraSmoke', 'true'
+            systemProperty 'huntersgates.eraSmokeEra', eraSmokeEra
+            // This property is confined to the disposable acceptance process.
+            systemProperty 'huntersgates.test.originalSociety', 'true'
+            programArguments.addAll('--username', 'HG_Era_Test', '--width', '1280', '--height', '720')
         }
         cityClientSmoke {
             client()
@@ -909,6 +929,33 @@ def prepareStorySmokeEnvironment = tasks.register('prepareStorySmokeEnvironment'
 }
 
 tasks.named('runStoryClientSmoke').configure { dependsOn prepareStorySmokeEnvironment }
+
+def prepareEraSmokeEnvironment = tasks.register('prepareEraSmokeEnvironment') {
+    group = 'verification'
+    description = 'Prepares one genuinely created original era world with the complete civilian runtime.'
+    doLast {
+        if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety
+                || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Era smoke requires the pinned full Society, city and transport runtimes.')
+        if (shaderTestRuntime || clientSmokeGallery != null)
+            throw new GradleException('Era smoke uses its own baseline-renderer profile.')
+        def directory = layout.buildDirectory.dir('era-test-world').get().asFile
+        delete directory
+        directory.mkdirs()
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:5\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes era test directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+}
+tasks.named('runEraClientSmoke').configure { dependsOn prepareEraSmokeEnvironment }
 
 def verifyFamilySources = tasks.register('verifyFamilySources', Exec) {
     group = 'verification'

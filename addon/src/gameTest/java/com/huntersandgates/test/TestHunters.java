@@ -33,6 +33,7 @@ public final class TestHunters implements AutoCloseable {
     private final CommonListenerCookie loginCookie;
     private final boolean opposingLogin;
     private boolean observing;
+    private final List<Packet<?>> observedPackets = new ArrayList<>();
 
     private TestHunters(GameTestHelper helper) {
         this(helper, helper.getLevel(), false);
@@ -47,8 +48,14 @@ public final class TestHunters implements AutoCloseable {
     }
 
     private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level, boolean opposing) {
+        this(helper, level, opposing, null);
+    }
+
+    private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level, boolean opposing,
+                        GameProfile returningIdentity) {
         opposingLogin=opposing;
-        var profile = new GameProfile(UUID.randomUUID(), opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
+        var profile = returningIdentity != null ? returningIdentity : new GameProfile(UUID.randomUUID(),
+                opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
         var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
                 ConnectionType.NEOFORGE);
@@ -56,7 +63,19 @@ public final class TestHunters implements AutoCloseable {
         player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
         transport=connection;
-        channel = new EmbeddedChannel(connection);
+        // Execute the real protocol-configuration control messages emitted by
+        // PlayerList.placeNewPlayer. Observe native packets before encoding,
+        // retaining the established in-memory transport contract of this fixture.
+        channel = new EmbeddedChannel(new net.minecraft.network.UnconfiguredPipelineHandler.Inbound(),
+                new net.minecraft.network.UnconfiguredPipelineHandler.Outbound(),
+                new io.netty.channel.ChannelOutboundHandlerAdapter() {
+                    @Override public void write(io.netty.channel.ChannelHandlerContext context, Object message,
+                                                io.netty.channel.ChannelPromise promise) throws Exception {
+                        if (message instanceof Packet<?> packet) {
+                            observedPackets.add(packet); promise.setSuccess();
+                        } else context.write(message, promise);
+                    }
+                }, connection);
         // NeoForge's official GameTest transport negotiates every registered pinned
         // payload, including Epic Fight entity tracking when a fixture joins a level.
         NetworkRegistry.configureMockConnection(connection);
@@ -72,6 +91,11 @@ public final class TestHunters implements AutoCloseable {
 
     public static TestHunters unawakened(GameTestHelper helper) {
         return new TestHunters(helper);
+    }
+
+    /** A fresh transport for the same authenticated native profile; saved NBT cannot change account identity. */
+    static TestHunters reconnecting(GameTestHelper helper, GameProfile identity) {
+        return new TestHunters(helper, helper.getLevel(), false, java.util.Objects.requireNonNull(identity));
     }
 
     static TestHunters awakened(GameTestHelper helper) {
@@ -101,6 +125,9 @@ public final class TestHunters implements AutoCloseable {
     void observeNativePresences(){
         if(observing)return;
         player.server.getPlayerList().placeNewPlayer(transport,player,loginCookie);
+        // The native server listener owns player.doTick and its PlayerTick events.
+        // A real login without registering this transport leaves native timers frozen.
+        player.server.getConnection().getConnections().add(transport);
         // The native GameTest level defaults to Creative. These real opponents
         // explicitly enter Survival after login so native casts must pay.
         if(opposingLogin)player.setGameMode(GameType.SURVIVAL);
@@ -110,7 +137,8 @@ public final class TestHunters implements AutoCloseable {
     List<Packet<?>> drainOutboundPackets(){
         channel.runPendingTasks();
         channel.checkException();
-        var sent=new ArrayList<Packet<?>>();
+        var sent=new ArrayList<>(observedPackets);
+        observedPackets.clear();
         Object next;
         while((next=channel.readOutbound())!=null){
             if(!(next instanceof Packet<?> packet))throw new AssertionError("Unexpected mock transport output: "+next.getClass());
@@ -129,8 +157,12 @@ public final class TestHunters implements AutoCloseable {
 
     @Override
     public void close() {
-        if(observing){player.server.getPlayerList().remove(player);observing=false;}
+        if(observing){
+            player.server.getConnection().getConnections().remove(transport);
+            player.server.getPlayerList().remove(player);observing=false;
+        }
         player.discard();
+        observedPackets.clear();
         channel.finishAndReleaseAll();
     }
 }

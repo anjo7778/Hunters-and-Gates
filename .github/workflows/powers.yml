@@ -43,6 +43,9 @@ on:
       - '.github/workflows/client.yml'
       - '.github/workflows/story-client.yml'
       - 'tools/verify_story_smoke.py'
+      - '.github/workflows/era-client.yml'
+      - 'tools/verify_era_smoke.py'
+      - 'tools/compare_era_founding.py'
       - 'tools/story_native.py'
       - 'tools/verify_client_smoke.py'
       - 'tools/verify_interface_journeys.py'
@@ -75,6 +78,9 @@ jobs:
 
   story-smoke:
     uses: ./.github/workflows/story-client.yml
+
+  era-smoke:
+    uses: ./.github/workflows/era-client.yml
 
   city-smoke:
     uses: ./.github/workflows/city-client.yml
@@ -247,7 +253,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke, story-smoke, city-smoke, modern-smoke, native-staff]
+    needs: [build-and-test, client-smoke, story-smoke, era-smoke, city-smoke, modern-smoke, native-staff]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

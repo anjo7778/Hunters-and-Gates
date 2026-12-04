@@ -1,5 +1,7 @@
 # Story speech, subtitles and original music
 
+For the player route, journal controls, campaign scope and starting-era behavior, see [Story, eras and temples](STORY_ERA_VOICE_PLAN.md). This document covers the delivered audio, local configuration and production evidence.
+
 ## Delivered audio
 
 The story now includes **65 original English dialogue recordings across 27 scenes**, totaling **397.642 seconds**. These are actual mono 24 kHz Vorbis files, with streamed sound events, an exported script, and a measured manifest. They cover the four starting-era introductions, the existing progression journal and all approach variants, seven expedition chapter briefings, three endings, and six lines spoken through interactions with the actual Mara, Ivo and Sera actors.
@@ -21,6 +23,8 @@ Technical verification decoded every recording and loop, checked exact content/r
 ## Playback and client controls
 
 `StoryClient` registers `StoryVoiceClient` at client login. Registration is idempotent. Dedicated-server code must not load the client adapter. New installations enable packaged story audio; a previously stored user preference remains authoritative. Full subtitles are always available, including when audio is muted, missing, unsupported or still preparing.
+
+In **Story > Dialogue**, use **Replay line**, **Earlier line** or **Next line** to hear a line, and **Audio: on/off** to save the speech preference. **Watch scene** adds the available world camera presentation; **Return**, Escape and **Next line / Finish scene** keep it skippable. The **Campaign lines / Journal lines** control selects which conversation is shown. Minecraft's Voice/Speech and Music sliders separately control speech and the original score. The journal's speech toggle does not mute all game music.
 
 Explicit line playback uses:
 
@@ -106,13 +110,19 @@ python tools/story_music_production.py
 
 Speech was produced with Piper 1.3.0 / ONNX Runtime 1.32.0 and FFmpeg 7.1.5. Music uses original NumPy oscillator synthesis and FFmpeg Vorbis encoding. The exact model sources/hashes and attribution are in the bundled `sounds/story/NOTICE.md` and machine-readable manifest. Only generated recordings and original production code are included; the engine and ONNX model files are external production dependencies.
 
+The canonical provenance catalog in `powers/shared/assets.json` records all 72 story asset files: 65 speech clips, three music loops and four script/manifest/notice files. The aggregate `asset-library/manifest.json` is generated from that catalog. The bundled original-audio notice is also copied verbatim to `asset-library/licenses/Story-Original.txt` and `META-INF/licenses/Story-Original.txt`.
+
+`tools/story_asset_paths.py` fixes the reviewed inventory independently of the audio manifests. Asset verification checks the exact files, sound-event targets, script text/profile hashes, audio hashes and notice copies. Release validation admits only those reviewed story paths and the exact hash-pinned local renderer wrapper. Additional recordings, model files, arbitrary metadata or executable helpers require an explicit reviewed change; the package does not gain permission to bundle an entire new directory.
+
 ## Verification boundaries
 
 The focused Java acceptance suite currently has **31 passing tests with no skips**: cue audience/queue rules, stable identities/cache keys, full authored-script/audio coverage, asset hash/event integrity, measured durations, preservation past the former cutoff, skip/watchdog behavior, validated PCM parsing and default-off local configuration.
 
 The native voice/client classes compile against Minecraft 1.21.1 / NeoForge 21.1.259. `StoryVoiceGameTests` adds actual HunterEntity and Villager save/reload, wrong-UUID rejection and future/unknown-record preservation checks for the combined native test run.
 
-A real Java-to-Piper integration invocation generated a new 5.828-second, 22,050 Hz PCM phrase, decoded it with the production validator, hit the completed cache on the next request, and verified pending cancellation. `tools/VerifyLocalSpeech.java` reproduces that check with explicitly supplied local settings/cache paths. This proves actual local synthesis and cache/cancellation; rendered client acceptance separately verifies native sound activity, PCM streaming, skip/mute, journal layout and cinematic coexistence. The test evidence must retain that distinction.
+A real Java-to-Piper integration invocation generated a new 5.828-second, 22,050 Hz PCM phrase, decoded it with the production validator, hit the completed cache on the next request, and verified pending cancellation. `tools/VerifyLocalSpeech.java` reproduces that check with explicitly supplied local settings/cache paths. This proves actual local synthesis and cache/cancellation. Native sound activity in the rendered client, PCM streaming, skip/mute, journal layout and cinematic coexistence still require the separate rendered acceptance result. Source compilation and standalone synthesis are not that result.
+
+The recovered asset/provenance and release-contract changes passed the three focused Python suites (`test_assets.py`, `test_asset_library.py`, and `test_power_release.py`): 62 tests with no failures, errors or skips. The derived asset-library generator check also passed. These checks establish packaging and provenance integrity; full native, fresh-world and rendered acceptance remain separate release requirements.
 
 ## Primary references
 

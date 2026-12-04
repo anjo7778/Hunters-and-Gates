@@ -1,233 +1,144 @@
-# Story, eras, temples and voice production
+# Story, starting eras, the Double Dungeon and voices
 
-This is the working plan accepted when the user asked us to handle the story,
-era progression, Double Dungeon and voice-over expansion. Development starts
-from main `d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee` on the isolated
-`feature/story-era-voice` branch. The development version is
-`0.6.0-story-dev.1`; it is not a new managed release.
+The expansion now contains a private story journal, a seven-chapter expedition campaign, three persistent companions, three visitable endings, recorded dialogue and an original adaptive score. The starting era supplies the world's Hunter history and the initial state of its Hunter institutions. Your personal awakening and temple choices still happen through the original game.
 
-## What this branch implements
+This guide describes the implemented behavior. Full fresh-world, native encounter and rendered client acceptance remain release requirements; the presence of code, recordings or focused tests does not establish that every end-to-end playthrough has passed.
 
-The first integrated chapter is a private story journal, opened from
-**Hunter Tablet > Story** or `/hunterstory`. The journal supports explicit
-start, pause/resume, an optional investigation lead, deferral/reopening,
-cautious/bold narrative approaches, readable dialogue and a record of observed
-milestones. These choices change the journal and its dialogue, not native power,
-rank, money, reputation or encounter outcomes.
+## Starting and using the story
 
-The server reads the existing initial Cartenon route and the later return trial.
-It remembers only a permitted gate the player actually sees nearby. Its saved
-location is labelled last seen when the gate is no longer visible. Native
-System ownership, native selection decline and return-trial completion remain
-separate facts. Existing System users can start the journal without receiving
-invented past raid victories. Unsupported save versions remain untouched.
+Open **Hunter Tablet > Story** or use `/hunterstory campaign`. The existing `/hunterstory` commands continue to list public incident stories. The four journal tabs have different purposes:
 
-The voice presentation supports optional resource-pack recordings, complete
-text fallback, private playback, bounded queues, cancellation and persistent
-client audio preferences. It supplies stable NPC voice-assignment and cache-key
-contracts. The assignment ledger is not yet connected to native NPC save data;
-current journal dialogue uses explicit voice-role profiles. Dynamic speech is
-not implemented. No new spoken recordings or voice models are bundled.
+| Tab | What it shows |
+| --- | --- |
+| Your lead | Your awakening and initial temple lead, observed native progress and any available continuation action. |
+| Campaign | Your current original expedition, its real objectives, companions, choices and available actions. |
+| Dialogue | Read or replay the selected journal or campaign conversation; use **Watch scene** when its location and actors are available. |
+| Record | Your journal's observed milestones and decisions. |
 
-The seven-arc catalogue and four starting-era introductions are authored in
-`CampaignCatalog`. The later five arcs are specifications awaiting their real
-gameplay integrations. A catalogue entry is not a playable boss, cinematic,
-branching quest chain or world-development system.
+**Start journal** begins your private record. **Pause journal** pauses its observations; the world and an active expedition continue. **Resume** reads your current situation again. **Later** sets aside the investigation lead, and **Revisit lead** brings it back. These journal choices do not answer the original temple's selection prompt.
 
-## Starting eras and world history
+In Dialogue, **Earlier line**, **Next line** and **Replay line** provide explicit playback. The **Campaign lines / Journal lines** control selects the conversation. **Audio: on/off** changes your saved speech preference. Refreshing the screen or reconnecting does not start a recording by itself.
 
-Keep the existing shared history owner and its four saved identifiers:
+The Campaign tab offers the actions allowed by the current operation. Leaving retains the operation so that it can be resumed. Retrying an unfinished operation rebuilds its opposition and objectives while preserving the consequences for named companions. Completed chapters unlock the next chapter; replaying their briefing does not repeat rewards or complete objectives. `/hunterstory leave` also provides a direct route out of the expedition.
 
-| Starting era | Story tone | World requirements |
-|---|---|---|
-| First Awakening | Confusion, first expeditions, the first practical discoveries | Ordinary modern cities, government, transport and civilian services remain. Hunter-specific institutions develop through actual events. |
-| Developing | Early guild formation, emerging standards, competition over discoveries | Organizations and facilities match the saved society's development. |
-| Established | A recognized profession with unanswered mysteries | Existing guilds, academies, markets and public rankings supply context. |
-| Veteran | An old Hunter world with surviving consequences and unfamiliar threats | Pre-world history is distinguishable from the player's live achievements. |
+## What the starting era changes
 
-The journal reads `NativeChronicleRuntime.configured(server)` and
-`WorldChronicle.initialEra()` when the separate history implementation is
-present. The starting era is bound to a player's journal once it is confirmed.
-Main does not yet contain that history integration; absent it, the journal uses
-a neutral introduction and says that the starting era is not recorded.
-There is no second era setting or silent Established fallback.
+All four settings describe a **modern civilian world**. First Awakening retains ordinary cities, roads, transport, government, homes, civilian trade and public services. Its early condition applies to Hunter organizations and specialist services.
 
-Regional current eras, society maturity, institutions, NPC ambitions and
-political outcomes remain owned by the history/society systems. This branch
-does not advance regions on a timer or freeze their simulation while the
-journal is paused. First Awakening is not a medieval reset. Starting late
-does not grant the player past clears, System access, equipment or wealth.
+For newly generated original societies using the current founding policy:
 
-Calamity, Transcendence and Divine are proposed story/crisis stages. They are
-not new values inserted into the existing saved-era enum, and they are not
-automatic global outcomes for every region.
+| Starting era | Hunter society at the start | Specialist services |
+| --- | --- | --- |
+| First Awakening | Gates and organized Hunter work are new. The initial Hunter population begins without pre-established native guilds. | Provisional registration and native awakening/examination remain reachable. Formal licensing, academy teaching and advanced Hunter commerce develop from real activity. |
+| Developing | Early organizations and qualified founding personnel are present. | Formal licensing and academy services are available initially. Advanced Hunter commerce still needs a real industry milestone. |
+| Established | A mature Hunter profession with established organizations and specialist provision. | Licensing, academy services and advanced Hunter commerce are available initially. |
+| Veteran | A mature Hunter society with a wider span of adult generations and explicit pre-world context. | The mature specialist services are available initially; your own achievements still begin with your playthrough. |
 
-## The two temple routes
+The frozen founding settings govern new original society generation. Existing worlds, older generation settings and established people are preserved. Choosing a later era does not give the player past victories, System access, equipment, money or an invented family history.
 
-### Initial System selection
+New original founding Hunters can receive ages and initial experience appropriate to the selected context. That context is recorded separately from events that actually happen during play. Native rank, class, awakening power, power ceilings and the owners of those systems remain authoritative.
 
-The initial encounter is owned by SLR's `CartenonTempleManager`, not the
-dungeon expansion's later Architect return. The native game already has a
-scripted introduction and a normal progression route. An active native
-introduction takes precedence over the journal's ordinary-expedition advice.
+### How early institutions develop
 
-On the normal route, eligible native D/C/B/A/S/snow dungeon boss completions
-feed the native Cartenon progression record. Newly initialized native progress
-uses a saved target of one to three distinct qualifying dungeon tags. Tags can
-identify individual runs; this is not a requirement to clear different ranks
-or different dungeon types. The public API does not expose its saved counter,
-so this journal does not invent a progress bar or promise every expansion
-dungeon contributes.
+In First Awakening, an actually awakened and assessed player can obtain provisional registration. This also works when an older awakening was not witnessed by the new history tracker; it does not manufacture a missing historical event. Provisional access retains the original game's rank and power eligibility. There is no extra era rank cap and no requirement to wait for another era before entering ordinary eligible Gates.
 
-The native owner offers and creates the player's gate. The journal can discover
-it within 32 blocks when it is loaded, visible, permitted to that player, and
-matches the initial offer instance. The player enters the real gate and makes
-the real temple choice. Only the original game may enable the Player System.
-Nothing here requires waiting for the next world era or reaching the later
-return-trial level. Sans or another awakened family remains independently owned.
+Formal regional licensing and academy availability grow from both a genuinely staffed Association and a real regional field outcome, such as a committed Hunter raid clear or rescue. Advanced Hunter commerce becomes available after the region has licensing and a completed Hunter-specific trade or paid manufacturing outcome. Buying ordinary civilian supplies does not count as this discovery.
 
-### Later return trial
+The advanced boundary applies to reviewed high-grade Hunter equipment and processed specialist goods. Civilian trade, ordinary supplies, lower-grade progression, existing deliveries, refunds and already committed work continue. The specialist service tells the player which prerequisite is missing. This creates a route through early equipment and field work instead of requiring the advanced service to unlock itself.
 
-SLR Dungeons owns the later Statue/Architect trial, its Commandments Tablet,
-arena, occupancy, camera, voices, music and native completion. Its usual
-requirement is native level 60, read from its configured rule rather than
-duplicated as a new journal requirement. Its SystemAuthority reward is not
-the initial SLR Player flag and does not automatically confer the wider
-family Authority or God qualification.
+These are regional, durable outcomes. Reading a journal line, waiting at a menu or clicking a client button does not create them. Pre-world biography entries also cannot unlock live milestones. The more detailed rules and preservation guarantees are in [Era founding policy](ERA_FOUNDING_POLICY.md) and [Era institution services](ERA_INSTITUTION_SERVICES.md).
 
-An entry observation requires the correct admitted occupant to be physically
-inside the recorded hall. Waiting for arena construction is not recorded as
-entering the temple.
+## Reaching the initial Double Dungeon from First Awakening
 
-### Deferral, death, absence and genuinely lost encounters
+You can reach the first temple while the world is still in First Awakening:
 
-| Situation | Handling |
-|---|---|
-| Player selects Later in the journal | Reversible investigation deferral. Revisit restores the lead. |
-| Player leaves the area or its chunk unloads | Keep the observed location as last seen. Do not cancel or recreate the native offer. |
-| Player disconnects or dies | The private journal and landmark serialize through native attachments; copy-on-death is configured. Actual death/rejoin gameplay still needs client acceptance. |
-| Player already has the System when starting this journal | Reconcile the current native state without claiming a witnessed temple victory. |
-| Player declines the actual native System choice | Record the native terminal decline. A journal button does not reverse it. |
-| Gate is genuinely lost or native offer is inconsistent | A reviewed recovery adapter is still required. Current native public APIs do not safely restore every ordinary-route offer. |
+1. Follow the original game's awakening and assessment route. Use provisional Hunter registration where formal services are still developing.
+2. Enter ordinary Gates for which your actual native rank and power qualify. Complete their real dungeon encounters.
+3. Follow the initial Cartenon offer when the original game creates it. The journal can help identify an eligible gate that you actually encounter.
+4. Enter the real temple and make its original selection choice. Only that native encounter can enable its Player System.
 
-The earlier proposal of a guaranteed fallback route remains an unmet gameplay
-requirement. Completing it must retain the original audience, instance,
-eligibility and resolved status, prove the gate is truly lost, and avoid
-repeating rewards. It must not respond to an unloaded chunk by spawning a
-duplicate gate, or use private prologue recovery methods as unrestricted grants.
+On the ordinary route, SLR's initial Cartenon progression uses a saved target of **one to three distinct qualifying dungeon tags**. Qualifying native D/C/B/A/S or snow dungeon completions contribute through that original owner. Different tags can represent separate runs of the same eligible dungeon type: this is not a requirement to clear three different ranks or types. The journal does not expose an invented remaining-clear counter or promise that every dungeon added by another mod contributes.
 
-## Campaign content and dependencies
+The original game's scripted introduction is another native route. When that introduction is active, it takes priority over ordinary expedition guidance.
 
-| Arc | Authored direction | Completion work |
-|---|---|---|
-| The First Gates | Introductions shaped by the starting era, awakening and preparation | Actual fresh-world era integration and full introductory playthrough. |
-| The Architect | Initial Cartenon lead, System choice, later return and questions about its creator | Earned native encounter playthrough, lost-offer recovery, expanded original scenes and follow-up branches. |
-| Abnormal Gates | Missing teams, Red Gates, intelligent monsters and investigation decisions | Native missing-team evidence, real rescue/exploration objectives and consequences. |
-| The Forgotten Realms | Old civilizations, ruins, artifacts and competing interpretations | Physical realms/locations, licensed assets, encounters, discoveries and persistence. |
-| National Catastrophes | Coordinated raids, evacuation, rebuilding and public memory | Integration with actual incidents, transport, aid and reconstruction; no fictional destruction receipts. |
-| The Dimensional War | Ancient factions, the origins of Gates and conflicting agendas | Original factions, encounters, commitments, multiple resolutions and saved aftermath. |
-| Beyond Divinity | Earned transcendence and conflicts beyond conventional ranks | Existing Authority/God qualification owner, real trials, balance and continuing world consequences. |
+The journal recognizes the initial gate only when it is loaded, visible, permitted to you and linked to your actual offer. Nearby discovery is bounded to 32 blocks. A saved landmark becomes **last seen** when the gate is no longer visible; it is not proof that the gate was destroyed.
 
-Original characters should come from the world's persistent roster and retain
-their identities, relationships and voice profiles. A role such as expedition
-leader is bound to a real actor before staging a scene. Text must not claim
-that a randomly named NPC fought, died, betrayed someone or founded an
-organization unless a corresponding event exists.
+Neither the later return trial's level requirement nor a change of world era is required for the initial selection. Starting with an awakened family, including Sans, does not bypass the native System choice or replace that family's own progression.
 
-Use exploration, combat, survival and meaningful choices as the default quest
-activities. Do not add long mandatory puzzle chains. Existing native temple
-mechanics remain under their original encounter owner.
+### Continuing an interrupted initial offer
 
-## Dialogue, cinematics, voices and music
+**Continue temple** appears only when a valid native continuation is available. Depending on the real state, it can reopen an already pending native choice, use your existing nearby permitted gate, or recover a gate whose permanent removal was actually recorded.
 
-Story actions are evaluated on the server. A client can request a current
-journal choice, but it cannot submit a completion flag, System grant or reward.
-Requests use the authenticated player and current journal revision. New native
-evidence is reconciled before a choice is accepted. A new observation cannot
-make an unavailable choice falsely report success.
+Recovery preserves the original offer, audience and instance. It does not grant a new offer or repeat a reward. An unloaded chunk, an unseen location or an unverified old save is insufficient evidence to spawn another gate. If the old gate was lost before its identity and audience were recorded, the journal retains truthful guidance rather than inventing that missing information.
 
-Dialogue is read at the player's pace, can be revisited, and never advances
-native progression merely because a line played or a menu closed. Subtitles
-work without a recording. Explicit playback uses stable optional event IDs:
+Selecting **Later** in this journal remains reversible. Declining the **actual native System selection** is a separate terminal decision; journal replay and recovery do not reverse it. An existing System user can begin the journal without being credited with a temple victory that the journal never witnessed.
 
-`huntersgates:story.<sceneId>.<lineId>`
+## The later Architect return is a separate encounter
 
-For example, the actual `first_awakening_intro` scene uses its generated stable
-line identifiers from `CampaignCatalog`. Resource packs define matching
-`sounds.json` entries and corresponding OGG files; an absent entry falls back
-to the displayed text. Plain catalogue voice roles map to namespaced profiles,
-including `huntersgates:narrator` and `huntersgates:system`.
+SLR Dungeons owns the later Statue/Architect trial, its Commandments Tablet, arena, admission, cinematic, voices, music and completion. Its usual native requirement is **level 60**, read from the installed rule.
 
-Optional recordings currently share the line's text-derived playback window,
-normally 6–40 seconds. Clips longer than that window can be cut short. The
-production voice pass must check each recording against that timing; explicit
-recording-duration metadata is not read by this implementation.
+This return trial grants its native **SystemAuthority** outcome. That outcome is separate from the initial SLR **Player** flag and from other power-family Authority or God qualifications. A construction request or waiting outside the hall is not recorded as having entered or completed it.
 
-The first cast covers the journal narrator, System, expedition leader,
-Association speaker and Architect role. Distinct profile IDs are not a claim
-that five finished recordings, or forty to sixty unique voices, already exist.
-Existing dependency voice clips stay in that dependency and are not replayed
-automatically by the journal.
+The new expedition's Architect chapter is an original investigation. It does not replace the dependency's Architect, perform the native return trial for you or require that optional return encounter to finish the expedition campaign.
 
-Production sequence:
+The precise native routes, continuation checks and known recovery limits are documented in [Native temple routes](STORY_NATIVE_ROUTES.md).
 
-1. Finish and playtest scene text, choices and interruption rules.
-2. Select authorized original recordings or appropriately licensed synthesis
-   models for the chosen cast; keep provenance with delivered assets.
-3. Package prerecorded clips and test missing clips, muting, private routing,
-   volume persistence, interruption and save/rejoin in Minecraft.
-4. Add optional local dynamic speech with a real audio conversion/stream path,
-   bounded asynchronous jobs, stable NPC assignments and a disk cache.
-5. Connect speech activity to compatible face rigs and authored cinematic
-   animation; verify the actual player/NPC model rather than assuming PNG
-   skins support phoneme lip movement.
+## The seven original expeditions
 
-There is no paid service or cloud request required at runtime. Piper is a
-candidate adapter, not an installed feature; its maintained engine and each
-selected voice model need separate review. Details and primary links are in
-[STORY_VOICE_PIPELINE.md](STORY_VOICE_PIPELINE.md).
+The campaign is a concise personal expedition with physical objectives, actual opponents and lasting companion outcomes. Its rooms are in a dedicated story dimension, separate from your ordinary city and home. Each player receives an owned space that changes for the next operation; the final aftermath remains visitable.
 
-Native dungeon camera and music playback keep control during their encounters.
-The new journal does not claim a general camera director, soundtrack composer
-or facial-animation engine. The later cinematic layer needs skippable scenes,
-restored camera/input state on every exit, combat interruption, death and
-disconnect handling, and tested coexistence with Epic Fight and the current
-camera/appearance integrations.
+| Chapter | Playable operation and consequences |
+| --- | --- |
+| The First Gates | Secure a landing yard, defeat its actual opposition and activate a relay. It becomes available after real awakening; completing it is not a substitute for a native dungeon clear. |
+| The Architect | Investigate an archive, defeat its guardians and recover relay records. Your actual System state or recorded native decline determines the permitted investigation route. |
+| Abnormal Gates | Cross an overgrown site and choose how to balance rescuing Mara Vale with research. The choice changes opposition, objectives and when she can follow you. |
+| Forgotten Realms | Search archaeological pavilions and escort Ivo Ren through the operation. Reaching the extraction area together matters. |
+| National Catastrophes | Defend a local evacuation lane and shelter through successive waves, with Sera Holt and any surviving earlier companions at risk. |
+| Dimensional War | Choose the Wardens' defensive approach or the Seekers' exposed survey route. The selected route changes cover, opposition and relay work. |
+| Beyond Divinity | Clear the final court, face the Threshold Sentinel after its guards, and resolve the chosen ending's objectives. |
 
-## Remaining feature coverage
+The final choices leave three different places to revisit: the Guardian's sealed sanctuary, the Seeker's observation outpost, or the Vanguard's broken crossing.
 
-| Feature from the accepted proposal | Present in this branch | Remaining |
-|---|---|---|
-| Authored story arcs | Seven-arc catalogue, early/return journal dialogue | Later physical quests and outcomes |
-| Era-aware story | Four introductions and read-only history bridge | Combined actual starting-era worlds |
-| Double Dungeon access | Native route guidance, visible permitted gate discovery, saved landmark | Full earned playthrough and genuinely lost-offer recovery |
-| Dialogue and choices | Readable scenes and private narrative approaches | NPC conversations, real relationship/faction consequences |
-| Cinematics | Existing native temple cinematics respected | Original camera/animation sequences |
-| Secret quests and foreshadowing | Authored direction in campaign catalogue | Real triggers, clues and discoveries |
-| NPC personal arcs | Role/identity rules | Persistent actor binding, friendship/rivalry/betrayal outcomes |
-| Multiple endings | Design depends on actual resolved conflicts | Implemented endings and saved aftermath |
-| Story replay | Revisit current journal dialogue; journal records milestones | Archived cinematic replay without rewards |
-| Voice-over | Optional resource-pack playback and text fallback | Original recordings and dynamic NPC adapter |
-| Facial animation | Compatibility requirement recorded | Supported rigs and tested mouth/face animation |
-| Adaptive soundtrack | Existing native ownership preserved | Original licensed music and scene transitions |
-| Environmental storytelling | Real-history evidence rules | Native memorials, ruins, physical clues and art |
-| Post-story progression | Native progression remains independent | Later arcs and continuing consequences |
+The chapter titles describe this expedition's stakes. They do not silently create a worldwide war, national casualties, diplomatic treaties, government decisions or public crisis records. The campaign's ending also does not grant a new power family, remove native progression caps or confer God qualification.
 
-## Verification and release boundary
+### Companions and persistence
 
-The consolidated verification receipt is
-[evidence/story-era-voice/verification.json](evidence/story-era-voice/verification.json).
-It records the exact source identities and the checks actually run. Component
-receipts under `evidence/story-campaign` are earlier source-specific evidence,
-not acceptance of every subsequent integration.
+Mara and Sera use real native Hunter bodies; Ivo uses a real Villager body. They are original expedition characters with persistent identities, names and saved voice assignments. Their live interaction dialogue is available through the actual living nearby actor.
 
-Required acceptance still includes: all four actual starting-era worlds; earned
-initial Cartenon selection with retained original powers; late return trial;
-decline/deferral/death/rejoin; loaded versus unloaded gate landmarks; the
-optional providers absent; rendered journal interaction at supported GUI
-scales; a real matching voice clip and no matching clip; native cinematic
-coexistence; and the established full branch regression gates.
+Rescues require the companion's physical presence and extraction. A conversation alone cannot complete an escort. Named deaths and missing companions are retained; retrying does not replace a lost person with a fresh identity. Earlier rescues remain part of the record if the person is later lost.
 
-Only after that review should this feature enter main and proceed through
-[RELEASING.md](RELEASING.md). This branch does not modify the active pack lock,
-manifest, user's saves or installed Minecraft instance.
+Expedition progress and the return location are saved. Death or logout withdraws the current attempt, and the next entry resumes through the campaign's explicit controls. Departure and recovery respect the original game's death and respawn behavior. Unknown future save formats are retained; the direct leave route remains available for escape.
+
+[Campaign design and behavior](STORY_CAMPAIGN_DESIGN.md) describes the individual objective checks, branches, persistence and bounded campaign scope in detail.
+
+## Voices, subtitles and scenes
+
+The package includes **65 original English speech recordings across 27 scenes**, totaling **397.642 seconds**, plus **three original instrumental loops**. Coverage includes all four era introductions, the progression journal and its approach variants, seven chapter briefings, three endings and the six live interaction lines for Mara, Ivo and Sera.
+
+These recordings were produced offline with reviewed released neural voice models. Ordinary playback needs no account, paid service, Python installation, model download or internet connection. The audio is synthetic; technical decoding and coverage checks are not a substitute for a human performance or pronunciation review.
+
+New installations enable the packaged speech. An existing saved choice remains authoritative. Full text is available with audio on or off, and remains readable when a clip is missing or an optional speech request fails. Speech is private to the listener. Minecraft's **Voice/Speech** volume and the saved story speech setting govern it; music uses Minecraft's **Music** volume.
+
+**Watch scene** adds a skippable presentation over the actual world and available actors. It uses subtitles, measured line timing and a camera that yields to the original dungeon director. **Auto: on/off**, **Next line / Finish scene**, **Return** and Escape keep playback under the player's control. Combat, invalid location or lost player state interrupt the owned presentation. Watching or skipping never completes an expedition objective.
+
+The original exploration, danger and resolution loops fade according to the owned expedition's state and watched scene. They are limited to those story spaces and presentations. The native temple retains its own cinematic, voices and soundtrack.
+
+Recordings retain their measured timing and are also observed through their actual native audio playback. The earlier text-estimate cutoff no longer truncates a clip at 40 seconds. Skip, scene closure, world changes and native cinematic handoff cancel the owned speech.
+
+### Optional local speech for new lines
+
+A separate, **default-off** adapter can generate an unrecorded line using a locally installed, compatible Piper renderer and a model selected by the client owner. It is implemented through native game audio, with bounded preparation, cache and cancellation. It does not download models or contact a speech service.
+
+This option is unnecessary for the bundled English dialogue. Other languages, additional actors and altered scripts need appropriate recordings or a compatible locally configured model; they are not automatically supplied by the current package.
+
+[Voice pipeline and production records](STORY_VOICE_PIPELINE.md) contains configuration, stable voice identity behavior, provenance, exact asset coverage and reproduction instructions. The three expedition actors are wired to saved native identities; universal recorded conversations for every existing city NPC are outside the delivered cast.
+
+## Verification and remaining acceptance
+
+The implementation includes unit coverage for campaign transitions, real progress requirements, persistence, voice queues, exact authored-line coverage, audio identity, duration and cancellation. Native fixtures exercise actual saved entities and service boundaries. Audio production checks decode the committed files and compare the exported script, sound events, hashes and measured durations.
+
+Focused local checks have also exercised an actual optional Java-to-Piper request, its completed cache and cancellation. Asset and release checks require the exact reviewed recordings, metadata, notices and optional renderer wrapper; a broad audio-directory exemption is not used.
+
+The combined release still needs recorded results for the complete native route suite, all four fresh-world era starts, ordinary earned initial-temple access, representative campaign branches and rendered client behavior. Client acceptance must include readable layouts, real sound start/finish, mute and skip, camera restoration, death/rejoin and coexistence with the native temple. Human listening and pronunciation review remain distinct from these automated checks.
+
+This guide is an implementation and player-behavior reference, not a claim that those remaining acceptance runs have already passed or that a managed release has been published.

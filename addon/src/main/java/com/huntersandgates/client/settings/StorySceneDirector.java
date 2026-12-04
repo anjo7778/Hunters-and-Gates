@@ -4,6 +4,7 @@ import com.huntersandgates.HuntersGates;
 import com.huntersandgates.client.mixin.CameraPositionInvoker;
 import com.huntersandgates.story.voice.StoryVoiceClient;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.Collection;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
@@ -22,6 +23,7 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 public final class StorySceneDirector {
     private static boolean inspected, inspectionFailed;
     private static Field nativeCurrent, nativeQueue;
+    private static Method nativeCameraTaken;
     private StorySceneDirector() {}
 
     public static boolean otherDirectorBusy() {
@@ -33,11 +35,23 @@ public final class StorySceneDirector {
                         StorySceneDirector.class.getClassLoader());
                 nativeCurrent = type.getDeclaredField("current"); nativeCurrent.setAccessible(true);
                 nativeQueue = type.getDeclaredField("QUEUE"); nativeQueue.setAccessible(true);
+                Class<?> camera = Class.forName("fr.saruki.slrdungeons.client.cinematic.CinematicCamera", false,
+                        StorySceneDirector.class.getClassLoader());
+                nativeCameraTaken = camera.getDeclaredMethod("taken"); nativeCameraTaken.setAccessible(true);
             } catch (ReflectiveOperationException | LinkageError | RuntimeException unavailable) { inspectionFailed = true; }
         }
         if (inspectionFailed) return true;
         try { return nativeCurrent.get(null) != null || nativeQueue.get(null) instanceof Collection<?> queue && !queue.isEmpty(); }
         catch (IllegalAccessException | RuntimeException unavailable) { return true; }
+    }
+
+    /** A queued native scene has priority but has not yet captured presentation state. */
+    static boolean otherDirectorOwnsCamera() {
+        if (!ModList.get().isLoaded("slrdungeons")) return false;
+        if (!inspected) otherDirectorBusy();
+        if (inspectionFailed) return true;
+        try { return Boolean.TRUE.equals(nativeCameraTaken.invoke(null)); }
+        catch (ReflectiveOperationException | RuntimeException unavailable) { return true; }
     }
 
     public static boolean mayBegin() {

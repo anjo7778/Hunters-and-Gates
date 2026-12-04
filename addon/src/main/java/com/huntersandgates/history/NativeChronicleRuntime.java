@@ -282,6 +282,29 @@ public final class NativeChronicleRuntime {
         if (citizen != null) observeInstitution(server, data, citizen.residence(), cycle, WorldChronicle.Kind.MARKET_TRADE_OBSERVED);
     }
 
+    /** Called only after a reviewed Hunter-item sale or workshop output commits in its native owner. */
+    public static void observeHunterIndustry(MinecraftServer server, HunterSocietySavedData data,
+            UUID source, UUID seller, int country, long cycle) {
+        if (server == null || data == null || source == null || seller == null) return;
+        CountryServer.requireThread(server);
+        if (SocietyServices.nativeData(server) != data) return;
+        var saved = carrier(data).hg$getChronicleSnapshot();
+        if (saved.status() != ChronicleStorage.Status.CONFIGURED) return;
+        var history = saved.chronicle();
+        if (cycle < history.startCycle() || cycle > data.getSimulationCycle()) return;
+        var countries = CountryServer.data(server);
+        if (!countries.healthy() || countries.state().seed() != history.seed() || country < 0 ||
+                country >= countries.state().config().countryCount()) return;
+        UUID region = CivicChronicleSource.countryRegion(history.seed(), country);
+        if (!history.containsRegion(region)) return;
+        // One first-operation milestone per region, including while the inbox is pending.
+        // A busy economy must not append a new historical event for every ordinary sale.
+        // Retain the first actual native commercial receipt, not the seller's identity.
+        // The ordinary public archive projection redacts internal source references.
+        HunterIndustryHistorySource.first(history, region, cycle, source)
+                .ifPresent(event -> capture(data, history, event));
+    }
+
     /** Actual succession in the committed guild organization transaction, never bootstrap adoption. */
     public static void guildSuccession(MinecraftServer server, HunterSocietySavedData data,
                                        UUID guild, UUID former, UUID successor, long cycle) {

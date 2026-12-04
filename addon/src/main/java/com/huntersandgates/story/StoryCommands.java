@@ -12,15 +12,21 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class StoryCommands {
     private StoryCommands() {}
     @SubscribeEvent public static void register(RegisterCommandsEvent event) {
-        var root = Commands.literal("hunterstory").executes(c -> open(c.getSource()))
+        // Public incident stories already own /hunterstory. A distinct child
+        // keeps both command trees intact regardless of registration order.
+        var campaign = Commands.literal("campaign").executes(c -> open(c.getSource()))
                 .then(Commands.literal("status").executes(c -> status(c.getSource())))
                 .then(Commands.literal("leave").executes(c -> leave(c.getSource())));
         for (var action : StoryNetwork.Action.values()) {
             if (action == StoryNetwork.Action.READ) continue;
-            root.then(Commands.literal(action.name().toLowerCase(java.util.Locale.ROOT))
+            campaign.then(Commands.literal(action.name().toLowerCase(java.util.Locale.ROOT))
                     .executes(c -> act(c.getSource(), action)));
         }
-        event.getDispatcher().register(root);
+        event.getDispatcher().register(Commands.literal("hunterstory")
+                .requires(source -> source.getEntity() instanceof net.minecraft.server.level.ServerPlayer)
+                .then(campaign)
+                // Retain the direct escape even when journal state is unreadable.
+                .then(Commands.literal("leave").executes(c -> leave(c.getSource()))));
     }
     private static int open(CommandSourceStack source) throws CommandSyntaxException {
         var player = source.getPlayerOrException();

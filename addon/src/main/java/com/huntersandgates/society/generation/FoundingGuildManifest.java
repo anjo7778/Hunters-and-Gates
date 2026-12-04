@@ -21,7 +21,7 @@ public record FoundingGuildManifest(int generationVersion, long seed,
     private static final int MAX_BYTES = 2 * 1024 * 1024;
 
     public FoundingGuildManifest {
-        if (generationVersion != SocietyGenerationPlan.VERSION || names == null || names.isEmpty()
+        if (generationVersion != SocietyGenerationPlan.VERSION || names == null
                 || names.size() > OriginalSocietyCandidates.GUILD_NAME_CAPACITY) throw invalid();
         var sorted = new TreeMap<String, FoundingGuildNames.Names>();
         var guildNames = new HashSet<String>();
@@ -57,7 +57,7 @@ public record FoundingGuildManifest(int generationVersion, long seed,
         try {
             var bytes = new ByteArrayOutputStream();
             try (var out = new DataOutputStream(bytes)) {
-                out.writeInt(MAGIC); out.writeInt(SCHEMA); out.writeInt(generationVersion); out.writeLong(seed);
+                out.writeInt(MAGIC); out.writeInt(names.isEmpty() ? 2 : SCHEMA); out.writeInt(generationVersion); out.writeLong(seed);
                 out.writeInt(names.size());
                 for (var entry : names.entrySet()) {
                     out.writeUTF(entry.getKey()); out.writeUTF(entry.getValue().guild()); out.writeUTF(entry.getValue().leader());
@@ -72,9 +72,12 @@ public record FoundingGuildManifest(int generationVersion, long seed,
     public static FoundingGuildManifest decode(byte[] encoded) {
         if (encoded == null || encoded.length < 24 || encoded.length > MAX_BYTES) throw invalid();
         try (var input = new DataInputStream(new ByteArrayInputStream(encoded))) {
-            if (input.readInt() != MAGIC || input.readInt() != SCHEMA) throw invalid();
+            if (input.readInt() != MAGIC) throw invalid();
+            int schema = input.readInt();
+            if (schema != SCHEMA && schema != 2) throw invalid();
             int version = input.readInt(); long seed = input.readLong(); int count = input.readInt();
-            if (count <= 0 || count > OriginalSocietyCandidates.GUILD_NAME_CAPACITY) throw invalid();
+            if (count < 0 || count > OriginalSocietyCandidates.GUILD_NAME_CAPACITY
+                    || (count == 0) != (schema == 2)) throw invalid();
             var names = new TreeMap<String, FoundingGuildNames.Names>();
             for (int i = 0; i < count; i++) {
                 String id = input.readUTF();

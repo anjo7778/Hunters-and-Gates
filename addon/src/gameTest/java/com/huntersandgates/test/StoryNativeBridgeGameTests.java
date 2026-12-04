@@ -123,8 +123,11 @@ public final class StoryNativeBridgeGameTests {
                 helper.assertTrue(snapshot.returnTrial().requiredLevel() >= 0,
                         "The available provider supplies its actual configured requirement");
             }
-            helper.assertTrue(snapshot.eraId().isEmpty(),
-                    "This unconfigured fixture has no invented starting era");
+            if (ModList.get().isLoaded("hunter_society")) {
+                OptionalEraFixture.verifyUnconfigured(helper, fixture.player);
+            } else {
+                helper.assertTrue(snapshot.eraId().isEmpty(), "An absent era owner cannot invent a starting era");
+            }
         }
         helper.succeed();
     }
@@ -133,6 +136,26 @@ public final class StoryNativeBridgeGameTests {
     public static void returnTrialEntryNeedsAdmittedOccupantInsideTheRecordedHall(GameTestHelper helper) {
         if (ModList.get().isLoaded("slrdungeons")) OptionalReturnFixture.verify(helper);
         helper.succeed();
+    }
+
+    /** Scope this observation to absent native history even on a reused disposable test world. */
+    private static final class OptionalEraFixture {
+        private static void verifyUnconfigured(GameTestHelper helper, net.minecraft.server.level.ServerPlayer player) {
+            var owner = com.huntersandgates.society.SocietyServices.nativeData(player.server);
+            var carrier = (com.huntersandgates.history.ChronicleCarrier) (Object) owner;
+            var original = carrier.hg$getChronicleSnapshot();
+            boolean dirty = owner.isDirty();
+            try {
+                carrier.hg$setChronicleSnapshot(com.huntersandgates.history.ChronicleStorage.Snapshot.absent());
+                helper.assertTrue(NativeStoryBridge.observe(player).eraId().isEmpty(),
+                        "An unconfigured native history owner has no invented starting era");
+                helper.assertTrue(carrier.hg$getChronicleSnapshot().chronicle() == null,
+                        "Observation cannot initialize the absent native history");
+            } finally {
+                carrier.hg$setChronicleSnapshot(original);
+                owner.setDirty(dirty);
+            }
+        }
     }
 
     /** The absence profile must not resolve any optional-provider class. */

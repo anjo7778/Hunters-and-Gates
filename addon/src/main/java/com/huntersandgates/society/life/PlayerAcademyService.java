@@ -38,6 +38,7 @@ public final class PlayerAcademyService {
         }
         var enrollment=profile.enrollment();
         int country=enrollment==null?local:enrollment.country();
+        var institution=com.huntersandgates.society.civic.EraInstitutionAvailability.forCountry(player.getServer(),country);
         boolean active=enrollment!=null,complete=profile.next()==null;
         boolean teacher=local>=0&&local==country&&LifeService.hasAvailablePlayerInstructor(player.getServer(),country);
         boolean disclosed=own!=null&&!own.concealed();
@@ -49,6 +50,7 @@ public final class PlayerAcademyService {
         String notice=complete?"All three practical qualifications have been earned."
                 :!tracked?"The academy registry is full. Existing students and certificates are preserved."
                 :local<0?"A living awakened Hunter with an active license must be in their registered region."
+                :!institution.academy()?institution.academyNotice()
                 :!disclosed?"Only disclosed, verified native clears count. Disclose your record before enrolling or taking the examination."
                 :country!=local?"Return to the region of your enrollment to take the examination."
                 :!teacher?"No currently available published local instructor."

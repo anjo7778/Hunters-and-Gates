@@ -43,6 +43,7 @@ REQUIRED_CHECKS = (
     "verify resized controls do not overlap",
     "actual authored sound starts in SoundManager",
     "authored recording naturally finishes in SoundManager",
+    "original story score starts in SoundManager",
     "Escape restores the prior camera and journal",
     "real native cinematic takes camera after story yields to null",
     "native cinematic renders with its own camera",
@@ -187,7 +188,7 @@ def verify(evidence=EVIDENCE, expected=None):
 
     audio = mapping(result.get("audio"), "Audio")
     true_fields(audio, ("mute_keeps_full_text", "enable_does_not_autoplay", "recorded_finished", "completion_was_not_cancelled",
-                        "line_navigation_reversible", "rejoin_does_not_autoplay"), "Audio")
+                        "line_navigation_reversible", "rejoin_does_not_autoplay", "original_score_started", "original_score_yielded"), "Audio")
     start = mapping(audio.get("recorded_start"), "Actual recorded sound")
     require(start.get("resolution") == "RECORDED_AUDIO" and start.get("soundActive") is True
             and start.get("observedPlaying") is True and type(start.get("soundId")) is str

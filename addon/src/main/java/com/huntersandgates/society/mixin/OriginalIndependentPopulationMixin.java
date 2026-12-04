@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Exact pinned native founding batch: retain scheduling and the one native registration. */
@@ -35,6 +37,12 @@ public abstract class OriginalIndependentPopulationMixin {
     private static int huntersgates$boundFoundingBudget(int budget, ServerLevel level, HunterSocietySavedData owner, int supplied) {
         int room = NativeOriginalIndependentFactory.room(owner);
         return room < 0 ? budget : Math.min(budget, room);
+    }
+
+    @ModifyConstant(method = BATCH, constant = @Constant(intValue = 420))
+    private static int huntersgates$useSavedIndependentTarget(int original, ServerLevel level,
+            HunterSocietySavedData owner, int budget) {
+        return NativeOriginalIndependentFactory.target(owner);
     }
 
     @Redirect(method = BATCH, at = @At(value = "INVOKE",

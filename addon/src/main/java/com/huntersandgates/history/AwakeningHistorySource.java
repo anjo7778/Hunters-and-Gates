@@ -47,6 +47,18 @@ public final class AwakeningHistorySource {
                 Origin.COMMITTED, Visibility.PRIVATE, List.of(player), List.of());
     }
 
+    /** Server-only retained evidence, including the durable inbox; never a current-state adoption. */
+    public static Optional<Event> witnessedEvent(WorldChronicle history, UUID player) {
+        return history.retainedEvent(id(player, false)).filter(e ->
+                e.kind() == Kind.AWAKENING_WITNESSED_PRIVATE && e.origin() == Origin.COMMITTED &&
+                e.visibility() == Visibility.PRIVATE && e.subjects().equals(List.of(player)) &&
+                e.cycle() >= history.startCycle());
+    }
+
+    public static boolean hasWitness(WorldChronicle history, UUID player) {
+        return witnessedEvent(history, player).isPresent();
+    }
+
     /** The later public license transaction supplies disclosure. The public date is the disclosure cycle. */
     public static Optional<Event> disclose(WorldChronicle history, UUID player, long cycle, boolean permitted) {
         if (!permitted || history.retainedEvent(id(player, true)).isPresent()) return Optional.empty();

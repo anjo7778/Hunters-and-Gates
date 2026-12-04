@@ -8,7 +8,10 @@ import com.huntersandgates.story.recovery.NativeTempleRecovery;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -17,10 +20,16 @@ import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
@@ -46,6 +55,7 @@ public final class StoryNativeRouteGameTests {
 
     @GameTest(template = "empty", batch = "story_native_route", timeoutTicks = 2400)
     public static void nativeBossDeathsEarnTempleEntryAndOriginalSystemChoicePreservesSans(GameTestHelper helper) {
+        StoryTestDimensions.prepare(helper);
         var fixture = TestHunters.opposing(helper);
         var cleanup = new RouteCleanup(helper, fixture);
         helper.testInfo.addListener(cleanup);
@@ -107,25 +117,63 @@ public final class StoryNativeRouteGameTests {
                         && NativeGateRecoveryData.get(player.server).offer(templeInstance).isPresent(),
                 "The native UUID-selected clear threshold must create a real, tracked Cartenon offer");
         UUID gateId = NativeGateRecoveryData.get(player.server).offer(templeInstance).orElseThrow().gate();
-        var gate = (CartenonGateEntity) dungeon.getEntity(gateId);
-        helper.assertTrue(gate != null && gate.isAllowed(player.getUUID()), "Only the native completion owner creates this gate");
-        cleanup.actors.add(gate);
-        player.teleportTo(dungeon, gate.getX() - 3, gate.getY(), gate.getZ(), 0, 0);
-        fixture.acknowledgeNativeTeleports();
-        helper.assertTrue(NativeTempleRecovery.status(player) == NativeTempleRecovery.Status.GATE_READY
-                        && NativeTempleRecovery.continueTemple(player).changed(),
-                "Explicit continuation must invoke the real nearby gate and native temple construction");
         helper.startSequence()
+                // EntityJoinLevelEvent records the real gate while the native
+                // entity manager may still be completing its queued insertion.
+                .thenWaitUntil(() -> helper.assertTrue(dungeon.getEntity(gateId) instanceof CartenonGateEntity gate
+                                && gate.isAllowed(player.getUUID()),
+                        "The native completion owner's exact offered gate must become available to its allowed player"))
+                .thenExecute(() -> {
+                    var gate = (CartenonGateEntity) dungeon.getEntity(gateId);
+                    cleanup.actors.add(gate);
+                    player.teleportTo(dungeon, gate.getX() - 3, gate.getY(), gate.getZ(), 0, 0);
+                    fixture.acknowledgeNativeTeleports();
+                    helper.assertTrue(NativeTempleRecovery.status(player) == NativeTempleRecovery.Status.GATE_READY
+                                    && NativeTempleRecovery.continueTemple(player).changed(),
+                            "Explicit continuation must invoke the real nearby gate and native temple construction");
+                })
                 .thenWaitUntil(() -> helper.assertTrue(NativeStoryBridge.observe(player).inTemple(),
                         "Native construction and waiting-player transfer must physically enter the matching temple"))
                 .thenExecute(fixture::acknowledgeNativeTeleports)
                 .thenWaitUntil(() -> helper.assertTrue(player.getPersistentData().getInt("slr_cartenon_entry_protection") == 0,
                         "Wait for the original native entry-protection timer"))
                 .thenExecute(() -> {
+                    helper.assertTrue(!NativeStoryBridge.observe(player).nativeStoryIntroActive(),
+                            "This player retains the ordinary earned gate route after the login-only gamerule is restored");
+                    // Pinned native construction places the God at local z=145,
+                    // well beyond the entry at z=8. GameTestServer's unconfigured
+                    // player view distance does not expose the entire hall's
+                    // entities from its doorway. Approach on the real generated
+                    // dais, whose local z=137 surface is three blocks high.
+                    var bounds = CartenonTempleManager.instanceBounds(templeInstance);
+                    var feet = BlockPos.containing(bounds.minX + 96, bounds.minY + 20, bounds.minZ + 145);
+                    temple.getChunkAt(feet);
+                    var at = Vec3.atBottomCenterOf(feet);
+                    var box = player.getBoundingBox().move(at.subtract(player.position()));
+                    helper.assertTrue(temple.getBlockState(feet.below()).isFaceSturdy(temple, feet.below(), Direction.UP)
+                                    && temple.noCollision(player, box) && !temple.containsAnyLiquid(box),
+                            "The native generator supplies solid, clear footing on the actual temple dais");
+                    player.teleportTo(temple, at.x, at.y, at.z, 0, 0);
+                    fixture.acknowledgeNativeTeleports();
+                })
+                .thenIdle(1)
+                .thenExecute(() -> {
+                    // Teleport acknowledgement updates coordinates but does not
+                    // move ChunkMap's player ticket. The normal client movement
+                    // handler performs that native tracking update after its tick
+                    // has rebased movement checks to the new destination.
+                    var at = player.position();
+                    player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(at.x, at.y, at.z, true));
+                    helper.assertTrue(player.getLastSectionPos().equals(SectionPos.of(player.blockPosition())),
+                            "The native movement handler tracks the player's actual temple section: " + cleanup.diagnostics());
+                })
+                .thenWaitUntil(() -> helper.assertTrue(!nativeTempleStatues(temple, templeInstance).isEmpty(),
+                        "The original native generator's living, tagged temple statue must become available near the dais: " + cleanup.diagnostics()))
+                .thenExecute(() -> {
                     helper.assertTrue(!NativeHunterAccess.isSystemPlayer(player) && !progress.isResolved(player.getUUID()),
                             "Entry alone must never grant System or settle the native choice");
-                    var statues = temple.getEntitiesOfClass(StatueOfGodEntity.class, CartenonTempleManager.instanceBounds(templeInstance));
-                    helper.assertTrue(!statues.isEmpty(), "The original native generator must provide its actual temple statue");
+                    var statues = nativeTempleStatues(temple, templeInstance);
+                    helper.assertTrue(!statues.isEmpty(), "The original native generator must retain its actual living temple statue");
                     var statue = statues.getFirst();
                     player.hurt(player.damageSources().mobAttack(statue), 1_000_000f);
                     helper.assertTrue(player.isAlive() && player.getPersistentData().getBoolean("slr_cartenon_awakening_pending")
@@ -144,16 +192,61 @@ public final class StoryNativeRouteGameTests {
                 }).thenSucceed();
     }
 
+    private static List<StatueOfGodEntity> nativeTempleStatues(ServerLevel temple, int instance) {
+        return temple.getEntitiesOfClass(StatueOfGodEntity.class, CartenonTempleManager.instanceBounds(instance),
+                statue -> statue.isAlive() && statue.getPersistentData().getBoolean("CartenonTempleStatue"));
+    }
+
     private static final class RouteCleanup implements GameTestListener {
         final GameTestHelper helper;
         final TestHunters fixture;
         final List<UUID> instances = new ArrayList<>();
         final List<Entity> actors = new ArrayList<>();
+        final List<StatueOfGodEntity> observedStatues = new ArrayList<>();
+        final List<String> statueEvents = new ArrayList<>();
+        final Consumer<EntityJoinLevelEvent> joined = this::observeJoin;
+        final Consumer<EntityLeaveLevelEvent> left = this::observeLeave;
         int templeInstance;
         boolean closed;
-        RouteCleanup(GameTestHelper helper, TestHunters fixture) { this.helper = helper; this.fixture = fixture; }
+        RouteCleanup(GameTestHelper helper, TestHunters fixture) {
+            this.helper = helper; this.fixture = fixture;
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, EntityJoinLevelEvent.class, joined);
+            NeoForge.EVENT_BUS.addListener(EntityLeaveLevelEvent.class, left);
+        }
+        private boolean observes(Entity entity) {
+            return templeInstance > 0 && entity instanceof StatueOfGodEntity
+                    && entity.level().dimension().equals(CartenonTempleManager.CARTENON_DIMENSION)
+                    && CartenonTempleManager.instanceBounds(templeInstance).contains(entity.position());
+        }
+        private void observeJoin(EntityJoinLevelEvent event) {
+            if (!observes(event.getEntity())) return;
+            var statue = (StatueOfGodEntity) event.getEntity();
+            if (observedStatues.size() < 8 && !observedStatues.contains(statue)) observedStatues.add(statue);
+            if (statueEvents.size() < 16) statueEvents.add("join@" + helper.getTick() + ":" + statue.getUUID()
+                    + ",cancelled=" + event.isCanceled() + ",tag=" + statue.getPersistentData().getBoolean("CartenonTempleStatue"));
+        }
+        private void observeLeave(EntityLeaveLevelEvent event) {
+            if (observes(event.getEntity()) && statueEvents.size() < 16)
+                statueEvents.add("leave@" + helper.getTick() + ":" + event.getEntity().getUUID()
+                        + ",reason=" + event.getEntity().getRemovalReason());
+        }
+        String diagnostics() {
+            var player = fixture.player;
+            var temple = player.server.getLevel(CartenonTempleManager.CARTENON_DIMENSION);
+            var bounds = CartenonTempleManager.instanceBounds(Math.max(1, templeInstance));
+            var throne = BlockPos.containing(bounds.minX + 96, bounds.minY + 22, bounds.minZ + 153);
+            return "instance=" + templeInstance + ",player=" + player.position() + ",dimension=" + player.level().dimension().location()
+                    + ",section=" + player.getLastSectionPos() + ",view=" + player.server.getPlayerList().getViewDistance()
+                    + ",simulation=" + player.server.getPlayerList().getSimulationDistance()
+                    + ",throneChunk=" + (temple != null && temple.getChunkSource().getChunkNow(throne.getX() >> 4, throne.getZ() >> 4) != null)
+                    + ",throneTicking=" + (temple != null && temple.isPositionEntityTicking(throne)) + ",events=" + statueEvents
+                    + ",observed=" + observedStatues.stream().map(statue -> statue.getUUID() + ":alive=" + statue.isAlive()
+                            + ":removed=" + statue.isRemoved() + ":reason=" + statue.getRemovalReason() + ":at=" + statue.position()
+                            + ":visible=" + (temple != null && temple.getEntity(statue.getUUID()) == statue)).toList();
+        }
         private void close() {
             if (closed) return; closed = true;
+            NeoForge.EVENT_BUS.unregister(joined); NeoForge.EVENT_BUS.unregister(left);
             for (Entity actor : actors) actor.discard();
             var storage = DungeonInstanceSavedData.get(helper.getLevel());
             for (UUID instance : instances) storage.remove(instance);
@@ -165,7 +258,10 @@ public final class StoryNativeRouteGameTests {
         }
         @Override public void testStructureLoaded(GameTestInfo test) {}
         @Override public void testPassed(GameTestInfo test, GameTestRunner runner) { close(); }
-        @Override public void testFailed(GameTestInfo test, GameTestRunner runner) { close(); }
+        @Override public void testFailed(GameTestInfo test, GameTestRunner runner) {
+            System.getLogger(StoryNativeRouteGameTests.class.getName()).log(System.Logger.Level.WARNING, "Native temple route: " + diagnostics());
+            close();
+        }
         @Override public void testAddedForRerun(GameTestInfo oldTest, GameTestInfo newTest, GameTestRunner runner) { close(); }
     }
 }

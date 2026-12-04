@@ -7,8 +7,11 @@ it does not record a publication, Test Studio activation or completed installed
 acceptance.
 
 The base is the latest `0.6.0-alpha.2` Phase 4 template, corresponding to Phase 4
-source `a24d3c655d9e85413fde96da434e3113888b6bec`. Its twelve exact CurseForge pins
-and both reviewed external transport runtimes are retained. The separate public
+source `a24d3c655d9e85413fde96da434e3113888b6bec`. Source integration also includes
+Phase 4 follow-up `0eaeff5456563bf853feda9d4f492ae1a74ffce8`, whose alpha.2 template
+and active artifact/override pins are byte-identical to that definition base.
+Its twelve exact CurseForge pins and both reviewed external transport runtimes
+are retained. The separate public
 Sans release `0.6.0-alpha.1` remains immutable, and `0.6.0-alpha.2` remains reserved
 for Phase 4. The combined food/Credits addon uses `0.6.0-alpha.3`.
 

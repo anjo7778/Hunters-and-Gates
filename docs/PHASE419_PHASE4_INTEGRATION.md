@@ -8,7 +8,7 @@ existing payment system. This candidate reconciles:
 | Component | Source |
 | --- | --- |
 | Current published Sans baseline | `d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee` |
-| Latest Phase 4 candidate at reconciliation | `a24d3c655d9e85413fde96da434e3113888b6bec` — PR #52, including current main and the deferred-combat cleanup correction |
+| Latest Phase 4 candidate at reconciliation | `0eaeff5456563bf853feda9d4f492ae1a74ffce8` — PR #52, including current main, deferred-combat cleanup, native return safety coverage and read-only travel diagnostics |
 | Completed isolated food/Credits source | `cd81a5cf1149fa64b028465dae60c226738b3818` — draft PR #192 |
 | Combined development branch | `integration/phase4-food-credits-20261203` |
 | Combined addon candidate | `0.6.0-alpha.3` |
@@ -54,6 +54,14 @@ native and rendered assertion inventories are retained. Existing rendered
 fixtures explicitly select legacy currency when they create their disposable
 worlds so the new default cannot rewrite their original Gold expectations.
 
+The latest Phase 4 follow-up keeps the native return destination inside its
+authored arena, adds an actually obstructed-return negative and preserves every
+original return/health/ownership assertion. Its added travel diagnostics observe
+native ticking without changing vehicle movement, chunk loading or journey
+limits. Its source and component evidence remain recorded in
+[the Phase 4 follow-up](PHASE4_A24D_FAILURE_FOLLOWUP.md); the combined food source
+must still pass its own complete matrix.
+
 The combined payment audit adds bounded failure handling for real Phase 4
 services. Vehicle seller capacity is checked before buyer debit, and an unexpected
 recipient rejection leaves ownership unchanged with a recoverable refund claim.
@@ -79,6 +87,17 @@ source and reject missing/duplicate/skipped cases, stale source hashes, altered
 private Gold, changed bank pins and contradictory authority evidence. The
 rendered food/currency contract has 46 ordered checks and seven original captures.
 Original journey time budgets and assertion predicates have not been relaxed.
+
+The combined run on `cab50a7d` recorded one native residence-preparation failure
+among 877 cases: the unpaced GameTest server exhausted 240 readiness polls in
+2.026 seconds, before the hidden-civilian UUID assertions ran. The shared fixture
+now services queued native work for a bounded normal 50 ms tick slice while
+readiness is pending, then returns for the ordinary entity-manager tick to
+consume completed IO. It checks all required chunks and releases only its own
+tickets. The 240-poll, 260-test-tick and 35-minute workflow limits and every
+gameplay assertion remain unchanged; pending-chunk diagnostics identify any
+remaining loading or ticking failure. This correction requires fresh combined
+native/rendered acceptance; the earlier partial success is not a release pass.
 
 ### Local observations before the hosted integration run
 

@@ -83,15 +83,19 @@ public final class EntityDepartureGameTests {
         var f = new Fixture(h);
         try {
             var start = f.actor.position();
-            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);
+            var destination = start.add(start.x < h.absolutePos(new BlockPos(16, 2, 16)).getX() ? 10 : -10, 0, 0);
             h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), "Saved native return crosses a real section boundary");
             var floor = BlockPos.containing(destination).below();
             f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
+            h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor,destination), "Saved native return is loaded, supported and body-clear inside this fixture");
             var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
             saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
             f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
             var witnesses = List.of(f.witness(), f.witness());
             float health = f.actor.getHealth();
+            com.mojang.logging.LogUtils.getLogger().info("RETURN_NATIVE_DIAGNOSTIC origin={} start={} destination={} safe={} health={} feet={} head={} floor={}",
+                    h.absolutePos(BlockPos.ZERO),start,destination,com.huntersandgates.platform.PowerTargets.standable(f.actor,destination),health,
+                    f.level.getBlockState(BlockPos.containing(destination)),f.level.getBlockState(BlockPos.containing(destination).above()),f.level.getBlockState(floor));
             f.visibility(Visibility.HIDDEN);
             h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)
                             && f.actor.getPersistentData().contains("huntersgates:tournament_return"),
@@ -103,11 +107,56 @@ public final class EntityDepartureGameTests {
                                     && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
                                     && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
                                     && witnesses.stream().noneMatch(Entity::isRemoved),
-                            "Safe departure restores only the owned return, grants no health and preserves other section occupants");
+                            "Safe departure: actual="+f.actor.position()+", expected="+destination
+                                    +", saved="+f.actor.getPersistentData().contains("huntersgates:tournament_return")
+                                    +", pending="+EntityDepartureCleanup.pending(f.actor)+", health="+health+"/"+f.actor.getHealth()
+                                    +", witnesses="+witnesses.stream().map(e->e.isRemoved()?"removed":"present").toList()
+                                    +", currentSafe="+com.huntersandgates.platform.PowerTargets.standable(f.actor,destination)
+                                    +", ticks="+f.actor.tickCount);
                     f.actor.getPersistentData().put("huntersgates:tournament_return", saved.copy());
                     TournamentService.departed(f.actor);
                     h.assertTrue(!f.actor.getPersistentData().contains("huntersgates:tournament_return"),
                             "Explicit tournament departure remains synchronous outside native traversal");
+                    f.close(); h.succeed();
+                } catch (RuntimeException | Error failure) { f.close(); throw failure; }
+            });
+        } catch (RuntimeException | Error failure) { f.close(); throw failure; }
+    }
+
+    @GameTest(template = "formation_arena", batch = "native_entity_departure", timeoutTicks = 100)
+    public static void nativeTournamentBlockedReturnRemainsDeniedAfterSectionTraversal(GameTestHelper h) {
+        var f = new Fixture(h);
+        try {
+            var start = f.actor.position();
+            var destination = start.add(start.x < h.absolutePos(new BlockPos(16, 2, 16)).getX() ? 10 : -10, 0, 0);
+            h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), "Blocked saved return crosses a real section boundary");
+            f.floor = BlockPos.containing(destination).below(); f.oldFloor = f.level.getBlockState(f.floor);
+            f.level.setBlock(f.floor, Blocks.STONE.defaultBlockState(), 2);
+            f.obstruction = BlockPos.containing(destination); f.oldObstruction = f.level.getBlockState(f.obstruction);
+            f.level.setBlock(f.obstruction, Blocks.STONE.defaultBlockState(), 2);
+            h.assertTrue(!com.huntersandgates.platform.PowerTargets.standable(f.actor, destination), "Actual destination body obstruction denies native standing");
+            var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
+            saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
+            f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
+            var witnesses = List.of(f.witness(), f.witness()); float health = f.actor.getHealth();
+            f.visibility(Visibility.HIDDEN);
+            h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)
+                            && f.actor.getPersistentData().contains("huntersgates:tournament_return"),
+                    "Blocked return remains deferred during the actual native section traversal");
+            f.visibility(Visibility.TICKING);
+            h.runAfterDelay(1, () -> {
+                try {
+                    h.assertTrue(f.actor.position().equals(start) && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
+                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
+                                    && witnesses.stream().noneMatch(Entity::isRemoved),
+                            "Blocked native return never teleports or heals, consumes only its return and preserves witnesses");
+                    f.level.setBlock(f.obstruction, f.oldObstruction, 2);
+                    h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor, destination), "Removing only the owned obstacle restores the actual safe destination");
+                    f.actor.getPersistentData().put("huntersgates:tournament_return", saved.copy());
+                    TournamentService.departed(f.actor);
+                    h.assertTrue(f.actor.position().distanceToSqr(destination) < .001
+                                    && !f.actor.getPersistentData().contains("huntersgates:tournament_return"),
+                            "Fresh safe native return still succeeds after the denied blocked return");
                     f.close(); h.succeed();
                 } catch (RuntimeException | Error failure) { f.close(); throw failure; }
             });
@@ -131,6 +180,8 @@ public final class EntityDepartureGameTests {
         boolean closed;
         BlockPos floor;
         net.minecraft.world.level.block.state.BlockState oldFloor;
+        BlockPos obstruction;
+        net.minecraft.world.level.block.state.BlockState oldObstruction;
         Fixture(GameTestHelper h) {
             this.h = h; level = h.getLevel();
             var point = h.absolutePos(new BlockPos(16, 2, 16)); chunk = new ChunkPos(point);
@@ -168,6 +219,7 @@ public final class EntityDepartureGameTests {
             visibility(Visibility.TICKING); PowerCombat.clear(actor);
             actor.getPersistentData().remove("huntersgates:tournament_return");
             bodies.forEach(Entity::discard);
+            if (obstruction != null) level.setBlock(obstruction, oldObstruction, 2);
             if (floor != null) level.setBlock(floor, oldFloor, 2);
         }
     }

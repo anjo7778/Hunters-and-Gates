@@ -610,6 +610,15 @@ public final class RoadTrafficServer {
         Map<String,String> result=new java.util.LinkedHashMap<>();
         result.put("position",auto.position().toString());result.put("speed",Float.toString(auto.getHSpeed()));
         result.put("yaw",Float.toString(auto.getYRot()));result.put("nativeTicks",Integer.toString(auto.tickCount));
+        result.put("nativeEntityTicking",Boolean.toString(level.isPositionEntityTicking(auto.blockPosition())));
+        result.put("nativeDistanceTicking",Boolean.toString(level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(auto.chunkPosition().toLong())));
+        result.put("nativeFrozen",Boolean.toString(level.tickRateManager().isEntityFrozen(auto)));
+        result.put("nativeVelocity",auto.getDeltaMovement().toString());
+        result.put("nativeChunk",auto.chunkPosition().toString());
+        result.put("playerTracking",auto.getPassengers().stream().filter(ServerPlayer.class::isInstance).map(ServerPlayer.class::cast)
+                .map(p->p.getUUID()+"/ticks="+p.tickCount+"/position="+p.position()+"/lastSection="+p.getLastSectionPos()
+                        +"/camera="+p.getCamera().getUUID()+"/ticking="+level.isPositionEntityTicking(p.blockPosition()))
+                .toList().toString());
         result.put("nativeHitboxes",auto.hitboxes.stream().filter(h->!h.isRemoved()).limit(8).map(h->h.getBoundingBox().toString()).toList().toString());
         result.put("input",auto.input.accelerating+"/"+auto.input.braking+"/"+auto.input.steering);
         result.put("front",auto.getFrontAttachment().getClass().getSimpleName());

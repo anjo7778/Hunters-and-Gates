@@ -24,7 +24,7 @@
   },
   "provenance": {
     "manifest_source": "Latest Phase 4 alpha.2 template, preserving its twelve exact CurseForge pairs and two reviewed external transport artifacts",
-    "phase4_source_commit": "a24d3c655d9e85413fde96da434e3113888b6bec",
+    "phase4_source_commit": "0eaeff5456563bf853feda9d4f492ae1a74ffce8",
     "accepted_sans_implementation": "afc794a1a461afb365ed6c3cde3124da83328d0f",
     "immutable_prior_release": "huntersgates-v0.6.0-alpha.1 is the separately published Sans release and must never be replaced",
     "reserved_phase4_release": "huntersgates-v0.6.0-alpha.2 remains reserved for Phase 4; this combined food/Credits candidate uses alpha.3",

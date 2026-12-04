@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "native_inputs": [
+    {
+      "jar_path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/slrdungeons-0.34.1-beta.jar",
+      "jar_bytes": 89310737,
+      "jar_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "member": "fr/saruki/slrdungeons/compat/solocraft/GateOpener.class",
+      "bytes": 10775,
+      "sha256": "561c0ea0c5282a2e6207a75f16615d2a4edc851681d8e79ac9b217bc497454ea",
+      "git_blob": "c4d779734c94cf487a77bbf630460af47e127145"
+    },
+    {
+      "jar_path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/SLR1.3.3.jar",
+      "jar_bytes": 42573194,
+      "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "member": "net/solocraft/dungeon/runtime/DungeonSiteAllocator.class",
+      "bytes": 11018,
+      "sha256": "3b0b6e70be23fa03f7b23b2337d97a7556ae23c48801b57f914ea1cbfc664959",
+      "git_blob": "a281c83a624001b51088015817f71525160ef9b4"
+    },
+    {
+      "jar_path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/SLR1.3.3.jar",
+      "jar_bytes": 42573194,
+      "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "member": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData.class",
+      "bytes": 16205,
+      "sha256": "6d01818bce7e2d499039ab9bacb000b239eb9600225d7ba63449fec83d46a09d",
+      "git_blob": "b58253095f26441fb8a8f6e4428166546a6dd316"
+    }
+  ],
+  "selected_method_code_hashes_independently_checked": [
+    {
+      "owner": "fr/saruki/slrdungeons/compat/solocraft/GateOpener",
+      "name": "aimSomewhereReal",
+      "descriptor": "(Lnet/solocraft/entity/DatapackGateEntity;)V",
+      "code_bytes": 27,
+      "code_sha256": "a5cd077cea7a398998c5c466f1e205c726c98568a4b51a30a27cc8a65bf2d590",
+      "selection": "/dev/shm/phase6-ranked-s-c278-diagnosis/GateOpener.claimSite.bytecode.txt"
+    },
+    {
+      "owner": "fr/saruki/slrdungeons/compat/solocraft/GateOpener",
+      "name": "aimSomewhereReal",
+      "descriptor": "(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/server/level/ServerLevel;)V",
+      "code_bytes": 45,
+      "code_sha256": "5e5c25db617263559b6f697921013bd41d651f240bbc6e3682d0961c4fd058f0",
+      "selection": "/dev/shm/phase6-ranked-s-c278-diagnosis/GateOpener.claimSite.bytecode.txt"
+    },
+    {
+      "owner": "fr/saruki/slrdungeons/compat/solocraft/GateOpener",
+      "name": "claimSite",
+      "descriptor": "(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/server/level/ServerLevel;)Z",
+      "code_bytes": 120,
+      "code_sha256": "1fcfb3ddebc7f6f21b325dcdc55d01d39d9faf49baf5eeeaa0621aa26fa94d8c",
+      "selection": "/dev/shm/phase6-ranked-s-c278-diagnosis/GateOpener.claimSite.bytecode.txt"
+    },
+    {
+      "owner": "fr/saruki/slrdungeons/compat/solocraft/GateOpener",
+      "name": "openAt",
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;FLnet/minecraft/resources/ResourceLocation;Lfr/saruki/slrdungeons/api/DungeonRank;)Z",
+      "code_bytes": 234,
+      "code_sha256": "4e08d540715cb80dd871d1a1d576e3072a5f3d5e610f1c05c42945a348f217b2",
+      "selection": "/dev/shm/phase6-ranked-s-c278-diagnosis/GateOpener.openAt-releaseSite.bytecode.txt"
+    },
+    {
+      "owner": "fr/saruki/slrdungeons/compat/solocraft/GateOpener",
+      "name": "releaseSite",
+      "descriptor": "(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/server/level/ServerLevel;)V",
+      "code_bytes": 45,
+      "code_sha256": "457878ef1609d480c2e112d6046a4bd1d12c182b6cc82030caa8b70f4fd1d28a",
+      "selection": "/dev/shm/phase6-ranked-s-c278-diagnosis/GateOpener.openAt-releaseSite.bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonSiteAllocator",
+      "name": "get",
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;)Lnet/solocraft/dungeon/runtime/DungeonSiteAllocator;",
+      "code_bytes": 22,
+      "code_sha256": "4f64482c73be8f500a738fc4a5e9e4b8b4587b8e57b27d18475888d94e3a43ba",
+      "selection": "/dev/shm/phase6-ranked-live-s-review/DungeonSiteAllocator.selected-bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonSiteAllocator",
+      "name": "claim",
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceKey;Ljava/util/UUID;)Lnet/minecraft/core/BlockPos;",
+      "code_bytes": 10,
+      "code_sha256": "b5437b5febe9fb8bbeae8399a3dac25d7bdc86a4ef65d8bbada7b848807b67f2",
+      "selection": "/dev/shm/phase6-ranked-live-s-review/DungeonSiteAllocator.selected-bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonSiteAllocator",
+      "name": "claim",
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;Ljava/util/UUID;)Lnet/minecraft/core/BlockPos;",
+      "code_bytes": 13,
+      "code_sha256": "37fff530dff1286aa7d780877d3ccb69ed6ac1a3f614c2c8fdc48239d39cb181",
+      "selection": "/dev/shm/phase6-ranked-live-s-review/DungeonSiteAllocator.selected-bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonSiteAllocator",
+      "name": "siteFor",
+      "descriptor": "(I)Lnet/minecraft/core/BlockPos;",
+      "code_bytes": 42,
+      "code_sha256": "8e5d00f000ceb528deb6021153de3d2ecf4bc4c97bab9c3ac5571dc15876ed01",
+      "selection": "/dev/shm/phase6-ranked-live-s-review/DungeonSiteAllocator.selected-bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonSiteAllocator",
+      "name": "claimSlot",
+      "descriptor": "(Ljava/lang/String;Ljava/util/UUID;)I",
+      "code_bytes": 68,
+      "code_sha256": "58212592b47f1ea966c35c179d807be99c9caed9a0ec94a9bde3232f7ae8f2e0",
+      "selection": "/dev/shm/phase6-ranked-live-s-review/DungeonSiteAllocator.selected-bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonSiteAllocator",
+      "name": "lowestFree",
+      "descriptor": "(Ljava/util/Map;)I",
+      "code_bytes": 122,
+      "code_sha256": "027d211483397c6c872122e6dc1316add3f05671fecd5d67eed67b2f46a7aa08",
+      "selection": "/dev/shm/phase6-ranked-live-s-review/DungeonSiteAllocator.selected-bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonSiteAllocator",
+      "name": "releaseSlot",
+      "descriptor": "(Ljava/lang/String;Ljava/util/UUID;)V",
+      "code_bytes": 54,
+      "code_sha256": "16c2952c757435b04155b2b83d4ca0bd829699de508b7e0b420bf184e2698a9f",
+      "selection": "/dev/shm/phase6-ranked-live-s-review/DungeonSiteAllocator.selected-bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonSiteAllocator",
+      "name": "releaseEverywhere",
+      "descriptor": "(Ljava/util/UUID;)V",
+      "code_bytes": 88,
+      "code_sha256": "0edf5e7a8ffa5674f9c66848d18c7356328a1d7d9a1addccc3b98a511152d8c7",
+      "selection": "/dev/shm/phase6-ranked-live-s-review/DungeonSiteAllocator.selected-bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonSiteAllocator",
+      "name": "save",
+      "descriptor": "(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/nbt/CompoundTag;",
+      "code_bytes": 176,
+      "code_sha256": "36e02e85574800e2a0ed8a74bfebc394b3d65110b55157b36f0221d55dbaaadb",
+      "selection": "/dev/shm/phase6-ranked-live-s-review/DungeonSiteAllocator.selected-bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonSiteAllocator",
+      "name": "load",
+      "descriptor": "(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/solocraft/dungeon/runtime/DungeonSiteAllocator;",
+      "code_bytes": 135,
+      "code_sha256": "c1d0c9dc05179cde2bd6aa1b0b42624657bc35ce88ce7acb17b143af192937c6",
+      "selection": "/dev/shm/phase6-ranked-live-s-review/DungeonSiteAllocator.selected-bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData",
+      "name": "pruneCompletedEmptyInstances",
+      "descriptor": "()I",
+      "code_bytes": 52,
+      "code_sha256": "a252880adf92631d83a3786ed3a26fbb3ffefe2a6e6d97f50cf813e95d69de71",
+      "selection": "/dev/shm/phase6-ranked-s-c278-diagnosis/native-instance-prune.bytecode.txt"
+    },
+    {
+      "owner": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData",
+      "name": "lambda$pruneCompletedEmptyInstances$0",
+      "descriptor": "(Ljava/util/Map$Entry;)Z",
+      "code_bytes": 41,
+      "code_sha256": "b395b624d958f55b54033b9be9e9aa59f8f48daaf394f820a49b5daef617197a",
+      "selection": "/dev/shm/phase6-ranked-s-c278-diagnosis/native-instance-prune.bytecode.txt"
+    }
+  ],
+  "exact_namespace_constants": {
+    "claim_bytecode_offset": 24,
+    "release_bytecode_offset": 6,
+    "value": "sololeveling:gates"
+  },
+  "fixture": {
+    "source": "c2783825d644d3d75201b10a9beab3674e3159d4",
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+    "bytes": 25390,
+    "sha256": "f98512aa64f245f604a4a8a008d3af21a33d0b71486411049b2a7022dca50b2a",
+    "git_blob": "9e542ff174fd0bc09107f6556adf427d44ec3901"
+  },
+  "findings": [
+    "GateOpener claims and releases the sololeveling:gates map with its actual gate UUID. The live fixture uses the physical dimension key and its own lease UUID.",
+    "DungeonSiteAllocator.get uses overworld SavedData; claimSlot selects the lowest free slot only in the supplied string-keyed inner map. Distinct namespace maps can therefore own equal physical coordinates.",
+    "Allocator release only removes its lease records. Native completed-empty pruning only removes instance records and marks SavedData dirty. Neither operation proves physical block removal.",
+    "The selected c278 live-site guard remains a mandatory block-entity refusal. Same-run automatic SS room geometry and held chest evidence are separately preserved in the original failure bundle."
+  ],
+  "limits": [
+    "No runtime allocator/registry snapshot, individual chest placement/removal callback or cleanup cause is inferred.",
+    "This is byte/static-source review only. No Java/native run, source/ref mutation or acceptance claim."
+  ]
+}

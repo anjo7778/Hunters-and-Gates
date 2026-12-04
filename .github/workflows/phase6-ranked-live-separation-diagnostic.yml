@@ -1,0 +1,100 @@
+name: Phase 6 ranked live site separation diagnostic
+
+on:
+  push:
+    branches: ['diagnostic/phase6-ranked-live-separation-20261204']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rendered-client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install virtual display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified complete client pack
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Assemble source-only family PR contributions
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        run: python tools/family_content.py generate --write
+      - name: Require current family sources and provider indexes
+        run: python tools/family_content.py generate --check
+      - name: Inspect exact pinned SLS artwork resolver
+        run: python tools/inspect_sls_icons.py
+      - name: Exercise rendered client and real native skill connection
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true :runClientSmoke
+      - name: Require current successful client evidence
+        run: python tools/verify_client_smoke.py
+      - name: Assemble indexed optional visual ZIP collection
+        run: |
+          mkdir -p dist/full-visual-bundle
+          cp addon/build/client-test-world/resourcepacks/HG-*.zip dist/full-visual-bundle/
+          python visuals/build_pack.py --output dist/full-visual-bundle/HG-Visual-Starter.zip
+          python visuals/index_packs.py dist/full-visual-bundle/ --profile full
+      - name: Upload indexed optional visual ZIP collection
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-optional-visual-bundle-${{ github.sha }}
+          path: dist/full-visual-bundle/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload verified optional SLR compatibility artwork
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-slr-compatibility-art-${{ github.sha }}
+          path: addon/build/slr-art-fixture/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload verified optional Forgeworks materials
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-forgeworks-compatibility-art-${{ github.sha }}
+          path: addon/build/forgeworks-art-fixture/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload verified optional combat skill artwork
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-combat-compatibility-art-${{ github.sha }}
+          path: addon/build/combat-art-fixture/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload verified optional Hunter Society materials
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-society-office-materials-${{ github.sha }}
+          path: addon/build/society-art-fixture/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Require current weighted body geometry and appearance evidence
+        run: python tools/verify_phase2_appearance.py
+      - name: Require current Phase 3.17 history gameplay and archive evidence
+        run: python tools/verify_history_client.py
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_client_smoke.py --collect-only
+      - name: Upload bounded client evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-rendered-client-${{ github.sha }}
+          path: addon/build/client-test-world/client-evidence/
+          if-no-files-found: warn
+          retention-days: 7

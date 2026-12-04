@@ -1,0 +1,75 @@
+2026-12-04T09:57:58.8840046Z [09:57:58] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T09:57:58.8840456Z [09:57:58] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live A native terminal boss
+2026-12-04T09:58:00.2861716Z [09:58:00] [Server thread/INFO] [ne.so.SololevelingMod/]: Completed dungeon instance f35bd4f4-8343-4146-a9f4-3c5dedc3700e (huntersgates:orichalcum_den_trial)
+2026-12-04T09:58:00.2865905Z [09:58:00] [Server thread/INFO] [minecraft/LivingEntity]: Named entity YoungDragonEntity['Young Dragon [Lv. 45]'/4085, l='ServerLevel[hunters-gates-client-smoke]', x=4109.50, y=97.00, z=4116.50] died: Young Dragon [Lv. 45] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T09:58:00.3866010Z [09:58:00] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live A completion and return portal
+2026-12-04T09:58:00.4838663Z [09:58:00] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_TRIAL_BINDING_CLEANUP instance=f35bd4f4-8343-4146-a9f4-3c5dedc3700e wasBound=true
+2026-12-04T09:58:00.4850825Z [09:58:00] [ForkJoinPool.commonPool-worker-4/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T09:58:00.6843587Z [09:58:00] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S begin
+2026-12-04T09:58:01.0840496Z [09:58:01] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T09:58:01.0841645Z [09:58:01] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T09:58:01.0842223Z [09:58:01] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T09:58:01.1841092Z [09:58:01] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_LIVE_SITE_REFUSAL {
+2026-12-04T09:58:01.1870642Z   "schema": 1,
+2026-12-04T09:58:01.1901217Z   "capture_complete": true,
+2026-12-04T09:58:01.1912856Z   "block_entity_absent": false,
+2026-12-04T09:58:01.1946324Z   "scope": "held object returned by the original pre-generation site check",
+2026-12-04T09:58:01.1963117Z   "rank": "S",
+2026-12-04T09:58:01.1963473Z   "dungeon": "huntersgates:aetherium_vault_trial",
+2026-12-04T09:58:01.1963950Z   "dimension": "sololeveling:dungeon_dimension_s",
+2026-12-04T09:58:01.1964364Z   "fixture_lease": "f0b88c15-c068-4477-9754-b72de3adab98",
+2026-12-04T09:58:01.1967288Z   "fixture_active_same_object": true,
+2026-12-04T09:58:01.1967647Z   "fixture_instance_id": "",
+2026-12-04T09:58:01.1967964Z   "prior_block_count": 15818,
+2026-12-04T09:58:01.1968256Z   "site": [
+2026-12-04T09:58:01.1968494Z     6144,
+2026-12-04T09:58:01.1969039Z     96,
+2026-12-04T09:58:01.1969767Z     4096
+2026-12-04T09:58:01.1969993Z   ],
+2026-12-04T09:58:01.1970223Z   "layout_size": [
+2026-12-04T09:58:01.1970509Z     29,
+2026-12-04T09:58:01.1970690Z     13,
+2026-12-04T09:58:01.1970871Z     27
+2026-12-04T09:58:01.1971064Z   ],
+2026-12-04T09:58:01.1971288Z   "checked_position": [
+2026-12-04T09:58:01.1971540Z     6153,
+2026-12-04T09:58:01.1971739Z     97,
+2026-12-04T09:58:01.1971932Z     4122
+2026-12-04T09:58:01.1972125Z   ],
+2026-12-04T09:58:01.1972358Z   "block_entity_position": [
+2026-12-04T09:58:01.1972615Z     6153,
+2026-12-04T09:58:01.1972819Z     97,
+2026-12-04T09:58:01.1973010Z     4122
+2026-12-04T09:58:01.1973202Z   ],
+2026-12-04T09:58:01.1973429Z   "block_entity_type": "minecraft:chest",
+2026-12-04T09:58:01.1973929Z   "block_entity_class": "net.minecraft.world.level.block.entity.ChestBlockEntity",
+2026-12-04T09:58:01.1974439Z   "block_entity_removed": false,
+2026-12-04T09:58:01.1974694Z   "held_block_id": "minecraft:chest",
+2026-12-04T09:58:01.1975172Z   "held_block_state": "Block{minecraft:chest}[facing\u003deast,type\u003dsingle,waterlogged\u003dfalse]"
+2026-12-04T09:58:01.1975918Z }
+2026-12-04T09:58:01.1976457Z [09:58:01] [Render thread/ERROR] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_FAILED at ranked live S begin
+2026-12-04T09:58:01.1977392Z java.util.concurrent.CompletionException: java.lang.IllegalStateException: Fixture site contains no block entities
+2026-12-04T09:58:01.1978070Z 	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:315) ~[?:?] {}
+2026-12-04T09:58:01.1979106Z 	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:320) ~[?:?] {}
+2026-12-04T09:58:01.1979739Z 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1770) ~[?:?] {}
+2026-12-04T09:58:01.1980682Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.TickTask.run(TickTask.java:18) ~[neoforge-21.1.259.jar%23178!/:?] {re:classloading}
+2026-12-04T09:58:01.1982386Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-04T09:58:01.1984024Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,re:computing_frames,re:classloading}
+2026-12-04T09:58:01.1985374Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:872) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-04T09:58:01.1986713Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:170) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-04T09:58:01.1988247Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-04T09:58:01.1990112Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:855) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-04T09:58:01.1991509Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:849) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-04T09:58:01.1992824Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-04T09:58:01.1994319Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:825) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-04T09:58:01.1995791Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:712) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-04T09:58:01.1997143Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23178!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+2026-12-04T09:58:01.1998117Z 	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?] {}
+2026-12-04T09:58:01.1998627Z Caused by: java.lang.IllegalStateException: Fixture site contains no block entities
+2026-12-04T09:58:01.2020200Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.NativeOreTrialLiveProbe.check(NativeOreTrialLiveProbe.java:386) ~[%23180!/:?] {re:classloading}
+2026-12-04T09:58:01.2021832Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.NativeOreTrialLiveProbe.beginRank(NativeOreTrialLiveProbe.java:131) ~[%23180!/:?] {re:classloading}
+2026-12-04T09:58:01.2023181Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedClientSmoke.lambda$plan$312(RenderedClientSmoke.java:1303) ~[%23180!/:?] {re:classloading}
+2026-12-04T09:58:01.2024545Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedClientSmoke.lambda$serverAction$1065(RenderedClientSmoke.java:4264) ~[%23180!/:?] {re:classloading}
+2026-12-04T09:58:01.2025974Z 	at TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedClientSmoke$1Poll.lambda$getAsBoolean$0(RenderedClientSmoke.java:4286) ~[%23180!/:?] {re:classloading}
+2026-12-04T09:58:01.2027282Z 	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?] {}
+2026-12-04T09:58:01.2027874Z 	... 13 more

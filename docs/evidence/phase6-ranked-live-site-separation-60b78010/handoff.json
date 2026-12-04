@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "frozen and independently source-reviewed; actual Java compile and full canonical client qualification pending",
+  "base_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "source_elements_blob": "9fd2b92aadc59bc384bdf614707cc86f839298f8",
+  "evidence_elements_blob": "1b1ddaa9aae124e8093c58359e595330bbafefaf",
+  "evidence_prefix": "docs/evidence/phase6-ranked-live-site-separation-60b78010",
+  "source_files": [
+    {
+      "file": "candidate/addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+      "sha": "6acf8c9fcae664b90078bcd3ff3923443964ae63",
+      "bytes": 25410,
+      "sha256": "dbd670462afdf969015af31d88179b4645ad093f57c5897091b2b3492a626f9b"
+    },
+    {
+      "file": "candidate/addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "sha": "6ab5f854e035d941461ef1d13de0ca2071f497b2",
+      "bytes": 28019,
+      "sha256": "8050d5b0aa0643f877ed4b7e98268c1a06982cee72e2d3abc3170cf055b49aae"
+    }
+  ],
+  "evidence_files": [
+    {
+      "file": "README.md",
+      "sha": "75e9ff285d822cd39761ac27e518ea45b0da27b3",
+      "bytes": 5114,
+      "sha256": "4428db8bdb5730182472ebf97746b37994c0334ca1f6fec1d00a6051afa8df79"
+    },
+    {
+      "file": "authored-after-observer.patch",
+      "sha": "29fdfd63d7fbb30c3c599fab43d9f08b4c3dea37",
+      "bytes": 11693,
+      "sha256": "3a666a4de1d1cd06b016e538f2c1b6ea39e2becdef6de7f3a415f5f5c5290522"
+    },
+    {
+      "file": "candidate.patch",
+      "sha": "c3099097f05b2f182efe5babfbc91d1554f2abc1",
+      "bytes": 15725,
+      "sha256": "342468913bab23991ff1915b231ef03fc8e36d1d0cbf0119d8475449778d586b"
+    },
+    {
+      "file": "check_candidate.py",
+      "sha": "c05c3fb6e80908f138363ea259ec37af3ec8483a",
+      "bytes": 8078,
+      "sha256": "2874fd51071ecc171d430b8bd7bd4d6cfbed488cf68d342fa47363186395c2ce"
+    },
+    {
+      "file": "client-peer-review.json",
+      "sha": "d0413ef51bf27f7ceda3726c26d1a57e8f53eab0",
+      "bytes": 8213,
+      "sha256": "7a57297aecd0bdf12a5540ecbf02bc1948957f89f530892d1425cbe639355e4a"
+    },
+    {
+      "file": "native-api-binding.json",
+      "sha": "812bca58537d32bf558377c47a46404aac21a926",
+      "bytes": 5757,
+      "sha256": "ce79e2d15d2d894aa7feeeb94cd556ebb4f8e75983f4ddfbf3993da10f7a6084"
+    },
+    {
+      "file": "pure_class_reader.py",
+      "sha": "5e394f0155976d5835fb99c32f4ada053394c399",
+      "bytes": 2674,
+      "sha256": "fe413c1a06a996d8326c57cfd692a0fb71a9a764bd35178c4eac701ee90bac7b"
+    },
+    {
+      "file": "source-and-controls-review.json",
+      "sha": "8189a7eea1afb433d0aa3d55f24d709d9c5577b4",
+      "bytes": 4109,
+      "sha256": "e566190efe5b55231544736be361ca5ad381de7da3d6bc7773015b366689243d"
+    },
+    {
+      "file": "source-manifest.json",
+      "sha": "fe126564f7cf7aeb37f6a0e1ab8ad4002c9717ed",
+      "bytes": 1061,
+      "sha256": "fbb2055043b9d811bd65652cb7079c1e7536da23ae40607b926a14800dce8b34"
+    },
+    {
+      "file": "verify_native_api.py",
+      "sha": "d585ffc48aa0605690b22fdc153c646e799d6bd5",
+      "bytes": 4396,
+      "sha256": "f660e0f34d91efb28ac00dca0d2c2f4b309dd77c8e4645aed8e72423ee79744e"
+    }
+  ],
+  "evidence_bytes": 66820,
+  "source_review": "d0413ef51bf27f7ceda3726c26d1a57e8f53eab0",
+  "original_namespace_review": "a764474b893f2f7a3f24c65b13bff6e7a4e3aad4",
+  "actual_overlap_diagnosis_handoff": "ba21bd77fb0aecc680a579b1bb04e925dddf5455",
+  "complete_original_c278_handoff": "3cdf203b3c45d9c8ffc990c00ff5b371b78a5fbe",
+  "wrapper": "63e14384291034d31c32ae93919d8c47ebe9bdd6",
+  "wrapper_peer": "80dbc565349bb10e3cbc4d84bbcbbf5867b41b71",
+  "limits": [
+    "No Java/native run or acceptance claim.",
+    "No post-rejoin registry or allocator state was inferred from missing original evidence.",
+    "Selected-site no-BE guard and native gameplay/authority/deadlines remain mandatory.",
+    "No canonical source/index/ref/workflow mutation performed by this handoff."
+  ],
+  "all_listed_blobs_actually_uploaded": true
+}

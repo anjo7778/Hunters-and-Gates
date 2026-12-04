@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "client",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "expected_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "artifact_id": 15823889111,
+  "independently_verified_archive_sha256": "f3f26b046463f11947e057b53429710fa651eb1b36d3532919bca254b030f305",
+  "all_original_members_crc_verified": true,
+  "source_files_rehashed": 32,
+  "mode": "Unchanged verify APIs against untouched extracted original bytes; no collect or native execution.",
+  "verdicts": [
+    {
+      "module": "verify_client_smoke",
+      "phase": "verify",
+      "status": "failed",
+      "exception_type": "ValueError",
+      "error": "Rendered client did not pass for the current source commit.",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/phase6-client-20261204/pr206-60b/replay_originals.py\", line 59, in <module>\n    returned = module.verify(**args)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_client_smoke.py\", line 887, in verify\n    raise ValueError(\"Rendered client did not pass for the current source commit.\")\nValueError: Rendered client did not pass for the current source commit.\n",
+      "duration_seconds": 0.11384614800044801
+    },
+    {
+      "module": "verify_phase2_appearance",
+      "phase": "verify",
+      "status": "failed",
+      "exception_type": "ValueError",
+      "error": "Wrong source or unsuccessful client",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/phase6-client-20261204/pr206-60b/replay_originals.py\", line 59, in <module>\n    returned = module.verify(**args)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_phase2_appearance.py\", line 172, in verify\n    check(result.get(\"status\")==\"passed\" and result.get(\"source_commit\")==expected,\"Wrong source or unsuccessful client\")\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_phase2_appearance.py\", line 53, in check\n    raise ValueError(message)\nValueError: Wrong source or unsuccessful client\n",
+      "duration_seconds": 0.028085212004953064
+    },
+    {
+      "module": "verify_history_client",
+      "phase": "verify",
+      "status": "failed",
+      "exception_type": "ValueError",
+      "error": "History evidence is not from the current successful rendered client.",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/phase6-client-20261204/pr206-60b/replay_originals.py\", line 59, in <module>\n    returned = module.verify(**args)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_history_client.py\", line 48, in verify\n    raise ValueError(\"History evidence is not from the current successful rendered client.\")\nValueError: History evidence is not from the current successful rendered client.\n",
+      "duration_seconds": 0.019447889004368335
+    }
+  ],
+  "status": "failed"
+}

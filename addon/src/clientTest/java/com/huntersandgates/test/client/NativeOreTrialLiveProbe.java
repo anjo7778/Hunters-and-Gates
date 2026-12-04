@@ -123,7 +123,13 @@ public final class NativeOreTrialLiveProbe {
             for(int x=cx-1;x<=lastX+1;x++)for(int z=cz-1;z<=lastZ+1;z++)level.getChunk(x,z);
             for(var mutable:BlockPos.betweenClosed(site.offset(-2,-2,-2),site.offset(size.getX()+1,size.getY()+1,size.getZ()+1))){
                 var pos=mutable.immutable();
-                check(level.getBlockEntity(pos)==null,"Fixture site contains no block entities");
+                var blockEntity=level.getBlockEntity(pos);
+                boolean blockEntityAbsent=blockEntity==null;
+                try{
+                    if(!blockEntityAbsent)observeSiteRefusal(f,site,size,pos,blockEntity);
+                }finally{
+                    check(blockEntityAbsent,"Fixture site contains no block entities");
+                }
                 f.prior.put(pos,level.getBlockState(pos));
             }
             var result=DungeonRuntimeGenerator.generate(level,trial.dungeon(),site,721941L+trial.threat(),List.of(player),null);
@@ -158,6 +164,47 @@ public final class NativeOreTrialLiveProbe {
             player.teleportTo(level,start.getX()+.5,start.getY(),start.getZ()+.5,0F,0F);
             f.deadline();
         }catch(RuntimeException|Error failure){cleanup(player);throw failure;}
+    }
+
+    /** Failure-only held-object facts; no second world read, NBT callback or allocator query. */
+    private static void observeSiteRefusal(Fixture f,BlockPos site,net.minecraft.core.Vec3i size,BlockPos checked,
+            net.minecraft.world.level.block.entity.BlockEntity blockEntity){
+        Map<String,Object> snapshot;
+        String json;
+        try{
+            var state=blockEntity.getBlockState();
+            var position=blockEntity.getBlockPos();
+            var row=new LinkedHashMap<String,Object>();
+            row.put("schema",1);row.put("capture_complete",true);row.put("block_entity_absent",false);
+            row.put("scope","held object returned by the original pre-generation site check");
+            row.put("rank",f.trial.rank().name());row.put("dungeon",f.trial.dungeon().toString());
+            row.put("dimension",f.trial.dimension().toString());row.put("fixture_lease",f.lease.toString());
+            row.put("fixture_active_same_object",active==f);
+            row.put("fixture_instance_id",f.instanceId==null?"":f.instanceId.toString());
+            row.put("prior_block_count",f.prior.size());
+            row.put("site",List.of(site.getX(),site.getY(),site.getZ()));
+            row.put("layout_size",List.of(size.getX(),size.getY(),size.getZ()));
+            row.put("checked_position",List.of(checked.getX(),checked.getY(),checked.getZ()));
+            row.put("block_entity_position",List.of(position.getX(),position.getY(),position.getZ()));
+            row.put("block_entity_type",String.valueOf(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(blockEntity.getType())));
+            row.put("block_entity_class",blockEntity.getClass().getName());
+            row.put("block_entity_removed",blockEntity.isRemoved());
+            row.put("held_block_id",String.valueOf(BuiltInRegistries.BLOCK.getKey(state.getBlock())));
+            row.put("held_block_state",state.toString());
+            json=new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row);
+            if(json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>8192
+                ||json.lines().anyMatch(line->line.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>512))
+                throw new IllegalStateException("Site observation exceeds its output bound");
+            snapshot=Map.copyOf(row);
+        }catch(Throwable failure){
+            snapshot=Map.of("schema",1,"capture_complete",false,"block_entity_absent",false,
+                "capture_error","Held-object observation unavailable or over its 8192-byte/512-byte-line bound");
+            json=new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(snapshot);
+        }
+        // The existing client failure report already retains evidence() in result.json.
+        var retained=new LinkedHashMap<String,Object>(evidence);
+        retained.put("site_block_entity_refusal",snapshot);evidence=Map.copyOf(retained);
+        com.mojang.logging.LogUtils.getLogger().info("HG_PHASE6_LIVE_SITE_REFUSAL {}",json);
     }
 
     public static boolean awaitSlimes(ServerPlayer player){return awaitNormals(player);}

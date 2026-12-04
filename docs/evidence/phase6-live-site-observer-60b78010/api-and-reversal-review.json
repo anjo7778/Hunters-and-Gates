@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "review_scope": "static author/API and byte-reversal review; no JVM, compilation or native execution",
+  "source_blob": "9e542ff174fd0bc09107f6556adf427d44ec3901",
+  "patch_blob": "fb9ab33de73fa8ecd1a3c0cd0ede8f7a1174a300",
+  "base_blob": "944440972b00657c7397815847ce51a516b1f6c0",
+  "original_full_file_reconstructed": true,
+  "native_source_zip": {
+    "path": "/workspace/scratch/f4c6675a8493/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "native_members": {
+    "net/minecraft/world/level/block/entity/BlockEntity.java": {
+      "bytes": 14531,
+      "sha256": "913d46bfe34c525ab11bafe996f7569390b3b76a712b8290fb0b53bd526a087c"
+    },
+    "net/minecraft/core/registries/BuiltInRegistries.java": {
+      "bytes": 24222,
+      "sha256": "13043ad048540ab4ac2d17c9e17d6f084ed77b6ea514132a54aa605a33b9d4fd"
+    },
+    "net/minecraft/world/level/block/state/BlockBehaviour.java": {
+      "bytes": 57256,
+      "sha256": "410ae028d36585b6c210e853720ea3fb973154a4d7800a082d541293cf355014"
+    },
+    "net/minecraft/world/level/block/state/StateHolder.java": {
+      "bytes": 7177,
+      "sha256": "83de0e7ca4b2ca38abd235be84a888e1c74020c0d76b44f9fbbc3458b86c8b7f"
+    }
+  },
+  "read_path": {
+    "BlockEntity.getBlockPos": "returns worldPosition only",
+    "BlockEntity.getBlockState": "returns blockState only",
+    "BlockEntity.getType": "returns type only",
+    "BlockEntity.isRemoved": "returns remove only",
+    "registry_getKey": "existing registry lookup for held type/block; no level/chunk lookup",
+    "state": "held cached BlockState and its existing properties; no world read or save callback"
+  },
+  "predicate": {
+    "original_getBlockEntity_calls": 1,
+    "original_null_comparison": 1,
+    "snapshot_only_after_false": true,
+    "same_original_assertion_in_finally": true,
+    "same_outer_cleanup": true,
+    "success_path_snapshot_calls": 0
+  },
+  "limits": {
+    "snapshot_utf8_bytes": 8192,
+    "per_line_utf8_bytes": 512,
+    "at_most_one_report": "first non-null original guard throws immediately; unchanged cleanup follows",
+    "over_bound_or_capture_error": "small explicit incomplete snapshot, original assertion retained"
+  },
+  "artifact_retention": {
+    "map": "phase6_live_ore_trial.site_block_entity_refusal",
+    "retention_source_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391",
+    "retention_path": "RenderedClientSmoke.fail -> report -> NativeOreTrialLiveProbe.evidence -> result.json",
+    "logger_marker": "HG_PHASE6_LIVE_SITE_REFUSAL",
+    "requires_full_job_log": false
+  },
+  "excluded_actions": [
+    "additional entity/world/chunk/allocator/admission query",
+    "NBT/saveAdditional callback",
+    "changed allocation/geometry/owner/actor/movement",
+    "new clock/deadline/wait/attempt",
+    "assertion relaxation or skipped guard"
+  ],
+  "observed_old_cause": "unknown: original60b did not record S site or block entity type/position"
+}

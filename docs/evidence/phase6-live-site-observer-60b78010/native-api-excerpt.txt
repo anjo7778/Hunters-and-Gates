@@ -1,0 +1,45 @@
+DERIVED LINE SELECTIONS FROM THE EXACT PINNED NEOFORGE SOURCE ZIP
+Full member hashes and ZIP identity are in api-and-reversal-review.json.
+No class was executed. These are native base implementations, not an observed offending subclass.
+
+Original member: BlockEntity.java
+SHA256: 913d46bfe34c525ab11bafe996f7569390b3b76a712b8290fb0b53bd526a087c
+
+204:     public BlockPos getBlockPos() {
+205:         return this.worldPosition;
+206:     }
+207: 
+208:     public BlockState getBlockState() {
+209:         return this.blockState;
+210:     }
+
+221:     public boolean isRemoved() {
+222:         return this.remove;
+223:     }
+
+257:     public BlockEntityType<?> getType() {
+258:         return this.type;
+259:     }
+
+Original member: BlockBehaviour.java
+SHA256: 410ae028d36585b6c210e853720ea3fb973154a4d7800a082d541293cf355014
+
+494:         public Block getBlock() {
+495:             return this.owner;
+496:         }
+
+Original member: StateHolder.java
+SHA256: 83de0e7ca4b2ca38abd235be84a888e1c74020c0d76b44f9fbbc3458b86c8b7f
+
+68:     @Override
+69:     public String toString() {
+70:         StringBuilder stringbuilder = new StringBuilder();
+71:         stringbuilder.append(this.owner);
+72:         if (!this.getValues().isEmpty()) {
+73:             stringbuilder.append('[');
+74:             stringbuilder.append(this.getValues().entrySet().stream().map(PROPERTY_ENTRY_TO_STRING_FUNCTION).collect(Collectors.joining(",")));
+75:             stringbuilder.append(']');
+76:         }
+77: 
+78:         return stringbuilder.toString();
+79:     }

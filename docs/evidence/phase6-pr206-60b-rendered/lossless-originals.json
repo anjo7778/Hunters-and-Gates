@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "streams": [
+    {
+      "path": "city/result.original.json.gz",
+      "original": {
+        "artifact_id": 15824891166,
+        "member": "result.json"
+      },
+      "original_identity": {
+        "bytes": 5680991,
+        "sha256": "be6e64c18aaaf8ee005db3691c2777450c10fca3fa3daf043c396eb218cbcb37",
+        "git_blob": "836f7abc79425a6f251ccde04c42bc30be441c38"
+      },
+      "gzip_identity": {
+        "bytes": 85050,
+        "sha256": "8dcfa922dc0702ce9ff61151284d8fafbdcfc194c05f7632d931721efaeae586",
+        "git_blob": "73b936c1de7da22e9bb5b15bdf47ff214063e174"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "city/diagnostic-latest.original.log.txt.gz",
+      "original": {
+        "artifact_id": 15824891166,
+        "member": "diagnostic-latest.log.txt",
+        "scope": "Original bounded/scrubbed collector output; not the complete hosted log."
+      },
+      "original_identity": {
+        "bytes": 262054,
+        "sha256": "b926116f31d639a73e0a1aa824ea630ac7d644436c5dcdbf1091e9274f3320e1",
+        "git_blob": "cca932d793c645a6dbf2deac0ee35180c468d141"
+      },
+      "gzip_identity": {
+        "bytes": 19992,
+        "sha256": "e84a9e40dae8cc7ccf220b2acfcc5a56fec7e60773d4ea8b68f2bc82e827a5c1",
+        "git_blob": "0cca800869a836744610e57f032eb12fbe887c8e"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "ferry/result.original.json.gz",
+      "original": {
+        "artifact_id": 15824393516,
+        "member": "result.json"
+      },
+      "original_identity": {
+        "bytes": 214657,
+        "sha256": "9a95fa065985ef46d4d87b1f32024bee8ce7ce66aa1d8f1f37fd565faa157438",
+        "git_blob": "bcff50f47a7a103eaad044fdc27bda0892737242"
+      },
+      "gzip_identity": {
+        "bytes": 18868,
+        "sha256": "36db4dac07f138fa72a890b9422d7354209be35a35a544c7e92bee4edc3325a2",
+        "git_blob": "9395c74f394a35e1f109777f3c5958d79c134ebe"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "ferry/diagnostic-latest.original.log.txt.gz",
+      "original": {
+        "artifact_id": 15824393516,
+        "member": "diagnostic-latest.log.txt",
+        "scope": "Original bounded/scrubbed collector output; not the complete hosted log."
+      },
+      "original_identity": {
+        "bytes": 261544,
+        "sha256": "847855000b81891c9988e4724cf172460ebb44ba523f3e4f98aa36e41429ba9a",
+        "git_blob": "25f7dba4c867ad21d97cf1d718e9b514ea9adaf5"
+      },
+      "gzip_identity": {
+        "bytes": 24776,
+        "sha256": "243c19b22d28eb415fe7867338ae44a3c99fefba8a4977c100abb7ac569d0501",
+        "git_blob": "529ec783eb0300e0e4b31c214c358bb090217a8e"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "client-failure/result.original.json.gz",
+      "original": {
+        "artifact_id": 15823889111,
+        "member": "result.json"
+      },
+      "original_identity": {
+        "bytes": 1874037,
+        "sha256": "94b02818917cc4585279220fa55b13d5f002c7315b436608d7e713b4e7292c5a",
+        "git_blob": "f97224b96c99e6b1d1be70018329d5fdf726d213"
+      },
+      "gzip_identity": {
+        "bytes": 176618,
+        "sha256": "5ec5b7e5f33b9790eab95103b65e5c96084ce75695980c31eec0be670d5ee3e4",
+        "git_blob": "0215311b90c0c1093201950d98f75cc76a8717c5"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "client-failure/diagnostic-latest.original.log.txt.gz",
+      "original": {
+        "artifact_id": 15823889111,
+        "member": "diagnostic-latest.log.txt",
+        "scope": "Original bounded/scrubbed collector output; not the complete hosted log."
+      },
+      "original_identity": {
+        "bytes": 261664,
+        "sha256": "eb9332105c64e1b20440232383f13b5b1175347d1a98d3e41752c90c854f3a8c",
+        "git_blob": "3a1c9da604bf7acb55e5a0c76b867946ba710429"
+      },
+      "gzip_identity": {
+        "bytes": 22367,
+        "sha256": "f00f1b24584ca96eeccfcbf1cc6582a6f06837979cb8ac925505220bd0cdb505",
+        "git_blob": "74a4750e446eeda243fb1a2c0fc3396d9ad0c196"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "client-failure/hosted-job.original.log.txt.gz",
+      "original": {
+        "job_id": 144930309767,
+        "endpoint": "Completed hosted job decoded log, retrieved once",
+        "immutable_original_blob": "0574090751a6c7d885765cf1f1651336a1022a61"
+      },
+      "original_identity": {
+        "bytes": 2168158,
+        "sha256": "e700148bf8c6c3204039460ca4517e3018009a2c51118a161e5332d43de4e5c0",
+        "git_blob": "0574090751a6c7d885765cf1f1651336a1022a61"
+      },
+      "gzip_identity": {
+        "bytes": 225739,
+        "sha256": "124111ad824c9b4c3e2024839a8eefb75e0ed5b12cb20d63caa34226df5104a3",
+        "git_blob": "085d188b53080be339e80dd1dc345835a3405651"
+      },
+      "lossless_byte_equality_checked": true
+    }
+  ]
+}

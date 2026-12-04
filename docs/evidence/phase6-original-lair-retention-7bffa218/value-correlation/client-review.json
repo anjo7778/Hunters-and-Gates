@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "verdict": "CLEAR for the final narrow immutable-generation/lair value correction; compilation and original native qualification remain pending.",
+  "final_god": {
+    "size_bytes": 75821,
+    "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+    "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+  },
+  "full_patch": {
+    "size_bytes": 19095,
+    "sha256": "c7acc807546a7818e5ab4830caa66ce38d1cf6b148996019ba869a33f97a4c52",
+    "git_blob": "ca47bb7eb3cb30686081cea394819ceef3f47a97"
+  },
+  "delta_from_prior_reviewed": {
+    "size_bytes": 5341,
+    "sha256": "36d54445e92f7bdbd166e5d705aaa7a4f9c2bd97c56c7681ee773d1dc380e13b",
+    "git_blob": "781bad7cd443fda7cb8837197f148dbaf04684f9"
+  },
+  "prior_scope": {
+    "source_peer": "3dd1c062c9b03e55baef6ee8e310c2a1be464829",
+    "preservation_proof": "bde55ca771c2b5a6df1c50e5dc99cb0754b01ca8",
+    "prior_god": "f3bcee00315be92a2f0319419f58ee07916b08d2",
+    "prior_full_patch": "8db9412c92bf830c21eeead8919861c89735cdf6",
+    "supersession": "Prior retention API/gating/cleanup review remains applicable except saved native Instance/PlacedRoom reference equality, now replaced by the exact immutable value witness. Intermediate516a/1987 is superseded by finalc548/ca47."
+  },
+  "reconstruction": {
+    "proof": {
+      "size_bytes": 5119,
+      "sha256": "b0b76d8908fb199fc7b3376525dcffc4200bfdf57605b3927c89a930602bb34f",
+      "git_blob": "d3bfb21d45c25323cd48d619f9c54f91e323c5ae"
+    },
+    "checker": {
+      "size_bytes": 2699,
+      "sha256": "c867bb2403db43e0a93feaeaa144b23c7f75cf35860d19a5e2ec12449d44afc5",
+      "git_blob": "976bc388af52f4917fb3a018021e7904353f3ab2"
+    },
+    "full_files": 5,
+    "full_hunks": 13,
+    "all_originals_recovered_by_reverse": true,
+    "narrow_hunks": 5,
+    "other_four_source_files_byte_identical": true,
+    "extra_two_expression_reversal_to_intermediate": true
+  },
+  "findings": [
+    {
+      "scope": "record lifetime",
+      "detail": "Replaces saved DungeonInstanceSavedData.Instance and PlacedRoom references with one immutable record containing instance UUID, generation seed, room-ID text, structure-ID text and all six original block bounds. This removes an unproved native data-record object-continuity assumption; it does not replace or relax any original boss entity identity check."
+    },
+    {
+      "scope": "actual generation capture",
+      "detail": "The existing successful-generation callback still matches exact original server/dungeon/gate/participant identities, native generation result and unique authored boss room before using the unchanged sixteen-chunk force path. Capture follows that same force loop and adds no world/authority lookup, mutation or ticket."
+    },
+    {
+      "scope": "stage2 comparison",
+      "detail": "The original native stage2 instance/participant/dimension/ore-ledger/readyForBoss/room-definition checks remain exact. The added check compares every retained identity and footprint value against the newly resolved same original native instance/lair. It does not assign the later native instance, lair, encounter or boss from a saved record."
+    },
+    {
+      "scope": "exact actor continuity",
+      "detail": "The entire initial boss predicate/assertion/diagnostic path is byte-identical to the prior candidate, including the IdentityHashMap-backed originalNativeBosses.contains(boss), original provenance, alive/full-health and lair checks. No unloaded/reloaded replacement-body acceptance is introduced."
+    },
+    {
+      "scope": "single shot and cleanup",
+      "detail": "The single callback registration is still consumed before forcing and cleared on close; the new retained-value field replaces the two cleared record fields. Existing RuntimeException propagation, original force prior-state ownership, aggregate sixteen limit and cleanup remain unchanged."
+    },
+    {
+      "scope": "Java API precision",
+      "detail": "Finalc548 adds .toString() at only the room-ID capture and value comparison relative to516a (+22B). The prior primary receipt812bca58537d32bf558377c47a46404aac21a926 does not contain a roomId return descriptor, so no new String-return declaration is claimed. The final code uses the already-existing roomId getter plus ordinary Object.toString, matching the existing structure-ID treatment. Both original room selectors still independently require roomId().equals(LAIR.toString()) before the value witness is used."
+    },
+    {
+      "scope": "unchanged packaging",
+      "detail": "All four other source/config/TOML files exactly match the prior reviewed bytes, retaining test-only TAIL, literal God/NPC property gating, requiredMods and withoutSociety compile exclusion. NPC72762 and production/workflows are untouched by this patch."
+    }
+  ],
+  "limits": [
+    "This is a static V8/source review and exact patch reconstruction, not Java compilation or runtime acceptance.",
+    "The observed Windows original-body unload/reload supports the bounded early-retention correction, but actual sufficiency requires new unchanged native gates.",
+    "The distinct Linux altar geometry and CORE collection failures are not repaired or explained by this delta."
+  ]
+}

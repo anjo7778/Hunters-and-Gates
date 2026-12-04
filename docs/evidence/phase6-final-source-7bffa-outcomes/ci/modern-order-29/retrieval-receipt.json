@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "terminal_original_full_job_log_receipt",
+  "lane": "modern-order-29",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "job_id": 145188923925,
+  "workflow": ".github/workflows/powers.yml",
+  "event": "pull_request",
+  "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_role": "merge",
+  "expected_executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "original_job_conclusion": "success",
+  "terminal_metadata_observed_at": "2026-12-04 17:21:34 UTC",
+  "request_intent": {
+    "git_blob": "20e7111ec230e2e1998e882f002617930147e072",
+    "bytes": 6321,
+    "sha256": "e633826fc43c7f21ba9cf49e963424fcd734d7935c2f76808822dd9fdfa34beb"
+  },
+  "retrieval": {
+    "requests": 1,
+    "retried": false,
+    "tool": "github_fetch_workflow_job_logs",
+    "response_field": "structuredContent.content",
+    "outcome": "present",
+    "exact_decoded_utf8_preserved": true,
+    "leading_BOM": true,
+    "total_BOM_characters": 1,
+    "no_line_ending_or_text_normalization": true
+  },
+  "original_log": {
+    "git_blob": "25181959e59c551c878183a832d08b196df6840d",
+    "bytes": 926256,
+    "sha256": "191709dcc76ccaef205e1c93b312ae71cb28800275075be961080d118c647682"
+  },
+  "retrieval_error": null,
+  "scope": {
+    "log_only_workflow": false,
+    "original_artifact_requests": 0,
+    "log_semantics_review": "pending",
+    "full_phase6_qualification": false,
+    "local_JVM": false
+  }
+}

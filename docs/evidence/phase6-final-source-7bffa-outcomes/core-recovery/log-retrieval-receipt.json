@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "kind": "single_original_helper_log_retrieval_receipt",
+  "state": "retrieved_and_saved",
+  "run_id": 47383762936,
+  "job_id": 145218502961,
+  "helper_commit": "56ce116db8d35e6485253dcd63aad7bc720c42ee",
+  "request_count": 1,
+  "retried": false,
+  "intent": "b0c68a65ee3111d93896cfc85f033a45ea189c7e",
+  "terminal_metadata": "112116214e1e71a4df9486b8cdf30653d3fed214",
+  "original_decoded_log": {
+    "bytes": 1640902,
+    "sha256": "b9f08d45987e862a3745d1977551593650cdd09c542e83659ede9b020fb13304",
+    "git_blob": "0df11ff01f04d75b46ab3db9f859344f5f5f2976"
+  },
+  "exact_full_decoded_utf8_preserved_including_bom": true,
+  "portable_recovery": [
+    {
+      "kind": "core_context",
+      "bytes": 57121,
+      "sha256": "554a3f79a4c1a2c3d0e2aa7cb7df74e5c0088fa3a87e75697b78979b2ca5f7f9",
+      "git_blob": "8ad3277998e63109290a5f227aa36b47035ffb5a"
+    },
+    {
+      "kind": "core_inspection",
+      "bytes": 255480,
+      "sha256": "54180b1fd3728180d71e94957f7e1b6220a511a23d596d679d03bc5da8014485",
+      "git_blob": "35691c4a84ec922fc38ef0d97739034aa2319544"
+    },
+    {
+      "kind": "core_original_zip",
+      "bytes": 819935,
+      "sha256": "55d836010d25f48705c431c4d65ca91bd83df551a9bcd58a4d796543678447ba",
+      "git_blob": "442f4251b52d935bac0aa2d2a9f5d662d218fc61"
+    }
+  ],
+  "scope": "Original CORE Actions log retrieval remains failed. These bytes are from the reviewed artifact reader's original job log; exact original artifact was downloaded once and preserved, with native failure retained."
+}

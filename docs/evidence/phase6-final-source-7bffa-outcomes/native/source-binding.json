@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "head": {
+    "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "merge": {
+    "commit": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "base": {
+    "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47"
+  },
+  "merge_ordered_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "require_merge_tree_equals_head": true,
+  "root_proof": "67db69c6382747afacf6a82ded7aac1ec0d88fc5",
+  "launch_time": "2026-12-04 16:23:15 UTC",
+  "launch_boundary": "4562810116ec06660fd481680d3489ed9d2d79cb",
+  "pr_body": "5c9053a45b1d6cb5d0d90fbd087af5b151728503",
+  "pr_body_readback_exact": true,
+  "historical_tail_characters": 5988,
+  "native_qualification": "IN_PROGRESS",
+  "release": "UNPUBLISHED",
+  "activation": "INACTIVE"
+}

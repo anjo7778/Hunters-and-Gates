@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "original_log_only_lane_proof",
+  "lane": "currency",
+  "original_log": {
+    "git_blob": "fdcb86be2ae970e0bbe7b7c90d6b043e539aa840",
+    "bytes": 220601,
+    "sha256": "8bda5b75203dceb9a00983d3aff73486406ea3afda5101a46bed63449fa79fd6"
+  },
+  "retrieval_receipt": "44a4862eb7b9c1f4c6619bda0518f44476179a91",
+  "workflow_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+  "run_id": 47375370695,
+  "run_attempt": 1,
+  "job_id": 145188922683,
+  "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "original_job_conclusion": "success",
+  "observed": {
+    "exact_checkout": true,
+    "original_currency_filter": "currencyCandidateReadOnlyNeverChangesNativeWallet",
+    "native_completed_records": 1,
+    "native_required_passes": 1,
+    "native_completion_report_seconds": 1.073,
+    "gradle_success": true,
+    "step7_success": true
+  },
+  "original_lines": [
+    {
+      "line": 102,
+      "text": "2026-12-04T16:30:55.9138905Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a4ddbb22b94804cec30a58550c6896834d661e34:refs/remotes/pull/206/merge"
+    },
+    {
+      "line": 140,
+      "text": "2026-12-04T16:31:02.7605203Z HEAD is now at a4ddbb2 Merge 7bffa218beb0731a061711d7f33fb78bca28f635 into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    },
+    {
+      "line": 143,
+      "text": "2026-12-04T16:31:02.7748920Z a4ddbb22b94804cec30a58550c6896834d661e34"
+    },
+    {
+      "line": 267,
+      "text": "2026-12-04T16:31:12.3668075Z ##[group]Run ./gradlew --no-daemon -PfullPackRuntime=true -PcurrencyCandidate=true \"-PcurrencyCandidateSha256=$LC_SHA256\" -PgameTestFilter=currencyCandidateReadOnlyNeverChangesNativeWallet :runGameTestServer"
+    },
+    {
+      "line": 268,
+      "text": "2026-12-04T16:31:12.3669654Z \u001b[36;1m./gradlew --no-daemon -PfullPackRuntime=true -PcurrencyCandidate=true \"-PcurrencyCandidateSha256=$LC_SHA256\" -PgameTestFilter=currencyCandidateReadOnlyNeverChangesNativeWallet :runGameTestServer\u001b[0m"
+    },
+    {
+      "line": 1487,
+      "text": "2026-12-04T16:34:29.8676706Z [16:34:29] [Server thread/INFO] [minecraft/GameTestServer]: 1 tests are now running at position -2514888, -59, 8379149!"
+    },
+    {
+      "line": 1488,
+      "text": "2026-12-04T16:34:30.1626879Z [16:34:30] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'society_phone:0' (1 tests)..."
+    },
+    {
+      "line": 1491,
+      "text": "2026-12-04T16:34:30.9621112Z [16:34:30] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE IN 1.073 s ======================"
+    },
+    {
+      "line": 1492,
+      "text": "2026-12-04T16:34:30.9622690Z [16:34:30] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)"
+    },
+    {
+      "line": 1516,
+      "text": "2026-12-04T16:34:32.9342395Z BUILD SUCCESSFUL in 3m 19s"
+    }
+  ],
+  "limits": [
+    "Full unmodified log retains all warnings/errors; no scrubbed replacement.",
+    "This is the original hosted single-test filter outcome, not an independent missing XML replay or a full Phase6 pass.",
+    "No artifact exists in this canonical log-only workflow; no extra log, ZIP, source or JVM action."
+  ]
+}

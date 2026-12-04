@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "terminal_original_full_job_log_receipt",
+  "lane": "curios",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370746,
+  "run_attempt": 1,
+  "job_id": 145188922763,
+  "workflow": ".github/workflows/curios-dependency-audit.yml",
+  "event": "pull_request",
+  "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_role": "no_checkout",
+  "expected_executed_source": null,
+  "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "original_job_conclusion": "success",
+  "terminal_metadata_observed_at": "2026-12-04 16:38:03 UTC",
+  "request_intent": {
+    "git_blob": "ebeb58e8fc9b63c329b5c59c04a7d49060446dff",
+    "bytes": 2942,
+    "sha256": "270408f3fd99b2c7cda38f5b01418f3b6ce1e16dd43780f7ee5f9ee3b34c81e2"
+  },
+  "retrieval": {
+    "requests": 1,
+    "retried": false,
+    "tool": "github_fetch_workflow_job_logs",
+    "response_field": "structuredContent.content",
+    "outcome": "present",
+    "exact_decoded_utf8_preserved": true,
+    "leading_BOM": true,
+    "total_BOM_characters": 1,
+    "no_line_ending_or_text_normalization": true
+  },
+  "original_log": {
+    "git_blob": "1ef0f1b52f1dbe88c231b28b191d4c27616242bb",
+    "bytes": 9057,
+    "sha256": "0a8a8ee5cee0fde088aec6bd3e77d302284fc0669db7fa6824ecf7ac6480d144"
+  },
+  "retrieval_error": null,
+  "scope": {
+    "log_only_workflow": true,
+    "original_artifact_requests": 0,
+    "log_semantics_review": "pending",
+    "full_phase6_qualification": false,
+    "local_JVM": false
+  }
+}

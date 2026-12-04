@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "one_original_core_zip_inspection_launch_intent",
+  "candidate": "56ce116db8d35e6485253dcd63aad7bc720c42ee",
+  "tree": "9add42a45f63e455369db600a2f10d88578c39f9",
+  "parent": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "branch": "diagnostic/phase6-7bffa-npc-originals-20261204",
+  "full_plan": "2c33a608f962720a15bb2fd4e21b76cad5ddc6f0",
+  "root_tree_proof": "fb874eb6b599f963751c1cbfc29a70d84f57a570",
+  "independent_tree_peer": "cdb29d225dbaa52c701f0bd93d1f11c9ce0ef4a8",
+  "source_peer": "795889c6024a5e17dbef0ab7b694f5952f420d3f",
+  "original_artifact": {
+    "kind": "core",
+    "id": 15863950227,
+    "name": "huntersgates-test-results-a4ddbb22b94804cec30a58550c6896834d661e34",
+    "job_id": 145188923181,
+    "job_conclusion": "failure",
+    "size": 819935,
+    "sha256": "55d836010d25f48705c431c4d65ca91bd83df551a9bcd58a4d796543678447ba"
+  },
+  "original_log_request_state": "retrieval_failed; never retried",
+  "original_log_failure_receipt": "e48986c65bafc3fc15fe4fda143e4100fd8a0954",
+  "original_zip_requests_authorized": 1,
+  "native_execution": false
+}

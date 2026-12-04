@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "phase6-final21-original-log-request-intent",
+  "prepared_at_utc": "2026-12-04 17:15:20 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "staff",
+  "run_id": 47375370702,
+  "job_id": 145188923955,
+  "run_attempt": 1,
+  "job_conclusion": "success",
+  "event_head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "expected_checkout_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "expected_checkout_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "checkout_role": "merge",
+  "terminal_metadata_blob": "7a33a462562f3c526f881595f05c1663b65420d2",
+  "original_log_requests_before": 0,
+  "planned_original_log_requests": 1,
+  "authorization": "Root explicitly delegated one terminal full Actions-log request for this lane; root's fixed reader alone owns original ZIPs.",
+  "tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "tool_arguments": {
+    "repo_full_name": "anjo7778/Hunters-and-Gates",
+    "job_id": 145188923955
+  },
+  "preservation": "Preserve structuredContent.content verbatim as UTF-8 including BOMs, all newlines and ANSI; upload before interpretation; no original-request retry.",
+  "source_binding_blob": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "ownership_ledger_blob": "b55655c2f3e64ad31afdd513880b588e5118dc87"
+}

@@ -1,0 +1,96 @@
+﻿2026-12-04T16:36:54.5349972Z Current runner version: '2.338.2'
+2026-12-04T16:36:54.5369074Z ##[group]Runner Image Provisioner
+2026-12-04T16:36:54.5369610Z Hosted Compute Agent
+2026-12-04T16:36:54.5370041Z Version: 20261111.635
+2026-12-04T16:36:54.5370637Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T16:36:54.5371131Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T16:36:54.5371544Z Worker ID: {1b8edb52-f1b9-45d2-8403-e278fa7fca53}
+2026-12-04T16:36:54.5371957Z Region: westus3
+2026-12-04T16:36:54.5372350Z Cloud: Azure
+2026-12-04T16:36:54.5372690Z ##[endgroup]
+2026-12-04T16:36:54.5373588Z ##[group]Operating System
+2026-12-04T16:36:54.5373959Z Ubuntu
+2026-12-04T16:36:54.5374291Z 26.04.1
+2026-12-04T16:36:54.5374630Z LTS
+2026-12-04T16:36:54.5374936Z ##[endgroup]
+2026-12-04T16:36:54.5375283Z ##[group]Runner Image
+2026-12-04T16:36:54.5375687Z Image: ubuntu-26.04
+2026-12-04T16:36:54.5376024Z Version: 20261129.15.1
+2026-12-04T16:36:54.5376802Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T16:36:54.5377652Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T16:36:54.5378245Z ##[endgroup]
+2026-12-04T16:36:54.5378950Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T16:36:54.5380553Z Contents: read
+2026-12-04T16:36:54.5380929Z Metadata: read
+2026-12-04T16:36:54.5381309Z ##[endgroup]
+2026-12-04T16:36:54.5382777Z Secret source: Actions
+2026-12-04T16:36:54.5383359Z Cache mode: write
+2026-12-04T16:36:54.5383822Z Prepare workflow directory
+2026-12-04T16:36:54.5598913Z Prepare all required actions
+2026-12-04T16:36:54.5671981Z Complete job name: audit
+2026-12-04T16:36:54.6378245Z ##[group]Run set -euo pipefail
+2026-12-04T16:36:54.6378877Z [36;1mset -euo pipefail[0m
+2026-12-04T16:36:54.6379318Z [36;1mjar="$RUNNER_TEMP/curios-neoforge-9.5.1+1.21.1.jar"[0m
+2026-12-04T16:36:54.6380361Z [36;1mcurl --fail --location --retry 2 --proto '=https' --proto-redir '=https' --max-time 60 --max-filesize 4194304 \[0m
+2026-12-04T16:36:54.6381181Z [36;1m  'https://edge.forgecdn.net/files/6529/130/curios-neoforge-9.5.1%2B1.21.1.jar' -o "$jar"[0m
+2026-12-04T16:36:54.6381728Z [36;1mpython - "$jar" <<'PY'[0m
+2026-12-04T16:36:54.6382202Z [36;1mimport hashlib, json, pathlib, sys, tomllib, zipfile[0m
+2026-12-04T16:36:54.6382691Z [36;1mjar = pathlib.Path(sys.argv[1])[0m
+2026-12-04T16:36:54.6383172Z [36;1massert 0 < jar.stat().st_size <= 4194304[0m
+2026-12-04T16:36:54.6383588Z [36;1mraw = jar.read_bytes()[0m
+2026-12-04T16:36:54.6383947Z [36;1massert len(raw) == 410690[0m
+2026-12-04T16:36:54.6384670Z [36;1massert hashlib.sha256(raw).hexdigest() == "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde"[0m
+2026-12-04T16:36:54.6385311Z [36;1mwith zipfile.ZipFile(jar) as archive:[0m
+2026-12-04T16:36:54.6385857Z [36;1m    info = archive.getinfo("META-INF/neoforge.mods.toml")[0m
+2026-12-04T16:36:54.6386327Z [36;1m    assert info.file_size <= 65536[0m
+2026-12-04T16:36:54.6386824Z [36;1m    metadata = tomllib.loads(archive.read(info).decode("utf-8"))[0m
+2026-12-04T16:36:54.6387409Z [36;1m    mods = [m for m in metadata["mods"] if m["modId"] == "curios"][0m
+2026-12-04T16:36:54.6387864Z [36;1m    assert len(mods) == 1[0m
+2026-12-04T16:36:54.6388345Z [36;1m    assert mods[0]["version"] == "9.5.1+1.21.1"[0m
+2026-12-04T16:36:54.6388801Z [36;1m    deps = metadata["dependencies"]["curios"][0m
+2026-12-04T16:36:54.6389300Z [36;1m    ranges = {d["modId"]: d["versionRange"] for d in deps}[0m
+2026-12-04T16:36:54.6389843Z [36;1m    assert ranges == {"neoforge":"[21.1.60,)","minecraft":"[1.21, 1.22)"}[0m
+2026-12-04T16:36:54.6390784Z [36;1m    for name in ("CuriosApi", "type/capability/ICuriosItemHandler", "type/inventory/ICurioStacksHandler", "type/inventory/IDynamicStackHandler"):[0m
+2026-12-04T16:36:54.6391689Z [36;1m        archive.getinfo("top/theillusivec4/curios/api/" + name + ".class")[0m
+2026-12-04T16:36:54.6392208Z [36;1mprint("HG_CURIOS_AUDIT " + json.dumps({[0m
+2026-12-04T16:36:54.6392777Z [36;1m    "projectID": 309927, "fileID": 6529130,[0m
+2026-12-04T16:36:54.6393583Z [36;1m    "filename": jar.name, "size": len(raw),[0m
+2026-12-04T16:36:54.6394056Z [36;1m    "sha256": hashlib.sha256(raw).hexdigest(),[0m
+2026-12-04T16:36:54.6394544Z [36;1m    "sha512": hashlib.sha512(raw).hexdigest(),[0m
+2026-12-04T16:36:54.6394978Z [36;1m    "mod": mods[0], "dependencies": deps[0m
+2026-12-04T16:36:54.6395424Z [36;1m}, sort_keys=True))[0m
+2026-12-04T16:36:54.6395778Z [36;1mPY[0m
+2026-12-04T16:36:54.6396206Z [36;1m# Record the exact public signatures from this release only.[0m
+2026-12-04T16:36:54.6397031Z [36;1mfor class in CuriosApi type.capability.ICuriosItemHandler type.inventory.ICurioStacksHandler type.inventory.IDynamicStackHandler; do[0m
+2026-12-04T16:36:54.6398251Z [36;1m  javap -classpath "$jar" -public "top.theillusivec4.curios.api.$class" | grep -E 'interface |getCuriosInventory\(|getStacksHandler\(|isSlotActive\(|getStacks\(|getSlots\(|getStackInSlot\(|setStackInSlot\('[0m
+2026-12-04T16:36:54.6399124Z [36;1mdone[0m
+2026-12-04T16:36:54.6789570Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T16:36:54.6790710Z ##[endgroup]
+2026-12-04T16:36:54.7082685Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-04T16:36:54.7083248Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-04T16:36:54.7083509Z 
+2026-12-04T16:36:54.8142914Z   0      0   0      0   0      0      0      0                              0
+2026-12-04T16:36:54.8143592Z   0      0   0      0   0      0      0      0                              0
+2026-12-04T16:36:54.8144461Z   0      0   0      0   0      0      0      0                              0
+2026-12-04T16:36:54.8144825Z 
+2026-12-04T16:36:54.9657787Z   0      0   0      0   0      0      0      0                              0
+2026-12-04T16:36:54.9659128Z 100 401.0k 100 401.0k   0      0  1.50M      0                              0
+2026-12-04T16:36:54.9660003Z 100 401.0k 100 401.0k   0      0  1.50M      0                              0
+2026-12-04T16:36:54.9661035Z 100 401.0k 100 401.0k   0      0  1.50M      0                              0
+2026-12-04T16:36:54.9939756Z HG_CURIOS_AUDIT {"dependencies": [{"modId": "neoforge", "ordering": "NONE", "side": "BOTH", "type": "required", "versionRange": "[21.1.60,)"}, {"modId": "minecraft", "ordering": "NONE", "side": "BOTH", "type": "required", "versionRange": "[1.21, 1.22)"}], "fileID": 6529130, "filename": "curios-neoforge-9.5.1+1.21.1.jar", "mod": {"authors": "C4", "description": "A flexible and expandable accessory/equipment API for users and developers.", "displayName": "Curios API", "displayURL": "https://github.com/TheIllusiveC4/Curios", "modId": "curios", "version": "9.5.1+1.21.1"}, "projectID": 309927, "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde", "sha512": "5981a267686b744e7e3c227f78cbcd5267c14ac6979a28e814695f4589273998563147207fef4a5cdb7cdbdc39797cd95d9e4abadb55869f18e02a38d0654ae5", "size": 410690}
+2026-12-04T16:37:00.0369779Z   public static java.util.Map<java.lang.String, top.theillusivec4.curios.api.type.ISlotType> getSlots(net.minecraft.world.level.Level);
+2026-12-04T16:37:00.0371147Z   public static java.util.Map<java.lang.String, top.theillusivec4.curios.api.type.ISlotType> getSlots(boolean);
+2026-12-04T16:37:00.0372143Z   public static java.util.Optional<top.theillusivec4.curios.api.type.capability.ICuriosItemHandler> getCuriosInventory(net.minecraft.world.entity.LivingEntity);
+2026-12-04T16:37:00.0373063Z   public static java.util.Map<java.lang.String, top.theillusivec4.curios.api.type.ISlotType> getSlots();
+2026-12-04T16:37:00.2070342Z public interface top.theillusivec4.curios.api.type.capability.ICuriosItemHandler {
+2026-12-04T16:37:00.2070958Z   public abstract int getSlots();
+2026-12-04T16:37:00.2071542Z   public abstract java.util.Optional<top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler> getStacksHandler(java.lang.String);
+2026-12-04T16:37:00.3749551Z   public default boolean isSlotActive(java.lang.String, int);
+2026-12-04T16:37:00.3750914Z public interface top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler {
+2026-12-04T16:37:00.3751414Z   public abstract top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler getStacks();
+2026-12-04T16:37:00.3751755Z   public abstract int getSlots();
+2026-12-04T16:37:00.5335913Z public interface top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler extends net.neoforged.neoforge.items.IItemHandlerModifiable {
+2026-12-04T16:37:00.5336772Z   public abstract void setStackInSlot(int, net.minecraft.world.item.ItemStack);
+2026-12-04T16:37:00.5337232Z   public abstract net.minecraft.world.item.ItemStack getStackInSlot(int);
+2026-12-04T16:37:00.5337506Z   public abstract int getSlots();
+2026-12-04T16:37:00.5454737Z Cleaning up orphan processes

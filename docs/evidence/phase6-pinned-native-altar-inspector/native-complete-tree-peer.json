@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "independent_native_altar_static_inspector_complete_tree_peer",
+  "status": "clear_for_exact_frozen_tree",
+  "candidate": "2401cce4e9bb85a6d71089531f6370f630c2f0b2",
+  "tree": "14e02c3cad883e2b87eced0be3e58249d75c8771",
+  "sole_parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "plan": {
+    "size_bytes": 1638417,
+    "sha256": "3aa2cf2f056d3a7d501e41e1cd065898faf3e960e6201a4daa49e996c28b5326",
+    "git_blob": "e6b05f5f4ee77fc0ec6a3181bd7825fe9104af8f"
+  },
+  "checker": {
+    "size_bytes": 3240,
+    "sha256": "729446d753f6a0a029aa1b24fde8fe373cfaddbb98788fbaa4f3bdccb13488b7",
+    "git_blob": "acd1a095aa4e1654676f0c30a694ef8094b772b2"
+  },
+  "proof": {
+    "size_bytes": 919,
+    "sha256": "b86ffb5f0a9c66df329a46f9c5ba72a16f1563536b58a6f49d8784431841ad81",
+    "git_blob": "5da14ad2080bc186a1f154f2d51ce51bd6a9c66d"
+  },
+  "independent_api_reads": [
+    "actual candidate Git commit",
+    "actual base Git commit",
+    "complete candidate recursive tree (truncated=false)",
+    "complete base recursive tree (truncated=false)"
+  ],
+  "findings": [
+    "Every one of 7500 prior leaves is byte-object/mode/type/path identical; exactly one reviewed workflow blob a7184191c62b8efead5b3d7c1afa92c35e7fa36e is added, yielding7501 leaves. No removal or replacement.",
+    "All941 candidate and941 base directory Git objects were independently reencoded from complete leaf tuples with the reviewed28038 hash/tree helper. Both computed roots match the actual Git API and plan; every nonroot directory also matches its actual recursive API row.",
+    "The actual candidate has exactly the ordered parent list [7bffa]. The base resolves to exacteb938. Only .github/workflows, .github and root directory hashes change.",
+    "All19 existing workflow leaves and all2653 addon/src/main leaves are unchanged, as are every other existing source, verifier, definition and evidence leaf."
+  ],
+  "scope": "Complete tree/parent/inventory peer only. Client separately reviews the static inspector's source and retrieval scope. No class download, original log or ZIP request, local Java/JVM/native execution, branch/ref, workflow launch or source mutation by this reviewer.",
+  "qualification": "This is an unlaunched static-inspection wrapper addition. It neither repairs nor qualifies the current failed7bffa source; original current outcomes remain unchanged."
+}

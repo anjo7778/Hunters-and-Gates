@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "root_future_release_package_custody_review",
+  "status": "clear_prepared_unlaunched_unfilled",
+  "script": {
+    "size_bytes": 26952,
+    "sha256": "1d2fca20a5d5a86c462ce0b02c2c9d64136877f0242576bc7165386f3a0b1f98",
+    "git_blob": "ad781ec75118f2b4f5d2e33d2ba476cc8660163b"
+  },
+  "workflow": {
+    "size_bytes": 33196,
+    "sha256": "0fcfbf4b5869a0ab440b7f24ccfb39299a53fe68b56dfefd57c76f6eb42d5b7b",
+    "git_blob": "72dffd8ddeadcf4f051505b022a047b178928eba"
+  },
+  "spec": {
+    "size_bytes": 1382,
+    "sha256": "94072ff8e4dc801a71b21682e5f2d73218cd057dea2d7f834a8bf0cf5a770654",
+    "git_blob": "055c30f90b5988d5dee346344b6b38c0474adb0b"
+  },
+  "shared_routines": [
+    {
+      "name": "InspectionError",
+      "size_bytes": 44,
+      "sha256": "731d8bd0e673530081e543baf8c2ec046cb0ebca36cf87781fbe5d19c9d05dc3",
+      "git_blob": "b53b3b20b778ef158db4955dcdbb30e2768509c4",
+      "exact": true
+    },
+    {
+      "name": "require",
+      "size_bytes": 94,
+      "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+      "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068",
+      "exact": true
+    },
+    {
+      "name": "unique",
+      "size_bytes": 167,
+      "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+      "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366",
+      "exact": true
+    },
+    {
+      "name": "decode",
+      "size_bytes": 171,
+      "sha256": "9418a3e474adc9f4308d84db2a593f384b7956c8b1be0744e58473a8b89665a3",
+      "git_blob": "e89a358ec2dea474cb08830a1b015a1ba32eeb56",
+      "exact": true
+    },
+    {
+      "name": "identity",
+      "size_bytes": 192,
+      "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+      "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59",
+      "exact": true
+    },
+    {
+      "name": "safe_relative",
+      "size_bytes": 426,
+      "sha256": "cc7eb94eb408ad60b4021431f4cd9778e78f66e32ddd2b4824751752a736da4f",
+      "git_blob": "1a8cecf9e103e290ae6cf773057d04e36dc0ee07",
+      "exact": true
+    },
+    {
+      "name": "owned_path",
+      "size_bytes": 347,
+      "sha256": "cc3e446381224932f9720fd875a7e0b7e38448d4209ecf04d0ac3ab152f2787b",
+      "git_blob": "0eef0f48b0f9a02196266e30703b935942238e37",
+      "exact": true
+    },
+    {
+      "name": "read_bounded",
+      "size_bytes": 290,
+      "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+      "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700",
+      "exact": true
+    },
+    {
+      "name": "file_identity",
+      "size_bytes": 731,
+      "sha256": "c067197d8fcaa41b361d9475d3cd5dfc692b375f5f41a5fb838f5f55ac39b207",
+      "git_blob": "a3613f038056de140fbb92257d221af4d1cb933f",
+      "exact": true
+    },
+    {
+      "name": "save_json",
+      "size_bytes": 203,
+      "sha256": "9799d0fef80fc3d087bb250c6aba2d03de2e031f3db9145a9647c97a7d58c591",
+      "git_blob": "c276524c79f7e6069e771365200c740a9946a229",
+      "exact": true
+    },
+    {
+      "name": "NoRedirect",
+      "size_bytes": 151,
+      "sha256": "835cf64adeb8d67df17c932913744d41fea40b27172398ba50742d96ba14a088",
+      "git_blob": "cd2dd8449c4b4926975ec4b6d6d9e5581c23fd70",
+      "exact": true
+    },
+    {
+      "name": "api",
+      "size_bytes": 576,
+      "sha256": "a394e34a4f4faa41e2290c08b34469b59cac0c5a514678d8938eda74602aa221",
+      "git_blob": "9aa742dd7530f579f87956d5a9ddb44e9c562da5",
+      "exact": true
+    },
+    {
+      "name": "cached_api",
+      "size_bytes": 115,
+      "sha256": "becb784ff174c2c1ce657cbfc04c9ad2d5408a513973eef8fa1669e8b19f8d6a",
+      "git_blob": "2b24b5e8634d20517195147951c7f16fa7f9315d",
+      "exact": true
+    },
+    {
+      "name": "is_sha",
+      "size_bytes": 129,
+      "sha256": "e2306f923f95f603208fb41089e263ed11c530ee9f10c9de7bf7a70ef9f9c774",
+      "git_blob": "499bcb3a2f0b4ef8f2ae944c79368e4b96390edb",
+      "exact": true
+    },
+    {
+      "name": "download_original",
+      "size_bytes": 1875,
+      "sha256": "27e0fd94a111135a012e4316aa66f1dc44dd845ffb449298b0c983a41fb94148",
+      "git_blob": "d1e4c8b9bddd723722175044751280beb41a1efe",
+      "exact": true
+    },
+    {
+      "name": "inspect_zip",
+      "size_bytes": 2351,
+      "sha256": "2fd6860c624efe3c27b44d33e092c71bf02ff70ac85a86750f2a89677ae3e369",
+      "git_blob": "ecf1ae91ca21ca0d7a3f8f15ec5747b929449546",
+      "exact": true
+    },
+    {
+      "name": "check_originals",
+      "size_bytes": 599,
+      "sha256": "9019e12f5e7b04e8e63b0ccc7bb9972f68c2b6cb9cb04d492e96611a95908dc0",
+      "git_blob": "3f687afc30ee5b82e99cecfa71425249573827a2",
+      "exact": true
+    }
+  ],
+  "embedded_script_exact": true,
+  "embedded_spec_exact": true,
+  "review": "Read complete Python and workflow. Exact future release source/version/run/build/publisher/artifact must be filled from actual independent evidence; exact source-canonical pins and sole source parent enforced. One original ZIP transfer, strict API/storage credential boundary and exact size/hash; complete original ZIP retained90days before parse. Three canonical package members and existing source-bound checksum/release manifest/JAR bytes compared. Portable receipt/checksum/release.json framed; no native replay, public download/equality, publication, activation or acceptance inferred.",
+  "required_before_launch": [
+    "Actual final qualified source merge and successful release13 job source/run metadata",
+    "Independently preserved actual build-output JAR identity/receipt",
+    "Exact artifact API tuple with one-download ownership",
+    "Fresh complete helper-tree/ordered-parent peer and absent-branch creation"
+  ],
+  "independent_peer": "7ee8ce079f18fb04b9f1f2d9a55b8ca738c48848",
+  "not_executed": true
+}

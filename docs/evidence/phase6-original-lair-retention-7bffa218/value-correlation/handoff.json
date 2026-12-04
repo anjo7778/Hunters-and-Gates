@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "original_native_lair_retention_author_handoff",
+  "status": "final_value_correlation_peer_reviewed_not_compiled_or_run",
+  "base": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "test_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "source_map": {
+    "size_bytes": 1037,
+    "sha256": "0cf786142ac0e54dc1cf97ad4621975ca20b636a9ced1ee59123790eac6a14f8",
+    "git_blob": "1b238caba20b9e0addabb7c8043ced8dc90d75ce"
+  },
+  "evidence_map": {
+    "size_bytes": 4130,
+    "sha256": "3468236a62b6d4e27fa3469546be263cb46fba708b4dcaf4e9deacfa62803a74",
+    "git_blob": "bfcd8896717588700b77c287381a5540db5d6490"
+  },
+  "source_manifest": {
+    "size_bytes": 2835,
+    "sha256": "19eec8217a8704e29ebd885d02cc7c7ce0a8521282b5dde7bb4321fb485cd351",
+    "git_blob": "d2a6ef7521f0cbd8205452565b5fd1d79f6c715f"
+  },
+  "patch": {
+    "size_bytes": 19095,
+    "sha256": "c7acc807546a7818e5ab4830caa66ce38d1cf6b148996019ba869a33f97a4c52",
+    "git_blob": "ca47bb7eb3cb30686081cea394819ceef3f47a97"
+  },
+  "readme": {
+    "size_bytes": 5174,
+    "sha256": "059f25b30295d0989495dfcf9370590cd2202beeacc75eb5e35554850548827d",
+    "git_blob": "ed6447e148c667d4443dbe6ec8691e47f164caff"
+  },
+  "api_binding": {
+    "size_bytes": 22436,
+    "sha256": "1d2b11a5a8d18ca5f5f0be3033754c595a69bac9017e1aa8536106a13f0328cd",
+    "git_blob": "776463731ac852377f630375b0975edee9a7fc2b"
+  },
+  "preservation_proof": {
+    "size_bytes": 10218,
+    "sha256": "7fe490ddf7bf6e733e18cf716f5990ce8c46cefae724b0f88f0bad13bd8ab1c3",
+    "git_blob": "6b0bae334ce1f2896da58effdfe200f17f93b329"
+  },
+  "independent_review": {
+    "size_bytes": 5212,
+    "sha256": "7a7ed706b2e9ed1bb7565e3de64673cff1ed6f4162b06bb0ebd25c1bc4079924",
+    "git_blob": "0e049b263359bb18fc5904e345259d09c38fe69c"
+  },
+  "independent_preservation": {
+    "size_bytes": 5119,
+    "sha256": "b0b76d8908fb199fc7b3376525dcffc4200bfdf57605b3927c89a930602bb34f",
+    "git_blob": "d3bfb21d45c25323cd48d619f9c54f91e323c5ae"
+  },
+  "current_originals": {
+    "windows_job": 145188921449,
+    "windows_full_log": "24345160e05a3e76a04f154a456ba42daf66d861",
+    "original_guard_payload": "89beae326210fd217f56b578a8958dd416f0f228",
+    "literal_context": "5f524882d69a874477089cfa6a72f77d40aaf3ab",
+    "source_review": "ad8925de6858b588a5441a8b6c4677edadbf210a"
+  },
+  "changes": {
+    "existing_game_test_files": 2,
+    "new_game_test_files": 3,
+    "production_files": 0,
+    "workflows": 0,
+    "build_or_verifier_files": 0,
+    "patch_hunks": 13,
+    "unchanged_npc_source": "72762d42e0120b09d013023c5249879dd668b4c2"
+  },
+  "operation": "At the existing first-party successful generation callback TAIL, one exact live fixture pins only the same original authored lair via unchanged force/map/16 cap, then the original native callback returns unchanged. Later native room resolution and original body guard remain mandatory.",
+  "closed_scope": [
+    "No replacement or reloaded body acceptance",
+    "No timer, geometry, actor, AI, health, movement, native generation, drop, custody or authority change",
+    "No pre-UUID observer mutation",
+    "No source refs or new run launched",
+    "No local Java/JVM/Gradle/Mixin runtime or original ZIP retrieval"
+  ],
+  "limits": [
+    "Observed Windows unload/reload is established; exact prior ticket-removal stack is not.",
+    "TAIL source ordering preserves original callback work, but sufficiency to retain the original boss is still unmeasured.",
+    "Optional-Society compilation/runtime, complete original acquisition journeys and all required gates must be executed on the eventual concrete source.",
+    "Linux altar and CORE live-target pickup failures are distinct and are not repaired by this candidate.",
+    "No complete native saved-record update/entry reference-continuity proof is claimed. All new value-correlation APIs are existing public call shapes; roomId uses toString to avoid assuming its declared return type."
+  ],
+  "authored_delta": {
+    "size_bytes": 5341,
+    "sha256": "36d54445e92f7bdbd166e5d705aaa7a4f9c2bd97c56c7681ee773d1dc380e13b",
+    "git_blob": "781bad7cd443fda7cb8837197f148dbaf04684f9"
+  },
+  "root_review": "210e8d7740705b4baa4ddaa3539490cbbe72c00a",
+  "superseded_draft_handoff": "76da2a8992b77e16b1413e37a219abc84be17f34",
+  "value_correlation": "Successful-generation UUID/seed and authored room ID/structure text/six bounds captured immutably; no saved Instance/PlacedRoom reference-continuity assumption. Original boss-object predicate remains exact.",
+  "evidence_includes_superseded_draft": true
+}

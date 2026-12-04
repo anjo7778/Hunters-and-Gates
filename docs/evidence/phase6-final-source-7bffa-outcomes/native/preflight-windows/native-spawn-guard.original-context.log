@@ -1,0 +1,115 @@
+2026-12-04T16:40:14.3721300Z [16:40:14] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_NATIVE_SPAWN_GUARD {
+2026-12-04T16:40:14.3732561Z   "schema": 1,
+2026-12-04T16:40:14.3778441Z   "status": "diagnostic_only_original_guard_failed",
+2026-12-04T16:40:14.3880507Z   "scope": "Post-predicate scalar snapshot of existing original boss references; no world lookup",
+2026-12-04T16:40:14.3938394Z   "frozen_original_guard_pass": false,
+2026-12-04T16:40:14.3938903Z   "snapshot_conjuncts": {
+2026-12-04T16:40:14.3939217Z     "runtime_spawn_tag": true,
+2026-12-04T16:40:14.3939530Z     "marker_matches": true,
+2026-12-04T16:40:14.3939822Z     "alive": true,
+2026-12-04T16:40:14.3940071Z     "full_health": true,
+2026-12-04T16:40:14.3940389Z     "inside_original_lair": true,
+2026-12-04T16:40:14.3940708Z     "instance_matches": true,
+2026-12-04T16:40:14.3941674Z     "encounter_matches": true,
+2026-12-04T16:40:14.3941996Z     "observed_original_object": false
+2026-12-04T16:40:14.3942321Z   },
+2026-12-04T16:40:14.3942542Z   "cached_home_game_time": 148,
+2026-12-04T16:40:14.3997137Z   "original_stage_tick": 147,
+2026-12-04T16:40:14.3997513Z   "stage_elapsed_native_ticks": 1,
+2026-12-04T16:40:14.3998167Z   "fixture_stage": 3,
+2026-12-04T16:40:14.3998601Z   "boss_uuid": "440a7713-0468-4305-a17f-44abc679f2d4",
+2026-12-04T16:40:14.3998959Z   "boss_tick_count": 60,
+2026-12-04T16:40:14.3999218Z   "boss_position": [
+2026-12-04T16:40:14.3999453Z     4087.5,
+2026-12-04T16:40:14.3999656Z     99.0,
+2026-12-04T16:40:14.3999843Z     3957.5
+2026-12-04T16:40:14.4000026Z   ],
+2026-12-04T16:40:14.4086222Z   "boss_block_position": [
+2026-12-04T16:40:14.4372292Z     4087,
+2026-12-04T16:40:14.4372939Z     99,
+2026-12-04T16:40:14.4373157Z     3957
+2026-12-04T16:40:14.4373387Z   ],
+2026-12-04T16:40:14.4373637Z   "boss_health": 5672.8,
+2026-12-04T16:40:14.4373994Z   "boss_max_health": 5672.8,
+2026-12-04T16:40:14.4374326Z   "boss_removed": false,
+2026-12-04T16:40:14.4374626Z   "boss_removal_reason": "none",
+2026-12-04T16:40:14.4374965Z   "original_spawn_observer_count": 1,
+2026-12-04T16:40:14.4375628Z   "first_join_observation_scope": "Passive event facts before UUID admission; not committed registration",
+2026-12-04T16:40:14.4376293Z   "first_join_observation_limit": 8,
+2026-12-04T16:40:14.4376642Z   "first_join_observation_overflow": false,
+2026-12-04T16:40:14.4377035Z   "first_join_observation_unavailable": false,
+2026-12-04T16:40:14.4377406Z   "selected_first_observed_join": {
+2026-12-04T16:40:14.4377714Z     "loadedFromDisk": true,
+2026-12-04T16:40:14.4378005Z     "spawnExactFrame": false
+2026-12-04T16:40:14.4378271Z   },
+2026-12-04T16:40:14.4378497Z   "held_original_spawn_members": [
+2026-12-04T16:40:14.4378790Z     {
+2026-12-04T16:40:14.4379053Z       "uuid": "440a7713-0468-4305-a17f-44abc679f2d4",
+2026-12-04T16:40:14.4379420Z       "same_object_as_selected": false,
+2026-12-04T16:40:14.4379762Z       "same_uuid_as_selected": true,
+2026-12-04T16:40:14.4380068Z       "tick_count": 0,
+2026-12-04T16:40:14.4380313Z       "alive": false,
+2026-12-04T16:40:14.4380547Z       "removed": true,
+2026-12-04T16:40:14.4380819Z       "removal_reason": "UNLOADED_TO_CHUNK",
+2026-12-04T16:40:14.4381147Z       "position": [
+2026-12-04T16:40:14.4381376Z         4087.5,
+2026-12-04T16:40:14.4381592Z         99.0,
+2026-12-04T16:40:14.4381974Z         3957.5
+2026-12-04T16:40:14.4382187Z       ],
+2026-12-04T16:40:14.4382405Z       "health": 5672.8,
+2026-12-04T16:40:14.4382676Z       "max_health": 5672.8,
+2026-12-04T16:40:14.4382964Z       "runtime_spawn_tag": true,
+2026-12-04T16:40:14.4383258Z       "provenance": {
+2026-12-04T16:40:14.4383529Z         "encounter": "r8:boss:boss_wave",
+2026-12-04T16:40:14.4383868Z         "marker": "boss_spawn_0",
+2026-12-04T16:40:14.4384646Z         "instance": "cacb09b3-f8b6-4d7c-9e9f-d2b6f47c271c"
+2026-12-04T16:40:14.4384992Z       },
+2026-12-04T16:40:14.4385193Z       "first_observed_join": {
+2026-12-04T16:40:14.4386923Z         "loadedFromDisk": false,
+2026-12-04T16:40:14.4387404Z         "spawnExactFrame": true
+2026-12-04T16:40:14.4387764Z       }
+2026-12-04T16:40:14.4388049Z     }
+2026-12-04T16:40:14.4388323Z   ],
+2026-12-04T16:40:14.4401379Z   "expected_provenance": {
+2026-12-04T16:40:14.4402112Z     "encounter": "r8:boss:boss_wave",
+2026-12-04T16:40:14.4402552Z     "marker": "boss_spawn_0",
+2026-12-04T16:40:14.4404779Z     "instance": "cacb09b3-f8b6-4d7c-9e9f-d2b6f47c271c"
+2026-12-04T16:40:14.4447967Z   },
+2026-12-04T16:40:14.4453441Z   "observed_provenance": {
+2026-12-04T16:40:14.4682800Z     "encounter": "r8:boss:boss_wave",
+2026-12-04T16:40:14.4709622Z     "marker": "boss_spawn_0",
+2026-12-04T16:40:14.4726259Z     "instance": "cacb09b3-f8b6-4d7c-9e9f-d2b6f47c271c"
+2026-12-04T16:40:14.4735447Z   },
+2026-12-04T16:40:14.4741396Z   "original_lair_min": [
+2026-12-04T16:40:14.4742863Z     4072,
+2026-12-04T16:40:14.4749099Z     96,
+2026-12-04T16:40:14.5078669Z     3949
+2026-12-04T16:40:14.5108256Z   ],
+2026-12-04T16:40:14.5108684Z   "original_lair_max": [
+2026-12-04T16:40:14.5109128Z     4102,
+2026-12-04T16:40:14.5109446Z     109,
+2026-12-04T16:40:14.5109768Z     3979
+2026-12-04T16:40:14.5110082Z   ],
+2026-12-04T16:40:14.5117464Z   "original_marker_position": [
+2026-12-04T16:40:14.5164691Z     4087,
+2026-12-04T16:40:14.5165097Z     99,
+2026-12-04T16:40:14.5165425Z     3957
+2026-12-04T16:40:14.5165728Z   ]
+2026-12-04T16:40:14.5166026Z }
+2026-12-04T16:40:14.6515780Z [16:40:14] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition
+2026-12-04T16:40:14.6517212Z net.minecraft.gametest.framework.GameTestAssertException: The untouched native spawn carries its original instance/encounter/marker provenance and full health
+2026-12-04T16:40:14.6518988Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}
+2026-12-04T16:40:14.6520976Z 	at TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.tick(NativeSocietyGodAcquisitionGameTests.java:471) ~[%23129!/:?] {re:classloading}
+2026-12-04T16:40:14.6523266Z 	at TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests.lambda$run$1(NativeSocietyNpcAegisAcquisitionGameTests.java:123) ~[%23129!/:?] {re:classloading}
+2026-12-04T16:40:14.6526141Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:133) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}
+2026-12-04T16:40:14.6529512Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}
+2026-12-04T16:40:14.6531982Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+2026-12-04T16:40:14.6533463Z 	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891) ~[?:?] {}
+2026-12-04T16:40:14.6534795Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+2026-12-04T16:40:14.6537582Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}
+2026-12-04T16:40:14.6540855Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}
+2026-12-04T16:40:14.6543428Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+2026-12-04T16:40:14.6545870Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}
+2026-12-04T16:40:14.6549208Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}
+2026-12-04T16:40:14.6551033Z 	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+2026-12-04T16:40:15.6512400Z [16:40:15] [Server thread/INFO] [minecraft/GameTestServer]: [X]

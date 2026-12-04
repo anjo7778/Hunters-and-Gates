@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "kind": "original_lair_retention_existing_api_and_callback_binding",
+  "scope": "Remote exact repository sources and previously preserved pinned native disassembly/receipt. No local class loading, Java/JVM, new native binary download or compiled-Mixin execution.",
+  "candidate_manifest": {
+    "size_bytes": 2835,
+    "sha256": "19eec8217a8704e29ebd885d02cc7c7ce0a8521282b5dde7bb4321fb485cd351",
+    "git_blob": "d2a6ef7521f0cbd8205452565b5fd1d79f6c715f"
+  },
+  "inputs": {
+    "callback": {
+      "git_blob": "68f949bfd835fd9f5e44cc8bfb4b583eea279d54",
+      "first_line": 27,
+      "last_line": 37,
+      "text": "    public static void generated(DatapackGateEntity gate,NativeExpansionDepositContext.Binding before,ServerLevel level,\n            ResourceLocation dungeon,Collection<ServerPlayer> entrants,DungeonRuntimeGenerator.GenerationResult generation){\n        if(before==null||generation==null||!generation.success()||generation.instanceId()==null)return;\n        try{\n            var result=place(gate,before,level,dungeon,entrants,generation);\n            LogUtils.getLogger().info(\"HG_PHASE6_UPPER_OUTCROPS rank={} gate={} instance={} status={} planned={} placed={}\",\n                before.pilot().rank(),before.gateId(),generation.instanceId(),result.status(),result.planned(),result.placed());\n        }catch(RuntimeException|LinkageError failure){\n            LogUtils.getLogger().error(\"Upper outcrop allocation failed closed; native generation remains owned by SLR\",failure);\n        }\n    }\n"
+    },
+    "native_caller": {
+      "git_blob": "4362743ada90aa5c3d1196278afa155e4b256919",
+      "first_line": 86,
+      "last_line": 101,
+      "text": "    @WrapOperation(method=\"lambda$teleportEntrants$3(Lnet/solocraft/entity/DatapackGateEntity;Ljava/util/List;Ljava/util/Map;Lnet/minecraft/resources/ResourceLocation;Lnet/solocraft/dungeon/ProceduralDungeonRank;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)V\",\n        at=@At(value=\"INVOKE\",target=\"Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator;generate(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;JLjava/util/Collection;Ljava/lang/Integer;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;\",remap=false),remap=false,require=1)\n    private static DungeonRuntimeGenerator.GenerationResult huntersgates$upperOutcrops(ServerLevel level,ResourceLocation dungeon,\n            BlockPos origin,long seed,Collection<ServerPlayer> entrants,Integer explicitLevel,\n            Operation<DungeonRuntimeGenerator.GenerationResult> original,@Local(argsOnly=true) DatapackGateEntity gate){\n        NativeExpansionDepositContext.Binding binding=null;\n        try{binding=NativeExpansionDepositContext.resolve(gate).orElse(null);}\n        catch(RuntimeException|LinkageError invalid){/* Optional ore eligibility must not interrupt native admission. */}\n        boolean trace=Boolean.getBoolean(\"huntersgates.clientSmoke\")&&NativeExpansionDepositContext.pilot(dungeon).isPresent();\n        if(trace)LogUtils.getLogger().info(\"HG_PHASE6_UPPER_NATIVE_GENERATE dungeon={} gate={} eligible={} entrants={}\",\n            dungeon,gate.getUUID(),binding!=null,entrants.size());\n        var result=original.call(level,dungeon,origin,seed,entrants,explicitLevel);\n        if(trace)LogUtils.getLogger().info(\"HG_PHASE6_UPPER_NATIVE_RESULT dungeon={} success={} instance={} message={}\",\n            dungeon,result.success(),result.instanceId(),result.message());\n        if(binding!=null)NativeExpansionOutcrops.generated(gate,binding,level,dungeon,entrants,result);\n        return result;\n"
+    },
+    "native_instance_checks": {
+      "git_blob": "68f949bfd835fd9f5e44cc8bfb4b583eea279d54",
+      "first_line": 47,
+      "last_line": 70,
+      "text": "        if(gate==null||level==null||!level.getServer().isSameThread()||gate.level().getServer()!=level.getServer())\n            return rejected(\"server_identity\");\n        if(!before.destination().equals(level.dimension())||!before.pilot().dungeon().equals(dungeon)\n            ||!before.gateId().equals(gate.getUUID()))return rejected(\"captured_binding_identity\");\n        if(NativeExpansionDepositContext.resolve(gate).filter(before::equals).isEmpty())return rejected(\"binding_changed_after_generation\");\n        if(DatapackDungeonGateHandler.isGenerated(gate))return rejected(\"gate_already_generated\");\n        if(entrants==null||entrants.isEmpty()||entrants.size()>64)return rejected(\"entrant_count\");\n        var id=generation.instanceId();\n        var instance=DungeonInstanceSavedData.get(level).getInstance(id).orElse(null);\n        if(instance==null)return rejected(\"missing_native_instance\");\n        if(!NativeGateDepositContext.matchesGeneration(instance,generation)){\n            return rejected(\"generation_record id=\"+instance.id().equals(id)\n                +\" seed=\"+(instance.seed()==generation.seed())+\" level=\"+(instance.effectiveLevel()==generation.effectiveLevel())\n                +\" rooms=\"+instance.rooms().size()+\"/\"+generation.roomCount()\n                +\" start=\"+instance.playerStart().filter(p->p.equals(generation.playerStart())).isPresent()\n                +\" exit=\"+instance.exit().filter(p->p.equals(generation.exit())).isPresent()+\" completed=\"+instance.completed());\n        }\n        if(!instance.dimension().equals(level.dimension())||!instance.dungeonId().equals(dungeon))return rejected(\"instance_identity\");\n        if(instance.createdGameTime()!=level.getGameTime())return rejected(\"freshness created=\"+instance.createdGameTime()+\" current=\"+level.getGameTime());\n        if(instance.rooms().isEmpty()||instance.rooms().size()>UpperOreOutcropPlan.MAX_ROOMS||instance.carvedConnections().size()>1024)\n            return rejected(\"room_connection_limit rooms=\"+instance.rooms().size()+\" connections=\"+instance.carvedConnections().size());\n        var participants=new HashSet<UUID>();\n        for(var p:entrants)if(p==null||p.getServer()!=level.getServer()||!participants.add(p.getUUID()))return rejected(\"entrant_identity\");\n        if(!instance.participants().equals(participants))return rejected(\"participant_set actual=\"+instance.participants().size()+\" expected=\"+participants.size());\n"
+    },
+    "generation_match_source": {
+      "git_blob": "ae21b5b46719ba46cc89f61cf7c3963e9ff23acc",
+      "body": "    public static boolean matchesGeneration(DungeonInstanceSavedData.Instance instance,\n                                            DungeonRuntimeGenerator.GenerationResult result){\n        if(instance==null||result==null||!result.success()||result.instanceId()==null\n            ||result.playerStart()==null||result.exit()==null)return false;\n        return instance.id().equals(result.instanceId())&&instance.seed()==result.seed()\n            &&instance.effectiveLevel()==result.effectiveLevel()\n            &&instance.rooms().size()==result.roomCount()\n            &&instance.playerStart().filter(result.playerStart()::equals).isPresent()\n            &&instance.exit().filter(result.exit()::equals).isPresent()\n            &&!instance.completed();\n    }\n"
+    },
+    "original_force": {
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "first_line": 829,
+      "last_line": 835,
+      "text": "        void force(int x, int z) {\n            long key = ChunkPos.asLong(x, z);\n            if (tickets.containsKey(key)) return;\n            helper.assertTrue(tickets.size() < 16, \"God acquisition fixture is bounded to at most sixteen room chunks\");\n            tickets.put(key, dungeon.getForcedChunks().contains(key));\n            dungeon.setChunkForced(x, z, true); dungeon.getChunk(x, z);\n        }\n"
+    },
+    "original_stage2_resolution": {
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "first_line": 408,
+      "last_line": 449,
+      "text": "            if (stage == 2) {\n                helper.assertTrue(now - stageTick < 1800, \"Actual God generation/entry must finish: \" + status());\n                if (hunter.player.serverLevel() != dungeon || !DatapackDungeonGateHandler.isGenerated(gate)\n                        || !hunter.player.getPersistentData().getBoolean(\"hs_active_gate_entered\")) return false;\n                if(!entryAcknowledged){SanctuaryRecoveryControls.acknowledgeTravel(helper,hunter.player);entryAcknowledged=true;}\n                var id = UUID.fromString(hunter.player.getPersistentData().getString(\"slr_dungeon_instance\"));\n                instance = DungeonInstanceSavedData.get(server).getInstance(id).orElseThrow();\n                helper.assertTrue(instance.dungeonId().equals(DUNGEON) && instance.dimension().equals(DESTINATION)\n                                && !instance.completed() && instance.participants().equals(Set.of(hunter.player.getUUID()))\n                                && id.toString().equals(gate.getPersistentData().getString(\"slr_datapack_gate_instance\"))\n                                && DungeonInstanceSavedData.get(server).listInstances().size() == 1,\n                        \"The real God gate generates one fresh native instance and admits exactly its authorized participant\");\n                var deposits = GateDepositLedger.get(server);\n                helper.assertTrue(deposits.healthy() && deposits.size() == 1 && deposits.receipt(id)\n                                .filter(value -> value.nativeThreat() == 9 && value.plannedBlocks() == GateDepositPlan.count(9)\n                                        && value.dimension().equals(DESTINATION.location().toString())).isPresent()\n                                && deposits.confirmedPlacements(id).filter(values -> values.size() == GateDepositPlan.count(9)).isPresent(),\n                        \"Native generation itself produces one complete genuine God ore-allocation witness\");\n                if(!readyForBoss())return false;\n                var definition = DungeonDataManager.snapshot().room(LAIR).orElseThrow();\n                var rooms = instance.rooms().stream().filter(room -> room.roomId().equals(LAIR.toString())\n                        && room.structureId().equals(definition.structure())).toList();\n                helper.assertTrue(rooms.size() == 1 && definition.role().name().equalsIgnoreCase(\"boss\"),\n                        \"Native generation placed the original authored God boss room exactly once\");\n                lair = rooms.getFirst();\n                var encounters = instance.encounters().stream().filter(value -> value.boss()\n                        && value.markers().stream().anyMatch(valueMarker -> lair.bounds().contains(valueMarker.position()))).toList();\n                helper.assertTrue(encounters.size() == 1, \"The original God lair owns exactly one native boss encounter\");\n                encounter = encounters.getFirst();\n                helper.assertTrue(encounter.markers().size() == 1 && !encounter.completed(),\n                        \"The original generated boss marker remains unfinished; native loaded-chunk ticks may already have activated it\");\n                marker = encounter.markers().getFirst();\n                // The pinned runtime uses playerEntered for explicit trigger\n                // bounds, otherwise markerChunksLoaded. God has no trigger\n                // bounds: loading its original marker's room is the native\n                // activation condition. Never add an invented trigger.\n                for (int x = lair.bounds().min().getX() >> 4; x <= lair.bounds().max().getX() >> 4; x++)\n                    for (int z = lair.bounds().min().getZ() >> 4; z <= lair.bounds().max().getZ() >> 4; z++) force(x, z);\n                var target = encounter.triggerBounds().map(NativeSocietyGodAcquisitionGameTests::center)\n                        .orElseGet(() -> center(lair.bounds()));\n                if(!moveToEncounter(Vec3.atBottomCenterOf(target)))return false;\n                stage = 3; stageTick = now; return false;\n"
+    },
+    "original_ticket_release": {
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "first_line": 871,
+      "last_line": 905,
+      "text": "        @Override public void close() {\n            if (closed) return;\n            closed = true;\n            var failures = new ArrayList<Throwable>();\n            if (damageListener != null) NeoForge.EVENT_BUS.unregister(damageListener);\n            if (deathListener != null) NeoForge.EVENT_BUS.unregister(deathListener);\n            if (dropsListener != null) NeoForge.EVENT_BUS.unregister(dropsListener);\n            if (attackListener != null) NeoForge.EVENT_BUS.unregister(attackListener);\n            if (incomingListener != null) NeoForge.EVENT_BUS.unregister(incomingListener);\n            if (spawnListener != null) NeoForge.EVENT_BUS.unregister(spawnListener);\n            if (connection != null) server.getConnection().getConnections().remove(connection);\n            clean(failures, () -> { if (civic != null) civic.close(); });\n            clean(failures, () -> {\n                if (instance != null) {\n                    for (var value : instance.encounters()) for (UUID id : List.copyOf(value.trackedMobs())) {\n                        Entity body = dungeon.getEntity(id); if (body != null) body.discard();\n                    }\n                    DungeonInstanceSavedData.get(server).remove(instance.id());\n                }\n                for (var drop : originalDrops) if (!drop.isRemoved()) drop.discard();\n                if (boss != null && !boss.isRemoved()) boss.discard();\n                if (gate != null) GateOpener.releaseSite(gate, home);\n            });\n            clean(failures, () -> {\n                for (var entry : tickets.entrySet()) if (!entry.getValue()) dungeon.setChunkForced(\n                        ChunkPos.getX(entry.getKey()), ChunkPos.getZ(entry.getKey()), false);\n            });\n            clean(failures, () -> floor.forEach((position, state) -> home.setBlock(position, state, 3)));\n            for (int i = cleanup.size() - 1; i >= 0; i--) {\n                Runnable action = cleanup.get(i); clean(failures, action::run);\n            }\n            if (!failures.isEmpty()) {\n                var failure = new IllegalStateException(\"Genuine God fixture cleanup failed\", failures.getFirst());\n                failures.stream().skip(1).forEach(failure::addSuppressed); throw failure;\n            }\n"
+    },
+    "npc_entry_and_navigation": {
+      "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "readyForBoss_lines": [
+        246,
+        283
+      ],
+      "lair_kept_during_navigation_lines": [
+        402,
+        410
+      ]
+    },
+    "optional_compile_exclusion": {
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "first_line": 132,
+      "last_line": 150,
+      "text": "sourceSets {\n    test { java.srcDir 'src/testSupport/java' }\n    gameTest {\n        java.srcDir 'src/testSupport/java'\n        java.srcDir 'src/nativeTestSupport/java'\n        java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)\n        // This separate smoke exercises the real optional-dependency contract.\n        if (withoutSociety) {\n            java.exclude '**/NativeSociety*GameTests.java'\n            java.exclude '**/NativeWeaponFundsObservation.java'\n            java.exclude '**/NativeTransportCityLifeGameTests.java'\n            java.exclude '**/NativeTransportNpcMtrGameTests.java'\n            java.exclude '**/NativeTransportDispatchGameTests.java'\n            java.exclude '**/NativeTransportWorldEventGameTests.java'\n            java.exclude '**/NativeTransportHunterCityTravelGameTests.java'\n            java.exclude '**/NativeTransportRecoveryGameTests.java'\n            java.exclude '**/NativeTransportAircraftGameTests.java'\n            java.exclude '**/NativeTransportOwnershipGameTests.java'\n        }\n"
+    },
+    "fresh_God_runtime_contract": {
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "first_line": 496,
+      "last_line": 503,
+      "text": "def prepareGodAcquisitionEnvironment = tasks.register('prepareGodAcquisitionEnvironment') {\n    group = 'verification'\n    description = 'Creates an always-fresh disposable native God acquisition world; never resets an existing player world.'\n    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')\n    doLast {\n        if (!fullPackRuntime || withoutSociety || currencyCandidate || taczCandidate != null)\n            throw new GradleException('Genuine God acquisition requires the pinned full pack with Hunter Society and no optional candidate runtime.')\n        def directory = layout.buildDirectory.dir('gametest-god-acquisition').get().asFile\n"
+    },
+    "fresh_NPC_runtime_contract": {
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "first_line": 561,
+      "last_line": 568,
+      "text": "def prepareNpcAegisAcquisitionEnvironment = tasks.register('prepareNpcAegisAcquisitionEnvironment') {\n    group = 'verification'\n    description = 'Creates an always-fresh disposable native NPC first Aegis acquisition world; never resets an existing player world.'\n    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')\n    doLast {\n        if (!fullPackRuntime || withoutSociety || currencyCandidate || taczCandidate != null)\n            throw new GradleException('Genuine NPC first Aegis acquisition requires the pinned full pack with Hunter Society and no optional candidate runtime.')\n        def directory = layout.buildDirectory.dir('gametest-npc-aegis-acquisition').get().asFile\n"
+    },
+    "old_required_mods_example": {
+      "git_blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "first_line": 25,
+      "last_line": 37,
+      "text": "config=\"huntersgates.game_test.landmark.mixins.json\"\nrequiredMods=[\"slrdungeons\"]\n\n[[mixins]]\nconfig=\"huntersgates.game_test.workshop_restart.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrforge\"]\n\n[[mixins]]\nconfig=\"huntersgates.judgment-tests.mixins.json\"\n\n[[mixins]]\nconfig=\"huntersgates.game_test.npc_core_observation.mixins.json\"\nrequiredMods=[\"hunter_society\"]\n"
+    }
+  },
+  "target": {
+    "owner": "com/huntersandgates/equipment/NativeExpansionOutcrops",
+    "method": "generated",
+    "access_from_actual_source": "public static",
+    "descriptor": "(Lnet/solocraft/entity/DatapackGateEntity;Lcom/huntersandgates/equipment/NativeExpansionDepositContext$Binding;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Ljava/util/Collection;Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;)V",
+    "injection": "TAIL",
+    "require": 1,
+    "callback_extra_parameter": "org.spongepowered.asm.mixin.injection.callback.CallbackInfo",
+    "compiled_new_mixin_claim": false
+  },
+  "ordering": {
+    "native_result": "The exact caller invokes original.generate once and passes that same result to generated only with the preexisting nonnull binding; after callback it returns the same original result.",
+    "selection": "Native instance/result matching reuses public production NativeGateDepositContext.matchesGeneration, while room lookup/filter/bounds are the same original fixture calls.",
+    "tail_vs_head": "TAIL leaves the original generated preconditions, complete outcrop placement and original catch/log path ahead of fixture retention. Successful result and saved rooms already exist at entry. HEAD would change chunk custody before original placement. The selected TAIL is still before this original callback returns to the same native entry task; it is not a claim that no earlier nested task or spawn occurred.",
+    "failure": "The one-shot fixture registration is consumed before force. Fixture RuntimeException is retained, then raised by the already guarded stage2 tick and normal fixture close; no native generation return value or original callback exception is replaced."
+  },
+  "pinned_native_context": {
+    "prior_receipt": "3401917956533722cd2cd961031464b63f56d6c9",
+    "SLR": {
+      "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/SLR1.3.3.jar",
+      "size_bytes": 42573194,
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+    },
+    "Dungeons": {
+      "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/slrdungeons-0.34.1-beta.jar",
+      "size_bytes": 89310737,
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+    },
+    "generator_class": {
+      "member": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.class",
+      "size_bytes": 48149,
+      "sha256": "d06de8162039902b2d4f07af2547fd21500f6bdf25fa45c2ac19398cfdabe833"
+    },
+    "retained_generate_disassembly": "99e3abecd2326803e4d6baa3b338fe6aec9b3007",
+    "main_method_code_sha256": "c38c0bff823988227c837d220ed97b625515dd179a4455620dfe5b1251a80fcc",
+    "selected_offsets": {
+      "saved_instance_create": 403,
+      "add_participant": 484,
+      "persist_layout": 534,
+      "success_result": 1079,
+      "return": 1082
+    },
+    "scope": "Existing saved proof reused. No fresh rehash of inaccessible JARs or every opcode is claimed."
+  },
+  "receipt_scope": "One bounded native-callback event, max8192 chars/512 per line/16 chunks/8 held original-body rows. No extra world/entity/clock reads for formatting. Exact UUIDs may be scrubbed in retained logs. Existing original-object assertion still governs acceptance.",
+  "saved_record_lifetime_limit": "The retained pinned generator/getter excerpts do not establish getInstance/update/entry reference continuity; final correlation therefore uses immutable generated UUID/seed and original room value fields. The actor/reference guard is unchanged.",
+  "new_value_capture_api_scope": "Uses existing generation.instanceId()/seed(), instance.id()/seed(), room.roomId()/structureId()/bounds() and coordinate getter call shapes already present in the exact original or production source. Uses Object.toString for explicit room/structure text; no new native class declaration or lookup is assumed."
+}

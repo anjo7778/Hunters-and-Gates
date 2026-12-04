@@ -1,0 +1,554 @@
+--- a/reader.py
++++ b/reader.py
+@@ -8,7 +8,7 @@
+ SPEC = json.loads(os.environ["TERMINAL_SPEC_JSON"])
+ ROOT = Path("tested-source").resolve()
+ OUT = Path(os.environ["INSPECTION_OUTPUT"]).resolve()
++WORK = Path(os.environ["RUNNER_TEMP"]) / "phase6-7bffa-core-artifact-inspection"
+-WORK = Path(os.environ["RUNNER_TEMP"]) / "phase6-release-core-artifact-inspection"
+ MAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 32 << 20, 16 << 20, 256 << 20, 4096
+ TOKEN = os.environ["GH_TOKEN"]
+ REPO = "anjo7778/Hunters-and-Gates"
+@@ -88,9 +88,9 @@
+         for info in infos:
+             name = info.filename
+             relative = PurePosixPath(name)
++            require(info.orig_filename == name and name and not relative.is_absolute() and ".." not in relative.parts
+-            require(name and not relative.is_absolute() and ".." not in relative.parts
+                     and "\\" not in name and ":" not in name and "\x00" not in name
++                    and relative.as_posix() == (name[:-1] if name.endswith("/") else name),
+-                    and relative.as_posix() == name.rstrip("/"),
+                     "Unsafe archive member path")
+             require(name not in names and not info.flag_bits & 1
+                     and not stat.S_ISLNK(info.external_attr >> 16), "Duplicate, encrypted or linked archive member")
+@@ -255,6 +255,105 @@
+         result["readiness"].append({"member": path.name, "original": identity(bounded(path)), "value": row})
+     return result
+ 
++
++def git_blob(data):
++    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
++
++def current_guard_context(extracted):
++    """Select literal original log ranges, never manufacture missing observations."""
++    markers = (
++        "HG_GOD_NATIVE_SPAWN_GUARD",
++        "HG_NPC_PHASE0_TERMINAL",
++        "HG_NPC_CORE_COLLECTION",
++        "HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY",
++        "HG_NPC_FIRST_UNAVAILABLE_MELEE_GEOMETRY",
++        "HG_NPC_FIRST_MELEE_GUARD_FAILURE",
++    )
++    result = {"schema": 1, "source_commit": SPEC["source_commit"],
++              "source_tree": SPEC["source_tree"], "event_head": SPEC["event_head"],
++              "original_run": SPEC["run_id"], "original_job": SPEC["artifacts"][0]["job_id"],
++              "artifact_id": SPEC["artifacts"][0]["id"], "logs": [],
++              "scope": "Exact retained scrubbed-log bytes and reached JSON only. Missing, unavailable, truncated or capped observations remain unknown; no prior-run cause or native acceptance."}
++    for name in ("god-acquisition/latest.scrubbed.log", "npc-aegis-acquisition/latest.scrubbed.log"):
++        path = extracted / name
++        if not path.is_file():
++            result["logs"].append({"member": name, "status": "original_member_absent"})
++            continue
++        raw = bounded(path, 2 << 20)
++        original = {**identity(raw), "git_blob": git_blob(raw)}
++        target = OUT / "guard-context-originals" / name
++        target.parent.mkdir(parents=True, exist_ok=True)
++        target.write_bytes(raw)
++        row = {"member": name, "status": "original_bytes_retained",
++               "original": original, "json_markers": [], "literal_tail": {}}
++        for marker in markers:
++            hits = list(re.finditer(re.escape(marker.encode("ascii")) + rb"(?![A-Z0-9_])", raw))
++            chosen = hits if len(hits) <= 2 else [hits[0], hits[-1]]
++            capture = {"marker": marker, "total_retained_marker_occurrences": len(hits),
++                       "omitted_occurrences": max(0, len(hits) - len(chosen)), "records": []}
++            for match in chosen:
++                start = match.end()
++                while start < len(raw) and raw[start] in b" \t\r\n":
++                    start += 1
++                record = {"marker_byte_offset": match.start(), "json_byte_start": start,
++                          "status": "not_a_complete_bounded_object"}
++                end = start
++                try:
++                    candidate = raw[start:start + (32 << 10)].decode("utf-8")
++                    value, chars = json.JSONDecoder().raw_decode(candidate)
++                    require(type(value) is dict, "Original marker is not a JSON object")
++                    end = start + len(candidate[:chars].encode("utf-8"))
++                    literal = raw[start:end]
++                    record.update(status="complete_original_object", value=value,
++                                  json_byte_end_exclusive=end, original_json=identity(literal),
++                                  original_json_git_blob=git_blob(literal))
++                except (UnicodeError, ValueError, TypeError, json.JSONDecodeError):
++                    end = min(len(raw), start + 4096)
++                line_start = raw.rfind(b"\n", 0, match.start()) + 1
++                before = max(0, line_start - 2048)
++                after = min(len(raw), end + 2048)
++                literal = raw[before:after]
++                record["literal_context"] = {
++                    "byte_start": before, "byte_end_exclusive": after,
++                    "first_original_line": raw.count(b"\n", 0, before) + 1,
++                    **identity(literal), "git_blob": git_blob(literal),
++                    "base64": base64.b64encode(literal).decode("ascii")}
++                capture["records"].append(record)
++            row["json_markers"].append(capture)
++        start = max(0, len(raw) - (16 << 10))
++        tail = raw[start:]
++        row["literal_tail"] = {"byte_start": start, "byte_end_exclusive": len(raw),
++                               "first_original_line": raw.count(b"\n", 0, start) + 1,
++                               **identity(tail), "git_blob": git_blob(tail),
++                               "base64": base64.b64encode(tail).decode("ascii")}
++        result["logs"].append(row)
++    encoded = (json.dumps(result, indent=2) + "\n").encode("utf-8")
++    (OUT / "core.guard-context.json").write_bytes(encoded)
++    header = {"kind": "core_guard_context", "artifact_id": SPEC["artifacts"][0]["id"],
++              "source_commit": SPEC["source_commit"], **identity(encoded), "git_blob": git_blob(encoded)}
++    if len(encoded) <= 1 << 20:
++        print("HG_ORIGINAL_CONTEXT_BASE64_BEGIN " + json.dumps(header, sort_keys=True))
++        portable = base64.b64encode(encoded).decode("ascii")
++        for start in range(0, len(portable), 1024):
++            print(portable[start:start + 1024])
++        print("HG_ORIGINAL_CONTEXT_BASE64_END " + json.dumps(
++            {"kind": header["kind"], "artifact_id": header["artifact_id"]}, sort_keys=True))
++    else:
++        print("HG_ORIGINAL_CONTEXT_PORTABLE_OMITTED " + json.dumps(
++            {**header, "limit_bytes": 1 << 20}, sort_keys=True))
++    return {"path": "core.guard-context.json", **identity(encoded),
++            "git_blob": git_blob(encoded), "portable_limit_bytes": 1 << 20,
++            "portable_eligible": len(encoded) <= 1 << 20,
++            "scope": result["scope"]}
++
++def recheck_originals(archive, extracted, members, expected):
++    require(identity(bounded(archive, MAX_ZIP)) == expected, "Original ZIP changed during inspection")
++    for row in members:
++        if not row.get("directory"):
++            require(identity(bounded(extracted / row["name"])) ==
++                    {"bytes": row["bytes"], "sha256": row["sha256"]},
++                    "Original member changed during inspection: " + row["name"])
++
+ def main():
+     require(SPEC.get("ready") is True and SPEC.get("repository") == REPO, "Draft spec is not finalized")
+     require(re.fullmatch(r"[0-9a-f]{40}", SPEC.get("source_commit", "")) is not None
+@@ -264,11 +363,19 @@
+     require(type(artifacts) is list and len(artifacts) == 1
+             and {a["kind"] for a in artifacts} == {"core"}
+             and len({a["kind"] for a in artifacts}) == len(artifacts)
++            and len({a["id"] for a in artifacts}) == len(artifacts)
++            and artifacts[0]["job_conclusion"] == "failure", "Require the single fixed terminal failed CORE artifact")
+-            and len({a["id"] for a in artifacts}) == len(artifacts), "Require the single fixed terminal release CORE artifact")
+     require(os.environ["GITHUB_REPOSITORY"] == REPO, "Repository context differs")
+     source = api("/git/commits/" + SPEC["source_commit"])
+     helper = api("/git/commits/" + os.environ["GITHUB_SHA"])
++    require(source["tree"]["sha"] == SPEC["source_tree"]
++            and [p["sha"] for p in source["parents"]] == [SPEC["base_commit"], SPEC["event_head"]],
++            "Actual PR test merge tree or ordered parents differ")
++    event_head = api("/git/commits/" + SPEC["event_head"])
++    require(event_head["tree"]["sha"] == SPEC["source_tree"], "PR head tree differs from executed merge")
++    require(os.environ["GITHUB_EVENT_NAME"] == "push"
++            and os.environ["GITHUB_REF"] == "refs/heads/" + SPEC["helper_branch"],
++            "Inspection trigger differs from the exact isolated branch")
+-    require(source["tree"]["sha"] == SPEC["source_tree"], "Tested source tree differs")
+     require([p["sha"] for p in helper["parents"]] == [SPEC["source_commit"]],
+             "Inspection workflow must be a single-parent addition on the original tested source")
+     require(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+@@ -276,17 +383,30 @@
+     sys.path.insert(0, str(ROOT / "tools"))
+     shared = importlib.import_module("verify_god_acquisition")
+     shared.assert_clean_source(ROOT, SPEC["source_commit"])
++    source_bindings = {}
++    for relative, expected in SPEC["observation_sources"].items():
++        raw = bounded(ROOT / relative)
++        require(git_blob(raw) == expected, "Current observation/verifier source differs: " + relative)
++        source_bindings[relative] = {**identity(raw), "git_blob": expected}
+     run = api("/actions/runs/" + str(SPEC["run_id"]))
++    require(run["id"] == SPEC["run_id"] and run["run_attempt"] == SPEC["run_attempt"]
++            and run["head_sha"] == SPEC["event_head"] and run["event"] == SPEC["run_event"]
++            and run["head_branch"] == SPEC["head_branch"]
++            and run["path"] == SPEC["workflow_path"], "Original PR run identity differs")
++    require(any(p["number"] == SPEC["pull_request"] and p["head"]["sha"] == SPEC["event_head"]
++                and p["base"]["sha"] == SPEC["base_commit"] for p in run["pull_requests"]),
++            "Original PR head/base binding differs")
++    (OUT / "original-run-api.json").write_text(json.dumps(run, indent=2) + "\n")
++    report = {"schema": 1, "kind": "original_pr_core_failure_artifact_inspection_v1", "status": "analysis_only",
+-    require(run["head_sha"] == SPEC["source_commit"] and run["event"] == "push"
+-            and run["path"] == ".github/workflows/powers.yml", "Original run identity differs")
+-    report = {"schema": 1, "kind": "original_release_core_artifact_inspection_v1", "status": "analysis_only",
+               "tested_source": SPEC["source_commit"], "tested_tree": SPEC["source_tree"],
++              "original_run": SPEC["run_id"], "run_attempt": SPEC["run_attempt"],
++              "event_head": SPEC["event_head"], "source_bindings": source_bindings,
++              "inspection_commit": os.environ["GITHUB_SHA"],
+-              "original_run": SPEC["run_id"], "inspection_commit": os.environ["GITHUB_SHA"],
+               "compiled_byte_reinspection": "Unavailable: canonical artifacts omit .class files. Original hosted strict result remains authoritative.",
+               "selected_kinds": sorted(a["kind"] for a in artifacts),
+               "uninspected_kinds": sorted({"core", "city", "modern"} - {a["kind"] for a in artifacts}),
+               "artifacts": {}, "native_acceptance_granted": False,
++              "instrumentation_scope": "Current exact God5f9/NPC7276 sources retain failure-only initial-boss lifecycle, NPC altar/melee, phase0 and native collection observations. Only original retained markers are evidence; absent markers do not prove a guard or wait never occurred."}
+-              "instrumentation_scope": "This original release source has neither the added phase0 terminal producer nor the TestHunters keepalive reply marker. Empty marker arrays mean no retained instrumentation, not zero native waits or challenges."}
+     for artifact in artifacts:
+         require(artifact["name"] == "huntersgates-test-results-" + SPEC["source_commit"]
+                 and type(artifact["id"]) is int and type(artifact["job_id"]) is int
+@@ -298,25 +418,28 @@
+                 and meta["size_in_bytes"] == artifact["size"]
+                 and meta["digest"] == "sha256:" + artifact["sha256"] and not meta["expired"]
+                 and meta["workflow_run"]["id"] == SPEC["run_id"]
++                and meta["workflow_run"]["head_sha"] == SPEC["event_head"]
++                and meta["workflow_run"]["head_branch"] == SPEC["head_branch"], "Artifact API identity differs")
++        require(job["id"] == artifact["job_id"] and job["run_id"] == SPEC["run_id"]
++                and job["run_attempt"] == SPEC["run_attempt"] and job["name"] == "build-and-test"
+-                and meta["workflow_run"]["head_sha"] == SPEC["source_commit"], "Artifact API identity differs")
+-        require(job["run_id"] == SPEC["run_id"] and job["name"] == "build-and-test"
+                 and job["status"] == "completed" and job["conclusion"] == artifact["job_conclusion"],
+                 "Original job is not the frozen terminal result")
++        require(job["head_sha"] == SPEC["event_head"], "Terminal job event head differs")
++        (OUT / "original-artifact-api.json").write_text(json.dumps(meta, indent=2) + "\n")
++        (OUT / "original-job-api.json").write_text(json.dumps(job, indent=2) + "\n")
++        temporary = OUT / (artifact["kind"] + ".original.zip")
+-        require("head_sha" not in job or job["head_sha"] == SPEC["source_commit"],
+-                "Terminal job head differs from the tested source")
+-        temporary = WORK / (artifact["kind"] + ".zip")
+         archive_identity = archive_download(artifact, temporary)
+         extracted = WORK / ("extracted-" + artifact["kind"])
+         members = inspect_zip(temporary, extracted)
+-        shutil.copyfile(temporary, OUT / (artifact["kind"] + ".original.zip"))
+         (OUT / (artifact["kind"] + ".members.json")).write_text(json.dumps(members, indent=2) + "\n")
++        current_context = current_guard_context(extracted)
++        detail = {"current_guard_context": current_context, "api": {key: meta.get(key) for key in ("id", "name", "size_in_bytes", "digest", "expired", "created_at", "expires_at", "workflow_run")},
+-        detail = {"api": {key: meta.get(key) for key in ("id", "name", "size_in_bytes", "digest", "expired", "created_at", "expires_at", "workflow_run")},
+                   "original_job": {"id": job["id"], "name": job["name"], "conclusion": job["conclusion"]},
+                   "original_zip": archive_identity, "crc_verified_members": len(members),
+                   "xml": {str(p.relative_to(extracted)): xml_summary(p) for p in sorted(extracted.rglob("*.xml"))},
+                   "context": inspect_context(extracted)}
++        # Historical completeness expectations are context only for this fixed failed job.
++        # No successful-job acceptance branch is reachable; actual XML and missing files stay explicit.
+-        # Prior qualified originals: manifest61d532fbef4e5689d3e40ca5e65de4c9fcaa8314;
+-        # root reviewf4f68d3e274ab51f42cf4c276f1155eab334636a. This release preserves that test inventory.
+         required_xml = {
+             "city": {"native.xml": 1052},
+             "modern": {"full-native.xml": 1111, "without-society.xml": 681},
+@@ -348,6 +471,8 @@
+             if artifact["job_conclusion"] == "success":
+                 require(all(r["status"] == "original_receipt_checks_pass" for r in detail["acquisition_replays"].values()),
+                         "Successful original CORE did not reproduce its strict original receipt checks")
++        recheck_originals(temporary, extracted, members, archive_identity)
++        detail["post_read_original_bytes_unchanged"] = True
+         report["artifacts"][artifact["kind"]] = detail
+         (OUT / "inspection.json").write_text(json.dumps(report, indent=2) + "\n")
+     shared.assert_clean_source(ROOT, SPEC["source_commit"])
+--- a/workflow.yml
++++ b/workflow.yml
+@@ -1,14 +1,14 @@
++name: Phase 6 original PR CORE failure inspection
+-name: Phase 6 original release CORE artifact inspection
+ 
+ # Frozen original terminal artifacts only; this workflow performs no native tests.
+ on:
+   push:
++    branches: ['diagnostic/phase6-7bffa-npc-originals-20261204']
+-    branches: ['diagnostic/phase6-release-core-artifact-inspection-20261204']
+ permissions:
+   contents: read
+   actions: read
+ concurrency:
++  group: phase6-7bffa-core-artifact-inspection-${{ github.ref }}
+-  group: phase6-release-core-artifact-inspection-${{ github.ref }}
+   cancel-in-progress: false
+ jobs:
+   inspect-original-artifacts:
+@@ -16,9 +16,9 @@
+     timeout-minutes: 10
+     env:
+       PYTHONDONTWRITEBYTECODE: '1'
++      INSPECTION_OUTPUT: original-pr-core-inspection
+-      INSPECTION_OUTPUT: original-release-core-inspection
+       TERMINAL_SPEC_JSON: >-
++        {"schema":2,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"a4ddbb22b94804cec30a58550c6896834d661e34","source_tree":"eb93802788290244bbd828dc177cac9c4586bbc6","event_head":"7bffa218beb0731a061711d7f33fb78bca28f635","base_commit":"86bfb6838065cc5703cf5fb989d1bc70b76e7c15","pull_request":206,"head_branch":"integration/phase6-native-closeout-20261204","run_id":47375370702,"run_attempt":1,"run_event":"pull_request","workflow_path":".github/workflows/powers.yml","helper_branch":"diagnostic/phase6-7bffa-npc-originals-20261204","observation_sources":{"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java":"5f9c3546d995dd169dda58a213ef009cd6caea7d","addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java":"72762d42e0120b09d013023c5249879dd668b4c2","addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java":"3930e3b19ee6dedc187b17809a4490cfa7ad3671","tools/verify_god_acquisition.py":"405dbc355ed605e84317968eeff733f3a09c7e4b","tools/verify_npc_aegis_acquisition.py":"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"},"artifacts":[{"kind":"core","id":15863950227,"name":"huntersgates-test-results-a4ddbb22b94804cec30a58550c6896834d661e34","job_id":145188923181,"job_conclusion":"failure","size":819935,"sha256":"55d836010d25f48705c431c4d65ca91bd83df551a9bcd58a4d796543678447ba"}]}
+-        {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"6dbf81451f1718f97d61b16cbbeba03a386e5f7d","source_tree":"6c37101c5bfc0e960ba60a69738298e091f5aa47","run_id":47242255457,"artifacts":[{"kind":"core","id":15807868993,"name":"huntersgates-test-results-6dbf81451f1718f97d61b16cbbeba03a386e5f7d","job_id":144786831593,"job_conclusion":"failure","size":2467465,"sha256":"94344f7488c7fe310fbb53e996f3294336ced822948c956cd2ee06feac1d632c"}]}
+     steps:
+       - name: Refuse an unfinalized inspection draft
+         shell: python {0}
+@@ -55,7 +55,7 @@
+           SPEC = json.loads(os.environ["TERMINAL_SPEC_JSON"])
+           ROOT = Path("tested-source").resolve()
+           OUT = Path(os.environ["INSPECTION_OUTPUT"]).resolve()
++          WORK = Path(os.environ["RUNNER_TEMP"]) / "phase6-7bffa-core-artifact-inspection"
+-          WORK = Path(os.environ["RUNNER_TEMP"]) / "phase6-release-core-artifact-inspection"
+           MAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 32 << 20, 16 << 20, 256 << 20, 4096
+           TOKEN = os.environ["GH_TOKEN"]
+           REPO = "anjo7778/Hunters-and-Gates"
+@@ -135,9 +135,9 @@
+                   for info in infos:
+                       name = info.filename
+                       relative = PurePosixPath(name)
++                      require(info.orig_filename == name and name and not relative.is_absolute() and ".." not in relative.parts
+-                      require(name and not relative.is_absolute() and ".." not in relative.parts
+                               and "\\" not in name and ":" not in name and "\x00" not in name
++                              and relative.as_posix() == (name[:-1] if name.endswith("/") else name),
+-                              and relative.as_posix() == name.rstrip("/"),
+                               "Unsafe archive member path")
+                       require(name not in names and not info.flag_bits & 1
+                               and not stat.S_ISLNK(info.external_attr >> 16), "Duplicate, encrypted or linked archive member")
+@@ -302,6 +302,105 @@
+                   result["readiness"].append({"member": path.name, "original": identity(bounded(path)), "value": row})
+               return result
+           
++          
++          def git_blob(data):
++              return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
++          
++          def current_guard_context(extracted):
++              """Select literal original log ranges, never manufacture missing observations."""
++              markers = (
++                  "HG_GOD_NATIVE_SPAWN_GUARD",
++                  "HG_NPC_PHASE0_TERMINAL",
++                  "HG_NPC_CORE_COLLECTION",
++                  "HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY",
++                  "HG_NPC_FIRST_UNAVAILABLE_MELEE_GEOMETRY",
++                  "HG_NPC_FIRST_MELEE_GUARD_FAILURE",
++              )
++              result = {"schema": 1, "source_commit": SPEC["source_commit"],
++                        "source_tree": SPEC["source_tree"], "event_head": SPEC["event_head"],
++                        "original_run": SPEC["run_id"], "original_job": SPEC["artifacts"][0]["job_id"],
++                        "artifact_id": SPEC["artifacts"][0]["id"], "logs": [],
++                        "scope": "Exact retained scrubbed-log bytes and reached JSON only. Missing, unavailable, truncated or capped observations remain unknown; no prior-run cause or native acceptance."}
++              for name in ("god-acquisition/latest.scrubbed.log", "npc-aegis-acquisition/latest.scrubbed.log"):
++                  path = extracted / name
++                  if not path.is_file():
++                      result["logs"].append({"member": name, "status": "original_member_absent"})
++                      continue
++                  raw = bounded(path, 2 << 20)
++                  original = {**identity(raw), "git_blob": git_blob(raw)}
++                  target = OUT / "guard-context-originals" / name
++                  target.parent.mkdir(parents=True, exist_ok=True)
++                  target.write_bytes(raw)
++                  row = {"member": name, "status": "original_bytes_retained",
++                         "original": original, "json_markers": [], "literal_tail": {}}
++                  for marker in markers:
++                      hits = list(re.finditer(re.escape(marker.encode("ascii")) + rb"(?![A-Z0-9_])", raw))
++                      chosen = hits if len(hits) <= 2 else [hits[0], hits[-1]]
++                      capture = {"marker": marker, "total_retained_marker_occurrences": len(hits),
++                                 "omitted_occurrences": max(0, len(hits) - len(chosen)), "records": []}
++                      for match in chosen:
++                          start = match.end()
++                          while start < len(raw) and raw[start] in b" \t\r\n":
++                              start += 1
++                          record = {"marker_byte_offset": match.start(), "json_byte_start": start,
++                                    "status": "not_a_complete_bounded_object"}
++                          end = start
++                          try:
++                              candidate = raw[start:start + (32 << 10)].decode("utf-8")
++                              value, chars = json.JSONDecoder().raw_decode(candidate)
++                              require(type(value) is dict, "Original marker is not a JSON object")
++                              end = start + len(candidate[:chars].encode("utf-8"))
++                              literal = raw[start:end]
++                              record.update(status="complete_original_object", value=value,
++                                            json_byte_end_exclusive=end, original_json=identity(literal),
++                                            original_json_git_blob=git_blob(literal))
++                          except (UnicodeError, ValueError, TypeError, json.JSONDecodeError):
++                              end = min(len(raw), start + 4096)
++                          line_start = raw.rfind(b"\n", 0, match.start()) + 1
++                          before = max(0, line_start - 2048)
++                          after = min(len(raw), end + 2048)
++                          literal = raw[before:after]
++                          record["literal_context"] = {
++                              "byte_start": before, "byte_end_exclusive": after,
++                              "first_original_line": raw.count(b"\n", 0, before) + 1,
++                              **identity(literal), "git_blob": git_blob(literal),
++                              "base64": base64.b64encode(literal).decode("ascii")}
++                          capture["records"].append(record)
++                      row["json_markers"].append(capture)
++                  start = max(0, len(raw) - (16 << 10))
++                  tail = raw[start:]
++                  row["literal_tail"] = {"byte_start": start, "byte_end_exclusive": len(raw),
++                                         "first_original_line": raw.count(b"\n", 0, start) + 1,
++                                         **identity(tail), "git_blob": git_blob(tail),
++                                         "base64": base64.b64encode(tail).decode("ascii")}
++                  result["logs"].append(row)
++              encoded = (json.dumps(result, indent=2) + "\n").encode("utf-8")
++              (OUT / "core.guard-context.json").write_bytes(encoded)
++              header = {"kind": "core_guard_context", "artifact_id": SPEC["artifacts"][0]["id"],
++                        "source_commit": SPEC["source_commit"], **identity(encoded), "git_blob": git_blob(encoded)}
++              if len(encoded) <= 1 << 20:
++                  print("HG_ORIGINAL_CONTEXT_BASE64_BEGIN " + json.dumps(header, sort_keys=True))
++                  portable = base64.b64encode(encoded).decode("ascii")
++                  for start in range(0, len(portable), 1024):
++                      print(portable[start:start + 1024])
++                  print("HG_ORIGINAL_CONTEXT_BASE64_END " + json.dumps(
++                      {"kind": header["kind"], "artifact_id": header["artifact_id"]}, sort_keys=True))
++              else:
++                  print("HG_ORIGINAL_CONTEXT_PORTABLE_OMITTED " + json.dumps(
++                      {**header, "limit_bytes": 1 << 20}, sort_keys=True))
++              return {"path": "core.guard-context.json", **identity(encoded),
++                      "git_blob": git_blob(encoded), "portable_limit_bytes": 1 << 20,
++                      "portable_eligible": len(encoded) <= 1 << 20,
++                      "scope": result["scope"]}
++          
++          def recheck_originals(archive, extracted, members, expected):
++              require(identity(bounded(archive, MAX_ZIP)) == expected, "Original ZIP changed during inspection")
++              for row in members:
++                  if not row.get("directory"):
++                      require(identity(bounded(extracted / row["name"])) ==
++                              {"bytes": row["bytes"], "sha256": row["sha256"]},
++                              "Original member changed during inspection: " + row["name"])
++          
+           def main():
+               require(SPEC.get("ready") is True and SPEC.get("repository") == REPO, "Draft spec is not finalized")
+               require(re.fullmatch(r"[0-9a-f]{40}", SPEC.get("source_commit", "")) is not None
+@@ -311,11 +410,19 @@
+               require(type(artifacts) is list and len(artifacts) == 1
+                       and {a["kind"] for a in artifacts} == {"core"}
+                       and len({a["kind"] for a in artifacts}) == len(artifacts)
++                      and len({a["id"] for a in artifacts}) == len(artifacts)
++                      and artifacts[0]["job_conclusion"] == "failure", "Require the single fixed terminal failed CORE artifact")
+-                      and len({a["id"] for a in artifacts}) == len(artifacts), "Require the single fixed terminal release CORE artifact")
+               require(os.environ["GITHUB_REPOSITORY"] == REPO, "Repository context differs")
+               source = api("/git/commits/" + SPEC["source_commit"])
+               helper = api("/git/commits/" + os.environ["GITHUB_SHA"])
++              require(source["tree"]["sha"] == SPEC["source_tree"]
++                      and [p["sha"] for p in source["parents"]] == [SPEC["base_commit"], SPEC["event_head"]],
++                      "Actual PR test merge tree or ordered parents differ")
++              event_head = api("/git/commits/" + SPEC["event_head"])
++              require(event_head["tree"]["sha"] == SPEC["source_tree"], "PR head tree differs from executed merge")
++              require(os.environ["GITHUB_EVENT_NAME"] == "push"
++                      and os.environ["GITHUB_REF"] == "refs/heads/" + SPEC["helper_branch"],
++                      "Inspection trigger differs from the exact isolated branch")
+-              require(source["tree"]["sha"] == SPEC["source_tree"], "Tested source tree differs")
+               require([p["sha"] for p in helper["parents"]] == [SPEC["source_commit"]],
+                       "Inspection workflow must be a single-parent addition on the original tested source")
+               require(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+@@ -323,17 +430,30 @@
+               sys.path.insert(0, str(ROOT / "tools"))
+               shared = importlib.import_module("verify_god_acquisition")
+               shared.assert_clean_source(ROOT, SPEC["source_commit"])
++              source_bindings = {}
++              for relative, expected in SPEC["observation_sources"].items():
++                  raw = bounded(ROOT / relative)
++                  require(git_blob(raw) == expected, "Current observation/verifier source differs: " + relative)
++                  source_bindings[relative] = {**identity(raw), "git_blob": expected}
+               run = api("/actions/runs/" + str(SPEC["run_id"]))
++              require(run["id"] == SPEC["run_id"] and run["run_attempt"] == SPEC["run_attempt"]
++                      and run["head_sha"] == SPEC["event_head"] and run["event"] == SPEC["run_event"]
++                      and run["head_branch"] == SPEC["head_branch"]
++                      and run["path"] == SPEC["workflow_path"], "Original PR run identity differs")
++              require(any(p["number"] == SPEC["pull_request"] and p["head"]["sha"] == SPEC["event_head"]
++                          and p["base"]["sha"] == SPEC["base_commit"] for p in run["pull_requests"]),
++                      "Original PR head/base binding differs")
++              (OUT / "original-run-api.json").write_text(json.dumps(run, indent=2) + "\n")
++              report = {"schema": 1, "kind": "original_pr_core_failure_artifact_inspection_v1", "status": "analysis_only",
+-              require(run["head_sha"] == SPEC["source_commit"] and run["event"] == "push"
+-                      and run["path"] == ".github/workflows/powers.yml", "Original run identity differs")
+-              report = {"schema": 1, "kind": "original_release_core_artifact_inspection_v1", "status": "analysis_only",
+                         "tested_source": SPEC["source_commit"], "tested_tree": SPEC["source_tree"],
++                        "original_run": SPEC["run_id"], "run_attempt": SPEC["run_attempt"],
++                        "event_head": SPEC["event_head"], "source_bindings": source_bindings,
++                        "inspection_commit": os.environ["GITHUB_SHA"],
+-                        "original_run": SPEC["run_id"], "inspection_commit": os.environ["GITHUB_SHA"],
+                         "compiled_byte_reinspection": "Unavailable: canonical artifacts omit .class files. Original hosted strict result remains authoritative.",
+                         "selected_kinds": sorted(a["kind"] for a in artifacts),
+                         "uninspected_kinds": sorted({"core", "city", "modern"} - {a["kind"] for a in artifacts}),
+                         "artifacts": {}, "native_acceptance_granted": False,
++                        "instrumentation_scope": "Current exact God5f9/NPC7276 sources retain failure-only initial-boss lifecycle, NPC altar/melee, phase0 and native collection observations. Only original retained markers are evidence; absent markers do not prove a guard or wait never occurred."}
+-                        "instrumentation_scope": "This original release source has neither the added phase0 terminal producer nor the TestHunters keepalive reply marker. Empty marker arrays mean no retained instrumentation, not zero native waits or challenges."}
+               for artifact in artifacts:
+                   require(artifact["name"] == "huntersgates-test-results-" + SPEC["source_commit"]
+                           and type(artifact["id"]) is int and type(artifact["job_id"]) is int
+@@ -345,25 +465,28 @@
+                           and meta["size_in_bytes"] == artifact["size"]
+                           and meta["digest"] == "sha256:" + artifact["sha256"] and not meta["expired"]
+                           and meta["workflow_run"]["id"] == SPEC["run_id"]
++                          and meta["workflow_run"]["head_sha"] == SPEC["event_head"]
++                          and meta["workflow_run"]["head_branch"] == SPEC["head_branch"], "Artifact API identity differs")
++                  require(job["id"] == artifact["job_id"] and job["run_id"] == SPEC["run_id"]
++                          and job["run_attempt"] == SPEC["run_attempt"] and job["name"] == "build-and-test"
+-                          and meta["workflow_run"]["head_sha"] == SPEC["source_commit"], "Artifact API identity differs")
+-                  require(job["run_id"] == SPEC["run_id"] and job["name"] == "build-and-test"
+                           and job["status"] == "completed" and job["conclusion"] == artifact["job_conclusion"],
+                           "Original job is not the frozen terminal result")
++                  require(job["head_sha"] == SPEC["event_head"], "Terminal job event head differs")
++                  (OUT / "original-artifact-api.json").write_text(json.dumps(meta, indent=2) + "\n")
++                  (OUT / "original-job-api.json").write_text(json.dumps(job, indent=2) + "\n")
++                  temporary = OUT / (artifact["kind"] + ".original.zip")
+-                  require("head_sha" not in job or job["head_sha"] == SPEC["source_commit"],
+-                          "Terminal job head differs from the tested source")
+-                  temporary = WORK / (artifact["kind"] + ".zip")
+                   archive_identity = archive_download(artifact, temporary)
+                   extracted = WORK / ("extracted-" + artifact["kind"])
+                   members = inspect_zip(temporary, extracted)
+-                  shutil.copyfile(temporary, OUT / (artifact["kind"] + ".original.zip"))
+                   (OUT / (artifact["kind"] + ".members.json")).write_text(json.dumps(members, indent=2) + "\n")
++                  current_context = current_guard_context(extracted)
++                  detail = {"current_guard_context": current_context, "api": {key: meta.get(key) for key in ("id", "name", "size_in_bytes", "digest", "expired", "created_at", "expires_at", "workflow_run")},
+-                  detail = {"api": {key: meta.get(key) for key in ("id", "name", "size_in_bytes", "digest", "expired", "created_at", "expires_at", "workflow_run")},
+                             "original_job": {"id": job["id"], "name": job["name"], "conclusion": job["conclusion"]},
+                             "original_zip": archive_identity, "crc_verified_members": len(members),
+                             "xml": {str(p.relative_to(extracted)): xml_summary(p) for p in sorted(extracted.rglob("*.xml"))},
+                             "context": inspect_context(extracted)}
++                  # Historical completeness expectations are context only for this fixed failed job.
++                  # No successful-job acceptance branch is reachable; actual XML and missing files stay explicit.
+-                  # Prior qualified originals: manifest61d532fbef4e5689d3e40ca5e65de4c9fcaa8314;
+-                  # root reviewf4f68d3e274ab51f42cf4c276f1155eab334636a. This release preserves that test inventory.
+                   required_xml = {
+                       "city": {"native.xml": 1052},
+                       "modern": {"full-native.xml": 1111, "without-society.xml": 681},
+@@ -395,6 +518,8 @@
+                       if artifact["job_conclusion"] == "success":
+                           require(all(r["status"] == "original_receipt_checks_pass" for r in detail["acquisition_replays"].values()),
+                                   "Successful original CORE did not reproduce its strict original receipt checks")
++                  recheck_originals(temporary, extracted, members, archive_identity)
++                  detail["post_read_original_bytes_unchanged"] = True
+                   report["artifacts"][artifact["kind"]] = detail
+                   (OUT / "inspection.json").write_text(json.dumps(report, indent=2) + "\n")
+               shared.assert_clean_source(ROOT, SPEC["source_commit"])
+@@ -454,7 +579,7 @@
+         if: always()
+         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+         with:
++          name: phase6-original-pr-core-inspection-${{ github.sha }}
++          path: original-pr-core-inspection/
+-          name: phase6-original-release-core-inspection-${{ github.sha }}
+-          path: original-release-core-inspection/
+           if-no-files-found: warn
+           retention-days: 90
+--- a/spec.json
++++ b/spec.json
+@@ -1,19 +1,34 @@
+ {
++  "schema": 2,
+-  "schema": 1,
+   "ready": true,
+   "repository": "anjo7778/Hunters-and-Gates",
++  "source_commit": "a4ddbb22b94804cec30a58550c6896834d661e34",
++  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
++  "event_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
++  "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
++  "pull_request": 206,
++  "head_branch": "integration/phase6-native-closeout-20261204",
++  "run_id": 47375370702,
++  "run_attempt": 1,
++  "run_event": "pull_request",
++  "workflow_path": ".github/workflows/powers.yml",
++  "helper_branch": "diagnostic/phase6-7bffa-npc-originals-20261204",
++  "observation_sources": {
++    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
++    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "72762d42e0120b09d013023c5249879dd668b4c2",
++    "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
++    "tools/verify_god_acquisition.py": "405dbc355ed605e84317968eeff733f3a09c7e4b",
++    "tools/verify_npc_aegis_acquisition.py": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
++  },
+-  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+-  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+-  "run_id": 47242255457,
+   "artifacts": [
+     {
+       "kind": "core",
++      "id": 15863950227,
++      "name": "huntersgates-test-results-a4ddbb22b94804cec30a58550c6896834d661e34",
++      "job_id": 145188923181,
+-      "id": 15807868993,
+-      "name": "huntersgates-test-results-6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+-      "job_id": 144786831593,
+       "job_conclusion": "failure",
++      "size": 819935,
++      "sha256": "55d836010d25f48705c431c4d65ca91bd83df551a9bcd58a4d796543678447ba"
+-      "size": 2467465,
+-      "sha256": "94344f7488c7fe310fbb53e996f3294336ced822948c956cd2ee06feac1d632c"
+     }
+   ]
+ }

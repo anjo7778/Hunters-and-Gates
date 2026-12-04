@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "one_original_actions_job_log_retrieval_outcome",
+  "lane": "client",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "job_id": 145188923844,
+  "job_name": "client-smoke / rendered-client",
+  "actual_event_head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "expected_checkout_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "expected_checkout_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "intent": {
+    "size_bytes": 1477,
+    "sha256": "f85108f48a52cb4da35b6a8b9448c8af23eb7ab77bae743c4a314bcc0f022098",
+    "git_blob": "db9d9c54508e326c0c1e80ac76856bc402b9b9b4"
+  },
+  "terminal_jobs_api": {
+    "size_bytes": 50547,
+    "sha256": "8e16c3001e0b527b2683d5b665eb169f1c1bcbedcce6322a11c627c0e0840972",
+    "git_blob": "953644553b552050e5267a2fbb14590323e88d88"
+  },
+  "endpoint_tool": "github_fetch_workflow_job_logs",
+  "request_at_utc": "2026-12-04 17:32:55 UTC",
+  "endpoint_requests": 1,
+  "retries": 0,
+  "state": "present",
+  "decoded_log_field": "structuredContent.content",
+  "original_log": {
+    "size_bytes": 2343503,
+    "sha256": "9e184d628b81f69038b20f98547656a167a2d56c184ebe86dc539a4de9f5200f",
+    "git_blob": "8c46d6bb0ce6af8f277335fa755d1641934bed4b"
+  },
+  "leading_codepoint": 65279,
+  "character_length": 2343373,
+  "utf8_bytes_preserved_without_normalization": true,
+  "git_upload_returned_expected_sha": true,
+  "git_readback_exact": true,
+  "actual_checkout_proof": {
+    "sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "original_line": 137,
+    "literal_excerpts": {
+      "size_bytes": 11087,
+      "sha256": "cb25517325a14b15bb3a75ecc35b0c18764d486467dc15a90ce3b91ecd5212ea",
+      "git_blob": "581a7d555d1649576a58b52238be75cfa83e1cfe"
+    }
+  },
+  "runtime_marker": {
+    "original_line": 14770,
+    "checks": 5687,
+    "screenshots": 653
+  },
+  "three_original_strict_steps": [
+    {
+      "number": 11,
+      "name": "Require current successful client evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 18,
+      "name": "Require current weighted body geometry and appearance evidence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 19,
+      "name": "Require current Phase 3.17 history gameplay and archive evidence",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "literal_excerpts": {
+    "size_bytes": 11087,
+    "sha256": "cb25517325a14b15bb3a75ecc35b0c18764d486467dc15a90ce3b91ecd5212ea",
+    "git_blob": "581a7d555d1649576a58b52238be75cfa83e1cfe"
+  },
+  "artifact_metadata_api": {
+    "size_bytes": 12620,
+    "sha256": "0de5df9bff8e5fb590bab953a085f01fc8d4ebdea9511dbc4b6e135f1a8e8c39",
+    "git_blob": "49893e0cf2803a893258f9901e6dab30a13027ec"
+  },
+  "artifact": {
+    "id": 15868133529,
+    "name": "huntersgates-rendered-client-a4ddbb22b94804cec30a58550c6896834d661e34",
+    "bytes": 113332358,
+    "sha256": "653346e24466c634031187ed11a7925f53bf0ccc59546503bc5707bc72fc11d8"
+  },
+  "scope": "One original terminal Actions log retrieved and preserved; artifact metadata only, no ZIP request/replay/manual image review. Whole final-source qualification remains failed because distinct native lanes failed."
+}

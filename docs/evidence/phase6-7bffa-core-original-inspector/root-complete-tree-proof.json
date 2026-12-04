@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "root_complete_original_core_inspector_tree_proof",
+  "candidate": "56ce116db8d35e6485253dcd63aad7bc720c42ee",
+  "tree": "9add42a45f63e455369db600a2f10d88578c39f9",
+  "ordered_parents": [
+    "a4ddbb22b94804cec30a58550c6896834d661e34"
+  ],
+  "plan": "2c33a608f962720a15bb2fd4e21b76cad5ddc6f0",
+  "preserved_source_leaves": 7500,
+  "only_addition": {
+    "path": ".github/workflows/phase6-7bffa-npc-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6572176b189c7f53d96383062123e20cd09b3269"
+  },
+  "leaf_count": 7501,
+  "directories_including_root": 941,
+  "all_actual_tuples_equal": true,
+  "all_directory_hashes_equal": true,
+  "branch_absent_confirmed": true,
+  "source_peer": "795889c6024a5e17dbef0ab7b694f5952f420d3f",
+  "script_and_spec_embedding_exact": true,
+  "branch_created": false,
+  "original_zip_requests": 0,
+  "original_log_requests": 0,
+  "native_runtime": false
+}

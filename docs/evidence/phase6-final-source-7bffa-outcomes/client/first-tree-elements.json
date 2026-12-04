@@ -1,0 +1,80 @@
+[
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/city/log-retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "822537c50fdf8d2a60df8a3741ec43ee7c4c0b48"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/city/terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "564a61347b3b79fbb0bbef521b593f5a35da598c"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/city/log-retrieval-tool-error.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c701e3d00536096d456f8b2730f755914e32ebeb"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/city/log-retrieval-outcome.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "014614e4720adb780df193dad73ff00ecb7aea59"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/ferry/log-retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9372dab1be1f8a7ae5fe0ec16df04babcc425df1"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/ferry/terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "61098a6290f9028fc111e72de48e93fa32a1f73d"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/ferry/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c265364b878ff9301af07e2778644656335c4c9d"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/ferry/log-retrieval-outcome.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "41bd57cc76929a26b976253832fc4d88ff93a5c9"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/ferry/original-literal-excerpts.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "508a753f0cd3d92f603074bd5e9cf80e351d0ee6"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/run-artifact-metadata-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d6c08eec8a0d5692eaba4a5a21492e2927141ed5"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/current-four-lane-log-ledger.interim.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "731478889eb4d8a1d9e95f974a2d0663c51b2b1b"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/linux-npc-altar/source-evidence-analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "44e9ee3cc109eca28cecc7dc338beb382f866ab2"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/linux-npc-altar/pinned-native-recovery-map.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ec7bdaefff41eb443a7ac109e5fdbf8964c91120"
+  }
+]

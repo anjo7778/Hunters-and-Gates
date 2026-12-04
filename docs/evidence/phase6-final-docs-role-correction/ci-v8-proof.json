@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "kind": "independent_v8_final_documentation_template_checks",
+  "renderer": {
+    "git_blob": "8b6ba04b56196c80efa011bec79ba6610bdefd99",
+    "bytes": 22959,
+    "sha256": "72a03a0ef75cba09cac2a5952fa15a6afabe71416720a521c07f182ad646b853"
+  },
+  "contract": {
+    "git_blob": "2a52ab23de20d19d5cc95c095ac969268115b186",
+    "bytes": 10294,
+    "sha256": "f8da3ce4630e36e8ee4e2cd3eadb41243f4e7c7e8cf324323a4839e1b72b846d"
+  },
+  "pending": {
+    "git_blob": "19b5627b578be4ef752df2f94d4a8b654dd684f7",
+    "bytes": 21469,
+    "sha256": "e278f79411dd81f5fdae2b66eef464800c902833609952055ccd248e7d8e7a8d"
+  },
+  "plan": {
+    "git_blob": "62e5390e4e9d0b05129db3bde3d522495b01e622",
+    "bytes": 33631,
+    "sha256": "fb2348c01c3125c5dccfd662ae769840d1728502119de888a6b6ce01029fd04d"
+  },
+  "python_predecessor": {
+    "git_blob": "a0cb7bdc906bae70665389afdafb1d2067562f20",
+    "size_bytes": 16949,
+    "sha256": "6c0a017460b5f53b9f84dc6e5774d358b19a03b3f35455c8f32a54dcadf2d989"
+  },
+  "actual_registration_roles_equal": true,
+  "actual_registration_ledger": "b55655c2f3e64ad31afdd513880b588e5118dc87",
+  "role_counts": {
+    "merge": 15,
+    "head_and_base": 1,
+    "head": 4,
+    "no_checkout": 1
+  },
+  "readback_inspection": {
+    "state": "UNPUBLISHED_TEMPLATE_INPUTS_ONLY",
+    "files": [
+      {
+        "path": "README.md",
+        "baseline": {
+          "git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+          "size_bytes": 13705,
+          "sha256": "f8f811d08561c3eae9cc5823e4ad05676a43e73d1a0789d4b305f4a1510cd5d1"
+        },
+        "template": {
+          "git_blob": "172f85a862f83469754c7a82e5f98a3b3b9c60d9",
+          "size_bytes": 13893,
+          "sha256": "dc9f91a217d033c78c91c1888871b7bfabd18a1bfe21c66658455a9e8a4b0169"
+        }
+      },
+      {
+        "path": "WORK_CONTINUATION.md",
+        "baseline": {
+          "git_blob": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372",
+          "size_bytes": 37253,
+          "sha256": "ca0b9d29aae442ab7087a01fc2e72353ed261b8cc7b342752aed71f520f87aa4"
+        },
+        "template": {
+          "git_blob": "0bcada9ed3c327f8470655a8509c1e820ca699f1",
+          "size_bytes": 39956,
+          "sha256": "18b04f00837004544fcb39331e5513ef2298ee507fc011c032a76a92d598c9fc"
+        }
+      },
+      {
+        "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+        "baseline": {
+          "git_blob": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7",
+          "size_bytes": 40666,
+          "sha256": "aca43a3b627d0893cc0c41208eb2a5af7acb93ee16083661f051897f4a186f9f"
+        },
+        "template": {
+          "git_blob": "7017451537b72601d5bdad786a48a3ad99a942ad",
+          "size_bytes": 44786,
+          "sha256": "58f4a5eba70363c394854639414b0d8ca53f191809a267bd39497cc9a77cfbbf"
+        }
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "baseline": {
+          "git_blob": "6e7d643ee068408c946b20851e72026d25ee1adb",
+          "size_bytes": 127506,
+          "sha256": "a795155c40a0c70fe62054b0b8b4d0fc329ff4531640028ebd71413c9fea5b4e"
+        },
+        "template": {
+          "git_blob": "cf3e5cdad424c1ea5151ae1a56239bbe32ab81da",
+          "size_bytes": 128164,
+          "sha256": "6f2b1df27de58cac588664e77be34a3b1dab4b7f02a847d000c5152c7b9438c6"
+        }
+      },
+      {
+        "path": "docs/RELEASING.md",
+        "baseline": {
+          "git_blob": "58bece9764390f16fbf90263f717adcb541d5299",
+          "size_bytes": 9232,
+          "sha256": "a7953453572147c8a643c43fd67c00f44a40a6131aacde1eb7ce826edab392b4"
+        },
+        "template": {
+          "git_blob": "b2e719f8fccb81b74fc2f00d12d8c2d7c760536b",
+          "size_bytes": 11142,
+          "sha256": "aaa1122d2c609285a4d9e7f290762cd09dec13ff72727145dedf1dafa7c8f19b"
+        }
+      }
+    ],
+    "span_count": 15,
+    "placeholder_names": [
+      "activation.merged_main_sha",
+      "activation.pack_version",
+      "activation.pull_request_url",
+      "completed_date_toronto",
+      "evidence.final_receipt_docs_path",
+      "evidence.final_receipt_repo_path",
+      "release.addon.sha256",
+      "release.addon.size_bytes",
+      "release.source_sha",
+      "release.url",
+      "release.version",
+      "scope.delivered_features",
+      "scope.unexercised_conditional_branches",
+      "scope.verified_scope_summary",
+      "source.gate_rows",
+      "source.head_sha",
+      "source.merged_main_sha",
+      "source.pull_request_url",
+      "source.tree"
+    ],
+    "protected_regions": [
+      {
+        "path": "README.md",
+        "bytes": 1898,
+        "sha256": "95934c15cb10463feca5ac74571166ccfc5f31fa04ddc205e02cee2d38f2cdb6",
+        "reason": "Published society and Sans/family historical paragraphs"
+      },
+      {
+        "path": "README.md",
+        "bytes": 2572,
+        "sha256": "88a8aa0b2ec5ea79f45e6dab1d847d72114c5852ad18838fe8b5bb87dfc22851",
+        "reason": "Historical Phase5 release and evidence"
+      },
+      {
+        "path": "README.md",
+        "bytes": 1391,
+        "sha256": "763a6c472de29a9856b84be15cc64cd6f6c3a2ae6a40550d2d423826d5acf2dc",
+        "reason": "Original staff attribution and separate family scope"
+      },
+      {
+        "path": "WORK_CONTINUATION.md",
+        "bytes": 37201,
+        "sha256": "4b6be819b3c2927bd4a379b253ecef05813ab27721ad02be4728da378da0ed60",
+        "reason": "Entire prior continuation and Sans/Phase4/Phase5 history"
+      },
+      {
+        "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+        "bytes": 40627,
+        "sha256": "73c8d3af9610c56843dc460e8a954a57736a04fae243e90ea240d176b60f49d8",
+        "reason": "Entire original qualification and failure history"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "bytes": 111007,
+        "sha256": "17eac6b1e2416782226c873ef8237e5427c2039e5ca9b00f8681983c8562b72f",
+        "reason": "Phase3.16/3.17, Phase4 and Phase5 scope"
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "bytes": 15216,
+        "sha256": "a4f139e1205bd9ce28a7c1674d99a984a50a134b3c53bddf12a3453d7d05ac7a",
+        "reason": "Accepted Phase6 scope table and all Phase7/later scope"
+      },
+      {
+        "path": "docs/RELEASING.md",
+        "bytes": 862,
+        "sha256": "6d0998b45a911c49f5d489c93ed63fe796ac45e84835d747ac42eb3cba2871ce",
+        "reason": "Existing Studio0.5.2 publication and version requirements"
+      },
+      {
+        "path": "docs/RELEASING.md",
+        "bytes": 1221,
+        "sha256": "a401f6fda57f258c572ae1e62e0ebddbb398d998bcfcae01bbcfc7e158962e66",
+        "reason": "Sans/native staff corresponding-source and qualification paragraphs"
+      }
+    ],
+    "limits": "No actual receipt was filled, no final document rendered, and no canonical write occurred."
+  },
+  "pending_rejection": "NOT FINALIZABLE: document_state must be READY_FOR_FINALIZATION after actual receipts",
+  "execution_scope": {
+    "factory_parsed_in_v8": true,
+    "only_actual_template_inspection_called": true,
+    "actual_pending_receipt_rejection_called": true,
+    "filled_success_receipt_created": false,
+    "renderDraft_called": false,
+    "canonical_docs_written": false,
+    "refs_changed": false,
+    "python_executed": false
+  }
+}

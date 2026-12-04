@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "independent_current_failed_core_inspector_review",
+  "status": "clear_for_frozen_read_only_inspection",
+  "scope": "Static V8 byte comparisons and source review only; no Python, JVM, native test, original Actions log, artifact ZIP or ref operation.",
+  "source": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "ordered_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ],
+    "run": 47375370702,
+    "attempt": 1,
+    "job": 145188923181,
+    "artifact": {
+      "kind": "core",
+      "id": 15863950227,
+      "name": "huntersgates-test-results-a4ddbb22b94804cec30a58550c6896834d661e34",
+      "job_id": 145188923181,
+      "job_conclusion": "failure",
+      "size": 819935,
+      "sha256": "55d836010d25f48705c431c4d65ca91bd83df551a9bcd58a4d796543678447ba"
+    }
+  },
+  "reviewed_bytes": [
+    {
+      "key": "python",
+      "size_bytes": 33629,
+      "sha256": "aae9b67471785eae165e3c0c7d0e7a963af413193766c80f5c2aa923a49ab94d",
+      "git_blob": "6ffe6fb1d50d5b3ee5a42e8c2d57482377c315d7"
+    },
+    {
+      "key": "workflow",
+      "size_bytes": 42514,
+      "sha256": "ca4a8f3da15c712ba30c31720191328f58c2415b82c62b604ebbb0cc9480c417",
+      "git_blob": "6572176b189c7f53d96383062123e20cd09b3269"
+    },
+    {
+      "key": "spec",
+      "size_bytes": 1573,
+      "sha256": "f859282735f6327c3bd2e135ca309cd1df712c6906d5efbc8341eabe8e2f0524",
+      "git_blob": "e8c26ba4f1de180628d917230372144df629d96c"
+    },
+    {
+      "key": "base_python",
+      "size_bytes": 25730,
+      "sha256": "2360a3cbbf85fd582bff18519e24391777341b88f96cdf094b0e476c18cfa877",
+      "git_blob": "c631a5373d13cc46267d6979771af866cd7a3d35"
+    },
+    {
+      "key": "base_workflow",
+      "size_bytes": 32463,
+      "sha256": "16560237494107338b47010e9b755c42e8752a51eff22900226ac8b7c0ec403c",
+      "git_blob": "b440dc11b5b79207e68c434621da42de96a49dfa"
+    },
+    {
+      "key": "base_spec",
+      "size_bytes": 566,
+      "sha256": "41d0a7c0e35004b189eec18e789823f969db500b38b38a03e02f5a322ad941c0",
+      "git_blob": "37d22bbffc9775e14be0ef301e41c9d87adadc1a"
+    }
+  ],
+  "checks": {
+    "workflow_embedded_python_byte_equal": true,
+    "workflow_spec_semantically_equal": true,
+    "acquisition_replay_function_byte_equal_to_c631": true,
+    "original_download_function_byte_equal_to_c631": true,
+    "five_exact_observation_and_verifier_leaves_equal_actual_eb938_recursive_tree": true,
+    "current_artifact_id_name_size_digest_run_head_branch_equal_already_preserved_original_metadata": true,
+    "current_job_terminal_failure_and_attempt_equal_preserved_terminal_metadata": true
+  },
+  "findings": [
+    "The frozen PR event head is 7bffa; checkout/receipt source is the actual a4dd test merge. The script separately requires the executed tree, ordered base/head parents, event-head tree equality, original PR run/head/base/branch/workflow and terminal job/artifact identities. The helper must be a sole child of the executed merge, not a child of the event head.",
+    "The original ZIP is downloaded exactly once through the unchanged credential-separated API/storage path, checked against exact size/SHA and retained before parsing. Every member is read to EOF for CRC. The narrow ZIP-name tightening rejects Python's NUL truncation and more than one trailing slash. Post-inspection archive and extracted-member hashes are rechecked.",
+    "The added context selects only the two dedicated original scrubbed logs. Six exact marker tokens correspond to current God/NPC/core-collection observers. Suffix UNAVAILABLE is excluded. First/last occurrences are bounded and omissions counted; non-schema combat dictionaries can be captured. No absent marker or incomplete parse is interpreted as a passing guard.",
+    "Parsed JSON is accompanied by exact original byte offsets, lengths, SHA256/Git identities and base64 literal context. Two original log copies and tails are retained. JSON candidates are at most 32 KiB; failed parsing keeps a bounded literal range. The portable context has an explicit 1 MiB eligibility bound; oversized output remains in the inspection artifact with omission declared.",
+    "The unchanged acquisition reconstruction and verify_run(directory,None) preserve missing-input and failed-receipt rejection. Every declared source file is independently hashed against the exact clean checkout. No compiled classes are available; local compiled-byte reinspection stays false and only the original hosted strict result can assert workspace-byte verification.",
+    "This fixed failed-job spec makes the historical success-completeness branch unreachable. Missing XML, failed acquisition and skipped absence remain explicit. Inspection completion never grants native acceptance. The original 4 MiB complete-ZIP export remains unchanged and current 819935-byte artifact fits."
+  ],
+  "limitations": [
+    "This is a source review, not an executed parser/ABI/network test or a claim that every intended marker is retained.",
+    "Scrubbed logs may replace UUIDs or omit earlier lines; literal context proves only retained original artifact bytes. The source manifest and original XML/receipts remain independently relevant.",
+    "UTF-8 decode or bounded JSON parse failure is conservative unknown; byte context is still retained. A literal range can begin mid-line, with first_original_line identifying its containing original line.",
+    "Original CORE Actions-log retrieval remains failed after its sole authorized request. This reader is an independently scoped original-artifact recovery and does not change that outcome."
+  ],
+  "source_bindings": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "72762d42e0120b09d013023c5249879dd668b4c2",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+    "tools/verify_god_acquisition.py": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+    "tools/verify_npc_aegis_acquisition.py": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+  },
+  "preserved_input_receipts": {
+    "core_terminal_metadata": "f11bd4f3dacdc54d26febff72d170dea68095a8b",
+    "core_original_log_retrieval": "e48986c65bafc3fc15fe4fda143e4100fd8a0954"
+  }
+}

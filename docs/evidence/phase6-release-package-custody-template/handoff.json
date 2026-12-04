@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_fixed_original_release_package_custody_handoff",
+  "status": "STATIC_PEER_CLEAR_AWAITING_ROOT_AND_FUTURE_ACTUAL_BINDING",
+  "ready": false,
+  "workflow_proposal": {
+    "path": ".github/workflows/phase6-release-package-custody.yml",
+    "git_blob": "72dffd8ddeadcf4f051505b022a047b178928eba",
+    "bytes": 33196,
+    "sha256": "0fcfbf4b5869a0ab440b7f24ccfb39299a53fe68b56dfefd57c76f6eb42d5b7b"
+  },
+  "script": {
+    "git_blob": "ad781ec75118f2b4f5d2e33d2ba476cc8660163b",
+    "bytes": 26952,
+    "sha256": "1d2fca20a5d5a86c462ce0b02c2c9d64136877f0242576bc7165386f3a0b1f98"
+  },
+  "spec": {
+    "git_blob": "055c30f90b5988d5dee346344b6b38c0474adb0b",
+    "bytes": 1382,
+    "sha256": "94072ff8e4dc801a71b21682e5f2d73218cd057dea2d7f834a8bf0cf5a770654"
+  },
+  "author_review": {
+    "git_blob": "3a173317e798f81b02015c069357529fc4739803",
+    "bytes": 9439,
+    "sha256": "552d8f4b9e21f3ec8d0b3ae03f13175ad55ed3f58267fafa3fc57124b808e26e"
+  },
+  "client_peer": {
+    "git_blob": "7ee8ce079f18fb04b9f1f2d9a55b8ca738c48848",
+    "bytes": 9109,
+    "sha256": "6b85f42f47d3749d4549cc2c26c3449901983989c6e357eca91ca409acea9ea3"
+  },
+  "evidence_map": {
+    "git_blob": "e9704cb6f53d34137c2015d937266c30280a32a9",
+    "bytes": 1985,
+    "sha256": "a69d0fa5dedcb0c9598d47a55f35d042e9256bb59c236240db19105af57c83fa"
+  },
+  "files": 6,
+  "total_file_bytes": 83361,
+  "parent": "Future exact release source, sole ordered parent; no current source selected",
+  "helper_branch": "diagnostic/phase6-release-package-custody-20261204",
+  "actual_future_source": null,
+  "original_release_run": null,
+  "original_build_job": null,
+  "original_publisher_job": null,
+  "original_package_artifact": null,
+  "reviewed_reuse": "17 exact shared routines from final21b374; bounded768-character activation export pattern fromd0d472. Canonical593ef publisher/f662 powers contract.",
+  "runtime_scope": "One fixed original package ZIP only. CRC/hash and source/checksum byte correspondence. NoJVM/native/replay/job-log/public-asset call; all acceptance flagsfalse.",
+  "future_root_prerequisites": [
+    "Bind actual terminal releasepush source/tree/version/versionblob/runattempt/build+publisher conclusions and packageAPI size/digest/ID.",
+    "Use an independently preserved original build-output size/SHA receipt; never derive that pinned expectation solely from the same package receipt.",
+    "Root reviews filledspec/embeddedbytes/fulltree/soleparent/branch before any launch; no current ref/run is authorized by this template.",
+    "Root separately verifies12release native leaves+publisher, actualpublicasset equality/finalizer, releasedpack/activation/Windows operations."
+  ]
+}

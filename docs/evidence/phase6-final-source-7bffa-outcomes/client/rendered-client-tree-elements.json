@@ -1,0 +1,50 @@
+[
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/rendered-client/log-retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "db9d9c54508e326c0c1e80ac76856bc402b9b9b4"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/rendered-client/terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "953644553b552050e5267a2fbb14590323e88d88"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/rendered-client/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8c46d6bb0ce6af8f277335fa755d1641934bed4b"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/rendered-client/log-retrieval-outcome.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "78909e27defcbdba182949213be32613ffb8b304"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/rendered-client/original-literal-excerpts.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "581a7d555d1649576a58b52238be75cfa83e1cfe"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/rendered-client/artifact-metadata-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "49893e0cf2803a893258f9901e6dab30a13027ec"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/latest-jobs-api.after-client.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bc83959c56347bb679cf8f34b6158db5ade4fe0c"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/client/current-four-lane-log-ledger.after-client.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e5f5424d40dd784b6b1d0582e0a64683c51dd3f3"
+  }
+]

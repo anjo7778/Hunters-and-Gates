@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="huntersgates_test"
+version="${version}"
+displayName="Hunters and Gates Game Tests"
+description='''Development-only tests. This mod is excluded from the production addon JAR.'''
+
+[[mixins]]
+config="huntersgates.game_test.city.mixins.json"
+
+[[mixins]]
+config="huntersgates.game_test.diagnostic.mixins.json"
+
+[[dependencies.huntersgates_test]]
+modId="huntersgates"
+type="required"
+versionRange="[0.2.0-alpha.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="huntersgates.game_test.landmark.mixins.json"
+requiredMods=["slrdungeons"]
+
+[[mixins]]
+config="huntersgates.game_test.workshop_restart.mixins.json"
+requiredMods=["hunter_society", "slrforge"]
+
+[[mixins]]
+config="huntersgates.judgment-tests.mixins.json"
+
+[[mixins]]
+config="huntersgates.game_test.npc_core_observation.mixins.json"
+requiredMods=["hunter_society"]
+
+[[mixins]]
+config="huntersgates.game_test.original_lair_retention.mixins.json"
+requiredMods=["hunter_society", "slrdungeons"]

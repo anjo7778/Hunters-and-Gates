@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "state": "UNPUBLISHED_DRAFT_NOT_APPLIED",
+  "kind": "phase6-final-documentation-source-role-correction",
+  "baseline_map": "695501bb5b7c7b7834a3d69a2cf53910b5a1285a",
+  "full_replacement_draft_map": {
+    "size_bytes": 5309,
+    "sha256": "481f8e176eaac508417e26f89b7ff6394e8eeb458494f7f4d04379cfcf6978ee",
+    "git_blob": "b5fb1702c84ef752586d84bbff27702fd8cde90c",
+    "file_count": 19,
+    "total_file_bytes": 546267
+  },
+  "changed_files": [
+    {
+      "path": "README.md",
+      "before": {
+        "size_bytes": 5365,
+        "sha256": "ff4e61e1dc6c3fc58bd8878af31d8348fcb3af140ec23f2d30e0ec70feb03212",
+        "git_blob": "9c241a4817d3a05a8990a176531bb93496978141"
+      },
+      "after": {
+        "size_bytes": 8322,
+        "sha256": "3af395fe8a886a42956620a266e1742d61656c45d05ef64685763afa84d64c01",
+        "git_blob": "84564fa12428c1c4f5e2da24539798fbc7ccaaef"
+      }
+    },
+    {
+      "path": "FINALIZATION_FIELDS.md",
+      "before": {
+        "size_bytes": 4138,
+        "sha256": "ee9c3bdac072c880471ca28a28ae9baa31c993e8cc56f581b39946fe9f3798fc",
+        "git_blob": "e217a75a636318e9db4a9eeeaae7303bc6150785"
+      },
+      "after": {
+        "size_bytes": 5270,
+        "sha256": "775f0285034bfc667a9121f7d3c72d1ae30a3d7e99da798173427e0b3e3bd58f",
+        "git_blob": "90d01b6a4a7a3331bccb98617b251b895447bed5"
+      }
+    },
+    {
+      "path": "final-receipt.template.json",
+      "before": {
+        "size_bytes": 16826,
+        "sha256": "cd23c664584fdf249cdb3ee927a30087577b624abbc43d0bcb388bef872c4aab",
+        "git_blob": "113419e08f3581a572f84fbcef7151fffd2bce94"
+      },
+      "after": {
+        "size_bytes": 21469,
+        "sha256": "e278f79411dd81f5fdae2b66eef464800c902833609952055ccd248e7d8e7a8d",
+        "git_blob": "19b5627b578be4ef752df2f94d4a8b654dd684f7"
+      }
+    },
+    {
+      "path": "receipt-contract.json",
+      "before": {
+        "size_bytes": 7562,
+        "sha256": "c0062d0fcbb222fd1a1a20f8823432f8c10a1cb0cf94873a8aae876edbf46cfd",
+        "git_blob": "48079fbaff4ee35a4ae53e64da3d704477842ee5"
+      },
+      "after": {
+        "size_bytes": 10294,
+        "sha256": "f8da3ce4630e36e8ee4e2cd3eadb41243f4e7c7e8cf324323a4839e1b72b846d",
+        "git_blob": "2a52ab23de20d19d5cc95c095ac969268115b186"
+      }
+    },
+    {
+      "path": "render_final_patch.py",
+      "before": {
+        "size_bytes": 14557,
+        "sha256": "fe837aae8d03b534aa90ce7fb45b00cd56712c12db0e89d40710c86d6c7e96de",
+        "git_blob": "5d5abbaefe06059db6b1b2334ad2d9ae1f69b0bd"
+      },
+      "after": {
+        "size_bytes": 16949,
+        "sha256": "6c0a017460b5f53b9f84dc6e5774d358b19a03b3f35455c8f32a54dcadf2d989",
+        "git_blob": "a0cb7bdc906bae70665389afdafb1d2067562f20"
+      }
+    },
+    {
+      "path": "render_final_patch.v8.js",
+      "before": null,
+      "after": {
+        "size_bytes": 22959,
+        "sha256": "72a03a0ef75cba09cac2a5952fa15a6afabe71416720a521c07f182ad646b853",
+        "git_blob": "8b6ba04b56196c80efa011bec79ba6610bdefd99"
+      }
+    }
+  ],
+  "patch": {
+    "size_bytes": 101608,
+    "sha256": "3e53d8f9edcc3d758e396693dd43ccd3a3d79058ff4148992fcb896e8ca64ca8",
+    "git_blob": "b6a35dc6b1662ab6dd81345ce1a2b7e85da410c3"
+  },
+  "preservation": {
+    "size_bytes": 8475,
+    "sha256": "d41d088d2f063b3bd5938411ebbb0e6312f7a71128a4419234f7b2993dbdfdfc",
+    "git_blob": "50a3a7679c78e5f5cd815cd6a5190d557ab8c16c"
+  },
+  "unchanged_plan": "62e5390e4e9d0b05129db3bde3d522495b01e622",
+  "source_role_review": "7a8e07f8dc44294442cdde2093f23dcfc743424f",
+  "native_peer": "e2e01d98e200f632a7134ce373baabe1fd7bd727 (receipt/contract/Python role scope only; V8 remains separate review)",
+  "all_future_actual_receipt_fields_remain_null": true,
+  "no_canonical_documents_or_refs_changed": true,
+  "invocation": {
+    "language": "JavaScript/V8",
+    "factory": "createPhase6DocumentationRenderer({identity, utf8})",
+    "methods": [
+      "inspectTemplateInputs({planText, baselines})",
+      "validateReceipt(receipt, contractText)",
+      "renderDraft({receipt, contractText, planText, baselines})"
+    ],
+    "required_original_plan_blob": "62e5390e4e9d0b05129db3bde3d522495b01e622",
+    "required_contract_blob": "2a52ab23de20d19d5cc95c095ac969268115b186",
+    "output": "In-memory strings, exact structured15-span patch plus full-file unified patch, digest identities and protected-region proofs; caller decides persistence after root review."
+  },
+  "limits": [
+    "No complete future receipt was supplied or accepted",
+    "The corrected Python source was not executed",
+    "V8 inspection covered syntax/pending rejection/immutable template reconstruction, not actual finalization acceptance",
+    "Mechanical validation cannot independently audit evidence references",
+    "All source/release/activation/native guards and old-source failures retain their original scope"
+  ],
+  "supersedes_handoff": "0a2fe9f32a3a19c95b25bbf4b2cd2d9182e667a3"
+}

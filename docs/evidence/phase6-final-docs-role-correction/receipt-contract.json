@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "kind": "required-finalization-fields-and-relations",
+  "status": "unfilled template is intentionally not finalizable",
+  "exact_leaf_specs_source": {
+    "git_blob": "e41117b5627659e35675708152010db3525d0fc5",
+    "scope": "Only workflow/job labels are reused. None of the old60b run IDs or outcomes populate final fields."
+  },
+  "required_source_leaves": [
+    {
+      "key": "source-01",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "build-and-test",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-02",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (23)",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-03",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "native-staff / native-staff-candidate",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-04",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (3)",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-05",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "client-smoke / rendered-client",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-06",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-07",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / rendered-cities",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-08",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (24)",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-09",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / city-disabled-order-control",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-10",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / native-modern",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-11",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-journeys",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-12",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (29)",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-13",
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "job_name": "currency-trial",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-14",
+      "workflow": ".github/workflows/history-rules.yml",
+      "job_name": "history-rules",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-15",
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "job_name": "upgrade",
+      "source_role": "head_and_base"
+    },
+    {
+      "key": "source-16",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job_name": "native-process-restart (windows-latest, Windows)",
+      "source_role": "head"
+    },
+    {
+      "key": "source-17",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job_name": "native-process-restart (ubuntu-latest, Linux)",
+      "source_role": "head"
+    },
+    {
+      "key": "source-18",
+      "workflow": ".github/workflows/compatibility.yml",
+      "job_name": "compatibility",
+      "source_role": "merge"
+    },
+    {
+      "key": "source-19",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job_name": "windows-workshop-qualification",
+      "source_role": "head"
+    },
+    {
+      "key": "source-20",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job_name": "exact-workshop-preflight",
+      "source_role": "head"
+    },
+    {
+      "key": "source-21",
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "job_name": "audit",
+      "source_role": "no_checkout",
+      "reviewed_workflow_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+    }
+  ],
+  "required_release_prerequisites": [
+    {
+      "key": "release-01",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "build-and-test",
+      "source_role": "release"
+    },
+    {
+      "key": "release-02",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (23)",
+      "source_role": "release"
+    },
+    {
+      "key": "release-03",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "native-staff / native-staff-candidate",
+      "source_role": "release"
+    },
+    {
+      "key": "release-04",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (3)",
+      "source_role": "release"
+    },
+    {
+      "key": "release-05",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "client-smoke / rendered-client",
+      "source_role": "release"
+    },
+    {
+      "key": "release-06",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "source_role": "release"
+    },
+    {
+      "key": "release-07",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / rendered-cities",
+      "source_role": "release"
+    },
+    {
+      "key": "release-08",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (24)",
+      "source_role": "release"
+    },
+    {
+      "key": "release-09",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / city-disabled-order-control",
+      "source_role": "release"
+    },
+    {
+      "key": "release-10",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / native-modern",
+      "source_role": "release"
+    },
+    {
+      "key": "release-11",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-journeys",
+      "source_role": "release"
+    },
+    {
+      "key": "release-12",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (29)",
+      "source_role": "release"
+    }
+  ],
+  "required_windows_original_log_checkpoints": [
+    "Install exact previous published pack",
+    "Update to exact candidate; preserve world, controls, runtime settings and other instance",
+    "Rollback restores previous published JARs and ownership",
+    "Resync candidate after rollback",
+    "Missing addon blocks launch verification and is repaired"
+  ],
+  "required_relations": [
+    "All21 source leaves are unique terminal successes with original evidence and actual PR event-head binding. Their required source roles are fixed by exact workflow/job labels:15 merge,4 head,1 head_and_base,1 no_checkout.",
+    "Merge leaves bind the actual executed merge and qualified tree; head leaves bind the actual head and qualified tree; the executed merge's ordered parents are the actual base and head.",
+    "Delivery proves its actual candidate/head checkout and a separate actual base checkout with the base's own tree; the base tree is not required to equal the qualified tree.",
+    "Curios leaves checkout_sha, checkout_tree and checkout_evidence null. Its actual run event/head evidence and reviewed exact workflow blob/source-tree evidence do not invent a checkout or an observed workflow execution SHA.",
+    "All12 release prerequisites and publisher succeed on the actual release event; publication is separate from source acceptance.",
+    "Release source tree equals qualified source tree and current-main tree recorded at publication; source/main commit SHA equality is not required by the canonical publisher.",
+    "Direct tag target and published release target bind the actual tested release source; public assets are only JAR and SHA256SUMS, whereas build artifact also includes release.json.",
+    "Public JAR and checksums have independently computed size/SHA256, matching API identity; API digest alone is insufficient.",
+    "Activation is a separately merged schema3 definition with13CF+2external+1first-party=16 top-level managed archives, original10CF and6overrides preserved.",
+    "Activated first-party pin matches the independently downloaded public JAR; activation server and Windows receipts bind that exact new definition and JAR.",
+    "Windows delivery currently produces original job-log PASS checkpoints, not an invented artifact or JSON receipt.",
+    "Source21 compatibility/delivery on the old active pin cannot stand in for released-alpha2 activation checks.",
+    "No placeholder, null required receipt, failed/skipped/cancelled/missing leaf, or unresolved source-tree identity can yield a final patch."
+  ],
+  "reference_record_shape": {
+    "repo_path_or_url": "required nonempty actual retained reference",
+    "git_blob": "required when retained as a Git blob; otherwise null with independent SHA256",
+    "sha256": "required full independently computed SHA256",
+    "scope": "required original/derived and actual verification limits"
+  },
+  "mechanical_validation_limit": "Presence and consistency checks do not independently audit the supplied originals. Root must supply reviewed actual receipts.",
+  "source_role_contract": {
+    "review_git_blob": "7a8e07f8dc44294442cdde2093f23dcfc743424f",
+    "source_event_name": "pull_request",
+    "release_event_name": "push",
+    "roles_are_selected_by_exact_workflow_and_job_label": true,
+    "source_role_counts": {
+      "merge": 15,
+      "head": 4,
+      "head_and_base": 1,
+      "no_checkout": 1
+    },
+    "no_checkout_scope": "The Curios audit has no actions/checkout. Its actual PR event head and reviewed workflow path/blob/source-tree membership are evidence bindings, not an observed workflow execution commit.",
+    "delivery_scope": "The candidate checkout is the actual event head and qualified tree. The separate original base checkout binds source.base_sha and its own source.base_tree.",
+    "release_scope": "All twelve release prerequisites must use the actual release.source_sha checkout and release.source_tree, on the same release run and attempt."
+  }
+}

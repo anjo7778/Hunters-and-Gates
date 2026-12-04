@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "new_retention_value_correlation_revision",
+  "baseline": "f3bcee00315be92a2f0319419f58ee07916b08d2",
+  "final": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+  "full_patch": {
+    "size_bytes": 19095,
+    "sha256": "c7acc807546a7818e5ab4830caa66ce38d1cf6b148996019ba869a33f97a4c52",
+    "git_blob": "ca47bb7eb3cb30686081cea394819ceef3f47a97"
+  },
+  "authored_delta": {
+    "size_bytes": 5341,
+    "sha256": "36d54445e92f7bdbd166e5d705aaa7a4f9c2bd97c56c7681ee773d1dc380e13b",
+    "git_blob": "781bad7cd443fda7cb8837197f148dbaf04684f9"
+  },
+  "full_hunks": 13,
+  "exact_forward_and_reverse": true,
+  "source_changes": "Only newly-added retention fields/capture/correlation/close references; all original God source lines and all other four source files unchanged.",
+  "review_discovery": "No preserved complete native saved-record update/entry bodies establish Instance/PlacedRoom reference continuity. The new assertion now correlates immutable identity/footprint values without altering original actor identity.",
+  "explicit_api_limit": "No PlacedRoom.roomId String descriptor is claimed; capture/comparison converts the existing getter result toString, as for structure.",
+  "native_jvm_or_source_ref_actions": false
+}

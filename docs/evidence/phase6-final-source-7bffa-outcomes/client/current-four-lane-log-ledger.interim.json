@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "INTERIM_ORIGINAL_LOG_CUSTODY_NOT_QUALIFICATION",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "registration_ledger": "b55655c2f3e64ad31afdd513880b588e5118dc87",
+  "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "metadata_observed_at": "2026-12-04 17:17:51 UTC",
+  "lanes": {
+    "client": {
+      "job_id": 145188923844,
+      "job_name": "client-smoke / rendered-client",
+      "status": "in_progress",
+      "conclusion": null,
+      "original_endpoint_requests": 0,
+      "intent_blob": null,
+      "original_log": {
+        "state": "not_requested"
+      },
+      "observed_checkout_log_sha": null,
+      "checkout_scope": "No original checkout log evidence claimed by this interim ledger"
+    },
+    "city": {
+      "job_id": 145188923747,
+      "job_name": "city-smoke / rendered-cities",
+      "status": "completed",
+      "conclusion": "success",
+      "original_endpoint_requests": 1,
+      "intent_blob": "822537c50fdf8d2a60df8a3741ec43ee7c4c0b48",
+      "original_log": {
+        "state": "retrieval_failed",
+        "retrieval_receipt_blob": "014614e4720adb780df193dad73ff00ecb7aea59"
+      },
+      "observed_checkout_log_sha": null,
+      "checkout_scope": "No original checkout log evidence claimed by this interim ledger"
+    },
+    "journey": {
+      "job_id": 145188924073,
+      "job_name": "modern-smoke / rendered-journeys",
+      "status": "in_progress",
+      "conclusion": null,
+      "original_endpoint_requests": 0,
+      "intent_blob": null,
+      "original_log": {
+        "state": "not_requested"
+      },
+      "observed_checkout_log_sha": null,
+      "checkout_scope": "No original checkout log evidence claimed by this interim ledger"
+    },
+    "ferry": {
+      "job_id": 145188923753,
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "status": "completed",
+      "conclusion": "success",
+      "original_endpoint_requests": 1,
+      "intent_blob": "9372dab1be1f8a7ae5fe0ec16df04babcc425df1",
+      "original_log": {
+        "state": "present",
+        "git_blob": "c265364b878ff9301af07e2778644656335c4c9d",
+        "bytes": 996396,
+        "sha256": "1e37065de6c6130ef3777555d8a85e906b787dc42a3ca626cedd87e304b9fc48",
+        "retrieval_receipt_blob": "41bd57cc76929a26b976253832fc4d88ff93a5c9"
+      },
+      "observed_checkout_log_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "checkout_scope": "Exact original checkout and strict source lines in508a753f"
+    }
+  },
+  "city": {
+    "exact_error_response_blob": "c701e3d00536096d456f8b2730f755914e32ebeb",
+    "intent_blob": "822537c50fdf8d2a60df8a3741ec43ee7c4c0b48",
+    "outcome_blob": "014614e4720adb780df193dad73ff00ecb7aea59",
+    "terminal_jobs_api": "564a61347b3b79fbb0bbef521b593f5a35da598c",
+    "retry_permitted": false
+  },
+  "ferry": {
+    "intent_blob": "9372dab1be1f8a7ae5fe0ec16df04babcc425df1",
+    "terminal_jobs_api": "61098a6290f9028fc111e72de48e93fa32a1f73d",
+    "literal_excerpt_blob": "508a753f0cd3d92f603074bd5e9cf80e351d0ee6",
+    "saved_original_git_readback_exact": true,
+    "hosted_runtime_marker": "HUNTERS_GATES_MODERN_SMOKE_PASSED: 179 checks, 9 screenshots",
+    "hosted_strict_result": {
+      "ferry_journeys": 2,
+      "seed": 70,
+      "source": "a4ddbb22b94804cec30a58550c6896834d661e34"
+    }
+  },
+  "artifact_metadata_api": {
+    "size_bytes": 3989,
+    "sha256": "3f672d59c5bf464811973f2452103a5e17f4f4ff06745edd5888af1f0490ce52",
+    "git_blob": "d6c08eec8a0d5692eaba4a5a21492e2927141ed5"
+  },
+  "no_zip_requests": true,
+  "no_independent_artifact_replay_or_image_acceptance_claim": true,
+  "whole_source_qualification": "failed due separate current-source preflight failures; passing rendered leaves remain components only",
+  "pending": "Client and full journey remain under their original commands; one original full-log request each only after terminal."
+}

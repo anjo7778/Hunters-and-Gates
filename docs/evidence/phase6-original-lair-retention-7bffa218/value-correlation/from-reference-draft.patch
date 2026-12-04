@@ -1,0 +1,61 @@
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java
+@@ -221,8 +221,9 @@
+         DatapackGateEntity gate;
+         DungeonInstanceSavedData.Instance instance;
+         DungeonInstanceSavedData.PlacedRoom lair;
++        record RetainedGenerationLair(UUID instanceId, long seed, String roomId, String structureId,
++                int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {}
++        RetainedGenerationLair retainedGenerationLair;
+-        DungeonInstanceSavedData.Instance retainedGenerationInstance;
+-        DungeonInstanceSavedData.PlacedRoom retainedGenerationLair;
+         RuntimeException generationRetentionFailure;
+         DungeonInstanceSavedData.EncounterState encounter;
+         DungeonInstanceSavedData.EncounterMarker marker;
+@@ -329,7 +330,7 @@
+                             && hunter.player.getServer() == server,
+                     "Original-lair retention belongs only to this exact native gate, server, dungeon and entrant");
+             var generated = DungeonInstanceSavedData.get(server).getInstance(generation.instanceId()).orElseThrow();
++            helper.assertTrue(retainedGenerationLair == null && NativeGateDepositContext.matchesGeneration(generated, generation)
+-            helper.assertTrue(retainedGenerationInstance == null && NativeGateDepositContext.matchesGeneration(generated, generation)
+                             && generated.dungeonId().equals(DUNGEON) && generated.dimension().equals(DESTINATION)
+                             && generated.participants().equals(Set.of(hunter.player.getUUID())),
+                     "Original-lair retention uses this successful native generation record exactly once");
+@@ -347,7 +348,9 @@
+             // Same map, force method, prior-state ownership and eventual close.
+             // Do not assign the later stage2 instance/lair/encounter fields.
+             for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) force(x, z);
++            retainedGenerationLair = new RetainedGenerationLair(generation.instanceId(), generation.seed(),
++                    room.roomId().toString(), room.structureId().toString(), room.bounds().min().getX(), room.bounds().min().getY(),
++                    room.bounds().min().getZ(), room.bounds().max().getX(), room.bounds().max().getY(), room.bounds().max().getZ());
+-            retainedGenerationInstance = generated; retainedGenerationLair = room;
+             observeOriginalLairRetention(before, generation, generated, room, minX, maxX, minZ, maxZ);
+         }
+ 
+@@ -534,8 +537,14 @@
+                 helper.assertTrue(rooms.size() == 1 && definition.role().name().equalsIgnoreCase("boss"),
+                         "Native generation placed the original authored God boss room exactly once");
+                 lair = rooms.getFirst();
++                helper.assertTrue(retainedGenerationLair != null
++                                && retainedGenerationLair.instanceId().equals(instance.id()) && retainedGenerationLair.seed() == instance.seed()
++                                && retainedGenerationLair.roomId().equals(lair.roomId().toString())
++                                && retainedGenerationLair.structureId().equals(lair.structureId().toString())
++                                && retainedGenerationLair.minX() == lair.bounds().min().getX() && retainedGenerationLair.minY() == lair.bounds().min().getY()
++                                && retainedGenerationLair.minZ() == lair.bounds().min().getZ() && retainedGenerationLair.maxX() == lair.bounds().max().getX()
++                                && retainedGenerationLair.maxY() == lair.bounds().max().getY() && retainedGenerationLair.maxZ() == lair.bounds().max().getZ(),
++                        "Later native room resolution matches the exact successful-generation identity and authored lair footprint");
+-                helper.assertTrue(retainedGenerationInstance == instance && retainedGenerationLair == lair,
+-                        "Later native room resolution retains the exact successful-generation instance and authored lair");
+                 var encounters = instance.encounters().stream().filter(value -> value.boss()
+                         && value.markers().stream().anyMatch(valueMarker -> lair.bounds().contains(valueMarker.position()))).toList();
+                 helper.assertTrue(encounters.size() == 1, "The original God lair owns exactly one native boss encounter");
+@@ -978,7 +987,7 @@
+             if (generationRetention == this) generationRetention = null;
+             if (closed) return;
+             closed = true;
++            retainedGenerationLair = null; generationRetentionFailure = null;
+-            retainedGenerationInstance = null; retainedGenerationLair = null; generationRetentionFailure = null;
+             var failures = new ArrayList<Throwable>();
+             if (damageListener != null) NeoForge.EVENT_BUS.unregister(damageListener);
+             if (deathListener != null) NeoForge.EVENT_BUS.unregister(deathListener);

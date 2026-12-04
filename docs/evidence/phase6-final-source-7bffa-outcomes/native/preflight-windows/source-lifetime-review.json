@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "kind": "phase6-final-head-original-boss-lifetime-source-review",
+  "status": "source_supported_narrow_proposal_not_implemented",
+  "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "original": {
+    "run_id": 47375370476,
+    "job_id": 145188921449,
+    "log_blob": "24345160e05a3e76a04f154a456ba42daf66d861",
+    "guard_payload_blob": "89beae326210fd217f56b578a8958dd416f0f228",
+    "context_blob": "5f524882d69a874477089cfa6a72f77d40aaf3ab",
+    "custody_receipt_blob": "601ed0c115abc61012e8fc905f2b35daa6757cd3"
+  },
+  "source": {
+    "god": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+    "npc": "72762d42e0120b09d013023c5249879dd668b4c2",
+    "gate_rights": "a65b3a0eaf50c992e5c9fbb3a8ffa15d7ef7dcf3",
+    "generation_caller": "4362743ada90aa5c3d1196278afa155e4b256919",
+    "generation_callback": "68f949bfd835fd9f5e44cc8bfb4b583eea279d54",
+    "native_generator_selected_bytecode": "99e3abecd2326803e4d6baa3b338fe6aec9b3007",
+    "native_lifetime_static_review": "e15dab2ded95592169efc9bbb5cabf6ccdae9eac"
+  },
+  "facts": [
+    "The current original snapshot records one retained original spawn member and one selected disk-loaded object with the same UUID, full health, position and complete instance/encounter/marker provenance, but different Java references.",
+    "The retained native spawn member has tick_count0 and removal_reasonUNLOADED_TO_CHUNK; selected first join loadedFromDisk=true/spawnExactFrame=false and tick_count60. This current run establishes a real lifetime discontinuity; it is not merely a mutable identity-set hash hypothesis.",
+    "The original eight-way guard is retained. Its sole false snapshot conjunct is observed_original_object.",
+    "The immediately prior HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED removal field is gate.getRemovalReason(), not boss or helper removal."
+  ],
+  "source_path": [
+    {
+      "file": "god",
+      "lines": [
+        308,
+        329
+      ],
+      "fact": "Original stack-only identity set and passive first-join observations; no replacement body is admitted by the observer."
+    },
+    {
+      "file": "god",
+      "lines": [
+        408,
+        449
+      ],
+      "fact": "Existing exact lair footprint is selected and forced only after generated/entered/deposit checks and readyForBoss(), before controlled movement."
+    },
+    {
+      "file": "npc",
+      "lines": [
+        246,
+        283
+      ],
+      "fact": "Native helper readiness pins original helper entry chunks and establishes exact party authority."
+    },
+    {
+      "file": "npc",
+      "lines": [
+        285,
+        371
+      ],
+      "fact": "Once movement reaches encounter, the fixture releases only home fixture-region tickets, waits for actual home gate unload, then runs synchronous roster/participant/helper negative controls."
+    },
+    {
+      "file": "gate_rights",
+      "lines": [
+        97,
+        104
+      ],
+      "fact": "restoreTheFixtureRegionTickets only unforces its passed ServerLevel; this call is supplied home, not dungeon."
+    },
+    {
+      "file": "npc",
+      "lines": [
+        402,
+        410
+      ],
+      "fact": "Navigation cleanup explicitly retains the entire lair footprint together with original entry, current actor and next-move chunks."
+    },
+    {
+      "file": "god",
+      "lines": [
+        829,
+        834
+      ],
+      "fact": "Existing force has at-most16 entries, records prior forced state and idempotently owns each selected dungeon chunk."
+    },
+    {
+      "file": "god",
+      "lines": [
+        871,
+        903
+      ],
+      "fact": "Failure/success cleanup unregisters observer and releases only fixture-owned forced chunks."
+    },
+    {
+      "file": "generation_caller",
+      "lines": [
+        86,
+        101
+      ],
+      "fact": "Actual native generate is called exactly once; the existing first-party generated callback receives its original return before the caller returns to native entrant handling."
+    },
+    {
+      "file": "generation_callback",
+      "lines": [
+        27,
+        70
+      ],
+      "fact": "Original callback accepts successful native generation and resolves its original saved instance/rooms; existing context verifies same server/dimension/dungeon/participant set."
+    }
+  ],
+  "observed_footprint": {
+    "lair_min": [
+      4072,
+      96,
+      3949
+    ],
+    "lair_max": [
+      4102,
+      109,
+      3979
+    ],
+    "existing_lair_chunks": [
+      [
+        254,
+        246
+      ],
+      [
+        254,
+        247
+      ],
+      [
+        254,
+        248
+      ],
+      [
+        255,
+        246
+      ],
+      [
+        255,
+        247
+      ],
+      [
+        255,
+        248
+      ],
+      [
+        256,
+        246
+      ],
+      [
+        256,
+        247
+      ],
+      [
+        256,
+        248
+      ]
+    ],
+    "existing_lair_chunk_count": 9,
+    "original_boss_chunk": [
+      255,
+      247
+    ],
+    "fixture_ticket_cap_unchanged": 16
+  },
+  "proposed_correction": {
+    "implementation_state": "unwritten",
+    "scope": "Test-only retention hook at the existing successful generation callback, armed only for the exact original genuine fixture.",
+    "identity": "Require the held gate, dungeon ServerLevel, server, original entrant object and expected dungeon plus the successful native instance identity; never substitute an arbitrary UUID/tag-matched body.",
+    "operation": "Acquire the same single authored lair footprint through the existing capped ticket map at the native generation-success boundary, before a later native encounter tick can unload its first spawn. Leave stage2 footprint acquisition idempotent and every original guard/callback/actor/movement/deadline unchanged.",
+    "cleanup": "Use the same prior-forced-state map and existing fixture close; clear hook ownership when the exact fixture closes.",
+    "not_proposed": [
+      "No loaded replacement accepted into originalNativeBosses",
+      "No pre-UUID admission bypass",
+      "No wider room or loading footprint",
+      "No modified encounter activation, spawn, player movement, helper identity, custody, reward or native time",
+      "No production-source mutation"
+    ]
+  },
+  "limits": [
+    "The original snapshot does not contain a timestamped ticket acquisition/removal event or native unload stack. It establishes the object discontinuity, not every scheduling cause.",
+    "The synchronous home-gate controls contain no direct dungeon/boss unload operation; indirect native effects are not proved absent merely from textual source.",
+    "The generation-success hook is a source-supported candidate to close the retention window, not measured runtime proof of repair.",
+    "CORE's original log request failed and its actual NPC predicate is still unknown; Linux has a separate observed combat/altar geometry failure and is not assigned this explanation.",
+    "No patch, ref, runtime, original ZIP or additional original-log request was performed for this review."
+  ]
+}

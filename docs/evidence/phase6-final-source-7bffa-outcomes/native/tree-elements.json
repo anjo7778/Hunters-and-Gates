@@ -1,0 +1,242 @@
+[
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/core/retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "af9891a056f0af24a6b079eb4db040e35447ae28"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/core/retrieval-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e48986c65bafc3fc15fe4fda143e4100fd8a0954"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/core/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f11bd4f3dacdc54d26febff72d170dea68095a8b"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/native-modern/artifact-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "caf3e0c5e23028cf73014cfff5b8658e2bb8c544"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/native-modern/retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a678d5f8476cb7e89414d553e44cf3adbc820d39"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/native-modern/retrieval-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "575e0a123499d439ad06295a4600f454796155ad"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/native-modern/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f8c60cc86de953503a9cc6dfdeedc7abdb41a029"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-linux/altar-geometry.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5216cfe62f90eed4fc3e779db708b7d3f79152b3"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-linux/altar-geometry.original-context.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4201a0b1819c31a0d1dc8844f914ef6b65236ead"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-linux/artifact-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fc25e4dc69f97894f61dcf91e16457d74620140b"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-linux/combat-failure.original-context.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3286bfef2007fc1c6a78bf47bcb823dc6945354f"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-linux/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "aeb20a5b3ae0dde618a80d9d5be269dfef4b7162"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-linux/retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5fcfce3fb38691d4ce85b3e8cd8e55e218ac3a32"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-linux/retrieval-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d4037777b50cd7016f30adcce878bd8206e2eab7"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-linux/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "129a6b1071b8a73d326892f67131cc78174c73bf"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-windows/artifact-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f543cae2860971cd2bf1dd7318d60f5e3befc820"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-windows/literal-findings.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "62d08cfb21bfe4f8809c9dd95fbac88f291a7595"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-windows/native-spawn-guard.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "89beae326210fd217f56b578a8958dd416f0f228"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-windows/native-spawn-guard.original-context.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5f524882d69a874477089cfa6a72f77d40aaf3ab"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-windows/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "24345160e05a3e76a04f154a456ba42daf66d861"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-windows/retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "847feb6965bab32c2eeb386343bbfd2a096f6e80"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-windows/retrieval-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "601ed0c115abc61012e8fc905f2b35daa6757cd3"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-windows/source-lifetime-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ad8925de6858b588a5441a8b6c4677edadbf210a"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/preflight-windows/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "51cfccf3edd970120b9de2ed776a465d8f959e77"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/restart-linux/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4ac29b78af48e1b367fe6db356e41f1a70a809f1"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/restart-linux/retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6b5353b45249348126090c5ab55f0a78a7ad520b"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/restart-linux/retrieval-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3ee6a8bf554ea8a31589d34ef06dd6d374c9be00"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/restart-linux/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cbd0735c0f7bc3e08630aa3773fd396b8b5ce767"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/restart-windows/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c273522d93d8ae1bb057c056cd3113f96036cb6a"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/restart-windows/retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8bd635e1fc9b559e8feb51e6af33428d3ce56d51"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/restart-windows/retrieval-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0d7a2d3a5d8d1e6bbedf1629e21f9eaa385d9afc"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/restart-windows/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "52119b3a1efb55063beb0607902cc1cbbbe3c06d"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/seven-lane-summary.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "10dea7db59cc8f3d7756898e222b9cc1c67d6a72"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/six-lane-summary.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "be76ed69c67febff6b13f4e16ba5fd1f0baf5531"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/staff/literal-context-and-artifact-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "41a21c5adec76466e429f75d3b3e46d2df254064"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/staff/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8bc89b9e6c78f1bd84090bd52db6c4c93e3ca9c1"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/staff/retrieval-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9f6ff7e1d848881b1bb9630db7b4137ee0187944"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/staff/retrieval-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "42499b19ad9e9989f881b7c74d133d93015e7f04"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-7bffa-outcomes/native/staff/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7a33a462562f3c526f881595f05c1663b65420d2"
+  }
+]

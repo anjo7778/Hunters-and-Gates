@@ -1,0 +1,34 @@
+{
+  "schema": 2,
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "event_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "pull_request": 206,
+  "head_branch": "integration/phase6-native-closeout-20261204",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "run_event": "pull_request",
+  "workflow_path": ".github/workflows/powers.yml",
+  "helper_branch": "diagnostic/phase6-7bffa-npc-originals-20261204",
+  "observation_sources": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "72762d42e0120b09d013023c5249879dd668b4c2",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+    "tools/verify_god_acquisition.py": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+    "tools/verify_npc_aegis_acquisition.py": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+  },
+  "artifacts": [
+    {
+      "kind": "core",
+      "id": 15863950227,
+      "name": "huntersgates-test-results-a4ddbb22b94804cec30a58550c6896834d661e34",
+      "job_id": 145188923181,
+      "job_conclusion": "failure",
+      "size": 819935,
+      "sha256": "55d836010d25f48705c431c4d65ca91bd83df551a9bcd58a4d796543678447ba"
+    }
+  ]
+}

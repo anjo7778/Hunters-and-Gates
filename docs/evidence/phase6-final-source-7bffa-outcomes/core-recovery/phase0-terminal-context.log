@@ -1,0 +1,146 @@
+7,
+      97.58307781780647,
+      4262.9878429202045
+    ],
+    "body_removed": false,
+    "body_no_ai": false,
+    "drop_tick": 3991,
+    "drop_position": [
+      4111.706866891995,
+      97.5,
+      4263.257724657423
+    ],
+    "drop_removed": false,
+    "drop_alive": true,
+    "tick.eligible": true,
+    "last_recorded_native_call": "tick.target_alive",
+    "tick.discovery_present": true,
+    "tick.discovery_matches_expected": true,
+    "tick.issued": false,
+    "tick.services_present": true,
+    "tick.profile_present": true,
+    "tick.profile": {
+      "status": "ACTIVE",
+      "finder_matches": true,
+      "retirement_requested": false,
+      "operation": "RAIDING"
+    },
+    "tick.identity": true,
+    "tick.commerce_same_as_fixture": true,
+    "tick.actual_lot_at_commerce_return": false,
+    "tick.fixture_lot_at_commerce_return": false,
+    "tick.existing_authentic_cores": 0,
+    "tick.loaded_body_same_object": true,
+    "tick.loaded_body_present": true,
+    "tick.session_party_present": true,
+    "tick.session_party_matches_expected": true,
+    "tick.party_present": true,
+    "tick.party_matches_expected": true,
+    "tick.owner.entered": true,
+    "tick.owner.loaded_drop_same_object": true,
+    "tick.owner.loaded_drop_present": true,
+    "tick.owner.loaded_body_same_object": true,
+    "tick.owner.loaded_body_present": true,
+    "tick.owner.session_party_present": true,
+    "tick.owner.session_party_matches_expected": true,
+    "tick.owner.party_present": true,
+    "tick.owner.party_matches_expected": true,
+    "tick.owner.owner": "[UUID]",
+    "tick.query_bounds": [
+      4099.624655328656,
+      85.58307781780647,
+      4250.6878429082835,
+      4124.224655352498,
+      111.38307777012275,
+      4275.287842932125
+    ],
+    "tick.filtered_drop_count": 1,
+    "tick.selected_drop_same_object": true,
+    "tick.selected_drop_uuid": "[UUID]",
+    "tick.target": "[UUID]",
+    "tick.target_alive": true,
+    "native_tick_returned_normally": true,
+    "actual_lot_after": false,
+    "fixture_lot_after": false
+  }
+}
+[04Dec2026 16:44:14.565] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_PHASE0_TERMINAL {
+  "schema": 1,
+  "status": "diagnostic_only_original_guard_failed",
+  "scope": "First/last existing phase-0 wait returns; no current authority recheck",
+  "trigger": "post_discovery_deadline",
+  "frozen_guard_pass": false,
+  "original_bound_native_ticks": 4000,
+  "post_discovery_bound_evaluated_this_call": true,
+  "stage_tick": 2675,
+  "npc_phase": 0,
+  "home_game_time_at_failed_bound": 6675,
+  "elapsed_native_ticks": 4000,
+  "original_body": "[UUID]",
+  "original_drop": "[UUID]",
+  "core_pickup_tick": 0,
+  "last_scoped_portal_count": -1,
+  "last_navigation_tick": 2674,
+  "navigation_steps": 222,
+  "waits": [
+    {
+      "branch": "missing_core_lot",
+      "first": {
+        "homeGameTime": 2676,
+        "raidBodyTick": 2590,
+        "bodyX": 4111.607118965235,
+        "bodyY": 98.9768,
+        "bodyZ": 4262.418675889147,
+        "playerX": 4109.329834080303,
+        "playerY": 99.25,
+        "playerZ": 4260.013280772857,
+        "originalDropX": 4111.607118965235,
+        "originalDropY": 98.9768,
+        "originalDropZ": 4262.418675889147,
+        "scopedPortalCount": -1,
+        "corePickupTick": 0,
+        "portalQueryEvaluated": false
+      },
+      "observations": 3999,
+      "last": {
+        "homeGameTime": 6674,
+        "raidBodyTick": 6588,
+        "bodyX": 4111.706866891995,
+        "bodyY": 97.5,
+        "bodyZ": 4263.257724657423,
+        "playerX": 4109.329834080303,
+        "playerY": 99.25,
+        "playerZ": 4260.013280772857,
+        "originalDropX": 4111.706866891995,
+        "originalDropY": 97.5,
+        "originalDropZ": 4263.257724657423,
+        "scopedPortalCount": -1,
+        "corePickupTick": 0,
+        "portalQueryEvaluated": false
+      }
+    },
+    {
+      "branch": "empty_scoped_portal_query",
+      "first": {},
+      "observations": 0,
+      "last": {}
+    },
+    {
+      "branch": "bounded_party_movement_pending",
+      "first": {},
+      "observations": 0,
+      "last": {}
+    }
+  ]
+}
+[04Dec2026 16:44:14.601] [Server thread/INFO] [com.huntersandgates.test.TestHunters/]: HG_TEST_NATIVE_KEEPALIVE_REPLIES handled=1 source=actual_successful_outbound_packets
+[04Dec2026 16:44:14.821] [Server thread/ERROR] [com.huntersandgates.test.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition
+net.minecraft.gametest.framework.GameTestAssertException: Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=0.0/5672.8 attacks=108 hits=88 damage=4992.063720703125 attackEvents=0 canceledAttacks=0 incomingEvents=122 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=615.9906 removed=null nativeBodyLoaded=true
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests$Fixture.afterDrops(NativeSocietyNpcAegisAcquisitionGameTests.java:669) ~[%23129!/:?]
+	at TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.tick(NativeSocietyGodAcquisitionGameTests.java:488) ~[%23129!/:?]
+	at TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests.lambda$run$1(NativeSocietyNpcAegisAcquisitionGameTests.java:123) ~[%23129!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:133) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107) ~[neoforge-21.1.259.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?]
+	at java.base/java.util.concurr

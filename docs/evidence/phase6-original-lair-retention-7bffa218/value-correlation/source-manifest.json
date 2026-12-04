@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "original_lair_retention_frozen_source_candidate",
+  "base": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "base_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "size_bytes": 75821,
+      "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+      "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+      "mode": "100644",
+      "base_blob": null,
+      "size_bytes": 2015,
+      "sha256": "c7dd9993475c2af7ad9ffbf00b285cf55fd5cfe609a65e2b86e3763581b2b490",
+      "git_blob": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+      "mode": "100644",
+      "base_blob": null,
+      "size_bytes": 1038,
+      "sha256": "503f9ce46a06b9290c1463f943f8d539869e6453393e348029a5652b9fc43ba0",
+      "git_blob": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+      "mode": "100644",
+      "base_blob": null,
+      "size_bytes": 323,
+      "sha256": "85f701bb0841356d82ac49aef82253e7a9cbd7483caff0f3a93691adfe0dded2",
+      "git_blob": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "base_blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    }
+  ],
+  "patch": {
+    "size_bytes": 19095,
+    "sha256": "c7acc807546a7818e5ab4830caa66ce38d1cf6b148996019ba869a33f97a4c52",
+    "git_blob": "ca47bb7eb3cb30686081cea394819ceef3f47a97"
+  },
+  "scope": "Two existing GameTest files replaced, three GameTest-only files added; no source ref or native launch.",
+  "supersedes": {
+    "source": "f3bcee00315be92a2f0319419f58ee07916b08d2",
+    "patch": "8db9412c92bf830c21eeead8919861c89735cdf6",
+    "reason": "Replace newly-added saved-record reference equality with immutable exact generation/room values; original boss-object predicate remains unchanged."
+  },
+  "authored_delta": {
+    "size_bytes": 5341,
+    "sha256": "36d54445e92f7bdbd166e5d705aaa7a4f9c2bd97c56c7681ee773d1dc380e13b",
+    "git_blob": "781bad7cd443fda7cb8837197f148dbaf04684f9"
+  }
+}

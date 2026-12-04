@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kind": "original_terminal_job_log_retrieval_intent",
+  "state": "INTENT_PRESERVED_BEFORE_SINGLE_REQUEST",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "compatibility",
+  "requested_after_utc": "2026-12-04 17:40:36 UTC",
+  "owner": "phase6_ci_audit",
+  "registration_ledger": "b55655c2f3e64ad31afdd513880b588e5118dc87",
+  "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "run_id": 47375370655,
+  "run_attempt": 1,
+  "job_id": 145188922842,
+  "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "workflow": ".github/workflows/compatibility.yml",
+  "event": "pull_request",
+  "source_role": "merge",
+  "expected_executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "terminal_job_api_observed_at": "2026-12-04 17:40:21 UTC",
+  "terminal_job_api": {
+    "id": 145188922842,
+    "run_id": 47375370655,
+    "workflow_name": "Minecraft 1.21.1 NeoForge compatibility",
+    "head_branch": "integration/phase6-native-closeout-20261204",
+    "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370655",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWB8r6M8AAAAhze8l2g",
+    "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188922842",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370655/job/145188922842",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T16:23:22Z",
+    "started_at": "2026-12-04T17:36:10Z",
+    "completed_at": "2026-12-04T17:39:55Z",
+    "name": "compatibility",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-04T17:36:11Z",
+        "completed_at": "2026-12-04T17:36:12Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-04T17:36:12Z",
+        "completed_at": "2026-12-04T17:36:20Z"
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-04T17:36:20Z",
+        "completed_at": "2026-12-04T17:36:20Z"
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-04T17:36:20Z",
+        "completed_at": "2026-12-04T17:36:21Z"
+      },
+      {
+        "name": "Assemble source-only family PR contributions",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 5,
+        "started_at": "2026-12-04T17:36:21Z",
+        "completed_at": "2026-12-04T17:36:21Z"
+      },
+      {
+        "name": "Require current family sources",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-04T17:36:21Z",
+        "completed_at": "2026-12-04T17:36:22Z"
+      },
+      {
+        "name": "Validate definition and transaction regression tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-04T17:36:22Z",
+        "completed_at": "2026-12-04T17:38:31Z"
+      },
+      {
+        "name": "Boot, tick, save and stop a disposable NeoForge server",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-04T17:38:31Z",
+        "completed_at": "2026-12-04T17:39:49Z"
+      },
+      {
+        "name": "Publish test summary",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-04T17:39:49Z",
+        "completed_at": "2026-12-04T17:39:49Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-04T17:39:49Z",
+        "completed_at": "2026-12-04T17:39:50Z"
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-04T17:39:50Z",
+        "completed_at": "2026-12-04T17:39:51Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-04T17:39:51Z",
+        "completed_at": "2026-12-04T17:39:51Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-04T17:39:51Z",
+        "completed_at": "2026-12-04T17:39:51Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-04T17:39:51Z",
+        "completed_at": "2026-12-04T17:39:51Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188922842",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000008885,
+    "runner_name": "GitHub Actions 1000008885",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "retrieval": {
+    "tool": "github_fetch_workflow_job_logs",
+    "requests_before_this_intent": 0,
+    "authorized_requests": 1,
+    "retry": false,
+    "preserve_exact_decoded_utf8": true,
+    "preserve_BOMs": true
+  },
+  "original_zip_requests": 0,
+  "zip_owner": "root fixed final21 reader",
+  "native_acceptance": false
+}

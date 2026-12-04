@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15869068500,
+      "node_id": "MDg6QXJ0aWZhY3QxNTg2OTA2ODUwMA==",
+      "name": "neoforge-1.21.1-results-47375370655",
+      "size_in_bytes": 122693,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15869068500",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15869068500/zip",
+      "expired": false,
+      "digest": "sha256:387f962d989fb7ed4d9a129fd0a8769346ea52cc678280735627f237134ff9f9",
+      "created_at": "2026-12-04T17:39:50Z",
+      "updated_at": "2026-12-04T17:39:50Z",
+      "expires_at": "2026-12-11T17:39:49Z",
+      "workflow_run": {
+        "id": 47375370655,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "integration/phase6-native-closeout-20261204",
+        "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635"
+      }
+    }
+  ]
+}

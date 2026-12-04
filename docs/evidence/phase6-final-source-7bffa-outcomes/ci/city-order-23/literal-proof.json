@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "lane": "city-order-23",
+  "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "run_id": 47375370702,
+  "job_id": 145188923979,
+  "attempt": 1,
+  "terminal_job_conclusion": "success",
+  "original_log": {
+    "state": "present",
+    "git_blob": "b7b45b18c3317e6f4b3846e04325ab36c1f21b58",
+    "bytes": 745805,
+    "sha256": "975c6c6cecb73d076f1956da07a7dfffab12264e8d6f9516b976af9c52de9e49",
+    "retrieval_receipt_blob": "f3de6e16d8793688477ee03ac5fbf6150a1d72c0"
+  },
+  "literal_rows": [
+    {
+      "line": 35,
+      "text": "2026-12-04T17:02:52.0119746Z Uses: anjo7778/Hunters-and-Gates/.github/workflows/city-client.yml@refs/pull/206/merge (a4ddbb22b94804cec30a58550c6896834d661e34)"
+    },
+    {
+      "line": 36,
+      "text": "2026-12-04T17:02:52.0122823Z Complete job name: city-smoke / independent-city-orders (23)"
+    },
+    {
+      "line": 137,
+      "text": "2026-12-04T17:02:59.2215414Z a4ddbb22b94804cec30a58550c6896834d661e34"
+    },
+    {
+      "line": 1966,
+      "text": "2026-12-04T17:06:03.5216211Z [17:06:03] [Render thread/INFO] [co.hu.te.cl.RenderedCityTerrainAudit/]: City terrain audit: forward create actual independent world"
+    },
+    {
+      "line": 3264,
+      "text": "2026-12-04T17:08:55.1219249Z [17:08:55] [Render thread/INFO] [co.hu.te.cl.RenderedCityTerrainAudit/]: City terrain audit: reverse create actual independent world"
+    },
+    {
+      "line": 4205,
+      "text": "2026-12-04T17:11:07.6220464Z [17:11:07] [Render thread/INFO] [co.hu.te.cl.RenderedCityTerrainAudit/]: City terrain audit: compare both independent world generation orders"
+    },
+    {
+      "line": 4342,
+      "text": "2026-12-04T17:11:30.6230556Z [17:11:30] [Render thread/INFO] [co.hu.te.cl.RenderedCityTerrainAudit/]: HUNTERS_GATES_CITY_AUDIT_PASSED: seed 23, 467 checks, 6 screenshots, 196 ordered FULL requests"
+    },
+    {
+      "line": 4371,
+      "text": "2026-12-04T17:11:34.0622156Z Verified seed 23: two fresh normal worlds, reversed regional discovery, 98 matching full-height chunks, 196 explicit FULL requests and six actual screenshots."
+    },
+    {
+      "line": 4436,
+      "text": "2026-12-04T17:11:35.3012816Z SHA256 digest of uploaded artifact zip is 11f8f51f4608ebec431fca1c457f4bfb184255017cbc6fc09c10e196ff8f8ac4"
+    },
+    {
+      "line": 4438,
+      "text": "2026-12-04T17:11:35.7389456Z Artifact huntersgates-city-order-23-a4ddbb22b94804cec30a58550c6896834d661e34.zip successfully finalized. Artifact ID 15866290372"
+    },
+    {
+      "line": 4439,
+      "text": "2026-12-04T17:11:35.7390175Z Artifact huntersgates-city-order-23-a4ddbb22b94804cec30a58550c6896834d661e34 has been successfully uploaded! Final size is 2679692 bytes. Artifact ID is 15866290372"
+    }
+  ],
+  "interpretation": "The original rendered seed23 runtime reported467 checks,6 screenshots and196 ordered FULL requests. The unchanged original hosted strict verifier accepted two fresh normal worlds, reversed regional discovery and98 matching full-height chunks. These are original hosted observations; independent archive and all-image verification remain the fixed reader's scope.",
+  "artifact_from_original_upload_log": {
+    "id": 15866290372,
+    "name": "huntersgates-city-order-23-a4ddbb22b94804cec30a58550c6896834d661e34",
+    "size": 2679692,
+    "sha256": "11f8f51f4608ebec431fca1c457f4bfb184255017cbc6fc09c10e196ff8f8ac4",
+    "scope": "Hosted upload metadata only; root reader separately binds current API identity and bytes."
+  },
+  "limits": {
+    "original_zip_requested": false,
+    "independent_replay": false,
+    "manual_visual_review": false,
+    "new_native_execution": false,
+    "overall_phase6_qualified": false
+  }
+}

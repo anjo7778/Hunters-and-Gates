@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "kind": "seven-terminal-native-lane-original-log-custody",
+  "source_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "merge_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "lanes": [
+    {
+      "lane": "core",
+      "run_id": 47375370702,
+      "job_id": 145188923181,
+      "run_attempt": 1,
+      "source_role": "merge",
+      "expected_checkout_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "conclusion": "failure",
+      "original_log_request_count": 1,
+      "intent_blob": "af9891a056f0af24a6b079eb4db040e35447ae28",
+      "terminal_metadata_blob": "f11bd4f3dacdc54d26febff72d170dea68095a8b",
+      "original_log": {
+        "state": "retrieval_failed",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": "e48986c65bafc3fc15fe4fda143e4100fd8a0954"
+      },
+      "supporting_blobs": []
+    },
+    {
+      "lane": "staff",
+      "run_id": 47375370702,
+      "job_id": 145188923955,
+      "run_attempt": 1,
+      "source_role": "merge",
+      "expected_checkout_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "conclusion": "success",
+      "original_log_request_count": 1,
+      "intent_blob": "9f6ff7e1d848881b1bb9630db7b4137ee0187944",
+      "terminal_metadata_blob": "7a33a462562f3c526f881595f05c1663b65420d2",
+      "original_log": {
+        "state": "present",
+        "git_blob": "8bc89b9e6c78f1bd84090bd52db6c4c93e3ca9c1",
+        "bytes": 249786,
+        "sha256": "74d3fe61ce9ea774ff26b21b40e53b3d1236c22a09c6ea3f83d5f1dabb5eeef5",
+        "retrieval_receipt_blob": "42499b19ad9e9989f881b7c74d133d93015e7f04"
+      },
+      "supporting_blobs": []
+    },
+    {
+      "lane": "native-modern",
+      "run_id": 47375370702,
+      "job_id": 145188923993,
+      "run_attempt": 1,
+      "source_role": "merge",
+      "expected_checkout_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "conclusion": "success",
+      "original_log_request_count": 1,
+      "intent_blob": "a678d5f8476cb7e89414d553e44cf3adbc820d39",
+      "terminal_metadata_blob": "f8c60cc86de953503a9cc6dfdeedc7abdb41a029",
+      "original_log": {
+        "state": "retrieval_failed",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": "575e0a123499d439ad06295a4600f454796155ad"
+      },
+      "supporting_blobs": []
+    },
+    {
+      "lane": "preflight-linux",
+      "run_id": 47375370476,
+      "job_id": 145188921829,
+      "run_attempt": 1,
+      "source_role": "head",
+      "expected_checkout_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "conclusion": "failure",
+      "original_log_request_count": 1,
+      "intent_blob": "5fcfce3fb38691d4ce85b3e8cd8e55e218ac3a32",
+      "terminal_metadata_blob": "129a6b1071b8a73d326892f67131cc78174c73bf",
+      "original_log": {
+        "state": "present",
+        "git_blob": "aeb20a5b3ae0dde618a80d9d5be269dfef4b7162",
+        "bytes": 707286,
+        "sha256": "6b67e248a0020a763e3919d2926d9a66e0418cdbc63348541ead83e76c1e793b",
+        "retrieval_receipt_blob": "d4037777b50cd7016f30adcce878bd8206e2eab7"
+      },
+      "supporting_blobs": [
+        {
+          "path": "altar-geometry.derived.json",
+          "size_bytes": 2123,
+          "sha256": "c737992c828391fa8bae3d8c9add3a928bce3cb7b8ac1e3da16280e7dbe2bb3c",
+          "git_blob": "5216cfe62f90eed4fc3e779db708b7d3f79152b3"
+        },
+        {
+          "path": "altar-geometry.original-context.log",
+          "size_bytes": 5506,
+          "sha256": "6394780eb98ade4befe65a22857a9611f627608f2e56eb098df31885cb5aa02c",
+          "git_blob": "4201a0b1819c31a0d1dc8844f914ef6b65236ead"
+        },
+        {
+          "path": "combat-failure.original-context.log",
+          "size_bytes": 8388,
+          "sha256": "042aa2106fadac9498dc4ffdaefd36bb24d268cf7173eea458a9a0a9177ed0df",
+          "git_blob": "3286bfef2007fc1c6a78bf47bcb823dc6945354f"
+        },
+        {
+          "path": "artifact-metadata.json",
+          "size_bytes": 2032,
+          "sha256": "9c06d2dede8c4d077305f9779437b73545da0638bb5853a54e13428b85fc5dfe",
+          "git_blob": "fc25e4dc69f97894f61dcf91e16457d74620140b"
+        }
+      ]
+    },
+    {
+      "lane": "preflight-windows",
+      "run_id": 47375370476,
+      "job_id": 145188921449,
+      "run_attempt": 1,
+      "source_role": "head",
+      "expected_checkout_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "conclusion": "failure",
+      "original_log_request_count": 1,
+      "intent_blob": "847feb6965bab32c2eeb386343bbfd2a096f6e80",
+      "terminal_metadata_blob": "51cfccf3edd970120b9de2ed776a465d8f959e77",
+      "original_log": {
+        "state": "present",
+        "git_blob": "24345160e05a3e76a04f154a456ba42daf66d861",
+        "bytes": 499987,
+        "sha256": "9c46efc51118ff8cac97cc916aea892207057506f00bf5fb3e1cf255b2c86762",
+        "retrieval_receipt_blob": "601ed0c115abc61012e8fc905f2b35daa6757cd3"
+      },
+      "supporting_blobs": [
+        {
+          "path": "native-spawn-guard.derived.json",
+          "size_bytes": 2490,
+          "sha256": "58dc1b370c383dcb8985a6f583f085d00b6d475462d9c15762cbd22499f61351",
+          "git_blob": "89beae326210fd217f56b578a8958dd416f0f228"
+        },
+        {
+          "path": "native-spawn-guard.original-context.log",
+          "size_bytes": 9695,
+          "sha256": "ffed8d2465c8cb4e8c60b1d2a75f30bd41b99db2a067a04cfbce4a38bff82caf",
+          "git_blob": "5f524882d69a874477089cfa6a72f77d40aaf3ab"
+        },
+        {
+          "path": "literal-findings.json",
+          "size_bytes": 6755,
+          "sha256": "d4d2a35cf45c5a24642a2bced8cf084e7418da2e315f0376a0227f0e820fd2a2",
+          "git_blob": "62d08cfb21bfe4f8809c9dd95fbac88f291a7595"
+        },
+        {
+          "path": "artifact-metadata.json",
+          "size_bytes": 1097,
+          "sha256": "32e2c2de39584af3bf6a10c0a46a312983ce5ad853dec6afd9ed38d54a4485f0",
+          "git_blob": "f543cae2860971cd2bf1dd7318d60f5e3befc820"
+        }
+      ]
+    },
+    {
+      "lane": "restart-linux",
+      "run_id": 47375370718,
+      "job_id": 145188922438,
+      "run_attempt": 1,
+      "source_role": "head",
+      "expected_checkout_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "conclusion": "success",
+      "original_log_request_count": 1,
+      "intent_blob": "6b5353b45249348126090c5ab55f0a78a7ad520b",
+      "terminal_metadata_blob": "cbd0735c0f7bc3e08630aa3773fd396b8b5ce767",
+      "original_log": {
+        "state": "present",
+        "git_blob": "4ac29b78af48e1b367fe6db356e41f1a70a809f1",
+        "bytes": 81432,
+        "sha256": "dde50f9f0d8445a325a1f0e52fb54895db3fd4ea7f2fa38cc3e9e8ea972253c1",
+        "retrieval_receipt_blob": "3ee6a8bf554ea8a31589d34ef06dd6d374c9be00"
+      },
+      "supporting_blobs": []
+    },
+    {
+      "lane": "restart-windows",
+      "run_id": 47375370718,
+      "job_id": 145188922772,
+      "run_attempt": 1,
+      "source_role": "head",
+      "expected_checkout_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "conclusion": "success",
+      "original_log_request_count": 1,
+      "intent_blob": "8bd635e1fc9b559e8feb51e6af33428d3ce56d51",
+      "terminal_metadata_blob": "52119b3a1efb55063beb0607902cc1cbbbe3c06d",
+      "original_log": {
+        "state": "present",
+        "git_blob": "c273522d93d8ae1bb057c056cd3113f96036cb6a",
+        "bytes": 85487,
+        "sha256": "ad6567d1bd003c83ae7b6f1710ecb8d7ccea858abcca4fd0d56beac986e5b70b",
+        "retrieval_receipt_blob": "0d7a2d3a5d8d1e6bbedf1629e21f9eaa385d9afc"
+      },
+      "supporting_blobs": []
+    }
+  ],
+  "limits": [
+    "This is the completed seven-lane original-log custody record. It does not qualify source7bffa or assert completion of all21 gates.",
+    "CORE and native-modern each returned Transport closed on their sole original-log request. Their exact responses are preserved; no retry was made. Modern's hosted job success remains distinct from retrieval failure.",
+    "Each of the five present logs is the verbatim tool-decoded UTF-8 string, including its leading BOM. Git and SHA256 identities were verified after upload/readback.",
+    "No original ZIP was requested by this owner. Hosted log/step success and artifact metadata are not independent XML, image, raw-world or source-manifest replay.",
+    "Root separately recovered the failed CORE artifact. That independent artifact evidence does not replace or relabel its failed Actions-log retrieval.",
+    "Windows original-boss reference discontinuity, Linux finite-combat altar geometry and CORE phase0 custody failure remain distinct. The current source has three failed native lanes."
+  ],
+  "status": "all-seven-terminal-original-log-attempts-preserved",
+  "counts": {
+    "lanes": 7,
+    "success": 4,
+    "failure": 3,
+    "original_logs_present": 5,
+    "original_log_retrieval_failed": 2,
+    "original_log_requests": 7,
+    "original_zip_requests": 0
+  },
+  "modern_artifact_metadata_blob": "caf3e0c5e23028cf73014cfff5b8658e2bb8c544"
+}

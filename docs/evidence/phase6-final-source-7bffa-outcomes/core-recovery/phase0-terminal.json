@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only_original_guard_failed",
+  "scope": "First/last existing phase-0 wait returns; no current authority recheck",
+  "trigger": "post_discovery_deadline",
+  "frozen_guard_pass": false,
+  "original_bound_native_ticks": 4000,
+  "post_discovery_bound_evaluated_this_call": true,
+  "stage_tick": 2675,
+  "npc_phase": 0,
+  "home_game_time_at_failed_bound": 6675,
+  "elapsed_native_ticks": 4000,
+  "original_body": "[UUID]",
+  "original_drop": "[UUID]",
+  "core_pickup_tick": 0,
+  "last_scoped_portal_count": -1,
+  "last_navigation_tick": 2674,
+  "navigation_steps": 222,
+  "waits": [
+    {
+      "branch": "missing_core_lot",
+      "first": {
+        "homeGameTime": 2676,
+        "raidBodyTick": 2590,
+        "bodyX": 4111.607118965235,
+        "bodyY": 98.9768,
+        "bodyZ": 4262.418675889147,
+        "playerX": 4109.329834080303,
+        "playerY": 99.25,
+        "playerZ": 4260.013280772857,
+        "originalDropX": 4111.607118965235,
+        "originalDropY": 98.9768,
+        "originalDropZ": 4262.418675889147,
+        "scopedPortalCount": -1,
+        "corePickupTick": 0,
+        "portalQueryEvaluated": false
+      },
+      "observations": 3999,
+      "last": {
+        "homeGameTime": 6674,
+        "raidBodyTick": 6588,
+        "bodyX": 4111.706866891995,
+        "bodyY": 97.5,
+        "bodyZ": 4263.257724657423,
+        "playerX": 4109.329834080303,
+        "playerY": 99.25,
+        "playerZ": 4260.013280772857,
+        "originalDropX": 4111.706866891995,
+        "originalDropY": 97.5,
+        "originalDropZ": 4263.257724657423,
+        "scopedPortalCount": -1,
+        "corePickupTick": 0,
+        "portalQueryEvaluated": false
+      }
+    },
+    {
+      "branch": "empty_scoped_portal_query",
+      "first": {},
+      "observations": 0,
+      "last": {}
+    },
+    {
+      "branch": "bounded_party_movement_pending",
+      "first": {},
+      "observations": 0,
+      "last": {}
+    }
+  ]
+}

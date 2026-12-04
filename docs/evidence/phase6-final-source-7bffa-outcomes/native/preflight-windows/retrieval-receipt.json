@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "kind": "phase6-final21-original-actions-log-custody",
+  "lane": "preflight-windows",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370476,
+  "job_id": 145188921449,
+  "run_attempt": 1,
+  "job_name": "windows-workshop-qualification",
+  "job_conclusion": "failure",
+  "checkout_role": "head",
+  "event_head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "actual_checkout_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "actual_checkout_proof": {
+    "log_lines": [
+      175,
+      176
+    ],
+    "kind": "Literal checkout action git log -1 --format=%H output"
+  },
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "source_tree_scope": "Source binding80e35 plus actual hosted Windows result source_tree line2982; full archive source closure remains pending root inspection.",
+  "intent_blob": "847feb6965bab32c2eeb386343bbfd2a096f6e80",
+  "terminal_metadata_blob": "51cfccf3edd970120b9de2ed776a465d8f959e77",
+  "request_started_at_utc": "2026-12-04 16:42:46 UTC",
+  "request_finished_at_utc": "2026-12-04 16:42:47 UTC",
+  "original_log_request_count": 1,
+  "request_tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "request_args": {
+    "repo_full_name": "anjo7778/Hunters-and-Gates",
+    "job_id": 145188921449
+  },
+  "outcome": "present",
+  "original_log": {
+    "git_blob": "24345160e05a3e76a04f154a456ba42daf66d861",
+    "bytes": 499987,
+    "sha256": "9c46efc51118ff8cac97cc916aea892207057506f00bf5fb3e1cf255b2c86762"
+  },
+  "decoded_field": "structuredContent.content",
+  "preservation": {
+    "verbatim_utf8_string": true,
+    "leading_bom": true,
+    "total_uFEFF": 1,
+    "newlines_or_ansi_changed": false,
+    "full_github_blob_readback_equal": true,
+    "computed_git_sha_matches_create_and_readback": true,
+    "computed_sha256_matches_readback": true,
+    "limits": "Exact UTF-8 encoding of the tool-decoded original log, not a claim about transport framing."
+  },
+  "artifact_metadata_only": {
+    "id": 15863716401,
+    "name": "phase6-workshop-windows-7bffa218beb0731a061711d7f33fb78bca28f635",
+    "size_in_bytes": 299918,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15863716401",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15863716401/zip",
+    "expired": false,
+    "created_at": "2026-12-04T16:41:32Z",
+    "expires_at": "2026-12-11T16:41:32Z",
+    "updated_at": "2026-12-04T16:41:32Z",
+    "digest": "sha256:87fd7becfebfad666beb9eb573e9260f1c78ac24c09d8d2b71dd3ba8ce016e2f",
+    "workflow_run": {
+      "id": 47375370476,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635"
+    }
+  },
+  "supporting_blobs": [
+    {
+      "path": "native-spawn-guard.derived.json",
+      "size_bytes": 2490,
+      "sha256": "58dc1b370c383dcb8985a6f583f085d00b6d475462d9c15762cbd22499f61351",
+      "git_blob": "89beae326210fd217f56b578a8958dd416f0f228"
+    },
+    {
+      "path": "native-spawn-guard.original-context.log",
+      "size_bytes": 9695,
+      "sha256": "ffed8d2465c8cb4e8c60b1d2a75f30bd41b99db2a067a04cfbce4a38bff82caf",
+      "git_blob": "5f524882d69a874477089cfa6a72f77d40aaf3ab"
+    },
+    {
+      "path": "literal-findings.json",
+      "size_bytes": 6755,
+      "sha256": "d4d2a35cf45c5a24642a2bced8cf084e7418da2e315f0376a0227f0e820fd2a2",
+      "git_blob": "62d08cfb21bfe4f8809c9dd95fbac88f291a7595"
+    },
+    {
+      "path": "artifact-metadata.json",
+      "size_bytes": 1097,
+      "sha256": "32e2c2de39584af3bf6a10c0a46a312983ce5ad853dec6afd9ed38d54a4485f0",
+      "git_blob": "f543cae2860971cd2bf1dd7318d60f5e3befc820"
+    }
+  ],
+  "original_zip_requests_by_this_owner": 0,
+  "local_jvm_or_native_execution": false,
+  "rerun_cancel_ref_source_actions": false
+}

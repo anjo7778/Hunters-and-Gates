@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "kind": "original_lair_retention_source_preservation_and_ownership",
+  "status": "static_checks_complete_runtime_pending",
+  "base": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "patch": {
+    "size_bytes": 17938,
+    "sha256": "cf30a74f9aa75e945f4a4b7c0bac1520389be90269209294d42f6294fb12f314",
+    "git_blob": "8db9412c92bf830c21eeead8919861c89735cdf6"
+  },
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "base": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "size_bytes": 74675,
+      "sha256": "795398f47362a05a3d41ba0854bb097aa309f56f4fc0b484cecdcb457bf15955",
+      "git_blob": "f3bcee00315be92a2f0319419f58ee07916b08d2",
+      "hunks": 9,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+      "base": null,
+      "size_bytes": 2015,
+      "sha256": "c7dd9993475c2af7ad9ffbf00b285cf55fd5cfe609a65e2b86e3763581b2b490",
+      "git_blob": "a344e73f26b99f8367581d9a7eb521d31655a6ab",
+      "hunks": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+      "base": null,
+      "size_bytes": 1038,
+      "sha256": "503f9ce46a06b9290c1463f943f8d539869e6453393e348029a5652b9fc43ba0",
+      "git_blob": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd",
+      "hunks": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+      "base": null,
+      "size_bytes": 323,
+      "sha256": "85f701bb0841356d82ac49aef82253e7a9cbd7483caff0f3a93691adfe0dded2",
+      "git_blob": "f296cc31dd381707500a6f7abd2eaefb2ab124ca",
+      "hunks": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "base": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212",
+      "hunks": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    }
+  ],
+  "whole_author_edit_reversal_exact": true,
+  "unchanged": [
+    "NPC72762d42 including readyForBoss, navigation, negative controls, collection and combat",
+    "Original God stage2 generation/entry predicate, 1800 bound, deposit/room/encounter guards and force loop (only stored callback error plus exact retained-reference assertion added)",
+    "Complete original stage3 tracked-body and eight-part original-object/provenance/full-health guard and finally reporting",
+    "Original force map, 16-ticket refusal, prior-forced-state flag, setChunkForced/getChunk calls and cleanup",
+    "All production, build, verifier, workflow, pins, actor/movement/AI/health, loot/custody, tick and wall limits"
+  ],
+  "event_binding": {
+    "target": "com.huntersandgates.equipment.NativeExpansionOutcrops.generated",
+    "injection": "TAIL",
+    "require": 1,
+    "server_thread": "Assert original held server.isSameThread() before force",
+    "scope": "Static registration is armed only after this exact fresh Fixture.prepare and passive observer setup; only identical gate object with successful native GenerationResult is consumed",
+    "entrant": "Exactly one existing Collection entry must be the identical held TestHunters player, on the same server",
+    "native_instance": "Existing saved instance looked up by the successful original result UUID; matchesGeneration checks id/seed/effective level/room count/start/exit/not-completed; same original dimension/dungeon/participant set required",
+    "room": "Identical LAIR id/structure/role filter used by original stage2; exactly one original placed room; later instance and room references must be identical",
+    "retention": "Only that room's inclusive min/max chunk range passes through original virtual force(); NPC override still records peak and original map owns tickets",
+    "registration_cleanup": "Consume before force (no reentrant second acquisition); RuntimeException retained and rethrown inside original stage2 tick/close boundary; close clears any outstanding registration before closed guard and drops new retained refs",
+    "failure_limit": "No fatal Error recovery is claimed. Consumed static registration remains cleared if an Error propagates."
+  },
+  "ownership_checks": {
+    "observed_windows_bounds": {
+      "min": [
+        4072,
+        96,
+        3949
+      ],
+      "max": [
+        4102,
+        109,
+        3979
+      ],
+      "chunk_x": [
+        254,
+        256
+      ],
+      "chunk_z": [
+        246,
+        248
+      ],
+      "count": 9
+    },
+    "unchanged_ticket_cap": 16,
+    "prior_forced_flag_used": true,
+    "selected_room_only": true,
+    "reloaded_boss_substitute_accepted": false,
+    "pre_uuid_observer_unchanged": true,
+    "early_fields_do_not_replace_stage2_instance_lair_encounter": true,
+    "npc_navigation": "readyForBoss only adds original entry pins; releaseOldNavigationTickets is reached after stage2 sets lair and retains every lair chunk, so it does not remove the new earlier room ownership"
+  },
+  "optional_profile": {
+    "build_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+    "existing_exclusion": "**/NativeSociety*GameTests.java",
+    "excluded_files": [
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java"
+    ],
+    "new_mixin_declares_no_test": true,
+    "required_mods": [
+      "hunter_society",
+      "slrdungeons"
+    ],
+    "plugin_imports_only": [
+      "java.util",
+      "org.objectweb.asm.tree.ClassNode",
+      "org.spongepowered.asm.mixin.extensibility"
+    ],
+    "plugin_properties": [
+      "huntersgates.godAcquisition",
+      "huntersgates.npcAegisAcquisition"
+    ],
+    "no_build_or_provider_filter_change": true,
+    "scope": "Compile exclusion prevents an absent God fixture reference; requiredMods prevents loading the absent mixin; literal plugin strings do not link Society fixture classes. Actual compile and missing-Society runtime gates remain required."
+  },
+  "receipt": {
+    "marker": "HG_GOD_ORIGINAL_LAIR_RETAINED",
+    "max_chars": 8192,
+    "max_line_chars": 512,
+    "max_selected_chunks": 16,
+    "max_held_original_boss_rows": 8,
+    "count_omissions": true,
+    "cached_clock_fields_only": true,
+    "world_or_boss_lookup_for_reporting": false,
+    "serialization_failure_changes_retention": false,
+    "collector": "Unchanged powers f66285 NPC collector retains a 2 MiB tail and omits lines above1024 chars; UUID scrubbing and possible tail omission remain explicit.",
+    "static_size_control": {
+      "serializer": "V8 JSON.stringify pretty 2 spaces, not Gson execution",
+      "bytes": 4225,
+      "max_line_chars": 127,
+      "passes": true,
+      "scope": "Conservative finite sixteen-chunk/eight-held-body example only. Actual Java cap is authoritative."
+    }
+  },
+  "source_cause_limits": [
+    "Current Windows payload proves same UUID/provenance but an unloaded original object and a distinct loadedFromDisk body; it does not timestamp the responsible ticket-removal stack.",
+    "This correction moves the already required same-room pinning earlier, before stage2 readiness waits, and preserves the guard that rejects replacements. It is not a measured cure or qualification.",
+    "TAIL preserves all original first-party outcrop placement and its catch behavior before fixture retention, then returns to the same native generation caller. HEAD would pin before that original callback's placement work. No claim is made that TAIL precedes every possible earlier nested task or already observed native spawn.",
+    "No local Java/JVM/Mixin/Gradle execution or native runtime control was performed."
+  ],
+  "exact_regions": [
+    {
+      "label": "stage3",
+      "size_bytes": 2532,
+      "sha256": "9fba2d11524c11f1c976d25952a482b0bca049b56790a6a717ec43f4d01454d6",
+      "git_blob": "ad470de9d40fe9504105d3a2168a63e94b1d2b7f",
+      "unchanged": true
+    },
+    {
+      "label": "observers",
+      "size_bytes": 4370,
+      "sha256": "62cf6d9f1089a89eea18e08d0873d1a49e0eb13e3c0fd2f5da1c959e81ab848d",
+      "git_blob": "23871966ab36143c697639823f52b658cb3bc11a",
+      "unchanged": true
+    },
+    {
+      "label": "force_and_rule",
+      "size_bytes": 744,
+      "sha256": "47fbd1281f1434d762f6932074370300b9afd969bea2701de08b9d6fa0a41b91",
+      "git_blob": "c73a064dc3e586f7c9cbcb6338ac933b0e8c892b",
+      "unchanged": true
+    }
+  ]
+}

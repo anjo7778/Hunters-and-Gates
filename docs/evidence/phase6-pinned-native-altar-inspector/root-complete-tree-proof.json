@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "root_static_class_inspector_full_tree_review",
+  "status": "clear_unlaunched",
+  "commit": "2401cce4e9bb85a6d71089531f6370f630c2f0b2",
+  "tree": "14e02c3cad883e2b87eced0be3e58249d75c8771",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "source_plan": "e6b05f5f4ee77fc0ec6a3181bd7825fe9104af8f",
+  "leaf_count": 7501,
+  "directory_count": 941,
+  "full_recursive_leaves_exact": true,
+  "all_directory_and_root_hashes_recomputed_and_exact": true,
+  "preserved_parent_leaves": 7500,
+  "only_added_path": {
+    "path": ".github/workflows/phase6-native-altar-class-inspection.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a7184191c62b8efead5b3d7c1afa92c35e7fa36e"
+  },
+  "embedded_script_exact": true,
+  "embedded_spec_exact": true,
+  "script_review": "Read complete fixed-input Python and workflow. Exact pinned source lock/JAR; fixed two class members with selected CRC/hash, full input retained90days; source-clean static hosted JDK21 javap only; original Actions log/ZIP endpoints absent; fixed max sizes/time/output with explicit incomplete reports. No gameplay or acceptance claim.",
+  "limits": "Compilation/native runs remain pending for any separate source fix; root has not executed this helper or a local JVM.",
+  "content_peer": "546b8b14654bc3ec6e351c43c8ab7936306aaaa6",
+  "tree_peer": "pending"
+}

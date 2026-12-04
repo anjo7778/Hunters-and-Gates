@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "kind": "pinned_native_source_recovery_map",
+  "scope": "Read-only input identification from already saved Git metadata/source; no original log/ZIP/JAR download, native execution or new class extraction.",
+  "source_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "lock": {
+    "path": "pack.lock.json",
+    "size_bytes": 5864,
+    "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+    "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+  },
+  "primary": {
+    "jar": {
+      "name": "[SLR] Dungeon Expansion",
+      "projectID": 1679201,
+      "fileID": 9144852,
+      "filename": "slrdungeons-0.34.1-beta.jar",
+      "url": "https://edge.forgecdn.net/files/9144/852/slrdungeons-0.34.1-beta.jar",
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "size": 89310737,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/solocraft-dungeon-expansion"
+    },
+    "owner": "fr.saruki.slrdungeons.dungeon.DivineAltars",
+    "member": "fr/saruki/slrdungeons/dungeon/DivineAltars.class",
+    "complete_class_computed_identity": {
+      "bytes": 37775,
+      "git_blob": "890e693272f7beb75ec7090a847f016a97a4d45c",
+      "sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff"
+    },
+    "complete_class_identity_provenance": "Prior exact-pinned-JAR source receipt f9258db9420274dc38cd11428e4e09a5f9c23181. Its computed Git identity is not an uploaded class blob; a single known immutable Git lookup returned404 and was not retried.",
+    "recoverable_published_pin": true,
+    "already_uploaded_complete_class": false,
+    "retained_selection": {
+      "path": "docs/evidence/phase6-npc-altar-recheck-5104bac2/DivineAltars.selected-bytecode.txt",
+      "size_bytes": 42227,
+      "sha256": "d581b1c19489d7fb877c02e1a5f54a34e2c57d17c44a57810a51d211e27b5bf0",
+      "git_blob": "a2b7b75dc2a80493d7ff526214d7a2975ef9a5a6"
+    },
+    "missing_method": "findSpot(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;",
+    "extraction_requirement": "Verify full original JAR byte size/SHA256 against lock, exact member CRC/size/SHA256 against prior class identity, then retain the complete class and inspect the omitted method without invoking donor code. The retained spawnSet selection supplies only its call and four±7 offsets."
+  },
+  "movement_inputs": {
+    "boss": {
+      "jar_filename": "slrdungeons-0.34.1-beta.jar",
+      "jar_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "member": "fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class",
+      "complete_class_identity": null,
+      "availability": "Owner is bound by exact NPC source and DivineAltars descriptors. No existing full-class size/hash/body located in the fresh7500-leaf source tree; any extraction must compute and retain its actual identity before method claims.",
+      "investigation_scope": "Read actual movement/AI/hurt/knockback overrides and only their concrete referenced owners; do not infer whether any particular native callback moved this original boss."
+    },
+    "original_helper": {
+      "jar": {
+        "name": "Solo Leveling: Reawakening [SLR]",
+        "projectID": 1003429,
+        "fileID": 8845406,
+        "filename": "SLR1.3.3.jar",
+        "url": "https://edge.forgecdn.net/files/8845/406/SLR1.3.3.jar",
+        "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+        "size": 42573194,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/solo-craft-reawakening"
+      },
+      "member": "net/solocraft/entity/HunterEntity.class",
+      "complete_class_identity": null,
+      "source_binding": {
+        "blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+        "import_line": 77,
+        "body_declaration_line": 167
+      },
+      "ordinary_attack_owner": "net/minecraft/world/entity/Mob.doHurtTarget",
+      "attack_owner_proof": {
+        "source_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+        "lines": [
+          193,
+          197
+        ],
+        "actual_invocations": [
+          585,
+          607
+        ]
+      },
+      "native_minecraft_sources": {
+        "minecraft": "1.21.1",
+        "neoforge": "21.1.259",
+        "needed_members": [
+          "net/minecraft/world/entity/Mob.java",
+          "net/minecraft/world/entity/LivingEntity.java"
+        ],
+        "verified_complete_source_container": null,
+        "scope": "Do not substitute a guessed source archive/hash for the exact patched runtime's member."
+      }
+    },
+    "society_movement_already_retained": {
+      "jar": {
+        "name": "SLR | Solo Leveling: Hunter Society",
+        "projectID": 1686831,
+        "fileID": 9083180,
+        "filename": "SLHS-1.0.11.jar",
+        "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar",
+        "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "size": 2664252,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/slr-solo-leveling-hunter-society"
+      },
+      "original_audit_run": 47231629593,
+      "original_audit_job": 144699933203,
+      "original_audit_artifact": {
+        "id": 15788830384,
+        "bytes": 153604,
+        "sha256": "a24c4b52d19722f813c324f680ae47b2f9fcf7548b4ae567dc3ceb34cf81a6ba",
+        "request": "No request required or performed; complete class and disassembly are already saved in the repository."
+      },
+      "report_blob": "46ed373d671355ad43eb70518737e58321316c4b",
+      "class": {
+        "size": 56663,
+        "sha256": "068aaf60290f2b539bfc2ec8f09d3f4654a7b6391c8d331c6b3ca01fb7a90f90",
+        "git_blob": "1162c6fbabd49ac2e74d027e1dce8eb8f680b56b"
+      },
+      "member": "com/nexshey/huntersociety/combat/HunterCombatMovementManager.class",
+      "class_repository_path": "docs/evidence/phase6-native-roll-audit-f3185bd4/com__nexshey__huntersociety__combat__HunterCombatMovementManager.class",
+      "disassembly": {
+        "size": 368135,
+        "sha256": "ea25e277cf9171a3adad3f51252cd7b4ca8cc6fd8596ac06c6a5d2336941c625",
+        "git_blob": "a242e5c0ea7949d5d5ebe4a5609e778d4b9999a5"
+      },
+      "disassembly_repository_path": "docs/evidence/phase6-native-roll-audit-f3185bd4/com__nexshey__huntersociety__combat__HunterCombatMovementManager.javap.txt",
+      "availability": "Both exact class and complete original javap are present as blob entries in the fresh actual a4dd tree. Identities here are the original hosted audit's retained hashes; this task rehashed the report and checked both actual tree entries, without refetching native originals.",
+      "interpretation_limit": "This is Society helper movement. It is not the missing Dungeons boss class/findSpot body and does not by itself establish what moved the boss."
+    }
+  },
+  "alpha1_container_assessment": {
+    "receipt": {
+      "path": "docs/verification/sans-0.6.0-alpha.1.json",
+      "size_bytes": 679159,
+      "sha256": "1a92064bbc9888cbc336a59e8d5e664981effa9e31d0cfb80471018ab095cdf1",
+      "git_blob": "8e023056d763d3365bd55ef45152405c6c4326d9"
+    },
+    "source_sha": "afc794a1a461afb365ed6c3cde3124da83328d0f",
+    "public_first_party": {
+      "name": "Hunters & Gates powers",
+      "repository": "anjo7778/Hunters-and-Gates",
+      "modId": "huntersgates",
+      "version": "0.6.0-alpha.1",
+      "tag": "huntersgates-v0.6.0-alpha.1",
+      "filename": "huntersgates-0.6.0-alpha.1.jar",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.6.0-alpha.1/huntersgates-0.6.0-alpha.1.jar",
+      "size": 16887087,
+      "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+      "side": "both"
+    },
+    "recorded_outer_verification": {
+      "strict_bundle": "passed",
+      "source_version_checksum_size": "passed",
+      "public_jar_and_checksum_equal_release_ci_bytes": true,
+      "outer_sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+      "outer_size": 16887087,
+      "outer_entries": 1691,
+      "outer_classes": 1505,
+      "production_test_instrumentation_absent": true,
+      "excluded_test_source_types": 245,
+      "provider": {
+        "path": "META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+        "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+        "mod_id": "wukong",
+        "group": "com.p1nero.wukong",
+        "artifact": "wukong-native-staff",
+        "version": "1.0.0-neoforge-staff-port.1",
+        "source_repository": "https://github.com/genkiproject/WukongCompact",
+        "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+        "sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+        "size": 5685075,
+        "classes": 77,
+        "assets": 284,
+        "repaired_assets": 1,
+        "license": "LGPL-2.1-only",
+        "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+        "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+      },
+      "sources": {
+        "path": "META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+        "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+        "version": "1.0.0-neoforge-staff-port.1",
+        "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+        "sha256": "53c9bed305220db43f7afe7f981c9a1549cfd23e6e56a88e770ed58408120c3d",
+        "size": 5650901,
+        "java_sources": 61,
+        "rebuild_files": 11,
+        "provider_sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+        "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+        "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+      },
+      "nested_archives_exactly_runtime_and_sources": true,
+      "ci_release_json_used_only_as_verifier_companion": true
+    },
+    "recorded_native_jar_separately_installed": {
+      "mod_ids": [
+        "slrdungeons"
+      ],
+      "name": "[SLR] Dungeon Expansion",
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "side": "both"
+    },
+    "released_source_publisher": {
+      "path": "tools/publish_power_release.py",
+      "ref": "afc794a1a461afb365ed6c3cde3124da83328d0f",
+      "size_bytes": 28993,
+      "sha256": "002a420840a6c071b7709a7feac0f2aa2d746688a0550e6a5626d8fb6080932e",
+      "git_blob": "4d9adb1e57382d2e675a5b94974d371a34bd497b",
+      "lines": [
+        153,
+        166
+      ],
+      "proof": "Rejects every top-level .class outside com/huntersandgates and all unlisted nested JARs; allowed provider set is Wukong runtime+sources only."
+    },
+    "conclusion": "The verified published alpha1 first-party JAR is not a DivineAltars/Dungeons recovery container. Its two nested archives are exactly Wukong runtime and Wukong source; the same pinned Dungeons JAR was installed separately. No public asset or release ZIP was fetched."
+  },
+  "remaining_limits": [
+    "No complete DivineAltars or DungeonMobEntity class is newly recovered by this map.",
+    "No cause attributed to ordinary fixture candidate ordering, native AI, knockback or a specific restore event.",
+    "Current final21 whole-source qualification remains failed; current client/journey continue under unchanged original bounds."
+  ]
+}

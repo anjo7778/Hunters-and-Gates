@@ -1,0 +1,720 @@
+{
+  "schema": 1,
+  "lane": "modern-order-29",
+  "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "run_id": 47375370702,
+  "job_id": 145188923925,
+  "attempt": 1,
+  "terminal_job_conclusion": "success",
+  "original_log": {
+    "state": "present",
+    "git_blob": "25181959e59c551c878183a832d08b196df6840d",
+    "bytes": 926256,
+    "sha256": "191709dcc76ccaef205e1c93b312ae71cb28800275075be961080d118c647682",
+    "retrieval_receipt_blob": "85562097fe8c8217985e4a46f28943acadb36d25"
+  },
+  "literal_rows": [
+    {
+      "line": 137,
+      "text": "2026-12-04T17:01:17.4336476Z a4ddbb22b94804cec30a58550c6896834d661e34"
+    },
+    {
+      "line": 3155,
+      "text": "2026-12-04T17:11:42.1031254Z [17:11:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_PASSED: 122 checks, 1 screenshots"
+    },
+    {
+      "line": 5283,
+      "text": "2026-12-04T17:20:00.2265463Z [17:20:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_PASSED: 122 checks, 1 screenshots"
+    },
+    {
+      "line": 5455,
+      "text": "2026-12-04T17:20:03.0915621Z   name: huntersgates-modern-order-29-a4ddbb22b94804cec30a58550c6896834d661e34"
+    },
+    {
+      "line": 5486,
+      "text": "2026-12-04T17:20:03.9764927Z SHA256 digest of uploaded artifact zip is e995a7d6a5069308ace7d5157db77f8e6258f8dfe6017025bc5e354ed22f847b"
+    },
+    {
+      "line": 5489,
+      "text": "2026-12-04T17:20:04.3843216Z Artifact huntersgates-modern-order-29-a4ddbb22b94804cec30a58550c6896834d661e34 has been successfully uploaded! Final size is 291972 bytes. Artifact ID is 15868510647"
+    }
+  ],
+  "original_hosted_comparison_stdout": {
+    "first_line": 5305,
+    "last_line": 5435,
+    "literal_rows": [
+      {
+        "line": 5305,
+        "text": "2026-12-04T17:20:02.8198467Z {"
+      },
+      {
+        "line": 5306,
+        "text": "2026-12-04T17:20:02.8198922Z   \"status\": \"passed\","
+      },
+      {
+        "line": 5307,
+        "text": "2026-12-04T17:20:02.8199544Z   \"seed\": 29,"
+      },
+      {
+        "line": 5308,
+        "text": "2026-12-04T17:20:02.8199721Z   \"identities\": {"
+      },
+      {
+        "line": 5309,
+        "text": "2026-12-04T17:20:02.8200024Z     \"construction\": \"75f1914bda9706bcd092b94a346156c9c5b38f5ddd398af86bcc3e8e805166ea\","
+      },
+      {
+        "line": 5310,
+        "text": "2026-12-04T17:20:02.8200450Z     \"facilities\": \"128409149acd15c8b1c6d37baf98cc335613cb0cde156b27f0646557d689a2f3\","
+      },
+      {
+        "line": 5311,
+        "text": "2026-12-04T17:20:02.8200831Z     \"roads\": \"572026b0d5c79d2f1a8b66a6c906770adb49a6a972401174e54892017dd4080e\","
+      },
+      {
+        "line": 5312,
+        "text": "2026-12-04T17:20:02.8201212Z     \"cities\": \"4dc1b953694386950306f657a4926d18ec11c436dec08cc2ed8094b8089c4a44\","
+      },
+      {
+        "line": 5313,
+        "text": "2026-12-04T17:20:02.8201576Z     \"rail\": \"19b1318570c00d52e299329ca189d170b17df0ca74858294b2bd868ba1791c5c\""
+      },
+      {
+        "line": 5314,
+        "text": "2026-12-04T17:20:02.8201843Z   },"
+      },
+      {
+        "line": 5315,
+        "text": "2026-12-04T17:20:02.8201999Z   \"independent_worlds\": ["
+      },
+      {
+        "line": 5316,
+        "text": "2026-12-04T17:20:02.8202226Z     \"hunters-gates-modern-smoke-order-29-forward\","
+      },
+      {
+        "line": 5317,
+        "text": "2026-12-04T17:20:02.8202500Z     \"hunters-gates-modern-smoke-order-29-reverse\""
+      },
+      {
+        "line": 5318,
+        "text": "2026-12-04T17:20:02.8202715Z   ],"
+      },
+      {
+        "line": 5319,
+        "text": "2026-12-04T17:20:02.8202862Z   \"compared_chunks\": 238,"
+      },
+      {
+        "line": 5320,
+        "text": "2026-12-04T17:20:02.8203057Z   \"full_height_blocks_per_world\": 23396352,"
+      },
+      {
+        "line": 5321,
+        "text": "2026-12-04T17:20:02.8203268Z   \"differences\": [],"
+      },
+      {
+        "line": 5322,
+        "text": "2026-12-04T17:20:02.8203428Z   \"costs\": {"
+      },
+      {
+        "line": 5323,
+        "text": "2026-12-04T17:20:02.8203575Z     \"forward\": {"
+      },
+      {
+        "line": 5324,
+        "text": "2026-12-04T17:20:02.8203745Z       \"native_city_sample_coordinates\": 83,"
+      },
+      {
+        "line": 5325,
+        "text": "2026-12-04T17:20:02.8203967Z       \"native_city_base_height_calls\": 166,"
+      },
+      {
+        "line": 5326,
+        "text": "2026-12-04T17:20:02.8204174Z       \"road_base_height_calls\": 16,"
+      },
+      {
+        "line": 5327,
+        "text": "2026-12-04T17:20:02.8204472Z       \"road_sample_nanos\": 57685189,"
+      },
+      {
+        "line": 5328,
+        "text": "2026-12-04T17:20:02.8204678Z       \"road_vertices\": 406,"
+      },
+      {
+        "line": 5329,
+        "text": "2026-12-04T17:20:02.8204871Z       \"facilities_planned\": 77,"
+      },
+      {
+        "line": 5330,
+        "text": "2026-12-04T17:20:02.8205079Z       \"native_city_sample_nanos\": 1505635942,"
+      },
+      {
+        "line": 5331,
+        "text": "2026-12-04T17:20:02.8205302Z       \"road_sample_coordinates\": 8"
+      },
+      {
+        "line": 5332,
+        "text": "2026-12-04T17:20:02.8205490Z     },"
+      },
+      {
+        "line": 5333,
+        "text": "2026-12-04T17:20:02.8205634Z     \"reverse\": {"
+      },
+      {
+        "line": 5334,
+        "text": "2026-12-04T17:20:02.8205810Z       \"native_city_base_height_calls\": 166,"
+      },
+      {
+        "line": 5335,
+        "text": "2026-12-04T17:20:02.8206028Z       \"native_city_sample_coordinates\": 83,"
+      },
+      {
+        "line": 5336,
+        "text": "2026-12-04T17:20:02.8206239Z       \"road_sample_coordinates\": 8,"
+      },
+      {
+        "line": 5337,
+        "text": "2026-12-04T17:20:02.8206743Z       \"native_city_sample_nanos\": 1360976419,"
+      },
+      {
+        "line": 5338,
+        "text": "2026-12-04T17:20:02.8206967Z       \"facilities_planned\": 77,"
+      },
+      {
+        "line": 5339,
+        "text": "2026-12-04T17:20:02.8207173Z       \"road_vertices\": 406,"
+      },
+      {
+        "line": 5340,
+        "text": "2026-12-04T17:20:02.8207360Z       \"road_sample_nanos\": 88669499,"
+      },
+      {
+        "line": 5341,
+        "text": "2026-12-04T17:20:02.8207561Z       \"road_base_height_calls\": 16"
+      },
+      {
+        "line": 5342,
+        "text": "2026-12-04T17:20:02.8207748Z     }"
+      },
+      {
+        "line": 5343,
+        "text": "2026-12-04T17:20:02.8207886Z   },"
+      },
+      {
+        "line": 5344,
+        "text": "2026-12-04T17:20:02.8208046Z   \"native_feature_ordering\": {"
+      },
+      {
+        "line": 5345,
+        "text": "2026-12-04T17:20:02.8208229Z     \"forward\": {"
+      },
+      {
+        "line": 5346,
+        "text": "2026-12-04T17:20:02.8208511Z       \"captured_terrain_block_entities\": 0,"
+      },
+      {
+        "line": 5347,
+        "text": "2026-12-04T17:20:02.8208731Z       \"original_terrain_captures\": 7348,"
+      },
+      {
+        "line": 5348,
+        "text": "2026-12-04T17:20:02.8209121Z       \"policy\": \"canonical_native_modern_features_v1\","
+      },
+      {
+        "line": 5349,
+        "text": "2026-12-04T17:20:02.8209363Z       \"terrain_requests\": 677705,"
+      },
+      {
+        "line": 5350,
+        "text": "2026-12-04T17:20:02.8209554Z       \"held_tickets\": 0,"
+      },
+      {
+        "line": 5351,
+        "text": "2026-12-04T17:20:02.8209740Z       \"captured_block_entity_nbt_bytes\": 0,"
+      },
+      {
+        "line": 5352,
+        "text": "2026-12-04T17:20:02.8209939Z       \"active_sessions\": 1,"
+      },
+      {
+        "line": 5353,
+        "text": "2026-12-04T17:20:02.8210130Z       \"completed_features\": 2345,"
+      },
+      {
+        "line": 5354,
+        "text": "2026-12-04T17:20:02.8210321Z       \"native_decorators\": 2345,"
+      },
+      {
+        "line": 5355,
+        "text": "2026-12-04T17:20:02.8210498Z       \"lighting\": {"
+      },
+      {
+        "line": 5356,
+        "text": "2026-12-04T17:20:02.8210668Z         \"allocated_light_sections\": 0,"
+      },
+      {
+        "line": 5357,
+        "text": "2026-12-04T17:20:02.8210869Z         \"native_empty_block_value\": 0,"
+      },
+      {
+        "line": 5358,
+        "text": "2026-12-04T17:20:02.8211060Z         \"stopped\": false,"
+      },
+      {
+        "line": 5359,
+        "text": "2026-12-04T17:20:02.8211235Z         \"native_empty_sky_value\": 15,"
+      },
+      {
+        "line": 5360,
+        "text": "2026-12-04T17:20:02.8211427Z         \"active_sessions\": 1,"
+      },
+      {
+        "line": 5361,
+        "text": "2026-12-04T17:20:02.8211615Z         \"observed_native_light_reads\": 40337,"
+      },
+      {
+        "line": 5362,
+        "text": "2026-12-04T17:20:02.8211827Z         \"active_scopes\": 0,"
+      },
+      {
+        "line": 5363,
+        "text": "2026-12-04T17:20:02.8212012Z         \"completed_native_scopes\": 2595,"
+      },
+      {
+        "line": 5364,
+        "text": "2026-12-04T17:20:02.8212237Z         \"policy\": \"native_uninitialized_features_light_v1\","
+      },
+      {
+        "line": 5365,
+        "text": "2026-12-04T17:20:02.8212469Z         \"maximum_light_read_radius\": 1"
+      },
+      {
+        "line": 5366,
+        "text": "2026-12-04T17:20:02.8212651Z       },"
+      },
+      {
+        "line": 5367,
+        "text": "2026-12-04T17:20:02.8212795Z       \"draining\": false,"
+      },
+      {
+        "line": 5368,
+        "text": "2026-12-04T17:20:02.8212967Z       \"loaded_terrain_views\": 1508,"
+      },
+      {
+        "line": 5369,
+        "text": "2026-12-04T17:20:02.8213162Z       \"captured_terrain_sections\": 176352,"
+      },
+      {
+        "line": 5370,
+        "text": "2026-12-04T17:20:02.8213365Z       \"observed_block_reads\": 172498536,"
+      },
+      {
+        "line": 5371,
+        "text": "2026-12-04T17:20:02.8213571Z       \"admitted_features\": 2345,"
+      },
+      {
+        "line": 5372,
+        "text": "2026-12-04T17:20:02.8213771Z       \"captured_attachment_nbt_bytes\": 234011672,"
+      },
+      {
+        "line": 5373,
+        "text": "2026-12-04T17:20:02.8213988Z       \"high_held_features\": 128,"
+      },
+      {
+        "line": 5374,
+        "text": "2026-12-04T17:20:02.8214179Z       \"maximum_mutable_read_radius\": 1,"
+      },
+      {
+        "line": 5375,
+        "text": "2026-12-04T17:20:02.8214393Z       \"largest_snapshot_capture_nanos\": 45476034,"
+      },
+      {
+        "line": 5376,
+        "text": "2026-12-04T17:20:02.8214610Z       \"maximum_outer_read_radius\": 2,"
+      },
+      {
+        "line": 5377,
+        "text": "2026-12-04T17:20:02.8214810Z       \"snapshot_capture_nanos\": 4137487296,"
+      },
+      {
+        "line": 5378,
+        "text": "2026-12-04T17:20:02.8215009Z       \"dependency_requests\": 19304,"
+      },
+      {
+        "line": 5379,
+        "text": "2026-12-04T17:20:02.8215205Z       \"largest_attachment_nbt_bytes\": 45520,"
+      },
+      {
+        "line": 5380,
+        "text": "2026-12-04T17:20:02.8215422Z       \"immutable_outer_reads\": 186170,"
+      },
+      {
+        "line": 5381,
+        "text": "2026-12-04T17:20:02.8215612Z       \"stopped\": false,"
+      },
+      {
+        "line": 5382,
+        "text": "2026-12-04T17:20:02.8215789Z       \"observed_block_writes\": 7472320,"
+      },
+      {
+        "line": 5383,
+        "text": "2026-12-04T17:20:02.8215986Z       \"high_held_tickets\": 2083,"
+      },
+      {
+        "line": 5384,
+        "text": "2026-12-04T17:20:02.8216171Z       \"held_features\": 0,"
+      },
+      {
+        "line": 5385,
+        "text": "2026-12-04T17:20:02.8216343Z       \"failed\": false"
+      },
+      {
+        "line": 5386,
+        "text": "2026-12-04T17:20:02.8216500Z     },"
+      },
+      {
+        "line": 5387,
+        "text": "2026-12-04T17:20:02.8216638Z     \"reverse\": {"
+      },
+      {
+        "line": 5388,
+        "text": "2026-12-04T17:20:02.8216817Z       \"captured_attachment_nbt_bytes\": 234011672,"
+      },
+      {
+        "line": 5389,
+        "text": "2026-12-04T17:20:02.8217041Z       \"admitted_features\": 2302,"
+      },
+      {
+        "line": 5390,
+        "text": "2026-12-04T17:20:02.8217228Z       \"observed_block_reads\": 171844443,"
+      },
+      {
+        "line": 5391,
+        "text": "2026-12-04T17:20:02.8217426Z       \"captured_terrain_sections\": 176352,"
+      },
+      {
+        "line": 5392,
+        "text": "2026-12-04T17:20:02.8217630Z       \"loaded_terrain_views\": 781,"
+      },
+      {
+        "line": 5393,
+        "text": "2026-12-04T17:20:02.8217819Z       \"draining\": false,"
+      },
+      {
+        "line": 5394,
+        "text": "2026-12-04T17:20:02.8217985Z       \"lighting\": {"
+      },
+      {
+        "line": 5395,
+        "text": "2026-12-04T17:20:02.8218149Z         \"native_empty_block_value\": 0,"
+      },
+      {
+        "line": 5396,
+        "text": "2026-12-04T17:20:02.8218347Z         \"allocated_light_sections\": 0,"
+      },
+      {
+        "line": 5397,
+        "text": "2026-12-04T17:20:02.8218546Z         \"maximum_light_read_radius\": 1,"
+      },
+      {
+        "line": 5398,
+        "text": "2026-12-04T17:20:02.8218776Z         \"policy\": \"native_uninitialized_features_light_v1\","
+      },
+      {
+        "line": 5399,
+        "text": "2026-12-04T17:20:02.8219160Z         \"completed_native_scopes\": 2552,"
+      },
+      {
+        "line": 5400,
+        "text": "2026-12-04T17:20:02.8219365Z         \"active_scopes\": 0,"
+      },
+      {
+        "line": 5401,
+        "text": "2026-12-04T17:20:02.8219544Z         \"observed_native_light_reads\": 40337,"
+      },
+      {
+        "line": 5402,
+        "text": "2026-12-04T17:20:02.8219837Z         \"active_sessions\": 1,"
+      },
+      {
+        "line": 5403,
+        "text": "2026-12-04T17:20:02.8220025Z         \"native_empty_sky_value\": 15,"
+      },
+      {
+        "line": 5404,
+        "text": "2026-12-04T17:20:02.8220216Z         \"stopped\": false"
+      },
+      {
+        "line": 5405,
+        "text": "2026-12-04T17:20:02.8220379Z       },"
+      },
+      {
+        "line": 5406,
+        "text": "2026-12-04T17:20:02.8220528Z       \"native_decorators\": 2302,"
+      },
+      {
+        "line": 5407,
+        "text": "2026-12-04T17:20:02.8220715Z       \"completed_features\": 2302,"
+      },
+      {
+        "line": 5408,
+        "text": "2026-12-04T17:20:02.8220915Z       \"active_sessions\": 1,"
+      },
+      {
+        "line": 5409,
+        "text": "2026-12-04T17:20:02.8221097Z       \"captured_block_entity_nbt_bytes\": 0,"
+      },
+      {
+        "line": 5410,
+        "text": "2026-12-04T17:20:02.8221360Z       \"held_tickets\": 0,"
+      },
+      {
+        "line": 5411,
+        "text": "2026-12-04T17:20:02.8221538Z       \"terrain_requests\": 665278,"
+      },
+      {
+        "line": 5412,
+        "text": "2026-12-04T17:20:02.8221756Z       \"policy\": \"canonical_native_modern_features_v1\","
+      },
+      {
+        "line": 5413,
+        "text": "2026-12-04T17:20:02.8221985Z       \"original_terrain_captures\": 7348,"
+      },
+      {
+        "line": 5414,
+        "text": "2026-12-04T17:20:02.8222227Z       \"captured_terrain_block_entities\": 0,"
+      },
+      {
+        "line": 5415,
+        "text": "2026-12-04T17:20:02.8222427Z       \"failed\": false,"
+      },
+      {
+        "line": 5416,
+        "text": "2026-12-04T17:20:02.8222634Z       \"held_features\": 0,"
+      },
+      {
+        "line": 5417,
+        "text": "2026-12-04T17:20:02.8222813Z       \"high_held_tickets\": 2183,"
+      },
+      {
+        "line": 5418,
+        "text": "2026-12-04T17:20:02.8223006Z       \"observed_block_writes\": 7386181,"
+      },
+      {
+        "line": 5419,
+        "text": "2026-12-04T17:20:02.8223199Z       \"stopped\": false,"
+      },
+      {
+        "line": 5420,
+        "text": "2026-12-04T17:20:02.8223377Z       \"immutable_outer_reads\": 186170,"
+      },
+      {
+        "line": 5421,
+        "text": "2026-12-04T17:20:02.8223585Z       \"largest_attachment_nbt_bytes\": 45520,"
+      },
+      {
+        "line": 5422,
+        "text": "2026-12-04T17:20:02.8223795Z       \"dependency_requests\": 18730,"
+      },
+      {
+        "line": 5423,
+        "text": "2026-12-04T17:20:02.8223994Z       \"snapshot_capture_nanos\": 5948247755,"
+      },
+      {
+        "line": 5424,
+        "text": "2026-12-04T17:20:02.8224197Z       \"maximum_outer_read_radius\": 2,"
+      },
+      {
+        "line": 5425,
+        "text": "2026-12-04T17:20:02.8224416Z       \"largest_snapshot_capture_nanos\": 1682707143,"
+      },
+      {
+        "line": 5426,
+        "text": "2026-12-04T17:20:02.8224643Z       \"maximum_mutable_read_radius\": 1,"
+      },
+      {
+        "line": 5427,
+        "text": "2026-12-04T17:20:02.8224834Z       \"high_held_features\": 141"
+      },
+      {
+        "line": 5428,
+        "text": "2026-12-04T17:20:02.8225002Z     }"
+      },
+      {
+        "line": 5429,
+        "text": "2026-12-04T17:20:02.8225128Z   },"
+      },
+      {
+        "line": 5430,
+        "text": "2026-12-04T17:20:02.8225275Z   \"slowest_full_request_millis\": {"
+      },
+      {
+        "line": 5431,
+        "text": "2026-12-04T17:20:02.8225460Z     \"forward\": 62889.05804,"
+      },
+      {
+        "line": 5432,
+        "text": "2026-12-04T17:20:02.8225628Z     \"reverse\": 44869.011702"
+      },
+      {
+        "line": 5433,
+        "text": "2026-12-04T17:20:02.8225784Z   },"
+      },
+      {
+        "line": 5434,
+        "text": "2026-12-04T17:20:02.8225969Z   \"source_commit\": \"a4ddbb22b94804cec30a58550c6896834d661e34\""
+      },
+      {
+        "line": 5435,
+        "text": "2026-12-04T17:20:02.8226208Z }"
+      }
+    ],
+    "parsed_value": {
+      "status": "passed",
+      "seed": 29,
+      "identities": {
+        "construction": "75f1914bda9706bcd092b94a346156c9c5b38f5ddd398af86bcc3e8e805166ea",
+        "facilities": "128409149acd15c8b1c6d37baf98cc335613cb0cde156b27f0646557d689a2f3",
+        "roads": "572026b0d5c79d2f1a8b66a6c906770adb49a6a972401174e54892017dd4080e",
+        "cities": "4dc1b953694386950306f657a4926d18ec11c436dec08cc2ed8094b8089c4a44",
+        "rail": "19b1318570c00d52e299329ca189d170b17df0ca74858294b2bd868ba1791c5c"
+      },
+      "independent_worlds": [
+        "hunters-gates-modern-smoke-order-29-forward",
+        "hunters-gates-modern-smoke-order-29-reverse"
+      ],
+      "compared_chunks": 238,
+      "full_height_blocks_per_world": 23396352,
+      "differences": [],
+      "costs": {
+        "forward": {
+          "native_city_sample_coordinates": 83,
+          "native_city_base_height_calls": 166,
+          "road_base_height_calls": 16,
+          "road_sample_nanos": 57685189,
+          "road_vertices": 406,
+          "facilities_planned": 77,
+          "native_city_sample_nanos": 1505635942,
+          "road_sample_coordinates": 8
+        },
+        "reverse": {
+          "native_city_base_height_calls": 166,
+          "native_city_sample_coordinates": 83,
+          "road_sample_coordinates": 8,
+          "native_city_sample_nanos": 1360976419,
+          "facilities_planned": 77,
+          "road_vertices": 406,
+          "road_sample_nanos": 88669499,
+          "road_base_height_calls": 16
+        }
+      },
+      "native_feature_ordering": {
+        "forward": {
+          "captured_terrain_block_entities": 0,
+          "original_terrain_captures": 7348,
+          "policy": "canonical_native_modern_features_v1",
+          "terrain_requests": 677705,
+          "held_tickets": 0,
+          "captured_block_entity_nbt_bytes": 0,
+          "active_sessions": 1,
+          "completed_features": 2345,
+          "native_decorators": 2345,
+          "lighting": {
+            "allocated_light_sections": 0,
+            "native_empty_block_value": 0,
+            "stopped": false,
+            "native_empty_sky_value": 15,
+            "active_sessions": 1,
+            "observed_native_light_reads": 40337,
+            "active_scopes": 0,
+            "completed_native_scopes": 2595,
+            "policy": "native_uninitialized_features_light_v1",
+            "maximum_light_read_radius": 1
+          },
+          "draining": false,
+          "loaded_terrain_views": 1508,
+          "captured_terrain_sections": 176352,
+          "observed_block_reads": 172498536,
+          "admitted_features": 2345,
+          "captured_attachment_nbt_bytes": 234011672,
+          "high_held_features": 128,
+          "maximum_mutable_read_radius": 1,
+          "largest_snapshot_capture_nanos": 45476034,
+          "maximum_outer_read_radius": 2,
+          "snapshot_capture_nanos": 4137487296,
+          "dependency_requests": 19304,
+          "largest_attachment_nbt_bytes": 45520,
+          "immutable_outer_reads": 186170,
+          "stopped": false,
+          "observed_block_writes": 7472320,
+          "high_held_tickets": 2083,
+          "held_features": 0,
+          "failed": false
+        },
+        "reverse": {
+          "captured_attachment_nbt_bytes": 234011672,
+          "admitted_features": 2302,
+          "observed_block_reads": 171844443,
+          "captured_terrain_sections": 176352,
+          "loaded_terrain_views": 781,
+          "draining": false,
+          "lighting": {
+            "native_empty_block_value": 0,
+            "allocated_light_sections": 0,
+            "maximum_light_read_radius": 1,
+            "policy": "native_uninitialized_features_light_v1",
+            "completed_native_scopes": 2552,
+            "active_scopes": 0,
+            "observed_native_light_reads": 40337,
+            "active_sessions": 1,
+            "native_empty_sky_value": 15,
+            "stopped": false
+          },
+          "native_decorators": 2302,
+          "completed_features": 2302,
+          "active_sessions": 1,
+          "captured_block_entity_nbt_bytes": 0,
+          "held_tickets": 0,
+          "terrain_requests": 665278,
+          "policy": "canonical_native_modern_features_v1",
+          "original_terrain_captures": 7348,
+          "captured_terrain_block_entities": 0,
+          "failed": false,
+          "held_features": 0,
+          "high_held_tickets": 2183,
+          "observed_block_writes": 7386181,
+          "stopped": false,
+          "immutable_outer_reads": 186170,
+          "largest_attachment_nbt_bytes": 45520,
+          "dependency_requests": 18730,
+          "snapshot_capture_nanos": 5948247755,
+          "maximum_outer_read_radius": 2,
+          "largest_snapshot_capture_nanos": 1682707143,
+          "maximum_mutable_read_radius": 1,
+          "high_held_features": 141
+        }
+      },
+      "slowest_full_request_millis": {
+        "forward": 62889.05804,
+        "reverse": 44869.011702
+      },
+      "source_commit": "a4ddbb22b94804cec30a58550c6896834d661e34"
+    },
+    "scope": "Parsed from this original job's literal timestamped stdout; not an independently downloaded comparison artifact or replay."
+  },
+  "artifact_from_original_upload_log": {
+    "id": 15868510647,
+    "name": "huntersgates-modern-order-29-a4ddbb22b94804cec30a58550c6896834d661e34",
+    "size": 291972,
+    "sha256": "e995a7d6a5069308ace7d5157db77f8e6258f8dfe6017025bc5e354ed22f847b",
+    "scope": "Hosted upload metadata; root reader owns independent API and original-byte custody."
+  },
+  "interpretation": "Both original forward and reverse rendered worlds reported122checks/1screenshot. Original strict comparison returned passed for seed29,238chunks,23,396,352 full-height blocks per world,zero reported differences and five matching physical-plan identities.",
+  "limits": {
+    "original_zip_requested": false,
+    "independent_replay": false,
+    "manual_visual_review": false,
+    "new_native_execution": false,
+    "overall_phase6_qualified": false
+  }
+}

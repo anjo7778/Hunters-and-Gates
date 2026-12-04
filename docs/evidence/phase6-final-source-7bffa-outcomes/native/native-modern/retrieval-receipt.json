@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "phase6-final21-original-log-retrieval-failure",
+  "lane": "native-modern",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370702,
+  "job_id": 145188923993,
+  "run_attempt": 1,
+  "job_conclusion": "success",
+  "intent_blob": "a678d5f8476cb7e89414d553e44cf3adbc820d39",
+  "terminal_metadata_blob": "f8c60cc86de953503a9cc6dfdeedc7abdb41a029",
+  "request_started_at": "2026-12-04 17:34:27 UTC",
+  "request_finished_at": "2026-12-04 17:34:29 UTC",
+  "original_log_request_count": 1,
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+      }
+    ],
+    "isError": true
+  },
+  "scope": "Exact single-request failure; no retry, original ZIP or native execution."
+}

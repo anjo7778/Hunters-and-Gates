@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "phase6-final21-original-actions-log-custody",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "restart-windows",
+  "run_id": 47375370718,
+  "job_id": 145188922772,
+  "run_attempt": 1,
+  "job_name": "native-process-restart (windows-latest, Windows)",
+  "job_conclusion": "success",
+  "event_head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "checkout_role": "head",
+  "expected_checkout_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "actual_checkout_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "actual_checkout_proof": [
+    {
+      "command_line": 179,
+      "source_line": 180,
+      "command": "2026-12-04T16:32:04.5148424Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H\r",
+      "output": "2026-12-04T16:32:04.5496155Z 7bffa218beb0731a061711d7f33fb78bca28f635\r"
+    }
+  ],
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "source_tree_scope": "Independent actual source/merge binding80e35; full original artifact source closure remains root-reader work.",
+  "intent_blob": "8bd635e1fc9b559e8feb51e6af33428d3ce56d51",
+  "terminal_metadata_blob": "52119b3a1efb55063beb0607902cc1cbbbe3c06d",
+  "request_started_at_utc": "2026-12-04 16:48:09 UTC",
+  "request_finished_at_utc": "2026-12-04 16:48:09 UTC",
+  "original_log_request_count": 1,
+  "request_tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "request_args": {
+    "repo_full_name": "anjo7778/Hunters-and-Gates",
+    "job_id": 145188922772
+  },
+  "outcome": "present",
+  "original_log": {
+    "git_blob": "c273522d93d8ae1bb057c056cd3113f96036cb6a",
+    "bytes": 85487,
+    "sha256": "ad6567d1bd003c83ae7b6f1710ecb8d7ccea858abcca4fd0d56beac986e5b70b"
+  },
+  "preservation": {
+    "decoded_field": "structuredContent.content",
+    "verbatim_utf8_string": true,
+    "leading_bom": true,
+    "total_uFEFF": 1,
+    "newlines_or_ansi_changed": false,
+    "full_github_blob_readback_equal": true,
+    "computed_git_sha_matches_create_and_readback": true,
+    "computed_sha256_matches_readback": true,
+    "scope": "Exact UTF-8 encoding of the tool-decoded original log, not transport framing."
+  },
+  "original_zip_requests_by_this_owner": 0,
+  "local_jvm_or_native_execution": false,
+  "rerun_cancel_ref_source_actions": false
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_pinned_native_altar_class_inspector_handoff",
+  "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "helper_branch": "diagnostic/phase6-native-altar-class-inspection-20261204",
+  "source_element": {
+    "path": ".github/workflows/phase6-native-altar-class-inspection.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a7184191c62b8efead5b3d7c1afa92c35e7fa36e"
+  },
+  "expected_sole_parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "script": {
+    "git_blob": "993d165baeb133576eeb3eda6f4867c8158ec4ea",
+    "bytes": 16624,
+    "sha256": "4384942fe8084350836a5b4282571a270cd6977fe96549af2819dc1f1412a593"
+  },
+  "workflow": {
+    "git_blob": "a7184191c62b8efead5b3d7c1afa92c35e7fa36e",
+    "bytes": 23023,
+    "sha256": "0da5655dc90ba7b034dfd1b679e9217d54b32ab18534f0def993a4572b1936a8"
+  },
+  "spec": {
+    "git_blob": "7350abecf286d61e3414e21ddd387e4548df6773",
+    "bytes": 2200,
+    "sha256": "f57bd2505f78f52db581f62e1555405afe82dbd398e5135fcdec72213611c809"
+  },
+  "author_review": {
+    "git_blob": "bf6fbd98a325072684a10f1aaee723627950808f",
+    "bytes": 6101,
+    "sha256": "69113c6b83aed7169b9a2249157b0b030a07d8feeec7976ec28fdcd274a2a544"
+  },
+  "client_peer": {
+    "git_blob": "546b8b14654bc3ec6e351c43c8ab7936306aaaa6",
+    "bytes": 5801,
+    "sha256": "c677cb6126cce3fd8cd47615b63f380f70430e5438bb87cf24c66f4d5898e6ed"
+  },
+  "expected_jar": {
+    "name": "[SLR] Dungeon Expansion",
+    "projectID": 1679201,
+    "fileID": 9144852,
+    "filename": "slrdungeons-0.34.1-beta.jar",
+    "url": "https://edge.forgecdn.net/files/9144/852/slrdungeons-0.34.1-beta.jar",
+    "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "size": 89310737,
+    "side": "both",
+    "source": "https://www.curseforge.com/minecraft/mc-mods/solocraft-dungeon-expansion"
+  },
+  "fixed_class_members": [
+    {
+      "member": "fr/saruki/slrdungeons/dungeon/DivineAltars.class",
+      "owner": "fr.saruki.slrdungeons.dungeon.DivineAltars",
+      "expected": {
+        "bytes": 37775,
+        "sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff",
+        "git_blob": "890e693272f7beb75ec7090a847f016a97a4d45c"
+      },
+      "required_descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;"
+    },
+    {
+      "member": "fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class",
+      "owner": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity",
+      "expected": null,
+      "scope": "Actual complete class identity must be computed from this verified original JAR; no expected hash is invented."
+    }
+  ],
+  "source_scope": "One workflow addition only; all existing source/workflow/evidence leaves must be preserved.",
+  "execution_scope": "Only hosted Python static verification and JDK21 javap; no local JVM, target class execution, native gameplay, Gradle or original Actions log/artifact request.",
+  "ref_changed": false,
+  "launched": false,
+  "native_acceptance_granted": false,
+  "evidence_map": {
+    "git_blob": "f3855b2c42954ce47c08b0ec562ec0185a87fc70",
+    "bytes": 2278,
+    "sha256": "b02705e63edcfd3a44c2245d36055743803a13d2886aea4a6e102b56918a6449"
+  }
+}

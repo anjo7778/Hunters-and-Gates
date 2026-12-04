@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "literal_original_log_excerpts",
+  "original": {
+    "size_bytes": 996396,
+    "sha256": "1e37065de6c6130ef3777555d8a85e906b787dc42a3ca626cedd87e304b9fc48",
+    "git_blob": "c265364b878ff9301af07e2778644656335c4c9d"
+  },
+  "byte_offsets": "zero-based, half-open; exact decoded UTF8 including BOMs",
+  "line_numbering": "one-based LF-delimited original lines",
+  "excerpts": [
+    {
+      "line_start": 35,
+      "line_end": 35,
+      "byte_start": 2375,
+      "byte_end": 2535,
+      "raw": "2026-12-04T16:43:12.4247797Z Uses: anjo7778/Hunters-and-Gates/.github/workflows/modern-world.yml@refs/pull/206/merge (a4ddbb22b94804cec30a58550c6896834d661e34)\n",
+      "identity": {
+        "size_bytes": 160,
+        "sha256": "ac25cee329d19cb4040c8a292fe101436d29a6baac51a2b16aaf0eb53d51d6a9",
+        "git_blob": "522791e20e09fe8b482d89d6c23c9daa967d188f"
+      }
+    },
+    {
+      "line_start": 132,
+      "line_end": 137,
+      "byte_start": 10564,
+      "byte_end": 11027,
+      "raw": "2026-12-04T16:43:23.0046342Z Turn off this advice by setting config variable advice.detachedHead to false\n2026-12-04T16:43:23.0046559Z \n2026-12-04T16:43:23.0047001Z HEAD is now at a4ddbb2 Merge 7bffa218beb0731a061711d7f33fb78bca28f635 into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\n2026-12-04T16:43:23.0084108Z ##[endgroup]\n2026-12-04T16:43:23.0128895Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T16:43:23.0149519Z a4ddbb22b94804cec30a58550c6896834d661e34\n",
+      "identity": {
+        "size_bytes": 463,
+        "sha256": "e09380f9018acccc860fe54d9152df3d73d193bc247ef6dd4dab2c2668a4043c",
+        "git_blob": "5d13b57d96f3e707602f7a10cd278c833f8ab9ed"
+      }
+    },
+    {
+      "line_start": 4666,
+      "line_end": 4666,
+      "byte_start": 987678,
+      "byte_end": 987841,
+      "raw": "2026-12-04T16:55:32.3242559Z [16:55:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_PASSED: 179 checks, 9 screenshots\n",
+      "identity": {
+        "size_bytes": 163,
+        "sha256": "2777036a38332e01f19bb0c8c71fa332f2ffb9161fbabf21a2f97284a5620d30",
+        "git_blob": "efa2064e4360b294cee8cf6041b5f426dcdb267b"
+      }
+    },
+    {
+      "line_start": 4677,
+      "line_end": 4695,
+      "byte_start": 988744,
+      "byte_end": 990540,
+      "raw": "2026-12-04T16:55:33.1231734Z BUILD SUCCESSFUL in 11m 24s\n2026-12-04T16:55:33.1232093Z 17 actionable tasks: 17 executed\n2026-12-04T16:55:33.2502370Z ##[group]Run python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source \"$GITHUB_SHA\" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause\n2026-12-04T16:55:33.2503634Z \u001b[36;1mpython tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source \"$GITHUB_SHA\" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause\u001b[0m\n2026-12-04T16:55:33.2521399Z shell: /usr/bin/bash -e {0}\n2026-12-04T16:55:33.2521597Z env:\n2026-12-04T16:55:33.2521750Z   LIBGL_ALWAYS_SOFTWARE: true\n2026-12-04T16:55:33.2521932Z   ALSOFT_DRIVERS: null\n2026-12-04T16:55:33.2522144Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T16:55:33.2522451Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T16:55:33.2522752Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T16:55:33.2523423Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T16:55:33.2523713Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T16:55:33.2523991Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T16:55:33.2524300Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T16:55:33.2524643Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T16:55:33.2524931Z   MAVEN_ARGS: -ntp\n2026-12-04T16:55:33.2525086Z ##[endgroup]\n2026-12-04T16:55:43.6708711Z {\"ferry_journeys\": 2, \"seed\": 70, \"source\": \"a4ddbb22b94804cec30a58550c6896834d661e34\"}\n",
+      "identity": {
+        "size_bytes": 1796,
+        "sha256": "55307590d4e524af783c063c867f1914eece24275a5768c12e8d14ea596d834e",
+        "git_blob": "dd41e2f8fec38275df898a8a9f0a389eac83a82c"
+      }
+    },
+    {
+      "line_start": 4740,
+      "line_end": 4744,
+      "byte_start": 993783,
+      "byte_end": 994486,
+      "raw": "2026-12-04T16:55:46.0398060Z SHA256 digest of uploaded artifact zip is 16814f0157217d9fa9d75b999589ea1ee7529f82e1b6471cb7133be1fe5c0ba3\n2026-12-04T16:55:46.0398572Z Finalizing artifact upload\n2026-12-04T16:55:46.6091807Z Artifact huntersgates-modern-coastal-ferry-a4ddbb22b94804cec30a58550c6896834d661e34.zip successfully finalized. Artifact ID 15864240864\n2026-12-04T16:55:46.6093257Z Artifact huntersgates-modern-coastal-ferry-a4ddbb22b94804cec30a58550c6896834d661e34 has been successfully uploaded! Final size is 3290592 bytes. Artifact ID is 15864240864\n2026-12-04T16:55:46.6095432Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/artifacts/15864240864\n",
+      "identity": {
+        "size_bytes": 703,
+        "sha256": "aa40b64965d157f09975af1f4422c439868f6a88af2de86113e1a0433803dc5f",
+        "git_blob": "e118a4bb2399c1850b413dd5348321b1c4220ee3"
+      }
+    }
+  ],
+  "scope": "Checkout/runtime pass/unchanged strict verifier/artifact upload lines only; no independently downloaded ZIP or image acceptance."
+}

@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "pinned_dungeons_static_class_inspector_author_review",
+  "status": "prepared_unlaunched_static_only",
+  "source": {
+    "script": {
+      "git_blob": "993d165baeb133576eeb3eda6f4867c8158ec4ea",
+      "bytes": 16624,
+      "sha256": "4384942fe8084350836a5b4282571a270cd6977fe96549af2819dc1f1412a593"
+    },
+    "workflow": {
+      "git_blob": "a7184191c62b8efead5b3d7c1afa92c35e7fa36e",
+      "bytes": 23023,
+      "sha256": "0da5655dc90ba7b034dfd1b679e9217d54b32ab18534f0def993a4572b1936a8"
+    },
+    "spec": {
+      "git_blob": "7350abecf286d61e3414e21ddd387e4548df6773",
+      "bytes": 2200,
+      "sha256": "f57bd2505f78f52db581f62e1555405afe82dbd398e5135fcdec72213611c809"
+    }
+  },
+  "bindings": {
+    "lock": {
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+      "bytes": 5864,
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"
+    },
+    "provenance": {
+      "git_blob": "ec7bdaefff41eb443a7ac109e5fdbf8964c91120",
+      "bytes": 11649,
+      "sha256": "765aa0b38da86be8ae38f5a96835e75e6c18adbc4e8dd085b31f33e2015b557c"
+    }
+  },
+  "embedded_script_exact": true,
+  "embedded_spec_exact": true,
+  "canonical_action_pins_verified": true,
+  "expected_tree": {
+    "sole_parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "only_new_path": ".github/workflows/phase6-native-altar-class-inspection.yml",
+    "new_blob": "a7184191c62b8efead5b3d7c1afa92c35e7fa36e",
+    "branch": "diagnostic/phase6-native-altar-class-inspection-20261204",
+    "preserve_all_existing_leaves": true
+  },
+  "fixed_inputs": {
+    "jar": {
+      "name": "[SLR] Dungeon Expansion",
+      "projectID": 1679201,
+      "fileID": 9144852,
+      "filename": "slrdungeons-0.34.1-beta.jar",
+      "url": "https://edge.forgecdn.net/files/9144/852/slrdungeons-0.34.1-beta.jar",
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "size": 89310737,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/solocraft-dungeon-expansion"
+    },
+    "classes": [
+      {
+        "member": "fr/saruki/slrdungeons/dungeon/DivineAltars.class",
+        "owner": "fr.saruki.slrdungeons.dungeon.DivineAltars",
+        "expected": {
+          "bytes": 37775,
+          "sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff",
+          "git_blob": "890e693272f7beb75ec7090a847f016a97a4d45c"
+        },
+        "required_descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;"
+      },
+      {
+        "member": "fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class",
+        "owner": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity",
+        "expected": null,
+        "scope": "Actual complete class identity must be computed from this verified original JAR; no expected hash is invented."
+      }
+    ],
+    "scope": "No Society JAR or prior original Actions log/artifact endpoint is requested."
+  },
+  "static_review": {
+    "source_and_input": "Exact source commit/tree/clean checkout, source pack.lock complete byte identity and exact published project/file/URL/name/size/SHA tuple. Helper sole parent checked by immutable Git API metadata.",
+    "credentials": "GitHub token appears only in fixed api.github.com commit requests. Fixed public ForgeCDN request uses no authorization/cookie; at most one manual same-domain HTTPS redirect, no retries. Secret-bearing environment variables are removed from javap child.",
+    "jar_custody": "Full original downloaded JAR remains under always-upload90day output, is exactsize/SHA verified before ZIP reading, and is rehashed afterward. The full JAR is not emitted to the job log.",
+    "class_custody": "Central paths must be canonical and unique, no NUL truncation, controls, symlink or encrypted entries. Only two fixed class members are read fully for CRC and exact identity. DivineAltars has independently recorded expected size/SHA/Git; DungeonMobEntity has no invented expected class hash. Original class bytes are rehashed after disassembly.",
+    "javap": "Hosted JDK21 executable from pinned canonical setup-java. Full private/verbose/code/descriptors/constants/sysinfo options operate on exact extracted class filenames; no game runtime/Gradle/target class entry point. Actual tool version is recorded.",
+    "bounds": "2MiB selected-class cap,4MiB disk output cap per javap through RLIMIT_FSIZE,90seconds per class,256MiB JVM heap,15minute job. Nonzero,timeout,missing/oversized class or capped output remains incomplete. Complete original class identity is distinct from disassembly completeness.",
+    "portable": "Original class and derived javap/receipt bodies use768-character base64 chunks with source/helper/JAR identities and exact byte/SHA/Git metadata;4MiB aggregate budget reserves128KiB for receipt. Explicit per-file omissions and final COMPLETE manifest; no JAR body exported.",
+    "failure": "Structured inspection_error or static_recovery_incomplete retains available original/output bytes; always-upload custody runs on failure. Neither successful static recovery nor receipt completion grants gameplay acceptance or proves a cause."
+  },
+  "official_javap_manual": {
+    "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html",
+    "reviewed": "File-name class input is supported; -p includes private members, -c disassembles code, -s emits descriptors, -sysinfo reports class hash/size, -v includes additional class metadata, and -J passes fixed JVM options."
+  },
+  "limits": {
+    "python_or_yaml_runtime_executed": false,
+    "local_jvm_executed": false,
+    "hosted_javap_executed_by_this_preparation": false,
+    "dependency_jar_downloaded": false,
+    "original_actions_log_or_artifact_requested": false,
+    "source_or_ref_changed": false,
+    "all_jar_member_crcs_checked": false,
+    "scope_of_future_crc_checks": "Only selected fixed members; full JAR is bound by original locked hash."
+  }
+}

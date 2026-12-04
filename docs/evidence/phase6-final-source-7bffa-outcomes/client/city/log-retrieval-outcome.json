@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "original_actions_job_log_retrieval_outcome",
+  "lane": "city",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "job_id": 145188923747,
+  "job_name": "city-smoke / rendered-cities",
+  "event_head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "expected_checkout_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "expected_checkout_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "checkout_evidence_observed": false,
+  "checkout_evidence_note": "No original log bytes were returned; expected checkout remains the exact reviewed PR merge binding, not an observed log claim.",
+  "intent_blob": "822537c50fdf8d2a60df8a3741ec43ee7c4c0b48",
+  "request_started_at": "2026-12-04 16:57:28 UTC",
+  "observed_terminal": {
+    "status": "completed",
+    "conclusion": "success",
+    "completed_at": "2026-12-04T16:52:18Z"
+  },
+  "original_endpoint_requests": 1,
+  "state": "retrieval_failed",
+  "error": "Transport closed",
+  "exact_tool_response": {
+    "size_bytes": 210,
+    "sha256": "94706eab5bc599a6309f59bd5b1923c166c13dc39ca3a08038dbaf0b15c51b01",
+    "git_blob": "c701e3d00536096d456f8b2730f755914e32ebeb"
+  },
+  "decoded_original_present": false,
+  "no_retry": true,
+  "no_zip_request": true
+}

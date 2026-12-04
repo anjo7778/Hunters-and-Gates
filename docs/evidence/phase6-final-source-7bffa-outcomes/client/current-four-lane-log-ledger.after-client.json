@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "status": "INTERIM_ORIGINAL_LOG_CUSTODY_NOT_QUALIFICATION",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "registration_ledger": "b55655c2f3e64ad31afdd513880b588e5118dc87",
+  "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "metadata_observed_at": "2026-12-04 17:35:07 UTC",
+  "lanes": {
+    "client": {
+      "job_id": 145188923844,
+      "job_name": "client-smoke / rendered-client",
+      "status": "completed",
+      "conclusion": "success",
+      "original_endpoint_requests": 1,
+      "intent_blob": "db9d9c54508e326c0c1e80ac76856bc402b9b9b4",
+      "original_log": {
+        "state": "present",
+        "git_blob": "8c46d6bb0ce6af8f277335fa755d1641934bed4b",
+        "bytes": 2343503,
+        "sha256": "9e184d628b81f69038b20f98547656a167a2d56c184ebe86dc539a4de9f5200f",
+        "retrieval_receipt_blob": "78909e27defcbdba182949213be32613ffb8b304"
+      },
+      "observed_checkout_log_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "checkout_scope": "Exact original checkout line137 in581a7d55; no ZIP replay claimed."
+    },
+    "city": {
+      "job_id": 145188923747,
+      "job_name": "city-smoke / rendered-cities",
+      "status": "completed",
+      "conclusion": "success",
+      "original_endpoint_requests": 1,
+      "intent_blob": "822537c50fdf8d2a60df8a3741ec43ee7c4c0b48",
+      "original_log": {
+        "state": "retrieval_failed",
+        "retrieval_receipt_blob": "014614e4720adb780df193dad73ff00ecb7aea59"
+      },
+      "observed_checkout_log_sha": null,
+      "checkout_scope": "No original checkout log evidence claimed by this interim ledger"
+    },
+    "journey": {
+      "job_id": 145188924073,
+      "job_name": "modern-smoke / rendered-journeys",
+      "status": "in_progress",
+      "conclusion": null,
+      "original_endpoint_requests": 0,
+      "intent_blob": null,
+      "original_log": {
+        "state": "not_requested"
+      },
+      "observed_checkout_log_sha": null,
+      "checkout_scope": "No original checkout log evidence claimed by this interim ledger"
+    },
+    "ferry": {
+      "job_id": 145188923753,
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "status": "completed",
+      "conclusion": "success",
+      "original_endpoint_requests": 1,
+      "intent_blob": "9372dab1be1f8a7ae5fe0ec16df04babcc425df1",
+      "original_log": {
+        "state": "present",
+        "git_blob": "c265364b878ff9301af07e2778644656335c4c9d",
+        "bytes": 996396,
+        "sha256": "1e37065de6c6130ef3777555d8a85e906b787dc42a3ca626cedd87e304b9fc48",
+        "retrieval_receipt_blob": "41bd57cc76929a26b976253832fc4d88ff93a5c9"
+      },
+      "observed_checkout_log_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "checkout_scope": "Exact original checkout and strict source lines in508a753f"
+    }
+  },
+  "city": {
+    "exact_error_response_blob": "c701e3d00536096d456f8b2730f755914e32ebeb",
+    "intent_blob": "822537c50fdf8d2a60df8a3741ec43ee7c4c0b48",
+    "outcome_blob": "014614e4720adb780df193dad73ff00ecb7aea59",
+    "terminal_jobs_api": "564a61347b3b79fbb0bbef521b593f5a35da598c",
+    "retry_permitted": false
+  },
+  "ferry": {
+    "intent_blob": "9372dab1be1f8a7ae5fe0ec16df04babcc425df1",
+    "terminal_jobs_api": "61098a6290f9028fc111e72de48e93fa32a1f73d",
+    "literal_excerpt_blob": "508a753f0cd3d92f603074bd5e9cf80e351d0ee6",
+    "saved_original_git_readback_exact": true,
+    "hosted_runtime_marker": "HUNTERS_GATES_MODERN_SMOKE_PASSED: 179 checks, 9 screenshots",
+    "hosted_strict_result": {
+      "ferry_journeys": 2,
+      "seed": 70,
+      "source": "a4ddbb22b94804cec30a58550c6896834d661e34"
+    }
+  },
+  "artifact_metadata_api": {
+    "size_bytes": 3989,
+    "sha256": "3f672d59c5bf464811973f2452103a5e17f4f4ff06745edd5888af1f0490ce52",
+    "git_blob": "d6c08eec8a0d5692eaba4a5a21492e2927141ed5"
+  },
+  "no_zip_requests": true,
+  "no_independent_artifact_replay_or_image_acceptance_claim": true,
+  "whole_source_qualification": "failed due separate current-source preflight failures; passing rendered leaves remain components only",
+  "pending": "Full journey remains under its original command; its one original full-log request remains unrequested until terminal.",
+  "latest_jobs_api": {
+    "size_bytes": 51001,
+    "sha256": "05e4c155df4c8caea1af982ea59502ebc6d4341f6c8d3ce3144dec737e119534",
+    "git_blob": "bc83959c56347bb679cf8f34b6158db5ade4fe0c"
+  },
+  "client": {
+    "intent_blob": "db9d9c54508e326c0c1e80ac76856bc402b9b9b4",
+    "terminal_jobs_api": "953644553b552050e5267a2fbb14590323e88d88",
+    "literal_excerpt_blob": "581a7d555d1649576a58b52238be75cfa83e1cfe",
+    "saved_original_git_readback_exact": true,
+    "hosted_runtime_marker": "HUNTERS_GATES_CLIENT_SMOKE_PASSED: 5687 checks, 653 screenshots",
+    "three_hosted_strict_steps": [
+      11,
+      18,
+      19
+    ],
+    "artifact_metadata_api": {
+      "size_bytes": 12620,
+      "sha256": "0de5df9bff8e5fb590bab953a085f01fc8d4ebdea9511dbc4b6e135f1a8e8c39",
+      "git_blob": "49893e0cf2803a893258f9901e6dab30a13027ec"
+    },
+    "artifact": {
+      "id": 15868133529,
+      "node_id": "MDg6QXJ0aWZhY3QxNTg2ODEzMzUyOQ==",
+      "name": "huntersgates-rendered-client-a4ddbb22b94804cec30a58550c6896834d661e34",
+      "size_in_bytes": 113332358,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15868133529",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15868133529/zip",
+      "expired": false,
+      "digest": "sha256:653346e24466c634031187ed11a7925f53bf0ccc59546503bc5707bc72fc11d8",
+      "created_at": "2026-12-04T17:30:43Z",
+      "updated_at": "2026-12-04T17:30:43Z",
+      "expires_at": "2026-12-11T17:30:40Z",
+      "workflow_run": {
+        "id": 47375370702,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "integration/phase6-native-closeout-20261204",
+        "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635"
+      }
+    }
+  }
+}

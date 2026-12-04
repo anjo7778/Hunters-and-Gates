@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "original_generation_lane_hosted_proof",
+  "lane": "city-order-3",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "job_id": 145188923448,
+  "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "original_log": {
+    "git_blob": "3e06ae4c9782177d3b4f466d7d9b9a31e5acd48a",
+    "bytes": 747544,
+    "sha256": "e52f668e5d870b094b09e3c858337fc9839495486de230330ad12a0857ce85c1"
+  },
+  "retrieval_receipt": "87fd4d686bbbdfd5f47fe5ff5270a721279343c7",
+  "original_job_conclusion": "success",
+  "observed": {
+    "native_runtime_status": "passed",
+    "seed": 3,
+    "checks": 467,
+    "screenshots": 6,
+    "ordered_FULL_requests": 196,
+    "hosted_strict": "success",
+    "matching_full_height_chunks": 98,
+    "worlds": "two fresh normal worlds with reversed regional discovery"
+  },
+  "reported_artifact": {
+    "id": 15862279895,
+    "name": "huntersgates-city-order-3-a4ddbb22b94804cec30a58550c6896834d661e34",
+    "bytes": 2566457,
+    "sha256": "9738983235d869ce8d2345510811fe842f48726ac078461bc23737afe0a5af1e",
+    "source": "original upload log, root must bind artifact API before download"
+  },
+  "original_lines": [
+    {
+      "line": 35,
+      "text": "2026-12-04T16:30:10.1240429Z Uses: anjo7778/Hunters-and-Gates/.github/workflows/city-client.yml@refs/pull/206/merge (a4ddbb22b94804cec30a58550c6896834d661e34)"
+    },
+    {
+      "line": 149,
+      "text": "2026-12-04T16:30:17.8273575Z a4ddbb22b94804cec30a58550c6896834d661e34"
+    },
+    {
+      "line": 4360,
+      "text": "2026-12-04T16:41:30.1280020Z [16:41:30] [Render thread/INFO] [co.hu.te.cl.RenderedCityTerrainAudit/]: HUNTERS_GATES_CITY_AUDIT_PASSED: seed 3, 467 checks, 6 screenshots, 196 ordered FULL requests"
+    },
+    {
+      "line": 4371,
+      "text": "2026-12-04T16:41:31.2179729Z BUILD SUCCESSFUL in 10m 59s"
+    },
+    {
+      "line": 4373,
+      "text": "2026-12-04T16:41:31.4216684Z ##[group]Run python tools/verify_city_terrain_audit.py --expected-seed 3"
+    },
+    {
+      "line": 4389,
+      "text": "2026-12-04T16:41:35.4437137Z Verified seed 3: two fresh normal worlds, reversed regional discovery, 98 matching full-height chunks, 196 explicit FULL requests and six actual screenshots."
+    },
+    {
+      "line": 4448,
+      "text": "2026-12-04T16:41:35.9529254Z With the provided path, there will be 9 files uploaded"
+    },
+    {
+      "line": 4454,
+      "text": "2026-12-04T16:41:36.6002029Z SHA256 digest of uploaded artifact zip is 9738983235d869ce8d2345510811fe842f48726ac078461bc23737afe0a5af1e"
+    },
+    {
+      "line": 4456,
+      "text": "2026-12-04T16:41:37.0297231Z Artifact huntersgates-city-order-3-a4ddbb22b94804cec30a58550c6896834d661e34.zip successfully finalized. Artifact ID 15862279895"
+    },
+    {
+      "line": 4457,
+      "text": "2026-12-04T16:41:37.0298791Z Artifact huntersgates-city-order-3-a4ddbb22b94804cec30a58550c6896834d661e34 has been successfully uploaded! Final size is 2566457 bytes. Artifact ID is 15862279895"
+    }
+  ],
+  "limits": {
+    "ZIP_downloads": 0,
+    "all_member_CRC_or_hash_inspection": false,
+    "unchanged_independent_replay": false,
+    "manual_image_review": false,
+    "full_Phase6_qualification": false
+  }
+}

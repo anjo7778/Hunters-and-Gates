@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "verdict": "CLEAR for the exact bounded test-fixture retention change; hosted compilation and original native qualification remain pending.",
+  "scope": "Independent exact-source, original-line preservation, actor/world/room binding, cleanup and optional-provider review. No original log/ZIP request, source edit, ref action or native/JVM execution.",
+  "candidate_patch": {
+    "size_bytes": 17938,
+    "sha256": "cf30a74f9aa75e945f4a4b7c0bac1520389be90269209294d42f6294fb12f314",
+    "git_blob": "8db9412c92bf830c21eeead8919861c89735cdf6"
+  },
+  "candidate_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "size_bytes": 74675,
+      "sha256": "795398f47362a05a3d41ba0854bb097aa309f56f4fc0b484cecdcb457bf15955",
+      "git_blob": "f3bcee00315be92a2f0319419f58ee07916b08d2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+      "size_bytes": 2015,
+      "sha256": "c7dd9993475c2af7ad9ffbf00b285cf55fd5cfe609a65e2b86e3763581b2b490",
+      "git_blob": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+      "size_bytes": 1038,
+      "sha256": "503f9ce46a06b9290c1463f943f8d539869e6453393e348029a5652b9fc43ba0",
+      "git_blob": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+      "size_bytes": 323,
+      "sha256": "85f701bb0841356d82ac49aef82253e7a9cbd7483caff0f3a93691adfe0dded2",
+      "git_blob": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    }
+  ],
+  "exact_preservation_proof": {
+    "size_bytes": 3329,
+    "sha256": "4b1d07d46d700d6ba9183b507948172dfbcdefb4ec49a89efca9d84599576e8b",
+    "git_blob": "bde55ca771c2b5a6df1c50e5dc99cb0754b01ca8"
+  },
+  "source_bindings": [
+    {
+      "role": "original God fixture",
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    {
+      "role": "unchanged NPC subclass",
+      "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    {
+      "role": "generated callback",
+      "git_blob": "68f949bfd835fd9f5e44cc8bfb4b583eea279d54"
+    },
+    {
+      "role": "actual generation call wrapper",
+      "git_blob": "4362743ada90aa5c3d1196278afa155e4b256919"
+    },
+    {
+      "role": "generation record predicate",
+      "git_blob": "ae21b5b46719ba46cc89f61cf7c3963e9ff23acc"
+    },
+    {
+      "role": "public Binding record",
+      "git_blob": "76666c6adc66e53dd356916c255b31292d63f6f9"
+    },
+    {
+      "role": "unchanged source-set/provider rules",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    {
+      "role": "original GameTest TOML",
+      "git_blob": "7493280884e7f75bbb4be304d01a7f8795372673"
+    }
+  ],
+  "findings": [
+    {
+      "id": "callback_order_and_fidelity",
+      "result": "clear",
+      "detail": "Exact static generated descriptor matches NativeExpansionOutcrops.generated. The existing production wrapper calls original generate once with original receiver/arguments, then generated with the actual returned result and returns that original result. New test-only TAIL runs after the entire ordinary outcrop callback on its normal final return. It neither replaces arguments/results nor changes generation/outcrop code. The helper returns without action for no matching registered exact gate, null/failed generation or missing instance ID."
+    },
+    {
+      "id": "one_shot_identity_and_thread",
+      "result": "clear",
+      "detail": "The exact fixture registers only after original prepare/beforeEntry/observe, before original entry confirmation stages. Registration requires server thread and an open fixture and is consumed before force can run chunk work. Before any force, the callback requires this original gate object/UUID, original home/dungeon/server/dimension, God pilot/threat9, exact sole original ServerPlayer reference and that player's server. It does not acquire or accept a replacement boss/body."
+    },
+    {
+      "id": "native_generation_record_and_room",
+      "result": "clear",
+      "detail": "Uses actual generation.instanceId to obtain the existing native instance, then public matchesGeneration binds ID, seed, effective level, room count, actual start/exit and incomplete state. Same dungeon/dimension and exact original participant set are separately required. The original authored LAIR definition/structure must select one boss room. It saves that exact instance/room reference without assigning the later stage2 instance/lair/encounter. Original stage2 repeats its complete resolution and now additionally requires identity with the retained values."
+    },
+    {
+      "id": "bounded_early_retention",
+      "result": "clear",
+      "detail": "Only that existing authored room's finite chunk rectangle is traversed; count uses long arithmetic and must be1..16. Each force uses the unchanged original ticket map/force routine and its aggregate16 limit, retaining each chunk's prior forced-state ownership. This intentionally advances retention of the same room before readyForBoss/stage2 waiting. It is a fixture behavior correction, not merely passive observation; no larger footprint, new load API, bound change or boss move/state/protection write is introduced."
+    },
+    {
+      "id": "failure_and_cleanup",
+      "result": "clear",
+      "detail": "RuntimeException from the new retention guard/force path is captured after the one-shot registration has been cleared and rethrown through original stage2 tick/close flow. Existing test failure listeners still close the fixture. close clears only its own outstanding registration before its existing idempotence guard, drops retained references/failure, then keeps all original cleanup operations/order: unregister original listeners, close actor/connection/civic state, cleanup original instance if assigned, and release only ticket entries recorded originally unforced. Partial forcing remains in that original map for cleanup. No substitute entity is adopted, removed original reference is erased, or original initial-spawn assertion weakened."
+    },
+    {
+      "id": "original_native_guards_and_limits",
+      "result": "clear",
+      "detail": "All five patch files forward/reverse exactly. Every old God/TOML source line is preserved; the God changes are108 inserted lines only. Original eight-part initial-boss predicate and assertion/finally, native combat/entry time bounds, stage2 movement/encounter resolution and force/cleanup bodies remain unchanged. NPC7276 is not edited. This source proposal does not address Linux altar geometry."
+    },
+    {
+      "id": "optional_provider_and_properties",
+      "result": "clear",
+      "detail": "All five files are in gameTest sources/resources. requiredMods lists hunter_society and slrdungeons; plugin depends only on Mixin/ASM/JDK and checks literal God/NPC properties, without loading the optional fixture. Mixin filename NativeSocietyOriginalLairRetentionGameTests exactly matches the existing **/NativeSociety*GameTests.java exclusion under withoutSociety. Existing Gradle dedicated God/NPC tasks set the matching properties; ordinary and absence profiles gain no armed fixture/callback. No production source or workflow changes are included."
+    },
+    {
+      "id": "bounded_truthful_observation",
+      "result": "clear",
+      "detail": "One actual successful-generation-tail event records selected room bounds/chunks, prior forced flags, exact context UUIDs and up to8 already-held original spawn references. At most16 chunk rows;8KiB/512-line bound preserved by explicit unavailable markers. Records are held-reference/scalar observations, not an entity lookup or evidence of later native runtime success. Source times are cached fixture values; no native clock modification."
+    }
+  ],
+  "limits": [
+    "Source clearance does not prove the earlier retention is sufficient to prevent all native unload paths; actual unchanged original-body guard/native runs must determine that.",
+    "No newly captured generation-time body history or original Windows artifact interpretation is claimed by this review.",
+    "Missing callback, invalid generation identity, insufficient original ticket capacity or original later acceptance failure continue to fail; no fallback admission is added.",
+    "This review does not qualify the final source, release, activation or Linux altar behavior."
+  ]
+}

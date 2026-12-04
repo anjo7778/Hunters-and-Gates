@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "root_atomic_absent_branch_launch_intent",
+  "created_at": "2026-12-04 17:26:31 UTC",
+  "branch": "diagnostic/phase6-native-altar-class-inspection-20261204",
+  "candidate": "2401cce4e9bb85a6d71089531f6370f630c2f0b2",
+  "tree": "14e02c3cad883e2b87eced0be3e58249d75c8771",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "root_complete_tree_proof": "d97f738fe28ce03abb7f4d5cb61ec938dec9572b",
+  "independent_complete_tree_peer": "02224b19b7968b7476ef8281ab146fdae02db222",
+  "independent_content_peer": "546b8b14654bc3ec6e351c43c8ab7936306aaaa6",
+  "source_plan": "e6b05f5f4ee77fc0ec6a3181bd7825fe9104af8f",
+  "branch_observed_absent": true,
+  "operation": "create_branch_from_exact_sha_requires_absence",
+  "scope": "Hosted static pinned native class recovery only; source integration, main, release and running PR checks unchanged."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "root_retention_captured_value_delta_review",
+  "status": "source_clear_hosted_unmeasured",
+  "supersedes_source": "f3bcee00315be92a2f0319419f58ee07916b08d2",
+  "source": {
+    "size_bytes": 75799,
+    "sha256": "e436751d67dbc70d73f975790701cfbd710ca27c63230227dfdc8927e1a85ed9",
+    "git_blob": "516a3f1703091574a58b80f4983735f98f305505"
+  },
+  "patch": {
+    "size_bytes": 19073,
+    "sha256": "7f9dabde02c3d919c86111a7d8477720f2047b22faac70f1b47ad74c46ca2f9e",
+    "git_blob": "1987fddee2b71a68097b223bec8f214df48f7a2c"
+  },
+  "delta": {
+    "size_bytes": 5319,
+    "sha256": "1aca93083f1ece2fe5003337b055013f1ef20894a3d162f8006dfe31d8cd7972",
+    "git_blob": "02419392a5da973c853cc9617559c87f656061eb"
+  },
+  "base_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+  "delta_forward_reverse_exact": true,
+  "full_original_source_forward_reverse_exact": true,
+  "other_four_files_exactly_unchanged": true,
+  "all_original_existing_God_source_lines_retained": true,
+  "review": "The five substitutions affect only newly introduced retention fields, capture, correlation, and cleanup. Captures UUID, seed, authored room/structure IDs and six integer bounds. Later native resolution compares these immutable values, without assuming saved Instance/PlacedRoom object-reference continuity. Uses already-reviewed generation/getter APIs. Original selected boss-reference provenance guard, all original native tests/bounds/force/cleanup and NPC source remain exact.",
+  "reason": "Complete pinned source did not prove saved-record object continuity between generation TAIL and later entry. The old draft assertion added an unsupported assumption; this correction uses exact native values solely to correlate the retained original footprint.",
+  "limits": "This static/source proof does not establish early retention prevents the actual Windows unload. The unchanged original-boss native test must demonstrate that; Linux geometry and CORE custody remain separate."
+}

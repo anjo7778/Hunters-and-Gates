@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "verdict": "CLEAR for the frozen read-only pinned-class inspector; no launch, original endpoint request, Python/javap execution or native acceptance performed by this review.",
+  "files": {
+    "python": {
+      "size_bytes": 16624,
+      "sha256": "4384942fe8084350836a5b4282571a270cd6977fe96549af2819dc1f1412a593",
+      "git_blob": "993d165baeb133576eeb3eda6f4867c8158ec4ea"
+    },
+    "workflow": {
+      "size_bytes": 23023,
+      "sha256": "0da5655dc90ba7b034dfd1b679e9217d54b32ab18534f0def993a4572b1936a8",
+      "git_blob": "a7184191c62b8efead5b3d7c1afa92c35e7fa36e"
+    },
+    "spec": {
+      "size_bytes": 2200,
+      "sha256": "f57bd2505f78f52db581f62e1555405afe82dbd398e5135fcdec72213611c809",
+      "git_blob": "7350abecf286d61e3414e21ddd387e4548df6773"
+    }
+  },
+  "checks": {
+    "embedded_python_exact": true,
+    "embedded_spec_values_exact": true,
+    "lock_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+    "locked_jar_size_hash_url_and_ids_exact": true,
+    "divine_expected_class_matches_retained_source_receipt": true,
+    "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "helper_parent_contract": "sole parent must be exact7bffa source; root complete-tree peer remains separate",
+    "branch": "diagnostic/phase6-native-altar-class-inspection-20261204"
+  },
+  "findings": [
+    {
+      "scope": "source binding",
+      "result": "clear",
+      "detail": "Exact source checkout SHA/tree and clean worktree checked before network download, exact lock bytes/SHA/Git checked, unique locked filename tuple including project/file IDs/URL/size/SHA required. Helper actual commit must have sole source parent and exact isolated push repository/ref. Source checkout is rechecked clean after inspection."
+    },
+    {
+      "scope": "credentials and public input",
+      "result": "clear",
+      "detail": "Authenticated requests are fixed same-repository commit metadata through explicit NoRedirect opener. Public JAR starts from exact official locked URL, carries no Authorization/cookies, and permits at most one redirect within HTTPS forgecdn.net or exact subdomain suffix, port443/no userinfo. No Actions log/artifact/download endpoint is called, no public first-party asset substituted. Full locked JAR is written and size/SHA checked before ZIP inspection, then rehashed after all reads."
+    },
+    {
+      "scope": "archive and primary class custody",
+      "result": "clear",
+      "detail": "Finite central-directory enumeration refuses ambiguous/original-NUL-altered/traversal/absolute/noncanonical/duplicate/symlink/encrypted names. Each of exactly two fixed class members is separately opened/read through zipfile CRC verification under2MiB. DivineAltars must match all prior37775B/SHA/Git facts; DungeonMobEntity identity is computed without invented expected hash. The report correctly limits CRC proof to selected classes; other entries are central metadata only. Full original JAR and selected complete class bytes remain in always-uploaded90day artifact."
+    },
+    {
+      "scope": "hosted static disassembly",
+      "result": "clear",
+      "detail": "Canonical pinned setup-java action provides Temurin21; javap version21 is checked, with original fixed class-file filename passed directly and no target-class execution. -p -c -s -constants -sysinfo -v requests full private/code/descriptor detail; heap256MiB, each process90s and output4MiB limits apply. CLASSPATH/java-option environment and GH_TOKEN are removed from child. No Gradle/Minecraft or donor invocation occurs."
+    },
+    {
+      "scope": "complete versus incomplete",
+      "result": "clear",
+      "detail": "Nonzero exit, timeout or reaching4MiB marks disassembly incomplete. Missing class or class-bound excess remains explicit incomplete. Divine recovery additionally requires findSpot declaration and exact descriptor; complete_required_recovery is distinct from whether complete javap process output exists. Any error/incomplete row prevents static_recovery_complete and exits1 after preservation. A fully retained original class may remain original_class_complete even if its derived disassembly is incomplete."
+    },
+    {
+      "scope": "portable export and omissions",
+      "result": "clear",
+      "detail": "Reserves128KiB for receipt, then greedily admits exact original/derived files within4MiB aggregate. Every rejected export is recorded with identity and omitted_aggregate_portable_bound; omission does not truncate the90day artifact. Each emitted frame rereads bytes/hashes, labels source/helper/JAR/kind/path/complete, uses768-char indexed canonical base64 chunks, and final COMPLETE lists exact emitted paths/omissions and receipt identity. Consumers must require that global completion marker and all declared chunks; lost log output is not silent completeness."
+    },
+    {
+      "scope": "workflow boundary",
+      "result": "clear",
+      "detail": "Read-only contents permission, exact isolated branch, noncanceling branch concurrency,15-minute job, exact canonical setup/checkout/upload pins, immutable source checkout with persist-credentials:false, GH token only on inspection step, always90day custody. No source/ref/write/native action in helper."
+    }
+  ],
+  "limits": [
+    "This review is V8 textual/identity/source comparison only; no Python/YAML/javap execution occurred.",
+    "No actual pinned JAR/class has been newly downloaded or interpreted here. The helper must retain real output before findSpot/boss movement claims.",
+    "The old final-source native failure remains a failure; static_recovery_complete is not native acceptance.",
+    "Complete original archive bytes are retained, while CRC validation is explicitly selected-member-only."
+  ]
+}

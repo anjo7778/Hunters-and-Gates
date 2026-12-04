@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "scope": "Full fresh recursive API and Git directory reconstruction; one immutable workflow addition, no original artifact/log endpoint",
+  "candidate": "56ce116db8d35e6485253dcd63aad7bc720c42ee",
+  "candidate_tree": "9add42a45f63e455369db600a2f10d88578c39f9",
+  "ordered_parents": [
+    "a4ddbb22b94804cec30a58550c6896834d661e34"
+  ],
+  "parent_commit": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "parent_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "parent_ordered_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "plan_blob": "2c33a608f962720a15bb2fd4e21b76cad5ddc6f0",
+  "candidate_leaves": 7501,
+  "parent_leaves": 7500,
+  "preserved_leaves": 7500,
+  "replacements": 0,
+  "removals": 0,
+  "additions": [
+    {
+      "path": ".github/workflows/phase6-7bffa-npc-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6572176b189c7f53d96383062123e20cd09b3269"
+    }
+  ],
+  "candidate_directory_objects_reencoded": 941,
+  "parent_directory_objects_reencoded": 941,
+  "all_directory_hashes_match": true,
+  "all_complete_planned_tuples_match": true,
+  "new_workflow": {
+    "size_bytes": 42514,
+    "sha256": "ca4a8f3da15c712ba30c31720191328f58c2415b82c62b604ebbb0cc9480c417",
+    "git_blob": "6572176b189c7f53d96383062123e20cd09b3269"
+  },
+  "api_response_identities": {
+    "commit": {
+      "size_bytes": 1230,
+      "sha256": "7d83c2f556da6fd485e2709e904bef216f28b8a5732e401bcaabf8f550c6b843",
+      "git_blob": "0a22c6a6e5fe00d21b85b41a754102272f29679e"
+    },
+    "parentcommit": {
+      "size_bytes": 2703,
+      "sha256": "3057826341430d9045ad0feb7c3452480a681ef669976a24869432409c233640",
+      "git_blob": "e88d017122b070751a6f96cab2660db1facfb52b"
+    },
+    "tree": {
+      "size_bytes": 2419908,
+      "sha256": "c46bb378c0f466480459b87ac449ad63fc0f9fcebe0a65b1952d254729061476",
+      "git_blob": "a6683dddaa501a4e59b4b47e381028a5c9d68664"
+    },
+    "parenttree": {
+      "size_bytes": 2419641,
+      "sha256": "055944fda00b1ca36dd3cd29ed97b7d062f65d9e1d5125ba4337fce16ee23cec",
+      "git_blob": "64656c2ec58998a9954c854eebe3c5e82b89f1b7"
+    },
+    "plan": {
+      "size_bytes": 1541031,
+      "sha256": "d392416dc4599b024f29536b770f4eeb7211c7a74c1d3851ef78cfc73caf6d02",
+      "git_blob": "2c33a608f962720a15bb2fd4e21b76cad5ddc6f0"
+    }
+  },
+  "checker": {
+    "size_bytes": 2173,
+    "sha256": "f1457e991f1c3183f795464fa55c5425f3e3b499f2e43ed2e7767203e845140a",
+    "git_blob": "a0dace82fec58f0d061b6f128a39c808b323edf4"
+  },
+  "content_scope": "No source semantics re-review or new native acceptance. Existing source/reader peer795889c6024a5e17dbef0ab7b694f5952f420d3f remains separate.",
+  "api_response_identity_scope": "Computed from this review's exact fetched API response strings; these API JSON response blobs are not uploaded by this review. Actual source commit/tree and plan objects already exist; checker and this peer receipt are uploaded below.",
+  "verdict": "CLEAR for the exact one-workflow read-only inspector composition.",
+  "no_refs_or_runtime_or_original_requests": true
+}

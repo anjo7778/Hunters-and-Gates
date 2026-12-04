@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "kind": "terminal_original_full_job_log_receipt",
+  "lane": "history",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370637,
+  "run_attempt": 1,
+  "job_id": 145188923631,
+  "workflow": ".github/workflows/history-rules.yml",
+  "event": "pull_request",
+  "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_role": "merge",
+  "executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "original_job_conclusion": "success",
+  "terminal_metadata_observed_at": "2026-12-04 16:29:48 UTC",
+  "request_intent": {
+    "git_blob": "1c01f764eac5495f0b3badedb7cc1c36be7f6ba7",
+    "bytes": 4089,
+    "sha256": "cdc67e87404550a66736bc34c688cb2af64ccd3701c9d17c22294bb91159ab4c"
+  },
+  "retrieval": {
+    "requests": 1,
+    "retried": false,
+    "tool": "github_fetch_workflow_job_logs",
+    "response_field": "structuredContent.content",
+    "outcome": "present",
+    "exact_decoded_utf8_preserved": true,
+    "leading_BOM": true,
+    "total_BOM_characters": 1,
+    "no_line_ending_or_text_normalization": true
+  },
+  "original_log": {
+    "git_blob": "88e668a390c72b3ad809f66e3b21403d8794ba2e",
+    "bytes": 23377,
+    "sha256": "6319dcc1e758b265db6fa8f1a515fac1b570e9638d34de9ac4e057e2b49abfed"
+  },
+  "proof": {
+    "source_checkout_line": 131,
+    "independent_history_model_step": {
+      "name": "Compile and exercise independent history models",
+      "number": 4,
+      "conclusion": "success"
+    },
+    "observed_model_success_lines": 13,
+    "original_line_excerpts": [
+      {
+        "line": 101,
+        "text": "2026-12-04T16:27:22.5099152Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a4ddbb22b94804cec30a58550c6896834d661e34:refs/remotes/pull/206/merge"
+      },
+      {
+        "line": 128,
+        "text": "2026-12-04T16:27:29.3595763Z HEAD is now at a4ddbb2 Merge 7bffa218beb0731a061711d7f33fb78bca28f635 into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+      },
+      {
+        "line": 131,
+        "text": "2026-12-04T16:27:29.3690932Z a4ddbb22b94804cec30a58550c6896834d661e34"
+      },
+      {
+        "line": 230,
+        "text": "2026-12-04T16:27:34.8192332Z Phase 3.17 standalone chronology smoke passed"
+      },
+      {
+        "line": 231,
+        "text": "2026-12-04T16:27:35.5411484Z History archive Java 21 smoke passed: paging, filters, refresh, bounds, provenance and stable order"
+      },
+      {
+        "line": 232,
+        "text": "2026-12-04T16:27:36.1527499Z Chronicle block smoke passed: lossless bounded framing, deterministic compression and malformed-input rejection"
+      },
+      {
+        "line": 233,
+        "text": "2026-12-04T16:27:37.3575271Z Expanded history smoke passed: 32768 archived, 1024 pending, 5166097 encoded bytes"
+      },
+      {
+        "line": 234,
+        "text": "2026-12-04T16:27:37.9295830Z History migration smoke passed: flat schemas 1-4 to block schema 5"
+      },
+      {
+        "line": 235,
+        "text": "2026-12-04T16:27:38.6565434Z Story defense smoke passed: eligibility boundary, private participation, replay, abandonment, reload and episode isolation"
+      },
+      {
+        "line": 236,
+        "text": "2026-12-04T16:27:39.3394059Z History integration smoke passed: witnessed awakenings, private disclosure, committed succession, founding seed isolation"
+      },
+      {
+        "line": 237,
+        "text": "2026-12-04T16:27:39.8849924Z Regional era smoke passed: institutional evidence, causal recovery, independent regions and reload"
+      },
+      {
+        "line": 238,
+        "text": "2026-12-04T16:27:40.7871563Z Guild politics and contextual objective smoke passed: causal relations, replay, private field/investigation participation and save/reload"
+      },
+      {
+        "line": 239,
+        "text": "2026-12-04T16:27:41.4947598Z City chronology smoke passed: native stage evidence, partial/full repairs, causal memorials and replay"
+      },
+      {
+        "line": 240,
+        "text": "2026-12-04T16:27:42.1906982Z Hunter memorial smoke passed: archived death, regional/slot identity, private exclusions, replay and bounded scanning"
+      },
+      {
+        "line": 241,
+        "text": "2026-12-04T16:27:42.8225632Z City work smoke passed: actual source kinds, explicit acceptance, no early credit, private replay and reload"
+      },
+      {
+        "line": 242,
+        "text": "2026-12-04T16:27:43.4664300Z City rescue smoke passed: acceptance, exact ticket binding, arrival, abandonment and replay"
+      }
+    ]
+  },
+  "scope": {
+    "log_only_workflow": true,
+    "original_artifact_requests": 0,
+    "source_checks_are_same_source": true,
+    "full_phase6_qualification": false,
+    "compiled_execution_is_original_hosted_only": true,
+    "local_JVM": false
+  }
+}

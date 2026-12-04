@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "original_log_only_lane_proof",
+  "lane": "delivery",
+  "original_log": {
+    "git_blob": "a4db58b8a901ac7850557717230b708cdc9ecddc",
+    "bytes": 48434,
+    "sha256": "ede146b317b4463567345ebf973922c54a55a21c134f9dcf9bae57e5369a619d"
+  },
+  "retrieval_receipt": "b7de771a05de00427eebb2d9d7c0ac0cddbbf30f",
+  "run_id": 47375370814,
+  "run_attempt": 1,
+  "job_id": 145188923088,
+  "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_role": "head_and_base",
+  "expected_executed_source": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+  ],
+  "original_job_conclusion": "success",
+  "original_lines": [
+    {
+      "line": 165,
+      "text": "2026-12-04T16:35:55.4742586Z 7bffa218beb0731a061711d7f33fb78bca28f635"
+    },
+    {
+      "line": 305,
+      "text": "2026-12-04T16:36:04.7436836Z 86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    },
+    {
+      "line": 447,
+      "text": "2026-12-04T16:36:07.0774796Z   OLD_SHA: 86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    },
+    {
+      "line": 448,
+      "text": "2026-12-04T16:36:07.0775328Z   NEW_SHA: 7bffa218beb0731a061711d7f33fb78bca28f635"
+    },
+    {
+      "line": 450,
+      "text": "2026-12-04T16:36:18.9167172Z PASS: Install exact previous published pack"
+    },
+    {
+      "line": 451,
+      "text": "2026-12-04T16:36:23.9633676Z PASS: Update to exact candidate; preserve world, controls, runtime settings and other instance"
+    },
+    {
+      "line": 452,
+      "text": "2026-12-04T16:36:29.0141835Z PASS: Rollback restores previous published JARs and ownership"
+    },
+    {
+      "line": 453,
+      "text": "2026-12-04T16:36:34.1426178Z PASS: Resync candidate after rollback"
+    },
+    {
+      "line": 454,
+      "text": "2026-12-04T16:36:39.2302148Z PASS: Missing addon blocks launch verification and is repaired"
+    },
+    {
+      "line": 455,
+      "text": "2026-12-04T16:36:39.3448433Z packlib.py git blob: 30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    {
+      "line": 456,
+      "text": "2026-12-04T16:36:39.3449230Z packlib.py SHA-256: d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56"
+    },
+    {
+      "line": 457,
+      "text": "2026-12-04T16:36:39.3449904Z patch_automobility.py git blob: f27c0d6c30d84d1767613b17f83eeb331c5e3f44"
+    },
+    {
+      "line": 458,
+      "text": "2026-12-04T16:36:39.3450618Z patch_automobility.py SHA-256: 0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b"
+    }
+  ],
+  "workflow_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+  "observed": {
+    "exact_head_and_base_checkouts": true,
+    "platform": "Windows hosted runner",
+    "successful_operations": 5,
+    "shared_library_blobs": {
+      "packlib": "30975695503c6c91a8e39ff98be6fd88c225478c",
+      "patch_automobility": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44"
+    }
+  },
+  "limits": [
+    "Five operations exercise the published pins in these source manifests; they do not establish future alpha.2 released-pack operation acceptance.",
+    "Original command/required preservation assertions/hosted step5 passed; no original ZIP, source edit or local execution."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "helper_branch": "diagnostic/phase6-release-package-custody-20261204",
+  "source": {
+    "commit": null,
+    "tree": null,
+    "version": null,
+    "version_blob": null
+  },
+  "release": {
+    "branch": null,
+    "tag": null
+  },
+  "run": {
+    "id": null,
+    "attempt": null,
+    "conclusion": null,
+    "workflow": ".github/workflows/powers.yml"
+  },
+  "build_job": {
+    "id": null,
+    "name": "build-and-test",
+    "conclusion": null
+  },
+  "publisher_job": {
+    "id": null,
+    "name": "publish-prerelease",
+    "conclusion": null
+  },
+  "artifact": {
+    "id": null,
+    "name": null,
+    "bytes": null,
+    "sha256": null,
+    "bounds": {
+      "zip_bytes_max": 134217728,
+      "member_bytes_max": 33554432,
+      "expanded_bytes_max": 536870912,
+      "members_max": 1024
+    }
+  },
+  "expected_addon": {
+    "filename": null,
+    "bytes": null,
+    "sha256": null,
+    "original_build_outputs_receipt_blob": null
+  },
+  "canonical_source": {
+    ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+    "tools/publish_power_release.py": "593ef578c0d444dbd994600b6351d3a2efffde76"
+  },
+  "scope": "One future release-push candidate-package original ZIP only. Custody/source/file cross-checks, not native replay, publication, activation, or public-JAR equality."
+}

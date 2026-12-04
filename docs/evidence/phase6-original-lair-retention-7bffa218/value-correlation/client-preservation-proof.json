@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "final_immutable_lair_value_capture_reconstruction",
+  "final_god": {
+    "size_bytes": 75821,
+    "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+    "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+  },
+  "previous_reviewed_god": {
+    "size_bytes": 74675,
+    "sha256": "795398f47362a05a3d41ba0854bb097aa309f56f4fc0b484cecdcb457bf15955",
+    "git_blob": "f3bcee00315be92a2f0319419f58ee07916b08d2"
+  },
+  "intermediate_god": {
+    "size_bytes": 75799,
+    "sha256": "e436751d67dbc70d73f975790701cfbd710ca27c63230227dfdc8927e1a85ed9",
+    "git_blob": "516a3f1703091574a58b80f4983735f98f305505"
+  },
+  "full_patch": {
+    "size_bytes": 19095,
+    "sha256": "c7acc807546a7818e5ab4830caa66ce38d1cf6b148996019ba869a33f97a4c52",
+    "git_blob": "ca47bb7eb3cb30686081cea394819ceef3f47a97"
+  },
+  "narrow_delta_from_previous_reviewed": {
+    "size_bytes": 5341,
+    "sha256": "36d54445e92f7bdbd166e5d705aaa7a4f9c2bd97c56c7681ee773d1dc380e13b",
+    "git_blob": "781bad7cd443fda7cb8837197f148dbaf04684f9"
+  },
+  "full": {
+    "files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "hunks": 9,
+        "old_bytes": 65742,
+        "new_bytes": 75821,
+        "forward": true,
+        "reverse": true,
+        "removed_lines": 0
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+        "hunks": 1,
+        "old_bytes": 0,
+        "new_bytes": 2015,
+        "forward": true,
+        "reverse": true,
+        "removed_lines": 0
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+        "hunks": 1,
+        "old_bytes": 0,
+        "new_bytes": 1038,
+        "forward": true,
+        "reverse": true,
+        "removed_lines": 0
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+        "hunks": 1,
+        "old_bytes": 0,
+        "new_bytes": 323,
+        "forward": true,
+        "reverse": true,
+        "removed_lines": 0
+      },
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "hunks": 1,
+        "old_bytes": 908,
+        "new_bytes": 1035,
+        "forward": true,
+        "reverse": true,
+        "removed_lines": 0
+      }
+    ],
+    "file_count": 5,
+    "hunk_count": 13
+  },
+  "narrow": {
+    "files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "hunks": 5,
+        "old_bytes": 74675,
+        "new_bytes": 75821,
+        "forward": true,
+        "reverse": true,
+        "removed_lines": 7
+      }
+    ],
+    "file_count": 1,
+    "hunk_count": 5
+  },
+  "two_expression_delta": {
+    "added_bytes": 22,
+    "reverses_to_516a": true,
+    "changes": [
+      [
+        "room.roomId().toString(), room.structureId().toString()",
+        "room.roomId(), room.structureId().toString()"
+      ],
+      [
+        "retainedGenerationLair.roomId().equals(lair.roomId().toString())",
+        "retainedGenerationLair.roomId().equals(lair.roomId())"
+      ]
+    ]
+  },
+  "other_four_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+      "identity": {
+        "size_bytes": 2015,
+        "sha256": "c7dd9993475c2af7ad9ffbf00b285cf55fd5cfe609a65e2b86e3763581b2b490",
+        "git_blob": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+      },
+      "matches_previously_reviewed_bytes": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+      "identity": {
+        "size_bytes": 1038,
+        "sha256": "503f9ce46a06b9290c1463f943f8d539869e6453393e348029a5652b9fc43ba0",
+        "git_blob": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+      },
+      "matches_previously_reviewed_bytes": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+      "identity": {
+        "size_bytes": 323,
+        "sha256": "85f701bb0841356d82ac49aef82253e7a9cbd7483caff0f3a93691adfe0dded2",
+        "git_blob": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+      },
+      "matches_previously_reviewed_bytes": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "identity": {
+        "size_bytes": 1035,
+        "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+        "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      },
+      "matches_previously_reviewed_bytes": true
+    }
+  ],
+  "original_boss_guard_byte_identical": true,
+  "checker": {
+    "size_bytes": 2699,
+    "sha256": "c867bb2403db43e0a93feaeaa144b23c7f75cf35860d19a5e2ec12449d44afc5",
+    "git_blob": "976bc388af52f4917fb3a018021e7904353f3ab2"
+  },
+  "scope": "V8 strict source forward/reverse and exact two-expression reversal; no native or Java execution."
+}

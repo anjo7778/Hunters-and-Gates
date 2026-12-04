@@ -1,0 +1,122 @@
+[
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "994ad62601686bac062f5dbdbe4592e5eddaa8bb"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/candidate.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8db9412c92bf830c21eeead8919861c89735cdf6"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5d4e918d5345b88005a1a2b5b87bcb63dbcdc900"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "69e7034292d30be7d6dd8505e07c6777520ada1c"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/source-api-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "831c5863841ffdcb65c417243fb885980fae59d1"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/author-diff-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c7b9b3c10fdda9d07a98dee5c604f1fe89983a05"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/client-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3dd1c062c9b03e55baef6ee8e310c2a1be464829"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/client-preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bde55ca771c2b5a6df1c50e5dc99cb0754b01ca8"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ed6447e148c667d4443dbe6ec8691e47f164caff"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/candidate.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ca47bb7eb3cb30686081cea394819ceef3f47a97"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/from-reference-draft.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "781bad7cd443fda7cb8837197f148dbaf04684f9"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d2a6ef7521f0cbd8205452565b5fd1d79f6c715f"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6b0bae334ce1f2896da58effdfe200f17f93b329"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/api-and-lifetime-limit.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "776463731ac852377f630375b0975edee9a7fc2b"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/delta-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f22c14b3d17148ac284103a79a0c0d8daf28b8d7"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/client-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e049b263359bb18fc5904e345259d09c38fe69c"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/client-preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d3bfb21d45c25323cd48d619f9c54f91e323c5ae"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/root-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "210e8d7740705b4baa4ddaa3539490cbbe72c00a"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/superseded-reference-draft.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f3bcee00315be92a2f0319419f58ee07916b08d2"
+  },
+  {
+    "path": "docs/evidence/phase6-original-lair-retention-7bffa218/value-correlation/final-candidate.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+  }
+]

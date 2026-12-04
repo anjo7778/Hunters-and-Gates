@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_release_package_custody_author_static_review",
+  "ready": false,
+  "source": {
+    "final21_full_script": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+    "shared_common": {
+      "git_blob": "13e6b1872c76945b40ac52d563dd00d8b5c65815",
+      "bytes": 19156,
+      "sha256": "f2538de7a547a9dbe349ab067373a3e3d9491db5c053a418e32112aaac259c88"
+    },
+    "portable_activation_pattern": {
+      "git_blob": "d0d47282c911442bea07245c8424c11d07202688",
+      "bytes": 26353,
+      "sha256": "84428844746509c5867979ac9d53619b4a1a5836366fd77882574d09785ddf18"
+    },
+    "publisher": {
+      "git_blob": "593ef578c0d444dbd994600b6351d3a2efffde76",
+      "bytes": 36598,
+      "sha256": "9667efc609f9d7face54287c080cc3458a28b59c4c0b9fd148b2d91a7f57b49c"
+    },
+    "powers_workflow": {
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb"
+    }
+  },
+  "candidate": {
+    "script": {
+      "git_blob": "ad781ec75118f2b4f5d2e33d2ba476cc8660163b",
+      "bytes": 26952,
+      "sha256": "1d2fca20a5d5a86c462ce0b02c2c9d64136877f0242576bc7165386f3a0b1f98"
+    },
+    "workflow": {
+      "git_blob": "72dffd8ddeadcf4f051505b022a047b178928eba",
+      "bytes": 33196,
+      "sha256": "0fcfbf4b5869a0ab440b7f24ccfb39299a53fe68b56dfefd57c76f6eb42d5b7b"
+    },
+    "spec": {
+      "git_blob": "055c30f90b5988d5dee346344b6b38c0474adb0b",
+      "bytes": 1382,
+      "sha256": "94072ff8e4dc801a71b21682e5f2d73218cd057dea2d7f834a8bf0cf5a770654"
+    },
+    "workflow_path": ".github/workflows/phase6-release-package-custody.yml",
+    "helper_parent": "Future exact release source; must be the sole parent"
+  },
+  "byte_checks": {
+    "seventeen_shared_routines": [
+      {
+        "name": "InspectionError",
+        "git_blob": "f357ed4831613d645df2400d552f3c51c1175083",
+        "bytes": 45,
+        "sha256": "1374e83f9859c01037912dfd2419552606f4def7fe5afc6fcba8c92be9c4c8e3",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "require",
+        "git_blob": "450d3602f84fe6c6b30b15e66f8c23d185a6dcd8",
+        "bytes": 95,
+        "sha256": "7d2f0d20b575db3e8d166918186abe23645bc48f818655e61771683f1d74455e",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "unique",
+        "git_blob": "faa105092cb7fca2b5713a8807bec0b4834b9380",
+        "bytes": 168,
+        "sha256": "d3b6cfbfbdf708df9aa7fa9fa120062e3c13858465401912ddd60965b0db86b6",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "decode",
+        "git_blob": "1e080ece2ee4caa3196ca18bf810715a5278ef6d",
+        "bytes": 172,
+        "sha256": "df695af6abbb5a60ae35cca73634e3364271dea9c00575ea752b7b15eb48d219",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "identity",
+        "git_blob": "daeb099d3214f2f24cac7bd4932b5cddb2549b8f",
+        "bytes": 193,
+        "sha256": "07557cb7fb4ea3d7cba269ce7c40bd427bcba7eccc5be6bff7a34372f435b6bf",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "safe_relative",
+        "git_blob": "f2cdcff847f3861e533dae3db8cd786354ce9417",
+        "bytes": 427,
+        "sha256": "048071f17ce454e116bf4b6e38d16cf79a6dbffeeb7a721199b50b00cd50a811",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "owned_path",
+        "git_blob": "69c64a6ba272adcfb3dfb9a8581cf527a1ac2a08",
+        "bytes": 348,
+        "sha256": "fb6d6c118e7c2a9497f1998c7c1324324e1afefc7c863546bbecc3a0a67e40a9",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "read_bounded",
+        "git_blob": "261c32430c05904493dd9cdfe159e3321eca41ea",
+        "bytes": 291,
+        "sha256": "6b19f6d849118c9c9bc68b7fa0cc57cc0c1fb178eeae9f8738c1eb58202430aa",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "file_identity",
+        "git_blob": "93872778cee865160efa4a3034cc6eb5c984d70b",
+        "bytes": 732,
+        "sha256": "5a4b9a280effbc062a93d9c097b654799970a75ef2621126911db29acf5f50c8",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "save_json",
+        "git_blob": "f9002824b05de3d0f6842e44d3042fb2332c3af6",
+        "bytes": 204,
+        "sha256": "c9f5f37cc1050c7a64178989544f7ad5ad4ef69e12cfefa4540623c03d2058db",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "NoRedirect",
+        "git_blob": "613d8b6fadae53c91fe83c6352476fb6d031eb27",
+        "bytes": 204,
+        "sha256": "a877e49704423361efa5bed8854b79d31c98fc59e0bb62a74d1332990fc8bb78",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "api",
+        "git_blob": "188fdceab9f457f0211bf490737315b3ace8f4ce",
+        "bytes": 577,
+        "sha256": "f564bfb46cd4ee3cab8fe18daaf6a32de76753d10cdf0fc86d1f85c2fd38892e",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "cached_api",
+        "git_blob": "dd2de12cd5dd35ff4f37b7e316eb5802e8e1cfc6",
+        "bytes": 116,
+        "sha256": "4d39154ac5c1439357236952c1717273a3c0159d2e0065822769c5cc64b2224e",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "is_sha",
+        "git_blob": "5e42971968c7174f1fc95afc1e9baae5820f957d",
+        "bytes": 130,
+        "sha256": "dc9d396c5612eae4d451d3ada414acb06b94930b4aa9d43849250da9f5002462",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "download_original",
+        "git_blob": "89bbe3d1c519ae550b11bbc2598b589df90b8d69",
+        "bytes": 1876,
+        "sha256": "847d25e6f9e1d497df04aa1c435ab9d42bd57f728083b695db88cf6c650d23fe",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "inspect_zip",
+        "git_blob": "0f00664ba7881aa6b9f4b449f717deb10388c614",
+        "bytes": 2352,
+        "sha256": "a831b9dbcc1d182d16daac96f183e53fe103d4ff4927c86bbb76cfa29aac290c",
+        "byte_identical_in_candidate": true
+      },
+      {
+        "name": "check_originals",
+        "git_blob": "3f687afc30ee5b82e99cecfa71425249573827a2",
+        "bytes": 599,
+        "sha256": "9019e12f5e7b04e8e63b0ccc7bb9972f68c2b6cb9cb04d492e96611a95908dc0",
+        "byte_identical_in_candidate": true
+      }
+    ],
+    "workflow_embedded_python_exact": true,
+    "embedded_spec_exact": true
+  },
+  "canonical_contract": {
+    "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "publisher_blob": "593ef578c0d444dbd994600b6351d3a2efffde76",
+    "package_lines": "319-350",
+    "verify_bundle_lines": "354-377",
+    "public_asset_lines": "491-502",
+    "original_artifact_name": "huntersgates-{actual release source SHA}",
+    "original_workflow_path": ".github/workflows/powers.yml",
+    "original_upload_root": "addon/build/release/",
+    "exact_package_members": [
+      "huntersgates-{source mod_version}.jar",
+      "SHA256SUMS",
+      "release.json"
+    ],
+    "checksum_bytes": "<pinned SHA256> + two ASCII spaces + exact filename + LF",
+    "record_keys_bound": [
+      "schema",
+      "repository",
+      "source_sha",
+      "version",
+      "tag",
+      "filename",
+      "size",
+      "sha256"
+    ],
+    "canonical_publisher_inner_jar_cap_bytes": 20971520,
+    "custody_member_cap_is_distinct": true,
+    "public_asset_set": [
+      "exact JAR",
+      "SHA256SUMS"
+    ],
+    "release_json_is_build_artifact_not_public_asset": true
+  },
+  "adaptation": [
+    "One fixed future release-push run/attempt plus exact build/publisher jobs and package artifact; no PR21/generic native adapter loop.",
+    "Explicit source/tree/version/gradle-properties blob and unchanged canonical publisher/workflow leaves; helper sole-parent release source.",
+    "One archive transfer via unchanged API/auth-isolation/size/digest routines; no job-log, native/JVM, verifier replay or public release asset requests.",
+    "Exact original ZIP stored under always-upload90-day output before parsing; all members CRC/hash checked and rehashed, including after inspection failure if available.",
+    "Original release.json and SHA256SUMS plus derived compact custody receipt exported with HG_PHASE6_RELEASE_PACKAGE_* FILE/BASE64/COMPLETE markers,768-char chunks,64KiB/file and192KiB aggregate caps.",
+    "Native/publication/activation acceptance always false; root separately compares original built JAR digest against actual public asset/finalizer evidence."
+  ],
+  "frozen_caps": {
+    "zip_bytes_max": 134217728,
+    "member_bytes_max": 33554432,
+    "expanded_bytes_max": 536870912,
+    "members_max": 1024
+  },
+  "limitations": [
+    "Static source/byte review only. No Python/YAML shell execution or native/runtime test.",
+    "Template ready=false and actual source/run/job/artifact/build-output fields remain null. Future fixed spec/full tree/ordered parent/ref need root and peer review.",
+    "Independent expected JAR size/SHA must come from an actually preserved original build/publisher output receipt, not guessed from the package itself.",
+    "This helper does not re-run canonical inspect_jar/verify_bundle or prove bundled-provider semantic acceptance; original publisher is responsible for that gate.",
+    "Retained ZIP/member Git identities are computed until uploaded separately; ZIP body remains in the custody artifact. No original ZIP/JAR body is exported to logs.",
+    "No new ref, workflow run, original download, public publication or source change."
+  ]
+}

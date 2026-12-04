@@ -1,0 +1,32 @@
+[
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+  },
+  {
+    "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+  },
+  {
+    "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d77935f0d686ff0f1598fc3884906e591ee06212"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "phase6-final-documentation-source-role-independent-review",
+  "status": "clear_for_narrow_role_contract",
+  "reviewer": "merge_native_systems",
+  "inputs": {
+    "old_receipt": "113419e08f3581a572f84fbcef7151fffd2bce94",
+    "old_python_renderer": "5d5abbaefe06059db6b1b2334ad2d9ae1f69b0bd",
+    "pending_receipt": "19b5627b578be4ef752df2f94d4a8b654dd684f7",
+    "contract": "2a52ab23de20d19d5cc95c095ac969268115b186",
+    "python_renderer": "a0cb7bdc906bae70665389afdafb1d2067562f20",
+    "independent_canonical_role_map": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+    "reviewed_curios_workflow": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+  },
+  "verification": {
+    "all_inputs_fetched_and_git_rehashed": true,
+    "source_roles_match_canonical_exact_workflow_job_labels": true,
+    "role_counts": {
+      "merge": 15,
+      "head": 4,
+      "head_and_base": 1,
+      "no_checkout": 1
+    },
+    "release_prerequisites": 12,
+    "imports_and_validation_helpers_byte_identical": true,
+    "publisher_assets_activation_scope_and_render_tail_byte_identical": true,
+    "pending_receipt_actual_source_values_remain_null": true
+  },
+  "findings": [
+    "Role comes from the fixed exact workflow/job contract and must equal the row role; a supplied role cannot bypass checkout requirements.",
+    "Fifteen source leaves bind the actual PR merge; four preflight/restart leaves bind the actual PR head, with the common verified source tree.",
+    "Delivery separately requires actual head checkout evidence and actual base checkout evidence; its base tree is not forced equal to the head tree.",
+    "Curios workflow contains no checkout step. Its checkout_sha, checkout_tree, checkout_evidence and workflow_execution_sha must remain null. Actual PR event-head evidence and the exact reviewed workflow blob/source-head evidence are required without inventing an observed workflow execution commit.",
+    "Source identity additionally binds the actual executed merge tree and ordered base/head parents, plus independent evidence.",
+    "Every release prerequisite uses role release and binds exact release source SHA/tree, common original release run and attempt; release push/event-head proof is explicit."
+  ],
+  "limits": [
+    "Static read and exact text/data comparisons only; no Python/runtime execution or supplied future-receipt acceptance performed.",
+    "Does not cover the separately authored V8 renderer8051623e, which has its own review/control scope.",
+    "Mechanical reference validation does not independently authenticate future original evidence. Actual source/release/activation values remain pending.",
+    "The actual current source Windows NPC and CORE carriers have failed; this documentation preparation is not a completion claim."
+  ]
+}

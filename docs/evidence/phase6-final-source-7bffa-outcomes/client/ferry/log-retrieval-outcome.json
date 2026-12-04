@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "original_actions_job_log_retrieval_outcome",
+  "lane": "ferry",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "job_id": 145188923753,
+  "job_name": "modern-smoke / rendered-coastal-ferry",
+  "event_head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "actual_checkout_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "expected_checkout_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "checkout_evidence": {
+    "scope": "Original checkout git log plus original strict verifier source output; tree identity separately from source_binding",
+    "literal_excerpt_blob": "508a753f0cd3d92f603074bd5e9cf80e351d0ee6",
+    "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8"
+  },
+  "intent_blob": "9372dab1be1f8a7ae5fe0ec16df04babcc425df1",
+  "request_started_at": "2026-12-04 16:59:46 UTC",
+  "original_endpoint_requests": 1,
+  "state": "present",
+  "original_log": {
+    "size_bytes": 996396,
+    "sha256": "1e37065de6c6130ef3777555d8a85e906b787dc42a3ca626cedd87e304b9fc48",
+    "git_blob": "c265364b878ff9301af07e2778644656335c4c9d"
+  },
+  "decoded_field": "structuredContent.content",
+  "exact_decoded_utf8_preserved": true,
+  "leading_codepoint": 65279,
+  "bom_count": 1,
+  "no_trim_or_newline_normalization": true,
+  "upload_git_sha_verified": true,
+  "observed_terminal": {
+    "status": "completed",
+    "conclusion": "success",
+    "completed_at": "2026-12-04T16:55:50Z"
+  },
+  "hosted_runtime": {
+    "marker": "HUNTERS_GATES_MODERN_SMOKE_PASSED: 179 checks, 9 screenshots",
+    "line": 4666
+  },
+  "hosted_strict": {
+    "result": {
+      "ferry_journeys": 2,
+      "seed": 70,
+      "source": "a4ddbb22b94804cec30a58550c6896834d661e34"
+    },
+    "line": 4695,
+    "require_clock_pause": true
+  },
+  "artifact_upload_log": {
+    "id": 15864240864,
+    "name": "huntersgates-modern-coastal-ferry-a4ddbb22b94804cec30a58550c6896834d661e34",
+    "bytes": 3290592,
+    "sha256": "16814f0157217d9fa9d75b999589ea1ee7529f82e1b6471cb7133be1fe5c0ba3"
+  },
+  "no_zip_request": true,
+  "scope_limits": [
+    "Original Actions log and hosted success only; independent exact artifact CRC/member/source replay remains root reader scope.",
+    "No original PNG downloaded or visually accepted by this receipt."
+  ]
+}

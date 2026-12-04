@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "literal_original_client_log_selections",
+  "original": {
+    "size_bytes": 2343503,
+    "sha256": "9e184d628b81f69038b20f98547656a167a2d56c184ebe86dc539a4de9f5200f",
+    "git_blob": "8c46d6bb0ce6af8f277335fa755d1641934bed4b",
+    "decoded_utf8_preserved": true,
+    "leading_bom_preserved": true
+  },
+  "offsets": "zero-based UTF8 byte offsets in the complete unmodified original; line numbers one-based; text contains original line terminators",
+  "line_count": 15100,
+  "spans": [
+    {
+      "label": "executed_reusable_workflow",
+      "first_line": 35,
+      "last_line": 35,
+      "byte_start": 2377,
+      "byte_end_exclusive": 2531,
+      "text": "2026-12-04T17:12:56.4352100Z Uses: anjo7778/Hunters-and-Gates/.github/workflows/client.yml@refs/pull/206/merge (a4ddbb22b94804cec30a58550c6896834d661e34)\n"
+    },
+    {
+      "label": "actual_checkout",
+      "first_line": 134,
+      "last_line": 137,
+      "byte_start": 10689,
+      "byte_end_exclusive": 11016,
+      "text": "2026-12-04T17:13:04.3379163Z HEAD is now at a4ddbb2 Merge 7bffa218beb0731a061711d7f33fb78bca28f635 into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\n2026-12-04T17:13:04.3441720Z ##[endgroup]\n2026-12-04T17:13:04.3491763Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T17:13:04.3515826Z a4ddbb22b94804cec30a58550c6896834d661e34\n"
+    },
+    {
+      "label": "original_runtime_command_bound",
+      "first_line": 1629,
+      "last_line": 1631,
+      "byte_start": 128405,
+      "byte_end_exclusive": 128830,
+      "text": "2026-12-04T17:13:24.7863124Z ##[group]Run timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true :runClientSmoke\n2026-12-04T17:13:24.7863700Z \u001b[36;1mtimeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true :runClientSmoke\u001b[0m\n2026-12-04T17:13:24.7891901Z shell: /usr/bin/bash -e {0}\n"
+    },
+    {
+      "label": "ranked_live_s_original_progress",
+      "first_line": 13537,
+      "last_line": 13557,
+      "byte_start": 2125909,
+      "byte_end_exclusive": 2129453,
+      "text": "2026-12-04T17:29:54.1225882Z [17:29:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S begin\n2026-12-04T17:29:54.3227199Z [17:29:54] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########\n2026-12-04T17:29:54.3253308Z [17:29:54] [Render thread/ERROR] [mojang/Window]: @ Pre render\n2026-12-04T17:29:54.3262777Z [17:29:54] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0\n2026-12-04T17:29:54.3273672Z [17:29:54] [Server thread/INFO] [co.hu.eq.NativeOreTrial/]: HG_PHASE6_NATIVE_TRIAL instance=20c0be62-f369-4079-bffa-b02838335836 status=PLACED placed=18 rank=S\n2026-12-04T17:29:54.5237472Z [17:29:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S native normal wave\n2026-12-04T17:29:54.5240519Z [17:29:54] [Render thread/WARN] [co.al.pa.ParCool/]: Detected ParCool Limitation is not synced. Sending synchronization request...\n2026-12-04T17:29:54.6235155Z [17:29:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S survival mining and normal deaths\n2026-12-04T17:29:54.6263970Z [17:29:54] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Client_Test has made the advancement [S Rank Dungeon]\n2026-12-04T17:29:54.6284965Z [17:29:54] [Server thread/INFO] [minecraft/LivingEntity]: Named entity DemonKnightEntity['entity.sololeveling.demon_knight [Lv. 70]'/3799, l='ServerLevel[hunters-gates-client-smoke]', x=16394.50, y=97.00, z=4109.50] died: entity.sololeveling.demon_knight [Lv. 70] was slain by HG_Client_Test using [Society escrow verification]\n2026-12-04T17:29:54.6287293Z [17:29:54] [Server thread/INFO] [minecraft/LivingEntity]: Named entity DemonKnightEntity['entity.sololeveling.demon_knight [Lv. 70]'/3798, l='ServerLevel[hunters-gates-client-smoke]', x=16402.50, y=97.00, z=4109.50] died: entity.sololeveling.demon_knight [Lv. 70] was slain by HG_Client_Test using [Society escrow verification]\n2026-12-04T17:29:54.7225369Z [17:29:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] HG_Client_Test has made the advancement [S Rank Dungeon]\n2026-12-04T17:29:54.7240109Z [17:29:54] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 92 advancements\n2026-12-04T17:29:54.8235346Z [17:29:54] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########\n2026-12-04T17:29:54.8237323Z [17:29:54] [Render thread/ERROR] [mojang/Window]: @ Pre render\n2026-12-04T17:29:54.8237999Z [17:29:54] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0\n2026-12-04T17:29:54.8238714Z [17:29:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S native terminal boss\n2026-12-04T17:29:55.8225925Z [17:29:55] [Server thread/INFO] [ne.so.SololevelingMod/]: Completed dungeon instance 20c0be62-f369-4079-bffa-b02838335836 (huntersgates:aetherium_vault_trial)\n2026-12-04T17:29:55.8227170Z [17:29:55] [Server thread/INFO] [minecraft/LivingEntity]: Named entity CerberusEntity['Cerberus [Lv. 70]'/3811, l='ServerLevel[hunters-gates-client-smoke]', x=16398.50, y=97.00, z=4104.50] died: Cerberus [Lv. 70] was slain by HG_Client_Test using [Society escrow verification]\n2026-12-04T17:29:55.9234951Z [17:29:55] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S completion and return portal\n2026-12-04T17:29:55.9247507Z [17:29:55] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_TRIAL_BINDING_CLEANUP instance=20c0be62-f369-4079-bffa-b02838335836 wasBound=true\n"
+    },
+    {
+      "label": "runtime_pass_and_gradle_completion",
+      "first_line": 14770,
+      "last_line": 14782,
+      "byte_start": 2316563,
+      "byte_end_exclusive": 2317745,
+      "text": "2026-12-04T17:30:27.9330690Z [17:30:27] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_PASSED: 5687 checks, 653 screenshots\n2026-12-04T17:30:27.9331023Z [17:30:27] [Render thread/INFO] [minecraft/Minecraft]: Stopping!\n2026-12-04T17:30:28.7687472Z \n2026-12-04T17:30:28.7700899Z [Incubating] Problems report is available at: file:///home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/reports/problems/problems-report.html\n2026-12-04T17:30:28.7705269Z \n2026-12-04T17:30:28.7705926Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.\n2026-12-04T17:30:28.7706550Z \n2026-12-04T17:30:28.7707208Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\n2026-12-04T17:30:28.7707674Z \n2026-12-04T17:30:28.7708113Z For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n2026-12-04T17:30:28.7708632Z \n2026-12-04T17:30:28.7708730Z BUILD SUCCESSFUL in 17m 3s\n2026-12-04T17:30:28.7708976Z 24 actionable tasks: 24 executed\n"
+    },
+    {
+      "label": "client_strict_invocation",
+      "first_line": 14783,
+      "last_line": 14784,
+      "byte_start": 2317745,
+      "byte_end_exclusive": 2317899,
+      "text": "2026-12-04T17:30:28.9669030Z ##[group]Run python tools/verify_client_smoke.py\n2026-12-04T17:30:28.9669274Z \u001b[36;1mpython tools/verify_client_smoke.py\u001b[0m\n"
+    },
+    {
+      "label": "client_strict_result",
+      "first_line": 14798,
+      "last_line": 14799,
+      "byte_start": 2318907,
+      "byte_end_exclusive": 2319120,
+      "text": "2026-12-04T17:30:28.9700880Z ##[endgroup]\n2026-12-04T17:30:29.2053728Z Rendered client passed 5687 steps; 322 abilities and every firing beam, native NPC casts, settings and reconnect have current frame evidence.\n"
+    },
+    {
+      "label": "appearance_strict_invocation",
+      "first_line": 14986,
+      "last_line": 14987,
+      "byte_start": 2334241,
+      "byte_end_exclusive": 2334405,
+      "text": "2026-12-04T17:30:36.8277965Z ##[group]Run python tools/verify_phase2_appearance.py\n2026-12-04T17:30:36.8278384Z \u001b[36;1mpython tools/verify_phase2_appearance.py\u001b[0m\n"
+    },
+    {
+      "label": "appearance_result_and_history_invocation",
+      "first_line": 15001,
+      "last_line": 15004,
+      "byte_start": 2335413,
+      "byte_end_exclusive": 2335793,
+      "text": "2026-12-04T17:30:36.8315577Z ##[endgroup]\n2026-12-04T17:30:39.6420566Z Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.\n2026-12-04T17:30:39.6523219Z ##[group]Run python tools/verify_history_client.py\n2026-12-04T17:30:39.6523493Z \u001b[36;1mpython tools/verify_history_client.py\u001b[0m\n"
+    },
+    {
+      "label": "history_strict_result",
+      "first_line": 15018,
+      "last_line": 15019,
+      "byte_start": 2336801,
+      "byte_end_exclusive": 2336968,
+      "text": "2026-12-04T17:30:39.6554414Z ##[endgroup]\n2026-12-04T17:30:39.6902140Z Phase 3.17 connected-client history, scout, native defense and save/rejoin verification passed.\n"
+    },
+    {
+      "label": "artifact_member_count",
+      "first_line": 15058,
+      "last_line": 15060,
+      "byte_start": 2339791,
+      "byte_end_exclusive": 2339990,
+      "text": "2026-12-04T17:30:40.0193938Z With the provided path, there will be 700 files uploaded\n2026-12-04T17:30:40.0194514Z Artifact name is valid!\n2026-12-04T17:30:40.0194797Z Root directory input is valid!\n"
+    },
+    {
+      "label": "artifact_upload_hash_identity",
+      "first_line": 15075,
+      "last_line": 15081,
+      "byte_start": 2340762,
+      "byte_end_exclusive": 2341593,
+      "text": "2026-12-04T17:30:43.3771382Z Uploaded bytes 113332358\n2026-12-04T17:30:43.4215663Z Finished uploading artifact content to blob storage!\n2026-12-04T17:30:43.4217059Z SHA256 digest of uploaded artifact zip is 653346e24466c634031187ed11a7925f53bf0ccc59546503bc5707bc72fc11d8\n2026-12-04T17:30:43.4218929Z Finalizing artifact upload\n2026-12-04T17:30:43.8823722Z Artifact huntersgates-rendered-client-a4ddbb22b94804cec30a58550c6896834d661e34.zip successfully finalized. Artifact ID 15868133529\n2026-12-04T17:30:43.8824716Z Artifact huntersgates-rendered-client-a4ddbb22b94804cec30a58550c6896834d661e34 has been successfully uploaded! Final size is 113332358 bytes. Artifact ID is 15868133529\n2026-12-04T17:30:43.8843022Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/artifacts/15868133529\n"
+    }
+  ],
+  "limits": [
+    "These are literal original log statements, not an independent ZIP replay or manual image review.",
+    "Runtime and three strict job steps passed; current whole source remains unqualified due to distinct native failures.",
+    "Ranked progress lines are fixture observations; no unrecorded selected site/lease, direct portal entry, human playtest or full catalog manual-play claim is added."
+  ]
+}

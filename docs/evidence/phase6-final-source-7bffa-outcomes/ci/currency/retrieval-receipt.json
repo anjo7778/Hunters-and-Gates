@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "terminal_original_full_job_log_receipt",
+  "lane": "currency",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370695,
+  "run_attempt": 1,
+  "job_id": 145188922683,
+  "workflow": ".github/workflows/currency-candidate.yml",
+  "event": "pull_request",
+  "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_role": "merge",
+  "expected_executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "original_job_conclusion": "success",
+  "terminal_metadata_observed_at": "2026-12-04 16:35:38 UTC",
+  "request_intent": {
+    "git_blob": "82941c095d768873359727fce23b0862762b2819",
+    "bytes": 5183,
+    "sha256": "d433b2ca40ef46738dd23c3ca767858dcec1b8bf87d9b56de57fa9d259f14b1f"
+  },
+  "retrieval": {
+    "requests": 1,
+    "retried": false,
+    "tool": "github_fetch_workflow_job_logs",
+    "response_field": "structuredContent.content",
+    "outcome": "present",
+    "exact_decoded_utf8_preserved": true,
+    "leading_BOM": true,
+    "total_BOM_characters": 1,
+    "no_line_ending_or_text_normalization": true
+  },
+  "original_log": {
+    "git_blob": "fdcb86be2ae970e0bbe7b7c90d6b043e539aa840",
+    "bytes": 220601,
+    "sha256": "8bda5b75203dceb9a00983d3aff73486406ea3afda5101a46bed63449fa79fd6"
+  },
+  "retrieval_error": null,
+  "scope": {
+    "log_only_workflow": true,
+    "original_artifact_requests": 0,
+    "log_semantics_review": "pending",
+    "full_phase6_qualification": false,
+    "local_JVM": false
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "original_terminal_job_log_retrieval_intent",
+  "state": "INTENT_PRESERVED_BEFORE_SINGLE_REQUEST",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "curios",
+  "requested_after_utc": "2026-12-04 16:38:29 UTC",
+  "owner": "phase6_ci_audit",
+  "registration_ledger": "b55655c2f3e64ad31afdd513880b588e5118dc87",
+  "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "run_id": 47375370746,
+  "run_attempt": 1,
+  "job_id": 145188922763,
+  "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "workflow": ".github/workflows/curios-dependency-audit.yml",
+  "event": "pull_request",
+  "source_role": "no_checkout",
+  "expected_executed_source": null,
+  "terminal_job_api_observed_at": "2026-12-04 16:38:03 UTC",
+  "terminal_job_api": {
+    "id": 145188922763,
+    "run_id": 47375370746,
+    "workflow_name": "Curios dependency audit",
+    "head_branch": "integration/phase6-native-closeout-20261204",
+    "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370746",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWB8r6M8AAAAhze8liw",
+    "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188922763",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370746/job/145188922763",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-04T16:23:22Z",
+    "started_at": "2026-12-04T16:36:53Z",
+    "completed_at": "2026-12-04T16:37:02Z",
+    "name": "audit",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-04T16:36:54Z",
+        "completed_at": "2026-12-04T16:36:54Z"
+      },
+      {
+        "name": "Inspect official Curios 9.5.1 without executing it",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-04T16:36:54Z",
+        "completed_at": "2026-12-04T16:37:00Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-04T16:37:00Z",
+        "completed_at": "2026-12-04T16:37:00Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188922763",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000008798,
+    "runner_name": "GitHub Actions 1000008798",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "retrieval": {
+    "tool": "github_fetch_workflow_job_logs",
+    "requests_before_this_intent": 0,
+    "authorized_requests": 1,
+    "retry": false,
+    "preserve_exact_decoded_utf8": true,
+    "preserve_BOMs": true
+  },
+  "original_zip_requests": 0,
+  "zip_owner": "root fixed final21 reader",
+  "native_acceptance": false
+}

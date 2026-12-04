@@ -1,0 +1,786 @@
+{
+  "schema": 1,
+  "kind": "literal_original_compatibility_log_proof",
+  "run_id": 47375370655,
+  "run_attempt": 1,
+  "job_id": 145188922842,
+  "event_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_role": "merge",
+  "executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "original_log": {
+    "git_blob": "dc4ca9e0149839c0f3718be12d616c7955d44bf8",
+    "bytes": 206726,
+    "sha256": "22b683ef0eb868a176eb99ce85025f97ec15fd3ff7612d1f45897a1ad629e7d4"
+  },
+  "source_checkout_line": 140,
+  "original_job_conclusion": "success",
+  "regression_summary": {
+    "original_lines": [
+      1110,
+      1112
+    ],
+    "tests": 841,
+    "result": "OK",
+    "elapsed_seconds": 128.194
+  },
+  "compatibility_report_from_original_stdout": {
+    "schema": 1,
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "status": "pass",
+    "stages": {
+      "manifest": "pass",
+      "mod_downloads": "pass",
+      "loader_install": "pass",
+      "startup": "pass",
+      "tick_save_shutdown": "pass"
+    },
+    "client_gameplay": "not_tested",
+    "note": "Dedicated-server startup, ticking, save and clean shutdown; client rendering and mod gameplay need a separate client test.",
+    "commit": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "mods": [
+      {
+        "name": "GeckoLib",
+        "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+        "mod_ids": [
+          "geckolib"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Solo Leveling: Reawakening [SLR]",
+        "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+        "mod_ids": [
+          "sololeveling"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "SLR | Solo Leveling: System",
+        "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b",
+        "mod_ids": [
+          "sls"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "SLR: Forgeworks",
+        "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+        "mod_ids": [
+          "slrforge"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "[SLR] Dungeon Expansion",
+        "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+        "mod_ids": [
+          "slrdungeons"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "SLR | Solo Leveling: Hunter Society",
+        "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "mod_ids": [
+          "hunter_society"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Epic Fight",
+        "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+        "mod_ids": [
+          "epicfight"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Weapons of Miracles",
+        "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc",
+        "mod_ids": [
+          "wom"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "ParCool",
+        "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db",
+        "mod_ids": [
+          "parcool"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Epic ParCool",
+        "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d",
+        "mod_ids": [
+          "epicparcool"
+        ],
+        "side": "both"
+      },
+      {
+        "name": "Hunters & Gates powers",
+        "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+        "mod_ids": [
+          "huntersgates"
+        ],
+        "side": "both"
+      }
+    ],
+    "elapsed_seconds": 77.34
+  },
+  "literal_ranges": [
+    {
+      "start_line": 103,
+      "end_line": 105,
+      "lines": [
+        {
+          "line": 103,
+          "text": "2026-12-04T17:36:13.0892975Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a4ddbb22b94804cec30a58550c6896834d661e34:refs/remotes/pull/206/merge"
+        },
+        {
+          "line": 104,
+          "text": "2026-12-04T17:36:19.3441107Z From https://github.com/anjo7778/Hunters-and-Gates"
+        },
+        {
+          "line": 105,
+          "text": "2026-12-04T17:36:19.3442922Z  * [new ref]         a4ddbb22b94804cec30a58550c6896834d661e34 -> pull/206/merge"
+        }
+      ]
+    },
+    {
+      "start_line": 137,
+      "end_line": 140,
+      "lines": [
+        {
+          "line": 137,
+          "text": "2026-12-04T17:36:20.3981444Z HEAD is now at a4ddbb2 Merge 7bffa218beb0731a061711d7f33fb78bca28f635 into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+        },
+        {
+          "line": 138,
+          "text": "2026-12-04T17:36:20.4023092Z ##[endgroup]"
+        },
+        {
+          "line": 139,
+          "text": "2026-12-04T17:36:20.4070231Z [command]/usr/bin/git log -1 --format=%H"
+        },
+        {
+          "line": 140,
+          "text": "2026-12-04T17:36:20.4094052Z a4ddbb22b94804cec30a58550c6896834d661e34"
+        }
+      ]
+    },
+    {
+      "start_line": 233,
+      "end_line": 252,
+      "lines": [
+        {
+          "line": 233,
+          "text": "2026-12-04T17:36:22.0522773Z {"
+        },
+        {
+          "line": 234,
+          "text": "2026-12-04T17:36:22.0523194Z   \"status\": \"passed\","
+        },
+        {
+          "line": 235,
+          "text": "2026-12-04T17:36:22.0523468Z   \"families\": 74,"
+        },
+        {
+          "line": 236,
+          "text": "2026-12-04T17:36:22.0523695Z   \"abilities\": 322,"
+        },
+        {
+          "line": 237,
+          "text": "2026-12-04T17:36:22.0523935Z   \"selected_family\": null,"
+        },
+        {
+          "line": 238,
+          "text": "2026-12-04T17:36:22.0524176Z   \"outputs\": ["
+        },
+        {
+          "line": 239,
+          "text": "2026-12-04T17:36:22.0524503Z     \"addon/src/main/resources/data/huntersgates/powers/catalog.json\","
+        },
+        {
+          "line": 240,
+          "text": "2026-12-04T17:36:22.0525253Z     \"addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json\","
+        },
+        {
+          "line": 241,
+          "text": "2026-12-04T17:36:22.0525742Z     \"addon/src/main/resources/data/huntersgates/powers/visuals.json\","
+        },
+        {
+          "line": 242,
+          "text": "2026-12-04T17:36:22.0526120Z     \"docs/power-designs/catalogue.json\","
+        },
+        {
+          "line": 243,
+          "text": "2026-12-04T17:36:22.0526421Z     \"asset-library/manifest.json\","
+        },
+        {
+          "line": 244,
+          "text": "2026-12-04T17:36:22.0526856Z     \"addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java\","
+        },
+        {
+          "line": 245,
+          "text": "2026-12-04T17:36:22.0527512Z     \"addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java\","
+        },
+        {
+          "line": 246,
+          "text": "2026-12-04T17:36:22.0528162Z     \"addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java\","
+        },
+        {
+          "line": 247,
+          "text": "2026-12-04T17:36:22.0528835Z     \"addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java\","
+        },
+        {
+          "line": 248,
+          "text": "2026-12-04T17:36:22.0529307Z     \"asset-library/research.json\""
+        },
+        {
+          "line": 249,
+          "text": "2026-12-04T17:36:22.0529563Z   ],"
+        },
+        {
+          "line": 250,
+          "text": "2026-12-04T17:36:22.0529764Z   \"changed\": [],"
+        },
+        {
+          "line": 251,
+          "text": "2026-12-04T17:36:22.0530440Z   \"commit_policy\": \"Derived aggregates/provider indexes are lead-owned; workers do not stage them.\""
+        },
+        {
+          "line": 252,
+          "text": "2026-12-04T17:36:22.0530865Z }"
+        }
+      ]
+    },
+    {
+      "start_line": 1109,
+      "end_line": 1112,
+      "lines": [
+        {
+          "line": 1109,
+          "text": "2026-12-04T17:38:31.6398519Z ----------------------------------------------------------------------"
+        },
+        {
+          "line": 1110,
+          "text": "2026-12-04T17:38:31.6399383Z Ran 841 tests in 128.194s"
+        },
+        {
+          "line": 1111,
+          "text": "2026-12-04T17:38:31.6399828Z "
+        },
+        {
+          "line": 1112,
+          "text": "2026-12-04T17:38:31.6400027Z OK"
+        }
+      ]
+    },
+    {
+      "start_line": 1116,
+      "end_line": 1117,
+      "lines": [
+        {
+          "line": 1116,
+          "text": "2026-12-04T17:38:31.6960003Z ##[group]Run python tools/compatibility.py --output test-results --accept-eula"
+        },
+        {
+          "line": 1117,
+          "text": "2026-12-04T17:38:31.6960523Z \u001b[36;1mpython tools/compatibility.py --output test-results --accept-eula\u001b[0m"
+        }
+      ]
+    },
+    {
+      "start_line": 1130,
+      "end_line": 1236,
+      "lines": [
+        {
+          "line": 1130,
+          "text": "2026-12-04T17:39:49.1086217Z {"
+        },
+        {
+          "line": 1131,
+          "text": "2026-12-04T17:39:49.1086602Z   \"schema\": 1,"
+        },
+        {
+          "line": 1132,
+          "text": "2026-12-04T17:39:49.1086906Z   \"minecraft\": \"1.21.1\","
+        },
+        {
+          "line": 1133,
+          "text": "2026-12-04T17:39:49.1087203Z   \"neoforge\": \"21.1.259\","
+        },
+        {
+          "line": 1134,
+          "text": "2026-12-04T17:39:49.1087502Z   \"status\": \"pass\","
+        },
+        {
+          "line": 1135,
+          "text": "2026-12-04T17:39:49.1087769Z   \"stages\": {"
+        },
+        {
+          "line": 1136,
+          "text": "2026-12-04T17:39:49.1088015Z     \"manifest\": \"pass\","
+        },
+        {
+          "line": 1137,
+          "text": "2026-12-04T17:39:49.1088296Z     \"mod_downloads\": \"pass\","
+        },
+        {
+          "line": 1138,
+          "text": "2026-12-04T17:39:49.1088600Z     \"loader_install\": \"pass\","
+        },
+        {
+          "line": 1139,
+          "text": "2026-12-04T17:39:49.1088904Z     \"startup\": \"pass\","
+        },
+        {
+          "line": 1140,
+          "text": "2026-12-04T17:39:49.1089184Z     \"tick_save_shutdown\": \"pass\""
+        },
+        {
+          "line": 1141,
+          "text": "2026-12-04T17:39:49.1089468Z   },"
+        },
+        {
+          "line": 1142,
+          "text": "2026-12-04T17:39:49.1089770Z   \"client_gameplay\": \"not_tested\","
+        },
+        {
+          "line": 1143,
+          "text": "2026-12-04T17:39:49.1090504Z   \"note\": \"Dedicated-server startup, ticking, save and clean shutdown; client rendering and mod gameplay need a separate client test.\","
+        },
+        {
+          "line": 1144,
+          "text": "2026-12-04T17:39:49.1091419Z   \"commit\": \"a4ddbb22b94804cec30a58550c6896834d661e34\","
+        },
+        {
+          "line": 1145,
+          "text": "2026-12-04T17:39:49.1091847Z   \"mods\": ["
+        },
+        {
+          "line": 1146,
+          "text": "2026-12-04T17:39:49.1092099Z     {"
+        },
+        {
+          "line": 1147,
+          "text": "2026-12-04T17:39:49.1092367Z       \"name\": \"GeckoLib\","
+        },
+        {
+          "line": 1148,
+          "text": "2026-12-04T17:39:49.1092864Z       \"sha256\": \"a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca\","
+        },
+        {
+          "line": 1149,
+          "text": "2026-12-04T17:39:49.1093415Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1150,
+          "text": "2026-12-04T17:39:49.1093696Z         \"geckolib\""
+        },
+        {
+          "line": 1151,
+          "text": "2026-12-04T17:39:49.1093948Z       ],"
+        },
+        {
+          "line": 1152,
+          "text": "2026-12-04T17:39:49.1094194Z       \"side\": \"both\""
+        },
+        {
+          "line": 1153,
+          "text": "2026-12-04T17:39:49.1094453Z     },"
+        },
+        {
+          "line": 1154,
+          "text": "2026-12-04T17:39:49.1094747Z     {"
+        },
+        {
+          "line": 1155,
+          "text": "2026-12-04T17:39:49.1095267Z       \"name\": \"Solo Leveling: Reawakening [SLR]\","
+        },
+        {
+          "line": 1156,
+          "text": "2026-12-04T17:39:49.1095693Z       \"sha256\": \"06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb\","
+        },
+        {
+          "line": 1157,
+          "text": "2026-12-04T17:39:49.1096153Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1158,
+          "text": "2026-12-04T17:39:49.1096365Z         \"sololeveling\""
+        },
+        {
+          "line": 1159,
+          "text": "2026-12-04T17:39:49.1096574Z       ],"
+        },
+        {
+          "line": 1160,
+          "text": "2026-12-04T17:39:49.1096763Z       \"side\": \"both\""
+        },
+        {
+          "line": 1161,
+          "text": "2026-12-04T17:39:49.1096965Z     },"
+        },
+        {
+          "line": 1162,
+          "text": "2026-12-04T17:39:49.1097147Z     {"
+        },
+        {
+          "line": 1163,
+          "text": "2026-12-04T17:39:49.1097377Z       \"name\": \"SLR | Solo Leveling: System\","
+        },
+        {
+          "line": 1164,
+          "text": "2026-12-04T17:39:49.1098054Z       \"sha256\": \"04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b\","
+        },
+        {
+          "line": 1165,
+          "text": "2026-12-04T17:39:49.1098428Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1166,
+          "text": "2026-12-04T17:39:49.1098631Z         \"sls\""
+        },
+        {
+          "line": 1167,
+          "text": "2026-12-04T17:39:49.1098829Z       ],"
+        },
+        {
+          "line": 1168,
+          "text": "2026-12-04T17:39:49.1099017Z       \"side\": \"both\""
+        },
+        {
+          "line": 1169,
+          "text": "2026-12-04T17:39:49.1099221Z     },"
+        },
+        {
+          "line": 1170,
+          "text": "2026-12-04T17:39:49.1099399Z     {"
+        },
+        {
+          "line": 1171,
+          "text": "2026-12-04T17:39:49.1099598Z       \"name\": \"SLR: Forgeworks\","
+        },
+        {
+          "line": 1172,
+          "text": "2026-12-04T17:39:49.1099962Z       \"sha256\": \"2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79\","
+        },
+        {
+          "line": 1173,
+          "text": "2026-12-04T17:39:49.1100328Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1174,
+          "text": "2026-12-04T17:39:49.1100528Z         \"slrforge\""
+        },
+        {
+          "line": 1175,
+          "text": "2026-12-04T17:39:49.1100723Z       ],"
+        },
+        {
+          "line": 1176,
+          "text": "2026-12-04T17:39:49.1100910Z       \"side\": \"both\""
+        },
+        {
+          "line": 1177,
+          "text": "2026-12-04T17:39:49.1101117Z     },"
+        },
+        {
+          "line": 1178,
+          "text": "2026-12-04T17:39:49.1101294Z     {"
+        },
+        {
+          "line": 1179,
+          "text": "2026-12-04T17:39:49.1101498Z       \"name\": \"[SLR] Dungeon Expansion\","
+        },
+        {
+          "line": 1180,
+          "text": "2026-12-04T17:39:49.1101867Z       \"sha256\": \"e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197\","
+        },
+        {
+          "line": 1181,
+          "text": "2026-12-04T17:39:49.1102358Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1182,
+          "text": "2026-12-04T17:39:49.1102568Z         \"slrdungeons\""
+        },
+        {
+          "line": 1183,
+          "text": "2026-12-04T17:39:49.1102771Z       ],"
+        },
+        {
+          "line": 1184,
+          "text": "2026-12-04T17:39:49.1102956Z       \"side\": \"both\""
+        },
+        {
+          "line": 1185,
+          "text": "2026-12-04T17:39:49.1103153Z     },"
+        },
+        {
+          "line": 1186,
+          "text": "2026-12-04T17:39:49.1103331Z     {"
+        },
+        {
+          "line": 1187,
+          "text": "2026-12-04T17:39:49.1103562Z       \"name\": \"SLR | Solo Leveling: Hunter Society\","
+        },
+        {
+          "line": 1188,
+          "text": "2026-12-04T17:39:49.1103962Z       \"sha256\": \"f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd\","
+        },
+        {
+          "line": 1189,
+          "text": "2026-12-04T17:39:49.1104326Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1190,
+          "text": "2026-12-04T17:39:49.1104531Z         \"hunter_society\""
+        },
+        {
+          "line": 1191,
+          "text": "2026-12-04T17:39:49.1104740Z       ],"
+        },
+        {
+          "line": 1192,
+          "text": "2026-12-04T17:39:49.1105165Z       \"side\": \"both\""
+        },
+        {
+          "line": 1193,
+          "text": "2026-12-04T17:39:49.1105409Z     },"
+        },
+        {
+          "line": 1194,
+          "text": "2026-12-04T17:39:49.1105588Z     {"
+        },
+        {
+          "line": 1195,
+          "text": "2026-12-04T17:39:49.1105787Z       \"name\": \"Epic Fight\","
+        },
+        {
+          "line": 1196,
+          "text": "2026-12-04T17:39:49.1106139Z       \"sha256\": \"8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526\","
+        },
+        {
+          "line": 1197,
+          "text": "2026-12-04T17:39:49.1106494Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1198,
+          "text": "2026-12-04T17:39:49.1106699Z         \"epicfight\""
+        },
+        {
+          "line": 1199,
+          "text": "2026-12-04T17:39:49.1106898Z       ],"
+        },
+        {
+          "line": 1200,
+          "text": "2026-12-04T17:39:49.1107096Z       \"side\": \"both\""
+        },
+        {
+          "line": 1201,
+          "text": "2026-12-04T17:39:49.1107293Z     },"
+        },
+        {
+          "line": 1202,
+          "text": "2026-12-04T17:39:49.1107470Z     {"
+        },
+        {
+          "line": 1203,
+          "text": "2026-12-04T17:39:49.1107676Z       \"name\": \"Weapons of Miracles\","
+        },
+        {
+          "line": 1204,
+          "text": "2026-12-04T17:39:49.1108079Z       \"sha256\": \"0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc\","
+        },
+        {
+          "line": 1205,
+          "text": "2026-12-04T17:39:49.1108448Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1206,
+          "text": "2026-12-04T17:39:49.1108657Z         \"wom\""
+        },
+        {
+          "line": 1207,
+          "text": "2026-12-04T17:39:49.1108845Z       ],"
+        },
+        {
+          "line": 1208,
+          "text": "2026-12-04T17:39:49.1109029Z       \"side\": \"both\""
+        },
+        {
+          "line": 1209,
+          "text": "2026-12-04T17:39:49.1109223Z     },"
+        },
+        {
+          "line": 1210,
+          "text": "2026-12-04T17:39:49.1109397Z     {"
+        },
+        {
+          "line": 1211,
+          "text": "2026-12-04T17:39:49.1109587Z       \"name\": \"ParCool\","
+        },
+        {
+          "line": 1212,
+          "text": "2026-12-04T17:39:49.1109925Z       \"sha256\": \"023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db\","
+        },
+        {
+          "line": 1213,
+          "text": "2026-12-04T17:39:49.1110291Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1214,
+          "text": "2026-12-04T17:39:49.1110492Z         \"parcool\""
+        },
+        {
+          "line": 1215,
+          "text": "2026-12-04T17:39:49.1110686Z       ],"
+        },
+        {
+          "line": 1216,
+          "text": "2026-12-04T17:39:49.1110880Z       \"side\": \"both\""
+        },
+        {
+          "line": 1217,
+          "text": "2026-12-04T17:39:49.1111076Z     },"
+        },
+        {
+          "line": 1218,
+          "text": "2026-12-04T17:39:49.1111250Z     {"
+        },
+        {
+          "line": 1219,
+          "text": "2026-12-04T17:39:49.1111447Z       \"name\": \"Epic ParCool\","
+        },
+        {
+          "line": 1220,
+          "text": "2026-12-04T17:39:49.1111814Z       \"sha256\": \"cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d\","
+        },
+        {
+          "line": 1221,
+          "text": "2026-12-04T17:39:49.1112171Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1222,
+          "text": "2026-12-04T17:39:49.1112374Z         \"epicparcool\""
+        },
+        {
+          "line": 1223,
+          "text": "2026-12-04T17:39:49.1112578Z       ],"
+        },
+        {
+          "line": 1224,
+          "text": "2026-12-04T17:39:49.1112763Z       \"side\": \"both\""
+        },
+        {
+          "line": 1225,
+          "text": "2026-12-04T17:39:49.1112961Z     },"
+        },
+        {
+          "line": 1226,
+          "text": "2026-12-04T17:39:49.1113143Z     {"
+        },
+        {
+          "line": 1227,
+          "text": "2026-12-04T17:39:49.1113343Z       \"name\": \"Hunters & Gates powers\","
+        },
+        {
+          "line": 1228,
+          "text": "2026-12-04T17:39:49.1113709Z       \"sha256\": \"1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02\","
+        },
+        {
+          "line": 1229,
+          "text": "2026-12-04T17:39:49.1114067Z       \"mod_ids\": ["
+        },
+        {
+          "line": 1230,
+          "text": "2026-12-04T17:39:49.1114269Z         \"huntersgates\""
+        },
+        {
+          "line": 1231,
+          "text": "2026-12-04T17:39:49.1114470Z       ],"
+        },
+        {
+          "line": 1232,
+          "text": "2026-12-04T17:39:49.1114651Z       \"side\": \"both\""
+        },
+        {
+          "line": 1233,
+          "text": "2026-12-04T17:39:49.1114845Z     }"
+        },
+        {
+          "line": 1234,
+          "text": "2026-12-04T17:39:49.1115187Z   ],"
+        },
+        {
+          "line": 1235,
+          "text": "2026-12-04T17:39:49.1115394Z   \"elapsed_seconds\": 77.34"
+        },
+        {
+          "line": 1236,
+          "text": "2026-12-04T17:39:49.1115626Z }"
+        }
+      ]
+    },
+    {
+      "start_line": 1285,
+      "end_line": 1292,
+      "lines": [
+        {
+          "line": 1285,
+          "text": "2026-12-04T17:39:49.7552564Z Beginning upload of artifact content to blob storage"
+        },
+        {
+          "line": 1286,
+          "text": "2026-12-04T17:39:50.3094102Z Uploaded bytes 122693"
+        },
+        {
+          "line": 1287,
+          "text": "2026-12-04T17:39:50.3875570Z Finished uploading artifact content to blob storage!"
+        },
+        {
+          "line": 1288,
+          "text": "2026-12-04T17:39:50.3876380Z SHA256 digest of uploaded artifact zip is 387f962d989fb7ed4d9a129fd0a8769346ea52cc678280735627f237134ff9f9"
+        },
+        {
+          "line": 1289,
+          "text": "2026-12-04T17:39:50.3878190Z Finalizing artifact upload"
+        },
+        {
+          "line": 1290,
+          "text": "2026-12-04T17:39:50.9391771Z Artifact neoforge-1.21.1-results-47375370655.zip successfully finalized. Artifact ID 15869068500"
+        },
+        {
+          "line": 1291,
+          "text": "2026-12-04T17:39:50.9393029Z Artifact neoforge-1.21.1-results-47375370655 has been successfully uploaded! Final size is 122693 bytes. Artifact ID is 15869068500"
+        },
+        {
+          "line": 1292,
+          "text": "2026-12-04T17:39:50.9396974Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370655/artifacts/15869068500"
+        }
+      ]
+    }
+  ],
+  "artifact_metadata": {
+    "git_blob": "eec60b2c0269eafab1b76c68d03c40f3a8e27292",
+    "bytes": 962,
+    "sha256": "6295f451960f5eb1451710bf2ff5f239a9e8aea7c31437a0b8cb1cb44d98e67a"
+  },
+  "scope": {
+    "original_decoded_utf8_log_unchanged": true,
+    "original_leading_bom_retained": true,
+    "total_boms": 1,
+    "literal_line_numbers_one_based": true,
+    "original_log_requests": 1,
+    "original_artifact_downloads": 0,
+    "independent_archive_or_runtime_replay": false,
+    "client_gameplay": "not_tested",
+    "full_phase6_qualification": false,
+    "other_source_failures_not_overridden": true
+  }
+}

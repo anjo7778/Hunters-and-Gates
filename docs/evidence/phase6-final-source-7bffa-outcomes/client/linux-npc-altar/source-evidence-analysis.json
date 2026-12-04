@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "kind": "source_and_original_evidence_analysis",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "run_id": 47375370476,
+  "job_id": 145188921829,
+  "lane": "Linux original workshop preflight; NPC Aegis dedicated case",
+  "original_log_retrieval_receipt": "d4037777b50cd7016f30adcce878bd8206e2eab7",
+  "inputs": [
+    {
+      "role": "npc",
+      "size_bytes": 85575,
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+      "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    {
+      "role": "god",
+      "size_bytes": 65742,
+      "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    {
+      "role": "native_selected",
+      "size_bytes": 42227,
+      "sha256": "d581b1c19489d7fb877c02e1a5f54a34e2c57d17c44a57810a51d211e27b5bf0",
+      "git_blob": "a2b7b75dc2a80493d7ff526214d7a2975ef9a5a6"
+    },
+    {
+      "role": "log",
+      "size_bytes": 707286,
+      "sha256": "6b67e248a0020a763e3919d2926d9a66e0418cdbc63348541ead83e76c1e793b",
+      "git_blob": "aeb20a5b3ae0dde618a80d9d5be269dfef4b7162"
+    },
+    {
+      "role": "first_original_geometry",
+      "size_bytes": 2123,
+      "sha256": "c737992c828391fa8bae3d8c9add3a928bce3cb7b8ac1e3da16280e7dbe2bb3c",
+      "git_blob": "5216cfe62f90eed4fc3e779db708b7d3f79152b3"
+    },
+    {
+      "role": "native_binding",
+      "size_bytes": 9009,
+      "sha256": "ebf5eb9ac2333889c0b2a82338c8e7ea54963dac3f0268358521ca537b8c2e6b",
+      "git_blob": "f9258db9420274dc38cd11428e4e09a5f9c23181"
+    }
+  ],
+  "observed_world": {
+    "instance": "5443bf20-a945-466e-a3a8-902b4a02603e",
+    "lair_min": [
+      4106,
+      96,
+      3949
+    ],
+    "lair_max": [
+      4136,
+      109,
+      3979
+    ],
+    "altar_uuid": "d4aa94dd-4856-46fb-9006-af05eb8fda57",
+    "altar_index": 0,
+    "altar_position": [
+      4116.5,
+      97,
+      3983.5
+    ],
+    "altar_loaded": true,
+    "original_altar": true,
+    "altar_removed": false,
+    "altar_count": 3,
+    "altar_open": false,
+    "window_ticks_left": 0,
+    "elapsed_ticks": 1978,
+    "combat_elapsed_ticks": 1872,
+    "boss_position": [
+      4126.980096713062,
+      98,
+      3976.1752596551687
+    ],
+    "boss_no_ai": false,
+    "player_position": [
+      4129.3,
+      97.75,
+      3975.3
+    ],
+    "npc_position": [
+      4128.10581134994,
+      97.41999998688698,
+      3974.3272534511475
+    ],
+    "candidates": {
+      "clear": 0,
+      "eye_ray_blocked": 0,
+      "player_collision": 0,
+      "outside_eye_reach": 0,
+      "positions": 27,
+      "outside_room": 27
+    }
+  },
+  "observed_failure": {
+    "literal": "Real native NPC combat is finite",
+    "stage": 4,
+    "attacks": 80,
+    "native_hits": 64,
+    "observed_native_damage": 3637.401611328125,
+    "boss_health": 1705.0277,
+    "boss_max_health": 5683.44,
+    "altar_strikes": 85,
+    "unavailable_altar_observations": 4064,
+    "altar_geometry_recoveries": 0,
+    "original_helper_alive_and_loaded": true,
+    "terminal_context_blob": "3286bfef2007fc1c6a78bf47bcb823dc6945354f",
+    "separate_from_windows_initial_spawn_failure": true
+  },
+  "source_findings": [
+    {
+      "id": "first_unavailable_blocks_later_indices",
+      "source": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "lines": [
+        591,
+        600
+      ],
+      "finding": "fight iterates native altars in list order, but returns immediately when the first present altar's approach is null. Thus the actual index0 refusal prevents inspection/strikes at later indices in that callback. Null/removed entity references separately continue."
+    },
+    {
+      "id": "every_remaining_native_altar_required",
+      "source": "a2b7b75dc2a80493d7ff526214d7a2975ef9a5a6",
+      "method": "breakAltar",
+      "bytecode_offsets": [
+        176,
+        257
+      ],
+      "finding": "Native removal is followed by remaining list size; remaining>0 reports another altar, while only the empty list invokes openWindow. Merely continuing around the inaccessible index0 cannot finish this same native set."
+    },
+    {
+      "id": "existing_anchor_does_not_follow_boss",
+      "source": "a2b7b75dc2a80493d7ff526214d7a2975ef9a5a6",
+      "method": "upkeep",
+      "bytecode_offsets": [
+        132,
+        260
+      ],
+      "finding": "Upkeep reads the stored anchor and existing piece UUIDs. If both pieces exist it leaves them unchanged; if either is absent it recreates at that same stored anchor and preserves hits. Later ordinary boss movement does not, through this retained method, recenter the still-present original altar."
+    },
+    {
+      "id": "future_native_set_is_boss_relative",
+      "source": "a2b7b75dc2a80493d7ff526214d7a2975ef9a5a6",
+      "methods": [
+        "restore",
+        "spawnSet",
+        "<clinit>"
+      ],
+      "finding": "restore discards the native set and calls spawnSet with the actual boss. spawnSet calls findSpot(level,boss,dx,dz,priorChosen) for native offsets (+7,+7),(-7,+7),(+7,-7),(-7,-7). Its findSpot body is absent from this retained selection; no exact selected-position or room-confinement rule is inferred."
+    },
+    {
+      "id": "current_inside_room_reach_impossibility",
+      "source": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "lines": [
+        418,
+        425
+      ],
+      "finding": "Original containment checks BlockPos.containing(player candidate) against lair maxZ3979, so any permitted real player Z is <3980. Actual altar eyeZ3983.5 is therefore >3.5m away inZ alone, exceeding the unchanged squared-eye-distance<=9 requirement regardless of height/X/collision. Enlarging or reordering the finite in-room candidates cannot reach this recorded anchor.",
+      "observed_all27_short_circuit": "All27 rejected at outside_room; zero later counters means those checks were not reached, not that collision/ray/reach succeeded."
+    },
+    {
+      "id": "actual_actor_guidance_scope",
+      "source": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "lines": [
+        373,
+        608
+      ],
+      "finding": "Existing bounded controlled navigation moves only the original player/helper, at most4blocks per home tick with<=16 retained tickets. Native melee uses the closest valid candidate to the current player under the original room/three-block/LOS/collision/admission checks. It has no explicit room-center preference; no stage4 boss position/AI/protection writes are present. This source alone does not prove that the observed boss edge position resulted from that candidate ordering."
+    }
+  ],
+  "repair_assessment": {
+    "proposed_source_change": null,
+    "reason": "The exact refusal and native all-altars requirement are established, but no bound-preserving correction is yet established from these retained bytes. Continue alone, candidate reordering alone and post-stranding boss-following cannot complete this recorded native set under the same room/reach guard.",
+    "narrow_next_source_dependency": [
+      "Exact pinned DivineAltars.findSpot body, including accepted-space/search bounds and any room dependency.",
+      "Exact pinned boss/native-helper movement or hit-knockback behavior needed to establish whether pre-restoration ordinary actor guidance can influence future altar placement without moving or changing the boss directly."
+    ],
+    "missing_actual_facts": [
+      "Boss/actor pose at the specific native set's creation or restore, and actual chosen altar anchors at that moment.",
+      "Whether the last successful melee approaches caused inward/outward movement rather than unrelated native AI/physics; the first refusal snapshot is later and cannot establish that history."
+    ],
+    "preserved_requirements": [
+      "No larger combat/deadline/attack bound.",
+      "No wider room/eye reach/collision geometry, altar movement or forced restore/window.",
+      "No altered damage/native protection/actor identity/portal or reward custody.",
+      "No extra native execution, original log or ZIP request, source mutation or ref action."
+    ]
+  },
+  "provenance_limits": {
+    "native_jar_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "raw_class_computed_identity": {
+      "bytes": 37775,
+      "git_blob": "890e693272f7beb75ec7090a847f016a97a4d45c",
+      "sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff"
+    },
+    "raw_class_single_saved_git_lookup": "404 Not Found; no uploaded raw-class availability or fresh bytecode extraction claimed.",
+    "selected_disassembly_actually_fetched_and_rehashed": true,
+    "no_source_from_other_world_applied_to_linux": true,
+    "windows_bounds_not_reused": true,
+    "no_runtime_repair_or_acceptance_claim": true
+  }
+}

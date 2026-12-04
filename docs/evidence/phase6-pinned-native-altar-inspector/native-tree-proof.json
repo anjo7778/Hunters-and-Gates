@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "candidate": "2401cce4e9bb85a6d71089531f6370f630c2f0b2",
+  "candidate_tree": "14e02c3cad883e2b87eced0be3e58249d75c8771",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "base": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "base_leaves": 7500,
+  "actual_leaves": 7501,
+  "preserved": 7500,
+  "added": [
+    {
+      "path": ".github/workflows/phase6-native-altar-class-inspection.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7184191c62b8efead5b3d7c1afa92c35e7fa36e"
+    }
+  ],
+  "removed": [],
+  "replacements": [],
+  "candidate_directories": 941,
+  "base_directories": 941,
+  "all_candidate_and_base_directories_reencoded": true,
+  "existing_workflows_preserved": 19,
+  "addon_main_leaves_preserved": 2653,
+  "changed_directories": [
+    ".github/workflows",
+    ".github",
+    ""
+  ]
+}

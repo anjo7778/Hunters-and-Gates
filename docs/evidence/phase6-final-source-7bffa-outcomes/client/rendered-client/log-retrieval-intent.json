@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "one_original_actions_job_log_retrieval_intent",
+  "lane": "client",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47375370702,
+  "run_attempt": 1,
+  "job_id": 145188923844,
+  "job_name": "client-smoke / rendered-client",
+  "actual_event_head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "expected_checkout_sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "expected_checkout_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "checkout_binding_scope": "Expected actual PR merge from reviewed workflow/source binding; original checkout log evidence remains pending.",
+  "source_binding": "80e35ea9788bdb64b08c0812c995f6b1fbaad0e8",
+  "registration_ledger": "b55655c2f3e64ad31afdd513880b588e5118dc87",
+  "observed_terminal": {
+    "status": "completed",
+    "conclusion": "success",
+    "completed_at": "2026-12-04T17:30:46Z"
+  },
+  "terminal_jobs_api": {
+    "size_bytes": 50547,
+    "sha256": "8e16c3001e0b527b2683d5b665eb169f1c1bcbedcce6322a11c627c0e0840972",
+    "git_blob": "953644553b552050e5267a2fbb14590323e88d88"
+  },
+  "intent_at_utc": "2026-12-04 17:32:43 UTC",
+  "endpoint_tool": "github_fetch_workflow_job_logs",
+  "maximum_original_endpoint_requests": 1,
+  "previous_original_endpoint_requests": 0,
+  "byte_preservation": "Persist exact structuredContent.content decoded UTF8 string without BOM/newline/timestamp normalization; immutable Git custody immediately before interpretation.",
+  "no_zip_request": true
+}

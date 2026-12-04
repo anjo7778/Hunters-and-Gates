@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "lane": "city-disabled",
+  "source_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "executed_source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "run_id": 47375370702,
+  "job_id": 145188924259,
+  "attempt": 1,
+  "terminal_job_conclusion": "success",
+  "original_log": {
+    "state": "present",
+    "git_blob": "93aee2c6f545ee6fa6310cf37d079851d8570a89",
+    "bytes": 269025,
+    "sha256": "a37948385306bf1ded167069a9e51da91a38fbcddc74ac44aefe77b5ddd8a08e",
+    "retrieval_receipt_blob": "4874f4f8e835c4a073cc26c0b983522fc8aa5973"
+  },
+  "literal_rows": [
+    {
+      "line": 153,
+      "text": "2026-12-04T16:53:16.4056158Z a4ddbb22b94804cec30a58550c6896834d661e34"
+    },
+    {
+      "line": 1322,
+      "text": "2026-12-04T16:57:15.4243586Z [16:57:15] [Server thread/INFO] [co.hu.te.CityGenerationOrderControl/]: City generation-order control forward: completed, 98 requests, 98 scans, 12 saved region files"
+    },
+    {
+      "line": 1332,
+      "text": "2026-12-04T16:57:15.9227041Z BUILD SUCCESSFUL in 3m 54s"
+    },
+    {
+      "line": 1802,
+      "text": "2026-12-04T16:58:33.2563115Z [16:58:33] [Server thread/INFO] [co.hu.te.CityGenerationOrderControl/]: City generation-order control reverse: completed, 98 requests, 98 scans, 12 saved region files"
+    },
+    {
+      "line": 1804,
+      "text": "2026-12-04T16:58:33.7317500Z BUILD SUCCESSFUL in 1m 17s"
+    },
+    {
+      "line": 1821,
+      "text": "2026-12-04T16:58:34.0546958Z {\"base_height_samples_equal\": true, \"city_audit_acceptance\": false, \"different_block_ids\": 60, \"differing_count_chunks\": 97, \"differing_hash_chunks\": 97, \"feature_pipeline_equal\": true, \"output\": \"addon/build/city-order-control-comparison.json\", \"source_identity\": \"a4ddbb22b94804cec30a58550c6896834d661e34\", \"status\": \"diagnostic_completed\"}"
+    },
+    {
+      "line": 1853,
+      "text": "2026-12-04T16:58:34.7808050Z SHA256 digest of uploaded artifact zip is 8e44ce3038332da3c3ed997a1d0fe54a43ece6c107bbf9aaf56157ce76ced9c3"
+    },
+    {
+      "line": 1855,
+      "text": "2026-12-04T16:58:35.1676696Z Artifact huntersgates-city-disabled-order-control-a4ddbb22b94804cec30a58550c6896834d661e34.zip successfully finalized. Artifact ID 15862729332"
+    },
+    {
+      "line": 1856,
+      "text": "2026-12-04T16:58:35.1678926Z Artifact huntersgates-city-disabled-order-control-a4ddbb22b94804cec30a58550c6896834d661e34 has been successfully uploaded! Final size is 59998 bytes. Artifact ID is 15862729332"
+    }
+  ],
+  "original_comparison_summary": {
+    "base_height_samples_equal": true,
+    "city_audit_acceptance": false,
+    "different_block_ids": 60,
+    "differing_count_chunks": 97,
+    "differing_hash_chunks": 97,
+    "feature_pipeline_equal": true,
+    "output": "addon/build/city-order-control-comparison.json",
+    "source_identity": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "status": "diagnostic_completed"
+  },
+  "interpretation": "The required disabled-profile control job completed its diagnostic contract. Its original result explicitly declines city audit acceptance and retains real block/hash differences; this is not a city equality pass.",
+  "artifact_from_original_upload_log": {
+    "id": 15862729332,
+    "name": "huntersgates-city-disabled-order-control-a4ddbb22b94804cec30a58550c6896834d661e34",
+    "size": 59998,
+    "sha256": "8e44ce3038332da3c3ed997a1d0fe54a43ece6c107bbf9aaf56157ce76ced9c3",
+    "scope": "Original hosted upload log only; root reader separately binds actual API metadata and original bytes."
+  },
+  "limits": {
+    "zip_requested": false,
+    "independent_replay": false,
+    "manual_visual_review": false,
+    "native_rerun": false,
+    "complete_phase6_qualified": false
+  }
+}

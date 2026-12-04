@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "kind": "current_pr_core_original_failure_inspector_static_review",
+  "status": "prepared_unlaunched",
+  "baseline": {
+    "script": {
+      "git_blob": "c631a5373d13cc46267d6979771af866cd7a3d35",
+      "bytes": 25730,
+      "sha256": "2360a3cbbf85fd582bff18519e24391777341b88f96cdf094b0e476c18cfa877"
+    },
+    "workflow": {
+      "git_blob": "b440dc11b5b79207e68c434621da42de96a49dfa",
+      "bytes": 32463,
+      "sha256": "16560237494107338b47010e9b755c42e8752a51eff22900226ac8b7c0ec403c"
+    },
+    "spec": {
+      "git_blob": "37d22bbffc9775e14be0ef301e41c9d87adadc1a",
+      "bytes": 566,
+      "sha256": "41d0a7c0e35004b189eec18e789823f969db500b38b38a03e02f5a322ad941c0"
+    }
+  },
+  "candidate": {
+    "script": {
+      "git_blob": "6ffe6fb1d50d5b3ee5a42e8c2d57482377c315d7",
+      "bytes": 33629,
+      "sha256": "aae9b67471785eae165e3c0c7d0e7a963af413193766c80f5c2aa923a49ab94d"
+    },
+    "workflow": {
+      "git_blob": "6572176b189c7f53d96383062123e20cd09b3269",
+      "bytes": 42514,
+      "sha256": "ca4a8f3da15c712ba30c31720191328f58c2415b82c62b604ebbb0cc9480c417"
+    },
+    "spec": {
+      "git_blob": "e8c26ba4f1de180628d917230372144df629d96c",
+      "bytes": 1573,
+      "sha256": "f859282735f6327c3bd2e135ca309cd1df712c6906d5efbc8341eabe8e2f0524"
+    },
+    "diff": {
+      "git_blob": "eddd15bb6235c639227411c0c362e17865fab171",
+      "bytes": 40433,
+      "sha256": "dce3c5ccb6ab1d8a138dd57ee31902ce68d8bd368aaee8fb1d7844ce090f44fc"
+    },
+    "metadata_binding": {
+      "git_blob": "f4d2ae78b9e9a906d3e722752937326f0b342f37",
+      "bytes": 31366,
+      "sha256": "2c343c5aae9a76c3a52983a6d5a533e89fc596f9a268cc0f15f34a96973896ba"
+    }
+  },
+  "exact_forward_reverse": [
+    {
+      "file": "reader.py",
+      "hunks": 7,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "file": "workflow.yml",
+      "hunks": 10,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "file": "spec.json",
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "unchanged_routines": [
+    {
+      "name": "require",
+      "identity": {
+        "git_blob": "27250f5932193fb2c0dcd4fce5574404d778442a",
+        "bytes": 81,
+        "sha256": "fba5518dbbe127c5d736b6a2ef99ebbb28b24be84759bc3ce649d93a6815e637"
+      },
+      "scope": "Complete function bytes excluding inter-definition blank separators"
+    },
+    {
+      "name": "identity",
+      "identity": {
+        "git_blob": "a85bd23ee078b6fb008bbe74eb165e2aa6b880bd",
+        "bytes": 96,
+        "sha256": "d2ceacc5f53b4962a8b8e09112e2257c587cc2256f0b0bdf4b174534b50e2b88"
+      },
+      "scope": "Complete function bytes excluding inter-definition blank separators"
+    },
+    {
+      "name": "bounded",
+      "identity": {
+        "git_blob": "f711cf329dbdfeb527042f400737a574352f4376",
+        "bytes": 505,
+        "sha256": "690017c1239677e37871326d4b9de3a30ea67ecefea12c2223cbdbfae5b3d784"
+      },
+      "scope": "Complete function bytes excluding inter-definition blank separators"
+    },
+    {
+      "name": "api",
+      "identity": {
+        "git_blob": "afeeed185b382f45be8f462b9d1db6b23d35aed2",
+        "bytes": 462,
+        "sha256": "8f2b91d04a897ca95a7afd1b778fc786149b3da4cf9bc3656449022801db62b1"
+      },
+      "scope": "Complete function bytes excluding inter-definition blank separators"
+    },
+    {
+      "name": "archive_download",
+      "identity": {
+        "git_blob": "8d917070713a41ca21acae925a66e6c83c94a2d5",
+        "bytes": 2001,
+        "sha256": "119dd7f4b7dcd6ac3c0fb01257bcf6f1e4b0f9dba179007eeb767597797c3265"
+      },
+      "scope": "Complete function bytes excluding inter-definition blank separators"
+    },
+    {
+      "name": "xml_summary",
+      "identity": {
+        "git_blob": "22c1fffde4cad9955d82490ac3527d7566e848eb",
+        "bytes": 1707,
+        "sha256": "03f735a7008bd6d587df6e6a48fa4abe8804265f94152ed683b8cb9eec2875c4"
+      },
+      "scope": "Complete function bytes excluding inter-definition blank separators"
+    },
+    {
+      "name": "marked_json",
+      "identity": {
+        "git_blob": "1d1afba08e8b46ca9b07903558f705ed140f4fd4",
+        "bytes": 874,
+        "sha256": "2c165edc13183835e6da62a3ea2a7c8242ca5f749a24e826998bb3b6923558a7"
+      },
+      "scope": "Complete function bytes excluding inter-definition blank separators"
+    },
+    {
+      "name": "replay_acquisition",
+      "identity": {
+        "git_blob": "5f70d6063ca766ab0416213f9a3b18477ac4cffe",
+        "bytes": 4076,
+        "sha256": "6e83ce2836491d0f4378b97b4278c783c3b6eeb61e8c1e249190a9f58ba55191"
+      },
+      "scope": "Complete function bytes excluding inter-definition blank separators"
+    },
+    {
+      "name": "inspect_context",
+      "identity": {
+        "git_blob": "a0ce46e75bc14567e11937595a548a2d16f0e2fe",
+        "bytes": 2075,
+        "sha256": "225372afa2fdde18025011479c4123e2258c5353c5b741580f1cad2e2df64dbd"
+      },
+      "scope": "Complete function bytes excluding inter-definition blank separators"
+    }
+  ],
+  "embedded_script_exact": true,
+  "embedded_spec_exact": true,
+  "script_changes": [
+    "isolated temporary directory",
+    "ZIP original filename",
+    "exact optional directory slash",
+    "bounded literal context and post-read rehash",
+    "failure-only fixed scope",
+    "PR merge parents and event head",
+    "explicit current source bindings",
+    "PR run identity",
+    "report kind",
+    "report source roles",
+    "current instrumentation scope",
+    "artifact event head",
+    "job id and attempt",
+    "durable original before parsing",
+    "remove redundant copy",
+    "emit literal originals before replays",
+    "historical counts not acceptance",
+    "post-read byte custody"
+  ],
+  "workflow_changes": [
+    "display name",
+    "isolated branch",
+    "isolated concurrency",
+    "output path",
+    "frozen terminal spec",
+    "custody artifact name",
+    "retained output path"
+  ],
+  "planned_tree": {
+    "parent": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "workflow_path": ".github/workflows/phase6-7bffa-npc-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6572176b189c7f53d96383062123e20cd09b3269",
+    "all_existing_leaves_must_be_preserved": true
+  },
+  "scope": {
+    "native_acceptance_granted": false,
+    "actual_failed_original_preserved": true,
+    "original_zip_downloads_when_run": 1,
+    "original_full_job_log_requests": 0,
+    "archive_credentials": "Fixed GitHub API only; fresh permitted storage request has no credentials and cannot follow another redirect.",
+    "retention": "Original ZIP lands under always-upload 90-day output before extraction; exact scrubbed diagnostic log originals are additionally retained.",
+    "custody": "All original ZIP member CRCs and hashes, exact archive size/SHA, then complete extracted member and ZIP post-read rehash.",
+    "source": "Executed merge a4dd/treeeb938/ordered parents86b+7bffa, event head7bffa, run attempt1/pull_request/powers.yml; explicit current observation and unchanged verifier blobs.",
+    "strict": "Both unchanged verify_run APIs execute on byte copies; rejected/missing inputs remain rejected_or_incomplete. Compiled bytes absent; original hosted result and local replay remain distinct.",
+    "context": "Only existing literal original God lifecycle, NPC altar/melee/phase0/collection objects, including nonschema combat dictionaries; first/last occurrence with omitted counts. Exact byte offsets/base64/hashes and 16KiB log tails. Absent/uncaptured facts remain unknown.",
+    "portable": "Existing complete ZIP <=4MiB and report<=256KiB frames unchanged; separate guard-context<=1MiB frame with explicit omission and exact matching END identity. Whole bytes retained in output artifact independent of portable eligibility.",
+    "caps": {
+      "zip_bytes": 33554432,
+      "member_bytes": 16777216,
+      "expanded_bytes": 268435456,
+      "members": 4096,
+      "context_input_log_bytes": 2097152,
+      "marker_json_bytes": 32768,
+      "guard_context_portable_bytes": 1048576,
+      "original_zip_portable_bytes": 4194304
+    }
+  },
+  "limits": {
+    "python_or_yaml_execution": false,
+    "jvm_or_native_execution": false,
+    "original_archive_retrieved": false,
+    "original_log_retry": false,
+    "ref_created": false,
+    "helper_launched": false,
+    "computed_context_git_ids_are_not_claimed_uploaded": true,
+    "prior_windows_or_linux_cause_not_inferred": true
+  }
+}

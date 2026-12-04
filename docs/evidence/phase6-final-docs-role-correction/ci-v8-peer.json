@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "independent_final_v8_documentation_renderer_peer",
+  "status": "clear_static_and_original_template_scope",
+  "reviewed": {
+    "renderer": {
+      "git_blob": "8b6ba04b56196c80efa011bec79ba6610bdefd99",
+      "bytes": 22959,
+      "sha256": "72a03a0ef75cba09cac2a5952fa15a6afabe71416720a521c07f182ad646b853"
+    },
+    "contract": {
+      "git_blob": "2a52ab23de20d19d5cc95c095ac969268115b186",
+      "bytes": 10294,
+      "sha256": "f8da3ce4630e36e8ee4e2cd3eadb41243f4e7c7e8cf324323a4839e1b72b846d"
+    },
+    "pending": {
+      "git_blob": "19b5627b578be4ef752df2f94d4a8b654dd684f7",
+      "bytes": 21469,
+      "sha256": "e278f79411dd81f5fdae2b66eef464800c902833609952055ccd248e7d8e7a8d"
+    },
+    "plan": {
+      "git_blob": "62e5390e4e9d0b05129db3bde3d522495b01e622",
+      "bytes": 33631,
+      "sha256": "fb2348c01c3125c5dccfd662ae769840d1728502119de888a6b6ce01029fd04d"
+    },
+    "full_map": {
+      "git_blob": "b5fb1702c84ef752586d84bbff27702fd8cde90c",
+      "bytes": 5309,
+      "sha256": "481f8e176eaac508417e26f89b7ff6394e8eeb458494f7f4d04379cfcf6978ee"
+    },
+    "handoff": {
+      "git_blob": "97430ac04a47bb99b939b53c4492c2e630a11946",
+      "bytes": 4943,
+      "sha256": "92f979bf2bc574a9873c96818e2dffa864d9d5f9693610305f4ed0cdbc884834"
+    },
+    "python_predecessor": {
+      "git_blob": "a0cb7bdc906bae70665389afdafb1d2067562f20",
+      "size_bytes": 16949,
+      "sha256": "6c0a017460b5f53b9f84dc6e5774d358b19a03b3f35455c8f32a54dcadf2d989"
+    }
+  },
+  "proof": {
+    "git_blob": "c6e182ae1b607c7282bd8b43153f5befdc069bc5",
+    "size_bytes": 7160,
+    "sha256": "d28ac1ac365d281d6571a123157faf4663aec4060ba57ca446754a0432059800"
+  },
+  "findings": [
+    "All requested immutable UTF8 inputs were independently Git/SHA256/length verified. The V8 factory parsed and inspected only the original unfilled template inputs. No accepted future receipt was invented.",
+    "The SHA guard checks type, exact40/64-character length and lowercase hexadecimal regex. The length guard closes JavaScript dollar-anchor trailing-newline behavior and matches the predecessor's full-hash requirement. Positive IDs use Number.isSafeInteger and exclude booleans, fractions and unsafe integers.",
+    "The immutable contract selects roles by exact workflow/job labels:15 merge,4 head,delivery head_and_base and Curios no_checkout. These labels and roles also match the saved actual final-source registration ledger; no ledger outcomes are transplanted into pending fields.",
+    "All21 source leaves must be unique success rows with original evidence and actual PR event/head proof. Merge rows bind actual executed merge and qualified tree; head rows bind qualified head/tree; ordered merge parents are actual base then head. Delivery additionally binds the actual base SHA and its own base tree. Curios cannot invent checkout SHA/tree/evidence or workflow execution SHA and must bind its reviewed exact workflow source/blob.",
+    "Reviewed V8 acceptance conditions preserve the Python predecessor's source, publication, public JAR/checksum, twelve release-prerequisite plus publisher, separate schema3 activation, released-pack server and five original Windows-checkpoint requirements. Exact Boolean/manual/automated/ranked-fixture scope restrictions remain. These mechanical relations do not audit evidence contents.",
+    "The five baseline files were fetched and independently hash-checked. inspectTemplateInputs reproduced all five published template identities in the19-file map, all15 exact byte replacement spans,19 placeholder names and nine protected-region byte lengths/SHA256 values. UTF8 byte offsets are converted only at complete code-point boundaries; output preservation uses matching JavaScript character offsets.",
+    "renderDraft validates receipts before any rendering, checks every original span and exact pinned template, allows replacements only at those spans, rechecks all protected regions after replacement and refuses unresolved placeholders. It returns in-memory files, exact span edits and full-file unified hunks with unpublished state; it has no network/filesystem/ref mutation.",
+    "The actual pending receipt is still PENDING_ACTUAL_RECEIPTS with future run/source/release/activation fields null. validateReceipt rejected it immediately with the exact NOT FINALIZABLE document-state message. No final documents or successful acceptance path were rendered."
+  ],
+  "dependency_contract": {
+    "identity_result_fields": [
+      "git_blob",
+      "size_bytes",
+      "sha256"
+    ],
+    "utf8": "verified strict UTF8 callback supplied; immutable source identities independently checked"
+  },
+  "limits": [
+    "Python was read for guard correspondence but not executed.",
+    "No synthetic completed receipt or successful final rendering was produced; final rendering remains dependent on root-reviewed real acceptance receipts.",
+    "Root must independently audit each evidence reference and actual source/branch/run/public-asset relationships; mechanical validation is not an acceptance oracle.",
+    "The source-role label comparison reuses saved actual registration metadata only as a role inventory, not as final qualification.",
+    "No canonical documentation, source, refs, native jobs or original logs/artifacts were changed/requested."
+  ],
+  "material_blockers": []
+}

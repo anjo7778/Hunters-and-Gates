@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "kind": "phase6-final21-windows-preflight-literal-findings",
+  "lane": "preflight-windows",
+  "source_log": {
+    "state": "present",
+    "git_blob": "24345160e05a3e76a04f154a456ba42daf66d861",
+    "bytes": 499987,
+    "sha256": "9c46efc51118ff8cac97cc916aea892207057506f00bf5fb3e1cf255b2c86762",
+    "retrieval_receipt_blob": null
+  },
+  "line_numbering": "One-based literal newline-split original string, preserving CR within each line.",
+  "checkout": [
+    {
+      "line": 175,
+      "text": "2026-12-04T16:34:54.9420368Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H\r"
+    },
+    {
+      "line": 176,
+      "text": "2026-12-04T16:34:54.9696018Z 7bffa218beb0731a061711d7f33fb78bca28f635\r"
+    }
+  ],
+  "strict_failure": [
+    {
+      "line": 1742,
+      "text": "2026-12-04T16:40:18.0520754Z Traceback (most recent call last):\r"
+    },
+    {
+      "line": 1743,
+      "text": "2026-12-04T16:40:18.0526470Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 336, in <module>\r"
+    },
+    {
+      "line": 1744,
+      "text": "2026-12-04T16:40:18.0526998Z     main()\r"
+    },
+    {
+      "line": 1745,
+      "text": "2026-12-04T16:40:18.0527529Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 325, in main\r"
+    },
+    {
+      "line": 1746,
+      "text": "2026-12-04T16:40:18.0527964Z     result, files = verify_run(args.run_dir, ROOT)\r"
+    },
+    {
+      "line": 1747,
+      "text": "2026-12-04T16:40:18.0569985Z                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r"
+    },
+    {
+      "line": 1748,
+      "text": "2026-12-04T16:40:18.0570541Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 261, in verify_run\r"
+    },
+    {
+      "line": 1749,
+      "text": "2026-12-04T16:40:18.0571554Z     require(cases[0].get(\"status\", \"run\") in {\"run\", \"pass\", \"passed\"}\r"
+    },
+    {
+      "line": 1750,
+      "text": "2026-12-04T16:40:18.0572088Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_god_acquisition.py\", line 44, in require\r"
+    },
+    {
+      "line": 1751,
+      "text": "2026-12-04T16:40:18.0573080Z     raise ValueError(message)\r"
+    },
+    {
+      "line": 1752,
+      "text": "2026-12-04T16:40:18.0573403Z ValueError: Native NPC acquisition did not pass\r"
+    },
+    {
+      "line": 1753,
+      "text": "2026-12-04T16:40:18.1624419Z ##[error]Process completed with exit code 1.\r"
+    }
+  ],
+  "guard_payload_lines": {
+    "start": 1569,
+    "payload_end": 1666,
+    "context_end": 1683
+  },
+  "original_failure": [
+    {
+      "line": 1667,
+      "text": "2026-12-04T16:40:14.6515780Z [16:40:14] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition\r"
+    },
+    {
+      "line": 1668,
+      "text": "2026-12-04T16:40:14.6517212Z net.minecraft.gametest.framework.GameTestAssertException: The untouched native spawn carries its original instance/encounter/marker provenance and full health\r"
+    },
+    {
+      "line": 1669,
+      "text": "2026-12-04T16:40:14.6518988Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}\r"
+    },
+    {
+      "line": 1670,
+      "text": "2026-12-04T16:40:14.6520976Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.tick(NativeSocietyGodAcquisitionGameTests.java:471) ~[%23129!/:?] {re:classloading}\r"
+    },
+    {
+      "line": 1671,
+      "text": "2026-12-04T16:40:14.6523266Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests.lambda$run$1(NativeSocietyNpcAegisAcquisitionGameTests.java:123) ~[%23129!/:?] {re:classloading}\r"
+    }
+  ],
+  "independent_hosted_workshop_summary": [
+    {
+      "line": 2977,
+      "text": "2026-12-04T16:41:31.7576938Z   \"scope\": \"windows_workshop_qualification\",\r"
+    },
+    {
+      "line": 2978,
+      "text": "2026-12-04T16:41:31.7577591Z   \"release_acceptance\": false,\r"
+    },
+    {
+      "line": 2979,
+      "text": "2026-12-04T16:41:31.7577872Z   \"status\": \"pass\",\r"
+    },
+    {
+      "line": 2980,
+      "text": "2026-12-04T16:41:31.7578206Z   \"requested_source\": \"7bffa218beb0731a061711d7f33fb78bca28f635\",\r"
+    },
+    {
+      "line": 2981,
+      "text": "2026-12-04T16:41:31.7578719Z   \"source_commit\": \"7bffa218beb0731a061711d7f33fb78bca28f635\",\r"
+    },
+    {
+      "line": 2982,
+      "text": "2026-12-04T16:41:31.7579165Z   \"source_tree\": \"eb93802788290244bbd828dc177cac9c4586bbc6\",\r"
+    },
+    {
+      "line": 2985,
+      "text": "2026-12-04T16:41:31.7579977Z     \"expected\": 9,\r"
+    },
+    {
+      "line": 2986,
+      "text": "2026-12-04T16:41:31.7580191Z     \"passed\": 9,\r"
+    },
+    {
+      "line": 3003,
+      "text": "2026-12-04T16:41:31.7588616Z     \"scope\": \"diagnostic_workshop_only\",\r"
+    },
+    {
+      "line": 3004,
+      "text": "2026-12-04T16:41:31.7589004Z     \"release_acceptance\": false,\r"
+    },
+    {
+      "line": 3005,
+      "text": "2026-12-04T16:41:31.7589308Z     \"status\": \"pass\",\r"
+    },
+    {
+      "line": 3006,
+      "text": "2026-12-04T16:41:31.7589559Z     \"expected\": 55,\r"
+    },
+    {
+      "line": 3007,
+      "text": "2026-12-04T16:41:31.7589793Z     \"passed\": 55,\r"
+    },
+    {
+      "line": 3008,
+      "text": "2026-12-04T16:41:31.7590029Z     \"missing\": [],\r"
+    },
+    {
+      "line": 3009,
+      "text": "2026-12-04T16:41:31.7590264Z     \"unexpected\": [],\r"
+    },
+    {
+      "line": 3010,
+      "text": "2026-12-04T16:41:31.7592133Z     \"failed_or_duplicate\": [],\r"
+    }
+  ],
+  "observation": "The current selected boss and retained native spawn member have the same UUID, position, health/max and expected provenance but different Java object references. The held spawn member is removed with UNLOADED_TO_CHUNK; the selected member's first observed join is loadedFromDisk=true. The original identity conjunct fails while the other seven scalar snapshot conjuncts are true.",
+  "limits": [
+    "Passive join observations occur before UUID admission, as labeled by the original observer.",
+    "No retroactive assertion about earlier 2be or 6ffd runs.",
+    "No original XML/ZIP download or strict artifact replay by this log owner.",
+    "The 55 workshop cases and 9 provider tests pass in their separate hosted result; NPC acquisition and the overall carrier remain failed.",
+    "No repair or acceptance waiver is proposed by this custody receipt."
+  ]
+}

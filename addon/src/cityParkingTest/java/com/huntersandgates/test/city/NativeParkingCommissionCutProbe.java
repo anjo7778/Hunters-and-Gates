@@ -16,6 +16,8 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesStorage;
 import com.huntersandgates.worldgen.provider.CityProviderServer;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import java.io.ByteArrayInputStream;
+import java.io.DataInputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
@@ -34,8 +36,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
+import java.util.zip.GZIPInputStream;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
@@ -68,6 +72,7 @@ public final class NativeParkingCommissionCutProbe {
     private static boolean recoveredHandoffComplete;
     private static String inputInfrastructure;
     private static String inputSociety;
+    private static Startup startup;
 
     private NativeParkingCommissionCutProbe() {}
 
@@ -75,6 +80,9 @@ public final class NativeParkingCommissionCutProbe {
                            String manifest, Map<String, Object> receipt) {
         public Recovery { chunks = List.copyOf(chunks); receipt = Map.copyOf(receipt); }
     }
+
+    private record Startup(String phase, String launchSha256, String inputLevelSha256,
+                           String inputPlayerSha256, String levelSha256) {}
 
     /** Called by the actual fixture after player login and endpoint review,
      * immediately before its original level-four commission command. */
@@ -179,7 +187,11 @@ public final class NativeParkingCommissionCutProbe {
                     "An original prepared owner file changed before recovery");
             require(readCity(context).equals(text(start, phase.equals("economics") ? "citylife_before" : "citylife_expected")),
                     "Cold recovery did not start from the exact original CityLife cut state");
-            requireFrozenWorld(context, start);
+            Startup observed = observeStartup(context, start, prior, phase);
+            requireFrozenWorld(context, start, observed);
+            retainFiles(context, phase + "-startup", Map.of("level.dat", observed.levelSha256(),
+                    "level.dat_old", observed.inputLevelSha256()));
+            startup = observed;
             armed = start; armedLevel = level; recoveryResumeObserved = true;
             inputInfrastructure = hash(infrastructurePath(context));
             inputSociety = hash(societyPath(context));
@@ -200,7 +212,7 @@ public final class NativeParkingCommissionCutProbe {
                     "The first durable PREPARED barrier already mutated original CityLife");
             require(hash(societyPath(context)).equals(text(armed, "society_sha256")),
                     "The unchanged original Society owner was rewritten before economics");
-            requireFrozenWorld(context, armed);
+            requireFrozenWorld(context, armed, null);
             halt(context, saved, "prepared", 86, START, text(armed, "citylife_before"));
         } catch (IOException failure) { throw new IllegalStateException("Cannot preserve PREPARED cut evidence", failure); }
     }
@@ -223,7 +235,8 @@ public final class NativeParkingCommissionCutProbe {
             String expected = text(armed, "citylife_expected");
             require(CityLifeCodec.encode(city).equals(expected) && readCity(context).equals(expected),
                     "Original CityLife did not durably retain exactly one authorized public bootstrap");
-            requireFrozenWorld(context, armed);
+            require(startup != null && startup.phase().equals("economics"), "Economic startup observation is missing");
+            requireFrozenWorld(context, armed, startup);
             halt(context, saved, "economics", 87, PREPARED, expected);
         } catch (IOException failure) { throw new IllegalStateException("Cannot preserve economic cut evidence", failure); }
     }
@@ -259,7 +272,8 @@ public final class NativeParkingCommissionCutProbe {
             require(readCity(context).equals(expected)
                     && CityLifeCodec.encode(SocietyServices.state(server).cityLife()).equals(expected),
                     "Cold recovery duplicated bootstrap, recreated property or changed original economic data");
-            requireFrozenWorld(context, start);
+            require(startup != null && startup.phase().equals("recovered"), "Recovered startup observation is missing");
+            requireFrozenWorld(context, start, startup);
             JsonObject receipt = snapshot(context, published, "recovered", "recovered", expected);
             receipt.addProperty("predecessor_sha256", hash(context.directory().resolve(ECONOMICS)));
             receipt.addProperty("start_sha256", hash(context.directory().resolve(START)));
@@ -317,6 +331,15 @@ public final class NativeParkingCommissionCutProbe {
         receipt.addProperty("citylife_sha256", digest(city)); receipt.add("economy", economy(CityLifeCodec.decode(city)));
         receipt.addProperty("level_sha256", hash(context.world().resolve("level.dat")));
         receipt.addProperty("player_sha256", hash(playerPath(context, UUID.fromString(text(start(context), "actor")))));
+        if (phase.equals("economics") || phase.equals("recovered")) {
+            require(startup != null && phase.equals(startup.phase())
+                    && text(receipt, "level_sha256").equals(startup.levelSha256()),
+                    "The actual startup level checkpoint changed before its durable boundary");
+            receipt.addProperty("launch_sha256", startup.launchSha256());
+            receipt.addProperty("input_level_sha256", startup.inputLevelSha256());
+            receipt.addProperty("input_player_sha256", startup.inputPlayerSha256());
+            receipt.addProperty("startup_level_sha256", startup.levelSha256());
+        }
         return receipt;
     }
 
@@ -392,14 +415,146 @@ public final class NativeParkingCommissionCutProbe {
                 && saved.plan().facility(text(start, "origin")).isPresent() && saved.plan().facility(text(start, "destination")).isPresent(),
                 "Original typed manifest, actor or transaction phase changed");
     }
-    private static void requireFrozenWorld(Context context, JsonObject start) throws IOException {
-        require(hash(context.world().resolve("level.dat")).equals(text(start, "level_sha256"))
-                && hash(playerPath(context, UUID.fromString(text(start, "actor")))).equals(text(start, "player_sha256"))
-                && context.level().getGameTime() == start.get("game_time").getAsLong()
-                && context.level().getDayTime() == start.get("day_time").getAsLong()
-                && Float.floatToIntBits(context.level().getDayTimePerTick()) == start.get("native_rate_bits").getAsInt()
-                && Float.floatToIntBits(context.level().getDayTimeFraction()) == start.get("native_fraction_bits").getAsInt(),
-                "Original level/player checkpoint or pre-tick native clock changed across commissioning cuts");
+    /** Main saves level.dat before MinecraftServer creates levels. Its native
+     * safe replacement preserves the exact launch input in level.dat_old. The
+     * host binds that input before launch; only the native LastPlayed write is
+     * permitted between that observation and this pre-recovery hook. */
+    private static Startup observeStartup(Context context, JsonObject start, JsonObject prior, String phase) throws IOException {
+        Path launchPath = launchPath(context, phase);
+        String launchHash = hash(launchPath);
+        JsonObject launch = read(launchPath);
+        require(launch.keySet().equals(Set.of("schema", "status", "phase", "source", "run_id", "world_relative",
+                        "manifest", "actor", "predecessor_sha256", "captured_utc", "host_process_id", "level_sha256",
+                        "player_sha256", "society_sha256", "infrastructure_sha256"))
+                && launch.get("schema").getAsInt() == 1 && text(launch, "status").equals("verified")
+                && text(launch, "phase").equals(phase) && text(launch, "source").equals(context.source())
+                && text(launch, "run_id").equals(context.run()) && text(launch, "world_relative").equals("world")
+                && context.directory().resolve("world").equals(context.world())
+                && text(launch, "manifest").equals(text(start, "manifest"))
+                && text(launch, "manifest").equals(text(prior, "manifest"))
+                && text(launch, "actor").equals(text(start, "actor")) && launch.get("host_process_id").getAsLong() > 0
+                && text(launch, "predecessor_sha256").equals(hash(context.directory().resolve(
+                        phase.equals("economics") ? PREPARED : ECONOMICS))),
+                "Missing exact host pre-launch native checkpoint observation");
+        Instant launched = Instant.parse(text(launch, "captured_utc"));
+        require(!launched.isBefore(Instant.parse(text(prior, "captured_utc"))), "Host launch observation predates its native cut");
+        for (String field : List.of("level_sha256", "player_sha256", "society_sha256", "infrastructure_sha256"))
+            require(text(launch, field).matches("[a-f0-9]{64}") && text(launch, field).equals(text(prior, field)),
+                    "The raw pre-launch owner differs from the original cut: " + field);
+        Path primary = context.world().resolve("level.dat"), backup = context.world().resolve("level.dat_old");
+        String levelHash = hash(primary), inputLevel = hash(backup);
+        String playerHash = hash(playerPath(context, UUID.fromString(text(start, "actor"))));
+        require(inputLevel.equals(text(launch, "level_sha256")), "Native startup did not retain its exact pre-launch level bytes");
+        require(playerHash.equals(text(launch, "player_sha256"))
+                && hash(societyPath(context)).equals(text(launch, "society_sha256"))
+                && hash(infrastructurePath(context)).equals(text(launch, "infrastructure_sha256")),
+                "A raw player or economic owner changed before original recovery");
+        verifyStartupLevel(backup, primary, launched, Instant.now());
+        require(hash(primary).equals(levelHash) && hash(backup).equals(inputLevel) && hash(launchPath).equals(launchHash),
+                "Native startup evidence changed while being observed");
+        return new Startup(phase, launchHash, inputLevel, playerHash, levelHash);
+    }
+    private static Path launchPath(Context context, String phase) {
+        require(phase.equals("economics") || phase.equals("recovered"), "Unknown original commissioning relaunch");
+        return context.directory().resolve("city-parking-commission-launch-" + phase + ".json");
+    }
+    private static void requireFrozenWorld(Context context, JsonObject start, Startup observed) throws IOException {
+        require(hash(context.world().resolve("level.dat")).equals(observed == null
+                ? text(start, "level_sha256") : observed.levelSha256()), "The actual primary level checkpoint changed within its process");
+        if (observed != null) {
+            require(hash(context.world().resolve("level.dat_old")).equals(observed.inputLevelSha256()),
+                    "The exact native startup backup changed within its process");
+            require(hash(launchPath(context, observed.phase())).equals(observed.launchSha256()),
+                    "The immutable host launch observation changed within its process");
+            require(observed.inputPlayerSha256().equals(text(start, "player_sha256")),
+                    "The pre-launch player differs from the original zero-funded actor");
+        }
+        require(hash(playerPath(context, UUID.fromString(text(start, "actor")))).equals(text(start, "player_sha256")),
+                "The original player checkpoint changed before paid gameplay");
+        require(context.level().getGameTime() == start.get("game_time").getAsLong(), "The pre-tick native elapsed clock changed");
+        require(context.level().getDayTime() == start.get("day_time").getAsLong(), "The pre-tick native solar clock changed");
+        require(Float.floatToRawIntBits(context.level().getDayTimePerTick()) == start.get("native_rate_bits").getAsInt(),
+                "The pre-tick native solar rate changed");
+        require(Float.floatToRawIntBits(context.level().getDayTimeFraction()) == start.get("native_fraction_bits").getAsInt(),
+                "The pre-tick native solar fraction changed");
+    }
+
+    // NbtIo materializes FloatTag/DoubleTag through valueOf, which collapses
+    // negative zero. This bounded evidence-only reader preserves every raw
+    // scalar bit and list element type; it never becomes a runtime owner.
+    private record RawTag(int type, Object value) {}
+    private record RawList(int elementType, List<RawTag> values) {}
+    private record RawRoot(String name, RawTag value) {}
+    static void verifyStartupLevel(Path previous, Path current, Instant launched, Instant observed) throws IOException {
+        RawRoot before = readTypedLevel(previous), after = readTypedLevel(current);
+        var beforeRoot = new TreeMap<>(compound(before.value()));
+        var afterRoot = new TreeMap<>(compound(after.value()));
+        var beforeData = new TreeMap<>(compound(beforeRoot.get("Data")));
+        var afterData = new TreeMap<>(compound(afterRoot.get("Data")));
+        RawTag oldPlayed = beforeData.remove("LastPlayed"), newPlayed = afterData.remove("LastPlayed");
+        require(oldPlayed != null && newPlayed != null && oldPlayed.type() == Tag.TAG_LONG && newPlayed.type() == Tag.TAG_LONG,
+                "Native startup LastPlayed must remain an original LONG tag");
+        long oldTime = (Long) oldPlayed.value(), newTime = (Long) newPlayed.value();
+        Instant written = Instant.ofEpochMilli(newTime);
+        require(oldTime >= 0 && newTime > oldTime && !written.isBefore(launched) && !written.isAfter(observed),
+                "Native startup LastPlayed is outside its original launch/observation interval");
+        beforeRoot.put("Data", new RawTag(Tag.TAG_COMPOUND, beforeData));
+        afterRoot.put("Data", new RawTag(Tag.TAG_COMPOUND, afterData));
+        require(before.name().equals(after.name()) && beforeRoot.equals(afterRoot),
+                "Native startup changed a typed level field besides Data.LastPlayed");
+    }
+    @SuppressWarnings("unchecked")
+    private static Map<String, RawTag> compound(RawTag value) {
+        require(value != null && value.type() == Tag.TAG_COMPOUND, "Missing original level NBT compound");
+        return (Map<String, RawTag>) value.value();
+    }
+    private static RawRoot readTypedLevel(Path file) throws IOException {
+        require(Files.size(regular(file)) <= MAX_RECORD_BYTES, "Unbounded compressed native level evidence");
+        byte[] bytes;
+        try (var input = new GZIPInputStream(Files.newInputStream(regular(file)))) { bytes = input.readNBytes(MAX_RECORD_BYTES + 1); }
+        require(bytes.length <= MAX_RECORD_BYTES, "Unbounded decoded native level evidence");
+        try (var input = new DataInputStream(new ByteArrayInputStream(bytes))) {
+            require(input.readUnsignedByte() == Tag.TAG_COMPOUND, "Original native level root is not a compound");
+            String name = input.readUTF();
+            var result = new RawRoot(name, rawTag(input, Tag.TAG_COMPOUND, 0, new int[1]));
+            require(input.available() == 0, "Trailing native level evidence bytes");
+            return result;
+        }
+    }
+    private static RawTag rawTag(DataInputStream input, int type, int depth, int[] nodes) throws IOException {
+        require(depth <= 512 && ++nodes[0] <= MAX_RECORD_BYTES / 32, "Unbounded native level evidence tree");
+        Object value = switch (type) {
+            case Tag.TAG_BYTE -> input.readByte();
+            case Tag.TAG_SHORT -> input.readShort();
+            case Tag.TAG_INT, Tag.TAG_FLOAT -> input.readInt();
+            case Tag.TAG_LONG, Tag.TAG_DOUBLE -> input.readLong();
+            case Tag.TAG_STRING -> input.readUTF();
+            case Tag.TAG_BYTE_ARRAY, Tag.TAG_INT_ARRAY, Tag.TAG_LONG_ARRAY -> {
+                int width = type == Tag.TAG_BYTE_ARRAY ? 1 : type == Tag.TAG_INT_ARRAY ? 4 : 8;
+                int count = input.readInt();
+                require(count >= 0 && count <= input.available() / width, "Invalid native NBT array bound");
+                yield ByteBuffer.wrap(input.readNBytes(count * width)).asReadOnlyBuffer();
+            }
+            case Tag.TAG_LIST -> {
+                int element = input.readUnsignedByte(), count = input.readInt();
+                require(element <= Tag.TAG_LONG_ARRAY && count >= 0 && count <= input.available()
+                        && (element != Tag.TAG_END || count == 0), "Invalid native NBT list bound");
+                var values = new ArrayList<RawTag>();
+                for (int i = 0; i < count; i++) values.add(rawTag(input, element, depth + 1, nodes));
+                yield new RawList(element, List.copyOf(values));
+            }
+            case Tag.TAG_COMPOUND -> {
+                var values = new TreeMap<String, RawTag>();
+                for (int nested; (nested = input.readUnsignedByte()) != Tag.TAG_END;) {
+                    String name = input.readUTF();
+                    require(values.put(name, rawTag(input, nested, depth + 1, nodes)) == null,
+                            "Duplicate original NBT compound key");
+                }
+                yield Map.copyOf(values);
+            }
+            default -> throw new IllegalStateException("Native commissioning cut proof: Invalid native NBT tag " + type);
+        };
+        return new RawTag(type, value);
     }
     private static List<ChunkPos> chunks(JsonObject start) {
         JsonArray values = start.getAsJsonArray("chunks"); require(values.size() == 49, "The original chunk bound changed");
@@ -447,21 +602,26 @@ public final class NativeParkingCommissionCutProbe {
      * intermediate bytes after later ordinary paid gameplay has changed them. */
     private static void retain(Context context, String phase, JsonObject receipt, UUID actor, boolean infrastructure) throws IOException {
         require(List.of("start", "prepared", "economics", "recovered").contains(phase), "Unknown evidence stage");
+        var files = new LinkedHashMap<String, String>();
+        files.put("level.dat", text(receipt, "level_sha256")); files.put("data/hunter_society.dat", text(receipt, "society_sha256"));
+        files.put("playerdata/" + actor + ".dat", text(receipt, "player_sha256"));
+        if (infrastructure) files.put("data/" + InfrastructureSavedData.NAME + ".dat", text(receipt, "infrastructure_sha256"));
+        retainFiles(context, phase, files);
+    }
+    private static void retainFiles(Context context, String phase, Map<String, String> files) throws IOException {
+        require(List.of("start", "prepared", "economics", "recovered", "economics-startup", "recovered-startup").contains(phase),
+                "Unknown native evidence stage");
         Path root = context.directory().resolve("commission-native-owners");
         directory(root);
         Path stage = root.resolve(phase);
         require(!SaveCheckpointGuard.mayExist(stage), "Native evidence stage already exists");
         Files.createDirectory(stage);
-        var files = new LinkedHashMap<String, String>();
-        files.put("level.dat", "level_sha256"); files.put("data/hunter_society.dat", "society_sha256");
-        files.put("playerdata/" + actor + ".dat", "player_sha256");
-        if (infrastructure) files.put("data/" + InfrastructureSavedData.NAME + ".dat", "infrastructure_sha256");
         for (var entry : files.entrySet()) {
             Path source = regular(context.world().resolve(entry.getKey())), target = stage.resolve(entry.getKey());
             directory(target.getParent());
             Files.copy(source, target, LinkOption.NOFOLLOW_LINKS);
             try (var output = FileChannel.open(regular(target), StandardOpenOption.WRITE)) { output.force(true); }
-            require(hash(source).equals(text(receipt, entry.getValue())) && hash(target).equals(text(receipt, entry.getValue())),
+            require(hash(source).equals(entry.getValue()) && hash(target).equals(entry.getValue()),
                     "Actual native evidence bytes changed while being retained");
         }
     }

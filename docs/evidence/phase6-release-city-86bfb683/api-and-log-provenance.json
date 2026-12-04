@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "Derived original API run/artifact binding with explicit unavailable log scope",
+  "run": {
+    "id": 47241328903,
+    "event": "push",
+    "head_branch": "release/huntersgates-v0.6.0-alpha.2",
+    "head_sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "path": ".github/workflows/powers.yml",
+    "run_attempt": 1,
+    "created_at": "2026-12-04T01:13:22Z"
+  },
+  "artifact": {
+    "id": 15792068271,
+    "node_id": "MDg6QXJ0aWZhY3QxNTc5MjA2ODI3MQ==",
+    "name": "huntersgates-rendered-cities-86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "size_in_bytes": 34461,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15792068271",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15792068271/zip",
+    "expired": false,
+    "digest": "sha256:5f2df220872a6c943faf8bc407cec0d2e54301dbf55e06c7c1a3248793671de1",
+    "created_at": "2026-12-04T01:33:47Z",
+    "updated_at": "2026-12-04T01:33:47Z",
+    "expires_at": "2026-12-11T01:33:46Z",
+    "workflow_run": {
+      "id": 47241328903,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "release/huntersgates-v0.6.0-alpha.2",
+      "head_sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    }
+  },
+  "job_id": 144733224535,
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "log_attempts": [
+    {
+      "attempt": 1,
+      "isError": true,
+      "message": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+    },
+    {
+      "attempt": 2,
+      "isError": true,
+      "message": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+    }
+  ],
+  "limit": "Both dedicated terminal job-log requests returned Transport closed. No checkout line, phase/status/count snapshot or compiled-class hash was obtained from that log. Original XML and calibration are the only original artifact members."
+}

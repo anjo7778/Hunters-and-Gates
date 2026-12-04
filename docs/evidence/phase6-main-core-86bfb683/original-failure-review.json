@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "kind": "failed_main_graph_original_review",
+  "run_id": 47241475108,
+  "job_id": 144733601727,
+  "artifact_id": 15792451682,
+  "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "equal_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "unit": {
+    "cases": 951,
+    "distinct_xml_labels": 951,
+    "shared_xml_labels": [],
+    "bad": []
+  },
+  "native": {
+    "cases": 1011,
+    "distinct_xml_labels": 1002,
+    "shared_xml_labels": [
+      {
+        "class": "huntersgates:empty",
+        "case": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+        "occurrences": 3,
+        "matching_declaring_sources": [
+          "addon/src/gameTest/java/com/huntersandgates/families/lava/gametest/LavaMasteryGameTests.java",
+          "addon/src/gameTest/java/com/huntersandgates/families/ice/gametest/IceMasteryGameTests.java",
+          "addon/src/gameTest/java/com/huntersandgates/families/fire/gametest/FireMasteryGameTests.java"
+        ]
+      },
+      {
+        "class": "huntersgates:empty",
+        "case": "allsixstagesareearnedthroughauthorednativeoutcomes",
+        "occurrences": 8,
+        "matching_declaring_sources": [
+          "addon/src/gameTest/java/com/huntersandgates/families/wind/gametest/WindMasteryGameTests.java",
+          "addon/src/gameTest/java/com/huntersandgates/families/weather/gametest/WeatherMasteryGameTests.java",
+          "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/WaterMasteryGameTests.java",
+          "addon/src/gameTest/java/com/huntersandgates/families/plasma/gametest/PlasmaMasteryGameTests.java",
+          "addon/src/gameTest/java/com/huntersandgates/families/nature/gametest/NatureMasteryGameTests.java",
+          "addon/src/gameTest/java/com/huntersandgates/families/lightning/gametest/LightningMasteryGameTests.java",
+          "addon/src/gameTest/java/com/huntersandgates/families/light/gametest/LightMasteryGameTests.java",
+          "addon/src/gameTest/java/com/huntersandgates/families/darkness/gametest/DarknessMasteryGameTests.java"
+        ]
+      }
+    ],
+    "bad": []
+  },
+  "player_acquisition": {
+    "cases": 1,
+    "distinct_xml_labels": 1,
+    "shared_xml_labels": [],
+    "bad": []
+  },
+  "npc_acquisition": {
+    "cases": 1,
+    "distinct_xml_labels": 1,
+    "shared_xml_labels": [],
+    "bad": [
+      {
+        "class": "huntersgates:empty",
+        "case": "huntersgates:npc_aegis_native_acquisition",
+        "tag": "failure",
+        "message": "(-9030447, -60, -2251783) Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=b003a34c-1ad3-487a-9f5d-606b62eca95c boss=0.0/5683.44 attacks=119 hits=99 damage=5626.605617523193 attackEvents=0 canceledAttacks=0 incomingEvents=101 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=94cc9e14-3aef-4810-abfc-98a3e4e6d145 health=615.92706 removed=null nativeBodyLoaded=true"
+      }
+    ]
+  },
+  "source_manifest": {
+    "sha256": "abc4f177c8878896a8093cc999fb818815d11947dcdb672e22f7aad3fd1ee7ec",
+    "verified_source_files": 2925,
+    "declared_compiled_files": 3150,
+    "compiled_bytes_in_artifact": false,
+    "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+    "fresh_world_run": "b38725ce-1c0d-4517-997a-6dc4950f3b78"
+  },
+  "npc_original_receipts_verified": {
+    "native.xml": {
+      "bytes": 831,
+      "sha256": "9fbe293d67d01eaab8e3b27177bb4e27d9736d3268735eb8cf179b96ef963763"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "3dc9bafa2e96a12f95828ee2275b77c639e49faaaed29cae7c4053c8dfcfad99"
+    },
+    "source-manifest.json": {
+      "bytes": 1033352,
+      "sha256": "abc4f177c8878896a8093cc999fb818815d11947dcdb672e22f7aad3fd1ee7ec"
+    },
+    "native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 243,
+      "sha256": "77fdc9b4e9c009bf721669aaf81ed10f15c8d508e902913a8f23d9e93df0bc9a"
+    }
+  },
+  "unavailable_original_receipts": {
+    "evidence.json": "missing_or_linked",
+    "native-data/npc-aegis-acquired-inventory.nbt": "missing_or_linked",
+    "native-data/npc-aegis-funded-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-ledger.dat": "missing_or_linked"
+  },
+  "fixture": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "bytes": 78812,
+    "sha256": "38e6718a44c79f6471d62055d4684f362abb614530ac9762a883100b9b032121",
+    "git_blob": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+    "assertion_line": 596,
+    "unchanged_post_discovery_limit_ticks": 4000
+  },
+  "without_society": {
+    "status": "not_run",
+    "tests": 0,
+    "failed": 0,
+    "skipped": 0
+  },
+  "limits": [
+    "The original NPC case failed; its missing acquisition receipt and custody checkpoints are not reconstructed or promoted to a pass.",
+    "The complete native XML has 1011 passing rows with two shared display labels across eleven distinct authored family classes; this review does not claim all labels are unique.",
+    "Terminal stage5/npcPhase0 does not distinguish pending core collection, original return portal readiness, or bounded movement to that portal.",
+    "One decoded full-job-log request returned Transport closed; retained original scrubbed diagnostic log is used instead.",
+    "Main graph failure is separate from the actual release graph, although their source tree is identical.",
+    "No source change, retry, timeout extension, native execution or release mutation was performed."
+  ]
+}

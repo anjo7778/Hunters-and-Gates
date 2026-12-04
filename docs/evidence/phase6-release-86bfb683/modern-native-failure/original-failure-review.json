@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "kind": "failed_release_native_modern_original_review",
+  "run_id": 47241328903,
+  "job_id": 144733225004,
+  "artifact_id": 15793112251,
+  "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "native_xml": {
+    "rows": 1111,
+    "passed": 1109,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "failures": [
+      {
+        "class": "huntersgates:empty",
+        "name": "diagonalnativebodiespassoutsidetheactualforwardsweep",
+        "time": "2.522",
+        "message": "(5672622, -60, 6530914) Diagonal native traffic entity IO did not become ready"
+      },
+      {
+        "class": "huntersgates:empty",
+        "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+        "time": "0.418",
+        "message": "(5672609, -60, 6531448) Native landmark must eventually finish, rather than being deferred forever"
+      }
+    ]
+  },
+  "readiness_snapshot": {
+    "header": {
+      "kind": "read_only_native_landmark_failure_v1",
+      "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "scope": "Failure-only observation after the existing bound is reached; original native assertion still fails",
+      "terminal_stage": "before_original_bound_assertion",
+      "snapshot_limit": 1,
+      "scheduled_observation_counts": [
+        2300
+      ],
+      "original_ticket_identity_captured_at_admission": false,
+      "original_observation_bound": 2300,
+      "original_test_timeout_ticks": 2400,
+      "original_sequence_ticks": 2301,
+      "snapshot_reads_are_not_atomic": true,
+      "ticket_target_status_is_not_future_completion": true,
+      "total_capture_nanos": 2284266,
+      "capture_timing_scope": "Snapshot reads only; excludes setup, serialization and output"
+    },
+    "summary": {
+      "observation_count": 2300,
+      "stage": "before_original_bound_assertion",
+      "builds": 0,
+      "elapsed_nanos_since_failure_observer_creation": 31568,
+      "game_test_tick": 2299,
+      "native_game_time": 399585,
+      "native_server_tick": 399585,
+      "dimension": "minecraft:overworld",
+      "expected_kind": "FARWATCH",
+      "expected_position": {
+        "x": 6100008,
+        "y": 96,
+        "z": 6100008
+      },
+      "pending_kind": "FARWATCH",
+      "pending_position": {
+        "x": 6100008,
+        "y": 96,
+        "z": 6100008
+      },
+      "first_unraised": "FARWATCH",
+      "saved_kind_position": {
+        "x": 6100008,
+        "y": 96,
+        "z": 6100008
+      },
+      "native_ticket": {
+        "center_x": 381250,
+        "center_z": 381250,
+        "native_type": "slrdungeons_landmark",
+        "native_timeout_ticks": 0,
+        "center_tickets_scanned": 1,
+        "center_scan_truncated": false,
+        "exact_native_type_and_key_matches": 1,
+        "matches": [
+          {
+            "object_identity_hint": "2037273454",
+            "ticket_level": 31,
+            "force_ticks": false,
+            "native_description": "Ticket[slrdungeons_landmark 31 ([381250, 381250])] at 397286 force ticks false"
+          }
+        ],
+        "matching_details_omitted": 0
+      },
+      "level_wide_modern_features": {
+        "held_tickets": 0,
+        "policy": "canonical_native_modern_features_v1",
+        "held_features": 0,
+        "lighting": {
+          "active_scopes": 0,
+          "active_sessions": 0,
+          "policy": "native_uninitialized_features_light_v1"
+        },
+        "active_sessions": 0
+      },
+      "capture_nanos": 2284266,
+      "held_region_summary": {
+        "count": 25,
+        "full_chunk_now": 0,
+        "visible_holder_count": 25,
+        "updating_is_visible_object": 25,
+        "ticket_level": {
+          "33": 16,
+          "32": 8,
+          "31": 1
+        },
+        "queue_level": {
+          "33": 16,
+          "32": 8,
+          "31": 1
+        },
+        "generation_reference_count": {
+          "49": 25
+        },
+        "ticket_target_full_status": {
+          "FULL": 16,
+          "BLOCK_TICKING": 8,
+          "ENTITY_TICKING": 1
+        },
+        "latest_completed_generation_status": {
+          "minecraft:structure_references": 25
+        },
+        "persisted_status": {
+          "minecraft:structure_references": 25
+        },
+        "full_future": {
+          "pending": 25
+        },
+        "ticking_future": {
+          "completed_unavailable": 16,
+          "pending": 9
+        },
+        "entity_ticking_future": {
+          "completed_unavailable": 24,
+          "pending": 1
+        },
+        "generation_future_statuses": {
+          "minecraft:empty": {
+            "completed_success": 25
+          },
+          "minecraft:structure_starts": {
+            "completed_success": 25
+          },
+          "minecraft:structure_references": {
+            "completed_success": 25
+          },
+          "minecraft:biomes": {
+            "absent": 25
+          },
+          "minecraft:noise": {
+            "absent": 25
+          },
+          "minecraft:surface": {
+            "absent": 25
+          },
+          "minecraft:carvers": {
+            "absent": 25
+          },
+          "minecraft:features": {
+            "absent": 25
+          },
+          "minecraft:initialize_light": {
+            "pending": 25
+          },
+          "minecraft:light": {
+            "absent": 25
+          },
+          "minecraft:spawn": {
+            "absent": 25
+          },
+          "minecraft:full": {
+            "pending": 25
+          }
+        }
+      }
+    },
+    "failed_cases": [
+      {
+        "class": "huntersgates:empty",
+        "name": "diagonalnativebodiespassoutsidetheactualforwardsweep",
+        "time": "2.522",
+        "message": "(5672622, -60, 6530914) Diagonal native traffic entity IO did not become ready"
+      },
+      {
+        "class": "huntersgates:empty",
+        "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+        "time": "0.418",
+        "message": "(5672609, -60, 6531448) Native landmark must eventually finish, rather than being deferred forever"
+      }
+    ],
+    "source_json": {
+      "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "scope": "Native tests only; rendered passenger and independent generation gates remain separate"
+    },
+    "retention": {
+      "kind": "bounded_native_weapon_funds_log_retention_v1",
+      "scope": "Observability only; native test, ownership and gold assertions remain authoritative",
+      "profiles": {
+        "full": {
+          "source": "addon/build/gametest-world/logs/latest.log",
+          "source_present": true,
+          "limits": {
+            "scan_bytes": 134217728,
+            "line_bytes": 32768,
+            "retained_bytes": 262144,
+            "retained_lines": 64
+          },
+          "source_bytes": 28183884,
+          "scanned_bytes": 28183884,
+          "matched_lines": 21,
+          "retained_lines": 21,
+          "retained_bytes": 65194,
+          "oversized_matches_dropped": 0,
+          "capacity_matches_dropped": 0,
+          "partial_line_dropped": false,
+          "scan_limit_reached": false
+        },
+        "without-society": {
+          "source": "addon/build/gametest-without-society/logs/latest.log",
+          "source_present": false,
+          "limits": {
+            "scan_bytes": 134217728,
+            "line_bytes": 32768,
+            "retained_bytes": 262144,
+            "retained_lines": 64
+          },
+          "source_bytes": 0,
+          "scanned_bytes": 0,
+          "matched_lines": 0,
+          "retained_lines": 0,
+          "retained_bytes": 0,
+          "oversized_matches_dropped": 0,
+          "capacity_matches_dropped": 0,
+          "partial_line_dropped": false,
+          "scan_limit_reached": false
+        }
+      }
+    }
+  },
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java": {
+      "bytes": 9794,
+      "sha256": "2e2175619f1ce56aee4c7b251f26f31c0ad4343a68b2a409924d45f7de8001c1",
+      "git_blob": "32787084b16e73a01f67352abb9498efe1f2cf2e"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java": {
+      "bytes": 14031,
+      "sha256": "cf9d6431f54abc1e742f23bc29f9168760772ffb26d15b4162932758c277fc06",
+      "git_blob": "b813a43991c8d0c13581cf769e6fcd1c013baf17"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java": {
+      "bytes": 11726,
+      "sha256": "0881b4561547848a9e87001ea8d3f08411be1b2c16fb42e9a4a6d41ff1dc3ee2",
+      "git_blob": "d7478a80cc6688ab766c9a6635530174ac064049"
+    },
+    ".github/workflows/modern-world.yml": {
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    }
+  },
+  "limits": [
+    "This is a failed native-modern job; the passing prior source qualification is not substituted for it.",
+    "The original failure-only snapshot was created after the bound was already reached. Its elapsed_nanos_since_failure_observer_creation is not admission-to-failure elapsed time.",
+    "Snapshot reads are non-atomic. Capture duration excludes setup, serialization and output and does not measure total fixture overhead.",
+    "The terminal native ticket type/key/level is observed; original object continuity from admission was not recorded.",
+    "Target FULL/BLOCK_TICKING/ENTITY_TICKING statuses are not evidence of completed native futures.",
+    "Diagonal failure occurs before vehicle creation. Its original message does not distinguish the 4000-observation bound from its 30-second wall guard or retain individual pending-chunk predicates. XML time is retained as reported, without reinterpreting it as a measured terminal predicate.",
+    "The artifact contains no Society-absence report; no later profile acceptance is claimed.",
+    "One full-job-log connector request returned Transport closed and was not repeated.",
+    "No production cause, timeout change, source fix, rerun or publication is established by this review."
+  ]
+}

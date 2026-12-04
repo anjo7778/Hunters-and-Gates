@@ -7,16 +7,20 @@ import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
 import com.huntersandgates.transport.service.*;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ChunkResult;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -34,6 +38,9 @@ import org.mtr.core.operation.DeleteDataRequest;
 final class NativeBoardingAirFixture implements AutoCloseable {
     static final String LINK="mtr/native_rendered_boarding_component";
     private static final int X=1_231_000,Z=1_231_000,Y=72;
+    private static final int MAX_LOADING=4,COPY_POSITIONS_PER_TICK=2048;
+    private static final TicketType<ChunkPos> PRELOAD=TicketType.create("huntersgates_boarding_component_preload",Comparator.comparingLong(ChunkPos::toLong));
+    private static final org.slf4j.Logger LOG=com.mojang.logging.LogUtils.getLogger();
     final ServerLevel level;
     final RailInfrastructurePlan plan;
     final RailInfrastructurePlan.Stop origin,destination;
@@ -47,10 +54,22 @@ final class NativeBoardingAirFixture implements AutoCloseable {
     private final Map<ServerLevel,Object> railOwners;
     private final Object previousRail,installedRail;
     private final Map<ServerLevel,Map<Long,Vehicle>> fleetCache;
-    private final Map<Long,Vehicle> previousFleet;
+    private Map<Long,Vehicle> previousFleet;
     private final Map<BlockPos,BlockState> originalBlocks=new LinkedHashMap<>();
     private final Set<Long> forcedChunks=new LinkedHashSet<>();
-    private boolean closed;
+    private final Set<ChunkPos> preloadTickets=new LinkedHashSet<>();
+    private final ArrayDeque<EndpointChunk> unrequested=new ArrayDeque<>();
+    private final Map<EndpointChunk,CompletableFuture<ChunkResult<ChunkAccess>>> loading=new LinkedHashMap<>();
+    private final InfrastructureSavedData completed;
+    private final SocietyServicesState componentServices=new SocietyServicesState();
+    private final int endpointChunks;
+    private EndpointChunk copying;
+    private ProtoChunk template;
+    private int copyIndex,completedChunks;
+    private long lastBuildTick=Long.MIN_VALUE;
+    private boolean nativeInstalled;
+    private volatile boolean closed;
+    private record EndpointChunk(InfrastructurePlan.Facility facility,ChunkPos position) {}
 
     @SuppressWarnings("unchecked") NativeBoardingAirFixture(ServerPlayer player)throws Exception {
         level=player.serverLevel();
@@ -61,7 +80,7 @@ final class NativeBoardingAirFixture implements AutoCloseable {
         infrastructureOwners=(Map<ServerLevel,InfrastructureSavedData>)field(InfrastructureServer.class,"ACTIVE").get(null);
         previousInfrastructure=infrastructureOwners.get(level);
         railOwners=(Map<ServerLevel,Object>)field(RailInfrastructureServer.class,"ACTIVE").get(null);previousRail=railOwners.get(level);
-        fleetCache=(Map<ServerLevel,Map<Long,Vehicle>>)field(MtrJourneyServer.class,"FLEET_CACHE").get(null);previousFleet=fleetCache.get(level);
+        fleetCache=(Map<ServerLevel,Map<Long,Vehicle>>)field(MtrJourneyServer.class,"FLEET_CACHE").get(null);
         var a=facility(0,1,94,X,Z);var b=facility(1,0,95,X+1472,Z+320);
         var first=AirportGeometry.layout(a,-1);var second=AirportGeometry.layout(b,1);
         origin=stop(first,false);destination=stop(second,false);
@@ -83,28 +102,73 @@ final class NativeBoardingAirFixture implements AutoCloseable {
         installedRail=ac.newInstance(plan,cc.newInstance(plan.fingerprint(),false,null));
         var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
         for(var entry:stops)if(entry.depot())check(!simulator.depotIdMap.containsKey(MtrNativeAdapter.stableId("depot/"+entry.id())),"Component native identity already exists");
+        completed=InfrastructureSavedData.create(infrastructure);
+        for(var facility:infrastructure.facilities()){
+            var box=facility.footprint();
+            for(int cx=box.minX()>>4;cx<=box.maxX()>>4;cx++)for(int cz=box.minZ()>>4;cz<=box.maxZ()>>4;cz++)unrequested.add(new EndpointChunk(facility,new ChunkPos(cx,cz)));
+        }
+        endpointChunks=unrequested.size();check(endpointChunks<=192,"Component endpoint chunk budget exceeded");
+        // Register before any ticket or physical mutation so a failed/partial
+        // setup also releases the fixture's own resources on normal shutdown.
+        NeoForge.EVENT_BUS.addListener((ServerStoppingEvent event)->{if(event.getServer()==level.getServer())close();});
+        LOG.info("Native boarding component setup: {} endpoint chunks; at most {} asynchronous FULL requests and {} copied positions per server tick",endpointChunks,MAX_LOADING,COPY_POSITIONS_PER_TICK);
+    }
+    boolean advance(){
+        check(level.getServer().isSameThread(),"Component construction must remain on the actual server thread");
+        check(!closed,"Component construction continued after cleanup");if(nativeInstalled)return true;
+        long tick=level.getGameTime();if(tick==lastBuildTick)return false;lastBuildTick=tick;
         try {
-            var completed=InfrastructureSavedData.create(infrastructure);
-            for(var facility:infrastructure.facilities())build(facility,completed);
-            carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
+            while(loading.size()<MAX_LOADING&&!unrequested.isEmpty()){
+                var next=unrequested.removeFirst();var pos=next.position();preloadTickets.add(pos);
+                level.getChunkSource().addRegionTicket(PRELOAD,pos,0,pos);
+                // In the pinned native API getChunkFuture ALSO managedBlocks
+                // when called on the server thread. Its off-thread entry only
+                // queues getChunkFutureMainThread onto the server executor.
+                // No ticket, block, owner or native-vehicle mutation runs here.
+                loading.put(next,CompletableFuture.supplyAsync(()->{
+                    if(closed)throw new IllegalStateException("Component closed before its FULL request");
+                    return level.getChunkSource().getChunkFuture(pos.x,pos.z,ChunkStatus.FULL,true);
+                }).thenCompose(future->future));
+            }
+            if(copying==null&&!loading.isEmpty()){
+                var next=loading.entrySet().iterator().next();if(!next.getValue().isDone())return false;
+                var loaded=next.getValue().join().orElse(null);var work=next.getKey();var pos=work.position();
+                check(loaded!=null&&loaded.getPersistedStatus().isOrAfter(ChunkStatus.FULL),"Component FULL request failed");
+                check(level.getChunkSource().getChunkNow(pos.x,pos.z)!=null,"Component FULL future completed without a live chunk");
+                long key=pos.toLong();if(!level.getForcedChunks().contains(key)){
+                    // Record ownership before the native call; unlike the old
+                    // cold path, getChunkNow above has already proved FULL.
+                    forcedChunks.add(key);level.setChunkForced(pos.x,pos.z,true);
+                }
+                level.getChunkSource().removeRegionTicket(PRELOAD,pos,0,pos);preloadTickets.remove(pos);
+                copying=work;template=buildTemplate(work);copyIndex=0;loading.remove(work);
+                return false; // Yield a real tick between template and copy.
+            }
+            if(copying!=null){
+                copySlice();if(copying!=null)return false;
+            }
+            if(!unrequested.isEmpty()||!loading.isEmpty())return false;
+            check(completedChunks==endpointChunks&&preloadTickets.isEmpty(),"Component endpoints are incomplete");
+            check(railOwners.get(level)==previousRail&&infrastructureOwners.get(level)==previousInfrastructure&&carrier.hg$getServices()==previousServices,"Original component owners changed during asynchronous construction");
+            carrier.hg$setServices(componentServices);carrier.hg$setQuarantinedServices(null);
             var society=SocietyServices.state(level.getServer()).cityLife();society.bind(infrastructure.fingerprint());society.density(0);
             for(var facility:infrastructure.facilities())society.registerFacility(facility.id(),facility.kind().name(),facility.countryId(),facility.cityId(),facility.address());
             infrastructureOwners.put(level,completed);
             // This is the same pending native owner used by the original AIR
             // fixture, installed only after real endpoint construction. Its
             // ordinary tick performs registration/configuration/departures.
-            fleetCache.remove(level);railOwners.put(level,installedRail);
-            NeoForge.EVENT_BUS.addListener((ServerStoppingEvent event)->{if(event.getServer()==level.getServer())close();});
+            // The original fleet cache refreshes during those real setup ticks;
+            // preserve its current value at the actual ownership transition.
+            previousFleet=fleetCache.remove(level);railOwners.put(level,installedRail);nativeInstalled=true;
             NativeBoardingComponentDiagnostic.setup(Map.of("link",LINK,"origin",origin.id(),"destination",destination.id(),
                     "infrastructure_fingerprint",infrastructure.fingerprint(),"native_plan_fingerprint",plan.fingerprint(),
                     "endpoint_chunks",forcedChunks.size(),"physical_changes",originalBlocks.size(),"world_tick",level.getGameTime(),"dimension",level.dimension().location().toString(),
                     "scope","Production-template two-airport component; natural native registration/dispatch; no manually installed aircraft/doors/clock/rider"));
-        } catch(Exception|Error failure){close();throw failure;}
+            return true;
+        } catch(RuntimeException|Error failure){close();throw failure;}
     }
-    private void build(InfrastructurePlan.Facility facility,InfrastructureSavedData completed){
-        var box=facility.footprint();
-        for(int cx=box.minX()>>4;cx<=box.maxX()>>4;cx++)for(int cz=box.minZ()>>4;cz<=box.maxZ()>>4;cz++){
-            long key=ChunkPos.asLong(cx,cz);if(!level.getForcedChunks().contains(key)){level.setChunkForced(cx,cz,true);forcedChunks.add(key);}
+    private ProtoChunk buildTemplate(EndpointChunk work){
+            int cx=work.position().x,cz=work.position().z;
             var proto=new ProtoChunk(new ChunkPos(cx,cz),UpgradeData.EMPTY,level,level.registryAccess().registryOrThrow(Registries.BIOME),null);
             proto.setPersistedStatus(ChunkStatus.CARVERS);
             for(int x=cx*16;x<cx*16+16;x++)for(int z=cz*16;z<cz*16+16;z++)for(int y=64;y<70;y++)proto.setBlockState(new BlockPos(x,y,z),Blocks.STONE.defaultBlockState(),false);
@@ -112,15 +176,25 @@ final class NativeBoardingAirFixture implements AutoCloseable {
             for(int x=cx*16;x<cx*16+16;x++)for(int z=cz*16;z<cz*16+16;z++)proto.setBlockState(new BlockPos(x,70,z),Blocks.STONE.defaultBlockState(),false);
             InfrastructureGeneration.build(proto,infrastructure);RailInfrastructureGeneration.build(proto,plan);
             check(proto.hasData(InfrastructureServer.CHUNK_PROOF)&&infrastructure.fingerprint().equals(proto.getData(InfrastructureServer.CHUNK_PROOF)),"Real production airport transaction proof missing");
-            for(int x=Math.max(cx*16,box.minX());x<=Math.min(cx*16+15,box.maxX());x++)for(int z=Math.max(cz*16,box.minZ());z<=Math.min(cz*16+15,box.maxZ());z++)for(int y=64;y<=facility.maximumY();y++){
-                var at=new BlockPos(x,y,z);var next=proto.getBlockState(at);var old=level.getBlockState(at);if(old.equals(next))continue;
+            return proto;
+    }
+    private void copySlice(){
+            var facility=copying.facility();var box=facility.footprint();int cx=copying.position().x,cz=copying.position().z;
+            check(level.getChunkSource().getChunkNow(cx,cz)!=null,"Retained component chunk disappeared before physical copy");
+            int x0=Math.max(cx*16,box.minX()),x1=Math.min(cx*16+15,box.maxX()),z0=Math.max(cz*16,box.minZ()),z1=Math.min(cz*16+15,box.maxZ());
+            int height=facility.maximumY()-64+1,widthZ=z1-z0+1,positions=(x1-x0+1)*widthZ*height;
+            int end=Math.min(positions,copyIndex+COPY_POSITIONS_PER_TICK);
+            for(;copyIndex<end;copyIndex++){
+                int column=copyIndex/height,x=x0+column/widthZ,z=z0+column%widthZ,y=64+copyIndex%height;
+                var at=new BlockPos(x,y,z);var next=template.getBlockState(at);var old=level.getBlockState(at);if(old.equals(next))continue;
                 check(level.getBlockEntity(at)==null,"Component cannot overwrite a pre-existing block entity");originalBlocks.putIfAbsent(at,old);level.setBlock(at,next,2);
-                var source=proto.getBlockEntity(at);var live=level.getBlockEntity(at);
+                var source=template.getBlockEntity(at);var live=level.getBlockEntity(at);
                 if(source!=null){check(live!=null,"Production endpoint block entity missing");live.loadWithComponents(source.saveWithFullMetadata(level.registryAccess()),level.registryAccess());}
                 check(level.getBlockState(at).equals(next),"Production endpoint transaction not physically present");
             }
-            completed.markComplete(cx,cz);
-        }
+            if(copyIndex<positions)return;
+            completed.markComplete(cx,cz);completedChunks++;copying=null;template=null;
+            if(completedChunks%16==0||completedChunks==endpointChunks)LOG.info("Native boarding component setup: {}/{} chunks physically complete at world tick {}",completedChunks,endpointChunks,level.getGameTime());
     }
     static InfrastructurePlan.Facility facility(int country,int city,int index,int x,int z){return new InfrastructurePlan.Facility(
             "f/"+country+"/"+city+"/airport/"+index,new SiteKey(country,city),FacilityKind.AIRPORT,
@@ -134,9 +208,11 @@ final class NativeBoardingAirFixture implements AutoCloseable {
     @Override public void close(){
         if(closed)return;closed=true;
         try {
-            if(railOwners.get(level)==installedRail){if(previousRail==null)railOwners.remove(level);else railOwners.put(level,previousRail);}
-            if(previousFleet==null)fleetCache.remove(level);else fleetCache.put(level,previousFleet);
-            MtrNativeAdapter.simulator(level).ifPresent(simulator->{
+            if(railOwners.get(level)==installedRail){
+                if(previousRail==null)railOwners.remove(level);else railOwners.put(level,previousRail);
+                if(previousFleet==null)fleetCache.remove(level);else fleetCache.put(level,previousFleet);
+            }
+            if(nativeInstalled)MtrNativeAdapter.simulator(level).ifPresent(simulator->{
                 var remove=new DeleteDataRequest();
                 for(var stop:plan.stops())if(stop.depot()){
                     long id=MtrNativeAdapter.stableId("depot/"+stop.id());var depot=simulator.depotIdMap.get(id);
@@ -151,13 +227,16 @@ final class NativeBoardingAirFixture implements AutoCloseable {
         } finally {
             try{originalBlocks.forEach((at,state)->level.setBlock(at,state,2));}
             finally{
+                for(var pos:new ArrayList<>(preloadTickets)){level.getChunkSource().removeRegionTicket(PRELOAD,pos,0,pos);preloadTickets.remove(pos);}
+                loading.clear();unrequested.clear();copying=null;template=null;
                 for(long chunk:forcedChunks)level.setChunkForced(ChunkPos.getX(chunk),ChunkPos.getZ(chunk),false);
-                CityLifeService.stopped(level.getServer());if(previousInfrastructure==null)infrastructureOwners.remove(level);else infrastructureOwners.put(level,previousInfrastructure);
-                carrier.hg$setServices(previousServices);carrier.hg$setQuarantinedServices(previousQuarantine);data.setDirty();
+                if(infrastructureOwners.get(level)==completed){if(previousInfrastructure==null)infrastructureOwners.remove(level);else infrastructureOwners.put(level,previousInfrastructure);}
+                if(carrier.hg$getServices()==componentServices){CityLifeService.stopped(level.getServer());carrier.hg$setServices(previousServices);carrier.hg$setQuarantinedServices(previousQuarantine);data.setDirty();}
                 NativeBoardingComponentDiagnostic.cleanup(Map.of("closed",true,"restored_rail_owner",railOwners.get(level)==previousRail,
                         "restored_infrastructure_owner",infrastructureOwners.get(level)==previousInfrastructure,
                         "restored_service_owner",carrier.hg$getServices()==previousServices,
-                        "remaining_owned_forced_chunks",forcedChunks.stream().filter(level.getForcedChunks()::contains).count()));
+                        "remaining_owned_forced_chunks",forcedChunks.stream().filter(level.getForcedChunks()::contains).count(),
+                        "remaining_owned_preload_tickets",preloadTickets.size()));
             }
         }
     }

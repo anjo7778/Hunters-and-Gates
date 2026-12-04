@@ -402,8 +402,9 @@ public final class RenderedModernWorldSmoke {
             if(status.contains("suspended")||status.contains("failed")||status.contains("could not")||status.contains("timed out"))throw new IllegalStateException(status);
             return RailInfrastructureServer.nativeReady(p.serverLevel());
         });
-        serverAction("build the isolated production-template airport component",p->{
-            try{boardingComponent=new NativeBoardingAirFixture(p);}catch(Exception e){throw new IllegalStateException("Native boarding component setup failed",e);}
+        serverAwait("build the isolated production-template airport component",p->{
+            try{if(boardingComponent==null)boardingComponent=new NativeBoardingAirFixture(p);return boardingComponent.advance();}
+            catch(Exception e){throw new IllegalStateException("Native boarding component setup failed",e);}
         });
         serverAwait("component's original asynchronous native registration finished",p->{
             String status=RailInfrastructureServer.status(p.serverLevel());
@@ -418,7 +419,8 @@ public final class RenderedModernWorldSmoke {
             var value=NativeBoardingComponentDiagnostic.snapshot();var cleanup=(Map<?,?>)value.get("cleanup");
             check(Boolean.TRUE.equals(cleanup.get("closed"))&&Boolean.TRUE.equals(cleanup.get("restored_rail_owner"))
                     &&Boolean.TRUE.equals(cleanup.get("restored_infrastructure_owner"))&&Boolean.TRUE.equals(cleanup.get("restored_service_owner"))
-                    &&cleanup.get("remaining_owned_forced_chunks") instanceof Number remaining&&remaining.longValue()==0,"Component cleanup did not restore its original owners and tickets");
+                    &&cleanup.get("remaining_owned_forced_chunks") instanceof Number remaining&&remaining.longValue()==0
+                    &&cleanup.get("remaining_owned_preload_tickets") instanceof Number preload&&preload.longValue()==0,"Component cleanup did not restore its original owners and tickets");
         });
     }
 

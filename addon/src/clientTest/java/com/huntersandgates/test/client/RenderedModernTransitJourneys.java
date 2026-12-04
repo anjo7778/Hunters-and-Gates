@@ -578,9 +578,11 @@ public final class RenderedModernTransitJourneys {
             if(ferry){
                 // No stale approach across an open-water gap after doors close.
                 leg.approachPath=List.of();leg.approachPoint=0;leg.approachDoor=null;leg.approachPlannedAt=0;
-                stopWalking();
-                if(mc.player.onGround()&&mc.level.getBlockState(mc.player.blockPosition().below()).getBlock() instanceof org.mtr.block.PlatformHelper)
-                    setRailWaitingCrouch(true);
+                mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);
+                // Preserve the requested posture across frames (including
+                // toggle-crouch settings); do not release and re-toggle it.
+                setRailWaitingCrouch(mc.player.onGround()
+                        &&mc.level.getBlockState(mc.player.blockPosition().below()).getBlock() instanceof org.mtr.block.PlatformHelper);
                 return false;
             }
             if(rail){

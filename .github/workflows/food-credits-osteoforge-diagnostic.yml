@@ -1,21 +1,21 @@
-# Focused diagnostic only: unchanged original counter case and native-modern runtime profile.
-name: Food and Credits original Osteoforge observation
+# Observe the unchanged full native-modern first task; this is not a rerun-to-green acceptance substitute.
+name: Food and Credits original full-context Osteoforge observation
 'on':
   push:
     branches:
-    - diagnostic/food-credits-osteoforge-20261204
+    - diagnostic/food-credits-osteoforge-full-20261204
 permissions:
   contents: read
 concurrency:
-  group: food-credits-osteoforge-diagnostic-${{ github.ref }}
+  group: food-credits-osteoforge-full-diagnostic-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  osteoforge-original-counter:
+  osteoforge-original-full-context:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
       EXACT_SOURCE: ${{ github.sha }}
-      DIAGNOSTIC_OUTPUT: test-results/food-credits-native/osteoforge
+      DIAGNOSTIC_OUTPUT: test-results/food-credits-native/osteoforge-full
       NATIVE_PROFILE: pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz
     steps:
     - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -58,11 +58,10 @@ jobs:
       shell: python {0}
     - name: Prepare verified native dependencies
       run: python tools/fetch_addon_dependencies.py --full-pack
-    - name: Run only the original Osteoforge counter case in the unchanged full native profile
+    - name: Observe the unchanged full native-modern first task and concurrent original cases
       working-directory: addon
-      run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=skeletalcounterrequiresrealnativeparryandempowersonlyonecommittedhit
-        :runGameTestServer
-    - name: Require exactly the original counter case without failures or skips
+      run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
+    - name: Require all 1,120 original native cases without issues and the exact counter case once
       if: always()
       shell: python {0}
       run: |
@@ -75,14 +74,16 @@ jobs:
         output.mkdir(parents=True, exist_ok=True)
         report = Path('addon/build/gametest-world/gametest-results.xml')
         expected = 'skeletalcounterrequiresrealnativeparryandempowersonlyonecommittedhit'
+        expected_count = 1120
         def executed(node):
             status = (node.get('status') or '').strip().lower()
             disabled = node.get('disabled')
             return (status in ('', 'run', 'passed', 'success', 'completed')
                     and (disabled is None or disabled.strip().lower() in ('0', 'false'))
                     and not any(child.tag in ('skipped', 'disabled', 'notrun') for child in node))
-        result = {'kind': 'focused_original_osteoforge_result', 'source_commit': os.environ['EXACT_SOURCE'],
-                  'full_acceptance': False, 'expected': expected, 'cases': [], 'passed': False}
+        result = {'kind': 'original_full_context_osteoforge_result', 'source_commit': os.environ['EXACT_SOURCE'],
+                  'full_acceptance': False, 'expected_counter': expected, 'expected_total': expected_count,
+                  'cases': [], 'passed': False}
         if report.is_file() and not report.is_symlink():
             with report.open('rb') as stream:
                 raw = stream.read(8 * 1024 * 1024 + 1)
@@ -94,10 +95,13 @@ jobs:
                                         'issues': [dict(tag=child.tag, **child.attrib) for child in case
                                                    if child.tag in ('failure', 'error', 'skipped', 'disabled', 'notrun')]}
                                        for case in tree.iter('testcase')]
+                    counter = [case for case in result['cases'] if case['name'] == expected]
+                    result['actual_total'] = len(result['cases'])
+                    result['counter_count'] = len(counter)
                     suites = [node for node in tree.iter() if node.tag in ('testsuite', 'testsuites')]
-                    result['passed'] = (len(result['cases']) == 1 and result['cases'][0]['name'] == expected
-                                        and result['cases'][0]['class'] == 'huntersgates:formation_arena'
-                                        and not result['cases'][0]['issues']
+                    result['passed'] = (len(result['cases']) == expected_count and len(counter) == 1
+                                        and counter[0]['class'] == 'huntersgates:formation_arena'
+                                        and not any(case['issues'] for case in result['cases'])
                                         and all(executed(node) for node in tree.iter()
                                                 if node.tag in ('testsuite', 'testsuites', 'testcase'))
                                         and all(int(node.get(key, '0')) == 0 for node in suites
@@ -108,9 +112,9 @@ jobs:
                 result['report_error'] = 'XML exceeds 8 MiB diagnostic bound.'
         else:
             result['report_error'] = 'Original XML is missing or linked.'
-        (output / 'focused-result.json').write_text(json.dumps(result, indent=2) + '\n')
+        (output / 'full-context-result.json').write_text(json.dumps(result, indent=2) + '\n')
         if not result['passed']:
-            raise SystemExit('The exact original Osteoforge counter case must run once with no failure, error or skip.')
+            raise SystemExit('All 1,120 original cases must run without issues, including the exact counter case once.')
     - name: Retain bounded original XML, mastery observation and scrubbed native log
       if: always()
       shell: python {0}
@@ -245,10 +249,10 @@ jobs:
                     'available_cached_artifacts': available,
                     'artifact_scope': 'Fetched files; the original native log and profile identify the loaded runtime.',
                     'upstream': upstream_state, 'provider_archives': provider_archives,
-                    'filter': 'skeletalcounterrequiresrealnativeparryandempowersonlyonecommittedhit',
-                    'original_task': ':runGameTestServer',
-                    'selection_note': 'Plain unique token satisfies both existing regex-find and literal-contains test selectors.',
-                    'native_scope': 'Single original counter fixture, not the full native-modern suite; 520-tick test/85-tick strike bounds unchanged.'}
+                    'filter': '',
+                    'original_task': ':test :runGameTestServer',
+                    'selection_note': 'No gameTestFilter property; both existing test selectors retain the complete original native profile.',
+                    'native_scope': 'Complete original native-modern first task and concurrent 1,120-case scene; not full source acceptance. Original 520-tick counter/85-tick strike bounds unchanged.'}
         raw = (json.dumps(manifest, indent=2) + '\n').encode()
         if len(raw) > 8 * 1024 * 1024:
             raise SystemExit('Diagnostic source manifest exceeds its 8 MiB bound.')
@@ -257,7 +261,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
       with:
-        name: food-credits-native-osteoforge-${{ github.sha }}
-        path: test-results/food-credits-native/osteoforge/
+        name: food-credits-native-osteoforge-full-${{ github.sha }}
+        path: test-results/food-credits-native/osteoforge-full/
         if-no-files-found: warn
         retention-days: 14

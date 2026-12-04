@@ -679,9 +679,69 @@ public final class TournamentService {
                 } else if (cycle(server) - event.createdCycle() >= 3) cancel(server, event.id());
             }
         }
-        if (tick % 200 == 0) schedule(server, state);
+        if (tick % 200 == 0 && !scheduleAnnual(server, saved)) schedule(server, state);
         if (state.revision() != before) saved.setDirty();
     }
+    /** Existing ordinary offers and elapsed bout timers stay on their original native clocks. */
+    private static boolean scheduleAnnual(MinecraftServer server, TournamentSavedData saved) {
+        if (!saved.annualSchedule().enabled() || !saved.state().enabled()) return false;
+        var clock = com.huntersandgates.evolution.time.LivingTimeServer.status(server);
+        if (!clock.healthy() || !clock.enabled() || clock.paused() || clock.position() == null) return false;
+        long day = clock.position().civilDay();
+        if (saved.annualSchedule().dueYear(clock.epoch(),day) == 0) return false;
+        var state = saved.state();
+        var countries = CountryServer.data(server);
+        if (!countries.healthy()) return false;
+        for (ArenaSite site : state.arenas()) {
+            // Country boundaries belong to the Overworld, not dimension-local coordinates.
+            if (!site.arena().dimension().equals("minecraft:overworld")) continue;
+            ServerLevel level = TournamentArena.level(server, site.arena());
+            if (!TournamentArena.ready(level, site.arena()) || state.events().stream().anyMatch(e -> e.active() && e.arena().equals(site.arena()))
+                    || level.players().stream().noneMatch(p -> near(p, site.arena(), 96))) continue;
+            int country = countries.state().countryAt(site.arena().x(), site.arena().z());
+            if (country < 0) continue;
+            var event = saved.proposeAnnual(clock.epoch(),day,server.overworld().getSeed(),site,country,
+                    cycle(server),level.getRandom().nextLong());
+            if (event == null) continue;
+            for (var profile : TournamentSocietyBridge.candidates(level, site.arena())) {
+                try { enrollNpc(server,state,event.id(),profile.hunterId); } catch (IllegalArgumentException ignored) {}
+                if (state.event(event.id()).entrants().size() >= event.rules().capacity() - 1) break;
+            }
+            return true;
+        }
+        return false;
+    }
+    static Result configureAnnual(net.minecraft.commands.CommandSourceStack source, boolean enabled) {
+        if (!com.huntersandgates.evolution.time.LivingTimeServer.canEdit(source)) return no("Only the world owner can change the annual schedule.");
+        if (!society()) return no("Hunter Society is required for annual competitions.");
+        var server = source.getServer();
+        var saved = data(server);
+        if (!saved.healthy()) return no("Tournament records need recovery.");
+        var schedule = saved.annualSchedule();
+        if (!enabled) {
+            saved.configureAnnual(schedule.disable());
+            return ok("Annual proposals disabled. Existing events and prize obligations are unchanged.");
+        }
+        var clock = com.huntersandgates.evolution.time.LivingTimeServer.status(server);
+        if (!clock.healthy() || !clock.enabled() || clock.paused() || clock.epoch() == null || clock.position() == null)
+            return no("Enable a healthy Living Time clock first.");
+        saved.configureAnnual(schedule.enable(clock.epoch(),clock.position().civilDay()));
+        return annualStatus(server);
+    }
+    static Result annualStatus(MinecraftServer server) {
+        if (!society()) return no("Hunter Society is required for annual competitions.");
+        var saved = data(server);
+        if (!saved.healthy()) return no("Tournament records need recovery.");
+        var annual = saved.annualSchedule();
+        if (!annual.enabled()) return ok("Annual Association Cup proposals disabled. Ordinary scheduling unchanged.");
+        var clock = com.huntersandgates.evolution.time.LivingTimeServer.status(server);
+        if (!clock.healthy() || !clock.enabled() || clock.paused() || !annual.epoch().equals(clock.epoch()))
+            return ok("Annual proposals suspended: the calendar is unavailable or changed. Explicitly enable after restoring the clock.");
+        return ok("Annual Association Cup: one proposal per civil year, from year " + annual.firstYear()
+                + ", on days 1-30 at an eligible loaded venue. Last offered year: " + annual.lastOfferedYear()
+                + (saved.state().enabled() ? "." : ". All competitions are currently paused."));
+    }
+
     private static void schedule(MinecraftServer server, TournamentState state) {
         long cycle = cycle(server); if (!state.offerDue(cycle)) return;
         for (ArenaSite site : state.arenas()) {

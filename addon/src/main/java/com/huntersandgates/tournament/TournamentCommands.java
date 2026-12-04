@@ -79,7 +79,19 @@ public final class TournamentCommands {
                         .then(Commands.argument("enabled", BoolArgumentType.bool())
                                 .executes(context -> action(context, "enabled", "",
                                         Boolean.toString(BoolArgumentType.getBool(context, "enabled"))))));
+        root.then(Commands.literal("annual")
+                .executes(ctx -> annualResult(ctx.getSource(),TournamentService.annualStatus(ctx.getSource().getServer())))
+                .then(Commands.literal("status").executes(ctx -> annualResult(ctx.getSource(),TournamentService.annualStatus(ctx.getSource().getServer()))))
+                .then(Commands.literal("enable").requires(com.huntersandgates.evolution.time.LivingTimeServer::canEdit)
+                        .executes(ctx -> annualResult(ctx.getSource(),TournamentService.configureAnnual(ctx.getSource(),true))))
+                .then(Commands.literal("disable").requires(com.huntersandgates.evolution.time.LivingTimeServer::canEdit)
+                        .executes(ctx -> annualResult(ctx.getSource(),TournamentService.configureAnnual(ctx.getSource(),false)))));
         event.getDispatcher().register(root);
+    }
+
+    private static int annualResult(CommandSourceStack source,TournamentService.Result result) {
+        if (!result.ok()) { source.sendFailure(Component.literal(result.message())); return 0; }
+        source.sendSuccess(() -> Component.literal(result.message()),false); return 1;
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> simple(String name, String verb) {
@@ -127,6 +139,7 @@ public final class TournamentCommands {
                 "/huntertournament claim <event> — collect an earned, funded prize once.",
                 "Organizer: arena create [name] | arena list | create <training|academy|national|international|guild> <newcomer|open> <rank> [arena]",
                 "Organizer: enroll <event> <hunter UUID> | start <event> | fund <event> <gold> | frequency <1–365> | enabled <true|false>",
+                "/huntertournament annual status | enable | disable - optional Living Time annual Association Cup proposals.",
                 "Newcomer eligibility uses your real assessment. Open rank limits enforce effective power; mana concealment only changes disclosure."))
             source.sendSuccess(() -> Component.literal(line), false);
         return 1;

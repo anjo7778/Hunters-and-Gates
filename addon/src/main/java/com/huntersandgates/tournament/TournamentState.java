@@ -126,6 +126,7 @@ public final class TournamentState {
     public ArenaSite arenaSite(UUID id) { return arenas.get(id); }
     public List<Event> events() { return List.copyOf(events.values()); }
     public Event event(UUID id) { return events.get(id); }
+    boolean wasIssued(UUID id) { return issued.contains(id); }
     public Event activeEvent(UUID entrant) { return events.values().stream().filter(e -> e.active() && e.entrant(entrant) != null).findFirst().orElse(null); }
     public List<Standing> standings() { return standings.values().stream().sorted(Comparator.comparingLong(Standing::points).reversed().thenComparing(Standing::id)).toList(); }
     public Standing standing(UUID id) { return standings.get(id); }

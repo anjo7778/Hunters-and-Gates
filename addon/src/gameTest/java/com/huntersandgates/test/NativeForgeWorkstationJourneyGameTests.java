@@ -103,21 +103,40 @@ public final class NativeForgeWorkstationJourneyGameTests {
             services.life().enroll(smith.hunterId,LifeState.Career.BLACKSMITH,LifeState.Specialty.FRONTLINE,"Workstation test",false,25,false,cycle,0,0);
             services.life().observe(smith.hunterId,cycle,0,0,true,false,0,LifeState.Routine.WORKING);
 
-            BlockPos point=fixture.workshop.entrance().relative(Direction.SOUTH,6);
+            // Combat needs a real supported tactical area, not just the
+            // narrow anvil corridor used by the uninterrupted walking test.
+            BlockPos point=fixture.workshop.entrance().relative(Direction.SOUTH,interruptWithCombat?12:6);
             BlockPos anvil=point.relative(Direction.EAST,6);
             List<ChunkPos> required=new ArrayList<>(),forced=new ArrayList<>();
             cleanup.add(()->{for(var chunk:forced)level.setChunkForced(chunk.x,chunk.z,false);});
-            for(int cx=(point.getX()-4)>>4;cx<=(point.getX()+10)>>4;cx++)
-                for(int cz=(point.getZ()-4)>>4;cz<=(point.getZ()+4)>>4;cz++){
+            var box=fixture.workshop.footprint();
+            int minX=interruptWithCombat?box.minX()+1:point.getX()-3;
+            int maxX=interruptWithCombat?box.maxX()-1:point.getX()+9;
+            int minZ=interruptWithCombat?box.minZ()+1:point.getZ()-3;
+            int maxZ=interruptWithCombat?box.maxZ()-1:point.getZ()+3;
+            for(int cx=(minX-1)>>4;cx<=(maxX+1)>>4;cx++)
+                for(int cz=(minZ-1)>>4;cz<=(maxZ+1)>>4;cz++){
                     var chunk=new ChunkPos(cx,cz);required.add(chunk);
                     if(!level.getForcedChunks().contains(chunk.toLong())){
                         level.setChunkForced(cx,cz,true);forced.add(chunk);
                     }
                 }
-            for(int x=-3;x<=9;x++)for(int z=-3;z<=3;z++){
-                var pos=point.offset(x,0,z);
+            for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
+                var pos=new BlockPos(x,point.getY(),z);
                 level.setBlock(pos.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
                 for(int y=0;y<3;y++)level.setBlock(pos.above(y),Blocks.AIR.defaultBlockState(),3);
+            }
+            if(interruptWithCombat){
+                // A real workshop boundary prevents the artificial elevated
+                // fixture from ending in an unsupported cliff. No changes to
+                // native tactical goals, target selection or navigation.
+                for(int x=box.minX();x<=box.maxX();x++)for(int z=box.minZ();z<=box.maxZ();z++){
+                    if(x!=box.minX()&&x!=box.maxX()&&z!=box.minZ()&&z!=box.maxZ())continue;
+                    var pos=new BlockPos(x,point.getY(),z);
+                    level.setBlock(pos.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    for(int y=0;y<3;y++)level.setBlock(pos.above(y),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                }
+                com.mojang.logging.LogUtils.getLogger().info("HG_FORGE_COMBAT_FLOOR min=({}, {}, {}) max=({}, {}, {})",minX,point.getY(),minZ,maxX,point.getY(),maxZ);
             }
             level.setBlock(anvil,Blocks.ANVIL.defaultBlockState(),3);
             helper.assertTrue(fixture.workshop.usableBounds().contains(Vec3.atBottomCenterOf(point))
@@ -193,8 +212,13 @@ public final class NativeForgeWorkstationJourneyGameTests {
                     var observation=walk[0];var body=observation.body();var original=observation.original();
                     probe.after(body);
                     helper.assertTrue(probe.error==null,"Read-only journey diagnostic failed: "+probe.error);
-                    if(++ticks[0]>=200)helper.fail("Native smith did not complete an anvil strike; preparationTicks="+preparing[0]+" position="+body.position()+" pathDone="+body.getNavigation().isDone()+" strike="+strike[0]
-                            +" origin="+original+" intendedAnvil="+anvil+" firstEnd="+probe.firstEnd+" last="+probe.last);
+                    if(++ticks[0]>=200){
+                        // Preserve full diagnostics in the log rather than the
+                        // native failure book, whose page has a 1024-char limit.
+                        com.mojang.logging.LogUtils.getLogger().error("HG_FORGE_JOURNEY_TIMEOUT combat={} preparation={} position={} pathDone={} strike={} origin={} anvil={} firstEnd={} last={}",
+                                interruptWithCombat,preparing[0],body.position(),body.getNavigation().isDone(),strike[0],original,anvil,probe.firstEnd,probe.last);
+                        helper.fail(interruptWithCombat?"Native combat did not establish a reachable replacement path; see HG_FORGE_JOURNEY_TIMEOUT":"Native smith did not complete an anvil strike; see HG_FORGE_JOURNEY_TIMEOUT");
+                    }
                     helper.assertTrue(body.isAlive()&&!body.isRemoved(),
                             "The original native smith remains alive; removal="+body.getRemovalReason()+" anchored="+smith.presenceAnchored+" presence="+smith.presenceEntityId);
                     helper.assertTrue(level.getEntity(body.getUUID())==body,

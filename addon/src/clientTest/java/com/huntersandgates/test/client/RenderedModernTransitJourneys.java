@@ -454,13 +454,14 @@ public final class RenderedModernTransitJourneys {
      * calls startRiding or constructs replacement boarding geometry. */
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         boolean rail=ride.filter.equals("RAIL")||ride.filter.equals("METRO");
+        boolean ferry=ride.filter.equals("FERRY");
         if(rail){observeRailBoarding(ride,leg);if(leg.railWaitHeightLost)return false;}
         if(ride.filter.equals("FLIGHT")||ride.charter)observeFlightBoarding(ride,leg);
         require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
         boolean bounded=boundedNativeWait(ride);
         if(bounded&&!nativeWait(ride,leg)){if(airMode(ride))stopWalking();return false;}
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
-            if(airMode(ride)&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle))))
+            if((airMode(ride)||ferry)&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle))))
                 continueNativeBoardingInput(ride,leg);
             else stopWalking();
             return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
@@ -567,7 +568,21 @@ public final class RenderedModernTransitJourneys {
                     "journey",ride.name,"server_tick",leg.nativeReading.serverTick(),"native_millis",leg.nativeReading.nativeMillis(),
                     "deadline_native_millis",leg.nativeReading.bound().deadlineMillis(),"fleet",leg.nativeReading.fleet())));
         }
+        if(ferry&&mc.player.getY()<waiting.y-.65){
+            stopWalking();
+            LOG.error("HG_FERRY_BOARDING_HEIGHT_LOST journey={} position={} expected={} selected={} below={}",
+                    ride.name,mc.player.position(),waiting,selected==null?"none":Long.toString(selected.vehicle),mc.level.getBlockState(mc.player.blockPosition().below()));
+            throw new IllegalStateException("Disposable ferry passenger lost the departure platform before authoritative boarding");
+        }
         if(selected==null){
+            if(ferry){
+                // No stale approach across an open-water gap after doors close.
+                leg.approachPath=List.of();leg.approachPoint=0;leg.approachDoor=null;leg.approachPlannedAt=0;
+                stopWalking();
+                if(mc.player.onGround()&&mc.level.getBlockState(mc.player.blockPosition().below()).getBlock() instanceof org.mtr.block.PlatformHelper)
+                    setRailWaitingCrouch(true);
+                return false;
+            }
             if(rail){
                 mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
                 Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());
@@ -586,7 +601,7 @@ public final class RenderedModernTransitJourneys {
             if(!airMode(ride)||!guideAirApproach(ride,leg,null))stopWalking();
             return false;
         }
-        if(rail){
+        if(rail||ferry){
             setRailWaitingCrouch(false);
             // Let the genuine input/posture update release crouch before the
             // ordinary forward key can intersect an actual native doorway.
@@ -595,14 +610,18 @@ public final class RenderedModernTransitJourneys {
         leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
         leg.selectedBoardingDoor=selected;
         leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);
-        if(airMode(ride)){
+        if(airMode(ride)||ferry){
             if(atAirDoorPad(selected.target)){
                 leg.approachPath=List.of();leg.approachPoint=0;
             }else{
-                if(!guideAirApproach(ride,leg,selected.target))stopWalking();
+                if(!(ferry?guideSupportedDoor(ride,leg,selected.target):guideAirApproach(ride,leg,selected.target)))stopWalking();
                 return false;
             }
         }
+        // A native doorway may have no block below its center. Ordinary
+        // forward input is permitted from a real adjacent pad only; do not
+        // keep driving a ferry passenger across the gap once at its center.
+        if(ferry&&mc.player.position().subtract(selected.target).horizontalDistanceSqr()<.15*.15){stopWalking();return false;}
         walkToward(selected.target,true);
         return false;
     }
@@ -621,7 +640,7 @@ public final class RenderedModernTransitJourneys {
         try{
             var nativeRider=NativeClientBoardingProbe.read();var door=leg.selectedBoardingDoor;
             require(door!=null&&nativeRider.vehicle()==leg.vehicle&&nativeRider.car()==door.car,
-                    "Native boarding input lost its exact selected aircraft or car");
+                    "Native boarding input lost its exact selected vehicle or car");
             if(leg.boardingPulse==null){leg.boardingPulse=new NativeBoardingInput.Pulse(nativeRider,System.nanoTime());leg.boardingPulseAttempts++;}
             var decision=leg.boardingPulse.observe(nativeRider,System.nanoTime());
             if(!decision.phase().equals(leg.boardingPulsePhase)){
@@ -676,6 +695,16 @@ public final class RenderedModernTransitJourneys {
                     "observations_total",leg.flightSamples,"observation_character_limit",MAX_FLIGHT_OBSERVATION_CHARS,"history",List.copyOf(leg.flightHistory),
                     "scope","Only existing server native state and corresponding client views; no timetable bound, simulation, admission, input or chunk operation"));
             LOG.info("Native flight boarding diagnostic {} {}",ride.name,encoded);
+            // A cancelled exact paid reservation can never satisfy the
+            // boarding predicate, even if the same aircraft returns later.
+            if(ride.charter&&safe.get("server") instanceof Map<?,?> serverFacts
+                    &&Boolean.TRUE.equals(serverFacts.get("ticket_binding_matches"))
+                    &&serverFacts.get("ticket") instanceof Map<?,?> ticketFacts
+                    &&ride.ticket.toString().equals(ticketFacts.get("ticket"))
+                    &&"CANCELLED".equals(ticketFacts.get("status"))){
+                stopWalking();
+                throw new IllegalStateException("The exact private charter was cancelled before authoritative boarding; original server and client evidence retained");
+            }
         }
         long now=System.nanoTime();
         if(leg.flightPending!=null||mc.player==null||mc.level==null||mc.getSingleplayerServer()==null
@@ -764,13 +793,22 @@ public final class RenderedModernTransitJourneys {
                 leg.approachDoor=candidate;leg.approachPath=List.of();leg.approachPoint=0;leg.approachPlannedAt=0;
             }
         }
-        if(leg.approachDoor==null)return false;
+        return guideSupportedDoor(ride,leg,leg.approachDoor);
+    }
+    /** Shared supported approach to an actual native doorway (or the AIR
+     * forecast selected above). Ferry never supplies a forecast. */
+    private boolean guideSupportedDoor(Ride ride,Leg leg,Vec3 target){
+        if(mc.player==null||mc.level==null||mc.screen!=null||target==null)return false;
+        long now=System.nanoTime();
+        if(leg.approachDoor==null||leg.approachDoor.distanceToSqr(target)>.25){
+            leg.approachDoor=target;leg.approachPath=List.of();leg.approachPoint=0;leg.approachPlannedAt=0;
+        }
         if(leg.approachPath.isEmpty()&&(leg.approachPlannedAt==0||now-leg.approachPlannedAt>=1_000_000_000L)){
             leg.approachPlannedAt=now;
             leg.approachPath=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),leg.approachDoor,
                     mc.player.getBbWidth(),mc.player.getBbHeight(),s->s.getBlock() instanceof org.mtr.block.PlatformHelper).orElse(List.of());
             leg.approachPoint=0;
-            if(!leg.approachPath.isEmpty())LOG.info("Native air supported approach {} vehicle={} waypoints={} from={} door={}",ride.name,
+            if(!leg.approachPath.isEmpty())LOG.info("Native supported approach {} vehicle={} waypoints={} from={} door={}",ride.name,
                     leg.approachReading==null?0:leg.approachReading.vehicle(),leg.approachPath.size(),mc.player.position(),leg.approachDoor);
         }
         while(leg.approachPoint<leg.approachPath.size()){

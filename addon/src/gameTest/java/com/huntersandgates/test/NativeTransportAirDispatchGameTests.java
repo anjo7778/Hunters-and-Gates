@@ -234,6 +234,9 @@ public final class NativeTransportAirDispatchGameTests {
 
     static final class Fixture implements AutoCloseable {
         private static final AtomicInteger NEXT_SCOPE=new AtomicInteger();
+        // Facility IDs accept two-digit indices. Reserve 10..99 for scoped
+        // test airports; the two different site identities distinguish ends.
+        private static final int MAX_SCOPE=90, FIRST_SCOPE_INDEX=10;
         static final int BASE_X=1_225_000,BASE_Z=1_225_000,Y=72;
         final int scope,x,z;
         final ServerLevel level;final RailInfrastructurePlan plan;
@@ -250,12 +253,13 @@ public final class NativeTransportAirDispatchGameTests {
             // including reruns and the separate charter-catalog base region.
             // A queued previous operation must never be adopted or removed.
             scope=NEXT_SCOPE.incrementAndGet();
-            if(scope<1||scope>1024)throw new IllegalStateException("Native aircraft fixture scope bound exceeded");
+            if(scope<1||scope>MAX_SCOPE)throw new IllegalStateException("Native aircraft fixture scope bound exceeded");
             x=baseX+scope*8192;z=baseZ;
             linkId=baseLink+"/"+scope;
             publicRoute=MtrNativeAdapter.stableId("route/"+linkId);
             level=helper.getLevel();
-            var a=facility(0,1,91+scope*2,x,z);var b=facility(1,0,92+scope*2,x+1472,z+320);
+            int index=FIRST_SCOPE_INDEX+scope-1;
+            var a=facility(0,1,index,x,z);var b=facility(1,0,index,x+1472,z+320);
             var first=AirportGeometry.layout(a,-1);var second=AirportGeometry.layout(b,1);
             origin=stop(first,false);destination=stop(second,false);
             var stops=List.of(origin,destination,stop(first,true),stop(second,true));

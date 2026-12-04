@@ -2651,6 +2651,7 @@ public final class NativeSocietyCommerceGameTests {
             var constructor=chargeType.getDeclaredConstructor(UUID.class,UUID.class,UUID.class,String.class,String.class,
                 int.class,BlockPos.class,BlockPos.class,CompoundTag.class,int.class,int.class,long.class,long.class,phaseType,int.class);
             constructor.setAccessible(true);
+            var phaseReader=chargeType.getDeclaredMethod("phase");phaseReader.setAccessible(true);
             Object intent=java.lang.Enum.valueOf((Class)phaseType,"INTENT");UUID id=UUID.randomUUID();
             Object charge=constructor.newInstance(id,buyer.hunterId,lot.id,"controlled-workshop","a".repeat(64),0,
                 station,pylon,lot.stack,0,50,level.getGameTime(),f.cycle,intent,-1);
@@ -2684,16 +2685,28 @@ public final class NativeSocietyCommerceGameTests {
                     int charged=NativeForgePowerGameTests.integer(source,"storedMana");
                     helper.assertTrue(charged>0&&cached.getStackInSlot(0).isEmpty(),"Ordinary native ticks absorb the original crystal");
                     assertWorkshopCue(helper,cue,map.get(id),restored,level.getBlockEntity(station),source,"CHARGED");
-                    helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
-                    var remaining=restored.lot(lot.id);
-                    helper.assertTrue(remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1,
-                        "Only one original fuel unit was consumed; surplus remains held");
+                    Object beforeCharge=map.get(id);
+                    helper.assertTrue((Boolean)advance.invoke(null,level,beforeCharge),"Advance the original checkpoint after real native charging");
+                    var remaining=restored.lot(lot.id);Object afterCharge=map.get(id);
+                    // CHARGED presentation is valid in both INSERTED and SETTLED.
+                    // A normal scheduler may already have settled before this
+                    // explicit advance; then that advance releases the remainder.
+                    boolean held=afterCharge!=null&&phaseReader.invoke(afterCharge).toString().equals("SETTLED")
+                        &&remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL;
+                    boolean released=afterCharge==null&&remaining.status==CommerceState.LotStatus.STORED;
+                    helper.assertTrue(remaining.stack.getInt("count")==1&&(held||released),
+                        "Exactly one original crystal is consumed; coherent surplus phase="
+                            +(afterCharge==null?"missing":phaseReader.invoke(afterCharge))+" status="+remaining.status+" count="+remaining.stack.getInt("count"));
                     var reloaded=CommerceState.fromTag(restored.toTag());
                     f.carrier.hg$setServices(new SocietyServicesState(services.life(),reloaded,services.civic(),services.policyRevision()));
                     var receipt=((java.util.Map<UUID,Object>)field.get(reloaded)).get(id);
-                    helper.assertTrue((Boolean)advance.invoke(null,level,receipt),"Reopen the actual empty charged Pylon after verified settled save");
-                    assertWorkshopCue(helper,cue,receipt,reloaded,level.getBlockEntity(station),source,null);
-                    helper.assertTrue(!(Boolean)advance.invoke(null,level,receipt)
+                    Object finishedReceipt=receipt==null?beforeCharge:receipt;
+                    if(held)helper.assertTrue(receipt!=null&&(Boolean)advance.invoke(null,level,receipt),
+                        "Reopen the actual empty charged Pylon after verified settled save");
+                    else helper.assertTrue(receipt==null&&!(Boolean)advance.invoke(null,level,finishedReceipt),
+                        "A released native checkpoint reloads without restoring its stale journal");
+                    assertWorkshopCue(helper,cue,finishedReceipt,reloaded,level.getBlockEntity(station),source,null);
+                    helper.assertTrue(!(Boolean)advance.invoke(null,level,finishedReceipt)
                         &&reloaded.lot(lot.id).status==CommerceState.LotStatus.STORED
                         &&reloaded.lot(lot.id).stack.getInt("count")==1
                         &&NativeForgePowerGameTests.integer(source,"storedMana")==charged

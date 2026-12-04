@@ -356,6 +356,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
         }
 
         boolean tick() throws Exception {
+            hunter.acknowledgeNativeKeepAlives();
             helper.assertTrue(hunter.player.isAlive() && !hunter.player.isRemoved()
                             && server.getPlayerList().getPlayer(hunter.player.getUUID()) == hunter.player
                             && connection.isConnected(), "The exact registered survival entrant remains connected: " + status());

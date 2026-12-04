@@ -24,6 +24,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -2622,11 +2625,26 @@ public final class NativeSocietyCommerceGameTests {
     public static void nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness(GameTestHelper helper)throws Exception{
         if(!net.neoforged.fml.ModList.get().isLoaded("slrforge")){helper.succeed();return;}
         var level=helper.getLevel();var f=new Fixture(helper);var seller=TestHunters.unawakened(helper);
+        String enableKey="huntersgates.experimentalNativeWorkshops";
+        String previousProperty=System.getProperty(enableKey);
         final boolean[] closed={false};
         Runnable cleanup=()->{
-            if(!closed[0]){closed[0]=true;seller.close();f.close();f.data.setDirty();level.getDataStorage().save();}
+            if(!closed[0]){
+                closed[0]=true;
+                try{seller.close();f.close();f.data.setDirty();level.getDataStorage().save();}
+                finally{if(previousProperty==null)System.clearProperty(enableKey);else System.setProperty(enableKey,previousProperty);}
+            }
         };
+        helper.testInfo.addListener(new GameTestListener(){
+            @Override public void testStructureLoaded(GameTestInfo info){}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){cleanup.run();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){cleanup.run();}
+            @Override public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner runner){cleanup.run();}
+        });
         try{
+            // This one-test batch owns each manual journal transition while
+            // the real Pylon absorbs its fuel through ordinary native ticks.
+            System.setProperty(enableKey,"false");
             var buyer=f.hunter("Native fuel custodian",1000);
             var player=seller.player;
             for(int x=1;x<=7;x++)for(int z=1;z<=7;z++)helper.setBlock(new BlockPos(x,1,z),net.minecraft.world.level.block.Blocks.STONE);
@@ -2687,7 +2705,8 @@ public final class NativeSocietyCommerceGameTests {
                     helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
                     var remaining=restored.lot(lot.id);
                     helper.assertTrue(remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1,
-                        "Only one original fuel unit was consumed; surplus remains held");
+                        "Only one original fuel unit was consumed; surplus remains held; observed status="
+                            +remaining.status+", count="+remaining.stack.getInt("count"));
                     var reloaded=CommerceState.fromTag(restored.toTag());
                     f.carrier.hg$setServices(new SocietyServicesState(services.life(),reloaded,services.civic(),services.policyRevision()));
                     var receipt=((java.util.Map<UUID,Object>)field.get(reloaded)).get(id);
@@ -2702,7 +2721,7 @@ public final class NativeSocietyCommerceGameTests {
                 }catch(Exception failure){helper.assertTrue(false,"Native fuel checkpoint: "+failure);}
                 finally{cleanup.run();}
             }).thenSucceed();
-        }catch(Exception|AssertionError failure){cleanup.run();throw failure;}
+        }catch(Exception|Error failure){cleanup.run();throw failure;}
     }
 
     /** Observe the real machine's cue without changing either serialized

@@ -136,6 +136,48 @@ private Gold, changed bank pins and contradictory authority evidence. The
 rendered food/currency contract has 46 ordered checks and seven original captures.
 Original journey time budgets and assertion predicates have not been relaxed.
 
+### Native fixture follow-up after accepted-main reconciliation
+
+The first reconciled source, `b8888435`, stopped both workshop restart providers
+before their six native process trials: the compiled profile included the food,
+currency, backend and test-scope dimensions, while the inherited verifier still
+expected the older profile name. The subsequently received `1141572f` correction
+requires the complete baseline identity in the strict acquisition and restart
+verifiers. Its 41 focused controls were independently rerun successfully. The
+compiled-profile generator retains every economy dimension and isolated output.
+
+The earlier alpha.2 release run on `86bfb683` also exposed native fixture issues
+in code inherited by this integration. Its original artifacts remain attributed
+to that source; they do not qualify the food candidate. The follow-up corrects
+these test interactions while retaining the actual gameplay checks:
+
+- The in-memory survival client now replies only to keep-alive challenges
+  actually emitted by the native listener, through the original native handler
+  with the same challenge ID. Its God/NPC fixture still requires the exact player
+  and connection to remain live. The original log records a client timeout before
+  the NPC helper's subsequent removal; the fixture now performs the normal
+  protocol response while retaining the server timeout and test deadlines.
+- The single manual fuel-transition test temporarily uses the existing workshop
+  opt-out, so the background scheduler cannot independently advance its owned
+  transaction during the original 25 native ticks. The Pylon still processes
+  real fuel. Terminal cleanup restores the exact prior property, including its
+  absence, before the next property-dependent batch runs. All eleven original
+  predicates and the 160-tick deadline remain; the surplus assertion now reports
+  observed status and quantity. The old XML did not reveal which conjunct failed,
+  so the competing-scheduler explanation remains an inference from the source.
+- The diagonal traffic fixture services native completion tasks for at most
+  one normal 50 ms tick while its original entity-region readiness predicate is
+  false. Its original 30-second, 4,000-poll, 4,600-test-tick and 580-driving-tick
+  limits remain. The failed predecessor exhausted readiness in 2.522 seconds;
+  the next ordinary entity-manager tick must still establish genuine readiness
+  before either original vehicle spawns. Vehicle movement and collision checks
+  remain unchanged.
+
+The landmark wait correction was already retained from the latest Phase 4
+source; the predecessor alpha.2 failure does not establish a new defect in that
+different fixture. These follow-up edits still require fresh complete hosted
+acceptance, including both workshop providers and the actual God/NPC journeys.
+
 The combined run on `cab50a7d` recorded one native residence-preparation failure
 among 877 cases: the unpaced GameTest server exhausted 240 readiness polls in
 2.026 seconds, before the hidden-civilian UUID assertions ran. The shared fixture

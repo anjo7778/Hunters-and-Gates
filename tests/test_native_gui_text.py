@@ -6,7 +6,7 @@ import unittest
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from verify_native_gui_text import verify_control_pixels, verify_appearance_pixels
+from verify_native_gui_text import verify_control_pixels, verify_appearance_pixels, verify_diagnostic_pixels
 
 
 GLYPHS = (
@@ -108,7 +108,46 @@ def appearance_fixture(scale=2, *, omit=(), blurred=()):
     return _png(canvas, scale), {"gui_width": width, "gui_height": height, "gui_scale": scale}
 
 
+def diagnostic_fixture(scale=2, *, omit=(), blurred=()):
+    """Synthetic diagnostic geometry exercises rejection; it is not a native screenshot."""
+    width, height = 960 // scale, 540 // scale
+    canvas = [[(32, 40, 50, 255)] * width for _ in range(height)]
+    panel_width = min(860, width - 16)
+    left = (width - panel_width) // 2
+    bands = {"title": (left + 8, 28, (231, 241, 250)), "status": (left + 8, 90, (176, 192, 208)),
+             "body_0": (left + 10, 108, (232, 199, 128)), "body_1": (left + 10, 119, (176, 192, 208)),
+             "body_3": (left + 10, 141, (168, 217, 178))}
+    for name, (x, y, color) in bands.items():
+        if name not in omit: _draw(canvas, x, y, color)
+        if name in blurred: _blur(canvas, x, y)
+    _draw(canvas, left + 8, 65, (231, 241, 250))
+    _draw(canvas, left + 8, height - 28, (231, 241, 250))
+    row = dict(gui_width=width, gui_height=height, gui_scale=scale,
+               body_bounds=[left + 10, 108, panel_width - 20, height - 148],
+               visible_text_lines=4, text_pitch=11, line_colors=[0xFFE8C780, 0xFFB0C0D0, 0, 0xFFA8D9B2])
+    return _png(canvas, scale), row
+
+
 class NativeGuiTextTests(unittest.TestCase):
+    def test_diagnostic_reader_checks_actual_title_status_and_nonblank_lines(self):
+        for scale in (1, 2):
+            with self.subTest(scale=scale):
+                metrics = verify_diagnostic_pixels(*diagnostic_fixture(scale))
+                self.assertEqual(5, len(metrics))
+
+    def test_diagnostic_widgets_cannot_rescue_erased_or_blurred_body(self):
+        for band in ("title", "status", "body_0", "body_1", "body_3"):
+            for variant in ("omit", "blurred"):
+                with self.subTest(band=band, variant=variant), self.assertRaises(ValueError):
+                    verify_diagnostic_pixels(*diagnostic_fixture(**{variant: {band}}))
+
+    def test_diagnostic_receipt_cannot_hide_body_or_move_its_measurement(self):
+        data, original = diagnostic_fixture()
+        for key, value in (("line_colors", [0, 0, 0, 0]), ("text_pitch", 200), ("visible_text_lines", 1),
+                           ("body_bounds", [18, 65, 444, 122]), ("line_colors", [0xFF202832] * 4)):
+            row = dict(original); row[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError): verify_diagnostic_pixels(data, row)
+
     def test_clear_rgb_and_rgba_text_at_both_native_scales(self):
         for scale in (1, 2):
             for channels in (3, 4):

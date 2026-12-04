@@ -395,12 +395,25 @@ The center is operator-only, on-demand, bounded, and read-only. It never loads
 or creates a Society save, generates a chunk, registers a route, edits settings,
 or repairs data. It does not open files for decoding; recovery checks only
 inspect fixed paths. Existing save owners remain responsible for validation.
-A native-client graphical screen, client keybind conflict reporting, remaining
-private/freight/medical route inspection, other save-owner diagnostics and
-complete native verification remain open. The initial implementation is a
-chat-command report, not an implemented graphical dashboard. Unit fixtures
-cover absent optional providers, missing active dependencies, native preparing
-vs failed states, save recovery precedence and absent performance evidence.
+`/hgintegration ui` opens the native paged operator reader. Its bounded read
+protocol uses the actual authenticated server player, a per-connection request
+budget and a positive refresh identity; the client rejects replies for a prior
+player/connection or a different pending request. The reader displays health,
+published transport counts, private/rental/recovery custody counts, freight and
+emergency journey counts, fixed saved-owner path observations, original clock
+publications, completed performance samples and actual loader versions.
+`/hgintegration trip <uuid>` inspects one retained journey and its original
+route/vehicle linkage without disclosing its cargo payload or creating a save.
+
+Local control observations use the original context/modifier/intentional shared
+action policy. Native input inventory is bounded before constructing the
+snapshot. The reader never rebinds inputs; its Key Binds action opens the original
+native editor. Full wrapped observations remain accessible through paging,
+section selection and the issues filter. A stale or unanswered refresh retains
+the old explicitly labelled snapshot. File presence is not a schema validation
+or a service-admission receipt, and a recorded ready route is not live pavement,
+access, boarding or arrival proof. `SYSTEM_DIAGNOSTICS_UI.md` specifies the
+read-only contract and additive original-client/native acceptance gates.
 
 ## INT-11 — exact-checkout acceptance gate
 

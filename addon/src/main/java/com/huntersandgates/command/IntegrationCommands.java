@@ -30,7 +30,10 @@ public final class IntegrationCommands {
                 .then(Commands.literal("report").executes(ctx -> report(ctx.getSource(), false))
                         .then(Commands.literal("issues").executes(ctx -> report(ctx.getSource(), true))))
                 .then(Commands.literal("mods").executes(ctx -> mods(ctx.getSource())))
+                .then(Commands.literal("ui").executes(ctx -> openUi(ctx.getSource())))
                 .then(Commands.literal("transport").executes(ctx -> transport(ctx.getSource())))
+                .then(Commands.literal("trip").then(Commands.argument("id", net.minecraft.commands.arguments.UuidArgument.uuid())
+                        .executes(ctx -> trip(ctx.getSource(), net.minecraft.commands.arguments.UuidArgument.getUuid(ctx, "id")))))
                 .then(nativeStreetArguments())
                 .then(Commands.literal("clock").executes(ctx -> clock(ctx.getSource())))
                 .then(Commands.literal("performance").executes(ctx -> performance(ctx.getSource())))
@@ -57,7 +60,7 @@ public final class IntegrationCommands {
         }
         if (findings.isEmpty()) info(source, "No issues in the checked scope.");
         info(source, "Read-only partial observations; not full modpack, save, or gameplay acceptance.");
-        info(source, "Details: /hgintegration mods, status, transport, clock, performance, city, facility.");
+        info(source, "Graphical view: /hgintegration ui. Details: mods, status, transport, trip, clock, performance, city, facility.");
         return report.overall() == IntegrationHealthReport.Overall.BLOCKED ? 0 : 1;
     }
 
@@ -66,6 +69,27 @@ public final class IntegrationCommands {
         for (var mod : IntegrationDiagnosticCenter.runtimeMods(source.getServer()))
             info(source, mod.id() + ": " + (mod.present() ? mod.version() : "absent"));
         return 1;
+    }
+
+    private static int openUi(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof net.minecraft.server.level.ServerPlayer player))
+            return fail(source, "The graphical diagnostic view requires an in-game player. Use /hgintegration report from the console.");
+        return com.huntersandgates.integration.IntegrationDiagnosticsNetwork.open(player) ? 1
+                : fail(source, "Diagnostic requests are limited; wait briefly before opening another view.");
+    }
+
+    private static int trip(CommandSourceStack source, java.util.UUID id) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("hunter_society")) return fail(source, "The Society transport owner is absent.");
+        var found = com.huntersandgates.society.SocietyServices.publishedTripDiagnostics(source.getServer(), id);
+        if (found.isEmpty()) return fail(source, "No healthy published journey with that saved identity.");
+        var view = found.get();
+        info(source, view.id() + " " + view.purpose() + " / " + view.status() + "; actor kind=" + view.actor());
+        info(source, view.origin() + " → " + view.destination() + "; current route=" + view.route() + " / " + view.mode());
+        info(source, "Physical=" + view.materialized() + "; medical dispatch=" + view.medical() + "; vehicle=" + view.vehicle()
+                + "; recorded refundable funds=" + view.refundable());
+        info(source, "Recorded route/vehicle references present=" + view.referencesPresent()
+                + ". Live boarding, access and settlement remain with the existing owners.");
+        return view.referencesPresent() ? 1 : 0;
     }
 
     private static int status(CommandSourceStack source) {

@@ -162,6 +162,36 @@ def _text_band(frame, name, left, top, right, color, *, minimum=3, anchored=Fals
     return {"sharp_glyphs": len(glyphs), "sharp_foreground_pixels": sum(g[2] for g in glyphs)}
 
 
+def verify_diagnostic_pixels(data, row):
+    """Require title, status and every observed nonblank line in the original GUI PNG."""
+    frame = _Frame(data, row)
+    width = min(860, max(0, frame.gui_width - 16))
+    height = frame.gui_height - 16
+    left, top = (frame.gui_width - width) // 2, 8
+    body = [left + 10, top + 100, width - 20, height - 132]
+    _require(row.get("body_bounds") == body and width >= 220 and height >= 184,
+             "Native diagnostic body geometry differs from the production reader")
+    count, pitch, colors = row.get("visible_text_lines"), row.get("text_pitch"), row.get("line_colors")
+    _require(type(pitch) is int and 11 <= pitch <= 24 and type(count) is int
+             and 2 <= count <= body[3] // pitch and type(colors) is list and len(colors) == count,
+             "Missing bounded native diagnostic text lines")
+    palette = {0xB0C0D0, 0xED9C9C, 0xE8C780, 0xA9C6DE, 0xA7ACB4, 0xA8D9B2}
+    _require(all(type(color) is int and (color == 0 or color & 0xFFFFFF in palette) for color in colors)
+             and sum(color != 0 for color in colors) >= max(2, count // 3),
+             "Diagnostic text must retain its production foreground palette and nonblank body")
+    metrics = {
+        "title": _text_band(frame, "Native diagnostics title", left + 8, top + 20, left + width - 8, (231, 241, 250), minimum=3),
+        "status": _text_band(frame, "Native diagnostics status", left + 8, top + 82, left + width - 8, (176, 192, 208), minimum=3),
+    }
+    for index, color in enumerate(colors):
+        if color == 0:
+            continue
+        rgb = tuple((color >> shift) & 255 for shift in (16, 8, 0))
+        metrics[f"body_{index}"] = _text_band(frame, f"Native diagnostics body line {index + 1}",
+                body[0], body[1] + index * pitch, body[0] + body[2], rgb, minimum=1, anchored=True)
+    return metrics
+
+
 def verify_control_pixels(data, row):
     """Verify controls title, every visible label/key line, and custom status text.
 

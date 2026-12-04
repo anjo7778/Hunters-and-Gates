@@ -1,0 +1,52 @@
+name: City dev free-roam export (preview only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/modern-city-overhaul]
+    paths:
+      - '.github/workflows/city-dev-free-roam.yml'
+      - 'tools/export_city_preview_world.py'
+      - 'dev-previews/request.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: city-dev-free-roam-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-preview-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch exact original dependencies
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Exercise native generation, furniture, frames and real save/rejoin
+        working-directory: addon
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewSeed=9 :runCityProviderPreview
+      - name: Independently verify and export the exact development world
+        run: python tools/export_city_preview_world.py addon/build/city-provider-preview --output addon/build/city-dev-export --source "$GITHUB_SHA" --seed 9
+      - name: Preserve verified world and native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: city-dev-free-roam-${{ github.sha }}
+          path: |
+            addon/build/city-dev-export/
+            addon/build/city-provider-preview/provider-evidence/
+            addon/build/city-provider-preview/logs/
+          retention-days: 14

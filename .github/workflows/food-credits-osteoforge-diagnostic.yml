@@ -1,0 +1,263 @@
+# Focused diagnostic only: unchanged original counter case and native-modern runtime profile.
+name: Food and Credits original Osteoforge observation
+'on':
+  push:
+    branches:
+    - diagnostic/food-credits-osteoforge-20261204
+permissions:
+  contents: read
+concurrency:
+  group: food-credits-osteoforge-diagnostic-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  osteoforge-original-counter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      DIAGNOSTIC_OUTPUT: test-results/food-credits-native/osteoforge
+      NATIVE_PROFILE: pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        ref: ${{ github.sha }}
+        persist-credentials: false
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+      with:
+        distribution: temurin
+        java-version: '21'
+    - name: Require exact source and an absent prior native world/report
+      run: |
+        import json
+        import os
+        from pathlib import Path
+        import subprocess
+        import uuid
+
+        source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+        if source != os.environ['EXACT_SOURCE'] or subprocess.check_output(
+                ['git', 'status', '--porcelain', '--untracked-files=no'], text=True).strip():
+            raise SystemExit('Diagnostic requires the exact clean pushed source.')
+        run = Path('addon/build/gametest-world')
+        prior = [run / 'world', run / 'gametest-results.xml',
+                 Path('addon/build/modern-native-evidence/full-osteoforge-mastery-observation.json')]
+        if any(path.exists() or path.is_symlink() for path in prior):
+            raise SystemExit('A prior diagnostic world/report exists; preserve it instead of rerunning.')
+        output = Path(os.environ['DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        marker = str(uuid.uuid4())
+        (output / 'fresh-world.marker').write_text(marker + '\n', encoding='utf-8')
+        (output / 'fresh-run.json').write_text(json.dumps({
+            'schema': 1, 'source_commit': source, 'fresh_run': marker,
+            'runtime_directory': str(run), 'prior_world_report_observation_absent': True,
+            'scope': 'Diagnostic-wrapper prelaunch absence check; not a native authority or acquisition receipt.',
+        }, indent=2) + '\n', encoding='utf-8')
+      shell: python {0}
+    - name: Prepare verified native dependencies
+      run: python tools/fetch_addon_dependencies.py --full-pack
+    - name: Run only the original Osteoforge counter case in the unchanged full native profile
+      working-directory: addon
+      run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=skeletalcounterrequiresrealnativeparryandempowersonlyonecommittedhit
+        :runGameTestServer
+    - name: Require exactly the original counter case without failures or skips
+      if: always()
+      shell: python {0}
+      run: |
+        import json
+        import os
+        from pathlib import Path
+        import xml.etree.ElementTree as ET
+
+        output = Path(os.environ['DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        report = Path('addon/build/gametest-world/gametest-results.xml')
+        expected = 'skeletalcounterrequiresrealnativeparryandempowersonlyonecommittedhit'
+        def executed(node):
+            status = (node.get('status') or '').strip().lower()
+            disabled = node.get('disabled')
+            return (status in ('', 'run', 'passed', 'success', 'completed')
+                    and (disabled is None or disabled.strip().lower() in ('0', 'false'))
+                    and not any(child.tag in ('skipped', 'disabled', 'notrun') for child in node))
+        result = {'kind': 'focused_original_osteoforge_result', 'source_commit': os.environ['EXACT_SOURCE'],
+                  'full_acceptance': False, 'expected': expected, 'cases': [], 'passed': False}
+        if report.is_file() and not report.is_symlink():
+            with report.open('rb') as stream:
+                raw = stream.read(8 * 1024 * 1024 + 1)
+            if len(raw) <= 8 * 1024 * 1024:
+                try:
+                    tree = ET.fromstring(raw)
+                    result['cases'] = [{'name': case.get('name'), 'class': case.get('classname'), 'time': case.get('time'),
+                                        'status': case.get('status'), 'disabled': case.get('disabled'),
+                                        'issues': [dict(tag=child.tag, **child.attrib) for child in case
+                                                   if child.tag in ('failure', 'error', 'skipped', 'disabled', 'notrun')]}
+                                       for case in tree.iter('testcase')]
+                    suites = [node for node in tree.iter() if node.tag in ('testsuite', 'testsuites')]
+                    result['passed'] = (len(result['cases']) == 1 and result['cases'][0]['name'] == expected
+                                        and result['cases'][0]['class'] == 'huntersgates:formation_arena'
+                                        and not result['cases'][0]['issues']
+                                        and all(executed(node) for node in tree.iter()
+                                                if node.tag in ('testsuite', 'testsuites', 'testcase'))
+                                        and all(int(node.get(key, '0')) == 0 for node in suites
+                                                for key in ('failures', 'errors', 'skipped', 'disabled')))
+                except (ET.ParseError, ValueError) as error:
+                    result['report_error'] = str(error)
+            else:
+                result['report_error'] = 'XML exceeds 8 MiB diagnostic bound.'
+        else:
+            result['report_error'] = 'Original XML is missing or linked.'
+        (output / 'focused-result.json').write_text(json.dumps(result, indent=2) + '\n')
+        if not result['passed']:
+            raise SystemExit('The exact original Osteoforge counter case must run once with no failure, error or skip.')
+    - name: Retain bounded original XML, mastery observation and scrubbed native log
+      if: always()
+      shell: python {0}
+      run: |
+        import hashlib
+        import json
+        import os
+        from pathlib import Path
+        import sys
+        sys.path.insert(0, 'tools')
+        from compatibility import scrub
+
+        run = Path('addon/build/gametest-world')
+        output = Path(os.environ['DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        files = {
+            'native.xml': 'gametest-results.xml',
+            'family-evidence.json': 'family-evidence.json',
+            'full-osteoforge-mastery-observation.json': '../modern-native-evidence/full-osteoforge-mastery-observation.json',
+        }
+        retained, unavailable = {}, {}
+        for name, relative in files.items():
+            path = run / relative
+            if not path.is_file() or path.is_symlink():
+                unavailable[name] = 'missing_or_linked'
+                continue
+            limit = 64 * 1024 if name == 'full-osteoforge-mastery-observation.json' else 8 * 1024 * 1024
+            with path.open('rb') as stream:
+                data = stream.read(limit + 1)
+            if len(data) > limit:
+                unavailable[name] = f'exceeds_{limit}_byte_diagnostic_bound'
+                continue
+            target = output / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+        log = run / 'logs/latest.log'
+        log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
+        if log.is_file() and not log.is_symlink():
+            size = log.stat().st_size
+            with log.open('rb') as stream:
+                stream.seek(max(0, size - 2 * 1024 * 1024))
+                tail = stream.read(2 * 1024 * 1024)
+            lines, omitted_overlong_lines = [], 0
+            for line in tail.decode('utf-8', errors='replace').splitlines(keepends=True):
+                length = len(line.rstrip('\r\n'))
+                if length > 1024:
+                    lines.append(f'[omitted diagnostic log line: {length} retained characters; limit 1024]\n')
+                    omitted_overlong_lines += 1
+                else:
+                    lines.append(line)
+            clean = scrub(''.join(lines)).encode('utf-8')[-2 * 1024 * 1024:].decode('utf-8', errors='ignore')
+            (output / 'latest.scrubbed.log').write_text(clean, encoding='utf-8')
+            log_info = {'status': 'scrubbed_diagnostic', 'original_bytes': size,
+                        'retained_tail_bytes': len(tail), 'scrubbed_bytes': len(clean.encode('utf-8')),
+                        'omitted_overlong_lines': omitted_overlong_lines}
+        (output / 'diagnostics.json').write_text(json.dumps({
+            'schema': 1, 'status': 'diagnostic_only',
+            'source_commit': os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA'],
+            'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,
+        }, indent=2) + '\n', encoding='utf-8')
+    - name: Require the actual bounded read-only mastery observation
+      if: always()
+      shell: python {0}
+      run: |
+        import json
+        import os
+        from pathlib import Path
+
+        path = Path(os.environ['DIAGNOSTIC_OUTPUT']) / 'full-osteoforge-mastery-observation.json'
+        if not path.is_file() or path.is_symlink():
+            raise SystemExit('The bounded original Osteoforge observation is missing or linked.')
+        with path.open('rb') as stream:
+            raw = stream.read(64 * 1024 + 1)
+        if len(raw) > 64 * 1024:
+            raise SystemExit('The original Osteoforge observation exceeds its 64 KiB bound.')
+        record = json.loads(raw)
+        assert record['schema'] == 1 and record['kind'] == 'native_osteoforge_mastery_observation'
+        assert record['source_commit'] == os.environ['EXACT_SOURCE']
+        assert record['test'] == 'skeletalCounterRequiresRealNativeParryAndEmpowersOnlyOneCommittedHit'
+        assert all(isinstance(record[key], str) and record[key].strip() for key in ('owner', 'target', 'source'))
+        assert record['observer_errors'] == 0 and record['event_limit'] == 32
+        assert isinstance(record['events'], list) and 0 < len(record['events']) <= 32
+        assert record['retained_events'] == len(record['events'])
+        assert sum(record[key] for key in ('incoming_count', 'pre_count', 'post_count')) > 0
+        print('Bounded original observation retained; the original XML assertion remains authoritative for mastery success.')
+    - name: Retain exact source, compiled classes, verified-cache bytes and guarded provider provenance
+      if: always()
+      shell: python {0}
+      run: |
+        import hashlib
+        import json
+        import os
+        from pathlib import Path
+        import subprocess
+
+        output = Path(os.environ['DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        def git(*args):
+            return subprocess.check_output(['git', *args], text=True).strip()
+        def digest(path):
+            value = hashlib.sha256()
+            with path.open('rb') as stream:
+                for part in iter(lambda: stream.read(1024 * 1024), b''):
+                    value.update(part)
+            return value.hexdigest()
+        source = git('rev-parse', 'HEAD')
+        if source != os.environ['EXACT_SOURCE'] or git('status', '--porcelain', '--untracked-files=no'):
+            raise SystemExit('Diagnostic source checkout is not the exact unmodified commit.')
+        tracked = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+        sources = {name: digest(Path(name)) for name in tracked if name and (
+            name.startswith(('addon/src/main/', 'addon/src/gameTest/', 'powers/')) or name in (
+                'addon/build.gradle', 'addon/gradle.properties', 'addon/dependencies.lock.json',
+                'addon/food-test.lock.json', 'addon/currency-test.lock.json', 'pack.lock.json',
+                'tools/prepare_wukong_provider.py',
+                '.github/workflows/food-credits-osteoforge-diagnostic.yml'))}
+        compiled = {str(path): digest(path) for path in sorted(Path('addon/build/classes').rglob('*.class'))}
+        available = {path.name: {'bytes': path.stat().st_size, 'sha256': digest(path)}
+                     for path in sorted(Path('addon/.runtime-libs').glob('*.jar'))}
+        provider_archives = {str(path): {'bytes': path.stat().st_size, 'sha256': digest(path)}
+                             for path in sorted(Path('wukong-port-compile/build/libs').glob('*.jar'))}
+        upstream = Path('.wukong-upstream')
+        upstream_state = {'present': upstream.is_dir()}
+        if upstream.is_dir():
+            upstream_state.update(head=git('-C', str(upstream), 'rev-parse', 'HEAD'),
+                                  tree=git('-C', str(upstream), 'rev-parse', 'HEAD^{tree}'),
+                                  clean=not git('-C', str(upstream), 'status', '--porcelain', '--untracked-files=all'))
+        manifest = {'schema': 1, 'kind': 'focused_native_diagnostic_source',
+                    'source_commit': source, 'source_tree': git('rev-parse', 'HEAD^{tree}'),
+                    'profile': os.environ['NATIVE_PROFILE'], 'full_acceptance': False,
+                    'source_files': sources, 'compiled_files': compiled,
+                    'available_cached_artifacts': available,
+                    'artifact_scope': 'Fetched files; the original native log and profile identify the loaded runtime.',
+                    'upstream': upstream_state, 'provider_archives': provider_archives,
+                    'filter': 'skeletalcounterrequiresrealnativeparryandempowersonlyonecommittedhit',
+                    'original_task': ':runGameTestServer',
+                    'selection_note': 'Plain unique token satisfies both existing regex-find and literal-contains test selectors.',
+                    'native_scope': 'Single original counter fixture, not the full native-modern suite; 520-tick test/85-tick strike bounds unchanged.'}
+        raw = (json.dumps(manifest, indent=2) + '\n').encode()
+        if len(raw) > 8 * 1024 * 1024:
+            raise SystemExit('Diagnostic source manifest exceeds its 8 MiB bound.')
+        (output / 'diagnostic-source-manifest.json').write_bytes(raw)
+    - name: Upload bounded Osteoforge observation evidence
+      if: always()
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      with:
+        name: food-credits-native-osteoforge-${{ github.sha }}
+        path: test-results/food-credits-native/osteoforge/
+        if-no-files-found: warn
+        retention-days: 14

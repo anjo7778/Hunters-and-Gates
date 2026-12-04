@@ -17,11 +17,12 @@ public final class InfrastructureGeneration {
     private record Column(int x,int z,int bottom,InfrastructurePlan.Facility facility){}
     public static void generate(WorldGenRegion region,ChunkAccess chunk){
         if(!chunk.getPos().equals(region.getCenter())||chunk.getPersistedStatus().isOrAfter(ChunkStatus.FEATURES))return;
-        var plan=InfrastructureServer.planFor(region.getLevel()).orElse(null);if(plan==null)return;
+        var plan=InfrastructureServer.planFor(region.getLevel()).orElse(null);if(plan==null||plan.nativePlan())return;
         build(chunk,plan);
     }
     /** Shared production writer; detached native ProtoChunks exercise its exact transactions in acceptance tests. */
     public static void build(ChunkAccess chunk,InfrastructurePlan plan){
+        if(plan.nativePlan())throw new IllegalArgumentException("Observed native parking is never a template construction reservation");
         if(chunk.getPersistedStatus().isOrAfter(ChunkStatus.FEATURES))throw new IllegalStateException("Existing completed chunks cannot receive a new facility");
         var facilities=plan.atChunk(chunk.getPos().x,chunk.getPos().z);if(facilities.isEmpty())return;
         if(chunk.hasData(InfrastructureServer.CHUNK_PROOF)){
@@ -56,6 +57,6 @@ public final class InfrastructureGeneration {
     /** Reserve all later feature writes, including a neighbor generated after this asset. */
     public static boolean prevents(WorldGenRegion region,BlockPos position){
         var plan=InfrastructureServer.planFor(region.getLevel()).orElse(null);
-        return plan!=null&&plan.at(position.getX(),position.getY(),position.getZ()).isPresent();
+        return plan!=null&&!plan.nativePlan()&&plan.at(position.getX(),position.getY(),position.getZ()).isPresent();
     }
 }

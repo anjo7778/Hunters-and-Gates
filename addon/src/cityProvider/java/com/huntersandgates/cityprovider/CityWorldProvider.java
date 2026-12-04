@@ -91,6 +91,38 @@ public final class CityWorldProvider implements CityGenerationProvider {
         for(var holder:net.minecraft.core.registries.BuiltInRegistries.BLOCK.getTagOrEmpty(key))blocks.add(holder.value());
         return blocks;
     }
+    @Override public boolean nativeParkingLot(Lot lot){
+        // Pinned Urban.ParkingLot is the actual isolated native car-park role;
+        // MallLot, generic buildings and schematic lots are not this capability.
+        return lot!=null&&!lot.road()&&lot.nativeType().equals("ParkingLot")&&lot.schematic().isEmpty();
+    }
+    @Override public Predicate<BlockState> nativeParkingAccessMaterials(ServerLevel level,boolean parkingLot){
+        if(!supports(level))return state->false;
+        var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+        var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        var encoded=ChunkGenerator.CODEC.encodeStart(ops,generator).getOrThrow().getAsJsonObject();
+        var style=encoded.has("style")?Optional.of(encoded.get("style").getAsString()):Optional.<String>empty();
+        if(CityWorldGenerator.parseStyle(style)!=CityWorldGenerator.WorldStyle.MODERN)return state->false;
+        var street=streetSurfaceMaterials(level);
+        Set<Block> extra=new HashSet<>();
+        if(parkingLot){
+            // Original ParkingLot.generateActualBlocks uses these two fixed
+            // lane/space markings over RoadLot.cityPavement, independent of tags.
+            // ParkingLot does not use the road kit's asphalt surface tag: the
+            // pinned default cityPavement is CYAN_TERRACOTTA. Read the exact
+            // public native material selector after the loaded lot established
+            // its cached context; this does not plan or request terrain.
+            var pavement=me.daddychurchill.CityWorld.Plats.RoadLot.cityPavement(generator.getContext(level));
+            if(pavement==null||!pavement.isBlock()||pavement.getBlock()==null)return state->false;
+            extra.add(pavement.getBlock());
+            extra.add(Blocks.WHITE_CONCRETE);extra.add(Blocks.YELLOW_CONCRETE);
+        }else{
+            extra.addAll(palette("palette/modern/street/sidewalk"));
+            if(extra.isEmpty()&&palette("palette/street/sidewalk").isEmpty())extra.add(Blocks.STONE_SLAB);
+        }
+        var frozen=Set.copyOf(extra);
+        return state->state!=null&&((!parkingLot&&street.test(state))||frozen.contains(state.getBlock()));
+    }
     @Override public Optional<Origin> countryOrigin(ServerLevel level){
         if(!supports(level))return Optional.empty();
         var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);

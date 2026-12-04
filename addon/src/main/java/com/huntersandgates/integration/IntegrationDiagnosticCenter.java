@@ -48,9 +48,15 @@ public final class IntegrationDiagnosticCenter {
         var directory = server.getWorldPath(LevelResource.ROOT).resolve("data");
         // Disk observations are limited to the known fixed checkpoint paths.
         // A new active world may not have flushed its primary file yet.
+        boolean typedNative=com.huntersandgates.city.infrastructure.InfrastructureServer.checkpointFor(level)
+                .filter(saved->saved.healthy()&&saved.nativeCommitted()&&saved.plan().nativePlan()
+                        &&saved.plan().nativeBinding().filter(binding->com.huntersandgates.worldgen.provider.CityProviderServer.bindingFor(level).filter(binding::equals).isPresent()).isPresent()
+                        &&audit.issues().isEmpty()).isPresent();
+        boolean legacyDependent=java.util.List.of("huntersgates_road_construction","huntersgates_rail_infrastructure","huntersgates_waterway_survey","huntersgates_modern_generation_quarantine")
+                .stream().anyMatch(name->SaveCheckpointGuard.mayHaveCheckpoint(directory,name));
         boolean orphan = !audit.modernActive()
                 && !SaveCheckpointGuard.mayHaveCheckpoint(directory, ModernWorldSavedData.NAME)
-                && SaveCheckpointGuard.hasModernDependents(directory);
+                &&(legacyDependent||SaveCheckpointGuard.mayHaveCheckpoint(directory,com.huntersandgates.city.infrastructure.InfrastructureSavedData.NAME)&&!typedNative);
         boolean nativeSelected = com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).isPresent();
         boolean nativeBound = com.huntersandgates.worldgen.provider.CityProviderServer.bindingFor(level).isPresent();
         var report = IntegrationHealthReport.classify(new IntegrationHealthReport.Inputs(
@@ -60,7 +66,7 @@ public final class IntegrationDiagnosticCenter {
                 transport.roadProvider(), transport.roadPlan(), TransportReadiness.nativeNetworkState(level),
                 SaveCheckpointGuard.mayExist(directory.resolve(ModernGenerationQuarantine.FAILURE_MARKER)),
                 orphan, metrics == null ? 0 : metrics.sampledTicks(),
-                metrics == null ? 0 : metrics.aboveSoftTarget()));
+                metrics == null ? 0 : metrics.aboveSoftTarget(), typedNative));
         var findings = new ArrayList<>(report.findings());
         IntegrationHealthReport.nativeCityServices(nativeSelected, nativeBound, audit.facilities() > 0)
                 .ifPresent(findings::add);

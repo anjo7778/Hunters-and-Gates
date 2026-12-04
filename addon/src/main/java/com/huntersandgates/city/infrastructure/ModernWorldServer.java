@@ -46,7 +46,10 @@ public final class ModernWorldServer {
         if(SaveCheckpointGuard.mayExist(root.resolve("data").resolve(ModernGenerationQuarantine.FAILURE_MARKER)))throw new IllegalStateException("A recorded modern construction failure is preserved. Automatic generation cannot resume or fall back to an older policy.");
         Optional<Boolean> request=owner==null?Optional.empty():NewWorldInfrastructureHandoff.consume(root,owner.getId());if(owner==null)NewWorldInfrastructureHandoff.cancel();
         if(CityProviderServer.usesReplacementGenerator(level)){
-            NOTICES.put(level,"Native replacement generator owns this world. Legacy facilities and transport are not commissioned.");
+            NativeParkingCommissioning.restore(level);
+            NOTICES.put(level,InfrastructureServer.planFor(level).isPresent()
+                    ?"Native public parking endpoints are commissioned. Taxi and road freight require current loaded pedestrian and vehicle clearance."
+                    :"Native replacement generator owns this world. Public parking endpoints require explicit owner commissioning.");
             return;
         }
         var factory=new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null);

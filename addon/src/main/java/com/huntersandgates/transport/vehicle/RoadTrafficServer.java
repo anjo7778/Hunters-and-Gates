@@ -2,6 +2,7 @@ package com.huntersandgates.transport.vehicle;
 
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.NativeParkingAccess;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.society.SocietyServices;
@@ -59,6 +60,11 @@ public final class RoadTrafficServer {
         if(trip.medicalDispatch()&&com.huntersandgates.transport.service.MedicalPickup.privateRoute(route.id())){
             var pickup=TransportService.medicalPickupPosition(player.serverLevel(),route.origin());
             if(pickup==null||player.distanceToSqr(pickup)>36)return fail("Stand beside the agreed verified roadside pickup.");
+        }else if(TransportService.nativeRoadService(route)){
+            if(trip.purpose()!=Purpose.PERSONAL||!trip.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID()))
+                    ||!NativeParkingAccess.permission(player.serverLevel(),origin)
+                    ||!trip.materialized()&&!NativeParkingAccess.atConnector(player,origin))
+                return fail("Walk along the measured public connector to your native taxi berth.");
         }else if (origin == null || player.distanceToSqr(Vec3.atCenterOf(origin.entrance())) > 24 * 24) return fail("Go to the departure entrance to board.");
         long cycle = TransportService.clock(player.server);
         if (cycle < trip.departureCycle()) return fail("This service is ready to board in " + Math.max(0,trip.departureCycle()-cycle) + " game seconds.");
@@ -67,7 +73,8 @@ public final class RoadTrafficServer {
         if (trip.materialized()) {
             Vehicle registration = state.vehicle(trip.vehicle());
             Entity existing = registration == null ? null : player.serverLevel().getEntity(registration.entityId());
-            if (existing instanceof AutomobileEntity automobile && player.distanceToSqr(automobile) < (trip.medicalDispatch()?36:12*12)
+            if (existing instanceof AutomobileEntity automobile && player.distanceToSqr(automobile) < (TransportService.nativeRoadService(route)?16:trip.medicalDispatch()?36:12*12)
+                    &&(!TransportService.nativeRoadService(route)||Math.abs(automobile.getHSpeed())<.08&&player.hasLineOfSight(automobile)&&nativeReboard(player,route,origin))
                     && (!trip.medicalDispatch()||player.hasLineOfSight(automobile))
                     && player.startRiding(automobile, true)) return ok("Boarded your reserved vehicle.", trip.id());
             return fail("Your vehicle is already on its route; use its current stop.");
@@ -79,15 +86,31 @@ public final class RoadTrafficServer {
             if(player.distanceToSqr(new Vec3(start.x(),start.y(),start.z()))>36)
                 return fail("Stand within six blocks of the ambulance departure lane beside the pickup entrance.");
         }
+        if(TransportService.nativeRoadService(route)){
+            var path=TransportService.roadPath(player.serverLevel(),route);if(path==null)return fail("The original native road is unavailable.");
+            double progress=Math.clamp(trip.elapsed()*(double)path.distance()/Math.max(1,route.duration()),2,path.distance()-2);
+            var start=path.sample(progress,2);
+            if(player.distanceToSqr(new Vec3(start.x(),start.y(),start.z()))>16)return fail("Stand within four blocks of the native taxi lane on the measured public connector.");
+        }
         AutomobileEntity auto = begin(player.serverLevel(), state, trip);
         if (auto == null) return fail("The departure lane is occupied or the next road sections are not loaded safely.");
-        if (trip.medicalDispatch()&&!player.hasLineOfSight(auto)||!player.startRiding(auto, true)) {
+        if ((trip.medicalDispatch()||TransportService.nativeRoadService(route))&&!player.hasLineOfSight(auto)
+                ||TransportService.nativeRoadService(route)&&player.distanceToSqr(auto)>16||!player.startRiding(auto, true)) {
             Trip current=state.trip(trip.id());
             if(current!=null&&TransportState.sharedRoad(state.vehicle(current.vehicle()))) {state.dematerialize(current.id(),current.vehicle(),cycle);SocietyServices.changed(player.server);}
             else retire(player.serverLevel(), state, auto, state.trip(trip.id()), cycle);
             return fail("Boarding was refused by the native vehicle.");
         }
         return ok("Boarded. The native vehicle is following the surveyed road to your destination.", trip.id());
+    }
+
+    private static boolean nativeReboard(ServerPlayer player,Route route,com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility origin){
+        if(NativeParkingAccess.atConnector(player,origin))return true;
+        var path=TransportService.roadPath(player.serverLevel(),route);if(path==null)return false;
+        int x=player.getBlockX(),z=player.getBlockZ();var surface=path.surface16(x,z);
+        return surface.isPresent()&&Math.abs(player.getY()-surface.getAsInt()/16.0)<=.75
+                &&com.huntersandgates.transport.service.NativeRoadNavigation.traversableLoaded(player.serverLevel(),path,
+                        List.of(new com.huntersandgates.transport.roads.NativeStreetStrip.Point(x,z)));
     }
 
     public static void tick(ServerLevel level) {
@@ -183,6 +206,14 @@ public final class RoadTrafficServer {
             if(!boarded||level.getGameTime()<auto.getPersistentData().getLong(BOARD_UNTIL)){AutomobilityAdapter.halt(auto);continue;}
             Route route = state.route(trip.currentRoute());
             if (!state.available(route)) { AutomobilityAdapter.halt(auto); continue; }
+            if(TransportService.nativeRoadService(route)){
+                var origin=InfrastructureServer.facility(level,route.origin()).orElse(null);var destination=InfrastructureServer.facility(level,route.destination()).orElse(null);
+                if(!NativeParkingAccess.permission(level,origin)||!NativeParkingAccess.permission(level,destination)
+                        ||trip.purpose()==Purpose.PERSONAL&&auto.getPassengers().stream().noneMatch(e->e instanceof ServerPlayer p
+                        &&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()&&trip.actor().id().equals(p.getUUID()))){
+                    AutomobilityAdapter.halt(auto);state.holdObserved(trip.id(),cycle);continue;
+                }
+            }
             if (drive.path.nativeObserved() && (drive.path.nativeHalfWidth() < 3
                     || !com.huntersandgates.transport.service.NativeRoadNavigation.matchesProvider(level, drive.path))) {
                 AutomobilityAdapter.halt(auto); continue;
@@ -197,6 +228,7 @@ public final class RoadTrafficServer {
             auto.getPersistentData().putInt(STUCK, progress > previous + 0.01 ? 0 : Math.min(1200, stuck + 1));
             boolean player = dispatching||auto.getPassengers().stream().anyMatch(e -> e instanceof ServerPlayer);
             if (!player && (state.options().trafficDensity() == 0 || !nearPlayer(level, auto.position(), 96))) {
+                if(TransportService.nativeRoadService(route)){AutomobilityAdapter.halt(auto);state.holdObserved(trip.id(),cycle);continue;}
                 for(Trip passenger:state.passengers(registration.id()))state.physicalProgress(passenger.id(), (long) (progress * route.duration() / Math.max(1, drive.path.distance())));
                 retire(level, state, auto, trip, cycle); continue;
             }
@@ -214,13 +246,13 @@ public final class RoadTrafficServer {
             if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, auto.getBbWidth()/2.0)) || !clearPath(level, drive.path,
                     new Vec3(target.x(), target.y(), target.z()), Math.max(2.5,auto.getBbWidth()), Math.max(3.0,auto.getBbHeight()))) {
                 AutomobilityAdapter.halt(auto);
-                if (!player && stuck >= 200) retire(level, state, auto, trip, cycle);
+                if (!player && stuck >= 200&&!TransportService.nativeRoadService(route)) retire(level, state, auto, trip, cycle);
                 continue;
             }
             // Stoplights at junctions alternate north/south and east/west, with an all-red clearance phase.
             if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(level, auto.position(), new Vec3(target.x(),target.y(),target.z()), auto.getLookAngle(), auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList())) { AutomobilityAdapter.halt(auto); continue; }
             AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
-            if (stuck >= 1000 && !player) retire(level, state, auto, trip, cycle);
+            if (stuck >= 1000 && !player&&!TransportService.nativeRoadService(route)) retire(level, state, auto, trip, cycle);
         }
         if (level.getGameTime() % 20 == 0 && state.options().trafficDensity() > 0) {
             int budget = Math.min(4, state.options().trafficDensity() - active.size());
@@ -443,6 +475,9 @@ public final class RoadTrafficServer {
         RoadVehicleRoute.Path path = route == null ? null : TransportService.roadPath(level, route);
         if (path == null || !state.available(route) || path.nativeObserved()
                 && (path.nativeHalfWidth() < 3 || path.distance() < 8)) return null;
+        if(TransportService.nativeRoadService(route)&&(trip.actor().kind()!=ActorKind.PLAYER
+                ||trip.purpose()!=Purpose.PERSONAL&&trip.purpose()!=Purpose.FREIGHT
+                ||trip.purpose()==Purpose.FREIGHT&&!com.huntersandgates.citylife.CityFreightService.carriesParcel(level.getServer(),trip)))return null;
         double startProgress = Math.min(path.distance() - 1,
                 trip.elapsed() * (double) path.distance() / Math.max(1, route.duration()));
         // A snapshot ends at the measured entrance cross-section. Keep the
@@ -534,8 +569,12 @@ public final class RoadTrafficServer {
         if(trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.EMERGENCY
                 &&auto.getPassengers().stream().noneMatch(e->e instanceof ServerPlayer p&&p.isAlive()&&!p.isRemoved()
                 &&!p.isSpectator()&&trip.actor().id().equals(p.getUUID())))return;
-        Vec3 exit=Vec3.atBottomCenterOf(facility.entrance());
-        if(!level.hasChunkAt(facility.entrance())||!level.noCollision(new net.minecraft.world.phys.AABB(exit,exit.add(.6,1.8,.6)))||!state.canArriveTogether(vehicleId,cycle))return;
+        boolean nativeService=TransportService.nativeRoadService(route);
+        if(nativeService&&(!NativeParkingAccess.ready(level,facility)
+                ||trip.purpose()==Purpose.PERSONAL&&auto.getPassengers().stream().noneMatch(e->e instanceof ServerPlayer p&&p.isAlive()&&!p.isRemoved()&&trip.actor().id().equals(p.getUUID()))))return;
+        var actualPassenger=auto.getPassengers().stream().filter(e->e.getUUID().equals(trip.actor().id())).findFirst().orElse(null);
+        Vec3 exit=nativeService?NativeParkingAccess.localExit(level,facility,auto,actualPassenger,new java.util.ArrayList<>()):Vec3.atBottomCenterOf(facility.entrance());
+        if(exit==null||!level.hasChunkAt(BlockPos.containing(exit))||!nativeService&&!level.noCollision(new net.minecraft.world.phys.AABB(exit,exit.add(.6,1.8,.6)))||!state.canArriveTogether(vehicleId,cycle))return;
         Villager crew=null;Vec3 crewExit=null;
         if(trip.clinician()!=null){
             crew=CityMedicalResponse.crewBody(level,trip);
@@ -626,8 +665,18 @@ public final class RoadTrafficServer {
         var state = TransportService.state(player.server); Vehicle v = state == null ? null : state.vehicle(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG));
         if (v == null || v.status() == VehicleStatus.RECOVERING) return false;
         if (v.owner().kind() == ActorKind.PUBLIC && v.renter() == null) {
-            return state.passengers(v.id()).stream().anyMatch(t->t.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID()))
-                    &&(player.getVehicle()==auto||com.huntersandgates.transport.service.TravelBorder.permitsNewBoarding(player,state,t)));
+            return state.passengers(v.id()).stream().anyMatch(t->{
+                if(!t.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID())))return false;
+                var route=state.route(t.currentRoute());
+                if(TransportService.nativeRoadService(route)){
+                    var origin=InfrastructureServer.facility(player.serverLevel(),route.origin()).orElse(null);
+                    return t.purpose()==Purpose.PERSONAL&&NativeParkingAccess.permission(player.serverLevel(),origin)
+                            &&(player.getVehicle()==auto||player.distanceToSqr(auto)<=16&&player.hasLineOfSight(auto)
+                            &&Math.abs(auto.getHSpeed())<.08&&nativeReboard(player,route,origin)
+                            &&com.huntersandgates.transport.service.TravelBorder.permitsNewBoarding(player,state,t));
+                }
+                return player.getVehicle()==auto||com.huntersandgates.transport.service.TravelBorder.permitsNewBoarding(player,state,t);
+            });
         }
         return com.huntersandgates.transport.service.VehicleOwnershipService.mayUse(player, v);
     }

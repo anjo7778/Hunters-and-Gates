@@ -65,7 +65,7 @@ public final class CityProviderServer {
         boolean exists=SaveCheckpointGuard.mayHaveCheckpoint(data,CityProviderSavedData.NAME);
         var provider=CityGenerationProviders.forWorld(level).orElse(null);
         boolean initialized=((ServerLevelData)level.getLevelData()).isInitialized();
-        var legacy=provider==null?new LegacyState(false,false):legacyState(level,data);
+        var legacy=provider==null?new LegacyState(false,false):legacyState(level,data,saved==null?null:saved.binding);
         boolean marker=legacy.marker()||(!initialized&&SaveCheckpointGuard.mayHaveCheckpoint(data,CountrySavedData.NAME));
         var mode=CityProviderAdmission.decide(provider!=null,saved!=null,exists,saved!=null&&saved.binding!=null,
                 legacy.conflict(),marker,initialized);
@@ -80,7 +80,7 @@ public final class CityProviderServer {
         ACTIVE.put(level,admitted);return admitted;
     }
 
-    private static LegacyState legacyState(ServerLevel level,Path data){
+    private static LegacyState legacyState(ServerLevel level,Path data,CityProviderBinding binding){
         var storage=level.getDataStorage();
         var city=storage.get(new SavedData.Factory<WorldCitySavedData>(WorldCitySavedData::unreadableFile,WorldCitySavedData::load,null),WorldCitySavedData.NAME);
         var modern=storage.get(new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null),ModernWorldSavedData.NAME);
@@ -88,7 +88,10 @@ public final class CityProviderServer {
         boolean modernFile=SaveCheckpointGuard.mayHaveCheckpoint(data,ModernWorldSavedData.NAME);
         boolean conflict=(city==null?cityFile:!city.healthy()||city.enabled())
                 ||(modern==null?modernFile:!modern.healthy()||modern.enabled())
-                ||SaveCheckpointGuard.hasModernDependents(data)
+                ||java.util.List.of("huntersgates_road_construction","huntersgates_rail_infrastructure","huntersgates_waterway_survey","huntersgates_modern_generation_quarantine")
+                        .stream().anyMatch(name->SaveCheckpointGuard.mayHaveCheckpoint(data,name))
+                ||SaveCheckpointGuard.mayHaveCheckpoint(data,com.huntersandgates.city.infrastructure.InfrastructureSavedData.NAME)
+                        &&!com.huntersandgates.city.infrastructure.NativeParkingCommissioning.compatibleCheckpoint(level,binding)
                 ||SaveCheckpointGuard.mayHaveCheckpoint(data,RoadNetworkSavedData.NAME)
                 ||SaveCheckpointGuard.mayHaveCheckpoint(data,CityGenerationQuarantineSavedData.NAME)
                 ||SaveCheckpointGuard.mayHaveCheckpoint(data,CityStructureOracleSavedData.NAME)

@@ -264,7 +264,7 @@ public final class TransportState {
         Set<String> used=new LinkedHashSet<>();trips.values().forEach(t->used.addAll(t.routes));int removed=0;
         var iterator=routes.entrySet().iterator();
         while(iterator.hasNext()&&removed<32){var entry=iterator.next();String id=entry.getKey();
-            if((id.startsWith("road/")||id.startsWith("rescue/road/")||id.startsWith("owned/")||id.startsWith("ownedwalk/"))&&!used.contains(id)){iterator.remove();removed++;}}
+            if((id.startsWith("road/")||id.startsWith("native-service/")||id.startsWith("rescue/road/")||id.startsWith("owned/")||id.startsWith("ownedwalk/"))&&!used.contains(id)){iterator.remove();removed++;}}
         if(removed>0)changed();
     }
 

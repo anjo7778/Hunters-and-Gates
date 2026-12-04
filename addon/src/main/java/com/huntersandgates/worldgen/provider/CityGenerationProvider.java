@@ -28,6 +28,13 @@ public interface CityGenerationProvider {
         var asphalt=ResourceLocation.fromNamespaceAndPath("roads","asphalt");
         return state->state!=null&&asphalt.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
     }
+    /** Optional explicit endpoint capability, never inferred from a generic
+     * lot name by the infrastructure owner. Materials still need loaded shape,
+     * support and pedestrian headroom checks. This grants no public property. */
+    default boolean nativeParkingLot(Lot lot) { return false; }
+    default Predicate<BlockState> nativeParkingAccessMaterials(ServerLevel level,boolean parkingLot) {
+        return state->false;
+    }
     /** Geographic generators may anchor new political geography at their actual native projected spawn. */
     default Optional<Origin> countryOrigin(ServerLevel level){return Optional.empty();}
     record Origin(int x,int z){

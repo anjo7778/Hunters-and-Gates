@@ -91,6 +91,10 @@ public final class TransportReadiness {
         if (from == null || to == null) return false;
         var path = TransportService.roadPath(level, route);
         if (path == null) return false;
+        if(path.nativeObserved())return from.nativeParking()&&to.nativeParking()&&path.nativeHalfWidth()>=3
+                &&com.huntersandgates.city.infrastructure.NativeParkingAccess.ready(level,from)
+                &&com.huntersandgates.city.infrastructure.NativeParkingAccess.ready(level,to)
+                &&NativeRoadNavigation.matchesProvider(level,path);
         var a = from.entrance(); var b = to.entrance();
         return matchesRoadGeometry(route, path.fingerprint(), path.distance(), path.points(),
                 new Point(a.getX(), a.getZ()), new Point(b.getX(), b.getZ()))

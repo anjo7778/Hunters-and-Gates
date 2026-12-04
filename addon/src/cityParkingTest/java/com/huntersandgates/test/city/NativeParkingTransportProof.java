@@ -82,7 +82,8 @@ public final class NativeParkingTransportProof {
     private ProofPlayer observer;private UUID actor,tripId,parcelId,freightVehicle,freightEntity;
     private String runId,parcelItem;private long started,chargedFares,freightFare,savedBalance;
     private int stage,cursor,attempts,holdTicks,settleTicks,walkIndex,journeyLeg;
-    private boolean finished,passed;private Movement moving;
+    private boolean finished,passed,recoveredFresh;private Movement moving;
+    private Object commissioningRecovery=Map.of();
 
     public NativeParkingTransportProof(){
         require(Set.of("fresh","reopen").contains(phase)&&source.matches("[a-f0-9]{40}"),"Native parking proof requires phase and exact source commit");
@@ -114,6 +115,7 @@ public final class NativeParkingTransportProof {
                 // integral ticket amounts into floating-point JSON values.
                 custody.put("saved",saved.deepCopy());
                 for(var journey:prior.getAsJsonArray("journeys"))journeys.add(journey.deepCopy());
+                if(prior.has("commissioning_recovery"))commissioningRecovery=prior.get("commissioning_recovery").deepCopy();
                 chargedFares=saved.get("charged_fares").getAsLong();freightFare=saved.get("freight_fare").getAsLong();
                 parcelId=UUID.fromString(saved.get("parcel").getAsString());tripId=UUID.fromString(saved.get("freight_ticket").getAsString());
                 freightVehicle=UUID.fromString(saved.get("vehicle").getAsString());freightEntity=UUID.fromString(saved.get("entity").getAsString());parcelItem=saved.get("parcel_item").getAsString();
@@ -137,6 +139,7 @@ public final class NativeParkingTransportProof {
         level=event.getServer().overworld();
         try{
             require(server==event.getServer()&&server.isDedicatedServer()&&CityWorldAPI.isCityWorld(level),"Actual dedicated CityWorld Overworld required");
+            var recovered=phase.equals("fresh")?NativeParkingCommissionCutProbe.recover(server):Optional.<NativeParkingCommissionCutProbe.Recovery>empty();
             binding=CityProviderServer.bindingFor(level).orElseThrow();provider=CityProviderServer.publishedProvider(level).orElseThrow();
             require(binding.provider().equals("huntersgates:cityworld")&&binding.seed()==9&&binding.configurationHash().equals(provider.configurationHash(level)),"Actual bound provider/settings unavailable");
             coldQuery();
@@ -153,6 +156,13 @@ public final class NativeParkingTransportProof {
                 destination=plan.facility(prior.getAsJsonArray("journeys").get(0).getAsJsonObject().get("destination").getAsString()).orElseThrow();
                 for(var v:prior.getAsJsonArray("chunks")){var pair=v.getAsJsonArray();chunks.add(new ChunkPos(pair.get(0).getAsInt(),pair.get(1).getAsInt()));}
                 require(chunks.size()==MAX_CHUNKS,"The actual native chunk bound changed");checks.add("same_endpoint_manifest");checks.add("same_public_bootstrap");stage=2;
+            }else if(recovered.isPresent()){
+                var original=recovered.orElseThrow();recoveredFresh=true;
+                plan=InfrastructureServer.planFor(level).orElseThrow();
+                require(plan.nativePlan()&&plan.fingerprint().equals(original.manifest()),"Recovered fresh proof has a different native manifest");
+                actor=original.actor();origin=plan.facility(original.origin()).orElseThrow();destination=plan.facility(original.destination()).orElseThrow();
+                chunks.addAll(original.chunks());require(chunks.size()==MAX_CHUNKS&&new HashSet<>(chunks).size()==MAX_CHUNKS,"Original cut changed the49-chunk bound");
+                commissioningRecovery=original.receipt();stage=2;
             }else{
                 require(InfrastructureServer.planFor(level).isEmpty(),"Fresh native world unexpectedly contains commissioned facilities");
                 pending=CompletableFuture.supplyAsync(()->{
@@ -173,7 +183,8 @@ public final class NativeParkingTransportProof {
             }else if(stage==2){
                 if(cursor==chunks.size()){
                     if(chunks.stream().anyMatch(c->!level.areEntitiesLoaded(c.toLong())||!level.isPositionEntityTicking(c.getMiddleBlockPosition(80))))return;
-                    cursor=0;if(phase.equals("fresh")){candidates();stage=3;}else{verifyRestoredCustody();stage=11;}return;
+                    cursor=0;if(recoveredFresh){commission();bookTaxi(origin,destination);stage=5;}
+                    else if(phase.equals("fresh")){candidates();stage=3;}else{verifyRestoredCustody();stage=11;}return;
                 }
                 if(pending==null){pending=provider.planLot(level,chunks.get(cursor));return;}
                 if(!pending.isDone())return;pending.join();pending=null;var cp=chunks.get(cursor++);
@@ -225,18 +236,24 @@ public final class NativeParkingTransportProof {
         require(!pairs.isEmpty(),"Original parking evidence provides no bounded pair");
     }
     private void commission()throws Exception{
-        actor=UUID.randomUUID();observer=new ProofPlayer(actor);observer.login();observer.setup(origin.servicePosition());
+        if(actor==null)actor=UUID.randomUUID();observer=new ProofPlayer(actor);observer.login();observer.setup(origin.servicePosition());
+        var publishedBefore=InfrastructureServer.planFor(level).map(InfrastructurePlan::fingerprint).orElse("");
         require(!NativeParkingCommissioning.commission(observer.player.createCommandSourceStack(),plan,plan.fingerprint()).ok()
-                &&InfrastructureServer.planFor(level).isEmpty(),"A normal player commissioned public property or received public bootstrap");checks.add("owner_permission_denied");
+                &&InfrastructureServer.planFor(level).map(InfrastructurePlan::fingerprint).orElse("").equals(publishedBefore),"A normal player commissioned or changed public property");checks.add("owner_permission_denied");
         var command=server.getCommands().getDispatcher();var owner=observer.player.createCommandSourceStack().withPermission(4);
-        require(command.execute("nativeparking clear",owner)==1,"Owner draft reset unavailable");
-        for(var f:List.of(origin,destination)){var e=f.nativeEndpoint();require(command.execute("nativeparking add "+e.service().x()+" "+e.service().z()+" "+e.berth().x()+" "+e.berth().z(),owner)==1,"Actual selected ParkingLot rejected");}
-        require(command.execute("nativeparking review",owner)==1&&command.execute("nativeparking commission "+plan.fingerprint(),owner)==1,"Explicit exact native manifest commission failed");
+        if(!recoveredFresh){
+            require(command.execute("nativeparking clear",owner)==1,"Owner draft reset unavailable");
+            for(var f:List.of(origin,destination)){var e=f.nativeEndpoint();require(command.execute("nativeparking add "+e.service().x()+" "+e.service().z()+" "+e.berth().x()+" "+e.berth().z(),owner)==1,"Actual selected ParkingLot rejected");}
+            require(command.execute("nativeparking review",owner)==1,"Explicit complete native manifest review failed");
+            NativeParkingCommissionCutProbe.arm(level,plan,actor,origin.id(),destination.id(),chunks);
+        }
+        require(command.execute("nativeparking commission "+plan.fingerprint(),owner)==1,"Explicit exact native manifest commission failed");
         require(InfrastructureServer.planFor(level).orElseThrow().fingerprint().equals(plan.fingerprint())&&InfrastructureServer.isReady(level,origin.id())&&InfrastructureServer.isReady(level,destination.id()),"Original endpoint owners were not published ready");
         long capital=CityLifeService.state(server).initialCapital();String economy=CityLifeCodec.encode(CityLifeService.state(server));
         require(command.execute("nativeparking commission "+plan.fingerprint(),owner)==1&&economy.equals(CityLifeCodec.encode(CityLifeService.state(server))),"Repeat commissioning issued public money or changed property");
         require(capital==plan.facilities().stream().map(InfrastructurePlan.Facility::countryId).distinct().count()*1_000_000L,"Original public bootstrap policy changed");
         checks.add("original_parking_commissioned");checks.add("idempotent_public_bootstrap");checks.add("source_binding_and_manifest");
+        require(PlayerGuildFunds.balance(observer.player)==0,"The original pre-funded player account changed before paid proof");
         observer.variables().golds=1000;observer.player.getInventory().clearContent();
         require(PlayerGuildFunds.balance(observer.player)==1000,"Original native funding fixture is not1000 gold");
         var cell=origin.nativeEndpoint().service();var at=new BlockPos(cell.x(),Math.floorDiv(cell.surface16()-1,16)+1,cell.z());var original=level.getBlockState(at);
@@ -490,16 +507,20 @@ public final class NativeParkingTransportProof {
     private static List<Double> coordinates(Vec3 p){return List.of(p.x,p.y,p.z);}
     private static Vec3 vector(JsonArray v){return new Vec3(v.get(0).getAsDouble(),v.get(1).getAsDouble(),v.get(2).getAsDouble());}
     private void finish(Throwable failure){
-        if(finished)return;finished=true;passed=failure==null;
+        if(finished)return;finished=true;Throwable observed=failure;
         try{
-            if(observer!=null){observer.close();observer=null;}
+            try{if(observer!=null){observer.close();observer=null;}}
+            catch(Throwable closeFailure){if(observed==null)observed=closeFailure;else observed.addSuppressed(closeFailure);}
             // The original paid freight body and fixture chunk tickets remain
             // in this disposable world for the real save/reopen. Never discard
             // a ticketed native body or synthesize a replacement for acceptance.
-            if(failure==null)livingTime.put(phase.equals("fresh")?"before_stop":"after_reopen_ticks",liveClock());
-            report(passed?"passed":"failed",failure);
-            if(failure==null)com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_PARKING_TRANSPORT_PASSED phase={} checks={}",phase,checks);
-            else com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_PARKING_TRANSPORT_FAILED",failure);
+            if(observed==null){
+                try{livingTime.put(phase.equals("fresh")?"before_stop":"after_reopen_ticks",liveClock());}
+                catch(Throwable clockFailure){observed=clockFailure;}
+            }
+            passed=observed==null;report(passed?"passed":"failed",observed);
+            if(passed)com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_PARKING_TRANSPORT_PASSED phase={} checks={}",phase,checks);
+            else com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_PARKING_TRANSPORT_FAILED",observed);
         }finally{if(server!=null)server.halt(false);}
     }
     private void report(String status,Throwable failure){
@@ -507,6 +528,8 @@ public final class NativeParkingTransportProof {
             var record=new LinkedHashMap<String,Object>();record.put("schema",1);record.put("status",status);record.put("phase",phase);record.put("source",source);record.put("run_id",runId);record.put("session",session);record.put("process_id",ProcessHandle.current().pid());record.put("started_utc",startedUtc);
             record.put("checks",List.copyOf(checks));record.put("chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());record.put("binding",binding==null?null:bindingData());
             record.put("infrastructure",plan!=null&&InfrastructureServer.planFor(level).isPresent()?infrastructureData():null);record.put("journeys",journeys);record.put("custody",custody);record.put("living_time",livingTime);
+            record.put("commissioning_recovery",commissioningRecovery);
+            record.put("stage",stage);record.put("candidate_count",candidates.size());record.put("endpoint_count",endpoints.size());record.put("observation_attempts",attempts);record.put("cursor",cursor);
             record.put("loaded_owner_sha256",loadedOwners);record.put("offscreen_hold",offscreen);record.put("failure",failure==null?null:failure.toString());
             Files.writeString(directory.resolve("city-parking-"+phase+".json"),JSON.toJson(record));
         }catch(Exception error){throw new IllegalStateException("Cannot preserve actual native parking evidence",error);}

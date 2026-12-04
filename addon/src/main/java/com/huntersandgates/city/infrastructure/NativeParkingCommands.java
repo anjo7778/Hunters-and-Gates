@@ -58,7 +58,13 @@ public final class NativeParkingCommands {
     }
     private static int commission(CommandSourceStack source,String fingerprint){
         try{
-            var plan=NativeParkingCommissioning.draft(source.getLevel(),selection(source));
+            var selected=selection(source);
+            // Drafts are deliberately transient. After a real restart an
+            // owner can re-confirm the same immutable published manifest;
+            // empty selection is never permission to create or extend one.
+            var plan=selected.isEmpty()?InfrastructureServer.planFor(source.getLevel()).filter(InfrastructurePlan::nativePlan)
+                    .orElseThrow(()->new IllegalStateException("Select and review the complete native endpoint manifest first."))
+                    :NativeParkingCommissioning.draft(source.getLevel(),selected);
             var result=NativeParkingCommissioning.commission(source,plan,fingerprint);
             return message(source,result.ok(),result.message());
         }catch(IllegalArgumentException|IllegalStateException unavailable){return message(source,false,unavailable.getMessage());}

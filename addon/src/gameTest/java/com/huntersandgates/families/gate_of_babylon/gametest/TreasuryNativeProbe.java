@@ -36,6 +36,7 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
     private static final int MAX_FAILURE_BYTES=64*1024;
     private static final class Before {float targetHealth;Wolf ally;TreasuryController treasury;Arrow threat;}
     private final Map<LivingEntity,DamageTrace> damageTraces=new IdentityHashMap<>();
+    private final Map<LivingEntity,com.huntersandgates.test.TreasuryRainObservation> rainTraces=new IdentityHashMap<>();
     public String familyId(){return "gate_of_babylon";}
     public boolean supports(PowerCatalog.Ability ability){return ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION);}
     public int maximumObservationTicks(PowerCatalog.Ability ability){return 85;}
@@ -78,14 +79,20 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
             var previous=damageTraces.remove(context.actor());if(previous!=null)previous.close();
             var trace=new DamageTrace(context,before);damageTraces.put(context.actor(),trace);trace.start();
         }
+        if(context.npc()&&context.ability().id().equals("gate_of_babylon_treasury_rain")){
+            var previous=rainTraces.remove(context.actor());if(previous!=null)previous.close();
+            rainTraces.put(context.actor(),com.huntersandgates.test.TreasuryRainObservation.start(context));
+        }
         return before;
     }
     public void cleanup(Context context){
         var trace=damageTraces.remove(context.actor());if(trace!=null)trace.close();
+        var rain=rainTraces.remove(context.actor());if(rain!=null)rain.close();
     }
     public void afterCast(Context context,Object snapshot){
         var before=(Before)snapshot;var found=context.helper().getLevel().getEntitiesOfClass(TreasuryController.class,context.actor().getBoundingBox().inflate(32),c->c.ownedBy(context.actor())&&c.sourceAbility().equals(context.ability().id()));
         context.helper().assertTrue(found.size()==1,"A native paid treasury skill creates one canonical controller");before.treasury=found.getFirst();
+        var rain=rainTraces.get(context.actor());if(rain!=null)rain.controller(before.treasury);
         if(mode(context.ability()).equals("dominion"))blockedOpening(context,before.treasury);
         if(Set.of("shutter","cover","return","rampart").contains(mode(context.ability()))){
             int delay=context.ability().steps().stream().filter(s->s.type()==PowerCatalog.Operator.EXTENSION).findFirst().orElseThrow().integer("charge_ticks",16)+3;

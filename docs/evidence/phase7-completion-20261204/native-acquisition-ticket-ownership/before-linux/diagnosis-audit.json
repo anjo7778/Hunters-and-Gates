@@ -1,0 +1,431 @@
+{
+  "bounded_javap": {
+    "actual_seconds": 1.3,
+    "bytes": 410983,
+    "classes": [
+      "net.solocraft.dungeon.DatapackDungeonGateHandler",
+      "net.solocraft.dungeon.runtime.DungeonRuntimeGenerator",
+      "net.solocraft.dungeon.runtime.DungeonEncounterRuntime",
+      "net.solocraft.util.PlayerEntryGenerationGuard"
+    ],
+    "exit_code": 0,
+    "max_heap": "64m",
+    "path": "/workspace/scratch/72d8675a9424/phase7-npc-spawn-proof/native-dungeon-ticket-lifecycle.javap.txt",
+    "process_timeout_seconds": 45,
+    "sha256": "25dd1c0e10b7896ed78cf46accd90f2c0be4df94962dc8f4a768651804b82353"
+  },
+  "established_failure": "Only original native Java object identity is false. The genuine spawned object was removed UNLOADED_TO_CHUNK and the same UUID rejoined from disk; full health, original position/bounds and all provenance tags match. No incoming/applied damage and no protocol challenge occurred before the failed assertion.",
+  "existing_ticket_source_findings": [
+    "Base force() uses global forced-chunk flags only after actual entry and readyForBoss() completes.",
+    "NPC navigation release already retains the full known lair footprint; no evidence that this loop evicted the boss chunk.",
+    "No direct chunk ticket/global-force method references were found in the inspected SLR dungeon lifecycle methods or full SLR/SLHS class constant scans. Shared global-force removal by donor is NOT established.",
+    "Pinned native ServerLevel.setChunkForced(true) can synchronously call getChunk. ServerChunkCache.addRegionTicket delegates to DistanceManager trackers without a synchronous chunk read."
+  ],
+  "linux_timeline": [
+    {
+      "entity_tick": 0,
+      "event": "genuine native spawnExact join",
+      "world_tick": 60
+    },
+    {
+      "event": "original object removed",
+      "reason": "UNLOADED_TO_CHUNK",
+      "world_tick": "not retained"
+    },
+    {
+      "entity_tick": 0,
+      "event": "same UUID native disk reload as a distinct object",
+      "world_tick": 107
+    },
+    {
+      "entity_tick": 12,
+      "event": "original eight-way assertion",
+      "failed_operands": [
+        "original_native_body"
+      ],
+      "world_tick": 119
+    }
+  ],
+  "native_or_gradle_run": false,
+  "observations": {
+    "linux_failed": {
+      "directory": "/workspace/scratch/72d8675a9424/phase7_ci_audit/333af9f/15894388114/npc-aegis-acquisition",
+      "input_hashes": {
+        "client-protocol-diagnostic.json": "b4cc06473d585062951d7b8a432cf1059e72de3a48630c070bc9a4db34f25de3",
+        "diagnostics.json": "2782d4610d8bd995a2965ef8dafcb3b1a018f40343f8da82b0c7be2106537ad9",
+        "native.xml": "ba69dad5ad6b42250827b9d511af4207a01fd09b8b09406dd846987b2c32db23",
+        "source-manifest.json": "1b2df7530ef7a805efd34c239f864fd4d4dd3cb3447573c19c9d12e7b3a546e4",
+        "spawn-diagnostic.json": "abac58f212f33adac91ff032350926dc305ff5b863bd9eaf7dc5dc1a36da8c4c"
+      },
+      "protocol": {
+        "fixture_stage": 3,
+        "fresh_world_run": "43da2ba1-323b-4d00-a057-e99a4a4a73d3",
+        "keep_alive": {
+          "exchanges": [],
+          "exercised": false,
+          "history_truncated": false,
+          "observed_challenges": 0,
+          "responses_sent": 0
+        },
+        "schema": 1,
+        "status": "diagnostic_only",
+        "world_directory": "gametest-npc-aegis-acquisition"
+      },
+      "source_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+      "spawn": {
+        "applied_damage": [],
+        "applied_damage_count": 0,
+        "checks": {
+          "alive": true,
+          "encounter": true,
+          "full_health": true,
+          "inside_lair": true,
+          "instance": true,
+          "marker": true,
+          "original_native_body": false,
+          "runtime_spawn": true
+        },
+        "current": {
+          "alive": true,
+          "bounds": [
+            4068.4063370227814,
+            99.0,
+            4041.4063370227814,
+            4072.5936629772186,
+            105.76414203643799,
+            4045.5936629772186
+          ],
+          "dungeon_tick": 119,
+          "encounter_tag": "r9:boss:boss_wave",
+          "entity_tick": 12,
+          "fixture_stage": 3,
+          "health": 5683.44,
+          "home_tick": 119,
+          "instance_tag": "a5ad1e2e-e0e3-49ac-96f1-f77e3d9853f6",
+          "last_damage_type": "none",
+          "marker_tag": "boss_spawn_0",
+          "max_health": 5683.44,
+          "no_ai": true,
+          "position": [
+            4070.5,
+            99.0,
+            4043.5
+          ],
+          "removal_reason": "null",
+          "removed": false,
+          "runtime_spawn": true,
+          "type": "slrdungeons:that_which_made_them",
+          "uuid": "2118de96-3fa0-4e09-853a-f15a6ccaeec3"
+        },
+        "current_body_loaded": true,
+        "expected_encounter": "r9:boss:boss_wave",
+        "expected_instance": "a5ad1e2e-e0e3-49ac-96f1-f77e3d9853f6",
+        "expected_marker": "boss_spawn_0",
+        "first_applied_damage_stack": [],
+        "fixture_attacks": 0,
+        "fixture_native_damage": 0.0,
+        "fixture_native_hits": 0,
+        "fresh_world_run": "43da2ba1-323b-4d00-a057-e99a4a4a73d3",
+        "history_truncated": false,
+        "incoming": [],
+        "incoming_count": 0,
+        "join_count": 2,
+        "joins": [
+          {
+            "alive": true,
+            "bounds": [
+              4068.4063370227814,
+              99.0,
+              4041.4063370227814,
+              4072.5936629772186,
+              105.76414203643799,
+              4045.5936629772186
+            ],
+            "dungeon_tick": 60,
+            "encounter_tag": "r9:boss:boss_wave",
+            "entity_tick": 0,
+            "fixture_stage": 2,
+            "health": 5683.44,
+            "home_tick": 60,
+            "instance_tag": "a5ad1e2e-e0e3-49ac-96f1-f77e3d9853f6",
+            "last_damage_type": "none",
+            "loaded_from_disk": false,
+            "marker_tag": "boss_spawn_0",
+            "max_health": 5683.44,
+            "native_spawn_stack": true,
+            "no_ai": false,
+            "position": [
+              4070.5,
+              99.0,
+              4043.5
+            ],
+            "removal_reason": "null",
+            "removed": false,
+            "runtime_spawn": true,
+            "type": "slrdungeons:that_which_made_them",
+            "uuid": "2118de96-3fa0-4e09-853a-f15a6ccaeec3"
+          },
+          {
+            "alive": true,
+            "bounds": [
+              4068.4063370227814,
+              99.0,
+              4041.4063370227814,
+              4072.5936629772186,
+              105.76414203643799,
+              4045.5936629772186
+            ],
+            "dungeon_tick": 107,
+            "encounter_tag": "r9:boss:boss_wave",
+            "entity_tick": 0,
+            "fixture_stage": 2,
+            "health": 5683.44,
+            "home_tick": 107,
+            "instance_tag": "a5ad1e2e-e0e3-49ac-96f1-f77e3d9853f6",
+            "last_damage_type": "none",
+            "loaded_from_disk": true,
+            "marker_tag": "boss_spawn_0",
+            "max_health": 5683.44,
+            "native_spawn_stack": false,
+            "no_ai": false,
+            "position": [
+              4070.5,
+              99.0,
+              4043.5
+            ],
+            "removal_reason": "null",
+            "removed": false,
+            "runtime_spawn": true,
+            "type": "slrdungeons:that_which_made_them",
+            "uuid": "2118de96-3fa0-4e09-853a-f15a6ccaeec3"
+          }
+        ],
+        "lair_max": [
+          4085,
+          109,
+          4065
+        ],
+        "lair_min": [
+          4055,
+          96,
+          4035
+        ],
+        "marker_position": [
+          4070,
+          99,
+          4043
+        ],
+        "observed_native_bodies": [
+          {
+            "removal_reason": "UNLOADED_TO_CHUNK",
+            "removed": true,
+            "same_object_as_current": false,
+            "uuid": "2118de96-3fa0-4e09-853a-f15a6ccaeec3"
+          }
+        ],
+        "omitted_history": {
+          "applied_damage": 0,
+          "first_damage_stack_frames": 0,
+          "incoming": 0,
+          "joins": 0
+        },
+        "schema": 1,
+        "status": "diagnostic_only",
+        "world_directory": "gametest-npc-aegis-acquisition"
+      },
+      "verified_receipts": [
+        "native.xml",
+        "spawn-diagnostic.json",
+        "client-protocol-diagnostic.json",
+        "fresh-world.marker",
+        "source-manifest.json"
+      ]
+    },
+    "windows_passed": {
+      "directory": "/workspace/scratch/72d8675a9424/phase7_ci_audit/333af9f/15894639812/npc-aegis-acquisition",
+      "input_hashes": {
+        "client-protocol-diagnostic.json": "aba94a18bf29cd25eefffb5dfdadd1cb9a303601490bbe5724a366e3a2821c7a",
+        "diagnostics.json": "0d3c28bd1e58b19d7fad183531945bbbce518ae34e62d814d5c06cef760552a7",
+        "native.xml": "17ce1da0e15b90a1bdeb15bdddbb78e724a0ff03f218f28f2340e71985dee4a3",
+        "source-manifest.json": "024765fa6ce8ba0b11ec01145eefb2844cc9bd807563f7748316d81cd60f351d",
+        "spawn-diagnostic.json": "2ec8537ffde36e0c4a6b9ea59883fb349ee0452c607c47b2b5cca052b26a971a"
+      },
+      "protocol": {
+        "fixture_stage": 5,
+        "fresh_world_run": "82f5962f-3a5c-4782-855d-fe5cab890d64",
+        "keep_alive": {
+          "exchanges": [
+            {
+              "challenge_id": 1029369,
+              "connected_after": true,
+              "observed_millis": 1029370,
+              "responded_millis": 1029370,
+              "response_id": 1029369,
+              "same_listener_after": true,
+              "unhandled_inbound": false,
+              "world_tick": 1616
+            }
+          ],
+          "exercised": true,
+          "history_truncated": false,
+          "observed_challenges": 1,
+          "responses_sent": 1
+        },
+        "schema": 1,
+        "status": "diagnostic_only",
+        "world_directory": "gametest-npc-aegis-acquisition"
+      },
+      "source_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+      "spawn": {
+        "applied_damage": [],
+        "applied_damage_count": 0,
+        "checks": {
+          "alive": true,
+          "encounter": true,
+          "full_health": true,
+          "inside_lair": true,
+          "instance": true,
+          "marker": true,
+          "original_native_body": true,
+          "runtime_spawn": true
+        },
+        "current": {
+          "alive": true,
+          "bounds": [
+            4152.392729759216,
+            99.0,
+            4246.392729759216,
+            4156.607270240784,
+            105.80810356140137,
+            4250.607270240784
+          ],
+          "dungeon_tick": 141,
+          "encounter_tag": "r10:boss:boss_wave",
+          "entity_tick": 56,
+          "fixture_stage": 3,
+          "health": 5683.44,
+          "home_tick": 141,
+          "instance_tag": "3d4d2204-75d3-4d45-a01c-e39de05a03b6",
+          "last_damage_type": "none",
+          "marker_tag": "boss_spawn_0",
+          "max_health": 5683.44,
+          "no_ai": true,
+          "position": [
+            4154.5,
+            99.0,
+            4248.5
+          ],
+          "removal_reason": "null",
+          "removed": false,
+          "runtime_spawn": true,
+          "type": "slrdungeons:that_which_made_them",
+          "uuid": "02dba612-a331-49fb-809a-612e866b60f2"
+        },
+        "current_body_loaded": true,
+        "expected_encounter": "r10:boss:boss_wave",
+        "expected_instance": "3d4d2204-75d3-4d45-a01c-e39de05a03b6",
+        "expected_marker": "boss_spawn_0",
+        "first_applied_damage_stack": [],
+        "fixture_attacks": 0,
+        "fixture_native_damage": 0.0,
+        "fixture_native_hits": 0,
+        "fresh_world_run": "82f5962f-3a5c-4782-855d-fe5cab890d64",
+        "history_truncated": false,
+        "incoming": [],
+        "incoming_count": 0,
+        "join_count": 1,
+        "joins": [
+          {
+            "alive": true,
+            "bounds": [
+              4152.392729759216,
+              99.0,
+              4246.392729759216,
+              4156.607270240784,
+              105.80810356140137,
+              4250.607270240784
+            ],
+            "dungeon_tick": 80,
+            "encounter_tag": "r10:boss:boss_wave",
+            "entity_tick": 0,
+            "fixture_stage": 2,
+            "health": 5683.44,
+            "home_tick": 80,
+            "instance_tag": "3d4d2204-75d3-4d45-a01c-e39de05a03b6",
+            "last_damage_type": "none",
+            "loaded_from_disk": false,
+            "marker_tag": "boss_spawn_0",
+            "max_health": 5683.44,
+            "native_spawn_stack": true,
+            "no_ai": false,
+            "position": [
+              4154.5,
+              99.0,
+              4248.5
+            ],
+            "removal_reason": "null",
+            "removed": false,
+            "runtime_spawn": true,
+            "type": "slrdungeons:that_which_made_them",
+            "uuid": "02dba612-a331-49fb-809a-612e866b60f2"
+          }
+        ],
+        "lair_max": [
+          4162,
+          109,
+          4263
+        ],
+        "lair_min": [
+          4132,
+          96,
+          4233
+        ],
+        "marker_position": [
+          4154,
+          99,
+          4248
+        ],
+        "observed_native_bodies": [
+          {
+            "removal_reason": "null",
+            "removed": false,
+            "same_object_as_current": true,
+            "uuid": "02dba612-a331-49fb-809a-612e866b60f2"
+          }
+        ],
+        "omitted_history": {
+          "applied_damage": 0,
+          "first_damage_stack_frames": 0,
+          "incoming": 0,
+          "joins": 0
+        },
+        "schema": 1,
+        "status": "diagnostic_only",
+        "world_directory": "gametest-npc-aegis-acquisition"
+      },
+      "verified_receipts": [
+        "native.xml",
+        "evidence.json",
+        "spawn-diagnostic.json",
+        "client-protocol-diagnostic.json",
+        "fresh-world.marker",
+        "source-manifest.json",
+        "native-data/npc-aegis-acquired-inventory.nbt",
+        "native-data/npc-aegis-funded-escrow.nbt",
+        "native-data/npc-aegis-restored-escrow.nbt",
+        "native-data/npc-aegis-restored-ledger.dat",
+        "native-data/huntersgates_unique_aegis.dat"
+      ]
+    }
+  },
+  "pinned_donor": {
+    "bytes": 42573194,
+    "path": "/workspace/scratch/72d8675a9424/phase7/addon/.runtime-libs/SLR1.3.3.jar",
+    "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+  },
+  "proposal_status": "Parent review pending. No repository source changes. Preserve exact-object assertion; do not accept reload by UUID or repair boss state.",
+  "schema": 1,
+  "scope": "Exact-source fresh Linux original-body reload failure, with same-source Windows control; this does not retroactively identify the olderbc1 composite failure",
+  "source_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "source_tree": "118f56778dcdcac7e4f563658ba87e66811acabf"
+}

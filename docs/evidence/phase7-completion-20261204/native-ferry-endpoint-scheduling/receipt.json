@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "status": "local_controls_passed_rendered_acceptance_pending",
+  "source_base_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "source_base_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "failing_original_tested_merge": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "failing_original_artifact": 15898289158,
+  "failing_original_zip_sha256": "bf44e1a9236e74b0680fc92817ae5043e3e1a98435b3222f0b43d9b2fe9662c1",
+  "sources": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "file": "source/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "sha256": "1f72d02f900e70b58451f1c0f9bd686800c983b3249901f890e5c21cb0f7f88d",
+      "bytes": 126351
+    },
+    "addon/src/testSupport/java/com/huntersandgates/test/client/EndpointChunkExploration.java": {
+      "file": "source/addon/src/testSupport/java/com/huntersandgates/test/client/EndpointChunkExploration.java",
+      "sha256": "4d7da49380424f810fd21896705a12d1b6b9446f3879d86335e034a0b493cc78",
+      "bytes": 7163
+    },
+    "addon/src/test/java/com/huntersandgates/test/client/EndpointChunkExplorationTest.java": {
+      "file": "source/addon/src/test/java/com/huntersandgates/test/client/EndpointChunkExplorationTest.java",
+      "sha256": "ab773cc5e9ab820185bb1bba98c9abe2b6d9bd02983a305eabae26ae93ee4ae4",
+      "bytes": 12534
+    }
+  },
+  "unchanged_limits": {
+    "step_millis": 240000,
+    "fixture_total_millis": 2700000,
+    "ci_process_minutes": 35,
+    "global_endpoint_request_limit": 1024
+  },
+  "scheduler": {
+    "maximum_inflight": 2,
+    "per_endpoint_inflight": 1,
+    "expected_seed70_unique_union": 24,
+    "same_original_footprint": true,
+    "native_full_result_required": true,
+    "shared_native_future_cancellation": false
+  },
+  "verification": {
+    "command_file": "compile-and-controls.sh",
+    "log_file": "compile-and-controls.log",
+    "result_file": "compile-and-controls-result.json",
+    "xml_file": "endpoint-controls.xml",
+    "process_exit": 0,
+    "gradle_seconds": 23,
+    "unit_cases": 9,
+    "unit_seconds": "0.141",
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "linked_holders": 251,
+    "compiled_class_files": 26,
+    "tasks": {
+      "compileClientTestJava": "executed",
+      "compileGameTestJava": "UP-TO-DATE",
+      "verifyGameTestRuntimeIsolation": "executed",
+      "compileTestJava": "executed",
+      "test": "executed"
+    }
+  },
+  "independent_review": {
+    "native_adapter": "phase7_ci_audit and phase7_road_fix: no blocking finding at exact frozen hashes",
+    "pure_helper": "phase7_ferry_fix and phase7_ci_audit: no blocking finding at exact frozen hashes"
+  },
+  "limitations": [
+    "No local native or rendered ferry run was performed.",
+    "The current original failure precedes platform readiness; it cannot establish a platform-readiness regression.",
+    "Observed serial scheduling consumed the original deadline; no deadlock or premature native ticket-release defect was demonstrated.",
+    "Two in-flight native requests may change peak terrain residency and scheduling.",
+    "Full original same-source rendered coastal and journey acceptance remains required.",
+    "The new sources are uncommitted local candidates based on the recorded base, not a released addon or activated pack."
+  ]
+}

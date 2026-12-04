@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "scope": "Focused native diagnostics for proposed test-fixture corrections; not final source acceptance",
+  "created_utc": "2026-12-04T22:57:02.707572+00:00",
+  "base_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java": {
+      "sha256": "faf0312c75fe4dc9deb4570ddfc1e9f91b8f054dbd7fe71c55b4b2f3aafd7d7b",
+      "bytes": 255134
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+      "sha256": "3a23084dfc2d86627fd3760e334473ab10b60cd010028f05a8e8573e11b5ff00",
+      "bytes": 74464
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+      "sha256": "53c07bb3a02628af490b7611f9204f716ce8eca665c6b1ff8ce8650a235a7b89",
+      "bytes": 78829
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests.java": {
+      "sha256": "60f6a7753cd2f4f41237f4e57ffebc7fb36d0d640b560a49c3680590c0f0e92b",
+      "bytes": 12159
+    },
+    "addon/build.gradle": {
+      "sha256": "c9282d7d4b99c8323d2d30e3b390cc4ef23343f71f59fcf54e16be537b687f0c",
+      "bytes": 71961
+    },
+    "tools/collect_addon_results.py": {
+      "sha256": "9bf956e418a2d133b12566de0803f4d55db796520071c25e225cd18c397a1674",
+      "bytes": 12495
+    },
+    "tests/test_society_evidence.py": {
+      "sha256": "3607879835e5800cac8ebd817dc91518e63e3f422c2adcaabfd48c5fa83117c6",
+      "bytes": 17829
+    },
+    ".github/workflows/modern-world.yml": {
+      "sha256": "7ad72f379c6e453051f144efcd49489ea1b918d0df30e23795aa73d667fd7cc5",
+      "bytes": 15817
+    },
+    ".github/workflows/phase6-workshop-preflight.yml": {
+      "sha256": "9c0ae1a7bdab5476ce9208cbcdac02ef640ffeac3a2ed390548927015bd00eb0",
+      "bytes": 18929
+    }
+  },
+  "tracked_patch_sha256": "465d5616d917cb5433c10554a544d2933c819a5b9f69095e840d7a2e5e460bd4",
+  "native_bounds": {
+    "fuel_idle_ticks": 25,
+    "fuel_timeout_ticks": 160,
+    "acquisition_owned_chunks": 16
+  },
+  "source_status": "uncommitted reviewed corrections",
+  "initial_compile": {
+    "status": "failed",
+    "reason": "Three test-only direct references to package-private Lot.workshopFor; corrected by read-only reflection",
+    "log": "compile-initial.log",
+    "initial_source": "source-initial.json"
+  }
+}

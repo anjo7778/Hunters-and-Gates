@@ -1,0 +1,262 @@
+{
+  "published_head": "333af9fc5f147b9323441d98324437d46d007d69",
+  "published_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "acceptance_test_merge": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "test_merge_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "scope_note": "These hosted results precede unpublished NPC region-ticket, phase-aware fuel, and subsequent coastal follow-up corrections.",
+  "workflow_run": 47433144412,
+  "job": 145391372177,
+  "workflow_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391372177",
+  "artifact": 15899102248,
+  "artifact_sha256": "2c6aa8adb1e0e8d9b4dd790bb8e638d0e145c877c560ceffbfb911032be095fe",
+  "artifact_bytes": 276762,
+  "preserved_files": [
+    {
+      "path": "original-native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899102248,
+        "member": "full-native.xml"
+      },
+      "original_bytes": 135564,
+      "original_sha256": "35aa2617f83b855cf38dd305624216f2a74d4ca04b1549e03134264344447363",
+      "stored_bytes": 135564,
+      "stored_sha256": "35aa2617f83b855cf38dd305624216f2a74d4ca04b1549e03134264344447363",
+      "encoding": "original"
+    },
+    {
+      "path": "original-native.log.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899102248,
+        "member": "full-latest.log.gz"
+      },
+      "original_bytes": 369468,
+      "original_sha256": "3db930e5d1f4493ef0a19d58c7df4a01f45a38944021a9f94cdc0591693fe49b",
+      "stored_bytes": 369468,
+      "stored_sha256": "3db930e5d1f4493ef0a19d58c7df4a01f45a38944021a9f94cdc0591693fe49b",
+      "encoding": "original"
+    },
+    {
+      "path": "original-source.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899102248,
+        "member": "source.json"
+      },
+      "original_bytes": 167,
+      "original_sha256": "fb41b62640d12c2a8627abd1d65828ba98b424d6fba0b307bbae01a783acf870",
+      "stored_bytes": 167,
+      "stored_sha256": "fb41b62640d12c2a8627abd1d65828ba98b424d6fba0b307bbae01a783acf870",
+      "encoding": "original"
+    },
+    {
+      "path": "original-server-logs.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899102248,
+        "member": "server-logs.json"
+      },
+      "original_bytes": 396,
+      "original_sha256": "5721355f639f28f43093586848c25ed96924ee8130c762cdf8923cef805b9359",
+      "stored_bytes": 396,
+      "stored_sha256": "5721355f639f28f43093586848c25ed96924ee8130c762cdf8923cef805b9359",
+      "encoding": "original"
+    },
+    {
+      "path": "original-weapon-funds-retention.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899102248,
+        "member": "weapon-funds-retention.json"
+      },
+      "original_bytes": 1305,
+      "original_sha256": "ef95959771952160342836be87e53b0453e503154c158bee149e11005b842c41",
+      "stored_bytes": 1305,
+      "stored_sha256": "ef95959771952160342836be87e53b0453e503154c158bee149e11005b842c41",
+      "encoding": "original"
+    },
+    {
+      "path": "original-weapon-funds-observations.log.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899102248,
+        "member": "full-weapon-funds-observations.log"
+      },
+      "original_bytes": 74185,
+      "original_sha256": "f24556175fe6a829b87c4b2d0895484e26de10823b21f854d4e00f17f7ed75e4",
+      "stored_bytes": 2152,
+      "stored_sha256": "4e3515c9a1214dca918cec7a11444eacdc62870ac72dee25ba4334a2ab1d0035",
+      "encoding": "gzip"
+    },
+    {
+      "path": "original-coarse-survey-cost.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899102248,
+        "member": "full-coarse-survey-cost.json"
+      },
+      "original_bytes": 1066,
+      "original_sha256": "d5b2cfd909de7d01398f6b75d2eff97c6ad7467f53b18592d5f24f594b4da262",
+      "stored_bytes": 1066,
+      "stored_sha256": "d5b2cfd909de7d01398f6b75d2eff97c6ad7467f53b18592d5f24f594b4da262",
+      "encoding": "original"
+    },
+    {
+      "path": "original-terrain-cost.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899102248,
+        "member": "full-terrain-cost.json"
+      },
+      "original_bytes": 301,
+      "original_sha256": "5929279bb61ab0b046cf2f06126abedf978a79b6e194a17b870ba5a807d1b335",
+      "stored_bytes": 301,
+      "stored_sha256": "5929279bb61ab0b046cf2f06126abedf978a79b6e194a17b870ba5a807d1b335",
+      "encoding": "original"
+    },
+    {
+      "path": "original-EntityDepartureGameTests.java.gz",
+      "source": {
+        "kind": "exact_published_git_source",
+        "commit": "333af9fc5f147b9323441d98324437d46d007d69",
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java"
+      },
+      "original_bytes": 11686,
+      "original_sha256": "4250f11a08bae649641cb8bc5bf7c535c978a80a8c996a6cd2b5149531997a68",
+      "stored_bytes": 3141,
+      "stored_sha256": "f6b458d75f6d5ef88d1a5b02436f90c11d2a03eb396d5c747b0ffee2c215c701",
+      "encoding": "gzip"
+    }
+  ],
+  "native_tests": 1129,
+  "native_passed": 1128,
+  "native_failed": 1,
+  "native_skipped": 0,
+  "native_failures": [
+    {
+      "class": "huntersgates:formation_arena",
+      "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+      "time": "0.007",
+      "details": [
+        {
+          "type": "failure",
+          "attributes": {
+            "message": "(11292095, -60, -4735146) Safe departure restores only the owned return, grants no health and preserves other section occupants"
+          },
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "failure_recorded_at": "2026-12-04T23:05:04.801Z",
+  "source_assertion": {
+    "file": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+    "line": 102,
+    "native_delay_ticks": 1,
+    "timeout_ticks": 100,
+    "batch": "native_entity_departure",
+    "combined_predicates": [
+      "returned actor distanceToSqr(destination) < 0.001",
+      "saved huntersgates:tournament_return tag absent",
+      "no pending EntityDepartureCleanup",
+      "actor current health <= pre-departure health snapshot",
+      "neither witness Entity isRemoved"
+    ],
+    "actual_individual_operands": "Not recorded in the original XML/log. The failing predicate and cause are unknown."
+  },
+  "decoded_log": {
+    "profile": "full",
+    "source": "addon/build/gametest-world/logs/latest.log",
+    "archive": "full-latest.log.gz",
+    "original_bytes": 28821987,
+    "original_sha256": "20a317414af87ecdd2df5ff9c18f3b205005e2852f975c09d5e2a4d7fee8eb23",
+    "compressed_bytes": 369468
+  },
+  "paid_melee": {
+    "paid_melee": [
+      {
+        "name": "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+        "time": "0.087",
+        "passed": true
+      },
+      {
+        "name": "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+        "time": "0.122",
+        "passed": true
+      },
+      {
+        "name": "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+        "time": "0.939",
+        "passed": true
+      },
+      {
+        "name": "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+        "time": "0.105",
+        "passed": true
+      },
+      {
+        "name": "nativefighterusespaidwornpolearmthroughnativemelee",
+        "time": "0.069",
+        "passed": true
+      },
+      {
+        "name": "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+        "time": "0.1",
+        "passed": true
+      },
+      {
+        "name": "nativetankerusespaidwornpolearmthroughnativemelee",
+        "time": "0.167",
+        "passed": true
+      },
+      {
+        "name": "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+        "time": "0.294",
+        "passed": true
+      },
+      {
+        "name": "nativefighterusespaidwornkatanathroughnativemelee",
+        "time": "0.096",
+        "passed": true
+      },
+      {
+        "name": "nativefighterusespaidwornhighkatanawithoutrankgrant",
+        "time": "0.061",
+        "passed": true
+      },
+      {
+        "name": "nativetankerusespaidwornkatanathroughnativemelee",
+        "time": "0.152",
+        "passed": true
+      },
+      {
+        "name": "nativetankerusespaidwornhighkatanawithoutrankgrant",
+        "time": "0.244",
+        "passed": true
+      },
+      {
+        "name": "nativefighterusespaidwornmacethroughnativemelee",
+        "time": "0.09",
+        "passed": true
+      },
+      {
+        "name": "nativefighterusespaidwornwarhammerwithoutrankgrant",
+        "time": "0.069",
+        "passed": true
+      },
+      {
+        "name": "nativetankerusespaidwornmacethroughnativemelee",
+        "time": "0.152",
+        "passed": true
+      },
+      {
+        "name": "nativetankerusespaidwornwarhammerwithoutrankgrant",
+        "time": "0.106",
+        "passed": true
+      }
+    ],
+    "original_native_fuel_passed": true,
+    "native_xml_sha256": "35aa2617f83b855cf38dd305624216f2a74d4ca04b1549e03134264344447363"
+  }
+}

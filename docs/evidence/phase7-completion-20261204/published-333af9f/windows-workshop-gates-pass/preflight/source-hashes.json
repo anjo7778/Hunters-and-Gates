@@ -1,0 +1,35 @@
+{
+  "original_member": "npc-aegis-acquisition/source-manifest.json",
+  "original_manifest_sha256": "024765fa6ce8ba0b11ec01145eefb2844cc9bd807563f7748316d81cd60f351d",
+  "runtime_profile": "pack-cities-transport-society-no-tacz",
+  "source_files_total": 2993,
+  "compiled_files_total": 3317,
+  "selected_source_hashes": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java": "c5534994a80e27c5b06aef68bd251dd299959029a840d16dd285c6597c6d3c4d",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "4d763aafe3a2150bfab9ff8493188304c50c498f3356e0be8734baf375996af5",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "27ed6c304792ba9d0c2f03ecbfc55ae9d4f66fb0565f10905c7d41dc9f065df2",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.java": "e49ab3882735596994b66755fa47451e5423af75d601104db7c591dd2ba63f57",
+    "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopFuelTransfer.java": "d5e607d19087ba9472c36fe7349974ba0eaf8e4e1a354e66bac6bd9fb02e9f0a",
+    "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopScheduler.java": "a0f55c70a7ceee4ba9f688140e03c13478f90da7f9b1931a06ddcd1a8719c051"
+  },
+  "selected_compiled_hashes": {
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyCommerceGameTests$Fixture.class": "fa266cb7a636e9e2f051a4dd3940f22aef77bad3d62f2012754e307303160808",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyCommerceGameTests.class": "3761962d17cd8a1862051840403e02897441820dc1c5aeb9d82d9e6f8e076a37",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$1.class": "7519f3adf7415c8ffd4831f71150948dd112a48219b65e9aec707656da900f60",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Cleanup.class": "c9a4aec4eac6bd2f50ce903b62fd34c4526644485fe5fd2877d9feb4b7b7aa46",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Fixture.class": "7ae9cb3f6ad8c7c5c3e4fb533a32bfc82064abc7fed24a03b6b5eb0b6b5f1256",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.class": "c96646b749d23479e0d40f769e8baf579fcdc470c04dfb8ba98c83e98b5b138e",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$1.class": "33d358ed5dcead0e5bb0eacbb68920f466ddbcc27453db849c39016c61719138",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class": "89f8e048d81b1f948f83dea099bed20d77551f373555b6acf08544074437fdf3",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class": "9e0c37a24c102f630084e1d9a8cb48b1bcb7b97937deb4ee93d7e3a3538dd0e3",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class": "e267b90647cce6558996c8f8c7938ad63f671e38014eed007e6b4df6f1ba13b8",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests$1.class": "389fa55164beeb693bf3a4485a4b63c1dc2e36fc6653893dd30d33edbbe5e4c2",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests$Fixture.class": "df5685f1e3958d57eaaa60576e9053add2364251ac021675d4cb75b5a6d0ba07",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.class": "269325e4d5905c941cdd5188f49c7010145a415b585e879b1a7539d51d5e7e96",
+    "addon/build/classes/java/main/com/huntersandgates/society/commerce/WorkshopFuelTransfer.class": "568c6b31faaf9a6d27a3a92742d4e9ea5134787e64c027ffa3085da06cf02d69",
+    "addon/build/classes/java/main/com/huntersandgates/society/commerce/WorkshopScheduler$1.class": "35d17a717b020315e78a6a2ae11b3c845c9ddac00c4a4134465b71400d37ea50",
+    "addon/build/classes/java/main/com/huntersandgates/society/commerce/WorkshopScheduler$Queue.class": "c17ae5ca103b69e50b71a230f1cdd225e5a701086606d8ba3ba16f7a11042dae",
+    "addon/build/classes/java/main/com/huntersandgates/society/commerce/WorkshopScheduler.class": "2ce52dacb9b206318bd0982304316cee9b1a63d682eddb21220ba003d385b96b"
+  },
+  "complete_original_manifest_retained_in_verified_zip": true
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only",
+  "world_directory": "gametest-npc-aegis-acquisition",
+  "fresh_world_run": "82f5962f-3a5c-4782-855d-fe5cab890d64",
+  "fixture_stage": 5,
+  "keep_alive": {
+    "exchanges": [
+      {
+        "responded_millis": 1029370,
+        "unhandled_inbound": false,
+        "observed_millis": 1029370,
+        "same_listener_after": true,
+        "world_tick": 1616,
+        "response_id": 1029369,
+        "challenge_id": 1029369,
+        "connected_after": true
+      }
+    ],
+    "history_truncated": false,
+    "responses_sent": 1,
+    "observed_challenges": 1,
+    "exercised": true
+  }
+}

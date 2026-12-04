@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "status": "original_failure_evidence",
+  "source_head": "333af9fc5f147b9323441d98324437d46d007d69",
+  "source_merge": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "source_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "workflow_run_id": 47433144412,
+  "job_id": 145391371739,
+  "artifact_id": 15898289158,
+  "artifact_zip_bytes": 101998,
+  "artifact_zip_sha256": "bf44e1a9236e74b0680fc92817ae5043e3e1a98435b3222f0b43d9b2fe9662c1",
+  "original_members": {
+    "result.json": {
+      "preserved_file": "result.json.gz",
+      "original_bytes": 24280,
+      "original_sha256": "2ae8c1c5426a2af6fedc6e947cb8bf05cab04e96736431fc5a4aaf23da5fcf12",
+      "preserved_bytes": 4619,
+      "preserved_sha256": "4bc10c1a1edb4b95c0be43e0f98139e3701ad7e53d3e4c094acb1ae643bffd77"
+    },
+    "diagnostic-latest.log.txt": {
+      "preserved_file": "diagnostic-latest.log.txt.gz",
+      "original_bytes": 262086,
+      "original_sha256": "09b118bde4c4705866cf8ff801d42b680e089371883a36c35d3f02ef81764a45",
+      "preserved_bytes": 24238,
+      "preserved_sha256": "5c737b63d8ae199d11ad46bfb52b8ccb967181bc25699b68ac50d0018a812fe9"
+    },
+    "diagnostic-watchdog-modern-smoke.txt": {
+      "preserved_file": "diagnostic-watchdog-modern-smoke.txt.gz",
+      "original_bytes": 26668,
+      "original_sha256": "48d6a7b8292a158fcc204e1bf809f69e66a8d9b923cd7857a975c75d675864aa",
+      "preserved_bytes": 3568,
+      "preserved_sha256": "2a97cd6f4a6e226a253379752a64302dd99cb50d8b6450e10e3b0f1227ac5167"
+    },
+    "creation.png": {
+      "preserved_file": "creation.png",
+      "original_bytes": 97180,
+      "original_sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d",
+      "preserved_bytes": 97180,
+      "preserved_sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d"
+    }
+  },
+  "source_hashes_from_exact_published_head": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "bytes": 114128,
+      "sha256": "bd4706865810c2bfc9ad711931e3b159b97e0ee779ca8aa4dde7ee82639fbb74"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": {
+      "bytes": 57875,
+      "sha256": "30cd2dd9cd1b9706d7a8cc1611c6815e201667f54485466b383200770cd896a4"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": {
+      "bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917"
+    }
+  },
+  "failure": {
+    "status": "failed",
+    "recorded_at": "2026-12-04T22:54:52.200171827Z",
+    "current_step": "explore only coastal_ferry endpoint footprints",
+    "error": "Disposable city fixture watchdog: step deadline exceeded",
+    "watchdog": {
+      "reason": "step",
+      "step_sequence": 26,
+      "step_elapsed_ms": 240041,
+      "total_elapsed_ms": 386765,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 2700000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "completed_checks": 26,
+    "screenshots": 1,
+    "journey_receipts": 0
+  },
+  "actual_endpoint_completions": [
+    {
+      "line": "[04Dec2026 22:52:57.832] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[182, -109] nativeTicks=2513 elapsedMillis=125608 explicitRequests=1",
+      "chunk": [
+        182,
+        -109
+      ],
+      "native_ticks": 2513,
+      "elapsed_millis": 125608,
+      "explicit_requests": 1
+    },
+    {
+      "line": "[04Dec2026 22:52:59.172] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[183, -109] nativeTicks=21 elapsedMillis=1050 explicitRequests=2",
+      "chunk": [
+        183,
+        -109
+      ],
+      "native_ticks": 21,
+      "elapsed_millis": 1050,
+      "explicit_requests": 2
+    },
+    {
+      "line": "[04Dec2026 22:53:12.358] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[184, -109] nativeTicks=262 elapsedMillis=13086 explicitRequests=3",
+      "chunk": [
+        184,
+        -109
+      ],
+      "native_ticks": 262,
+      "elapsed_millis": 13086,
+      "explicit_requests": 3
+    },
+    {
+      "line": "[04Dec2026 22:53:12.996] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[185, -109] nativeTicks=11 elapsedMillis=525 explicitRequests=4",
+      "chunk": [
+        185,
+        -109
+      ],
+      "native_ticks": 11,
+      "elapsed_millis": 525,
+      "explicit_requests": 4
+    },
+    {
+      "line": "[04Dec2026 22:53:13.769] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[182, -108] nativeTicks=12 elapsedMillis=598 explicitRequests=5",
+      "chunk": [
+        182,
+        -108
+      ],
+      "native_ticks": 12,
+      "elapsed_millis": 598,
+      "explicit_requests": 5
+    },
+    {
+      "line": "[04Dec2026 22:53:14.219] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[183, -108] nativeTicks=9 elapsedMillis=438 explicitRequests=6",
+      "chunk": [
+        183,
+        -108
+      ],
+      "native_ticks": 9,
+      "elapsed_millis": 438,
+      "explicit_requests": 6
+    },
+    {
+      "line": "[04Dec2026 22:53:14.820] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[184, -108] nativeTicks=10 elapsedMillis=478 explicitRequests=7",
+      "chunk": [
+        184,
+        -108
+      ],
+      "native_ticks": 10,
+      "elapsed_millis": 478,
+      "explicit_requests": 7
+    },
+    {
+      "line": "[04Dec2026 22:53:15.422] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[185, -108] nativeTicks=9 elapsedMillis=446 explicitRequests=8",
+      "chunk": [
+        185,
+        -108
+      ],
+      "native_ticks": 9,
+      "elapsed_millis": 446,
+      "explicit_requests": 8
+    },
+    {
+      "line": "[04Dec2026 22:53:28.769] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[182, -107] nativeTicks=266 elapsedMillis=13293 explicitRequests=9",
+      "chunk": [
+        182,
+        -107
+      ],
+      "native_ticks": 266,
+      "elapsed_millis": 13293,
+      "explicit_requests": 9
+    },
+    {
+      "line": "[04Dec2026 22:53:29.216] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[183, -107] nativeTicks=6 elapsedMillis=296 explicitRequests=10",
+      "chunk": [
+        183,
+        -107
+      ],
+      "native_ticks": 6,
+      "elapsed_millis": 296,
+      "explicit_requests": 10
+    },
+    {
+      "line": "[04Dec2026 22:53:32.032] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[184, -107] nativeTicks=53 elapsedMillis=2661 explicitRequests=11",
+      "chunk": [
+        184,
+        -107
+      ],
+      "native_ticks": 53,
+      "elapsed_millis": 2661,
+      "explicit_requests": 11
+    },
+    {
+      "line": "[04Dec2026 22:53:32.432] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[185, -107] nativeTicks=6 elapsedMillis=262 explicitRequests=12",
+      "chunk": [
+        185,
+        -107
+      ],
+      "native_ticks": 6,
+      "elapsed_millis": 262,
+      "explicit_requests": 12
+    },
+    {
+      "line": "[04Dec2026 22:53:32.914] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[182, -106] nativeTicks=7 elapsedMillis=337 explicitRequests=13",
+      "chunk": [
+        182,
+        -106
+      ],
+      "native_ticks": 7,
+      "elapsed_millis": 337,
+      "explicit_requests": 13
+    },
+    {
+      "line": "[04Dec2026 22:53:33.741] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[183, -106] nativeTicks=14 elapsedMillis=665 explicitRequests=14",
+      "chunk": [
+        183,
+        -106
+      ],
+      "native_ticks": 14,
+      "elapsed_millis": 665,
+      "explicit_requests": 14
+    },
+    {
+      "line": "[04Dec2026 22:53:34.357] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[184, -106] nativeTicks=9 elapsedMillis=437 explicitRequests=15",
+      "chunk": [
+        184,
+        -106
+      ],
+      "native_ticks": 9,
+      "elapsed_millis": 437,
+      "explicit_requests": 15
+    },
+    {
+      "line": "[04Dec2026 22:53:34.833] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[185, -106] nativeTicks=8 elapsedMillis=363 explicitRequests=16",
+      "chunk": [
+        185,
+        -106
+      ],
+      "native_ticks": 8,
+      "elapsed_millis": 363,
+      "explicit_requests": 16
+    }
+  ],
+  "original_result_explicit_chunk_requests": 0,
+  "counter_scope": "The result's explicit_chunk_requests is RenderedModernWorldSmoke.chunkRequests, a different field from RenderedModernTransitJourneys.explicitRequests. WorldSmoke exports its own counter into the last completed report; the transit explorer logs 16 actual completed endpoint requests. Zero in the former is not zero in the latter.",
+  "thread_snapshot": {
+    "server": "RUNNABLE in CompletableFuture.thenRunAsync / ChunkMap.scheduleUnload / processUnloads / tick",
+    "render": "RUNNABLE in GL drawElements / LevelRenderer.renderClouds",
+    "worker_pool": "Worker-Main-2 and Worker-Main-3 WAITING in ForkJoinPool.awaitWork. This does not mean all worker threads were idle: redacted thread 55 was RUNNABLE in native generation symbols.",
+    "limits": "Bounded symbols-only snapshot; no pending future, chunk-holder locals, worker workload identity, or causal attribution.",
+    "native_generation": {
+      "thread_id": 55,
+      "name": "<redacted>",
+      "state": "RUNNABLE",
+      "symbols": [
+        "NoiseChunk.wrap",
+        "DensityFunctions$HolderHolder.mapAll",
+        "DensityFunctions$MarkerOrMarked.mapAll",
+        "DensityFunctions$ShiftedNoise.mapAll",
+        "DensityFunctions$Mapped.mapAll",
+        "DensityFunctions$Ap2.mapAll",
+        "DensityFunctions$Spline$Coordinate.mapAll"
+      ]
+    }
+  },
+  "limits_and_scope": [
+    "The original 240-second endpoint-exploration step exhausted at 240,041 ms; total fixture time was 386,765 ms of its 2,700,000 ms limit.",
+    "The later native ferry boarding-readiness correction was not reached.",
+    "No ferry boarding, paid journey, return, pause or reopen success can be claimed from this run.",
+    "This evidence precedes the unpublished acquisition/fuel follow-up corrections."
+  ],
+  "counter_source_binding": {
+    "result_counter": "RenderedModernWorldSmoke.chunkRequests, incremented by its own explore(ServerPlayer), exported as explicit_chunk_requests",
+    "endpoint_counter": "RenderedModernTransitJourneys.explicitRequests, incremented before submitting the admitted endpoint request and printed on HG_NATIVE_ENDPOINT_FULL",
+    "pending_request_scope": "No pending-request field or coordinate was captured. A following queue entry is source-based inference only, not a measured pending chunk."
+  }
+}

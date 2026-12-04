@@ -1,0 +1,484 @@
+{
+  "schema": 1,
+  "status": "read_only_diagnosis",
+  "watchdog": {
+    "reason": "step",
+    "step_sequence": 26,
+    "step_elapsed_ms": 240041,
+    "total_elapsed_ms": 386765,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 2700000,
+    "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+    "evidence_scope": "last completed report; no post-timeout world queries"
+  },
+  "source_commit": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "published_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "comparison": {
+    "published_333af9f": {
+      "source_log": "/workspace/scratch/72d8675a9424/phase7_ci_audit/333af9f/15898289158/diagnostic-latest.log.txt",
+      "source_sha256": "09b118bde4c4705866cf8ff801d42b680e089371883a36c35d3f02ef81764a45",
+      "step_started_utc": "22:50:52.155",
+      "completed_endpoints": [
+        {
+          "at_utc": "22:52:57.832",
+          "chunk": [
+            182,
+            -109
+          ],
+          "native_ticks": 2513,
+          "request_elapsed_ms": 125608,
+          "completed_request": 1,
+          "step_elapsed_ms": 125677
+        },
+        {
+          "at_utc": "22:52:59.172",
+          "chunk": [
+            183,
+            -109
+          ],
+          "native_ticks": 21,
+          "request_elapsed_ms": 1050,
+          "completed_request": 2,
+          "step_elapsed_ms": 127017
+        },
+        {
+          "at_utc": "22:53:12.358",
+          "chunk": [
+            184,
+            -109
+          ],
+          "native_ticks": 262,
+          "request_elapsed_ms": 13086,
+          "completed_request": 3,
+          "step_elapsed_ms": 140203
+        },
+        {
+          "at_utc": "22:53:12.996",
+          "chunk": [
+            185,
+            -109
+          ],
+          "native_ticks": 11,
+          "request_elapsed_ms": 525,
+          "completed_request": 4,
+          "step_elapsed_ms": 140841
+        },
+        {
+          "at_utc": "22:53:13.769",
+          "chunk": [
+            182,
+            -108
+          ],
+          "native_ticks": 12,
+          "request_elapsed_ms": 598,
+          "completed_request": 5,
+          "step_elapsed_ms": 141614
+        },
+        {
+          "at_utc": "22:53:14.219",
+          "chunk": [
+            183,
+            -108
+          ],
+          "native_ticks": 9,
+          "request_elapsed_ms": 438,
+          "completed_request": 6,
+          "step_elapsed_ms": 142064
+        },
+        {
+          "at_utc": "22:53:14.820",
+          "chunk": [
+            184,
+            -108
+          ],
+          "native_ticks": 10,
+          "request_elapsed_ms": 478,
+          "completed_request": 7,
+          "step_elapsed_ms": 142665
+        },
+        {
+          "at_utc": "22:53:15.422",
+          "chunk": [
+            185,
+            -108
+          ],
+          "native_ticks": 9,
+          "request_elapsed_ms": 446,
+          "completed_request": 8,
+          "step_elapsed_ms": 143267
+        },
+        {
+          "at_utc": "22:53:28.769",
+          "chunk": [
+            182,
+            -107
+          ],
+          "native_ticks": 266,
+          "request_elapsed_ms": 13293,
+          "completed_request": 9,
+          "step_elapsed_ms": 156614
+        },
+        {
+          "at_utc": "22:53:29.216",
+          "chunk": [
+            183,
+            -107
+          ],
+          "native_ticks": 6,
+          "request_elapsed_ms": 296,
+          "completed_request": 10,
+          "step_elapsed_ms": 157061
+        },
+        {
+          "at_utc": "22:53:32.032",
+          "chunk": [
+            184,
+            -107
+          ],
+          "native_ticks": 53,
+          "request_elapsed_ms": 2661,
+          "completed_request": 11,
+          "step_elapsed_ms": 159877
+        },
+        {
+          "at_utc": "22:53:32.432",
+          "chunk": [
+            185,
+            -107
+          ],
+          "native_ticks": 6,
+          "request_elapsed_ms": 262,
+          "completed_request": 12,
+          "step_elapsed_ms": 160277
+        },
+        {
+          "at_utc": "22:53:32.914",
+          "chunk": [
+            182,
+            -106
+          ],
+          "native_ticks": 7,
+          "request_elapsed_ms": 337,
+          "completed_request": 13,
+          "step_elapsed_ms": 160759
+        },
+        {
+          "at_utc": "22:53:33.741",
+          "chunk": [
+            183,
+            -106
+          ],
+          "native_ticks": 14,
+          "request_elapsed_ms": 665,
+          "completed_request": 14,
+          "step_elapsed_ms": 161586
+        },
+        {
+          "at_utc": "22:53:34.357",
+          "chunk": [
+            184,
+            -106
+          ],
+          "native_ticks": 9,
+          "request_elapsed_ms": 437,
+          "completed_request": 15,
+          "step_elapsed_ms": 162202
+        },
+        {
+          "at_utc": "22:53:34.833",
+          "chunk": [
+            185,
+            -106
+          ],
+          "native_ticks": 8,
+          "request_elapsed_ms": 363,
+          "completed_request": 16,
+          "step_elapsed_ms": 162678
+        }
+      ],
+      "completed_count": 16
+    },
+    "previous_bc1e157": {
+      "source_log": "/workspace/scratch/72d8675a9424/phase7_ci_audit/bc1e157/15893560638/diagnostic-latest.log.txt",
+      "source_sha256": "14ad064fd789a583728dee24df27e84a463c01f1de13a45c88b6836054dcbbd6",
+      "step_started_utc": "21:28:05.577",
+      "completed_endpoints": [
+        {
+          "at_utc": "21:29:22.512",
+          "chunk": [
+            182,
+            -109
+          ],
+          "native_ticks": 311,
+          "request_elapsed_ms": 76854,
+          "completed_request": 1,
+          "step_elapsed_ms": 76935
+        },
+        {
+          "at_utc": "21:29:23.062",
+          "chunk": [
+            183,
+            -109
+          ],
+          "native_ticks": 9,
+          "request_elapsed_ms": 450,
+          "completed_request": 2,
+          "step_elapsed_ms": 77485
+        },
+        {
+          "at_utc": "21:29:30.203",
+          "chunk": [
+            184,
+            -109
+          ],
+          "native_ticks": 139,
+          "request_elapsed_ms": 6950,
+          "completed_request": 3,
+          "step_elapsed_ms": 84626
+        },
+        {
+          "at_utc": "21:29:30.633",
+          "chunk": [
+            185,
+            -109
+          ],
+          "native_ticks": 7,
+          "request_elapsed_ms": 328,
+          "completed_request": 4,
+          "step_elapsed_ms": 85056
+        },
+        {
+          "at_utc": "21:29:31.650",
+          "chunk": [
+            182,
+            -108
+          ],
+          "native_ticks": 16,
+          "request_elapsed_ms": 796,
+          "completed_request": 5,
+          "step_elapsed_ms": 86073
+        },
+        {
+          "at_utc": "21:29:31.888",
+          "chunk": [
+            183,
+            -108
+          ],
+          "native_ticks": 4,
+          "request_elapsed_ms": 179,
+          "completed_request": 6,
+          "step_elapsed_ms": 86311
+        },
+        {
+          "at_utc": "21:29:33.000",
+          "chunk": [
+            184,
+            -108
+          ],
+          "native_ticks": 19,
+          "request_elapsed_ms": 948,
+          "completed_request": 7,
+          "step_elapsed_ms": 87423
+        },
+        {
+          "at_utc": "21:29:33.720",
+          "chunk": [
+            185,
+            -108
+          ],
+          "native_ticks": 11,
+          "request_elapsed_ms": 516,
+          "completed_request": 8,
+          "step_elapsed_ms": 88143
+        },
+        {
+          "at_utc": "21:29:49.850",
+          "chunk": [
+            182,
+            -107
+          ],
+          "native_ticks": 321,
+          "request_elapsed_ms": 16025,
+          "completed_request": 9,
+          "step_elapsed_ms": 104273
+        },
+        {
+          "at_utc": "21:29:50.269",
+          "chunk": [
+            183,
+            -107
+          ],
+          "native_ticks": 7,
+          "request_elapsed_ms": 313,
+          "completed_request": 10,
+          "step_elapsed_ms": 104692
+        },
+        {
+          "at_utc": "21:29:53.155",
+          "chunk": [
+            184,
+            -107
+          ],
+          "native_ticks": 54,
+          "request_elapsed_ms": 2704,
+          "completed_request": 11,
+          "step_elapsed_ms": 107578
+        },
+        {
+          "at_utc": "21:29:53.695",
+          "chunk": [
+            185,
+            -107
+          ],
+          "native_ticks": 8,
+          "request_elapsed_ms": 394,
+          "completed_request": 12,
+          "step_elapsed_ms": 108118
+        },
+        {
+          "at_utc": "21:29:54.253",
+          "chunk": [
+            182,
+            -106
+          ],
+          "native_ticks": 8,
+          "request_elapsed_ms": 375,
+          "completed_request": 13,
+          "step_elapsed_ms": 108676
+        },
+        {
+          "at_utc": "21:29:54.822",
+          "chunk": [
+            183,
+            -106
+          ],
+          "native_ticks": 9,
+          "request_elapsed_ms": 419,
+          "completed_request": 14,
+          "step_elapsed_ms": 109245
+        },
+        {
+          "at_utc": "21:29:55.396",
+          "chunk": [
+            184,
+            -106
+          ],
+          "native_ticks": 8,
+          "request_elapsed_ms": 395,
+          "completed_request": 15,
+          "step_elapsed_ms": 109819
+        },
+        {
+          "at_utc": "21:29:56.022",
+          "chunk": [
+            185,
+            -106
+          ],
+          "native_ticks": 10,
+          "request_elapsed_ms": 469,
+          "completed_request": 16,
+          "step_elapsed_ms": 110445
+        },
+        {
+          "at_utc": "21:31:38.949",
+          "chunk": [
+            183,
+            -98
+          ],
+          "native_ticks": 2056,
+          "request_elapsed_ms": 102796,
+          "completed_request": 17,
+          "step_elapsed_ms": 213372
+        },
+        {
+          "at_utc": "21:31:41.949",
+          "chunk": [
+            184,
+            -98
+          ],
+          "native_ticks": 59,
+          "request_elapsed_ms": 2948,
+          "completed_request": 18,
+          "step_elapsed_ms": 216372
+        },
+        {
+          "at_utc": "21:31:42.417",
+          "chunk": [
+            185,
+            -98
+          ],
+          "native_ticks": 7,
+          "request_elapsed_ms": 314,
+          "completed_request": 19,
+          "step_elapsed_ms": 216840
+        },
+        {
+          "at_utc": "21:31:43.067",
+          "chunk": [
+            186,
+            -98
+          ],
+          "native_ticks": 10,
+          "request_elapsed_ms": 462,
+          "completed_request": 20,
+          "step_elapsed_ms": 217490
+        },
+        {
+          "at_utc": "21:31:43.667",
+          "chunk": [
+            183,
+            -97
+          ],
+          "native_ticks": 11,
+          "request_elapsed_ms": 517,
+          "completed_request": 21,
+          "step_elapsed_ms": 218090
+        },
+        {
+          "at_utc": "21:31:44.120",
+          "chunk": [
+            184,
+            -97
+          ],
+          "native_ticks": 7,
+          "request_elapsed_ms": 318,
+          "completed_request": 22,
+          "step_elapsed_ms": 218543
+        },
+        {
+          "at_utc": "21:31:44.815",
+          "chunk": [
+            185,
+            -97
+          ],
+          "native_ticks": 10,
+          "request_elapsed_ms": 464,
+          "completed_request": 23,
+          "step_elapsed_ms": 219238
+        },
+        {
+          "at_utc": "21:31:45.319",
+          "chunk": [
+            186,
+            -97
+          ],
+          "native_ticks": 8,
+          "request_elapsed_ms": 368,
+          "completed_request": 24,
+          "step_elapsed_ms": 219742
+        }
+      ],
+      "completed_count": 24
+    }
+  },
+  "observed_last_server_stack": "ChunkMap.scheduleUnload -> ChunkMap.processUnloads -> ServerChunkCache.tick",
+  "known_limitations": [
+    "Watchdog contains no pending future or chunk locals.",
+    "Result explicit_chunk_requests=0 is the separate RenderedModernWorldSmoke.chunkRequests counter, not the transit explicitRequests counter. Native endpoint logs prove16 completed requests.",
+    "Pending destination chunk [183,-98] is inferred from the unchanged deterministic fixture queue, not directly captured at timeout.",
+    "This run did not reach the new ferry platform readiness checks.",
+    "Previous run passed exploration but later failed boarding; it is not a successful coastal acceptance run."
+  ],
+  "candidate_change_status": "FERRY-only two endpoint lanes implemented; local compile/isolation and9pure controls passed; native rendered timing remains unproven.",
+  "observed_native_generation_stack": "Redacted thread55 RUNNABLE in NoiseChunk.wrap/density-function mapping;48-frame limit omits its exact world/chunk. Named Worker-Main2/3 are waiting, so not all terrain work is idle."
+}

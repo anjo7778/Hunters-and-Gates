@@ -1,0 +1,477 @@
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java
+@@ -66,6 +66,7 @@
+ import net.minecraft.resources.ResourceLocation;
+ import net.minecraft.server.MinecraftServer;
+ import net.minecraft.server.level.ServerLevel;
++import net.minecraft.server.level.TicketType;
+ import net.minecraft.server.level.progress.LoggerChunkProgressListener;
+ import net.minecraft.world.InteractionHand;
+ import net.minecraft.world.damagesource.DamageTypes;
+@@ -92,6 +93,7 @@
+ import net.neoforged.neoforge.common.IOUtilities;
+ import net.neoforged.neoforge.common.NeoForge;
+ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
++import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+@@ -182,20 +184,83 @@
+         });
+     }
+ 
++    /** Native tickets belong to one disposable run, independently of any other loader. */
++    static final class RoomTickets implements AutoCloseable {
++        private static final TicketType<UUID> TYPE = TicketType.create("huntersgates_acquisition_room", UUID::compareTo);
++        private static final int RADIUS = 2; // FULL (33) minus two: the original ENTITY_TICKING (31) level.
++        private record Held(ChunkPos position, long tick) {}
++        private final ServerLevel level;
++        private final UUID owner;
++        private final Map<Long, Held> held = new LinkedHashMap<>();
++        private boolean closed;
++
++        RoomTickets(ServerLevel level, UUID owner) {
++            this.level = java.util.Objects.requireNonNull(level);
++            this.owner = java.util.Objects.requireNonNull(owner);
++        }
++
++        /** No chunk lookup or synchronous load: safe during the original native join callback. */
++        boolean retain(ChunkPos position) {
++            requireServerThread();
++            if (closed) throw new IllegalStateException("Closed acquisition tickets cannot retain another chunk");
++            long key = position.toLong();
++            if (held.containsKey(key)) return false;
++            if (held.size() >= 16)
++                throw new IllegalStateException("God acquisition fixture is bounded to at most sixteen room chunks");
++            held.put(key, new Held(position, level.getGameTime()));
++            level.getChunkSource().addRegionTicket(TYPE, position, RADIUS, owner);
++            return true;
++        }
++
++        int size() { return held.size(); }
++        boolean contains(ChunkPos position) { return held.containsKey(position.toLong()); }
++        List<Long> keys() { return List.copyOf(held.keySet()); }
++        long retainedTick(ChunkPos position) {
++            var value = held.get(position.toLong());
++            return value == null ? -1 : value.tick();
++        }
++
++        void release(long key) {
++            requireServerThread();
++            var value = held.get(key);
++            if (value == null) return;
++            level.getChunkSource().removeRegionTicket(TYPE, value.position(), RADIUS, owner);
++            held.remove(key);
++        }
++
++        private void requireServerThread() {
++            if (!level.getServer().isSameThread())
++                throw new IllegalStateException("Acquisition tickets belong to the original server thread");
++        }
++
++        @Override public void close() {
++            requireServerThread();
++            closed = true;
++            var failures = new ArrayList<Throwable>();
++            for (long key : keys()) clean(failures, () -> release(key));
++            if (!failures.isEmpty()) {
++                var failure = new IllegalStateException("Acquisition ticket cleanup failed", failures.getFirst());
++                failures.stream().skip(1).forEach(failure::addSuppressed);
++                throw failure;
++            }
++        }
++    }
++
+     static class Fixture implements AutoCloseable {
+         final GameTestHelper helper;
+         final MinecraftServer server;
+         final ServerLevel home;
+         final Map<BlockPos, BlockState> floor = new LinkedHashMap<>();
+-        final Map<Long, Boolean> tickets = new LinkedHashMap<>();
++        RoomTickets tickets;
+         final List<Runnable> cleanup = new ArrayList<>();
+         final List<ItemEntity> originalDrops = new ArrayList<>();
+         final Set<LivingEntity> originalNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+         final List<Map<String,Object>> initialBossJoins = new ArrayList<>();
++        final List<Map<String,Object>> initialBossLeaves = new ArrayList<>();
+         final List<Map<String,Object>> initialBossIncoming = new ArrayList<>();
+         final List<Map<String,Object>> initialBossDamage = new ArrayList<>();
+         List<String> firstInitialBossDamageStack = List.of();
+-        int initialBossJoinCount, initialBossIncomingCount, initialBossDamageCount;
++        int initialBossJoinCount, initialBossLeaveCount, initialBossIncomingCount, initialBossDamageCount;
+         boolean initialBossObservationWritten;
+         NativeSocietyGateRightsGameTests.Fixture civic;
+         TestHunters hunter;
+@@ -215,6 +280,7 @@
+         Consumer<AttackEntityEvent> attackListener;
+         Consumer<LivingIncomingDamageEvent> incomingListener;
+         Consumer<EntityJoinLevelEvent> spawnListener;
++        Consumer<EntityLeaveLevelEvent> bossLeaveListener;
+         ItemStack originalCore;
+         UUID runId;
+         int stage, nativeHits, attacks, realDeaths, realDrops, attackEvents, canceledAttacks, incomingEvents, canceledIncoming;
+@@ -260,6 +326,7 @@
+                     "A real native game-protocol connection drives the complete player tick");
+             server.getConnection().getConnections().add(connection);
+             dungeon = nativeDungeonLevel();
++            tickets = new RoomTickets(dungeon, runId);
+             booleanRule(home, SololevelingModGameRules.SOLO_LEVELING_STORY_MODE, false);
+             booleanRule(dungeon, SlrGameRules.DUNGEONS, true);
+             booleanRule(dungeon, SlrGameRules.GOLDEN_GATES, false);
+@@ -317,8 +384,28 @@
+                 if (originalSpawn) {
+                     helper.assertTrue(originalNativeBosses.size() < 8, "The passive original-boss observer is finite");
+                     originalNativeBosses.add(body);
++                    // Native loaded-marker activation can precede helper readiness. Keep
++                    // this original body resident from its real join; never accept a later
++                    // same-UUID disk replacement. This adds no synchronous chunk read.
++                    var chunk = body.chunkPosition();
++                    if (retain(chunk.x, chunk.z))
++                        LogUtils.getLogger().info("HG_NATIVE_BOSS_CHUNK_RETAINED body={} chunk={} tick={} owner={} tickets={}",
++                                body.getUUID(), chunk, dungeon.getGameTime(), runId, tickets.size());
+                 }
+                 observeInitialBossJoin(body, originalSpawn, event.loadedFromDisk());
++            };
++            bossLeaveListener = event -> {
++                if (stage > 3 || event.getLevel() != dungeon || !(event.getEntity() instanceof LivingEntity body)
++                        || !BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).equals(BOSS)) return;
++                try {
++                    initialBossLeaveCount++;
++                    if (initialBossLeaves.size() >= 8) return;
++                    var row = initialBossFacts(body);
++                    row.put("original_native_body", originalNativeBosses.contains(body));
++                    initialBossLeaves.add(row);
++                } catch (RuntimeException failure) {
++                    LogUtils.getLogger().warn("HG_NATIVE_BOSS_DIAGNOSTIC_LEAVE_UNAVAILABLE {}", diagnosticText(failure.toString()));
++                }
+             };
+             attackListener = event -> {
+                 if (event.getEntity() == hunter.player && event.getTarget() == boss) {
+@@ -358,6 +445,7 @@
+             };
+             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, damageListener);
+             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, spawnListener);
++            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityLeaveLevelEvent.class, bossLeaveListener);
+             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, AttackEntityEvent.class, attackListener);
+             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingIncomingDamageEvent.class, incomingListener);
+             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LivingDeathEvent.class, deathListener);
+@@ -379,6 +467,9 @@
+             row.put("alive", body.isAlive()); row.put("removed", body.isRemoved());
+             row.put("removal_reason", String.valueOf(body.getRemovalReason()));
+             row.put("no_ai", body instanceof net.minecraft.world.entity.Mob mob && mob.isNoAi());
++            row.put("fixture_chunk_retained", tickets != null && tickets.contains(body.chunkPosition()));
++            row.put("fixture_chunk_retained_tick", tickets == null ? -1 : tickets.retainedTick(body.chunkPosition()));
++            row.put("native_chunk_forced", dungeon.getForcedChunks().contains(body.chunkPosition().toLong()));
+             row.put("runtime_spawn", tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG));
+             row.put("instance_tag", diagnosticText(tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG)));
+             row.put("encounter_tag", diagnosticText(tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)));
+@@ -448,12 +539,15 @@
+                 row.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
+                 row.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
+                 row.put("current_body_loaded",dungeon.getEntity(boss.getUUID())==boss);
++                row.put("fixture_ticket_owner",runId.toString()); row.put("fixture_ticket_count",tickets.size());
+                 row.put("observed_native_bodies",originalNativeBosses.stream().map(body -> Map.of(
+                         "uuid",body.getStringUUID(),"same_object_as_current",body==boss,"removed",body.isRemoved(),
+                         "removal_reason",String.valueOf(body.getRemovalReason()))).toList());
+-                var joins = new ArrayList<>(initialBossJoins); var incoming = new ArrayList<>(initialBossIncoming);
++                var joins = new ArrayList<>(initialBossJoins); var leaves = new ArrayList<>(initialBossLeaves);
++                var incoming = new ArrayList<>(initialBossIncoming);
+                 var applied = new ArrayList<>(initialBossDamage); var trace = new ArrayList<>(firstInitialBossDamageStack);
+                 row.put("join_count",initialBossJoinCount); row.put("joins",joins);
++                row.put("leave_count",initialBossLeaveCount); row.put("leaves",leaves);
+                 row.put("incoming_count",initialBossIncomingCount); row.put("incoming",incoming);
+                 row.put("applied_damage_count",initialBossDamageCount); row.put("applied_damage",applied);
+                 row.put("first_applied_damage_stack",trace);
+@@ -461,9 +555,10 @@
+                 var gson = new GsonBuilder().setPrettyPrinting().create(); String json;
+                 while (true) {
+                     row.put("omitted_history",Map.of("joins",initialBossJoinCount-joins.size(),
++                            "leaves",initialBossLeaveCount-leaves.size(),
+                             "incoming",initialBossIncomingCount-incoming.size(),"applied_damage",initialBossDamageCount-applied.size(),
+                             "first_damage_stack_frames",firstInitialBossDamageStack.size()-trace.size()));
+-                    row.put("history_truncated",initialBossJoinCount>joins.size()||initialBossIncomingCount>incoming.size()
++                    row.put("history_truncated",initialBossJoinCount>joins.size()||initialBossLeaveCount>leaves.size()||initialBossIncomingCount>incoming.size()
+                             ||initialBossDamageCount>applied.size()||firstInitialBossDamageStack.size()>trace.size());
+                     json = gson.toJson(row) + "\n";
+                     if (json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= 64*1024) break;
+@@ -471,6 +566,7 @@
+                     if (!incoming.isEmpty()) incoming.removeLast();
+                     else if (!applied.isEmpty()) applied.removeLast();
+                     else if (!joins.isEmpty()) joins.removeLast();
++                    else if (!leaves.isEmpty()) leaves.removeLast();
+                     else if (!trace.isEmpty()) trace.removeLast();
+                     else {
+                         // Fixed keys, bounded strings, eight native identities and scalar geometry
+@@ -845,12 +941,12 @@
+                     + " incomingEvents=" + incomingEvents + " canceledIncoming=" + canceledIncoming;
+         }
+ 
++        boolean retain(int x, int z) {
++            return tickets.retain(new ChunkPos(x, z));
++        }
++
+         void force(int x, int z) {
+-            long key = ChunkPos.asLong(x, z);
+-            if (tickets.containsKey(key)) return;
+-            helper.assertTrue(tickets.size() < 16, "God acquisition fixture is bounded to at most sixteen room chunks");
+-            tickets.put(key, dungeon.getForcedChunks().contains(key));
+-            dungeon.setChunkForced(x, z, true); dungeon.getChunk(x, z);
++            if (retain(x, z)) dungeon.getChunk(x, z);
+         }
+ 
+         void booleanRule(ServerLevel level, GameRules.Key<GameRules.BooleanValue> key, boolean value) {
+@@ -923,6 +1019,7 @@
+             if (attackListener != null) NeoForge.EVENT_BUS.unregister(attackListener);
+             if (incomingListener != null) NeoForge.EVENT_BUS.unregister(incomingListener);
+             if (spawnListener != null) NeoForge.EVENT_BUS.unregister(spawnListener);
++            if (bossLeaveListener != null) NeoForge.EVENT_BUS.unregister(bossLeaveListener);
+             if (connection != null) server.getConnection().getConnections().remove(connection);
+             clean(failures, () -> { if (civic != null) civic.close(); });
+             clean(failures, () -> {
+@@ -936,10 +1033,7 @@
+                 if (boss != null && !boss.isRemoved()) boss.discard();
+                 if (gate != null) GateOpener.releaseSite(gate, home);
+             });
+-            clean(failures, () -> {
+-                for (var entry : tickets.entrySet()) if (!entry.getValue()) dungeon.setChunkForced(
+-                        ChunkPos.getX(entry.getKey()), ChunkPos.getZ(entry.getKey()), false);
+-            });
++            clean(failures, () -> { if (tickets != null) tickets.close(); });
+             clean(failures, () -> floor.forEach((position, state) -> home.setBlock(position, state, 3)));
+             for (int i = cleanup.size() - 1; i >= 0; i--) {
+                 Runnable action = cleanup.get(i); clean(failures, action::run);
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java
+@@ -382,8 +382,8 @@
+             lastNavigationTick=now;navigationSteps++;largestNavigationStep=Math.max(largestNavigationStep,step);
+             return distance<=4;
+         }
+-        @Override void force(int x,int z){
+-            super.force(x,z);peakFixtureTickets=Math.max(peakFixtureTickets,tickets.size());
++        @Override boolean retain(int x,int z){
++            boolean added=super.retain(x,z);peakFixtureTickets=Math.max(peakFixtureTickets,tickets.size());return added;
+         }
+         void releaseOldNavigationTickets(long destination){
+             var retained=new java.util.HashSet<Long>(originalEntryChunks);
+@@ -391,8 +391,8 @@
+             if(lair!=null)for(int x=lair.bounds().min().getX()>>4;x<=lair.bounds().max().getX()>>4;x++)
+                 for(int z=lair.bounds().min().getZ()>>4;z<=lair.bounds().max().getZ()>>4;z++)retained.add(ChunkPos.asLong(x,z));
+             helper.assertTrue(retained.size()<=16,"The complete original entry, boss and next-move footprints fit the unchanged sixteen-ticket bound");
+-            for(long key:List.copyOf(tickets.keySet()))if(!retained.contains(key)&&!tickets.get(key)){
+-                var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
++            for(long key:tickets.keys())if(!retained.contains(key)){
++                tickets.release(key);navigationTicketsReleased++;
+             }
+         }
+         Vec3 altarApproach(Entity altar,int altarIndex){
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests.java
+new file mode 100644
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests.java
+@@ -0,0 +1,204 @@
++package com.huntersandgates.test;
++
++import com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests.RoomTickets;
++import java.util.List;
++import java.util.UUID;
++import java.util.function.Consumer;
++import net.minecraft.gametest.framework.GameTest;
++import net.minecraft.gametest.framework.GameTestHelper;
++import net.minecraft.gametest.framework.GameTestInfo;
++import net.minecraft.gametest.framework.GameTestListener;
++import net.minecraft.gametest.framework.GameTestRunner;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.entity.EntityType;
++import net.minecraft.world.entity.LivingEntity;
++import net.minecraft.world.level.ChunkPos;
++import net.neoforged.bus.api.EventPriority;
++import net.neoforged.neoforge.common.NeoForge;
++import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
++import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
++import net.neoforged.neoforge.gametest.GameTestHolder;
++import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
++
++/** Real native chunk ownership and disk reload; no fabricated boss or acquisition reward. */
++@GameTestHolder("huntersgates")
++@PrefixGameTestTemplate(false)
++public final class NativeSocietyAcquisitionTicketGameTests {
++    private static final String BATCH = "huntersgates_acquisition_ticket_owners";
++
++    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 2400)
++    public static void originalLivingBodySurvivesOtherTicketOwnersUntilEveryOwnerReleases(GameTestHelper helper) {
++        var control = new LifetimeControl(helper);
++        helper.testInfo.addListener(new GameTestListener() {
++            public void testStructureLoaded(GameTestInfo info) {}
++            public void testPassed(GameTestInfo info, GameTestRunner runner) { control.close(); }
++            public void testFailed(GameTestInfo info, GameTestRunner runner) { control.close(); }
++            public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { control.close(); }
++        });
++        try { control.start(); }
++        catch (RuntimeException | Error failure) { control.close(); throw failure; }
++        helper.onEachTick(() -> {
++            if (control.closed) return;
++            try {
++                if (control.tick()) {
++                    control.close();
++                    helper.succeed();
++                }
++            } catch (RuntimeException | Error failure) {
++                try { control.close(); } catch (Throwable cleanup) { failure.addSuppressed(cleanup); }
++                throw failure;
++            }
++        });
++    }
++
++    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
++    public static void acquisitionTicketBudgetRejectsSeventeenthAndClosedOwnersWithoutGlobalFlags(GameTestHelper helper) {
++        var level = helper.getLevel();
++        var before = new java.util.HashSet<Long>(level.getForcedChunks());
++        var owner = new RoomTickets(level, UUID.randomUUID());
++        try {
++            var first = new ChunkPos(112_353, -112_369);
++            for (int i = 0; i < 16; i++)
++                helper.assertTrue(owner.retain(new ChunkPos(first.x + i % 4, first.z + i / 4)),
++                        "Each distinct bounded fixture chunk acquires its own native ticket");
++            long retained = owner.retainedTick(first);
++            helper.assertTrue(owner.size() == 16 && !owner.retain(first) && owner.retainedTick(first) == retained,
++                    "Retaining the same native chunk is idempotent and cannot spend or reset another slot");
++            boolean refused = false;
++            try { owner.retain(new ChunkPos(first.x + 8, first.z)); }
++            catch (IllegalStateException expected) { refused = true; }
++            helper.assertTrue(refused && owner.size() == 16,
++                    "The seventeenth chunk is refused before the unchanged sixteen-ticket budget can grow");
++            owner.close(); owner.close();
++            helper.assertTrue(owner.size() == 0, "Repeated close releases every ticket owned by this run");
++            refused = false;
++            try { owner.retain(first); }
++            catch (IllegalStateException expected) { refused = true; }
++            helper.assertTrue(refused && owner.size() == 0 && before.equals(new java.util.HashSet<Long>(level.getForcedChunks())),
++                    "A closed owner cannot reacquire tickets and no vanilla forced-chunk flag was rewritten");
++        } finally { owner.close(); }
++        helper.succeed();
++    }
++
++    private static final class LifetimeControl implements AutoCloseable {
++        final GameTestHelper helper;
++        final ServerLevel level;
++        final ChunkPos chunk = new ChunkPos(112_321, -112_337);
++        final RoomTickets temporary, originalOwner, independentOwner, reloadOwner;
++        final Consumer<EntityJoinLevelEvent> join;
++        final Consumer<EntityLeaveLevelEvent> leave;
++        LivingEntity original;
++        UUID bodyId;
++        float originalHealth;
++        int phase, joins, diskJoins, originalLeaves;
++        long phaseTick, lastTick = Long.MIN_VALUE;
++        boolean closed;
++
++        LifetimeControl(GameTestHelper helper) {
++            this.helper = helper; level = helper.getLevel();
++            temporary = new RoomTickets(level, UUID.randomUUID());
++            originalOwner = new RoomTickets(level, UUID.randomUUID());
++            independentOwner = new RoomTickets(level, UUID.randomUUID());
++            reloadOwner = new RoomTickets(level, UUID.randomUUID());
++            join = event -> {
++                if (event.getLevel() != level || !event.getEntity().getUUID().equals(bodyId)) return;
++                joins++; if (event.loadedFromDisk()) diskJoins++;
++                if (event.getEntity() == original) {
++                    helper.assertTrue(!event.loadedFromDisk(), "The controlled original living body has one actual fresh join");
++                    originalOwner.retain(chunk); // Same nonblocking owner path as the genuine boss observer.
++                }
++            };
++            leave = event -> {
++                if (event.getLevel() == level && event.getEntity() == original) originalLeaves++;
++            };
++        }
++
++        void start() {
++            helper.assertTrue(!level.getForcedChunks().contains(chunk.toLong())
++                            && !level.getChunkSource().hasChunk(chunk.x, chunk.z)
++                            && !level.areEntitiesLoaded(chunk.toLong())
++                            && chunk.getChessboardDistance(new ChunkPos(level.getSharedSpawnPos())) > 32
++                            && level.players().stream().allMatch(player -> player.chunkPosition().getChessboardDistance(chunk) > 32),
++                    "The owned-body control starts in an unforced, unloaded chunk outside native player and spawn tickets");
++            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, join);
++            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityLeaveLevelEvent.class, leave);
++            temporary.retain(chunk);
++        }
++
++        boolean tick() {
++            long now = level.getGameTime();
++            helper.assertTrue(lastTick == Long.MIN_VALUE || now == lastTick + 1,
++                    "Each ownership observation follows the original native world tick without clock changes");
++            lastTick = now;
++            helper.assertTrue(!level.getForcedChunks().contains(chunk.toLong()),
++                    "Only run-owned region tickets retain this chunk; no global forced flag conceals a missing owner");
++            if (phase == 0) {
++                if (!level.isPositionEntityTicking(chunk.getWorldPosition()) || !level.areEntitiesLoaded(chunk.toLong())) return false;
++                original = EntityType.ARMOR_STAND.create(level);
++                helper.assertTrue(original != null, "The native living-body control exists");
++                bodyId = original.getUUID(); originalHealth = original.getHealth();
++                original.setPos(chunk.getMinBlockX() + 8.5, level.getMaxBuildHeight() - 8, chunk.getMinBlockZ() + 8.5);
++                original.setNoGravity(true); // Stationary control only; no boss or canonical acquisition state is touched.
++                helper.assertTrue(level.addFreshEntity(original) && joins == 1 && diskJoins == 0
++                                && originalOwner.size() == 1 && originalOwner.retainedTick(chunk) == now,
++                        "The original native join acquires its independent ticket before the temporary loader releases");
++                temporary.close(); temporary.close();
++                phase = 1; phaseTick = now;
++                return false;
++            }
++            if (phase == 1 || phase == 2) {
++                helper.assertTrue(level.getEntity(bodyId) == original && original.isAlive() && !original.isRemoved()
++                                && original.getHealth() == originalHealth && original.getMaxHealth() == originalHealth
++                                && level.isPositionEntityTicking(original.blockPosition()) && joins == 1 && originalLeaves == 0,
++                        "The exact original healthy living object stays resident after another native ticket owner closes");
++                if (now - phaseTick < 80) return false;
++                if (phase == 1) {
++                    independentOwner.retain(chunk);
++                    originalOwner.close(); originalOwner.close();
++                    helper.assertTrue(originalOwner.size() == 0 && independentOwner.size() == 1,
++                            "Closing one run leaves the same ticket type with a different native owner intact");
++                    phase = 2; phaseTick = now;
++                } else {
++                    independentOwner.close(); independentOwner.close();
++                    phase = 3;
++                }
++                return false;
++            }
++            if (phase == 3) {
++                if (!original.isRemoved() || level.getEntity(bodyId) != null || level.areEntitiesLoaded(chunk.toLong())
++                        || level.getChunkSource().hasChunk(chunk.x, chunk.z)) return false;
++                helper.assertTrue(original.getRemovalReason() == Entity.RemovalReason.UNLOADED_TO_CHUNK
++                                && originalLeaves == 1 && temporary.size() == 0 && originalOwner.size() == 0 && independentOwner.size() == 0,
++                        "Only releasing every owner permits the actual native unload of that same original body");
++                reloadOwner.retain(chunk);
++                phase = 4;
++                return false;
++            }
++            var reloaded = level.getEntity(bodyId);
++            if (reloaded == null || !level.isPositionEntityTicking(reloaded.blockPosition())) return false;
++            helper.assertTrue(reloaded instanceof LivingEntity body && reloaded != original && body.isAlive()
++                            && body.getHealth() == originalHealth && body.getMaxHealth() == originalHealth
++                            && joins == 2 && diskJoins == 1 && originalLeaves == 1,
++                    "Actual disk reload preserves UUID and health but produces a distinct Java body, which cannot satisfy original identity");
++            return true;
++        }
++
++        @Override public void close() {
++            if (closed) return;
++            closed = true;
++            NeoForge.EVENT_BUS.unregister(join); NeoForge.EVENT_BUS.unregister(leave);
++            var failures = new java.util.ArrayList<Throwable>();
++            try {
++                var body = bodyId == null ? null : level.getEntity(bodyId);
++                if (body != null) body.discard();
++            } catch (Throwable failure) { failures.add(failure); }
++            for (var owner : List.of(temporary, originalOwner, independentOwner, reloadOwner))
++                try { owner.close(); } catch (Throwable failure) { failures.add(failure); }
++            if (!failures.isEmpty()) {
++                var failure = new IllegalStateException("Native acquisition ticket control cleanup failed", failures.getFirst());
++                failures.stream().skip(1).forEach(failure::addSuppressed); throw failure;
++            }
++        }
++    }
++}

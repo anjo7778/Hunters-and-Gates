@@ -1,0 +1,13 @@
+{
+  "kind": "github_connector_decoded_completed_job_log",
+  "job": 145391371288,
+  "run": 47433144412,
+  "original_bytes": 4238097,
+  "original_sha256": "f2e0befa3bdfdbb258708f777db4a55450ab6cc25de1db4f1f5a001f2a7eeeee",
+  "stored_bytes": 338991,
+  "stored_sha256": "6545e74c4b1612ad3f7b962bfcf5f377ad5954f01b119e197944c37682ad6c40",
+  "encoding": "gzip",
+  "strict_verifier_command_record": "2026-12-04T23:27:18.8009631Z ##[group]Run python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24",
+  "strict_verifier_exact_output_sha256": "ce9373dc27fb2753b7d0ee636c83c5d4dfabcdef7d89e8f157da03071bdba6ab",
+  "stored_file": "original-completed-job.log.gz"
+}

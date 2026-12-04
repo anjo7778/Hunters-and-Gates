@@ -66,6 +66,8 @@ public final class RenderedModernTransitJourneys {
     private final Minecraft mc;
     private final Queue<ChunkPos> exploration=new ArrayDeque<>();
     private EndpointRequest pendingEndpoint;
+    private volatile FerryEndpoints ferryEndpoints;
+    private volatile boolean ferryExplorationAbandoned;
     private final List<Ride> completed=new ArrayList<>();
     private final Ride train=new Ride("international_train","RAIL",RAIL,1,false);
     private final Ride returnTrain=new Ride("return_train","RAIL",RAIL,1,false);
@@ -181,6 +183,13 @@ public final class RenderedModernTransitJourneys {
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event)->{
             if(event.getLevel() instanceof ServerLevel level&&pendingEndpoint!=null
                     &&pendingEndpoint.level()==level)releaseEndpoint();
+            if(event.getLevel() instanceof ServerLevel level){
+                var ferry=ferryEndpoints;
+                if(ferry!=null&&ferry.level==level){
+                    ferryExplorationAbandoned=true;ferry.work.requestAbandon();
+                    try{ferry.work.close();}finally{ferryEndpoints=null;}
+                }
+            }
         });
         if(observeAirGeometry)h.action("lighting-free A320 geometry matches the original native renderer",this::verifyAirPoseMath);
     }
@@ -235,11 +244,11 @@ public final class RenderedModernTransitJourneys {
     private void append(Ride ride,Ride reverse){
         expectedJourneys++;
         h.serverAction("select normally generated "+ride.name+" stops",p->select(p,ride,reverse));
-        // Retain one exact endpoint while its native FULL future is pending.
-        // Ferry preparation must also return to ordinary server ticks instead
-        // of blocking them in the public getChunk managed-wait loop. The same
-        // complete-footprint step and its original 240-second bound remain.
-        h.serverAwait("explore only "+ride.name+" endpoint footprints",this::explore);
+        // Ferry endpoints are independent native requests: one owned FULL
+        // future per endpoint can progress while the other is still pending.
+        // The exact footprint union and original 240-second step remain.
+        h.serverAwait("explore only "+ride.name+" endpoint footprints",
+                p->ride.filter.equals("FERRY")?exploreFerryEndpoints(p):explore(p));
         h.serverAwait("verify completed "+ride.name+" endpoints",p->ride.legs.stream().allMatch(l->ready(p,l.origin.facility())&&ready(p,l.destination.facility())));
         ui.openTerminal(()->ride.origin,CityTerminalNetwork.Section.TRAVEL,ride.name+" tickets");
         ui.uiAction("filter actual "+ride.name+" departures",a->a.verb().equals("travel_mode")&&a.value().equals(ride.filter));
@@ -364,7 +373,7 @@ public final class RenderedModernTransitJourneys {
 
     private void select(ServerPlayer p,Ride ride,Ride reverse){
         require(!inJourney,"A prior native journey remains active");
-        require(pendingEndpoint==null&&exploration.isEmpty(),"A prior endpoint request remains active");
+        require(pendingEndpoint==null&&exploration.isEmpty()&&ferryEndpoints==null,"A prior endpoint request remains active");
         var facilities=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();
         List<Candidate> pairs=new ArrayList<>();
         if(reverse!=null)pairs.add(new Candidate(reverse.destination,reverse.origin,1));
@@ -391,8 +400,169 @@ public final class RenderedModernTransitJourneys {
                 for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new ChunkPos(x,z));
             }
         }
-        ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;exploration.addAll(chunks);
+        ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;
+        if(ride.filter.equals("FERRY")){
+            require(!ferryExplorationAbandoned,"Ferry endpoint exploration was already abandoned");
+            require(legs.size()==1,"The admitted ferry itinerary must retain its one original native leg");
+            var endpoints=List.of(endpointFootprint(legs.getFirst().origin.facility()),endpointFootprint(legs.getFirst().destination.facility()));
+            var union=new LinkedHashSet<ChunkPos>();endpoints.forEach(union::addAll);
+            require(union.equals(chunks),"Ferry endpoint queues differ from the original admitted footprint union");
+            ferryEndpoints=new FerryEndpoints(ride,p.serverLevel(),endpoints);
+        }else exploration.addAll(chunks);
     }
+
+    private static List<ChunkPos> endpointFootprint(InfrastructurePlan.Facility facility){
+        var chunks=new ArrayList<ChunkPos>();var box=facility.footprint();
+        for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)
+            for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new ChunkPos(x,z));
+        return List.copyOf(chunks);
+    }
+
+    /** One native ticket belongs to this returned payload until the pure
+     * scheduler completes or abandons it. Shared native futures are never cancelled. */
+    private static final class FerryEndpointRequest implements AutoCloseable {
+        final EndpointRequest nativeRequest;
+        final int lane,sequence;
+        boolean released;
+        FerryEndpointRequest(EndpointRequest nativeRequest,int lane,int sequence){
+            this.nativeRequest=nativeRequest;this.lane=lane;this.sequence=sequence;
+        }
+        @Override public void close(){
+            var request=nativeRequest;
+            require(request.level().getServer().isSameThread(),"Endpoint ticket release belongs to its original server thread");
+            if(released)return;
+            var source=(CityGenerationCoordinator.ChunkSourceAccess)request.level().getChunkSource();
+            source.huntersgates$distanceManager().removeTicket(ENDPOINT_TICKET,request.position(),
+                    ChunkLevel.byStatus(ChunkStatus.FULL),request.owner());
+            released=true;
+        }
+    }
+
+    private final class FerryEndpoints {
+        private static final long OBSERVE_NANOS=5_000_000_000L;
+        private static final int MAX_OBSERVATIONS=16,MAX_COMPLETIONS=32;
+        final Ride ride;
+        final ServerLevel level;
+        final EndpointChunkExploration<ChunkPos,FerryEndpointRequest> work;
+        final List<Integer> footprintSizes;
+        final ArrayDeque<Map<String,Object>> observations=new ArrayDeque<>(),completions=new ArrayDeque<>();
+        final long started=System.nanoTime();
+        Map<String,Object> lastCompletion=Map.of();
+        long observedAt;
+        int samples,nativeFutures,lastStarted=-1,lastCompleted=-1;
+
+        FerryEndpoints(Ride ride,ServerLevel level,List<List<ChunkPos>> endpoints){
+            this.ride=ride;this.level=level;footprintSizes=endpoints.stream().map(List::size).toList();
+            work=new EndpointChunkExploration<>(endpoints,MAX_REQUESTS,new EndpointChunkExploration.Adapter<>(){
+                public FerryEndpointRequest request(int lane,ChunkPos position){return requestNative(lane,position);}
+                public boolean ready(FerryEndpointRequest request){return request.nativeRequest.future().isDone();}
+                public void validate(ChunkPos position,FerryEndpointRequest request){validateNative(position,request);}
+            });
+        }
+
+        private FerryEndpointRequest requestNative(int lane,ChunkPos position){
+            require(level.getServer().isSameThread()&&!inJourney,"Native endpoint requests belong to preparation on the original server");
+            require(!ferryExplorationAbandoned&&ferryEndpoints==this,"Ferry endpoint exploration cannot admit work after abandonment");
+            require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");
+            int sequence=explicitRequests;UUID owner=UUID.randomUUID();
+            var source=(CityGenerationCoordinator.ChunkSourceAccess)level.getChunkSource();
+            int ticketLevel=ChunkLevel.byStatus(ChunkStatus.FULL);
+            try{
+                source.huntersgates$distanceManager().addTicket(ENDPOINT_TICKET,position,ticketLevel,owner);
+                var request=new EndpointRequest(level,position,owner,
+                        source.huntersgates$requestChunk(position.x,position.z,ChunkStatus.FULL,true),
+                        level.getGameTime(),System.nanoTime());
+                nativeFutures++;
+                return new FerryEndpointRequest(request,lane,sequence);
+            }catch(RuntimeException|Error failure){
+                try{source.huntersgates$distanceManager().removeTicket(ENDPOINT_TICKET,position,ticketLevel,owner);}
+                catch(Throwable cleanup){failure.addSuppressed(cleanup);}
+                throw failure;
+            }
+        }
+
+        private void validateNative(ChunkPos position,FerryEndpointRequest owned){
+            var request=owned.nativeRequest;
+            var facts=new LinkedHashMap<>(requestFacts(owned));lastCompletion=Map.copyOf(facts);
+            require(request.level()==level&&request.position().equals(position)&&!owned.released,
+                    "A ferry endpoint request lost its original native world, chunk or ticket owner");
+            var result=request.future().join();var chunk=result==null?null:result.orElse(null);
+            facts.put("returned_chunk",chunk==null?List.of():List.of(chunk.getPos().x,chunk.getPos().z));
+            facts.put("returned_status",chunk==null?"absent":chunk.getPersistedStatus().toString());
+            lastCompletion=Map.copyOf(facts);
+            require(chunk!=null&&chunk.getPos().equals(position)&&chunk.getPersistedStatus().isOrAfter(ChunkStatus.FULL),
+                    "The original native endpoint request did not complete the exact FULL chunk: "+position);
+            if(completions.size()==MAX_COMPLETIONS)completions.removeFirst();completions.addLast(lastCompletion);
+            LOG.info("HG_NATIVE_ENDPOINT_FULL chunk={} nativeTicks={} elapsedMillis={} explicitRequests={} lane={} requestSequence={}",
+                    position,level.getGameTime()-request.tick(),(System.nanoTime()-request.started())/1_000_000,
+                    explicitRequests,owned.lane,owned.sequence);
+        }
+
+        private Map<String,Object> requestFacts(FerryEndpointRequest owned){
+            var request=owned.nativeRequest;var facts=new LinkedHashMap<String,Object>();
+            facts.put("lane",owned.lane);facts.put("chunk",List.of(request.position().x,request.position().z));
+            facts.put("request_sequence",owned.sequence);facts.put("owner",request.owner().toString());
+            facts.put("started_tick",request.tick());facts.put("native_elapsed_ticks",level.getGameTime()-request.tick());
+            facts.put("elapsed_millis",(System.nanoTime()-request.started())/1_000_000);
+            facts.put("future_done",request.future().isDone());facts.put("future_exceptional",request.future().isCompletedExceptionally());
+            facts.put("future_cancelled",request.future().isCancelled());facts.put("ticket_released",owned.released);
+            return Map.copyOf(facts);
+        }
+
+        /** The harness publishes its normal report every fifteen seconds while
+         * serverAwait is pending. These bounded in-memory samples therefore reach
+         * the watchdog without per-frame disk work or post-timeout world queries. */
+        void observe(String phase,boolean force){
+            long now=System.nanoTime();
+            if(!force&&lastStarted==work.started()&&lastCompleted==work.completed()&&now-observedAt<OBSERVE_NANOS)return;
+            observedAt=now;lastStarted=work.started();lastCompleted=work.completed();
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("observation",++samples);
+                row.put("observed_at",java.time.Instant.now().toString());row.put("server_tick",level.getGameTime());row.put("phase",phase);
+                row.put("elapsed_millis",(now-started)/1_000_000);row.put("request_attempts",work.started());row.put("returned_native_futures",nativeFutures);
+                row.put("completed",work.completed());
+                row.put("queued_per_endpoint",work.queuedCounts());
+                row.put("pending",work.pending().stream().map(value->requestFacts(value.request())).toList());
+                if(observations.size()==MAX_OBSERVATIONS)observations.removeFirst();observations.addLast(Map.copyOf(row));
+                var facts=new LinkedHashMap<String,Object>();facts.put("schema",1);facts.put("status","diagnostic_only");
+                facts.put("scope","Last actual server observations of the original ferry endpoint FULL futures; no watchdog extension or journey acceptance");
+                facts.put("journey",ride.name);facts.put("dimension",level.dimension().location().toString());
+                facts.put("endpoint_footprint_sizes",footprintSizes);facts.put("exact_unique_requests",work.total());
+                facts.put("inflight_limit",2);facts.put("peak_inflight",work.peakInFlight());facts.put("global_request_limit",MAX_REQUESTS);
+                facts.put("global_explicit_requests",explicitRequests);facts.put("abandoned",ferryExplorationAbandoned);
+                facts.put("latest",Map.copyOf(row));facts.put("observations",List.copyOf(observations));
+                facts.put("observation_count",samples);facts.put("omitted_observations",Math.max(0,samples-observations.size()));
+                facts.put("native_full_completions",List.copyOf(completions));facts.put("last_completion_attempt",lastCompletion);
+                facts.put("omitted_completions",Math.max(0,work.completed()-completions.size()));
+                facts.put("city_generation",CityGenerationCoordinator.diagnostics(level));
+                facts.put("modern_features",com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.diagnostics(level));
+                h.nativeJourneyEvidence(ride.name+"_endpoint_exploration",Map.copyOf(facts));
+            }catch(RuntimeException failure){LOG.warn("Native endpoint diagnostic unavailable: {}",failure.getClass().getName());}
+        }
+    }
+
+    private boolean exploreFerryEndpoints(ServerPlayer player){
+        var ferry=ferryEndpoints;
+        require(ferry!=null,"Ferry endpoint exploration is absent");
+        try{
+            require(!inJourney&&!ferryExplorationAbandoned,"Ferry endpoint exploration is active in travel or abandoned");
+            require(ferry.level==player.serverLevel(),"Endpoint exploration cannot change its native world");
+            boolean complete=ferry.work.poll();
+            ferry.observe(complete?"complete":"pending",complete);
+            if(complete){
+                require(ferry.work.completed()==ferry.work.total()&&ferry.work.pending().isEmpty(),
+                        "All exact ferry endpoint futures must complete before travel preparation proceeds");
+                ferry.work.close();ferryEndpoints=null;
+            }
+            return complete;
+        }catch(RuntimeException|Error failure){
+            ferry.observe("failed",true);
+            try{ferry.work.close();}catch(Throwable cleanup){failure.addSuppressed(cleanup);}
+            finally{ferryEndpoints=null;}
+            throw failure;
+        }
+    }
+
     private boolean explore(ServerPlayer p){
         require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");
         var level=p.serverLevel();
@@ -443,9 +613,14 @@ public final class RenderedModernTransitJourneys {
     /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */
     void abandonEndpointExploration(){
         stopWalking();
+        ferryExplorationAbandoned=true;
+        var ferry=ferryEndpoints;if(ferry!=null)ferry.work.requestAbandon();
         var platform=activeFerryPlatform;if(platform!=null)platform.abandoned=true;
         var server=mc.getSingleplayerServer();
-        if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
+        if(server!=null)server.execute(()->{
+            try{if(ferry!=null){ferry.observe("abandoned",true);ferry.work.close();}}
+            finally{if(ferryEndpoints==ferry)ferryEndpoints=null;releaseEndpoint();exploration.clear();}
+        });
     }
 
     private record PlatformReadiness(boolean ready,Map<String,Object> facts){}

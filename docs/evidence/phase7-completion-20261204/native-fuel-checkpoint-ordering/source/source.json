@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "prepared_not_run",
+  "original_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "source": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+  "unchanged_bounds": {
+    "idle_ticks": 25,
+    "timeout_ticks": 160
+  },
+  "negative_control": "Only the second checkpoint repeats the original unconditional native advance on the exact current SETTLED receipt. Expected held-surplus assertion failure after native release; this controlled ordering is not a reproduction claim for the historical Linux run, whose phase/status/count were not recorded.",
+  "files": {
+    "NativeSocietyCommerceGameTests.unconditional-second-caller.java": {
+      "sha256": "aa654b95303fc629b808bb2dee526786c218574d89493ac9389860e809833e47",
+      "bytes": 255174
+    },
+    "negative-control.patch": {
+      "sha256": "eaf5ef5d040890ac632e50490f215f001139235e647316213824d48912ead11b",
+      "bytes": 834
+    },
+    "NativeSocietyCommerceGameTests.original.java": {
+      "sha256": "c5534994a80e27c5b06aef68bd251dd299959029a840d16dd285c6597c6d3c4d",
+      "bytes": 235648
+    },
+    "NativeSocietyCommerceGameTests.fixed.java": {
+      "sha256": "faf0312c75fe4dc9deb4570ddfc1e9f91b8f054dbd7fe71c55b4b2f3aafd7d7b",
+      "bytes": 255134
+    },
+    "source-boundaries.json": {
+      "sha256": "c7086da0acce6b97f7583a3d9095bdf142475b3a53f6541f0e030099f088c9c0",
+      "bytes": 1663
+    },
+    "fuel-fixture-correction.patch": {
+      "sha256": "0b78ee67248f626dddded0e1fab1483788517da6d923af73b1c9686dfcac49e0",
+      "bytes": 27203
+    }
+  },
+  "previous_compile_source": "initial-compile-source-6febb087",
+  "compile_correction": "Read package-private lot workshopFor through a test-only reflection getter; same exact null/UUID predicates and diagnostic operand."
+}

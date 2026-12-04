@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.test.client.EndpointChunkExplorationTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-04T23:23:19.272Z" hostname="cb0c1b27cefa" time="0.141">
+  <properties/>
+  <testcase name="cleanupAttemptsBothClosesOnceEvenWhenBothThrowAndKeepsTheOriginalFailure()" classname="com.huntersandgates.test.client.EndpointChunkExplorationTest" time="0.078"/>
+  <testcase name="abandonmentBeforeAdmissionAndFromAnotherThreadDoesNotRunNativeWorkOrPass()" classname="com.huntersandgates.test.client.EndpointChunkExplorationTest" time="0.003"/>
+  <testcase name="aCloseFailureAfterValidationStillReleasesTheOtherLaneAndCannotReportSuccess()" classname="com.huntersandgates.test.client.EndpointChunkExplorationTest" time="0.002"/>
+  <testcase name="twoLanesCannotAliasTheSameOwnedPayload()" classname="com.huntersandgates.test.client.EndpointChunkExplorationTest" time="0.002"/>
+  <testcase name="immutableFootprintsDeduplicateTheStableUnionWithoutChangingPerEndpointOrder()" classname="com.huntersandgates.test.client.EndpointChunkExplorationTest" time="0.004"/>
+  <testcase name="abandonmentDuringAStartClosesItsReturnedPayloadAndDoesNotAdmitThePeer()" classname="com.huntersandgates.test.client.EndpointChunkExplorationTest" time="0.003"/>
+  <testcase name="startReadinessAndExactCompletionFailuresCloseEveryAlreadyOwnedRequest()" classname="com.huntersandgates.test.client.EndpointChunkExplorationTest" time="0.003"/>
+  <testcase name="slowOriginCannotHoldBackItsEightDestinationChunksAndAllTwentyFourAreRequired()" classname="com.huntersandgates.test.client.EndpointChunkExplorationTest" time="0.033"/>
+  <testcase name="budgetAndTwoEndpointShapeAreCheckedBeforeAnyNativeRequest()" classname="com.huntersandgates.test.client.EndpointChunkExplorationTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

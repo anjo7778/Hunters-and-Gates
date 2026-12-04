@@ -54,7 +54,9 @@ jobs:
           import json
           import os
           import shutil
-          import json
+          import sys
+          sys.path.insert(0, 'tools')
+          from collect_addon_results import collect_workshop_fuel_diagnostic
           def retain_weapon_funds(source, destination):
               limits = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
                         "retained_bytes": 256 * 1024, "retained_lines": 64}
@@ -110,6 +112,8 @@ jobs:
           logs = []
           funds_retention = {}
           for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):
+              collect_workshop_fuel_diagnostic(Path('addon/build') / folder,
+                                              destination / (profile + '-native-workshop-fuel'))
               for name in ('terrain-cost.json', 'coarse-survey-cost.json'):
                   source = Path('addon/build') / folder / 'road-evidence' / name
                   if source.is_file():

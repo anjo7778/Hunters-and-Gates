@@ -1,0 +1,132 @@
+{
+  "full-modern/NativeSocietyAcquisitionTicketGameTests$1.class": {
+    "bytes": 1922,
+    "sha256": "66c5d6b251595fe0d68d41759a023e7e27e877d418385737884dfa714f94bf88",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests$1.class"
+  },
+  "full-modern/NativeSocietyAcquisitionTicketGameTests$LifetimeControl.class": {
+    "bytes": 11444,
+    "sha256": "4ecba28966eae7a8fb4c90f7a24a0220aed2c0b9e51010b3e510b498c7e7d158",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests$LifetimeControl.class"
+  },
+  "full-modern/NativeSocietyAcquisitionTicketGameTests.class": {
+    "bytes": 5885,
+    "sha256": "a95a75f98a281222dcec5c261548360f738be0f739c66daee27173d709237092",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests.class"
+  },
+  "full-modern/NativeSocietyGodAcquisitionGameTests$1.class": {
+    "bytes": 1631,
+    "sha256": "e4f8fac6bc8e6c97c5a3c079b8b1ab27d17b96a598cd5d59bbba9465e96a42da",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$1.class"
+  },
+  "full-modern/NativeSocietyGodAcquisitionGameTests$Cleanup.class": {
+    "bytes": 381,
+    "sha256": "c9a4aec4eac6bd2f50ce903b62fd34c4526644485fe5fd2877d9feb4b7b7aa46",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Cleanup.class"
+  },
+  "full-modern/NativeSocietyGodAcquisitionGameTests$Fixture.class": {
+    "bytes": 82139,
+    "sha256": "9413d98bbbde9a1e28e506f373c3f32119b3a32ec29e7bbd0489134fb33f1f48",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Fixture.class"
+  },
+  "full-modern/NativeSocietyGodAcquisitionGameTests$RoomTickets$Held.class": {
+    "bytes": 2081,
+    "sha256": "4c3b5755335e826af077e73da387aeea0cfa6ead65e66a2754d240231d679b19",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$RoomTickets$Held.class"
+  },
+  "full-modern/NativeSocietyGodAcquisitionGameTests$RoomTickets.class": {
+    "bytes": 6584,
+    "sha256": "1a29838f5eaaebfd7c1952118824a893d79205a1f616a6b61a4c71fd284e363b",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$RoomTickets.class"
+  },
+  "full-modern/NativeSocietyGodAcquisitionGameTests.class": {
+    "bytes": 9743,
+    "sha256": "3f5f80278a6f7c65c61e41cf3352d62a6c40a73db99bedae1ebf785f776b22b3",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.class"
+  },
+  "full-modern/NativeSocietyNpcAegisAcquisitionGameTests$1.class": {
+    "bytes": 1651,
+    "sha256": "33d358ed5dcead0e5bb0eacbb68920f466ddbcc27453db849c39016c61719138",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$1.class"
+  },
+  "full-modern/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class": {
+    "bytes": 2146,
+    "sha256": "89f8e048d81b1f948f83dea099bed20d77551f373555b6acf08544074437fdf3",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class"
+  },
+  "full-modern/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class": {
+    "bytes": 85589,
+    "sha256": "8ecd52c16e6dfc828c06a05c28870b686589a6d8a37e097af394b2bb22988bf4",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class"
+  },
+  "full-modern/NativeSocietyNpcAegisAcquisitionGameTests.class": {
+    "bytes": 6489,
+    "sha256": "e267b90647cce6558996c8f8c7938ad63f671e38014eed007e6b4df6f1ba13b8",
+    "source_path": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class"
+  },
+  "ordinary/NativeSocietyAcquisitionTicketGameTests$1.class": {
+    "bytes": 1922,
+    "sha256": "66c5d6b251595fe0d68d41759a023e7e27e877d418385737884dfa714f94bf88",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests$1.class"
+  },
+  "ordinary/NativeSocietyAcquisitionTicketGameTests$LifetimeControl.class": {
+    "bytes": 11444,
+    "sha256": "4ecba28966eae7a8fb4c90f7a24a0220aed2c0b9e51010b3e510b498c7e7d158",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests$LifetimeControl.class"
+  },
+  "ordinary/NativeSocietyAcquisitionTicketGameTests.class": {
+    "bytes": 5885,
+    "sha256": "a95a75f98a281222dcec5c261548360f738be0f739c66daee27173d709237092",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests.class"
+  },
+  "ordinary/NativeSocietyGodAcquisitionGameTests$1.class": {
+    "bytes": 1631,
+    "sha256": "e4f8fac6bc8e6c97c5a3c079b8b1ab27d17b96a598cd5d59bbba9465e96a42da",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$1.class"
+  },
+  "ordinary/NativeSocietyGodAcquisitionGameTests$Cleanup.class": {
+    "bytes": 381,
+    "sha256": "c9a4aec4eac6bd2f50ce903b62fd34c4526644485fe5fd2877d9feb4b7b7aa46",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Cleanup.class"
+  },
+  "ordinary/NativeSocietyGodAcquisitionGameTests$Fixture.class": {
+    "bytes": 82139,
+    "sha256": "9413d98bbbde9a1e28e506f373c3f32119b3a32ec29e7bbd0489134fb33f1f48",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Fixture.class"
+  },
+  "ordinary/NativeSocietyGodAcquisitionGameTests$RoomTickets$Held.class": {
+    "bytes": 2081,
+    "sha256": "4c3b5755335e826af077e73da387aeea0cfa6ead65e66a2754d240231d679b19",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$RoomTickets$Held.class"
+  },
+  "ordinary/NativeSocietyGodAcquisitionGameTests$RoomTickets.class": {
+    "bytes": 6584,
+    "sha256": "1a29838f5eaaebfd7c1952118824a893d79205a1f616a6b61a4c71fd284e363b",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$RoomTickets.class"
+  },
+  "ordinary/NativeSocietyGodAcquisitionGameTests.class": {
+    "bytes": 9743,
+    "sha256": "3f5f80278a6f7c65c61e41cf3352d62a6c40a73db99bedae1ebf785f776b22b3",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.class"
+  },
+  "ordinary/NativeSocietyNpcAegisAcquisitionGameTests$1.class": {
+    "bytes": 1651,
+    "sha256": "33d358ed5dcead0e5bb0eacbb68920f466ddbcc27453db849c39016c61719138",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$1.class"
+  },
+  "ordinary/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class": {
+    "bytes": 2146,
+    "sha256": "89f8e048d81b1f948f83dea099bed20d77551f373555b6acf08544074437fdf3",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class"
+  },
+  "ordinary/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class": {
+    "bytes": 85589,
+    "sha256": "8ecd52c16e6dfc828c06a05c28870b686589a6d8a37e097af394b2bb22988bf4",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class"
+  },
+  "ordinary/NativeSocietyNpcAegisAcquisitionGameTests.class": {
+    "bytes": 6489,
+    "sha256": "e267b90647cce6558996c8f8c7938ad63f671e38014eed007e6b4df6f1ba13b8",
+    "source_path": "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class"
+  }
+}

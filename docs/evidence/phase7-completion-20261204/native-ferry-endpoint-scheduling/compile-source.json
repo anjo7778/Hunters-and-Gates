@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "prepared_not_run",
+  "base_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "base_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "working_tree_diff_sha256": "d16604dd53f763725b58ac24747a8c4349300aa1d6f039d3e438f4fb2ecb2116",
+  "reviewed_sources": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "sha256": "1f72d02f900e70b58451f1c0f9bd686800c983b3249901f890e5c21cb0f7f88d",
+      "bytes": 126351
+    },
+    "addon/src/testSupport/java/com/huntersandgates/test/client/EndpointChunkExploration.java": {
+      "sha256": "4d7da49380424f810fd21896705a12d1b6b9446f3879d86335e034a0b493cc78",
+      "bytes": 7163
+    },
+    "addon/src/test/java/com/huntersandgates/test/client/EndpointChunkExplorationTest.java": {
+      "sha256": "ab773cc5e9ab820185bb1bba98c9abe2b6d9bd02983a305eabae26ae93ee4ae4",
+      "bytes": 12534
+    },
+    "addon/build.gradle": {
+      "sha256": "c9282d7d4b99c8323d2d30e3b390cc4ef23343f71f59fcf54e16be537b687f0c",
+      "bytes": 71961
+    }
+  },
+  "java": "21.0.13.1+2",
+  "gradle": "9.2.1",
+  "profile": "pack-cities-transport-society-no-tacz",
+  "process_cap_minutes": 20,
+  "scope": "Local compilation, isolated holder linkage and pure scheduler controls; no native/rendered ferry acceptance",
+  "graphics_or_native_gameplay_run": false
+}

@@ -1,0 +1,364 @@
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java
+index 6fa4a5de1..cb2f27de2 100644
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java
+@@ -1,5 +1,15 @@
+ package com.huntersandgates.test;
+ 
++import com.google.gson.GsonBuilder;
++import com.mojang.logging.LogUtils;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.security.MessageDigest;
++import java.util.HexFormat;
++import java.util.LinkedHashMap;
++import java.util.Map;
++import net.minecraft.world.level.block.entity.BlockEntity;
+ import com.huntersandgates.society.SocietyServices;
+ import com.huntersandgates.society.SocietyServicesCarrier;
+ import com.huntersandgates.society.SocietyServicesState;
+@@ -2623,15 +2633,36 @@ public final class NativeSocietyCommerceGameTests {
+ 
+     /** Controlled stock fixture, real native Pylon ticking and actual save
+      * readback. Independent of the separate assigned-city admission test. */
+-    @SuppressWarnings("unchecked")
+     @GameTest(template="empty",batch="equipment_workshop_fuel",timeoutTicks=160)
+     public static void nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness(GameTestHelper helper)throws Exception{
++        nativeWorkshopFuelLifecycle(helper,false);
++    }
++
++    /** A second observer must not turn an already settled native fuel receipt
++     * into a release before the original held-surplus checkpoint is saved. */
++    @GameTest(template="empty",batch="equipment_workshop_fuel_second_caller",timeoutTicks=160)
++    public static void nativeWorkshopSettledFuelSecondCallerKeepsOriginalSurplusHeld(GameTestHelper helper)throws Exception{
++        nativeWorkshopFuelLifecycle(helper,true);
++    }
++
++    @SuppressWarnings("unchecked")
++    private static void nativeWorkshopFuelLifecycle(GameTestHelper helper,boolean secondCaller)throws Exception{
+         if(!net.neoforged.fml.ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+         var level=helper.getLevel();var f=new Fixture(helper);var seller=TestHunters.unawakened(helper);
++        var observation=new NativeWorkshopFuelObservation(f,secondCaller?"second_caller":"original_fuel_witness");
+         final boolean[] closed={false};
+         Runnable cleanup=()->{
+             if(!closed[0]){closed[0]=true;seller.close();f.close();f.data.setDirty();level.getDataStorage().save();}
+         };
++        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener(){
++            public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo info){}
++            public void testPassed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner){cleanup.run();}
++            public void testFailed(net.minecraft.gametest.framework.GameTestInfo info,net.minecraft.gametest.framework.GameTestRunner runner){
++                observation.failed(info.getError());cleanup.run();
++            }
++            public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo old,net.minecraft.gametest.framework.GameTestInfo next,
++                                         net.minecraft.gametest.framework.GameTestRunner runner){cleanup.run();}
++        });
+         try{
+             var buyer=f.hunter("Native fuel custodian",1000);
+             var player=seller.player;
+@@ -2664,11 +2695,15 @@ public final class NativeSocietyCommerceGameTests {
+             var begin=lifecycle.getDeclaredMethod("beginPhysical",net.minecraft.server.level.ServerLevel.class,CommerceState.class,chargeType);
+             var advance=lifecycle.getDeclaredMethod("advance",net.minecraft.server.level.ServerLevel.class,chargeType);
+             var cue=lifecycle.getDeclaredMethod("presentation",net.minecraft.server.level.ServerLevel.class,chargeType);
+-            begin.setAccessible(true);advance.setAccessible(true);cue.setAccessible(true);
++            var current=fuel.getDeclaredMethod("current",CommerceState.class,chargeType);
++            begin.setAccessible(true);advance.setAccessible(true);cue.setAccessible(true);current.setAccessible(true);
+             var field=CommerceState.class.getDeclaredField("workshopFuel");field.setAccessible(true);
+             var cached=NativeForgePowerGameTests.stationInventory(source);
++            var anvil=level.getBlockEntity(station);
++            observation.bind(f.state,id,lot.id,anvil,source);
+             f.data.setDirty();level.getDataStorage().save();
+             helper.assertTrue((Boolean)begin.invoke(null,level,f.state,charge),"Persist exact crystal intent and insert actual native Pylon fuel");
++            observation.observe("actual_insertion");
+             helper.assertTrue(!(Boolean)begin.invoke(null,level,f.state,charge)
+                 &&lot.status==CommerceState.LotStatus.WORKSHOP_FUEL&&lot.stack.getInt("count")==2
+                 &&ItemStack.matches(cached.getStackInSlot(0),stock.copyWithCount(1))
+@@ -2681,34 +2716,120 @@ public final class NativeSocietyCommerceGameTests {
+             var restored=CommerceState.fromTag(older);
+             var services=f.carrier.hg$getServices();
+             f.carrier.hg$setServices(new SocietyServicesState(services.life(),restored,services.civic(),services.policyRevision()));
++            observation.state(restored);
+             var map=(java.util.Map<UUID,Object>)field.get(restored);
+             helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),
+                 "Recover the positive insertion witness without inserting a second crystal");
+-            assertWorkshopCue(helper,cue,map.get(id),restored,level.getBlockEntity(station),source,"LOAD_CRYSTAL");
++            var insertedReceipt=map.get(id);
++            var originalReceipt=workshopFuelReceipt(helper,restored,id);
++            helper.assertTrue("INSERTED".equals(originalReceipt.getString("phase"))
++                    &&originalReceipt.getCompound("original").equals(lot.stack)
++                    &&originalReceipt.getUUID("hunter").equals(buyer.hunterId)
++                    &&originalReceipt.getUUID("lot").equals(lot.id)
++                    &&(Boolean)current.invoke(null,restored,insertedReceipt),
++                "The recovered actual insertion retains this original owner, lot and full fuel snapshot");
++            assertWorkshopCue(helper,cue,insertedReceipt,restored,anvil,source,"LOAD_CRYSTAL");
++            observation.observe("recovered_insertion_before_native_ticks");
+             helper.startSequence().thenIdle(25).thenExecute(()->{
+                 try{
+                     int charged=NativeForgePowerGameTests.integer(source,"storedMana");
++                    observation.observe("after_25_native_ticks");
+                     helper.assertTrue(charged>0&&cached.getStackInSlot(0).isEmpty(),"Ordinary native ticks absorb the original crystal");
+-                    assertWorkshopCue(helper,cue,map.get(id),restored,level.getBlockEntity(station),source,"CHARGED");
+-                    helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
+-                    var remaining=restored.lot(lot.id);
+-                    helper.assertTrue(remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1,
+-                        "Only one original fuel unit was consumed; surplus remains held");
++                    assertWorkshopCue(helper,cue,map.get(id),restored,anvil,source,"CHARGED");
++                    settleWorkshopFuelCheckpoint(helper,f,restored,map,originalReceipt,current,advance,anvil,source,charged,observation,"first_checkpoint");
++                    if(secondCaller){
++                        // The first settlement may be the ordinary scheduler or
++                        // the checkpoint above. Both use the actual native
++                        // adapter. The second caller necessarily sees SETTLED.
++                        var settled=restored.toTag();long changes=restored.changes();
++                        var savedAnvil=anvil.saveWithFullMetadata(level.registryAccess());
++                        var savedPylon=source.saveWithFullMetadata(level.registryAccess());
++                        helper.assertTrue(!(Boolean)advance.invoke(null,level,insertedReceipt),
++                            "A formerly valid original INSERTED receipt cannot replay after actual settlement");
++                        observation.observe("stale_inserted_adapter_replay_denied");
++                        settleWorkshopFuelCheckpoint(helper,f,restored,map,originalReceipt,current,advance,anvil,source,charged,observation,"second_checkpoint");
++                        helper.assertTrue(settled.equals(restored.toTag())&&changes==restored.changes()
++                                &&savedAnvil.equals(anvil.saveWithFullMetadata(level.registryAccess()))
++                                &&savedPylon.equals(source.saveWithFullMetadata(level.registryAccess())),
++                            "The second caller observes the same held surplus without advancing, releasing or rewriting either native owner");
++                    }
+                     var reloaded=CommerceState.fromTag(restored.toTag());
+                     f.carrier.hg$setServices(new SocietyServicesState(services.life(),reloaded,services.civic(),services.policyRevision()));
++                    observation.state(reloaded);observation.observe("installed_saved_settlement");
+                     var receipt=((java.util.Map<UUID,Object>)field.get(reloaded)).get(id);
++                    helper.assertTrue(f.carrier.hg$getServices().commerce()==reloaded
++                            &&SocietyServices.state(f.server).commerce()==reloaded
++                            &&workshopFuelReceipt(helper,reloaded,id).equals(workshopFuelReceipt(helper,restored,id))
++                            &&(Boolean)current.invoke(null,reloaded,receipt),
++                        "The actual live save owner installs the identical settled original fuel receipt before release");
+                     helper.assertTrue((Boolean)advance.invoke(null,level,receipt),"Reopen the actual empty charged Pylon after verified settled save");
+-                    assertWorkshopCue(helper,cue,receipt,reloaded,level.getBlockEntity(station),source,null);
++                    observation.observe("saved_settlement_released");
++                    assertWorkshopCue(helper,cue,receipt,reloaded,anvil,source,null);
++                    var expectedSurplus=originalReceipt.getCompound("original").copy();expectedSurplus.putInt("count",1);
+                     helper.assertTrue(!(Boolean)advance.invoke(null,level,receipt)
++                        &&f.carrier.hg$getServices().commerce()==reloaded&&SocietyServices.state(f.server).commerce()==reloaded
+                         &&reloaded.lot(lot.id).status==CommerceState.LotStatus.STORED
+                         &&reloaded.lot(lot.id).stack.getInt("count")==1
++                        &&reloaded.lot(lot.id).stack.equals(expectedSurplus)
++                        &&reloaded.lot(lot.id).owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
++                        &&workshopFuelReservation(reloaded.lot(lot.id))==null
++                        &&!((java.util.Map<UUID,Object>)field.get(reloaded)).containsKey(id)
++                        &&level.getBlockEntity(pylon)==source&&level.getBlockEntity(station)==anvil
++                        &&cached.getStackInSlot(0).isEmpty()
+                         &&NativeForgePowerGameTests.integer(source,"storedMana")==charged
+                         &&!com.huntersandgates.society.commerce.WorkshopAccess.denies(level,pylon,false),
+                         "No repeated burn or lost surplus, unchanged native charge, workshop released");
+-                }catch(Exception failure){helper.assertTrue(false,"Native fuel checkpoint: "+failure);}
++                    observation.observe("release_replay_denied");observation.passed();
++                }catch(Exception failure){observation.failed(failure);helper.assertTrue(false,"Native fuel checkpoint: "+failure);}
+                 finally{cleanup.run();}
+             }).thenSucceed();
+-        }catch(Exception|AssertionError failure){cleanup.run();throw failure;}
++        }catch(Exception|AssertionError failure){observation.failed(failure);cleanup.run();throw failure;}
++    }
++
++    private static CompoundTag workshopFuelReceipt(GameTestHelper helper,CommerceState state,UUID id){
++        var rows=state.toTag().getList("workshop_fuel",Tag.TAG_COMPOUND);
++        var matches=new ArrayList<CompoundTag>();
++        for(var value:rows){var row=(CompoundTag)value;if(row.hasUUID("id")&&row.getUUID("id").equals(id))matches.add(row);}
++        helper.assertTrue(matches.size()==1,"Exactly one current original fuel receipt remains under custody: "+id+" matches="+matches.size());
++        return matches.getFirst().copy();
++    }
++
++    private static UUID workshopFuelReservation(CommerceState.Lot lot)throws ReflectiveOperationException{
++        var field=CommerceState.Lot.class.getDeclaredField("workshopFor");field.setAccessible(true);
++        return (UUID)field.get(lot);
++    }
++
++    /** Ordinary native scheduling may already have settled this exact receipt.
++     * SETTLED advances to release, so observing that phase must be read-only. */
++    private static void settleWorkshopFuelCheckpoint(GameTestHelper helper,Fixture f,CommerceState state,
++            java.util.Map<UUID,Object> map,CompoundTag original,java.lang.reflect.Method current,java.lang.reflect.Method advance,
++            net.minecraft.world.level.block.entity.BlockEntity anvil,net.minecraft.world.level.block.entity.BlockEntity pylon,
++            int charged,NativeWorkshopFuelObservation observation,String checkpoint)throws Exception{
++        var level=helper.getLevel();UUID id=original.getUUID("id"),lotId=original.getUUID("lot");
++        observation.observe(checkpoint+"_before");
++        var row=workshopFuelReceipt(helper,state,id);String phase=row.getString("phase");
++        var settled=original.copy();settled.putString("phase","SETTLED");settled.putInt("charged",charged);
++        helper.assertTrue(f.carrier.hg$getServices().commerce()==state&&SocietyServices.state(f.server).commerce()==state
++                &&level.getBlockEntity(anvil.getBlockPos())==anvil&&level.getBlockEntity(pylon.getBlockPos())==pylon
++                &&charged>original.getInt("initial")&&NativeForgePowerGameTests.integer(pylon,"storedMana")==charged
++                &&NativeForgePowerGameTests.stationInventory(pylon).getStackInSlot(0).isEmpty()
++                &&(Boolean)current.invoke(null,state,map.get(id))
++                &&("INSERTED".equals(phase)&&row.equals(original)||"SETTLED".equals(phase)&&row.equals(settled)),
++            "The checkpoint observes the original live owner, native controllers and exact INSERTED or SETTLED receipt: "+row);
++        if("INSERTED".equals(phase)){
++            helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
++        }
++        observation.observe(checkpoint+"_after");
++        var remaining=state.lot(lotId);var surplus=original.getCompound("original").copy();surplus.putInt("count",1);
++        helper.assertTrue(f.carrier.hg$getServices().commerce()==state&&SocietyServices.state(f.server).commerce()==state
++                &&remaining!=null&&remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1
++                &&remaining.stack.equals(surplus)&&remaining.owner.equals(CommerceState.Owner.hunter(original.getUUID("hunter")))
++                &&id.equals(workshopFuelReservation(remaining))&&workshopFuelReceipt(helper,state,id).equals(settled)
++                &&(Boolean)current.invoke(null,state,map.get(id))&&level.getBlockEntity(anvil.getBlockPos())==anvil
++                &&level.getBlockEntity(pylon.getBlockPos())==pylon&&NativeForgePowerGameTests.integer(pylon,"storedMana")==charged
++                &&NativeForgePowerGameTests.stationInventory(pylon).getStackInSlot(0).isEmpty(),
++            "Only one original fuel unit was consumed; surplus remains held: phase="+phase+" tick="+level.getGameTime()
++                +" lot="+(remaining==null?"missing":remaining.status+" count="+remaining.stack.getInt("count")+" owner="+remaining.owner));
+     }
+ 
+     /** Observe the real machine's cue without changing either serialized
+@@ -2726,6 +2847,158 @@ public final class NativeSocietyCommerceGameTests {
+             "Presentation observation never changes original stock, native mana, controller NBT or transaction state");
+     }
+ 
++    /** Bounded passive operands for the two real native fuel fixtures. This receipt
++     * is diagnostic only; no snapshot supplies acceptance, charge or custody. */
++    private static final class NativeWorkshopFuelObservation {
++        private static final int MAX_CASES=2,MAX_SNAPSHOTS=16,MAX_BYTES=64*1024;
++        private static final Path OUTPUT=Path.of("native-workshop-fuel-diagnostic.json");
++        private static final Map<String,NativeWorkshopFuelObservation> CASES=new LinkedHashMap<>();
++        private final NativeSocietyCommerceGameTests.Fixture fixture;
++        private final String name;
++        private final List<Map<String,Object>> snapshots=new ArrayList<>();
++        private CommerceState state;
++        private UUID charge,lot;
++        private BlockEntity anvil,pylon;
++        private String outcome="running",failure="";
++        private int observations;
++
++        NativeWorkshopFuelObservation(NativeSocietyCommerceGameTests.Fixture fixture,String name){
++            this.fixture=fixture;this.name=name;state=fixture.state;
++            synchronized(CASES){
++                // These are the only two fixed entry points. Never accumulate
++                // arbitrary test names or rows from reruns in a long-lived JVM.
++                if(CASES.containsKey(name)||CASES.size()<MAX_CASES)CASES.put(name,this);
++            }
++            publish();
++        }
++
++        void bind(CommerceState state,UUID charge,UUID lot,BlockEntity anvil,BlockEntity pylon){
++            this.state=state;this.charge=charge;this.lot=lot;this.anvil=anvil;this.pylon=pylon;
++        }
++        void state(CommerceState state){this.state=state;}
++
++        void observe(String boundary){
++            observations++;
++            var row=new LinkedHashMap<String,Object>();
++            row.put("boundary",bounded(boundary,96));
++            try{
++                var level=fixture.helper.getLevel();
++                var live=fixture.carrier.hg$getServices();
++                row.put("world_tick",level.getGameTime());
++                row.put("simulation_cycle",fixture.data.getSimulationCycle());
++                row.put("live_commerce_matches",live!=null&&live.commerce()==state);
++                row.put("selected_commerce_identity",identity(state));
++                row.put("live_commerce_identity",identity(live==null?null:live.commerce()));
++                row.put("selected_changes",state.changes());
++                row.put("charge_id",String.valueOf(charge));row.put("lot_id",String.valueOf(lot));
++                var receipts=state.toTag().getList("workshop_fuel",Tag.TAG_COMPOUND);
++                CompoundTag receipt=null;int matches=0;
++                for(var value:receipts){
++                    var candidate=(CompoundTag)value;
++                    if(charge!=null&&candidate.hasUUID("id")&&candidate.getUUID("id").equals(charge)){receipt=candidate;matches++;}
++                }
++                row.put("receipt_count",receipts.size());row.put("matching_receipt_count",matches);
++                row.put("phase",receipt==null?"absent":bounded(receipt.getString("phase"),32));
++                var held=lot==null?null:state.lot(lot);
++                row.put("lot_present",held!=null);
++                if(held!=null){
++                    row.put("lot_status",held.status.name());row.put("lot_count",held.stack.getInt("count"));
++                    row.put("lot_owner_kind",held.owner.kind().name());row.put("lot_owner_id",held.owner.id().toString());
++                    row.put("lot_stack_snbt_sha256",sha256(held.stack));row.put("lot_workshop_for",String.valueOf(workshopFuelReservation(held)));
++                }
++                if(receipt!=null){
++                    row.put("receipt_hunter",String.valueOf(receipt.getUUID("hunter")));
++                    row.put("receipt_lot",String.valueOf(receipt.getUUID("lot")));
++                    row.put("original_count",receipt.getCompound("original").getInt("count"));
++                    row.put("original_snbt_sha256",sha256(receipt.getCompound("original")));
++                    row.put("initial_mana",receipt.getInt("initial"));row.put("required_mana",receipt.getInt("required"));
++                    row.put("receipt_charged",receipt.getInt("charged"));row.put("started_tick",receipt.getLong("started"));
++                    row.put("elapsed_ticks",level.getGameTime()-receipt.getLong("started"));
++                }
++                if(anvil!=null){
++                    row.put("same_native_anvil",level.getBlockEntity(anvil.getBlockPos())==anvil);
++                    row.put("anvil_fuel_marker",uuid(anvil.getPersistentData(),"huntersgates_workshop_fuel"));
++                }
++                if(pylon!=null){
++                    row.put("same_native_pylon",level.getBlockEntity(pylon.getBlockPos())==pylon);
++                    row.put("pylon_position",List.of(pylon.getBlockPos().getX(),pylon.getBlockPos().getY(),pylon.getBlockPos().getZ()));
++                    row.put("native_mana",NativeForgePowerGameTests.integer(pylon,"storedMana"));
++                    var slot=NativeForgePowerGameTests.stationInventory(pylon).getStackInSlot(0);
++                    row.put("pylon_slot_count",slot.getCount());row.put("pylon_slot_empty",slot.isEmpty());
++                    row.put("pylon_fuel_marker",uuid(pylon.getPersistentData(),"huntersgates_workshop_fuel"));
++                    row.put("pylon_insertion_witness",uuid(pylon.getPersistentData(),"huntersgates_workshop_fuel_inserted"));
++                }
++            }catch(Exception unavailable){
++                row.put("observation_error",bounded(unavailable.toString(),512));
++                LogUtils.getLogger().warn("HG_NATIVE_WORKSHOP_FUEL_OBSERVATION_UNAVAILABLE case={} boundary={} {}",name,boundary,bounded(unavailable.toString(),512));
++            }
++            if(snapshots.size()<MAX_SNAPSHOTS)snapshots.add(row);
++            else snapshots.set(MAX_SNAPSHOTS-1,row);
++            LogUtils.getLogger().info("HG_NATIVE_WORKSHOP_FUEL case={} {}",name,row);
++            publish();
++        }
++
++        void passed(){outcome="passed";publish();}
++        void failed(Throwable cause){
++            if("failed".equals(outcome))return;
++            outcome="failed";failure=bounded(String.valueOf(cause),1024);
++            observe("failure");
++        }
++
++        private Map<String,Object> report(){
++            var row=new LinkedHashMap<String,Object>();
++            row.put("case",name);row.put("outcome",outcome);row.put("failure",failure);
++            row.put("idle_ticks",25);row.put("timeout_ticks",160);row.put("observations",observations);
++            row.put("snapshot_limit",MAX_SNAPSHOTS);row.put("omitted_snapshots",Math.max(0,observations-snapshots.size()));
++            row.put("snapshots",new ArrayList<>(snapshots));
++            return row;
++        }
++
++        @SuppressWarnings("unchecked")
++        private void publish(){
++            try{
++                synchronized(CASES){
++                    var cases=CASES.values().stream().map(NativeWorkshopFuelObservation::report).toList();
++                    var report=new LinkedHashMap<String,Object>();
++                    report.put("schema",1);report.put("status","diagnostic_only");
++                    report.put("scope","controlled_stock_real_native_fuel_lifecycle");
++                    report.put("case_limit",MAX_CASES);report.put("byte_limit",MAX_BYTES);report.put("cases",cases);
++                    var gson=new GsonBuilder().setPrettyPrinting().create();
++                    String json=gson.toJson(report)+"\n";
++                    // Keep each case's first and latest actual operands and its
++                    // outcome even if a future field makes the history too large.
++                    while(json.getBytes(StandardCharsets.UTF_8).length>MAX_BYTES){
++                        boolean trimmed=false;
++                        for(var row:cases){
++                            var history=(List<Map<String,Object>>)row.get("snapshots");
++                            if(history.size()>2){
++                                history.remove(1);row.put("omitted_snapshots",((Number)row.get("omitted_snapshots")).intValue()+1);trimmed=true;
++                            }
++                        }
++                        if(!trimmed)throw new IllegalStateException("Bounded native fuel diagnostic core exceeds 64 KiB");
++                        json=gson.toJson(report)+"\n";
++                    }
++                    var temporary=OUTPUT.resolveSibling(OUTPUT.getFileName()+".tmp");
++                    Files.writeString(temporary,json,StandardCharsets.UTF_8);
++                    try{
++                        Files.move(temporary,OUTPUT,java.nio.file.StandardCopyOption.ATOMIC_MOVE,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
++                    }catch(java.nio.file.AtomicMoveNotSupportedException unavailable){
++                        Files.move(temporary,OUTPUT,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
++                    }
++                }
++            }catch(Exception unavailable){
++                LogUtils.getLogger().warn("HG_NATIVE_WORKSHOP_FUEL_RECEIPT_UNAVAILABLE {}",bounded(unavailable.toString(),512));
++            }
++        }
++
++        private static String identity(Object value){return value==null?"none":Integer.toUnsignedString(System.identityHashCode(value));}
++        private static String uuid(CompoundTag tag,String key){return tag.hasUUID(key)?tag.getUUID(key).toString():tag.contains(key)?"malformed":"absent";}
++        private static String bounded(String value,int limit){return value.length()<=limit?value:value.substring(0,limit)+"[truncated]";}
++        private static String sha256(CompoundTag tag)throws Exception{
++            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(tag.toString().getBytes(StandardCharsets.UTF_8)));
++        }
++    }
++
+     static final class Fixture implements AutoCloseable {
+         final GameTestHelper helper;final MinecraftServer server;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;
+         final SocietyServicesState previous;final Tag quarantine;final CommerceState state;final long cycle;

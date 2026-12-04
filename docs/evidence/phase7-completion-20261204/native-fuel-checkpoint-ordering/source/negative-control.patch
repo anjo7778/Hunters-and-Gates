@@ -1,0 +1,11 @@
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java
+@@ -2816,7 +2816,7 @@
+                 &&(Boolean)current.invoke(null,state,map.get(id))
+                 &&("INSERTED".equals(phase)&&row.equals(original)||"SETTLED".equals(phase)&&row.equals(settled)),
+             "The checkpoint observes the original live owner, native controllers and exact INSERTED or SETTLED receipt: "+row);
+-        if("INSERTED".equals(phase)){
++        if("INSERTED".equals(phase)||"second_checkpoint".equals(checkpoint)){
+             helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
+         }
+         observation.observe(checkpoint+"_after");

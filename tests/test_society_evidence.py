@@ -1,5 +1,6 @@
 from copy import deepcopy
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -243,6 +244,50 @@ class SocietyEvidenceTests(unittest.TestCase):
         output = self.root / "test-results/powers/gametest-world/native-weapon-funds"
         self.assertEqual({path.name for path in output.glob("*.json")},
                          {f"{index:02d}.json" for index in range(1, 16)})
+
+    def test_fuel_operands_survive_an_oversized_log_without_granting_acceptance(self):
+        run = self.root / "addon/build/gametest-world"
+        (run / "logs").mkdir(parents=True)
+        with (run / "logs/latest.log").open("wb") as log:
+            log.truncate(16 * 1024 * 1024 + 1)
+        name = "native-workshop-fuel-diagnostic.json"
+        original = b'{"schema":1,"status":"diagnostic_only","cases":[{"phase":"SETTLED","status":"WORKSHOP_FUEL","count":1}]}\n'
+        (run / name).write_bytes(original)
+        with contextlib.redirect_stdout(io.StringIO()):
+            collected = evidence.collect(self.root)
+        output = self.root / "test-results/powers/gametest-world/native-workshop-fuel"
+        self.assertEqual((output / name).read_bytes(), original)
+        manifest = json.loads((output / "diagnostics.json").read_text())
+        self.assertEqual(manifest["original_receipts"][name],
+                         {"bytes": len(original), "sha256": hashlib.sha256(original).hexdigest()})
+        self.assertEqual(manifest["status"], "diagnostic_only")
+        self.assertFalse((output.parent / "logs/latest.log").exists())
+        self.assertEqual(collected["native_integration"]["status"], "not_run")
+
+    def test_unavailable_fuel_receipts_remove_stale_copies_and_keep_the_byte_bound(self):
+        run = self.root / "run"
+        output = self.root / "fuel-diagnostic"
+        run.mkdir()
+        output.mkdir()
+        name = "native-workshop-fuel-diagnostic.json"
+        for mode, reason in (("missing", "missing_or_linked"),
+                             ("linked", "missing_or_linked"),
+                             ("oversized", "exceeds_64_KiB_diagnostic_bound")):
+            with self.subTest(mode=mode):
+                source = run / name
+                source.unlink(missing_ok=True)
+                if mode == "linked":
+                    original = run / "elsewhere.json"
+                    original.write_text('{"status":"diagnostic_only"}')
+                    source.symlink_to(original)
+                elif mode == "oversized":
+                    with source.open("wb") as stream:
+                        stream.truncate(64 * 1024 + 1)
+                (output / name).write_text("stale prior-run receipt")
+                result = evidence.collect_workshop_fuel_diagnostic(run, output)
+                self.assertEqual(result["original_receipts"], {})
+                self.assertEqual(result["unavailable"], {name: reason})
+                self.assertFalse((output / name).exists())
 
 
 if __name__ == "__main__":

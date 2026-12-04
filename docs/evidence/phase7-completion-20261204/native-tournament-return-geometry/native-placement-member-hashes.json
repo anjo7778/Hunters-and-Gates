@@ -1,0 +1,35 @@
+{
+  "archive_bytes": 31800201,
+  "archive_path_for_local_review": "/workspace/scratch/72d8675a9424/phase7-gradle/caches/neoformruntime/intermediate_results/sourcesAndCompiledWithNeoForge_57cba747227b14b801a8f66368aa9ddd3203bdd7_output.jar",
+  "archive_sha256": "05f511bc399a5141493621f5ac540dcc109837a7669e0f02d163c1ec88c938a2",
+  "findings": [
+    "JUnitLikeTestReporter prefixes failure text with the actual structure-block position.",
+    "GameTestInfo.prepareTestStructure places native barrier walls around the template.",
+    "The west wall is the minX-1 block column; GameTestInfo preparation does not reset the test startTick or timer.",
+    "GameTestInfo.placeStructure is guarded by placedStructure; the temporary diagnostic used the existing structure block entity placement API."
+  ],
+  "members": {
+    "net/minecraft/gametest/framework/GameTestHelper.java": {
+      "bytes": 43982,
+      "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b"
+    },
+    "net/minecraft/gametest/framework/GameTestInfo.java": {
+      "bytes": 12018,
+      "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57"
+    },
+    "net/minecraft/gametest/framework/JUnitLikeTestReporter.java": {
+      "bytes": 3331,
+      "sha256": "1ba97b06d42e4836ac482610088d270e975aece03fc18887aec63c7f5605c963"
+    },
+    "net/minecraft/gametest/framework/StructureUtils.java": {
+      "bytes": 14555,
+      "sha256": "3d0420b76bba46e6c12c82da6266b6a0d2e92095e10c9609d9cf2e2bbed53726"
+    },
+    "net/minecraft/world/level/block/entity/StructureBlockEntity.java": {
+      "bytes": 17648,
+      "sha256": "1e3274e674697bbd5fc198b3e763c3ca67e4fd9a247d49ed7446d7b38670e940"
+    }
+  },
+  "schema": 1,
+  "scope": "Hashes and factual summary only; no copied Minecraft source or native class bytes retained in this package"
+}

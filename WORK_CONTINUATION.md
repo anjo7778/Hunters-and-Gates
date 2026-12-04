@@ -1,4 +1,140 @@
-# Current Phase 7 continuation — 2026-12-04 (Toronto)
+# Current Phase 7 continuation — validated follow-up to 333af9f
+
+Phase 7 is not complete. Continue the already authorized work through exact-source
+acceptance, immutable alpha.3 publication and separate managed-pack activation.
+This section supersedes the dated checkpoints below.
+
+- PR 204 remains on `integration/phase7-main-review-20261203`. The previous
+  published head is `333af9fc5f147b9323441d98324437d46d007d69`, actual acceptance merge
+  `18ef0c2ec97684a781ada79dbd55576b0a28218c`; both have tree
+  `118f56778dcdcac7e4f563658ba87e66811acabf`. Main remains
+  `86bfb6838065cc5703cf5fb989d1bc70b76e7c15` at this checkpoint. The user
+  explicitly approved review-branch pushes, subsequent test-driven corrections
+  and existing CI. Do not ask again for those actions.
+- The canonical full rendered client passed 5,785 checks and 675 recorded
+  screenshots. The unchanged strict verifier passed independently against all
+  original frames and the exact merge SHA. The controlled forge visual passed
+  with one original strike at native ages 0, 4 and 7; all three untouched images
+  were inspected. This establishes the controlled visual sequence, not a new
+  autonomous-production or paid-custody claim. See the
+  [original client evidence](docs/evidence/phase7-completion-20261204/published-333af9f/rendered-client-forge-pass/README.md).
+- Its full rendered journey also passed: 1,381 checks, all seven paid passenger
+  journeys, six native legs, original road/private aircraft ownership and
+  same-world reopening. The unchanged strict verifier passed both in CI and
+  independently against the original result and all 59 image hashes. Three
+  original captures were visually inspected. The
+  [journey evidence](docs/evidence/phase7-completion-20261204/published-333af9f/rendered-journeys-pass/README.md)
+  identifies the exact source and preserves the distinction from these later
+  fixture corrections.
+- Windows preflight passed its unchanged 55 native cases, nine file/provider
+  cases and separate original NPC acquisition. Windows restart passed all six
+  actual interruption/reopen cuts. The
+  [original Windows evidence](docs/evidence/phase7-completion-20261204/published-333af9f/windows-workshop-gates-pass/README.md)
+  preserves those source-specific results. They precede the new fixture edits.
+- The published main job passed 982 unit tests, 1,025 ordinary native tests,
+  598 without-Society tests and both separate original God/NPC acquisition
+  cases. All original custody hashes were verified. Linux restart also passed
+  all six actual ext4 interruption/reopen cuts. See the
+  [main native evidence](docs/evidence/phase7-completion-20261204/published-333af9f/main-native-acquisition-pass/README.md)
+  and [Linux restart evidence](docs/evidence/phase7-completion-20261204/published-333af9f/linux-workshop-restart-pass/README.md).
+- Linux preflight failed two native checks. Its new passive diagnostic proves
+  that the original God boss object joined at tick 60, unloaded with
+  `UNLOADED_TO_CHUNK`, and rejoined from disk with the same UUID at tick 107.
+  At assertion tick 119 only `original_native_body` was false; all other seven
+  provenance, geometry, alive and full-health predicates were true. The old
+  bc1e157 failure still has no identified operand. No forced-flag interference
+  or damage cause is established. The second failure required a held one-unit
+  fuel surplus but did not record its actual phase/status/count. See the
+  [original Linux evidence](docs/evidence/phase7-completion-20261204/published-333af9f/linux-preflight-failure/README.md).
+- The reviewed NPC fixture correction retains the genuine original spawn
+  chunk immediately through a run-owned, nonblocking native region ticket.
+  Navigation and cleanup use that same owner, preserve the sixteen-ticket cap
+  and leave every original same-object, UUID, native-provenance, full-health,
+  source-gate-unload and acquisition assertion intact. Two native controls
+  exercise independent owners, exact original-body retention, real unload/disk
+  replacement and ticket limits. Both controls and the complete canonical
+  ordinary-profile NPC replay passed locally. The unchanged verifier checked
+  all nine original custody receipts and source/class hashes. The real boss
+  joined and was retained at tick 50, passed all eight initial assertions at
+  tick 109 with ten owned tickets and no global forced flag, and completed the
+  acquisition route. Two actual native keepalive exchanges also passed.
+  The [owned-ticket proof](docs/evidence/phase7-completion-20261204/native-acquisition-ticket-ownership/README.md)
+  retains all nine original custody inputs and the exact compiled controls.
+- The reviewed fuel fixture correction observes an already SETTLED receipt
+  without advancing it to release; INSERTED still requires actual native
+  settlement. It retains 25 idle ticks, the 160-tick timeout, exact original
+  owner/stack, live authority, one held surplus unit, native mana, installed
+  saved state and refused replay. A controlled native negative second caller
+  has now proved that the old unconditional advance releases that held unit
+  without consuming it: SETTLED/WORKSHOP_FUEL count 1 became absent/STORED
+  count 1 at the same tick and unchanged 320 mana. That ordering is not an
+  attribution of the historical operand-free Linux failure. The corrected
+  four-case full-modern replay passed both fuel and both ticket controls with
+  normal save/shutdown. All second-caller operands were unchanged, and both
+  fuel cases passed saved-state release/replay. Exact sources and original
+  outcomes are in the
+  [fuel ordering evidence](docs/evidence/phase7-completion-20261204/native-fuel-checkpoint-ordering/README.md).
+- A bounded, independently retained fuel diagnostic records actual operands
+  even when the broad log is oversized. Both operating-system preflights and
+  ordinary/full-modern collectors retain its exact bytes and SHA-256 with a
+  64-KiB cap; fresh-run preparation removes prior-process diagnostics. Existing
+  test selectors and acceptance validators are unchanged. All 28 focused
+  collector/validator controls passed. The initial three test-only private
+  field access compilation errors and an interrupted pre-native launch are
+  retained separately from the corrected successful compile and native runs.
+- Current coastal acceptance failed its original 240-second endpoint
+  exploration step at 240,041 ms, before boarding readiness. All sixteen
+  origin FULL chunks completed, but destination completion had not been
+  observed at timeout. Native ticks and terrain work continued; no managed
+  blocking or lock cycle is established. The same explorer source completed
+  the earlier bc1e157 run in 219.742 seconds; this run spent 52.233 seconds
+  longer on its origin footprint. The reviewed correction admits one native
+  FULL future per ferry endpoint, at most two total, for the exact same
+  deduplicated footprint union. Completed endpoints progress independently;
+  every owned ticket closes on completion, error or abandonment and shared
+  futures are never cancelled. Non-ferry exploration, boarding, platforms,
+  native waits and all bounds remain unchanged. Nine queue/lifecycle controls,
+  actual client compilation and full-profile isolation passed locally. The
+  [endpoint scheduling proof](docs/evidence/phase7-completion-20261204/native-ferry-endpoint-scheduling/README.md)
+  preserves the source, controls, compiled classes and unchanged method bodies.
+  The final rendered ferry gate must still exercise this combined source.
+- The published native-modern job passed 1,128 of 1,129 cases, failing only
+  the tournament return composite assertion. Its original operands are absent;
+  the [original report](docs/evidence/phase7-completion-20261204/published-333af9f/native-modern-tournament-failure/README.md)
+  does not establish which conjunct failed. A passive local replay passed both
+  original departure cases. Pinned native source and the failed XML coordinate
+  identify an independent fixture defect: at X modulo 16 equal to 15, the old
+  ten-block westward return enters Minecraft's real arena barrier. The controlled
+  actual-native aligned replay reproduced only the movement failure; its actual
+  destination feet/head were barriers while health, witnesses and cleanup were
+  correct. The corrected fixture chooses the interior ten-block direction,
+  retains the real chunk crossing and checks full-body containment/native safe
+  support. The same aligned positive passed. The final full-modern run in the
+  normal test grid passed all three controls, including a new refusal at the intact real
+  barrier. The original five-conjunct assertion, one-tick delay, 100-tick bound
+  and production return/collision code remain unchanged. See the
+  [native return geometry proof](docs/evidence/phase7-completion-20261204/native-tournament-return-geometry/README.md).
+  The original historical failing operands remain absent; the separate replay
+  supplies the causal geometry evidence. One pre-native setup attempt was
+  explicitly interrupted with tool exit 130 after cache relocation triggered
+  an unavailable asset download; restoring the original real cache path allowed
+  its unchanged retry, with normal asset preparation up to date and no bypass.
+- All eighteen previous-source execution leaves have finished: fifteen passed
+  and three failed. All originals are secured; no prior CI job remains to be
+  cancelled by the approved follow-up push. The reviewed local changes now
+  have their focused native/unit/collector evidence, and require fresh full CI.
+  All eighteen PR execution leaves remain required on the final combined
+  revision, followed by the existing main/release and activation gates. No
+  main merge, release or pack activation has occurred.
+- Keep the approved 120-minute journey fixture, 123-minute process and
+  135-minute CI limits, each 45-minute AIR window, every existing 240-second
+  step/stall guard, the coastal 35-minute process/45-minute fixture and job,
+  and the rendered client's 120-second steps. Keep the 30 native forge
+  attempts and 18-tick cadence. Do not retry local graphical clients or
+  unfiltered native suites after the retained exit-137 failures. Coordinate
+  one local Java workload at a time.
+
+# Previous Phase 7 continuation — 2026-12-04 (Toronto)
 
 This record supersedes the dated continuation and inherited history below.
 Phase 7 is still in review; combined acceptance, publication and activation are

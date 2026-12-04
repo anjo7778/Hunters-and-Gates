@@ -1,0 +1,4 @@
+h.assertTrue(f.actor.position().distanceToSqr(destination) < .001
+                                    && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
+                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
+                                    && witnesses.stream().noneMatch(Entity::isRemoved)

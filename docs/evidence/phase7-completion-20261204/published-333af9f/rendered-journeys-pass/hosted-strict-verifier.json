@@ -1,0 +1,33 @@
+{
+  "source_commit": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "seed": 24,
+  "facilities": 8,
+  "identities": {
+    "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+    "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0",
+    "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+    "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+    "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882"
+  },
+  "native_vehicles": 5,
+  "checks": 1381,
+  "runtime_cost": {
+    "server_ticks": 58367,
+    "transport_passes": 58270,
+    "returned_work_items": 170367,
+    "resource_samples": 2920,
+    "sampled_chunk_holders_max": 6301,
+    "sampled_visible_entities_max": 78,
+    "sampled_jvm_heap_used_max_bytes": 8254390272,
+    "sampled_jvm_heap_committed_max_bytes": 8589934592,
+    "server_tick_mean_nanos": 11639900.05446571,
+    "server_tick_max_nanos": 87809064353
+  },
+  "screenshots": 59,
+  "passenger_journeys": 7,
+  "native_legs": 6,
+  "owned_original_frames": 6,
+  "owned_private_aircraft": 3,
+  "piloted_private_flights": 2,
+  "road_navigation_verified": true
+}

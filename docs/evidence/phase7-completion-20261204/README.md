@@ -8,6 +8,68 @@ passed nine of twelve execution jobs. Compatibility and pack delivery also
 passed. This is a development follow-up; complete combined acceptance,
 publication and activation remain open.
 
+## Published 333af9f follow-up
+
+The later published head `333af9fc5f147b9323441d98324437d46d007d69` and actual
+PR test merge `18ef0c2ec97684a781ada79dbd55576b0a28218c` have identical tree
+`118f56778dcdcac7e4f563658ba87e66811acabf`. Its
+[canonical full client](published-333af9f/rendered-client-forge-pass/README.md)
+passed 5,785 checks and all 675 recorded screenshot hashes, with the unchanged
+strict verifier independently passing against the original archive. The three
+original forge phases came from one real strike at ages 0, 4 and 7.
+
+Its [Windows gates](published-333af9f/windows-workshop-gates-pass/README.md)
+passed 55 native cases, nine save/provider cases, separate NPC acquisition and
+all six actual process-restart cuts. Its
+[Linux preflight failures](published-333af9f/linux-preflight-failure/README.md)
+now identify the original boss unloading and a same-UUID disk object replacing
+it before the strict identity check. The fuel failure still lacks historical
+phase/status/count operands. These compact bundles preserve original bytes,
+hashes and source boundaries and precede the subsequent fixture corrections.
+
+[Coastal acceptance](published-333af9f/coastal-endpoint-timeout/README.md) on this source exhausted the original 240-second endpoint
+exploration step before boarding readiness. The
+[main native job](published-333af9f/main-native-acquisition-pass/README.md) passed
+982 unit, 1,025 ordinary native and 598 without-Society cases plus original
+God/NPC acquisition; [Linux restart](published-333af9f/linux-workshop-restart-pass/README.md)
+passed all six ext4 cuts. The
+[native-modern matrix](published-333af9f/native-modern-tournament-failure/README.md)
+passed 1,128 of 1,129 cases, with one operand-free tournament return failure.
+The [full rendered journey](published-333af9f/rendered-journeys-pass/README.md)
+also passed all 1,381 checks, seven paid journeys, six native legs and all 59
+original image hashes, with independent unchanged strict verification.
+All eighteen execution leaves have finished: fifteen passed and three failed.
+Their originals are secured. The current task and reviewed
+corrections are recorded at the top of [WORK_CONTINUATION.md](../../../WORK_CONTINUATION.md).
+None of these partial or historical results establishes final combined
+acceptance, a new release, or pack activation.
+
+The subsequent [native fuel ordering proof](native-fuel-checkpoint-ordering/README.md)
+preserves the deterministic actual-native negative control and corrected
+four-case replay. The unconditional second call released the already-settled
+one-unit surplus; the corrected phase-aware observation preserved its exact
+hold and passed installed save/release/replay. The same corrected run passed
+the independent chunk-ticket lifetime and budget controls. The complete
+ordinary-profile NPC acquisition and unchanged original-custody verifier also
+passed locally on the [owned-ticket correction](native-acquisition-ticket-ownership/README.md).
+That bundle retains all nine native custody inputs, real independent-owner
+unload/reload controls and exact source/compiled hashes. Final combined CI is
+separate.
+
+The [ferry endpoint scheduling proof](native-ferry-endpoint-scheduling/README.md)
+records the reviewed two-endpoint queue, nine passing lifecycle controls and
+actual client compilation. The exact footprint union, two-request maximum,
+native FULL validation, original 240-second deadline and boarding behavior are
+preserved; full rendered acceptance remains required on the combined source.
+
+The [tournament return geometry proof](native-tournament-return-geometry/README.md)
+reproduces the old return entering the actual native arena barrier at the
+recorded chunk alignment. The corrected interior direction passes the same
+aligned case and the original five-condition assertion. Final native controls
+also prove that an obstructed return is still refused while the original actor,
+witnesses, health and barrier remain intact. Production collision and return
+rules, the one-tick delay and 100-tick bounds are unchanged.
+
 ## Original failures retained
 
 - The 1,025-case ordinary native suite failed only
@@ -28,7 +90,7 @@ publication and activation remain open.
 uncompressed hashes. `original-ci-audit.json` records exact jobs and artifacts.
 Earlier blacksmith, timber and airport failures passed in this run.
 
-## Current source changes
+## Initial follow-up source changes
 
 The ferry now uses the existing asynchronous endpoint loader, already used by
 other transit modes. It retains the original endpoint queue and one owned

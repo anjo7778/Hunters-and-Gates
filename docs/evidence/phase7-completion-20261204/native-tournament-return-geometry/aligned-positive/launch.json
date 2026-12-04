@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "scope": "Focused passive diagnostic, not combined-source acceptance",
+  "source_base": "333af9fc5f147b9323441d98324437d46d007d69",
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java": "587c36716c82d0c2aebc5d9eb30722740f3baae1f5ce77da31a54dd7ab29b694",
+    "addon/src/main/java/com/huntersandgates/platform/EntityDepartureCleanup.java": "46ec96b1ff2a9d4cbd32ac1a58544c29cb4c2a54ea6908362f431638e3f5fe91",
+    "addon/src/main/java/com/huntersandgates/tournament/TournamentService.java": "f993d562ca27d95d325b06097ee9db1fa6ec9947998953192eec824e48f47d16",
+    "addon/src/main/java/com/huntersandgates/tournament/TournamentEvents.java": "8c09059108d881d0486361a3fff23403c64b2d56105bf79c72969697bcbef07d",
+    "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129"
+  },
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=30s",
+    "20m",
+    "bash",
+    "/workspace/scratch/1b79c3526799/toolchain/gradle-9.2.1/bin/gradle",
+    "--no-daemon",
+    "--offline",
+    "--max-workers=2",
+    "-Dorg.gradle.jvmargs=-Xmx1536m",
+    "-Dorg.gradle.parallel=false",
+    "-I",
+    "/workspace/scratch/72d8675a9424/runtime-maven/verified-neoforge.init.gradle",
+    "-I",
+    "/workspace/scratch/72d8675a9424/runtime-maven/verified-junit.init.gradle",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PgameTestFilter=^nativeTournamentReturnMovesOnlyAfterSectionTraversal$",
+    ":runGameTestServer"
+  ],
+  "runtime_profile": "pack-cities-transport-society-no-tacz",
+  "started_utc": "2026-12-04T23:29:26.941496+00:00",
+  "selector": "^nativeTournamentReturnMovesOnlyAfterSectionTraversal$",
+  "process_exit": 0,
+  "elapsed_seconds": 165.0707889360001,
+  "finished_utc": "2026-12-04T23:32:12.013033+00:00",
+  "compiled_files": {
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture$1.class": "0362b907f5c7f98dfb27378e33b973d8ad3e7b585deac8559fb0f1758190fef8",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture.class": "6d61110896013e4279cba9769e464ff251f8eda5813e9e7e88d058e9befa2d2a",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests.class": "4bd411c5ab0f5c5fac6abaebebaf9484ed3a9a18d1f8a616bdba29e64ce83bc9"
+  }
+}

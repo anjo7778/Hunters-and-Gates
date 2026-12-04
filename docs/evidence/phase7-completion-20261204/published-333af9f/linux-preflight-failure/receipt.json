@@ -1,0 +1,399 @@
+{
+  "published_head": "333af9fc5f147b9323441d98324437d46d007d69",
+  "published_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "acceptance_test_merge": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "test_merge_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "scope_note": "These source-bound originals precede the later acquisition-region-ticket and fuel-phase corrections. They do not attest those later edits or overall Phase 7 completion.",
+  "artifacts": [
+    {
+      "artifact_id": 15894388114,
+      "zip_bytes": 596833,
+      "zip_sha256": "dcc33661910ec8d474e0ec9804e5c3fc2b3e8af96aa68c8f73ffdeb0419f292a",
+      "github_digest_verified": true
+    }
+  ],
+  "preserved_files": [
+    {
+      "path": "npc/spawn-diagnostic.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "npc-aegis-acquisition/spawn-diagnostic.json"
+      },
+      "original_bytes": 3883,
+      "original_sha256": "abac58f212f33adac91ff032350926dc305ff5b863bd9eaf7dc5dc1a36da8c4c",
+      "stored_bytes": 3883,
+      "stored_sha256": "abac58f212f33adac91ff032350926dc305ff5b863bd9eaf7dc5dc1a36da8c4c",
+      "encoding": "original"
+    },
+    {
+      "path": "npc/client-protocol-diagnostic.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "npc-aegis-acquisition/client-protocol-diagnostic.json"
+      },
+      "original_bytes": 341,
+      "original_sha256": "b4cc06473d585062951d7b8a432cf1059e72de3a48630c070bc9a4db34f25de3",
+      "stored_bytes": 341,
+      "stored_sha256": "b4cc06473d585062951d7b8a432cf1059e72de3a48630c070bc9a4db34f25de3",
+      "encoding": "original"
+    },
+    {
+      "path": "npc/diagnostics.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "npc-aegis-acquisition/diagnostics.json"
+      },
+      "original_bytes": 1438,
+      "original_sha256": "2782d4610d8bd995a2965ef8dafcb3b1a018f40343f8da82b0c7be2106537ad9",
+      "stored_bytes": 1438,
+      "stored_sha256": "2782d4610d8bd995a2965ef8dafcb3b1a018f40343f8da82b0c7be2106537ad9",
+      "encoding": "original"
+    },
+    {
+      "path": "npc/original-native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "npc-aegis-acquisition/native.xml"
+      },
+      "original_bytes": 418,
+      "original_sha256": "ba69dad5ad6b42250827b9d511af4207a01fd09b8b09406dd846987b2c32db23",
+      "stored_bytes": 418,
+      "stored_sha256": "ba69dad5ad6b42250827b9d511af4207a01fd09b8b09406dd846987b2c32db23",
+      "encoding": "original"
+    },
+    {
+      "path": "npc/fresh-world.marker",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "npc-aegis-acquisition/fresh-world.marker"
+      },
+      "original_bytes": 37,
+      "original_sha256": "e8f20ad028f5cd91108111177950ab3c61267df856db3be9b30070f565e04dbc",
+      "stored_bytes": 37,
+      "stored_sha256": "e8f20ad028f5cd91108111177950ab3c61267df856db3be9b30070f565e04dbc",
+      "encoding": "original"
+    },
+    {
+      "path": "npc/source-manifest.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "npc-aegis-acquisition/source-manifest.json"
+      },
+      "original_bytes": 1077319,
+      "original_sha256": "1b2df7530ef7a805efd34c239f864fd4d4dd3cb3447573c19c9d12e7b3a546e4",
+      "stored_bytes": 292497,
+      "stored_sha256": "2c78ac9a9e240721229603beb5f2e7ab0fea80972c4eea96d10a0e7fe188297f",
+      "encoding": "gzip"
+    },
+    {
+      "path": "npc/latest.scrubbed.log.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "npc-aegis-acquisition/latest.scrubbed.log"
+      },
+      "original_bytes": 78576,
+      "original_sha256": "639cbd4c5ffefd7fbe2ca8bab60be80e34c82c59a11aedbb5cd24145218c853f",
+      "stored_bytes": 12406,
+      "stored_sha256": "4f0d407f5a60231c086cbb5a431d57fb924cbbc8a67817a370b00269f2e1cf69",
+      "encoding": "gzip"
+    },
+    {
+      "path": "workshop/original-native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "native.xml"
+      },
+      "original_bytes": 6738,
+      "original_sha256": "68b5f50f50738ba666ddcaa363d2ef0fa73b9e654b37a6d3019dcb7b3a6fcdaa",
+      "stored_bytes": 6738,
+      "stored_sha256": "68b5f50f50738ba666ddcaa363d2ef0fa73b9e654b37a6d3019dcb7b3a6fcdaa",
+      "encoding": "original"
+    },
+    {
+      "path": "workshop/original-result.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "result.json"
+      },
+      "original_bytes": 3709,
+      "original_sha256": "d150a019fe735f5a53cd6db8a70b7aadf97d15d77c01d3bbed30618526a0a51e",
+      "stored_bytes": 3709,
+      "stored_sha256": "d150a019fe735f5a53cd6db8a70b7aadf97d15d77c01d3bbed30618526a0a51e",
+      "encoding": "original"
+    },
+    {
+      "path": "god/original-native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "god-acquisition/native.xml"
+      },
+      "original_bytes": 255,
+      "original_sha256": "312410d361725a4bbd53553a955ef8dbe8cf2f1aa70a7dca397bc92b2e873ee9",
+      "stored_bytes": 255,
+      "stored_sha256": "312410d361725a4bbd53553a955ef8dbe8cf2f1aa70a7dca397bc92b2e873ee9",
+      "encoding": "original"
+    },
+    {
+      "path": "god/original-result.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894388114,
+        "member": "god-acquisition/result.json"
+      },
+      "original_bytes": 816,
+      "original_sha256": "7271ef3efcd6dfce0cc8833aabec9c2219a98f54cc1fdece68e0884e6957cc82",
+      "stored_bytes": 816,
+      "stored_sha256": "7271ef3efcd6dfce0cc8833aabec9c2219a98f54cc1fdece68e0884e6957cc82",
+      "encoding": "original"
+    },
+    {
+      "path": "original-decoded-runner.log.gz",
+      "source": {
+        "kind": "github_connector_decoded_job_log",
+        "job_id": 145391369880
+      },
+      "original_bytes": 619475,
+      "original_sha256": "62c7f2a3b689f8fa40f4c7cba61ec6b20f3a48d8f16eb652fc263e1817f663e7",
+      "stored_bytes": 87414,
+      "stored_sha256": "5c0e8ed8823f2e7fbe5d8745f704bef55208441edf2007be580045d54b7c10d1",
+      "encoding": "gzip"
+    }
+  ],
+  "head": "333af9fc5f147b9323441d98324437d46d007d69",
+  "tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "workflow_run": 47433144605,
+  "job": 145391369880,
+  "artifact": 15894388114,
+  "artifact_sha256": "dcc33661910ec8d474e0ec9804e5c3fc2b3e8af96aa68c8f73ffdeb0419f292a",
+  "verified_original_npc_receipts": [
+    "native.xml",
+    "spawn-diagnostic.json",
+    "client-protocol-diagnostic.json",
+    "fresh-world.marker",
+    "source-manifest.json"
+  ],
+  "npc_spawn": {
+    "schema": 1,
+    "status": "diagnostic_only",
+    "world_directory": "gametest-npc-aegis-acquisition",
+    "fresh_world_run": "43da2ba1-323b-4d00-a057-e99a4a4a73d3",
+    "current": {
+      "uuid": "2118de96-3fa0-4e09-853a-f15a6ccaeec3",
+      "type": "slrdungeons:that_which_made_them",
+      "entity_tick": 12,
+      "fixture_stage": 3,
+      "home_tick": 119,
+      "dungeon_tick": 119,
+      "position": [
+        4070.5,
+        99.0,
+        4043.5
+      ],
+      "bounds": [
+        4068.4063370227814,
+        99.0,
+        4041.4063370227814,
+        4072.5936629772186,
+        105.76414203643799,
+        4045.5936629772186
+      ],
+      "health": 5683.44,
+      "max_health": 5683.44,
+      "alive": true,
+      "removed": false,
+      "removal_reason": "null",
+      "no_ai": true,
+      "runtime_spawn": true,
+      "instance_tag": "a5ad1e2e-e0e3-49ac-96f1-f77e3d9853f6",
+      "encounter_tag": "r9:boss:boss_wave",
+      "marker_tag": "boss_spawn_0",
+      "last_damage_type": "none"
+    },
+    "checks": {
+      "instance": true,
+      "runtime_spawn": true,
+      "encounter": true,
+      "inside_lair": true,
+      "full_health": true,
+      "alive": true,
+      "original_native_body": false,
+      "marker": true
+    },
+    "expected_instance": "a5ad1e2e-e0e3-49ac-96f1-f77e3d9853f6",
+    "expected_encounter": "r9:boss:boss_wave",
+    "expected_marker": "boss_spawn_0",
+    "marker_position": [
+      4070,
+      99,
+      4043
+    ],
+    "lair_min": [
+      4055,
+      96,
+      4035
+    ],
+    "lair_max": [
+      4085,
+      109,
+      4065
+    ],
+    "current_body_loaded": true,
+    "observed_native_bodies": [
+      {
+        "same_object_as_current": false,
+        "uuid": "2118de96-3fa0-4e09-853a-f15a6ccaeec3",
+        "removed": true,
+        "removal_reason": "UNLOADED_TO_CHUNK"
+      }
+    ],
+    "join_count": 2,
+    "joins": [
+      {
+        "uuid": "2118de96-3fa0-4e09-853a-f15a6ccaeec3",
+        "type": "slrdungeons:that_which_made_them",
+        "entity_tick": 0,
+        "fixture_stage": 2,
+        "home_tick": 60,
+        "dungeon_tick": 60,
+        "position": [
+          4070.5,
+          99.0,
+          4043.5
+        ],
+        "bounds": [
+          4068.4063370227814,
+          99.0,
+          4041.4063370227814,
+          4072.5936629772186,
+          105.76414203643799,
+          4045.5936629772186
+        ],
+        "health": 5683.44,
+        "max_health": 5683.44,
+        "alive": true,
+        "removed": false,
+        "removal_reason": "null",
+        "no_ai": false,
+        "runtime_spawn": true,
+        "instance_tag": "a5ad1e2e-e0e3-49ac-96f1-f77e3d9853f6",
+        "encounter_tag": "r9:boss:boss_wave",
+        "marker_tag": "boss_spawn_0",
+        "last_damage_type": "none",
+        "native_spawn_stack": true,
+        "loaded_from_disk": false
+      },
+      {
+        "uuid": "2118de96-3fa0-4e09-853a-f15a6ccaeec3",
+        "type": "slrdungeons:that_which_made_them",
+        "entity_tick": 0,
+        "fixture_stage": 2,
+        "home_tick": 107,
+        "dungeon_tick": 107,
+        "position": [
+          4070.5,
+          99.0,
+          4043.5
+        ],
+        "bounds": [
+          4068.4063370227814,
+          99.0,
+          4041.4063370227814,
+          4072.5936629772186,
+          105.76414203643799,
+          4045.5936629772186
+        ],
+        "health": 5683.44,
+        "max_health": 5683.44,
+        "alive": true,
+        "removed": false,
+        "removal_reason": "null",
+        "no_ai": false,
+        "runtime_spawn": true,
+        "instance_tag": "a5ad1e2e-e0e3-49ac-96f1-f77e3d9853f6",
+        "encounter_tag": "r9:boss:boss_wave",
+        "marker_tag": "boss_spawn_0",
+        "last_damage_type": "none",
+        "native_spawn_stack": false,
+        "loaded_from_disk": true
+      }
+    ],
+    "incoming_count": 0,
+    "incoming": [],
+    "applied_damage_count": 0,
+    "applied_damage": [],
+    "first_applied_damage_stack": [],
+    "fixture_attacks": 0,
+    "fixture_native_hits": 0,
+    "fixture_native_damage": 0.0,
+    "omitted_history": {
+      "applied_damage": 0,
+      "joins": 0,
+      "first_damage_stack_frames": 0,
+      "incoming": 0
+    },
+    "history_truncated": false
+  },
+  "npc_client_protocol": {
+    "schema": 1,
+    "status": "diagnostic_only",
+    "world_directory": "gametest-npc-aegis-acquisition",
+    "fresh_world_run": "43da2ba1-323b-4d00-a057-e99a4a4a73d3",
+    "fixture_stage": 3,
+    "keep_alive": {
+      "observed_challenges": 0,
+      "exercised": false,
+      "exchanges": [],
+      "history_truncated": false,
+      "responses_sent": 0
+    }
+  },
+  "native_tests": 55,
+  "native_passed": 54,
+  "native_failed": 1,
+  "native_failures": [
+    {
+      "name": "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+      "message": "(-13701788, -60, -12499918) Native fuel checkpoint: net.minecraft.gametest.framework.GameTestAssertException: Only one original fuel unit was consumed; surplus remains held"
+    }
+  ],
+  "paid_melee_names": [
+    "nativefighterusespaidwornhighkatanawithoutrankgrant",
+    "nativetankerusespaidwornkatanathroughnativemelee",
+    "nativetankerusespaidwornmacethroughnativemelee",
+    "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+    "nativefighterusespaidwornpolearmthroughnativemelee",
+    "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+    "nativefighterusespaidwornkatanathroughnativemelee",
+    "nativefighterusespaidwornmacethroughnativemelee",
+    "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+    "nativetankerusespaidwornhighkatanawithoutrankgrant",
+    "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+    "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+    "nativefighterusespaidwornwarhammerwithoutrankgrant",
+    "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+    "nativetankerusespaidwornpolearmthroughnativemelee",
+    "nativetankerusespaidwornwarhammerwithoutrankgrant"
+  ],
+  "fuel_predicate": "remaining.status == WORKSHOP_FUEL && remaining.stack.getInt(\"count\") == 1",
+  "fuel_actual_status_count_and_phase": "not recorded in artifact or retained job log",
+  "god_acquisition_passed": 1,
+  "historical_old_npc_failure_cause": "not established by this new diagnostic run",
+  "workflow_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144605/job/145391369880",
+  "adjacent_clock_observation": {
+    "previous_test_log": "HG_NATIVE_AXE_ROLL class=Tanker skill=Tank Leap nativeHit=true accuracy=0.8875 distance=2.0 tick=8181",
+    "previous_test_world_tick": 8181,
+    "fuel_batch_started_utc": "2026-12-04T22:22:27.1622845Z",
+    "fuel_failure_utc": "2026-12-04T22:22:29.3644291Z",
+    "limitation": "The previous test observation uses level.getGameTime(). Fuel start/checkpoint ticks and its live phase/status/count were not recorded; crossing the next scheduler cadence is a source-supported hypothesis only."
+  }
+}

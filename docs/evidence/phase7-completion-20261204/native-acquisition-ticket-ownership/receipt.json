@@ -1,0 +1,493 @@
+{
+  "base_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "files": {
+    "README.md": {
+      "bytes": 7095,
+      "encoding": "identity",
+      "original": "derived review narrative",
+      "original_bytes": 7095,
+      "original_sha256": "c085f1ef32fa1a25e7203c61e28df36b9114fb5fb837efd7e2a936e962f268b3",
+      "path": "README.md",
+      "sha256": "c085f1ef32fa1a25e7203c61e28df36b9114fb5fb837efd7e2a936e962f268b3"
+    },
+    "after-ordinary/component-verifier.json": {
+      "bytes": 1731,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/npc-ordinary/component-verifier.json",
+      "original_bytes": 1731,
+      "original_sha256": "051344646fc2035da44db515fbd0ba630edcd4e475730db6ac435da8b4caaafb",
+      "path": "after-ordinary/component-verifier.json",
+      "sha256": "051344646fc2035da44db515fbd0ba630edcd4e475730db6ac435da8b4caaafb"
+    },
+    "after-ordinary/evidence.json": {
+      "bytes": 6513,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-npc-aegis-acquisition/npc-aegis-acquisition-evidence.json",
+      "original_bytes": 6513,
+      "original_sha256": "d49f384e16c69f0463fc5497e5771376d0cb2933b783b673ef9e678adb8e13ba",
+      "path": "after-ordinary/evidence.json",
+      "sha256": "d49f384e16c69f0463fc5497e5771376d0cb2933b783b673ef9e678adb8e13ba"
+    },
+    "after-ordinary/fresh-world.marker": {
+      "bytes": 37,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-npc-aegis-acquisition/fresh-world.marker",
+      "original_bytes": 37,
+      "original_sha256": "e066d93e48d3dfb996eca376a193cbe56458c39dd790c2f2e2abb22bbf01052e",
+      "path": "after-ordinary/fresh-world.marker",
+      "sha256": "e066d93e48d3dfb996eca376a193cbe56458c39dd790c2f2e2abb22bbf01052e"
+    },
+    "after-ordinary/launch.json": {
+      "bytes": 5658,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/npc-ordinary/launch.json",
+      "original_bytes": 5658,
+      "original_sha256": "143d9eb0578a5b82d4f24a61aec8d846fa45109bc13cd16f9ad8bbe2f8f03aa5",
+      "path": "after-ordinary/launch.json",
+      "sha256": "143d9eb0578a5b82d4f24a61aec8d846fa45109bc13cd16f9ad8bbe2f8f03aa5"
+    },
+    "after-ordinary/native-boss-spawn-diagnostic.json": {
+      "bytes": 3346,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/npc-ordinary/native-boss-spawn-diagnostic.json",
+      "original_bytes": 3346,
+      "original_sha256": "8fc40d0b74af9bc16e0ec208917477d294ae1cec7d24f06a9c12999ccbd9d3ce",
+      "path": "after-ordinary/native-boss-spawn-diagnostic.json",
+      "sha256": "8fc40d0b74af9bc16e0ec208917477d294ae1cec7d24f06a9c12999ccbd9d3ce"
+    },
+    "after-ordinary/native-client-protocol-diagnostic.json": {
+      "bytes": 927,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/npc-ordinary/native-client-protocol-diagnostic.json",
+      "original_bytes": 927,
+      "original_sha256": "431c10debab365dae30ba4d96b68574d96fd39b861e17b9692154b92dd9c2352",
+      "path": "after-ordinary/native-client-protocol-diagnostic.json",
+      "sha256": "431c10debab365dae30ba4d96b68574d96fd39b861e17b9692154b92dd9c2352"
+    },
+    "after-ordinary/native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 323,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-npc-aegis-acquisition/world/data/huntersgates_unique_aegis.dat",
+      "original_bytes": 323,
+      "original_sha256": "eb5693e202cb56c9863becf79583ce992871f207d68f273e6a740b3435215717",
+      "path": "after-ordinary/native-data/huntersgates_unique_aegis.dat",
+      "sha256": "eb5693e202cb56c9863becf79583ce992871f207d68f273e6a740b3435215717"
+    },
+    "after-ordinary/native-data/npc-aegis-acquired-inventory.nbt": {
+      "bytes": 291,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-npc-aegis-acquisition/npc-aegis-acquired-inventory.nbt",
+      "original_bytes": 291,
+      "original_sha256": "70776f3635cfc4a6fe35c92898174c3f8d59c0631924ae44d0cbf027d268619d",
+      "path": "after-ordinary/native-data/npc-aegis-acquired-inventory.nbt",
+      "sha256": "70776f3635cfc4a6fe35c92898174c3f8d59c0631924ae44d0cbf027d268619d"
+    },
+    "after-ordinary/native-data/npc-aegis-funded-escrow.nbt": {
+      "bytes": 965792,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-npc-aegis-acquisition/npc-aegis-funded-escrow.nbt",
+      "original_bytes": 965792,
+      "original_sha256": "57d61ff47a515a33c3d632adbba1cc3a068610fb1721824b40ce95a2c55e8e7c",
+      "path": "after-ordinary/native-data/npc-aegis-funded-escrow.nbt",
+      "sha256": "57d61ff47a515a33c3d632adbba1cc3a068610fb1721824b40ce95a2c55e8e7c"
+    },
+    "after-ordinary/native-data/npc-aegis-restored-escrow.nbt": {
+      "bytes": 966131,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-npc-aegis-acquisition/npc-aegis-restored-escrow.nbt",
+      "original_bytes": 966131,
+      "original_sha256": "8733cb7ee64799b25e121c4d19c51c3a82ed8dcddeee206f4a832413f255551b",
+      "path": "after-ordinary/native-data/npc-aegis-restored-escrow.nbt",
+      "sha256": "8733cb7ee64799b25e121c4d19c51c3a82ed8dcddeee206f4a832413f255551b"
+    },
+    "after-ordinary/native-data/npc-aegis-restored-ledger.dat": {
+      "bytes": 303,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-npc-aegis-acquisition/npc-aegis-restored-ledger.dat",
+      "original_bytes": 303,
+      "original_sha256": "f9cb3f40fb1f764bf3bc6ebaba8202d3ae8f555e84e427d40eafbb3ada10c745",
+      "path": "after-ordinary/native-data/npc-aegis-restored-ledger.dat",
+      "sha256": "f9cb3f40fb1f764bf3bc6ebaba8202d3ae8f555e84e427d40eafbb3ada10c745"
+    },
+    "after-ordinary/native.log.gz": {
+      "bytes": 17302,
+      "encoding": "gzip",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/npc-ordinary/native.log",
+      "original_bytes": 120780,
+      "original_sha256": "482e87a809cdf5ecbfd12712fa3dfc3a2d5c4ace83b4f58271da8b549355a58f",
+      "path": "after-ordinary/native.log.gz",
+      "sha256": "646cdad540420ae22b13eb1abb303df91ba90215a549f121ad0af7a9a0102376"
+    },
+    "after-ordinary/native.xml": {
+      "bytes": 261,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-npc-aegis-acquisition/gametest-results.xml",
+      "original_bytes": 261,
+      "original_sha256": "dfb5155459f72a817d5943fc43fe33eecf305733d95ccab06a75c33406129d6d",
+      "path": "after-ordinary/native.xml",
+      "sha256": "dfb5155459f72a817d5943fc43fe33eecf305733d95ccab06a75c33406129d6d"
+    },
+    "after-ordinary/observation.json": {
+      "bytes": 6389,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/npc-ordinary/observation.json",
+      "original_bytes": 6389,
+      "original_sha256": "1168b6db21fece1b7c6ffee6e3610a2bbe9b38497c6f323b3e3b62ba5690c064",
+      "path": "after-ordinary/observation.json",
+      "sha256": "1168b6db21fece1b7c6ffee6e3610a2bbe9b38497c6f323b3e3b62ba5690c064"
+    },
+    "after-ordinary/source-manifest.json.gz": {
+      "bytes": 286748,
+      "encoding": "gzip",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-npc-aegis-acquisition/npc-aegis-acquisition-source.json",
+      "original_bytes": 1056373,
+      "original_sha256": "6c52579bbfda88a36e181e6f2e06eee85816a195fe3e6183cce7d54a562134b9",
+      "path": "after-ordinary/source-manifest.json.gz",
+      "sha256": "265b6a3ccdc565703ea48592a33c911872d87a0972678ca9a174c0e36ac9846c"
+    },
+    "before-linux/client-protocol-diagnostic.json": {
+      "bytes": 341,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7_ci_audit/333af9f/15894388114/npc-aegis-acquisition/client-protocol-diagnostic.json",
+      "original_bytes": 341,
+      "original_sha256": "b4cc06473d585062951d7b8a432cf1059e72de3a48630c070bc9a4db34f25de3",
+      "path": "before-linux/client-protocol-diagnostic.json",
+      "sha256": "b4cc06473d585062951d7b8a432cf1059e72de3a48630c070bc9a4db34f25de3"
+    },
+    "before-linux/diagnosis-audit.json": {
+      "bytes": 14932,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-npc-spawn-proof/linux-333af9f-original-body-reload.json",
+      "original_bytes": 14932,
+      "original_sha256": "2180865c2c7004205b56d53cf5f80f650dd8fd3a21e03bce59deca2535c7a60c",
+      "path": "before-linux/diagnosis-audit.json",
+      "sha256": "2180865c2c7004205b56d53cf5f80f650dd8fd3a21e03bce59deca2535c7a60c"
+    },
+    "before-linux/diagnostics.json": {
+      "bytes": 1438,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7_ci_audit/333af9f/15894388114/npc-aegis-acquisition/diagnostics.json",
+      "original_bytes": 1438,
+      "original_sha256": "2782d4610d8bd995a2965ef8dafcb3b1a018f40343f8da82b0c7be2106537ad9",
+      "path": "before-linux/diagnostics.json",
+      "sha256": "2782d4610d8bd995a2965ef8dafcb3b1a018f40343f8da82b0c7be2106537ad9"
+    },
+    "before-linux/fresh-world.marker": {
+      "bytes": 37,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7_ci_audit/333af9f/15894388114/npc-aegis-acquisition/fresh-world.marker",
+      "original_bytes": 37,
+      "original_sha256": "e8f20ad028f5cd91108111177950ab3c61267df856db3be9b30070f565e04dbc",
+      "path": "before-linux/fresh-world.marker",
+      "sha256": "e8f20ad028f5cd91108111177950ab3c61267df856db3be9b30070f565e04dbc"
+    },
+    "before-linux/latest.scrubbed.log.gz": {
+      "bytes": 12406,
+      "encoding": "gzip",
+      "original": "/workspace/scratch/72d8675a9424/phase7_ci_audit/333af9f/15894388114/npc-aegis-acquisition/latest.scrubbed.log",
+      "original_bytes": 78576,
+      "original_sha256": "639cbd4c5ffefd7fbe2ca8bab60be80e34c82c59a11aedbb5cd24145218c853f",
+      "path": "before-linux/latest.scrubbed.log.gz",
+      "sha256": "4f0d407f5a60231c086cbb5a431d57fb924cbbc8a67817a370b00269f2e1cf69"
+    },
+    "before-linux/native.xml": {
+      "bytes": 418,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7_ci_audit/333af9f/15894388114/npc-aegis-acquisition/native.xml",
+      "original_bytes": 418,
+      "original_sha256": "ba69dad5ad6b42250827b9d511af4207a01fd09b8b09406dd846987b2c32db23",
+      "path": "before-linux/native.xml",
+      "sha256": "ba69dad5ad6b42250827b9d511af4207a01fd09b8b09406dd846987b2c32db23"
+    },
+    "before-linux/source-manifest.json.gz": {
+      "bytes": 292497,
+      "encoding": "gzip",
+      "original": "/workspace/scratch/72d8675a9424/phase7_ci_audit/333af9f/15894388114/npc-aegis-acquisition/source-manifest.json",
+      "original_bytes": 1077319,
+      "original_sha256": "1b2df7530ef7a805efd34c239f864fd4d4dd3cb3447573c19c9d12e7b3a546e4",
+      "path": "before-linux/source-manifest.json.gz",
+      "sha256": "2c78ac9a9e240721229603beb5f2e7ab0fea80972c4eea96d10a0e7fe188297f"
+    },
+    "before-linux/spawn-diagnostic.json": {
+      "bytes": 3883,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7_ci_audit/333af9f/15894388114/npc-aegis-acquisition/spawn-diagnostic.json",
+      "original_bytes": 3883,
+      "original_sha256": "abac58f212f33adac91ff032350926dc305ff5b863bd9eaf7dc5dc1a36da8c4c",
+      "path": "before-linux/spawn-diagnostic.json",
+      "sha256": "abac58f212f33adac91ff032350926dc305ff5b863bd9eaf7dc5dc1a36da8c4c"
+    },
+    "compilation/compile.log.gz": {
+      "bytes": 1057,
+      "encoding": "gzip",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/compile.log",
+      "original_bytes": 2619,
+      "original_sha256": "7c46d6276e1fc794cab2d7ca2d718dbe96625561b4e07fe16bcee69bbfeece3e",
+      "path": "compilation/compile.log.gz",
+      "sha256": "30f8e4049f153300263e28fe3014e6e0c26d2be6dbf5357a293d4464102ee131"
+    },
+    "compilation/compile.sh": {
+      "bytes": 970,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/compile.sh",
+      "original_bytes": 970,
+      "original_sha256": "c1f4311d7a341c6e46ce9720386f0b763f8fc492cca0e8cd7fb1fd1f746faabf",
+      "path": "compilation/compile.sh",
+      "sha256": "c1f4311d7a341c6e46ce9720386f0b763f8fc492cca0e8cd7fb1fd1f746faabf"
+    },
+    "compiled/relevant-classes.json": {
+      "bytes": 9104,
+      "encoding": "identity",
+      "original": "derived read-only receipt",
+      "original_bytes": 9104,
+      "original_sha256": "c0c5bd83c1ded1264705c3ee4f0e07685821f6ef4fdab0f323ce76a25be4ce53",
+      "path": "compiled/relevant-classes.json",
+      "sha256": "c0c5bd83c1ded1264705c3ee4f0e07685821f6ef4fdab0f323ce76a25be4ce53"
+    },
+    "compiled/relevant-classes.tar.gz": {
+      "bytes": 167382,
+      "encoding": "gzip",
+      "original": "exact class bytes hashed in both completed launch receipts",
+      "original_bytes": 460800,
+      "original_sha256": "c9889f458712c273c087fe318e3ae6eef4f2c185d0f0da40ac0131d1e57bb15a",
+      "path": "compiled/relevant-classes.tar.gz",
+      "sha256": "bd720962d01f22c853adf552bde08972fd2d3cd0aaf8c96e06428a08d8229234"
+    },
+    "interrupted-launch/launch.json": {
+      "bytes": 2566,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed/launch.json",
+      "original_bytes": 2566,
+      "original_sha256": "5f8db8c85fcf2d17e4b48e62f0644a53c444dd46027da269d5c0212200f1a6db",
+      "path": "interrupted-launch/launch.json",
+      "sha256": "5f8db8c85fcf2d17e4b48e62f0644a53c444dd46027da269d5c0212200f1a6db"
+    },
+    "interrupted-launch/native.log.gz": {
+      "bytes": 593,
+      "encoding": "gzip",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed/native.log",
+      "original_bytes": 1318,
+      "original_sha256": "085d807598b6710168692d4c8a8e28cc6b315253375ad5fb2e05d229f584c448",
+      "path": "interrupted-launch/native.log.gz",
+      "sha256": "7d379fd0f4519d41ced84115ee89b8deb5db6db911942c8a20a35124498712e0"
+    },
+    "native-controls/gametest-results.xml": {
+      "bytes": 669,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed-retry1/gametest-results.xml",
+      "original_bytes": 669,
+      "original_sha256": "dd8f0e63674cc0a56959cd3ec9d9f9f12b5ce6c7a29318cca5a5bbb1cee6b764",
+      "path": "native-controls/gametest-results.xml",
+      "sha256": "dd8f0e63674cc0a56959cd3ec9d9f9f12b5ce6c7a29318cca5a5bbb1cee6b764"
+    },
+    "native-controls/launch.json": {
+      "bytes": 6077,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed-retry1/launch.json",
+      "original_bytes": 6077,
+      "original_sha256": "cea6f7664d21e3f7b108f9e801a16b51be262e60aef5189cd515b31bbe083718",
+      "path": "native-controls/launch.json",
+      "sha256": "cea6f7664d21e3f7b108f9e801a16b51be262e60aef5189cd515b31bbe083718"
+    },
+    "native-controls/native.log.gz": {
+      "bytes": 13212,
+      "encoding": "gzip",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed-retry1/native.log",
+      "original_bytes": 95129,
+      "original_sha256": "09c19463de74132d51573cf34d4d2a0e516b06d8b4204d660e3d5d68d18f81f3",
+      "path": "native-controls/native.log.gz",
+      "sha256": "856b50e0b16d0d3bcc3453bdf312ea06e2e560e0584609bbc73f57591ebf860f"
+    },
+    "native-controls/observation.json": {
+      "bytes": 1058,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed-retry1/observation.json",
+      "original_bytes": 1058,
+      "original_sha256": "2842bc30a831d294ee7934876e7c18a3992b24e5a919ff8d987055d468344acc",
+      "path": "native-controls/observation.json",
+      "sha256": "2842bc30a831d294ee7934876e7c18a3992b24e5a919ff8d987055d468344acc"
+    },
+    "source/after/NativeSocietyAcquisitionTicketGameTests.java.gz": {
+      "bytes": 3343,
+      "encoding": "gzip",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests.java",
+      "original_bytes": 12159,
+      "original_sha256": "60f6a7753cd2f4f41237f4e57ffebc7fb36d0d640b560a49c3680590c0f0e92b",
+      "path": "source/after/NativeSocietyAcquisitionTicketGameTests.java.gz",
+      "sha256": "9f35a0bd1f7c09f3868cf938b0b0fb54e6bf7c368d9b9d91d20966e1f38d7a9c"
+    },
+    "source/after/NativeSocietyGodAcquisitionGameTests.java.gz": {
+      "bytes": 17507,
+      "encoding": "gzip",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "original_bytes": 74464,
+      "original_sha256": "3a23084dfc2d86627fd3760e334473ab10b60cd010028f05a8e8573e11b5ff00",
+      "path": "source/after/NativeSocietyGodAcquisitionGameTests.java.gz",
+      "sha256": "b02dfe7b4e94650f573018a6d03bfe7285f347384793bbf9a988f62e7d84fa7e"
+    },
+    "source/after/NativeSocietyNpcAegisAcquisitionGameTests.java.gz": {
+      "bytes": 18756,
+      "encoding": "gzip",
+      "original": "/workspace/scratch/72d8675a9424/phase7/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "original_bytes": 78829,
+      "original_sha256": "53c07bb3a02628af490b7611f9204f716ce8eca665c6b1ff8ce8650a235a7b89",
+      "path": "source/after/NativeSocietyNpcAegisAcquisitionGameTests.java.gz",
+      "sha256": "cbce564bd9d0cfe4c92f7bb7aab92e2a26317535324d584ceb8ff5c97a8e9497"
+    },
+    "source/before/NativeSocietyGodAcquisitionGameTests.java.gz": {
+      "bytes": 16358,
+      "encoding": "gzip",
+      "original": "git:333af9fc5f147b9323441d98324437d46d007d69:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "original_bytes": 69213,
+      "original_sha256": "4d763aafe3a2150bfab9ff8493188304c50c498f3356e0be8734baf375996af5",
+      "path": "source/before/NativeSocietyGodAcquisitionGameTests.java.gz",
+      "sha256": "05677abc59c21a55da38d1d4648de2e7b2186250afe2d24c8694cfeba2dff5bc"
+    },
+    "source/before/NativeSocietyNpcAegisAcquisitionGameTests.java.gz": {
+      "bytes": 18777,
+      "encoding": "gzip",
+      "original": "git:333af9fc5f147b9323441d98324437d46d007d69:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "original_bytes": 78898,
+      "original_sha256": "27ed6c304792ba9d0c2f03ecbfc55ae9d4f66fb0565f10905c7d41dc9f065df2",
+      "path": "source/before/NativeSocietyNpcAegisAcquisitionGameTests.java.gz",
+      "sha256": "ea86f7295be40fe697db2c6bd995c20e866cf3103d64fbd2641909384f6247d9"
+    },
+    "source/combined-frozen-source.json": {
+      "bytes": 2396,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/source.json",
+      "original_bytes": 2396,
+      "original_sha256": "87cdb5fa8bbd42c9afb6ac669be8b10901bc431d79e7e60e03a3e04cb7e8094f",
+      "path": "source/combined-frozen-source.json",
+      "sha256": "87cdb5fa8bbd42c9afb6ac669be8b10901bc431d79e7e60e03a3e04cb7e8094f"
+    },
+    "source/corrective.patch": {
+      "bytes": 30146,
+      "encoding": "identity",
+      "original": "exact original333 sources versus frozen tested sources",
+      "original_bytes": 30146,
+      "original_sha256": "3d9da285687f726d51ce029e00f9c369ff022745c67334bbd108ad8d3dbbcf41",
+      "path": "source/corrective.patch",
+      "sha256": "3d9da285687f726d51ce029e00f9c369ff022745c67334bbd108ad8d3dbbcf41"
+    },
+    "source/pre-compilation-review-receipt.json": {
+      "bytes": 1309,
+      "encoding": "identity",
+      "original": "/workspace/scratch/72d8675a9424/phase7-npc-spawn-proof/ticket-repair-review/source.json",
+      "original_bytes": 1309,
+      "original_sha256": "b8e38b664e6f3acdb7af2ecdab577c491225560a73b8b2cb3c26984456fab991",
+      "path": "source/pre-compilation-review-receipt.json",
+      "sha256": "b8e38b664e6f3acdb7af2ecdab577c491225560a73b8b2cb3c26984456fab991"
+    },
+    "source/unchanged-eight-way-assertion.txt": {
+      "bytes": 751,
+      "encoding": "identity",
+      "original": "same exact bytes in original and fixed fixture",
+      "original_bytes": 751,
+      "original_sha256": "d282ee7a09b9f5818d1f68832da0dcd0e67dec1f904f77282d3da2719cdb3831",
+      "path": "source/unchanged-eight-way-assertion.txt",
+      "sha256": "d282ee7a09b9f5818d1f68832da0dcd0e67dec1f904f77282d3da2719cdb3831"
+    }
+  },
+  "initial_positive_launch": {
+    "cause": "unknown",
+    "evidence": "interrupted-launch/launch.json",
+    "exit_code": null,
+    "native_result": null,
+    "status": "execution session disappeared before native startup"
+  },
+  "limits": {
+    "existing_npc_native_ticks": 16000,
+    "existing_npc_wall_seconds": 240,
+    "new_budget_control_native_ticks": 40,
+    "new_lifetime_control_native_ticks": 2400,
+    "owned_chunks": 16,
+    "process_seconds": 1200
+  },
+  "native_controls": {
+    "all_four_original_cases": [
+      {
+        "classname": "huntersgates:empty",
+        "errors": 0,
+        "failures": 0,
+        "name": "acquisitionticketbudgetrejectsseventeenthandclosedownerswithoutglobalflags",
+        "skipped": 0,
+        "time": "0.005"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "errors": 0,
+        "failures": 0,
+        "name": "originallivingbodysurvivesotherticketownersuntileveryownerreleases",
+        "skipped": 0,
+        "time": "1.785"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "errors": 0,
+        "failures": 0,
+        "name": "nativeworkshopsettledfuelsecondcallerkeepsoriginalsurplusheld",
+        "skipped": 0,
+        "time": "6.201"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "errors": 0,
+        "failures": 0,
+        "name": "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+        "skipped": 0,
+        "time": "4.737"
+      }
+    ],
+    "launch_elapsed_seconds": 71.57871582900043,
+    "normal_save_and_shutdown": true,
+    "process_exit": 0,
+    "runtime_profile": "pack-cities-transport-society-no-tacz",
+    "scope_note": "The unmodified XML includes two ticket controls and two separately owned fuel controls. Only the first two names support ticket assertions.",
+    "ticket_control_names": [
+      "acquisitionticketbudgetrejectsseventeenthandclosedownerswithoutglobalflags",
+      "originallivingbodysurvivesotherticketownersuntileveryownerreleases"
+    ]
+  },
+  "ordinary_npc": {
+    "actual_keep_alive_roundtrips": 2,
+    "all_eight_checks_true": true,
+    "all_nine_original_receipt_hashes_verified": true,
+    "assertion_tick": 109,
+    "early_leaves": 0,
+    "genuine_join_and_ticket_tick": 50,
+    "global_forced_flag": false,
+    "health_and_max_health": 5683.44,
+    "launch_elapsed_seconds": 108.12182603200017,
+    "normal_save_and_shutdown": true,
+    "original_joins": 1,
+    "owned_tickets_at_assertion": 10,
+    "process_exit": 0,
+    "source_gate_negative_control": "Original body absent with native UNLOADED_TO_CHUNK; loaded=false, forced=false; original controls passed.",
+    "strict_component_verifier": "unchanged verify_run(directory, source_root); original result retained",
+    "test_case_seconds": 42.82
+  },
+  "original_failure": {
+    "artifact_id": "15894388114",
+    "artifact_zip_sha256": "dcc33661910ec8d474e0ec9804e5c3fc2b3e8af96aa68c8f73ffdeb0419f292a",
+    "assertion_tick": 119,
+    "claims_not_established": [
+      "specific donor/global forced-flag interference",
+      "the older bc1 composite failure having the same operand"
+    ],
+    "disk_reload_tick": 107,
+    "exact_removal_tick": null,
+    "failed_operand": "original_native_body",
+    "genuine_join_tick": 60,
+    "incoming_and_applied_damage": 0,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144605/job/145391369880",
+    "original_removal": "UNLOADED_TO_CHUNK",
+    "other_seven_checks_true": true,
+    "same_uuid": "2118de96-3fa0-4e09-853a-f15a6ccaeec3"
+  },
+  "schema": 1,
+  "scope": "Reviewable evidence for a local test-fixture ticket ownership correction; final combined-source CI remains required.",
+  "source_status": "frozen uncommitted sources tested by root; no publication claim",
+  "status": "focused_native_controls_and_canonical_ordinary_npc_pass",
+  "unchanged_eight_way_assertion_sha256": "d069ef6f26d44786fe099590160a1d803d407e193340b610d45d4dc299e92cd1"
+}

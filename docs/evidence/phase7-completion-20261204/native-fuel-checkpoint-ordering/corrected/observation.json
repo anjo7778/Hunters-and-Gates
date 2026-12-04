@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "status": "focused_native_pass",
+  "scope": "Four actual full-modern native controls, not combined CI acceptance",
+  "process_exit": 0,
+  "testcases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "acquisitionticketbudgetrejectsseventeenthandclosedownerswithoutglobalflags",
+      "time": "0.005"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "originallivingbodysurvivesotherticketownersuntileveryownerreleases",
+      "time": "1.785"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "nativeworkshopsettledfuelsecondcallerkeepsoriginalsurplusheld",
+      "time": "6.201"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+      "time": "4.737"
+    }
+  ],
+  "all_four_passed_no_skips": true,
+  "second_call_all_recorded_operands_unchanged": true,
+  "native_fuel_mana": 320,
+  "exact_surplus_count": 1,
+  "compiled_classes_recorded": 17,
+  "initial_interrupted_attempt": "../native-fixed/launch.json"
+}

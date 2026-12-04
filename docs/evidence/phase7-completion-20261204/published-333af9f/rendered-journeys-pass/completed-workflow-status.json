@@ -1,0 +1,201 @@
+{
+  "observed_at": "2026-12-04 23:34:39 UTC",
+  "published_head": "333af9fc5f147b9323441d98324437d46d007d69",
+  "published_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "powers_merge_source": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "scope": "Completed pre-follow-up candidate. All 18 required execution leaves; publish-prerelease is a separate skipped outcome.",
+  "counts": {
+    "total": 18,
+    "passed": 15,
+    "failed": 3,
+    "active": 0
+  },
+  "runs": [
+    {
+      "id": 47433144412,
+      "jobs": [
+        {
+          "id": 145391370785,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391370785"
+        },
+        {
+          "id": 145391371194,
+          "name": "native-staff / native-staff-candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371194"
+        },
+        {
+          "id": 145391371288,
+          "name": "modern-smoke / rendered-journeys",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371288"
+        },
+        {
+          "id": 145391371561,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371561"
+        },
+        {
+          "id": 145391371739,
+          "name": "modern-smoke / rendered-coastal-ferry",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen"
+          ],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371739"
+        },
+        {
+          "id": 145391371744,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371744"
+        },
+        {
+          "id": 145391371806,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371806"
+        },
+        {
+          "id": 145391371866,
+          "name": "modern-smoke / independent-modern-orders (29)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371866"
+        },
+        {
+          "id": 145391371870,
+          "name": "modern-smoke / independent-modern-orders (24)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371870"
+        },
+        {
+          "id": 145391371971,
+          "name": "city-smoke / rendered-cities",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371971"
+        },
+        {
+          "id": 145391372025,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391372025"
+        },
+        {
+          "id": 145391372177,
+          "name": "modern-smoke / native-modern",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Test physical roads, native engines, aircraft, ownership and civilian integration"
+          ],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391372177"
+        },
+        {
+          "id": 145438801252,
+          "name": "publish-prerelease",
+          "status": "completed",
+          "conclusion": "skipped",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145438801252"
+        }
+      ]
+    },
+    {
+      "id": 47433144605,
+      "jobs": [
+        {
+          "id": 145391369512,
+          "name": "windows-workshop-qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144605/job/145391369512"
+        },
+        {
+          "id": 145391369880,
+          "name": "exact-workshop-preflight",
+          "status": "completed",
+          "conclusion": "failure",
+          "failed_steps": [
+            "Acquire the NPC-first Aegis in its own fresh native world",
+            "Independently require the single NPC acquisition and original custody receipts",
+            "Run required workshop and known failing native regressions in a disposable world",
+            "Independently require every diagnostic test exactly once"
+          ],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144605/job/145391369880"
+        }
+      ]
+    },
+    {
+      "id": 47433144348,
+      "jobs": [
+        {
+          "id": 145391368426,
+          "name": "native-process-restart (ubuntu-latest, Linux)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144348/job/145391368426"
+        },
+        {
+          "id": 145391368972,
+          "name": "native-process-restart (windows-latest, Windows)",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144348/job/145391368972"
+        }
+      ]
+    },
+    {
+      "id": 47433144648,
+      "jobs": [
+        {
+          "id": 145391369759,
+          "name": "compatibility",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144648/job/145391369759"
+        }
+      ]
+    },
+    {
+      "id": 47433144312,
+      "jobs": [
+        {
+          "id": 145391368185,
+          "name": "upgrade",
+          "status": "completed",
+          "conclusion": "success",
+          "failed_steps": [],
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144312/job/145391368185"
+        }
+      ]
+    }
+  ]
+}

@@ -38,7 +38,7 @@ jobs:
         if: always() && steps.deps.outcome == 'success'
         continue-on-error: true
         run: python diagnostics/phase4-exceptional/run.py repeated
-      - name: Observe the original fuel case at two actual scheduler alignments
+      - name: Observe the original fuel case across five actual 100-tick scheduler alignments
         if: always() && steps.deps.outcome == 'success'
         continue-on-error: true
         run: python diagnostics/phase4-exceptional/run.py fuel

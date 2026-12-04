@@ -24,7 +24,7 @@ def main():
   (out/'native-bounded.log').write_text(scrub(data.decode('utf-8',errors='replace')),encoding='utf-8')
  raw=(out/'console.log').read_text(encoding='utf-8',errors='replace');record.update(exit_code=proc.returncode,observations=[line for line in raw.splitlines() if 'HG_OBJECTIVE_' in line or 'HG_NATIVE_FUEL_' in line],finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),console_sha256=hashlib.sha256((out/'console.log').read_bytes()).hexdigest());(out/'result.json').write_text(json.dumps(record,indent=2),encoding='utf-8');print(json.dumps(record,indent=2))
  if mode=='single':assert len(record['native_cases'])==1 and CASE in record['native_cases'][0]['name'].lower()
- elif mode=='fuel':assert len(record['native_cases'])==2 and all('observed_fuel_alignment_' in c['name'] for c in record['native_cases'])
+ elif mode=='fuel':assert len(record['native_cases'])==5 and all('observed_fuel_alignment_' in c['name'] for c in record['native_cases'])
  elif mode=='repeated':assert len(record['native_cases'])==8 and all('observed_objective_repeat_' in c['name'] for c in record['native_cases'])
  else:assert len(record['native_cases'])==55
  assert record['observations'],'The actual original combat case produced no diagnostic observations'

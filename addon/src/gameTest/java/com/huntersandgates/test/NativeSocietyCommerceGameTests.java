@@ -2615,17 +2615,17 @@ public final class NativeSocietyCommerceGameTests {
         }catch(Exception|AssertionError failure){actor.close();f.close();throw failure;}
     }
 
-    /** Diagnostic only: same original case after two actual scheduler alignments. */
+    /** Diagnostic only: same original case across the actual 100-tick scheduler interval. */
     @net.minecraft.gametest.framework.GameTestGenerator
     public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> observedFuelAlignments(){
         if(!"^huntersgates:observed_fuel_alignment_".equals(System.getProperty("huntersgates.gameTestFilter","")))return java.util.List.of();
         var tests=new java.util.ArrayList<net.minecraft.gametest.framework.TestFunction>();
-        for(int offset:new int[]{0,10})tests.add(new net.minecraft.gametest.framework.TestFunction("observed_fuel_alignment_"+offset,
+        for(int offset:new int[]{0,25,50,75,90})tests.add(new net.minecraft.gametest.framework.TestFunction("observed_fuel_alignment_"+offset,
                 "huntersgates:observed_fuel_alignment_"+offset,"huntersgates:empty",160,0,true,h->{
             long start=h.getLevel().getGameTime();
             h.startSequence().thenWaitUntil(()->{
-                h.assertTrue(h.getLevel().getGameTime()-start<=20,"Only actual bounded scheduler ticks prepare the observation");
-                h.assertTrue(h.getLevel().getGameTime()%20==offset,"Wait for the original native scheduler alignment");
+                h.assertTrue(h.getLevel().getGameTime()-start<=100,"Only actual bounded scheduler ticks prepare the observation");
+                h.assertTrue(h.getLevel().getGameTime()%100==offset,"Wait for the original native scheduler alignment");
             }).thenExecute(()->{
                 com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FUEL_ALIGNMENT offset={} tick={} prepTicks={}",offset,h.getLevel().getGameTime(),h.getLevel().getGameTime()-start);
                 try{nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness(h);}

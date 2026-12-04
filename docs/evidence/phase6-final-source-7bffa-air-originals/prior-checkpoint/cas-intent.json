@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "qualified_evidence_only_compare_and_swap_intent",
+  "recorded_utc": "2026-12-04 19:26:32 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_sha": "b633a907aa675e46b203bcb55104141ab4604f6a",
+  "target_sha": "11a79420e61d3b83f962101ef7769696bb58e8cd",
+  "tree": "edb97a68558f1c21ba1d7a4f59aebf3722118ddd",
+  "ordered_parents": [
+    "b633a907aa675e46b203bcb55104141ab4604f6a"
+  ],
+  "root_review": "5048ba4dbe5f828b4e082d43dbc138212d1f9ba9",
+  "independent_peer": "f8b4f9f3da5e2d13796c0ae48bfbb02116972dc2",
+  "independent_proof": "2907e45e3179a5a100a6a2d471f122efce0a4a84",
+  "complete_plan": "9e855c28b7fd82b5f2330e0babaaa9349634acf7",
+  "fresh_ref": {
+    "ref": "refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "node_id": "REF_kwDOWB8r6NoANXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtc291cmNlLWV2aWRlbmNlLTIwMjYxMjA0",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "object": {
+      "sha": "b633a907aa675e46b203bcb55104141ab4604f6a",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/b633a907aa675e46b203bcb55104141ab4604f6a"
+    }
+  },
+  "force": false,
+  "scope": "96 additive documentation/evidence leaves only; main/integration/release refs untouched."
+}

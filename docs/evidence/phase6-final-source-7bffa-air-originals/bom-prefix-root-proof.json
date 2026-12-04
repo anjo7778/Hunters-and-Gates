@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "actual_actions_bom_timestamp_prefix_parser_correction",
+  "baseline": {
+    "size_bytes": 36289,
+    "sha256": "0b2db2a0f3c3baf126a9ecae8974b4d7c0962c59bc367118ffe859891a0079c1",
+    "git_blob": "a6d618629ea60722f5df4cfec71a35523bb337f3"
+  },
+  "candidate": {
+    "size_bytes": 36300,
+    "sha256": "2e1201d81ef552ea2fea3f1a9ec8d3bf7ef279afb29a0e394f3d3c58d7a2ed7c",
+    "git_blob": "b57d52013ec1b093131186fb05b4357ebe69bc29"
+  },
+  "literal_change": {
+    "before": "const stamp=/^\\d{4}-",
+    "after": "const stamp=/^(?:\\uFEFF)?\\d{4}-",
+    "occurrences": 1,
+    "full_reverse_to_baseline": true
+  },
+  "actual_original_helper_log": "a3b7a885f47122b03fd3b7ec87fdf8026fad39f1",
+  "actual_rejection_witness": "8d520dededde91f18ff35a4d0ca55ca36c6122fe",
+  "actual_rejected_line": 2557,
+  "actual_line_prefix": {
+    "first_codepoint": 65279,
+    "timestamp": "2026-12-04T19:26:36.9704675Z ",
+    "prefix_only_consumed_by_parser": true,
+    "payload_characters": 1024,
+    "payload_base64_shape": true
+  },
+  "unchanged": [
+    "Complete original log bytes including leading and internal BOMs remain stored unchanged.",
+    "Every other parser byte, all18shared strict helpers, all numeric/JSON/frame/decompression bounds, exact source/spec binding, frame order and digest checks.",
+    "No whitespace/BOM removal within payloads and no ignoring malformed or unrelated body lines."
+  ],
+  "scope": "One optional U+FEFF immediately before the anchored Actions timestamp is recognized as a delivery prefix. This proof loads source syntax and checks only the actual rejected line; no actual or fabricated full log has been accepted with the candidate yet.",
+  "exports": [
+    "parseHostedLog",
+    "decodeBase64Strict",
+    "decodeUtf8Strict",
+    "encodeUtf8Strict",
+    "identityBytes",
+    "strictJson",
+    "frameBytes",
+    "verifyGzipOriginal",
+    "verifyCollectorExcerpt",
+    "limits"
+  ],
+  "limits": {
+    "logBytes": 16777216,
+    "logLines": 150000,
+    "headerChars": 16384,
+    "payloadTotal": 4194304,
+    "summaryBytes": 1048576,
+    "jsonDepth": 64,
+    "jsonNodes": 100000,
+    "memberBytes": 16777216,
+    "members": 512,
+    "collectorBytes": 8388608
+  },
+  "created_utc": "2026-12-04 19:31:00 UTC"
+}

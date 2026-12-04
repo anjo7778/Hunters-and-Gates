@@ -1,0 +1,19 @@
+{
+  "schema": "phase6-root-parser-refusal-v1",
+  "parser": "9802f964c83965c07a3ded14b41733f2713afbd0",
+  "utilities": "7852e040beff662ebf95dbcabb83d4003375c934",
+  "log": "e4dcfd3a768b7c16c5862beb457e790e8df1d844",
+  "log_identity": {
+    "size_bytes": 936935,
+    "sha256": "96b98ee3d765b828083dbf18729cf1d20a2f2205dbd23c009dac5a0f3a82abd4",
+    "git_blob": "e4dcfd3a768b7c16c5862beb457e790e8df1d844"
+  },
+  "error": "RAIL_READER_INVALID_UTF8_LEAD",
+  "stack_context": "decodeUtf8Strict at finishFrame inside parseHostedLog",
+  "complete_result_returned": false,
+  "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+  "original_requests_repeated": false,
+  "next_step": "Locate exact frame and byte from saved original log, preserve original binary output before any narrowly evidenced derived decoding adjustment. Do not guess charset or replace bytes.",
+  "native_acceptance_granted": false
+}

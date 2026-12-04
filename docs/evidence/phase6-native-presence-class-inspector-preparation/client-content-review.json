@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "independent_frozen_windows_society_static_inspector_content_peer",
+  "status": "CLEAR_FOR_ROOT_PRELAUNCH_TREE_REVIEW; static content only",
+  "identities": {
+    "script": {
+      "size_bytes": 18893,
+      "sha256": "ac293559be766f3bf11039013a5f2c91d08e230c5dc525f09c5c5ce8b59c6cca",
+      "git_blob": "b82a894b7876aa4937941cd54e6092a64d29d07e"
+    },
+    "workflow": {
+      "size_bytes": 25840,
+      "sha256": "6eea6072632c063c7f210091c4b624913849a1a27fff7ab869c31dd87a3def1e",
+      "git_blob": "f54bd0c242005996da5150047ddff116b1eef7fd"
+    },
+    "spec": {
+      "size_bytes": 2133,
+      "sha256": "c91636cc0de5dd0f8f1ab31add2040b7c66dcff59643a461d28b09e001b47167",
+      "git_blob": "14a8e6ba6f4251874680842cd7e094970bef2a2d"
+    },
+    "baseline_workflow": {
+      "size_bytes": 23023,
+      "sha256": "0da5655dc90ba7b034dfd1b679e9217d54b32ab18534f0def993a4572b1936a8",
+      "git_blob": "a7184191c62b8efead5b3d7c1afa92c35e7fa36e"
+    },
+    "literal_derivation": {
+      "size_bytes": 16349,
+      "sha256": "5a0b8674654f506988ad6f0466fe9c85270417dd28939823082f07725b61ce02",
+      "git_blob": "00872612f26ad1aeb5c7407e7740640e720cebcf"
+    },
+    "source_lock": {
+      "size_bytes": 5864,
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+    },
+    "independent_byte_proof": {
+      "size_bytes": 1453,
+      "sha256": "5f4530fc5e9844461460135d96717929fa725e1a0f5a26a6e7582993b80a6545",
+      "git_blob": "7d947c236606afae71e39d72bfede1203854d84e"
+    }
+  },
+  "scope": "Independent exact pin, source/custody, credential separation, complete-vs-partial output and workflow embedding review. CI separately owns Windows drain/timeout implementation peer. This does not claim an executed inspection, a native cause, gameplay acceptance, a launch or full helper-tree verification.",
+  "findings": [
+    {
+      "topic": "Exact source and one pinned dependency",
+      "detail": "SPEC fixes7bffa218/eb938027 and source lock4f44. API checks the source tree and helper's sole source parent; checkout HEAD/tree/status must match. Exact lock bytes/SHA256/Git are checked before matching the unique Society filename row's projectID,fileID,filename,URL,SHA256,size. My separate fetched lock comparison also matches the fixed row: SLHS-1.0.11.jar,2664252B,SHA256f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd."
+    },
+    {
+      "topic": "Read-only credential and download boundary",
+      "detail": "GitHub bearer token is confined to the fixed repository API opener with redirects refused. The fixed public Forge CDN request has only User-Agent and identity encoding, no bearer/cookie header; at most one redirect is allowed, still HTTPS on forgecdn.net or its subdomain with no userinfo/nonstandard port. Exact JAR byte count and SHA are checked before ZIP inspection. No original Actions log/ZIP endpoint is used. Checkout does not persist credentials."
+    },
+    {
+      "topic": "Unknown class identity remains honest",
+      "detail": "Only com/nexshey/huntersociety/presence/HunterPresenceManager.class is selected. Expected class identity is explicitly null, so actual size/SHA256/Git and major version are computed from the hash-verified original dependency. No class identity, method descriptor or visibility is invented. The required four method declaration names are maintainAmbientPresence,assignAmbientGroup,findDryHunterSpawn,isDryHunterSpawn; the javap invocation covers the complete class including private methods."
+    },
+    {
+      "topic": "Original custody and selected CRC scope",
+      "detail": "All central entries receive finite name/type/encryption/duplicate validation, including orig_filename equality and exact canonical one-directory-slash form. Selected class reads are bounded, reach EOF for ZipFile CRC verification, require declared size and class magic, and preserve original bytes. The central-directory receipt explicitly does not claim CRC validation for every unselected JAR member. The entire exact original JAR is retained and rehashed after inspection; selected class bytes and unchanged checked-out source are checked again."
+    },
+    {
+      "topic": "Static recovery only",
+      "detail": "Hosted Temurin21 javap uses -p -c -s -constants -sysinfo -v on the extracted class file, with256MiB Java heap. It strips the GitHub token, Java tool options and CLASSPATH from its environment. It does not load/execute target gameplay, launch Gradle, or treat a static result as a repair. The Windows15-minute job and original90-second/4MiB per-disassembly limits remain explicit."
+    },
+    {
+      "topic": "Complete versus incomplete output",
+      "detail": "Static recovery requires normal exit0, EOF, no timeout/overflow/drain error, exact written byte count strictly below the cap, and all four declarations. The exact original class can remain complete even if derived disassembly is incomplete. Errors produce a failed helper status and attempt a bounded receipt; missing/oversized members remain explicit. No truncated javap output is relabeled complete."
+    },
+    {
+      "topic": "Portable export and artifact retention",
+      "detail": "Portable output reserves128KiB for the receipt within4MiB aggregate. Original class and derived javap payloads are rehashed immediately before framed base64 export; each header binds exact original source, actual helper SHA, pinned JAR hash, size/SHA256/Git and chunk count. Aggregate omissions are explicit in the receipt and completion marker. Full original JAR and outputs remain in the always-uploaded90-day artifact even when portable representation is omitted. Consumers must inspect completion/omission/complete flags; helper success does not mean every byte was exported in the log."
+    },
+    {
+      "topic": "Embedding and derivation",
+      "detail": "Independently extracted embedded Python is byte-identical to b82a894b and embedded JSON is exactly the parsed14a8 spec. The literal008726 workflow derivation applies/reverses exactly between a7184191 and f54bd0c2. No Python/YAML runtime or new tests were used."
+    }
+  ],
+  "material_findings": [],
+  "limits": [
+    "No new native method bytes have been recovered by this review; root's future actual output remains necessary before a cause-supported correction.",
+    "The simultaneous deadline worker/server stacks do not establish exact awaited chunk/future identity; this inspector does not claim to resolve that link.",
+    "The full helper commit/tree/ref and future run are root-owned and outside this content receipt.",
+    "Windows pipe-drain process mechanics have a separate CI peer; this content review checks their recorded complete/incomplete contract without executing them."
+  ],
+  "actions": {
+    "git_blob_reads_only": true,
+    "new_original_requests": 0,
+    "jar_downloads": 0,
+    "local_execution": 0,
+    "native_gameplay": 0,
+    "source_or_ref_mutations": 0,
+    "immutable_review_blob_writes": true
+  }
+}

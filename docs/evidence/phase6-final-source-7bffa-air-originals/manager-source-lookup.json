@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "bounded_saved_presence_manager_input_search",
+  "status": "exact_native_manager_body_not_located",
+  "watchdog": {
+    "size_bytes": 26989,
+    "sha256": "43b68ea791e3186309562babfa8b06be5323b30d4c492fd3f95a0d4a0c423c38",
+    "git_blob": "c242a9178a103ab77d292ee5dd534d865667192f"
+  },
+  "watchdog_selection": {
+    "lines": [
+      63,
+      81
+    ],
+    "fact": "The retained original Server thread is TIMED_WAITING in managedBlock/getChunk, reached by Level.getFluidState -> HunterPresenceManager.isDryHunterSpawn:928 -> findDryHunterSpawn:917 -> assignAmbientGroup:873 -> maintainAmbientPresence:821 -> tick:97."
+  },
+  "searched_trees": [
+    {
+      "commit": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+      "leaf_count": 7500,
+      "truncated": false
+    },
+    {
+      "commit": "11a79420e61d3b83f962101ef7769696bb58e8cd",
+      "tree": "edb97a68558f1c21ba1d7a4f59aebf3722118ddd",
+      "leaf_count": 7924,
+      "truncated": false
+    }
+  ],
+  "lookup_scope": "Complete saved-tree path inventories for HunterPresenceManager/presence/ambient/dry-spawn plus explicit javap/bytecode/class entries; provenance-map review and three exact first-party presence mixins. This is not a content search of every anonymous evidence blob and does not prove that no unrelated unindexed/unreachable object exists.",
+  "provenance_map": {
+    "size_bytes": 11649,
+    "sha256": "765aa0b38da86be8ae38f5a96835e75e6c18adbc4e8dd085b31f33e2015b557c",
+    "git_blob": "ec7bdaefff41eb443a7ac109e5fdbf8964c91120"
+  },
+  "exact_current_lock": {
+    "size_bytes": 5864,
+    "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+    "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+  },
+  "pinned_jar": {
+    "name": "SLR | Solo Leveling: Hunter Society",
+    "projectID": 1686831,
+    "fileID": 9083180,
+    "filename": "SLHS-1.0.11.jar",
+    "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar",
+    "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "size": 2664252,
+    "side": "both",
+    "source": "https://www.curseforge.com/minecraft/mc-mods/slr-solo-leveling-hunter-society"
+  },
+  "needed_primary_member": {
+    "owner": "com.nexshey.huntersociety.presence.HunterPresenceManager",
+    "path": "com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+    "size_bytes": null,
+    "sha256": null,
+    "git_blob": null,
+    "methods": [
+      "tick",
+      "maintainAmbientPresence",
+      "assignAmbientGroup",
+      "findDryHunterSpawn",
+      "isDryHunterSpawn"
+    ],
+    "scope": "Full actual class/disassembly is needed to inspect candidate selection/readiness/loaded-neighborhood guards and exact native call descriptors. Compute any class identity from the pinned original JAR; no class hash is guessed."
+  },
+  "inspected_first_party": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+      "identity": {
+        "size_bytes": 2741,
+        "sha256": "c77b817972818c32592e6e6294d15a613a5aeea64c274c00bddd0105fc46e19b",
+        "git_blob": "5a8229078b7d3b19777d480a48b9f443fed452b7"
+      },
+      "scope": "Withdrawal guards on canMaterialize/isAmbientEligible and state capture before save/discard; no new loaded-neighborhood guard at the observed methods."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/CityHunterPresenceMixin.java",
+      "identity": {
+        "size_bytes": 1568,
+        "sha256": "67f3c0585e50974fb7c11a835ea16ce5b06a5c0bba57bb53fd0e109204788eed",
+        "git_blob": "d50ea3edb7333bf4f97f75b385601a75dae8433b"
+      },
+      "scope": "spawnAtAnchor head permission and created-view identity callbacks; does not provide the native ambient candidate-selection body."
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/CityHunterPresenceInvoker.java",
+      "identity": {
+        "size_bytes": 993,
+        "sha256": "624d973664668efaef473a3c3001730fb1690ae0c15c1a6496fa7dde05443ba2",
+        "git_blob": "6e2703ce8aec9b26886346fdbd13160879ab8038"
+      },
+      "scope": "Invokers for spawnAtAnchor/savePhysicalState/discardManaged; no manager implementation."
+    }
+  ],
+  "conclusion": "The actual stack establishes that this observed spawn-probe path reached a synchronous chunk wait. Without the complete native manager method body, this review cannot establish which readiness/loaded checks exist, which candidate crossed their coverage, whether the wait would resolve normally, or a concrete safe code correction. It does not attribute all AIR slowdown to this one sample or to GC.",
+  "actions": {
+    "original_endpoint_requests": 0,
+    "jar_downloads": 0,
+    "native_execution": 0,
+    "source_mutations": 0,
+    "ref_actions": 0
+  },
+  "recommended_next_input": "Recover only the exact pinned manager class and complete method/constant-pool/line-table disassembly using the separately root-reviewed static inspector; preserve actual class hashes and any finite-bound omission."
+}

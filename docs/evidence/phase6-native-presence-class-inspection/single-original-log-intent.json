@@ -1,0 +1,14 @@
+{
+  "schema": "phase6-root-single-original-log-request-intent-v1",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run": 47413735074,
+  "job": 145323835593,
+  "attempt": 1,
+  "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+  "tested_source": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "terminal_metadata_blob": "e896b0b2c9bcdae0b35b904fdc7056a0c788b2ce",
+  "owner": "/root",
+  "operation": "One fetch_workflow_job_logs call; mark consumed before invoking. Preserve complete decoded UTF-8 including BOM as immutable Git blob before analysis. Transport failure is consumed, never retry or use alternate original endpoint.",
+  "original_zip_requests": 0,
+  "native_acceptance_granted": false
+}

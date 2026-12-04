@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "root_full_windows_presence_inspector_tree_review",
+  "candidate": {
+    "commit": "a564e61adbe3d67c52a433910412721d412e840a",
+    "tree": "972c4c27ea7d41431ee3f12b00863dd560bf4527",
+    "parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "branch": "diagnostic/phase6-native-presence-class-inspection-20261204",
+    "path": ".github/workflows/phase6-native-presence-class-inspection.yml",
+    "workflow": "f54bd0c242005996da5150047ddff116b1eef7fd",
+    "leaves": 7501,
+    "dirs": 941
+  },
+  "full_plan": "25c058aa4828d9c203012cfba9af3effc5b973f8",
+  "verified_checks": {
+    "preserved": 7500,
+    "additions": 1,
+    "replacements": 0,
+    "deletions": 0,
+    "production2653unchanged": true,
+    "canonical_workflows19unchanged": true,
+    "ordered_parents": [
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ],
+    "all_actual_recursive_leaves_and_directory_hashes_verified": true
+  },
+  "baseline_directories": 941,
+  "candidate_directories": 941,
+  "entire_actual_tree_readback_equals_plan": true,
+  "all_directory_hashes_recomputed": true,
+  "scope": "One new diagnostic workflow only; no existing source, workflow or evidence leaf changed; no native acceptance or original request."
+}

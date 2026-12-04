@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "kind": "immutable_native_presence_class_decoder_evidence_map",
+  "prefix": "docs/evidence/phase6-native-presence-class-recovery/decoder/",
+  "count": 9,
+  "total_bytes": 78083,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/decoder.initial.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9802f964c83965c07a3ded14b41733f2713afbd0",
+      "bytes": 18899,
+      "sha256": "9f3c7b9397f67b2d60d012dc01c701ad1c15882810a97691c5cae2dd6c66a71f"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04a830b0a1da09eb16f9fc42c32f6b54882b9102",
+      "bytes": 21186,
+      "sha256": "c67d1042452fb7bde7f2ac7a4700222780c85ac07bbbf6d2a380fc3f1d0a2d9e"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/exact-revision.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00c4ed68b5fea81810be9d3a9ee7478c66647937",
+      "bytes": 4677,
+      "sha256": "8c7f8ab9c493fcf43941b406db979673f22ead08cc0667d04a6b43f8c3f107b8"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/initial-refusal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a5b5cc871d7b0e4f33189f119d959bb723a3963",
+      "bytes": 1125,
+      "sha256": "55c22e675c0d67e72ff6c4d9b5457c3ed52433d4f050ff26e24304b53febcd5f"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/actual-encoding-facts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b791c447e9ccf583c21896e1e7a5f85a4512440",
+      "bytes": 2589,
+      "sha256": "f649e76006c025e7578c7f8cb70e6caa9662126fc1cd94019f7207b8e78a9572"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/author-and-actual-recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "082751db0b124fd98dcb3e6a6e2f81e0100ebb5f",
+      "bytes": 16525,
+      "sha256": "20c460d15ede42bed865a096f00f341e57f3006bb23369622d2b58d7f0bfd835"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0392064eff2ea273609c35241a4e223a9e02b8a6",
+      "bytes": 4318,
+      "sha256": "e4f98730ba57abe16969b5d2ed682e22025b3edf0acb7f9360b87d27f81998d5"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/client-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22b8d01361d65c6f6dfad8204724683614dfff13",
+      "bytes": 6851,
+      "sha256": "a2b8d8be0afa0bc8f9e7a191a80e1a989397369dc68a326156827ca6b94d8099"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/client-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4991ae80673acc11fe5b511c0a7c0a86ce848123",
+      "bytes": 1913,
+      "sha256": "82abc14e54e6ad48783264d55066a8e3c4450f8364ce2e912b7dff97c6180e02"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/decoder.initial.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9802f964c83965c07a3ded14b41733f2713afbd0"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04a830b0a1da09eb16f9fc42c32f6b54882b9102"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/exact-revision.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00c4ed68b5fea81810be9d3a9ee7478c66647937"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/initial-refusal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a5b5cc871d7b0e4f33189f119d959bb723a3963"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/actual-encoding-facts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b791c447e9ccf583c21896e1e7a5f85a4512440"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/author-and-actual-recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "082751db0b124fd98dcb3e6a6e2f81e0100ebb5f"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0392064eff2ea273609c35241a4e223a9e02b8a6"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/client-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22b8d01361d65c6f6dfad8204724683614dfff13"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/client-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4991ae80673acc11fe5b511c0a7c0a86ce848123"
+    }
+  ],
+  "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+  "original_log": "e4dcfd3a768b7c16c5862beb457e790e8df1d844",
+  "scope": "Immutable decoder, prior refusal, concrete encoding evidence, exact narrow derivative, actual saved-log recovery and peer review; payload originals saved separately by root. No ref mutation or original endpoint requests."
+}

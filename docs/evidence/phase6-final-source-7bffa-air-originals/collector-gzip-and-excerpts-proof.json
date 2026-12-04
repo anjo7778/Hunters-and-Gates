@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "actual_air_collector_lossless_gzip_and_excerpt_verification",
+  "original_helper_log": "a3b7a885f47122b03fd3b7ec87fdf8026fad39f1",
+  "parser": "b57d52013ec1b093131186fb05b4357ebe69bc29",
+  "payload": {
+    "bytes": 22075,
+    "git_blob": "ab2cf72ca54c99bbf79398196435742210d77d81",
+    "sha256": "0f77282ab6b7e1d4af3e74911b40dfa78aab41aa030befb372058e2c308c68d2"
+  },
+  "original": {
+    "bytes": 257778,
+    "git_blob": "5bdd9b1e33ba8b9c40b01a9a4a7b5d4281a804ee",
+    "sha256": "828d80f9ef7ce79ea6d00abb3aedee28831d0be6310515d1540d920e31f69d42"
+  },
+  "decoder": "efdcf9067d386f87d95fd6b7ca294607a036dcf8",
+  "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+  "verified": {
+    "schema": 1,
+    "name": "original-collector.log.txt.gz",
+    "original_identity": {
+      "bytes": 257778,
+      "sha256": "828d80f9ef7ce79ea6d00abb3aedee28831d0be6310515d1540d920e31f69d42",
+      "git_blob": "5bdd9b1e33ba8b9c40b01a9a4a7b5d4281a804ee"
+    },
+    "original_bytes_verified": true,
+    "scope": "Caller supplied independently decompressed bytes; this function does not implement or claim a gzip decoder."
+  },
+  "excerpt": {
+    "schema": 1,
+    "verified_original_byte_slices": 47,
+    "original_identity": {
+      "bytes": 257778,
+      "sha256": "828d80f9ef7ce79ea6d00abb3aedee28831d0be6310515d1540d920e31f69d42",
+      "git_blob": "5bdd9b1e33ba8b9c40b01a9a4a7b5d4281a804ee"
+    },
+    "scope": "Exact byte offsets/content checked; no new native observation or causal attribution."
+  },
+  "uploaded_original": "5bdd9b1e33ba8b9c40b01a9a4a7b5d4281a804ee",
+  "original_requests": 0,
+  "scope": "Lossless decoding of the already-verified hosted transport payload; exact original length/SHA256/Git identity, gzip header/deflate-consumption/CRC/ISIZE and every retained byte excerpt checked. No native observation is created.",
+  "recorded_utc": "2026-12-04 19:36:27 UTC"
+}

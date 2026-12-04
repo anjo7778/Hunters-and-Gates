@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "published_pr206_followup_body_readback",
+  "recorded_utc": "2026-12-04 19:46:22 UTC",
+  "intent": "f59e7bded4b16e6e296581540a68dffd3c5df300",
+  "body": {
+    "size_bytes": 14637,
+    "sha256": "175cea70d3c7d9521be49782fa11a582cdcfad5ea4d0226d7d5264c6aeeadec1",
+    "git_blob": "30d17f833235ad78474b4c324a325f5246c1aa92"
+  },
+  "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "pr_url": "https://github.com/anjo7778/Hunters-and-Gates/pull/206",
+  "historical_suffix_characters": 5988,
+  "historical_suffix_unchanged": true,
+  "scope": "Progress metadata only; original21qualification17success/4failure retained, release/activation pending."
+}

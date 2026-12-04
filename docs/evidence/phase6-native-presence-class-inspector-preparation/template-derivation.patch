@@ -1,0 +1,210 @@
+diff --git a/.github/workflows/phase6-native-presence-class-inspection.yml b/.github/workflows/phase6-native-presence-class-inspection.yml
+--- a/.github/workflows/phase6-native-presence-class-inspection.yml
++++ b/.github/workflows/phase6-native-presence-class-inspection.yml
+@@ -1,20 +1,20 @@
++name: Phase 6 pinned native presence class inspection
+-name: Phase 6 pinned native altar class inspection
+ on:
+   push:
++    branches: ['diagnostic/phase6-native-presence-class-inspection-20261204']
+-    branches: ['diagnostic/phase6-native-altar-class-inspection-20261204']
+ permissions:
+   contents: read
+ concurrency:
++  group: phase6-native-presence-class-inspection-${{ github.ref }}
+-  group: phase6-native-altar-class-inspection-${{ github.ref }}
+   cancel-in-progress: false
+ jobs:
+   inspect-pinned-native-classes:
++    runs-on: windows-latest
+-    runs-on: ubuntu-latest
+     timeout-minutes: 15
+     env:
+       PYTHONDONTWRITEBYTECODE: '1'
+       CLASS_INSPECTION_SPEC_JSON: >-
++        {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"7bffa218beb0731a061711d7f33fb78bca28f635","source_tree":"eb93802788290244bbd828dc177cac9c4586bbc6","helper_branch":"diagnostic/phase6-native-presence-class-inspection-20261204","lock":{"path":"pack.lock.json","git_blob":"4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345","bytes":5864,"sha256":"491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"},"jar":{"name":"SLR | Solo Leveling: Hunter Society","projectID":1686831,"fileID":9083180,"filename":"SLHS-1.0.11.jar","url":"https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar","sha256":"f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd","size":2664252,"side":"both","source":"https://www.curseforge.com/minecraft/mc-mods/slr-solo-leveling-hunter-society"},"classes":[{"member":"com/nexshey/huntersociety/presence/HunterPresenceManager.class","owner":"com.nexshey.huntersociety.presence.HunterPresenceManager","expected":null,"required_methods":["maintainAmbientPresence","assignAmbientGroup","findDryHunterSpawn","isDryHunterSpawn"],"scope":"Complete class identity is computed from the verified original locked JAR before disassembly; no unknown expected class hash or method descriptor is invented. External callees are not implicitly recovered."}],"provenance_map":"ec7bdaefff41eb443a7ac109e5fdbf8964c91120","limits":{"jar_bytes":134217728,"central_entries":65536,"class_bytes":2097152,"javap_output_bytes":4194304,"javap_seconds":90,"portable_total_bytes":4194304,"receipt_bytes":131072,"stdout_chunk_bytes":65536,"javap_shutdown_seconds":10},"scope":"Static primary-class recovery only on a hosted Windows runner; no target class execution, native gameplay, source mutation or acceptance.","missing_input_receipt":"8bac7298733704706f1fde7c5ba974d7f0e35e45","host":"windows"}
+-        {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"7bffa218beb0731a061711d7f33fb78bca28f635","source_tree":"eb93802788290244bbd828dc177cac9c4586bbc6","helper_branch":"diagnostic/phase6-native-altar-class-inspection-20261204","lock":{"path":"pack.lock.json","git_blob":"4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345","bytes":5864,"sha256":"491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"},"jar":{"name":"[SLR] Dungeon Expansion","projectID":1679201,"fileID":9144852,"filename":"slrdungeons-0.34.1-beta.jar","url":"https://edge.forgecdn.net/files/9144/852/slrdungeons-0.34.1-beta.jar","sha256":"e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197","size":89310737,"side":"both","source":"https://www.curseforge.com/minecraft/mc-mods/solocraft-dungeon-expansion"},"classes":[{"member":"fr/saruki/slrdungeons/dungeon/DivineAltars.class","owner":"fr.saruki.slrdungeons.dungeon.DivineAltars","expected":{"bytes":37775,"sha256":"2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff","git_blob":"890e693272f7beb75ec7090a847f016a97a4d45c"},"required_descriptor":"(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;"},{"member":"fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class","owner":"fr.saruki.slrdungeons.entity.mob.DungeonMobEntity","expected":null,"scope":"Actual complete class identity must be computed from this verified original JAR; no expected hash is invented."}],"provenance_map":"ec7bdaefff41eb443a7ac109e5fdbf8964c91120","limits":{"jar_bytes":134217728,"central_entries":65536,"class_bytes":2097152,"javap_output_bytes":4194304,"javap_seconds":90,"portable_total_bytes":4194304,"receipt_bytes":131072},"scope":"Static primary-class recovery only; no target class execution, native gameplay, source change or acceptance."}
+     steps:
+       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+         with:
+@@ -23,6 +23,9 @@
+         with:
+           distribution: temurin
+           java-version: '21'
++      - name: Preserve exact source checkout line endings
++        shell: pwsh
++        run: git config --global core.autocrlf false
+       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+         with:
+           ref: ${{ fromJSON(env.CLASS_INSPECTION_SPEC_JSON).source_commit }}
+@@ -34,15 +37,15 @@
+         env:
+           GH_TOKEN: ${{ github.token }}
+         run: |
++          """Read-only recovery of one fixed presence class from one exact published dependency JAR."""
++          import base64, hashlib, json, os, re, stat, subprocess, sys, threading
+-          """Read-only recovery of two fixed classes from one exact published dependency JAR."""
+-          import base64, hashlib, json, os, re, resource, stat, subprocess, sys
+           from pathlib import Path, PurePosixPath
+           import urllib.error, urllib.parse, urllib.request
+           import zipfile
+           
+           SPEC = json.loads(os.environ["CLASS_INSPECTION_SPEC_JSON"])
+           ROOT = Path("tested-source").resolve()
++          OUT = Path("native-presence-class-inspection").resolve()
+-          OUT = Path("native-altar-class-inspection").resolve()
+           REPO = "anjo7778/Hunters-and-Gates"
+           API = "https://api.github.com/repos/" + REPO
+           TOKEN = os.environ["GH_TOKEN"]
+@@ -171,23 +174,75 @@
+                               "Selected class is incomplete or invalid")
+                       actual = identity(raw)
+                       if fixed["expected"] is not None:
++                          require(actual == fixed["expected"], "Selected fixed class identity differs")
+-                          require(actual == fixed["expected"], "Selected DivineAltars class identity differs")
+                       target = OUT / "classes" / name
+                       target.parent.mkdir(parents=True, exist_ok=True)
+                       target.write_bytes(raw)
+                       row.update(status="original_class_verified", complete=True, identity=actual,
+                                  crc32=item.CRC, crc_verified=True, original_class_complete=True, major_version=int.from_bytes(raw[6:8], "big"),
++                                 retained_path=target.relative_to(OUT).as_posix())
+-                                 retained_path=str(target.relative_to(OUT)))
+                       selected.append((fixed, row, target))
+                   return selected
+           
++          def bounded_javap(command, target, environment):
++              """Bound this owned javap process without Unix preexec/resource APIs."""
+-          def output_limit():
+               cap = SPEC["limits"]["javap_output_bytes"]
++              state = {"written_bytes": 0, "overflow": False, "eof": False, "reader_error": None}
++              process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
++                                         env=environment, stdin=subprocess.DEVNULL)
++              timed_out = False
++              def drain():
++                  try:
++                      with target.open("wb") as output:
++                          while True:
++                              chunk = process.stdout.read(SPEC["limits"]["stdout_chunk_bytes"])
++                              if not chunk:
++                                  state["eof"] = True
++                                  break
++                              remaining = cap - state["written_bytes"]
++                              kept = chunk[:remaining]
++                              output.write(kept)
++                              state["written_bytes"] += len(kept)
++                              if len(chunk) > remaining:
++                                  state["overflow"] = True
++                                  process.kill()
++                                  break
++                  except Exception as error:
++                      state["reader_error"] = type(error).__name__
++                      try:
++                          process.kill()
++                      except OSError:
++                          pass
++              reader = threading.Thread(target=drain, name="bounded-javap-output", daemon=True)
++              try:
++                  reader.start()
++                  try:
++                      process.wait(timeout=SPEC["limits"]["javap_seconds"])
++                  except subprocess.TimeoutExpired:
++                      timed_out = True
++                      process.kill()
++                      process.wait(timeout=SPEC["limits"]["javap_shutdown_seconds"])
++              finally:
++                  if process.poll() is None:
++                      process.kill()
++                      try:
++                          process.wait(timeout=SPEC["limits"]["javap_shutdown_seconds"])
++                      except subprocess.TimeoutExpired:
++                          pass
++                  if reader.ident is not None:
++                      reader.join(timeout=SPEC["limits"]["javap_shutdown_seconds"])
++                  # Never read or export a derived file while its writer could still change it.
++                  require(process.poll() is not None and not reader.is_alive(),
++                          "Owned javap process or bounded output reader did not stop")
++                  process.stdout.close()
++              require(target.is_file(), "Javap output file was not created")
++              return {**state, "return_code": process.returncode, "timed_out": timed_out,
++                      "reader_stopped": True, "process_stopped": True}
+-              resource.setrlimit(resource.RLIMIT_FSIZE, (cap, cap))
+           
+           def disassemble(selected, report):
+               java_home = Path(os.environ["JAVA_HOME"]).resolve()
++              require(os.name == "nt" and SPEC["host"] == "windows", "Expected hosted Windows static inspector")
++              executable = java_home / "bin" / "javap.exe"
+-              executable = java_home / "bin" / "javap"
+               require(executable.is_file(), "Pinned setup-java did not provide javap")
+               environment = os.environ.copy()
+               for key in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS", "CLASSPATH", "GH_TOKEN"):
+@@ -205,28 +260,21 @@
+                   target = OUT / (fixed["owner"] + ".javap.txt")
+                   command = [str(executable), "-J-Xmx256m", "-J-Dfile.encoding=UTF-8",
+                              "-p", "-c", "-s", "-constants", "-sysinfo", "-v", str(path)]
++                  captured = bounded_javap(command, target, environment)
+-                  timed_out = False
+-                  return_code = None
+-                  with target.open("wb") as output:
+-                      try:
+-                          result = subprocess.run(command, stdout=output, stderr=subprocess.STDOUT,
+-                              timeout=SPEC["limits"]["javap_seconds"], env=environment, check=False,
+-                              preexec_fn=output_limit)
+-                          return_code = result.returncode
+-                      except subprocess.TimeoutExpired:
+-                          timed_out = True
+                   raw = bounded(target, SPEC["limits"]["javap_output_bytes"])
++                  complete = (not captured["timed_out"] and captured["return_code"] == 0
++                              and captured["eof"] and not captured["overflow"] and captured["reader_error"] is None
++                              and len(raw) == captured["written_bytes"] < SPEC["limits"]["javap_output_bytes"])
+-                  complete = not timed_out and return_code == 0 and len(raw) < SPEC["limits"]["javap_output_bytes"]
+                   text = raw.decode("utf-8", errors="replace")
++                  methods = {name: re.search(r"(?m)^  [^#\r\n;{}]*\b"
++                                            + re.escape(name) + r"\s*\(", text) is not None
++                             for name in fixed["required_methods"]}
++                  complete = complete and all(methods.values())
++                  facts = {"retained_path": target.relative_to(OUT).as_posix(), **identity(raw), **captured,
++                           "complete": complete, "complete_required_recovery": complete,
++                           "required_method_declarations": methods,
+-                  facts = {"retained_path": str(target.relative_to(OUT)), **identity(raw),
+-                           "return_code": return_code, "timed_out": timed_out, "complete": complete,
+                            "output_limit_bytes": SPEC["limits"]["javap_output_bytes"],
+                            "invocation": command, "target_class_executed": False}
+-                  if "required_descriptor" in fixed:
+-                      facts["required_findSpot_descriptor_present"] = fixed["required_descriptor"] in text
+-                      facts["findSpot_declaration_present"] = re.search(r"\bfindSpot\s*\(", text) is not None
+-                      complete = complete and facts["required_findSpot_descriptor_present"] and facts["findSpot_declaration_present"]
+-                      facts["complete_required_recovery"] = complete
+                   row["disassembly"] = facts
+                   row["complete"] = row["complete"] and complete
+                   require(identity(bounded(path, SPEC["limits"]["class_bytes"])) == row["identity"],
+@@ -302,7 +350,7 @@
+               inputs.mkdir(parents=True, exist_ok=True)
+               jar_path = inputs / SPEC["jar"]["filename"]
+               report["original_jar"] = download_pinned_jar(jar_path)
++              report["original_jar"]["retained_path"] = jar_path.relative_to(OUT).as_posix()
+-              report["original_jar"]["retained_path"] = str(jar_path.relative_to(OUT))
+               report["original_jar"]["verified_against_source_lock"] = True
+               selected = inspect_members(jar_path, report)
+               disassemble(selected, report)
+@@ -314,9 +362,10 @@
+                                   and all(r.get("complete") for r in report["classes"]) else "static_recovery_incomplete")
+           
+           if __name__ == "__main__":
++              report = {"schema": 1, "kind": "pinned_native_presence_class_inspection", "status": "started",
+-              report = {"schema": 1, "kind": "pinned_native_altar_class_inspection", "status": "started",
+                         "source_commit": SPEC["source_commit"], "source_tree": SPEC["source_tree"],
+                         "helper_commit": os.environ["GITHUB_SHA"], "provenance_map": SPEC["provenance_map"],
++                        "missing_input_receipt": SPEC["missing_input_receipt"], "inspection_host": SPEC["host"],
+                         "fixed_jar": SPEC["jar"], "fixed_classes": SPEC["classes"], "limits": SPEC["limits"],
+                         "classes": [], "portable_files": [], "native_acceptance_granted": False,
+                         "local_jvm_used": False, "native_gameplay_run": False, "original_actions_log_or_zip_requested": False,
+@@ -334,7 +383,7 @@
+         if: always()
+         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+         with:
++          name: phase6-native-presence-class-inspection-${{ github.sha }}
++          path: native-presence-class-inspection/
+-          name: phase6-native-altar-class-inspection-${{ github.sha }}
+-          path: native-altar-class-inspection/
+           if-no-files-found: warn
+           retention-days: 90

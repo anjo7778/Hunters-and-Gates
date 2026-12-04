@@ -1,0 +1,49 @@
+{
+  "schema": "phase6-root-original-log-custody-v1",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "owner": "/root",
+  "run": 47413735074,
+  "job": 145323835593,
+  "attempt": 1,
+  "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+  "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "terminal_metadata_blob": "e896b0b2c9bcdae0b35b904fdc7056a0c788b2ce",
+  "single_request_intent": "4b6d499d3eac6b1898df647a5316b948c8a56277",
+  "original_log": {
+    "size_bytes": 936935,
+    "sha256": "96b98ee3d765b828083dbf18729cf1d20a2f2205dbd23c009dac5a0f3a82abd4",
+    "git_blob": "e4dcfd3a768b7c16c5862beb457e790e8df1d844",
+    "preservation": "complete decoded UTF-8 supplied by connector; all BOM and line ending characters unchanged",
+    "git_readback": "exact string and byte hashes verified before analysis"
+  },
+  "original_log_calls": 1,
+  "retry_or_alternate_original_endpoint": false,
+  "helper_artifacts_metadata": {
+    "total_count": 1,
+    "artifacts": [
+      {
+        "id": 15883735820,
+        "node_id": "MDg6QXJ0aWZhY3QxNTg4MzczNTgyMA==",
+        "name": "phase6-native-presence-class-inspection-a564e61adbe3d67c52a433910412721d412e840a",
+        "size_in_bytes": 2587383,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15883735820",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15883735820/zip",
+        "expired": false,
+        "digest": "sha256:71704003f57f8fe6835db686fe8ada1acf6ef57b8115c2793a6a37e2dde0d6ef",
+        "created_at": "2026-12-04T20:01:46Z",
+        "updated_at": "2026-12-04T20:01:46Z",
+        "expires_at": "2027-03-04T19:58:06Z",
+        "workflow_run": {
+          "id": 47413735074,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-native-presence-class-inspection-20261204",
+          "head_sha": "a564e61adbe3d67c52a433910412721d412e840a"
+        }
+      }
+    ]
+  },
+  "helper_artifact_downloaded": false,
+  "original_actions_artifact_requests": 0,
+  "native_acceptance_granted": false
+}

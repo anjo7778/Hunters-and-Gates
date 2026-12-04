@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "independent_actual_bom_timestamp_prefix_delta",
+  "base": {
+    "size_bytes": 36289,
+    "sha256": "0b2db2a0f3c3baf126a9ecae8974b4d7c0962c59bc367118ffe859891a0079c1",
+    "git_blob": "a6d618629ea60722f5df4cfec71a35523bb337f3"
+  },
+  "candidate": {
+    "size_bytes": 36300,
+    "sha256": "2e1201d81ef552ea2fea3f1a9ec8d3bf7ef279afb29a0e394f3d3c58d7a2ed7c",
+    "git_blob": "b57d52013ec1b093131186fb05b4357ebe69bc29"
+  },
+  "root_proof": {
+    "size_bytes": 2249,
+    "sha256": "f428987c5ed82e95caf5cbccd408ba93f65970b96f07167085a5133714b0d2be",
+    "git_blob": "41bd3e0c3bf8eba179555f523c2902b78770aade"
+  },
+  "actual_witness": {
+    "size_bytes": 7840,
+    "sha256": "73cb5bc555a9f4ae6d856da0c0e4dab3f8921d154269f8a192cc74aaa962e663",
+    "git_blob": "8d520dededde91f18ff35a4d0ca55ca36c6122fe"
+  },
+  "change": {
+    "index": 29605,
+    "before": "const stamp=/^\\d{4}-",
+    "after": "const stamp=/^(?:\\uFEFF)?\\d{4}-",
+    "only_changed_bytes": 11
+  },
+  "checks": {
+    "unique_one_prefix_change": true,
+    "full_forward_exact": true,
+    "full_reverse_exact": true,
+    "all_other_source_bytes_unchanged": true,
+    "old_prefix_rejects_saved_witness": true,
+    "new_prefix_recognizes_saved_witness": true,
+    "actual_body_length": 1024,
+    "actual_body_base64_alphabet": true,
+    "full_log_or_synthetic_acceptance_parses": 0
+  },
+  "actual_line": {
+    "line_number": 2557,
+    "frame": "original-result.json",
+    "prefix_codepoint": 65279,
+    "recognized_prefix": "﻿2026-12-04T19:26:36.9704675Z ",
+    "unchanged_remaining_body_identity": {
+      "size_bytes": 1024,
+      "sha256": "87d3e0c051d50d85b0a6c5a43391e4c9db3145b48a8f6046d7687be60afcb7b2",
+      "git_blob": "844adaf0cf0dc95962a74f074efac763e390b935"
+    }
+  },
+  "scope": "Only the saved literal witness line was matched against the two exact prefix regexes. No frame, payload or native outcome was accepted or normalized; no full original log/ZIP request or parser execution."
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "root_complete_additive_followup_evidence_tree_verification",
+  "candidate": {
+    "commit": "11a79420e61d3b83f962101ef7769696bb58e8cd",
+    "tree": "edb97a68558f1c21ba1d7a4f59aebf3722118ddd",
+    "parent": "b633a907aa675e46b203bcb55104141ab4604f6a",
+    "branch": "diagnostic/phase6-source-evidence-20261204",
+    "leaves": 7924,
+    "dirs": 1030,
+    "additions": 96,
+    "index": "a8943fbb7ac1a452311fd14a93ca80e65cecfed5",
+    "readme": "69fb44c01ede59b2fb7ee43de39ba100a0f1aace"
+  },
+  "complete_plan": "9e855c28b7fd82b5f2330e0babaaa9349634acf7",
+  "base_leaf_count": 7828,
+  "candidate_leaf_count": 7924,
+  "base_directory_count": 1008,
+  "candidate_directory_count": 1030,
+  "all_leaf_tuples_and_directory_hashes_recomputed": true,
+  "entire_created_recursive_tree_matches_plan": true,
+  "actual_ordered_parent": [
+    "b633a907aa675e46b203bcb55104141ab4604f6a"
+  ],
+  "actual_tree": "edb97a68558f1c21ba1d7a4f59aebf3722118ddd",
+  "baseline_preservation": {
+    "all7828priorleavespreserved": true,
+    "exact96documentation_additions": true,
+    "replacements": 0,
+    "deletions": 0,
+    "production2653unchanged": true,
+    "canonical_workflows19unchanged": true,
+    "ordered_parents": [
+      "b633a907aa675e46b203bcb55104141ab4604f6a"
+    ],
+    "recursive_apis_not_truncated": true
+  },
+  "index": "a8943fbb7ac1a452311fd14a93ca80e65cecfed5",
+  "scope": "96 documentation/evidence additions only; original17/4qualification remains unqualified. Windows isolated pass and three queued follow-ups are scoped as recorded."
+}

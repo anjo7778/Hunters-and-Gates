@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "pr206_actual_followup_body_update_intent",
+  "expected_current_body": {
+    "size_bytes": 13268,
+    "sha256": "5de1e7b5e9d7d08ccc994b779330bc2d9d2bec4d92f3c8076d6495af2de8175e",
+    "git_blob": "46b44e96d453f8da1d2b5bd299bf20e26af2ba90"
+  },
+  "prepared_unpublished_prior_body": "b4756b95e72d4b56c60199e70a44294e8b1ff9e4",
+  "new_body": {
+    "size_bytes": 14637,
+    "sha256": "175cea70d3c7d9521be49782fa11a582cdcfad5ea4d0226d7d5264c6aeeadec1",
+    "git_blob": "30d17f833235ad78474b4c324a325f5246c1aa92"
+  },
+  "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "protected_historical_suffix": {
+    "characters": 5988,
+    "identity": {
+      "size_bytes": 5991,
+      "sha256": "7035992b28e4f5873a948f97186b34bceadf926e5cb213d9227043e0c610e602",
+      "git_blob": "18b38e49f3dfbca5c86c0378b3c0593f584c8eb2"
+    },
+    "unchanged": true
+  },
+  "evidence": {
+    "checkpoint": "11a79420e61d3b83f962101ef7769696bb58e8cd",
+    "windows": "5e2b990f3d2fce3f90655ea1df65d87aeb3d6c2c",
+    "air_transport": "66a31683d19148795b87bbde980a5302943a830d",
+    "air_analysis": "d2e9bcdec53dae786d2590633b232b4e516e3c52",
+    "air_exact_stacks": "e62f67ffae79cdf993251d76dfb666e8a1353cba"
+  },
+  "scope": "Current progress only; original21qualification remains17success/4failure and no release/activation is claimed.",
+  "created_utc": "2026-12-04 19:45:54 UTC"
+}

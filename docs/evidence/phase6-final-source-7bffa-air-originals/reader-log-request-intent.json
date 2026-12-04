@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "single_original_air_reader_job_log_request_intent",
+  "owner": "root",
+  "run": 47401685199,
+  "job": 145281471086,
+  "source": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+  "tree": "736c355bb4b9c5160e69e5cc4a61214b8ed0eda8",
+  "terminal_metadata": "00ee4060116ac8ae75c43652f6d5b3f02f53d944",
+  "original_log_requests_before": 0,
+  "request_budget": 1,
+  "no_retry_on_transport_failure": true,
+  "preserve_complete_decoded_utf8_including_bom_before_analysis": true,
+  "original_archive": {
+    "artifact": 15872616582,
+    "launched_helper": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+    "reserved_acquisition_count": 1,
+    "new_archive_requests_by_this_action": 0
+  },
+  "created_utc": "2026-12-04 19:28:00 UTC"
+}

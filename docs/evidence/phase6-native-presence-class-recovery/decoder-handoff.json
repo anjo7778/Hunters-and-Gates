@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "phase6_native_presence_class_decoder_handoff",
+  "state": "complete_static_byte_recovery_verified",
+  "source": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "helper": "a564e61adbe3d67c52a433910412721d412e840a",
+  "run": 47413735074,
+  "job": 145323835593,
+  "attempt": 1,
+  "parser": {
+    "size_bytes": 21186,
+    "sha256": "c67d1042452fb7bde7f2ac7a4700222780c85ac07bbbf6d2a380fc3f1d0a2d9e",
+    "git_blob": "04a830b0a1da09eb16f9fc42c32f6b54882b9102"
+  },
+  "exact_delta": {
+    "size_bytes": 4677,
+    "sha256": "8c7f8ab9c493fcf43941b406db979673f22ead08cc0667d04a6b43f8c3f107b8",
+    "git_blob": "00c4ed68b5fea81810be9d3a9ee7478c66647937"
+  },
+  "author_and_actual_recovery": {
+    "size_bytes": 16525,
+    "sha256": "20c460d15ede42bed865a096f00f341e57f3006bb23369622d2b58d7f0bfd835",
+    "git_blob": "082751db0b124fd98dcb3e6a6e2f81e0100ebb5f"
+  },
+  "peer": {
+    "size_bytes": 6851,
+    "sha256": "a2b8d8be0afa0bc8f9e7a191a80e1a989397369dc68a326156827ca6b94d8099",
+    "git_blob": "22b8d01361d65c6f6dfad8204724683614dfff13"
+  },
+  "peer_proof": {
+    "size_bytes": 1913,
+    "sha256": "82abc14e54e6ad48783264d55066a8e3c4450f8364ce2e912b7dff97c6180e02",
+    "git_blob": "4991ae80673acc11fe5b511c0a7c0a86ce848123"
+  },
+  "evidence_map": {
+    "size_bytes": 5417,
+    "sha256": "e53c67ddfc2533ba1944247000ac7bdedaf0ab175a01d7c38f29bd5c76682cc8",
+    "git_blob": "dbf0e9cad1bfd74677b38f1a8d8dc18743f68549"
+  },
+  "original_log": "e4dcfd3a768b7c16c5862beb457e790e8df1d844",
+  "raw_payloads": [
+    "9fae4a4d8157aff8070e1b18eee4808990f07035",
+    "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+    "cd23de369dc6a604267d15bf6561efe67361cd55"
+  ],
+  "derived_ascii_byte_view": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659",
+  "payload_upload_owner": "root, after independent actual saved-log replay",
+  "native_acceptance_granted": false,
+  "original_endpoint_requests": 0,
+  "notes": [
+    "Exact raw javap contains three byte0x95 occurrences; no charset guessed or replacement.",
+    "Initial strict UTF8 refusal preserved; final decoder retains authoritative raw bytes plus reversible ASCII view.",
+    "Client peer clears fixed framing/hash/binding/omission contract; actual saved-log recovery verifies3outputs/910chunks/noomissions.",
+    "No local Python/JVM, no native execution, no new source/ref/workflow or original request."
+  ]
+}

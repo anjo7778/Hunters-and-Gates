@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "native_class_decoder_first_actual_refusal",
+  "parser": {
+    "size_bytes": 18899,
+    "sha256": "9f3c7b9397f67b2d60d012dc01c701ad1c15882810a97691c5cae2dd6c66a71f",
+    "git_blob": "9802f964c83965c07a3ded14b41733f2713afbd0"
+  },
+  "intent": {
+    "parser": {
+      "size_bytes": 18899,
+      "sha256": "9f3c7b9397f67b2d60d012dc01c701ad1c15882810a97691c5cae2dd6c66a71f",
+      "git_blob": "9802f964c83965c07a3ded14b41733f2713afbd0"
+    },
+    "binding": {
+      "run_id": 47413735074,
+      "job_id": 145323835593,
+      "attempt": 1,
+      "log_identity": {
+        "bytes": 936935,
+        "sha256": "96b98ee3d765b828083dbf18729cf1d20a2f2205dbd23c009dac5a0f3a82abd4",
+        "git_blob": "e4dcfd3a768b7c16c5862beb457e790e8df1d844"
+      }
+    },
+    "saved_git_copy_only": true
+  },
+  "outcome": {
+    "state": "rejected",
+    "name": "Error",
+    "message": "RAIL_READER_INVALID_UTF8_LEAD"
+  },
+  "scope": "One parse of the already-preserved saved Git log; no original endpoint request, no decoded acceptance. Frozen parser is retained unchanged while the exact failing payload is inspected."
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "independent_additive_followup_checkpoint_peer",
+  "verdict": "CLEAR",
+  "candidate_commit": "11a79420e61d3b83f962101ef7769696bb58e8cd",
+  "candidate_tree": "edb97a68558f1c21ba1d7a4f59aebf3722118ddd",
+  "ordered_parents": [
+    "b633a907aa675e46b203bcb55104141ab4604f6a"
+  ],
+  "parent_tree": "1f641de6bc2a76f6f957b58426591b5368cca375",
+  "full_plan": "9e855c28b7fd82b5f2330e0babaaa9349634acf7",
+  "proof": {
+    "size_bytes": 12825,
+    "sha256": "21fc7db9f915d0ea513ee58f8f9afd92206af81c05946e3cbc4160040a3c84a4",
+    "git_blob": "2907e45e3179a5a100a6a2d471f122efce0a4a84"
+  },
+  "checker": "a0dace82fec58f0d061b6f128a39c808b323edf4",
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "counts": {
+    "candidate_leaves": 7924,
+    "parent_leaves": 7828,
+    "preserved": 7828,
+    "additions": 96,
+    "replacements": 0,
+    "deletions": 0,
+    "candidate_directories": 1030,
+    "parent_directories": 1008,
+    "unchanged_production_leaves": 2653,
+    "unchanged_original_workflows": 19
+  },
+  "findings": [
+    "Fresh complete untruncated candidate/parent recursive APIs and actual commit APIs match the planned tree identities and ordered sole parent. Every actual directory object was independently reencoded with Git modes, UTF-8 name ordering and child object identities.",
+    "Every candidate and parent plan leaf tuple and directory hash matches its actual API tree. Both complete planned leaf sets independently reencode to their expected roots and all directory identities.",
+    "Every one of the7,828 parent leaves is preserved byte-for-byte by mode/type/blob identity. The only actual delta is the exact96 mapped additions below docs/evidence/. No production or canonical workflow leaf changes.",
+    "Indexa8943 and README69fb44 accurately separate the isolated changed-source3b57 Windows NPC/hosted-strict pass from the unqualified original7bffa/a4dd21-gate result of17success/4failure. Nine early retained room chunks and3,138 native ticks match the mapped Windows analysis. Recovery branches with zero observations are not claimed exercised.",
+    "Windows source/compiled-byte checks are labeled hosted evidence; no separate archive replay or all-source qualification is claimed. Successful original guard traversal is an inference from unchanged successful control flow, not an invented per-conjunct passing snapshot.",
+    "The CORE/AIR/Linux queued statuses are explicitly tied to the retained19:15:07UTC metadata snapshot. Job/run IDs and null conclusions match that saved snapshot; this peer makes no new live-status claim.",
+    "The prepared PR body remains separately marked as prepared with publication to be checked separately. Its inclusion does not itself publish it. Full21qualification, release prerequisites/publisher, alpha.2publication and activation/operational checks remain outstanding."
+  ],
+  "scope": [
+    "This is a historical evidence-only checkpoint and must not replace the separate final source tree.",
+    "Mapped immutable source/evidence leaf identities are verified; this peer does not re-fetch original logs/ZIPs, replay native cases or re-execute all enclosed checks.",
+    "The full proof includes exact API response identities, added paths and bindings for the frozen plan/index/README/scoped analysis/snapshot.",
+    "No ref, source mutation, original endpoint, local executor, native execution or launch was performed. Root owns any later expected-parent CAS."
+  ]
+}

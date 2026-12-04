@@ -1,0 +1,184 @@
+{
+  "schema": "phase6-root-complete-presence-static-recovery-v1",
+  "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+  "run": 47413735074,
+  "job": 145323835593,
+  "attempt": 1,
+  "terminal_metadata": "e896b0b2c9bcdae0b35b904fdc7056a0c788b2ce",
+  "original_log_custody": "a835cc80831f49b57c6b0c1910392ac43b22e38a",
+  "original_log": {
+    "bytes": 936935,
+    "sha256": "96b98ee3d765b828083dbf18729cf1d20a2f2205dbd23c009dac5a0f3a82abd4",
+    "git_blob": "e4dcfd3a768b7c16c5862beb457e790e8df1d844"
+  },
+  "decoder": "04a830b0a1da09eb16f9fc42c32f6b54882b9102",
+  "decoder_peer": "22b8d01361d65c6f6dfad8204724683614dfff13",
+  "decoder_peer_proof": "4991ae80673acc11fe5b511c0a7c0a86ce848123",
+  "exact_four_span_forward_and_reverse_verified": true,
+  "initial_root_refusal": "b54039140f2315c9668b101b6ab8f11c22965c67",
+  "framing_and_payload_hashes_verified": true,
+  "complete_static_recovery_verified": true,
+  "decoded_payload_bytes": 523262,
+  "chunk_count": 910,
+  "completion_line": 1542,
+  "files": [
+    {
+      "header": {
+        "base64_bytes": 7984,
+        "bytes": 5987,
+        "chunk_count": 11,
+        "complete": true,
+        "git_blob": "9fae4a4d8157aff8070e1b18eee4808990f07035",
+        "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+        "jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "kind": "derived_receipt",
+        "path": "inspection.json",
+        "sha256": "a2bd5e970d005b9a4a39c46ec75a777987cb51b710a6086b1f731dee7c3f7375",
+        "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+        "state": "emitted"
+      },
+      "start_line": 629,
+      "end_line": 640,
+      "utf8_validation": {
+        "state": "valid"
+      }
+    },
+    {
+      "header": {
+        "base64_bytes": 61200,
+        "bytes": 45900,
+        "chunk_count": 80,
+        "complete": true,
+        "git_blob": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+        "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+        "jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "kind": "original_class",
+        "path": "classes/com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+        "sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2",
+        "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+        "state": "emitted"
+      },
+      "start_line": 641,
+      "end_line": 721,
+      "utf8_validation": {
+        "state": "not_requested_binary"
+      }
+    },
+    {
+      "header": {
+        "base64_bytes": 628500,
+        "bytes": 471375,
+        "chunk_count": 819,
+        "complete": true,
+        "git_blob": "cd23de369dc6a604267d15bf6561efe67361cd55",
+        "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+        "jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "kind": "derived_javap",
+        "path": "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt",
+        "sha256": "a97225e0f01bf20c967228ee9be80b32d8d5565a3b88eaca660d90561dcc5d70",
+        "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+        "state": "emitted"
+      },
+      "start_line": 722,
+      "end_line": 1541,
+      "utf8_validation": {
+        "state": "invalid",
+        "error": "RAIL_READER_INVALID_UTF8_LEAD",
+        "charset_inferred": false
+      }
+    }
+  ],
+  "uploaded_payloads": [
+    {
+      "path": "inspection.json",
+      "sha": "9fae4a4d8157aff8070e1b18eee4808990f07035",
+      "bytes": 5987,
+      "sha256": "a2bd5e970d005b9a4a39c46ec75a777987cb51b710a6086b1f731dee7c3f7375",
+      "kind": "derived_receipt"
+    },
+    {
+      "path": "classes/com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+      "sha": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+      "bytes": 45900,
+      "sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2",
+      "kind": "original_class"
+    },
+    {
+      "path": "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt",
+      "sha": "cd23de369dc6a604267d15bf6561efe67361cd55",
+      "bytes": 471375,
+      "sha256": "a97225e0f01bf20c967228ee9be80b32d8d5565a3b88eaca660d90561dcc5d70",
+      "kind": "derived_javap"
+    }
+  ],
+  "javap_derived_view": {
+    "bytes": 471432,
+    "sha256": "4e74c908e412f028488208d122542cdac8b40cb4b6771977d9bf0bdc4f1a3e84",
+    "git_blob": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659",
+    "encoding": "reversible_ascii_byte_escape_v1",
+    "byte_reversal_verified": true,
+    "charset_inferred": false,
+    "all_non_ascii_bytes": [
+      {
+        "offset_zero_based": 124267,
+        "byte_hex": "95"
+      },
+      {
+        "offset_zero_based": 124323,
+        "byte_hex": "95"
+      },
+      {
+        "offset_zero_based": 469696,
+        "byte_hex": "95"
+      }
+    ],
+    "uploaded": true
+  },
+  "omissions": [],
+  "original_full_jar": {
+    "bytes": 2664252,
+    "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "git_blob": "23a8a5b2c8ced300937200a27a1177814b803345",
+    "retained_path": "inputs/SLHS-1.0.11.jar",
+    "verified_against_source_lock": true,
+    "uploaded_to_git": false,
+    "independently_downloaded_by_root": false,
+    "retained_in_helper_artifact": 15883735820
+  },
+  "helper_artifact": {
+    "id": 15883735820,
+    "node_id": "MDg6QXJ0aWZhY3QxNTg4MzczNTgyMA==",
+    "name": "phase6-native-presence-class-inspection-a564e61adbe3d67c52a433910412721d412e840a",
+    "size_in_bytes": 2587383,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15883735820",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15883735820/zip",
+    "expired": false,
+    "digest": "sha256:71704003f57f8fe6835db686fe8ada1acf6ef57b8115c2793a6a37e2dde0d6ef",
+    "created_at": "2026-12-04T20:01:46Z",
+    "updated_at": "2026-12-04T20:01:46Z",
+    "expires_at": "2027-03-04T19:58:06Z",
+    "workflow_run": {
+      "id": 47413735074,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-native-presence-class-inspection-20261204",
+      "head_sha": "a564e61adbe3d67c52a433910412721d412e840a"
+    }
+  },
+  "helper_artifact_downloaded": false,
+  "source_binding_verified_by_reviewed_hosted_inspector": true,
+  "original_class_and_javap_payloads_independently_hash_verified_by_root": true,
+  "limitations": [
+    "Caller must independently bind the saved original log to the actual run/job/attempt and reviewed helper source before supplying its identity.",
+    "Only optional U+FEFF immediately before an anchored log timestamp and a trailing log-line CR are removed for framing; decoded payload bytes are unchanged.",
+    "Original class and derived javap bytes are hash-verified. A complete javap payload that fails strict UTF-8 is retained as original binary with a byte-reversible ASCII view capped at the unchanged 4MiB javap bound; no charset is inferred or byte replaced. ASCII declarations/owner/checksum are checked against that explicitly derived view.",
+    "Original full JAR and selected-member CRC checks remain hosted-inspector claims; this decoder does not inspect another JAR or archive.",
+    "Incomplete recovery or honest portable omissions never yields complete_static_recovery_verified=true. Incomplete javap bytes are retained without claiming strict UTF-8 text or a complete method body.",
+    "No target-class execution, behavioral correction, prior failure cause, native/runtime/source acceptance or release approval is inferred."
+  ],
+  "original_log_request_count": 1,
+  "original_artifact_requests": 0,
+  "native_acceptance_granted": false
+}

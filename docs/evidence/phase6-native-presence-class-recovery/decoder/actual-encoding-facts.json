@@ -1,0 +1,72 @@
+{
+  "original_log": "e4dcfd3a768b7c16c5862beb457e790e8df1d844",
+  "frame": {
+    "base64_bytes": 628500,
+    "bytes": 471375,
+    "chunk_count": 819,
+    "complete": true,
+    "git_blob": "cd23de369dc6a604267d15bf6561efe67361cd55",
+    "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+    "jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "kind": "derived_javap",
+    "path": "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt",
+    "sha256": "a97225e0f01bf20c967228ee9be80b32d8d5565a3b88eaca660d90561dcc5d70",
+    "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "state": "emitted"
+  },
+  "invalid_high_bytes": [
+    {
+      "offset_zero_based": 124267,
+      "byte_hex": "95",
+      "context_ascii_escaped": "        #1640        // [\\u0001 \\x95 #\\u0001] \\u0001\\x0d\\x0a  #1640 = Utf8"
+    },
+    {
+      "offset_zero_based": 124323,
+      "byte_hex": "95",
+      "context_ascii_escaped": "40 = Utf8               [\\u0001 \\x95 #\\u0001] \\u0001\\x0d\\x0a  #1641 = Stri"
+    },
+    {
+      "offset_zero_based": 469696,
+      "byte_hex": "95",
+      "context_ascii_escaped": "arguments:\\x0d\\x0a      #1639 [\\u0001 \\x95 #\\u0001] \\u0001\\x0d\\x0a  11: #1657 RE"
+    }
+  ],
+  "report_status": "static_recovery_complete",
+  "disassembly": {
+    "retained_path": "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt",
+    "bytes": 471375,
+    "sha256": "a97225e0f01bf20c967228ee9be80b32d8d5565a3b88eaca660d90561dcc5d70",
+    "git_blob": "cd23de369dc6a604267d15bf6561efe67361cd55",
+    "written_bytes": 471375,
+    "overflow": false,
+    "eof": true,
+    "reader_error": null,
+    "return_code": 0,
+    "timed_out": false,
+    "reader_stopped": true,
+    "process_stopped": true,
+    "complete": true,
+    "complete_required_recovery": true,
+    "required_method_declarations": {
+      "maintainAmbientPresence": true,
+      "assignAmbientGroup": true,
+      "findDryHunterSpawn": true,
+      "isDryHunterSpawn": true
+    },
+    "output_limit_bytes": 4194304,
+    "invocation": [
+      "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\\bin\\javap.exe",
+      "-J-Xmx256m",
+      "-J-Dfile.encoding=UTF-8",
+      "-p",
+      "-c",
+      "-s",
+      "-constants",
+      "-sysinfo",
+      "-v",
+      "D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\native-presence-class-inspection\\classes\\com\\nexshey\\huntersociety\\presence\\HunterPresenceManager.class"
+    ],
+    "target_class_executed": false
+  },
+  "declared_encoding": "-J-Dfile.encoding=UTF-8"
+}

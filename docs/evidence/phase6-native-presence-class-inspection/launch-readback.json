@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "presence_inspector_branch_readback",
+  "intent": "038fa01b8ff82b5eb017bee01026e6509393baf4",
+  "observed_utc": "2026-12-04 19:58:05 UTC",
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-native-presence-class-inspection-20261204",
+    "node_id": "REF_kwDOWB8r6NoARnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtbmF0aXZlLXByZXNlbmNlLWNsYXNzLWluc3BlY3Rpb24tMjAyNjEyMDQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-native-presence-class-inspection-20261204",
+    "object": {
+      "sha": "a564e61adbe3d67c52a433910412721d412e840a",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/a564e61adbe3d67c52a433910412721d412e840a"
+    }
+  }
+}

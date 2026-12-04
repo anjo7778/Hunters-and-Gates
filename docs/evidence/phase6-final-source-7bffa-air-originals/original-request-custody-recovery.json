@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "post_runtime_reset_original_request_custody_recovery",
+  "recorded_utc": "2026-12-04 19:35:44 UTC",
+  "root_original_job_logs_consumed": [
+    145154767211,
+    145218502961,
+    145230029245,
+    145259458288,
+    145281471086
+  ],
+  "root_original_artifact_ZIPs_consumed": [
+    15863950227,
+    15856377223,
+    15872616582
+  ],
+  "pending_root_logs": [
+    {
+      "run": 47396223775,
+      "job": 145262329976,
+      "source": "ef1936e438d178fd8e7787fd3e21266b1796fedd"
+    },
+    {
+      "run": 47405774337,
+      "job": 145295798475,
+      "source": "69f28eadadcbcaa1a00efe3118b73f1858f7c572"
+    }
+  ],
+  "air_log": {
+    "blob": "a3b7a885f47122b03fd3b7ec87fdf8026fad39f1",
+    "receipt": "7532aeac343f3089b21c6a710bd8acecfa59f8fc",
+    "original_artifact": 15872616582,
+    "original_zip_acquisition": "spent once by fixed completed helper; no repeated acquisition"
+  },
+  "evidence_head": "11a79420e61d3b83f962101ef7769696bb58e8cd",
+  "evidence_cas_receipt": "07ba493462449fd84cff10295a0ee10fe4a498c1",
+  "scope": "Compact recent custody is nonexhaustive. All original21single log requests are already consumed or retrieval-failed by prior agent ledgers; do not infer permission from absence.",
+  "recovery": "Restored only saved immutable Git copies; no original endpoint repeated. Stored parser transport is deterministic reprocessing of the already-preserved original helper log."
+}

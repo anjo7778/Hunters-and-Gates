@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "single_original_air_reader_log_custody",
+  "owner": "root",
+  "run": 47401685199,
+  "job": 145281471086,
+  "source": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+  "terminal_metadata": "00ee4060116ac8ae75c43652f6d5b3f02f53d944",
+  "intent": "17f9cb292cfc38b3834328cbaadcdd7bf79aa44b",
+  "request_count": 1,
+  "retrieval": "preserved",
+  "original_decoded_text_utf8": {
+    "size_bytes": 2393136,
+    "sha256": "bc484f5ac43e12d344af03e9738b0d159239ce77cf52451c251bfa71df342c90",
+    "git_blob": "a3b7a885f47122b03fd3b7ec87fdf8026fad39f1"
+  },
+  "leading_bom_preserved": true,
+  "normalization": "none",
+  "original_archive_download_requests_by_this_log_retrieval": 0,
+  "scope": "Complete single original helper Actions log saved before analysis; frame/source/ZIP receipt validation remains subsequent.",
+  "recorded_utc": "2026-12-04 19:28:28 UTC"
+}

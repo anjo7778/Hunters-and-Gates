@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kind": "independent_fixed_presence_class_decoder_peer",
+  "status": "CLEAR; static framing/custody and narrow binary-view revision",
+  "candidate": {
+    "size_bytes": 21186,
+    "sha256": "c67d1042452fb7bde7f2ac7a4700222780c85ac07bbbf6d2a380fc3f1d0a2d9e",
+    "git_blob": "04a830b0a1da09eb16f9fc42c32f6b54882b9102"
+  },
+  "baseline": {
+    "size_bytes": 18899,
+    "sha256": "9f3c7b9397f67b2d60d012dc01c701ad1c15882810a97691c5cae2dd6c66a71f",
+    "git_blob": "9802f964c83965c07a3ded14b41733f2713afbd0"
+  },
+  "exact_delta": {
+    "size_bytes": 4677,
+    "sha256": "8c7f8ab9c493fcf43941b406db979673f22ead08cc0667d04a6b43f8c3f107b8",
+    "git_blob": "00c4ed68b5fea81810be9d3a9ee7478c66647937"
+  },
+  "independent_proof": {
+    "size_bytes": 1913,
+    "sha256": "82abc14e54e6ad48783264d55066a8e3c4450f8364ce2e912b7dff97c6180e02",
+    "git_blob": "4991ae80673acc11fe5b511c0a7c0a86ce848123"
+  },
+  "producer": {
+    "script": {
+      "size_bytes": 18893,
+      "sha256": "ac293559be766f3bf11039013a5f2c91d08e230c5dc525f09c5c5ce8b59c6cca",
+      "git_blob": "b82a894b7876aa4937941cd54e6092a64d29d07e"
+    },
+    "workflow": {
+      "size_bytes": 25840,
+      "sha256": "6eea6072632c063c7f210091c4b624913849a1a27fff7ab869c31dd87a3def1e",
+      "git_blob": "f54bd0c242005996da5150047ddff116b1eef7fd"
+    },
+    "spec": {
+      "size_bytes": 2133,
+      "sha256": "c91636cc0de5dd0f8f1ab31add2040b7c66dcff59643a461d28b09e001b47167",
+      "git_blob": "14a8e6ba6f4251874680842cd7e094970bef2a2d"
+    }
+  },
+  "actual_custody": {
+    "size_bytes": 2133,
+    "sha256": "43b59b5c41ea78ae5376f05c8b54252aa854ad19aab727436fbd57e39d1446fe",
+    "git_blob": "a835cc80831f49b57c6b0c1910392ac43b22e38a"
+  },
+  "encoding_refusal_facts": {
+    "size_bytes": 2589,
+    "sha256": "f649e76006c025e7578c7f8cb70e6caa9662126fc1cd94019f7207b8e78a9572",
+    "git_blob": "3b791c447e9ccf583c21896e1e7a5f85a4512440"
+  },
+  "scope": "Source review only. CI owns actual saved-log validation; this reviewer did not fetch any original endpoint, parse an actual log, invent an accepted synthetic log, or run native/Java work.",
+  "checks": [
+    {
+      "topic": "Fixed source and job binding",
+      "finding": "Embedded SPEC equals actual14a8. Fixed7bffa/eb938/a564/run47413735074/job145323835593/attempt1 matches root-preserveda835 custody. Original complete log identity is checked against caller-supplied exact hashes and independently calculated unchanged28038 helper hashes before framing; caller's terminal metadata binding remains explicit."
+    },
+    {
+      "topic": "Framing",
+      "finding": "Only the exact inspection/class/javap paths and kinds are accepted, in writer order. Header/source/helper/JAR identities, exact768-character indexed chunks, canonical base64 length/padding/hash/bytes, no duplicate/skipped/reordered chunks and one global COMPLETE are enforced. An unfinished frame, malformed namespace line, unexpected line inside a payload, missing completion or mismatched receipt fails. A BOM is allowed only immediately before an anchored Actions timestamp; raw log identity and payload bytes remain unchanged."
+    },
+    {
+      "topic": "Bounds and source utilities",
+      "finding": "The parser depends directly on rehashed7852 strict JSON/base64/UTF8/hash exports and28038 Git helper; it does not replace those shared routines. Fixed bounds remain16MiB log/150000lines/16KiB header/4MiB aggregate payload/128KiB receipt/2MiBclass/4MiBjavap. Only three fixed frames are possible. The four-span revision leaves framing, fixed spec, caller binding and all prior limits byte-identical."
+    },
+    {
+      "topic": "Inspection and custody accounting",
+      "finding": "Receipt must bind exact locked JAR/source/tree/helper/classes/limits and false native-execution/acceptance claims. Original selected class magic/version/size/SHA256/Git match the verified frame. Complete javap requires normal completed process/drain, no timeout/overflow/error, exact size under cap and all actual required declarations. Its ASCII owner/checksum/size lines bind that original class. Full JAR bytes and selected CRC remain explicitly hosted-inspector custody claims, not a second JAR inspection by this decoder."
+    },
+    {
+      "topic": "Complete versus partial",
+      "finding": "The expected portable list is recomputed using the writer's128KiB reserve and4MiB aggregate decision. Exact emissions/order/omissions and frame flags must agree with inspection and COMPLETE. Honest partial/error/zero-byte incomplete javap payloads remain distinguishable. complete_static_recovery_verified requires hosted complete status plus all three complete frames and no omissions; native acceptance is always false."
+    },
+    {
+      "topic": "Actual non-UTF8 javap bytes",
+      "finding": "The recorded original payload has three0x95 bytes. Final04a retains raw base64 and exact payload identity. Inspection JSON still requires strict UTF8. Only the four precise UTF8 syntax errors may produce a derived view for complete javap; byte-bound/hash errors are not caught or waived. Invalid original text remains text=null with utf8_validation.state=invalid and charset_inferred=false."
+    },
+    {
+      "topic": "Reversible derived view",
+      "finding": "Actual byte values are rendered as ASCII: backslashes are doubled, non-ASCII/control bytes use lowercase backslash-xHH, and existing tab/CR/LF remain. The function verifies its entire inverse against every original byte and enforces the unchanged4MiB view cap. This distinguishes literal escape text from a byte escape, introduces no guessed cp1252/UTF8 replacement, and labels the view/identity separately. Structural checks use only that derived ASCII representation when strict original UTF8 is unavailable."
+    },
+    {
+      "topic": "Exact delta",
+      "finding": "All four declared replacements independently apply9802→04a and reverse04a→9802 byte-for-byte. Complete candidate/script/spec/utility/custody hashes independently match. No broad runtime controls or original reads were performed."
+    }
+  ],
+  "material_findings": [],
+  "limits": [
+    "Clearance is for this fixed transport and its explicit derived representation, not a native behavioral correction or proof of an AIR cause.",
+    "Escaped byte text is not the original javap character encoding; source interpretation must preserve that distinction.",
+    "All future actual recovery claims must use CI/root's saved-log validation and exact resulting payload identities.",
+    "Partial recovery, portable omission or a view-cap refusal must remain visible; none authorizes a retry of consumed original endpoints."
+  ],
+  "actions": {
+    "original_requests": 0,
+    "jar_requests": 0,
+    "actual_log_parse_by_reviewer": 0,
+    "synthetic_accepted_logs": 0,
+    "native_execution": 0,
+    "source_or_ref_mutations": 0
+  }
+}

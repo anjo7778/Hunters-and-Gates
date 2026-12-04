@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "pinned_native_presence_class_inspection",
+  "status": "static_recovery_complete",
+  "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+  "provenance_map": "ec7bdaefff41eb443a7ac109e5fdbf8964c91120",
+  "missing_input_receipt": "8bac7298733704706f1fde7c5ba974d7f0e35e45",
+  "inspection_host": "windows",
+  "fixed_jar": {
+    "name": "SLR | Solo Leveling: Hunter Society",
+    "projectID": 1686831,
+    "fileID": 9083180,
+    "filename": "SLHS-1.0.11.jar",
+    "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar",
+    "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "size": 2664252,
+    "side": "both",
+    "source": "https://www.curseforge.com/minecraft/mc-mods/slr-solo-leveling-hunter-society"
+  },
+  "fixed_classes": [
+    {
+      "member": "com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+      "owner": "com.nexshey.huntersociety.presence.HunterPresenceManager",
+      "expected": null,
+      "required_methods": [
+        "maintainAmbientPresence",
+        "assignAmbientGroup",
+        "findDryHunterSpawn",
+        "isDryHunterSpawn"
+      ],
+      "scope": "Complete class identity is computed from the verified original locked JAR before disassembly; no unknown expected class hash or method descriptor is invented. External callees are not implicitly recovered."
+    }
+  ],
+  "limits": {
+    "jar_bytes": 134217728,
+    "central_entries": 65536,
+    "class_bytes": 2097152,
+    "javap_output_bytes": 4194304,
+    "javap_seconds": 90,
+    "portable_total_bytes": 4194304,
+    "receipt_bytes": 131072,
+    "stdout_chunk_bytes": 65536,
+    "javap_shutdown_seconds": 10
+  },
+  "classes": [
+    {
+      "member": "com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+      "owner": "com.nexshey.huntersociety.presence.HunterPresenceManager",
+      "expected_identity": null,
+      "status": "original_class_verified",
+      "complete": true,
+      "identity": {
+        "bytes": 45900,
+        "sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2",
+        "git_blob": "4b98896465f475c6f25bb98e9acf8e04666c3c87"
+      },
+      "crc32": 3150209988,
+      "crc_verified": true,
+      "original_class_complete": true,
+      "major_version": 65,
+      "retained_path": "classes/com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+      "disassembly": {
+        "retained_path": "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt",
+        "bytes": 471375,
+        "sha256": "a97225e0f01bf20c967228ee9be80b32d8d5565a3b88eaca660d90561dcc5d70",
+        "git_blob": "cd23de369dc6a604267d15bf6561efe67361cd55",
+        "written_bytes": 471375,
+        "overflow": false,
+        "eof": true,
+        "reader_error": null,
+        "return_code": 0,
+        "timed_out": false,
+        "reader_stopped": true,
+        "process_stopped": true,
+        "complete": true,
+        "complete_required_recovery": true,
+        "required_method_declarations": {
+          "maintainAmbientPresence": true,
+          "assignAmbientGroup": true,
+          "findDryHunterSpawn": true,
+          "isDryHunterSpawn": true
+        },
+        "output_limit_bytes": 4194304,
+        "invocation": [
+          "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\\bin\\javap.exe",
+          "-J-Xmx256m",
+          "-J-Dfile.encoding=UTF-8",
+          "-p",
+          "-c",
+          "-s",
+          "-constants",
+          "-sysinfo",
+          "-v",
+          "D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\native-presence-class-inspection\\classes\\com\\nexshey\\huntersociety\\presence\\HunterPresenceManager.class"
+        ],
+        "target_class_executed": false
+      }
+    }
+  ],
+  "portable_files": [
+    {
+      "path": "classes/com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+      "kind": "original_class",
+      "bytes": 45900,
+      "sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2",
+      "git_blob": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+      "complete": true,
+      "state": "emitted"
+    },
+    {
+      "path": "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt",
+      "kind": "derived_javap",
+      "bytes": 471375,
+      "sha256": "a97225e0f01bf20c967228ee9be80b32d8d5565a3b88eaca660d90561dcc5d70",
+      "git_blob": "cd23de369dc6a604267d15bf6561efe67361cd55",
+      "complete": true,
+      "state": "emitted"
+    }
+  ],
+  "native_acceptance_granted": false,
+  "local_jvm_used": false,
+  "native_gameplay_run": false,
+  "original_actions_log_or_zip_requested": false,
+  "scope": "Exact pinned primary bytecode and hosted JDK21 static disassembly only. No behavior-model test, execution of the target classes, original failure attribution or native acceptance.",
+  "source_binding_verified": true,
+  "original_jar": {
+    "bytes": 2664252,
+    "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "git_blob": "23a8a5b2c8ced300937200a27a1177814b803345",
+    "retained_path": "inputs/SLHS-1.0.11.jar",
+    "verified_against_source_lock": true
+  },
+  "jar_central_directory": {
+    "bytes": 149239,
+    "sha256": "c3afaefeea6c40e2772a433b6e8de8be08525ecf0970390a5e4fda0c32f9a595",
+    "git_blob": "abe478706b1e1714b79180e29ae22453717a2973",
+    "entries": 889,
+    "scope": "Central-directory metadata only; CRC and bytes are independently read for selected classes only."
+  },
+  "javap": {
+    "version": "21.0.13.1",
+    "version_output": {
+      "bytes": 11,
+      "sha256": "764e268d411074ff733e676d051203456595bc028b694e78212a56fae8d84279",
+      "git_blob": "c62884731b23d2a8134d8aeb8971a6c639963100"
+    },
+    "source": "Canonical setup-java action with Temurin21; this is a disassembler, not target-class execution."
+  },
+  "post_read_original_jar_unchanged": true
+}

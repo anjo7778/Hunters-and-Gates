@@ -1,0 +1,80 @@
+[
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/inspect-pinned-presence.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b82a894b7876aa4937941cd54e6092a64d29d07e"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/workflow.unlaunched.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f54bd0c242005996da5150047ddff116b1eef7fd"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/spec.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "14a8e6ba6f4251874680842cd7e094970bef2a2d"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/template-derivation.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "00872612f26ad1aeb5c7407e7740640e720cebcf"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/preservation-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ae7a7a918fc105dbdb6223dd87a03069f0d375af"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "130490c49215367f69adabb3204492cddd435ee9"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/source-elements.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d56402a03b60a8a4cfc69228da7907512ce7e6d2"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/missing-input-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8bac7298733704706f1fde7c5ba974d7f0e35e45"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/client-content-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "acd8ea6868ff695e79dd3dcaed203568bec40bd2"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/client-content-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7d947c236606afae71e39d72bfede1203854d84e"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "60e18d7f1e501b05d0815793b6c70bc9976a2587"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/windows-process-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a91f2c730df04a30a8108b10bff569a96986b638"
+  },
+  {
+    "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/windows-process-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "633b899f6447cb263f2624a19a3590ecd6f53637"
+  }
+]

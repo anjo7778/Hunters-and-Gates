@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "independent_actual_air_reader_bom_prefix_peer",
+  "verdict": "CLEAR_NARROW_DELTA",
+  "base_parser": "a6d618629ea60722f5df4cfec71a35523bb337f3",
+  "candidate": {
+    "size_bytes": 36300,
+    "sha256": "2e1201d81ef552ea2fea3f1a9ec8d3bf7ef279afb29a0e394f3d3c58d7a2ed7c",
+    "git_blob": "b57d52013ec1b093131186fb05b4357ebe69bc29"
+  },
+  "proof": {
+    "size_bytes": 1985,
+    "sha256": "7803928421395e9f0fe565a5a7be264878a442d2cca472410774746862168e90",
+    "git_blob": "10dbeaa15da32f38b209e316d41186110c91e34f"
+  },
+  "witness": "8d520dededde91f18ff35a4d0ca55ca36c6122fe",
+  "original_log": "a3b7a885f47122b03fd3b7ec87fdf8026fad39f1",
+  "findings": [
+    "The entire source differs only by inserting (?:\\uFEFF)? immediately after the existing anchored timestamp regex start. Complete forward and reverse identity checks match both uploaded parser blobs.",
+    "The saved literal actual line2557 begins U+FEFF immediately followed by a valid Actions timestamp. The original parser fails to recognize that prefix; the revised prefix recognizes it and leaves the same1,024 base64 body characters. This is an observed transport-boundary compatibility correction, not a claim that the old7852/a6 prefix already supported it.",
+    "Recognition remains anchored and permits at most one U+FEFF before a valid timestamp. It does not strip arbitrary BOMs, whitespace or unknown lines, and does not change the source log. BOM or any non-base64 character inside an active frame body still encounters the unchanged body-alphabet rejection.",
+    "All other parser bytes, size/counter caps, frame/header/order/omission checks, fixed source identities, canonical base64, SHA256/Git identity checks, raw-versus-gzip handling, strict JSON limits and no-acceptance semantics remain exact."
+  ],
+  "limits": [
+    "Only actual saved witness prefix matching and source-byte preservation were evaluated. No complete real or synthetic log was parsed by this peer, and no framed payload was accepted.",
+    "No original log/ZIP endpoint was requested or retried. Original artifact15872616582 and the helper log remain consumed under root custody.",
+    "Any later strict JSON unsafe-integer or other bound failure must remain explicit; this change does not weaken those checks or authorize normalization.",
+    "No native/source qualification or AIR cause is established by this transport-only correction."
+  ]
+}

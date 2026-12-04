@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "actual_air_runtime_analysis_handoff",
+  "status": "ACTUAL_FAILURE; concrete synchronous-chunk wait observed; precise manager body/fix pending",
+  "files": 2,
+  "bytes": 31196,
+  "map": {
+    "size_bytes": 1113,
+    "sha256": "2ed64abaa004637b2154bed226e6432bca48749e3be7433d1bba2a2f05474b05",
+    "git_blob": "690cc3fff0b5db3b67eb08169c429df43986eb99"
+  },
+  "analysis": {
+    "size_bytes": 20437,
+    "sha256": "05d7da38b36457123f0f8f672e4089379c4e650062fad35450959a4e14ac26cb",
+    "git_blob": "d2e9bcdec53dae786d2590633b232b4e516e3c52"
+  },
+  "excerpts": {
+    "size_bytes": 10759,
+    "sha256": "2f5628f40a267f8f90ff2e5c142fef19ae8609605d2e9816bcdab3c5a0e1eab2",
+    "git_blob": "e62f67ffae79cdf993251d76dfb666e8a1353cba"
+  },
+  "root_transport_proof": "66a31683d19148795b87bbde980a5302943a830d",
+  "original_collector_proof": "e967a03888e65529a66d7a4dc4359c659007dedc",
+  "full_original_zip_git_identity_is_not_an_uploaded_blob": "21c8c65901ed695540a35f89e5b178a93664f241",
+  "original_zip_custody_artifact_id": 15881295030,
+  "no_new_original_request": true,
+  "no_source_change": true,
+  "next_input": "Exact pinned HunterPresenceManager.class and complete native methods/guards from separately reviewed static-only recovery"
+}

@@ -1,0 +1,544 @@
+{
+  "schema": 1,
+  "kind": "derived_bounded_original_collector_excerpts",
+  "source": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "original_member": "diagnostic-latest.log.txt",
+  "original_identity": {
+    "bytes": 257778,
+    "sha256": "828d80f9ef7ce79ea6d00abb3aedee28831d0be6310515d1540d920e31f69d42",
+    "git_blob": "5bdd9b1e33ba8b9c40b01a9a4a7b5d4281a804ee"
+  },
+  "matching_lines": 102,
+  "omitted_long_or_non_utf8_lines": 1,
+  "evicted_tail_lines": 54,
+  "limits": {
+    "scan_bytes": 8388608,
+    "single_line_bytes": 8192,
+    "first_lines": 8,
+    "first_bytes": 16384,
+    "last_lines": 40,
+    "last_bytes": 49152
+  },
+  "scope": "Exact UTF-8 original lines with byte offsets and hashes; unselected context remains in the lossless collector gzip.",
+  "first": [
+    {
+      "line": 5,
+      "byte_start": 4342,
+      "byte_end_exclusive": 4505,
+      "original_line_identity": {
+        "bytes": 163,
+        "sha256": "fff34c9bffb499011d6dd9b399820304bc96ba7bc6643d9b7353770c53c3c02a",
+        "git_blob": "d4c636022c05fcda8a9813fc51f0ae116fdbebc0"
+      },
+      "text": "[04Dec2026 17:52:52.572] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 6005ms or 120 ticks behind\n"
+    },
+    {
+      "line": 54,
+      "byte_start": 63492,
+      "byte_end_exclusive": 63684,
+      "original_line_identity": {
+        "bytes": 192,
+        "sha256": "49c3ce950fb969fd9b33a0cebc7091673599ce543fd34a70aba3f6f0fe2c5a15",
+        "git_blob": "eb1ed1604a16bc6e45fe1be55468829abe3fa448"
+      },
+      "text": "[04Dec2026 17:53:40.712] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for passenger_flight leg 1\n"
+    },
+    {
+      "line": 55,
+      "byte_start": 63684,
+      "byte_end_exclusive": 63873,
+      "original_line_identity": {
+        "bytes": 189,
+        "sha256": "8f5508215f88da2d67e43cf14a7104859603a2f70fdd238017545cfe8a75e0e1",
+        "git_blob": "6bbcc8d5c061e0d2976fa089d739ec34d3559824"
+      },
+      "text": "[04Dec2026 17:53:40.828] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: show actual native passenger view for passenger_flight leg 1\n"
+    },
+    {
+      "line": 56,
+      "byte_start": 63873,
+      "byte_end_exclusive": 64050,
+      "original_line_identity": {
+        "bytes": 177,
+        "sha256": "ec22c1aed084ec80236f45cee7a4d3f1b70a945ab8082d16df3b1be09c2c1c4f",
+        "git_blob": "fbaba43d6c766a8de3880ad90b89db13c222fb17"
+      },
+      "text": "[04Dec2026 17:53:40.874] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: request passenger_flight_leg1_boarded screenshot\n"
+    },
+    {
+      "line": 57,
+      "byte_start": 64050,
+      "byte_end_exclusive": 64228,
+      "original_line_identity": {
+        "bytes": 178,
+        "sha256": "d00615b7f19b3bb824229b3da3f663296756e0678369748a33cf9c2bd3c37577",
+        "git_blob": "1f3de61fe041aff822bb17de03ce7d2faf6e309f"
+      },
+      "text": "[04Dec2026 17:53:40.923] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight_leg1_boarded screenshot captured\n"
+    },
+    {
+      "line": 59,
+      "byte_start": 64414,
+      "byte_end_exclusive": 64604,
+      "original_line_identity": {
+        "bytes": 190,
+        "sha256": "8817cbf7d7d11a3d80fb4b7ee1b75e4074e5d331c7579d5a115b0c0cc3383cf2",
+        "git_blob": "a0c70dbdbbc835af1b855e606709ca2f3d17e995"
+      },
+      "text": "[04Dec2026 17:53:41.661] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: observe continuous native movement for passenger_flight leg 1\n"
+    },
+    {
+      "line": 60,
+      "byte_start": 64604,
+      "byte_end_exclusive": 68645,
+      "original_line_identity": {
+        "bytes": 4041,
+        "sha256": "d9535382a728d69a825f9391e26d3a7dc7e6602b9e4aae069b849bee4e2a4ca6",
+        "git_blob": "63f511af8d18956f0ae4194f6938c447c04a4c34"
+      },
+      "text": "[04Dec2026 17:53:41.680] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":0.0,\"passenger_head_distance_squared\":15.294954009856408,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":2011194.764130499,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[-835.278322217637,75.0,-81.69145098186954],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":236,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":0.0,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":false,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":2,\"nextStoppingIndexManual\":2,\"speed\":0.0,\"railProgress\":66.0,\"elapsedDwellTime\":6331},\"on_route\":true,\"stopping_point\":66.0,\"head\":[-836.5,72.0,-79.5],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.0,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T17:53:41.680379348Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[-835.278322217637,75.0,-81.69145098186954],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":68583,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"1752635760023450680\",\"next_platform\":\"-2280806942435160579\",\"door_multiplier\":-1,\"current_platform\":\"-2280806942435160579\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[-758.1335213521124,84.0,-339.4977944616196],\"current_route\":\"0\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-836.5,72.0,-79.5],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":19,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[-836.499,72.0,-79.5],\"second_tilt\":-0.0,\"second_position\":[-835.0,72.0,-79.5],\"first_tilt\":-0.0},{\"first_position\":[-824.5,72.0,-79.5],\"second_tilt\":-0.0,\"second_position\":[-822.5,72.0,-79.5],\"first_tilt\":-0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":1,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":68564,\"native_millis\":1796406611330,\"transport_cycle\":3429,\"native_vehicle_present\":true}\n"
+    },
+    {
+      "line": 61,
+      "byte_start": 68645,
+      "byte_end_exclusive": 68821,
+      "original_line_identity": {
+        "bytes": 176,
+        "sha256": "0acbf7c7f364041e6734287f8a96595f223c2bb7388d5e49b6c5fc1ce5a3fa2e",
+        "git_blob": "c4e66f408161670f41e51d2ced23b1e711cd3b90"
+      },
+      "text": "[04Dec2026 17:53:47.420] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: request passenger_flight_leg1_moving screenshot\n"
+    }
+  ],
+  "last": [
+    {
+      "line": 279,
+      "byte_start": 208915,
+      "byte_end_exclusive": 209129,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "9aaea872d4987f35282d53e9fa634c6dea6f0964845ad266ace205b65bfc1bc2",
+        "git_blob": "bec21b8cb062ca83e62fd8db2675ff34134ce8a6"
+      },
+      "text": "[04Dec2026 18:01:48.196] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 3840m checkpoint\n"
+    },
+    {
+      "line": 280,
+      "byte_start": 209129,
+      "byte_end_exclusive": 209313,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "8edfd5c23d5d9890199bfda8a484d51cb03268307d51d41f25ccb73d698d7388",
+        "git_blob": "b85ddf35ebf3d5f94020425c04642c04e46dc26b"
+      },
+      "text": "[04Dec2026 18:01:48.238] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 4096m\n"
+    },
+    {
+      "line": 281,
+      "byte_start": 209313,
+      "byte_end_exclusive": 213602,
+      "original_line_identity": {
+        "bytes": 4289,
+        "sha256": "7ad349032a7320a878743f2a841e91aa8b32b99774cd4b192f94d212baf1ee10",
+        "git_blob": "b610c126de08c080404d4854e685afc98d659ab3"
+      },
+      "text": "[04Dec2026 18:01:53.529] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":1.9173918086274437,\"passenger_head_distance_squared\":23.12489559887842,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":1515144.9988608758,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[-644.471689808472,387.0,301.26555904512],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":20,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":4017.4649075703646,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":4054.276537333277,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[-639.9657548377174,384.0,297.99574296351875],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:01:53.503639145Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[-642.6722819997789,387.0,300.6033484397943],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":69823,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"1752635760023450680\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-2280806942435160579\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[123.02468331637124,91.9965142046144,-0.5],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[-639.9657548377174,384.0,297.99574296351875],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":1,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[-639.9666931029258,384.0,297.9960888802716],\"second_tilt\":0.0,\"second_position\":[-641.3732388285885,384.0,298.51438426028835],\"first_tilt\":0.0},{\"first_position\":[-651.2304443984508,384.0,302.1317657141699],\"second_tilt\":0.0,\"second_position\":[-653.1089605530478,384.0,302.81818904667125],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":20,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":69822,\"native_millis\":1796406673330,\"transport_cycle\":3491,\"native_vehicle_present\":true}\n"
+    },
+    {
+      "line": 282,
+      "byte_start": 213602,
+      "byte_end_exclusive": 213768,
+      "original_line_identity": {
+        "bytes": 166,
+        "sha256": "cb6df1737b1125e0edef0a23c4620b3d023f99303cb8b106c39d56ec13dd6683",
+        "git_blob": "b9b8171924e7a437ab78df5654af3a7a339ead58"
+      },
+      "text": "[04Dec2026 18:01:53.598] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 119180ms or 2383 ticks behind\n"
+    },
+    {
+      "line": 283,
+      "byte_start": 213768,
+      "byte_end_exclusive": 213982,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "d12f1a0ab37fbeaef982706048635c6323f32e03ce3bd781f45c6c207376820a",
+        "git_blob": "049441da092f6e96e3989507cdd1cab5aa12b946"
+      },
+      "text": "[04Dec2026 18:01:57.539] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 4096m checkpoint\n"
+    },
+    {
+      "line": 284,
+      "byte_start": 213982,
+      "byte_end_exclusive": 214166,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "122059f1ed75e8ce6eb3932dcd8a5ba0b97b3b9bf3c1adf85b7b81d0629d9652",
+        "git_blob": "ca7e2bb54087ba65cd0258a26703b6b76be1ecb0"
+      },
+      "text": "[04Dec2026 18:01:57.639] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 4352m\n"
+    },
+    {
+      "line": 285,
+      "byte_start": 214166,
+      "byte_end_exclusive": 218467,
+      "original_line_identity": {
+        "bytes": 4301,
+        "sha256": "c398b45846a95069375b927ae5730cf0a6816db126cb5f2f9b823be4ee05ba2a",
+        "git_blob": "fc728987d3d073827de530b19b0761cbb0ddac84"
+      },
+      "text": "[04Dec2026 18:02:03.637] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":129.53902526793223,\"passenger_head_distance_squared\":74.35639030675765,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":1073323.7081411784,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[-561.4427587795057,387.0,269.83660178969916],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":392,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":4106.244275443663,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":4275.109870666622,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[-434.71758528015107,384.0,216.56594077261616],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:02:03.609017575Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[-441.4378407482059,387.0,221.0597761891437],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":69876,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"1752635760023450680\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-2280806942435160579\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[196.6357944274837,88.82995200377123,-0.5],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[-434.71758528015107,384.0,216.56594077261616],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":32,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[-434.71850549517353,384.0,216.56633218584193],\"second_tilt\":0.0,\"second_position\":[-436.09800533061866,384.0,217.15283127648945],\"first_tilt\":0.0},{\"first_position\":[-445.76639892402113,384.0,221.2482086159407],\"second_tilt\":0.0,\"second_position\":[-447.60907705653517,384.0,222.02572854136906],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":21,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":69844,\"native_millis\":1796406675980,\"transport_cycle\":3493,\"native_vehicle_present\":true}\n"
+    },
+    {
+      "line": 286,
+      "byte_start": 218467,
+      "byte_end_exclusive": 218681,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "5a14897c1ba4957b33566df01064459af86c85493734c55df9d9c9b9c56aec27",
+        "git_blob": "f8270ce59df318cbf820e7fda471a57a9074e11f"
+      },
+      "text": "[04Dec2026 18:02:07.137] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 4352m checkpoint\n"
+    },
+    {
+      "line": 287,
+      "byte_start": 218681,
+      "byte_end_exclusive": 218865,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "4e31f98409f0360af4b65be507be5c64acf6d68069f2c353ece414550eb36682",
+        "git_blob": "ab64c9416a0c5baf347495c63606c8930df36bbd"
+      },
+      "text": "[04Dec2026 18:02:07.293] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 4608m\n"
+    },
+    {
+      "line": 288,
+      "byte_start": 218865,
+      "byte_end_exclusive": 219079,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "7f37f7b925354fbef19ea989c2900ff892bf9e0044cbaec8d67d5b700e67f69d",
+        "git_blob": "a16d5f345679531c1a25fca8c63a87a3cb0e7840"
+      },
+      "text": "[04Dec2026 18:02:07.664] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 4608m checkpoint\n"
+    },
+    {
+      "line": 289,
+      "byte_start": 219079,
+      "byte_end_exclusive": 219263,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "c6442290bf6aec58af46391ca6dd7cd60f8e0b6d762884ce1805c23e4025ae93",
+        "git_blob": "a5fda174530479957ab12bde0aa4b22a03303602"
+      },
+      "text": "[04Dec2026 18:02:07.781] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 4864m\n"
+    },
+    {
+      "line": 290,
+      "byte_start": 219263,
+      "byte_end_exclusive": 219477,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "0c2592da573f2ce8c4f392b2224d1a2cabbd208fb85c5ee538ec28da6b2703f4",
+        "git_blob": "d700fd3db8f87238a8566e391add7dafc1c485f6"
+      },
+      "text": "[04Dec2026 18:02:08.896] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 4864m checkpoint\n"
+    },
+    {
+      "line": 291,
+      "byte_start": 219477,
+      "byte_end_exclusive": 219661,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "4d7defc2a44f0d7759ca195f0a2489d75111e9a1d9ed48beee1a4d49f4bc6bb7",
+        "git_blob": "37192a581c5a9104529bacd1deed7c95b99b8ae9"
+      },
+      "text": "[04Dec2026 18:02:08.937] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 5120m\n"
+    },
+    {
+      "line": 293,
+      "byte_start": 220025,
+      "byte_end_exclusive": 220239,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "1e624f768b55a6d6b31de6021ee5ac62df486f1c6a518bb9f9c90e5ef36703e5",
+        "git_blob": "e3e4af8c1776345825e1e328fb29121e70ab53bd"
+      },
+      "text": "[04Dec2026 18:02:09.934] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 5120m checkpoint\n"
+    },
+    {
+      "line": 294,
+      "byte_start": 220239,
+      "byte_end_exclusive": 220423,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "6a8a74d7c8b63d2302419ac59f46a6ea14a70316347b08aeef562ecadf0351a1",
+        "git_blob": "52e365e40b22a09c5de09f193ea72b09cd4c8755"
+      },
+      "text": "[04Dec2026 18:02:10.012] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 5376m\n"
+    },
+    {
+      "line": 295,
+      "byte_start": 220423,
+      "byte_end_exclusive": 220637,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "05f2f18c2148f493f8203bbadeee39652a1c199170a086bc2f80aa3929b62274",
+        "git_blob": "6cb7e09aab3a66c36899171156fd07afe4f2756d"
+      },
+      "text": "[04Dec2026 18:02:10.178] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 5376m checkpoint\n"
+    },
+    {
+      "line": 296,
+      "byte_start": 220637,
+      "byte_end_exclusive": 220821,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "f6f93d17c40299002b564f896c70f7ca5c2e8305626086d3a8348b75da40fb5c",
+        "git_blob": "56d6bb751fc20685c18fc3f94910a71be25ea449"
+      },
+      "text": "[04Dec2026 18:02:10.222] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 5632m\n"
+    },
+    {
+      "line": 297,
+      "byte_start": 220821,
+      "byte_end_exclusive": 220983,
+      "original_line_identity": {
+        "bytes": 162,
+        "sha256": "d54fbe57ce9cfcba7d1c4ea9c97df6ff3bf66e8d24749ef9d040a102cfab3a65",
+        "git_blob": "08c24329bfae03d62539f8dd42ce0f84f5bbc094"
+      },
+      "text": "[04Dec2026 18:02:15.351] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 4583ms or 91 ticks behind\n"
+    },
+    {
+      "line": 298,
+      "byte_start": 220983,
+      "byte_end_exclusive": 225246,
+      "original_line_identity": {
+        "bytes": 4263,
+        "sha256": "286422b8c2978dbc47993f644b7d6b287fb3c8e6a511f75071a31a187a3f5f0a",
+        "git_blob": "409832108dddfb27d4d19e8f024278adf347578b"
+      },
+      "text": "[04Dec2026 18:02:15.504] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":11.079561414341445,\"passenger_head_distance_squared\":33.246567852157476,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":354081.9469496723,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[685.5780002527631,387.0,-243.88198494860626],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":32,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":5456.706984316832,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":5504.276537333378,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[700.3487386048762,384.0,-249.60177175375793],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:02:15.476727639Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[696.2434806195056,387.0,-246.8826864800476],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":70171,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"0\",\"next_platform\":\"-2280806942435160579\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[423.5,84.0,-140.4442093353441],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[700.3487386048762,384.0,-249.60177175375793],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":2,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[700.3477753788468,384.0,-249.60150306133892],\"second_tilt\":0.0,\"second_position\":[698.9039665472606,384.0,-249.19849308979974],\"first_tilt\":0.0},{\"first_position\":[688.7943278302571,384.0,-246.36209480305024],\"second_tilt\":0.0,\"second_position\":[686.869432279999,384.0,-245.8191610547119],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":22,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":70169,\"native_millis\":1796406690730,\"transport_cycle\":3508,\"native_vehicle_present\":true}\n"
+    },
+    {
+      "line": 299,
+      "byte_start": 225246,
+      "byte_end_exclusive": 229492,
+      "original_line_identity": {
+        "bytes": 4246,
+        "sha256": "c597fe34b882cabd95fdcd57b3ef8124827f58b40ef43c7f7a23171e9114c765",
+        "git_blob": "af90ee36237caa925cec549c2d00eba3d6867e39"
+      },
+      "text": "[04Dec2026 18:02:38.924] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":167.68406893089545,\"passenger_head_distance_squared\":82.44140344598598,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":527864.1579754098,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[755.8780938884549,387.0,-263.1446083451042],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":500,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":5529.598902962725,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":5737.609870666728,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[926.6222810949697,384.0,-306.4576613117497],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:02:38.855943047Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[918.725095001157,387.0,-303.1296205599443],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":70227,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"0\",\"next_platform\":\"-2280806942435160579\",\"door_multiplier\":1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"9142389818959016408\",\"head\":[423.5,84.0,-140.5],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[926.6222810949697,384.0,-306.4576613117497],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":41,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[926.6213052659365,384.0,-306.4574427764037],\"second_tilt\":0.0,\"second_position\":[925.1585920322299,384.0,-306.1296151154811],\"first_tilt\":0.0},{\"first_position\":[914.9158340150124,384.0,-303.8196674039218],\"second_tilt\":0.0,\"second_position\":[912.9654435025753,384.0,-303.3769747526567],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":23,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":70186,\"native_millis\":1796406693530,\"transport_cycle\":3511,\"native_vehicle_present\":true}\n"
+    },
+    {
+      "line": 300,
+      "byte_start": 229492,
+      "byte_end_exclusive": 229706,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "b10083529c6a9893aef6957e94c7ea801336eda68cea6a31e4bdfe934c9cebe9",
+        "git_blob": "9f49e4f0f7d09405ab26fdf07e31ea69f0e3071f"
+      },
+      "text": "[04Dec2026 18:02:39.003] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 5632m checkpoint\n"
+    },
+    {
+      "line": 301,
+      "byte_start": 229706,
+      "byte_end_exclusive": 229890,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "d43ae5902c0597fb900b43fc568a11ea9aad6d9e2f4ebc5f3e011bce1f6ffb9f",
+        "git_blob": "eb60fa8438cd587b1261d4eebed709f0eec9eae5"
+      },
+      "text": "[04Dec2026 18:02:39.085] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 5888m\n"
+    },
+    {
+      "line": 302,
+      "byte_start": 229890,
+      "byte_end_exclusive": 234186,
+      "original_line_identity": {
+        "bytes": 4296,
+        "sha256": "cfeca2bb1463459aaffceb04b3cf7ef85821c25b4be9c37199581bf86f69a101",
+        "git_blob": "d0f5b87e398d7be92209d51973cc7b679eb52a43"
+      },
+      "text": "[04Dec2026 18:02:50.225] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":142.02990134406258,\"passenger_head_distance_squared\":334510.3727931403,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":683004.3244817455,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[918.725095001157,387.0,-303.1296205599443],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":2060,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":5697.282971893621,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":6450.10987066678,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[1631.2839240031628,384.0,-406.7265334833455],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:02:50.181069023Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[1057.7392432612878,387.0,-332.24249501978636],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":70398,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"0\",\"next_platform\":\"-2280806942435160579\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[423.23127867730136,84.00281261556786,-104.74620317939473],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[1631.2839240031628,384.0,-406.7265334833455],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":171,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[1631.2829259479465,384.0,-406.72647114728625],\"second_tilt\":0.0,\"second_position\":[1629.7868567401017,384.0,-406.6327806746367],\"first_tilt\":0.0},{\"first_position\":[1619.3082703185169,384.0,-405.96257411335046],\"second_tilt\":0.0,\"second_position\":[1617.312527435882,384.0,-405.83215064575325],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":24,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":70227,\"native_millis\":1796406702080,\"transport_cycle\":3519,\"native_vehicle_present\":true}\n"
+    },
+    {
+      "line": 303,
+      "byte_start": 234186,
+      "byte_end_exclusive": 238479,
+      "original_line_identity": {
+        "bytes": 4293,
+        "sha256": "12b44fa5173cca3c7231b6a02d5f83b5a341490094e5b54abd8dc8a68400ba9d",
+        "git_blob": "f5fbdd0375aa7139f701a3560355fe0a194708d1"
+      },
+      "text": "[04Dec2026 18:03:53.396] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":720.9048511911855,\"passenger_head_distance_squared\":143.94723327112527,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":1689278.4060075218,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[918.725095001157,387.0,-303.1296205599443],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":2096,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":5697.282971893621,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":6462.609870666781,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[1643.760677846463,384.0,-407.4884478925869],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:03:53.362894906Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[1632.3565067841098,387.0,-405.2766351401801],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":70401,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"0\",\"next_platform\":\"-2280806942435160579\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[423.1123949400479,84.0040576501493,-103.19015060558117],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[1643.760677846463,384.0,-407.4884478925869],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":174,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[1643.7596796223552,384.0,-407.48838832219553],\"second_tilt\":0.0,\"second_position\":[1642.2633565583274,384.0,-407.39884354353853],\"first_tilt\":0.0},{\"first_position\":[1631.7829533412282,384.0,-406.7576738028065],\"second_tilt\":0.0,\"second_position\":[1629.7868567401038,384.0,-406.6327806746367],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":25,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":70227,\"native_millis\":1796406702230,\"transport_cycle\":3520,\"native_vehicle_present\":true}\n"
+    },
+    {
+      "line": 304,
+      "byte_start": 238479,
+      "byte_end_exclusive": 238693,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "f70038b74cfbfc07cfaf5d7ee28ff31e5459eac4d2df69b046115dc7133da9b7",
+        "git_blob": "ca65d634edaa57067802d53138cb61cbc8b24aef"
+      },
+      "text": "[04Dec2026 18:03:53.569] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 5888m checkpoint\n"
+    },
+    {
+      "line": 305,
+      "byte_start": 238693,
+      "byte_end_exclusive": 238877,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "e9490320220a9e1ae9988673c34cd01b967be3c9befe72a3539cca6f253d951f",
+        "git_blob": "1fa6b2d66e81d2717821bc9f5355a14761cf59db"
+      },
+      "text": "[04Dec2026 18:03:53.605] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 6144m\n"
+    },
+    {
+      "line": 306,
+      "byte_start": 238877,
+      "byte_end_exclusive": 239091,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "ed444ed2d6f2f4d806568a8449fe305836f867134d6a539d88a06171069248a5",
+        "git_blob": "67c6aa975b722280deb634b8fd5d22fccff6e1a3"
+      },
+      "text": "[04Dec2026 18:03:54.005] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 6144m checkpoint\n"
+    },
+    {
+      "line": 307,
+      "byte_start": 239091,
+      "byte_end_exclusive": 239275,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "d3599a7162b60ce26a2e799d4b192300940e8d6af4ec1f11e3c3deebb97429eb",
+        "git_blob": "4e12729c1f647eaf0d3a209020f876a3b3df3a45"
+      },
+      "text": "[04Dec2026 18:03:54.048] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 6400m\n"
+    },
+    {
+      "line": 308,
+      "byte_start": 239275,
+      "byte_end_exclusive": 239489,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "aadb3fb1b2d093a045100b5e4b5b4c151aaa8b1b8130daa93f75cfff195ab613",
+        "git_blob": "a8d8f92375f1b544f9e0d4123840422ca14c773d"
+      },
+      "text": "[04Dec2026 18:03:54.963] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 6400m checkpoint\n"
+    },
+    {
+      "line": 309,
+      "byte_start": 239489,
+      "byte_end_exclusive": 239673,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "4ce4c0f146ce9bca36ed59f02702600d492d63bd6e05691a5a0db2fc28cbb4ea",
+        "git_blob": "ccc76a74d21480377a50667fc5b0b57e7322bcfc"
+      },
+      "text": "[04Dec2026 18:03:55.019] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 6656m\n"
+    },
+    {
+      "line": 310,
+      "byte_start": 239673,
+      "byte_end_exclusive": 239838,
+      "original_line_identity": {
+        "bytes": 165,
+        "sha256": "41de741d9594d5cfcab82b94531c46682c5343d787d8356aef469e41abf7e1dd",
+        "git_blob": "1743a0b274715304ab304f2e04cfa4202958afa0"
+      },
+      "text": "[04Dec2026 18:03:55.033] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 84715ms or 1694 ticks behind\n"
+    },
+    {
+      "line": 311,
+      "byte_start": 239838,
+      "byte_end_exclusive": 244127,
+      "original_line_identity": {
+        "bytes": 4289,
+        "sha256": "5204b1371fb2161ca217f358f4427bf469260e910f8707e177ff376a7d23f779",
+        "git_blob": "52c00a2d61de2e4eb65f6b893c00e6d608fc74f4"
+      },
+      "text": "[04Dec2026 18:04:19.600] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":8.330576199486499,\"passenger_head_distance_squared\":67228.77178228354,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":1837809.0387106133,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[1688.4161602070035,387.0,-408.4153582901893],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":764,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":6474.288276337553,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":6775.1098706668035,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[1955.9762808765245,384.0,-412.65175772883185],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:04:19.597704452Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[1696.736807754386,387.0,-408.82195908665585],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":70476,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"0\",\"next_platform\":\"-2280806942435160579\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[397.6847040515132,84.28115691987762,-40.97240541194547],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[1955.9762808765245,384.0,-412.65175772883185],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":63,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[1955.9752895487054,384.0,-412.6518891409919],\"second_tilt\":0.0,\"second_position\":[1954.488844471814,384.0,-412.84548183878],\"first_tilt\":0.0},{\"first_position\":[1944.054189933054,384.0,-414.011069355049],\"second_tilt\":0.0,\"second_position\":[1942.062690083679,384.0,-414.1952322957464],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":26,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":70413,\"native_millis\":1796406705980,\"transport_cycle\":3523,\"native_vehicle_present\":true}\n"
+    },
+    {
+      "line": 312,
+      "byte_start": 244127,
+      "byte_end_exclusive": 248422,
+      "original_line_identity": {
+        "bytes": 4295,
+        "sha256": "0b822f69f90804d8dafd4ed565039177ea412bc7cbd34d843a41dbb7210e3473",
+        "git_blob": "b2d919875551ee997f2a7cc77270de01cc66ddec"
+      },
+      "text": "[04Dec2026 18:04:44.816] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":267.3798583056132,\"passenger_head_distance_squared\":28.544110162640507,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":2503847.6448312653,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[1688.4161602070035,387.0,-408.4153582901893],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":776,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":6474.288276337553,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":6779.2765373334705,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[1960.103228506938,384.0,-412.0780143129766],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:04:44.810306289Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[1955.7820924260209,387.0,-411.1442621334145],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":70477,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"0\",\"next_platform\":\"-2280806942435160579\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[396.85503154567334,84.29058559686558,-39.98435624062134],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[1960.103228506938,384.0,-412.0780143129766],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":64,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[1960.1022389260445,384.0,-412.07815829094665],\"second_tilt\":0.0,\"second_position\":[1958.6183694670335,384.0,-412.2905930523819],\"first_tilt\":0.0},{\"first_position\":[1948.1993417784586,384.0,-413.5884650129597],\"second_tilt\":0.0,\"second_position\":[1946.2103385618718,384.0,-413.79787810518474],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":27,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":70413,\"native_millis\":1796406706030,\"transport_cycle\":3523,\"native_vehicle_present\":true}\n"
+    },
+    {
+      "line": 313,
+      "byte_start": 248422,
+      "byte_end_exclusive": 248636,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "ca0547c17e89ee864756dac194460d36c6a0012d2557672cd7d64b136475466a",
+        "git_blob": "b5c9ed4279ff7c6a8cf3db0d3ce54040e07dfedc"
+      },
+      "text": "[04Dec2026 18:04:44.850] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 6656m checkpoint\n"
+    },
+    {
+      "line": 314,
+      "byte_start": 248636,
+      "byte_end_exclusive": 248820,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "65200e38af33bee49cb74d4f4d5e19ba3458e849d571ce26fdf11acac9640601",
+        "git_blob": "a853be3e21f6051e6f336ce460ccc561e50fb905"
+      },
+      "text": "[04Dec2026 18:04:44.925] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 6912m\n"
+    },
+    {
+      "line": 315,
+      "byte_start": 248820,
+      "byte_end_exclusive": 253101,
+      "original_line_identity": {
+        "bytes": 4281,
+        "sha256": "6fa001c8f1fffbe4313f44f1a36ffef3ca4277af3a18137ff357dfbf3ba64745",
+        "git_blob": "03f131a58ba1237c44eca9b8777ef669cec248ae"
+      },
+      "text": "[04Dec2026 18:05:26.219] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":293.4873461981063,\"passenger_head_distance_squared\":154.48058261417168,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":3069523.6235035686,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[1971.0227431377118,387.0,-408.7554746859087],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":908,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":6757.095715372816,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":7108.443204000161,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[2211.8664473185786,384.0,-221.93331384780763],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:05:26.216823299Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[2205.4010131212667,387.0,-232.11558978466977],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":70556,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"0\",\"next_platform\":\"-2280806942435160579\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[299.2693623788211,84.98354546837903,-0.5],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[2211.8664473185786,384.0,-221.93331384780763],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":75,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[2211.866038695137,384.0,-221.9342265508716],\"second_tilt\":0.0,\"second_position\":[2211.250358305494,384.0,-223.30095061865322],\"first_tilt\":0.0},{\"first_position\":[2206.761998343749,384.0,-232.79279147377224],\"second_tilt\":0.0,\"second_position\":[2205.872440294994,384.0,-234.58406863390408],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":28,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":70481,\"native_millis\":1796406709980,\"transport_cycle\":3527,\"native_vehicle_present\":true}\n"
+    },
+    {
+      "line": 316,
+      "byte_start": 253101,
+      "byte_end_exclusive": 253315,
+      "original_line_identity": {
+        "bytes": 214,
+        "sha256": "9e0b7d92246272127593ff43e2308a58d599ab0552d95149b4cfd6be5b4c9be3",
+        "git_blob": "7b62f1f7953e57ac5c4fbe7611c6a72adf7abe8a"
+      },
+      "text": "[04Dec2026 18:05:35.005] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 6912m checkpoint\n"
+    },
+    {
+      "line": 317,
+      "byte_start": 253315,
+      "byte_end_exclusive": 253499,
+      "original_line_identity": {
+        "bytes": 184,
+        "sha256": "02282bd615cccbe58a2bff182351aa1d90a3496d6c314089cc3dec5518d5fc9c",
+        "git_blob": "fe02827060f1f4f950787aa105b96c05268214a2"
+      },
+      "text": "[04Dec2026 18:05:35.036] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 7168m\n"
+    },
+    {
+      "line": 318,
+      "byte_start": 253499,
+      "byte_end_exclusive": 257778,
+      "original_line_identity": {
+        "bytes": 4279,
+        "sha256": "f04b9706b6c88e3abf4a13873bc3d1a9d37b2c294c09288be3deb9a58cfbdc71",
+        "git_blob": "7d9f5bd09278811fc01793623c2ebada59211e6a"
+      },
+      "text": "[04Dec2026 18:05:41.704] [Server thread/INFO] [com.huntersandgates.test.client.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"sample_distance\":3.0690381018714157,\"passenger_head_distance_squared\":39.56495805413063,\"fleet_snapshot_limit\":32,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"arrival_player_distance_squared\":3091669.662580884,\"arrival_facility_ready\":true,\"exit_facility_ready\":true,\"chunk_loaded\":false},\"ticket_departure_cycle\":3331,\"previous_position\":[2226.1267969320947,387.0,-178.58062022517979],\"ticket_route\":\"mtr/[UUID]/0\",\"allowed_step\":20,\"ticket_leg\":0,\"ticket_materialized\":true,\"native_vehicle\":\"-59930699698124566\",\"travelled_metres\":7106.500058660778,\"journey\":\"passenger_flight\",\"selected_native_state\":{\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"moving\":true,\"manual\":false,\"door_multiplier\":-1,\"departure_index\":4,\"path_sections\":50,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"nextStoppingIndexAto\":24,\"nextStoppingIndexManual\":24,\"speed\":0.08333333333333333,\"railProgress\":7162.609870666832,\"elapsedDwellTime\":50},\"on_route\":true,\"stopping_point\":9158.323008447553,\"head\":[2229.819013524059,384.0,-170.89334786188113],\"current_route\":\"-6821857069838878450\",\"siding\":\"995155647150314681\",\"current_platform\":\"6769435366037795850\",\"speed_target\":0.08333333333333333,\"stop_index\":0,\"reversed\":false,\"vehicle\":\"-59930699698124566\"},\"allowed_distance\":62.0,\"native_simulator_present\":true,\"native_plan_present\":true,\"recorded_at\":\"2026-12-04T18:05:41.701923224Z\",\"player_health\":20.0,\"ticket\":\"[UUID]\",\"server_position\":[2226.964953911635,387.0,-175.62825037226727],\"leg\":1,\"player_uuid\":\"[UUID]\",\"player_alive\":true,\"server_tick\":70569,\"arrived_observed\":false,\"native_admission_ready\":true,\"native_fleet\":[{\"vehicle\":\"-8659271956027386214\",\"on_route\":false,\"next_route\":\"-1400202229149188948\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"-8952682402186489423\",\"moving\":false,\"siding\":\"8977481271271892608\",\"head\":[513.5,72.0,240.5],\"current_route\":\"0\"},{\"vehicle\":\"-4694414626200612428\",\"on_route\":false,\"next_route\":\"9105535374381168281\",\"next_platform\":\"-4185457164393666624\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":false,\"siding\":\"70731999836894046\",\"head\":[271.5,84.0,147.0],\"current_route\":\"0\"},{\"vehicle\":\"-2510177481147706929\",\"on_route\":false,\"next_route\":\"0\",\"next_platform\":\"0\",\"door_multiplier\":-1,\"current_platform\":\"0\",\"moving\":false,\"siding\":\"995155647150314681\",\"head\":[-801.5,72.0,-79.5],\"current_route\":\"0\"},{\"vehicle\":\"-1583641244521565914\",\"on_route\":true,\"next_route\":\"0\",\"next_platform\":\"-2280806942435160579\",\"door_multiplier\":-1,\"current_platform\":\"-4185457164393666624\",\"moving\":true,\"siding\":\"9142389818959016408\",\"head\":[281.21380682326816,84.99997620159363,-0.5],\"current_route\":\"1752635760023450680\"},{\"vehicle\":\"-59930699698124566\",\"on_route\":true,\"next_route\":\"-6821857069838878450\",\"next_platform\":\"-8952682402186489423\",\"door_multiplier\":-1,\"current_platform\":\"6769435366037795850\",\"moving\":true,\"siding\":\"995155647150314681\",\"head\":[2229.819013524059,384.0,-170.89334786188113],\"current_route\":\"-6821857069838878450\"}],\"destination_platform_present\":true,\"ticket_completed_cycle\":-1,\"native_passenger_records\":[{\"uuid\":\"[UUID]\",\"car\":0,\"on_vehicle\":true,\"on_gangway\":false,\"relative_position\":[2.1914509818695365,3.0,-13.812452896193463]}],\"elapsed_ticks\":1,\"destination_platform\":\"-8952682402186489423\",\"native_car_pose_inputs\":[{\"reversed\":false,\"bogies\":[{\"first_position\":[2229.8187605686826,384.0,-170.8943153398282],\"second_tilt\":0.0,\"second_position\":[2229.4362699736257,384.0,-172.3436938424785],\"first_tilt\":0.0},{\"first_position\":[2226.5721683121365,384.0,-182.4450566849015],\"second_tilt\":0.0,\"second_position\":[2225.9900869787616,384.0,-184.35847482010468],\"first_tilt\":0.0}],\"bogie1_position\":-14.25,\"bogie2_position\":-2.0,\"length\":30.0,\"model\":\"a320\",\"car\":0}],\"ticket_present\":true,\"ticket_vehicle\":\"[UUID]\",\"native_riding\":true,\"observation\":29,\"ticket_last_cycle\":3426,\"destination_platform_matches_stop\":true,\"native_fleet_size\":5,\"ticket_status\":\"TRAVELLING\",\"previous_tick\":70568,\"native_millis\":1796406710630,\"transport_cycle\":3528,\"native_vehicle_present\":true}\n"
+    }
+  ]
+}

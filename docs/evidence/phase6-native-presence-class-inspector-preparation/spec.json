@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "helper_branch": "diagnostic/phase6-native-presence-class-inspection-20261204",
+  "lock": {
+    "path": "pack.lock.json",
+    "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+    "bytes": 5864,
+    "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"
+  },
+  "jar": {
+    "name": "SLR | Solo Leveling: Hunter Society",
+    "projectID": 1686831,
+    "fileID": 9083180,
+    "filename": "SLHS-1.0.11.jar",
+    "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar",
+    "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "size": 2664252,
+    "side": "both",
+    "source": "https://www.curseforge.com/minecraft/mc-mods/slr-solo-leveling-hunter-society"
+  },
+  "classes": [
+    {
+      "member": "com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+      "owner": "com.nexshey.huntersociety.presence.HunterPresenceManager",
+      "expected": null,
+      "required_methods": [
+        "maintainAmbientPresence",
+        "assignAmbientGroup",
+        "findDryHunterSpawn",
+        "isDryHunterSpawn"
+      ],
+      "scope": "Complete class identity is computed from the verified original locked JAR before disassembly; no unknown expected class hash or method descriptor is invented. External callees are not implicitly recovered."
+    }
+  ],
+  "provenance_map": "ec7bdaefff41eb443a7ac109e5fdbf8964c91120",
+  "limits": {
+    "jar_bytes": 134217728,
+    "central_entries": 65536,
+    "class_bytes": 2097152,
+    "javap_output_bytes": 4194304,
+    "javap_seconds": 90,
+    "portable_total_bytes": 4194304,
+    "receipt_bytes": 131072,
+    "stdout_chunk_bytes": 65536,
+    "javap_shutdown_seconds": 10
+  },
+  "scope": "Static primary-class recovery only on a hosted Windows runner; no target class execution, native gameplay, source mutation or acceptance.",
+  "missing_input_receipt": "8bac7298733704706f1fde7c5ba974d7f0e35e45",
+  "host": "windows"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "exact_four_span_invalid_utf8_binary_retention_derivative",
+  "baseline": {
+    "size_bytes": 18899,
+    "sha256": "9f3c7b9397f67b2d60d012dc01c701ad1c15882810a97691c5cae2dd6c66a71f",
+    "git_blob": "9802f964c83965c07a3ded14b41733f2713afbd0"
+  },
+  "candidate": {
+    "size_bytes": 21186,
+    "sha256": "c67d1042452fb7bde7f2ac7a4700222780c85ac07bbbf6d2a380fc3f1d0a2d9e",
+    "git_blob": "04a830b0a1da09eb16f9fc42c32f6b54882b9102"
+  },
+  "changes": [
+    {
+      "before": "function methodPresence(text,name){return new RegExp(\"^  [^#\\\\r\\\\n;{}]*\\\\b\"+name+\"\\\\s*\\\\(\",\"m\").test(text);}",
+      "after": "function methodPresence(text,name){return new RegExp(\"^  [^#\\\\r\\\\n;{}]*\\\\b\"+name+\"\\\\s*\\\\(\",\"m\").test(text);}\nfunction reversibleAsciiByteView(raw){\n  let part=\"\",parts=[],length=0;\n  for(const b of raw){\n    const token=b===92?\"\\\\\\\\\":(b===9||b===10||b===13||(b>=32&&b<=126))?String.fromCharCode(b):\"\\\\x\"+b.toString(16).padStart(2,\"0\");\n    length+=token.length;need(length<=LIMITS.javapBytes,\"ESCAPED_VIEW_BOUND\");\n    part+=token;if(part.length>=8192){parts.push(part);part=\"\";}\n  }\n  parts.push(part);const text=parts.join(\"\");let at=0,index=0;\n  while(at<text.length){\n    let b=text.charCodeAt(at++);\n    if(b===92){\n      const next=text[at++];\n      if(next===\"\\\\\")b=92;\n      else{need(next===\"x\"&&/^[0-9a-f]{2}$/.test(text.slice(at,at+2)),\"ESCAPED_VIEW_ESCAPE\");b=parseInt(text.slice(at,at+2),16);at+=2;}\n    }\n    need(index<raw.length&&b===raw[index++],\"ESCAPED_VIEW_BYTE_REVERSAL\");\n  }\n  need(index===raw.length,\"ESCAPED_VIEW_LENGTH_REVERSAL\");\n  return {encoding:\"reversible_ascii_byte_escape_v1\",text,identity:U.identityBytes(U.encodeUtf8Strict(text)),\n    byte_reversal_verified:true,charset_inferred:false,\n    scope:\"Derived byte view: backslash is doubled; non-ASCII/control bytes except tab/CR/LF use lowercase backslash-x plus two hex digits. Original payload/base64/hash remain authoritative.\"};\n}"
+    },
+    {
+      "before": "const txt=frames.get(ORDER[2]).text,lines=txt.split(/\\r?\\n/),d=row.disassembly;",
+      "after": "const frame=frames.get(ORDER[2]),txt=frame.text===null?frame.escaped_byte_view?.text:frame.text;\n    need(typeof txt===\"string\",\"JAVAP_STRUCTURAL_BYTE_VIEW\");\n    const lines=txt.split(/\\r?\\n/),d=row.disassembly;"
+    },
+    {
+      "before": "let text=null;if(h.path===ORDER[0]||(h.path===ORDER[2]&&h.complete))text=U.decodeUtf8Strict(raw,h.path===ORDER[0]?LIMITS.receiptBytes:LIMITS.javapBytes);\n    frames.set(h.path,{header:h,payload_base64:encoded,decoded:raw,text,start_line:current.line,end_line:lineNo,bytes_verified:true});",
+      "after": "let text=null,escapedByteView=null,utf8Validation={state:h.path===ORDER[2]?\"not_requested_incomplete\":\"not_requested_binary\"};\n    if(h.path===ORDER[0]){text=U.decodeUtf8Strict(raw,LIMITS.receiptBytes);utf8Validation={state:\"valid\"};}\n    else if(h.path===ORDER[2]&&h.complete){\n      try{text=U.decodeUtf8Strict(raw,LIMITS.javapBytes);utf8Validation={state:\"valid\"};}\n      catch(error){\n        need([\"RAIL_READER_INVALID_UTF8_LEAD\",\"RAIL_READER_INVALID_UTF8_CONTINUATION\",\"RAIL_READER_TRUNCATED_UTF8\",\"RAIL_READER_NONCANONICAL_UTF8\"].includes(error.message),\"UNEXPECTED_UTF8_FAILURE\");\n        utf8Validation={state:\"invalid\",error:error.message,charset_inferred:false};\n        escapedByteView=reversibleAsciiByteView(raw);\n      }\n    }\n    frames.set(h.path,{header:h,payload_base64:encoded,decoded:raw,text,utf8_validation:utf8Validation,escaped_byte_view:escapedByteView,start_line:current.line,end_line:lineNo,bytes_verified:true});"
+    },
+    {
+      "before": "\"Original class and derived text bytes are hash-verified. Original full JAR and selected-member CRC checks remain hosted-inspector claims; this decoder does not inspect another JAR or archive.\",",
+      "after": "\"Original class and derived javap bytes are hash-verified. A complete javap payload that fails strict UTF-8 is retained as original binary with a byte-reversible ASCII view capped at the unchanged 4MiB javap bound; no charset is inferred or byte replaced. ASCII declarations/owner/checksum are checked against that explicitly derived view.\",\n      \"Original full JAR and selected-member CRC checks remain hosted-inspector claims; this decoder does not inspect another JAR or archive.\","
+    }
+  ],
+  "full_reverse_identical": true,
+  "parse_calls": 0,
+  "reason": "Actual saved javap frame has three raw0x95 bytes; no guessed charset or replacement. Strict inspection UTF8 and original framing/base64/hash/bounds unchanged."
+}

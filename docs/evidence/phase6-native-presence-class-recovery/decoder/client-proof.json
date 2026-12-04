@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "independent_exact_presence_decoder_static_delta_binding",
+  "baseline": {
+    "size_bytes": 18899,
+    "sha256": "9f3c7b9397f67b2d60d012dc01c701ad1c15882810a97691c5cae2dd6c66a71f",
+    "git_blob": "9802f964c83965c07a3ded14b41733f2713afbd0"
+  },
+  "candidate": {
+    "size_bytes": 21186,
+    "sha256": "c67d1042452fb7bde7f2ac7a4700222780c85ac07bbbf6d2a380fc3f1d0a2d9e",
+    "git_blob": "04a830b0a1da09eb16f9fc42c32f6b54882b9102"
+  },
+  "delta": {
+    "size_bytes": 4677,
+    "sha256": "8c7f8ab9c493fcf43941b406db979673f22ead08cc0667d04a6b43f8c3f107b8",
+    "git_blob": "00c4ed68b5fea81810be9d3a9ee7478c66647937"
+  },
+  "changes": [
+    {
+      "index": 0,
+      "offset": 4120,
+      "before_bytes": 108,
+      "after_bytes": 1318
+    },
+    {
+      "index": 1,
+      "offset": 12673,
+      "before_bytes": 79,
+      "after_bytes": 212
+    },
+    {
+      "index": 2,
+      "offset": 15078,
+      "before_bytes": 288,
+      "after_bytes": 941
+    },
+    {
+      "index": 3,
+      "offset": 19987,
+      "before_bytes": 194,
+      "after_bytes": 485
+    }
+  ],
+  "full_forward_exact": true,
+  "full_reverse_exact": true,
+  "fixed_spec_exact": true,
+  "helper_custody": {
+    "size_bytes": 2133,
+    "sha256": "43b59b5c41ea78ae5376f05c8b54252aa854ad19aab727436fbd57e39d1446fe",
+    "git_blob": "a835cc80831f49b57c6b0c1910392ac43b22e38a"
+  },
+  "actual_fixed_helper_run_job_match": true,
+  "utilities": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "git_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "scope": "Exact in-memory source comparisons only; no synthetic accepted log and no actual log parsing by this reviewer."
+}

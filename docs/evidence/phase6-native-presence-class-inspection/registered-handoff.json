@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "pinned_presence_static_inspector_launched_handoff",
+  "status": "registered_queued_at_root_observation",
+  "observation_scope": "Launch, registration and queued state supplied by root; this handoff performs no new run/status, log, artifact or dependency request.",
+  "original_owner": "/root",
+  "helper": {
+    "commit": "a564e61adbe3d67c52a433910412721d412e840a",
+    "tree": "972c4c27ea7d41431ee3f12b00863dd560bf4527",
+    "parents": [
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ],
+    "branch": "diagnostic/phase6-native-presence-class-inspection-20261204",
+    "run_id": 47413735074,
+    "job_id": 145323835593,
+    "intent": "038fa01b8ff82b5eb017bee01026e6509393baf4",
+    "ref_readback": "a0ca42938e860cc3183880eddb0d1206f120e643",
+    "registration": "aa28af0f97e24cbf511f174c1e42f97bc9f8f0b4",
+    "independent_full_tree_peer": "c6ff516c7ad46fa87f283dd9819a5f24344f65bb",
+    "independent_full_tree_proof": "1c400f2ec7ec95a82c9b9a780457671b64dd72a4"
+  },
+  "frozen": {
+    "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "workflow_path": ".github/workflows/phase6-native-presence-class-inspection.yml",
+    "workflow": "f54bd0c242005996da5150047ddff116b1eef7fd",
+    "python": "b82a894b7876aa4937941cd54e6092a64d29d07e",
+    "specification": "14a8e6ba6f4251874680842cd7e094970bef2a2d",
+    "source_elements": "d56402a03b60a8a4cfc69228da7907512ce7e6d2",
+    "evidence_elements": "da3e8fb30f2f7e91b30333bf9338a6eae5e6f7a1",
+    "author_handoff": "7085524dcf9aae9a45932929a5a6bb0cc0ebb1e1",
+    "client_peer": "acd8ea6868ff695e79dd3dcaed203568bec40bd2",
+    "windows_process_peer": "a91f2c730df04a30a8108b10bff569a96986b638"
+  },
+  "expected_input": {
+    "jar": "SLHS-1.0.11.jar",
+    "bytes": 2664252,
+    "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "member": "com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+    "expected_class_identity": null
+  },
+  "pending": {
+    "terminal_result": null,
+    "original_helper_log": null,
+    "artifact": null,
+    "recovered_class_identity": null,
+    "complete_method_interpretation": null,
+    "actual_failure_cause": null
+  },
+  "constraints": [
+    "Root owns the single original helper log and every original artifact request.",
+    "Interpret only the recovered and independently identity-verified original class and static disassembly.",
+    "External helper implementations are not implicitly recovered.",
+    "No source correction or native acceptance is established by launch or static recovery.",
+    "Linux altar diagnostic 47405774337 / 145295798475 remains separately root-owned."
+  ]
+}

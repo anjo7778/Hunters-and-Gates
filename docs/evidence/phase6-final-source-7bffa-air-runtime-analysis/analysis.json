@@ -1,0 +1,588 @@
+{
+  "schema": 1,
+  "kind": "actual_7bffa_air_original_watchdog_runtime_memory_source_analysis",
+  "status": "ACTUAL_FAILURE; deadline-time synchronous chunk wait observed; complete slowdown cause and safe correction not yet established",
+  "source": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "files": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "size_bytes": 124586,
+        "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+        "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+        "size_bytes": 15231,
+        "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+        "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+      }
+    ]
+  },
+  "original_run": {
+    "run_id": 47375370702,
+    "attempt": 1,
+    "job_id": 145188924073,
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "checkout": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "conclusion": "failure",
+    "artifact_id": 15872616582
+  },
+  "inputs": {
+    "watchdog": {
+      "size_bytes": 26989,
+      "sha256": "43b68ea791e3186309562babfa8b06be5323b30d4c492fd3f95a0d4a0c423c38",
+      "git_blob": "c242a9178a103ab77d292ee5dd534d865667192f"
+    },
+    "raw_report": {
+      "size_bytes": 1432301,
+      "sha256": "94f2950b5871eb80ce8353f0fe507651e81c7c6af7e2238b32fe95c4c52e576e",
+      "git_blob": "b1292936ad696277fb6b92c515b0b4511a9b27d4"
+    },
+    "complete_derived_sections": {
+      "size_bytes": 107940,
+      "sha256": "3e657310165fe00f6e1eaafdb555d822807540a5a3f1c5e34ecb2fc5f466ca9b",
+      "git_blob": "32f14963c2e6c1f99c61e1d108a9940a6c7b76cf"
+    },
+    "prior_original_log_analysis": {
+      "size_bytes": 13478,
+      "sha256": "6f7cc2d38856af02044cf9f8cb63e10d453bc39a05a9086d2775017dd7adc752",
+      "git_blob": "843ac44f27d8b65abbb98790b14a4329e2135cd1"
+    },
+    "native_producer_selection": {
+      "size_bytes": 22641,
+      "sha256": "7996c1eb13ded0938d134b3b0057745a3733a2c2ae9df1c10a02ce1b6ce2d8be",
+      "git_blob": "38fbaa30679914750627cd366f0e9dfece6a3490"
+    },
+    "presence_input_inventory": {
+      "size_bytes": 5111,
+      "sha256": "1ee1a9943af82062331a6144f739bd3ba22b7e0a6325e6a6d28c8f45293d77e2",
+      "git_blob": "8bac7298733704706f1fde7c5ba974d7f0e35e45"
+    },
+    "watchdog_source": {
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+    },
+    "report_source": {
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    "cost_source": {
+      "size_bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+    }
+  },
+  "transport_scope": "All reads here are previously preserved immutable Git blobs. Root separately verified the one acquired original ZIP and all six hosted-reader frames. This analysis makes no new original log/ZIP request and grants no native or replay acceptance.",
+  "actual_boundary": {
+    "reason": "total",
+    "step_sequence": 963,
+    "step_elapsed_ms": 17281,
+    "total_elapsed_ms": 4500061,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 4500000,
+    "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+    "evidence_scope": "last completed report; no post-timeout world queries",
+    "watchdog_recorded_at": "2026-12-04T18:05:52.402912764Z",
+    "report_rewrite_recorded_at": "2026-12-04T18:05:52.341545749Z",
+    "current_step": "passenger_flight leg 1 native movement checkpoint 7168m",
+    "error": "Disposable city fixture watchdog: total deadline exceeded",
+    "completed_checks": 963,
+    "capture_keys": 45
+  },
+  "deadline_stack": {
+    "server": {
+      "line_range": [
+        63,
+        96
+      ],
+      "thread_id": 2700,
+      "state": "TIMED_WAITING",
+      "native_chain": [
+        "HunterSocietyEvents.onServerTick:105",
+        "HunterPresenceManager.tick:97",
+        "maintainAmbientPresence:821",
+        "assignAmbientGroup:873",
+        "findDryHunterSpawn:917",
+        "isDryHunterSpawn:928",
+        "Level.getFluidState:392",
+        "Level.getChunkAt/getChunk",
+        "ServerChunkCache.getChunk:159",
+        "ServerChunkCache$MainThreadExecutor.managedBlock:533",
+        "BlockableEventLoop.managedBlock/waitForTasks",
+        "LockSupport.parkNanos"
+      ],
+      "finding": "The observed server thread is synchronously waiting for chunk work through an ambient hunter spawn-position fluid check."
+    },
+    "concurrent_worker": {
+      "line_range": [
+        402,
+        451
+      ],
+      "thread_id": 2746,
+      "name": "<redacted>",
+      "state": "RUNNABLE",
+      "chain": [
+        "ChunkGenerationTask.runUntilWait",
+        "GenerationChunkHolder.applyStep",
+        "ChunkMap.wrapMethod$huntersgates$coordinateFeatures",
+        "ChunkStatusTasks.generateStructureStarts",
+        "ChunkGenerator.createStructures/tryGenerateStructure",
+        "JigsawStructure.findGenerationPoint",
+        "VillageUtilityStructureInjector.inject:76",
+        "addPiece:107",
+        "placementAt:159",
+        "surfaceHeight:181",
+        "NoiseBasedChunkGenerator.getBaseHeight/iterateNoiseColumn",
+        "BlendedNoise.compute",
+        "ImprovedNoise.noise:75"
+      ],
+      "finding": "Concurrent native village structure generation is actually running at the same snapshot.",
+      "limit": "No chunk coordinate/future identity links this worker to the precise chunk awaited by the server; the snapshot does not prove a deadlock or duration."
+    },
+    "render": {
+      "line_range": [
+        16,
+        62
+      ],
+      "thread_id": 1,
+      "state": "RUNNABLE",
+      "finding": "TextureAtlas/TextureManager animation upload is on the actual render stack; report serialization is not on this sampled stack."
+    },
+    "scope": "One deadline-time thread snapshot, not continuous profiling or a causal attribution of the entire flight interval."
+  },
+  "staleness": {
+    "source_lines": {
+      "watchdog": [
+        120,
+        136
+      ],
+      "report_publish": [
+        584,
+        604
+      ],
+      "running_cadence": [
+        530,
+        538
+      ],
+      "memory_capture": [
+        573,
+        582
+      ]
+    },
+    "mechanism": "The watchdog parses latestReport and replaces status/recorded_at/current_step/error, then adds watchdog details. It does not re-sample runtime, memory or world state. The reported failure timestamp is not a fresh timestamp for those cached sections.",
+    "raw_report_movement": {
+      "count": 28,
+      "retained": 28,
+      "last_recorded_at": "2026-12-04T18:05:26.216823299Z",
+      "last_server_tick": 70556
+    },
+    "later_original_log_movement": {
+      "count": 29,
+      "last_recorded_at": "2026-12-04T18:05:41.701923224Z",
+      "last_server_tick": 70569,
+      "original_line": 10164
+    },
+    "runtime_last_completed_tick": 70567,
+    "cached_active_ticks": 0,
+    "last_memory_elapsed_seconds": 4488,
+    "limit": "The original pre-watchdog report timestamp was overwritten. Its exact capture instant is not recoverable from that top-level field. Cached active_ticks=0 does not contradict the later watchdog's active tick stack."
+  },
+  "flight_progress": {
+    "first_to_last": {
+      "wall_nanos": "720021543876",
+      "server_ticks": 1986,
+      "native_millis": 99300,
+      "mean_ticks_per_wall_second": 2.7582508008149587
+    },
+    "held_last_actor": {
+      "original_line": 10164,
+      "recorded_at": "2026-12-04T18:05:41.701923224Z",
+      "server_tick": 70569,
+      "native_millis": 1796406710630,
+      "position": [
+        2226.964953911635,
+        387,
+        -175.62825037226727
+      ],
+      "player_uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "player_alive": true,
+      "health": 20,
+      "ticket": "ee4b34c7-2784-4600-abd2-a87496244b5b",
+      "ticket_materialized": true,
+      "ticket_status": "TRAVELLING",
+      "ticket_vehicle": "d3300c11-37a0-389e-8e60-e7c0f2ac257d",
+      "native_vehicle": "-59930699698124566",
+      "native_riding": true,
+      "native_state": {
+        "next_route": "-6821857069838878450",
+        "next_platform": "-8952682402186489423",
+        "moving": true,
+        "manual": false,
+        "door_multiplier": -1,
+        "departure_index": 4,
+        "path_sections": 50,
+        "native_serialized_state": {
+          "sidingDepartureTime": 600000,
+          "nextStoppingIndexAto": 24,
+          "nextStoppingIndexManual": 24,
+          "speed": 0.08333333333333333,
+          "railProgress": 7162.609870666832,
+          "elapsedDwellTime": 50
+        },
+        "on_route": true,
+        "stopping_point": 9158.323008447553,
+        "head": [
+          2229.819013524059,
+          384,
+          -170.89334786188113
+        ],
+        "current_route": "-6821857069838878450",
+        "siding": "995155647150314681",
+        "current_platform": "6769435366037795850",
+        "speed_target": 0.08333333333333333,
+        "stop_index": 0,
+        "reversed": false,
+        "vehicle": "-59930699698124566"
+      },
+      "native_passenger_records": [
+        {
+          "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "car": 0,
+          "on_vehicle": true,
+          "on_gangway": false,
+          "relative_position": [
+            2.1914509818695365,
+            3,
+            -13.812452896193463
+          ]
+        }
+      ],
+      "travelled_metres": 7106.500058660778
+    },
+    "scope": "Reuses previously byte-bound complete original log analysis, which has the later 29th movement row absent from cached report. Same real actor/ticket/native aircraft remains in flight; no arrival or charter success."
+  },
+  "runtime_cost": {
+    "scope": "Active MinecraftServer.tickServer calls, including native mods/save/network work; scheduler sleep and paused integrated-server loops are outside. Includes setup, actual journeys and reopen. Transport counts are returned work-list IDs, not asserted completed trips. Diagnostic timing on the recorded JVM, not a machine-independent FPS claim.",
+    "resource_scope": "Once per 20 active ticks (plus the first tick of each window), sum ServerChunkCache visible chunk-holder map sizes and PersistentEntitySectionManager visible entity-store counts across loaded levels, and sample MemoryMXBean heap use/commitment. These are not all FULL/ticking chunks, saved civilians, or offscreen native fleet records. Heap samples cover this complete client/server JVM, not the addon alone, and can miss between-sample peaks; they exclude nonheap/native memory and do not force garbage collection.",
+    "environment": {
+      "heap_max_bytes": 8589934592,
+      "os_arch": "amd64",
+      "vm_name": "OpenJDK 64-Bit Server VM",
+      "scope": "JVM-visible processor availability and heap limit; the processor count may be explicitly capped and is not a physical-host core count. The rendered fixture uses its existing 30 FPS cap and five-chunk view/simulation settings.",
+      "os_name": "Linux",
+      "available_processors": 4,
+      "jvm_limits": [
+        "-Xms512m",
+        "-Xmx8192m"
+      ],
+      "java_version": "21.0.13.1"
+    },
+    "errors": {
+      "observer_errors": 0,
+      "unbalanced_contexts": 0,
+      "dropped_sessions": 0
+    },
+    "total_server_ticks": {
+      "min_nanos": 426874,
+      "sum_nanos": 581726056411,
+      "p99_upper_nanos": 67108863,
+      "count": 70568,
+      "p95_upper_nanos": 67108863,
+      "buckets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34,
+        916,
+        7003,
+        42140,
+        13086,
+        2138,
+        957,
+        3990,
+        222,
+        49,
+        19,
+        2,
+        1,
+        8,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p50_upper_nanos": 4194303,
+      "max_nanos": 56969964157,
+      "mean_nanos": 8243482.264071533
+    },
+    "journeys_server_ticks": {
+      "min_nanos": 426874,
+      "sum_nanos": 534978136085,
+      "p99_upper_nanos": 67108863,
+      "count": 68206,
+      "p95_upper_nanos": 67108863,
+      "buckets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34,
+        890,
+        6451,
+        41746,
+        12707,
+        1934,
+        718,
+        3499,
+        170,
+        28,
+        16,
+        2,
+        0,
+        8,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "p50_upper_nanos": 4194303,
+      "max_nanos": 56969964157,
+      "mean_nanos": 7843564.145163182
+    },
+    "journeys_calls_at_least_2pow31_nanos": 11,
+    "transport": {
+      "count": 70471,
+      "sum_nanos": 3425739220,
+      "max_nanos": 62297329,
+      "budget_violations": 0,
+      "max_work_items": 8,
+      "max_requested_budget": 8
+    },
+    "resource_observation_nanos": 239353401,
+    "loaded_holder_highwaters": {
+      "overall": 6668,
+      "setup": 6668,
+      "journeys": 5224
+    },
+    "slow_active_tick_trace_present": false,
+    "interpretation": "Completed active tick max is56.969964157 seconds; 11journey ticks fall in histogram bins at least2^31nanoseconds. No per-AIR cumulative active-time window is retained. Completed tick sums exclude scheduler sleep and work outside measured tickServer; the final active tick may be absent from the cached counters. These data do not allocate all wall slowdown among individual paths."
+  },
+  "memory": {
+    "scope": "Whole client/server JVM MemoryMXBean and sum of nonnegative GC bean count/time; periodic bounded180-sample ring. Not addon-only allocation or stop-the-world duration attribution.",
+    "retained_samples": 180,
+    "first_retained": {
+      "heap_committed_bytes": 7251951616,
+      "gc_collections": 493,
+      "elapsed_seconds": 1798,
+      "step": "walk through the actual native open doors for return_train leg 1",
+      "gc_millis": 17348,
+      "heap_used_bytes": 4927076168,
+      "heap_max_bytes": 8589934592
+    },
+    "flight_first_selected": {
+      "heap_committed_bytes": 7251951616,
+      "gc_collections": 564,
+      "elapsed_seconds": 3782,
+      "step": "passenger_flight leg 1 native movement checkpoint 256m",
+      "gc_millis": 19636,
+      "heap_used_bytes": 6121586688,
+      "heap_max_bytes": 8589934592
+    },
+    "last_retained": {
+      "heap_committed_bytes": 8589934592,
+      "gc_collections": 907,
+      "elapsed_seconds": 4488,
+      "step": "passenger_flight leg 1 native movement checkpoint 7168m",
+      "gc_millis": 35521,
+      "heap_used_bytes": 6025117696,
+      "heap_max_bytes": 8589934592
+    },
+    "flight_interval": {
+      "elapsed_seconds": 706,
+      "gc_millis_increase": 15885,
+      "gc_collection_increase": 343,
+      "reported_gc_time_percent": 2.25
+    },
+    "maximum_periodic_heap_used_bytes": 7856723328,
+    "maximum_periodic_committed_bytes": 8589934592,
+    "runtime_resource_heap_used_highwater_bytes": 8015314944,
+    "interpretation": "Heap commitment reached the existing8GiB maximum, with frequent collections; selected first/last used-heap values do not demonstrate monotonic leakage. The recorded15.885seconds GC-time increase over706seconds does not support GC as the sole hundreds-of-seconds slowdown. No OOM or heap-size correction is inferred."
+  },
+  "native_wait_scope": {
+    "policy": "finite_native_air_rotation_v1",
+    "entry_server_tick": 66671,
+    "boarded_server_tick": 68563,
+    "boarded_native_millis": 1796406610330,
+    "budget_millis": 2327350,
+    "deadline_native_millis": 1796408843080,
+    "progress_count": 21,
+    "last_progress": {
+      "native_fleet": [
+        {
+          "models": [
+            "a320"
+          ],
+          "on_route": false,
+          "siding": "8977481271271892608",
+          "path_sections": 96,
+          "vehicle": "-8659271956027386214"
+        },
+        {
+          "models": [
+            "a320"
+          ],
+          "on_route": false,
+          "siding": "995155647150314681",
+          "path_sections": 50,
+          "vehicle": "-2510177481147706929"
+        },
+        {
+          "models": [
+            "a320"
+          ],
+          "on_route": true,
+          "siding": "995155647150314681",
+          "path_sections": 50,
+          "vehicle": "-59930699698124566"
+        }
+      ],
+      "server_tick": 68563,
+      "wall_elapsed_millis": 100583,
+      "native_millis": 1796406610330,
+      "riding_native_vehicle": "-59930699698124566"
+    },
+    "limit": "This native_waits section describes entry/boarding wait, ending at boarding; it is not an AIR movement profiler or proof of a later arrival. Its fixture_total_limit_millis field belongs to that native-wait envelope and does not replace the actual global watchdog4500000ms."
+  },
+  "source_checks": {
+    "derived_sections_match_raw_original": {
+      "runtime_cost": {
+        "present": true,
+        "pointer": "/runtime_cost",
+        "equal": true
+      },
+      "memory": {
+        "present": true,
+        "pointer": "/memory",
+        "equal": true
+      },
+      "native_waits": {
+        "present": true,
+        "pointer": "/native_waits",
+        "equal": true
+      }
+    },
+    "bounded_producer": "Exact retained pinned SLR selection has ten radii ×16candidate directions per piece, an early acceptable-placement return, five WORLD_SURFACE_WG probes and one distinct OCEAN_FLOOR_WG probe per placement. No unconditional same-query duplication or behavior-preserving producer correction is established by these bytes.",
+    "missing_precise_body": "The complete pinned HunterPresenceManager candidate selection/readiness/body is not in the reviewed saved inventories. Need its exact findDryHunterSpawn/isDryHunterSpawn/assignAmbientGroup/maintainAmbientPresence/tick bodies and descriptors before proposing a loaded-only safe correction.",
+    "firstparty_scope": "The three source-bound presence mixins identified in8bac provide materialization withdrawal/custody hooks and anchor spawn callbacks, not the missing ambient spawn-position method body."
+  },
+  "conclusion": [
+    "Actual deadline-time synchronous ambient-spawn chunk waiting is established.",
+    "Actual concurrent finite native structure generation and long completed active ticks are established.",
+    "The whole-flight2.75825TPS slowdown is measured independently of fixture narration; a complete causal allocation is not yet established.",
+    "No guard, native actor, native clock, timeout, geometry, loaded boundary, packet or admission change is justified by this analysis alone.",
+    "Next input is a static inspection of the exact pinned Hunter Society manager class, already being prepared separately; no new native replay or original fetch is requested here."
+  ],
+  "actions": {
+    "original_log_requests": 0,
+    "original_artifact_requests": 0,
+    "new_native_execution": 0,
+    "source_changes": 0,
+    "ref_changes": 0
+  }
+}

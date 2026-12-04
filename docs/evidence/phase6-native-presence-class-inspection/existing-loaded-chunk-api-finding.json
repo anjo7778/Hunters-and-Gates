@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "kind": "bounded_existing_nonblocking_chunk_api_source_finding",
+  "status": "API_OPTION_ESTABLISHED; no presence correction proposed before native manager recovery",
+  "source": {
+    "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "recursive_response_truncated": false,
+    "source_leaves": 7500,
+    "scope": "Exact selected leaf/path identities checked against the complete actual7bffa tree, not a new whole-tree qualification."
+  },
+  "selected_current_sources": [
+    {
+      "role": "production_nonloading_readiness",
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/NativeLandmarkChunks.java",
+      "tree_mode": "100644",
+      "identity": {
+        "size_bytes": 903,
+        "sha256": "d20e569b82435e50d460695013501f5564f8bbc0f6b514c19da52160a0bc5825",
+        "git_blob": "4c60973e20236762a46971b275fe17c2f550739c"
+      }
+    },
+    {
+      "role": "production_original_native_callback",
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/mixin/NativeLandmarkChunkMixin.java",
+      "tree_mode": "100644",
+      "identity": {
+        "size_bytes": 3619,
+        "sha256": "ebae0dc471f4975e24b8aed1dc52ffe991fbc596cbf44e7741e908465453149d",
+        "git_blob": "a90a6992b0d8f41df17d4a9dea2f136f27890b81"
+      }
+    },
+    {
+      "role": "production_external_result_api",
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFeatureCoordinator.java",
+      "tree_mode": "100644",
+      "identity": {
+        "size_bytes": 28748,
+        "sha256": "ec7d024faedd601b046115a1a756a3c252905fc74646313a54489f5c8dd3f157",
+        "git_blob": "fba8235b6a08e132bd035dbcd149c05fe9dc9af7"
+      }
+    },
+    {
+      "role": "existing_test_only_nonblocking_snapshot",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "tree_mode": "100644",
+      "identity": {
+        "size_bytes": 57072,
+        "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff",
+        "git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+      }
+    },
+    {
+      "role": "production_async_request_distinction",
+      "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/ServerChunkCacheCityGenerationMixin.java",
+      "tree_mode": "100644",
+      "identity": {
+        "size_bytes": 1687,
+        "sha256": "558a7d1656daa00aa9ca72cf37cbb0a9c44d73b14c18d662cf8659311bdec685",
+        "git_blob": "6884a7ab0e221381e28d87a47c08350a6365b99a"
+      }
+    }
+  ],
+  "retained_primary_bindings": {
+    "public_holder_declarations": {
+      "size_bytes": 5281,
+      "sha256": "e507e864146b5cfd7bee74f7667001557425d1717a9ac7e30b94d28aede7bb79",
+      "git_blob": "b8d29cb3336f91743ea7b677bb4cc6bc945dc10f"
+    },
+    "external_package_linkage": {
+      "size_bytes": 2610,
+      "sha256": "26ae8e8a65795833aff89adff3f70cb4d43b4ff69eb042c51963cb15c6917d31",
+      "git_blob": "c54dc95f05908b91e7dd3787d70910bb9d780085"
+    },
+    "pinned_readiness_api_review": {
+      "size_bytes": 6756,
+      "sha256": "01b00d527919baac5d9741ff3fc3cb1713135ab3bda1621514233a4afc6806b2",
+      "git_blob": "99d4bd404036212f71ca7d4fa3a893d2716a15c2"
+    },
+    "pinned_cache_mutation_review": {
+      "size_bytes": 12331,
+      "sha256": "f8a88c3960f4de956274a4aee0f8c7f2cbec0b5604b16129c1b954ee78400804",
+      "git_blob": "4762367549b584e59041cee0e58d86c47936b65c"
+    }
+  },
+  "findings": [
+    {
+      "api": "ServerChunkCache.getChunkNow(x,z)",
+      "evidence": "Current production NativeLandmarkChunks.ready reads the fixed native-held5x5region and returns false at the first null getChunkNow result. It neither acquires new tickets nor calls world getChunk in this helper.",
+      "qualification": "This is an existing compiled production usage, not a proposed25-chunk ambient guard. The preserved pinned review476236 says getChunkNow updates its recent lookup cache; nonloading must not be described as side-effect-free. The complete native method body was not newly recovered here."
+    },
+    {
+      "api": "chunkMap.getVisibleChunkIfPresent(key) → getFullChunkFuture().getNow(null) → result.orElse(null)",
+      "evidence": "Exact current RoadJourneys53eb lines568–571 uses this existing-holder/complete-FULL-result chain and reads only the obtained LevelChunk. Missing holder, no completed result and no available chunk are separate unknowns; errors are contained because that use is an observer.",
+      "primary_declarations": [
+        {
+          "member": "net/minecraft/server/level/ServerChunkCache.java",
+          "source_sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+          "line": 55,
+          "exact_excerpt": "    public final ChunkMap chunkMap;"
+        },
+        {
+          "member": "net/minecraft/server/level/ChunkMap.java",
+          "source_sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+          "line": 257,
+          "exact_excerpt": "    @Nullable\n    public ChunkHolder getVisibleChunkIfPresent(long p_140328_) {\n        return this.visibleChunkMap.get(p_140328_);\n    }"
+        },
+        {
+          "member": "net/minecraft/server/level/ChunkHolder.java",
+          "source_sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+          "line": 82,
+          "exact_excerpt": "    public CompletableFuture<ChunkResult<LevelChunk>> getFullChunkFuture() {\n        return this.fullChunkFuture;\n    }"
+        }
+      ],
+      "qualification": "The native public excerpts demonstrate an existing map.get and existing future-field return, with no ticket creation, scheduling or wait. The complete native members remain previously computed identities and are not claimed remotely available. This is an API option only; observer exception handling and unknown semantics are not automatically suitable for a production eligibility decision."
+    },
+    {
+      "api": "ChunkResult.orElse(null) external-package access",
+      "evidence": "Exact current production fba8235 ModernFeatureCoordinator.terrainReady/dependencyReady calls orElse(null), then validates exact chunk coordinates and phase. This supplies actual external-package usage in unchanged source in addition to the native same-package examples.",
+      "qualification": "No new ChunkResult declaration/body or compilation was fetched or executed."
+    },
+    {
+      "api": "hasChunk / hasChunkAt",
+      "evidence": "Pinned b8d LevelReader excerpts delegate block coordinates to hasChunk. The exact ClientLevel.hasChunk excerpt returns true unconditionally.",
+      "qualification": "Client presence cannot be inferred from that predicate. The exact ServerChunkCache.hasChunk body is not in the retained excerpts reviewed here, so this finding does not claim its server readiness semantics or use it as proof of an available FULL chunk."
+    },
+    {
+      "api": "Level.getFluidState / world getChunk",
+      "evidence": "Actual deadline watchdog c242 directly records Level.getFluidState → Level.getChunkAt/getChunk → ServerChunkCache.getChunk → managedBlock from the native ambient spawn probe.",
+      "qualification": "It is not a nonblocking loaded-data read in that observed path. A positive server-thread loaded/FULL check could only protect all future world reads if the recovered native method's complete queried neighborhood and ordering are established."
+    },
+    {
+      "api": "getChunkFuture versus passive readiness",
+      "evidence": "Current production6884 explicitly invokes getChunkFutureMainThread for the existing asynchronous generation owner and documents the public getChunkFuture blocking behavior.",
+      "qualification": "That call admits native asynchronous work. It is not a replacement for a read-only spawn readiness guard and must not be added merely to avoid a synchronous getter."
+    }
+  ],
+  "constraints_for_later_source_decision": [
+    "Read the exact recovered manager bodies before choosing any hook, candidate/chunk set, or unavailable behavior.",
+    "Keep original candidate order, geometry, RNG advancement, native actor/identity and admission semantics unless a separately justified change is explicitly reviewed.",
+    "Do not conflate FULL block-data availability with entity-load/ticking admission or add a new actor/chunk ticket.",
+    "Do not silently substitute air/fluid/height values for missing chunks or widen loaded neighborhoods.",
+    "Treat same-server-thread/lifecycle ownership as part of any later concrete review; this receipt does not prove races impossible.",
+    "No presence code, deadlines, world state, workflow, ref or runtime is changed."
+  ],
+  "actions": {
+    "immutable_git_reads": true,
+    "new_original_endpoint_requests": 0,
+    "new_dependency_downloads": 0,
+    "local_jvm": 0,
+    "new_tests": 0,
+    "source_changes": 0,
+    "ref_changes": 0
+  }
+}

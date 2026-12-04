@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "independent_windows_presence_inspector_launch_tree_peer",
+  "status": "clear_for_exact_reviewed_candidate",
+  "candidate": {
+    "commit": "a564e61adbe3d67c52a433910412721d412e840a",
+    "tree": "972c4c27ea7d41431ee3f12b00863dd560bf4527",
+    "ordered_parents": [
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ],
+    "leaves": 7501,
+    "directories": 941
+  },
+  "proof": {
+    "size_bytes": 6123,
+    "sha256": "51b1850a2647250dc44f7bd80bb019fef9187da17e0e8ad1e72cc6554797bd7d",
+    "git_blob": "1c400f2ec7ec95a82c9b9a780457671b64dd72a4"
+  },
+  "findings": [
+    "Fresh actual commit APIs confirm candidatea564e61a/tree972c4c27 with exactly one ordered parent7bffa; the fixed-source parent root iseb938.",
+    "All7500 baseline and7501 candidate leaf tuples equal the full immutable plan. Every one of941 directory objects in each tree, including roots, independently reencodes exactly.",
+    "The sole delta is .github/workflows/phase6-native-presence-class-inspection.yml, mode100644, blobf54bd0c242005996da5150047ddff116b1eef7fd. All7500 original leaves are unchanged; no source replacement/removal or other addition exists.",
+    "All2653 production leaves and19 existing canonical workflows remain byte-identical by full tuple preservation.",
+    "The actual workflow is the previously reviewed exactWindows script/spec wrapper. Its fixedsource7bffa/treeeb938 and branch match this candidate's ancestry and intended branch; no new content variation is introduced."
+  ],
+  "limits": [
+    "Static full-tree/identity review only; no actual class recovery, subprocess/runtime result or gameplay acceptance is claimed.",
+    "Root retains all ref, launch, original-log and archive ownership. No original endpoints or ref actions were used."
+  ],
+  "original_requests": 0,
+  "ref_actions": 0
+}

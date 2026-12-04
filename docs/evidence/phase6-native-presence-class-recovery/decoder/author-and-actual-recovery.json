@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "kind": "fixed_presence_class_decoder_author_and_actual_recovery_receipt",
+  "parser": {
+    "size_bytes": 21186,
+    "sha256": "c67d1042452fb7bde7f2ac7a4700222780c85ac07bbbf6d2a380fc3f1d0a2d9e",
+    "git_blob": "04a830b0a1da09eb16f9fc42c32f6b54882b9102"
+  },
+  "baseline_parser": {
+    "size_bytes": 18899,
+    "sha256": "9f3c7b9397f67b2d60d012dc01c701ad1c15882810a97691c5cae2dd6c66a71f",
+    "git_blob": "9802f964c83965c07a3ded14b41733f2713afbd0"
+  },
+  "exact_derivation": {
+    "size_bytes": 4677,
+    "sha256": "8c7f8ab9c493fcf43941b406db979673f22ead08cc0667d04a6b43f8c3f107b8",
+    "git_blob": "00c4ed68b5fea81810be9d3a9ee7478c66647937"
+  },
+  "dependencies": {
+    "utilities": {
+      "size_bytes": 27400,
+      "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+      "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+    },
+    "git_helper": {
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    }
+  },
+  "producer": {
+    "python": {
+      "size_bytes": 18893,
+      "sha256": "ac293559be766f3bf11039013a5f2c91d08e230c5dc525f09c5c5ce8b59c6cca",
+      "git_blob": "b82a894b7876aa4937941cd54e6092a64d29d07e"
+    },
+    "workflow": {
+      "size_bytes": 25840,
+      "sha256": "6eea6072632c063c7f210091c4b624913849a1a27fff7ab869c31dd87a3def1e",
+      "git_blob": "f54bd0c242005996da5150047ddff116b1eef7fd"
+    },
+    "spec": {
+      "size_bytes": 2133,
+      "sha256": "c91636cc0de5dd0f8f1ab31add2040b7c66dcff59643a461d28b09e001b47167",
+      "git_blob": "14a8e6ba6f4251874680842cd7e094970bef2a2d"
+    }
+  },
+  "source_binding": {
+    "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+    "helper_run": 47413735074,
+    "helper_job": 145323835593,
+    "attempt": 1,
+    "root_original_custody": "a835cc80831f49b57c6b0c1910392ac43b22e38a",
+    "terminal_metadata": "e896b0b2c9bcdae0b35b904fdc7056a0c788b2ce"
+  },
+  "original_saved_log": {
+    "bytes": 936935,
+    "sha256": "96b98ee3d765b828083dbf18729cf1d20a2f2205dbd23c009dac5a0f3a82abd4",
+    "git_blob": "e4dcfd3a768b7c16c5862beb457e790e8df1d844"
+  },
+  "prior_decoder_refusal": {
+    "size_bytes": 1125,
+    "sha256": "55c22e675c0d67e72ff6c4d9b5457c3ed52433d4f050ff26e24304b53febcd5f",
+    "git_blob": "3a5b5cc871d7b0e4f33189f119d959bb723a3963"
+  },
+  "actual_encoding_facts": {
+    "size_bytes": 2589,
+    "sha256": "f649e76006c025e7578c7f8cb70e6caa9662126fc1cd94019f7207b8e78a9572",
+    "git_blob": "3b791c447e9ccf583c21896e1e7a5f85a4512440"
+  },
+  "new_source_eval_only_before_preservation": true,
+  "synthetic_logs_parsed": 0,
+  "actual_saved_log_parses": {
+    "baseline_9802": 1,
+    "revised_04a830": 1
+  },
+  "original_log_or_zip_endpoint_requests": 0,
+  "original_jar_requests": 0,
+  "local_python_or_jvm_executed": false,
+  "framing": {
+    "exact_paths": [
+      "inspection.json",
+      "classes/com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+      "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt"
+    ],
+    "file_headers": 3,
+    "chunks": 910,
+    "global_completion_line": 1542,
+    "decoded_payload_bytes": 523262,
+    "portable_reserved_and_payload_bytes": 648347,
+    "omissions": [],
+    "framing_and_payload_hashes_verified": true
+  },
+  "files": [
+    {
+      "header": {
+        "base64_bytes": 7984,
+        "bytes": 5987,
+        "chunk_count": 11,
+        "complete": true,
+        "git_blob": "9fae4a4d8157aff8070e1b18eee4808990f07035",
+        "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+        "jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "kind": "derived_receipt",
+        "path": "inspection.json",
+        "sha256": "a2bd5e970d005b9a4a39c46ec75a777987cb51b710a6086b1f731dee7c3f7375",
+        "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+        "state": "emitted"
+      },
+      "start_line": 629,
+      "end_line": 640,
+      "utf8_validation": {
+        "state": "valid"
+      },
+      "escaped_byte_view": null,
+      "payload_upload_state": "computed_identity_only; root owns saving exact payloads after independent replay"
+    },
+    {
+      "header": {
+        "base64_bytes": 61200,
+        "bytes": 45900,
+        "chunk_count": 80,
+        "complete": true,
+        "git_blob": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+        "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+        "jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "kind": "original_class",
+        "path": "classes/com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+        "sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2",
+        "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+        "state": "emitted"
+      },
+      "start_line": 641,
+      "end_line": 721,
+      "utf8_validation": {
+        "state": "not_requested_binary"
+      },
+      "escaped_byte_view": null,
+      "payload_upload_state": "computed_identity_only; root owns saving exact payloads after independent replay"
+    },
+    {
+      "header": {
+        "base64_bytes": 628500,
+        "bytes": 471375,
+        "chunk_count": 819,
+        "complete": true,
+        "git_blob": "cd23de369dc6a604267d15bf6561efe67361cd55",
+        "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+        "jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+        "kind": "derived_javap",
+        "path": "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt",
+        "sha256": "a97225e0f01bf20c967228ee9be80b32d8d5565a3b88eaca660d90561dcc5d70",
+        "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+        "state": "emitted"
+      },
+      "start_line": 722,
+      "end_line": 1541,
+      "utf8_validation": {
+        "state": "invalid",
+        "error": "RAIL_READER_INVALID_UTF8_LEAD",
+        "charset_inferred": false
+      },
+      "escaped_byte_view": {
+        "encoding": "reversible_ascii_byte_escape_v1",
+        "identity": {
+          "bytes": 471432,
+          "sha256": "4e74c908e412f028488208d122542cdac8b40cb4b6771977d9bf0bdc4f1a3e84",
+          "git_blob": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659"
+        },
+        "byte_reversal_verified": true,
+        "charset_inferred": false,
+        "scope": "Derived byte view: backslash is doubled; non-ASCII/control bytes except tab/CR/LF use lowercase backslash-x plus two hex digits. Original payload/base64/hash remain authoritative."
+      },
+      "payload_upload_state": "computed_identity_only; root owns saving exact payloads after independent replay"
+    }
+  ],
+  "hosted_inspection": {
+    "schema": 1,
+    "kind": "pinned_native_presence_class_inspection",
+    "status": "static_recovery_complete",
+    "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+    "provenance_map": "ec7bdaefff41eb443a7ac109e5fdbf8964c91120",
+    "missing_input_receipt": "8bac7298733704706f1fde7c5ba974d7f0e35e45",
+    "inspection_host": "windows",
+    "fixed_jar": {
+      "name": "SLR | Solo Leveling: Hunter Society",
+      "projectID": 1686831,
+      "fileID": 9083180,
+      "filename": "SLHS-1.0.11.jar",
+      "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar",
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+      "size": 2664252,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/slr-solo-leveling-hunter-society"
+    },
+    "fixed_classes": [
+      {
+        "member": "com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+        "owner": "com.nexshey.huntersociety.presence.HunterPresenceManager",
+        "expected": null,
+        "required_methods": [
+          "maintainAmbientPresence",
+          "assignAmbientGroup",
+          "findDryHunterSpawn",
+          "isDryHunterSpawn"
+        ],
+        "scope": "Complete class identity is computed from the verified original locked JAR before disassembly; no unknown expected class hash or method descriptor is invented. External callees are not implicitly recovered."
+      }
+    ],
+    "limits": {
+      "jar_bytes": 134217728,
+      "central_entries": 65536,
+      "class_bytes": 2097152,
+      "javap_output_bytes": 4194304,
+      "javap_seconds": 90,
+      "portable_total_bytes": 4194304,
+      "receipt_bytes": 131072,
+      "stdout_chunk_bytes": 65536,
+      "javap_shutdown_seconds": 10
+    },
+    "classes": [
+      {
+        "member": "com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+        "owner": "com.nexshey.huntersociety.presence.HunterPresenceManager",
+        "expected_identity": null,
+        "status": "original_class_verified",
+        "complete": true,
+        "identity": {
+          "bytes": 45900,
+          "sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2",
+          "git_blob": "4b98896465f475c6f25bb98e9acf8e04666c3c87"
+        },
+        "crc32": 3150209988,
+        "crc_verified": true,
+        "original_class_complete": true,
+        "major_version": 65,
+        "retained_path": "classes/com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+        "disassembly": {
+          "retained_path": "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt",
+          "bytes": 471375,
+          "sha256": "a97225e0f01bf20c967228ee9be80b32d8d5565a3b88eaca660d90561dcc5d70",
+          "git_blob": "cd23de369dc6a604267d15bf6561efe67361cd55",
+          "written_bytes": 471375,
+          "overflow": false,
+          "eof": true,
+          "reader_error": null,
+          "return_code": 0,
+          "timed_out": false,
+          "reader_stopped": true,
+          "process_stopped": true,
+          "complete": true,
+          "complete_required_recovery": true,
+          "required_method_declarations": {
+            "maintainAmbientPresence": true,
+            "assignAmbientGroup": true,
+            "findDryHunterSpawn": true,
+            "isDryHunterSpawn": true
+          },
+          "output_limit_bytes": 4194304,
+          "invocation": [
+            "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\\bin\\javap.exe",
+            "-J-Xmx256m",
+            "-J-Dfile.encoding=UTF-8",
+            "-p",
+            "-c",
+            "-s",
+            "-constants",
+            "-sysinfo",
+            "-v",
+            "D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\native-presence-class-inspection\\classes\\com\\nexshey\\huntersociety\\presence\\HunterPresenceManager.class"
+          ],
+          "target_class_executed": false
+        }
+      }
+    ],
+    "portable_files": [
+      {
+        "path": "classes/com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+        "kind": "original_class",
+        "bytes": 45900,
+        "sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2",
+        "git_blob": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+        "complete": true,
+        "state": "emitted"
+      },
+      {
+        "path": "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt",
+        "kind": "derived_javap",
+        "bytes": 471375,
+        "sha256": "a97225e0f01bf20c967228ee9be80b32d8d5565a3b88eaca660d90561dcc5d70",
+        "git_blob": "cd23de369dc6a604267d15bf6561efe67361cd55",
+        "complete": true,
+        "state": "emitted"
+      }
+    ],
+    "native_acceptance_granted": false,
+    "local_jvm_used": false,
+    "native_gameplay_run": false,
+    "original_actions_log_or_zip_requested": false,
+    "scope": "Exact pinned primary bytecode and hosted JDK21 static disassembly only. No behavior-model test, execution of the target classes, original failure attribution or native acceptance.",
+    "source_binding_verified": true,
+    "original_jar": {
+      "bytes": 2664252,
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+      "git_blob": "23a8a5b2c8ced300937200a27a1177814b803345",
+      "retained_path": "inputs/SLHS-1.0.11.jar",
+      "verified_against_source_lock": true
+    },
+    "jar_central_directory": {
+      "bytes": 149239,
+      "sha256": "c3afaefeea6c40e2772a433b6e8de8be08525ecf0970390a5e4fda0c32f9a595",
+      "git_blob": "abe478706b1e1714b79180e29ae22453717a2973",
+      "entries": 889,
+      "scope": "Central-directory metadata only; CRC and bytes are independently read for selected classes only."
+    },
+    "javap": {
+      "version": "21.0.13.1",
+      "version_output": {
+        "bytes": 11,
+        "sha256": "764e268d411074ff733e676d051203456595bc028b694e78212a56fae8d84279",
+        "git_blob": "c62884731b23d2a8134d8aeb8971a6c639963100"
+      },
+      "source": "Canonical setup-java action with Temurin21; this is a disassembler, not target-class execution."
+    },
+    "post_read_original_jar_unchanged": true
+  },
+  "completion": {
+    "emitted": [
+      "inspection.json",
+      "classes/com/nexshey/huntersociety/presence/HunterPresenceManager.class",
+      "com.nexshey.huntersociety.presence.HunterPresenceManager.javap.txt"
+    ],
+    "helper_commit": "a564e61adbe3d67c52a433910412721d412e840a",
+    "native_acceptance_granted": false,
+    "omitted": [],
+    "receipt": {
+      "bytes": 5987,
+      "git_blob": "9fae4a4d8157aff8070e1b18eee4808990f07035",
+      "sha256": "a2bd5e970d005b9a4a39c46ec75a777987cb51b710a6086b1f731dee7c3f7375"
+    },
+    "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635"
+  },
+  "conclusions": {
+    "complete_static_recovery_verified": true,
+    "native_acceptance_granted": false,
+    "all_original_hashes_verified": true,
+    "inspection_strict_utf8": true,
+    "original_javap_strict_utf8": false,
+    "original_jar_bytes_independently_verified_by_this_decoder": false
+  },
+  "limitations": [
+    "Caller must independently bind the saved original log to the actual run/job/attempt and reviewed helper source before supplying its identity.",
+    "Only optional U+FEFF immediately before an anchored log timestamp and a trailing log-line CR are removed for framing; decoded payload bytes are unchanged.",
+    "Original class and derived javap bytes are hash-verified. A complete javap payload that fails strict UTF-8 is retained as original binary with a byte-reversible ASCII view capped at the unchanged 4MiB javap bound; no charset is inferred or byte replaced. ASCII declarations/owner/checksum are checked against that explicitly derived view.",
+    "Original full JAR and selected-member CRC checks remain hosted-inspector claims; this decoder does not inspect another JAR or archive.",
+    "Incomplete recovery or honest portable omissions never yields complete_static_recovery_verified=true. Incomplete javap bytes are retained without claiming strict UTF-8 text or a complete method body.",
+    "No target-class execution, behavioral correction, prior failure cause, native/runtime/source acceptance or release approval is inferred."
+  ],
+  "static_review": [
+    "No saved decoder source was located in prior2401 root recovery proof1b7be4 or the already-held recovery path inventory; this narrow factory reuses7852 strict utility functions without modification.",
+    "Exact FILE/BASE64/COMPLETE key sets, allowed paths/kinds, increasing file order, sequential768-character chunks, canonical base64, original hashes, complete receipt and producer-derived omission vector are enforced.",
+    "Run/job/attempt and independently preserved original-log identity are required from the caller; source7b/helpera564/JARf861 are fixed.",
+    "Only optional U+FEFF immediately before an anchored timestamp is removed for framing; raw log and payload identities are never normalized.",
+    "The inspection retains strict UTF8/duplicate-key-safe JSON. Raw javap remains byte-authoritative; the reversible derived view escapes backslashes and all non-ASCII/control bytes except tab/CR/LF without guessing a charset.",
+    "Exact four-span reversal returns every baseline9802 byte. No original producer, utility, input bound, command, source or gameplay behavior changed.",
+    "Complete static byte recovery is not a source/native runtime acceptance claim or a causal conclusion about the AIR failure."
+  ]
+}

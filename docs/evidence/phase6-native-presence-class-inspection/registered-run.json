@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "actual_windows_presence_static_inspector_registration",
+  "observed_utc": "2026-12-04 19:58:31 UTC",
+  "source": {
+    "commit": "a564e61adbe3d67c52a433910412721d412e840a",
+    "tree": "972c4c27ea7d41431ee3f12b00863dd560bf4527",
+    "parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "branch": "diagnostic/phase6-native-presence-class-inspection-20261204",
+    "path": ".github/workflows/phase6-native-presence-class-inspection.yml",
+    "workflow": "f54bd0c242005996da5150047ddff116b1eef7fd",
+    "leaves": 7501,
+    "dirs": 941,
+    "plan": "25c058aa4828d9c203012cfba9af3effc5b973f8",
+    "root_proof": "d7e73e532dc6e2bf84aa091885133caa59d13b15"
+  },
+  "run": {
+    "id": 47413735074,
+    "event": "push",
+    "attempt": 1,
+    "status": "queued",
+    "conclusion": null
+  },
+  "job": {
+    "id": 145323835593,
+    "name": "inspect-pinned-native-classes",
+    "status": "queued",
+    "conclusion": null
+  },
+  "intent": "038fa01b8ff82b5eb017bee01026e6509393baf4",
+  "branch_readback": "a0ca42938e860cc3183880eddb0d1206f120e643",
+  "original_helper_log": {
+    "owner": "root",
+    "requests": 0
+  },
+  "artifact_downloads": 0,
+  "scope": "Static primary-class recovery, no target execution/native acceptance."
+}

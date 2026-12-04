@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "fixed_windows_presence_static_inspector_launch_intent",
+  "owner": "root",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-native-presence-class-inspection-20261204",
+  "commit": "a564e61adbe3d67c52a433910412721d412e840a",
+  "tree": "972c4c27ea7d41431ee3f12b00863dd560bf4527",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "workflow": "f54bd0c242005996da5150047ddff116b1eef7fd",
+  "spec": "14a8e6ba6f4251874680842cd7e094970bef2a2d",
+  "source_root_review": "9875c4bf106d285651d246437a01c7f5fbcba139",
+  "source_peers": [
+    "acd8ea6868ff695e79dd3dcaed203568bec40bd2",
+    "a91f2c730df04a30a8108b10bff569a96986b638"
+  ],
+  "full_plan": "25c058aa4828d9c203012cfba9af3effc5b973f8",
+  "root_tree_proof": "d7e73e532dc6e2bf84aa091885133caa59d13b15",
+  "independent_tree_peer": "c6ff516c7ad46fa87f283dd9819a5f24344f65bb",
+  "fresh_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "operation": "atomically create absent diagnostic branch at exact reviewed candidate",
+  "scope": "One exact pinned public Society JAR retrieval and hosted JDK21 static class disassembly; no target execution, native gameplay or source acceptance.",
+  "original_helper_log": {
+    "owner": "root",
+    "request_budget": 1,
+    "requests_before_launch": 0
+  },
+  "jar_requests_by_this_helper_before_launch": 0,
+  "original_actions_artifact_requests": 0,
+  "created_utc": "2026-12-04 19:58:03 UTC"
+}

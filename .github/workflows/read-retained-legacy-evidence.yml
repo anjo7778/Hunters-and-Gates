@@ -137,10 +137,71 @@ jobs:
                       if isinstance(source, dict):
                           summary["source_identity"] = {key: source[key] for key in
                               ("source_commit", "git_head", "dirty_worktree", "source_tree_sha256") if key in source}
+                      assert len(raw) <= 8192
+                      summary["original_runtime"] = data
                       report["runtime_summary"].append(summary)
+          
+          
+          # Read the exact original completed job; output only its bounded failure observations.
+          JOB = 144848186785
+          JOB_API = "https://api.github.com/repos/" + REPOSITORY + "/actions/jobs/" + str(JOB)
+          MAX_LOG_BYTES = 64 * 1024 * 1024
+          try:
+              with opener.open(urllib.request.Request(JOB_API, headers=headers), timeout=30) as response:
+                  job = json.loads(bounded_read(response, 1024 * 1024))
+              assert job["id"] == JOB and job["run_id"] == EXPECTED_RUN
+              assert job["head_sha"] == EXPECTED_HEAD
+              assert job["status"] == "completed" and job["conclusion"] == "failure"
+              try:
+                  with opener.open(urllib.request.Request(JOB_API + "/logs", headers=headers), timeout=30) as response:
+                      original_log = bounded_read(response, MAX_LOG_BYTES)
+              except urllib.error.HTTPError as redirect:
+                  if redirect.code not in (301, 302, 303, 307, 308):
+                      raise
+                  location = redirect.headers["Location"]
+                  target = urllib.parse.urlparse(location)
+                  assert target.scheme == "https" and target.hostname and not target.username and not target.password
+                  # Construct a fresh request: never forward the API Authorization header.
+                  with urllib.request.urlopen(urllib.request.Request(location), timeout=30) as response:
+                      original_log = bounded_read(response, MAX_LOG_BYTES)
+          except Exception as error:
+              raise RuntimeError("Original completed job log retrieval failed: " + type(error).__name__) from None
+          
+          marker = "HG_NATIVE_TREASURY_DAMAGE_FAILURE "
+          snapshots = []
+          marker_count = 0
+          unavailable_count = 0
+          for line in original_log.decode("utf-8").splitlines():
+              if "HG_NATIVE_TREASURY_DAMAGE_FAILURE_UNAVAILABLE " in line:
+                  unavailable_count += 1
+              if marker not in line:
+                  continue
+              candidate = line.split(marker, 1)[1].strip()
+              if not candidate.startswith("{"):
+                  continue
+              marker_count += 1
+              if len(snapshots) >= 4:
+                  continue
+              assert len(candidate.encode("utf-8")) <= 64 * 1024
+              observation = json.loads(candidate)
+              assert observation["kind"] == "native_treasury_damage_failure"
+              assert observation["source_commit"] in (EXPECTED_HEAD, EXPECTED_MERGE)
+              assert observation["frozen_confirmed_damage"] is False
+              snapshots.append(observation)
+          report["original_job_log"] = {
+              "job": JOB, "run": EXPECTED_RUN, "head": job["head_sha"],
+              "bytes": len(original_log), "sha256": hashlib.sha256(original_log).hexdigest(),
+              "maximum_bytes": MAX_LOG_BYTES, "treasury_marker_count": marker_count,
+              "unavailable_marker_count": unavailable_count,
+              "snapshots_truncated": marker_count > len(snapshots),
+              "snapshots": snapshots,
+          }
+          assert any(item.get("npc") is True and item.get("ability") == "gate_of_babylon_authority"
+                     and item.get("mode") == "crossfire" for item in snapshots), "Original failed-case snapshot not retained"
           
           # Never replace the original failed gate or classify this extraction as a native pass.
           print("HG_RETAINED_LEGACY_EVIDENCE_BEGIN")
           print(json.dumps(report, indent=2))
           print("HG_RETAINED_LEGACY_EVIDENCE_END")
+          
           PY

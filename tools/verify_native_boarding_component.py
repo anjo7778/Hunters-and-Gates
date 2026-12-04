@@ -73,7 +73,7 @@ SOURCE_PATHS = (
 INIT_SCRIPT = """import groovy.json.JsonOutput
 // The only added game property selects the separate diagnostic entry point.
 gradle.projectsEvaluated {
-    gradle.rootProject.extensions.getByName('runs').getByName('modernClientSmoke')
+    gradle.rootProject.extensions.getByName('neoForge').getRuns().getByName('modernClientSmoke')
         .systemProperty('huntersgates.nativeBoardingComponent', 'true')
 }
 allprojects {

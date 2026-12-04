@@ -10,12 +10,16 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 /** The observer is absent from ordinary clients and optional-runtime absence profiles. */
 public final class ModernRuntimeCostMixinPlugin implements IMixinConfigPlugin {
     private boolean enabled;
+    private boolean mtr;
     @Override public void onLoad(String packageName) {
         var mods = FMLLoader.getLoadingModList();
         enabled = Boolean.getBoolean("huntersgates.modernSmoke") && mods != null
                 && mods.getMods().stream().anyMatch(mod -> "hunter_society".equals(mod.getModId()));
+        mtr = mods != null && mods.getMods().stream().anyMatch(mod -> "mtr".equals(mod.getModId()));
     }
-    @Override public boolean shouldApplyMixin(String target, String mixin) { return enabled; }
+    @Override public boolean shouldApplyMixin(String target, String mixin) {
+        return enabled && (!mixin.endsWith(".NativeFerryBoardingPoseObservationMixin") || mtr);
+    }
     @Override public String getRefMapperConfig() { return null; }
     @Override public void acceptTargets(Set<String> mine, Set<String> others) {}
     @Override public List<String> getMixins() { return null; }

@@ -1214,6 +1214,13 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
 }
 
+// Keep source/line stack traces while omitting first-party local-variable
+// debugger tables. This keeps the complete addon under its original archive
+// size bound without changing resources or the pinned nested provider bytes.
+tasks.named('compileJava', JavaCompile).configure {
+    options.debugOptions.debugLevel = 'source,lines'
+}
+
 tasks.withType(ProcessResources).configureEach {
     dependsOn verifyFamilySources
     // Development loads the provider as localRuntime. Advertising a nested JAR

@@ -57,4 +57,5 @@ jobs:
           name: huntersgates-native-boarding-component-${{ github.sha }}
           path: addon/build/native-boarding-component-diagnostic/
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 14

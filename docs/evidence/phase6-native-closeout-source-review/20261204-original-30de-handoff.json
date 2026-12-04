@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-rail-rider-input-30de8150",
+  "source": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "run": 47288331045,
+  "job": 144890370037,
+  "status": "FAILED",
+  "files": [
+    {
+      "path": "README.md",
+      "git_blob": "de48980af866946e776d7996f704cc53c62a1a5e",
+      "bytes": 1916,
+      "sha256": "ddc898c6809a3d3a15f9057b5eca80a0802805b52ae73924bdba981b430d578c",
+      "uploaded_git_blob": "de48980af866946e776d7996f704cc53c62a1a5e"
+    },
+    {
+      "path": "archive-member-manifest.json",
+      "git_blob": "f4b668b06b8d376513b5dbad3d8128a9fb59a055",
+      "bytes": 10599,
+      "sha256": "642de9191d2e3f0e5e1c8732277728df9188f58aa9589d79b35376c0d4f55f45",
+      "uploaded_git_blob": "f4b668b06b8d376513b5dbad3d8128a9fb59a055"
+    },
+    {
+      "path": "bundle-manifest.json",
+      "git_blob": "a1a1605748e9218055423fe0b3eea46e8f0aee56",
+      "bytes": 2807,
+      "sha256": "5e203550fead2b8c382bedaf3df77e06feb9d5fc7181ba8746f17e2475d0e455",
+      "uploaded_git_blob": "a1a1605748e9218055423fe0b3eea46e8f0aee56"
+    },
+    {
+      "path": "client.original.log.txt.gz",
+      "git_blob": "b4112210c84bf4fe317c5302541d3331fa73286f",
+      "bytes": 15024,
+      "sha256": "3958dd96cd054ec99883e8a2e8a26404d419eb6c5a6f044f1677a179bb8fb914",
+      "uploaded_git_blob": "b4112210c84bf4fe317c5302541d3331fa73286f"
+    },
+    {
+      "path": "controller-events.derived.json",
+      "git_blob": "be35565645655720796e1344feb6d036963115a7",
+      "bytes": 30222,
+      "sha256": "88462be620efe58dcc18c3de14b26a66cabca0c2248e4a963d62a7cd24a59410",
+      "uploaded_git_blob": "be35565645655720796e1344feb6d036963115a7"
+    },
+    {
+      "path": "independent-strict-replay.json",
+      "git_blob": "162f3e08a4940b9aef1bc3fc68a6d573bad3bc06",
+      "bytes": 10074,
+      "sha256": "79f3a724bf9d6048d7eceae98360a68f87d3cd3764bbd53a747653467b35c2b9",
+      "uploaded_git_blob": "162f3e08a4940b9aef1bc3fc68a6d573bad3bc06"
+    },
+    {
+      "path": "job.original.log.txt.gz",
+      "git_blob": "2490e3fae13a8a8fe3b2b92d8b7ad96ea524a1f2",
+      "bytes": 207264,
+      "sha256": "5c2fade833fe8e41b28985e9292fc2fd1051b86f8c8f2bced7071088766bd156",
+      "uploaded_git_blob": "2490e3fae13a8a8fe3b2b92d8b7ad96ea524a1f2"
+    },
+    {
+      "path": "metro-terminal.original-excerpt.log.txt",
+      "git_blob": "6ed5b248bc15ca2fc9174c458d3557657b940dd3",
+      "bytes": 40451,
+      "sha256": "50af68399e96e04374e9b0861f742ede3dd21db2eee68346a54b5c4e52451a69",
+      "uploaded_git_blob": "6ed5b248bc15ca2fc9174c458d3557657b940dd3"
+    },
+    {
+      "path": "receipt.derived.json",
+      "git_blob": "54680bd720f1d13b1f7f666d412e2d6c938f1a0f",
+      "bytes": 6980,
+      "sha256": "88d82c112adca734b198a74627e54d9ac2848a9899b533c797ff963ee44768a8",
+      "uploaded_git_blob": "54680bd720f1d13b1f7f666d412e2d6c938f1a0f"
+    },
+    {
+      "path": "result.original.json.gz",
+      "git_blob": "2c7514870e7f7cacebd6aecfbdc950b7d2b441ed",
+      "bytes": 65231,
+      "sha256": "88bb043c110241bf50770ffa2e2ab5eb4d37a115b3799c5e538f5cade12ff133",
+      "uploaded_git_blob": "2c7514870e7f7cacebd6aecfbdc950b7d2b441ed"
+    },
+    {
+      "path": "source-run-binding.json",
+      "git_blob": "7e452e0410fa6225abdab3d34724728fcdb2efc7",
+      "bytes": 2615,
+      "sha256": "e0942ceb2f3b17ecd93a2057a8c32501484eeedb35cb50f6d68ca7f34a38c955",
+      "uploaded_git_blob": "7e452e0410fa6225abdab3d34724728fcdb2efc7"
+    },
+    {
+      "path": "terminal-job-api.json",
+      "git_blob": "52ad5deddde6efc1af7b156649a067d7548bac82",
+      "bytes": 2723,
+      "sha256": "6cd15bad54f772055942ea2211aa5a2ea386f73a65772130343f5bc255557683",
+      "uploaded_git_blob": "52ad5deddde6efc1af7b156649a067d7548bac82"
+    },
+    {
+      "path": "verified-source-closure.json",
+      "git_blob": "6c64831934d7e55f230b757487c93f82bc3bbdd6",
+      "bytes": 7981,
+      "sha256": "121c7a46d3f9af78782bf265045e92ae809dada0da0b6143e67507ff8ec8ba2d",
+      "uploaded_git_blob": "6c64831934d7e55f230b757487c93f82bc3bbdd6"
+    }
+  ],
+  "tree_elements": {
+    "size_bytes": 2507,
+    "sha256": "356076edf03ec79dae05ea8925325a70c3913120d03b1b1d50172bc9c15c13ff",
+    "git_blob": "5fc6972575d318b87f90cd333d74b649f96f5eb0",
+    "uploaded_git_blob": "5fc6972575d318b87f90cd333d74b649f96f5eb0"
+  },
+  "limits": "Original runtime and strict verifier both failed; Gradle command success is not acceptance. No ordinary rider input was requested; no later-stage acceptance. Actual uploaded blobs are distinguished from independently calculated archive/member hashes."
+}

@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "actual_PR_test_merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "workflow": {
+    "path": ".github/workflows/history-rules.yml",
+    "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+  },
+  "run": 47300429902,
+  "job": 144930308857,
+  "attempt": 1,
+  "actual_original_checkout_hash_output": [
+    "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc"
+  ],
+  "selected_source_inputs": [
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "sha": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "bytes": 3293,
+      "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/WorldChronicle.java",
+      "sha": "982c2d0738b43fae62a9243ce25c90cb499eb460",
+      "bytes": 28537,
+      "sha256": "e770ca48de7ab0ea5d25240817c5e353d8649615dc65f2ae24d6f1fe600c5771"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/ChronicleCodec.java",
+      "sha": "d31c4e0b30352c6040dca9c5ca2e240d531c67ae",
+      "bytes": 10221,
+      "sha256": "008ff085c54c405530387b5aa2ce2376ffbfc78f115d24ea3b8961d44e01eb1e"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/ChronicleBlockCodec.java",
+      "sha": "d263fdb12f658ef5dc2924474eb7a608ed1d0434",
+      "bytes": 3553,
+      "sha256": "30fd916336f0f3b999f67fac4e26990baeb5eaeadecdc3b030700c0e019cdca4"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/HistoricalLegacy.java",
+      "sha": "5b77002eb2e993ed6e946715594d0d1f0e0dd95d",
+      "bytes": 4264,
+      "sha256": "59b415a9f2c090f37cd7c09e384979a383ca8a18d1076ef7d08194d7ce43b6c3"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/HistoricalRelations.java",
+      "sha": "0b03410817154b3e792e4d930545de07506e5a73",
+      "bytes": 5884,
+      "sha256": "9bc252b0a98fbbb7a681eb58c84fdb3e61031e7a8873434f395243e3ae943ebf"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/HistoricalArcs.java",
+      "sha": "3976890bdda94aaf5c8ef3227b5b6f9748d6c0c8",
+      "bytes": 7980,
+      "sha256": "bce85de48a1fcda7bb56269fc94b808a43553c800b2a1d88c17a26ec3ca73346"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/HistoryArchiveView.java",
+      "sha": "90c241d69dd05d12cc4a9da81213f876c7976c92",
+      "bytes": 4946,
+      "sha256": "b44862086a72c238d0929d6d8f94f26d1aa5704e9825252fc33c726793203013"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/StoryDefense.java",
+      "sha": "585808d62f5b13a6d2c8465fb867af4bbb68a611",
+      "bytes": 7879,
+      "sha256": "b8d8f76ff3efd23115ab07e7abf58592eb7736d5c574f12fabd7400e4265e47b"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/AwakeningHistorySource.java",
+      "sha": "f200d116ddaca6dd39fd33581cbec1ff94041c70",
+      "bytes": 2753,
+      "sha256": "d812e182019bfa8308d510a11c14dbcb8ffbd626d4a8ceeb767e6b73575f69d5"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/GuildHistorySource.java",
+      "sha": "e0028b18077ab60635de8759ada2432fb637399b",
+      "bytes": 1432,
+      "sha256": "8c674896e6b5fba2aac732287473f10adb15b9e6ce786bad2327f454dc369f38"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/GuildPolitics.java",
+      "sha": "b287da2b1140a39700da54966a02dfb7dbdcd078",
+      "bytes": 7015,
+      "sha256": "84106d71a6b5c79c563ad4ec79788e0cc383f2e0fbbbdaa1e47d31052492aa96"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/StoryObjectives.java",
+      "sha": "7647a5e4d008421190b44bbb963c3de529e1209b",
+      "bytes": 15858,
+      "sha256": "191b4d6c0643073481218da80049d399770b2fa25fa640e8d0a09805151a423d"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/CityChronicleSource.java",
+      "sha": "4bf041a5be51a3d6b1fd56bc5597b298444b799b",
+      "bytes": 7014,
+      "sha256": "25edae042d718644868d597103d3fac3a8e6fa84c56d00816ff968be422062e2"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/history/HunterMemorialSource.java",
+      "sha": "f1e59bba20a1b3afbb86bfae7434801ecde591b7",
+      "bytes": 5966,
+      "sha256": "cb0beb37fa354c6aedab6a4e86709570b14a61eb5be922a37d416c5f74dacac7"
+    },
+    {
+      "path": "tools/history-smoke/HistoryRulesSmoke.java",
+      "sha": "07e9659be0334a772155705838943c83ef66a5bf",
+      "bytes": 4151,
+      "sha256": "89667790c70302389c4069d1a184d5f4051022b114f9165f079d4e7cc840fc6d"
+    },
+    {
+      "path": "tools/history-smoke/HistoryArchiveSmoke.java",
+      "sha": "d7cf7efc9a7ad8ab7058361d746e5397fc47bec6",
+      "bytes": 2982,
+      "sha256": "e9efc25eb031b5eb7a793f8b2bc8d84c0142311cab05e9a243dfe998b5aaaf59"
+    },
+    {
+      "path": "tools/history-smoke/ChronicleBlockSmoke.java",
+      "sha": "bbc7125c6b9b0d6ea51a23df53a4ccd0155f5fde",
+      "bytes": 3005,
+      "sha256": "cbc123cd8d3247243f5581a4fe4411570bca96f7d5e4bbca12cc800e32a51943"
+    },
+    {
+      "path": "tools/history-smoke/ChronicleCapacitySmoke.java",
+      "sha": "45eb80069962bc83a70efb6719af84d388e52e3c",
+      "bytes": 3664,
+      "sha256": "75a4f1f78a7cb6da3db294c422dbbbfce819e7eb7e32770c7def77ec4a82c369"
+    },
+    {
+      "path": "tools/history-smoke/ChronicleMigrationSmoke.java",
+      "sha": "5a9f5649a3a4f992cd0406b23531b9c0dcf05bc6",
+      "bytes": 3354,
+      "sha256": "7baaeea6217013d9584c8089b5325204ffbebdc0c3f4e5dcf0e0f07c4ad1f45d"
+    },
+    {
+      "path": "tools/history-smoke/StoryDefenseSmoke.java",
+      "sha": "02348aae2c3ecb2d0e5bd5dc330cfeb425879827",
+      "bytes": 4051,
+      "sha256": "1e56c0ea285e9c52d5cfc186cc27a410eefc282472e93449cf7d3993c1734e7b"
+    },
+    {
+      "path": "tools/history-smoke/HistoryIntegrationSmoke.java",
+      "sha": "106e8939b4d6042c50df68c64cb3afcd0948783d",
+      "bytes": 5063,
+      "sha256": "e5911bfd9d3eff97fec63cc6f2041ade8d53a97b1f513b69d88869b49d08de36"
+    },
+    {
+      "path": "tools/history-smoke/RegionalEraSmoke.java",
+      "sha": "e61ad668cb61aa4211d1611380181e06cbae6613",
+      "bytes": 2701,
+      "sha256": "2b34483b3ff5355c2306e857a13b0c7029ada5e62009297e8be6883267c4f26d"
+    },
+    {
+      "path": "tools/history-smoke/LastTwoSmoke.java",
+      "sha": "7631927a9a5d84ea26d739fd813aad14dc22cfb2",
+      "bytes": 5283,
+      "sha256": "75cd2024a1fd5b076b923a69a65a82f633f7a4f7117a3df26fe3932fcb57789c"
+    },
+    {
+      "path": "tools/history-smoke/CityChronicleSmoke.java",
+      "sha": "db007f1d5863ef32015d6cd9bd972430a6a85715",
+      "bytes": 5106,
+      "sha256": "7464696d83ec6b4c67fc7f01cc54a0966d3bfca5d35ed3cc77dde9c153c130d4"
+    },
+    {
+      "path": "tools/history-smoke/HunterMemorialSmoke.java",
+      "sha": "0bea0771806a80266049c6cd5747e5e8282cdc97",
+      "bytes": 4150,
+      "sha256": "daa99cd6c966345b80e0473b05a46a91dbd1bffe2ca7587f2392979481c060e1"
+    },
+    {
+      "path": "tools/history-smoke/CityWorkSmoke.java",
+      "sha": "4becaceaa3a759913c6b21d3dd934f09683bf5be",
+      "bytes": 4961,
+      "sha256": "15b8769bc39e2d20f4a5fd07bdf90371930a221e9cc7c6b0ca2f7e7acf854541"
+    },
+    {
+      "path": "tools/history-smoke/CityRescueSmoke.java",
+      "sha": "bfdec5d228f499c64137e33342e6ff0fe597fe51",
+      "bytes": 5231,
+      "sha256": "a6d1c5ac9f8f2e2efd8bfaef8ff5ab127bfcc5ba579a3a9efab24a4a3b8b556d"
+    }
+  ],
+  "scope": "Original terminal hosted execution plus exact workflow/checkout binding; no local Java/native execution or reconstructed test output.",
+  "source_scope": "Complete workflow plus all27 Java source arguments of the13 original javac/java smoke programs; all bound to exactc9b tree, without local compilation."
+}

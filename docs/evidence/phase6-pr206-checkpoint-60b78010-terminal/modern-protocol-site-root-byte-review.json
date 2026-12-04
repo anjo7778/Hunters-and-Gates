@@ -1,0 +1,20 @@
+{
+  "modern": {
+    "files": 17,
+    "bytes": 384663,
+    "all_size_sha256_git_verified": true,
+    "zip_archives": 1,
+    "zip_member_crcs": 9
+  },
+  "protocol": {
+    "files": 5,
+    "bytes": 204872,
+    "all_size_sha256_git_verified": true,
+    "zip_archives": 0,
+    "zip_member_crcs": 0
+  },
+  "site_owner": {
+    "files": 5,
+    "all_git_hashes_verified": true
+  }
+}

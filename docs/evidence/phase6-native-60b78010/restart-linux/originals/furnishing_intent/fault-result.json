@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "run": "2827ef50-b5aa-4ea8-ad79-95be927fb5ac",
+  "cut": "furnishing_intent",
+  "stage": "fault",
+  "pid": 2938,
+  "process_started": "2026-12-04T08:51:24.600Z",
+  "started": "2026-12-04T08:51:42.108399032Z",
+  "provider": "sun.nio.fs.LinuxFileSystemProvider",
+  "file_store": "ext4",
+  "os": "Linux",
+  "java": "21.0.13.1",
+  "world": "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/workshop-restart/runs/802e2126-5b28-4df4-bfc7-ea6bbdbea7d0/furnishing_intent/native-world",
+  "boot_time": 0,
+  "native_seed": 606,
+  "checkpoint_observations": [
+    {
+      "tick": 121,
+      "success": true,
+      "owner": "society",
+      "nanos": 527915862
+    }
+  ],
+  "baseline_time": 21,
+  "setup": "Controlled paid original input setup only; subsequent processing uses ordinary native ticks",
+  "baseline_owner_sha256": {
+    "level.dat": "989b558c899f9a744b65c46dbd4f2a4ff4fd295eb71349028b6effd376dfd42b",
+    "data/hunter_society.dat": "ae2e3f0430e8bf09c81dfd2f26a8981994912b2b682b0ff532d27f405a833747",
+    "data/huntersgates_countries.dat": "7c1dab2b62c8a03a582dfac5d47d2fae52ec4d8d9231088b387f71ad609cc0fb",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/37e0499f-b2b8-4f68-afcf-16c176803aa3.dat": "460ec9003bc2011c13ee5be350441498a7c4cc117fb666beae42e325fe0e2b41",
+    "region/r.1367.1367.mca": "f5ebf23374305924fc4e758a42bae047e5a0250053bf66a7a7dcd5ce4ab21b7f",
+    "entities/r.1367.1367.mca": "c2f4c34d8075f1a561ebf991f7cbb34e5be579daabc51f2a6ceb4f736909203e"
+  },
+  "status": "interrupted_at_verified_barrier",
+  "interruption_time": 121,
+  "checkpoint_owner": "society",
+  "halt_code": 73,
+  "graceful_shutdown": false,
+  "fault_owner_sha256": {
+    "level.dat": "989b558c899f9a744b65c46dbd4f2a4ff4fd295eb71349028b6effd376dfd42b",
+    "data/hunter_society.dat": "4ba75d43f8562ae022a524bc4f23f3b4b49b414714593d6f35fcc6b20ad2991d",
+    "data/huntersgates_countries.dat": "7c1dab2b62c8a03a582dfac5d47d2fae52ec4d8d9231088b387f71ad609cc0fb",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/37e0499f-b2b8-4f68-afcf-16c176803aa3.dat": "460ec9003bc2011c13ee5be350441498a7c4cc117fb666beae42e325fe0e2b41",
+    "region/r.1367.1367.mca": "f5ebf23374305924fc4e758a42bae047e5a0250053bf66a7a7dcd5ce4ab21b7f",
+    "entities/r.1367.1367.mca": "c2f4c34d8075f1a561ebf991f7cbb34e5be579daabc51f2a6ceb4f736909203e"
+  },
+  "original_body": "3ae8ee94-264a-4627-acb9-bece78b22d8e",
+  "original_hunter": "3ef627d0-75f4-4de8-bcc7-8b980227a9f8",
+  "original_supplier": "37e0499f-b2b8-4f68-afcf-16c176803aa3",
+  "original_lots": [
+    "832ea16d-3644-4966-9f68-6959d44b1228",
+    "064e2779-f975-4763-869f-6a54ad673518",
+    "b6df90cf-e155-4ac6-88d2-bf17e5468e27"
+  ],
+  "peak_mana": 0,
+  "fault_nbt_sha256": "0f296d04a2bc8d2dfda3876b1ffd07b7e217a5fd5550a8caa26db18f53016177",
+  "reported_at": "2026-12-04T08:51:44.315003779Z"
+}

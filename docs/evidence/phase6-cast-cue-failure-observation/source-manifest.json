@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "same_failed_source_callers": "aeef912c179447fe3463f0b4fd79538a823675fd",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "before": null,
+      "after": {
+        "bytes": 9771,
+        "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+        "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "before": {
+        "bytes": 7318,
+        "git_blob": "5b352c64254a49ffde51794030844b29ea31002a",
+        "sha256": "8de078f119150e9472b39b4fe90ee0efdb6dff9f8a0613dec76525a8bde647d9"
+      },
+      "after": {
+        "bytes": 7780,
+        "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5",
+        "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "before": null,
+      "after": {
+        "bytes": 12170,
+        "git_blob": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e",
+        "sha256": "3ad9443941fedc7a31dbe7a53d1eeadfc22a85f489909d937e97d3e2cbbe6bf9"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "before": {
+        "bytes": 9738,
+        "git_blob": "9caa2177fbb9c47aaf89ad26f395a33473ee749b",
+        "sha256": "42081f123a501de8c3ade49419896e9f1257042f0f793e64b299543d7234e9f9"
+      },
+      "after": {
+        "bytes": 9889,
+        "git_blob": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b",
+        "sha256": "ef8509d196840ae2adc2973ee4c9b79c0bd5571af85c46fe379b15e18e33cc23"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 26206,
+    "git_blob": "808aaabd12b57bc1defa076768c03e09723d8366",
+    "sha256": "183fe5181a8722531634969ec3fdb0f452fe2bd5df69cea081515db5c57333a3"
+  },
+  "scope": "Four gameTest source files only; no production/build/workflow/assertion/schedule/cleanup change. Static only; no JVM or native execution."
+}

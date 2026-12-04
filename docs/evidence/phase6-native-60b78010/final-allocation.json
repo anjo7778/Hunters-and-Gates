@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-04 08:48:50 UTC",
+  "source_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "executed_merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "merge_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+  ],
+  "scope": "Six assigned original jobs only; fresh source. No native local execution or rerun.",
+  "jobs": [
+    {
+      "lane": "core",
+      "run": 47300429954,
+      "job": 144930309373,
+      "terminal_log_attempts": 1,
+      "artifact_downloads": []
+    },
+    {
+      "lane": "native-staff",
+      "run": 47300429954,
+      "job": 144930309679,
+      "terminal_log_attempts": 1,
+      "artifact_downloads": []
+    },
+    {
+      "lane": "preflight-windows",
+      "run": 47300429840,
+      "job": 144930308374,
+      "terminal_log_attempts": 1,
+      "artifact_downloads": []
+    },
+    {
+      "lane": "preflight-linux",
+      "run": 47300429840,
+      "job": 144930308854,
+      "terminal_log_attempts": 1,
+      "artifact_downloads": []
+    },
+    {
+      "lane": "restart-windows",
+      "run": 47300429933,
+      "job": 144930309858,
+      "terminal_log_attempts": 1,
+      "artifact_downloads": []
+    },
+    {
+      "lane": "restart-linux",
+      "run": 47300429933,
+      "job": 144930310455,
+      "terminal_log_attempts": 1,
+      "artifact_downloads": []
+    }
+  ]
+}

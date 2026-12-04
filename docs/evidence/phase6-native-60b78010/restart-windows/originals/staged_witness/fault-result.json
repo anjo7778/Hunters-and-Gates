@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "run": "457d3920-5c66-4b53-9bcc-5915f4a81f6c",
+  "cut": "staged_witness",
+  "stage": "fault",
+  "pid": 2464,
+  "process_started": "2026-12-04T08:53:39.603Z",
+  "started": "2026-12-04T08:54:08.509844200Z",
+  "provider": "sun.nio.fs.WindowsFileSystemProvider",
+  "file_store": "NTFS",
+  "os": "Windows Server 2025",
+  "java": "21.0.13.1",
+  "world": "D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\build\\workshop-restart\\runs\\d3831d4b-7462-4db7-b0fa-b094972df6cc\\staged_witness\\native-world",
+  "boot_time": 0,
+  "native_seed": 606,
+  "checkpoint_observations": [
+    {
+      "tick": 121,
+      "success": true,
+      "owner": "society",
+      "nanos": 354422900
+    },
+    {
+      "tick": 121,
+      "success": true,
+      "owner": "machines",
+      "nanos": 3169000
+    },
+    {
+      "tick": 121,
+      "success": true,
+      "owner": "society",
+      "nanos": 243120500
+    },
+    {
+      "tick": 221,
+      "success": true,
+      "owner": "society",
+      "nanos": 372402400
+    },
+    {
+      "tick": 221,
+      "success": true,
+      "owner": "machines",
+      "nanos": 6193700
+    },
+    {
+      "tick": 221,
+      "success": true,
+      "owner": "machines",
+      "nanos": 3281900
+    },
+    {
+      "tick": 221,
+      "success": true,
+      "owner": "society",
+      "nanos": 357599600
+    },
+    {
+      "tick": 321,
+      "success": true,
+      "owner": "machines",
+      "nanos": 5062900
+    },
+    {
+      "tick": 321,
+      "success": true,
+      "owner": "society",
+      "nanos": 263490600
+    },
+    {
+      "tick": 321,
+      "success": true,
+      "owner": "society",
+      "nanos": 245577300
+    },
+    {
+      "tick": 521,
+      "success": true,
+      "owner": "society",
+      "nanos": 255600300
+    },
+    {
+      "tick": 521,
+      "success": true,
+      "owner": "machines",
+      "nanos": 5854300
+    },
+    {
+      "tick": 521,
+      "success": true,
+      "owner": "machines",
+      "nanos": 2668400
+    },
+    {
+      "tick": 521,
+      "success": true,
+      "owner": "society",
+      "nanos": 269470400
+    },
+    {
+      "tick": 721,
+      "success": true,
+      "owner": "society",
+      "nanos": 224941700
+    },
+    {
+      "tick": 721,
+      "success": true,
+      "owner": "machines",
+      "nanos": 3390700
+    },
+    {
+      "tick": 721,
+      "success": true,
+      "owner": "machines",
+      "nanos": 2245800
+    }
+  ],
+  "baseline_time": 21,
+  "setup": "Controlled paid original input setup only; subsequent processing uses ordinary native ticks",
+  "baseline_owner_sha256": {
+    "level.dat": "4e14ba1d0a44045d3e5271f84fa5ae4f9efe69f1f17cbf36f9de7c9711bedaf5",
+    "data/hunter_society.dat": "373d1353628fb536e5be0de7d93d6a153c36eb40cee3c55587b13b71f6041318",
+    "data/huntersgates_countries.dat": "6ba6541b8afc49eef4cecd204e9055ee521387e0bdcde52cc7ef510e39f524e6",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/0160cd4f-e2d1-4736-80be-fed79b381214.dat": "88217f9013ef31dd0752b67ab77ef853a1487a78eeee395c901216505eff857c",
+    "region/r.1367.1367.mca": "b1d8346c08d9a3b09fbee8594ae05617d59c1e4597b1a0f151d535c4ce229be0",
+    "entities/r.1367.1367.mca": "c6fa9baeca08af59f482dad9014d7097f4d9e6a2aaa26cfc522492742c257fc8"
+  },
+  "status": "interrupted_at_verified_barrier",
+  "interruption_time": 721,
+  "checkpoint_owner": "machines",
+  "halt_code": 73,
+  "graceful_shutdown": false,
+  "fault_owner_sha256": {
+    "level.dat": "4e14ba1d0a44045d3e5271f84fa5ae4f9efe69f1f17cbf36f9de7c9711bedaf5",
+    "data/hunter_society.dat": "329035a98483d15470d608aa55997395791a2f6381ac198233a0fbe1bf5f1146",
+    "data/huntersgates_countries.dat": "6ba6541b8afc49eef4cecd204e9055ee521387e0bdcde52cc7ef510e39f524e6",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/0160cd4f-e2d1-4736-80be-fed79b381214.dat": "88217f9013ef31dd0752b67ab77ef853a1487a78eeee395c901216505eff857c",
+    "region/r.1367.1367.mca": "09e4d47d3f37a67cff705ef0a1d37ef084f1eac409e0e2c158af6b5715a27b90",
+    "entities/r.1367.1367.mca": "c6fa9baeca08af59f482dad9014d7097f4d9e6a2aaa26cfc522492742c257fc8"
+  },
+  "original_body": "8693c543-b084-447c-865f-555c79325275",
+  "original_hunter": "6cda67f5-b5c2-40e2-8ae0-6658364dd9e6",
+  "original_supplier": "0160cd4f-e2d1-4736-80be-fed79b381214",
+  "original_job": "86a77f84-1663-4ad9-b98d-219c9b9fd3fa",
+  "original_lots": [
+    "1bda4893-7972-4f15-9b49-29792d5b08f9",
+    "322a58bf-4daf-4d92-9b36-279b52c42ec2",
+    "547a9cb7-9b88-4fbc-8633-91578524adf0"
+  ],
+  "peak_mana": 320,
+  "fault_nbt_sha256": "700c0629eafda8b1d5e6cd5b2eb1cabd0378a4fe504cb636509cb31d833cbf34",
+  "reported_at": "2026-12-04T08:54:17.897889300Z"
+}

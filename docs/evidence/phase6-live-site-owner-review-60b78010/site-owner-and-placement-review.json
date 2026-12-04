@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "scope": "Static source/pinned-class review of original60b ranked-live-S pre-generation failure; no native re-execution",
+  "source_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "prior2be_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "unchanged_source_blobs": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionLayoutClientProbe.java": "fa53ca734661b79d39818f8523b68d212ccef3ea",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java": "c691188913ee1886b67626a5e4284c365c93e4d1",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialClientProbe.java": "27791cd3e2eb5521e68ea2dda886464a32f0e415",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java": "944440972b00657c7397815847ce51a516b1f6c0",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeUpperGeneratedOreProbe.java": "fb143c8c9e254832564d538acaf97dde419db4a4",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391",
+    "addon/src/main/java/com/huntersandgates/equipment/NativeOreTrial.java": "70bf72d8d66b8e20d2ec1f0bdf746e792dbecbc6"
+  },
+  "pinned_jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/SLR1.3.3.jar",
+    "bytes": 42573194,
+    "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+  },
+  "classes": {
+    "net/solocraft/dungeon/runtime/DungeonSiteAllocator.class": {
+      "bytes": 11018,
+      "sha256": "3b0b6e70be23fa03f7b23b2337d97a7556ae23c48801b57f914ea1cbfc664959"
+    },
+    "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.class": {
+      "bytes": 48149,
+      "sha256": "d06de8162039902b2d4f07af2547fd21500f6bdf25fa45c2ac19398cfdabe833"
+    },
+    "net/solocraft/dungeon/runtime/DungeonInstanceSavedData.class": {
+      "bytes": 16205,
+      "sha256": "6d01818bce7e2d499039ab9bacb000b239eb9600225d7ba63449fec83d46a09d"
+    },
+    "net/solocraft/dungeon/runtime/DungeonTemplatePlacer.class": {
+      "bytes": 9994,
+      "sha256": "bdab1eaf4cc0d6ee4cf0a49005dd4a4761bd8d461911d9720cf7397f074aa1fd"
+    }
+  },
+  "native_s_dimension": {
+    "member": "data/sololeveling/dimension/dungeon_dimension_s.json",
+    "bytes": 356,
+    "sha256": "889f44bbca0c4c99c7492e9f1253def42681e5fe01e8be8ec28ba8665f43ed92",
+    "parsed": {
+      "type": "sololeveling:dungeon_dimension_s",
+      "generator": {
+        "type": "minecraft:flat",
+        "settings": {
+          "biome": "sololeveling:dungeon_biome_s",
+          "features": false,
+          "lakes": false,
+          "layers": [
+            {
+              "block": "minecraft:air",
+              "height": 1
+            }
+          ],
+          "structure_overrides": []
+        }
+      }
+    }
+  },
+  "facts": [
+    {
+      "finding": "Original guard runs after native site claim and original warmup, before that rank generator invocation. Existing failed report gives no selected S site, offending block-entity type or position.",
+      "basis": "NativeOreTrialLiveProbe.beginRank original guard126 before generate129; original client log0574090751a6c7d885765cf1f1651336a1022a61 and failed result peer-owned."
+    },
+    {
+      "finding": "Live A and S use distinct native dimension keys; A cleanup uses its retained own level. No direct same-dimension cleanup overlap is established by immediate A completion.",
+      "basis": "NativeOreTrial.trial and NativeOreTrialLiveProbe.cleanup."
+    },
+    {
+      "finding": "Native site allocation is persisted per dimension and exact UUID owner in overworld SavedData sololeveling_dungeon_sites. Save/load retain Dimension, Owner, Slot. Claim chooses lowest unowned slot and does not inspect blocks or block entities.",
+      "basis": "Pinned DungeonSiteAllocator get/claimSlot/lowestFree/save/load bytecode."
+    },
+    {
+      "finding": "The simple hypothesis that all fixture leases are purely transient and necessarily disappear on save/reopen is inconsistent with the pinned allocator persistence implementation. Actual saved lease records were not recorded for the failing S site.",
+      "basis": "Same pinned allocator; no observed current SavedData dump."
+    },
+    {
+      "finding": "Direct upper generated-ore fixtures leave geometry in the S dimension and retain a distinct owner lease for it. Actual native automatic upper entry also uses S; its test-controlled return clears entrant binding and waits for Society cleanup, without proving block geometry removal.",
+      "basis": "NativeUpperGeneratedOreProbe and NativeExpansionOutcropClientProbe; no overlap with the unrecorded later S claim is established."
+    },
+    {
+      "finding": "The earlier cold D-S fixture clears its own reviewed shell/template envelope to AIR after its synchronous generation result and releases its exact lease. NativeTemplatePlacer.place directly invokes StructureTemplate.placeInWorld and returns its result; no deferred executor call exists in that inspected owner method.",
+      "basis": "NativeOreTrialClientProbe cleanup and pinned DungeonTemplatePlacer.place method code."
+    },
+    {
+      "finding": "Pinned native S dimension uses flat AIR, with features/lakes disabled and no structure overrides. This does not prove the later chosen site is empty after earlier test/native writes.",
+      "basis": "Exact JAR resource included."
+    }
+  ],
+  "limits": [
+    "No offending S block-entity position/type or actual claimed site exists in the original failure record.",
+    "No original S allocator SavedData record, pending block-entity lifecycle trace or post-cleanup asynchronous write was observed.",
+    "The direct synchronous template call does not audit every external mixin, template processor or later level-tick callback.",
+    "No concrete site/cleanup/geometry/authority correction is established; separately reviewed observer9e542ff1 is evidence-only."
+  ],
+  "derived_disassemblies": {
+    "DungeonSiteAllocator.selected-bytecode.txt": {
+      "bytes": 19200,
+      "sha256": "8252e2f97211c0cce7cbfcb855f5853ba870ad7b4b9618b9f300ee671cea12e8"
+    },
+    "DungeonTemplatePlacer.place-bytecode.txt": {
+      "bytes": 7689,
+      "sha256": "693b0ad40a390f9bdd35c0c59518ed3391fbb53aa7aebe812bbf8661ff3ff3c6"
+    },
+    "DungeonRuntimeGenerator.selected-bytecode.txt": {
+      "bytes": 53975,
+      "sha256": "97888032b25e18f40864c0ac99f2f9d0396b50445941cd5c41a251f55f277d68"
+    }
+  }
+}

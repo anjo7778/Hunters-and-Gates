@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "author_static_readiness_observer_review",
+  "base_source": {
+    "commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "size": 21644,
+        "sha": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba",
+        "sha256": "60a9730db00a94d6fb323d5f57972469790f0b4e1a1448169dd4b4f6ea33c49c"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "size": 121626,
+        "sha": "1e7c7b8e40269278b94907bbd6a27a208c4de044",
+        "sha256": "5520c71477a7bf33c61f17a26a64c8705c640c10e39e737d03d1fba42986ba13"
+      }
+    ]
+  },
+  "candidate": {
+    "base": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "size": 16009,
+        "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+        "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "size": 122134,
+        "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+        "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "size": 22079,
+        "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+        "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948"
+      }
+    ],
+    "patch": {
+      "size": 19093,
+      "sha": "ebce8652750511a2e5a6cbeaabee1ed0e524d56b",
+      "sha256": "fbbed2a2a651dd23680fcc22065748a86695944f2c973a42be27c8c5d36cb01c"
+    }
+  },
+  "original_failure": {
+    "source": "aeef912c179447fe3463f0b4fd79538a823675fd",
+    "run": 47288595100,
+    "job": 144891223135,
+    "artifact": 15820991037,
+    "xml_git_blob": "5d1f6af5f360f19ca04e468b3ec0d2547cb6cd7b",
+    "xml_sha256": "ebf40410506f62a41528df592f88bbe3963952c2c9a07f98a12b464a1cd745e0",
+    "cases": [
+      {
+        "testcase": {
+          "classname": "huntersgates:empty",
+          "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+          "time": "1.301"
+        },
+        "failure": {
+          "message": "(-10817982, -60, 11438520) Native recovery fixture entity chunks did not become ready"
+        },
+        "limit_kind": "original false readiness observations; XML time is whole-case wall time"
+      },
+      {
+        "testcase": {
+          "classname": "huntersgates:empty",
+          "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+          "time": "2.085"
+        },
+        "failure": {
+          "message": "(-10817995, -60, 11438558) net.minecraft.gametest.framework.GameTestAssertException: The explicit residence fixture must finish native entity IO and enter ticking status"
+        },
+        "limit_kind": "original false readiness observations; XML time is whole-case wall time"
+      }
+    ],
+    "originals_owned_and_preserved_by": "phase6_ci_audit",
+    "full_log": "One failed retrieval already preserved by original owner; no repeat by this reviewer"
+  },
+  "verified": {
+    "both_original_sources_equal_exact_2be_and_aeef_copies": true,
+    "both_complete_original_files_reconstructed_by_hunk_reversal": true,
+    "all_three_candidate_hashes_checked": true,
+    "no_trailing_whitespace": true,
+    "original_readiness_boolean_evaluations_short_circuit_order_unchanged": true,
+    "original_180_and_240_count_increments_and_failures_unchanged": true,
+    "original_failure_messages_in_finally": true,
+    "no_added_success_path_snapshot_calls": true,
+    "no_native_actor_geometry_or_ticket_setup_changes": true,
+    "no_clock_or_wait_bound_changes": true,
+    "helper_has_no_optional_Society_type_reference": true
+  },
+  "bounds": {
+    "watched_chunks": 64,
+    "each_queue_scan": 256,
+    "tickets_per_chunk": 8,
+    "held_actors": 4,
+    "UTF8_report_bytes": 131072
+  },
+  "artifact_retention": {
+    "canonical_workflow_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    "collector": "Existing always-run modern-native-evidence directory upload",
+    "profile_filenames": "full/without-society, fixture scope and native test-origin coordinates avoid cross-case overwrites",
+    "workflow_changes": false
+  },
+  "limitations": [
+    "Original failure does not identify which readiness constituent failed.",
+    "Later diagnostic reads can observe asynchronous progress after the original failure; original frozen failure still wins.",
+    "Caps and racing reads are explicit; incomplete/unavailable output is not inferred ready.",
+    "Shared storage queues are context, not exact per-chunk ownership or deadlock proof.",
+    "No native execution, Java compilation, timing extension, production correction or acceptance claim."
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "kind": "four_original_auxiliary_gate_handoff",
+  "lanes": [
+    "history",
+    "curios",
+    "currency",
+    "delivery"
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/phase6-history-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-source60b-aux/history/README.md",
+      "bytes": 302,
+      "git_blob": "ba7f5fc71681552e7f883ee7145d1205a6df793e",
+      "sha256": "87f4772cabf0b661881b7253de5f8b46c3807c6efd177ccdafa8cff0dbd53ffd",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-history-60b78010/artifact-list.tool.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/history/artifact-list.tool.json",
+      "bytes": 22,
+      "git_blob": "08944e0f51c515b2a160ffd22abef9ef99fda766",
+      "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-history-60b78010/job.original.log.txt",
+      "local_path": "/dev/shm/phase6-source60b-aux/history/job.original.log.txt",
+      "bytes": 23375,
+      "git_blob": "70e71f7aafd91dde1813e024cebd761a0c93e365",
+      "sha256": "599e9b4b064cf87533bc573b7d86375d0cfc7ae42c0ce6e50acebb9ca047ab5d",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-history-60b78010/receipt.derived.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/history/receipt.derived.json",
+      "bytes": 2659,
+      "git_blob": "57b099a8d1b93e93ab1074c0ecce411d0ef27e1f",
+      "sha256": "891e2986321f1ca1150748fb4b1d6ed9f0382e985c8ff7fe466abff053cf88d6",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-history-60b78010/source-binding.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/history/source-binding.json",
+      "bytes": 7785,
+      "git_blob": "ea76eb0ce5c4a86d31b5615436391ce97def2337",
+      "sha256": "1e6d35e008efc3cdd472fb4348742f8632eda45831fbc3e9eab08add840c6349",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-history-60b78010/terminal-jobs.tool.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/history/terminal-jobs.tool.json",
+      "bytes": 1484,
+      "git_blob": "8c1782b8ce7932dcdc76dab1b174bfecca7c7ce8",
+      "sha256": "3c1d3fd9e4691819f102b2676f2abade32cbae3490f47d4ef8e8a471818e347a",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-history-60b78010/terminal-run.api.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/history/terminal-run.api.json",
+      "bytes": 13688,
+      "git_blob": "02dc6d3299ee8803bddadaa06f8739e2f2c3d4ec",
+      "sha256": "32ce360e0535abbcc09f4cdf53eaa076f0648ca9e382152a3f9aa038bed317bf",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-history-60b78010/workflow.original.yml",
+      "local_path": "/dev/shm/phase6-source60b-aux/history/workflow.original.yml",
+      "bytes": 3293,
+      "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-curios-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-source60b-aux/curios/README.md",
+      "bytes": 301,
+      "git_blob": "33b071a497b0a48019f5801ec6090ec80298fbe4",
+      "sha256": "f13f32c3ba263f0d7bfa433b134bfbeb58e5b4d82aefb9bb433849385ff8e098",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-curios-60b78010/artifact-list.tool.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/curios/artifact-list.tool.json",
+      "bytes": 22,
+      "git_blob": "08944e0f51c515b2a160ffd22abef9ef99fda766",
+      "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-curios-60b78010/job.original.log.txt",
+      "local_path": "/dev/shm/phase6-source60b-aux/curios/job.original.log.txt",
+      "bytes": 9057,
+      "git_blob": "af64bbbf302d349e37699acece843ecd73c6ff55",
+      "sha256": "00bc63e7aea75041387aa12b4f3cd853d5e87c0ce58b18173f9098e8123fe84e",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-curios-60b78010/receipt.derived.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/curios/receipt.derived.json",
+      "bytes": 1898,
+      "git_blob": "d7bf12c765c1cf3c2c2f8cce5fc6d3ec8a1d9677",
+      "sha256": "308b5d6b8140942862cfe57f47082dfe778f2765e5ddb059edc73eac881eb72f",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-curios-60b78010/source-binding.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/curios/source-binding.json",
+      "bytes": 787,
+      "git_blob": "792ea5477788c35af893ae62c0499ff2c49e5d0f",
+      "sha256": "2852c4f1f8241bf8257b9d54a5a734fea7fa7e6ca0d2cf7a7561782bcfb4dca6",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-curios-60b78010/terminal-jobs.tool.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/curios/terminal-jobs.tool.json",
+      "bytes": 689,
+      "git_blob": "4612e2e6dd190879fe4c3e1bf0e327613d38479d",
+      "sha256": "b7a4177b22b98a9d543cbcf107a8f832e5d6161fe3c32575a02f325c03ea35bc",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-curios-60b78010/terminal-run.api.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/curios/terminal-run.api.json",
+      "bytes": 13696,
+      "git_blob": "51556107e6cc2d42dc0571ccf6d3db7a1791de44",
+      "sha256": "b00ed4200480bdce0024ee1e3d5d9621a04c7d78263615eaa3179fe4396b1cd2",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-curios-60b78010/workflow.original.yml",
+      "local_path": "/dev/shm/phase6-source60b-aux/curios/workflow.original.yml",
+      "bytes": 2769,
+      "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-currency-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-source60b-aux/currency/README.md",
+      "bytes": 303,
+      "git_blob": "ddd025b674e6ea55c663b1f0eef733f4d64dc09a",
+      "sha256": "3b2ccfe2ae29ed5575722af95519014f98cf47d6a508f0a6206b0770848ddc35",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-currency-60b78010/artifact-list.tool.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/currency/artifact-list.tool.json",
+      "bytes": 22,
+      "git_blob": "08944e0f51c515b2a160ffd22abef9ef99fda766",
+      "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-currency-60b78010/job.original.log.txt",
+      "local_path": "/dev/shm/phase6-source60b-aux/currency/job.original.log.txt",
+      "bytes": 219737,
+      "git_blob": "fe206110d7ef2e6ae45383aa3534bba7ccaa8292",
+      "sha256": "bc389c8f51e61c058ffd505bbf60deae2c19253ca623205deccd34cac6bcc007",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-currency-60b78010/receipt.derived.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/currency/receipt.derived.json",
+      "bytes": 1086,
+      "git_blob": "2eb11957b69737485afd977378d3122e6186b8bd",
+      "sha256": "37ea3961565473d9bc74b7f367b0215ae9db3e8f2a17a844c124a0b244a1f8e4",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-currency-60b78010/source-binding.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/currency/source-binding.json",
+      "bytes": 5081,
+      "git_blob": "04071b0fe2567ad8080d1a390340ba6bb70527b8",
+      "sha256": "54cee07595ad83a2cb813f0c118339e04fdb010014b9b57f80ec6bdab7caf4dd",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-currency-60b78010/terminal-jobs.tool.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/currency/terminal-jobs.tool.json",
+      "bytes": 2241,
+      "git_blob": "312c3a1b2f24a957986ac39a34c2a0188d707d9c",
+      "sha256": "f56159e176b785e049edc83896d5b62e2ee62ad4daff629a180fecd79c986b64",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-currency-60b78010/terminal-run.api.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/currency/terminal-run.api.json",
+      "bytes": 13695,
+      "git_blob": "1af84e85ed31834f87c1318f4b8c19c7a9526d7e",
+      "sha256": "9b706f5194c24bb9cee03f9ee7803e00bb3242f16d429ae6a4afee6777272730",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-currency-60b78010/workflow.original.yml",
+      "local_path": "/dev/shm/phase6-source60b-aux/currency/workflow.original.yml",
+      "bytes": 1592,
+      "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-delivery-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-source60b-aux/delivery/README.md",
+      "bytes": 303,
+      "git_blob": "d161183699891c64e7e26f266c476ac33dff8c42",
+      "sha256": "df0f3591d67acfa0ee18afa6883fa50fa1fde4402cd8191eb89cf43515a1cc84",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-delivery-60b78010/artifact-list.tool.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/delivery/artifact-list.tool.json",
+      "bytes": 22,
+      "git_blob": "08944e0f51c515b2a160ffd22abef9ef99fda766",
+      "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-delivery-60b78010/job.original.log.txt",
+      "local_path": "/dev/shm/phase6-source60b-aux/delivery/job.original.log.txt",
+      "bytes": 50094,
+      "git_blob": "640c1996687abeb17a2193fee091852f55e9dc2b",
+      "sha256": "01d51ac135e429323da6784c26a7f61ea06cf383acb1fd9b0eefcd106b14c131",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-delivery-60b78010/receipt.derived.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/delivery/receipt.derived.json",
+      "bytes": 1947,
+      "git_blob": "74d38e47a2f3d4428c9717c452fcc813fbb49291",
+      "sha256": "5654808b597568e43a181e551c64fe23ca042b15fc216923a8651c5fe0c1c950",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-delivery-60b78010/source-binding.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/delivery/source-binding.json",
+      "bytes": 3260,
+      "git_blob": "b711c6ffd5bb84d680fdb5cc6816bba63e6641d8",
+      "sha256": "570c4f441298f49650941e4552d74d8b33d16bc06faa63162b37f4755f718687",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-delivery-60b78010/terminal-jobs.tool.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/delivery/terminal-jobs.tool.json",
+      "bytes": 1894,
+      "git_blob": "87ba95d3a59eca932382297d992205ae8a32f7dd",
+      "sha256": "f3ee8dd40ccf60b8ef74f17612d678eafca7bab91fedf7eaa5d8c8d34c364898",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-delivery-60b78010/terminal-run.api.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/delivery/terminal-run.api.json",
+      "bytes": 13694,
+      "git_blob": "bc72c6f7dc89f2f8ce77e16f227797183696e854",
+      "sha256": "3f60ae426fd51704409e741341e1876c1296eca02c87c129c2eff1c15ec2c4d8",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-delivery-60b78010/workflow.original.yml",
+      "local_path": "/dev/shm/phase6-source60b-aux/delivery/workflow.original.yml",
+      "bytes": 6967,
+      "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+      "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+      "actually_uploaded": true
+    }
+  ],
+  "total_bytes": 403765,
+  "tree_elements_blob": "b31b70c70930d07702d155f74d30a9b8e8830159",
+  "limits": [
+    "All four exact original hosted executions passed; no rerun or local JVM/native execution.",
+    "History standalone models, Curios dependency signatures and the one optional currency case retain their individual scope.",
+    "Windows delivery targets the unchanged published alpha.1 pack; it is not alpha.2 delivery acceptance."
+  ]
+}

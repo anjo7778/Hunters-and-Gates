@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "current_60b_modern_native_original_evidence_handoff",
+  "prefix": "docs/evidence/phase6-current-native-modern-60b78010",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "executed_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "run": 47300429954,
+  "job": 144930310317,
+  "artifact": 15826330665,
+  "files": [
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/original.zip",
+      "path": "original.zip",
+      "bytes": 50236,
+      "sha256": "7bd9eee078873a008137ed972bf1ebcd84327b4da9687b372356dc6b2d5d754e",
+      "sha": "70f4baa5baba7614acd005e2ff905e5f0f5b1aa4",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/artifact-api.json",
+      "path": "artifact-api.json",
+      "bytes": 819,
+      "sha256": "188204de77b2af7c6c2d18690d2df635afa01c53b5ef235538b7f7a97a52b6d9",
+      "sha": "d17f8afadd33333935b6b2891ded3b72322a2664",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/terminal-job-api.json",
+      "path": "terminal-job-api.json",
+      "bytes": 4963,
+      "sha256": "e823104c50da53eb0118ba6355858595b915433ad2dada158f8bbcce991228dd",
+      "sha": "3d4bfa9bf6b87cbfd51d1a90932a380578c9c6df",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/original-log-tool-response.json",
+      "path": "original-log-tool-response.json",
+      "bytes": 266,
+      "sha256": "d712fe24686aa91bb4590adb77d38d1f4ad09fb7a6f96074e36f01d1d619c63c",
+      "sha": "62b332c9db3c37123ca65d77d76cd25e84c17795",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/archive-manifest.json",
+      "path": "archive-manifest.json",
+      "bytes": 4293,
+      "sha256": "2e5dfe0756449221896999f3e367976c20277497657943acb9f01850c00b360c",
+      "sha": "0ecf45ab86b94696795f4492d75fa0ac2deb60b6",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/canonical-native-modern-job.yml",
+      "path": "canonical-native-modern-job.yml",
+      "bytes": 7058,
+      "sha256": "440ebc5b01a009f7726b9ab15996b1c9aa40fbee94237bcfe71e40ea5f3dc790",
+      "sha": "0b71737b02179c92f2bdd22acaff997a67652e32",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/audit_originals.py",
+      "path": "audit_originals.py",
+      "bytes": 10360,
+      "sha256": "d212c089e54203561af2d0ddb0cd32dc477d1dda910e2638c75e1abf34ca9a8b",
+      "sha": "07ead1d8782bcd84602fdc5a8886b338b0ad643a",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/independent-review.json",
+      "path": "independent-review.json",
+      "bytes": 21623,
+      "sha256": "a7d26becc297343af5bfd36bbc3ea0303bb3459b1741519fa52fe0f89efe48f1",
+      "sha": "d053e0090a8304afc7797dea4471f2c109a7d736",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/originals/full-coarse-survey-cost.json",
+      "path": "originals/full-coarse-survey-cost.json",
+      "bytes": 1069,
+      "sha256": "d325e778c126b0a63b3e5076e76b2298ab71430f7833431344d8f3ebd4659b67",
+      "sha": "55a462d092814fb23a6ed003158c8bbda3d4b3c6",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/originals/full-native.xml",
+      "path": "originals/full-native.xml",
+      "bytes": 133155,
+      "sha256": "044feafc2a8d0092d49d8faa21850575a949c3dda750f8a058e37390c2b13b2b",
+      "sha": "c1eec63badb2d21cd01685b21454557993e194df",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/originals/full-terrain-cost.json",
+      "path": "originals/full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "0a8912a5378e9cd0bf03d1dc3ef5b0e84f839b45bf73999a804c5ddf36bc6b66",
+      "sha": "95894d9048907c151298540a98acfdd0c2f53d59",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/originals/full-weapon-funds-observations.log",
+      "path": "originals/full-weapon-funds-observations.log",
+      "bytes": 65086,
+      "sha256": "0d1714b677f84dd7664da0cce18ef6aa868c4a246d7cba6772b0cb9a500eed6e",
+      "sha": "f6f2b3ea130574a876dd4824adaa194283f7daa2",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/originals/source.json",
+      "path": "originals/source.json",
+      "bytes": 167,
+      "sha256": "8a749e6acdebecb427af0df3d005543fdbe8b00409841a5c8a4b2ea200037491",
+      "sha": "1257f5d46950ad71cedd1fcbee9eb9315cac5f5e",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/originals/weapon-funds-retention.json",
+      "path": "originals/weapon-funds-retention.json",
+      "bytes": 1318,
+      "sha256": "1d513d8416dbf4b9c82e88b25be078fbc715cfc532c9a724159a2eb53e29d111",
+      "sha": "5e810773f8e287c10c3cfe00a603fe40c394e901",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/originals/without-society-coarse-survey-cost.json",
+      "path": "originals/without-society-coarse-survey-cost.json",
+      "bytes": 1067,
+      "sha256": "d9b44bf81d3aaae25eae7e9b79e4de7b6f238dcb477bd7c7189d1d4d91ce2660",
+      "sha": "e92a9968898ba5f4cd1b09b84298ae3125e5197e",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/originals/without-society-terrain-cost.json",
+      "path": "originals/without-society-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "6d994b02520cd69083676798088f1c0850e3c08de6447606ec903d297e779996",
+      "sha": "af3833a4a4db78835ded4a8612bcc5eb1528852d",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-ci-modern-60b78010/originals/without-society.xml",
+      "path": "originals/without-society.xml",
+      "bytes": 82581,
+      "sha256": "03f8410a57133def2b25f142e543ee246dc6dab86ad6386ee113e03d6da8d1f8",
+      "sha": "2aabbb5aca3573c8732cca476a7038f38604abc9",
+      "uploaded": true
+    }
+  ],
+  "total_bytes": 384663,
+  "tree_elements_blob": "9fe6a1791fd98893283a2944297352193159c8ac",
+  "original_log": "One original terminal log request returned Transport closed; exact response retained; no repeat.",
+  "result": {
+    "hosted_job": "success",
+    "full_xml_records": 1111,
+    "full_unique_pairs": 1102,
+    "without_society_xml_records": 681,
+    "without_society_unique_pairs": 672,
+    "bad_nodes": 0,
+    "all_original_crcs": 9,
+    "complete_funds_records": 21
+  },
+  "limits": [
+    "Independent Git source checks are separate from original compiled-byte verification; this archive has only source.json, not a per-file source manifest/classes.",
+    "Successful current execution does not establish causes of prior failures.",
+    "No local native/JVM run or source/ref mutation."
+  ]
+}

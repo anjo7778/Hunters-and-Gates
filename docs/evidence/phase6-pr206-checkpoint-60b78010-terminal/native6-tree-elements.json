@@ -1,0 +1,764 @@
+[
+  {
+    "path": "docs/evidence/phase6-native-60b78010/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6edf3d878c09ea8eb9c78d20d988588ac0bf3cf6"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/audit_native_receipts.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "72781eae5638a2a0daef154f142ecd8541972bb1"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/archive-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5699bbe2d09917ed5ed464f008ba21380f5b7a15"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/collection-observation.scrubbed.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5bfb9f3626c770e202d5a28f847dbd1d750eb004"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4847749af64a077350fdac71b0401bd929fa65d6"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/original-log-tool-response.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "62b332c9db3c37123ca65d77d76cd25e84c17795"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "964b8606f3c3b2a0614ffef2653e6778e06a4561"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/family-evidence-without-society.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2797e72a1e852285a6681f984f2122fe5f34184e"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/family-evidence.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3bc47cb829481c8dfcd4a60754f135502ec0ce53"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/gametest-without-society/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8d89c69f3c1760918cff1cc4b8182413d74ae3c4"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/gametest-world/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "96896c10266cea6b44ceaf48eea782d3b244df31"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/god-acquisition/evidence.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8df54564a2e111ef406b3b55403d83df468fa269"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/god-acquisition/fresh-world.marker",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cc3c7ec79081074cf389ef91290b243001ca36d4"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/god-acquisition/native.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6cf3de0aeb9e55fc47e74e1c2c455d9d567ed4ef"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/god-acquisition/result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2230bf9eb9c704094ebc522c9bcc6f04ba33c43a"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/npc-aegis-acquisition/evidence.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3095d9e5da9003c6b48b3c5d88d69fed53836e49"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/npc-aegis-acquisition/fresh-world.marker",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "72b3c2b5063253ee1047f13f796848cdb2e2fd64"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/npc-aegis-acquisition/latest.scrubbed.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8b6200049688d82482a9140cd79e59a0af557890"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/npc-aegis-acquisition/native.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cfdfb8e3f1e3e0cf3a575cdd892f771c856c43d9"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/npc-aegis-acquisition/result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ca3babe1dbc78ed6fa212fb4b1e19522ac927dcb"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/core/originals/result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "23517363da1b42e529d93a0af1dd8dbfc09b3548"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/final-allocation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fa7acd8ce113cc8c4bd538c98e135f47204a9b7c"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/head-original-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d6df0254d99f9e6f3bbedd1e50ae0f2d866f9009"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/merge-original-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "82ae3c73e279b4087720547c8ea3815b20293657"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/powers-terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4e7c362f221f1a377060c268eda5326fb82172ae"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/archive-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "89cf0af48b2cab48bbcf913d69de42f91429fd17"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/collection-observation.scrubbed.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f434304e91f2bf5dfbbd92598986cdfab1e93b9c"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/independent-acquisition-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7a4f4c101163e7b49c2a7d368aa28565b4c0b886"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/independent-workshop-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "97dceae2fbc7404ee42ea5e0ac45cdc607920fa1"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "610d1f539945d6d74402884d49fef0cd15de3924"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "05c8c1e4a3c46751a40aebc63513835c5d1aacbe"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/donor-callback-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e78b8207439105aad5d320872190e3c79965f6be"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/god-acquisition/evidence.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c2f04781218288b0cb85e06c4ed779c72cc8dbfc"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/god-acquisition/fresh-world.marker",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "02dbf1cb356f856a169d8fd2bf5ac0f737854ec6"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/god-acquisition/native.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e21796ad28acf3fe19d629b3e14e67d70bc28c71"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/god-acquisition/result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "606ba35e2c431878c2fa4d215c6f15d76a8e75f6"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/native.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "123c2b6164d5aa4c14b26e44a95509dd30456b73"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/npc-aegis-acquisition/evidence.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d00bada74d4623cdada742761aece4ac9e3a800d"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/npc-aegis-acquisition/fresh-world.marker",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5383e2f454bd8391d214f8171ccb995ca532d33c"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/npc-aegis-acquisition/latest.scrubbed.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c7621a098021c49033ced21e3743051e5312fdd4"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/npc-aegis-acquisition/native.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "636d949b11fed355ece22062dc6ea0144eb482d6"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/npc-aegis-acquisition/result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fc8e3f0ed1589f085fdc77257b74a2d182741c6f"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-linux/originals/result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ccf6aa01bfefb9f3a1d2fba131a16e271a6db795"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2a4cced2881e3d0a01ace66e304b6411b4201d14"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/archive-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3a1399e5cd7c3595889f6ffa47f40a535dfc4b45"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/collection-observation.scrubbed.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2599fe813c5f470a422361ac73b203a90e7df5aa"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/independent-acquisition-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a59f6eca7946780966ed0ca30f4c2778004924fb"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/independent-workshop-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5adc0d68baa84aea8ba576dd3db05ebafebdd0d5"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b7c6aa551582edf4bb481b07dd7af772c7f116bd"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "632ff190d5ca9519c300e4bf3a5a6b7dd4887f45"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5bf5b725257c64a8f55d62e6db9b270dd1f30c00"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "85cab047ef00c57e68e2c5f9c03cff09bd253a7e"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "275d5c2f09e5820c02b1f27ef23341bb588bacc0"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/originals/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "05e4a6a5669c9da2304d68f7d24e27bae85e4648"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/originals/npc-aegis-acquisition/evidence.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8e4943d59857af4ab43441825aa9e66f2a4cd3e1"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/originals/npc-aegis-acquisition/fresh-world.marker",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b8457e9ac0c8bca620c3cc5e275c5c1472bd66b3"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/originals/npc-aegis-acquisition/latest.scrubbed.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0186d3f04a6916637b406e2cc366e7f183f8180f"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/originals/npc-aegis-acquisition/native.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6acb13bd2b685f766249d412637d447927547c7b"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/originals/npc-aegis-acquisition/result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f7695a19f6e83281e0e5ebbdb9a3b8890c4e6995"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/preflight-windows/originals/qualification.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f9d81385fc17f37a3e3d5f533e3f388d9ef83a7a"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/qualification-summary.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9f6aa292bc1481260f661c1ee5d2152db272927c"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/recover_artifact.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8ffb10d916acfafd475b068666946d4a2e966700"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/archive-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ee7729f6e290e2bea25afff33da065a29fb9e868"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3890d6f0168f47ac340e05305847f04d52ced24d"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "befd513d989fe864da75464df18aa0430daac795"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/capture_witness/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9626dbc0578b60d89b0f530bc3eb8e4bef47cf48"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/capture_witness/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "15d6389e844506dff329be9bde6412f6e54a3f41"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/capture_witness/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "807c1c2f5c6d8cea5dab9a52ba528a5ebc726609"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/collecting_intent/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "193ef5d407f954b601f6cbb99c0d684ede4dd6aa"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/collecting_intent/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "508144f570b7064231d8c2a176824acf38978e89"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/collecting_intent/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c4b296877599ec3ab4fe32f7169badfa1976e11a"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/fuel_witness/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9add1ac2742a639dfdf49394cda24fb4962cff59"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/fuel_witness/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3205d91e602e7b5cd4f030192497834b0ac0da19"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/fuel_witness/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2adb076d430bb5fa70b1a0a8caad2ffd6bd786a2"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/furnishing_intent/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9c74db335168fc451a399e734d9cc8b22b4157f1"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/furnishing_intent/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b86a2d4259a104d3f3603a6e7b35d3440ed4462f"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/furnishing_intent/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "895b63339c2424d4b8717c8be9fb16efd79d06db"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/host-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "96b6eea4933fe3ba78a4b2d2ce3244514b294f79"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/prepared-source.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dd232a51a7802b65b8faca6b4a7e85946865aab0"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/qualification.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b07e6ed6948b887956e65e7630bca4f68fb93bc9"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/released_markers/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a27f6390bcfb32d803af60326fc5ee58d1a2b926"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/released_markers/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2a2ad6c75b87b7f38bdb44b3378308f8ef1f52e0"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/released_markers/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "85a68ef379ebc316c7fed2dccbce0b275027f318"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/staged_witness/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "637d0832553f9a3969c2e141ecf2c9827b6a7b33"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/staged_witness/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5d7ea633a3bf2b30cf47c7e3911eff6ecb4207dc"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/staged_witness/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "15b636995be1f94d2299d2789398994d3bacfec2"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-linux/originals/verified-provider.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b07e6ed6948b887956e65e7630bca4f68fb93bc9"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a88873e9aeba9f6623e1b0f80f57f69bc119afc2"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/archive-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f4d0524d7d6486518ddf77a8a6a5fa4fedf95b3e"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8d2aef1c494e2fcd67bd363a039fe37f8133703c"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7983933519b48a217cc4f991bcc3d8a0c4969cbc"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/capture_witness/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c3bb9f6a3c70a8d714fcef0af5ac601d67be6f50"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/capture_witness/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d5774264ada9eb58d182587a14a203d2938a8b93"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/capture_witness/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3c7cd1c9b5ca135ad4afad20797f1cfe83272e4a"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/collecting_intent/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0984925d0155c9c68fb04ce1bffdffdedf8d1207"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/collecting_intent/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d537c744443a0bc644e777709ce72e2c234ae4f2"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/collecting_intent/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6599560d3d2ffd116570424b6f819376efe78e02"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/fuel_witness/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "af9c0f8595cb8256f53dca204595d62abcce8ed8"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/fuel_witness/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a7e5c92aafdd2d48ffffc2d35e78491d8ef29376"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/fuel_witness/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "91f78926cd7294c6b6640eb4e13b72f8348802c7"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/furnishing_intent/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "071497c6a750d1265a601366b3ce6adc710834cd"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/furnishing_intent/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b0a0bdbaf4e216ef9462225a9c11d1c63fd62267"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/furnishing_intent/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f0f417b76b2befe33d4c3738b52ce11cac34d715"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/host-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3d0e804e5c27e2fc59077f204e8b1ea709cb078b"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/prepared-source.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6efa8609b4e6a7740b17faeeda2a76a79e9f9542"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/qualification.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "16562c02349d54d9e105f442547bada2cbee5215"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/released_markers/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "875c19b9d23304bdbfdcceea3a2c53f7539daa56"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/released_markers/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "24e7c267ead91259f1687ba0466eb0a055fd0f04"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/released_markers/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ef6913873701adf79e513d119b840da54490e4ff"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/staged_witness/fault-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ae9ef5ee83074fd85e1d7661e1d72a3187b396bd"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/staged_witness/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "693184d774b9c87319d9cb039187bfddf3971836"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/staged_witness/resume-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "051c34fb860aa5db1f4711a0c09939e4c383c111"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/restart-windows/originals/verified-provider.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "864a605c02f995c6be0ef1714e763d9ed880f1a9"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/archive-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ec0ecc0f9945adcfa36aad16a7b6f7610411cf9d"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "84d2f287800d4c33e5dbb7d3db9e5fac0e7f29d4"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7e266b2bfc4ce99640b269e0a30ccb02fd77a182"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8e21df8e134aa68cae5084bfbbaab146d0dfbe05"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/originals/MIGRATION_STAGE.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b2aeb049e4c06502ed0613e0e22ea52f88b6cc3d"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/originals/WUKONG-ASSET-PROVENANCE.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2f70d567c02ee486dbd1c4fbae6b89c32faba694"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/originals/client-evidence/result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7931fccd070dc779f653894e327ade91b70335ed"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/originals/client-evidence/staff_dodge.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "515f48c25cb9c84ca0383cdfb3453a59c479044a"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/originals/client-evidence/staff_heavy_scaled.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f55d83655ff63741cb5634d1fe0a6e80d47e2a57"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/originals/client-evidence/staff_idle.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f0b553e9a0e71eb8a0d456473239b6ce926c29df"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/originals/gametest-results.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "870b2307fc385eb25e1de1f7e99a05479dc600f0"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/originals/native-results.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fe55c570c0228e711bc8269153575566c86c0395"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/selected-frame-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c4938a7c55826729c45003c4418a9686c6f114b4"
+  },
+  {
+    "path": "docs/evidence/phase6-native-60b78010/staff/strict-rendered-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9a02223d456b23b12a456816920e011ca833de15"
+  }
+]

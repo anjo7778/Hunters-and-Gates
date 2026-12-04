@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "source_identity": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "seed": 3,
+  "original_checks": 467,
+  "strict_original_verifier": "verify_city_terrain_audit.verify",
+  "unchanged_verifier_inputs": 22,
+  "two_fresh_normal_worlds": true,
+  "reversed_region_order": true,
+  "matching_full_height_chunks": 98,
+  "explicit_FULL_requests": 196,
+  "original_screenshots": 6,
+  "full_native_block_hash_count_metadata_and_survey_comparison_passed": true,
+  "replay_seconds": 2.7450499379920075,
+  "new_native_execution": false
+}

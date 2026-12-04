@@ -1,0 +1,320 @@
+net/solocraft/dungeon/runtime/DungeonSiteAllocator.get(Lnet/minecraft/server/level/ServerLevel;)Lnet/solocraft/dungeon/runtime/DungeonSiteAllocator; code_sha256=4f64482c73be8f500a738fc4a5e9e4b8b4587b8e57b27d18475888d94e3a43ba bytes=22
+   0 aload_0                       
+   1 invokevirtual    0010         net/minecraft/server/level/ServerLevel.getServer:()Lnet/minecraft/server/MinecraftServer;
+   4 invokevirtual    0016         net/minecraft/server/MinecraftServer.overworld:()Lnet/minecraft/server/level/ServerLevel;
+   7 invokevirtual    001c         net/minecraft/server/level/ServerLevel.getDataStorage:()Lnet/minecraft/world/level/storage/DimensionDataStorage;
+  10 getstatic        0020         net/solocraft/dungeon/runtime/DungeonSiteAllocator.FACTORY:Lnet/minecraft/world/level/saveddata/SavedData$Factory;
+  13 ldc              24           sololeveling_dungeon_sites
+  15 invokevirtual    0026         net/minecraft/world/level/storage/DimensionDataStorage.computeIfAbsent:(Lnet/minecraft/world/level/saveddata/SavedData$Factory;Ljava/lang/String;)Lnet/minecraft/world/level/saveddata/SavedData;
+  18 checkcast        0001         net/solocraft/dungeon/runtime/DungeonSiteAllocator
+  21 areturn                       
+net/solocraft/dungeon/runtime/DungeonSiteAllocator.claim(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceKey;Ljava/util/UUID;)Lnet/minecraft/core/BlockPos; code_sha256=b5437b5febe9fb8bbeae8399a3dac25d7bdc86a4ef65d8bbada7b848807b67f2 bytes=10
+   0 aload_0                       
+   1 aload_1                       
+   2 invokestatic     002c         net/solocraft/dungeon/runtime/DungeonSiteAllocator.key:(Lnet/minecraft/resources/ResourceKey;)Ljava/lang/String;
+   5 aload_2                       
+   6 invokestatic     0030         net/solocraft/dungeon/runtime/DungeonSiteAllocator.claim:(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;Ljava/util/UUID;)Lnet/minecraft/core/BlockPos;
+   9 areturn                       
+net/solocraft/dungeon/runtime/DungeonSiteAllocator.claim(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;Ljava/util/UUID;)Lnet/minecraft/core/BlockPos; code_sha256=37fff530dff1286aa7d780877d3ccb69ed6ac1a3f614c2c8fdc48239d39cb181 bytes=13
+   0 aload_0                       
+   1 invokestatic     0034         net/solocraft/dungeon/runtime/DungeonSiteAllocator.get:(Lnet/minecraft/server/level/ServerLevel;)Lnet/solocraft/dungeon/runtime/DungeonSiteAllocator;
+   4 aload_1                       
+   5 aload_2                       
+   6 invokevirtual    0038         net/solocraft/dungeon/runtime/DungeonSiteAllocator.claimSlot:(Ljava/lang/String;Ljava/util/UUID;)I
+   9 invokestatic     003c         net/solocraft/dungeon/runtime/DungeonSiteAllocator.siteFor:(I)Lnet/minecraft/core/BlockPos;
+  12 areturn                       
+net/solocraft/dungeon/runtime/DungeonSiteAllocator.siteFor(I)Lnet/minecraft/core/BlockPos; code_sha256=8e5d00f000ceb528deb6021153de3d2ecf4bc4c97bab9c3ac5571dc15876ed01 bytes=42
+   0 iload_0                       
+   1 sipush           1000         
+   4 invokestatic     004c         java/lang/Math.floorMod:(II)I
+   7 istore_1                      
+   8 new              0052         net/minecraft/core/BlockPos
+  11 dup                           
+  12 sipush           1000         
+  15 iload_1                       
+  16 bipush           40           
+  18 irem                          
+  19 sipush           0800         
+  22 imul                          
+  23 iadd                          
+  24 bipush           60           
+  26 sipush           1000         
+  29 iload_1                       
+  30 bipush           40           
+  32 idiv                          
+  33 sipush           0800         
+  36 imul                          
+  37 iadd                          
+  38 invokespecial    0054         net/minecraft/core/BlockPos.<init>:(III)V
+  41 areturn                       
+net/solocraft/dungeon/runtime/DungeonSiteAllocator.claimSlot(Ljava/lang/String;Ljava/util/UUID;)I code_sha256=58212592b47f1ea966c35c179d807be99c9caed9a0ec94a9bde3232f7ae8f2e0 bytes=68
+   0 aload_0                       
+   1 getfield         000c         net/solocraft/dungeon/runtime/DungeonSiteAllocator.sites:Ljava/util/Map;
+   4 aload_1                       
+   5 invokedynamic    00800000     (18, 0, 129)
+  10 invokeinterface  00840300     java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+  15 checkcast        0085         java/util/Map
+  18 astore_3                      
+  19 aload_3                       
+  20 aload_2                       
+  21 invokeinterface  00890200     java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+  26 checkcast        008c         java/lang/Integer
+  29 astore           04           
+  31 aload            04           
+  33 ifnull           0009         target=42
+  36 aload            04           
+  38 invokevirtual    008e         java/lang/Integer.intValue:()I
+  41 ireturn                       
+  42 aload_3                       
+  43 invokestatic     0091         net/solocraft/dungeon/runtime/DungeonSiteAllocator.lowestFree:(Ljava/util/Map;)I
+  46 istore           05           
+  48 aload_3                       
+  49 aload_2                       
+  50 iload            05           
+  52 invokestatic     0095         java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+  55 invokeinterface  00990300     java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  60 pop                           
+  61 aload_0                       
+  62 invokevirtual    009d         net/solocraft/dungeon/runtime/DungeonSiteAllocator.setDirty:()V
+  65 iload            05           
+  67 ireturn                       
+net/solocraft/dungeon/runtime/DungeonSiteAllocator.lowestFree(Ljava/util/Map;)I code_sha256=027d211483397c6c872122e6dc1316add3f05671fecd5d67eed67b2f46a7aa08 bytes=122
+   0 sipush           1000         
+   3 0xbc             04           
+   5 astore_1                      
+   6 aload_0                       
+   7 invokeinterface  00a00100     java/util/Map.values:()Ljava/util/Collection;
+  12 invokeinterface  00a40100     java/util/Collection.iterator:()Ljava/util/Iterator;
+  17 astore_2                      
+  18 aload_2                       
+  19 invokeinterface  00aa0100     java/util/Iterator.hasNext:()Z
+  24 ifeq             0022         target=58
+  27 aload_2                       
+  28 invokeinterface  00af0100     java/util/Iterator.next:()Ljava/lang/Object;
+  33 checkcast        008c         java/lang/Integer
+  36 invokevirtual    008e         java/lang/Integer.intValue:()I
+  39 istore_3                      
+  40 iload_3                       
+  41 iflt             000e         target=55
+  44 iload_3                       
+  45 sipush           1000         
+  48 0xa2             0007         target=55
+  51 aload_1                       
+  52 iload_3                       
+  53 iconst_1                      
+  54 0x54                          
+  55 goto             ffdb         target=18
+  58 iconst_0                      
+  59 istore_2                      
+  60 iload_2                       
+  61 sipush           1000         
+  64 0xa2             0011         target=81
+  67 aload_1                       
+  68 iload_2                       
+  69 0x33                          
+  70 ifne             0005         target=75
+  73 iload_2                       
+  74 ireturn                       
+  75 iinc             0201         
+  78 goto             ffee         target=60
+  81 aload_0                       
+  82 invokeinterface  00b30100     java/util/Map.entrySet:()Ljava/util/Set;
+  87 invokeinterface  00b70100     java/util/Set.iterator:()Ljava/util/Iterator;
+  92 astore_2                      
+  93 aload_2                       
+  94 invokeinterface  00af0100     java/util/Iterator.next:()Ljava/lang/Object;
+  99 checkcast        00ba         java/util/Map$Entry
+ 102 astore_3                      
+ 103 aload_2                       
+ 104 invokeinterface  00bc0100     java/util/Iterator.remove:()V
+ 109 aload_3                       
+ 110 invokeinterface  00bf0100     java/util/Map$Entry.getValue:()Ljava/lang/Object;
+ 115 checkcast        008c         java/lang/Integer
+ 118 invokevirtual    008e         java/lang/Integer.intValue:()I
+ 121 ireturn                       
+net/solocraft/dungeon/runtime/DungeonSiteAllocator.releaseSlot(Ljava/lang/String;Ljava/util/UUID;)V code_sha256=16c2952c757435b04155b2b83d4ca0bd829699de508b7e0b420bf184e2698a9f bytes=54
+   0 aload_0                       
+   1 getfield         000c         net/solocraft/dungeon/runtime/DungeonSiteAllocator.sites:Ljava/util/Map;
+   4 aload_1                       
+   5 invokeinterface  00890200     java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+  10 checkcast        0085         java/util/Map
+  13 astore_3                      
+  14 aload_3                       
+  15 ifnull           000d         target=28
+  18 aload_3                       
+  19 aload_2                       
+  20 invokeinterface  00c20200     java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+  25 ifnonnull        0004         target=29
+  28 return                        
+  29 aload_3                       
+  30 invokeinterface  00c40100     java/util/Map.isEmpty:()Z
+  35 ifeq             000e         target=49
+  38 aload_0                       
+  39 getfield         000c         net/solocraft/dungeon/runtime/DungeonSiteAllocator.sites:Ljava/util/Map;
+  42 aload_1                       
+  43 invokeinterface  00c20200     java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+  48 pop                           
+  49 aload_0                       
+  50 invokevirtual    009d         net/solocraft/dungeon/runtime/DungeonSiteAllocator.setDirty:()V
+  53 return                        
+net/solocraft/dungeon/runtime/DungeonSiteAllocator.releaseEverywhere(Ljava/util/UUID;)V code_sha256=0edf5e7a8ffa5674f9c66848d18c7356328a1d7d9a1addccc3b98a511152d8c7 bytes=88
+   0 iconst_0                      
+   1 istore_2                      
+   2 aload_0                       
+   3 getfield         000c         net/solocraft/dungeon/runtime/DungeonSiteAllocator.sites:Ljava/util/Map;
+   6 invokeinterface  00a00100     java/util/Map.values:()Ljava/util/Collection;
+  11 invokeinterface  00a40100     java/util/Collection.iterator:()Ljava/util/Iterator;
+  16 astore_3                      
+  17 aload_3                       
+  18 invokeinterface  00aa0100     java/util/Iterator.hasNext:()Z
+  23 ifeq             0024         target=59
+  26 aload_3                       
+  27 invokeinterface  00af0100     java/util/Iterator.next:()Ljava/lang/Object;
+  32 checkcast        0085         java/util/Map
+  35 astore           04           
+  37 iload_2                       
+  38 aload            04           
+  40 aload_1                       
+  41 invokeinterface  00c20200     java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+  46 ifnull           0007         target=53
+  49 iconst_1                      
+  50 goto             0004         target=54
+  53 iconst_0                      
+  54 ior                           
+  55 istore_2                      
+  56 goto             ffd9         target=17
+  59 aload_0                       
+  60 getfield         000c         net/solocraft/dungeon/runtime/DungeonSiteAllocator.sites:Ljava/util/Map;
+  63 invokeinterface  00b30100     java/util/Map.entrySet:()Ljava/util/Set;
+  68 invokedynamic    00c50000     (18, 1, 198)
+  73 invokeinterface  00c90200     java/util/Set.removeIf:(Ljava/util/function/Predicate;)Z
+  78 pop                           
+  79 iload_2                       
+  80 ifeq             0007         target=87
+  83 aload_0                       
+  84 invokevirtual    009d         net/solocraft/dungeon/runtime/DungeonSiteAllocator.setDirty:()V
+  87 return                        
+net/solocraft/dungeon/runtime/DungeonSiteAllocator.save(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/nbt/CompoundTag; code_sha256=36e02e85574800e2a0ed8a74bfebc394b3d65110b55157b36f0221d55dbaaadb bytes=176
+   0 new              00d9         net/minecraft/nbt/ListTag
+   3 dup                           
+   4 invokespecial    00db         net/minecraft/nbt/ListTag.<init>:()V
+   7 astore_3                      
+   8 aload_0                       
+   9 getfield         000c         net/solocraft/dungeon/runtime/DungeonSiteAllocator.sites:Ljava/util/Map;
+  12 invokeinterface  00b30100     java/util/Map.entrySet:()Ljava/util/Set;
+  17 invokeinterface  00b70100     java/util/Set.iterator:()Ljava/util/Iterator;
+  22 astore           04           
+  24 aload            04           
+  26 invokeinterface  00aa0100     java/util/Iterator.hasNext:()Z
+  31 ifeq             0087         target=166
+  34 aload            04           
+  36 invokeinterface  00af0100     java/util/Iterator.next:()Ljava/lang/Object;
+  41 checkcast        00ba         java/util/Map$Entry
+  44 astore           05           
+  46 aload            05           
+  48 invokeinterface  00bf0100     java/util/Map$Entry.getValue:()Ljava/lang/Object;
+  53 checkcast        0085         java/util/Map
+  56 invokeinterface  00b30100     java/util/Map.entrySet:()Ljava/util/Set;
+  61 invokeinterface  00b70100     java/util/Set.iterator:()Ljava/util/Iterator;
+  66 astore           06           
+  68 aload            06           
+  70 invokeinterface  00aa0100     java/util/Iterator.hasNext:()Z
+  75 ifeq             0058         target=163
+  78 aload            06           
+  80 invokeinterface  00af0100     java/util/Iterator.next:()Ljava/lang/Object;
+  85 checkcast        00ba         java/util/Map$Entry
+  88 astore           07           
+  90 new              00dc         net/minecraft/nbt/CompoundTag
+  93 dup                           
+  94 invokespecial    00de         net/minecraft/nbt/CompoundTag.<init>:()V
+  97 astore           08           
+  99 aload            08           
+ 101 ldc              df           Dimension
+ 103 aload            05           
+ 105 invokeinterface  00e10100     java/util/Map$Entry.getKey:()Ljava/lang/Object;
+ 110 checkcast        00e4         java/lang/String
+ 113 invokevirtual    00e6         net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V
+ 116 aload            08           
+ 118 ldc              ea           Owner
+ 120 aload            07           
+ 122 invokeinterface  00e10100     java/util/Map$Entry.getKey:()Ljava/lang/Object;
+ 127 checkcast        00ec         java/util/UUID
+ 130 invokevirtual    00ee         net/minecraft/nbt/CompoundTag.putUUID:(Ljava/lang/String;Ljava/util/UUID;)V
+ 133 aload            08           
+ 135 ldc              f1           Slot
+ 137 aload            07           
+ 139 invokeinterface  00bf0100     java/util/Map$Entry.getValue:()Ljava/lang/Object;
+ 144 checkcast        008c         java/lang/Integer
+ 147 invokevirtual    008e         java/lang/Integer.intValue:()I
+ 150 invokevirtual    00f3         net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+ 153 aload_3                       
+ 154 aload            08           
+ 156 invokevirtual    00f7         net/minecraft/nbt/ListTag.add:(Ljava/lang/Object;)Z
+ 159 pop                           
+ 160 goto             ffa4         target=68
+ 163 goto             ff75         target=24
+ 166 aload_1                       
+ 167 ldc              fb           Sites
+ 169 aload_3                       
+ 170 invokevirtual    00fd         net/minecraft/nbt/CompoundTag.put:(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;
+ 173 pop                           
+ 174 aload_1                       
+ 175 areturn                       
+net/solocraft/dungeon/runtime/DungeonSiteAllocator.load(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/solocraft/dungeon/runtime/DungeonSiteAllocator; code_sha256=c1d0c9dc05179cde2bd6aa1b0b42624657bc35ce88ce7acb17b143af192937c6 bytes=135
+   0 new              0001         net/solocraft/dungeon/runtime/DungeonSiteAllocator
+   3 dup                           
+   4 invokespecial    0100         net/solocraft/dungeon/runtime/DungeonSiteAllocator.<init>:()V
+   7 astore_2                      
+   8 aload_0                       
+   9 ldc              fb           Sites
+  11 bipush           0a           
+  13 invokevirtual    0103         net/minecraft/nbt/CompoundTag.getList:(Ljava/lang/String;I)Lnet/minecraft/nbt/ListTag;
+  16 astore_3                      
+  17 iconst_0                      
+  18 istore           04           
+  20 iload            04           
+  22 aload_3                       
+  23 invokevirtual    0107         net/minecraft/nbt/ListTag.size:()I
+  26 0xa2             006b         target=133
+  29 aload_3                       
+  30 iload            04           
+  32 invokevirtual    010a         net/minecraft/nbt/ListTag.getCompound:(I)Lnet/minecraft/nbt/CompoundTag;
+  35 astore           05           
+  37 aload            05           
+  39 ldc              df           Dimension
+  41 invokevirtual    010e         net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z
+  44 ifeq             0053         target=127
+  47 aload            05           
+  49 ldc              ea           Owner
+  51 invokevirtual    0112         net/minecraft/nbt/CompoundTag.hasUUID:(Ljava/lang/String;)Z
+  54 ifne             0006         target=60
+  57 goto             0046         target=127
+  60 aload            05           
+  62 ldc              f1           Slot
+  64 invokevirtual    0115         net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+  67 istore           06           
+  69 iload            06           
+  71 iflt             0038         target=127
+  74 iload            06           
+  76 sipush           1000         
+  79 0xa1             0006         target=85
+  82 goto             002d         target=127
+  85 aload_2                       
+  86 getfield         000c         net/solocraft/dungeon/runtime/DungeonSiteAllocator.sites:Ljava/util/Map;
+  89 aload            05           
+  91 ldc              df           Dimension
+  93 invokevirtual    0119         net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+  96 invokedynamic    011d0000     (18, 2, 129)
+ 101 invokeinterface  00840300     java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+ 106 checkcast        0085         java/util/Map
+ 109 aload            05           
+ 111 ldc              ea           Owner
+ 113 invokevirtual    011e         net/minecraft/nbt/CompoundTag.getUUID:(Ljava/lang/String;)Ljava/util/UUID;
+ 116 iload            06           
+ 118 invokestatic     0095         java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+ 121 invokeinterface  00990300     java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+ 126 pop                           
+ 127 iinc             0401         
+ 130 goto             ff92         target=20
+ 133 aload_2                       
+ 134 areturn                       

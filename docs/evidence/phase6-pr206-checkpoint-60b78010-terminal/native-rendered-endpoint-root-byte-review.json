@@ -1,0 +1,26 @@
+{
+  "native": {
+    "files": 127,
+    "bytes": 21415050,
+    "all_file_size_sha256_git_hashes_verified": true,
+    "retained_ZIPs_CRC_verified": 4,
+    "members": 340,
+    "gzip_streams_decoded": 0
+  },
+  "rendered": {
+    "files": 33,
+    "bytes": 4147430,
+    "all_file_size_sha256_git_hashes_verified": true,
+    "retained_ZIPs_CRC_verified": 0,
+    "members": 0,
+    "gzip_streams_decoded": 7
+  },
+  "endpoint": {
+    "files": 15,
+    "bytes": 489768,
+    "all_file_size_sha256_git_hashes_verified": true,
+    "retained_ZIPs_CRC_verified": 0,
+    "members": 0,
+    "gzip_streams_decoded": 3
+  }
+}

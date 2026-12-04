@@ -58,7 +58,7 @@ public final class CityProviderPreview {
     private final long seed=Long.getLong("huntersgates.cityPreviewSeed",9L);
     private int stage, worldFrames, captureAfter;
     private long stepStart=started;
-    private long betaWarningSeen;
+    private long betaWarningSeen,lastCaptureReport;
     private String phase="native title screen", capture;
     private String lastScreen="";
     private boolean finished,inputGuardChecked;
@@ -112,6 +112,9 @@ public final class CityProviderPreview {
                 }
                 return;
             }
+            if(capture!=null&&System.nanoTime()-lastCaptureReport>2_000_000_000L){
+                lastCaptureReport=System.nanoTime();report("RUNNING",null);
+            }
             if(dismissKnownTutorial())return;
             if(mc.screen instanceof ConfirmScreen screen &&
                     (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))||
@@ -146,6 +149,7 @@ public final class CityProviderPreview {
                 });
                 next("bounded off-thread native city search");
             }else if(stage==3&&operation.isDone()){
+                prepareClientFlight();
                 var view=(CityView)operation.join();city=view.center();
                 operation=onServer(()->positionDowntown(view.road()));next("native downtown chunks and framebuffer");
             }else if(stage==4&&operation.isDone()&&joined()&&worldFrames>100){
@@ -161,12 +165,14 @@ public final class CityProviderPreview {
                 });
                 next("find actual residential interior plan");
             }else if(stage==6&&operation.isDone()){
+                prepareClientFlight();
                 var residence=(ResidenceView)operation.join();lots=List.of(residence.house());residentialRoads=residence.roads();
                 operation=onServer(()->positionAtResidence(lots.getFirst()));
                 next("native residence and furniture blocks");
             }else if(stage==7&&operation.isDone()&&joined()){
                 operation.join();arm("residential-interior");next("capture actual furnished residence");
             }else if(stage==8&&capture==null){
+                prepareClientFlight();
                 operation=onServer(this::positionResidentialStreet);next("residential street view");
             }else if(stage==9&&operation.isDone()&&joined()){
                 operation.join();arm("residential-street");next("capture street");
@@ -191,6 +197,7 @@ public final class CityProviderPreview {
             }else if(stage==14&&operation.isDone()){
                 @SuppressWarnings("unchecked") var restored=(java.util.Optional<com.huntersandgates.worldgen.provider.CityGenerationProvider.Lot>)operation.join();
                 if(restored.isEmpty()||!restored.orElseThrow().id().equals(initialLotId))throw new IllegalStateException("Saved native lot identity changed after reopen");
+                prepareClientFlight();
                 operation=onServer(()->{
                     var level=player().serverLevel();
                     initialBinding.requireSame(CityProviderServer.bindingFor(level).orElseThrow());
@@ -302,6 +309,13 @@ public final class CityProviderPreview {
         if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks");
         setView(chosen,target);
     }
+    private void prepareClientFlight(){
+        if(mc.player==null||!mc.player.isCreative()||!mc.player.getAbilities().mayfly)
+            throw new IllegalStateException("The native camera must retain its ordinary Creative flight permission");
+        // Set the same local ability and send the same packet as ordinary
+        // Creative flight before requesting the server-side camera pose.
+        mc.player.getAbilities().flying=true;mc.player.onUpdateAbilities();
+    }
     private void setView(Vec3 foot,Vec3 look){
         var p=player();if(!p.gameMode.isCreative())throw new IllegalStateException("The native preview must retain its selected Creative mode");
         var delta=look.subtract(foot.add(0,p.getEyeHeight(),0));float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
@@ -335,6 +349,9 @@ public final class CityProviderPreview {
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
             data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
+            data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
+            if(mc.player!=null){data.put("actual_yaw",mc.player.getYRot());data.put("actual_pitch",mc.player.getXRot());data.put("creative_flight",mc.player.getAbilities().flying);}
+            if(viewTarget!=null){data.put("requested_yaw",viewYaw);data.put("requested_pitch",viewPitch);data.put("client_at_requested_view",atViewTarget());}
             data.put("screen_class",mc.screen==null?"none":mc.screen.getClass().getName());data.put("screen_title",mc.screen==null?"":mc.screen.getTitle().getString());if(mc.player!=null)data.put("actual_player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()));if(viewTarget!=null)data.put("requested_player_position",List.of(viewTarget.x,viewTarget.y,viewTarget.z));data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());
             Files.writeString(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
         }catch(Exception failed){LogUtils.getLogger().error("Cannot record city preview evidence",failed);}

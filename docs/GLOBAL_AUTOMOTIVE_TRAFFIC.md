@@ -124,7 +124,7 @@ restore, autonomous restore, capture/parked capture, steering, braking, parking
 approach and road clearance from the authoritative trip and ownership logic.
 `AutomobilityRoadBackend` delegates these operations to the existing
 `AutomobilityAdapter` without changing the model keys, native NBT or control
-implementation. `RoadTrafficServer` now uses that interface for 36 physical
+implementation. `RoadTrafficServer` now uses that interface for 34 physical
 operation call sites, while retaining the existing Automobility entity type
 and identity tags. It still runs only with Automobility.
 
@@ -147,3 +147,29 @@ bytes and tested with real content packs. Do not assume API equivalence
 with older public forks or package the upstream engine in the addon.
 No native MTS provider or runtime migration is enabled by this refactor.
 Existing full-stack native transport regressions remain mandatory.
+
+## Persistent model/provider identity
+
+The existing `TransportState.Vehicle.model` is immutable for a saved vehicle
+registration. `RoadModelBinding` uses that invariant rather than changing
+transport schema 2 or creating parallel saved state. All six existing road
+frame IDs retain Automobility custody. A future approved MTS native
+pack/model/variant key receives a distinct bounded
+`huntersgates_mts:<sha256>` ID. The native registry must resolve that key and
+validate the binding; the hash is an identity, not a qualification receipt.
+
+Automobility's road traffic path now checks that it owns the registration
+before creating/restoring bodies, boarding a saved service, garage
+collection/storage, interaction, joining/leaving, and the guarded recovery
+path. Missing/foreign model IDs fail closed rather than being decoded as
+Automobility frame IDs. Existing ownership records, model IDs and payloads
+are not converted. There is still no MTS native provider, MTS dealership
+offer, or cross-provider migration.
+
+Verification: a local Java 21 compilation of the exact
+`RoadModelBinding.java` blob `e4507bf60e38eb5d002dd343cecb82f0f679f83a`
+passed 27 standalone assertions (legacy frames, foreign/malformed IDs,
+stable bounded MTS ID, variant/case distinction and malformed native keys).
+Four repository JUnit methods cover the same contract but have not been run
+in the full addon suite. This is **not** a native Minecraft or persistence
+regression pass. The full-stack road integration remains unqualified.

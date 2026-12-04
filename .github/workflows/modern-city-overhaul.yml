@@ -63,6 +63,16 @@ jobs:
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture :runCityProviderNative
           python ../tools/verify_city_provider_native.py build/city-provider-native-architecture/city-provider-native-result.json --source "$GITHUB_SHA" --architecture
+      - name: Reserve native facility space and reopen its real saved world
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityFacilityProof=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=facilities :runCityProviderNative
+          python ../tools/verify_city_facility_native.py build/city-provider-native-facilities/city-facility-native-result.json --source "$GITHUB_SHA" --native-sites build/city-provider-native-facilities/world/data/cityworld_sites.json
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityFacilityProof=true -PcityFacilityReopen=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=facilities :runCityProviderNative
+          python ../tools/verify_city_facility_native.py build/city-provider-native-facilities/city-facility-reopen-result.json --source "$GITHUB_SHA" --native-sites build/city-provider-native-facilities/world/data/cityworld_sites.json --reopen
       - name: Preserve exact native reports, including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -74,6 +84,10 @@ jobs:
             addon/build/city-provider-native/logs/
             addon/build/city-provider-native-architecture/city-provider-native-result.json
             addon/build/city-provider-native-architecture/logs/
+            addon/build/city-provider-native-facilities/city-facility-native-result.json
+            addon/build/city-provider-native-facilities/city-facility-reopen-result.json
+            addon/build/city-provider-native-facilities/world/data/cityworld_sites.json
+            addon/build/city-provider-native-facilities/logs/
             addon/build/gametest-world/logs/
             addon/build/gametest-world/*results*.xml
             addon/build/gametest-world/road-evidence/

@@ -44,6 +44,8 @@ public final class CityWorldProvider implements CityGenerationProvider {
         encoded+="\nRoads=2.0.0; surface="+com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY;
 
         if(architectureEnabled())encoded+="\nArchitecture="+CityArchitectureIdentity.capture(level);
+        var facilities=CityWorldFacilityReservations.fingerprint(level);
+        if(facilities.isPresent())encoded+="\nNative facility sites="+facilities.orElseThrow();
         if(earthSettings(encodedTree).isPresent())encoded+="\nTellus projection="+TellusOrigin.projectionMode();
         String resolved=CityWorldSettingsData.CODEC.encodeStart(JsonOps.INSTANCE,generator.resolvedSettings()).getOrThrow().toString();
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest((encoded+"\n"+resolved).getBytes(StandardCharsets.UTF_8)));}
@@ -76,6 +78,9 @@ public final class CityWorldProvider implements CityGenerationProvider {
             int z=net.minecraft.util.Mth.floor(com.yucareux.tellus.worldgen.EarthProjection.latToBlockZ(lat,scale));
             return new Origin(x,z);
         }
+    }
+    @Override public FacilityAdmission reserveFacility(ServerLevel level,com.huntersandgates.worldgen.provider.CityFacilityReservation reservation){
+        return CityWorldFacilityReservations.reserve(level,reservation);
     }
     @Override public Optional<Lot> peekLot(ServerLevel level,ChunkPos chunk){
         if(!supports(level))return Optional.empty();

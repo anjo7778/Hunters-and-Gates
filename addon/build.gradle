@@ -105,6 +105,10 @@ def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : 
 // run (or make that run silently inherit the previous classpath).
 def cityProviderPreviewEnabled = providers.gradleProperty('cityProviderPreview').map { it.toBoolean() }.getOrElse(false)
 def cityArchitectureEnabled = providers.gradleProperty('cityArchitecture').map { it.toBoolean() }.getOrElse(false)
+def cityFacilityProof = providers.gradleProperty('cityFacilityProof').map { it.toBoolean() }.getOrElse(false)
+def cityFacilityReopen = providers.gradleProperty('cityFacilityReopen').map { it.toBoolean() }.getOrElse(false)
+if (cityFacilityReopen && !cityFacilityProof) throw new GradleException('Facility reopen requires the same explicit facility proof profile.')
+if (cityFacilityProof && !cityProviderPreviewEnabled) throw new GradleException('Facility proof requires the isolated city provider profile.')
 if (cityArchitectureEnabled && !cityProviderPreviewEnabled) throw new GradleException('Original city architecture requires the isolated city provider profile.')
 
 // Explicit isolated GPL terrain candidate; never replaces the ordinary locked dependency.
@@ -132,7 +136,7 @@ if (cityTerrainCandidate != null) {
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -169,6 +173,7 @@ sourceSets {
     test { java.srcDir 'src/testSupport/java' }
     gameTest {
         if (cityArchitectureEnabled) resources.srcDir 'src/cityArchitectureTest/resources'
+        if (cityFacilityProof) resources.srcDir 'src/cityFacilityTest/resources'
         if (cityTerrainCandidate != null) {
             java.srcDir 'src/cityTerrainTest/java'
             resources.srcDir 'src/cityTerrainTest/resources'
@@ -351,6 +356,8 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             systemProperty 'huntersgates.cityProviderNative', 'true'
             systemProperty 'huntersgates.cityArchitectureProof', cityArchitectureEnabled.toString()
+            systemProperty 'huntersgates.cityFacilityNative', cityFacilityProof.toString()
+            systemProperty 'huntersgates.cityFacilityReopen', cityFacilityReopen.toString()
             systemProperty 'huntersgates.cityProviderNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
         }
         cityTerrainNative {
@@ -1313,12 +1320,21 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
     doLast {
         if (!cityProviderPreviewEnabled) throw new GradleException('Native provider proof requires the isolated city provider runtime.')
         def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+        if (cityFacilityReopen) {
+            if (!new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile()
+                    || !new File(directory,'city-facility-native-result.json').isFile())
+                throw new GradleException('Reopen requires the same completed marked native facility world; no fixture is created.')
+            def earlier = new groovy.json.JsonSlurper().parse(new File(directory,'city-facility-native-result.json'))
+            if (earlier.status != 'passed') throw new GradleException('Only a passing original facility world can enter persistence proof.')
+            return
+        }
         if (new File(directory, 'world').exists()) throw new GradleException('Preserve the previous native provider world; choose a fresh cityPreviewRun.')
         directory.mkdirs()
         new File(directory,'city-provider-native.marker').text = 'ISOLATED NATIVE COMPONENT TEST; NOT A PLAYER WORLD\n'
         new File(directory,'eula.txt').text = 'eula=true\n'
         new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
         if (cityArchitectureEnabled) new File(directory,'server.properties').append('level-seed=9\n')
+        if (cityFacilityProof) new File(directory,'server.properties').text = new File(directory,'server.properties').text.replace('level-type=minecraft:flat','level-type=huntersgates:city_facility_native_trial')
     }
 }
 tasks.named('runCityProviderNative').configure { dependsOn prepareCityProviderNative, verifyGameTestRuntimeIsolation }

@@ -24,6 +24,12 @@ public interface CityGenerationProvider {
     /** Plans native metadata off thread. The result does not prove generated blocks, access or occupancy. */
     CompletableFuture<Optional<Lot>> planLot(ServerLevel level, ChunkPos chunk);
 
+    /** Pre-generation facility integration. Default denial preserves providers without a reviewed native reservation API. */
+    default FacilityAdmission reserveFacility(ServerLevel level,CityFacilityReservation reservation) {
+        return FacilityAdmission.UNSUPPORTED;
+    }
+    enum FacilityAdmission { RESERVED, ALREADY_RESERVED, UNSUPPORTED, NOT_FRESH, OVERLAP, UNSUPPORTED_GEOMETRY, NATIVE_VETO }
+
     record Lot(String id, String district, ChunkPos chunk, String nativeType, String interior,
                int streetLevel, boolean road, boolean subwayStation, Optional<String> schematic) {
         public Lot {

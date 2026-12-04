@@ -77,3 +77,70 @@ jobs:
           path: addon/build/recognition-evidence/
           if-no-files-found: warn
           retention-days: 7
+
+  recognition-client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Require deterministic family sources
+        run: python tools/family_content.py generate --check
+      - name: Verify rendered recognition evidence rejection paths
+        run: python -m unittest discover -s tests -p 'test_recognition_client_evidence.py' -v
+      - name: Prepare hash-verified complete client dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Install virtual display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Render owner policy controls and a real native recognition greeting
+        id: initial
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=30s 12m
+          xvfb-run -a -s '-screen 0 1280x720x24'
+          ./gradlew --no-daemon --console=plain --max-workers=2
+          -PfullPackRuntime=true -PrecognitionClientStage=initial :runRecognitionClientSmoke
+      - name: Retain bounded initial-client diagnostics
+        if: always()
+        run: python tools/verify_recognition_client.py --collect-only --stage initial
+      - name: Reopen the saved recognition world in a separate client process
+        id: reopen
+        if: ${{ !cancelled() && steps.initial.outcome == 'success' }}
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=30s 8m
+          xvfb-run -a -s '-screen 0 1280x720x24'
+          ./gradlew --no-daemon --console=plain --max-workers=2
+          -PfullPackRuntime=true -PrecognitionClientStage=reopen :runRecognitionClientSmoke
+      - name: Require actual rendered and process-reopen evidence
+        if: always()
+        env:
+          HG_RECOGNITION_INITIAL_OUTCOME: ${{ steps.initial.outcome }}
+          HG_RECOGNITION_REOPEN_OUTCOME: ${{ steps.reopen.outcome }}
+        run: python tools/verify_recognition_client.py --expected-source "$GITHUB_SHA"
+      - name: Retain bounded reopened-client diagnostics
+        if: ${{ always() && steps.reopen.outcome != 'skipped' }}
+        run: python tools/verify_recognition_client.py --collect-only --stage reopen
+      - name: Upload bounded rendered recognition evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-recognition-client-${{ github.sha }}-${{ github.run_attempt }}
+          path: addon/build/recognition-client-world/recognition-evidence/
+          if-no-files-found: warn
+          retention-days: 7

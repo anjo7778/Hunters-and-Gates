@@ -32,6 +32,10 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+def recognitionClientStage = providers.gradleProperty('recognitionClientStage').getOrElse('initial')
+if (!(recognitionClientStage in ['initial', 'reopen'])) {
+    throw new GradleException('Recognition client stage must be initial or reopen.')
+}
 // Optional local diagnosis reuses selected real gallery scenarios. Its receipt
 // is deliberately not a complete client acceptance result.
 def clientSmokeGallery = providers.gradleProperty('clientSmokeGallery').orNull
@@ -190,6 +194,15 @@ neoForge {
                 systemProperty 'huntersgates.shaderSmokeSize', selectedShader.size.toString()
             }
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
+        }
+        recognitionClientSmoke {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('recognition-client-world').get().asFile
+            systemProperty 'huntersgates.recognitionClientSmoke', 'true'
+            systemProperty 'huntersgates.recognitionClientStage', recognitionClientStage
+            programArguments.addAll('--username', 'HG_Recogn_Test', '--width', '1280', '--height', '720')
         }
         cityClientSmoke {
             client()
@@ -483,6 +496,42 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
 
 tasks.named('runClientSmoke').configure {
     dependsOn prepareClientSmokeEnvironment
+}
+
+def prepareRecognitionClientEnvironment = tasks.register('prepareRecognitionClientEnvironment') {
+    group = 'verification'
+    description = 'Prepares only the disposable recognition client world; a second JVM reuses its actual save.'
+    dependsOn verifyPinnedDependencies
+    doLast {
+        if (!fullPackRuntime || withoutSociety || cityRuntime || shaderTestRuntime) {
+            throw new GradleException('Recognition client requires the full baseline pack with native Society and without optional cities/shaders.')
+        }
+        def directory = layout.buildDirectory.dir('recognition-client-world').get().asFile
+        if (recognitionClientStage == 'reopen') {
+            if (!new File(directory, 'recognition-evidence/checkpoint.json').isFile()
+                    || !new File(directory, 'recognition-evidence/initial.json').isFile()
+                    || !new File(directory, 'saves/hunters-gates-recognition-smoke/level.dat').isFile()) {
+                throw new GradleException('Recognition reopen requires the actual saved initial process and its evidence.')
+            }
+        } else {
+            delete directory
+            directory.mkdirs()
+            new File(directory, 'options.txt').text = 'version:3955\nlang:en_us\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+            lockedPack.overrides.each { name, expectedHash ->
+                if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+                def source = file('../' + name)
+                def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+                if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+                def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+                if (!target.startsWith(directory.toPath())) throw new GradleException('Recognition override escapes its test directory.')
+                target.parent.toFile().mkdirs()
+                target.toFile().bytes = source.bytes
+            }
+        }
+    }
+}
+tasks.named('runRecognitionClientSmoke').configure {
+    dependsOn prepareRecognitionClientEnvironment
 }
 
 def verifyFamilySources = tasks.register('verifyFamilySources', Exec) {

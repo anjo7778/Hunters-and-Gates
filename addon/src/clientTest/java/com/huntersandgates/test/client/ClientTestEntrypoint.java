@@ -10,9 +10,11 @@ public final class ClientTestEntrypoint {
         boolean powers = Boolean.getBoolean("huntersgates.clientSmoke");
         boolean cities = Boolean.getBoolean("huntersgates.citySmoke");
         boolean terrain = Boolean.getBoolean("huntersgates.cityAudit");
-        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) != 1)
+        boolean recognition = Boolean.getBoolean("huntersgates.recognitionClientSmoke");
+        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (recognition ? 1 : 0) != 1)
             throw new IllegalStateException("Select exactly one isolated client test profile.");
-        if (terrain) new RenderedCityTerrainAudit();
+        if (recognition) new RenderedRecognitionSmoke();
+        else if (terrain) new RenderedCityTerrainAudit();
         else if (cities) new RenderedCitySmoke(); else new RenderedClientSmoke();
     }
 }

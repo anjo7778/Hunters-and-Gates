@@ -48,6 +48,7 @@ public final class LivingLocalFeatureTransaction implements AutoCloseable {
     private final LivingLocalWriteJournal.Permit permit;
     private Stage stage = Stage.WRITING;
     private boolean closed;
+    private boolean guardClosed;
 
     private LivingLocalFeatureTransaction(CitySitePlan geometry, ChunkAccess origin,
                                           List<ChunkAccess> affected, Map<Long, ChunkStatus> priorStatuses,
@@ -124,6 +125,10 @@ public final class LivingLocalFeatureTransaction implements AutoCloseable {
         require(Stage.WRITING);
         guard.requireCompletedConstruction();
         validateNeighbors();
+        // A caller may have retained the guard reference. Close the actual
+        // permission before advancing the origin or invoking persistence.
+        guard.close();
+        guardClosed = true;
         stage = Stage.PREPUBLICATION_VERIFIED;
     }
 
@@ -187,7 +192,7 @@ public final class LivingLocalFeatureTransaction implements AutoCloseable {
     private void closeResources() {
         if (closed) return;
         closed = true;
-        try { guard.close(); }
+        try { if (!guardClosed) guard.close(); }
         finally { permit.close(); }
     }
 

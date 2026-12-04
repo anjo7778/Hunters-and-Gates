@@ -5,9 +5,13 @@ on:
     paths:
       - 'profiles/global-automotive/**'
       - 'tools/stage_global_automotive.py'
+      - 'tools/mts_inventory.py'
       - 'tests/test_global_automotive.py'
       - '.github/workflows/global-automotive.yml'
   workflow_dispatch:
+concurrency:
+  group: automotive-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -42,6 +46,7 @@ jobs:
             ${{ runner.temp }}/hg-automotive/manifest.json
             ${{ runner.temp }}/hg-automotive/pack.lock.json
             ${{ runner.temp }}/hg-automotive/automotive-receipt.json
+            ${{ runner.temp }}/hg-automotive/mts-inventory.json
             ${{ runner.temp }}/hg-automotive-results/**/*.json
             ${{ runner.temp }}/hg-automotive-results/**/*.xml
             ${{ runner.temp }}/hg-automotive-results/**/*.log

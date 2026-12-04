@@ -10,6 +10,7 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import packlib
 import stage_global_automotive as automotive
+import mts_inventory
 
 
 def jar():
@@ -99,6 +100,69 @@ class AutomotiveCandidateTests(unittest.TestCase):
         self.catalog["packs"].reverse()
         with self.assertRaises(packlib.PackError):
             automotive.select(self.catalog, "all")
+
+
+class MtsInventoryTests(unittest.TestCase):
+    @staticmethod
+    def archive(entries):
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as z:
+            for path, value in entries.items():
+                z.writestr(path, json.dumps(value))
+        return buffer.getvalue()
+
+    def test_classic_layered_and_conditional(self):
+        data = self.archive({
+            "assets/example/packdefinition.json": {"packID": "example", "fileStructure": 1},
+            "assets/example/jsondefs/vehicles/cars/car.json": {},
+            "assets/example/other_pack/jsondefs/vehicles/truck.json": {},
+            "assets/example/jsondefs/parts/engine.json": {},
+            "assets/example/models/item/vehicles/car.json": {},
+            "assets/unrelated/jsondefs/vehicles/ignored.json": {},
+        })
+        report = mts_inventory.inventory(data, "fixture")
+        pack = report["packs"][0]
+        self.assertEqual(pack["category_counts"], {"parts": 1, "vehicles": 2})
+        self.assertEqual(len(pack["vehicle_definition_candidates"]), 2)
+        self.assertEqual(sum(v["conditional"] for v in pack["vehicle_definition_candidates"]), 1)
+        self.assertFalse(report["issues"])
+
+    def test_modular_excludes_item_models(self):
+        data = self.archive({
+            "example/packdefinition.json": {"packID": "example", "fileStructure": 2},
+            "assets/example/vehicles/sedan.json": {},
+            "assets/example/vehicles/sedan_item.json": {},
+            "assets/example/models/item/vehicles/sedan.json": {},
+        })
+        report = mts_inventory.inventory(data, "fixture")
+        self.assertEqual(report["packs"][0]["category_counts"], {"vehicles": 1})
+
+    def test_duplicate_master_ids_across_archives(self):
+        data = self.archive({"example/packdefinition.json": {"packID": "example"}})
+        report = mts_inventory.summarize([
+            mts_inventory.inventory(data, "one"),
+            mts_inventory.inventory(data, "two"),
+        ])
+        self.assertEqual(report["duplicate_pack_ids"], [{"pack_id": "example", "sources": ["one", "two"]}])
+        self.assertTrue(report["requires_native_review"])
+
+    def test_missing_and_invalid_master_remain_visible(self):
+        self.assertEqual(mts_inventory.inventory(jar(), "fixture")["issues"],
+                         [{"kind": "no_parsed_content_master"}])
+        data = self.archive({"bad/packdefinition.json": {"packID": "../bad"}})
+        report = mts_inventory.inventory(data, "fixture")
+        self.assertEqual(report["unassigned_master_paths"], ["bad/packdefinition.json"])
+        self.assertEqual(report["packs"], [])
+
+    def test_static_inventory_never_claims_runtime_registration(self):
+        data = self.archive({
+            "example/packdefinition.json": {"packID": "example"},
+            "assets/example/jsondefs/vehicles/plane.json": {},
+        })
+        report = mts_inventory.summarize([mts_inventory.inventory(data, "fixture")])
+        self.assertEqual(report["status"], "static_inventory_not_native_registry")
+        self.assertEqual(report["vehicle_definition_candidates"], 1)
+        self.assertTrue(report["requires_native_review"])
 
 
 if __name__ == "__main__":

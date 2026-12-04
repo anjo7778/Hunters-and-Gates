@@ -3,6 +3,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -34,6 +35,15 @@ def export(game, output, source, seed):
     game = Path(game).resolve()
     evidence = game / 'provider-evidence'
     result = verify(evidence, source, seed)
+    for frame in result.get('frames', []):
+        for key in ('player_position', 'camera_position'):
+            value = frame.get(key)
+            if not isinstance(value, list) or len(value) != 3 or not all(type(n) in (int, float) and math.isfinite(n) for n in value):
+                raise ValueError('Missing actual native player/camera pose')
+        if sum((a-b)**2 for a,b in zip(frame['player_position'], frame['camera_position'])) > 64:
+            raise ValueError('Native camera is detached from its preview player')
+    if len(result.get('frames', [])) != 3:
+        raise ValueError('Missing native camera observations')
     folder = result.get('world')
     if not component(folder):
         raise ValueError('Unsafe or missing verified world name')

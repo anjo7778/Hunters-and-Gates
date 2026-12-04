@@ -28,7 +28,7 @@ class CityDevExportTests(unittest.TestCase):
         evidence = self.game / 'provider-evidence'
         evidence.mkdir()
         (evidence / 'result.json').write_text('{}')
-        self.result = dict(world='verified-city', checks=[dict(step='same-provider real disk-save and fresh native server rejoin', checkpoint='provider.dat')])
+        self.result = dict(world='verified-city', frames=[dict(player_position=[1,70,2],camera_position=[1,71.62,2]) for _ in range(3)], checks=[dict(step='same-provider real disk-save and fresh native server rejoin', checkpoint='provider.dat')])
         self.verification = patch.object(EXPORTER, 'verify', return_value=self.result)
         self.verify = self.verification.start()
         self.addCleanup(self.verification.stop)
@@ -48,6 +48,15 @@ class CityDevExportTests(unittest.TestCase):
     def test_failed_native_evidence_cannot_create_an_export(self):
         self.verify.side_effect = ValueError('failed native preview')
         with self.assertRaisesRegex(ValueError, 'failed native'):
+            EXPORTER.export(self.game, self.output, 'source', 9)
+        self.assertFalse(self.output.exists())
+
+    def test_missing_or_detached_native_camera_observations_are_rejected(self):
+        self.result['frames'][0]['camera_position'] = [1000,70,2]
+        with self.assertRaisesRegex(ValueError, 'detached'):
+            EXPORTER.export(self.game, self.output, 'source', 9)
+        self.result['frames'][0].pop('camera_position')
+        with self.assertRaisesRegex(ValueError, 'pose'):
             EXPORTER.export(self.game, self.output, 'source', 9)
         self.assertFalse(self.output.exists())
 

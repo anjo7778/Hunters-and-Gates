@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "complete; actually uploaded immutable proof only",
+  "scope": "Static pinned native floor construction and original zero-input source mechanism; no runtime floor dump, new qualification, or fall-cause claim",
+  "prefix": "docs/evidence/phase6-native-metro-floor-binding-30de8150",
+  "local_directory": "/dev/shm/phase6-native-floor-transform-review/bundle",
+  "source": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "floor_count": 12,
+  "doorway_count": 3,
+  "existing_floor_bound": 32,
+  "all_original_sources_and_runtime_bounds_unchanged": true,
+  "files": [
+    {
+      "name": "README.md",
+      "sha": "7aa9703a0ef45f15e6a8e433b75d2d9e31e92eb5",
+      "size": 3550,
+      "sha256": "ff5e312d29032fd706e2f16ad0c96baadde20ebd5eeda66b99cb48a47791e8e7"
+    },
+    {
+      "name": "native-floor-binding.json",
+      "sha": "6e7f7a2d04ea56697fa9086dc2ca19688c5eef4c",
+      "size": 33166,
+      "sha256": "3acd3f0f7fe2a9c4ebd8cb626a99ebf4541a81724a6b243e906a66821f50a3fe"
+    },
+    {
+      "name": "original-metro-rider-input.log",
+      "sha": "9d2e2da1c43c9082de0c021c3b17b81e93a82eb8",
+      "size": 2766,
+      "sha256": "6b75fce2ad41f2184d6df7b8f94ac589a02a95d9be860d1fc41b0eb5c975d912"
+    },
+    {
+      "name": "selected-native-assets.json",
+      "sha": "ae514732c31f7342746c5b9dbba888515789e831",
+      "size": 11714,
+      "sha256": "8b176d22949c13af90f7447cdefff877faa63f9b297463058e73f52806b84406"
+    },
+    {
+      "name": "selected-transform-bytecode.txt",
+      "sha": "db9c0a701bdcc523d90ca3f1780131ba44c8331d",
+      "size": 101047,
+      "sha256": "d2c358587330edadd5719da68bf932d0f14ea2076d0b27cd0a088dbb72524737"
+    }
+  ],
+  "total_bytes": 152243,
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-native-metro-floor-binding-30de8150/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aa9703a0ef45f15e6a8e433b75d2d9e31e92eb5"
+    },
+    {
+      "path": "docs/evidence/phase6-native-metro-floor-binding-30de8150/native-floor-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e7f7a2d04ea56697fa9086dc2ca19688c5eef4c"
+    },
+    {
+      "path": "docs/evidence/phase6-native-metro-floor-binding-30de8150/original-metro-rider-input.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d2e2da1c43c9082de0c021c3b17b81e93a82eb8"
+    },
+    {
+      "path": "docs/evidence/phase6-native-metro-floor-binding-30de8150/selected-native-assets.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae514732c31f7342746c5b9dbba888515789e831"
+    },
+    {
+      "path": "docs/evidence/phase6-native-metro-floor-binding-30de8150/selected-transform-bytecode.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db9c0a701bdcc523d90ca3f1780131ba44c8331d"
+    }
+  ]
+}

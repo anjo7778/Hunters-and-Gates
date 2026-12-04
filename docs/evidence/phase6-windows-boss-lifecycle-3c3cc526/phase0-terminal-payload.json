@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only_original_guard_failed",
+  "scope": "First/last existing phase-0 wait returns; no current authority recheck",
+  "trigger": "post_discovery_deadline",
+  "frozen_guard_pass": false,
+  "original_bound_native_ticks": 4000,
+  "post_discovery_bound_evaluated_this_call": true,
+  "stage_tick": 2063,
+  "npc_phase": 0,
+  "home_game_time_at_failed_bound": 6063,
+  "elapsed_native_ticks": 4000,
+  "original_body": "559de58c-cd33-49c3-b34f-3b6f12e4b4fd",
+  "original_drop": "8008f380-b337-4698-b2ee-66513c0eacd9",
+  "core_pickup_tick": 0,
+  "last_scoped_portal_count": -1,
+  "last_navigation_tick": 2062,
+  "navigation_steps": 162,
+  "waits": [
+    {
+      "last": {
+        "homeGameTime": 6062,
+        "raidBodyTick": 5997,
+        "bodyX": 4090.8335870887554,
+        "bodyY": 99.0,
+        "bodyZ": 4140.528199814115,
+        "playerX": 4087.9859207588993,
+        "playerY": 99.0,
+        "playerZ": 4139.429204825801,
+        "originalDropX": 4090.8335870887554,
+        "originalDropY": 99.0,
+        "originalDropZ": 4140.528199814115,
+        "scopedPortalCount": -1,
+        "corePickupTick": 0,
+        "portalQueryEvaluated": false
+      },
+      "observations": 3999,
+      "first": {
+        "homeGameTime": 2064,
+        "raidBodyTick": 1999,
+        "bodyX": 4090.5929964564684,
+        "bodyY": 99.4768,
+        "bodyZ": 4140.892727374148,
+        "playerX": 4087.9859207588993,
+        "playerY": 99.0,
+        "playerZ": 4139.429204825801,
+        "originalDropX": 4090.5929964564684,
+        "originalDropY": 99.4768,
+        "originalDropZ": 4140.892727374148,
+        "scopedPortalCount": -1,
+        "corePickupTick": 0,
+        "portalQueryEvaluated": false
+      },
+      "branch": "missing_core_lot"
+    },
+    {
+      "last": {},
+      "observations": 0,
+      "first": {},
+      "branch": "empty_scoped_portal_query"
+    },
+    {
+      "last": {},
+      "observations": 0,
+      "first": {},
+      "branch": "bounded_party_movement_pending"
+    }
+  ]
+}

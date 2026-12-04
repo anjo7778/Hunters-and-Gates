@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "independent_failure_only_landmark_work_observer_review",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "base": {
+        "bytes": 14031,
+        "sha256": "cf9d6431f54abc1e742f23bc29f9168760772ffb26d15b4162932758c277fc06",
+        "git_blob": "b813a43991c8d0c13581cf769e6fcd1c013baf17"
+      },
+      "candidate": {
+        "bytes": 30661,
+        "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+        "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "base": {
+        "bytes": 9794,
+        "sha256": "2e2175619f1ce56aee4c7b251f26f31c0ad4343a68b2a409924d45f7de8001c1",
+        "git_blob": "32787084b16e73a01f67352abb9498efe1f2cf2e"
+      },
+      "candidate": {
+        "bytes": 10115,
+        "sha256": "01bba86f3b372d9d3f06e88220db6e35063dac1ffeadaf3966feea88d189a82c",
+        "git_blob": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 23848,
+    "sha256": "4ee509cd12abd7b13ff0f868a0ac340d7c98d9f24092117058beae3e3973307c",
+    "git_blob": "a1c5c3cd1a583f228c8f9aaf04b3b0a33025e17a"
+  },
+  "finding": "No material static launch blocker found. No compilation or native execution performed.",
+  "original_fixture_exact_after_reversal": "32787084b16e73a01f67352abb9498efe1f2cf2e",
+  "pinned_source_archive": "/workspace/scratch/f4c6675a8493/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+  "pinned_source_members": [
+    {
+      "member": "net/minecraft/server/level/GenerationChunkHolder.java",
+      "bytes": 13192,
+      "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+      "exact_local_pinned_bytes": true
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkGenerationTask.java",
+      "bytes": 7136,
+      "sha256": "4eac7a513787444ae16acadb5f4bc1c07682356edb2a1cc3a1ef5e0ccc98794d",
+      "exact_local_pinned_bytes": true
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkTaskPriorityQueue.java",
+      "bytes": 4402,
+      "sha256": "da23d27088aa3b72f93561f58a377cb2d7d684de3a338894227abac4377014e2",
+      "exact_local_pinned_bytes": true
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkTaskPriorityQueueSorter.java",
+      "bytes": 9401,
+      "sha256": "da2a616c658c29332599be75054026bf4643453cce137272e7bd88d701b5b167",
+      "exact_local_pinned_bytes": true
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkMap.java",
+      "bytes": 60373,
+      "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+      "exact_local_pinned_bytes": true
+    },
+    {
+      "member": "net/minecraft/util/thread/ProcessorMailbox.java",
+      "bytes": 4670,
+      "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6",
+      "exact_local_pinned_bytes": true
+    },
+    {
+      "member": "net/minecraft/util/thread/StrictQueue.java",
+      "bytes": 2945,
+      "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72",
+      "exact_local_pinned_bytes": true
+    },
+    {
+      "member": "net/minecraft/util/StaticCache2D.java",
+      "bytes": 2327,
+      "sha256": "b7d6581006f12454500f93254c17b299b40f976bda4c8b4f54409a5dacd4f68c",
+      "exact_local_pinned_bytes": true
+    }
+  ],
+  "checks": [
+    "Original2300-tick failure predicate is frozen before any added failure work and the same original assertion/message executes in finally. Original2400/2301 bounds and cleanup remain unchanged.",
+    "Successful-path addition is one passive monotonic timestamp after native admission; it is not a timeout or success condition.",
+    "Task/cache/status/future readers inspect existing native objects and fixed status arrays. getAllFutures copies existing references; getNow is nonblocking; no join, request, scheduling, ticket update, queue poll or status advancement is called.",
+    "All reflected native field declarations and used public getters were checked against the pinned source bytes. FixedPriorityQueue.size reads its AtomicInteger, while unbounded ordinary mailbox queue traversal is omitted.",
+    "Existing25 columns, at most1024 center-cache entries/16 examples,64 layer futures,8 queues/64 priorities and a256-thread candidate array with at most16 actual matching-pool workers/12 frames bound retained details.",
+    "Pool/worker identity comes from the actual worldgen mailbox dispatcher and ForkJoinWorkerThread.getPool, not development-mode thread names.",
+    "Before/after measurements are both after failure and explicitly race with workers. The original failure cannot become a pass if work progresses during observation.",
+    "The unchanged128KiB output cap can refuse an oversized snapshot, and the existing original artifact folder retains either produced profile file."
+  ],
+  "limits": [
+    "This read-only observer adds post-failure VM stack/reflection/serialization overhead; it is not zero overhead.",
+    "Racing reads and pool counters are not atomic per-task progress or a deadlock proof. Identity hash hints are not durable unique IDs.",
+    "No cause of the earlier failed landmark case or guaranteed future readiness is claimed."
+  ]
+}

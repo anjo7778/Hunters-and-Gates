@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "second distinct diagnostic source; identical complete original Windows job",
+  "planned_parent": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+  "path": ".github/workflows/phase6-windows-initial-boss-diagnostic.yml",
+  "before": {
+    "bytes": 8856,
+    "sha256": "25494fc3250b665f2cc6c86e303cf8816f88f520dc56b3f0407b904ca7f9b50c",
+    "git_blob": "992b03996234369f56ff976d98561d0b62ebd9ee"
+  },
+  "after": {
+    "bytes": 8860,
+    "sha256": "270089b17e4c562d25be1da9782726d178432309adb49c15ae68982b7953c389",
+    "git_blob": "d606e4e08743bd02eff6efe218d270b62e3b5730"
+  },
+  "patch": {
+    "bytes": 687,
+    "sha256": "787c63615d974d19fb54ffcf1ad682d38688f1b5508b8b484348b85dad7d46be",
+    "git_blob": "96528604d3f0ca81037e7ab6214b051f111bc927"
+  },
+  "old_branch": "diagnostic/phase6-windows-initial-boss-20261204",
+  "new_branch": "diagnostic/phase6-windows-boss-lifecycle-20261204",
+  "only_changes": [
+    "Exact push branch string",
+    "Exact job ref guard string"
+  ],
+  "whole_workflow_byte_identical_after_reversing_two_branch_strings": true,
+  "all13_steps_byte_identical": true,
+  "source_sha_plumbing_unchanged": true,
+  "timeout_minutes": 40,
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency_and_all_commands_collectors_pins_unchanged": true,
+  "validation": [
+    "PyYAML parsing",
+    "Complete structured equality after replacing only the new branch value",
+    "Exact whole-byte reversibility",
+    "All13step dictionaries identical"
+  ],
+  "no_ref_or_run_action": true,
+  "no_native_or_compiler_execution": true
+}

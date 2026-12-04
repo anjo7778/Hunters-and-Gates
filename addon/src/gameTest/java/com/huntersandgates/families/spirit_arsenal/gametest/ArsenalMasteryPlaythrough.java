@@ -43,7 +43,13 @@ public final class ArsenalMasteryPlaythrough {
         void cast(String id){
             var skill=PowerAbilities.byId(id);double before=HunterMana.current(fixture.player);
             h.assertTrue(!AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)&&NativeHunterAccess.hasLearned(fixture.player,skill.name()),"Native learning and elapsed cooldown admit the earned weapon technique: "+id);
-            HunterAbilityRegistry.cast(fixture.player,skill.name());h.assertTrue(AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)&&HunterMana.current(fixture.player)==before-HunterMana.cost(fixture.player,skill.cost()),"Each survival weapon technique pays its single native initial cost: "+id+" outcome="+outcomes+" mana="+before+" -> "+HunterMana.current(fixture.player)+" cost="+HunterMana.cost(fixture.player,skill.cost())+" position="+fixture.player.position()+" mastery="+progress().earned()+" constructs="+PowerCombat.activeConstructs(fixture.player));
+            boolean nativeCastReturned=HunterAbilityRegistry.cast(fixture.player,skill.name());
+            boolean nativeCooldown=AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id);
+            double checkedMana=Double.NaN,checkedCost=Double.NaN;
+            boolean paid=nativeCooldown&&(checkedMana=HunterMana.current(fixture.player))==before-(checkedCost=HunterMana.cost(fixture.player,skill.cost()));
+            String originalMessage="Each survival weapon technique pays its single native initial cost: "+id+" outcome="+outcomes+" mana="+before+" -> "+HunterMana.current(fixture.player)+" cost="+HunterMana.cost(fixture.player,skill.cost())+" position="+fixture.player.position()+" mastery="+progress().earned()+" constructs="+PowerCombat.activeConstructs(fixture.player);
+            try {if(!paid)ArsenalCastFailureObservation.failed(h,fixture.player,witness,id,outcomes,before,nativeCastReturned,nativeCooldown,checkedMana,checkedCost,originalMessage);}
+            finally {h.assertTrue(paid,originalMessage);}
         }
         void arrow(){var arrow=new Arrow(EntityType.ARROW,h.getLevel());arrow.setOwner(witness);arrow.setNoGravity(true);arrow.setPos(fixture.player.getEyePosition().add(0,0,2));arrow.setDeltaMovement(0,0,-.7);h.getLevel().addFreshEntity(arrow);}
         void next(){

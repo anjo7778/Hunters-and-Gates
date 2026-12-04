@@ -1,0 +1,1270 @@
+===== VehicleRidingMovement.selected-bytecode.txt =====
+org/mtr/client/VehicleRidingMovement.tick()V code_sha256=0a2b41cc1ab269152f0a230511d463fc29bad8eeaaed40b26d73c66b8cde45ab bytes=395
+   0 invokestatic     004c         net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+   3 0x4b                          
+   4 getstatic        004e         org/mtr/client/VehicleRidingMovement.ridingDepotId:J
+   7 invokestatic     0052         org/mtr/client/VehicleRidingMovement.getValidHoldingKey:(J)Lorg/mtr/item/ItemDriverKey;
+  10 0x4c                          
+  11 getstatic        0054         org/mtr/client/VehicleRidingMovement.ridingVehicleCooldown:I
+  14 0x8                           
+  15 0xa2             0017         target=38
+  18 getstatic        0056         org/mtr/client/VehicleRidingMovement.shiftHoldingTicks:F
+  21 ldc              57           (4, b'A\xf0\x00\x00')
+  23 0x96                          
+  24 ifge             000e         target=38
+  27 getstatic        0054         org/mtr/client/VehicleRidingMovement.ridingVehicleCooldown:I
+  30 iconst_1                      
+  31 0x60                          
+  32 putstatic        0054         org/mtr/client/VehicleRidingMovement.ridingVehicleCooldown:I
+  35 goto             0006         target=41
+  38 invokestatic     005c         org/mtr/client/VehicleRidingMovement.stopRiding:()V
+  41 getstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+  44 lconst_0                      
+  45 lcmp                          
+  46 ifeq             0010         target=62
+  49 aload_0                       
+  50 getfield         0062         net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+  53 invokevirtual    0068         net/minecraft/client/player/LocalPlayer.isPassenger:()Z
+  56 ifeq             0006         target=62
+  59 invokestatic     005c         org/mtr/client/VehicleRidingMovement.stopRiding:()V
+  62 getstatic        006a         org/mtr/client/VehicleRidingMovement.ridingPositionCache:Lnet/minecraft/world/phys/Vec3;
+  65 ifnull           0015         target=86
+  68 getstatic        006c         org/mtr/client/VehicleRidingMovement.ridingVehicleCarNumber:I
+  71 putstatic        006e         org/mtr/client/VehicleRidingMovement.ridingVehicleCarNumberCacheOld:I
+  74 getstatic        006a         org/mtr/client/VehicleRidingMovement.ridingPositionCache:Lnet/minecraft/world/phys/Vec3;
+  77 putstatic        0070         org/mtr/client/VehicleRidingMovement.ridingPositionCacheOld:Lnet/minecraft/world/phys/Vec3;
+  80 getstatic        0072         org/mtr/client/VehicleRidingMovement.ridingYawDifference:Ljava/lang/Double;
+  83 putstatic        0074         org/mtr/client/VehicleRidingMovement.ridingYawDifferenceOld:Ljava/lang/Double;
+  86 aload_1                       
+  87 ifnull           0007         target=94
+  90 iconst_1                      
+  91 goto             0004         target=95
+  94 iconst_0                      
+  95 0x3d                          
+  96 0x1c                          
+  97 ifeq             001b         target=124
+ 100 aload_1                       
+ 101 getfield         0077         org/mtr/item/ItemDriverKey.canDrive:Z
+ 104 ifeq             0014         target=124
+ 107 getstatic        007d         org/mtr/registry/KeyBindings.TRAIN_ACCELERATE:Lnet/minecraft/client/KeyMapping;
+ 110 invokevirtual    0082         net/minecraft/client/KeyMapping.isDown:()Z
+ 113 ifeq             000b         target=124
+ 116 getstatic        0084         org/mtr/client/VehicleRidingMovement.pressingAccelerateTicks:I
+ 119 iconst_1                      
+ 120 0x60                          
+ 121 goto             0004         target=125
+ 124 iconst_0                      
+ 125 putstatic        0084         org/mtr/client/VehicleRidingMovement.pressingAccelerateTicks:I
+ 128 0x1c                          
+ 129 ifeq             001b         target=156
+ 132 aload_1                       
+ 133 getfield         0077         org/mtr/item/ItemDriverKey.canDrive:Z
+ 136 ifeq             0014         target=156
+ 139 getstatic        0087         org/mtr/registry/KeyBindings.TRAIN_BRAKE:Lnet/minecraft/client/KeyMapping;
+ 142 invokevirtual    0082         net/minecraft/client/KeyMapping.isDown:()Z
+ 145 ifeq             000b         target=156
+ 148 getstatic        0089         org/mtr/client/VehicleRidingMovement.pressingBrakeTicks:I
+ 151 iconst_1                      
+ 152 0x60                          
+ 153 goto             0004         target=157
+ 156 iconst_0                      
+ 157 putstatic        0089         org/mtr/client/VehicleRidingMovement.pressingBrakeTicks:I
+ 160 0x1c                          
+ 161 ifeq             001b         target=188
+ 164 aload_1                       
+ 165 getfield         008c         org/mtr/item/ItemDriverKey.canOpenDoors:Z
+ 168 ifeq             0014         target=188
+ 171 getstatic        008f         org/mtr/registry/KeyBindings.TRAIN_TOGGLE_DOORS:Lnet/minecraft/client/KeyMapping;
+ 174 invokevirtual    0082         net/minecraft/client/KeyMapping.isDown:()Z
+ 177 ifeq             000b         target=188
+ 180 getstatic        0091         org/mtr/client/VehicleRidingMovement.pressingDoorsTicks:I
+ 183 iconst_1                      
+ 184 0x60                          
+ 185 goto             0004         target=189
+ 188 iconst_0                      
+ 189 putstatic        0091         org/mtr/client/VehicleRidingMovement.pressingDoorsTicks:I
+ 192 0x1c                          
+ 193 ifeq             001b         target=220
+ 196 aload_1                       
+ 197 getfield         0077         org/mtr/item/ItemDriverKey.canDrive:Z
+ 200 ifeq             0014         target=220
+ 203 getstatic        008f         org/mtr/registry/KeyBindings.TRAIN_TOGGLE_DOORS:Lnet/minecraft/client/KeyMapping;
+ 206 invokevirtual    0082         net/minecraft/client/KeyMapping.isDown:()Z
+ 209 ifeq             000b         target=220
+ 212 getstatic        0093         org/mtr/client/VehicleRidingMovement.pressingAtoTicks:I
+ 215 iconst_1                      
+ 216 0x60                          
+ 217 goto             0004         target=221
+ 220 iconst_0                      
+ 221 putstatic        0093         org/mtr/client/VehicleRidingMovement.pressingAtoTicks:I
+ 224 getstatic        0095         org/mtr/client/VehicleRidingMovement.sendPositionUpdateTime:J
+ 227 lconst_0                      
+ 228 lcmp                          
+ 229 ifle             000d         target=242
+ 232 getstatic        0095         org/mtr/client/VehicleRidingMovement.sendPositionUpdateTime:J
+ 235 invokestatic     009b         java/lang/System.currentTimeMillis:()J
+ 238 lcmp                          
+ 239 ifle             002d         target=284
+ 242 0x1c                          
+ 243 getstatic        009d         org/mtr/client/VehicleRidingMovement.isHoldingDriverKey:Z
+ 246 0xa0             0026         target=284
+ 249 getstatic        0084         org/mtr/client/VehicleRidingMovement.pressingAccelerateTicks:I
+ 252 iconst_1                      
+ 253 0x9f             001f         target=284
+ 256 getstatic        0089         org/mtr/client/VehicleRidingMovement.pressingBrakeTicks:I
+ 259 iconst_1                      
+ 260 0x9f             0018         target=284
+ 263 getstatic        0091         org/mtr/client/VehicleRidingMovement.pressingDoorsTicks:I
+ 266 iconst_1                      
+ 267 0x9f             0011         target=284
+ 270 getstatic        0093         org/mtr/client/VehicleRidingMovement.pressingAtoTicks:I
+ 273 iconst_1                      
+ 274 0x9f             000a         target=284
+ 277 getstatic        009f         org/mtr/client/VehicleRidingMovement.doorOverrideTicks:I
+ 280 iconst_1                      
+ 281 0xa0             000b         target=292
+ 284 0x1c                          
+ 285 putstatic        009d         org/mtr/client/VehicleRidingMovement.isHoldingDriverKey:Z
+ 288 iconst_0                      
+ 289 invokestatic     00a3         org/mtr/client/VehicleRidingMovement.sendUpdate:(Z)V
+ 292 getstatic        009f         org/mtr/client/VehicleRidingMovement.doorOverrideTicks:I
+ 295 ifle             000b         target=306
+ 298 getstatic        009f         org/mtr/client/VehicleRidingMovement.doorOverrideTicks:I
+ 301 iconst_1                      
+ 302 0x64                          
+ 303 putstatic        009f         org/mtr/client/VehicleRidingMovement.doorOverrideTicks:I
+ 306 getstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+ 309 lconst_0                      
+ 310 lcmp                          
+ 311 ifne             000a         target=321
+ 314 0xb                           
+ 315 putstatic        0056         org/mtr/client/VehicleRidingMovement.shiftHoldingTicks:F
+ 318 goto             004c         target=394
+ 321 getstatic        00a6         org/mtr/registry/KeyBindings.LIFT_MENU:Lnet/minecraft/client/KeyMapping;
+ 324 invokevirtual    0082         net/minecraft/client/KeyMapping.isDown:()Z
+ 327 ifeq             0022         target=361
+ 330 getstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+ 333 invokestatic     00ac         org/mtr/client/MinecraftClientData.getLift:(J)Lorg/mtr/core/data/Lift;
+ 336 ifnull           0019         target=361
+ 339 invokestatic     00b2         org/mtr/libraries/gg/essential/universal/UMinecraft.getCurrentScreenObj:()Ljava/lang/Object;
+ 342 instanceof       00b4         org/mtr/screen/LiftSelectionScreen
+ 345 ifne             0010         target=361
+ 348 new              00b4         org/mtr/screen/LiftSelectionScreen
+ 351 dup                           
+ 352 getstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+ 355 invokespecial    00b7         org/mtr/screen/LiftSelectionScreen.<init>:(J)V
+ 358 invokestatic     00bb         org/mtr/libraries/gg/essential/universal/UMinecraft.setCurrentScreenObj:(Ljava/lang/Object;)V
+ 361 aload_0                       
+ 362 getfield         0062         net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+ 365 0x4e                          
+ 366 aload_3                       
+ 367 ifnull           0017         target=390
+ 370 aload_3                       
+ 371 invokevirtual    00be         net/minecraft/client/player/LocalPlayer.isShiftKeyDown:()Z
+ 374 ifeq             0010         target=390
+ 377 getstatic        0056         org/mtr/client/VehicleRidingMovement.shiftHoldingTicks:F
+ 380 invokestatic     00c4         org/mtr/MTRClient.getGameTimeDeltaTicks:()F
+ 383 0x62                          
+ 384 putstatic        0056         org/mtr/client/VehicleRidingMovement.shiftHoldingTicks:F
+ 387 goto             0007         target=394
+ 390 0xb                           
+ 391 putstatic        0056         org/mtr/client/VehicleRidingMovement.shiftHoldingTicks:F
+ 394 return                        
+org/mtr/client/VehicleRidingMovement.startRiding(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;JJJIDDDD)V code_sha256=23c361b71d5b36bb3bf9cdce89a6394f7b75b32759a758ffc347251cfd00a06a bytes=120
+   0 0x16             05           
+   2 invokestatic     00d1         org/mtr/client/VehicleRidingMovement.canMountOn:(J)Z
+   5 ifeq             0072         target=119
+   8 aload_0                       
+   9 invokevirtual    00d7         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.iterator:()Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectListIterator;
+  12 0x3a             10           
+  14 0x19             10           
+  16 invokeinterface  00dc0100     java/util/Iterator.hasNext:()Z
+  21 ifeq             0062         target=119
+  24 0x19             10           
+  26 invokeinterface  00df0100     java/util/Iterator.next:()Ljava/lang/Object;
+  31 checkcast        00e1         net/minecraft/world/phys/AABB
+  34 0x3a             11           
+  36 0x19             11           
+  38 0x18             08           
+  40 0x18             0a           
+  42 0x18             0c           
+  44 invokestatic     00e7         org/mtr/render/RenderVehicleHelper.boxContains:(Lnet/minecraft/world/phys/AABB;DDD)Z
+  47 ifeq             0045         target=116
+  50 0x1f                          
+  51 putstatic        004e         org/mtr/client/VehicleRidingMovement.ridingDepotId:J
+  54 0x21                          
+  55 putstatic        00e9         org/mtr/client/VehicleRidingMovement.ridingSidingId:J
+  58 0x16             05           
+  60 putstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+  63 0x15             07           
+  65 putstatic        006c         org/mtr/client/VehicleRidingMovement.ridingVehicleCarNumber:I
+  68 0x18             08           
+  70 putstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+  73 0x18             0a           
+  75 putstatic        00ed         org/mtr/client/VehicleRidingMovement.ridingVehicleY:D
+  78 0x18             0c           
+  80 putstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+  83 iconst_0                      
+  84 putstatic        00f1         org/mtr/client/VehicleRidingMovement.isOnGangway:Z
+  87 aconst_null                   
+  88 putstatic        0070         org/mtr/client/VehicleRidingMovement.ridingPositionCacheOld:Lnet/minecraft/world/phys/Vec3;
+  91 aconst_null                   
+  92 putstatic        006a         org/mtr/client/VehicleRidingMovement.ridingPositionCache:Lnet/minecraft/world/phys/Vec3;
+  95 aconst_null                   
+  96 putstatic        0072         org/mtr/client/VehicleRidingMovement.ridingYawDifference:Ljava/lang/Double;
+  99 0x18             0e           
+ 101 putstatic        00f3         org/mtr/client/VehicleRidingMovement.previousVehicleYaw:D
+ 104 getstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+ 107 lconst_0                      
+ 108 lcmp                          
+ 109 ifne             0007         target=116
+ 112 iconst_0                      
+ 113 invokestatic     00a3         org/mtr/client/VehicleRidingMovement.sendUpdate:(Z)V
+ 116 goto             ff9a         target=14
+ 119 return                        
+org/mtr/client/VehicleRidingMovement.stopRiding()V code_sha256=5250c15d3e0e2c2ee07d657bee1b3391287a98e2c01f975ab04f61eddf2766a3 bytes=17
+   0 iconst_1                      
+   1 invokestatic     00a3         org/mtr/client/VehicleRidingMovement.sendUpdate:(Z)V
+   4 lconst_0                      
+   5 putstatic        004e         org/mtr/client/VehicleRidingMovement.ridingDepotId:J
+   8 lconst_0                      
+   9 putstatic        00e9         org/mtr/client/VehicleRidingMovement.ridingSidingId:J
+  12 lconst_0                      
+  13 putstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+  16 return                        
+org/mtr/client/VehicleRidingMovement.isRiding(J)Z code_sha256=d528988f87e2d5ddfffe2ac6a836b9e48bfb986fd03b33aaa2a7641766e0a048 bytes=14
+   0 0x1e                          
+   1 getstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+   4 lcmp                          
+   5 ifne             0007         target=12
+   8 iconst_1                      
+   9 goto             0004         target=13
+  12 iconst_0                      
+  13 ireturn                       
+org/mtr/client/VehicleRidingMovement.sendUpdate(Z)V code_sha256=efea96b8ffa7bcf0973fe31065b246487c9dc6d410940e47fde3c27839c58418 bytes=111
+   0 getstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+   3 lconst_0                      
+   4 lcmp                          
+   5 ifeq             0069         target=110
+   8 getstatic        00e9         org/mtr/client/VehicleRidingMovement.ridingSidingId:J
+  11 getstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+  14 0x1a                          
+  15 ifeq             0007         target=22
+  18 iconst_m1                     
+  19 goto             0006         target=25
+  22 getstatic        006c         org/mtr/client/VehicleRidingMovement.ridingVehicleCarNumber:I
+  25 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+  28 getstatic        00ed         org/mtr/client/VehicleRidingMovement.ridingVehicleY:D
+  31 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+  34 getstatic        00f1         org/mtr/client/VehicleRidingMovement.isOnGangway:Z
+  37 getstatic        009d         org/mtr/client/VehicleRidingMovement.isHoldingDriverKey:Z
+  40 getstatic        0084         org/mtr/client/VehicleRidingMovement.pressingAccelerateTicks:I
+  43 iconst_1                      
+  44 0xa0             0007         target=51
+  47 iconst_1                      
+  48 goto             0004         target=52
+  51 iconst_0                      
+  52 getstatic        0089         org/mtr/client/VehicleRidingMovement.pressingBrakeTicks:I
+  55 iconst_1                      
+  56 0xa0             0007         target=63
+  59 iconst_1                      
+  60 goto             0004         target=64
+  63 iconst_0                      
+  64 getstatic        0091         org/mtr/client/VehicleRidingMovement.pressingDoorsTicks:I
+  67 iconst_1                      
+  68 0xa0             0007         target=75
+  71 iconst_1                      
+  72 goto             0004         target=76
+  75 iconst_0                      
+  76 getstatic        0093         org/mtr/client/VehicleRidingMovement.pressingAtoTicks:I
+  79 iconst_1                      
+  80 0xa0             0007         target=87
+  83 iconst_1                      
+  84 goto             0004         target=88
+  87 iconst_0                      
+  88 getstatic        009f         org/mtr/client/VehicleRidingMovement.doorOverrideTicks:I
+  91 iconst_1                      
+  92 0xa4             0007         target=99
+  95 iconst_1                      
+  96 goto             0004         target=100
+  99 iconst_0                      
+ 100 invokestatic     02a6         org/mtr/packet/PacketUpdateVehicleRidingEntities.create:(JJIDDDZZZZZZZ)Lorg/mtr/packet/PacketUpdateVehicleRidingEntities;
+ 103 invokestatic     02ac         org/mtr/registry/RegistryClient.sendPacketToServer:(Lorg/mtr/packet/PacketHandler;)V
+ 106 lconst_0                      
+ 107 putstatic        0095         org/mtr/client/VehicleRidingMovement.sendPositionUpdateTime:J
+ 110 return                        
+
+===== VehicleRidingMovement.movePlayer-bytecode.txt =====
+org/mtr/client/VehicleRidingMovement.movePlayer(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V code_sha256=65722038ea66f52d2bc9e54aaaf5f1e9d7be485a8713c14ec4a61e05e3ea5f26 bytes=1123
+   0 invokestatic     004c         net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+   3 getfield         0062         net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+   6 0x3a             0a           
+   8 0x19             0a           
+  10 ifnonnull        0004         target=14
+  13 return                        
+  14 0x20                          
+  15 invokestatic     0106         org/mtr/client/VehicleRidingMovement.isRiding:(J)Z
+  18 ifeq             0450         target=1122
+  21 getstatic        006c         org/mtr/client/VehicleRidingMovement.ridingVehicleCarNumber:I
+  24 0x15             04           
+  26 0xa0             0448         target=1122
+  29 iconst_0                      
+  30 putstatic        0054         org/mtr/client/VehicleRidingMovement.ridingVehicleCooldown:I
+  33 0x19             0a           
+  35 invokevirtual    0109         net/minecraft/client/player/LocalPlayer.getYRot:()F
+  38 0x8d                          
+  39 0x39             0b           
+  41 0x1e                          
+  42 0x89                          
+  43 ldc              3a           (4, b';\xa3\xd7\n')
+  45 0x6a                          
+  46 0x19             0a           
+  48 invokevirtual    010c         net/minecraft/client/player/LocalPlayer.isSprinting:()Z
+  51 ifeq             0007         target=58
+  54 0x5                           
+  55 goto             0004         target=59
+  58 iconst_1                      
+  59 0x86                          
+  60 0x6a                          
+  61 0x38             0d           
+  63 0x19             09           
+  65 new              0110         net/minecraft/world/phys/Vec3
+  68 dup                           
+  69 0x19             0a           
+  71 getfield         0113         net/minecraft/client/player/LocalPlayer.xxa:F
+  74 invokestatic     0119         java/lang/Math.abs:(F)F
+  77 0x8d                          
+  78 ldc2_w           011a         (6, b'?\xe0\x00\x00\x00\x00\x00\x00')
+  81 0x97                          
+  82 ifle             0011         target=99
+  85 0x17             0d           
+  87 0x19             0a           
+  89 getfield         0113         net/minecraft/client/player/LocalPlayer.xxa:F
+  92 invokestatic     011f         java/lang/Math.copySign:(FF)F
+  95 0x8d                          
+  96 goto             0004         target=100
+  99 0xe                           
+ 100 0xe                           
+ 101 0x19             0a           
+ 103 getfield         0122         net/minecraft/client/player/LocalPlayer.zza:F
+ 106 invokestatic     0119         java/lang/Math.abs:(F)F
+ 109 0x8d                          
+ 110 ldc2_w           011a         (6, b'?\xe0\x00\x00\x00\x00\x00\x00')
+ 113 0x97                          
+ 114 ifle             0011         target=131
+ 117 0x17             0d           
+ 119 0x19             0a           
+ 121 getfield         0122         net/minecraft/client/player/LocalPlayer.zza:F
+ 124 invokestatic     011f         java/lang/Math.copySign:(FF)F
+ 127 0x8d                          
+ 128 goto             0004         target=132
+ 131 0xe                           
+ 132 invokespecial    0125         net/minecraft/world/phys/Vec3.<init>:(DDD)V
+ 135 invokedynamic    01380000     (18, 0, 311)
+ 140 0x18             0b           
+ 142 invokedynamic    01400000     (18, 1, 319)
+ 147 invokedynamic    01450000     (18, 2, 311)
+ 152 invokedynamic    01500000     (18, 3, 335)
+ 157 invokevirtual    0154         org/mtr/render/PositionAndRotation.transformBackwards:(Ljava/lang/Object;Lorg/mtr/render/PositionAndRotation$Rotate;Lorg/mtr/render/PositionAndRotation$Rotate;Lorg/mtr/render/PositionAndRotation$Rotate;Lorg/mtr/render/PositionAndRotation$Translate;)Ljava/lang/Object;
+ 160 checkcast        0110         net/minecraft/world/phys/Vec3
+ 163 0x3a             0e           
+ 165 0x19             0e           
+ 167 getfield         0156         net/minecraft/world/phys/Vec3.x:D
+ 170 0x39             0f           
+ 172 0x19             0e           
+ 174 getfield         0158         net/minecraft/world/phys/Vec3.z:D
+ 177 0x39             11           
+ 179 getstatic        0095         org/mtr/client/VehicleRidingMovement.sendPositionUpdateTime:J
+ 182 lconst_0                      
+ 183 lcmp                          
+ 184 ifne             001b         target=211
+ 187 0x18             0f           
+ 189 0xe                           
+ 190 0x97                          
+ 191 ifne             000a         target=201
+ 194 0x18             11           
+ 196 0xe                           
+ 197 0x97                          
+ 198 ifeq             000d         target=211
+ 201 invokestatic     009b         java/lang/System.currentTimeMillis:()J
+ 204 ldc2_w           0159         (5, b'\x00\x00\x00\x00\x00\x00\x03\xe8')
+ 207 0x61                          
+ 208 putstatic        0095         org/mtr/client/VehicleRidingMovement.sendPositionUpdateTime:J
+ 211 getstatic        00f1         org/mtr/client/VehicleRidingMovement.isOnGangway:Z
+ 214 ifeq             016d         target=579
+ 217 0x19             07           
+ 219 ifnull           0008         target=227
+ 222 0x19             06           
+ 224 ifnonnull        0016         target=246
+ 227 iconst_1                      
+ 228 invokestatic     00a3         org/mtr/client/VehicleRidingMovement.sendUpdate:(Z)V
+ 231 lconst_0                      
+ 232 putstatic        004e         org/mtr/client/VehicleRidingMovement.ridingDepotId:J
+ 235 lconst_0                      
+ 236 putstatic        00e9         org/mtr/client/VehicleRidingMovement.ridingSidingId:J
+ 239 lconst_0                      
+ 240 putstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+ 243 goto             033f         target=1074
+ 246 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 249 0x18             11           
+ 251 0x63                          
+ 252 0xf                           
+ 253 0x97                          
+ 254 ifle             002a         target=296
+ 257 iconst_0                      
+ 258 putstatic        00f1         org/mtr/client/VehicleRidingMovement.isOnGangway:Z
+ 261 0x19             07           
+ 263 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 266 invokevirtual    015e         org/mtr/client/GangwayMovementPositions.getX:(D)D
+ 269 putstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 272 0x19             07           
+ 274 invokevirtual    0162         org/mtr/client/GangwayMovementPositions.getZ:()D
+ 277 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 280 0x63                          
+ 281 0x18             11           
+ 283 0x63                          
+ 284 0xf                           
+ 285 0x67                          
+ 286 putstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 289 aconst_null                   
+ 290 putstatic        006a         org/mtr/client/VehicleRidingMovement.ridingPositionCache:Lnet/minecraft/world/phys/Vec3;
+ 293 goto             030d         target=1074
+ 296 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 299 0x18             11           
+ 301 0x63                          
+ 302 0xe                           
+ 303 0x98                          
+ 304 ifge             0030         target=352
+ 307 iconst_0                      
+ 308 putstatic        00f1         org/mtr/client/VehicleRidingMovement.isOnGangway:Z
+ 311 getstatic        006c         org/mtr/client/VehicleRidingMovement.ridingVehicleCarNumber:I
+ 314 iconst_1                      
+ 315 0x64                          
+ 316 putstatic        006c         org/mtr/client/VehicleRidingMovement.ridingVehicleCarNumber:I
+ 319 0x19             06           
+ 321 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 324 invokevirtual    015e         org/mtr/client/GangwayMovementPositions.getX:(D)D
+ 327 putstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 330 0x19             06           
+ 332 invokevirtual    0162         org/mtr/client/GangwayMovementPositions.getZ:()D
+ 335 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 338 0x63                          
+ 339 0x18             11           
+ 341 0x63                          
+ 342 putstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 345 aconst_null                   
+ 346 putstatic        006a         org/mtr/client/VehicleRidingMovement.ridingPositionCache:Lnet/minecraft/world/phys/Vec3;
+ 349 goto             02d5         target=1074
+ 352 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 355 0x18             0f           
+ 357 0x63                          
+ 358 0xe                           
+ 359 0xf                           
+ 360 invokestatic     0166         java/lang/Math.clamp:(DDD)D
+ 363 putstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 366 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 369 0x18             11           
+ 371 0x63                          
+ 372 putstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 375 0x19             06           
+ 377 invokevirtual    016a         org/mtr/client/GangwayMovementPositions.getMinWorldPosition:()Lnet/minecraft/world/phys/Vec3;
+ 380 0x3a             13           
+ 382 0x19             06           
+ 384 invokevirtual    016d         org/mtr/client/GangwayMovementPositions.getMaxWorldPosition:()Lnet/minecraft/world/phys/Vec3;
+ 387 0x3a             14           
+ 389 0x19             07           
+ 391 invokevirtual    016a         org/mtr/client/GangwayMovementPositions.getMinWorldPosition:()Lnet/minecraft/world/phys/Vec3;
+ 394 0x3a             15           
+ 396 0x19             07           
+ 398 invokevirtual    016d         org/mtr/client/GangwayMovementPositions.getMaxWorldPosition:()Lnet/minecraft/world/phys/Vec3;
+ 401 0x3a             16           
+ 403 0x19             13           
+ 405 getfield         0156         net/minecraft/world/phys/Vec3.x:D
+ 408 0x19             14           
+ 410 getfield         0156         net/minecraft/world/phys/Vec3.x:D
+ 413 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 416 invokestatic     0170         org/mtr/client/VehicleRidingMovement.getFromScale:(DDD)D
+ 419 0x19             15           
+ 421 getfield         0156         net/minecraft/world/phys/Vec3.x:D
+ 424 0x19             16           
+ 426 getfield         0156         net/minecraft/world/phys/Vec3.x:D
+ 429 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 432 invokestatic     0170         org/mtr/client/VehicleRidingMovement.getFromScale:(DDD)D
+ 435 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 438 invokestatic     0170         org/mtr/client/VehicleRidingMovement.getFromScale:(DDD)D
+ 441 0x39             17           
+ 443 0x19             13           
+ 445 getfield         0172         net/minecraft/world/phys/Vec3.y:D
+ 448 0x19             14           
+ 450 getfield         0172         net/minecraft/world/phys/Vec3.y:D
+ 453 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 456 invokestatic     0170         org/mtr/client/VehicleRidingMovement.getFromScale:(DDD)D
+ 459 0x19             15           
+ 461 getfield         0172         net/minecraft/world/phys/Vec3.y:D
+ 464 0x19             16           
+ 466 getfield         0172         net/minecraft/world/phys/Vec3.y:D
+ 469 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 472 invokestatic     0170         org/mtr/client/VehicleRidingMovement.getFromScale:(DDD)D
+ 475 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 478 invokestatic     0170         org/mtr/client/VehicleRidingMovement.getFromScale:(DDD)D
+ 481 0x39             19           
+ 483 0x19             13           
+ 485 getfield         0158         net/minecraft/world/phys/Vec3.z:D
+ 488 0x19             14           
+ 490 getfield         0158         net/minecraft/world/phys/Vec3.z:D
+ 493 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 496 invokestatic     0170         org/mtr/client/VehicleRidingMovement.getFromScale:(DDD)D
+ 499 0x19             15           
+ 501 getfield         0158         net/minecraft/world/phys/Vec3.z:D
+ 504 0x19             16           
+ 506 getfield         0158         net/minecraft/world/phys/Vec3.z:D
+ 509 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 512 invokestatic     0170         org/mtr/client/VehicleRidingMovement.getFromScale:(DDD)D
+ 515 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 518 invokestatic     0170         org/mtr/client/VehicleRidingMovement.getFromScale:(DDD)D
+ 521 0x39             1b           
+ 523 0x19             09           
+ 525 new              0110         net/minecraft/world/phys/Vec3
+ 528 dup                           
+ 529 0x18             17           
+ 531 0x18             19           
+ 533 0x18             1b           
+ 535 invokespecial    0125         net/minecraft/world/phys/Vec3.<init>:(DDD)V
+ 538 invokedynamic    01780000     (18, 4, 311)
+ 543 invokedynamic    017d0000     (18, 5, 311)
+ 548 invokedynamic    01820000     (18, 6, 311)
+ 553 invokedynamic    01880000     (18, 7, 335)
+ 558 invokevirtual    0154         org/mtr/render/PositionAndRotation.transformBackwards:(Ljava/lang/Object;Lorg/mtr/render/PositionAndRotation$Rotate;Lorg/mtr/render/PositionAndRotation$Rotate;Lorg/mtr/render/PositionAndRotation$Rotate;Lorg/mtr/render/PositionAndRotation$Translate;)Ljava/lang/Object;
+ 561 checkcast        0110         net/minecraft/world/phys/Vec3
+ 564 putstatic        006a         org/mtr/client/VehicleRidingMovement.ridingPositionCache:Lnet/minecraft/world/phys/Vec3;
+ 567 0x18             17           
+ 569 0x18             19           
+ 571 0x18             1b           
+ 573 invokestatic     018a         org/mtr/client/VehicleRidingMovement.movePlayer:(DDD)V
+ 576 goto             01f2         target=1074
+ 579 0x19             07           
+ 581 ifnull           003a         target=639
+ 584 0x19             07           
+ 586 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 589 0x18             11           
+ 591 0x63                          
+ 592 invokevirtual    018d         org/mtr/client/GangwayMovementPositions.getPercentageZ:(D)D
+ 595 0xf                           
+ 596 0x98                          
+ 597 ifge             002a         target=639
+ 600 iconst_1                      
+ 601 putstatic        00f1         org/mtr/client/VehicleRidingMovement.isOnGangway:Z
+ 604 0x19             07           
+ 606 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 609 0x18             0f           
+ 611 0x63                          
+ 612 invokevirtual    0190         org/mtr/client/GangwayMovementPositions.getPercentageX:(D)D
+ 615 putstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 618 0x19             07           
+ 620 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 623 0x18             11           
+ 625 0x63                          
+ 626 invokevirtual    018d         org/mtr/client/GangwayMovementPositions.getPercentageZ:(D)D
+ 629 putstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 632 aconst_null                   
+ 633 putstatic        006a         org/mtr/client/VehicleRidingMovement.ridingPositionCache:Lnet/minecraft/world/phys/Vec3;
+ 636 goto             01b6         target=1074
+ 639 0x19             08           
+ 641 ifnull           0042         target=707
+ 644 0x19             08           
+ 646 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 649 0x18             11           
+ 651 0x63                          
+ 652 invokevirtual    018d         org/mtr/client/GangwayMovementPositions.getPercentageZ:(D)D
+ 655 0xe                           
+ 656 0x97                          
+ 657 ifle             0032         target=707
+ 660 iconst_1                      
+ 661 putstatic        00f1         org/mtr/client/VehicleRidingMovement.isOnGangway:Z
+ 664 getstatic        006c         org/mtr/client/VehicleRidingMovement.ridingVehicleCarNumber:I
+ 667 iconst_1                      
+ 668 0x60                          
+ 669 putstatic        006c         org/mtr/client/VehicleRidingMovement.ridingVehicleCarNumber:I
+ 672 0x19             08           
+ 674 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 677 0x18             0f           
+ 679 0x63                          
+ 680 invokevirtual    0190         org/mtr/client/GangwayMovementPositions.getPercentageX:(D)D
+ 683 putstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 686 0x19             08           
+ 688 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 691 0x18             11           
+ 693 0x63                          
+ 694 invokevirtual    018d         org/mtr/client/GangwayMovementPositions.getPercentageZ:(D)D
+ 697 putstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 700 aconst_null                   
+ 701 putstatic        006a         org/mtr/client/VehicleRidingMovement.ridingPositionCache:Lnet/minecraft/world/phys/Vec3;
+ 704 goto             0172         target=1074
+ 707 new              00d3         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList
+ 710 dup                           
+ 711 invokespecial    0191         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.<init>:()V
+ 714 0x3a             13           
+ 716 0x19             05           
+ 718 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 721 0x18             0f           
+ 723 0x63                          
+ 724 ldc2_w           0192         (6, b'?\xd333@\x00\x00\x00')
+ 727 0x67                          
+ 728 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 731 0x18             11           
+ 733 0x63                          
+ 734 ldc2_w           0192         (6, b'?\xd333@\x00\x00\x00')
+ 737 0x67                          
+ 738 0x19             13           
+ 740 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V
+ 743 0x19             05           
+ 745 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 748 0x18             0f           
+ 750 0x63                          
+ 751 ldc2_w           0192         (6, b'?\xd333@\x00\x00\x00')
+ 754 0x63                          
+ 755 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 758 0x18             11           
+ 760 0x63                          
+ 761 ldc2_w           0192         (6, b'?\xd333@\x00\x00\x00')
+ 764 0x67                          
+ 765 0x19             13           
+ 767 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V
+ 770 0x19             05           
+ 772 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 775 0x18             0f           
+ 777 0x63                          
+ 778 ldc2_w           0192         (6, b'?\xd333@\x00\x00\x00')
+ 781 0x63                          
+ 782 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 785 0x18             11           
+ 787 0x63                          
+ 788 ldc2_w           0192         (6, b'?\xd333@\x00\x00\x00')
+ 791 0x63                          
+ 792 0x19             13           
+ 794 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V
+ 797 0x19             05           
+ 799 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 802 0x18             0f           
+ 804 0x63                          
+ 805 ldc2_w           0192         (6, b'?\xd333@\x00\x00\x00')
+ 808 0x67                          
+ 809 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 812 0x18             11           
+ 814 0x63                          
+ 815 ldc2_w           0192         (6, b'?\xd333@\x00\x00\x00')
+ 818 0x63                          
+ 819 0x19             13           
+ 821 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V
+ 824 0x19             13           
+ 826 invokevirtual    019a         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.isEmpty:()Z
+ 829 ifeq             0016         target=851
+ 832 iconst_1                      
+ 833 invokestatic     00a3         org/mtr/client/VehicleRidingMovement.sendUpdate:(Z)V
+ 836 lconst_0                      
+ 837 putstatic        004e         org/mtr/client/VehicleRidingMovement.ridingDepotId:J
+ 840 lconst_0                      
+ 841 putstatic        00e9         org/mtr/client/VehicleRidingMovement.ridingSidingId:J
+ 844 lconst_0                      
+ 845 putstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+ 848 goto             0087         target=983
+ 851 0xe                           
+ 852 0x39             14           
+ 854 ldc2_w           019b         (6, b'\xff\xef\xff\xff\xff\xff\xff\xff')
+ 857 0x39             16           
+ 859 0xe                           
+ 860 0x39             18           
+ 862 0x19             13           
+ 864 invokevirtual    00d7         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.iterator:()Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectListIterator;
+ 867 0x3a             1a           
+ 869 0x19             1a           
+ 871 invokeinterface  00dc0100     java/util/Iterator.hasNext:()Z
+ 876 ifeq             004e         target=954
+ 879 0x19             1a           
+ 881 invokeinterface  00df0100     java/util/Iterator.next:()Ljava/lang/Object;
+ 886 checkcast        0110         net/minecraft/world/phys/Vec3
+ 889 0x3a             1b           
+ 891 0x19             1b           
+ 893 getfield         0156         net/minecraft/world/phys/Vec3.x:D
+ 896 invokestatic     019e         java/lang/Math.abs:(D)D
+ 899 0x18             14           
+ 901 invokestatic     019e         java/lang/Math.abs:(D)D
+ 904 0x97                          
+ 905 ifle             000a         target=915
+ 908 0x19             1b           
+ 910 getfield         0156         net/minecraft/world/phys/Vec3.x:D
+ 913 0x39             14           
+ 915 0x18             16           
+ 917 0x19             1b           
+ 919 getfield         0172         net/minecraft/world/phys/Vec3.y:D
+ 922 invokestatic     01a2         java/lang/Math.max:(DD)D
+ 925 0x39             16           
+ 927 0x19             1b           
+ 929 getfield         0158         net/minecraft/world/phys/Vec3.z:D
+ 932 invokestatic     019e         java/lang/Math.abs:(D)D
+ 935 0x18             18           
+ 937 invokestatic     019e         java/lang/Math.abs:(D)D
+ 940 0x97                          
+ 941 ifle             000a         target=951
+ 944 0x19             1b           
+ 946 getfield         0158         net/minecraft/world/phys/Vec3.z:D
+ 949 0x39             18           
+ 951 goto             ffae         target=869
+ 954 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 957 0x18             0f           
+ 959 0x18             14           
+ 961 0x63                          
+ 962 0x63                          
+ 963 putstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 966 0x18             16           
+ 968 putstatic        00ed         org/mtr/client/VehicleRidingMovement.ridingVehicleY:D
+ 971 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 974 0x18             11           
+ 976 0x18             18           
+ 978 0x63                          
+ 979 0x63                          
+ 980 putstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 983 new              0110         net/minecraft/world/phys/Vec3
+ 986 dup                           
+ 987 getstatic        00eb         org/mtr/client/VehicleRidingMovement.ridingVehicleX:D
+ 990 getstatic        00ed         org/mtr/client/VehicleRidingMovement.ridingVehicleY:D
+ 993 getstatic        00ef         org/mtr/client/VehicleRidingMovement.ridingVehicleZ:D
+ 996 invokespecial    0125         net/minecraft/world/phys/Vec3.<init>:(DDD)V
+ 999 putstatic        006a         org/mtr/client/VehicleRidingMovement.ridingPositionCache:Lnet/minecraft/world/phys/Vec3;
+1002 0x19             09           
+1004 getstatic        006a         org/mtr/client/VehicleRidingMovement.ridingPositionCache:Lnet/minecraft/world/phys/Vec3;
+1007 invokedynamic    01780000     (18, 4, 311)
+1012 invokedynamic    017d0000     (18, 5, 311)
+1017 invokedynamic    01820000     (18, 6, 311)
+1022 invokedynamic    01880000     (18, 7, 335)
+1027 invokevirtual    01a5         org/mtr/render/PositionAndRotation.transformForwards:(Ljava/lang/Object;Lorg/mtr/render/PositionAndRotation$Rotate;Lorg/mtr/render/PositionAndRotation$Rotate;Lorg/mtr/render/PositionAndRotation$Rotate;Lorg/mtr/render/PositionAndRotation$Translate;)Ljava/lang/Object;
+1030 checkcast        0110         net/minecraft/world/phys/Vec3
+1033 0x3a             14           
+1035 0x19             14           
+1037 getfield         0156         net/minecraft/world/phys/Vec3.x:D
+1040 0x19             14           
+1042 getfield         0172         net/minecraft/world/phys/Vec3.y:D
+1045 0x19             14           
+1047 getfield         0158         net/minecraft/world/phys/Vec3.z:D
+1050 invokestatic     018a         org/mtr/client/VehicleRidingMovement.movePlayer:(DDD)V
+1053 0x19             0a           
+1055 getstatic        00f3         org/mtr/client/VehicleRidingMovement.previousVehicleYaw:D
+1058 0x19             09           
+1060 getfield         01a7         org/mtr/render/PositionAndRotation.yaw:D
+1063 0x67                          
+1064 invokestatic     01aa         java/lang/Math.toDegrees:(D)D
+1067 0x18             0b           
+1069 0x63                          
+1070 0x90                          
+1071 invokevirtual    01ae         net/minecraft/client/player/LocalPlayer.setYRot:(F)V
+1074 0x19             09           
+1076 getfield         01a7         org/mtr/render/PositionAndRotation.yaw:D
+1079 getstatic        00f3         org/mtr/client/VehicleRidingMovement.previousVehicleYaw:D
+1082 0x67                          
+1083 invokestatic     019e         java/lang/Math.abs:(D)D
+1086 ldc2_w           01af         (6, b'?PbM\xd2\xf1\xa9\xfc')
+1089 0x97                          
+1090 ifle             0014         target=1110
+1093 0x19             09           
+1095 getfield         01a7         org/mtr/render/PositionAndRotation.yaw:D
+1098 0x18             0b           
+1100 invokestatic     01b3         java/lang/Math.toRadians:(D)D
+1103 0x63                          
+1104 invokestatic     01b9         java/lang/Double.valueOf:(D)Ljava/lang/Double;
+1107 goto             0004         target=1111
+1110 aconst_null                   
+1111 putstatic        0072         org/mtr/client/VehicleRidingMovement.ridingYawDifference:Ljava/lang/Double;
+1114 0x19             09           
+1116 getfield         01a7         org/mtr/render/PositionAndRotation.yaw:D
+1119 putstatic        00f3         org/mtr/client/VehicleRidingMovement.previousVehicleYaw:D
+1122 return                        
+org/mtr/client/VehicleRidingMovement.movePlayer(DDD)V code_sha256=c3a432da6cc795808623cbf714a46ad4fe8529038a8707a4c9008f4ac4c5a176 bytes=34
+   0 invokestatic     028c         org/mtr/MTRClient.getGameTick:()F
+   3 ldc_w            028d         (4, b'B \x00\x00')
+   6 0x95                          
+   7 ifle             001a         target=33
+  10 0x26                          
+  11 0x28                          
+  12 0x18             04           
+  14 invokedynamic    02960000     (18, 12, 661)
+  19 0x3a             06           
+  21 0x19             06           
+  23 invokeinterface  029a0100     java/lang/Runnable.run:()V
+  28 0x19             06           
+  30 invokestatic     029e         org/mtr/MTRClient.scheduleMovePlayer:(Ljava/lang/Runnable;)V
+  33 return                        
+
+===== VehicleRidingMovement.canMountOn-bytecode.txt =====
+org/mtr/client/VehicleRidingMovement.canMountOn(J)Z code_sha256=9840889039ac96ed518d4fae4efd386ab2cd9fd403c52a0494f370f68fa00f19 bytes=33
+   0 getstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J
+   3 lconst_0                      
+   4 lcmp                          
+   5 ifeq             000a         target=15
+   8 0x1e                          
+   9 invokestatic     0106         org/mtr/client/VehicleRidingMovement.isRiding:(J)Z
+  12 ifeq             0013         target=31
+  15 invokestatic     004c         net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+  18 getfield         0062         net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+  21 invokevirtual    0068         net/minecraft/client/player/LocalPlayer.isPassenger:()Z
+  24 ifne             0007         target=31
+  27 iconst_1                      
+  28 goto             0004         target=32
+  31 iconst_0                      
+  32 ireturn                       
+
+===== PacketUpdateVehicleRidingEntities.selected-bytecode.txt =====
+org/mtr/packet/PacketUpdateVehicleRidingEntities.create(JJIDDDZZZZZZZ)Lorg/mtr/packet/PacketUpdateVehicleRidingEntities; code_sha256=a1b600484c227116aa7b5ca0325d925656ead108fd2f29b6c96e59b2320255e5 bytes=90
+   0 new              0001         org/mtr/core/operation/UpdateVehicleRidingEntities
+   3 dup                           
+   4 0x1e                          
+   5 0x20                          
+   6 invokespecial    0003         org/mtr/core/operation/UpdateVehicleRidingEntities.<init>:(JJ)V
+   9 0x3a             12           
+  11 invokestatic     0007         net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+  14 getfield         000d         net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+  17 0x3a             13           
+  19 0x19             13           
+  21 ifnull           002b         target=64
+  24 0x19             12           
+  26 new              0011         org/mtr/core/data/VehicleRidingEntity
+  29 dup                           
+  30 0x19             13           
+  32 invokevirtual    0013         net/minecraft/client/player/LocalPlayer.getUUID:()Ljava/util/UUID;
+  35 0x15             04           
+  37 0x85                          
+  38 0x18             05           
+  40 0x18             07           
+  42 0x18             09           
+  44 0x15             0b           
+  46 0x15             0c           
+  48 0x15             0d           
+  50 0x15             0e           
+  52 0x15             0f           
+  54 0x15             10           
+  56 0x15             11           
+  58 invokespecial    0019         org/mtr/core/data/VehicleRidingEntity.<init>:(Ljava/util/UUID;JDDDZZZZZZZ)V
+  61 invokevirtual    001c         org/mtr/core/operation/UpdateVehicleRidingEntities.add:(Lorg/mtr/core/data/VehicleRidingEntity;)V
+  64 new              0020         org/mtr/packet/PacketUpdateVehicleRidingEntities
+  67 dup                           
+  68 0x19             12           
+  70 invokestatic     0022         org/mtr/core/tool/Utilities.getJsonObjectFromData:(Lorg/mtr/core/serializer/SerializedDataBase;)Lorg/mtr/libraries/com/google/gson/JsonObject;
+  73 invokevirtual    0028         org/mtr/libraries/com/google/gson/JsonObject.toString:()Ljava/lang/String;
+  76 0x15             04           
+  78 ifge             0007         target=85
+  81 iconst_1                      
+  82 goto             0004         target=86
+  85 iconst_0                      
+  86 invokespecial    002e         org/mtr/packet/PacketUpdateVehicleRidingEntities.<init>:(Ljava/lang/String;Z)V
+  89 areturn                       
+org/mtr/packet/PacketUpdateVehicleRidingEntities.runServerOutbound(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;)V code_sha256=980c9bde32a0c78f80c5ff628401482223fd8a5fe0dd5a8164ca409f5395e009 bytes=19
+   0 aload_0                       
+   1 aload_1                       
+   2 aload_2                       
+   3 invokespecial    004d         org/mtr/packet/PacketRequestResponseBase.runServerOutbound:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;)V
+   6 aload_2                       
+   7 ifnull           000b         target=18
+  10 aload_2                       
+  11 aload_0                       
+  12 getfield         003c         org/mtr/packet/PacketUpdateVehicleRidingEntities.dismount:Z
+  15 invokestatic     0051         org/mtr/MTR.updateRidingEntity:(Lnet/minecraft/server/level/ServerPlayer;Z)V
+  18 return                        
+
+===== UpdateVehicleRidingEntities.selected-bytecode.txt =====
+org/mtr/core/operation/UpdateVehicleRidingEntities.update(Lorg/mtr/core/simulation/Simulator;)Lorg/mtr/core/operation/UpdateVehicleRidingEntities; code_sha256=a65b4efb71a95ef29b4cd5393a6d2f829f004859dc9b9dfdd1e8aa3417701b8f bytes=35
+   0 aload_1                       
+   1 getfield         002c         org/mtr/core/simulation/Simulator.sidingIdMap:Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+   4 aload_0                       
+   5 getfield         002e         org/mtr/core/operation/UpdateVehicleRidingEntities.sidingId:J
+   8 invokevirtual    0034         org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.get:(J)Ljava/lang/Object;
+  11 checkcast        0036         org/mtr/core/data/Siding
+  14 0x4d                          
+  15 aload_2                       
+  16 ifnonnull        0005         target=21
+  19 aconst_null                   
+  20 areturn                       
+  21 aload_2                       
+  22 aload_0                       
+  23 getfield         0038         org/mtr/core/operation/UpdateVehicleRidingEntities.vehicleId:J
+  26 aload_0                       
+  27 getfield         001c         org/mtr/core/operation/UpdateVehicleRidingEntities.ridingEntities:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;
+  30 invokevirtual    003c         org/mtr/core/data/Siding.updateVehicleRidingEntities:(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V
+  33 aload_0                       
+  34 areturn                       
+
+===== Vehicle.selected-bytecode.txt =====
+org/mtr/core/data/Vehicle.simulate(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;)V code_sha256=43c7a5f69e6600914453e2c2846f3ef4ab3e3f3a734f0046e0a131c113352717 bytes=440
+   0 aload_0                       
+   1 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+   4 invokevirtual    009b         org/mtr/core/data/VehicleExtraData.containsDriverAndDoorOverride:()Lorg/mtr/libraries/it/unimi/dsi/fastutil/booleans/BooleanBooleanImmutablePair;
+   7 0x3a             06           
+   9 aload_0                       
+  10 aload_0                       
+  11 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  14 invokevirtual    009e         org/mtr/core/data/VehicleExtraData.getIsManualAllowed:()Z
+  17 ifeq             0015         target=38
+  20 0x19             06           
+  22 invokevirtual    00a3         org/mtr/libraries/it/unimi/dsi/fastutil/booleans/BooleanBooleanImmutablePair.leftBoolean:()Z
+  25 ifeq             000d         target=38
+  28 aload_0                       
+  29 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  32 invokevirtual    00a7         org/mtr/core/data/VehicleExtraData.getManualToAutomaticTime:()J
+  35 goto             000d         target=48
+  38 lconst_0                      
+  39 aload_0                       
+  40 getfield         00ad         org/mtr/core/data/Vehicle.manualCooldown:J
+  43 0x1f                          
+  44 0x65                          
+  45 invokestatic     00b3         java/lang/Math.max:(JJ)J
+  48 putfield         00ad         org/mtr/core/data/Vehicle.manualCooldown:J
+  51 aload_0                       
+  52 aload_0                       
+  53 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  56 invokevirtual    00b7         org/mtr/core/data/VehicleExtraData.getDoorMultiplier:()I
+  59 ifgt             000b         target=70
+  62 0x19             06           
+  64 invokevirtual    00ba         org/mtr/libraries/it/unimi/dsi/fastutil/booleans/BooleanBooleanImmutablePair.rightBoolean:()Z
+  67 ifeq             0009         target=76
+  70 ldc2_w           00bb         (5, b'\x00\x00\x00\x00\x00\x00\x10h')
+  73 goto             000d         target=86
+  76 lconst_0                      
+  77 aload_0                       
+  78 getfield         00be         org/mtr/core/data/Vehicle.doorCooldown:J
+  81 0x1f                          
+  82 0x65                          
+  83 invokestatic     00b3         java/lang/Math.max:(JJ)J
+  86 putfield         00be         org/mtr/core/data/Vehicle.doorCooldown:J
+  89 aload_0                       
+  90 invokevirtual    007c         org/mtr/core/data/Vehicle.getIsOnRoute:()Z
+  93 ifeq             0096         target=243
+  96 aload_0                       
+  97 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 100 invokevirtual    00c1         org/mtr/core/data/VehicleExtraData.getRepeatIndex2:()I
+ 103 ifne             0058         target=191
+ 106 aload_0                       
+ 107 getfield         0071         org/mtr/core/data/Vehicle.railProgress:D
+ 110 aload_0                       
+ 111 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 114 invokevirtual    00c4         org/mtr/core/data/VehicleExtraData.getTotalDistance:()D
+ 117 aload_0                       
+ 118 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 121 invokevirtual    0082         org/mtr/core/data/VehicleExtraData.getRailLength:()D
+ 124 aload_0                       
+ 125 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 128 invokevirtual    007f         org/mtr/core/data/VehicleExtraData.getTotalVehicleLength:()D
+ 131 0x67                          
+ 132 ldc2_w           00c5         (6, b'@\x00\x00\x00\x00\x00\x00\x00')
+ 135 0x6f                          
+ 136 0x67                          
+ 137 0x97                          
+ 138 iflt             0035         target=191
+ 141 iconst_0                      
+ 142 0x36             05           
+ 144 aload_0                       
+ 145 getfield         004b         org/mtr/core/data/Vehicle.isClientside:Z
+ 148 ifne             0015         target=169
+ 151 aload_0                       
+ 152 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 155 aload_0                       
+ 156 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 159 invokevirtual    00c9         org/mtr/core/data/VehicleExtraData.getPowerLevel:()I
+ 162 iconst_m1                     
+ 163 invokestatic     00cd         java/lang/Math.min:(II)I
+ 166 invokevirtual    00d1         org/mtr/core/data/VehicleExtraData.setPowerLevel:(I)V
+ 169 aload_0                       
+ 170 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 173 getfield         00d4         org/mtr/core/data/VehicleExtraData.passengers:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+ 176 invokedynamic    00e90000     (18, 0, 232)
+ 181 invokevirtual    00ef         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList.forEach:(Ljava/util/function/Consumer;)V
+ 184 aload_0                       
+ 185 invokevirtual    00f2         org/mtr/core/data/Vehicle.simulateInDepot:()V
+ 188 goto             003e         target=250
+ 191 aload_0                       
+ 192 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 195 getfield         0089         org/mtr/core/data/VehicleExtraData.immutablePath:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+ 198 aload_0                       
+ 199 getfield         0071         org/mtr/core/data/Vehicle.railProgress:D
+ 202 invokestatic     008d         org/mtr/core/tool/Utilities.getIndexFromConditionalList:(Ljava/util/List;D)I
+ 205 0x36             05           
+ 207 aload_0                       
+ 208 getfield         006d         org/mtr/core/data/Vehicle.speed:D
+ 211 0xe                           
+ 212 0x98                          
+ 213 ifgt             0013         target=232
+ 216 aload_0                       
+ 217 0xe                           
+ 218 putfield         006d         org/mtr/core/data/Vehicle.speed:D
+ 221 aload_0                       
+ 222 0x1f                          
+ 223 aload_3                       
+ 224 0x15             05           
+ 226 invokevirtual    00f6         org/mtr/core/data/Vehicle.simulateStopped:(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;I)V
+ 229 goto             0015         target=250
+ 232 aload_0                       
+ 233 0x1f                          
+ 234 aload_3                       
+ 235 0x15             05           
+ 237 invokevirtual    00f9         org/mtr/core/data/Vehicle.simulateMoving:(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;I)V
+ 240 goto             000a         target=250
+ 243 iconst_0                      
+ 244 0x36             05           
+ 246 aload_0                       
+ 247 invokevirtual    00f2         org/mtr/core/data/Vehicle.simulateInDepot:()V
+ 250 aload_0                       
+ 251 lconst_0                      
+ 252 aload_0                       
+ 253 getfield         00fb         org/mtr/core/data/Vehicle.stoppingCooldown:J
+ 256 0x1f                          
+ 257 0x65                          
+ 258 invokestatic     00b3         java/lang/Math.max:(JJ)J
+ 261 putfield         00fb         org/mtr/core/data/Vehicle.stoppingCooldown:J
+ 264 aload_3                       
+ 265 ifnull           0019         target=290
+ 268 aload_3                       
+ 269 invokevirtual    00fe         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.size:()I
+ 272 iconst_1                      
+ 273 0xa4             0011         target=290
+ 276 aload_0                       
+ 277 0x15             05           
+ 279 aload_3                       
+ 280 iconst_1                      
+ 281 invokevirtual    0102         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.get:(I)Ljava/lang/Object;
+ 284 checkcast        0104         org/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2ObjectAVLTreeMap
+ 287 invokevirtual    0091         org/mtr/core/data/Vehicle.writeVehiclePositions:(ILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2ObjectAVLTreeMap;)V
+ 290 0x19             04           
+ 292 ifnull           0028         target=332
+ 295 aload_0                       
+ 296 aload_0                       
+ 297 getfield         0071         org/mtr/core/data/Vehicle.railProgress:D
+ 300 invokevirtual    0108         org/mtr/core/data/Vehicle.getTimeAlongRoute:(D)J
+ 303 0x37             07           
+ 305 0x16             07           
+ 307 lconst_0                      
+ 308 lcmp                          
+ 309 ifle             0017         target=332
+ 312 0x19             04           
+ 314 aload_0                       
+ 315 getfield         010b         org/mtr/core/data/Vehicle.departureIndex:J
+ 318 new              010d         org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongObjectImmutablePair
+ 321 dup                           
+ 322 0x16             07           
+ 324 aload_0                       
+ 325 invokespecial    0110         org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongObjectImmutablePair.<init>:(JLjava/lang/Object;)V
+ 328 invokevirtual    0114         org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.put:(JLjava/lang/Object;)Ljava/lang/Object;
+ 331 pop                           
+ 332 aload_0                       
+ 333 getfield         004b         org/mtr/core/data/Vehicle.isClientside:Z
+ 336 ifne             0067         target=439
+ 339 aload_0                       
+ 340 getfield         0116         org/mtr/core/data/Vehicle.data:Lorg/mtr/core/data/Data;
+ 343 0x3a             08           
+ 345 0x19             08           
+ 347 instanceof       0041         org/mtr/core/simulation/Simulator
+ 350 ifeq             004e         target=428
+ 353 0x19             08           
+ 355 checkcast        0041         org/mtr/core/simulation/Simulator
+ 358 0x3a             07           
+ 360 aload_0                       
+ 361 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 364 aload_0                       
+ 365 0x19             07           
+ 367 invokedynamic    01230000     (18, 1, 290)
+ 372 invokevirtual    0127         org/mtr/core/data/VehicleExtraData.removeRidingEntitiesIf:(Ljava/util/function/Predicate;)V
+ 375 0x19             07           
+ 377 invokevirtual    012a         org/mtr/core/simulation/Simulator.getCurrentMillis:()J
+ 380 aload_0                       
+ 381 getfield         012c         org/mtr/core/data/Vehicle.lastMovementMillis:J
+ 384 0x65                          
+ 385 ldc2_w           0035         (5, b'\x00\x00\x00\x00\x00\x04\x93\xe0')
+ 388 lcmp                          
+ 389 iflt             0027         target=428
+ 392 0x19             07           
+ 394 aload_0                       
+ 395 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 398 invokevirtual    012f         org/mtr/core/data/VehicleExtraData.getPreviousRouteId:()J
+ 401 invokevirtual    0133         org/mtr/core/simulation/Simulator.markRouteJammed:(J)V
+ 404 0x19             07           
+ 406 aload_0                       
+ 407 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 410 invokevirtual    0136         org/mtr/core/data/VehicleExtraData.getThisRouteId:()J
+ 413 invokevirtual    0133         org/mtr/core/simulation/Simulator.markRouteJammed:(J)V
+ 416 0x19             07           
+ 418 aload_0                       
+ 419 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 422 invokevirtual    0139         org/mtr/core/data/VehicleExtraData.getNextRouteId:()J
+ 425 invokevirtual    0133         org/mtr/core/simulation/Simulator.markRouteJammed:(J)V
+ 428 aload_0                       
+ 429 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 432 aload_0                       
+ 433 invokevirtual    013c         org/mtr/core/data/Vehicle.isCurrentlyManual:()Z
+ 436 invokevirtual    0140         org/mtr/core/data/VehicleExtraData.setIsCurrentlyManual:(Z)V
+ 439 return                        
+org/mtr/core/data/Vehicle.updateRidingEntities(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V code_sha256=aed7dec24a4b1d4f384401565abc4644cc6ee231ba3a65fbd8669500c272764f bytes=78
+   0 aload_0                       
+   1 getfield         004b         org/mtr/core/data/Vehicle.isClientside:Z
+   4 ifne             0049         target=77
+   7 aload_0                       
+   8 getfield         0116         org/mtr/core/data/Vehicle.data:Lorg/mtr/core/data/Data;
+  11 0x4e                          
+  12 aload_3                       
+  13 instanceof       0041         org/mtr/core/simulation/Simulator
+  16 ifeq             003d         target=77
+  19 aload_3                       
+  20 checkcast        0041         org/mtr/core/simulation/Simulator
+  23 0x4d                          
+  24 new              01d1         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet
+  27 dup                           
+  28 invokespecial    01d2         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet.<init>:()V
+  31 0x4e                          
+  32 new              01d1         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet
+  35 dup                           
+  36 invokespecial    01d2         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet.<init>:()V
+  39 0x3a             04           
+  41 aload_1                       
+  42 aload_0                       
+  43 aload_3                       
+  44 0x19             04           
+  46 aload_2                       
+  47 invokedynamic    01dc0000     (18, 2, 475)
+  52 invokevirtual    01dd         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.forEach:(Ljava/util/function/Consumer;)V
+  55 aload_0                       
+  56 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  59 aload_3                       
+  60 invokedynamic    01e50000     (18, 3, 484)
+  65 invokevirtual    0127         org/mtr/core/data/VehicleExtraData.removeRidingEntitiesIf:(Ljava/util/function/Predicate;)V
+  68 aload_0                       
+  69 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  72 0x19             04           
+  74 invokevirtual    01e9         org/mtr/core/data/VehicleExtraData.addRidingEntities:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet;)V
+  77 return                        
+org/mtr/core/data/Vehicle.lambda$updateRidingEntities$2(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet;Lorg/mtr/core/data/VehicleRidingEntity;)Z code_sha256=b1fb33484095790d31e5a9398c32b9a569d0029a8c3a3fb8aadc68508e6a3ae8 bytes=9
+   0 aload_0                       
+   1 aload_1                       
+   2 getfield         03b7         org/mtr/core/data/VehicleRidingEntity.uuid:Ljava/util/UUID;
+   5 invokevirtual    03b9         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet.contains:(Ljava/lang/Object;)Z
+   8 ireturn                       
+org/mtr/core/data/Vehicle.lambda$updateRidingEntities$1(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet;Lorg/mtr/core/simulation/Simulator;Lorg/mtr/core/data/VehicleRidingEntity;)V code_sha256=0b296942bec7addf60a349790501f99fe3bead14723c5ab41d98f303ada00e62 bytes=206
+   0 aload_1                       
+   1 0x19             04           
+   3 getfield         03b7         org/mtr/core/data/VehicleRidingEntity.uuid:Ljava/util/UUID;
+   6 invokevirtual    03bc         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet.add:(Ljava/lang/Object;)Z
+   9 pop                           
+  10 0x19             04           
+  12 invokevirtual    03bf         org/mtr/core/data/VehicleRidingEntity.isOnVehicle:()Z
+  15 ifeq             001a         target=41
+  18 aload_2                       
+  19 0x19             04           
+  21 invokevirtual    03bc         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectOpenHashSet.add:(Ljava/lang/Object;)Z
+  24 pop                           
+  25 aload_3                       
+  26 0x19             04           
+  28 getfield         03b7         org/mtr/core/data/VehicleRidingEntity.uuid:Ljava/util/UUID;
+  31 aload_0                       
+  32 getfield         02a8         org/mtr/core/data/Vehicle.id:J
+  35 invokevirtual    03c3         org/mtr/core/simulation/Simulator.ride:(Ljava/util/UUID;J)V
+  38 goto             000c         target=50
+  41 aload_3                       
+  42 0x19             04           
+  44 getfield         03b7         org/mtr/core/data/VehicleRidingEntity.uuid:Ljava/util/UUID;
+  47 invokevirtual    03c7         org/mtr/core/simulation/Simulator.stopRiding:(Ljava/util/UUID;)V
+  50 aload_0                       
+  51 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  54 invokevirtual    009e         org/mtr/core/data/VehicleExtraData.getIsManualAllowed:()Z
+  57 ifeq             0094         target=205
+  60 0x19             04           
+  62 invokevirtual    03ca         org/mtr/core/data/VehicleRidingEntity.isDriver:()Z
+  65 ifeq             008c         target=205
+  68 aload_0                       
+  69 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  72 invokevirtual    00c9         org/mtr/core/data/VehicleExtraData.getPowerLevel:()I
+  75 0x36             05           
+  77 0x19             04           
+  79 invokevirtual    03cd         org/mtr/core/data/VehicleRidingEntity.manualToggleDoors:()Z
+  82 ifeq             001d         target=111
+  85 aload_0                       
+  86 getfield         006d         org/mtr/core/data/Vehicle.speed:D
+  89 0xe                           
+  90 0x97                          
+  91 ifle             000d         target=104
+  94 aload_0                       
+  95 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  98 invokevirtual    015a         org/mtr/core/data/VehicleExtraData.closeDoors:()V
+ 101 goto             000a         target=111
+ 104 aload_0                       
+ 105 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 108 invokevirtual    03d0         org/mtr/core/data/VehicleExtraData.toggleDoors:()V
+ 111 0x19             04           
+ 113 invokevirtual    03d3         org/mtr/core/data/VehicleRidingEntity.manualToggleAto:()Z
+ 116 ifeq             001c         target=144
+ 119 aload_0                       
+ 120 aload_0                       
+ 121 getfield         006d         org/mtr/core/data/Vehicle.speed:D
+ 124 0xe                           
+ 125 0x97                          
+ 126 ifle             000e         target=140
+ 129 aload_0                       
+ 130 getfield         0165         org/mtr/core/data/Vehicle.atoOverride:Z
+ 133 ifne             0007         target=140
+ 136 iconst_1                      
+ 137 goto             0004         target=141
+ 140 iconst_0                      
+ 141 putfield         0165         org/mtr/core/data/Vehicle.atoOverride:Z
+ 144 0x19             04           
+ 146 invokevirtual    03d6         org/mtr/core/data/VehicleRidingEntity.manualAccelerate:()Z
+ 149 ifeq             001b         target=176
+ 152 aload_0                       
+ 153 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 156 0x15             05           
+ 158 iconst_1                      
+ 159 0x60                          
+ 160 0x10             07           
+ 162 invokestatic     00cd         java/lang/Math.min:(II)I
+ 165 invokevirtual    00d1         org/mtr/core/data/VehicleExtraData.setPowerLevel:(I)V
+ 168 aload_0                       
+ 169 iconst_0                      
+ 170 putfield         0165         org/mtr/core/data/Vehicle.atoOverride:Z
+ 173 goto             0020         target=205
+ 176 0x19             04           
+ 178 invokevirtual    03d9         org/mtr/core/data/VehicleRidingEntity.manualBrake:()Z
+ 181 ifeq             0018         target=205
+ 184 aload_0                       
+ 185 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 188 0x15             05           
+ 190 iconst_1                      
+ 191 0x64                          
+ 192 0x10             f8           
+ 194 invokestatic     02b9         java/lang/Math.max:(II)I
+ 197 invokevirtual    00d1         org/mtr/core/data/VehicleExtraData.setPowerLevel:(I)V
+ 200 aload_0                       
+ 201 iconst_0                      
+ 202 putfield         0165         org/mtr/core/data/Vehicle.atoOverride:Z
+ 205 return                        
+
+===== Simulator.selected-bytecode.txt =====
+org/mtr/core/simulation/Simulator.isRiding(Ljava/util/UUID;J)Z code_sha256=b4eb0dcb99bafe564a2eb16f2d3ea3550aabd28bd39c9350cfe17f4f40bc0342 bytes=19
+   0 aload_0                       
+   1 getfield         0071         org/mtr/core/simulation/Simulator.ridingVehicleIds:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2LongOpenHashMap;
+   4 aload_1                       
+   5 invokevirtual    022b         org/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2LongOpenHashMap.getLong:(Ljava/lang/Object;)J
+   8 0x20                          
+   9 lcmp                          
+  10 ifne             0007         target=17
+  13 iconst_1                      
+  14 goto             0004         target=18
+  17 iconst_0                      
+  18 ireturn                       
+org/mtr/core/simulation/Simulator.ride(Ljava/util/UUID;J)V code_sha256=a062864f80551b2c279f67ce2a9acb9d72917070deffe0766468ccac79007bd2 bytes=11
+   0 aload_0                       
+   1 getfield         0071         org/mtr/core/simulation/Simulator.ridingVehicleIds:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2LongOpenHashMap;
+   4 aload_1                       
+   5 0x20                          
+   6 invokevirtual    0233         org/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2LongOpenHashMap.put:(Ljava/lang/Object;J)J
+   9 0x58                          
+  10 return                        
+org/mtr/core/simulation/Simulator.stopRiding(Ljava/util/UUID;)V code_sha256=2f4b6158426915bf0e50dcc9bdaef66ace4f66f3bb1063f417640e45899a961e bytes=10
+   0 aload_0                       
+   1 getfield         0071         org/mtr/core/simulation/Simulator.ridingVehicleIds:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2LongOpenHashMap;
+   4 aload_1                       
+   5 invokevirtual    0238         org/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2LongOpenHashMap.removeLong:(Ljava/lang/Object;)J
+   8 0x58                          
+   9 return                        
+

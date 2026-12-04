@@ -1,0 +1,41 @@
+{
+  "scope": "Static pinned class descriptors only; no JVM, javap or Java execution",
+  "reader_git_blob": "5e394f0155976d5835fb99c32f4ada053394c399",
+  "SLR_jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+  "classes": [
+    {
+      "owner": "net/solocraft/api/skill/HunterAbilityRegistry",
+      "class_bytes": 13375,
+      "class_sha256": "f008e74d8f197b46db198c6b7b7eefa5f4f8106e565e9b0b087b752a7bbda49a",
+      "methods": [
+        {
+          "method": "cast",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;)Z",
+          "code_sha256": "483043551cc3c034879d70538959ea89662dce4bf52c572adecd9b53955363fd"
+        }
+      ]
+    },
+    {
+      "owner": "net/solocraft/api/HunterMana",
+      "class_bytes": 1958,
+      "class_sha256": "8dd9937e28d1288dbb7703d1684d78ddbc8ff6b849dce3b3b013b1b0a61c6e16",
+      "methods": [
+        {
+          "method": "current",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;)D",
+          "code_sha256": "5018bb11c85b546da5b4dbc16acc268c59ac78b0887ed3cab11d44b7e64e1c3e"
+        },
+        {
+          "method": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/api/AbilityCost;)I",
+          "code_sha256": "9789d8a19859032d0a29cf09f1d98f5736a8e341af82e0d02b2dadf69cb5f239"
+        },
+        {
+          "method": "cost",
+          "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/api/AbilityCost;IID)I",
+          "code_sha256": "4a2332618c77dc1db3b027b0729983d3310293850e96a20429b8d36e032656a6"
+        }
+      ]
+    }
+  ]
+}

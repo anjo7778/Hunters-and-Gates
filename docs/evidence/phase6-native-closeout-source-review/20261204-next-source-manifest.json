@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "phase6_final_source_qualification_manifest",
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "base_leaves": 5538,
+  "source_file_count": 19,
+  "source_additions": 8,
+  "source_replacements": 11,
+  "source_changes": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "after": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": "7aa19c2e1b855a8458b435b41fd202e2f9333d56"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "before": "7534084bb8522e4c62baae45ae4e4ddaac99ca25",
+      "after": "7493280884e7f75bbb4be304d01a7f8795372673"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": "673b690ee1bdb02d38841e0441d2018bff1a0c00"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "b813a43991c8d0c13581cf769e6fcd1c013baf17",
+      "after": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "32787084b16e73a01f67352abb9498efe1f2cf2e",
+      "after": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "5604edc51cb8c88284a4fe013ff510f08da09fe7",
+      "after": "4be061794c037345f35c520408aed7abbe61ceac"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "after": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+      "after": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "1e7c7b8e40269278b94907bbd6a27a208c4de044",
+      "after": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba",
+      "after": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "5b352c64254a49ffde51794030844b29ea31002a",
+      "after": "d05eede9efab8818eb9575598444271dc5bc8de5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "9caa2177fbb9c47aaf89ad26f395a33473ee749b",
+      "after": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b"
+    }
+  ],
+  "scope": "18 gameTest files and1 clientTest file. All production, dependency pin, pack manifest and workflow bytes remain exact2be. Original native assertion semantics, clocks and wait bounds are preserved. New proof files are confined to docs/evidence. This manifest is source identity, not qualification.",
+  "required_executions": {
+    "original_current_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "original_current_head_terminal": {
+      "passed": 18,
+      "failed": 3
+    },
+    "next_source_required": 21,
+    "diagnostic_pass_substitution": false
+  },
+  "prior_evidence_checkpoint": "34d1eadd06422ad026cd09187b734101e5243537",
+  "review_bindings": {
+    "npc_observation": "e6d83cae938ebd059bc42f8c1a6cc3ec50b7ee59",
+    "initial_12_composition": "1dd24bb8f8743360800ea6d308790ae0445b28b8",
+    "endpoint_polling": "3361c0004fe7035a180842bfb24a767f8d50066e",
+    "native_readiness": "2b872eb86c5172fba8b2e8f337e7238fb1a74d68",
+    "arsenal_sans_observation": "f071879475f07ce0e5bb45488c33e78cb3fcf1d3",
+    "adjacent_native_floor": "928269448789a7f4fbaafaaab845a58f5ed12079"
+  },
+  "limits": [
+    "Previous diagnostic46e WindowsPASS applies only to46e, not this new full source.",
+    "Previous aeef modern4fail and30de railFAIL remain original failures; observers and static geometry review do not qualify them.",
+    "The running3f5 endpoint diagnostic retains its original candidate/source and is neither rerun nor cancelled.",
+    "This source must receive all21 new original gate outcomes before merge/release. The full12-job release, actual public JAR and separate16-archive/schema3 pack activation remain subsequent work."
+  ]
+}

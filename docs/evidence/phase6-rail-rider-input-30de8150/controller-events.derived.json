@@ -1,0 +1,1380 @@
+[
+  {
+    "line": 4101,
+    "recorded_utc": "2026-12-04T07:52:29.3313134Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "6010564748508884278",
+      "ticket": "176d8ebc-1130-4af4-885f-507b2c6b5d54",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-2555622131570379198",
+      "native_route": "1752635760023450680",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "international_train",
+      "actual_body_box": [
+        -773.1043483686419,
+        85.0,
+        -430.3763883913844,
+        -772.5043483448001,
+        86.5,
+        -429.77638836754255
+      ],
+      "world_target": [
+        -774.125,
+        85.05,
+        -433.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "block": [
+            -773,
+            84,
+            -431
+          ],
+          "actual_collision_box": [
+            -773.0,
+            84.0,
+            -431.0,
+            -772.0,
+            85.0,
+            -430.0
+          ]
+        },
+        {
+          "center": [
+            -772.5,
+            85.0,
+            -429.5
+          ],
+          "block": [
+            -773,
+            84,
+            -430
+          ],
+          "actual_collision_box": [
+            -773.0,
+            84.0,
+            -430.0,
+            -772.0,
+            85.0,
+            -429.0
+          ]
+        },
+        {
+          "center": [
+            -773.5,
+            85.0,
+            -430.5
+          ],
+          "block": [
+            -774,
+            84,
+            -431
+          ],
+          "actual_collision_box": [
+            -774.0,
+            84.0,
+            -431.0,
+            -773.0,
+            85.0,
+            -430.0
+          ]
+        },
+        {
+          "center": [
+            -773.5,
+            85.0,
+            -429.5
+          ],
+          "block": [
+            -774,
+            84,
+            -430
+          ],
+          "actual_collision_box": [
+            -774.0,
+            84.0,
+            -430.0,
+            -773.0,
+            85.0,
+            -429.0
+          ]
+        }
+      ],
+      "phase": "selected_door_observed",
+      "client_posture": {
+        "position": [
+          -772.804348356721,
+          85.0,
+          -430.0763883794635
+        ],
+        "jump_key": false,
+        "shift_down": true,
+        "forward_key": false,
+        "velocity": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "crouch_key": true,
+        "on_ground": true,
+        "client_tick": 18540,
+        "crouching": true
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 4236,
+    "recorded_utc": "2026-12-04T07:52:29.3344623Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "6010564748508884278",
+      "ticket": "176d8ebc-1130-4af4-885f-507b2c6b5d54",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-2555622131570379198",
+      "native_route": "1752635760023450680",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "international_train",
+      "actual_body_box": [
+        -773.1043483686419,
+        85.0,
+        -430.3763883913844,
+        -772.5043483448001,
+        86.5,
+        -429.77638836754255
+      ],
+      "world_target": [
+        -774.125,
+        85.05,
+        -433.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "block": [
+            -773,
+            84,
+            -431
+          ],
+          "actual_collision_box": [
+            -773.0,
+            84.0,
+            -431.0,
+            -772.0,
+            85.0,
+            -430.0
+          ]
+        },
+        {
+          "center": [
+            -772.5,
+            85.0,
+            -429.5
+          ],
+          "block": [
+            -773,
+            84,
+            -430
+          ],
+          "actual_collision_box": [
+            -773.0,
+            84.0,
+            -430.0,
+            -772.0,
+            85.0,
+            -429.0
+          ]
+        },
+        {
+          "center": [
+            -773.5,
+            85.0,
+            -430.5
+          ],
+          "block": [
+            -774,
+            84,
+            -431
+          ],
+          "actual_collision_box": [
+            -774.0,
+            84.0,
+            -431.0,
+            -773.0,
+            85.0,
+            -430.0
+          ]
+        },
+        {
+          "center": [
+            -773.5,
+            85.0,
+            -429.5
+          ],
+          "block": [
+            -774,
+            84,
+            -430
+          ],
+          "actual_collision_box": [
+            -774.0,
+            84.0,
+            -430.0,
+            -773.0,
+            85.0,
+            -429.0
+          ]
+        }
+      ],
+      "phase": "crouched_support_recovery_requested",
+      "client_posture": {
+        "position": [
+          -772.804348356721,
+          85.0,
+          -430.0763883794635
+        ],
+        "jump_key": false,
+        "shift_down": true,
+        "forward_key": true,
+        "velocity": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "crouch_key": true,
+        "on_ground": true,
+        "client_tick": 18540,
+        "crouching": true
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 4373,
+    "recorded_utc": "2026-12-04T07:52:30.5310576Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "6010564748508884278",
+      "ticket": "176d8ebc-1130-4af4-885f-507b2c6b5d54",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-2555622131570379198",
+      "native_route": "1752635760023450680",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "international_train",
+      "actual_body_box": [
+        -772.852256761844,
+        85.0,
+        -430.7221816319786,
+        -772.2522567380022,
+        86.5,
+        -430.1221816081367
+      ],
+      "world_target": [
+        -774.125,
+        85.05,
+        -433.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "block": [
+            -773,
+            84,
+            -431
+          ],
+          "actual_collision_box": [
+            -773.0,
+            84.0,
+            -431.0,
+            -772.0,
+            85.0,
+            -430.0
+          ]
+        }
+      ],
+      "phase": "firm_support_before_path_release",
+      "client_posture": {
+        "position": [
+          -772.5522567499231,
+          85.0,
+          -430.42218162005764
+        ],
+        "jump_key": false,
+        "shift_down": true,
+        "forward_key": false,
+        "velocity": [
+          0.004217349823502875,
+          -0.0784000015258789,
+          -0.017792444837845905
+        ],
+        "crouch_key": true,
+        "on_ground": true,
+        "client_tick": 18565,
+        "crouching": true
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 4448,
+    "recorded_utc": "2026-12-04T07:52:30.6306785Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "6010564748508884278",
+      "ticket": "176d8ebc-1130-4af4-885f-507b2c6b5d54",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-2555622131570379198",
+      "native_route": "1752635760023450680",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "international_train",
+      "actual_body_box": [
+        -772.8480394120205,
+        85.0,
+        -430.7496887528262,
+        -772.2480393881787,
+        86.79999995231628,
+        -430.14968872898436
+      ],
+      "world_target": [
+        -774.125,
+        85.05,
+        -433.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            -772.5,
+            85.0,
+            -430.5
+          ],
+          "block": [
+            -773,
+            84,
+            -431
+          ],
+          "actual_collision_box": [
+            -773.0,
+            84.0,
+            -431.0,
+            -772.0,
+            85.0,
+            -430.0
+          ]
+        }
+      ],
+      "phase": "ordinary_path_input_requested",
+      "client_posture": {
+        "position": [
+          -772.5480394000996,
+          85.0,
+          -430.4496887409053
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": true,
+        "velocity": [
+          0.0,
+          -0.0784000015258789,
+          -0.005304213717475919
+        ],
+        "crouch_key": false,
+        "on_ground": true,
+        "client_tick": 18567,
+        "crouching": false
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 4523,
+    "recorded_utc": "2026-12-04T07:52:31.2333026Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "6010564748508884278",
+      "ticket": "176d8ebc-1130-4af4-885f-507b2c6b5d54",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-2555622131570379198",
+      "native_route": "1752635760023450680",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "international_train",
+      "actual_body_box": [
+        -773.7666323140933,
+        85.0,
+        -431.65116123280626,
+        -773.1666322902514,
+        86.79999995231628,
+        -431.0511612089644
+      ],
+      "world_target": [
+        -774.125,
+        85.05,
+        -433.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            -773.5,
+            85.0,
+            -431.5
+          ],
+          "block": [
+            -774,
+            84,
+            -432
+          ],
+          "actual_collision_box": [
+            -774.0,
+            84.0,
+            -432.0,
+            -773.0,
+            85.0,
+            -431.0
+          ]
+        }
+      ],
+      "phase": "standing_forward_requested",
+      "client_posture": {
+        "position": [
+          -773.4666323021723,
+          85.0,
+          -431.35116122088533
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": true,
+        "velocity": [
+          -0.009497758610971893,
+          -0.0784000015258789,
+          -0.11139489726947815
+        ],
+        "crouch_key": false,
+        "on_ground": true,
+        "client_tick": 18580,
+        "crouching": false
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 5445,
+    "recorded_utc": "2026-12-04T08:02:31.1306904Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "-1255401494968281378",
+      "ticket": "aa3b0598-6a74-4bcf-a8c9-916a78e924da",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-7381122440913178068",
+      "native_route": "1752635760023450680",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "return_train",
+      "actual_body_box": [
+        426.19999998807907,
+        85.0,
+        -126.80000001192093,
+        426.80000001192093,
+        86.5,
+        -126.19999998807907
+      ],
+      "world_target": [
+        424.875,
+        85.05,
+        -129.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            426.5,
+            85.0,
+            -126.5
+          ],
+          "block": [
+            426,
+            84,
+            -127
+          ],
+          "actual_collision_box": [
+            426.0,
+            84.0,
+            -127.0,
+            427.0,
+            85.0,
+            -126.0
+          ]
+        }
+      ],
+      "phase": "selected_door_observed",
+      "client_posture": {
+        "position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "jump_key": false,
+        "shift_down": true,
+        "forward_key": false,
+        "velocity": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "crouch_key": true,
+        "on_ground": true,
+        "client_tick": 30577,
+        "crouching": true
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 5520,
+    "recorded_utc": "2026-12-04T08:02:31.1322479Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "-1255401494968281378",
+      "ticket": "aa3b0598-6a74-4bcf-a8c9-916a78e924da",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-7381122440913178068",
+      "native_route": "1752635760023450680",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "return_train",
+      "actual_body_box": [
+        426.19999998807907,
+        85.0,
+        -126.80000001192093,
+        426.80000001192093,
+        86.5,
+        -126.19999998807907
+      ],
+      "world_target": [
+        424.875,
+        85.05,
+        -129.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            426.5,
+            85.0,
+            -126.5
+          ],
+          "block": [
+            426,
+            84,
+            -127
+          ],
+          "actual_collision_box": [
+            426.0,
+            84.0,
+            -127.0,
+            427.0,
+            85.0,
+            -126.0
+          ]
+        }
+      ],
+      "phase": "firm_support_before_path_release",
+      "client_posture": {
+        "position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "jump_key": false,
+        "shift_down": true,
+        "forward_key": false,
+        "velocity": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "crouch_key": true,
+        "on_ground": true,
+        "client_tick": 30577,
+        "crouching": true
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 5595,
+    "recorded_utc": "2026-12-04T08:02:31.2314101Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "-1255401494968281378",
+      "ticket": "aa3b0598-6a74-4bcf-a8c9-916a78e924da",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-7381122440913178068",
+      "native_route": "1752635760023450680",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "return_train",
+      "actual_body_box": [
+        426.19999998807907,
+        85.0,
+        -126.80000001192093,
+        426.80000001192093,
+        86.79999995231628,
+        -126.19999998807907
+      ],
+      "world_target": [
+        424.875,
+        85.05,
+        -129.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            426.5,
+            85.0,
+            -126.5
+          ],
+          "block": [
+            426,
+            84,
+            -127
+          ],
+          "actual_collision_box": [
+            426.0,
+            84.0,
+            -127.0,
+            427.0,
+            85.0,
+            -126.0
+          ]
+        }
+      ],
+      "phase": "ordinary_path_input_requested",
+      "client_posture": {
+        "position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": true,
+        "velocity": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "crouch_key": false,
+        "on_ground": true,
+        "client_tick": 30579,
+        "crouching": false
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 5672,
+    "recorded_utc": "2026-12-04T08:02:31.7332625Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "-1255401494968281378",
+      "ticket": "aa3b0598-6a74-4bcf-a8c9-916a78e924da",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-7381122440913178068",
+      "native_route": "1752635760023450680",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "return_train",
+      "actual_body_box": [
+        425.0911715461997,
+        85.0,
+        -127.60747410104325,
+        425.69117157004155,
+        86.79999995231628,
+        -127.0074740772014
+      ],
+      "world_target": [
+        424.875,
+        85.05,
+        -129.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            425.5,
+            85.0,
+            -127.5
+          ],
+          "block": [
+            425,
+            84,
+            -128
+          ],
+          "actual_collision_box": [
+            425.0,
+            84.0,
+            -128.0,
+            426.0,
+            85.0,
+            -127.0
+          ]
+        }
+      ],
+      "phase": "standing_forward_requested",
+      "client_posture": {
+        "position": [
+          425.3911715581206,
+          85.0,
+          -127.30747408912232
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": true,
+        "velocity": [
+          0.030412537056747672,
+          -0.0784000015258789,
+          -0.10564262766579875
+        ],
+        "crouch_key": false,
+        "on_ground": true,
+        "client_tick": 30590,
+        "crouching": false
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 6295,
+    "recorded_utc": "2026-12-04T08:07:57.0312074Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "58019021491919054",
+      "ticket": "21355700-d55d-4ca6-8de0-b8ce00c90285",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-7381122440913178068",
+      "native_route": "-198766831421999288",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "metro_transfer",
+      "actual_body_box": [
+        290.19999998807907,
+        85.0,
+        -190.80000001192093,
+        290.80000001192093,
+        86.5,
+        -190.19999998807907
+      ],
+      "world_target": [
+        286.125,
+        85.05,
+        -193.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            290.5,
+            85.0,
+            -190.5
+          ],
+          "block": [
+            290,
+            84,
+            -191
+          ],
+          "actual_collision_box": [
+            290.0,
+            84.0,
+            -191.0,
+            291.0,
+            85.0,
+            -190.0
+          ]
+        }
+      ],
+      "phase": "selected_door_observed",
+      "client_posture": {
+        "position": [
+          290.5,
+          85.0,
+          -190.5
+        ],
+        "jump_key": false,
+        "shift_down": true,
+        "forward_key": false,
+        "velocity": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "crouch_key": true,
+        "on_ground": true,
+        "client_tick": 37095,
+        "crouching": true
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 6370,
+    "recorded_utc": "2026-12-04T08:07:57.0327455Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "58019021491919054",
+      "ticket": "21355700-d55d-4ca6-8de0-b8ce00c90285",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-7381122440913178068",
+      "native_route": "-198766831421999288",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "metro_transfer",
+      "actual_body_box": [
+        290.19999998807907,
+        85.0,
+        -190.80000001192093,
+        290.80000001192093,
+        86.5,
+        -190.19999998807907
+      ],
+      "world_target": [
+        286.125,
+        85.05,
+        -193.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            290.5,
+            85.0,
+            -190.5
+          ],
+          "block": [
+            290,
+            84,
+            -191
+          ],
+          "actual_collision_box": [
+            290.0,
+            84.0,
+            -191.0,
+            291.0,
+            85.0,
+            -190.0
+          ]
+        }
+      ],
+      "phase": "firm_support_before_path_release",
+      "client_posture": {
+        "position": [
+          290.5,
+          85.0,
+          -190.5
+        ],
+        "jump_key": false,
+        "shift_down": true,
+        "forward_key": false,
+        "velocity": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "crouch_key": true,
+        "on_ground": true,
+        "client_tick": 37095,
+        "crouching": true
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 6445,
+    "recorded_utc": "2026-12-04T08:07:57.1309518Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "58019021491919054",
+      "ticket": "21355700-d55d-4ca6-8de0-b8ce00c90285",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-7381122440913178068",
+      "native_route": "-198766831421999288",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "metro_transfer",
+      "actual_body_box": [
+        290.19999998807907,
+        85.0,
+        -190.80000001192093,
+        290.80000001192093,
+        86.79999995231628,
+        -190.19999998807907
+      ],
+      "world_target": [
+        286.125,
+        85.05,
+        -193.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            290.5,
+            85.0,
+            -190.5
+          ],
+          "block": [
+            290,
+            84,
+            -191
+          ],
+          "actual_collision_box": [
+            290.0,
+            84.0,
+            -191.0,
+            291.0,
+            85.0,
+            -190.0
+          ]
+        }
+      ],
+      "phase": "ordinary_path_input_requested",
+      "client_posture": {
+        "position": [
+          290.5,
+          85.0,
+          -190.5
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": true,
+        "velocity": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "crouch_key": false,
+        "on_ground": true,
+        "client_tick": 37097,
+        "crouching": false
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 6522,
+    "recorded_utc": "2026-12-04T08:07:57.7332445Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "58019021491919054",
+      "ticket": "21355700-d55d-4ca6-8de0-b8ce00c90285",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-7381122440913178068",
+      "native_route": "-198766831421999288",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "metro_transfer",
+      "actual_body_box": [
+        288.1523501319525,
+        84.53584062504456,
+        -190.80000001192093,
+        288.7523501557944,
+        86.33584057736084,
+        -190.19999998807907
+      ],
+      "world_target": [
+        286.125,
+        85.05,
+        -193.0
+      ],
+      "overlapping_loaded_support": [],
+      "phase": "airborne_path_input_requested",
+      "client_posture": {
+        "position": [
+          288.45235014387345,
+          84.53584062504456,
+          -190.5
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": true,
+        "velocity": [
+          0.04763287451188464,
+          -0.30431682745754424,
+          0.0
+        ],
+        "crouch_key": false,
+        "on_ground": false,
+        "client_tick": 37110,
+        "crouching": false
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 6576,
+    "recorded_utc": "2026-12-04T08:07:59.1390642Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "58019021491919054",
+      "ticket": "21355700-d55d-4ca6-8de0-b8ce00c90285",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-7381122440913178068",
+      "native_route": "-198766831421999288",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "metro_transfer",
+      "actual_body_box": [
+        285.7030881868799,
+        85.0,
+        -192.2189788406605,
+        286.30308821072174,
+        86.5,
+        -191.61897881681864
+      ],
+      "world_target": [
+        286.125,
+        85.05,
+        -193.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            285.5,
+            85.0,
+            -191.5
+          ],
+          "block": [
+            285,
+            84,
+            -192
+          ],
+          "actual_collision_box": [
+            285.0,
+            84.0,
+            -192.0,
+            286.0,
+            85.0,
+            -191.0
+          ]
+        },
+        {
+          "center": [
+            285.5,
+            85.0,
+            -192.5
+          ],
+          "block": [
+            285,
+            84,
+            -193
+          ],
+          "actual_collision_box": [
+            285.0,
+            84.0,
+            -193.0,
+            286.0,
+            85.0,
+            -192.0
+          ]
+        }
+      ],
+      "phase": "crouched_support_recovery_requested",
+      "client_posture": {
+        "position": [
+          286.0030881988008,
+          85.0,
+          -191.91897882873957
+        ],
+        "jump_key": false,
+        "shift_down": true,
+        "forward_key": true,
+        "velocity": [
+          -0.034543640483501885,
+          -0.0784000015258789,
+          -0.023863655153579615
+        ],
+        "crouch_key": true,
+        "on_ground": true,
+        "client_tick": 37138,
+        "crouching": true
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 6673,
+    "recorded_utc": "2026-12-04T08:07:59.7360655Z",
+    "kind": "approach",
+    "value": {
+      "leg": 1,
+      "origin_platform": "58019021491919054",
+      "ticket": "21355700-d55d-4ca6-8de0-b8ce00c90285",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ],
+      "native_vehicle": "-7381122440913178068",
+      "native_route": "-198766831421999288",
+      "native_model": "light_rail_3r_rht",
+      "schema": 1,
+      "journey": "metro_transfer",
+      "actual_body_box": [
+        285.20415050384145,
+        85.0,
+        -191.80745726890797,
+        285.8041505276833,
+        86.79999995231628,
+        -191.2074572450661
+      ],
+      "world_target": [
+        286.125,
+        85.05,
+        -193.0
+      ],
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            285.5,
+            85.0,
+            -191.5
+          ],
+          "block": [
+            285,
+            84,
+            -192
+          ],
+          "actual_collision_box": [
+            285.0,
+            84.0,
+            -192.0,
+            286.0,
+            85.0,
+            -191.0
+          ]
+        }
+      ],
+      "phase": "standing_forward_requested",
+      "client_posture": {
+        "position": [
+          285.5041505157624,
+          85.0,
+          -191.50745725698704
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": true,
+        "velocity": [
+          -0.006757360818091992,
+          -0.0784000015258789,
+          0.008062472813827009
+        ],
+        "crouch_key": false,
+        "on_ground": true,
+        "client_tick": 37150,
+        "crouching": false
+      },
+      "car": 0,
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+    }
+  },
+  {
+    "line": 6748,
+    "recorded_utc": "2026-12-04T08:08:00.3307460Z",
+    "kind": "rider_input",
+    "value": {
+      "phase": "client_riding_unacknowledged",
+      "journey": "metro_transfer",
+      "ticket": "21355700-d55d-4ca6-8de0-b8ce00c90285",
+      "native_vehicle": "-7381122440913178068",
+      "car": 0,
+      "native_model": "light_rail_3r_rht",
+      "selected_native_door": {
+        "native_platform_validation": true,
+        "world_target": [
+          286.125,
+          85.05,
+          -193.0
+        ],
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "native_door_box": [
+          1.25,
+          1.0,
+          -0.875,
+          1.5,
+          1.0,
+          0.875
+        ]
+      },
+      "client_posture": {
+        "position": [
+          286.3403657568697,
+          85.0,
+          -193.5069709164148
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crouch_key": false,
+        "on_ground": false,
+        "client_tick": 37161,
+        "crouching": false
+      },
+      "ordinary_input_requests": 0,
+      "actual_forward_input": 0.0,
+      "native_relative_position": [
+        1.1596342431302924,
+        1.0,
+        0.6089318835359452
+      ],
+      "native_floor_target": [],
+      "last_authoritative_riding_vehicle": ""
+    }
+  }
+]

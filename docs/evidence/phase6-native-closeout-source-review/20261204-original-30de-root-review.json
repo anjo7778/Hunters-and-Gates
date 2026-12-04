@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "root_original_30de_failure_bundle_review",
+  "source": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "run": 47288331045,
+  "job": 144890370037,
+  "handoff_blob": "16123fb12dd66fd91fb5cec65996d6763a501e62",
+  "exact_files": 13,
+  "total_bytes": 403887,
+  "all_file_sizes_SHA256_git_hashes_verified": true,
+  "archive": {
+    "artifact": 15821832673,
+    "bytes": 14281244,
+    "sha256": "68354c6b5449987ae8e30b6c63d39010629ef1e41061c989905cdd8bc96ce70c",
+    "members": 38,
+    "all_CRCs_verified": true,
+    "PNG_members": 36
+  },
+  "lossless_result_clientlog_joblog_verified_against_originals": true,
+  "original_full_job_log": {
+    "bytes": 2644162,
+    "git_blob": "0afa2ce1f2948c67a7a530f8f75900ce9f99ed16",
+    "sha256": "122c4138a8009a16d345f44c7f3c7f9464e0e6036d8da8aa93613ae404975afc"
+  },
+  "outcome": "Original runtime and unchanged strict verifier FAILED; no acceptance",
+  "findings": [
+    "Native client-riding event exists but ordinary input requests remain0, with no follow-up input/relative-motion/server-ack event.",
+    "Original no-door platform-height guard failed after playerY85 to84 during metro_transfer leg1; this is not a timer expiry.",
+    "The later static floor-union proposal is a source/asset inference addressing target eligibility, not a proven trace of an unlogged early return or the later fall cause."
+  ],
+  "limits": [
+    "No original run or log retrieval was repeated by root; review uses agent-retained original bytes.",
+    "No manual PNG inspection claim; all36 originals remain bound to the CRC-verified artifact.",
+    "No source gate, original assertion, native actor or deadline changed by this evidence review."
+  ]
+}

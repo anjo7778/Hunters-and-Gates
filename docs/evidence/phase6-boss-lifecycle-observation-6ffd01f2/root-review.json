@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "root_review_of_minimal_bounded_boss_lifecycle_observation",
+  "parent": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+  "base_tree": "eae2b265a65c7ca32528ec1d178a2c402fdc9a9a",
+  "source_before": "d87a6316bc13fa3388b6689a36afbfa8dc32a1d8",
+  "source_after": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+  "source_sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+  "patch": "7bea7ee588f2199c5a88dc9deb9ec33979b80fc9",
+  "root_exact_three_hunk_reconstruction": true,
+  "root_cloud_bytes_equal_reviewed_local_bytes": true,
+  "original_guard_assertion_finally_unchanged": true,
+  "source_review": "2b6d3cba716003e8d36049204cfb85842cec4e10",
+  "wrapper_before": "992b03996234369f56ff976d98561d0b62ebd9ee",
+  "wrapper_after": "d606e4e08743bd02eff6efe218d270b62e3b5730",
+  "root_full_wrapper_byte_reversal": true,
+  "only_wrapper_delta": "Two exact push/job branch substitutions; all13 complete original Windows steps and bounds unchanged.",
+  "wrapper_review": "2ec867ff2ee20c3f6932f20c210e1921eee70f45",
+  "branch": "diagnostic/phase6-windows-boss-lifecycle-20261204",
+  "evidence_reason": {
+    "run_id": 47278421357,
+    "job_id": 144857760274,
+    "source": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+    "only_observed_false_predicate": "observed_original_object",
+    "unknown": "The original member UUID/removal and actual native loaded-from-disk event were not recorded; no lifecycle cause is established."
+  },
+  "observation_scope": [
+    "At most eight first observed join records for actual held body references, retaining native event flags already available in the existing filtered observer.",
+    "Events are explicitly pre-UUID-admission, not proof of committed registration.",
+    "Existing failure-only snapshot adds held original object facts and reference/UUID relationships without a level lookup or clock read.",
+    "Original8-part guard and finally assertion remain; no entity, authority, motion, clock, timer, admission or accepting identity condition changes.",
+    "8192-character and512-character line bounds remain; incomplete/overflow/unavailable observations are explicit."
+  ],
+  "execution_policy": "A distinct source-bearing diagnostic branch, one original complete Windows job. No retry of earlier source/main/release jobs. This does not qualify PR206 or release/activate alpha.2.",
+  "no_local_jvm_or_gradle": true,
+  "reviewed_at_utc": "2026-12-04 06:32:44 UTC"
+}

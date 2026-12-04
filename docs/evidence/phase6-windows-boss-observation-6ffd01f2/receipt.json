@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "kind": "original_complete_windows_diagnostic_failure_with_post_predicate_scalar_observation",
+  "recorded_utc": "2026-12-04T06:24:47.985428+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+  "tree": "eae2b265a65c7ca32528ec1d178a2c402fdc9a9a",
+  "sole_parent": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "run_id": 47278421357,
+  "run_attempt": 1,
+  "job_id": 144857760274,
+  "event": "push",
+  "branch": "diagnostic/phase6-windows-initial-boss-20261204",
+  "job_conclusion": "failure",
+  "artifact_id": 15815127502,
+  "original_zip": {
+    "bytes": 298977,
+    "sha256": "ad85ac197e83b4ff02beefed6cc15f1e37e613cfbfada637ee6164e1e396932d",
+    "git_blob": "9a2f569e236f1f4ab9108b5abae21eeb17d2d298"
+  },
+  "all_original_member_crcs_verified": 10,
+  "original_log": {
+    "bytes": 499960,
+    "sha256": "da54f851a55c1252b90a68f25204775d14dbffd84168ff901641d14a054e6551",
+    "git_blob": "96757cecbb1cfec7a6e34e40781e5158ae4c8f90"
+  },
+  "original_log_fetch_attempts": 1,
+  "original_guard_context": {
+    "bytes": 5342,
+    "sha256": "11175dd27455251561cad40067bf64798b8a68489b459b0871d0a244ebe8fa67",
+    "git_blob": "98f9071633ca84b9e4a5a795073e87754edddda1"
+  },
+  "extracted_guard_payload": {
+    "bytes": 1436,
+    "sha256": "2faf46b353dd85ab39611768ad9f01501c19f201f04a9cde31c39e35e79b82d2",
+    "git_blob": "aadb75301eff955c08dd6de628d0bd001ab45a18"
+  },
+  "payload_extraction": "Complete actual logged JSON with hosting timestamp prefixes and line-ending CR removed; exact timestamped context and whole decoded log retained separately.",
+  "original_member_mapping": [
+    {
+      "archive_member": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "preserved_path": "originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml"
+    },
+    {
+      "archive_member": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "preserved_path": "originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml"
+    },
+    {
+      "archive_member": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "preserved_path": "originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml"
+    },
+    {
+      "archive_member": "gametest-results.xml",
+      "preserved_path": "originals/gametest-results.xml"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/diagnostics.json",
+      "preserved_path": "originals/npc-aegis-acquisition/diagnostics.json"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/fresh-world.marker",
+      "preserved_path": "originals/npc-aegis-acquisition/fresh-world.marker"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "preserved_path": "originals/npc-aegis-acquisition/latest.scrubbed.log.txt"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/native.xml",
+      "preserved_path": "originals/npc-aegis-acquisition/native.xml"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/source-manifest.json",
+      "preserved_path": "originals/npc-aegis-acquisition/source-manifest.json"
+    },
+    {
+      "archive_member": "qualification.json",
+      "preserved_path": "originals/qualification.json"
+    }
+  ],
+  "xml": [
+    {
+      "member": "gametest-results.xml",
+      "records": 55,
+      "unique_pairs": 55,
+      "bad": []
+    },
+    {
+      "member": "npc-aegis-acquisition/native.xml",
+      "records": 1,
+      "unique_pairs": 1,
+      "bad": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:npc_aegis_native_acquisition",
+          "time": "9.38",
+          "kind": "failure",
+          "message": "(-783738, -60, -9517670) The untouched native spawn carries its original instance/encounter/marker provenance and full health"
+        }
+      ]
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "records": 4,
+      "unique_pairs": 4,
+      "bad": []
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "records": 3,
+      "unique_pairs": 3,
+      "bad": []
+    },
+    {
+      "member": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "records": 2,
+      "unique_pairs": 2,
+      "bad": []
+    }
+  ],
+  "actual_snapshot_conjuncts": {
+    "alive": true,
+    "marker_matches": true,
+    "runtime_spawn_tag": true,
+    "observed_original_object": false,
+    "encounter_matches": true,
+    "instance_matches": true,
+    "inside_original_lair": true,
+    "full_health": true
+  },
+  "frozen_original_guard_pass": false,
+  "observed_original_spawn_set_size": 1,
+  "unknowns": [
+    "Observed set member UUID and removal/lifecycle history were not captured.",
+    "A replacement, reload or other cause of object membership failure is not established.",
+    "This diagnostic does not retrospectively prove the failing constituent in the uninstrumented original2be run."
+  ],
+  "source_binding": {
+    "all_manifest_source_files_verified": 2960,
+    "bytes": 20858877,
+    "ordered_source_bindings_sha256": "08b54e7521a3efc5e514e231479f00a1ffae34c2884bd475547d8c44a935ef70",
+    "only_changed_source": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "bytes": 61854,
+      "git_blob": "d87a6316bc13fa3388b6689a36afbfa8dc32a1d8",
+      "sha256": "dd1812014ee1011165a4c9e6393803e09c9b7691fb4e08c144c9bdc22cd4e431"
+    }
+  },
+  "original_compiled_manifest_entries": 3238,
+  "compiled_bodies_reinspected": false,
+  "missing_original_npc_inputs": {
+    "evidence.json": "missing_or_linked",
+    "native-data/npc-aegis-acquired-inventory.nbt": "missing_or_linked",
+    "native-data/npc-aegis-funded-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-ledger.dat": "missing_or_linked",
+    "native-data/huntersgates_unique_aegis.dat": "missing_or_linked"
+  },
+  "logged_whole_native_run_seconds": 10.57,
+  "xml_testcase_seconds": 9.38,
+  "separate_passed_cases": {
+    "workshop": 55,
+    "provider_units": 9
+  },
+  "complete_diagnostic_windows_job_pass": false,
+  "final_source_or_release_acceptance": false,
+  "no_rerun_or_runtime_repair": true
+}

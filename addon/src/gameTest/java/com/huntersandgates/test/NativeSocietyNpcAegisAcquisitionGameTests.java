@@ -168,6 +168,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         NativeAegisDiscovery.NpcParty admittedParty;
         Mob threat;
         CommerceState commerce;
+        NativeCoreCollectionObservation.Watch coreCollectionWatch;
         Lot frame,core,alternative;
         UUID originalDrop;
         long openingCycle,framePaid,npcGoldBeforeBid,usedAt,readyAt,uniqueRevision;
@@ -624,6 +625,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         void reportPhase0Terminal(String trigger,Long now){
             if(phase0TerminalLogged)return;
             phase0TerminalLogged=true;
+            NativeCoreCollectionObservation.finish(coreCollectionWatch,trigger);
             try{
                 var row=new LinkedHashMap<String,Object>();
                 row.put("schema",1);row.put("status","diagnostic_only_original_guard_failed");
@@ -685,6 +687,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     active.put("hs_active_gate_npcs",exact);
                     helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
                         "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
+                    coreCollectionWatch=NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now);
                 }
                 raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
                 core=commerce.lot(originalDrop);
@@ -692,6 +695,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     observePhase0Wait(Phase0Wait.MISSING_CORE_LOT,now,drop,-1);
                     return false; // The production native entity tick performs collection.
                 }
+                NativeCoreCollectionObservation.finish(coreCollectionWatch,"fixture_core_lot_present");
                 helper.assertTrue(drop.isRemoved()&&drop.getItem().isEmpty()&&core.owner.equals(Owner.hunter(finder()))
                     &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
                     &&!UniqueAegisLedger.get(server).issued(),
@@ -1014,6 +1018,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            NativeCoreCollectionObservation.finish(coreCollectionWatch,"fixture_close");
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
             if(helperSurvivalControl!=null)NeoForge.EVENT_BUS.unregister(helperSurvivalControl);

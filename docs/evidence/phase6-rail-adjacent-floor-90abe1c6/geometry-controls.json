@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "scope": "Python arithmetic and exact-rational coverage only; no Java/native execution",
+  "source_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+  "cases": [
+    {
+      "name": "recorded_strip_to_actual_main_floor",
+      "expected": true,
+      "arithmetic": true,
+      "exact_partition_oracle": true
+    },
+    {
+      "name": "same_floor_ordinary_small_input",
+      "expected": true,
+      "arithmetic": true,
+      "exact_partition_oracle": true
+    },
+    {
+      "name": "reverse_direction_touching_seam",
+      "expected": true,
+      "arithmetic": true,
+      "exact_partition_oracle": true
+    },
+    {
+      "name": "positive_gap_is_not_bridged",
+      "expected": false,
+      "arithmetic": false,
+      "exact_partition_oracle": false
+    },
+    {
+      "name": "different_height_strip_is_not_bridge",
+      "expected": false,
+      "arithmetic": false,
+      "exact_partition_oracle": false
+    },
+    {
+      "name": "missing_start_support",
+      "expected": false,
+      "arithmetic": false,
+      "exact_partition_oracle": false
+    },
+    {
+      "name": "goal_outside_goal_floor",
+      "expected": false,
+      "arithmetic": false,
+      "exact_partition_oracle": false
+    },
+    {
+      "name": "vertical_step_is_not_flat_segment",
+      "expected": false,
+      "arithmetic": false,
+      "exact_partition_oracle": false
+    },
+    {
+      "name": "exact_32_box_cap",
+      "expected": true,
+      "arithmetic": true,
+      "exact_partition_oracle": true
+    },
+    {
+      "name": "over_32_box_cap",
+      "expected": false,
+      "arithmetic": false,
+      "exact_partition_oracle": false
+    },
+    {
+      "name": "diagonal_crossing_uncovered_hole",
+      "expected": false,
+      "arithmetic": false,
+      "exact_partition_oracle": false
+    }
+  ],
+  "cases_passed": 11,
+  "original_local_point": [
+    1.1596342431302924,
+    1.0,
+    0.6089318835359452
+  ],
+  "goal_for_recorded_point": [
+    0.8248999880790711,
+    1.0,
+    0.6089318835359452
+  ],
+  "distance": 0.33473425505122134,
+  "earlier_same_leg_actual_body_width": 0.6000000238418579,
+  "old_containing_floor_has_no_inset_target": true,
+  "old_return_branch_or_packet_timer_observed": false
+}

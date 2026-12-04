@@ -1,0 +1,9 @@
+# Rail ordinary-input diagnostic30de: original failure
+
+Exact source30de8150133501ccf37099611e6959dc0f5514a8, tree4353fbcf8ae7556c2738dd527bd769b3b775611a, run47288331045/job144890370037 failed. The native runtime printed HUNTERS_GATES_MODERN_SMOKE_FAILED at Metro leg1; Gradle returned success, and the hosted strict verifier correctly failed. The unchanged independent verifier also failed at the original runtime-status gate.
+
+The actual boundary is the original no-door platform-height assertion, not a deadline. The controller recorded six supported-approach phases, then client-side riding without native server acknowledgement at local[1.1596342431,1,0.6089318835] in the selected light_rail_3r_rht car0. The new observer recorded zero ordinary input requests and no target, relative-motion or server-ack event. Later original client/server observations show Y84 against the validated Y85 platform after doors ceased qualifying. This establishes the recorded sequence; it does not identify an unlogged native removal/packet/timer callback or prove the exact runtime floor cache.
+
+The original14,281,244-byte archive15821832673 was independently SHA256/size and all38-member CRC verified. The untouched result and client/job logs are retained as losslessly checked gzip; the complete raw hosted log was also uploaded as immutable Git blob0afa2ce1f2948c67a7a530f8f75900ce9f99ed16. The manifest binds every original member. The36 PNGs remain in the original Actions archive, not this compact bundle; no manual image-acceptance claim is made.
+
+Original786 checks and earlier train arrivals are partial failed-run evidence. Metro completion, flight/charter/private-aircraft and save/reopen did not qualify. Source/run binding, exact terminal steps, original log excerpt and separately labeled derived chronology/replay are included. No source, refs, native controls or deadlines were changed by this preservation.

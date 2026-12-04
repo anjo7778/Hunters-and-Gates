@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "reviewed_unlaunched_observation_only_source_handoff",
+  "base_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "source_element": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d87a6316bc13fa3388b6689a36afbfa8dc32a1d8"
+  },
+  "original_source_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+  "source_bytes": 61854,
+  "source_sha256": "dd1812014ee1011165a4c9e6393803e09c9b7691fb4e08c144c9bdc22cd4e431",
+  "patch": "f37f2f77e711a4bd0573e15fa5394b931fd29c34",
+  "independent_peer_review": "f623fa15e473a09f05ceb81a9ee141e2af6fea29",
+  "reviewed_workflow_blob": "992b03996234369f56ff976d98561d0b62ebd9ee",
+  "scope": "Failure-only post-predicate observation. No original failed constituent identified, behavior correction, native execution or acceptance claimed. Root owns final tree/parent/launch. PR206 unchanged.",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/README.md",
+      "size": 4104,
+      "sha256": "33511a02afe445e3e78a9a897123fc26707df5dbe5fe0ca99a2ce0c3f6ae0e78",
+      "sha": "f1018ba9bb7375ae24bf7e433503ebef51d15f30",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/candidate.patch",
+      "size": 7089,
+      "sha256": "ebf1cbb56189c85c8a10f824404f6aa7697631733dc1ab8e9ca0830ae76f14fe",
+      "sha": "f37f2f77e711a4bd0573e15fa5394b931fd29c34",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/source-manifest.json",
+      "size": 1100,
+      "sha256": "df85ce5958ed08e0d17c11d12815718f4364a56ee9d3835589f869422a173774",
+      "sha": "78b2178a943deabd11ba80072b1c7f6dafcb5856",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/source-safety-review.json",
+      "size": 789,
+      "sha256": "8fbffa18c807295a2c8b2e72e81d5638c931e6848145ad16774b82f0026cdb15",
+      "sha": "9f327b3e613469b8f0d8d6fb65031cd099a27d14",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/original-failure-review.json",
+      "size": 5045,
+      "sha256": "68d429c942028b4839c8794f4696138cce35ec213fbca070c3906d89129c5298",
+      "sha": "6d073206981cd8ad962ad5fdfe69ada6cbb8e025",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/independent-client-review.json",
+      "size": 5229,
+      "sha256": "5833e9ab39c34ca297449386be2eb57f1b6436793818861315ec20d08ce9714c",
+      "sha": "f623fa15e473a09f05ceb81a9ee141e2af6fea29",
+      "actually_uploaded": true
+    }
+  ],
+  "file_count": 6,
+  "total_evidence_bytes": 23356,
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1018ba9bb7375ae24bf7e433503ebef51d15f30"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f37f2f77e711a4bd0573e15fa5394b931fd29c34"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78b2178a943deabd11ba80072b1c7f6dafcb5856"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/source-safety-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f327b3e613469b8f0d8d6fb65031cd099a27d14"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/original-failure-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d073206981cd8ad962ad5fdfe69ada6cbb8e025"
+    },
+    {
+      "path": "docs/evidence/phase6-boss-start-observation-2be1a446/independent-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f623fa15e473a09f05ceb81a9ee141e2af6fea29"
+    }
+  ],
+  "native_or_local_jvm_run": false,
+  "ref_or_index_changed": false
+}

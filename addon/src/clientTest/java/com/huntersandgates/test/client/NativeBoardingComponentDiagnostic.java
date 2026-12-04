@@ -28,6 +28,7 @@ public final class NativeBoardingComponentDiagnostic {
     private static volatile Binding binding;
     private static volatile NativeIdentity selectedIdentity;
     private static volatile Map<String,Object> setup=Map.of(),before=Map.of(),after=Map.of(),cleanup=Map.of();
+    private static volatile Map<String,Object> setupProgress=Map.of();
     private static volatile Map<String,Object> armWitness=Map.of(),packetWitness=Map.of(),guardWitness=Map.of();
     private static volatile String outcome="pending";
     private static long holdStarted,holdSequence;
@@ -43,6 +44,7 @@ public final class NativeBoardingComponentDiagnostic {
         return IDENTITIES.get(vehicle);
     }
     public static void setup(Map<String,Object> value){setup=Map.copyOf(value);record("setup",value);}
+    public static void setupProgress(Map<String,Object> value){if(ENABLED)setupProgress=Map.copyOf(value);}
     public static void cleanup(Map<String,Object> value){cleanup=Map.copyOf(value);record("cleanup",value);}
     static void bind(ServerPlayer player,UUID ticket,long vehicle,long paid,long wallet,String origin,String destination){
         if(!ENABLED)return;
@@ -165,6 +167,7 @@ public final class NativeBoardingComponentDiagnostic {
     public static synchronized Map<String,Object> snapshot(){
         var value=new LinkedHashMap<String,Object>();value.put("schema",1);value.put("diagnostic_only",true);value.put("outcome",outcome);
         value.put("setup",setup);value.put("before",before);value.put("after",after);value.put("cleanup",cleanup);value.put("events",List.copyOf(EVENTS));
+        value.put("setup_progress",setupProgress);
         value.put("event_limit",MAX_EVENTS);value.put("event_total",SEQUENCE.get());
         value.put("native_move_calls",MOVE_CALLS.get());value.put("identity_history_truncated",identityHistoryTruncated);
         value.put("scope","One native charter boarding component; no flight, arrival, generation-order, owned-aircraft or reopen acceptance");return Map.copyOf(value);

@@ -1,0 +1,11 @@
+name: Phase 4 charter boarding candidate
+on:
+  push:
+    branches: [diagnostic/phase4-charter-standoff-38c]
+permissions:
+  contents: read
+jobs:
+  unchanged-complete-journey:
+    uses: ./.github/workflows/modern-world.yml
+    with:
+      journeys_only: true

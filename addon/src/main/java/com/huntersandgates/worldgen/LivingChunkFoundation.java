@@ -194,6 +194,10 @@ public final class LivingChunkFoundation {
             if (chunk.getPersistedStatus() != ChunkStatus.CARVERS
                     || chunk.hasData(RECEIPT) || chunk.hasData(ModernTerrainBaseline.BASELINE))
                 throw new IllegalStateException("Foundation capture requires a fresh original CARVERS publication");
+            int height = chunk.getHeight(), minY = chunk.getMinBuildHeight();
+            if (height < 16 || height > 1024 || height % 16 != 0
+                    || minY < -4096 || (long) minY + height > 4096)
+                throw new IllegalArgumentException("Unsupported local foundation height envelope");
             var terrain = CityFoundations.captureTerrain(chunk);
             if (!ModernTerrainBaseline.capture(chunk, registries))
                 throw new IllegalStateException("Original baseline was already captured");

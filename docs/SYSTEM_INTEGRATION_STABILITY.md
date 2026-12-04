@@ -194,3 +194,104 @@ No new subscriber dispatches hunters, charges funds, creates damage, or changes
 story timing. Unit fixtures exercise stale stage, resolution, identity, clock,
 skipped repair and exact cumulative progress. Native verification remains open;
 standalone news, guild, economy and destruction candidates are not yet merged.
+
+## INT-07 — shared existing time-domain conversions
+
+The existing Living Time expansion branch was inspected at
+`fba9dd3096e442c272e2e8c451460bbcbe536a8b`; its `LivingTimeServer`, saved calendar,
+exact fractional phase position and `EcologyDayAnchor` remain the future
+calendar authorities. Do not create a competing calendar or import that
+branch's other progression features as part of this increment.
+
+`WorldClockDomains` labels existing elapsed ticks, native solar dial and
+legacy Society service-cycle conversions. Transport seconds, civilian routine
+poll slots, solar routine choices, service-cycle clamping and no-Society
+country fallback now delegate to the shared contract. All existing units and
+persisted fields retain their meaning. Native MTR simulation/render clock,
+active cooldowns, native Society chronology, historical event source cycles,
+ecology anchors and personal story conditions are not rewritten. Solar zero
+still means 06:00; midnight is 18,000 solar units. `/hgintegration clock`
+observes elapsed and solar values without reading/initializing Society saves.
+Tests cover original boundaries, extreme inputs, slow/frozen sun, time-of-day
+edits and separation of source domains.
+
+The chosen 60/35/5/5-minute calendar (126,000 completed ticks at nominal
+20 TPS) is implemented separately in Living Time, not activated here. The
+combined tree still needs the Living Time adapter, exact save migration,
+monotonic calendar schedule watermark policy, native day/rate tests, and
+full transport and story regression evidence. The original elapsed poll slot
+is deliberately preserved, including its response cadence on a slow sun;
+future calendar settlement is not a reinterpretation of that saved value.
+This isolated follow-up branch is based on the exact event candidate and is
+not a release or a new active pack. Keep existing acceptance runs undisturbed.
+
+## INT-08 — preserve recovery evidence before fresh initialization
+
+The existing domain-specific codecs and SavedData owners remain authoritative.
+The first recovery increment introduces `SaveCheckpointGuard` for country,
+physical city, road graph, facilities, physical road, rail, water survey,
+monster society, modern activation and both generation quarantine/oracle
+boundaries. If the owner cannot decode its checkpoint, a primary `.dat`,
+recovery `.dat_old` or indeterminate filesystem result cannot authorize fresh
+initialization. A missing modern activation with surviving full-modern dependent
+checkpoints now stops instead of falling back to city-only generation. Failure
+markers also remain authoritative. No original checkpoint is restored, deleted,
+rewritten or given a new schema by this guard; legitimate absent data retains
+existing owner policy. Tests cover absent/primary/recovery and orphan dependent
+paths. Actual native load/save and crash-recovery verification remain required.
+This is not a blanket schema migration or support for downgrading worlds.
+
+### Offline backup before migration
+
+From the reviewed source checkout, with Minecraft and any external world editor
+closed, run:
+
+```sh
+python tools/world_backup.py create PATH_TO_WORLD NEW_BACKUP_DIRECTORY
+python tools/world_backup.py verify NEW_BACKUP_DIRECTORY
+```
+
+The destination must not exist and must be outside the source world. The tool
+requires the existing Minecraft session lock, uses a nonblocking native file
+lock, excludes only the root transient session.lock, refuses symbolic links
+and reparse points, copies primary and recovery records with all other world
+files, and checks source and destination SHA-256 inventories. A failed copy
+has no valid success manifest. It never updates pack pins or restores a save.
+The manifest is a file-integrity receipt, not proof that all schemas are
+compatible or that an interrupted migration can be resumed. Local filesystems
+and a stopped world are required; external writers that ignore the session lock
+are not supported. The copy is not a crash-atomic filesystem snapshot.
+Windows lock compatibility with the actual Minecraft process, native legacy
+save migration and the eventual Test Studio backup integration require their
+own acceptance. Verify the copy and test the candidate on a disposable copy
+of the world before any production adoption.
+
+## INT-09 / INT-10 — cross-domain performance baseline and budget contract
+
+Phase 8 PR #195 at `f49cb27f7e9034f4ee98e74bccb6a3a35bab2a1d` already owns
+regional sweep/reconciliation/lag telemetry. Retain its original measurements,
+`/huntersimulation status`, continuity tests, and source-specific acceptance;
+that older tested tree is not proof for this combined branch. This increment
+intentionally does not alter its regional collector or regional scheduler.
+
+`IntegrationPerformance` measures the existing disjoint Society growth, life,
+civic, commerce, city, transport ledger, workshop, history, monster ecology,
+road furniture, road traffic, recovery, native network and native journey work.
+The fixed 120-server-tick ring is per running server, excludes the current
+partial tick, expires old samples, drops the prior epoch on tick wrap/reset,
+and avoids counting nested callbacks twice. Absent optional providers produce
+no observations for their missing work. `/hgintegration performance` reports
+covered sample counts, mean/max measured domain and combined work, and counts
+above a provisional 10 ms observation target. That is an advisory diagnostic,
+not a tuned capacity limit, not whole-server MSPT/TPS, and not a reason to skip
+native tasks. No metrics are saved and server shutdown clears the session.
+
+`SimulationWorkBudget` centralizes the existing Society eight-item work limit
+and the city 1–16 item, 1 ms shared soft slice. Facility, civilian and business
+queues keep their existing order and at least one visit each when nonempty.
+Incidents, reconstruction, freight, training and native motion retain their
+original execution and caps. Tests cover window expiry, wrap/reset, missing
+domains, duplicate samples, independent sessions, overflow and minimum queue
+progress. Actual workload measurements, cross-domain budget admission,
+loaded/offscreen transition verification, larger population testing and native
+performance regressions remain mandatory before introducing adaptive limits.

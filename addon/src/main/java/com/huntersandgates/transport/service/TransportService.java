@@ -7,6 +7,7 @@ import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.integration.WorldInfrastructureRegistry;
+import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
@@ -385,7 +386,7 @@ public final class TransportService {
 
     /** Called by a native walking owner only after the exact actor reaches the real destination. */
     /** Pauses with the saved Minecraft clock; rentals and daily salaries retain their Society-day clock. */
-    public static long clock(MinecraftServer server){CountryServer.requireThread(server);return Math.max(0,server.overworld().getGameTime()/20);}
+    public static long clock(MinecraftServer server){CountryServer.requireThread(server);return new WorldClockDomains.Elapsed(server.overworld().getGameTime()).transportSeconds();}
 
     public static boolean completeWalk(MinecraftServer server,Actor actor,UUID tripId){
         CountryServer.requireThread(server);var state=state(server);Trip trip=state==null?null:state.trip(tripId);

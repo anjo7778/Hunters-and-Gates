@@ -1,11 +1,11 @@
 package com.huntersandgates.transport;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.huntersandgates.worldgen.CityStreetProviders;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -76,7 +76,7 @@ public final class RoadNetworkServer {
                 RoadNetworkSavedData::unreadableFile, RoadNetworkSavedData::load, null);
         RoadNetworkSavedData saved = storage.get(factory, RoadNetworkSavedData.NAME);
         var root = level.getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-        boolean fileExists = Files.exists(root.resolve("data").resolve(RoadNetworkSavedData.NAME + ".dat"));
+        boolean fileExists = SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"), RoadNetworkSavedData.NAME);
         if (saved == null && fileExists) saved = RoadNetworkSavedData.unreadableFile();
         if (saved != null && !saved.healthy()) {
             pause(level, "Saved road data could not be read. It is preserved and road planning is paused.");

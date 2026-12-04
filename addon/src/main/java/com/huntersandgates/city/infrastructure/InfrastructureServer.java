@@ -1,12 +1,12 @@
 package com.huntersandgates.city.infrastructure;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.transport.RoadNetworkServer;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.huntersandgates.worldgen.CityStreetProviders;
 import com.mojang.serialization.Codec;
-import java.nio.file.Files;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -47,7 +47,7 @@ public final class InfrastructureServer {
         var streets=CityStreetProviders.owned(level).localStreets(level.getSeed(),cities,terrain,roads);
         var factory=new SavedData.Factory<InfrastructureSavedData>(InfrastructureSavedData::unreadableFile,InfrastructureSavedData::load,null);
         InfrastructureSavedData saved=level.getDataStorage().get(factory,InfrastructureSavedData.NAME);
-        boolean exists=Files.exists(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data").resolve(InfrastructureSavedData.NAME+".dat"));
+        boolean exists=SaveCheckpointGuard.mayHaveCheckpoint(level.getServer().getWorldPath(LevelResource.ROOT).resolve("data"),InfrastructureSavedData.NAME);
         if(saved==null&&exists)saved=InfrastructureSavedData.unreadableFile();
         if(saved==null){
             if(!freshAuthorized)throw new IllegalStateException("Existing world has no authorized infrastructure checkpoint");

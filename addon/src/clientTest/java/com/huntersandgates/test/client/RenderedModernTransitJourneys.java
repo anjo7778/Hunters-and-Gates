@@ -482,7 +482,8 @@ public final class RenderedModernTransitJourneys {
         boolean rail=ride.filter.equals("RAIL")||ride.filter.equals("METRO");
         if(RailPassengerProtocolObservation.enabled()){
             int selectedCar=leg.door.get("car") instanceof Number value?value.intValue():-1;
-            RailPassengerProtocolObservation.select(rail,mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,
+            RailPassengerProtocolObservation.select(rail||RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals("FERRY"),
+                    mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,
                     leg.vehicle,selectedCar,leg.nativeModel);
         }
         if(rail){observeRailBoarding(ride,leg);if(leg.railWaitHeightLost)return false;}
@@ -626,6 +627,9 @@ public final class RenderedModernTransitJourneys {
         }
         leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
         leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);
+        if(RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals("FERRY"))
+            RailPassengerProtocolObservation.select(true,mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,
+                    selected.vehicle,selected.car,selected.model);
         if(airMode(ride)){
             if(atAirDoorPad(selected.target)){
                 leg.approachPath=List.of();leg.approachPoint=0;

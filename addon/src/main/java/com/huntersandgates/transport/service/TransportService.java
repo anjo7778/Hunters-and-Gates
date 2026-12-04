@@ -439,13 +439,17 @@ public final class TransportService {
         return new TripResult(true, "Vehicle purchased and registered. Collect it at the selected garage.", id);
     }
 
+    /** Retained entry point for existing consumers; the event projection owns the same saved ledger. */
     public static void setIncidentRoadClosure(MinecraftServer server,UUID source,net.minecraft.core.BlockPos center,int radius,boolean closed) {
+        applyIncidentRoadEvent(server, closed
+                ? new com.huntersandgates.integration.WorldIntegrationEvent.IncidentRoadClosure(source,center.getX(),center.getZ(),Math.clamp(radius,0,256))
+                : new com.huntersandgates.integration.WorldIntegrationEvent.IncidentRoadRelease(source));
+    }
+    public static void applyIncidentRoadEvent(MinecraftServer server,com.huntersandgates.integration.WorldIntegrationEvent.RoadEvent event) {
         var state=state(server);if(state==null)return;
-        if(!closed){state.clearIncidentClosures(source);SocietyServices.changed(server);return;}
-        int bounded=Math.clamp(radius,0,256);
-        for(int z=Math.floorDiv(center.getZ()-bounded,256);z<=Math.floorDiv(center.getZ()+bounded,256);z++)
-            for(int x=Math.floorDiv(center.getX()-bounded,256);x<=Math.floorDiv(center.getX()+bounded,256);x++)state.closeRoad("incident/"+source+"/cell/"+x+"/"+z,true);
-        SocietyServices.changed(server);
+        long before=state.changes();
+        IncidentRoadProjection.apply(state,event);
+        if(state.changes()!=before)SocietyServices.changed(server);
     }
     public static TripResult configure(ServerPlayer player,int trafficDensity,boolean internationalTravel) {
         if(!player.hasPermissions(2)&&!player.server.isSingleplayerOwner(player.getGameProfile()))return fail("Only the world owner or an operator may change transport policy.");

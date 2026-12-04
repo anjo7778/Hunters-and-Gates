@@ -1,0 +1,42 @@
+{
+  "status": "PASS_DIAGNOSTIC",
+  "scope": "Complete optional-Society-absent suite on the v17 compiled artifacts and launch source snapshot; no later-source or release claim",
+  "source_head_for_context_only": "d2f3155f9788fe245b84a0679cbe8a2825f9f8dd",
+  "compiled_profile": "gameTest-pack-no-cities-no-transport-no-society-no-tacz",
+  "tests": 410,
+  "passed": 410,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "native_exit": 0,
+  "linked_holders": 76,
+  "runtime_mod_count": 10,
+  "max_rss_kib": 1552344,
+  "new_coverage": [
+    "Paid research command denies access without optional Society without class-linkage failure.",
+    "Actual native sanctuary entry/return includes positive, anchored, nonoverlapping trophy culling bounds and encoded caption scale.",
+    "The opt-in restart bridge compiles and loads without optional Society; native restart execution is not claimed."
+  ],
+  "files": {
+    "native-results.xml": {
+      "sha256": "710310ffbe44c79a7ac927ecae2cf016ca4e80ca56d8ff48a0f677e97872d7c3",
+      "original_sha256": "710310ffbe44c79a7ac927ecae2cf016ca4e80ca56d8ff48a0f677e97872d7c3",
+      "bytes": 45200
+    },
+    "native.log.gz": {
+      "sha256": "ad0c93a32c0be21804663cbec4f9d1fe748fd796eb609ca5fe682230b8cbe444",
+      "original_sha256": "bc4f55fa604d843e36947e46c4e371546bd0485b2b37438cc55947b4fd9f4dce",
+      "bytes": 14871
+    },
+    "launch-manifest.json.gz": {
+      "sha256": "6645bc62082399cb49e155a3fb052bd459461c555b667a67380615105565950d",
+      "original_sha256": "ec8977a4a83bf5b16e77f6e077f26f7f4073ed8cc9f02132e129ed3b03b94fca",
+      "bytes": 277365
+    },
+    "compile.log.gz": {
+      "sha256": "12071423d2040eab928e33da8beb60b2bc12584c3aee518cb6af0afee8782c30",
+      "original_sha256": "22e7327dd24d3a56d983f95ffc6c41994b1d4ccb1bd75d31f12d2a35824293db",
+      "bytes": 1181
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only",
+  "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+  "actual_checkout": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+  "profile": "society",
+  "source_sha256": {
+    "addon/src/main/java/com/huntersandgates/endgame/PrivateSanctuary.java": "0714d4a5d9ce85875a93516703a5d40a2d1949460736012d54a2a4a0678b0ec7",
+    "addon/src/main/java/com/huntersandgates/endgame/SanctuaryLayout.java": "42e951307b3d4cf7b42b133a2cb7b04e404049d4e53ff14d2cd9a925b6438cf2",
+    "addon/src/main/java/com/huntersandgates/endgame/SanctuaryFacilities.java": "82043843832aa3620ba14cf9e8388f34b02d2e0f0b2ca0004c6e3400f088320b",
+    "addon/src/gameTest/java/com/huntersandgates/test/SystemSanctuaryGameTests.java": "1db851e9146f8e5823b974e865519ee2ae4aeb8980bb6c77b0e1bfbd049cc456",
+    "addon/src/gameTest/java/com/huntersandgates/test/SanctuarySignatureControls.java": "92e52474528e2ef9265928d82819758bd21e4e15a791b64c2ce8354aad260546",
+    "addon/src/gameTest/java/com/huntersandgates/test/SanctuaryRecoveryControls.java": "bb6e47062417bd9de0679bf9e967de55db65d941787bb57b4b9ea902dfb9c6e9",
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": "494369cf585481da1b776d09ac669e923c627222247e908e5ff183427bfcc913",
+    "addon/src/main/resources/data/huntersgates/dimension/system_sanctuary.json": "9bf683b9d6387c8add6395320c0d00774e5ad39cf8fcd6bb7f1cc47c09bf2c0f",
+    "addon/build.gradle": "285c888ce88a51eb5ce8ca665271ba80618c609e0192ac8f6f7c70d5a0255587"
+  },
+  "compiled_sha256": {
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/SanctuaryRecoveryControls.class": "27c20e386224c2ddc10cf567f99fd8ef0693cab4ffe354cb2f229a27ee81ce0f",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/SanctuarySignatureControls$Owner.class": "5313ec114926d820641e1a98183638cb747aebbf9de4b83bfde696a771280b9d",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/SanctuarySignatureControls.class": "0092fe710bddf2cb0b639b3056a5c113f4633e7934c1fa0531768bf8589489ec",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/TestHunters.class": "b73c89d940fec94b12636a7dda77ac9176e000b61a3914f6ac323dc27f10f850",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/SystemSanctuaryGameTests.class": "46ebbc9d92cd5f99a8b2ac740a1955eb5c66afc24b48da460f3c338626853cca",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/PrivateSanctuary$ReturnPoint.class": "280994e3e50ddfe313b8fbf2d6595b7f93ea84dffa4b6d19690997f15c883428",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/SanctuaryFacilities$Gallery.class": "9d55bf16be85ade8f5757ebf9e8dc8a7fa5c787c5b52fbc17f568e24f9a2e82e",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/PrivateSanctuary.class": "27e66c1da7185785ffd30393b2774170c7aa85b240bd68f4d39b8b0481271777",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/SanctuaryLayout.class": "616cf3f1c2935cdd60b3da4ddee1f601dc3ae0b2ddd3b83e32c8be3309d4b0ef",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/SanctuaryLayout$Signature.class": "0883033ea8f94064187b0e7a090b262e60224aa0602a11c8a6b675d20f7f39f6",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/SanctuaryFacilities.class": "77992a80f491fab2f83336f0c32dd11506dd3659757d286d8d5abef04a32197a"
+  },
+  "original_receipts": {
+    "native.xml": {
+      "bytes": 559,
+      "sha256": "0e301d3034b4625da6f9ef0358bbf7fb96f032688c4cf701c68e333062e07bac"
+    }
+  },
+  "log": {
+    "status": "scrubbed_diagnostic",
+    "original_bytes": 60125,
+    "retained_tail_bytes": 60125,
+    "scrubbed_bytes": 60037,
+    "omitted_overlong_lines": 0
+  },
+  "scope": "Synchronous native signature components; no natural reconnect or full-suite claim"
+}

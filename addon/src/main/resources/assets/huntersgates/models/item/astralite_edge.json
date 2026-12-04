@@ -1,0 +1,6 @@
+{
+  "parent": "huntersgates:item/argentite_sword",
+  "textures": {
+    "palette": "huntersgates:item/phase6/astralite_palette"
+  }
+}

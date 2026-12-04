@@ -5,6 +5,8 @@ import com.huntersandgates.story.campaign.CampaignCatalog;
 import com.huntersandgates.story.campaign.CampaignCodec;
 import com.huntersandgates.story.campaign.CampaignRules;
 import com.huntersandgates.story.campaign.CampaignState;
+import com.huntersandgates.story.quest.CampaignQuestService;
+import com.huntersandgates.story.recovery.NativeTempleRecovery;
 import com.mojang.serialization.Codec;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,6 +21,7 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.network.PacketDistributor;
 import static com.huntersandgates.story.campaign.CampaignState.*;
 
 /** One private journal per player. Observes native encounters; owns no game rewards or world eras. */
@@ -31,6 +34,8 @@ public final class StoryJournal {
             () -> AttachmentType.builder(() -> "").serialize(Codec.STRING).copyOnDeath().build());
     private record LastReply(long tick, StoryView view) {}
     private static final Map<ServerPlayer, LastReply> LAST_REPLY = new WeakHashMap<>();
+    private static final Map<ServerPlayer, StoryView> LAST_PUSH = new WeakHashMap<>();
+    private static final Map<ServerPlayer, Long> LAST_SPEECH = new WeakHashMap<>();
     private StoryJournal() {}
 
     public static Optional<CampaignState> read(ServerPlayer player) {
@@ -54,10 +59,29 @@ public final class StoryJournal {
         return result;
     }
 
+    public static StoryNetwork.Reply handleQuest(ServerPlayer player, StoryNetwork.QuestRequest request) {
+        if (!player.server.isSameThread() || !player.isAlive() || player.isSpectator())
+            return new StoryNetwork.Reply(request.requestId(), false, "The campaign is unavailable right now.", StoryView.unavailable());
+        long tick = player.server.overworld().getGameTime();
+        LastReply previous = LAST_REPLY.get(player);
+        if (previous != null && tick >= previous.tick() && tick - previous.tick() < 4)
+            return new StoryNetwork.Reply(request.requestId(), false, "Please wait a moment before another story action.", previous.view());
+        if (read(player).isEmpty() && !"LEAVE".equals(request.action()))
+            return new StoryNetwork.Reply(request.requestId(), false, "Saved journal retained unchanged.", unavailable(player));
+        var result = CampaignQuestService.act(player, request.expectedRevision(), request.action());
+        if (result.ok() && "START".equals(request.action())) {
+            var before = read(player).orElseThrow();
+            save(player, before, CampaignRules.start(before, NativeStoryBridge.observe(player).eraId().orElse(""), day(player)));
+        }
+        var projection = view(player);
+        LAST_REPLY.put(player, new LastReply(tick, projection));
+        return new StoryNetwork.Reply(request.requestId(), result.ok(), result.message(), projection);
+    }
+
     private static StoryNetwork.Reply handleCurrent(ServerPlayer player, StoryNetwork.Request request) {
         var saved = read(player);
         if (saved.isEmpty())
-            return new StoryNetwork.Reply(request.requestId(), false, "Saved journal retained unchanged.", StoryView.unavailable());
+            return new StoryNetwork.Reply(request.requestId(), false, "Saved journal retained unchanged.", unavailable(player));
         CampaignState before = saved.get();
         var nativeState = NativeStoryBridge.observe(player);
         CampaignState current = reconcile(player, before, nativeState);
@@ -66,6 +90,7 @@ public final class StoryJournal {
             return new StoryNetwork.Reply(request.requestId(), false, "Your journal has changed. Review it and try again.",
                     project(player, current, nativeState));
         CampaignState next = current;
+        NativeTempleRecovery.Result templeResult = null;
         long now = day(player);
         switch (request.action()) {
             case TRACK -> next = CampaignRules.start(current, nativeState.eraId().orElse(""), now);
@@ -73,20 +98,25 @@ public final class StoryJournal {
             case RESUME -> next = CampaignRules.setEnabled(current, true, now);
             case ACCEPT, DEFER, REOPEN, CAUTIOUS, BOLD ->
                     next = CampaignRules.choose(current, CampaignRules.Choice.valueOf(request.action().name()), now);
+            case CONTINUE_TEMPLE -> {
+                templeResult = NativeTempleRecovery.continueTemple(player);
+                nativeState = NativeStoryBridge.observe(player);
+            }
             default -> {}
         }
-        boolean actionApplied = !current.equals(next);
+        boolean actionApplied = !current.equals(next) || templeResult != null && templeResult.changed();
         next = reconcile(player, next, nativeState);
         save(player, current, next);
         String message = request.action() == StoryNetwork.Action.READ ? "Journal refreshed."
                 : actionApplied ? "Journal updated." : "That choice is not available now.";
+        if (templeResult != null) message = templeResult.message();
         return new StoryNetwork.Reply(request.requestId(), request.action() == StoryNetwork.Action.READ || actionApplied,
                 message, project(player, next, nativeState));
     }
 
     public static StoryView view(ServerPlayer player) {
         var saved = read(player);
-        if (saved.isEmpty()) return StoryView.unavailable();
+        if (saved.isEmpty()) return unavailable(player);
         var nativeState = NativeStoryBridge.observe(player);
         var next = reconcile(player, saved.get(), nativeState);
         save(player, saved.get(), next);
@@ -98,13 +128,34 @@ public final class StoryJournal {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 100 != 0
                 || !player.isAlive() || player.isSpectator() || !player.hasData(HISTORY)) return;
         var saved = read(player);
-        if (saved.isEmpty() || !saved.get().started() || !saved.get().enabled()) return;
+        if (saved.isEmpty() || !saved.get().started()) return;
+        // Pausing this journal stops its observation receipts. A separately
+        // active physical expedition still supplies objective/music updates.
+        if (!saved.get().enabled() && CampaignQuestService.progress(player).filter(state -> state.started()).isEmpty()) return;
         var nativeState = NativeStoryBridge.observe(player);
         var next = reconcile(player, saved.get(), nativeState);
         save(player, saved.get(), next);
         if (!saved.get().has(Milestone.CARTENON_GATE_DISCOVERED) && next.has(Milestone.CARTENON_GATE_DISCOVERED)
                 && !nativeState.nativeStoryIntroActive())
             player.displayClientMessage(Component.literal("A hidden gate is nearby. Its location is in your Story journal."), true);
+        if (player.connection != null && player.connection.getConnection().isConnected()) {
+            var projection = project(player, next, nativeState);
+            if (!projection.equals(LAST_PUSH.put(player, projection)))
+                PacketDistributor.sendToPlayer(player, new StoryNetwork.Snapshot(false, projection));
+        }
+    }
+
+    public static void speakWithActor(ServerPlayer player) {
+        if (!player.server.isSameThread() || !player.isAlive() || player.isSpectator()
+                || player.connection == null || !player.connection.getConnection().isConnected()) return;
+        long now = player.server.overworld().getGameTime();
+        Long previous = LAST_SPEECH.get(player);
+        if (previous != null && now >= previous && now - previous < 10) return;
+        LAST_SPEECH.put(player, now);
+        var projection = view(player);
+        if (!projection.quest().healthy() || !projection.quest().sceneId().startsWith("npc_") || projection.stage().actors().isEmpty()) return;
+        LAST_PUSH.put(player, projection);
+        PacketDistributor.sendToPlayer(player, new StoryNetwork.Snapshot(true, projection));
     }
 
     private static CampaignState reconcile(ServerPlayer player, CampaignState state, NativeStoryBridge.Snapshot nativeState) {
@@ -154,10 +205,7 @@ public final class StoryJournal {
             default -> "Starting era not recorded";
         };
         var scene = state.started() ? CampaignCatalog.currentScene(state) : CampaignCatalog.introduction(eraId);
-        List<StoryView.Line> lines = scene.lines().stream().map(line ->
-                new StoryView.Line(line.id(), line.speaker(), line.text(),
-                        line.voiceProfileId().contains(":") ? line.voiceProfileId() : "huntersgates:" + line.voiceProfileId(),
-                        "huntersgates:story." + scene.id() + "." + line.id())).toList();
+        List<StoryView.Line> lines = lines(scene);
         var entries = new ArrayList<String>();
         for (var entry : state.journal().reversed())
             entries.add("Day " + entry.worldDay() + " - " + CampaignCatalog.journalText(state, entry));
@@ -174,9 +222,45 @@ public final class StoryJournal {
         String objective = !state.started() ? "Start a private journal to follow your Hunter story."
                 : !state.enabled() ? "Journal tracking is paused. You can resume whenever you choose."
                 : CampaignCatalog.nextObjective(state);
+        var questView = questProjection(player);
+        var actors = new ArrayList<StoryView.Actor>();
+        for (var id : CampaignQuestService.sceneActors(player)) {
+            var entity = player.serverLevel().getEntity(id);
+            if (entity == null || !entity.isAlive() || entity.distanceToSqr(player) > 64 * 64 || actors.size() >= 4) continue;
+            String name = entity.getDisplayName().getString().replaceAll("[\\p{Cntrl}§]", "");
+            if (name.length() > 80) name = name.substring(0, 80);
+            actors.add(new StoryView.Actor(entity.getId(), entity.getUUID(), name, entity.getX(), entity.getY(), entity.getZ()));
+        }
+        boolean sceneAllowed = state.started() && !nativeState.inTemple() && !nativeState.nativeStoryIntroActive()
+                && !nativeState.nativeAwakeningChoicePending() && !nativeState.returnTrial().inTrial();
+        var stage = new StoryView.Stage(sceneAllowed, sceneAllowed ? "" : "Continue your current native encounter before watching a journal scene.",
+                player.level().dimension().location().toString(), actors);
+        var temple = NativeTempleRecovery.status(player);
         return new StoryView(true, state.started(), state.enabled(), state.revision(), era, scene.title(), objective,
                 route(nativeState), location, state.offer().name(), state.approach().name(), scene.id(),
-                lines, entries, List.of());
+                lines, entries, List.of(), questView, stage, temple.actionable(), temple.message());
+    }
+
+    private static List<StoryView.Line> lines(CampaignCatalog.Scene scene) {
+        return scene.lines().stream().map(line -> new StoryView.Line(line.id(), line.speaker(), line.text(),
+                line.voiceProfileId().contains(":") ? line.voiceProfileId() : "huntersgates:" + line.voiceProfileId(),
+                "huntersgates:story." + scene.id() + "." + line.id())).toList();
+    }
+
+    private static StoryView.Quest questProjection(ServerPlayer player) {
+        var quest = CampaignQuestService.view(player);
+        return new StoryView.Quest(quest.healthy(), quest.started(), Math.max(0, quest.revision()), quest.chapterId(),
+                quest.title(), quest.objective(), quest.detail(), quest.goals(),
+                quest.options().stream().map(option -> new StoryView.Option(option.id(), option.label(), option.hint(), option.enabled())).toList(),
+                quest.history(), quest.actors(), quest.scene().id(), lines(quest.scene()), quest.active(),
+                CampaignQuestService.progress(player).map(state -> state.phase().name()).orElse("UNAVAILABLE"));
+    }
+
+    private static StoryView unavailable(ServerPlayer player) {
+        var base = StoryView.unavailable();
+        return new StoryView(false, false, false, 0, base.era(), base.chapter(), base.objective(), base.route(), "",
+                base.offer(), base.approach(), base.sceneId(), List.of(), List.of(), List.of(),
+                questProjection(player), StoryView.Stage.empty(), false, "");
     }
 
     private static String route(NativeStoryBridge.Snapshot nativeState) {

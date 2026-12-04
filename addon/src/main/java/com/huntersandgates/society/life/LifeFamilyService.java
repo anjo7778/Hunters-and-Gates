@@ -83,6 +83,13 @@ public final class LifeFamilyService {
                     state.familyMemory(child.firstParent(), cycle, "BIRTHDAY", id, text);
                     state.familyMemory(child.secondParent(), cycle, "BIRTHDAY", id, text);
                 }
+                if (families.mayDevelopSlumber(id,cycle) && data.getHunterProfile(id) == null) {
+                    var incident = com.huntersandgates.immersion.EternalSlumberService.regionalExposure(server,families,child);
+                    if (incident != null && families.observeSlumberExposure(id,incident,cycle)) {
+                        state.familyMemory(child.firstParent(),cycle,"MEDICAL",id,"An adult family member developed Eternal Slumber.");
+                        state.familyMemory(child.secondParent(),cycle,"MEDICAL",id,"An adult family member developed Eternal Slumber.");
+                    }
+                }
                 if (child.stage(cycle) == FamilyState.Stage.CHILD) {
                     UUID guardian = guardian(data, state, child, cycle);
                     if (!Objects.equals(child.guardian(), guardian)) {

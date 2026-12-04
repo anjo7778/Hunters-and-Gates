@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "policy": "stratified_nearest_graph_v1",
+  "cases": [
+    {
+      "countries": 8,
+      "countrySize": 4096,
+      "cities": 32,
+      "facilities": 992,
+      "accesses": 992,
+      "vertices": 5749,
+      "spans": 5813,
+      "sourceCoordinates": 203,
+      "nativeLocalStreets": 515,
+      "signs": 1139,
+      "signals": 127,
+      "sourceHeightCalls": 406,
+      "nativeNanos": 596884648,
+      "creationNanos": 2645320342,
+      "cellSize": 512
+    },
+    {
+      "countries": 32,
+      "countrySize": 65536,
+      "cities": 288,
+      "facilities": 8128,
+      "accesses": 8128,
+      "vertices": 111580,
+      "spans": 112067,
+      "sourceCoordinates": 2015,
+      "nativeLocalStreets": 4243,
+      "signs": 9416,
+      "signals": 1184,
+      "sourceHeightCalls": 4030,
+      "nativeNanos": 6120020619,
+      "creationNanos": 78985652321,
+      "cellSize": 4096
+    }
+  ],
+  "seed": 23,
+  "scope": "Actual native road survey and exact registered streets over an admitted synthetic city survey; full-world startup is measured separately"
+}

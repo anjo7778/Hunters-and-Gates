@@ -1,0 +1,7 @@
+{
+  "type": "epicfight:greatsword",
+  "hit_sound": "minecraft:entity.player.attack.strong",
+  "custom_tags": [
+    "huntersgates:blunt"
+  ]
+}

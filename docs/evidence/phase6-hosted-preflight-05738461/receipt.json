@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "scope": "hosted_exact_head_native_preflight_and_god_acquisition",
+  "release_acceptance": false,
+  "source_commit": "05738461fe233bff07ff08f79282ada89981d8f3",
+  "source_tree": "2c7114b90d50d95f7f1989ba6b6da3aa133cb1d9",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 183,
+  "run": 47067460109,
+  "job": 144118015946,
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47067460109/job/144118015946",
+  "job_conclusion": "success",
+  "artifact": {
+    "id": 15700447255,
+    "bytes": 220347,
+    "sha256": "3295a93de2c395e80843f54c2b076f00f0a4307167fd249804da12564deb4395",
+    "retained_archive": "original-artifact.zip.gz",
+    "compression": "gzip; decompress once for exact original GitHub ZIP bytes"
+  },
+  "native_preflight": {
+    "required": 50,
+    "passed": 50,
+    "missing": [],
+    "unexpected": [],
+    "failed_or_duplicate": [],
+    "current_required_count": 51,
+    "later_exceptional_objective_not_in_this_snapshot": true
+  },
+  "god_acquisition": {
+    "required": 1,
+    "passed": 1,
+    "fresh_world_run": "a7b885fe-2c09-4bb2-bb2e-43e4d0fb5104",
+    "native_elapsed_ticks": 995,
+    "native_attacks": 49,
+    "native_damage_hits": 36,
+    "actual_death_events": 1,
+    "actual_drop_events": 1,
+    "actual_core_count": 1,
+    "native_saved_data_reloaded": true,
+    "retry_no_duplicate": true,
+    "crystal_outcome": "NONE",
+    "treasure_outcome": "NONE",
+    "controlled_prerequisite": "Original slrdungeons:divine_blade preprovisioned to the controlled invulnerable S-licensed level350/stat3000 entrant; ordinary netherite refusal and original native God protection asserted. No Divine Blade crafting acceptance claim."
+  },
+  "archived_reverification": {
+    "artifact_sha256_matches_github": true,
+    "exact_50_case_set_matches_original_result": true,
+    "dedicated_god_xml_and_evidence_valid": true,
+    "all_original_inventory_and_saved_data_hashes_match": true,
+    "source_manifest_format_and_digest_valid": true,
+    "current_workspace_bytes_rechecked_against_old_manifest": false,
+    "reason": "This immutable hosted receipt predates later source changes; the original hosted result separately records clean committed source and compiled-byte verification."
+  },
+  "files": {
+    "donor-callback-metadata.json": {
+      "bytes": 47983,
+      "sha256": "98c2c391d5fbb214799aa8a2fd29922da20c1128e5c6cfbf362535d689428f60"
+    },
+    "god-acquisition/evidence.json": {
+      "bytes": 2848,
+      "sha256": "e0e712ba2db959dd07dfa17e3aedffbe63c85918a86aa7809d601256197c839a"
+    },
+    "god-acquisition/fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "4a2a1b5e81d3d968dde452332cc59f55855395fda08a953e5537c77b9fa0a6b3"
+    },
+    "god-acquisition/native-data/god-acquired-inventory.nbt": {
+      "bytes": 322,
+      "sha256": "e2709cf3bcc17776d5e1a44abe516ed75f5255141339516070bca3c686744da4"
+    },
+    "god-acquisition/native-data/huntersgates_exceptional_crystals.dat": {
+      "bytes": 214,
+      "sha256": "5e1b89ce03963074eb0e66874dd11535987143f60ac305dde2c15e649bd7a190"
+    },
+    "god-acquisition/native-data/huntersgates_exceptional_treasure.dat": {
+      "bytes": 224,
+      "sha256": "0d8e670120fadb7ff9d8976ec5909e5f4c2ffa1893edca459a9b8de832cc8d70"
+    },
+    "god-acquisition/native-data/huntersgates_gate_deposits.dat": {
+      "bytes": 422,
+      "sha256": "4441664fc05da5965cd41761e05aa62d2e0474ade1230d6ae0aa6d283a8a06d1"
+    },
+    "god-acquisition/native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 243,
+      "sha256": "1cadc5d72bffcd85bb38793ebc5c4a6b03d034c9304dc122afea14c2aaf44f5a"
+    },
+    "god-acquisition/native.xml": {
+      "bytes": 253,
+      "sha256": "cc5b19c39a28f3046476839fb2053ad7b14a15d2f71f9811b0a317682696513d"
+    },
+    "god-acquisition/result.json": {
+      "bytes": 816,
+      "sha256": "a50c9964e36ab8b7ed25f130468ffbe546837dd23d1cb1f4bf5e03f4be74fc38"
+    },
+    "god-acquisition/source-manifest.json.gz": {
+      "bytes": 214199,
+      "sha256": "6a9fe10583400f25231ed4742a63e0d635a805141d0ad9440fb8fe6208a1917a"
+    },
+    "native.xml": {
+      "bytes": 5904,
+      "sha256": "5910762a8c1b8891a08fb8b2ad63e325e70c94ea7775b7d1a597ea13fc0ae721"
+    },
+    "original-artifact.zip.gz": {
+      "bytes": 219142,
+      "sha256": "7b3931bf52d1447c85d151488b3ba2fae2bd26e026a8ef02b3cd7e4642004dff"
+    },
+    "result.json": {
+      "bytes": 3277,
+      "sha256": "15ef5fa672e41c536d231aeb7d79bb9a111250832e89243cab75c2a2396d744d"
+    }
+  }
+}

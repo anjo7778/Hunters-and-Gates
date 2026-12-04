@@ -1,0 +1,54 @@
+{
+  "kind": "derived_source_binding",
+  "executed_commit": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "executed_tree": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+  "candidate_commit": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+  "candidate_has_same_tree": true,
+  "executed_merge_parents": [
+    "afc794a1a461afb365ed6c3cde3124da83328d0f",
+    "0ca29a8f901945f7ba469fc7372ccdae5398b4ac"
+  ],
+  "run_id": 47210930214,
+  "verifiers": [
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "equals_executed_tree_blob": true
+    },
+    {
+      "path": "tools/verify_phase2_appearance.py",
+      "bytes": 24705,
+      "sha256": "e2bc1245c75c6cdd36f4f7be60414ece6f9db1f19568149d8e7d560e2d089c29",
+      "git_blob": "824b3582ca784a42cccb338f97566e90632f6764",
+      "equals_executed_tree_blob": true
+    },
+    {
+      "path": "tools/verify_history_client.py",
+      "bytes": 5336,
+      "sha256": "f302123afa8dcafacaef6a2a24ea6c633453ef7939d2c179e4e00ec1258ab580",
+      "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+      "equals_executed_tree_blob": true
+    },
+    {
+      "path": "tools/verify_city_smoke.py",
+      "bytes": 34130,
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+      "equals_executed_tree_blob": true
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "equals_executed_tree_blob": true
+    }
+  ],
+  "binding_scope": "Original result source_commit equals the required executed merge commit. The GitHub commit object binds that merge to the same Git tree as candidate 0ca. Each local strict verifier equals the candidate tree byte-for-byte.",
+  "limitations": [
+    "No compiled binaries were independently rebuilt for this review.",
+    "These completed jobs qualify this source only; later source changes and the separate full modern journey require their own gates."
+  ]
+}

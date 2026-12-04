@@ -171,6 +171,35 @@ public final class NativeSocietyCombatGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void tacticalPowerSelectionConservesNativeFatigueAgainstWoundedEnemy(GameTestHelper helper){
+        try(var f=fixture(helper,PowerFamily.SANS)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.data();
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
+                services.autonomousTactics(true);
+                var hunter=f.hunter();f.profile().level=41;NativeSocietyPowerBridge.observeMastery(f.profile());
+                long now=helper.getLevel().getServer().overworld().getGameTime();
+                NativePowerStorage.setState(hunter,new NativePowerState(f.profile().hunterId,"sans",0,Map.of("bone_barrage",now),
+                        NativePowerStorage.state(hunter).orElseThrow().earnedMastery(),
+                        NativePowerStorage.state(hunter).orElseThrow().portfolio()));
+                hunter.getPersistentData().putString(HunterCombatAIManager.TAG_LAST_SKILL,"native_skill");
+                f.target().setHealth(1);
+                long used=f.profile().combatSkillsUsed,xp=f.profile().xp;
+                helper.assertTrue(NativeSocietyPowerBridge.tickCombat(hunter)
+                                &&constructs(hunter).size()==3
+                                &&constructs(hunter).stream().allMatch(c->c.kind()==PowerConstructEntity.BONE),
+                        "Actual contextual choice conserves fatigue on a nearly defeated enemy instead of preferring a major beam");
+                helper.assertTrue(f.profile().combatSkillsUsed==used+1&&f.profile().xp==xp
+                                &&f.profile().combatFatigue==hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE),
+                        "The original native action transaction still owns a single resource commit");
+            }finally{owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void kineticRequiresAConfirmedNativeGuardSource(GameTestHelper helper) {
         try (Fixture fixture = fixture(helper, PowerFamily.KINETIC)) {
             var state = NativePowerStorage.state(fixture.hunter()).orElseThrow();
@@ -182,6 +211,166 @@ public final class NativeSocietyCombatGameTests {
                     "A Kinetic release without earned guard charge spends no native resource");
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tracking_loss", timeoutTicks = 60)
+    public static void nativeTrackingLossRevokesCombatWithoutMutatingSectionIteration(GameTestHelper helper) {
+        trackingLoss(helper, false);
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tracking_reentry", timeoutTicks = 60)
+    public static void nativeTrackingCleanupCannotInvalidateANewerActorSession(GameTestHelper helper) {
+        trackingLoss(helper, true);
+    }
+
+    private static void trackingLoss(GameTestHelper helper, boolean replaceSession) {
+        Fixture fixture = fixture(helper, PowerFamily.SANS);
+        var hunter = fixture.hunter();
+        var chunk = new net.minecraft.world.level.ChunkPos(hunter.blockPosition());
+        try {
+            helper.assertTrue(PowerEngine.castNpc(hunter, PowerCatalog.get().abilities().get("bone_barrage")),
+                    "An actual paid native cast owns temporary combat bodies before tracking loss");
+            var bodies = List.copyOf(constructs(hunter));
+            // A lifecycle-only fixture: keep the actually paid children inside their owner's
+            // native section, without simulating any hit, deadline or progression outcome.
+            bodies.forEach(body -> body.setPos(hunter.position()));
+            helper.assertTrue(!bodies.isEmpty() && bodies.stream().allMatch(body ->
+                            net.minecraft.core.SectionPos.of(body.blockPosition()).equals(net.minecraft.core.SectionPos.of(hunter.blockPosition()))),
+                    "The real cast and its children occupy the native section being hidden");
+            var session = PowerCombat.castSession(hunter);
+            var sections = ((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)
+                    (Object) helper.getLevel()).hg$entitySections();
+            helper.assertTrue(PowerCombat.isCurrentSession(hunter, session)
+                            && helper.getLevel().getEntity(hunter.getUUID()) == hunter
+                            && bodies.stream().allMatch(body -> helper.getLevel().getEntity(body.getUUID()) == body),
+                    "The owner, paid session and child bodies are all genuinely tracked before hiding");
+            RuntimeException primary = null;
+            try {
+                sections.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.HIDDEN);
+                helper.assertTrue(!PowerCombat.isCurrentSession(hunter, session)
+                                && !PowerCombat.eligible(hunter, PowerFamily.SANS),
+                        "Tracking loss invalidates the old session and admission before returning");
+                helper.assertTrue(bodies.stream().noneMatch(net.minecraft.world.entity.Entity::isRemoved),
+                        "World removals wait until the native section iteration has returned");
+                helper.assertTrue(!fixture.target().isRemoved(),
+                        "Unrelated native entities survive tracking loss");
+            } catch (RuntimeException failure) {
+                primary = failure;
+                throw failure;
+            } finally {
+                try {
+                    sections.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.TICKING);
+                } catch (RuntimeException restoration) {
+                    if (primary != null) primary.addSuppressed(restoration);
+                    else throw restoration;
+                }
+            }
+            var before = NativePowerStorage.state(hunter).orElseThrow();
+            int fatigue = hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE);
+            helper.assertTrue(!PowerCombat.eligible(hunter, PowerFamily.SANS)
+                            && !PowerEngine.castNpc(hunter, PowerCatalog.get().abilities().get("bone_barrage"))
+                            && before.equals(NativePowerStorage.state(hunter).orElseThrow())
+                            && fatigue == hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE),
+                    "Immediate native re-tracking cannot revive admission or spend resources before cleanup");
+            UUID newerSession;
+            if(replaceSession) {
+                PowerCombat.clear(hunter);
+                newerSession = PowerCombat.castSession(hunter);
+            } else newerSession = null;
+            helper.runAfterDelay(2, () -> {
+                try {
+                    helper.assertTrue(bodies.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved)
+                                    && !PowerCombat.isCurrentSession(hunter, session),
+                            "The next native server tick retires the exact old combat bodies and session");
+                    helper.assertTrue(!hunter.isRemoved() && !fixture.target().isRemoved(),
+                            "Ordinary native bodies are preserved by deferred owned-body cleanup");
+                    if(newerSession != null) {
+                        helper.assertTrue(PowerCombat.isCurrentSession(hunter, newerSession),
+                                "An independently created newer session is not cleared by stale retirement");
+                        repeatedTrackingLossBeforeDrain(helper,fixture);
+                    } else {
+                        fixture.close();
+                        helper.succeed();
+                    }
+                } catch (RuntimeException | Error failure) {
+                    fixture.close();
+                    throw failure;
+                }
+            });
+        } catch (Exception | Error failure) {
+            fixture.close();
+            throw failure;
+        }
+    }
+
+    private static void repeatedTrackingLossBeforeDrain(GameTestHelper helper,Fixture fixture) {
+        var hunter=fixture.hunter();
+        var chunk=new net.minecraft.world.level.ChunkPos(hunter.blockPosition());
+        var sections=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)
+                (Object)helper.getLevel()).hg$entitySections();
+        var before=NativePowerStorage.state(hunter).orElseThrow();
+        int fatigue=hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE);
+        // Both real demotions occur in this same server callback, before the
+        // shared Post queue can drain its first per-actor COMBAT callback.
+        try {
+            sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.HIDDEN);
+        } finally {
+            sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.TICKING);
+        }
+        PowerCombat.clear(hunter);
+        UUID secondSession=PowerCombat.castSession(hunter);
+        try {
+            sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.HIDDEN);
+        } finally {
+            sections.updateChunkStatus(chunk,net.minecraft.world.level.entity.Visibility.TICKING);
+        }
+        helper.assertTrue(com.huntersandgates.platform.EntityDepartureCleanup.pending(hunter)
+                        &&!PowerCombat.isCurrentSession(hunter,secondSession)
+                        &&!PowerCombat.eligible(hunter,PowerFamily.SANS)
+                        &&!PowerEngine.castNpc(hunter,PowerCatalog.get().abilities().get("bone_barrage"))
+                        &&before.equals(NativePowerStorage.state(hunter).orElseThrow())
+                        &&fatigue==hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE),
+                "A second real departure revokes the replacement State without admitting a cast or resource change");
+        // Read the first real Post drain before another EntityTick can repair a
+        // stranded retiring State through refreshNpc. The observer never clears
+        // combat state, creates a session, or throws a test assertion from the bus.
+        class DrainObservation implements java.util.function.Consumer<net.neoforged.neoforge.event.tick.ServerTickEvent.Post> {
+            boolean observed,retired,closed;
+            @Override public void accept(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+                if(closed||event.getServer()!=helper.getLevel().getServer()||observed)return;
+                observed=true;
+                retired=!com.huntersandgates.platform.EntityDepartureCleanup.pending(hunter)
+                        &&!PowerCombat.isCurrentSession(hunter,secondSession)&&PowerCombat.eligible(hunter,PowerFamily.SANS);
+                close();
+            }
+            void close(){if(!closed){closed=true;net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(this);}}
+        }
+        var observation=new DrainObservation();
+        helper.testInfo.addListener(new net.minecraft.gametest.framework.GameTestListener() {
+            @Override public void testStructureLoaded(net.minecraft.gametest.framework.GameTestInfo test) {}
+            @Override public void testPassed(net.minecraft.gametest.framework.GameTestInfo test,net.minecraft.gametest.framework.GameTestRunner runner){observation.close();}
+            @Override public void testFailed(net.minecraft.gametest.framework.GameTestInfo test,net.minecraft.gametest.framework.GameTestRunner runner){observation.close();}
+            @Override public void testAddedForRerun(net.minecraft.gametest.framework.GameTestInfo oldTest,net.minecraft.gametest.framework.GameTestInfo newTest,net.minecraft.gametest.framework.GameTestRunner runner){observation.close();}
+        });
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH,false,
+                net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class,observation);
+        helper.runAfterDelay(2,()->{
+            try {
+                helper.assertTrue(observation.observed&&observation.retired,
+                        "The first shared Post drain itself retires the marked replacement before any later NPC tick cleanup");
+                UUID admitted=PowerCombat.castSession(hunter);
+                helper.assertTrue(!com.huntersandgates.platform.EntityDepartureCleanup.pending(hunter)
+                                &&!admitted.equals(secondSession)&&PowerCombat.isCurrentSession(hunter,admitted)
+                                &&PowerCombat.eligible(hunter,PowerFamily.SANS),
+                        "Coalesced real departures retire the marked replacement State instead of stranding its retirement flag");
+                helper.assertTrue(!hunter.isRemoved()&&!fixture.target().isRemoved(),
+                        "Repeated owned-state retirement preserves both ordinary native bodies");
+            } finally {
+                observation.close();
+                fixture.close();
+            }
+            helper.succeed();
+        });
     }
 
     static List<PowerConstructEntity> constructs(HunterEntity hunter) {

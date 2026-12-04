@@ -1,0 +1,16 @@
+{
+  "provider": "local_piper",
+  "actual_pcm": true,
+  "cache_hit": true,
+  "cancelled": true,
+  "duration_ms": 5828,
+  "sample_rate": 22050,
+  "cache_key": "9e621006b03645758006f4b656044f29d95c5ac6911fc9d5dfcdfd26766c120b",
+  "scope": "Actual Java provider to local Piper 1.3.0 subprocess; validated PCM, completed-cache reuse, and pending cancellation. Native SoundManager transport is a separate rendered check.",
+  "model_sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+  "onnxruntime": "1.32.0",
+  "telemetry_disabled_before_import": true,
+  "example": "story-local-example.wav",
+  "example_sha256": "f0696b312adc84b9d502a8144ab1f249d744f1f25c0900d12c86561e49ec18e4",
+  "spoken_text": "The scout is waiting beside the eastern relay. Keep the route clear until the expedition arrives."
+}

@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "scope": "compact_original_native_npc_run10_evidence",
+  "repository_prefix": "docs/evidence/phase6-npc-ec6a1507",
+  "artifacts": {
+    "qualified_run10": {
+      "run_id": 47167507695,
+      "job_id": 144471536352,
+      "artifact_id": 15755914415,
+      "source_commit": "ec6a15077bdd284a2c29f5bb24274874411cbaaf",
+      "source_tree": "82a5336ea312ae74ab19e2d6c6a564b307522098",
+      "bytes": 5440888,
+      "sha256": "e2145b412637ac87e9741dd75a0fe9ce16a409f88366b8d18f140999b0bd559c",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47167507695/artifacts/15755914415"
+    },
+    "prior_linux_failure": {
+      "run_id": 47162755338,
+      "job_id": 144454493020,
+      "artifact_id": 15755520622,
+      "source_commit": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+      "source_tree": "8d513c2ae5ea43ff0ee097f210125e3af34fdb73",
+      "bytes": 470915,
+      "sha256": "6f4e73c5b0f46603d077e3ef6db4f7511c399390bf854af9c39e896674e8bfa7",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47162755338/artifacts/15755520622"
+    }
+  },
+  "dedicated_world_name": "gametest-npc-aegis-acquisition",
+  "verifier_source_commit": "ec6a15077bdd284a2c29f5bb24274874411cbaaf",
+  "verifier_input_layout": {
+    "originals/npc/native.xml": "gametest-results.xml",
+    "originals/npc/evidence.json": "npc-aegis-acquisition-evidence.json",
+    "originals/npc/fresh-world.marker": "fresh-world.marker",
+    "originals/npc/source-manifest.json": "npc-aegis-acquisition-source.json",
+    "originals/npc/native-data/npc-aegis-acquired-inventory.nbt": "npc-aegis-acquired-inventory.nbt",
+    "originals/npc/native-data/huntersgates_unique_aegis.dat": "world/data/huntersgates_unique_aegis.dat",
+    "originals/npc/native-data/npc-aegis-funded-escrow.nbt": "npc-aegis-funded-escrow.nbt",
+    "originals/npc/native-data/npc-aegis-restored-escrow.nbt": "npc-aegis-restored-escrow.nbt",
+    "originals/npc/native-data/npc-aegis-restored-ledger.dat": "npc-aegis-restored-ledger.dat"
+  },
+  "manifest_excludes_itself": true,
+  "listed_file_count": 19,
+  "listed_file_bytes": 2882610,
+  "files": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "bytes": 4751,
+      "sha256": "11c05c1ec97d5b68cf4d4c8f82242ab51fb2a2ef8929f51da6ad75dc06569229",
+      "git_blob": "c6f649efcb2b859ba3ccdcec2e612c9837900a5c",
+      "kind": "derived",
+      "purpose": "human_readable_scope_and_provenance"
+    },
+    {
+      "path": "originals/npc/evidence.json",
+      "mode": "100644",
+      "bytes": 5501,
+      "sha256": "ef51fc486c2074ba8ea13f40175daed3d792f670274e866cabda3481f2477764",
+      "git_blob": "5d9a348c6742d951052d61eb3dd4d3b9e8303d7f",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/npc/evidence.json",
+      "purpose": "strict_npc_verifier_input"
+    },
+    {
+      "path": "originals/npc/fresh-world.marker",
+      "mode": "100644",
+      "bytes": 37,
+      "sha256": "21ce9e7808ba0ceb497cb4eaec3b562cd3bd63d6eb165ff94844f6c2282d9e21",
+      "git_blob": "46f8ba516fba1570248bcd4cd932089df7e9b01c",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/npc/fresh-world.marker",
+      "purpose": "strict_npc_verifier_input"
+    },
+    {
+      "path": "originals/npc/native-data/huntersgates_unique_aegis.dat",
+      "mode": "100644",
+      "bytes": 323,
+      "sha256": "2885056783484ba3d88f50755bd27562336b2258ca72f89c422c4ed21b8c00bb",
+      "git_blob": "c9a38a60901beffaa62ecc8d3bb080ee01786b93",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/npc/native-data/huntersgates_unique_aegis.dat",
+      "purpose": "strict_npc_verifier_input"
+    },
+    {
+      "path": "originals/npc/native-data/npc-aegis-acquired-inventory.nbt",
+      "mode": "100644",
+      "bytes": 328,
+      "sha256": "79d30a52663bf435d3ae34c5da24235689a19f8938bfb39b30a1c15447ce2487",
+      "git_blob": "8a51a1afa2c4d41b17f09d13d8ed213f3468af39",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/npc/native-data/npc-aegis-acquired-inventory.nbt",
+      "purpose": "strict_npc_verifier_input"
+    },
+    {
+      "path": "originals/npc/native-data/npc-aegis-funded-escrow.nbt",
+      "mode": "100644",
+      "bytes": 1002805,
+      "sha256": "3c21cd3796be80a545cbde23586f20c18ff6aca46c8c50a7acd1c14f5d859bbf",
+      "git_blob": "50cb6bc9a20728021dfe9ce6b5c2f777e852c811",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/npc/native-data/npc-aegis-funded-escrow.nbt",
+      "purpose": "strict_npc_verifier_input"
+    },
+    {
+      "path": "originals/npc/native-data/npc-aegis-restored-escrow.nbt",
+      "mode": "100644",
+      "bytes": 1003032,
+      "sha256": "cfcab5fe05a114574a8b8576676a285d0c61452c9c32e1ecb52241ebd766b0a7",
+      "git_blob": "c6386352b26f58ac29f46253a06cabbdadba61fd",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/npc/native-data/npc-aegis-restored-escrow.nbt",
+      "purpose": "strict_npc_verifier_input"
+    },
+    {
+      "path": "originals/npc/native-data/npc-aegis-restored-ledger.dat",
+      "mode": "100644",
+      "bytes": 303,
+      "sha256": "aec0279a85766af5e057017d591f9c82aabb8dc2c8cf522c7aa7161f119930ab",
+      "git_blob": "c5e6bd34f23e4fac1ce14d088c87e9e42f06adbe",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/npc/native-data/npc-aegis-restored-ledger.dat",
+      "purpose": "strict_npc_verifier_input"
+    },
+    {
+      "path": "originals/npc/native.xml",
+      "mode": "100644",
+      "bytes": 261,
+      "sha256": "06f2c987f1f1ea9f41aad4ee085f380898580df1c2bd64f500075ebb3de8fe4d",
+      "git_blob": "ecce1a59ecf77be9b4b13c2571e443af2eb8c27c",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/npc/native.xml",
+      "purpose": "strict_npc_verifier_input"
+    },
+    {
+      "path": "originals/npc/result.json",
+      "mode": "100644",
+      "bytes": 1616,
+      "sha256": "929f3f992e59c223dcbd4443f55234dfabfba68f9b9d07d3bd392b8f25dcc0d9",
+      "git_blob": "f4aadfd6a6627cabf09bcbc0a0ed9be9c6a5514c",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/npc/result.json",
+      "purpose": "hosted_strict_result"
+    },
+    {
+      "path": "originals/npc/source-manifest.json",
+      "mode": "100644",
+      "bytes": 848160,
+      "sha256": "b7190f293ff40cfb306b8f45ab4215dd2b53f285c63fb164ba61f3a4c7b3227a",
+      "git_blob": "9f95fbbc2dc12b7bb8f374354bc825ef6eb9c234",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/npc/source-manifest.json",
+      "purpose": "strict_npc_verifier_input"
+    },
+    {
+      "path": "originals/player/native.xml",
+      "mode": "100644",
+      "bytes": 255,
+      "sha256": "3d92f34e0591a068e283824f723f1dfcd5302f5e788fcffe28ffa8ad3316d0c6",
+      "git_blob": "cc86dc1c5af458de31861ef58df04d301fec53eb",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/player/native.xml",
+      "purpose": "separate_control_gate_result"
+    },
+    {
+      "path": "originals/player/result.json",
+      "mode": "100644",
+      "bytes": 816,
+      "sha256": "e5f393b62d94ff6162f6172dab17c666949e62d857c733709ab4e7af1bb9625d",
+      "git_blob": "de973d12c491b2708d832dff9e3e213975741785",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/player/result.json",
+      "purpose": "separate_control_gate_result"
+    },
+    {
+      "path": "originals/prior-linux-failure/native.xml",
+      "mode": "100644",
+      "bytes": 785,
+      "sha256": "b36a110ea3ce59cf406d3fc2796d6f3206444187c7ea510c8f73ed3a50d9824d",
+      "git_blob": "70e4afb000a2c8f9b00204390e9c870ccb324957",
+      "kind": "original",
+      "artifact": "prior_linux_failure",
+      "archive_member": "npc-aegis-acquisition/native.xml",
+      "purpose": "unchanged_failed_native_result"
+    },
+    {
+      "path": "originals/unique-refusals/native.xml",
+      "mode": "100644",
+      "bytes": 280,
+      "sha256": "c5095dff9e339501fdc2cb0b26c524903c2352dc3fe70cdf9694d4ecd2b89cb5",
+      "git_blob": "25c1e00fba97c24e4940781c56af47a782048bcd",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/unique-refusals/native.xml",
+      "purpose": "separate_control_gate_result"
+    },
+    {
+      "path": "originals/unique-refusals/result.json",
+      "mode": "100644",
+      "bytes": 371,
+      "sha256": "0d3b4a83430511761913968074c821d8f538957fad92f634bad7048760aa8ceb",
+      "git_blob": "10d0ed84e5739b7b641dcf6171b4184ffaf91067",
+      "kind": "original",
+      "artifact": "qualified_run10",
+      "archive_member": "test-results/npc-diagnostic/unique-refusals/result.json",
+      "purpose": "separate_control_gate_result"
+    },
+    {
+      "path": "receipt.json",
+      "mode": "100644",
+      "bytes": 5086,
+      "sha256": "0a141d0549b4b670a8f78f15c769b01a138d1afc593f71364b852206a3cc1f56",
+      "git_blob": "7d1efdd326859aa8439f3e9a4c615fa45feb3727",
+      "kind": "derived",
+      "purpose": "derived_qualification_summary"
+    },
+    {
+      "path": "verification/critical-source-binding.json",
+      "mode": "100644",
+      "bytes": 6169,
+      "sha256": "81c51027a66537be6a06d852b076b3ac9c10879cfd4d414993ca9dc4e1f468c1",
+      "git_blob": "1080fc54afa2dd6dd073802ae63a2bbd782bab49",
+      "kind": "derived",
+      "purpose": "critical_native_and_tooling_source_binding"
+    },
+    {
+      "path": "verification/independent-npc-verification.json",
+      "mode": "100644",
+      "bytes": 1731,
+      "sha256": "3d5a7bdc09d410030e3e8222b8ead110b72e818a0bc4d306d1f334df1895aac4",
+      "git_blob": "e85aec03b8c18540b51eeefa2ddcff2fc0bee066",
+      "kind": "derived",
+      "purpose": "independent_strict_nine_input_replay"
+    }
+  ]
+}

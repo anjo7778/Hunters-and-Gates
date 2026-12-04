@@ -1,0 +1,130 @@
+{
+  "kind": "derived_exact_source_combined_ferry_bundle_review",
+  "head": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "source": "f9182fa891d68eddec50366dff4e50169483ae5e",
+  "tree": "8d513c2ae5ea43ff0ee097f210125e3af34fdb73",
+  "run": 47162755180,
+  "job": 144454494211,
+  "artifact": {
+    "id": 15754389416,
+    "bytes": 3073411,
+    "sha256": "8304bdae03eb2556ac4901141182d3eb4c9dede9c61382015e100b5e9957590f"
+  },
+  "original_report": {
+    "blob": "e6ea41bf4fca472f8093b587832bbf9ffc62d459",
+    "sha256": "700dcf578b2685e37ec3636d9a909bfc4351d2607de52266ac4c1206d142a363",
+    "bytes": 234704
+  },
+  "hosted_result": "success",
+  "independent_verifier": {
+    "exit_code": 0,
+    "expected_source": "f9182fa891d68eddec50366dff4e50169483ae5e",
+    "seed": 70,
+    "countries": 8,
+    "country_size": 4096,
+    "regionals": 3,
+    "require_clock_pause": true
+  },
+  "checks": 179,
+  "visual_review": {
+    "source": "f9182fa891d68eddec50366dff4e50169483ae5e",
+    "reviewed": [
+      "creation.png",
+      "coastal_ferry_ticket.png",
+      "return_ferry_ticket.png",
+      "coastal_ferry_leg1_boarded.png",
+      "coastal_ferry_leg1_moving.png",
+      "coastal_ferry_leg1_arrival.png",
+      "return_ferry_leg1_boarded.png",
+      "return_ferry_leg1_moving.png",
+      "return_ferry_leg1_arrival.png"
+    ],
+    "findings": [
+      "Original creation screen is visible.",
+      "Both ticket screens show reserved 2-gold journeys and corresponding native wallet totals.",
+      "Outbound and return boarded/moving originals show the original rendered two-level wooden native boat with the observer on the deck.",
+      "Both arrival originals show the observer on a dry rendered MTR dock platform beside the native boat.",
+      "Pause and same-world reopen are verified through original runtime receipts and strict verifier, not inferred from a dedicated still."
+    ],
+    "provenance": "The native systems agent reviewed all nine original PNGs; this derived bundle preserves that reviewed scope."
+  },
+  "journeys": [
+    {
+      "ticket": "e22ffc24-90f7-4924-8ab0-460d06f7363b",
+      "origin": "f/5/1/island_estate/0",
+      "destination": "f/5/1/port/0",
+      "paid": 2,
+      "gold_before": 1000000,
+      "gold_after": 999998,
+      "native_vehicle": "3465260873362273529",
+      "native_model": "oak_boat_medium_two_level",
+      "travelled_metres": 131.1162115203946,
+      "endpoint_chunk_requests": 24,
+      "route_preload_requests": 0,
+      "alighted_on_native_platform": true
+    },
+    {
+      "ticket": "3eaf6fb2-ca81-4104-b382-5ea23e0d452d",
+      "origin": "f/5/1/port/0",
+      "destination": "f/5/1/island_estate/0",
+      "paid": 2,
+      "gold_before": 999998,
+      "gold_after": 999996,
+      "native_vehicle": "-6831748082438909454",
+      "native_model": "oak_boat_medium_two_level",
+      "travelled_metres": 129.3389569550852,
+      "endpoint_chunk_requests": 24,
+      "route_preload_requests": 0,
+      "alighted_on_native_platform": true
+    }
+  ],
+  "pause": {
+    "wall_millis": 24002,
+    "world_frames": 441,
+    "server_tick_before": 5105,
+    "server_tick_after": 5105,
+    "native_millis_before": 1796319885285,
+    "native_millis_after": 1796319885285,
+    "maximum_client_head_separation": 1.5497306365565402,
+    "maximum_client_passenger_separation": 2.8820457393764354
+  },
+  "reload": {
+    "route_preload_requests": 0,
+    "arrived_count": 2,
+    "tickets": [
+      "e22ffc24-90f7-4924-8ab0-460d06f7363b",
+      "3eaf6fb2-ca81-4104-b382-5ea23e0d452d"
+    ],
+    "duplicate_ticket_count": 0,
+    "wallet": 999996,
+    "native_fleet": [
+      "-8414993727092757958",
+      "-6831748082438909454",
+      "2272230427894919023",
+      "3465260873362273529"
+    ],
+    "game_tick_delta": 69,
+    "native_millis_delta": 3450
+  },
+  "timing": {
+    "cold_endpoint_seconds": 186.0999928,
+    "cold_margin_under_240_seconds": 53.9000072,
+    "cold_full_requests_millis": 180125,
+    "cold_largest_full_millis": 105259,
+    "warm_endpoint_seconds": 2.2990081,
+    "warm_full_requests_millis": 2,
+    "all_full_request_native_tick_deltas_zero": true,
+    "limitation": "These measurements describe only this exact executed source and recorded JVM/run. They do not establish a universal cold-generation performance or headroom guarantee."
+  },
+  "scope": "This qualifies only the ferry component on the exact combined f918/2978 tree. Pause and reopen are runtime receipts without dedicated stills. Complete final-source release gates and full rail journeys remain separate.",
+  "derived_from_git_blob": "c1041333ca245b1a721bc73fff3a83ee9e08c251",
+  "derived_from_sha256": "f5393d22a8ed101dbe32344c4ef64d78f7ffcad985e1acd135998aa9d730dffd",
+  "runtime_receipt_locations": {
+    "ticket_transactions": "originals/result.json#/ticket_transactions",
+    "outbound_native_wait": "originals/result.json#/journeys/coastal_ferry_journey/legs/0/native_wait",
+    "return_native_wait": "originals/result.json#/journeys/return_ferry_journey/legs/0/native_wait",
+    "pause": "originals/result.json#/journeys/return_ferry_journey/legs/0/native_clock_pause_probe",
+    "reopen_tickets": "originals/result.json#/journeys/native_passenger_reload",
+    "reopen_world": "originals/result.json#/reload"
+  }
+}

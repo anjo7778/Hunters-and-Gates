@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:adamantite_ingot"
+    },
+    {
+      "item": "huntersgates:adamantite_ingot"
+    },
+    {
+      "item": "sololeveling:mana_crystal_b"
+    },
+    {
+      "item": "minecraft:wet_sponge"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:cinderbreak_seal",
+    "count": 1
+  }
+}

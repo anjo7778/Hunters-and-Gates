@@ -2,8 +2,11 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock pin the verified `0.5.0-alpha.5` release;
-[Phase 5 verification](PHASE5_VERIFICATION.md) records its publication and activation.
+The repository manifest/lock currently pin `0.6.0-alpha.1`; the
+[Sans release receipt](verification/sans-0.6.0-alpha.1.json) records its
+publication and activation. Version-specific milestone descriptions below
+retain their historical releases. The Phase 6 `0.6.0-alpha.2` candidate remains
+subject to [final source qualification, publication and separate activation](PHASE6_NATIVE_COMPLETION_STATUS.md).
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
 Phases 3.16 (Advanced Hunter Society Simulation) and 3.17 (Dynamic World History
 and Story) are accepted future work, not implemented;
@@ -1627,7 +1630,16 @@ city generation does not automatically place these venues. The owner can
 configure competition frequency. Simulated outcomes and repeatable training
 cannot mint rare items or bypass normal progression.
 
-## 6. Advanced gates, equipment, endgame and System services â€” planned
+## 6. Advanced gates, equipment, endgame and System services — source candidate; final qualification pending
+
+The integrated implementation and its source-specific evidence are tracked in
+[the current completion status](PHASE6_NATIVE_COMPLETION_STATUS.md) and
+[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190). The latest
+original combined trial failed four of its twenty-one required execution leaves.
+Reviewed corrections still require final-source native/rendered execution;
+component results and an earlier release do not establish Phase 6 completion.
+The scope below remains the accepted direction. Alpha.2 is not yet published
+or selected by the managed pack.
 
 This phase covers world-facing endgame content and the general item economy.
 Individual power-family expansion and related evolution policy remain owned by

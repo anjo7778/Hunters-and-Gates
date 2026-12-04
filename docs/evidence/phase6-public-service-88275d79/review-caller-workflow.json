@@ -1,0 +1,161 @@
+{
+  "kind": "independent_public_service_caller_and_workflow_review_v1",
+  "reviewer": "/root/merge_client_acceptance",
+  "conclusion": "No material static launch blocker. Native execution, live charter offering, physical travel, rendered phone acceptance and final combined qualification remain pending.",
+  "candidate_commit": "88275d79c8d4fda3ed1c30e97b1f2c65145c74ea",
+  "candidate_tree": "0f71461397f8e43bf4df82dd0ecf21e17a2deb19",
+  "parent_commit": "7d2602b8eb7800b7226f89d3e9e0d9c203000618",
+  "tree_comparison": {
+    "parent_tree": "2c48faaccc7a106be097ebe4163c539d8e60790c",
+    "candidate_tree": "0f71461397f8e43bf4df82dd0ecf21e17a2deb19",
+    "parent_entries": 3963,
+    "candidate_entries": 3964,
+    "unchanged_entries": 3960,
+    "changes": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java",
+        "parent": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6ecd6c73e3845da970fe2113a22e796e5604cb8e"
+        },
+        "candidate": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8886db04455e7d084a103947236c68801858f3de"
+        }
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+        "parent": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4cda738f96ed00069391b4ceaaede82f7cea6055"
+        },
+        "candidate": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b376f083beac7e0ae854833910c9247dadfb500c"
+        }
+      },
+      {
+        "path": "addon/src/test/java/com/huntersandgates/transport/service/TransportStateTest.java",
+        "parent": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "503e768eddbe3b7817f50b5dc342c999d10a1f23"
+        },
+        "candidate": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "49ddf459c99ddd0614da8986c5fff16f9358dda1"
+        }
+      },
+      {
+        "path": ".github/workflows/phase6-public-service-diagnostic.yml",
+        "candidate": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b128f3c7a84fd28f845ded767ce8f3cb51d47dc3"
+        }
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": ".github/workflows/phase6-public-service-diagnostic.yml",
+      "bytes": 8594,
+      "sha256": "5313c389dc71a17b8d0dba22e0582291cc4bfa168c7dcd62d67aee9c654a704f",
+      "git_blob": "b128f3c7a84fd28f845ded767ce8f3cb51d47dc3"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+      "bytes": 43980,
+      "sha256": "e0840eda46a160d5aa0f28faa67a710e9a4b62b048c8549224f3409c9e10b9a2",
+      "git_blob": "b376f083beac7e0ae854833910c9247dadfb500c"
+    },
+    {
+      "path": "addon/src/test/java/com/huntersandgates/transport/service/TransportStateTest.java",
+      "bytes": 35199,
+      "sha256": "6a27a741bd1647fb7042fae5cfca2752c1c35ef3a87f5b269d1a3f94d461b48e",
+      "git_blob": "49ddf459c99ddd0614da8986c5fff16f9358dda1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java",
+      "bytes": 5934,
+      "sha256": "f217351d31bebf5248c453b304e2dec303b98c79bd91bbffb4f97003df66be9c",
+      "git_blob": "8886db04455e7d084a103947236c68801858f3de"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+      "bytes": 16823,
+      "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a",
+      "git_blob": "21119d11d1f64d3eb1102fec710239353daefe9e"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java",
+      "bytes": 46829,
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+      "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/phone/PhoneTravelService.java",
+      "bytes": 23554,
+      "sha256": "950be3220d932f4a1ef0dc894988268b6a00a6b5cda3daeb417be9373e422203",
+      "git_blob": "08b6c84dda2535baa0a2dd9b183220d3238b9ed5"
+    }
+  ],
+  "classification_review": [
+    "RailInfrastructureServer registers generated public services as PROVISIONED only after actual MTR route platforms, depot paths and valid fleet satisfy its nativeReady transition.",
+    "TransportState.publicPassengerRoute adds PROVISIONED only for METRO, REGIONAL_RAIL, INTERCITY_RAIL, INTERNATIONAL_RAIL, FERRY and FLIGHT, exactly one nonempty mtr/ reference, and exact reference+/0 or reference+/1 identity.",
+    "READY behavior, permitted public modes and rescue/charter/owned/ownedwalk/medical-private exclusions are unchanged. No route status or record is mutated or promoted.",
+    "The shared predicate is classification, not independent proof of a live native fleet. Its production callers retain their separate readiness and authorization checks."
+  ],
+  "caller_review": [
+    "TransportService.publicPassengerRoute requires equality with the currently registered Route, state.available closures/policy, installed engine and nativeReady for native modes, both ready public facilities with current entry access, and international endpoint policy.",
+    "quoteRegisteredPassenger requires the actual living nonspectator Overworld traveler, no active passenger state, exact current infrastructure/city fingerprint, actual loaded nearby departure entrance and terminal, bounded noncyclic connected itinerary, and revalidates each route. Road modes retain actual commissioned-road proof.",
+    "requestRegisteredPassengerTrip requires the server's actual player object, unchanged exact fare/quote, current border/passport policy on every leg, one active ticket, native wallet spend and original ledger booking.",
+    "PhoneTravelService selects through the shared and server predicates, then binds visible offers to a same-player expiring single-use phone lease. Booking re-evaluates the exact itinerary or current charter offer before committing.",
+    "PrivateAirService.offer uses a current registered direct FLIGHT route, state.available, actual nativeReady, both ready airports and international policy; actual platform/next platform, native route ID, open doors, zero real riders, no recorded passengers and no existing reservation are all required.",
+    "PrivateAirService.reserve re-quotes at the real Overworld departure airport, requires selected aircraft/fare continuity, border permission, bounded registry, one active trip, matching live native aircraft/model and native wallet payment. It copies the original status into an exclusive charter record without promoting the public route.",
+    "Physical CityTerminalNetwork uses the authenticated server player, request budget and ready nearby terminal; charter reserve repeats the departure, offer, policy and payment checks. The patch does not broaden this existing boundary.",
+    "MtrTicketGuard retains same-player native riding identity, no driver controls, exact charter customer/named guest admission, real departure/destination platforms, open doors, exact native route, current availability, border/departure-clock checks and original ticket materialization."
+  ],
+  "workflow_review": {
+    "workflow_blob": "b128f3c7a84fd28f845ded767ce8f3cb51d47dc3",
+    "sole_trigger": "push to diagnostic/phase6-native-public-service-20261203",
+    "job": "public-service-contract",
+    "runner": "ubuntu-latest",
+    "timeout_minutes": 35,
+    "permissions": {
+      "contents": "read"
+    },
+    "native_fixture_timeout_ticks_each": 100,
+    "native_methods": [
+      "savedexclusiveflightrejectsforeignpaidpassengersandwrongaircraft",
+      "provisionednativecharterretainsoriginalpublicserviceandexclusivecustody"
+    ],
+    "checks": [
+      "All four pinned actions, exact github.sha checkout and persist-credentials:false retained.",
+      "Full pinned pack dependencies and full-pack/city/transport runtime are used for all ordinary unit tests, GameTest compilation and two-case native run.",
+      "Embedded Python parses. Exact filter matches both real unprefixed lowercased methods because @PrefixGameTestTemplate(false) is present; pinned registry and original AEC XML agree.",
+      "Existing _society_cases/_society_domain helpers reject invalid reports and missing, duplicate, skipped, failed or errored required native cases. Exact case-set equality rejects unexpected tests.",
+      "Three new required unit methods must occur exactly once; complete ordinary unit command and aggregate XML must pass with zero failures and zero skips.",
+      "Original unit/native step outcomes must both be success.",
+      "Always-run collection copies original unit and native XML, records exact source Git blobs and SHA256 plus compiled class and runtime jar hashes, retains a separately labeled at-most-256KiB scrubbed log tail, and emits a scope-limited receipt.",
+      "Always-run artifact upload has 14-day retention and errors on missing files. No publication, release, PR/main update or extra job is present."
+    ]
+  },
+  "limitations": [
+    "This was read-only source/API/workflow/tree review, with no local Gradle/native JVM and no ref moves.",
+    "The two native controls use the saved transport reservation/codec and custody logic. They do not prove live PrivateAirService.offer, actual aircraft movement, rendered phone flow or release acceptance.",
+    "An isolated diagnostic pass would qualify this source and scope only; root must preserve the broader combined qualification gates.",
+    "Original observed charter refusal is consistent with the concrete READY-versus-PROVISIONED contract. This review does not attribute the separate flight stalls or global journey deadline failure to that classifier."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": "INCOMPLETE_RESOURCE_FAILURE",
+  "release_acceptance": false,
+  "selected_native_tests": 825,
+  "observed_partial_pass_markers": 281,
+  "complete_xml": false,
+  "heap_limit_mib": 1200,
+  "cause": "Original Java heap OutOfMemoryError while serializing native chunks during processUnloads",
+  "controller_exit_after_stop": 130,
+  "native_final_exit": null,
+  "action": "Stopped the failing disposable runtime after repeated original heap errors; use canonical larger hosted runner for full combined acceptance",
+  "scope": "v16 compiled artifact manifest; no assertion count or earlier focused result is treated as a complete suite",
+  "files": {
+    "native.log.gz": {
+      "sha256": "0251a87990b2883df8391af58ad3420d68e09943e022ea4eea6b6face68537b5",
+      "original_sha256": "ff7ac0b77542e9366466cf061782d68f6910405c864c05b7c6ce7dc2634e34e4",
+      "bytes": 74068
+    },
+    "launch-manifest.json.gz": {
+      "sha256": "6a2a86d7c2f12017396d0447a23140380fe33df176b3240231657f7b1b486052",
+      "original_sha256": "4bb4e8e5a4eb744c2bc5c45a26a08ed97ae88a9080a733feab02d20261d1c685",
+      "bytes": 285834
+    }
+  }
+}

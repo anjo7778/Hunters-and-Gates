@@ -1,0 +1,70 @@
+{
+  "kind": "pinned_native_bytecode_source_binding",
+  "jar": {
+    "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "decoder": "jawa 2.2.0, Python; no JVM",
+  "classes": [
+    {
+      "member": "org/mtr/core/data/Siding.class",
+      "bytes": 53518,
+      "sha256": "0443a9917834201348583f5d8a25af1b6bb50d524d8d51d733c5bdb9c23c239f",
+      "superclass": "org/mtr/core/generated/data/SidingSchema",
+      "methods": [
+        "<init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V",
+        "serializeFullData(Lorg/mtr/core/serializer/WriterBase;)V",
+        "init()V",
+        "simulateVehicles(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V",
+        "iterateVehicles(Ljava/util/function/Consumer;)V",
+        "lambda$simulateVehicles$10(Lorg/mtr/core/data/Vehicle;)V",
+        "lambda$simulateVehicles$9(ILorg/mtr/core/data/Vehicle;)Z",
+        "lambda$init$3(Lorg/mtr/core/serializer/ReaderBase;)V"
+      ]
+    },
+    {
+      "member": "org/mtr/core/data/Vehicle.class",
+      "bytes": 33172,
+      "sha256": "73dfa3e7b6c12902d67c64def64187a27881cf941b6da4508a0e497f974254ea",
+      "superclass": "org/mtr/core/generated/data/VehicleSchema",
+      "methods": [
+        "<init>(Lorg/mtr/core/data/VehicleExtraData;Lorg/mtr/core/data/Siding;Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V",
+        "<init>(Lorg/mtr/core/serializer/ReaderBase;)V",
+        "getIsOnRoute()Z",
+        "closeToDepot()Z",
+        "simulate(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;)V",
+        "simulateInDepot()V"
+      ]
+    },
+    {
+      "member": "org/mtr/core/generated/data/VehicleSchema.class",
+      "bytes": 5538,
+      "sha256": "0be7025b1708c05a7294506a90c6831d03acab85ffcc22e2d480421e13b192f5",
+      "superclass": "org/mtr/core/data/NameColorDataBase",
+      "methods": [
+        "<init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V",
+        "serializeData(Lorg/mtr/core/serializer/WriterBase;)V"
+      ]
+    },
+    {
+      "member": "org/mtr/core/data/NameColorDataBase.class",
+      "bytes": 5617,
+      "sha256": "bc980f58d6fe0a35985c6af9043183cde5c89fd806a3b4903f3fe91eb45fc257",
+      "superclass": "org/mtr/core/generated/data/NameColorDataBaseSchema",
+      "methods": [
+        "<init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V"
+      ]
+    },
+    {
+      "member": "org/mtr/core/generated/data/NameColorDataBaseSchema.class",
+      "bytes": 3914,
+      "sha256": "497f17f24ff3eef9f60affebd15b84f58cd3f5b418607b9296da6d93a87ad008",
+      "superclass": "java/lang/Object",
+      "methods": [
+        "<init>(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/core/data/Data;)V",
+        "serializeData(Lorg/mtr/core/serializer/WriterBase;)V"
+      ]
+    }
+  ]
+}

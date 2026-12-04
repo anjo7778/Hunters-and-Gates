@@ -1,0 +1,7 @@
+[17:17:55] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED gate=cd84075e-19d1-4f51-95df-fc0954eec5d4 body=d3284ea5-7879-4b7b-885f-5a868202ca53 instance=c8278514-772e-4122-a5e7-ba5c7896aaa6 loaded=false forced=false removal=UNLOADED_TO_CHUNK negative_controls=passed
+[17:18:08] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_NATIVE_DEATH instance=c8278514-772e-4122-a5e7-ba5c7896aaa6 boss=e45138fe-8849-4e6e-a5c3-1aac4d73d045 originalHealth=5683.43994140625 hits=98 damage=5569.771217346191 core=b0191edc-eaea-4dfb-b834-e22ef2e4e780 crystal=NONE treasure=NONE
+[17:18:10] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_NATIVE_CHECKPOINT file=npc-aegis-funded-escrow.nbt bytes=962289 accounted=36844862 budget=67108864 native_profiles=2819
+[17:18:11] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_NATIVE_CHECKPOINT file=npc-aegis-restored-escrow.nbt bytes=962500 accounted=36847592 budget=67108864 native_profiles=2819
+[17:18:13] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE IN 24.85 s ======================
+[17:18:13] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+BUILD SUCCESSFUL in 1m 1s

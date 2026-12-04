@@ -15,7 +15,7 @@ public final class StoryClient {
     private StoryClient() {}
     public static void open(Screen parent) {
         var mc = Minecraft.getInstance();
-        if (mc.player != null && mc.level != null && mc.player.isAlive())
+        if (mc.player != null && mc.level != null && mc.player.isAlive() && !StorySceneDirector.otherDirectorBusy())
             mc.setScreen(new StoryScreen(parent, null));
     }
     @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn event) {
@@ -23,12 +23,23 @@ public final class StoryClient {
         StoryNetwork.setClientReceiver(reply -> {
             var mc = Minecraft.getInstance();
             if (mc.player == null || mc.level == null || !mc.player.isAlive()) return;
+            StoryScore.update(reply.view());
             if (mc.screen instanceof StoryScreen screen) screen.receive(reply);
-            else if (reply.requestId() == 0 && mc.screen == null) mc.setScreen(new StoryScreen(null, reply.view()));
+            else if (reply.requestId() == 0 && mc.screen == null && !StorySceneDirector.otherDirectorBusy())
+                mc.setScreen(new StoryScreen(null, reply.view()));
+        });
+        StoryNetwork.setSnapshotReceiver(snapshot -> {
+            var mc = Minecraft.getInstance();
+            if (mc.player == null || mc.level == null || !mc.player.isAlive()) return;
+            StoryScore.update(snapshot.view());
+            if (mc.screen instanceof StoryScreen screen) screen.liveUpdate(snapshot.view());
+            if (snapshot.speak()) StoryConversation.begin(snapshot.view().quest(), snapshot.view().stage());
         });
     }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
         StoryNetwork.setClientReceiver(null);
+        StoryNetwork.setSnapshotReceiver(null);
+        StoryConversation.clear(); StoryScore.clear();
         StoryVoiceClient.clear();
     }
 }

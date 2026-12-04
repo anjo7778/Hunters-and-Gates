@@ -4,9 +4,9 @@ import java.util.List;
 import java.util.Objects;
 import static com.huntersandgates.story.campaign.CampaignState.*;
 
-/** Original dialogue and arc specifications. A catalogue entry is not a completed gameplay integration. */
+/** Original journal dialogue and the delivered campaign scope. Physical objectives live in story.quest. */
 public final class CampaignCatalog {
-    public enum Delivery { NATIVE_OBSERVATION, AUTHORED_PENDING_INTEGRATION }
+    public enum Delivery { NATIVE_AND_OWNED_EXPEDITION, OWNED_EXPEDITION, AUTHORED_PENDING_INTEGRATION }
     public record Arc(String id, String title, String premise, List<String> entryConditions,
                       List<String> decisions, List<String> consequences, List<String> nativeEvidence,
                       Delivery delivery) {
@@ -87,11 +87,11 @@ public final class CampaignCatalog {
         if (state.has(Milestone.CARTENON_TEMPLE_ENTERED)) return scene("initial_temple_entered", "Beyond the second threshold",
                 "Your journal records the first temple encounter. The instructions and choices there belong to the trial itself.",
                 "Read the choice before answering. Declining the System inside the encounter is different from postponing an investigation.");
-        if (state.has(Milestone.CARTENON_GATE_DISCOVERED)) return scene("cartenon_gate_sighted", "An invitation with no sender",
+        if (state.has(Milestone.CARTENON_GATE_DISCOVERED)) return approachScene("cartenon_gate_sighted", "An invitation with no sender", state, 1,
                 "Your journal records a permitted initial temple Gate sighting.",
                 approachLine(state),
                 "Check the current route when you are ready. A remembered sighting does not prove that a Gate is still present.");
-        if (state.has(Milestone.AWAKENED)) return scene("hunter_preparation", "A Hunter's first questions",
+        if (state.has(Milestone.AWAKENED)) return approachScene("hunter_preparation", "A Hunter's first questions", state, 2,
                 "Your awakening is confirmed. Learn how your abilities behave before you trust them with your life.",
                 "Eligible ordinary dungeon victories can lead to a personal temple encounter. The first temple and the later Architect return are different trials.",
                 approachLine(state));
@@ -102,7 +102,7 @@ public final class CampaignCatalog {
         Objects.requireNonNull(state);
         if (!state.started()) return "Begin your private story journal.";
         if (!state.enabled()) return "Resume your journal when you want to follow the story.";
-        if (state.has(Milestone.RETURN_TEMPLE_CLEARED)) return "Continue your Hunter career; this journal has no further playable chapter yet.";
+        if (state.has(Milestone.RETURN_TEMPLE_CLEARED)) return "The native return is recorded. Continue your own expedition through the Campaign tab.";
         if (state.has(Milestone.RETURN_TEMPLE_ENTERED)) return "Use the current route status to check the return trial and its outcome.";
         if (state.has(Milestone.NATIVE_SYSTEM_OBSERVED)) return "Check the return trial's requirements. It is separate from initial System selection.";
         if (state.has(Milestone.NATIVE_SYSTEM_DECLINED)) return "Continue as a Hunter. The System offer was declined and cannot be reopened here.";
@@ -153,6 +153,14 @@ public final class CampaignCatalog {
     }
 
     private static Line line(String id, String text) { return new Line(id, "Journal", "narrator", text); }
+    private static Scene approachScene(String id, String title, CampaignState state, int index, String... texts) {
+        var base = scene(id, title, texts);
+        var lines = new java.util.ArrayList<>(base.lines());
+        var variant = lines.get(index);
+        lines.set(index, new Line(variant.id() + "_" + state.approach().name().toLowerCase(java.util.Locale.ROOT),
+                variant.speaker(), variant.voiceProfileId(), variant.text()));
+        return new Scene(id, title, lines);
+    }
     private static Scene scene(String id, String title, String... texts) {
         var lines = new java.util.ArrayList<Line>();
         for (int i = 0; i < texts.length; i++) lines.add(line(id + "_" + (i + 1), texts[i]));
@@ -164,44 +172,44 @@ public final class CampaignCatalog {
                     "An ordinary modern life becomes a Hunter career as the player learns what their own awakening means.",
                     List.of("A real player exists in a persisted world; the recorded starting era supplies context only."),
                     List.of("Follow the lead now or postpone it.", "Investigate cautiously or directly."),
-                    List.of("A private journal and different briefing lines; no reputation, money, rank, or combat reward is granted."),
-                    List.of("Native awakening state.", "Actual ordinary dungeon observations when a supported hook exists."), Delivery.NATIVE_OBSERVATION),
+                    List.of("A private journal and an original physical landing expedition; no reputation, money, rank, or combat reward is granted."),
+                    List.of("Native awakening state.", "Actual owned hostile deaths and interaction with a physical landing relay."), Delivery.NATIVE_AND_OWNED_EXPEDITION),
             new Arc("architect", "The Architect",
                     "A personal Gate leads to the initial temple selection; much later, a separate return trial reveals a different threat.",
-                    List.of("Initial invitation is owned by native Cartenon progression.", "The later return trial uses its own native level and completion rules."),
+                    List.of("Initial invitation is owned by native Cartenon progression. Current System ownership or a recorded decline opens the original record-recovery expedition.", "The later return trial has its own native rules and is an optional separate follow-up; it does not block the early campaign."),
                     List.of("The journal lead may be deferred.", "The initial temple's real System choice is handled only by its native interaction."),
-                    List.of("Record accepted access or terminal native decline truthfully.", "Record later return-trial completion independently of initial System ownership."),
+                    List.of("Record existing access or terminal native decline truthfully, then recover two physical record relays.", "Record later return-trial completion independently of initial System ownership."),
                     List.of("Permitted Cartenon Gate, actual temple presence, resolved/accepted native records and Player flag.",
-                            "Later Statue Trial and Authority state; these are not interchangeable with Player."), Delivery.NATIVE_OBSERVATION),
+                            "Later Statue Trial and Authority state; these are not interchangeable with Player."), Delivery.NATIVE_AND_OWNED_EXPEDITION),
             new Arc("abnormal_gates", "Abnormal Gates",
-                    "Reports of vanished teams and incompatible dungeon ecology connect several real expeditions.",
-                    List.of("Verified native Red Gate or anomalous dungeon observations.", "Available original NPCs with actual raid records."),
-                    List.of("Prioritize a missing team or a material survey.", "Publish a verified warning or keep an investigation private."),
-                    List.of("Future rescue, news and relationship integrations record actual outcomes; the journal does not resolve them."),
-                    List.of("Native raid participation, survival, rescue and publication receipts."), Delivery.AUTHORED_PENDING_INTEGRATION),
+                    "A displaced-creature expedition leads to Mara Vale, an original Hunter companion who must survive a real extraction.",
+                    List.of("The boundary-record expedition is completed.", "Choose rescue or research before entering the overgrown landing."),
+                    List.of("Prioritize Mara's extraction or complete an additional, more dangerous material survey."),
+                    List.of("Different hostile and relay requirements, early or delayed escort access, persistent survival/loss and trust after a completed rescue."),
+                    List.of("Actual UUID-bound native Hunter actor, witnessed hostile deaths, physical relays and living navigation to extraction."), Delivery.OWNED_EXPEDITION),
             new Arc("forgotten_realms", "The Forgotten Realms",
-                    "Scattered findings point toward an older civilization and competing interpretations of its surviving technology.",
-                    List.of("Real discoveries from supported dimensions and artifacts.", "Physical exploration routes and original locations."),
-                    List.of("Share findings with researchers or an expedition partner.", "Protect a site or recover an authorized artifact."),
-                    List.of("Branching research and faction responses require real ownership, discovery and access records."),
-                    List.of("Verified dimensions, artifacts and research transactions."), Delivery.AUTHORED_PENDING_INTEGRATION),
+                    "Three original archaeological pavilions preserve the next part of the crossing's record, while archivist Ivo Ren needs a route home.",
+                    List.of("Complete the abnormal landing's actual objectives."),
+                    List.of("Explore and defend the relays while deciding how to protect the living archivist."),
+                    List.of("Three discovered physical sites and Ivo's survival, loss or missing state remain in the expedition record."),
+                    List.of("Physical lodestone interactions, actual opposition and a persistent Villager actor escorted to extraction."), Delivery.OWNED_EXPEDITION),
             new Arc("national_catastrophes", "National Catastrophes",
-                    "A genuine large-scale threat tests the organizations and relationships already present in the world.",
-                    List.of("An actual crisis declared by the owning world simulation.", "Available emergency, raid and reconstruction systems."),
-                    List.of("Join a raid, escort an evacuation, support relief, or stay outside the operation."),
-                    List.of("Civilian survival, losses, reconstruction and public memory follow authoritative outcomes, including failure without the player."),
-                    List.of("Native crisis, evacuation, casualty, construction and verified public-history records."), Delivery.AUTHORED_PENDING_INTEGRATION),
+                    "Contain a real local breach before it can threaten the populated world; this expedition does not invent a national disaster outside its room.",
+                    List.of("Recover the forgotten-realm record."),
+                    List.of("Defend Sera Holt and any surviving earlier companions through three hostile waves and an evacuation."),
+                    List.of("Real expedition survivors and losses carry forward. No invented city casualties, rebuilding, political crisis or public history is published."),
+                    List.of("Live native Hunter/Villager actors, staged hostile deaths, two shut-down relays and witnessed extraction positions."), Delivery.OWNED_EXPEDITION),
             new Arc("dimensional_war", "The Dimensional War",
-                    "Independent factions contest the consequences of inter-world contact, with the player choosing how to respond.",
-                    List.of("Supported faction identities and genuine inter-world conflict events.", "A verified reason for each faction to act."),
-                    List.of("Support a faction, negotiate an eligible ceasefire, defend a region, or remain independent."),
-                    List.of("Multiple outcomes depend on actual diplomacy and combat; no mandatory war or predetermined human victory."),
-                    List.of("Committed diplomacy, territory and battle outcomes from their owning systems."), Delivery.AUTHORED_PENDING_INTEGRATION),
+                    "The expedition's Wardens and Seekers disagree over the contested crossing: defensible isolation or a more exposed investigation.",
+                    List.of("Complete breach containment and choose an expedition allegiance."),
+                    List.of("Stand with the Wardens or the Seekers."),
+                    List.of("The actual room fortifications, hostile force and required relay sites change. This does not rewrite native national diplomacy or declare a global war."),
+                    List.of("Owned terrain built for the selected branch, registered hostile deaths and actual relay interactions."), Delivery.OWNED_EXPEDITION),
             new Arc("beyond_divinity", "Beyond Divinity",
-                    "Exceptional achievements raise questions about responsibility and the limits of power after the major conflicts.",
-                    List.of("Real earned qualification from the designated Authority/God progression owner.", "Supported trials and post-conflict world state."),
-                    List.of("Pursue an available trial, preserve a hard-won peace, or return to ordinary commitments."),
-                    List.of("Endings summarize actual decisions and consequences. Post-story simulation continues; no automatic God rank or cap removal."),
-                    List.of("Native qualification and trial-completion records; no grant from story dialogue."), Delivery.AUTHORED_PENDING_INTEGRATION)
+                    "The Threshold Sentinel guards the expedition's last crossing. A real final operation determines what remains of it.",
+                    List.of("Complete the contested crossing and choose its final purpose. No unavailable God qualification is required for this narrative ending."),
+                    List.of("Seal a Guardian sanctuary, preserve a Seeker outpost, or destroy the crossing as a Vanguard."),
+                    List.of("Different objective requirements and three persistent physical aftermaths summarize the actual companions and choices. Native God qualification, ranks, caps and System remain separate."),
+                    List.of("Real final hostiles, inspected physical relays, archived seven-chapter evidence and the resulting owned-world structure."), Delivery.OWNED_EXPEDITION)
     );
 }

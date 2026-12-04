@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "scope": "Focused execution of the actual canonical embedded funds collector; synthetic boundaries and original replay bytes, no native runtime or acceptance claim",
+  "workflow": {
+    "path": "/home/agent/phase6-next-candidate/.github/workflows/modern-world.yml",
+    "bytes": 14268,
+    "git_blob": "f495fd783966d49ecf7370ae989bd74f3d716033",
+    "sha256": "c7220d70d9184e19e7c131a2c0f687df373db0955df5090e1d3151442b228010"
+  },
+  "embedded_body_sha256": "b29d256914659fbaa3a4ab14de578bdde4fba7e9eff3695152bdde38b8d1f1ac",
+  "original_observations": {
+    "bytes": 64412,
+    "lines": 21,
+    "sha256": "6f2a26b7b0c8d46e173bc6467bb99590aeebb44c2fe810257e1ffc8a996def7e"
+  },
+  "cases": [
+    {
+      "case": "actual-native-command-log",
+      "status": "passed",
+      "elapsed_seconds": 0.029343,
+      "report": {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "source_present": true,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 6651427,
+        "scanned_bytes": 6651427,
+        "matched_lines": 21,
+        "retained_lines": 21,
+        "retained_bytes": 64412,
+        "oversized_matches_dropped": 0,
+        "capacity_matches_dropped": 0,
+        "partial_line_dropped": false,
+        "scan_limit_reached": false
+      },
+      "retained_sha256": "6f2a26b7b0c8d46e173bc6467bb99590aeebb44c2fe810257e1ffc8a996def7e"
+    },
+    {
+      "case": "source-absent",
+      "status": "passed",
+      "elapsed_seconds": 0.000346,
+      "report": {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "source_present": false,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 0,
+        "scanned_bytes": 0,
+        "matched_lines": 0,
+        "retained_lines": 0,
+        "retained_bytes": 0,
+        "oversized_matches_dropped": 0,
+        "capacity_matches_dropped": 0,
+        "partial_line_dropped": false,
+        "scan_limit_reached": false
+      },
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "explicit-unavailable-kept-unchanged",
+      "status": "passed",
+      "elapsed_seconds": 0.00029,
+      "report": {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "source_present": true,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 45,
+        "scanned_bytes": 45,
+        "matched_lines": 1,
+        "retained_lines": 1,
+        "retained_bytes": 45,
+        "oversized_matches_dropped": 0,
+        "capacity_matches_dropped": 0,
+        "partial_line_dropped": false,
+        "scan_limit_reached": false
+      },
+      "retained_sha256": "a9fea7a7e66bed179fc2cb360d3a4a8d7d08dc4cec7e9db97f317c07b5459518"
+    },
+    {
+      "case": "exact-32768-byte-line",
+      "status": "passed",
+      "elapsed_seconds": 0.000304,
+      "report": {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "source_present": true,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 32768,
+        "scanned_bytes": 32768,
+        "matched_lines": 1,
+        "retained_lines": 1,
+        "retained_bytes": 32768,
+        "oversized_matches_dropped": 0,
+        "capacity_matches_dropped": 0,
+        "partial_line_dropped": false,
+        "scan_limit_reached": false
+      },
+      "retained_sha256": "82d7199ac965533f5eace688f180a464a2fc8a03435869e61f0f74732b0886fd"
+    },
+    {
+      "case": "overlong-line-drained-next-line-preserved",
+      "status": "passed",
+      "elapsed_seconds": 0.000357,
+      "report": {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "source_present": true,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 32811,
+        "scanned_bytes": 32811,
+        "matched_lines": 2,
+        "retained_lines": 1,
+        "retained_bytes": 42,
+        "oversized_matches_dropped": 1,
+        "capacity_matches_dropped": 0,
+        "partial_line_dropped": false,
+        "scan_limit_reached": false
+      },
+      "retained_sha256": "e5e633825a7ec64f01e26a1afac6e277533da18b50c0c957fbb69c7326d32e74"
+    },
+    {
+      "case": "line-count-cap",
+      "status": "passed",
+      "elapsed_seconds": 0.000318,
+      "report": {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "source_present": true,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 2730,
+        "scanned_bytes": 2730,
+        "matched_lines": 65,
+        "retained_lines": 64,
+        "retained_bytes": 2688,
+        "oversized_matches_dropped": 0,
+        "capacity_matches_dropped": 1,
+        "partial_line_dropped": false,
+        "scan_limit_reached": false
+      },
+      "retained_sha256": "5673eace9fae27d26e526bf252148aa05f8693e7333c1d4ec8235d5943ca1895"
+    },
+    {
+      "case": "retained-byte-cap",
+      "status": "passed",
+      "elapsed_seconds": 0.000799,
+      "report": {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "source_present": true,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 270336,
+        "scanned_bytes": 270336,
+        "matched_lines": 33,
+        "retained_lines": 32,
+        "retained_bytes": 262144,
+        "oversized_matches_dropped": 0,
+        "capacity_matches_dropped": 1,
+        "partial_line_dropped": false,
+        "scan_limit_reached": false
+      },
+      "retained_sha256": "42148464732d85add1a15b6af1c8ed572dd4ea06798b8f4a162cb51f368e9b1d"
+    },
+    {
+      "case": "complete-eof-without-lf",
+      "status": "passed",
+      "elapsed_seconds": 0.000307,
+      "report": {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "source_present": true,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 41,
+        "scanned_bytes": 41,
+        "matched_lines": 1,
+        "retained_lines": 1,
+        "retained_bytes": 41,
+        "oversized_matches_dropped": 0,
+        "capacity_matches_dropped": 0,
+        "partial_line_dropped": false,
+        "scan_limit_reached": false
+      },
+      "retained_sha256": "8e5730ff6daf647dc89a16a440a720358d9edbb7339dd6887812769a7b5209b5"
+    },
+    {
+      "case": "early-original-survives-long-suffix-and-scan-cap",
+      "status": "passed",
+      "elapsed_seconds": 0.055588,
+      "report": {
+        "source": "addon/build/gametest-world/logs/latest.log",
+        "source_present": true,
+        "limits": {
+          "scan_bytes": 134217728,
+          "line_bytes": 32768,
+          "retained_bytes": 262144,
+          "retained_lines": 64
+        },
+        "source_bytes": 134217856,
+        "scanned_bytes": 134217728,
+        "matched_lines": 21,
+        "retained_lines": 21,
+        "retained_bytes": 64412,
+        "oversized_matches_dropped": 0,
+        "capacity_matches_dropped": 0,
+        "partial_line_dropped": true,
+        "scan_limit_reached": true
+      },
+      "retained_sha256": "6f2a26b7b0c8d46e173bc6467bb99590aeebb44c2fe810257e1ffc8a996def7e"
+    }
+  ],
+  "passed": 9,
+  "native_acceptance": false
+}

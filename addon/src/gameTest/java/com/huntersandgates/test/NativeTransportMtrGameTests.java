@@ -1,0 +1,147 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.transport.service.MtrNativeAdapter;
+import com.huntersandgates.transport.service.NativePlatformArrival;
+import java.util.*;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.mtr.MTR;
+import org.mtr.config.Config;
+import org.mtr.core.data.*;
+import org.mtr.core.operation.*;
+import org.mtr.core.serializer.JsonReader;
+import org.mtr.core.servlet.OperationProcessor;
+import org.mtr.core.tool.Utilities;
+import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectArrayList;
+
+/** Real pinned simulator registration, pathfinding, timetable and vehicle travel; no handcrafted substitute physics. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeTransportMtrGameTests {
+    private static final String BATCH="huntersgates_native_mtr";
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void nativeClockAdvancesOnlyOneMinecraftQuantumAndOpensNoWebserver(GameTestHelper helper){
+        var simulator=MtrNativeAdapter.simulator(helper.getLevel()).orElseThrow();
+        helper.assertFalse(Config.getServer().getUseThreadedSimulation(),"No duplicate native background scheduler");
+        helper.assertTrue(MTR.getServerPort()==-1,"No unrequested native web listener");
+        long before=simulator.getCurrentMillis();int[] ticks={0};
+        helper.onEachTick(()->{if(++ticks[0]==10){long elapsed=simulator.getCurrentMillis()-before;helper.assertTrue(elapsed>=450&&elapsed<=550,"Native simulation follows ten 50ms game ticks: "+elapsed);helper.succeed();}});
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=4000)
+    public static void automaticNativeDepotRunsARealTrainBetweenTwoPlatforms(GameTestHelper helper){run(helper,TransportMode.TRAIN,1_210_000);}
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=40)
+    public static void nativeVehicleSnapshotClockSurvivesTheActualUpdateAndClientCopyPath(GameTestHelper helper){
+        var simulator=MtrNativeAdapter.simulator(helper.getLevel()).orElseThrow();long before=simulator.getCurrentMillis();
+        var extra=new VehicleExtraData(new JsonReader(new org.mtr.libraries.com.google.gson.JsonObject()));
+        var vehicle=new Vehicle(extra,null,TransportMode.BOAT,simulator);
+        var encoded=Utilities.getJsonObjectFromData(new VehicleUpdate(vehicle,extra));
+        helper.assertTrue(encoded.getAsJsonObject("vehicle").get("huntersGatesNativeMillis").getAsLong()==before,"The original native vehicle snapshot carries its actual completed clock");
+        var decoded=new VehicleUpdate(new JsonReader(encoded));
+        var copy=new Vehicle(decoded.getVehicleExtraData(),null,new JsonReader(Utilities.getJsonObjectFromData(decoded.getVehicle())),new ClientData());
+        long stamp=((com.huntersandgates.transport.service.NativeVehicleClockSample)copy).huntersgates$nativeSnapshotMillis();
+        helper.assertTrue(stamp==before&&copy.getId()==vehicle.getId(),"The native network read and client copy preserve the exact original vehicle and timestamp");
+        var cursor=new com.huntersandgates.transport.service.NativeTransportClock.VehicleCursor(stamp);
+        helper.assertTrue(cursor.elapsed(stamp,8_000)==0&&cursor.elapsed(stamp+50,50)==50,"A fresh native snapshot consumes only time following its own position");
+        helper.assertTrue(simulator.getCurrentMillis()==before,"Clock observation and native serialization never advance the live simulator");
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=4000)
+    public static void nativeBoatFleetUsesActualBoatModeAndCompletesItsRoute(GameTestHelper helper){run(helper,TransportMode.BOAT,1_211_000);}
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=7000)
+    public static void nativeAirplaneTakesOffFliesBetweenRunwaysAndReturnsToItsOrigin(GameTestHelper helper){run(helper,TransportMode.AIRPLANE,1_212_000);}
+    private static void run(GameTestHelper helper,TransportMode mode,int x){
+        var level=helper.getLevel();var simulator=MtrNativeAdapter.simulator(level).orElseThrow();int z=1_210_000,y=160;
+        Position s1=new Position(x,y,z),s2=new Position(x+32,y,z),a1=new Position(x+64,y,z),a2=new Position(x+96,y,z),b1=new Position(x+(mode==TransportMode.AIRPLANE?1200:256),y,z+(mode==TransportMode.AIRPLANE?512:0)),b2=b1.offset(32,0,0);
+        ClientData data=new ClientData();UpdateDataRequest tracks=new UpdateDataRequest(data);
+        tracks.addRail(MtrNativeAdapter.straight(s1,s2,mode,false,true));tracks.addRail(MtrNativeAdapter.straight(s2,a1,mode,false,false));
+        tracks.addRail(MtrNativeAdapter.straight(a1,a2,mode,true,false));tracks.addRail(MtrNativeAdapter.straight(b1,b2,mode,true,false));
+        if(mode==TransportMode.AIRPLANE){
+            tracks.addRail(MtrNativeAdapter.rail(a2,org.mtr.core.tool.Angle.E,a2.offset(160,0,0),org.mtr.core.tool.Angle.W,mode,false,false,true));
+            tracks.addRail(MtrNativeAdapter.rail(b2,org.mtr.core.tool.Angle.E,b2.offset(160,0,0),org.mtr.core.tool.Angle.W,mode,false,false,true));
+        }else tracks.addRail(MtrNativeAdapter.straight(a2,b1,mode,false,false));
+        String key="proof/"+mode;long depotId=MtrNativeAdapter.stableId("depot/"+key);int[] stage={0},ticks={0};double[] min={Double.POSITIVE_INFINITY},max={Double.NEGATIVE_INFINITY};boolean[] departed={false},reached={false},returned={false},airborne={false};long[] firstPlatform={0},lastPlatform={0};
+        MTR.sendMessageC2S(OperationProcessor.UPDATE_DATA,level.getServer(),level,tracks,response->{
+            var pa=simulator.platforms.stream().filter(p->p.containsPos(a1)&&p.containsPos(a2)).findFirst().orElseThrow();
+            var pb=simulator.platforms.stream().filter(p->p.containsPos(b1)&&p.containsPos(b2)).findFirst().orElseThrow();
+            firstPlatform[0]=pa.getId();lastPlatform[0]=pb.getId();
+            var existing=simulator.sidings.stream().filter(s->s.containsPos(s1)&&s.containsPos(s2)).findFirst().orElseThrow();
+            var siding=new Siding(new JsonReader(Utilities.getJsonObjectFromData(existing)),data);siding.setVehicleCars(ObjectArrayList.of(MtrNativeAdapter.car(mode)));siding.setMaxVehicles(1);siding.setUnlimitedVehicles(false);siding.setIsManual(false);
+            var a=new Platform(new JsonReader(Utilities.getJsonObjectFromData(pa)),data);var b=new Platform(new JsonReader(Utilities.getJsonObjectFromData(pb)),data);a.setDwellTime(10000);b.setDwellTime(10000);
+            var route=new Route(MtrNativeAdapter.identity(key+"/route",mode),data);route.setName("Native transport proof "+mode);
+            route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));route.getRoutePlatforms().add(new RoutePlatformData(b.getId()));route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));
+            var depot=new Depot(MtrNativeAdapter.identity("depot/"+key,mode),data);depot.setName("Native proof depot "+mode);depot.setCorners(s1.offset(-3,-3,-3),s2.offset(3,3,3));depot.getRouteIds().add(route.getId());depot.setUseRealTime(false);depot.setRepeatInfinitely(false);depot.setCruisingAltitude(384);for(int h=0;h<24;h++)depot.setFrequency(h,48);
+            var config=new UpdateDataRequest(data).addPlatform(a).addPlatform(b).addSiding(siding).addRoute(route).addDepot(depot);
+            MTR.sendMessageC2S(OperationProcessor.UPDATE_DATA,level.getServer(),level,config,configured->{
+                var generate=new DepotOperationByIds();generate.addDepotId(depotId);MTR.sendMessageC2S(OperationProcessor.GENERATE_BY_DEPOT_IDS,level.getServer(),level,generate,null,null);stage[0]=1;
+            },UpdateDataResponse.class);
+        },UpdateDataResponse.class);
+        helper.onEachTick(()->{
+            ticks[0]++;var depot=simulator.depotIdMap.get(depotId);
+            if(stage[0]==1&&depot!=null&&depot.getLastGeneratedStatus().toString().equals("SUCCESSFUL")&&!depot.getPath().isEmpty()){
+                var deploy=new DepotOperationByIds();deploy.addDepotId(depotId);MTR.sendMessageC2S(OperationProcessor.INSTANT_DEPLOY_BY_DEPOT_IDS,level.getServer(),level,deploy,null,null);stage[0]=2;
+            }
+            if(stage[0]>=2&&depot!=null)for(var siding:depot.savedRails)siding.iterateVehicles(vehicle->{
+                if(vehicle.getIsOnRoute())departed[0]=true;var head=vehicle.getHeadPositionAndTiltAngle();
+                // Finite native routes may clear display IDs while opening
+                // the actual final platform. Use the existing production
+                // arrival observer, which also requires stopped motion and
+                // the exact completed path, stop index and platform geometry.
+                if(NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(lastPlatform[0])))reached[0]=true;
+                if(reached[0]&&NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(firstPlatform[0])))returned[0]=true;
+                if(head!=null&&head.position().y()>380)airborne[0]=true;
+                if(head!=null&&vehicle.getIsOnRoute()){min[0]=Math.min(min[0],head.position().x());max[0]=Math.max(max[0],head.position().x());}
+            });
+            if(departed[0]&&returned[0]&&max[0]-min[0]>180&&(mode!=TransportMode.AIRPLANE||airborne[0])){
+                helper.assertTrue(depot.getPath().size()>=3,"Native generated path includes both real platforms");
+                helper.assertTrue(level.getChunkSource().getChunkNow(x>>4,z>>4)==null,"Unobserved native fleet does not load world chunks");
+                if(mode==TransportMode.TRAIN){
+                    try{verifyPacketAuthorityAndNativeDiskReopen(helper,simulator,depot,key,s1,s2);}
+                    catch(Exception failure){throw new RuntimeException(failure);}
+                }
+                helper.succeed();
+            }
+            // The boat's 576m native path at 30km/h plus three ten-second
+            // platform dwells already exceeds the former 87.5-second window.
+            // Preserve the actual timetable and observe the complete return.
+            if(ticks[0]==(mode==TransportMode.AIRPLANE?6900:3900))helper.fail("Native "+mode+" did not traverse path: stage="+stage[0]+", depot="+(depot==null?"absent":depot.getLastGeneratedStatus()+"/"+depot.getPath().size()+"/sidings"+depot.savedRails.size())+", progress="+min[0]+".."+max[0]+", destination="+reached[0]+", returned="+returned[0]+", airborne="+airborne[0]);
+        });
+    }
+    @SuppressWarnings("unchecked")
+    private static void verifyPacketAuthorityAndNativeDiskReopen(GameTestHelper helper,org.mtr.core.simulation.Simulator simulator,Depot depot,String key,Position s1,Position s2)throws Exception{
+        // A native server packet is tested against one owned depot, without pretending this isolated fixture proves world generation.
+        var box=new com.huntersandgates.city.infrastructure.InfrastructurePlan.Footprint((int)s1.getX(),(int)s1.getZ()-8,(int)s1.getX()+63,(int)s1.getZ()+23);
+        var facility=new com.huntersandgates.city.infrastructure.InfrastructurePlan.Facility("f/0/0/rail_depot/0",new com.huntersandgates.transport.RoadNetworkPlan.SiteKey(0,0),com.huntersandgates.city.infrastructure.FacilityKind.RAIL_DEPOT,box,147,net.minecraft.core.Direction.WEST,com.huntersandgates.city.infrastructure.InfrastructurePlan.TEMPLATE_POLICY,List.of());
+        var rail=MtrNativeAdapter.straight(s1,s2,TransportMode.TRAIN,false,true);
+        var stop=new com.huntersandgates.transport.service.RailInfrastructurePlan.Stop(key,facility,s1,s2,rail,true);
+        var pc=com.huntersandgates.transport.service.RailInfrastructurePlan.class.getDeclaredConstructor(String.class,List.class,List.class,List.class,Map.class);pc.setAccessible(true);
+        var plan=(com.huntersandgates.transport.service.RailInfrastructurePlan)pc.newInstance("a".repeat(64),List.of(stop),List.of(),List.of(),Map.of());
+        Class<?> checkpointType=Class.forName("com.huntersandgates.transport.service.RailInfrastructureServer$Checkpoint");
+        var cc=checkpointType.getDeclaredConstructor(String.class,boolean.class,net.minecraft.nbt.CompoundTag.class);cc.setAccessible(true);Object checkpoint=cc.newInstance(plan.fingerprint(),false,null);
+        Class<?> activeType=Class.forName("com.huntersandgates.transport.service.RailInfrastructureServer$Active");var ac=activeType.getDeclaredConstructor(com.huntersandgates.transport.service.RailInfrastructurePlan.class,checkpointType);ac.setAccessible(true);
+        var field=com.huntersandgates.transport.service.RailInfrastructureServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);Map<Object,Object> active=(Map<Object,Object>)field.get(null);
+        Object previous=active.put(helper.getLevel(),ac.newInstance(plan,checkpoint));
+        try(var player=TestHunters.unawakened(helper)){
+            Siding siding=depot.savedRails.iterator().next();List<Vehicle> fleet=new ArrayList<>();siding.iterateVehicles(fleet::add);Vehicle vehicle=fleet.getFirst();
+            var update=new UpdateVehicleRidingEntities(siding.getId(),vehicle.getId());update.add(new VehicleRidingEntity(player.player.getUUID(),0,0,0,0,false,false,false,false,false,false,false));
+            String json=Utilities.getJsonObjectFromData(update).toString();
+            helper.assertFalse(com.huntersandgates.transport.service.MtrTicketGuard.allowPacket(player.player,json),"A player without a paid current ticket cannot board an owned native fleet");
+            var forged=new UpdateVehicleRidingEntities(siding.getId(),vehicle.getId());forged.add(new VehicleRidingEntity(UUID.randomUUID(),0,0,0,0,false,false,false,false,false,false,false));
+            helper.assertFalse(com.huntersandgates.transport.service.MtrTicketGuard.allowPacket(player.player,Utilities.getJsonObjectFromData(forged).toString()),"Native passenger packets cannot name another identity");
+            var sender=new org.mtr.packet.PacketBufferSender();sender.writeString(json);sender.writeBoolean(false);int[] received={0};
+            sender.send(bytes->org.mtr.packet.PacketBufferReceiver.receive(bytes,buffer->{received[0]++;new org.mtr.packet.PacketUpdateVehicleRidingEntities(buffer).runServer(player.player.server,player.player);},Runnable::run),Runnable::run);
+            var ridersField=MTR.class.getDeclaredField("RIDING_PLAYERS");ridersField.setAccessible(true);
+            helper.assertTrue(received[0]==1&&!((Map<?,?>)ridersField.get(null)).containsKey(player.player.getUUID()),"The actual native packet mixin rejects unpaid boarding before native no-physics riding is enabled");
+        }finally{active.remove(helper.getLevel());if(previous!=null)active.put(helper.getLevel(),previous);}
+        Map<Long,String> before=new TreeMap<>();for(Siding siding:depot.savedRails)siding.iterateVehicles(v->before.put(v.getId(),Utilities.getJsonObjectFromData(v).toString()));
+        long clock=simulator.getCurrentMillis();simulator.stop();
+        var reopened=new org.mtr.core.simulation.Simulator(simulator.dimension,simulator.dimensions,helper.getLevel().getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("mtr"),false);
+        Map<Long,String> after=new TreeMap<>();var savedDepot=reopened.depotIdMap.get(depot.getId());for(Siding siding:savedDepot.savedRails)siding.iterateVehicles(v->after.put(v.getId(),Utilities.getJsonObjectFromData(v).toString()));
+        helper.assertTrue(!before.isEmpty()&&before.equals(after),"Real native disk save and constructor reload preserve every fleet ID, position, speed and dwell counter");
+        helper.assertTrue(reopened.getCurrentMillis()==clock,"Closed-world native time is restored unchanged by the constructor");
+        reopened.tick();helper.assertTrue(reopened.getCurrentMillis()==clock+50,"A reopened native fleet advances one game quantum, never wall-time catch-up");
+        helper.assertTrue(simulator.getCurrentMillis()==clock,"The test reload is unscheduled and cannot tick the live authoritative simulator");
+    }
+
+}

@@ -1,0 +1,195 @@
+{
+  "kind": "retrieved_github_execution_metadata",
+  "retrieval_scope": "Values returned by GitHub connector; this JSON is a derived serialization, not an archive member.",
+  "run": {
+    "id": 47201007243,
+    "head_sha": "88275d79c8d4fda3ed1c30e97b1f2c65145c74ea",
+    "head_branch": "diagnostic/phase6-native-public-service-20261203",
+    "path": ".github/workflows/phase6-public-service-diagnostic.yml",
+    "event": "push",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T20:54:56Z",
+    "run_started_at": "2026-12-03T20:54:56Z",
+    "updated_at": "2026-12-03T21:00:22Z",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47201007243"
+  },
+  "jobs": [
+    {
+      "id": 144592317250,
+      "name": "public-service-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47201007243,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Require the exact diagnostic source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare the pinned complete native runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run all ordinary unit tests and compile native fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Exercise both original-status native charter custody controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Preserve originals and require exact source-specific cases",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "id": 15772418938,
+    "name": "phase6-public-service-88275d79c8d4fda3ed1c30e97b1f2c65145c74ea",
+    "size_in_bytes": 132771,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15772418938",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15772418938/zip",
+    "expired": false,
+    "created_at": "2026-12-03T21:00:18Z",
+    "expires_at": "2026-12-17T21:00:18Z",
+    "updated_at": "2026-12-03T21:00:18Z",
+    "digest": "sha256:a49f193186e2941ae4d169b0ed015fb1ae0acf1dea541b7883193f7e9bbb7097",
+    "workflow_run": {
+      "id": 47201007243,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-native-public-service-20261203",
+      "head_sha": "88275d79c8d4fda3ed1c30e97b1f2c65145c74ea"
+    }
+  },
+  "source_tree_comparison": {
+    "parent_tree": "2c48faaccc7a106be097ebe4163c539d8e60790c",
+    "candidate_tree": "0f71461397f8e43bf4df82dd0ecf21e17a2deb19",
+    "parent_entries": 3963,
+    "candidate_entries": 3964,
+    "unchanged_entries": 3960,
+    "changes": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java",
+        "parent": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6ecd6c73e3845da970fe2113a22e796e5604cb8e"
+        },
+        "candidate": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8886db04455e7d084a103947236c68801858f3de"
+        }
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+        "parent": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4cda738f96ed00069391b4ceaaede82f7cea6055"
+        },
+        "candidate": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b376f083beac7e0ae854833910c9247dadfb500c"
+        }
+      },
+      {
+        "path": "addon/src/test/java/com/huntersandgates/transport/service/TransportStateTest.java",
+        "parent": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "503e768eddbe3b7817f50b5dc342c999d10a1f23"
+        },
+        "candidate": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "49ddf459c99ddd0614da8986c5fff16f9358dda1"
+        }
+      },
+      {
+        "path": ".github/workflows/phase6-public-service-diagnostic.yml",
+        "candidate": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b128f3c7a84fd28f845ded767ce8f3cb51d47dc3"
+        }
+      }
+    ]
+  },
+  "decoded_job_log": {
+    "git_blob": "c344b5291758f6c54a6ce04eb5e1668cc55c9856",
+    "bytes": 138089,
+    "sha256": "b7c6b878c5b46da94a7d402ae22052aab8130e27e58e13e889dbd630fcba2842",
+    "encoding": "Exact connector-returned decoded text encoded UTF-8; BOM and line endings preserved. Bundle uses lossless deterministic gzip."
+  }
+}

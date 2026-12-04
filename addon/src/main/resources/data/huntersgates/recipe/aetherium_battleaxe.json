@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMC",
+    "MS "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:aetherium_ingot"
+    },
+    "C": {
+      "item": "sololeveling:mana_crystal_s"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "huntersgates:aetherium_battleaxe",
+    "count": 1
+  }
+}

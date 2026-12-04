@@ -1,0 +1,28 @@
+{
+  "main": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+  "main_tree": "7d05caedcfde32e04515f19fdc3d712788eb218e",
+  "parent_main": "c5a29912ba7190cb4eb03986d059df53b72979d3",
+  "incoming_paths": [
+    "README.md",
+    "WORK_CONTINUATION.md",
+    "docs/SANS_FINAL_DESIGN.md",
+    "docs/SANS_PLAYABLE_GUIDE.md",
+    "docs/WUKONG_STAFF_PORT.md",
+    "docs/verification/sans-0.6.0-alpha.1.json",
+    "docs/verification/sans-0.6.0-alpha.1/bone-eclipse.png",
+    "docs/verification/sans-0.6.0-alpha.1/bone-spear.png",
+    "docs/verification/sans-0.6.0-alpha.1/bone-staff-charged.png",
+    "docs/verification/sans-0.6.0-alpha.1/bone-staff.png",
+    "docs/verification/sans-0.6.0-alpha.1/eye-rejoined.png",
+    "docs/verification/sans-0.6.0-alpha.1/remote-firing.png",
+    "docs/verification/sans-0.6.0-alpha.1/remote-warning.png"
+  ],
+  "work_continuation": "Leading Phase6 remains pending; complete incoming Sans delivery prefix retained; original inherited recovery/history text retained with its first heading relabeled historical",
+  "source_or_active_pin_changes_from_c5": false,
+  "next_ordered_parents": [
+    "5104bac256f1be819b15b711eafb3b8a7960bb83",
+    "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee"
+  ],
+  "eleven_incoming_paths_equal_main": true,
+  "readme": "Complete incoming alpha1 text retained with one additional leading Phase6 candidate-status paragraph"
+}

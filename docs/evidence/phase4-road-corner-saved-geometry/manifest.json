@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "scope": "Original seed 70 saved construction and read-only static route/surface analysis; this is not a native driving result.",
+  "source_commit": "800ca0b",
+  "files": {
+    "RoadConstructionPlan-800ca0b.java": {
+      "bytes": 46461,
+      "sha256": "53eb97290778274224ec891fb044dc996c3dc0b3bae769faaf4b826e74f22e5c"
+    },
+    "RoadVehicleRoute-800ca0b.java": {
+      "bytes": 13042,
+      "sha256": "9cb88b4631a76087965e39863c7d553515b00a9e283057828b5cd62f78c0ebfd"
+    },
+    "analyze_saved_corners.py": {
+      "bytes": 7396,
+      "sha256": "53b222828957d45239466cf46f43d4fb5808f4d6eb8aba9a00dde4d1d376ebfb"
+    },
+    "bank-arena-original-neighborhood.json": {
+      "bytes": 5258,
+      "sha256": "11633710430cbd70eb42431d9a0f73b4c177908937b86398665ac44d1f941438"
+    },
+    "huntersgates_road_construction.dat": {
+      "bytes": 19360,
+      "sha256": "4fba3cd04a71939534335238aebc6a57ec9f1627fd85cb2da7f7184b7778e707"
+    },
+    "saved-corner-analysis.json": {
+      "bytes": 833381,
+      "sha256": "be2b78e3d38a9aebbeed4bd951e12e747fec45c090bc804f2fb38f654b5ab873"
+    }
+  }
+}

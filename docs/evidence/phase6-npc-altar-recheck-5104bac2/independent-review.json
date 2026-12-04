@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "independent_static_review",
+  "reviewer": "merge_client_acceptance",
+  "reviewed_at_utc": "2026-12-03T22:45:00Z",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "outcome": "no_material_blocker_in_reviewed_delta",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+      "bytes": 78812,
+      "sha256": "38e6718a44c79f6471d62055d4684f362abb614530ac9762a883100b9b032121"
+    }
+  ],
+  "patch": {
+    "git_blob": "f6b5837b790a9ffb576eefc697c390cd97a87012",
+    "bytes": 11511,
+    "sha256": "221723e6312e0f69ab397911542883ecb2db40d1a9ff5205e4dd4b52d513669b"
+  },
+  "checks": [
+    "The same 27 altar-relative positions, original room containment, squared eye reach <=9, actual player bounding-box collision query, native COLLIDER ray and closest-position selection remain in their original short-circuit order.",
+    "An empty candidate set returns before fixture movement or player strike. It is reconsidered only on later ordinary fight ticks; the first live native altar still owns the attempt.",
+    "The original 240-second wall bound, 16000 overall test ticks, 10000 combat ticks, 400 NPC attack bound, four-block movement bound and 16 navigation-ticket cap remain unchanged.",
+    "Actual player interaction reach, line of sight, native party/body admission, God protection and original drop/custody/ownership gates are retained.",
+    "First-unavailable diagnostics use finite disjoint candidate buckets, bounded coordinates and pretty-printed JSON; the recovery message is emitted only at first recovery.",
+    "The final revision from the previously reviewed fixture changes only the explanatory comment to avoid implying same-altar-object continuity."
+  ],
+  "source_qualification": {
+    "pinned_dungeon_jar_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "pinned_DivineAltars_class_sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff",
+    "native_peer_corroboration": "isOpen/windowTicksLeft read expiry/time; altarCount/interaction may repair a malformed missing list. The unchanged same-tick loop already called these APIs and selected the live altar before the added valid-list observations. These APIs are not claimed globally pure.",
+    "lifecycle_limit": "Native restore/upkeep may replace altar bodies. A recovery records a valid native candidate becoming available after waiting, not arrival, a strike or proof of the same altar object across observations."
+  },
+  "limitations": [
+    "The old failure did not record rejecting geometry buckets; its precise geometric cause remains unproved.",
+    "This is static review, not a successful hosted native replay.",
+    "No source/index/ref was changed by this reviewer; no JVM, timing override, preload or native authority relaxation was used."
+  ]
+}

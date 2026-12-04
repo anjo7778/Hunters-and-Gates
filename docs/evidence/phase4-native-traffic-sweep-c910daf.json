@@ -1,0 +1,89 @@
+{
+  "source_commit": "c910dafe3407bd766590812fffa084fe76eab31b",
+  "source_tree": "48a67cb61221c4c89b20fb9938ebcf24978bb92b",
+  "source_sha256": {
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/CityAutopilotAttachment.java": "35894c532346b6e45c70f0362eb0043fae9950a0d91d555717b166225a60b458",
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": "51d8c4dc40731ffe51cb68126f66555947a4928fb57b5516bc4abeabe6eae33a",
+    "addon/src/main/java/com/huntersandgates/transport/roads/RoadFurnitureServer.java": "e4a5d11522d9fb856115641f33590770bd3084150791f9d988f7b485910a882a",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java": "0881b4561547848a9e87001ea8d3f08411be1b2c16fb42e9a4a6d41ff1dc3ee2"
+  },
+  "native_passed": 3,
+  "java_tests_passed": 381,
+  "client_compilation": "passed",
+  "negative_control": {
+    "base_source": "6a3a36275dee13b2d5c16dec0798bbf0a876f3b3",
+    "scope": "Original production driver; one added real native diagonal taxi regression",
+    "tests": 1,
+    "failed": 1,
+    "bound_driving_ticks": 580,
+    "source_sha256": {
+      "addon/src/main/java/com/huntersandgates/transport/vehicle/CityAutopilotAttachment.java": "aa202e5a273cdfd3755ec956f467c0c139a1968ddab4a453954fc9251e64df0d",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java": "10306db8c8dc78bca60a1af9566376d16ff8c334674c202e99cf0f4c40e2e411"
+    },
+    "observed": "After580 native driving ticks both live original vehicles remained separated in their4m lanes with zero native collision counters, speed0 and reciprocal vehicle stop reasons."
+  },
+  "scope": "Actual native taxi diagonal sweep and existing straight traffic controls; generated-world taxi failure still awaits full rendered replay",
+  "schema": 1,
+  "verification": "focused_native_proof",
+  "command": "gradle --no-daemon --offline -Dorg.gradle.jvmargs=-Xmx1G -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=diagonalNativeBodiesPassOutsideTheActualForwardSweep|opposingTaxisPassInTheirOwnFourMetreLanes|nativeDriverStillStopsBehindAnOccupiedLane test compileClientTestJava runGameTestServer",
+  "java": {
+    "suites": 59,
+    "tests": 381,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_cases": [
+    {
+      "name": "nativedriverstillstopsbehindanoccupiedlane",
+      "seconds": 1.442,
+      "failed": false
+    },
+    {
+      "name": "opposingtaxispassintheirownfourmetrelanes",
+      "seconds": 1.57,
+      "failed": false
+    },
+    {
+      "name": "diagonalnativebodiespassoutsidetheactualforwardsweep",
+      "seconds": 1.545,
+      "failed": false
+    }
+  ],
+  "actual_diagonal_pass": {
+    "driving_ticks": 147,
+    "original_vehicle_count": 2,
+    "lane_separation_blocks": 4,
+    "broad_rectangles_intersected": true,
+    "native_body_intersections": 0,
+    "native_vehicle_collision_counters": 0,
+    "driver_owned_motion": "Automobility native ticks, no position writes after initial placement"
+  },
+  "limits": [
+    "Focused road-driver handling fixture uses disposable flat pavement and two real native vehicles; it is not a generated-world journey proof.",
+    "The historical rendered push failure did not retain vehicle headings or blocker state; this proof establishes a concrete sweep defect, not the complete cause of that historical arrangement.",
+    "Both final rendered normal jobs require a new actual replay; the PR signal stop remains diagnostic until its exact physical reason is observed."
+  ],
+  "files": {
+    "phase4-native-traffic-sweep-c910daf-junit.zip": {
+      "bytes": 41886,
+      "sha256": "0291e087c3cf01c8480cdcc9252dd06914bf901008b586fc73facfcf6dd5b591"
+    },
+    "phase4-native-traffic-sweep-c910daf-negative.log.gz": {
+      "bytes": 13261,
+      "sha256": "a67661a8f8a5de5d9334c4a4108561687b990001f565c7d7bf266ef777b8667d"
+    },
+    "phase4-native-traffic-sweep-c910daf-negative.xml": {
+      "bytes": 15501,
+      "sha256": "40106310a47068841569ea20e9113309960fd0a8cccd3d8f4d270c45f9f1b2f9"
+    },
+    "phase4-native-traffic-sweep-c910daf-positive.log.gz": {
+      "bytes": 11710,
+      "sha256": "da4762e5383c7463ca6d18b01094045703a7b027fe22fd3e5799aa3a5791c7ba"
+    },
+    "phase4-native-traffic-sweep-c910daf-positive.xml": {
+      "bytes": 480,
+      "sha256": "9824911ed07af821dd410001239cd042ad5a5e35a1b46bffe7d5481eb187bfe3"
+    }
+  }
+}

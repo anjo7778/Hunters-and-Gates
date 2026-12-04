@@ -1,0 +1,26 @@
+393:     public final void setPos(Vec3 p_146885_) {
+394:         this.setPos(p_146885_.x(), p_146885_.y(), p_146885_.z());
+395:     }
+396: 
+397:     public void setPos(double p_20210_, double p_20211_, double p_20212_) {
+398:         this.setPosRaw(p_20210_, p_20211_, p_20212_);
+399:         this.setBoundingBox(this.makeBoundingBox());
+400:     }
+3368:     public final void setPosRaw(double p_20344_, double p_20345_, double p_20346_) {
+3369:         if (this.position.x != p_20344_ || this.position.y != p_20345_ || this.position.z != p_20346_) {
+3370:             this.position = new Vec3(p_20344_, p_20345_, p_20346_);
+3371:             int i = Mth.floor(p_20344_);
+3372:             int j = Mth.floor(p_20345_);
+3373:             int k = Mth.floor(p_20346_);
+3374:             if (i != this.blockPosition.getX() || j != this.blockPosition.getY() || k != this.blockPosition.getZ()) {
+3375:                 this.blockPosition = new BlockPos(i, j, k);
+3376:                 this.inBlockState = null;
+3377:                 if (SectionPos.blockToSectionCoord(i) != this.chunkPosition.x || SectionPos.blockToSectionCoord(k) != this.chunkPosition.z) {
+3378:                     this.chunkPosition = new ChunkPos(this.blockPosition);
+3379:                 }
+3380:             }
+3381: 
+3382:             this.levelCallback.onMove();
+3383:         }
+3384:         if (this.isAddedToLevel() && !this.level.isClientSide && !this.isRemoved()) this.level.getChunk((int) Math.floor(p_20344_) >> 4, (int) Math.floor(p_20346_) >> 4); // Forge - ensure target chunk is loaded.
+3385:     }

@@ -156,11 +156,11 @@ class CampaignRulesTest {
                 SCHEMA, true, true, state.eraId(), state.revision(), state.offer(), state.approach(), duplicate, state.journal()));
     }
 
-    @Test void laterArcCatalogueExplicitlyRetainsItsUnimplementedScope() {
+    @Test void arcCatalogueSeparatesOriginalExpeditionsFromNativeWorldAuthority() {
         assertEquals(7, CampaignCatalog.arcs().size());
         assertEquals(7, CampaignCatalog.arcs().stream().map(CampaignCatalog.Arc::id).distinct().count());
         assertEquals(5, CampaignCatalog.arcs().stream()
-                .filter(a -> a.delivery() == CampaignCatalog.Delivery.AUTHORED_PENDING_INTEGRATION).count());
+                .filter(a -> a.delivery() == CampaignCatalog.Delivery.OWNED_EXPEDITION).count());
         assertTrue(CampaignCatalog.arcs().stream().allMatch(a -> !a.nativeEvidence().isEmpty()));
         assertThrows(UnsupportedOperationException.class, () -> CampaignCatalog.arcs().clear());
     }

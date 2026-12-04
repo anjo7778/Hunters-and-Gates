@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "scope": "compact_original_native_npc_acceptance_bundle",
+  "source_commit": "4719a744b66afc3e6dc47ad70250dc8eb86ab0a5",
+  "run_id": 47159501919,
+  "artifact_sha256": "dc5a3be3fe58aa781e9caf6fecbd417223a42e1550a349dffb727906d6f28690",
+  "files": {
+    "controls/player-native.xml": {
+      "bytes": 255,
+      "sha256": "e7dc872f920afee516704b3c4ce88568fd23d39d62bfd81e95b2d371546e9cd1",
+      "git_blob": "284b2124d7ed3c021a37dcac358d4c26f06832f6",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/player/native.xml"
+    },
+    "controls/player-result.json": {
+      "bytes": 823,
+      "sha256": "d4a5ee36e494283af4825d93b64d8a3ea483fd8ce91ff677340df10c69587bbc",
+      "git_blob": "ac44cb5d04793491ae078cc5005294262c7e16e0",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/player/result.json"
+    },
+    "controls/unique-refusal-native.xml": {
+      "bytes": 279,
+      "sha256": "84c3dbfa72f5f41fbc678818dcfe70be61e85318842edfed15bdbd315761b005",
+      "git_blob": "521a9c0096bb9e17b95112a4d91f8c19ab172228",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/unique-refusals/native.xml"
+    },
+    "controls/unique-refusal-result.json": {
+      "bytes": 371,
+      "sha256": "58576d7c25b026dc6be5116d253f4b0ec7c6faf4caf02ebfc7b18705b77093a8",
+      "git_blob": "18a9defe4fbf1df241564d3c8f65badb4b7cda82",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/unique-refusals/result.json"
+    },
+    "critical-source-verification.json": {
+      "bytes": 3651,
+      "sha256": "944bc5fa0fd3257d8a79f027a648d4fafb97591b0f4557fd969a093326e8d4ac",
+      "git_blob": "52583f09f81721ce888115c03dd0342114881e58",
+      "kind": "derived_immutable_blob_verification",
+      "compared_to": "source-manifest.json",
+      "verified_critical_files": 14
+    },
+    "diagnostics/independent-recovery.javap.txt": {
+      "bytes": 11297,
+      "sha256": "25efbc7945677e8e522f5d472e10544ba6a70a3ea4e2fd0a17b1976c486b6d2e",
+      "git_blob": "eb0de3573756317fc8bca5f512bc801415167ecf",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/logs/independent-recovery.javap.txt"
+    },
+    "diagnostics/native-observations.log": {
+      "bytes": 1365,
+      "sha256": "aa6b3e6f60c0b2192fd1343f3aea5a02b4b851e3233e067bd8153f8dba2b2af0",
+      "git_blob": "458c797ddbe6444db92411c6c14a2b6931d699cc",
+      "kind": "selected_original_lines",
+      "artifact_path": "test-results/npc-diagnostic/logs/npc.log",
+      "original_log_sha256": "acebaf1b617d41163e3470c61f0c7d366915c7835b20bc08cd2bc090d2c3c024",
+      "selection": [
+        "HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED",
+        "HG_GOD_NATIVE_DEATH",
+        "HG_NPC_NATIVE_CHECKPOINT",
+        "GAME TESTS COMPLETE",
+        "All 1 required tests passed",
+        "BUILD SUCCESSFUL"
+      ],
+      "original_lines_unchanged": true,
+      "maximum_line_characters": 1024,
+      "maximum_bytes": 32768
+    },
+    "evidence.json": {
+      "bytes": 5158,
+      "sha256": "2212172682a010779a61cc6da512e8b483a7d43763d16ac9f5f290403d1f7a98",
+      "git_blob": "07e9b7dbb1dfe2727e77db0e28cd103718db29c5",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/npc/evidence.json"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "d80e64adef3624ac52e8b5bb3c193d37fa04046326a506f9604f3587cd855155",
+      "git_blob": "4397965cccabde6a61b5aa13dcafaf46efe5a5d3",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/npc/fresh-world.marker"
+    },
+    "native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 325,
+      "sha256": "6daeba86b18438a1b88cf00203710d1de708314c6448a7c3f2826bad16d6d5aa",
+      "git_blob": "7f84e033ab5ca7d8e1bbf953116ca53d209cb1bd",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/npc/native-data/huntersgates_unique_aegis.dat"
+    },
+    "native-data/npc-aegis-acquired-inventory.nbt": {
+      "bytes": 315,
+      "sha256": "7b110f6fe780e8cda01dbe4a363af6434324a012d674187502d5472bc386cd39",
+      "git_blob": "6b7e36e6aabd275c4d0ffd44e42bdfab889f5a67",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/npc/native-data/npc-aegis-acquired-inventory.nbt"
+    },
+    "native-data/npc-aegis-funded-escrow.nbt": {
+      "bytes": 962289,
+      "sha256": "71422ebe4a76357eba45beae3e9c04b0f3596db8af6756ff3b2cd46829e1a247",
+      "git_blob": "b135a9e5701554590840794ef187e3dedd2cbd97",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/npc/native-data/npc-aegis-funded-escrow.nbt"
+    },
+    "native-data/npc-aegis-restored-escrow.nbt": {
+      "bytes": 962500,
+      "sha256": "66babf6a8411eb30ae238367f81a3b62a57ab5c81026de47ef7320d8bbc99515",
+      "git_blob": "f413c794122cd8172a0a5990a57edd4a748bba85",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/npc/native-data/npc-aegis-restored-escrow.nbt"
+    },
+    "native-data/npc-aegis-restored-ledger.dat": {
+      "bytes": 304,
+      "sha256": "f91a12f0c901c42fa8631c319748b5f8b2cacc05037d684924bdbf26e479a35e",
+      "git_blob": "d5645a4beec0ec41942eb6045a362182e6dc197f",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/npc/native-data/npc-aegis-restored-ledger.dat"
+    },
+    "native.xml": {
+      "bytes": 262,
+      "sha256": "2bca40a37c37051d543f7e4a70bab4ade1f06f91e42780e0b2a1a11e7b8dbb9f",
+      "git_blob": "05896298a2ea834a7a5fe86f26964bc25b056b36",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/npc/native.xml"
+    },
+    "receipt.json": {
+      "bytes": 6629,
+      "sha256": "db3c0dad7179f2a414cc4c25a01f197f2d02718108a3d4d45a72a4cab17c609b",
+      "git_blob": "d47cf731a643d573728eafd30658bf010feb4120",
+      "kind": "derived_receipt",
+      "sources": [
+        "evidence.json",
+        "result.json",
+        "source-manifest.json",
+        "controls/player-native.xml",
+        "controls/unique-refusal-native.xml",
+        "critical-source-verification.json"
+      ]
+    },
+    "result.json": {
+      "bytes": 1622,
+      "sha256": "0e5dae34fccdd0ed140a76bb1a035e65f58278220d2ba457c7569779eaf1b1c2",
+      "git_blob": "1d1c27089b6a582c02dab072324e8e05b63ba4fa",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/npc/result.json"
+    },
+    "source-manifest.json": {
+      "bytes": 824864,
+      "sha256": "5d01176cdde9bdaf696b9bdd9c4d5f6c61b09581547b43bc55f64308567878c8",
+      "git_blob": "55d97ea4d778d5ed203ef2b0d3b1a300123f5a06",
+      "kind": "original",
+      "artifact_path": "test-results/npc-diagnostic/npc/source-manifest.json"
+    }
+  },
+  "total_bytes_without_manifest": 2782346,
+  "no_full_world_or_runtime_jars": true
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "slrforge:handle_s"
+    },
+    {
+      "item": "huntersgates:mana_crystal_ss"
+    }
+  ],
+  "tier": 6,
+  "mana": 720,
+  "time": 720,
+  "result": {
+    "id": "huntersgates:abyssium_waraxe_haft",
+    "count": 1
+  }
+}

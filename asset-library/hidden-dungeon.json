@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "author": "Hunters and Gates",
+  "source": "tools/generate_hidden_dungeon.py",
+  "license": "Original project asset; same license as the repository.",
+  "structure": "addon/src/main/resources/data/huntersgates/structure/buried_annex.nbt",
+  "sha256": "df9fdd34566fecec77ca8c7680492fd28f4c1a801d338ea25c7e2e42aa8a4914",
+  "dimensions": [
+    29,
+    9,
+    47
+  ],
+  "native_owner": "SLR DungeonRuntimeGenerator / DungeonEncounterRuntime",
+  "description": "Original two-stage combat dungeon with a concealed ordinary annex; no puzzle or statue-trial content."
+}

@@ -1,211 +1,282 @@
 # Story campaign, starting eras and temple progression
 
-## Scope and status
+## Delivered scope
 
-This component adds a private, optional campaign journal and original narrative
-content around existing native outcomes. It does not own a second awakening,
-System, rank, mana pool, currency, NPC roster, raid resolver or world clock.
+The Story tablet now has two cooperating owners. The private **Lead** journal
+observes existing native awakening and temple progression. The **Campaign**
+service runs seven original physical expeditions, persistent companions,
+branching objectives, and three visitable endings. A catalogue entry alone is
+never evidence that an expedition was completed.
 
-The first two catalogue arcs have narrative and observation contracts for real
-native progression. The remaining five have authored premises, requirements,
-choices and consequence contracts, and are explicitly
-AUTHORED_PENDING_INTEGRATION. Catalogue inclusion does not make those quests,
-locations, enemies, cinematics or endings playable.
+The campaign uses one dedicated `huntersgates:story_realm` dimension. Each
+player receives a permanent, collision-free room allocation. The room is
+rebuilt into a different physical environment for the next operation; the
+final aftermath remains visitable. These are bounded original expedition
+spaces, not modifications to the player's city, house or ordinary world.
 
-This work was reconstructed and staged through GitHub after an execution
-environment interruption. After access returned, the exact six Java source
-blobs in commit 8d9cdea1ab6c3daeb50e3c18f550e7476488b65b compiled with JDK 21,
-Gson 2.10.1 and JUnit 5.11.4. All **17 pure campaign tests passed**, with zero
-skips or failures. The [source-bound receipt](evidence/story-campaign/pure-rules.json)
-records Git blob/SHA-256 identities and both process exit codes.
-This is component verification, not native or rendered gameplay acceptance.
-The [consolidated verification receipt](evidence/story-era-voice/verification.json)
-records successful compilation of the combined branch and 47 targeted tests.
-It also tracks the remaining native and rendered acceptance separately.
+The scope is a complete, concise personal expedition campaign. Its local
+breach and expedition factions do not impersonate the world simulation's
+national crises, governments, diplomacy, casualty lists, construction queues,
+news or independent NPC raid resolver. None of those public records is forged
+by a conversation or quest ending.
+
+Existing native owners retain awakening, classes, System access, Authority,
+rank, level, mana, money, power families and God qualification. In particular,
+finishing this story does not grant Sans, remove a cap, assign a second System,
+or claim a God qualification that the current progression owner has not
+implemented.
 
 ## One world history, four starting contexts
 
-The canonical persisted identifiers remain:
-
-| Identifier | Context |
+| Persisted identifier | Starting context |
 |---|---|
-| FIRST_AWAKENING | Modern civilian civilization at the emergence of Gates; Hunter institutions develop from early conditions. |
-| DEVELOPING | Early guilds, Associations, specialist businesses and organized Hunter careers. |
-| ESTABLISHED | Mature Hunter institutions, markets, guilds and recorded public rankings. |
-| VETERAN | Decades of pre-world Hunter history and surviving institutional consequences. |
+| `FIRST_AWAKENING` | Modern civilian civilization when Gates emerge; Hunter institutions begin from their early conditions. |
+| `DEVELOPING` | Early Hunter groups, Associations and guilds develop into organized careers. |
+| `ESTABLISHED` | Mature Hunter institutions, markets, guilds and public records. |
+| `VETERAN` | Decades of pre-world Hunter history and surviving institutional consequences. |
 
-The journal reads an authoritative starting-era identifier. It cannot select a
-world era, advance the world's history or regenerate existing people/property.
-If authoritative history is unavailable, the journal uses a neutral
-introduction with an empty eraId. It may bind a confirmed era once afterward.
-A later configuration change cannot rewrite the bound starting context.
+The journal reads the authoritative starting-era identifier. It cannot select
+an era, advance the world clock or regenerate people/property. Missing native
+era history produces a neutral introduction and an empty era identifier. A
+later verified identifier can bind that previously unknown context once.
+Existing bound context is not rewritten by later configuration changes.
 
-First Awakening preserves ordinary modern cities, transport, governments and
-civilian services. It is not a return to primitive infrastructure. Calamity,
-Transcendence and Divine remain proposed crisis/power developments, not new
-ordinal values inserted into saved starting-era data. Each region's actual
-development remains the responsibility of the existing history/society owner.
+First Awakening retains modern cities, roads, transport, government and civilian
+services. Calamity, Transcendence and Divine describe possible crisis or power
+stages; they are not new saved-era ordinals. Starting in any era supplies no
+invented player victories, family, System access, equipment or money.
 
-No starting-era selection grants the player past raid victories, money,
-equipment, a native class, mastery or System access. The journal never
-manufactures pre-world achievements.
+## Getting from the starting era to the Double Dungeon
 
-## Two different temple encounters
+The first original landing expedition can be entered after real Hunter
+awakening. It is separate from native dungeon-clear prerequisites and does not
+pretend to satisfy them.
 
-The previous design discussion conflated the initial selection encounter with
-the later Architect/Statue Trial return. The implementation must keep their
-native state and rewards separate.
+The initial personal temple belongs to SLR's `CartenonTempleManager`,
+`CartenonProgressSavedData` and native `Player` flag. In the pinned native
+implementation, qualifying ordinary boss victories in the eligible D/C/B/A/S
+and snow dungeon routes can build the invitation. Native selection uses a
+saved target of one to three distinct qualifying dungeon tags; those tags can
+identify different runs of the same dungeon type. There is no imposed rule of
+three E-rank raids, three different dungeon types, or waiting for a later world
+era. The journal does not invent an exact remaining count when the native
+owner has no safe public read API for it.
 
-| Encounter | Native authority | Journal behavior |
+A permitted live Cartenon Gate sighting, actual initial temple presence, and
+native accepted/declined records remain distinct facts. The Lead tab rechecks
+current native availability. Remembering a past Gate does not prove it is still
+there. Its explicit native continue/recovery action delegates to the real
+owner: it can resume a proven pending native choice or route, or restore an
+eligible earned offer only under the native recovery adapter's validated
+conditions. Merely reopening a journal lead cannot spawn an unearned portal.
+
+The later Architect/Statue Trial belongs to Dungeon Expansion's
+`StatueTrialHandler` and its separate Authority/completion data. Its native
+level requirement, unlock, admission, victory and reward remain intact. It is
+an optional later journey; it is never substituted for initial System selection.
+
+### The early campaign is not locked behind the return trial
+
+After the landing, **current native System ownership is enough** to open the
+original Architect record-recovery expedition. A late-joining System player
+can therefore continue without a fabricated initial-temple victory. A real
+terminal native decline opens a separate mortal investigation. An already
+cleared native return can be acknowledged as additional existing evidence,
+but a level-60 return requirement does not block the early personal campaign.
+
+The journal's `ACCEPT`, `DEFER` and `REOPEN` decisions concern interest in an
+investigation. They are not the native System choice. The real initial temple's
+resolved decline is terminal under the current native rules; neither journal
+reopening nor quest retry reverses it.
+
+## The seven playable expeditions
+
+| Chapter | Physical environment and objective | Persistent consequence |
 |---|---|---|
-| Initial personal temple | SLR CartenonTempleManager, CartenonProgressSavedData and the native Player flag | Observe an eligible personal Gate, actual initial temple presence, accepted System access or a resolved decline. |
-| Later Architect/Statue Trial return | Dungeon Expansion StatueTrialHandler and its distinct Authority/completion state | Observe current return-trial eligibility/presence and recorded completion separately. |
+| **The First Gates** | Open landing yard, expedition crates, three real hostile creatures and a physical relay. | Actual deaths and the nearby relay interaction unlock the next chapter; no native dungeon victory is inferred. |
+| **The Architect** | Archive aisles and cross passages, native System/decline entry evidence, three record guardians and two relays. | Archive the actual expedition and the precise native evidence used to admit it. Initial System, terminal decline and later return records remain distinguishable. |
+| **Abnormal Gates** | Overgrown landing divided by a watercourse with dry crossings. Find the living native Hunter Mara Vale, clear opposition, inspect the chosen route's relays, and escort her to extraction. | Rescue versus research changes hostile/site counts, when Mara will follow, and trust on an archived rescue. Her actual death or disappearance has a different recorded outcome. |
+| **The Forgotten Realms** | Three archaeological pavilions and broken colonnades. Inspect three relays and escort living civilian archivist Ivo Ren. | Real discoveries and Ivo's survival are separate evidence. Earlier companions keep their identity and history. |
+| **National Catastrophes** | Local breach containment, an evacuation lane and field shelter. Three waves of actual hostile creatures threaten Sera Holt and surviving earlier companions. Inspect two relays and extract the party. | Actual survivors, losses and missing actors carry forward. This does not publish invented national casualties or reconstruct a city the operation never damaged. |
+| **The Dimensional War** | Choose the expedition's Wardens or Seekers. The Wardens build a defensible route; the Seekers take an exposed survey with more opposition and another relay. | Allegiance changes real generated cover and required objectives. It does not rewrite native political diplomacy or territory. |
+| **Beyond Divinity** | Final court, boundary spires, real guardians and the Threshold Sentinel. The Sentinel activates after its guard force is defeated. Complete the chosen ending's relays. | A Guardian sanctuary, Seeker observation outpost or broken Vanguard crossing remains physically visitable, with the actual campaign history and surviving companions. No rank or God qualification is granted. |
 
-The native initial route can arise after qualifying ordinary dungeon victories;
-its selection uses distinct eligible native dungeon tags. It is not a rule
-requiring three E-rank raids, a ten-year world wait, or an invented guaranteed
-story-spawned portal. Live discovery and eligibility belong to the native
-adapter and must be rechecked before an action.
+Marked lodestones are physical interaction objectives. The server checks the
+owning player, current attempt, correct room, real block, reach and line of
+sight. They are not text answers or long puzzle chains. Killing creatures,
+inspecting places and escorting actual living people provide the evidence.
 
-Existing System ownership is recorded as current native evidence. That alone
-does not prove the player cleared a Cartenon temple during this journal,
-defeated the later Architect, received a particular power family or earned a
-God-class qualification.
+The Sentinel and later breach waves are registered real native hostile mobs.
+Their waiting phases are invulnerable and have AI disabled until the preceding
+opposition is actually defeated. There is no dialogue button that resolves
+combat. Quest opposition drops no duplicate quest currency, equipment or
+experience reward; ordinary native damage/progression handlers remain native.
 
-The later return trial retains its own current level requirement and native
-unlocked/cleared rules. The campaign does not lower them, grant its Authority
-reward, or turn that trial into early System acquisition.
+## Original actors, voices and consequences
 
-### Deferring an investigation versus declining the System
+Mara Vale and Sera Holt are actual SLR `HunterEntity` instances, retaining the
+native model, class/combat behavior and presentation integration. Ivo Ren is an
+actual Villager civilian. They are original expedition actors, not duplicate
+bodies or fabricated histories for an existing SLHS roster character. Campaign
+creation never writes `hs_managed_presence` or a native society profile ID.
 
-These are different decisions:
+Each actor's real UUID and role are recorded only after a successful native
+spawn. The actual entity carries its owner/role tags and the voice adapter's
+versioned UUID/profile binding. Native save/load retains that identity and
+voice. Display names are not used as identity or voice keys. SLR's routine
+rank/class name refresh is followed by a narrowly scoped restoration of the
+original campaign actor's display name.
 
-- Journal ACCEPT means follow an investigation lead. It does not press a
-  native temple acceptance button.
-- Journal DEFER pauses interest in the lead; REOPEN makes that journal lead
-  available again. These choices do not create/recreate portals.
-- The real initial temple choice is handled by its native interaction.
-  A native resolved decline is terminal under the current native rules.
-  Journal REOPEN cannot reverse it.
-- A remembered Gate sighting remains historical information. The route screen
-  must consult current native state before claiming the Gate is present.
+Hunter follow-owner teleport goals and random strolling are removed only from
+these owned escort actors, including on entity reload. Native combat and the
+native rig remain. An authenticated nearby interaction asks the person to
+follow; actual navigation, living presence at the extraction pad and the
+player's nearby presence prove rescue. Talking alone does not record it.
 
-Any future retry design for an expired physical Gate or terminal native choice
-requires a separately reviewed extension to the native owner. It is not
-implemented by this journal's recovery choices.
+A successful actor interaction supplies a private live conversation only while
+that same living entity is present in the same level and nearby. The bound
+profile supplies its actual packaged voice. Missing, dead or unrelated actors
+cannot speak through that path. Opening a narrator briefing does not invent a
+physical speaker.
 
-## Original arc catalogue
+A named actor is never recreated under a fresh identity after a recorded loss.
+A body absent after loaded-world reconciliation becomes **missing**, not an
+invented death or rescue. The operation can resolve with those losses rather
+than becoming permanently blocked. Completed earlier rescues remain historical
+facts if a companion is lost later. Narrative trust is committed once when a
+proved chapter is archived; restarting an unfinished encounter cannot farm it.
 
-| Arc | Present component scope | Required later gameplay integrations |
-|---|---|---|
-| The First Gates | Four era introductions, neutral fallback, awakening observation, voluntary investigation and cautious/direct approach dialogue. | Real contextual NPC conversations and organization-specific introductions. |
-| The Architect | Initial temple and later return kept separate; native System/decline and trial receipts; private guidance. | Full encounter staging, original scene animation and native rendered playthrough. |
-| Abnormal Gates | Authored rescue/survey and publication choices. | Genuine anomalous/Red Gate events, missing-team evidence, rescue, relationships and news. |
-| The Forgotten Realms | Authored research/exploration paths. | Real locations, discoverable artifacts, research transactions and supported ownership consequences. |
-| National Catastrophes | Authored raid/evacuation/relief paths. | Actual crises, autonomous outcomes, evacuation, casualties, reconstruction and public history. |
-| The Dimensional War | Authored faction/negotiation/independence paths. | Faction identities, reasons to act, diplomacy, territory and real battle resolution. |
-| Beyond Divinity | Authored post-conflict choices and endings contract. | Genuine Authority/God qualification, supported trials and consequences from the owning progression systems. |
+## Progression, retry and replay
 
-The new dialogue is original and uses a journal/narrator rather than inventing
-a named NPC who may not exist in the saved world. Future original character
-arcs should bind real persisted NPC identities, memories, relationships and
-availability. A dead or absent character must not deliver an unsupported live
-conversation.
+The quest phases are `READY`, `ACTIVE`, `WITHDRAWN`, `CLEARED` and `ENDED`.
+`START` allocates a personal room and an empty expedition record. `ENTER`
+checks current prerequisites and safe return conditions before constructing or
+resuming the operation. Choice actions are offered only at their authored
+chapter and lock when committed.
 
-No mandatory long puzzle chain is introduced. Future temple presentation can
-use exploration, combat, clear survival instructions and optional investigation
-without replacing the native encounter's mechanics.
+Every attempt registers the real hostile UUIDs and relevant companion UUIDs.
+Only an observed death of registered opposition, a validated physical relay
+interaction, or a proved living extraction changes objective evidence. Repeated
+observations are idempotent. Missing/deleted hostile entities interrupt the
+operation; removal alone is not counted as victory.
 
-## Branching and consequence boundaries
+`CONTINUE` archives only an already `CLEARED` attempt. It cannot supply missing
+objectives. The seven chapter records must be contiguous and complete before
+`ENDED`. Finale choices change both requirements and the actual remaining
+structure: a sealed boundary, a contained observation window or a broken gate.
+Post-ending `ENTER` revisits that aftermath without replaying rewards or native
+temple decisions.
 
-In this first component, cautious versus direct approach changes the briefing
-and private journal. The selected approach is persistent. Deferring, reopening,
-pausing and resuming are also persisted. These are actual narrative choices,
-but they do not yet change NPC reputation, faction relationships, raid success,
-world events or rewards.
+`LEAVE` preserves observed progress. `ENTER` can resume the same withdrawn
+attempt; `RETRY` rebuilds only unfinished opposition in the player's own room.
+It retains named actor identities and permanent loss/missing states. Restarting
+an attempt removes its prior kill/site counters, so old events cannot complete
+the new attempt.
 
-Later consequential branches must call the existing owner of each operation.
-A conversation can request an eligible rescue or research contribution; only
-that operation's committed outcome can record success. An ending summarizes
-actual choices/outcomes. It must not force a war, remove independent NPC
-agency, guarantee a human victory, or shut down post-story simulation.
+`REPLAY_PREVIOUS` cycles through archived chapter briefings, newest first.
+`REPLAY_CURRENT` restores the present scene. Replay selection is ephemeral:
+there is no state revision, chapter, actor, history or reward mutation. Archived
+narration has no present-day actor anchors, and entering an operation, making a
+real choice, advancing, talking to a real actor, or disconnecting clears the
+selector. Listening, skipping, muting or cinematic completion is never evidence
+for an objective.
 
-Story replay and skipped/muted dialogue are presentation only. They cannot
-replay rewards or complete an encounter. Voice availability, animation
-completion and subtitles must never be used as achievement evidence.
+## Save, rejoin, death and safe return
 
-## Public API
+The quest ledger is a native persistent player attachment with copy-on-death
+semantics. A separate return attachment is written **before** any cross-world
+entry. It contains the actual owner, dimension, safe position and orientation.
+Returning validates collision, liquids, solid support, build limits and the
+world border. If the old position is no longer usable, a bounded safe search
+near the normal world spawn is used. A failed safety search retains the return
+record for another attempt.
 
-Package: com.huntersandgates.story.campaign
+Leaving, disconnecting and actual player death withdraw the active attempt.
+Login restores safe external placement before manual resumption. Native
+respawn outside the story realm is respected; story recovery does not drag a
+respawned player away from their native spawn or refund native death costs.
+Per-player chunk tickets are released on exit/disconnect and re-established on
+entry. A short loaded-world settling period precedes missing-entity decisions.
 
-- CampaignState: immutable version-1 state; canonical era context, enablement,
-  investigation choice, approach, bounded native receipts and recent journal.
-- CampaignRules.start(state, authoritativeEraId, worldDay): opt into or resume
-  the journal. An empty era ID means unknown authoritative history.
-- CampaignRules.bindEra(...): fill unknown context once from real history.
-- CampaignRules.setEnabled(...): pause/resume; paused journals ignore
-  observations and choices.
-- CampaignRules.choose(...): ACCEPT, DEFER, REOPEN, CAUTIOUS, BOLD. These mutate
-  only the journal and never stand in for native System acceptance.
-- CampaignRules.observe(state, Observation): trusted server-only native
-  evidence. Never construct observations from client "complete" packets.
-- CampaignCodec.read(raw): Optional.empty for unknown, malformed, oversized or
-  semantically invalid saved content. The attachment owner must preserve those
-  raw bytes, refuse mutation and show an unavailable state.
-- CampaignCodec.write(state): bounded serialization of validated state.
-- CampaignCatalog.introduction(eraId), currentScene(state),
-  nextObjective(state), journalText(state, entry), arcs(): narrative projection.
+Emergency escape does not depend on being able to decode the quest ledger.
+Unreadable quest data still permits `LEAVE`; the native command integration
+also supplies a direct escape route. Unknown or malformed quest/return/room
+ownership records are preserved verbatim and are never silently reset.
 
-Milestones are AWAKENED, ORDINARY_GATE_ENTERED, ORDINARY_GATE_CLEARED,
-CARTENON_GATE_DISCOVERED, CARTENON_TEMPLE_ENTERED, NATIVE_SYSTEM_OBSERVED,
-NATIVE_SYSTEM_DECLINED, RETURN_TEMPLE_ENTERED and RETURN_TEMPLE_CLEARED.
+The original Lead journal is still version 1 with at most one receipt per
+milestone and the latest 32 narrative entries. Its codec accepts at most 32,000
+characters. The independent quest codec accepts at most 48,000 characters,
+seven chapter records, three named actors and twelve registered hostile UUIDs
+per attempt. Both codecs reject unknown schemas/fields/enums, duplicate keys,
+coerced types, fractional integer fields, overflow and unbounded nesting.
+A foreign player's quest payload is rejected by its saved owner UUID.
 
-Ordinary raid entry/clear milestones require an actual supported live
-observation. NATIVE_SNAPSHOT cannot claim those historical outcomes. Other
-supported snapshots record what the native state proves at observation time.
-Their worldDay is the observation day, not an invented original event date.
+The shared room SavedData maps at most 4,096 player UUIDs to unique dense room
+slots. UUID hash collisions cannot allocate the same room. An unknown/corrupt
+allocation map is quarantined intact. Terrain writes are restricted to the
+allocated 45-by-45-by-14 volume in the dedicated story dimension. The ordinary
+world is never used as a quest construction site.
 
-Receipt source IDs are stable bounded strings from authoritative server
-adapters. Player attachment ownership and authenticated network identity remain
-the integration's responsibility. The core API is not itself an authorization
-boundary for arbitrary callers.
+## Integration API
 
-## Persistence and bounded work
+`com.huntersandgates.story.campaign` retains the pure Lead journal API:
+`CampaignState`, `CampaignRules`, `CampaignCodec` and `CampaignCatalog`.
+`CampaignRules.observe` accepts trusted server observations; it is not an
+arbitrary-client completion boundary. Snapshot receipts report what native
+records prove on the observation day, never an invented original event date.
 
-The journal is opt-in. Its immutable lists contain at most one receipt per
-milestone and the latest 32 narrative entries. Repeated observation/reconnect
-does not duplicate a receipt or change its first provenance. Trimming recent
-display history never drops milestone evidence or the persistent chosen
-approach/invitation state.
+`com.huntersandgates.story.quest` supplies:
 
-The codec bounds input to 32,000 characters, nesting depth, object fields and
-array entries. It rejects duplicate keys, unknown fields, numeric overflow,
-fractional integer fields, coerced boolean/string types, unknown schema and
-unknown enum values. Invalid bytes are not replaced by an empty journal.
-Only a literal empty attachment means new state.
+- `QuestProgress`: immutable version-1 state, bounded identities/evidence,
+  authored decisions and validated transition rules.
+- `QuestCodec.read(raw, owner)` / `write(state)`: strict serialization. Only a
+  literally empty raw attachment means a new state.
+- `CampaignQuestCatalog.chapters()` and `scenes()`: the actual operation
+  definitions and complete stable-ID narrator/actor/ending speech catalogue.
+- `CampaignQuestService.ATTACHMENTS`: registration of quest and safe-return
+  attachments on the mod bus.
+- `CampaignQuestService.view(ServerPlayer)`: private immutable presentation of
+  the owning player's real state, objectives, choices, history and current
+  scene.
+- `CampaignQuestService.act(ServerPlayer, expectedRevision, actionId)`:
+  owning-thread, authenticated-player, rate-limited actions. There is no
+  client-complete, submit-kill, submit-rescue or grant-power action.
+- `CampaignQuestService.sceneActors(ServerPlayer)`: at most four living actual
+  owned actor UUIDs in the player's current level, near and visible. Archive
+  replay returns none.
+- `CampaignQuestService.progress(ServerPlayer)`: a read-only optional decoded
+  ledger for private integration and explicit test assertions.
 
-The journal records historical facts. A previously observed Gate, trial
-presence or System state is not a substitute for a fresh availability check.
-The native route projection must make that current distinction.
+The root journal/network registers the service event handlers and attachments,
+projects private state, authenticates requests and exposes dynamic options.
+The native temple adapter continues to own native selection/recovery checks.
+The voice/cinematic code consumes scene projection; it never supplies gameplay
+completion evidence.
 
-## Required acceptance
+## Verification and acceptance boundaries
 
-The included pure tests cover all four starting contexts; one-time era binding;
-journal choices versus native selection; recoverable journal deferral versus
-terminal native decline; imported System ownership without fabricated clears;
-snapshot provenance; distinct return-trial completion; replay/save round trips;
-pause/resume; bounded history; immutable collections; invalid saved state;
-strict JSON types/duplicates/unknown fields; and the catalogue's pending scope.
+The new pure suite contains 15 passing targeted tests at initial component
+verification. It exercises all twelve route/faction/ending combinations,
+contiguous complete histories, rejected fake evidence, replayed deaths,
+pause/resume, initial System versus later-return/decline receipts, living
+escort requirements, persistent loss versus missing identity, immutable prior
+rescues, retry trust protection, and strict corrupt/foreign-save rejection.
+The existing era/journal suite remains independent.
 
-Before release, verify the consumer with actual native state and rendered
-client screens. Include a fresh unawakened player, an already awakened player,
-a returning System player, a permitted and an unauthorized Gate, a disappeared
-Gate, initial temple entry and decision, a native declined path, later
-return-trial eligibility/entry/clear, pause/resume, malformed attachment
-preservation, real save/rejoin and voice-disabled operation. Existing native
-rank, power family, money and System ownership must remain unchanged by
-journal choices and replay.
+Native GameTests exercise actual spawned opposition and death events, physical
+near/remote relay interaction, native player serialization, safe external
+return, corrupt-record escape, actual native death/respawn and attempt
+resumption, initial-System early access, native Hunter rig/UUID/voice retention,
+removal of follow-owner teleport behavior, walking extraction, and archive
+replay without progress mutation. These fixtures use explicit test damage and
+movement; they do not claim a human balance playthrough or a fully rendered
+acceptance pass merely because the code compiles.
 
-The root design constraints remain the repository's
-[Phase 3.16/3.17 roadmap](ROADMAP.md). Runtime acceptance of the original starting
-world and independent world-history systems is separate from this component.
+The consolidated [story verification receipt](evidence/story-era-voice/verification.json)
+records the current combined build, native and rendered results. Those evidence
+classes remain separate. The remaining release gates include the actual
+starting-era/temple routes, entry/exit and real save/rejoin, visible objective
+and actor presentation, audible dialogue/subtitles and skip/mute/cancellation,
+all three aftermaths, native progression preservation, and normal-game combat
+balance. The source contract is [ROADMAP 3.16/3.17](ROADMAP.md); broader public
+world-history acceptance remains owned by that simulation.

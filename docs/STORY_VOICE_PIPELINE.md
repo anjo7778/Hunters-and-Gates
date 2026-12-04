@@ -1,94 +1,128 @@
-# Story voice and subtitles
+# Story speech, subtitles and original music
 
-## Scope and honest status
+## Delivered audio
 
-This source adds private story-line playback, readable subtitles, persistent client volume preferences, and a bounded presentation queue. It supplies a stable NPC voice-assignment save contract and deterministic content keys for a future speech cache. It does not install Piper, download voice models, create a synthetic voice cast, or claim all city NPC conversations are voiced.
+The story now includes **65 original English dialogue recordings across 27 scenes**, totaling **397.642 seconds**. These are actual mono 24 kHz Vorbis files, with streamed sound events, an exported script, and a measured manifest. They cover the four starting-era introductions, the existing progression journal and all approach variants, seven expedition chapter briefings, three endings, and six lines spoken through interactions with the actual Mara, Ivo and Sera actors.
 
-The first playback implementation uses optional sound events already present in a player's loaded resource packs. An authored line without a matching recording is presented as text. Muting, unavailable clips, skipping a scene, and closing the journal do not grant, remove, or block server-side story progression.
+The recordings were produced offline with two released neural voice models, LJSpeech and Norman, with profile-specific pacing and pitch. The packaged delivery needs no Python, model, account, paid service or internet connection. Its 65 OGG files occupy 2,807,747 bytes. The four used role profiles are narrator (58 lines), System (one), association (two), and expedition lead (four). The catalog also reserves an Architect profile, which does not impersonate the dependency's native Architect.
 
-The eight production voice classes, including the native client adapter, compiled with JDK 21 against the cached mapped Minecraft 1.21.1 / NeoForge 21.1.259 classes. All 22 focused VoiceRulesTest JUnit tests passed with no skips. The combined story sources and actual journal screen/theme sources also compile against the cached native classes and baseline addon classes. These focused checks are not the full addon build or a native Minecraft launch. The exact combined branch must still demonstrate correct private audio, UI layout, cancellation, volume persistence, and coexistence with the installed cinematic engine in Minecraft.
+Three original instrumental synth loops accompany the owned expedition presentation:
 
-## Existing dependency ownership
+| Sound event | Title and style | Length |
+| --- | --- | --- |
+| `huntersgates:story.music.exploration` | An Open Road — quiet pads and glass-like plucked melody | 24.0 seconds |
+| `huntersgates:story.music.danger` | At the Boundary — restrained low pulse and unresolved harmony | 19.2 seconds |
+| `huntersgates:story.music.resolution` | The Return Path — warm pads and a bell response | 24.0 seconds |
 
-The pinned slrdungeons-0.34.1-beta.jar was inspected during this work. It already contains Architect/Statue dialogue, English/French System acquisition and activation clips, narrative playback, music, and Architect cinematics. Examples of existing resource IDs are slrdungeons:system_voice_acquired_en and slrdungeons:system_voice_activated_en, with corresponding _fr variants.
+The original score, oscillator synthesis, envelopes, panning and circular delay are in `tools/story_music_production.py`. These stereo 24 kHz Vorbis loops contain no borrowed samples or soundtrack material. Their manifest records notes, tempo, exact length, audio hash, levels and decoded loop-boundary measurements. The owned story director selects and fades these cues; the native dungeon keeps its own music and cinematic lifecycle.
 
-Those installed resources and native cinematic owners remain in their own mod. This change does not copy audio out of that dependency, infer redistribution permission, replace a cinematic camera, or replay acquisition audio merely because someone opens a journal. A dependency's later Architect return trial must not be mistaken for the player's initial acquisition scene.
+Technical verification decoded every recording and loop, checked exact content/resource/hash coverage, measured duration, and rejected silent or clipped speech. Music checks also measure the decoded loop seam. These are technical acceptance results; they do not constitute a human performance, pronunciation or listening review.
 
-## Integration API
+## Playback and client controls
 
-StoryClient calls StoryVoiceClient.register() during client login. Registration is idempotent, and logout clears playback without adding duplicate listeners on the next connection. This class must remain client-only and must not be loaded on a dedicated server.
+`StoryClient` registers `StoryVoiceClient` at client login. Registration is idempotent. Dedicated-server code must not load the client adapter. New installations enable packaged story audio; a previously stored user preference remains authoritative. Full subtitles are always available, including when audio is muted, missing, unsupported or still preparing.
 
-Explicit journal playback calls:
+Explicit line playback uses:
 
-    StoryVoiceClient.playPrivate(
-        "huntersgates:opening", "line_1", playbackRevision,
-        "Expedition leader", localizedLine,
-        "huntersgates:expedition_lead", optionalSoundId);
+```java
+StoryVoiceClient.playPrivate(sceneId, lineId, playbackRevision,
+        speakerName, exactSubtitle, "huntersgates:narrator",
+        "huntersgates:story." + sceneId + "." + lineId);
+```
 
-Use an empty optionalSoundId for an unrecorded line. A new explicit replay or next-line selection should increase playbackRevision for that scene. A duplicate scene/line/revision is intentionally suppressed. Refreshing the journal or receiving a status update must not trigger playback.
+A replay or next-line action increments the scene's local playback revision. Refreshing a journal, receiving a progress reply or reconnecting does not start speech. The stable event ID lets a resource pack replace a recording without changing server code. Distinct approach texts have distinct `_bold`, `_cautious` and `_undecided` line IDs.
 
-Optional recordings currently share the line's text-derived playback window, clamped to 120–800 client ticks (normally 6–40 seconds). The adapter stops its audio instance when that window ends, so longer clips can be cut short. Production voice acceptance must check each recording against that timing; this implementation does not read explicit recording-duration metadata.
+`VoiceAssetIndex` matches the exact subtitle SHA-256 and profile against the bundled manifest before selecting an indexed recording. A changed script does not play an older mismatched line. It supplies measured clip lengths with a short presentation margin. The previous 6–40 second text-only cutoff is removed for recorded speech: the adapter also observes its own native `SoundManager` instance and retains a cue while that instance plays. This supports longer replacement clips and remains bounded by a three-minute watchdog. A silent/text-only line retains its finite reading duration.
 
-Call cancelScene(sceneId) when the story screen closes or a scene is skipped. clear() cancels all of this adapter's speech. Disconnects, world changes, and a changed local player identity also clear playback. Only this adapter's own SoundInstance is stopped; native music, other dialogue, and sound effects remain under their existing owners.
+`cancelScene(sceneId)` and `clear()` stop owned speech and pending local synthesis immediately. World changes, disconnects and a changed local player identity clear the state. The native handoff cancels this presentation before the installed dungeon cinematic takes ownership. The adapter never calls a global stop-all, broadcasts dialogue, awards progress or controls a camera.
 
-currentSubtitle() exposes the speaker, exact subtitle text, selected sound ID if present, and resolution status. Story screens render their own text. The adapter renders a paged in-world subtitle panel only when no screen is open and the HUD is visible.
+The sound is client-local, relative and nonpositional. Minecraft's `VOICE` category and the selected application-channel multiplier both apply. The available channels are `DIALOGUE`, `SYSTEM`, `BROADCAST` and `COMBAT`; this adapter currently dispatches private speech only. System cues require exactly one private recipient. Story screens draw their own speaker and text; the voice adapter draws a paged subtitle panel only when no screen is open and the HUD is visible.
 
-Private audio uses a client-local SoundInstance with no attenuation and relative coordinates. It is not emitted through Level.playSound or broadcast to surrounding players. The native VOICE sound category and this adapter's per-channel multiplier both apply. Full dialogue text is independent of the player's Minecraft sound-subtitle toggle.
+The following public probes let a cinematic director and client acceptance fixture observe actual ownership:
 
-## Cue and queue rules
+- `durationTicks(soundId, subtitle)` returns the reading/measured recording duration.
+- `isPlayingAudio()` observes the owned native sound instance.
+- `isPreparingAudio()` covers a bounded optional local synthesis request, including completion awaiting consumption by the client thread.
+- `playback()` exposes scene, line, revision, resolution status, selected sound identity, recording duration, elapsed audio ticks, current native activity and whether native activity has been observed.
+- `currentSubtitle()` exposes the exact speaker/text and resolution state.
 
-VoiceCue is an immutable, bounded presentation record. It includes scene/line/revision identity, speaker and subtitle, locale, voice profile, optional resource ID, explicit recipients, channel, priority, expiration, reading duration, and interruption permission.
+The director waits for both preparation and actual owned playback when necessary. Audio settings use `isAudioEnabled()`, `setAudioEnabled`, `volume(channel)` and `setVolume`. Preferences are in the normal config directory at `huntersgates-story-voice.properties`, with finite gains from zero to one. Writes use a temporary file and atomic replacement when supported. These preferences contain no player or world identity. Muting stops audio while retaining text; a nonzero gain change applies to the next line.
 
-The four channels are DIALOGUE, SYSTEM, BROADCAST, and COMBAT. These are application-level multipliers, not newly registered vanilla SoundSource enum members. SYSTEM requires a PRIVATE audience with exactly one recipient. PARTY and NEARBY are contracts for future dispatchers; their recipient sets must already have been resolved by the server. This native adapter currently exposes private playback only.
+## Persistent native NPC voices
 
-VoicePlaybackQueue limits pending work to 16 lines by default, remembered line identities to 256, and remembered scene revisions to 64. Admission checks the recipient before changing state. Repeated identities, old scene revisions, and expired lines are rejected. Capacity rejection does not consume a line identity, so a later retry can succeed. A newer revision replaces the old version of the same scene; higher-priority speech can interrupt an interruptible active line.
+`NativeNpcVoices.bind(Entity, Collection<String>)` explicitly binds a real server-side living entity, including native SLR `HunterEntity` and ordinary `Villager`, to one approved profile. Players are excluded. The selected ID, schema and actual native UUID are stored in the entity's own persistent NBT and survive normal entity serialization. An existing record is retained even if candidates or catalog order change. A mismatched UUID, malformed record or future schema is left intact and does not produce speech. An unknown but well-formed old profile remains saved and falls back to text.
 
-Cancelled identities remain remembered until their bounded history expires, preventing delayed packets from restarting the same line. Nothing in the queue changes gameplay or reports a successful objective.
+`CampaignQuestService` calls this adapter after successfully adding actual expedition actors and when resuming those actors. Interaction dialogue is formed only from the real living actor in the player's owned room; the display speaker name comes from that entity and the profile comes from `NativeNpcVoices.profile`. Fixed role candidates match the packaged recordings. This wires the three original expedition actors; it does not claim that every pre-existing city NPC conversation has acquired a recorded performance.
 
-## Stable voice identities and cache contract
+`VoiceAssignments` retains the pure deterministic selection/save contract. `VoiceCacheKey` includes profile, provider, model identity, engine/recipe version, locale and normalized spoken text in length-prefixed SHA-256 input. Punctuation changes affect the key; equivalent Unicode and language-tag forms normalize consistently.
 
-VoiceCatalog describes identities and provider/model/version references. The five initial profile IDs are:
+## Optional local dynamic speech — implemented, default off
 
-- huntersgates:narrator
-- huntersgates:system
-- huntersgates:architect
-- huntersgates:expedition_lead
-- huntersgates:association
+A line without a matching recording can now be synthesized locally after the client owner explicitly configures a compatible Python/Piper installation and licensed model. This is an executable adapter, not a placeholder provider declaration. `LocalPiperSpeech` runs a bounded subprocess, validates its actual WAV output, publishes completed cache entries, and `LocalSpeechSound` supplies PCM through NeoForge's `SoundInstance.getStream` hook. Native `SoundManager` playback, voice gain, interruption and subtitle fallback remain the same as packaged clips. No resource-pack reload or separate audio mixer is needed.
 
-These are routing identities; they are not five newly generated recordings. Resource existence is checked separately. The journal projects stable sound IDs of the form huntersgates:story.SCENE.LINE, so a matching resource pack can supply recordings without changing server code. The narrator/system labels in the authored catalog are mapped to namespaced profile IDs during projection.
+The wrapper is loaded from the mod's trusted classpath at `huntersgates/local_piper.py`, never from a server-supplied resource pack. Interpreter and model paths come only from the client's local configuration; scene packets supply bounded text and profile IDs. Commands use separate process arguments and stdin, with no shell. No code downloads an engine or model, contacts a speech service, or falls back to a paid provider.
 
-VoiceAssignments assigns a profile from a sorted candidate set using the world seed and NPC UUID, then retains the chosen ID. Its immutable snapshot/restore contract is ready for the owning NPC save domain to persist. Adding a profile, changing a name, changing candidate order, or removing an old profile must not reroll an existing assignment. Unknown restored IDs remain intact and resolve to subtitles if unavailable. The assignment ledger is not yet connected to native NPC save data; current journal dialogue uses explicit voice-role profiles.
+Create `config/huntersgates-local-voice.properties` with local absolute paths, then reconnect:
 
-VoiceCacheKey includes provider, model, version, profile identity and locale, requested locale, and normalized spoken text in length-prefixed SHA-256 input. Unicode normalization and equivalent language-tag spellings are canonicalized; punctuation and meaningful whitespace remain significant. This is a content key contract, not an implemented runtime TTS cache. A future cache must also bound storage, commit completed files atomically, cancel expired requests, and version any speaking parameters or pronunciation dictionaries.
+```properties
+enabled=true
+python=/absolute/path/to/python
+pythonPath=/absolute/path/to/optional/isolated/site-packages
+model=/absolute/path/to/reviewed-voice.onnx
+locale=en-US
+# Optional role overrides; each model needs its adjacent .onnx.json file.
+# model.expedition_lead=/absolute/path/to/another-reviewed-voice.onnx
+# model.association=/absolute/path/to/another-reviewed-voice.onnx
+```
 
-## Client controls
+Omit `pythonPath` when Piper is already installed in that interpreter's environment. The tested compatibility target is **piper-tts 1.3.0**. The wrapper checks that version and otherwise keeps the line as subtitles. The renderer and its model are user-provided dependencies and are not bundled into the game mod. Review the exact model's provenance and license when selecting an alternative. The configured language must match the line's requested locale; packaged English coverage is unchanged by this option.
 
-StoryVoiceClient exposes isAudioEnabled() (also audioEnabled()), setAudioEnabled(boolean), volume(channel), and setVolume(channel, value). Audio defaults to disabled, with subtitles available. No world or player identity is persisted in these client preferences. Settings are stored in the user's normal config directory as huntersgates-story-voice.properties. Values must be finite and between 0 and 1. Loading a missing or malformed setting retains a usable default.
+The subprocess has one worker, at most three outstanding jobs, two ONNX inference threads and a 30-second deadline. WAV acceptance requires nonsilent mono PCM16, a sample rate from 8–48 kHz, no more than 90 seconds, and a bounded file size. Completed output is streamed through native Minecraft audio; malformed, missing, failed or expired output stays readable as text. Closing or skipping cancels outstanding work, kills an active owned process, and prevents its later result from restarting the line.
 
-Muting stops the currently playing owned clip while keeping subtitle text. Nonzero gain changes apply to the next line. Settings writes use a temporary file and atomic replacement when supported. A settings I/O failure leaves gameplay operational.
+The cache is confined to `huntersgates-voice-cache` in the client game directory, at most 32 completed WAV entries and 64 MiB. A content key incorporates hashes of the exact model bytes, model config and renderer script in addition to profile/locale/text/version. Completed entries are committed atomically when supported; invalid cached PCM is regenerated. There is no saved player/world assignment in this audio cache.
 
-## Optional future local synthesis
+Both offline production and the optional runtime wrapper set Microsoft's documented `ORT_DISABLE_TELEMETRY=1` **before importing ONNX Runtime**, and also disable telemetry through its API. This prevents creation of the 1DS uploader, telemetry events and persistent device identifier in the reviewed ONNX build. The subprocess receives a minimal environment with these settings and bounded numerical-library thread counts.
 
-The maintained Piper engine is OHF-Voice/piper1-gpl; the earlier rhasspy/piper repository is archived and redirects development. Current Piper documentation identifies its engine as GPL-3.0-or-later and distinguishes engine licensing from voice-model provenance. A selected voice needs its exact MODEL_CARD and training lineage reviewed; engine availability alone grants no blanket redistribution rights.
+## Audio source and reproduction records
 
-Piper's documented CLI/Python API emits WAV/PCM. Minecraft's documented resource sound path expects OGG. A future local adapter therefore needs an implemented PCM audio stream or conversion/cache path, asynchronous bounded work, and actual playback/performance acceptance. Declaring a provider named piper currently returns UNSUPPORTED_PROVIDER. No external process, network call, model download, or cloud fallback is launched.
+The script in `assets/huntersgates/sounds/story/script.json` is exported from the actual Java catalogs by `tools/StoryVoiceExport.java`, including finite branch variants and `CampaignQuestCatalog.scenes()`. It does not duplicate a manually maintained screenplay. `VoiceAssetsTest` independently checks the packaged recordings against the actual catalog states, making an unrecorded text edit fail the coverage test.
 
-A production voice pass can use original recordings, properly licensed generated recordings, or an approved local model. There is no paid runtime dependency. Current ElevenLabs billing documentation distinguishes paid commercial output rights from free noncommercial use with attribution; this change neither acquires a plan nor assumes rights to a particular voice.
+`tools/story_voice_production.py` verifies the exact approved model/config hashes before producing mono OGG. It records model identity, role direction, engine version, text hash, file hash, duration and decoded level measurements. Production uses a post-resample limiter to leave Vorbis decoding headroom. Incremental reuse requires the same script, profile, model, direction and production recipe. Existing unrelated sound events remain unchanged.
 
-Lip synchronization and adaptive music are separate presentation work. Accurate lip synchronization needs compatible facial rigs and timing data. Native dungeon cinematics/music already present in dependencies should retain their own lifecycle.
+To verify the committed assets without a model or Piper installation:
+
+```sh
+python tools/story_voice_production.py --verify
+python tools/story_music_production.py --verify
+```
+
+Verification requires FFmpeg/ffprobe. Reproduction additionally requires the reviewed local model bytes and isolated Piper environment:
+
+```sh
+python tools/story_voice_production.py --script exported-script.json \
+  --model-dir /absolute/model-directory --runtime /absolute/python-packages
+python tools/story_music_production.py
+```
+
+Speech was produced with Piper 1.3.0 / ONNX Runtime 1.32.0 and FFmpeg 7.1.5. Music uses original NumPy oscillator synthesis and FFmpeg Vorbis encoding. The exact model sources/hashes and attribution are in the bundled `sounds/story/NOTICE.md` and machine-readable manifest. Only generated recordings and original production code are included; the engine and ONNX model files are external production dependencies.
+
+## Verification boundaries
+
+The focused Java acceptance suite currently has **31 passing tests with no skips**: cue audience/queue rules, stable identities/cache keys, full authored-script/audio coverage, asset hash/event integrity, measured durations, preservation past the former cutoff, skip/watchdog behavior, validated PCM parsing and default-off local configuration.
+
+The native voice/client classes compile against Minecraft 1.21.1 / NeoForge 21.1.259. `StoryVoiceGameTests` adds actual HunterEntity and Villager save/reload, wrong-UUID rejection and future/unknown-record preservation checks for the combined native test run.
+
+A real Java-to-Piper integration invocation generated a new 5.828-second, 22,050 Hz PCM phrase, decoded it with the production validator, hit the completed cache on the next request, and verified pending cancellation. `tools/VerifyLocalSpeech.java` reproduces that check with explicitly supplied local settings/cache paths. This proves actual local synthesis and cache/cancellation; rendered client acceptance separately verifies native sound activity, PCM streaming, skip/mute, journal layout and cinematic coexistence. The test evidence must retain that distinction.
 
 ## Primary references
 
-Checked 2026-12-03:
+Verified 2026-12-03:
 
-- [NeoForge 1.21.1 sound registration and playback](https://docs.neoforged.net/docs/1.21.1/resources/client/sounds/) — OGG resources, mono positional attenuation, sound-event definitions, long-clip streaming, and local versus broadcast playback.
-- [Archived Piper repository README](https://github.com/rhasspy/piper/blob/master/README.md) — development moved to OHF-Voice.
-- [Piper voice licensing](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md) — engine license and distinct voice-model provenance/redistribution considerations.
-- [Piper Python API](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_PYTHON.md) — WAV synthesis and current piper_tts module naming.
-- [Piper CLI](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/CLI.md) — WAV output and repeated model-loading cost.
-- [ElevenLabs billing and output license distinctions](https://elevenlabs.io/docs/overview/administration/billing) — paid/free output usage distinctions.
-- [ElevenLabs terms](https://elevenlabs.io/terms-of-use) — service and output terms.
-
-## Required acceptance before claiming a full voice feature
-
-The focused tests cover audience rejection, immutable recipients, duplicate suppression, scene cancellation and revision replacement, priority, capacity, expiration, clock changes, overflow, stable save/restore identities, content keys, mute/missing-clip fallback, and unsupported providers. The native adapter must additionally be checked in Minecraft with an actual matching clip, a missing clip, volume changes and reload, explicit scene skip/close, disconnect/rejoin, and the existing native cinematic running. No helper test substitutes for those client checks.
+- [NeoForge 1.21.1 sounds](https://docs.neoforged.net/docs/1.21.1/resources/client/sounds/) — resource sound definitions, OGG, streaming, positional and local playback.
+- [NeoForge 1.21.1 SoundInstance patch](https://github.com/neoforged/NeoForge/blob/1.21.1/patches/net/minecraft/client/resources/sounds/SoundInstance.java.patch) — native custom audio-stream hook; the exact mapped dependency was also inspected and compiled.
+- [Bryce Beattie's original Piper model releases](https://brycebeattie.com/files/tts/) — LJSpeech high and Norman release descriptions, trained-from-scratch provenance and the author's public-domain declaration.
+- [LJ Speech dataset](https://keithito.com/LJ-Speech-Dataset/) — source recording/text/alignment provenance and public-domain declaration.
+- [Piper licensing](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md) — GPL-3.0-or-later engine and separate model/training-lineage review.
+- [Piper 1.3.0 release](https://github.com/OHF-Voice/piper1-gpl/releases/tag/v1.3.0) — the compatibility version used here.
+- [ONNX Runtime privacy and disabling telemetry](https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md) — early environment switch and uploader/device-identity behavior.
+- [ONNX Runtime Python API](https://onnxruntime.ai/docs/api/python/api_summary.html) — session/thread settings and `disable_telemetry_events()`.

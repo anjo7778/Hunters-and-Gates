@@ -77,6 +77,81 @@ public final class NativeSocietyServicesGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 80)
+    public static void combinedSocietyEnvelopeRetainsBothLegacyDomainsAndRejectsAmbiguity(GameTestHelper helper) throws Exception {
+        var data = new HunterSocietySavedData();
+        var owner = (SocietyServicesCarrier)(Object)data;
+        var state = new SocietyServicesState();
+        owner.hg$setServices(state);
+        UUID hunter = new UUID(317,710), guild = new UUID(317,711);
+        state.autonomousSummits(true);
+        state.autonomousTactics(true);
+        var ledger=state.raidDebriefs();
+        helper.assertTrue(ledger.record(hunter,guild,5,4,
+                com.huntersandgates.society.raid.RaidDebriefLedger.Outcome.SUCCESS,
+                new com.huntersandgates.society.raid.RaidDebriefLedger.Counters(3,2,1),
+                new com.huntersandgates.society.raid.RaidDebriefLedger.Counters(4,3,1),
+                com.huntersandgates.society.raid.RaidDebriefLedger.Condition.INJURED,60,2),
+                "Explicit committed debrief fixture");
+        var city=state.cityLife();
+        city.bind("a".repeat(64));
+        city.registerFacility("f/0/0/house/0","HOUSE",0,0,"1 Oak Way");
+        city.registerFacility("f/0/0/hospital/0","HOSPITAL",0,0,"2 Oak Way");
+        var transport=state.transport();
+        var route=new com.huntersandgates.transport.service.TransportState.Route(
+                "fixture/combined","f/0/0/house/0","f/0/0/hospital/0",
+                com.huntersandgates.transport.service.TransportState.Mode.WALK,0,32,0,2,1,
+                com.huntersandgates.transport.service.TransportState.ServiceStatus.READY,
+                "explicit_combined_save_fixture",java.util.List.of());
+        transport.register(route);
+        var registries=helper.getLevel().registryAccess();
+        var saved=data.save(new CompoundTag(),registries);
+        var envelope=saved.getCompound(SocietyServicesStorage.TAG_KEY);
+        helper.assertTrue(envelope.getInt("schema")==SocietyServicesStorage.SCHEMA&&
+                envelope.contains("raid_debriefs")&&envelope.contains("citylife")&&envelope.contains("transport"),
+                "Unified envelope retains every native owner");
+        var restored=((SocietyServicesCarrier)(Object)load(saved,registries)).hg$getServices();
+        helper.assertTrue(restored!=null&&restored.autonomousSummits()&&restored.autonomousTactics()&&
+                restored.policyRevision()==state.policyRevision()&&
+                java.util.Arrays.equals(restored.raidDebriefs().encode(),ledger.encode())&&
+                com.huntersandgates.citylife.CityLifeCodec.encode(restored.cityLife()).equals(
+                        com.huntersandgates.citylife.CityLifeCodec.encode(city))&&
+                com.huntersandgates.transport.service.TransportCodec.encode(restored.transport()).equals(
+                        com.huntersandgates.transport.service.TransportCodec.encode(transport)),
+                "Both native domains and their actual records survive one save/reload");
+
+        var founding=saved.copy();var a=founding.getCompound(SocietyServicesStorage.TAG_KEY);
+        a.putInt("schema",1);a.remove("citylife");a.remove("transport");
+        var oldFounding=((SocietyServicesCarrier)(Object)load(founding,registries)).hg$getServices();
+        helper.assertTrue(oldFounding!=null&&oldFounding.autonomousSummits()&&oldFounding.autonomousTactics()&&
+                java.util.Arrays.equals(oldFounding.raidDebriefs().encode(),ledger.encode())&&
+                oldFounding.cityLife().properties().isEmpty()&&oldFounding.transport().trips().isEmpty(),
+                "Original founding envelope migrates known settings and debriefs without inventing city data");
+
+        var cityOnly=saved.copy();var b=cityOnly.getCompound(SocietyServicesStorage.TAG_KEY);
+        b.putInt("schema",2);b.remove("autonomous_summits");b.remove("autonomous_tactics");b.remove("raid_debriefs");
+        var oldCity=((SocietyServicesCarrier)(Object)load(cityOnly,registries)).hg$getServices();
+        helper.assertTrue(oldCity!=null&&!oldCity.autonomousSummits()&&!oldCity.autonomousTactics()&&
+                oldCity.raidDebriefs().size()==0&&
+                com.huntersandgates.citylife.CityLifeCodec.encode(oldCity.cityLife()).equals(
+                        com.huntersandgates.citylife.CityLifeCodec.encode(city))&&
+                com.huntersandgates.transport.service.TransportCodec.encode(oldCity.transport()).equals(
+                        com.huntersandgates.transport.service.TransportCodec.encode(transport)),
+                "City schema migrates exact city and transport state without inventing debriefs");
+
+        var ambiguous=cityOnly.copy();ambiguous.getCompound(SocietyServicesStorage.TAG_KEY).putBoolean("autonomous_tactics",true);
+        assertPreserved(helper,ambiguous);
+        var malformed=saved.copy();malformed.getCompound(SocietyServicesStorage.TAG_KEY).putByte("autonomous_summits",(byte)2);
+        assertPreserved(helper,malformed);
+        var badDebrief=saved.copy();badDebrief.getCompound(SocietyServicesStorage.TAG_KEY).putByteArray("raid_debriefs",new byte[]{0});
+        assertPreserved(helper,badDebrief);
+        var missing=saved.copy();missing.getCompound(SocietyServicesStorage.TAG_KEY).remove("transport");
+        assertPreserved(helper,missing);
+        var unknown=saved.copy();unknown.getCompound(SocietyServicesStorage.TAG_KEY).putString("future_domain","retain");
+        assertPreserved(helper,unknown);
+        helper.succeed();
+    }
+
     private static void assertPreserved(GameTestHelper helper, CompoundTag input) throws Exception {
         var loaded = load(input, helper.getLevel().registryAccess());
         var carrier = (SocietyServicesCarrier) (Object) loaded;

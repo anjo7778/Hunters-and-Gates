@@ -1,0 +1,272 @@
+{
+  "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+  "source_tree": "7dc6e1f22b8a2721f1ed77666bf4b79f5f312d11",
+  "run_id": 47184678426,
+  "source_delta": {
+    "v2": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+    "v3": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+    "changed_path": "addon/src/gameTest/java/com/huntersandgates/test/SanctuarySignatureControls.java",
+    "old_blob": "8b297d18c73b2c14faf9933485e40fd61795be03",
+    "new_blob": "a7c9ac72af3fba3ee7cdd38194fbaee8a1162331",
+    "unchanged_non_tree_entries": 3785
+  },
+  "jobs": [
+    {
+      "id": 144533236680,
+      "name": "native-signature (without-society, true, gametest-without-society)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47184678426,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify exact source and existing strict native XML controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise original native sanctuary cases and focused signature controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain original XML and bounded diagnostic log on every outcome",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require exactly both original native cases with no skipped or failed cases",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 144533237139,
+      "name": "native-signature (society, false, gametest-world)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47184678426,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify exact source and existing strict native XML controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise original native sanctuary cases and focused signature controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain original XML and bounded diagnostic log on every outcome",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require exactly both original native cases with no skipped or failed cases",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15764053228,
+      "name": "phase6-sanctuary-signature-society-10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "size_in_bytes": 11139,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15764053228",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15764053228/zip",
+      "expired": false,
+      "created_at": "2026-12-03T19:28:14Z",
+      "expires_at": "2026-12-10T19:28:12Z",
+      "updated_at": "2026-12-03T19:28:14Z",
+      "digest": "sha256:85e3062b6f7e2afd1778f750a97a00063aa628a886924153708b4a3d7551c991",
+      "workflow_run": {
+        "id": 47184678426,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase6-sanctuary-signature-20261203",
+        "head_sha": "10b5bd0ca051075a0f93ffaab512216e3e5e438f"
+      }
+    },
+    {
+      "id": 15763958084,
+      "name": "phase6-sanctuary-signature-without-society-10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "size_in_bytes": 10587,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15763958084",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15763958084/zip",
+      "expired": false,
+      "created_at": "2026-12-03T19:27:34Z",
+      "expires_at": "2026-12-10T19:27:34Z",
+      "updated_at": "2026-12-03T19:27:34Z",
+      "digest": "sha256:764002b66d6482fda6b8cac21d16c75984a22708892252ea95915510c5264084",
+      "workflow_run": {
+        "id": 47184678426,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase6-sanctuary-signature-20261203",
+        "head_sha": "10b5bd0ca051075a0f93ffaab512216e3e5e438f"
+      }
+    }
+  ],
+  "prior_v2": {
+    "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+    "source_tree": "5745c206155a14701806e7ba53174bfd8fce4340",
+    "run_id": 47181320004,
+    "artifacts": [
+      {
+        "id": 15762679862,
+        "name": "phase6-sanctuary-signature-society-8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+        "size_in_bytes": 11382,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15762679862",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15762679862/zip",
+        "expired": false,
+        "created_at": "2026-12-03T19:08:51Z",
+        "expires_at": "2026-12-10T19:08:51Z",
+        "updated_at": "2026-12-03T19:08:51Z",
+        "digest": "sha256:f01a8869d0d300ecd3b17885a3a58d361dc0b4890ee1e915ae025b5b8e6654ec",
+        "workflow_run": {
+          "id": 47181320004,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-sanctuary-signature-20261203",
+          "head_sha": "8f5c572f203d55ceb8f030046310dc5db6b87b3a"
+        }
+      },
+      {
+        "id": 15762194820,
+        "name": "phase6-sanctuary-signature-without-society-8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+        "size_in_bytes": 11101,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15762194820",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15762194820/zip",
+        "expired": false,
+        "created_at": "2026-12-03T19:09:49Z",
+        "expires_at": "2026-12-10T19:09:48Z",
+        "updated_at": "2026-12-03T19:09:49Z",
+        "digest": "sha256:6dc88b5828c55585650d9f26c45c300f16278c512dbaea7db0c1f75d1d252794",
+        "workflow_run": {
+          "id": 47181320004,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-sanctuary-signature-20261203",
+          "head_sha": "8f5c572f203d55ceb8f030046310dc5db6b87b3a"
+        }
+      }
+    ],
+    "originals_checkpoint_blob": "1c0232539a524a8373dd4c18507621ebc905242f"
+  },
+  "independent_verification": {
+    "v3_profiles_passed": 2,
+    "expected_cases_per_profile": 2,
+    "source_hashes_per_profile_matched_to_exact_git_bytes": 9,
+    "original_compiled_hashes_per_profile_retained": 11,
+    "compiled_hashes_identical_across_profiles_by_class_name": true,
+    "v2_original_failures_per_profile": {
+      "expected": 2,
+      "passed": 1
+    },
+    "no_failed_prior_run_reclassified": true,
+    "scope": "Focused synchronous native components only; no full-suite, natural reconnect or release claim."
+  }
+}

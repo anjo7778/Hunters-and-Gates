@@ -70,6 +70,17 @@ public final class VoicePlaybackQueue {
         // Retain cancelled identities so delayed packets cannot restart the same line.
     }
 
+    /** Keep an actually playing owned clip alive, within the cue and hard playback bounds. */
+    public boolean retainPlaying(VoiceCue.Identity identity, long now, int remainingTicks) {
+        if (now < 0 || remainingTicks < 1 || remainingTicks > 40)
+            throw new IllegalArgumentException("Invalid audio playback observation");
+        if (active == null || !active.cue().identity().equals(identity) || now < active.startedTick()) return false;
+        long hardEnd = Math.min(active.cue().expiresAtTick(), VoiceCue.addTicks(active.startedTick(), VoiceCue.MAX_DURATION_TICKS));
+        long nextEnd = Math.min(hardEnd, VoiceCue.addTicks(now, remainingTicks));
+        if (nextEnd > active.endsTick()) active = new Active(active.cue(), active.startedTick(), nextEnd);
+        return nextEnd > now;
+    }
+
     public void clear() {
         pending.clear(); seen.clear(); revisions.clear(); active = null; lastTick = -1;
     }

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "status": "inactive_draft_awaiting_exact_addon_release_and_final_acceptance",
+  "version": "0.6.0-alpha.1",
+  "definition_base_commit": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+  "live_definition_unchanged": {
+    "manifest.json": "1f86c574bba07152a9eda5b335d28fe4bedb067676292d1157db4716e63a2820",
+    "pack.lock.json": "e9b562231c2ea1a9f47cf3f4e244ad0ca9662441f5e71723b794c9691d383f14"
+  },
+  "template_first_party_pending_fields": [
+    "first_party[0].size",
+    "first_party[0].sha256"
+  ],
+  "planned_artifacts": {
+    "curseforge": 9,
+    "external_runtime": 2,
+    "first_party": 1,
+    "total": 12
+  },
+  "provenance": {
+    "dependency_lock_sha256": "66ea0d707ac34550aa61af7342d27414627611a4a4d1d895db77d77b721861af",
+    "packlib_sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+    "patch_automobility_sha256": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b"
+  },
+  "runtime_archives_verified_locally": [
+    {
+      "name": "The Lost Cities",
+      "filename": "lostcities-1.21-8.4.8.jar",
+      "size": 1433676,
+      "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b",
+      "runtimeGroup": "cities",
+      "installed_archive_verified": true
+    },
+    {
+      "name": "Automobility",
+      "filename": "automobility-0.5.0.b+1.21.1-neoforge-hg1.jar",
+      "size": 1238327,
+      "sha256": "ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e",
+      "runtimeGroup": "transport",
+      "installed_archive_verified": true,
+      "source_archive_verified": true,
+      "exact_reviewed_transformation_verified": true,
+      "source_sha256": "06f66575d4451cf003ff44ab52cf0f825d0ced7f0b250bcb037f143115a0a1a5",
+      "source_size": 1238335
+    },
+    {
+      "name": "Minecraft Transit Railway",
+      "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+      "size": 110673298,
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "runtimeGroup": "transport",
+      "installed_archive_verified": true
+    },
+    {
+      "name": "Simple Planes",
+      "filename": "simpleplanes-1.21.1-5.3.9.jar",
+      "size": 904148,
+      "sha256": "7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1",
+      "runtimeGroup": "transport",
+      "installed_archive_verified": true
+    }
+  ],
+  "validation": {
+    "runtime_and_override_definition": "passed with first_party empty in a temporary validation copy",
+    "full_pending_template": "correctly rejected: Missing mod hash / size.",
+    "native_dependency_merge": "passed with exact same pinned runtime groups",
+    "downloads_performed": false,
+    "profile_modified": false,
+    "addon_release_verified": false,
+    "final_acceptance_verified": false
+  },
+  "studio": {
+    "minimum_version": "0.5.2",
+    "source_commit": "597ce243ebad10f3e7d4a1bfc654cb1532f4e937",
+    "release_tag": "v0.5.2",
+    "release_id": 465819729,
+    "release_url": "https://github.com/anjo7778/Minecraft-Test-Studio/releases/tag/v0.5.2",
+    "published_at_utc": "2026-12-02T04:35:21Z",
+    "published": true,
+    "latest_verified": true,
+    "immutable": true,
+    "merged_main_windows_run": 46809576434,
+    "published_release_run": 46810724607,
+    "published_release_run_url": "https://github.com/anjo7778/Minecraft-Test-Studio/actions/runs/46810724607",
+    "all_212_regressions_passed": true,
+    "tk_smoke_passed": true,
+    "packaged_application_self_test_passed": true,
+    "launcher_packaged_but_not_executed": true,
+    "internal_manifest_hashes_verified": 994,
+    "assets": [
+      {
+        "name": "Minecraft-Test-Studio-v0.5.2-windows-x64.zip",
+        "size": 12428271,
+        "digest": "sha256:65daf562b48ed8274472ea47856769e1d398cdfc1189901d61892e708a1fb8ad",
+        "browser_download_url": "https://github.com/anjo7778/Minecraft-Test-Studio/releases/download/v0.5.2/Minecraft-Test-Studio-v0.5.2-windows-x64.zip"
+      },
+      {
+        "name": "MinecraftTestStudioLauncher.exe",
+        "size": 12158165,
+        "digest": "sha256:5b1a1f26b408a1544b96f84c033c790449856dcbc7851afb0d1001bf68d22e60",
+        "browser_download_url": "https://github.com/anjo7778/Minecraft-Test-Studio/releases/download/v0.5.2/MinecraftTestStudioLauncher.exe"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 211,
+        "digest": "sha256:718c05e0f741e9b1117f82b1faff72b1e050074354ba489358dea2a6a05bfa55",
+        "browser_download_url": "https://github.com/anjo7778/Minecraft-Test-Studio/releases/download/v0.5.2/SHA256SUMS.txt"
+      }
+    ]
+  },
+  "promotion_paths": [
+    "manifest.json",
+    "pack.lock.json"
+  ],
+  "remaining_gates": [
+    "Reviewed final source with complete unit and native suites, including optional-runtime absence",
+    "Actual rendered ordinary/city/modern journeys, coastal ferry and independent generation evidence on final source",
+    "Published exact 0.6.0-alpha.1 addon JAR with matching release tag, size, SHA-256, sole mod identity/version and workflow receipt",
+    "Candidate installed-pack dedicated server compatibility",
+    "Windows published-pack upgrade, rollback, resync and missing-JAR repair smoke",
+    "Final acceptance review before merging live activation pins"
+  ],
+  "integration_baseline": {
+    "source_commit": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+    "active_version": "0.5.0-alpha.5",
+    "source_addon_version": "0.5.0-alpha.5",
+    "combined_candidate_version": "0.6.0-alpha.1",
+    "reason": "Preserve the published and activated Phase 5 alpha.5 release, including its interface and monster-society changes, while completing Phase 4. The final combined source must pass their current acceptance gates too."
+  }
+}

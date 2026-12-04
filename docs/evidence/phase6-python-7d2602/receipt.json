@@ -1,0 +1,19 @@
+{
+  "source": "7d2602b8eb7800b7226f89d3e9e0d9c203000618",
+  "tree": "2c48faaccc7a106be097ebe4163c539d8e60790c",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "started_unix": 1796329000.0586655,
+  "elapsed_seconds": 84.36825170899101,
+  "returncode": 0,
+  "log_bytes": 101851,
+  "log_sha256": "392112a49ed501c513402113656fba2f39e7d19a8b0cf73280babc2de7900295",
+  "scope": "Local Python regression check after combined canonical code/workflow port; not native or final-source acceptance"
+}

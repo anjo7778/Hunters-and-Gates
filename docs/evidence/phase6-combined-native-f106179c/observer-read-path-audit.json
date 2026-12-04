@@ -1,0 +1,61 @@
+{
+  "kind": "landmark_observer_read_path_audit",
+  "source_blob": "c6caa00cf4b19273cc30bee04a53ef7737b25c3d",
+  "observation_only": "No target production or native state writes; only final diagnostic JSON/log output.",
+  "pinned_native_reads": [
+    {
+      "owner": "ServerChunkCache",
+      "member": "getChunkNow",
+      "behavior": "Existing FULL lookup, no request"
+    },
+    {
+      "owner": "ChunkMap",
+      "member": "getVisibleChunkIfPresent/getUpdatingChunkIfPresent",
+      "behavior": "Map.get only; protected getter via reflection"
+    },
+    {
+      "owner": "GenerationChunkHolder",
+      "member": "getAllFutures",
+      "behavior": "Copies existing status/future references; does not create or schedule a future"
+    },
+    {
+      "owner": "GenerationChunkHolder",
+      "member": "getLatestStatus/getPersistedStatus",
+      "behavior": "Existing getNow reads; diagnostic exceptions retained"
+    },
+    {
+      "owner": "ChunkHolder",
+      "member": "getFullChunkFuture/getTickingChunkFuture/getEntityTickingChunkFuture",
+      "behavior": "Returns existing fields"
+    },
+    {
+      "owner": "DistanceManager",
+      "member": "tickets",
+      "behavior": "Reflect existing map and use map.get(center); never getTickets computeIfAbsent"
+    },
+    {
+      "owner": "ModernFeatureCoordinator/ModernFeatureLighting",
+      "member": "diagnostics",
+      "behavior": "Existing session/snapshot/counter reads only; no computeIfAbsent or scheduling"
+    }
+  ],
+  "bounded_output": {
+    "scheduled_samples": 8,
+    "terminal_sample_limit": 1,
+    "cells_per_sample": 25,
+    "maximum_snapshots": 9,
+    "maximum_json_bytes": 1048576,
+    "maximum_native_ticket_scan": 256,
+    "maximum_native_ticket_detail_rows": 16,
+    "maximum_string_characters_before_marker": 160
+  },
+  "original_limits_and_all_original_fixture_lines_preserved": true,
+  "jvm_or_gradle_invoked": false,
+  "peer_review_status": "Pending",
+  "portable_patch_apply_check": "Passed against clean canonical7d",
+  "files_written": [
+    "candidate test fixture",
+    "new diagnostic helper",
+    "diagnostic patch and metadata only"
+  ]
+}

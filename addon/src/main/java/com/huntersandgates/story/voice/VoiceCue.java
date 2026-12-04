@@ -9,6 +9,7 @@ public record VoiceCue(Identity identity, String speakerName, String subtitle, S
                        String profileId, String soundId, Audience audience, Set<UUID> recipients,
                        Channel channel, int priority, long expiresAtTick, int durationTicks,
                        boolean interruptible) {
+    public static final int MAX_DURATION_TICKS = 3_600;
     public enum Audience { PRIVATE, PARTY, NEARBY }
     public enum Channel { DIALOGUE, SYSTEM, BROADCAST, COMBAT }
     public record Identity(String sceneId, String lineId, long revision) {
@@ -36,7 +37,7 @@ public record VoiceCue(Identity identity, String speakerName, String subtitle, S
                 || audience == Audience.PRIVATE && recipients.size() != 1
                 || channel == Channel.SYSTEM && audience != Audience.PRIVATE)
             throw new IllegalArgumentException("Invalid voice audience");
-        if (priority < 0 || priority > 100 || expiresAtTick < 0 || durationTicks < 20 || durationTicks > 1200)
+        if (priority < 0 || priority > 100 || expiresAtTick < 0 || durationTicks < 20 || durationTicks > MAX_DURATION_TICKS)
             throw new IllegalArgumentException("Invalid voice timing or priority");
     }
 

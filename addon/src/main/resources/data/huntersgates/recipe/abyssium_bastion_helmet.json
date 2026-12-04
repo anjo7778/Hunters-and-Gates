@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "M M",
+    " C "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    "C": {
+      "item": "huntersgates:mana_crystal_ss"
+    }
+  },
+  "result": {
+    "id": "huntersgates:abyssium_bastion_helmet",
+    "count": 1
+  }
+}

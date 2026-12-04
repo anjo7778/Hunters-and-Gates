@@ -6,7 +6,7 @@ import java.util.function.Predicate;
 
 /** A recording is usable only if it exists in the client's currently loaded resources. */
 public final class VoiceResolver {
-    public enum Status { RECORDED_AUDIO, MUTED, UNKNOWN_PROFILE, NO_RECORDING, UNSUPPORTED_PROVIDER }
+    public enum Status { RECORDED_AUDIO, LOCAL_PREPARING, LOCAL_AUDIO, LOCAL_FAILED, MUTED, UNKNOWN_PROFILE, NO_RECORDING, UNSUPPORTED_PROVIDER }
     public record Plan(String speaker, String subtitle, Optional<String> soundId, Status status) {}
     private VoiceResolver() {}
 

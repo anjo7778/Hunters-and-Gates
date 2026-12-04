@@ -1,0 +1,1 @@
+[03Dec2026 19:28:07.527] [Server thread/INFO] [com.huntersandgates.test.SanctuarySignatureControls/]: HG_SANCTUARY_SIGNATURE_COMPONENT_GALLERY: original_bodies=3 queried_bodies=0 section_visibility=[[UUID]:HIDDEN, [UUID]:HIDDEN, [UUID]:HIDDEN]

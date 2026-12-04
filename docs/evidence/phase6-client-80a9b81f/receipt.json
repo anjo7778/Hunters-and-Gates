@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "scope": "Exact-source rendered client component at80a9b81f; final combined-source acceptance remains required. Original result, appearance report and selected captures are byte-identical to downloaded archive.",
+  "source_commit": "80a9b81ffcc5a3f9ed1fb6a93d56737533cc2f89",
+  "tree": "8c642cfab04b18dbf79ca5116ede1332065d57c4",
+  "parent_commit": "149a7e4c0e14068a0c9b9c27b3adb122b9822122",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47144825196",
+  "job_id": 144389855744,
+  "artifact": {
+    "id": 15747586189,
+    "bytes": 70136068,
+    "sha256": "871e999c8ce7bf227b91cd9add0dab1326c82863106959aa8b196c6e7ff3932e",
+    "original_members": 447
+  },
+  "strict_checks": 3528,
+  "primary_captures": 400,
+  "verification": "Hosted client, appearance and history verifiers passed. Both agent and root independently reran the three direct verifier functions against the original extracted archive with expected exact80a9b81f; all447 original members were compared byte-for-byte afterward.",
+  "visual_review": "Assistant reviewed50 original screenshots; root additionally inspected the original reopened vault, residence and bank. No human visual acceptance claimed. Original review retains occluding banners and absent post-withdrawal/post-return stills as explicit limits.",
+  "selected_originals": [
+    {
+      "path": "result.json",
+      "bytes": 1089874,
+      "sha256": "f4d0f0337c5aad7e88cd053b48e936b6775ebbf8fc180d3169d55710c3fa124d"
+    },
+    {
+      "path": "phase2_synthetic.appearance.json",
+      "bytes": 56725,
+      "sha256": "868538cb9814c88eff2442e78c01ba23f52d741d1f93c6dc0dd147d333528334"
+    },
+    {
+      "path": "sanctuary_gallery.png",
+      "bytes": 229468,
+      "sha256": "e0169b46ccfc2239341d6eb1ec26d62d444e5a2013b1adbb48b2d9538414b2b7"
+    },
+    {
+      "path": "sanctuary_inside_rejoined.png",
+      "bytes": 258870,
+      "sha256": "5ada8e9a1a7eaeed06d5784a5c0fc238c6926782f4ed7456f9032352b576ae4b"
+    },
+    {
+      "path": "sanctuary_rejoined.png",
+      "bytes": 305380,
+      "sha256": "6990e1ed13c5870afd9db9f18be58d3d97eb7d5358e7699f72427b20d7d87005"
+    },
+    {
+      "path": "sanctuary_residence.png",
+      "bytes": 303058,
+      "sha256": "5b350ae4c3a9c736ea1d878b343f2bb87ab45efbcb2f8033e3b229ceb98e7da5"
+    },
+    {
+      "path": "sanctuary_sparring.png",
+      "bytes": 264855,
+      "sha256": "a5aa0db7ca216fb70575adde8a86b04cfdb3cea4b02ed71824f182799978568c"
+    },
+    {
+      "path": "sanctuary_target.png",
+      "bytes": 252319,
+      "sha256": "227b0431ec7dc45c73c9aaffcc4d67f7638b5d62660529ab1244a8b9b4e39903"
+    },
+    {
+      "path": "sanctuary_vault_deposit.png",
+      "bytes": 178273,
+      "sha256": "3360152d49c3a777f8ced83a8d1fb610864851d8d3292b0175179baa26b6861f"
+    },
+    {
+      "path": "sanctuary_vault_rejoined.png",
+      "bytes": 156990,
+      "sha256": "24f5f4d1237c2d1a7992f44048d1cf5d182e628d66f318a6952a53440e8a39c6"
+    },
+    {
+      "path": "reconnected.png",
+      "bytes": 151404,
+      "sha256": "c26b107270663d233ac4c579bb6e3ef09cfd9609d032cf62c9cfc28d323b1505"
+    },
+    {
+      "path": "reconnect_gaster_fixture.png",
+      "bytes": 217395,
+      "sha256": "675d55dd249858e8b08a8cc56d2fc61579ac8081188cea7562545d417fb68a2d"
+    },
+    {
+      "path": "phone_bank.png",
+      "bytes": 56683,
+      "sha256": "a4170f08b8f93d1435515c73187657e0fac3df3cb53822e233e5fda348244a9f"
+    },
+    {
+      "path": "phone_payment_confirm.png",
+      "bytes": 63861,
+      "sha256": "2403266cec2e7f1e8743737e3608b8a07e62dfee44267005c4b298727aafe45e"
+    },
+    {
+      "path": "phone_payment_result.png",
+      "bytes": 68403,
+      "sha256": "50ccacc09d68270c92561bf4c3fa529e28effff69489f28e6c3019827949ba79"
+    },
+    {
+      "path": "phone_market.png",
+      "bytes": 69764,
+      "sha256": "66c8718fbeb383dfaa06e2269826e63a861919140b040976214ea8e114ed7253"
+    },
+    {
+      "path": "phone_rejoined.png",
+      "bytes": 51064,
+      "sha256": "3bf9743faae94eb76ed0dbbb74f7f8895db6c994405ac0cc179e4744b1740ab8"
+    },
+    {
+      "path": "society_rejoined_claim.png",
+      "bytes": 91110,
+      "sha256": "3d0f7416dc9369fa7ad15a022f012e1224a18bf632ddb9de05ccf303bb102af4"
+    }
+  ],
+  "derived_review_files": [
+    "archive-members.json",
+    "original-review.json",
+    "original-review.md",
+    "independent-verification.json"
+  ]
+}

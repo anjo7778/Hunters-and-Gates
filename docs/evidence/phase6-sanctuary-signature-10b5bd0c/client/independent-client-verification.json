@@ -1,0 +1,21 @@
+{
+  "kind": "derived_independent_client_verification",
+  "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+  "run_id": 47184678426,
+  "job_id": 144533237304,
+  "artifact_id": 15765845750,
+  "status": "pass",
+  "checks": 3528,
+  "screenshots": 400,
+  "strict_verifiers": [
+    "verify_client_smoke",
+    "verify_phase2_appearance",
+    "verify_history_client"
+  ],
+  "result_bytes": 1119688,
+  "result_sha256": "11cc4357cab6640fc26d1c0889ac8afbaacb8b8ecc23ca666d67915197b0dc08",
+  "result_git_blob": "af757c838e58c5b3405707340a3747f1050b54f8",
+  "complete_observer_window": true,
+  "scope": "Exact v3 diagnostic full client using unchanged client workflow/assertions/timeouts; no combined candidate or release acceptance.",
+  "human_visual_acceptance": "not_claimed"
+}

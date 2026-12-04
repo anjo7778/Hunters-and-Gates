@@ -1,0 +1,9 @@
+# Ranked katana and native Uchigatana candidate
+
+Nine D–X sword-derived katana items are registered with the existing gear, reinforcement, rune, repair and appraisal contracts. Each route consumes its matching crystal, leather, two metal ingots and the native handle; upper-grade crystal refinement is included in the full route. The mutually exclusive ordinary fallback substitutes a vanilla stick. Omega/God finished-item discovery rules remain unchanged.
+
+Every katana has a capability JSON using Epic Fight's built-in `epicfight:uchigatana` preset. The [upstream 1.21.1 preset source](https://github.com/Antikythera-Studios/epicfight/blob/1.21.1/src/main/java/yesman/epicfight/registry/entries/EpicFightItemCapabilityPresets.java) defines the drawn two-hand and sheathed movesets. This mapping does not establish successful execution on the pinned 21.17.3.1 binary. Native category, actual anvil repair, paid sockets and paid upgrades have acceptance assertions. Actual held blade and scabbard geometry, transitions, hitboxes, innate attack and rendered animation need gameplay evidence. Provisional block-textured curved models and wraps are original source definitions, not finished art.
+
+The autonomous Hunter Society extension now explicitly defers its own auction-driven weapon selection for the three new families (battleaxe, polearm, katana) until native NPC combat and equipment rendering are reviewed. This is not a Hunter-rank cap, a restriction on exceptional item ownership, or a claim that the donor's independent NPC loadout selection is fully audited. Existing God- and Omega-grade swords retain their previous commerce behavior.
+
+No new dependency, custom damage owner, main merge or release is authorized. The exact-source native and rendered tests have not been run for this candidate.

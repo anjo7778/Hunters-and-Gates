@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "scope": "Independent actual Java 21 Linux and Windows nine-case native save-provider unit qualification; not full addon suite or release acceptance",
+  "source": "9ee4d68665de504f12877f465778bc0db249f129",
+  "source_tree": "ef4c16a07378df36521db1e971945d6a8df14f30",
+  "parent": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "run_id": 47167030277,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47167030277",
+  "permanent_patch_sha256": "7c88ccf0613c1c2ad083d74dda19a53ac7f777eebae24000ad8c81cf59255f85",
+  "permanent_patch_blob": "16b5e2a55e804502d135094008bca5a5f39b6b6b",
+  "permanent_files": {
+    "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveProviderTest.java": "cd48a828b8cdfc27faecd541ffcf27645443b755cef9c1ab9d0f6137f86f161a",
+    "tools/verify_phase6_workshop_windows.py": "1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52",
+    "tests/test_phase6_workshop_windows.py": "da31ea1da0934eb7a61c4b492226c9c51e7da6ba17c17b4f353f17bd9e2a192d"
+  },
+  "publisher_zero_skip_rule_unchanged": true,
+  "production_source_unchanged": true,
+  "full_addon_unit_suite_replayed": false,
+  "canonical_source_ported": false,
+  "release_acceptance": false,
+  "providers": {
+    "Linux": {
+      "schema": 1,
+      "provenance": "Derived independent original XML verification; not a native GameTest or release result",
+      "source": "9ee4d68665de504f12877f465778bc0db249f129",
+      "tree": "ef4c16a07378df36521db1e971945d6a8df14f30",
+      "artifact_id": 15755084126,
+      "artifact_bytes": 3728,
+      "artifact_sha256": "9b57fb376af54a67acc50192944ce1a4e0636b599759193a53b43aa939e1a0f2",
+      "source_files_matching": 8,
+      "compiled_files_recorded": 6,
+      "originals": {
+        "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": {
+          "bytes": 1552,
+          "sha256": "e33ff2462e26e7e55a17b58abdf00d52945d1b9bb91a59d6a705835b945c664e"
+        },
+        "qualification.json": {
+          "bytes": 3458,
+          "sha256": "4678812538ae84d992c0c4a04f1a0d8226c48740cd81a5e51a66789f9cd12cff"
+        },
+        "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": {
+          "bytes": 794,
+          "sha256": "1e5fe98f6b237cec30b5857f5ee8ae0803180b123cf37aacafc369e831589c4f"
+        },
+        "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": {
+          "bytes": 807,
+          "sha256": "ea56209e6bba04b1c1fd25e0399653da91ede56269ce1e1ee6700ac490d3da3c"
+        }
+      },
+      "units": {
+        "status": "pass",
+        "expected": 9,
+        "passed": 9,
+        "provider": {
+          "os_name": "Linux",
+          "java_specification": "21",
+          "java_version": "21.0.13.1",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store_type": "ext4",
+          "linux_lock_outcome": "unsupported_delete_sharing_then_atomic_replace_and_retry",
+          "original_bytes_preserved": true
+        },
+        "report_sha256": {
+          "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": "ea56209e6bba04b1c1fd25e0399653da91ede56269ce1e1ee6700ac490d3da3c",
+          "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": "e33ff2462e26e7e55a17b58abdf00d52945d1b9bb91a59d6a705835b945c664e",
+          "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": "1e5fe98f6b237cec30b5857f5ee8ae0803180b123cf37aacafc369e831589c4f"
+        }
+      }
+    },
+    "Windows": {
+      "schema": 1,
+      "provenance": "Derived independent original XML verification; not a native GameTest or release result",
+      "source": "9ee4d68665de504f12877f465778bc0db249f129",
+      "tree": "ef4c16a07378df36521db1e971945d6a8df14f30",
+      "artifact_id": 15757551421,
+      "artifact_bytes": 3772,
+      "artifact_sha256": "c00c16a7f696fd429c6aa9acad75469352c9006cea62177cafe99de1c3da1d1e",
+      "source_files_matching": 8,
+      "compiled_files_recorded": 6,
+      "originals": {
+        "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": {
+          "bytes": 801,
+          "sha256": "0663af4d376dce1701b8a36830cac725f732884ca721b7a33c4e80fff56846f9"
+        },
+        "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": {
+          "bytes": 1634,
+          "sha256": "57c333fd4f94ded705af2c2fcbdf5f3cfb681ef0ab83112fbd03af2697d22660"
+        },
+        "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": {
+          "bytes": 814,
+          "sha256": "6242af40b9e40fb348ee695a3724175539431cb14b36d857c92854664a2cfafd"
+        },
+        "qualification.json": {
+          "bytes": 3491,
+          "sha256": "7649f9418f6cb29c7bb0c68c033712eb0695d749b981bbc8dcabee9afc22b0c3"
+        }
+      },
+      "units": {
+        "status": "pass",
+        "expected": 9,
+        "passed": 9,
+        "provider": {
+          "os_name": "Windows Server 2025",
+          "java_specification": "21",
+          "java_version": "21.0.13.1",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store_type": "NTFS",
+          "windows_lock_outcome": "denied_then_recovered",
+          "original_bytes_preserved": true
+        },
+        "report_sha256": {
+          "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": "6242af40b9e40fb348ee695a3724175539431cb14b36d857c92854664a2cfafd",
+          "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": "57c333fd4f94ded705af2c2fcbdf5f3cfb681ef0ab83112fbd03af2697d22660",
+          "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": "0663af4d376dce1701b8a36830cac725f732884ca721b7a33c4e80fff56846f9"
+        }
+      }
+    }
+  },
+  "provenance": "Fresh derived independent review of the verified original hosted ZIPs and XML; this JSON is not an original runner receipt.",
+  "source_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/9ee4d68665de504f12877f465778bc0db249f129",
+  "original_git_checkpoint_manifest": "1f574682441a3073e28101bbff1315e282b16afe",
+  "original_git_objects": {
+    "Linux": {
+      "original_members": {
+        "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": {
+          "git_blob": "03f64af34641bfaf624584f08cd01e53a21257cd",
+          "bytes": 1552,
+          "sha256": "e33ff2462e26e7e55a17b58abdf00d52945d1b9bb91a59d6a705835b945c664e"
+        },
+        "qualification.json": {
+          "git_blob": "e7e79ecb670fcc2784b6d0a9964ade5b66252c80",
+          "bytes": 3458,
+          "sha256": "4678812538ae84d992c0c4a04f1a0d8226c48740cd81a5e51a66789f9cd12cff"
+        },
+        "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": {
+          "git_blob": "1eeb1d1bdefbf633c27123eb7da4656528703ee6",
+          "bytes": 794,
+          "sha256": "1e5fe98f6b237cec30b5857f5ee8ae0803180b123cf37aacafc369e831589c4f"
+        },
+        "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": {
+          "git_blob": "f96eb7a4f0028993a70bbc972a180fac6ab56f7e",
+          "bytes": 807,
+          "sha256": "ea56209e6bba04b1c1fd25e0399653da91ede56269ce1e1ee6700ac490d3da3c"
+        }
+      },
+      "original_zip_blob": {
+        "git_blob": "c9707034e32fe6e6d94aeacda8b49455576d6436",
+        "artifact_id": 15755084126,
+        "bytes": 3728,
+        "sha256": "9b57fb376af54a67acc50192944ce1a4e0636b599759193a53b43aa939e1a0f2"
+      }
+    },
+    "Windows": {
+      "original_members": {
+        "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": {
+          "git_blob": "ca0fd5621b122979981cfe6a4c5b86e160533d0d",
+          "bytes": 801,
+          "sha256": "0663af4d376dce1701b8a36830cac725f732884ca721b7a33c4e80fff56846f9"
+        },
+        "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": {
+          "git_blob": "0b5825c2e1576f368a2c3101ce1e468f0dfbe4f4",
+          "bytes": 1634,
+          "sha256": "57c333fd4f94ded705af2c2fcbdf5f3cfb681ef0ab83112fbd03af2697d22660"
+        },
+        "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": {
+          "git_blob": "fe7444330702dbd4a81cbdeb4058452e5449534c",
+          "bytes": 814,
+          "sha256": "6242af40b9e40fb348ee695a3724175539431cb14b36d857c92854664a2cfafd"
+        },
+        "qualification.json": {
+          "git_blob": "2876fb88660a6a6c9cd71a28f7f0ccda1d51687e",
+          "bytes": 3491,
+          "sha256": "7649f9418f6cb29c7bb0c68c033712eb0695d749b981bbc8dcabee9afc22b0c3"
+        }
+      },
+      "original_zip_blob": {
+        "git_blob": "70fc7880b407d8df580b975f63daf7908f388ba8",
+        "artifact_id": 15757551421,
+        "bytes": 3772,
+        "sha256": "c00c16a7f696fd429c6aa9acad75469352c9006cea62177cafe99de1c3da1d1e"
+      }
+    }
+  },
+  "local_parser_checks": {
+    "windows_verifier_tests": 5,
+    "linux_receipt_controls": 18,
+    "scope": "Synthetic evidence-parser checks; not substitutes for actual provider runs."
+  },
+  "integration_note": "The three reviewed permanent changes may be ported separately; branch-only diagnostic workflow/helper are not part of this evidence directory or canonical-source port. Full combined-source gates remain required."
+}

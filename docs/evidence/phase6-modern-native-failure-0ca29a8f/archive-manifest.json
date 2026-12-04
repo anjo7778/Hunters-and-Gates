@@ -1,0 +1,40 @@
+{
+  "key": "native-modern",
+  "id": 15777519475,
+  "size": 31801,
+  "sha256": "33cb9f25fb98ad23a6d3f9a259a8014f7fbafa7b173135e39311fb0516fe37ba",
+  "members": [
+    {
+      "name": "full-coarse-survey-cost.json",
+      "bytes": 1069,
+      "sha256": "54dd685b7e7953af3091829915ab9c9e10b6a6662ed3471896cc5dbada51d86b"
+    },
+    {
+      "name": "full-native.xml",
+      "bytes": 133435,
+      "sha256": "867cbb1a9c25c6b679da939f96cdd7b1f5703950c24de562ce6ad472e83226f6"
+    },
+    {
+      "name": "full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "a3f9af82c43cf95198f74a08cde7ef5e26f3d5db8803b469fcff9ee8ae25d759"
+    },
+    {
+      "name": "full-weapon-funds-observations.log",
+      "bytes": 65112,
+      "sha256": "ef40ea3ecc57f4a7d0daf9caf4c6e274a546aff1f55c3da3ff374fcc04a419bf"
+    },
+    {
+      "name": "source.json",
+      "bytes": 167,
+      "sha256": "157ec6417ca24d2ba60ebcc4e7041bb4d575bbfe27e3502267fd2dd26bd0ee61"
+    },
+    {
+      "name": "weapon-funds-retention.json",
+      "bytes": 1305,
+      "sha256": "2e9612eeb3b20823a09b1ca742b001046e241dcdcba86993a16c232c2924a61f"
+    }
+  ],
+  "crc_verified": true,
+  "total_uncompressed_bytes": 201389
+}

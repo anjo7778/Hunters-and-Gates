@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:orichalcum_leggings_blank"
+    },
+    {
+      "item": "huntersgates:orichalcum_arcanist_lining"
+    }
+  ],
+  "tier": 5,
+  "mana": 320,
+  "time": 320,
+  "result": {
+    "id": "huntersgates:orichalcum_arcanist_leggings",
+    "count": 1
+  }
+}

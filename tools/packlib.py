@@ -20,10 +20,43 @@ import zipfile
 MAX_FILE = 128 * 1024 * 1024
 HEX = re.compile(r'[a-f0-9]{64}\Z')
 CURSEFORGE_HOSTS = {'edge.forgecdn.net', 'mediafilez.forgecdn.net', 'media.forgecdn.net'}
+MODRINTH_HOSTS = {'cdn.modrinth.com'}
 FIRST_PARTY_HOSTS = {'github.com', 'release-assets.githubusercontent.com'}
-HOSTS = CURSEFORGE_HOSTS | FIRST_PARTY_HOSTS | {'maven.neoforged.net', 'codeload.github.com', 'api.github.com'}
+HOSTS = CURSEFORGE_HOSTS | MODRINTH_HOSTS | FIRST_PARTY_HOSTS | {'maven.neoforged.net', 'codeload.github.com', 'api.github.com'}
 FIRST_PARTY_REPOSITORY = 'anjo7778/Hunters-and-Gates'
 FIRST_PARTY_MOD_ID = 'huntersgates'
+# External runtimes are a reviewed, closed set. Their project IDs identify the
+# same optional development dependencies; they are not invented CurseForge file
+# IDs and are never emitted into the CurseForge manifest.
+RUNTIME_GROUPS = {269024: 'cities', 266707: 'transport', 658286: 'transport', 388908: 'transport'}
+REVIEWED_EXTERNAL_RUNTIME = {
+    658286: {
+        'name': 'Automobility', 'projectID': 658286,
+        'filename': 'automobility-0.5.0.b+1.21.1-neoforge-hg1.jar',
+        'url': 'https://github.com/FoundationGames/Automobility/releases/download/0.5.0.b%2B1.21.1/automobility-0.5.0.b%2B1.21.1-neoforge.jar',
+        'sha256': 'ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e',
+        'size': 1238327, 'side': 'both', 'runtimeGroup': 'transport',
+        'source': 'https://github.com/FoundationGames/Automobility/releases/tag/0.5.0.b%2B1.21.1',
+        'sourceArtifact': {
+            'name': 'Automobility', 'filename': 'automobility-0.5.0.b+1.21.1-neoforge.jar',
+            'url': 'https://github.com/FoundationGames/Automobility/releases/download/0.5.0.b%2B1.21.1/automobility-0.5.0.b%2B1.21.1-neoforge.jar',
+            'sha256': '06f66575d4451cf003ff44ab52cf0f825d0ced7f0b250bcb037f143115a0a1a5',
+            'size': 1238335,
+        },
+        'compatibilityPatch': 'automobility-client-entity-mixin-v1',
+    },
+    388908: {
+        'name': 'Simple Planes', 'projectID': 388908,
+        'filename': 'simpleplanes-1.21.1-5.3.9.jar',
+        'url': 'https://cdn.modrinth.com/data/74piZbBF/versions/tGW6Zlf9/simpleplanes-1.21.1-5.3.9.jar',
+        'sha256': '7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1',
+        'size': 904148, 'side': 'both', 'runtimeGroup': 'transport',
+        'source': 'https://modrinth.com/mod/simple-planes/version/tGW6Zlf9',
+        'sourceRepository': 'https://github.com/przemykomo/simple-planes',
+        'sourceCommit': '3b1617cbdd6a88c645f9af6fb1ebad6714fbc798', 'license': 'LGPL-3.0',
+        'modrinthProjectID': '74piZbBF', 'modrinthVersionID': 'tGW6Zlf9',
+    },
+}
 # NeoForge can rewrite these exact loader files on startup. Pack overrides
 # supply initial defaults only; do not mistake normal runtime writes for
 # tampering or overwrite a user's loader settings during an upgrade.
@@ -126,6 +159,7 @@ def download(url, limit=MAX_FILE):
     checked_url(url)
     host = urlparse(url).hostname
     allowed_hosts = (FIRST_PARTY_HOSTS if host in FIRST_PARTY_HOSTS else
+                     MODRINTH_HOSTS if host in MODRINTH_HOSTS else
                      CURSEFORGE_HOSTS if host in CURSEFORGE_HOSTS else HOSTS)
     try:
         with build_opener(SafeRedirect(allowed_hosts)).open(Request(url, headers={'User-Agent': 'Hunters-and-Gates/0.2'}), timeout=90) as r:
@@ -139,7 +173,7 @@ def download(url, limit=MAX_FILE):
 
 def all_mods(lock):
     """All managed artifacts, while the CurseForge manifest retains only mods[]."""
-    return list(lock['mods']) + list(lock.get('first_party', []))
+    return list(lock['mods']) + list(lock.get('external_runtime', [])) + list(lock.get('first_party', []))
 
 
 def _artifact(mod, filenames=None):
@@ -155,6 +189,47 @@ def _artifact(mod, filenames=None):
         raise PackError('Missing mod hash / size.')
     if not isinstance(mod.get('side'), str) or mod['side'] not in {'both', 'client', 'server'}:
         raise PackError('Unknown mod side.')
+    if 'runtimeGroup' in mod and (not isinstance(mod['runtimeGroup'], str) or mod['runtimeGroup'] not in {'cities', 'transport'}):
+        raise PackError('Unknown optional runtime group.')
+
+
+def _curseforge(mod, filenames=None):
+    _artifact(mod, filenames)
+    if any(key in mod for key in ('repository', 'modId', 'sourceArtifact', 'compatibilityPatch', 'modrinthProjectID', 'modrinthVersionID')):
+        raise PackError('Non-CurseForge artifacts must be listed separately.')
+    pair = (mod.get('projectID'), mod.get('fileID'))
+    if any(type(i) is not int or i <= 0 for i in pair):
+        raise PackError('Invalid mod IDs.')
+    if pair[0] in RUNTIME_GROUPS and mod.get('runtimeGroup') != RUNTIME_GROUPS[pair[0]]:
+        raise PackError('Optional runtime must retain its reviewed group.')
+    checked_url(mod.get('url'), CURSEFORGE_HOSTS)
+    return pair
+
+
+def _external_runtime(mod, filenames=None):
+    _artifact(mod, filenames)
+    identity = mod.get('projectID')
+    reviewed = REVIEWED_EXTERNAL_RUNTIME.get(identity) if type(identity) is int else None
+    if reviewed is None or mod != reviewed:
+        raise PackError('Unreviewed external runtime identity, artifact, or transformation.')
+    source = mod.get('sourceArtifact')
+    if source is not None and (not isinstance(source, dict) or type(source.get('size')) is not int
+            or not 0 < source['size'] <= MAX_FILE or not isinstance(source.get('sha256'), str)
+            or not HEX.fullmatch(source['sha256'])):
+        raise PackError('Invalid reviewed upstream source hash / size.')
+    checked_url(mod['url'], FIRST_PARTY_HOSTS | MODRINTH_HOSTS)
+
+
+def _external_runtime_list(entries, filenames=None, projects=None):
+    if not isinstance(entries, list) or len(entries) > len(REVIEWED_EXTERNAL_RUNTIME):
+        raise PackError('Invalid external runtime list.')
+    projects = set() if projects is None else projects
+    filenames = set() if filenames is None else filenames
+    for mod in entries:
+        _external_runtime(mod, filenames)
+        if mod['projectID'] in projects:
+            raise PackError('Duplicate external runtime project.')
+        projects.add(mod['projectID'])
 
 
 def _first_party(mod, filenames=None):
@@ -175,7 +250,7 @@ def _first_party(mod, filenames=None):
 def validate(root):
     root = Path(root)
     m, lock = read_json(root/'manifest.json'), read_json(root/'pack.lock.json')
-    if (type(lock.get('schema')) is not int or lock['schema'] not in {1, 2}
+    if (type(lock.get('schema')) is not int or lock['schema'] not in {1, 2, 3}
         or m.get('manifestVersion') != 1 or m.get('manifestType') != 'minecraftModpack'
         or m.get('overrides') != 'overrides' or m.get('minecraft', {}).get('version') != '1.21.1'
         or lock.get('minecraft') != '1.21.1' or not re.fullmatch(r'21\.1\.[0-9]+', lock.get('neoforge', ''))
@@ -184,19 +259,19 @@ def validate(root):
     pairs, filenames = set(), set()
     if not isinstance(lock.get('mods'), list) or not 0 < len(lock['mods']) <= 150: raise PackError('Invalid mod count.')
     for mod in lock['mods']:
-        _artifact(mod, filenames)
-        if any(key in mod for key in ('repository', 'modId')):
-            raise PackError('First-party mods must be listed separately.')
-        pair = (mod.get('projectID'), mod.get('fileID'))
-        if any(type(i) is not int or i <= 0 for i in pair) or pair in pairs: raise PackError('Invalid mod IDs.')
+        pair = _curseforge(mod, filenames)
+        if pair in pairs: raise PackError('Invalid mod IDs.')
         pairs.add(pair)
-        checked_url(mod.get('url'), CURSEFORGE_HOSTS)
     first_party = lock.get('first_party', [])
     if (not isinstance(first_party, list) or len(first_party) > 1
             or lock['schema'] == 1 and first_party
-            or lock['schema'] == 2 and 'first_party' not in lock):
+            or lock['schema'] >= 2 and 'first_party' not in lock):
         raise PackError('Invalid first-party mod list for this lock schema.')
     for mod in first_party: _first_party(mod, filenames)
+    if (lock['schema'] < 3 and 'external_runtime' in lock
+            or lock['schema'] == 3 and 'external_runtime' not in lock):
+        raise PackError('External runtimes require an explicit schema 3 list.')
+    _external_runtime_list(lock.get('external_runtime', []), filenames, {pair[0] for pair in pairs})
     if pairs != {(f['projectID'], f['fileID']) for f in m['files']} or len(m['files']) != len(pairs):
         raise PackError('Manifest and lock disagree.')
     configs = lock.get('overrides', {})
@@ -240,13 +315,36 @@ def _first_party_metadata(data, mod):
 def mod_bytes(mod, cache, fetch=download):
     first_party = 'repository' in mod or 'modId' in mod
     if first_party: _first_party(mod)
+    external = (type(mod.get('projectID')) is int and mod['projectID'] in REVIEWED_EXTERNAL_RUNTIME
+                or any(key in mod for key in ('sourceArtifact', 'compatibilityPatch', 'modrinthProjectID', 'modrinthVersionID')))
+    if external: _external_runtime(mod)
+    if (not isinstance(mod.get('sha256'), str) or not HEX.fullmatch(mod['sha256'])
+            or type(mod.get('size')) is not int or not 0 < mod['size'] <= MAX_FILE):
+        raise PackError('Missing mod hash / size.')
+    checked_url(mod.get('url'))
     cache = Path(cache); cache.mkdir(parents=True, exist_ok=True)
     path = inside(cache, cache/(mod['sha256']+'.jar'))
-    if path.is_file() and file_hash(path) == mod['sha256'] and path.stat().st_size == mod['size']:
+    if path.is_file() and path.stat().st_size == mod['size'] and file_hash(path) == mod['sha256']:
         data = path.read_bytes()
+        if not zipfile.is_zipfile(io.BytesIO(data)):
+            raise PackError('Cached mod failed ZIP validation: '+mod.get('name', mod['filename']))
         if first_party: _first_party_metadata(data, mod)
         return data
-    data = fetch(mod['url'])
+    if external and 'compatibilityPatch' in mod:
+        # The source and transformed output have separate content-addressed
+        # cache entries. Neither a changed source nor a changed transformation
+        # can enter the instance merely because the other hash matches.
+        try:
+            import patch_automobility
+        except ImportError as e:
+            raise PackError('This installer is missing its reviewed runtime transformation helper. Update the installer before synchronizing.') from e
+        source = mod_bytes(mod['sourceArtifact'], cache, fetch)
+        try:
+            data = patch_automobility.patch(source)
+        except (ValueError, KeyError, TypeError, OSError, zipfile.BadZipFile) as e:
+            raise PackError('Reviewed compatibility transformation failed.') from e
+    else:
+        data = fetch(mod['url'])
     if not isinstance(data, bytes) or len(data) != mod['size'] or digest(data) != mod['sha256'] or not zipfile.is_zipfile(io.BytesIO(data)):
         raise PackError('Mod download failed SHA-256 / size / ZIP validation: '+mod.get('name', mod['filename']))
     if first_party: _first_party_metadata(data, mod)
@@ -335,7 +433,11 @@ def _sync(root, definition, commit, fetch, *, instance=None):
         if name not in RUNTIME_CONFIGS and f.exists() and name not in old['files']: raise PackError('Unmanaged configuration conflict: '+name)
     if game_running(inst): raise PackError('Hunters & Gates started during download; close it before synchronizing.')
     hashes = {name: digest(data) for name, data in desired.items()}
-    if old.get('commit') == commit and old['files'] == hashes and all((game/n).is_file() for n in hashes):
+    first_party = [mod.copy() for mod in lock.get('first_party', []) if mod['side'] != 'server']
+    external_runtime = [mod.copy() for mod in lock.get('external_runtime', []) if mod['side'] != 'server']
+    if (old.get('commit') == commit and old['files'] == hashes
+            and old.get('first_party', []) == first_party and old.get('external_runtime', []) == external_runtime
+            and all((game/n).is_file() for n in hashes)):
         return old
     tx = inside(root, root/'backups'/uuid.uuid4().hex)
     tx.mkdir(parents=True)
@@ -375,7 +477,7 @@ def _sync(root, definition, commit, fetch, *, instance=None):
             if not prism.exists(): atomic(prism, b'[General]\nConfigVersion=1.3\nInstanceDir=instances\n')
         record = {'schema':1, 'repository':'anjo7778/Hunters-and-Gates', 'commit':commit,
                   'version':m['version'], 'minecraft':'1.21.1','neoforge':lock['neoforge'], 'files':hashes, 'backup':tx.name,
-                  'first_party':[mod.copy() for mod in lock.get('first_party', []) if mod['side'] != 'server']}
+                  'first_party':first_party, 'external_runtime':external_runtime}
         write_json(meta, record)
         write_json(tx/'complete.json', {'ok':True})
         inside(root,root/'pending.json').unlink(missing_ok=True)
@@ -546,6 +648,10 @@ def verify_installed(root, *, instance=None):
         if game_running(inst):raise PackError('Hunters & Gates is already running.')
         recover(root, instance=inst)
         record=read_json(inside(inst,inst/'.mts-pack.json'))
+        _external_runtime_list(record.get('external_runtime', []))
+        for mod in record.get('external_runtime', []):
+            if record['files'].get('mods/'+mod['filename']) != mod['sha256']:
+                raise PackError('External runtime receipt disagrees with the managed files.')
         for name,sha in record['files'].items():
             relative(name)
             if name.split('/')[0] not in {'mods','config','defaultconfigs'}:raise PackError('Unsafe install record.')

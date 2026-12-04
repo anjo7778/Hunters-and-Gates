@@ -1,0 +1,183 @@
+{
+  "kind": "decoded_original_github_api_records",
+  "job": {
+    "id": 144627804838,
+    "run_id": 47210930214,
+    "workflow_name": "Hunter powers addon",
+    "head_branch": "integration/phase6-final-acceptance-20261203",
+    "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47210930214",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWB8r6M8AAAAhrH0qpg",
+    "head_sha": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/144627804838",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47210930214/job/144627804838",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-03T21:50:20Z",
+    "started_at": "2026-12-03T21:50:22Z",
+    "completed_at": "2026-12-03T22:56:26Z",
+    "name": "modern-smoke / rendered-journeys",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-03T21:50:22Z",
+        "completed_at": "2026-12-03T21:50:24Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-03T21:50:24Z",
+        "completed_at": "2026-12-03T21:50:30Z"
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-03T21:50:30Z",
+        "completed_at": "2026-12-03T21:50:30Z"
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-03T21:50:30Z",
+        "completed_at": "2026-12-03T21:50:30Z"
+      },
+      {
+        "name": "Install native display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-03T21:50:30Z",
+        "completed_at": "2026-12-03T21:50:40Z"
+      },
+      {
+        "name": "Prepare verified complete runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-03T21:50:40Z",
+        "completed_at": "2026-12-03T21:50:46Z"
+      },
+      {
+        "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-03T21:50:46Z",
+        "completed_at": "2026-12-03T22:56:09Z"
+      },
+      {
+        "name": "Independently verify original frames, every paid leg and native reload evidence",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 8,
+        "started_at": "2026-12-03T22:56:09Z",
+        "completed_at": "2026-12-03T22:56:20Z"
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-03T22:56:20Z",
+        "completed_at": "2026-12-03T22:56:20Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-03T22:56:20Z",
+        "completed_at": "2026-12-03T22:56:23Z"
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-03T22:56:23Z",
+        "completed_at": "2026-12-03T22:56:23Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 19,
+        "started_at": "2026-12-03T22:56:23Z",
+        "completed_at": "2026-12-03T22:56:23Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-03T22:56:23Z",
+        "completed_at": "2026-12-03T22:56:23Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-03T22:56:23Z",
+        "completed_at": "2026-12-03T22:56:23Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/144627804838",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000007483,
+    "runner_name": "GitHub Actions 1000007483",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "git_commit": {
+    "sha": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+    "node_id": "C_kwDOWB8r6NoAKDBlY2QxNjdlMTU2OTYzZGNjMTI0M2U3ZmFjMWMzNjliMjdkOGJhYTY",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-03T21:50:15Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-03T21:50:15Z"
+    },
+    "tree": {
+      "sha": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/2c8e1003b5e841fc1f5bc4dff749a7c0280d696a"
+    },
+    "message": "Merge 0ca29a8f901945f7ba469fc7372ccdae5398b4ac into afc794a1a461afb365ed6c3cde3124da83328d0f",
+    "parents": [
+      {
+        "sha": "afc794a1a461afb365ed6c3cde3124da83328d0f",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/afc794a1a461afb365ed6c3cde3124da83328d0f",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/afc794a1a461afb365ed6c3cde3124da83328d0f"
+      },
+      {
+        "sha": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/0ca29a8f901945f7ba469fc7372ccdae5398b4ac"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEeQXCRC1aQ7uu5UhlAAAiecQAGBwOw6MwtL9uC2+IHCDYusR\ng1MQODCgxkY1R0U0pJ1KZVlQJ1/VZjz78geRaO+r+BUUTkrvP+Eyqb0Y5rXTuwW/\nBGm0uvyoHCUxMa2g6mn2PJQTrF6A9j5fNkNVkr8OmVMHbuTrMWgBojXPIFYIp7tx\nSkTmKT7UV2Docgws4zNOcAIprp4X4f99zlvQDUIe9vbMlAfQdfDADokEcACj1EPc\nRhZyXQ5rGJBlnf89Ng49I6wEi7oVtmsj38fjWS3ttuuz1Abk3UtO8+Ebmks7y4Cw\nzvXSWwpSqgyc5HCqkS4iePK+BszIwqLVXStQMLWXE2P0tFtuGPAe9A5QLb7sRS43\nejdi4RlnunKuqRI9nc5GSj8IplPcjA1Fne57AGcb2eOK4RyK9FG3yFYmS3W62cZK\njW/gXoai0eEwyq5l1TZifrsIRKrGvflo+QL+ipJ75DIukmD2a6Io/rs4q4kVUUOm\nYTFDNxPHXvHe6p8EXGOoH5UrZIwDCgodGfK2q3WjGaooz7YPPwJypcty6puomGtH\nEI86/wqaycsIoAhK58QDnrbsDe5uSK+R8suSfHsWwQmoN9OwMoJKJDqqn8G4bjBY\noFbgsMOZxLWFze4HQbXxP1LvLr+vlqxL3L5TWQyF0lYPQHlczz7RKqfUY65G8Ra7\nQweHQ/46OrwHHTssUECm\n=5yhx\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 2c8e1003b5e841fc1f5bc4dff749a7c0280d696a\nparent afc794a1a461afb365ed6c3cde3124da83328d0f\nparent 0ca29a8f901945f7ba469fc7372ccdae5398b4ac\nauthor Jonatan <58578469+anjo7778@users.noreply.github.com> 1796334615 +0000\ncommitter GitHub <noreply@github.com> 1796334615 +0000\n\nMerge 0ca29a8f901945f7ba469fc7372ccdae5398b4ac into afc794a1a461afb365ed6c3cde3124da83328d0f\n",
+      "verified_at": "2026-12-03T21:50:15Z"
+    }
+  }
+}

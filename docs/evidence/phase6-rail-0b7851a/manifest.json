@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "kind": "preserved_failure_bundle_hash_manifest",
+  "bundle": "docs/evidence/phase6-rail-0b7851a",
+  "source_commit": "0b7851a70f13073e8fed61ac6ab783e05d418ed2",
+  "source_tree": "34198e9ef564a95e0e2dc253f47ae95e4ee086eb",
+  "run_id": 47158185570,
+  "job_id": 144437934051,
+  "artifact_id": 15759423662,
+  "artifact_zip_bytes": 14236357,
+  "artifact_zip_sha256": "fe0fca7c37d7293a15b3d5cebdc462f8c25b5c96bf2b8e30a920615cdc532f2f",
+  "status": "FAILED_FULL_JOURNEY_GATE",
+  "files": [
+    {
+      "path": "originals/result.json",
+      "archive_member": "result.json",
+      "bytes": 1306190,
+      "sha256": "cbca27fb9a7a2cf612d93dcdb395f4101a2ab06f9ccc70c35e46d6cea9a3b1dc",
+      "git_blob": "9f49cc701cb4256602616b6b8d5b656d15ff99bd",
+      "exact_archive_bytes_verified": true,
+      "already_uploaded_original": true,
+      "kind": "original_archive_member"
+    },
+    {
+      "path": "originals/diagnostic-latest.log.txt",
+      "archive_member": "diagnostic-latest.log.txt",
+      "bytes": 255184,
+      "sha256": "3787f36cae94c2b2814b98c0e94f1b77215be81f32aeef62e26447961a1e7b38",
+      "git_blob": "a5de3afaed80755af1f3ae101adc6cd5164d439e",
+      "exact_archive_bytes_verified": true,
+      "already_uploaded_original": true,
+      "kind": "original_archive_member"
+    },
+    {
+      "path": "originals/diagnostic-watchdog-modern-smoke.txt",
+      "archive_member": "diagnostic-watchdog-modern-smoke.txt",
+      "bytes": 18969,
+      "sha256": "390505b01c797b0f2e0784a26f96b14b63ade04187f153652b2e3ce135a208ec",
+      "git_blob": "fe6eac1581f0eb7bf87a0d3896da12698adc13e8",
+      "exact_archive_bytes_verified": true,
+      "already_uploaded_original": true,
+      "kind": "original_archive_member"
+    },
+    {
+      "path": "originals/international_train_leg1_arrival.png",
+      "archive_member": "international_train_leg1_arrival.png",
+      "bytes": 424913,
+      "sha256": "4e3c07f0ad3aedbc6071dc51dd090097da8f547d1cdf802f1c61708c9814d33c",
+      "git_blob": "33f6ea8bc7fd55ca2484f589de329fc9b037ecf2",
+      "exact_archive_bytes_verified": true,
+      "image": {
+        "width": 1280,
+        "height": 720,
+        "raw_result_capture_key": "international_train_leg1_arrival",
+        "world_frame": 20489
+      },
+      "kind": "original_archive_member"
+    },
+    {
+      "path": "originals/return_train_leg1_arrival.png",
+      "archive_member": "return_train_leg1_arrival.png",
+      "bytes": 214544,
+      "sha256": "c5783f9916598c3108de254535805dca891cf1f8681158c7a392a1920928eba5",
+      "git_blob": "ad9c1b73308e0dfb0e8993fb24787034d10e3155",
+      "exact_archive_bytes_verified": true,
+      "image": {
+        "width": 1280,
+        "height": 720,
+        "raw_result_capture_key": "return_train_leg1_arrival",
+        "world_frame": 29320
+      },
+      "kind": "original_archive_member"
+    },
+    {
+      "path": "originals/metro_transfer_leg1_arrival.png",
+      "archive_member": "metro_transfer_leg1_arrival.png",
+      "bytes": 321286,
+      "sha256": "2039bd2bf537048045c38521b236adbd933f54fbe9bdf5dd434d36a3e22f1607",
+      "git_blob": "bea93ea0e84f44d0d411ade4c2af0247273a3825",
+      "exact_archive_bytes_verified": true,
+      "image": {
+        "width": 1280,
+        "height": 720,
+        "raw_result_capture_key": "metro_transfer_leg1_arrival",
+        "world_frame": 33756
+      },
+      "kind": "original_archive_member"
+    },
+    {
+      "path": "originals/metro_transfer_leg2_arrival.png",
+      "archive_member": "metro_transfer_leg2_arrival.png",
+      "bytes": 217419,
+      "sha256": "c6e303f4dd4a81f4ec2be46a824ca48ab6e64a6d3a87334afdc0f3407e6501f7",
+      "git_blob": "e2bbdcbc4717d21a16a99901dd53137aa336588d",
+      "exact_archive_bytes_verified": true,
+      "image": {
+        "width": 1280,
+        "height": 720,
+        "raw_result_capture_key": "metro_transfer_leg2_arrival",
+        "world_frame": 35175
+      },
+      "kind": "original_archive_member"
+    },
+    {
+      "path": "originals/passenger_flight_leg1_arrival.png",
+      "archive_member": "passenger_flight_leg1_arrival.png",
+      "bytes": 174694,
+      "sha256": "ddc0a552c057121c761c8892cb9b7e2d7061a82b20903a7736bb81c3080717ce",
+      "git_blob": "41e99665498687b7e27b92b99496308207cf2c7d",
+      "exact_archive_bytes_verified": true,
+      "image": {
+        "width": 1280,
+        "height": 720,
+        "raw_result_capture_key": "passenger_flight_leg1_arrival",
+        "world_frame": 65196
+      },
+      "kind": "original_archive_member"
+    },
+    {
+      "path": "review-receipt.json",
+      "kind": "derived_review",
+      "bytes": 13464,
+      "sha256": "034c683383c4e3f6f5c08def940d65af068a2bf23ef9f5a878f45246ab4424e3",
+      "git_blob": "ec317d1c698e469be0a9fe891d8dd68ccac3e99e"
+    },
+    {
+      "path": "README.md",
+      "kind": "derived_documentation",
+      "bytes": 4485,
+      "sha256": "4bc9d92ea57890cb00d9cb6dccad070fc4d88eb62a481077aa08951b755875c4",
+      "git_blob": "75419b01752ae15ddf31006de73226fc88dd138e"
+    }
+  ],
+  "manifest_self_excluded": true,
+  "all_files_except_manifest_listed": true,
+  "source_refs_changed": false
+}

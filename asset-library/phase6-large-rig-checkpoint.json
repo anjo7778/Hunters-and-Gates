@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "locally_converted_not_packaged",
+  "archive_sha256": "b661df3f6c24a10bafc9c613b2838e9c25eadc63992dac5127acc9c12c95be76",
+  "codec": "quantized fixed point mesh with four influences per vertex and approximately 20 Hz sampled joint matrices",
+  "entries": [
+    {
+      "id": "orc_warrior",
+      "member": "Ultimate Monsters/Big/glTF/Orc.gltf",
+      "source_sha256": "e61a37f8d9b2eee28928bdfad2c55e0798cc0a212e925cc5dcc66b243526c1a3",
+      "vertices": 4382,
+      "triangles": 7344,
+      "joints": 43,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Weapon",
+        "HitReact",
+        "Death"
+      ],
+      "frames": [
+        21,
+        21,
+        19,
+        13,
+        17
+      ],
+      "raw_bytes": 230012,
+      "raw_sha256": "c26252d626aa5fed69d0a2cff86310aa9e9fcb2943895ee03c10dab29d858f83",
+      "compressed_bytes": 117984,
+      "compressed_sha256": "661206ddde77c1a3e71f6cd4f39f6807621fee5492cab227c34025c0e63c2b0e",
+      "texture_sha256": "b970ed1359ce749fd81a8395d58ff5f3044d843213e17fb94b97892d417c0af9",
+      "texture_dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "young_dragon",
+      "member": "Ultimate Monsters/Flying/glTF/Dragon.gltf",
+      "source_sha256": "d219a29b5e928da26c24218a64284bbf999b88484a508ac6c01e0edad9f1f56c",
+      "vertices": 2740,
+      "triangles": 4562,
+      "joints": 13,
+      "clips": [
+        "Flying_Idle",
+        "Fast_Flying",
+        "Headbutt",
+        "HitReact",
+        "Death"
+      ],
+      "frames": [
+        25,
+        18,
+        25,
+        11,
+        15
+      ],
+      "raw_bytes": 114254,
+      "raw_sha256": "f651b961e1e11c8c65b0b4bd8da7c9245efbd5d5b5e8f8d8e50d0ac2ee321869",
+      "compressed_bytes": 59775,
+      "compressed_sha256": "257c90c4eab2af01ebf72adc9db6fb48d87528e65f5bf3924e1189d4c027b767",
+      "texture_sha256": "ce8ee9c55f5eb7249372c033d1fd2a35381d4eeed2eea971997067694455eb04",
+      "texture_dimensions": [
+        32,
+        32
+      ]
+    }
+  ]
+}

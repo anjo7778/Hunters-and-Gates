@@ -1,0 +1,158 @@
+{
+  "kind": "native_treasury_terminal_observation_review_v1",
+  "source_base": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "original_run": 47210930214,
+  "original_job": 144627804963,
+  "original_source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "original_artifact": 15777519475,
+  "original_zip": {
+    "bytes": 31801,
+    "sha256": "33cb9f25fb98ad23a6d3f9a259a8014f7fbafa7b173135e39311fb0516fe37ba",
+    "git_blob": "c8c4489584f374a1179707a46e74f6563e737505",
+    "members": 6,
+    "bad_crc_member": null
+  },
+  "original_xml": {
+    "bytes": 133435,
+    "sha256": "867cbb1a9c25c6b679da939f96cdd7b1f5703950c24de562ce6ad472e83226f6",
+    "git_blob": "11264a03001009f319aee3be14fef291f7061b02",
+    "testcases": 1111,
+    "failures": [
+      "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+      "huntersgates:family_npc_gate_of_babylon"
+    ]
+  },
+  "original_case": {
+    "name": "huntersgates:family_npc_gate_of_babylon",
+    "message": "The real projected trajectories cause confirmed native target damage",
+    "xml_reported_seconds": 0.735,
+    "limitation": "XML duration is not a measured native tick interval. Original assertion records neither ability/mode nor either combined predicate value."
+  },
+  "unchanged_source_bindings": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java",
+      "bytes": 7429,
+      "sha256": "9e55cb1d88dd3d01353688919a497b8fbabe72fa41e06dfb58e3374d06650ac0",
+      "git_blob": "8ad75345ce54c9c9ff9f104c939edaa324ba007b"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/gate_of_babylon/TreasuryController.java",
+      "bytes": 16041,
+      "sha256": "be78b3d1a2f521806cadb79493f3c1ee44e53305bea5f3998a44acd5cbcc12db",
+      "git_blob": "066efb7fea4bec3b2453092b32650df9a9014fff"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/FamilyKitGameTests.java",
+      "bytes": 37410,
+      "sha256": "a3dbc8490181707be8ec09cec635bb51854b0faf64e1d084562473b12e567b28",
+      "git_blob": "f15d0baf2c1ece4ab4f1b32dd430d4a9d55f5629"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/ManagedFamilyFixture.java",
+      "bytes": 9143,
+      "sha256": "185778339d1aeaf2699f825c65994e01a8a38527682447c479066236a6062de1",
+      "git_blob": "465f4c063799875fd1fed841fbfe9e1905b27ad6"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/extensions/LeasedFamilyController.java",
+      "bytes": 6402,
+      "sha256": "9adc01f0a7ae40c6f3c260499e1d7c55d64052e5d77627996f09f4d472818538",
+      "git_blob": "13ebc4ea34acb297ae91c4561d69fb9b4b0a5b4f"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyExecution.java",
+      "bytes": 20536,
+      "sha256": "9b688325c2af0171eb1fcb3108e4194b3e5ada22bfd3f2d491ecb1836fcc0701",
+      "git_blob": "88bd438f47c225ca7c979ff97d9f9928db4e35ae"
+    }
+  ],
+  "candidate": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java",
+    "bytes": 15346,
+    "sha256": "0e655f57ef1341b8ec36d10b7e823952c7349f91d7746b4c93671016a1c55ff9",
+    "git_blob": "45fbc7abfbed04e2d79d4cac16828573590352b5"
+  },
+  "patch": {
+    "bytes": 10655,
+    "sha256": "2f694959a6174e091d2f2b3f6890bf0b264912c5f07c77abd24ea5df2ef91ad8",
+    "git_blob": "6ad216d609fff3d249ed86efaa0425f3f8a8bd21"
+  },
+  "authorization_scope": "Failure-only fixture observation, frozen original predicate, no production changes, all positive/native payment/target/authority assertions and 85-tick delay preserved",
+  "retention": {
+    "maximum_json_bytes": 65536,
+    "maximum_published_node_views": 64,
+    "fixed_filename_per_profile_and_actor_kind": true,
+    "directory_from_native_game_test_cwd": "../modern-native-evidence",
+    "workflow": ".github/workflows/modern-world.yml",
+    "upload": "existing always-run full directory upload, no workflow edit",
+    "core": "Original XML includes compact failure facts; no claim that the core collector includes the separate full JSON",
+    "logs": "One bounded JSON marker; diagnostic unavailability cannot change the frozen false predicate"
+  },
+  "validation": {
+    "git_diff_check": "passed",
+    "family_content_generate_check": {
+      "status": "passed",
+      "families": 74,
+      "abilities": 322,
+      "changed": []
+    },
+    "native_jvm_launched": false,
+    "java_compilation": "not performed locally; final hosted exact-source execution remains required"
+  },
+  "limits": [
+    "Original failure cause remains unknown.",
+    "Only terminal state is observed; no claim of continuous tick/trajectory history.",
+    "Published node views can be stale and are not live allocation or actual hit-target identity.",
+    "A removed controller or invalid lease at 85 ticks can be ordinary expiry of an 80-tick controller.",
+    "One successful future case would qualify its own execution, not identify the original failure cause."
+  ],
+  "pinned_native_admission_readers": {
+    "source_jar_name": "neoforge-21.1.259-sources.jar",
+    "source_jar_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "members": [
+      {
+        "member": "net/minecraft/server/level/ServerLevel.java",
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "readers": [
+          {
+            "line": 1681,
+            "source": "    public boolean areEntitiesLoaded(long p_143320_) {\n        return this.entityManager.areEntitiesLoaded(p_143320_);\n    }\n\n    private boolean isPositionTickingWithEntitiesLoaded(long p_184111_) {"
+          },
+          {
+            "line": 1689,
+            "source": "    public boolean isPositionEntityTicking(BlockPos p_143341_) {\n        return this.entityManager.canPositionTick(p_143341_) && this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(ChunkPos.asLong(p_143341_));\n    }\n\n    public boolean isNaturalSpawningAllowed(BlockPos p_201919_) {"
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "readers": [
+          {
+            "line": 313,
+            "source": "    public boolean canPositionTick(BlockPos p_202168_) {\n        return this.chunkVisibility.get(ChunkPos.asLong(p_202168_)).isTicking();\n    }\n\n    public boolean canPositionTick(ChunkPos p_202166_) {"
+          },
+          {
+            "line": 317,
+            "source": "    public boolean canPositionTick(ChunkPos p_202166_) {\n        return this.chunkVisibility.get(p_202166_.toLong()).isTicking();\n    }\n\n    public boolean areEntitiesLoaded(long p_157508_) {"
+          },
+          {
+            "line": 321,
+            "source": "    public boolean areEntitiesLoaded(long p_157508_) {\n        return this.chunkLoadStatuses.get(p_157508_) == PersistentEntitySectionManager.ChunkLoadStatus.LOADED;\n    }\n\n    public void dumpSections(Writer p_157549_) throws IOException {"
+          }
+        ]
+      },
+      {
+        "member": "net/minecraft/server/level/DistanceManager.java",
+        "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760",
+        "readers": [
+          {
+            "line": 253,
+            "source": "    public boolean inEntityTickingRange(long p_183914_) {\n        return ChunkLevel.isEntityTicking(this.tickingTicketsTracker.getLevel(p_183914_));\n    }\n\n    public boolean inBlockTickingRange(long p_183917_) {"
+          }
+        ]
+      }
+    ],
+    "scope": "Current native metadata queries only; no load request, ticket, managed block or wait."
+  }
+}

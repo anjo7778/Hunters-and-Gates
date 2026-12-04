@@ -1,0 +1,117 @@
+{
+  "format_version": 3,
+  "generation": "preset",
+  "display_name": "Mithril Crypt",
+  "ranks": [
+    "C"
+  ],
+  "structure": "huntersgates:gates/mithril_crypt",
+  "size": [
+    19,
+    9,
+    19
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "level": 12,
+  "shell": {
+    "enabled": true,
+    "block": "minecraft:bedrock",
+    "thickness": 1,
+    "cover_floor": true,
+    "cover_ceiling": true
+  },
+  "regions": [
+    {
+      "id": "gallery",
+      "type": "room",
+      "min": [
+        1,
+        1,
+        1
+      ],
+      "max": [
+        17,
+        7,
+        17
+      ]
+    }
+  ],
+  "sockets": [],
+  "markers": [
+    {
+      "id": "arrival",
+      "type": "player_start",
+      "position": [
+        9,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "return",
+      "type": "return_portal",
+      "position": [
+        9,
+        1,
+        17
+      ]
+    },
+    {
+      "id": "guard_west",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        6,
+        1,
+        9
+      ]
+    },
+    {
+      "id": "guard_east",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        12,
+        1,
+        9
+      ]
+    },
+    {
+      "id": "terminal_guardian",
+      "type": "boss_spawn",
+      "group": "guardian",
+      "position": [
+        9,
+        1,
+        14
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "gallery_defense",
+      "trigger_region": "gallery",
+      "waves": [
+        {
+          "id": "guards",
+          "marker_group": "guards",
+          "pool": "huntersgates:mithril_crypt/warriors",
+          "count": 2,
+          "boss": false
+        },
+        {
+          "id": "guardian",
+          "marker_group": "guardian",
+          "pool": "huntersgates:mithril_crypt/brute",
+          "count": 1,
+          "boss": true,
+          "delay_ticks": 20
+        }
+      ]
+    }
+  ]
+}

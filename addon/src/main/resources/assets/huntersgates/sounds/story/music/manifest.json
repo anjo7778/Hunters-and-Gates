@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "authorship": "Original score and procedural PCM synthesis authored for Hunters & Gates",
+  "source": "tools/story_music_production.py",
+  "source_sha256": "2693221a42ae602c40fb9de0b67518c3993b429e49ec56ee6d0bed50e4a374a1",
+  "borrowed_samples": false,
+  "trained_music_model": false,
+  "tracks": [
+    {
+      "sound": "huntersgates:story.music.exploration",
+      "resource": "huntersgates:story/music/exploration",
+      "title": "An Open Road",
+      "seconds": 24.0,
+      "bpm": 40,
+      "style": "quiet ambient pad and glass-like plucked melody",
+      "chords": [
+        [
+          50,
+          57,
+          60,
+          64
+        ],
+        [
+          46,
+          53,
+          57,
+          60
+        ],
+        [
+          53,
+          60,
+          64,
+          67
+        ],
+        [
+          48,
+          55,
+          62,
+          64
+        ]
+      ],
+      "melody": [
+        74,
+        81,
+        76,
+        72,
+        77,
+        76,
+        74,
+        69
+      ],
+      "sha256": "248602178e5321d84a41b1a2c8346f565ad079badb489e9722c47e5c66316f3e",
+      "bytes": 88698,
+      "duration_ms": 24000,
+      "channels": 2,
+      "sample_rate": 24000,
+      "decoded_samples_per_channel": 576000,
+      "rms": 0.146969,
+      "peak": 0.553589,
+      "seam_delta": 0.005829
+    },
+    {
+      "sound": "huntersgates:story.music.danger",
+      "resource": "huntersgates:story/music/danger",
+      "title": "At the Boundary",
+      "seconds": 19.2,
+      "bpm": 100,
+      "style": "restrained low pulse with suspended, unresolved synth harmony",
+      "chords": [
+        [
+          38,
+          45,
+          50,
+          57
+        ],
+        [
+          41,
+          48,
+          53,
+          59
+        ],
+        [
+          39,
+          46,
+          51,
+          58
+        ],
+        [
+          38,
+          45,
+          52,
+          57
+        ]
+      ],
+      "melody": [
+        69,
+        70,
+        74,
+        69,
+        65,
+        64,
+        69,
+        70
+      ],
+      "sha256": "9dd75ca640c03c61abf8e6fd6fde051e312c311453581c9d5272c6a73dc6fe5a",
+      "bytes": 64889,
+      "duration_ms": 19200,
+      "channels": 2,
+      "sample_rate": 24000,
+      "decoded_samples_per_channel": 460800,
+      "rms": 0.168323,
+      "peak": 0.573486,
+      "seam_delta": 0.037018
+    },
+    {
+      "sound": "huntersgates:story.music.resolution",
+      "resource": "huntersgates:story/music/resolution",
+      "title": "The Return Path",
+      "seconds": 24.0,
+      "bpm": 80,
+      "style": "warm major suspended pads and an unhurried bell response",
+      "chords": [
+        [
+          50,
+          57,
+          61,
+          64
+        ],
+        [
+          47,
+          54,
+          57,
+          62
+        ],
+        [
+          43,
+          50,
+          57,
+          59
+        ],
+        [
+          50,
+          57,
+          61,
+          66
+        ]
+      ],
+      "melody": [
+        74,
+        78,
+        81,
+        78,
+        76,
+        74,
+        73,
+        74
+      ],
+      "sha256": "3b85d14cdaa502d9f42e90aab8cf6cadfd40e3a897b8c9f2c55fceedff91b3e1",
+      "bytes": 88816,
+      "duration_ms": 24000,
+      "channels": 2,
+      "sample_rate": 24000,
+      "decoded_samples_per_channel": 576000,
+      "rms": 0.144971,
+      "peak": 0.566986,
+      "seam_delta": 0.022125
+    }
+  ]
+}

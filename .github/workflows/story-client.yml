@@ -1,0 +1,87 @@
+name: Rendered story and voice
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [full, without-society]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare verified complete compile dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run actual focused story native cases
+        env:
+          STORY_PROFILE: ${{ matrix.profile }}
+        shell: python
+        run: |
+          import os, subprocess, sys
+          args = [sys.executable, 'tools/story_native.py']
+          if os.environ['STORY_PROFILE'] == 'without-society': args.append('--without-society')
+          subprocess.run(args, check=True)
+      - name: Upload current native story receipts
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-native-story-${{ matrix.profile }}-${{ github.sha }}
+          path: addon/build/story-native-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+
+  rendered-story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install virtual display, software OpenGL and native audio
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1 ffmpeg
+      - name: Prepare verified complete native runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify packaged authored recording integrity
+        run: python tools/story_voice_production.py --verify
+      - name: Exercise actual journal, voice, scene handoff and campaign save/rejoin
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 17m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true runStoryClientSmoke
+      - name: Require current rendered story evidence
+        run: python tools/verify_story_smoke.py
+      - name: Collect bounded scrubbed story diagnostics
+        if: always()
+        run: python tools/verify_story_smoke.py --collect-only
+      - name: Upload actual framebuffers and lifecycle receipts
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-rendered-story-${{ github.sha }}
+          path: addon/build/story-test-world/story-evidence/
+          if-no-files-found: warn
+          retention-days: 7

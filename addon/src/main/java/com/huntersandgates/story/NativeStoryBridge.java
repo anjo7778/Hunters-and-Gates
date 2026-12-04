@@ -67,6 +67,7 @@ public final class NativeStoryBridge {
             gate = player.serverLevel().getEntitiesOfClass(CartenonGateEntity.class,
                             player.getBoundingBox().inflate(DISCOVERY_RANGE), candidate ->
                                     !candidate.isRemoved() && candidate.isAlive()
+                                    && !candidate.getPersistentData().getBoolean("slr_cartenon_finale_gate")
                                     && candidate.isAllowed(owner) && candidate.getInstanceId() == instance
                                     && player.distanceToSqr(candidate) <= DISCOVERY_RANGE * DISCOVERY_RANGE
                                     && player.hasLineOfSight(candidate))

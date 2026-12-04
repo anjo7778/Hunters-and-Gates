@@ -1,0 +1,601 @@
+{
+  "schema": 1,
+  "scope": "Default-on workshop component only: exact-source required native preflight and separate real six-cut recovery on both providers.",
+  "status": "passed",
+  "source_commit": "149a7e4c0e14068a0c9b9c27b3adb122b9822122",
+  "release_acceptance": false,
+  "final_combined_source_acceptance": false,
+  "reconstruction": {
+    "regenerated_after_environment_reset": true,
+    "reconstructed_on": "2026-12-03",
+    "kind": "New derived receipt regenerated from restored originals and authenticated source/artifact metadata",
+    "original_derived_receipt_bytes_recovered": false,
+    "prior_missing_derived_receipt": {
+      "git_blob": "9db83c498005e4c9142b0d0ea2b9f6ccb4ef5c93",
+      "bytes": 8926,
+      "sha256": "d4dcc6ab1d8daa43e5861424e24896003bcdd79c5e04b84958bebf54184b9010"
+    },
+    "restored_evidence_commit": "61f9a8aa850899b1bca3b346394b35ce9f839cc2",
+    "restored_evidence_tree": "8c5d4635eb9b7777bbb2ef7275b0a8a854e2f855",
+    "recovery_manifest": "https://github.com/anjo7778/Hunters-and-Gates/blob/55d183a/tools/phase6_evidence_recovery_manifest.json",
+    "restored_originals_verified_against_manifest": true,
+    "original_reports_modified": false,
+    "validation_scope": "Recounted retained XML, inspected original JSON and checked original file sizes/SHA-256. No Minecraft process or full native-disk verifier was rerun for this documentation reconstruction."
+  },
+  "artifacts": [
+    {
+      "id": 15743912689,
+      "name": "phase6-workshop-diagnostic-149a7e4c0e14068a0c9b9c27b3adb122b9822122",
+      "bytes": 233479,
+      "sha256": "9728e72277fb32d135e9dee767c2efb3ea2e7d9e483efefc3b6aef63968faef1",
+      "run_id": 47140741449,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47140741449",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    },
+    {
+      "id": 15742977483,
+      "name": "phase6-workshop-windows-149a7e4c0e14068a0c9b9c27b3adb122b9822122",
+      "bytes": 5808,
+      "sha256": "8d488f7761f7b89a808fd24bfea279f50bf829457e58f5843168a2b7e930cede",
+      "run_id": 47140741449,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47140741449",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    },
+    {
+      "id": 15744123134,
+      "name": "phase6-workshop-restart-Linux-149a7e4c0e14068a0c9b9c27b3adb122b9822122",
+      "bytes": 6042066,
+      "sha256": "76f89a5c965b76072b565e7bea3c0853c2a739b6eeea149588b0e036fb55b2ab",
+      "run_id": 47140741449,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47140741449",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    },
+    {
+      "id": 15745696327,
+      "name": "phase6-workshop-restart-Windows-149a7e4c0e14068a0c9b9c27b3adb122b9822122",
+      "bytes": 6045753,
+      "sha256": "3c991aa6b83b76c516e6937c18ecac9456c114d24fe10c639c47a79f036d80a7",
+      "run_id": 47140741449,
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47140741449",
+      "hash_provenance": "Recorded recovery-manifest archive hash agrees with GitHub artifact metadata; this reconstruction did not download or rehash the ZIP."
+    }
+  ],
+  "retained_original_files": [
+    {
+      "path": "Linux/capture_witness/fault-result.json",
+      "bytes": 5061,
+      "sha256": "e5e8db551f2331ae659eb2cbaea2376dd4b5b74f94b76967e1267729161c1f20",
+      "restored_git_blob": "308c9d1efb34f621d4f5237391298af0934380bf"
+    },
+    {
+      "path": "Linux/capture_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "fc552557470b52b86e2cc517ba92b9c7276b6b7dfab9caa21339ad4941613a90",
+      "restored_git_blob": "a107e8e78dd10fcf3c3b82b1ba543f487cffef8d"
+    },
+    {
+      "path": "Linux/capture_witness/resume-result.json",
+      "bytes": 4517,
+      "sha256": "96e08f54cd91a2f5cf9bf037293b8ccf3ca13be601f5bee775244487572f457c",
+      "restored_git_blob": "2dee77040725e56d36bc706f6228278ccd74c5ef"
+    },
+    {
+      "path": "Linux/collecting_intent/fault-result.json",
+      "bytes": 4959,
+      "sha256": "8466af01233ca40e1143a938adc36ef15b186a1efb486e4f38d671e3e2400212",
+      "restored_git_blob": "430148438c96f920ee7a91e5eafea25728d9c26c"
+    },
+    {
+      "path": "Linux/collecting_intent/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "6ee8e8991ea4c3b73f11e6068941fdd6abee6dc04bd5f9473d804cec0d23d49b",
+      "restored_git_blob": "39d4aec4a616de3f3e0972603fc8d55abe100a08"
+    },
+    {
+      "path": "Linux/collecting_intent/resume-result.json",
+      "bytes": 4625,
+      "sha256": "7f7aa12e7b5bfe0dc7c4f985d30bc1c757c6abe32c86856f9453b82bd0f3532b",
+      "restored_git_blob": "e47e0e10eae1e6ca06561d3bb700cad99eaaea19"
+    },
+    {
+      "path": "Linux/fuel_witness/fault-result.json",
+      "bytes": 3517,
+      "sha256": "722c7a4a2d88a5a9622d31c8479ce898b51dab9e381cef86b4bff4b900cf0778",
+      "restored_git_blob": "e19dbe65be4ee3280ca12f74f194fbc1c7449ec0"
+    },
+    {
+      "path": "Linux/fuel_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "5ac1155a957f40b28a61ceb058a2524a1c86517af5a624312808a8d02a15301f",
+      "restored_git_blob": "ae4a568cb58c7f444814329389bab98b83729f77"
+    },
+    {
+      "path": "Linux/fuel_witness/resume-result.json",
+      "bytes": 5990,
+      "sha256": "1c54666fd878dc639a7868da7f044ddf9a0b0d39b669049cee93ae32ae878a43",
+      "restored_git_blob": "53997374f961fd0d5e43cd637b9fee676d610d34"
+    },
+    {
+      "path": "Linux/furnishing_intent/fault-result.json",
+      "bytes": 2999,
+      "sha256": "ca799487f62d345d6953b675ae6d2f3422abbc1463da8d187fd60afa567bcee4",
+      "restored_git_blob": "033c3f3e98962a255051d2d67dbedabcc0947cd0"
+    },
+    {
+      "path": "Linux/furnishing_intent/gametest-results.xml",
+      "bytes": 256,
+      "sha256": "512a32821c238ca1d5edcbddfb0d1a5c2dc8ee2329cfda5714776536353b592e",
+      "restored_git_blob": "4804a812f5b3f81065e95ff543bd2ffb10fa005e"
+    },
+    {
+      "path": "Linux/furnishing_intent/resume-result.json",
+      "bytes": 3505,
+      "sha256": "42a06f307f9957a0195c4fb3a5ea975de15acbaa04246a76646508abceec2a88",
+      "restored_git_blob": "fb7414ff5493f21ec3e8ffb071dbbda4af78c5f9"
+    },
+    {
+      "path": "Linux/host-result.json",
+      "bytes": 15105,
+      "sha256": "c5eea76ca1f6f1fe19356d9e6c6839fb6b906988f1dac11e4c48a77c5ea7b8e4",
+      "restored_git_blob": "250c6d83e43466b3ef5355147191633d71ae740a"
+    },
+    {
+      "path": "Linux/qualification.json",
+      "bytes": 2395,
+      "sha256": "5f78d148fa2458e089954a6279cabd172720c899f8abcc1d5b40be96ee32f3ae",
+      "restored_git_blob": "8822d8c9d521db74fa0958d6b8f12f00675b5e60"
+    },
+    {
+      "path": "Linux/released_markers/fault-result.json",
+      "bytes": 5810,
+      "sha256": "182a21e304b07463971cd33ec3e6a6054e26e8712352bce7d83c97ebe7753b58",
+      "restored_git_blob": "162fc5aec629f061d0c7f070c32fa1671ec0e080"
+    },
+    {
+      "path": "Linux/released_markers/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "7330f482ae787e37a58be2fac117603e1416cdeadc58994293db9f4112c87373",
+      "restored_git_blob": "3055f6287655877d3a6d950c66376f99a5d8bc18"
+    },
+    {
+      "path": "Linux/released_markers/resume-result.json",
+      "bytes": 3980,
+      "sha256": "ff1e2dfa9905e60a87f88825a2b4ef087df22723f3228415899d68cef94fe3db",
+      "restored_git_blob": "2147d62d5c60f9faf68196dab07f90131a6a2713"
+    },
+    {
+      "path": "Linux/staged_witness/fault-result.json",
+      "bytes": 4743,
+      "sha256": "d6f24c810ea0c8b71f774a6d5f6c09ceafc174bc069710064aaeb91395eba7be",
+      "restored_git_blob": "c36a81ab3943d595f75ee22aff784e0c0b1e7cda"
+    },
+    {
+      "path": "Linux/staged_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "68d0315cfb61c300a2aff60848debf5698e66099643053e41647c18ef1e29c80",
+      "restored_git_blob": "0314a5d39945e3ab7287fe6d684d6e9d164dc8ce"
+    },
+    {
+      "path": "Linux/staged_witness/resume-result.json",
+      "bytes": 4833,
+      "sha256": "73a5e17606f69cf24bff33fc2db5595312a7d750f3ce06dfcd1b5ca96d81a40d",
+      "restored_git_blob": "8e41d7db6b9cdf17e8113c45dcc641942459c584"
+    },
+    {
+      "path": "Linux/verified-provider.json",
+      "bytes": 2395,
+      "sha256": "5f78d148fa2458e089954a6279cabd172720c899f8abcc1d5b40be96ee32f3ae",
+      "restored_git_blob": "8822d8c9d521db74fa0958d6b8f12f00675b5e60"
+    },
+    {
+      "path": "Windows/capture_witness/fault-result.json",
+      "bytes": 5074,
+      "sha256": "77d6de03d0252598cbd55a8712f86d0fb65f1b63748731bca6a03e97f03072a5",
+      "restored_git_blob": "6bddd9a6a0055ce399d97ad3c0c5082986c0704d"
+    },
+    {
+      "path": "Windows/capture_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "c158cfa54d08c4dae54d232efed33ce51b98755fe1368f9b7334d6f277a03a54",
+      "restored_git_blob": "51b52d6da614d581aa135a8ead0048f83f431378"
+    },
+    {
+      "path": "Windows/capture_witness/resume-result.json",
+      "bytes": 4530,
+      "sha256": "221f31b8fc3f9f57c956dd16e98f66cf8e122a38138b88d1d11c472677e9af39",
+      "restored_git_blob": "8625eccff8992d4a73f584de7034172a24dc39bf"
+    },
+    {
+      "path": "Windows/collecting_intent/fault-result.json",
+      "bytes": 4972,
+      "sha256": "204a990646b20aa584cbff830a449321ae6c249b38c69b178526c172a0433ade",
+      "restored_git_blob": "6393b19bd70bbb1af698fc456d663dd30e579cef"
+    },
+    {
+      "path": "Windows/collecting_intent/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "b2ea149b19d4ac4c64eaef4df7e87f787e150049c8195b32df27f6353e07726f",
+      "restored_git_blob": "54f99c62d0324062478315db7e5407d6631e6288"
+    },
+    {
+      "path": "Windows/collecting_intent/resume-result.json",
+      "bytes": 4639,
+      "sha256": "c59c914fdfff1fb0df1008b3f572f3f564659bfd6ff86281e693a5d2dd6e64e0",
+      "restored_git_blob": "6751bc861fd89d55582955c67d0c41292701ba09"
+    },
+    {
+      "path": "Windows/fuel_witness/fault-result.json",
+      "bytes": 3527,
+      "sha256": "dfab56a21caff86aafee3426dc9db07de4d8a55c8ddbc10d6290536d0a35d96e",
+      "restored_git_blob": "e1f461767f7b8bb724f0a7236f0dfbe13769494c"
+    },
+    {
+      "path": "Windows/fuel_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "3742a90e85d6d887fd03144e0990ba713f62f941b3f8ea82c15e5f1a8c23a9b1",
+      "restored_git_blob": "f6258ba93a1960e687d2f5bcf6312080c11fea90"
+    },
+    {
+      "path": "Windows/fuel_witness/resume-result.json",
+      "bytes": 6004,
+      "sha256": "10c07acd9d363a210cc0e7192a491d6fe578ae39794fc645c608e04889a2d735",
+      "restored_git_blob": "a2562c7654b4b87c25d4b8eeb4c790e3ab23e402"
+    },
+    {
+      "path": "Windows/furnishing_intent/fault-result.json",
+      "bytes": 3012,
+      "sha256": "d07cb2f456f458f40be65d8547165266061d6520b36e8e8ab40134ff7251839e",
+      "restored_git_blob": "616bc1684259def4a249f37d54bf9fc1f6e8d33c"
+    },
+    {
+      "path": "Windows/furnishing_intent/gametest-results.xml",
+      "bytes": 253,
+      "sha256": "6a24769ffbbac5f310395b2d2fb3c2c27beaf0c5407b4fea004731b472a26ff2",
+      "restored_git_blob": "ee7815436495f3e51811d6c4526c3d8153ec5cba"
+    },
+    {
+      "path": "Windows/furnishing_intent/resume-result.json",
+      "bytes": 3518,
+      "sha256": "9ad8f346e118eeb049fbfa5141b44a72f47ccf5b01b0a59917d6193393dcf2da",
+      "restored_git_blob": "685ce59061a1a2aaa0af9c3a5d6e9b8524a90b81"
+    },
+    {
+      "path": "Windows/host-result.json",
+      "bytes": 15141,
+      "sha256": "87485dacd87e0b78997d1340bf8f5b4a4cb32a7f1d494f0da224720412afc850",
+      "restored_git_blob": "40edea71e56fe92efed3be863642bff0834b9d72"
+    },
+    {
+      "path": "Windows/qualification.json",
+      "bytes": 2407,
+      "sha256": "e6ab1d4f510179cd3690a15a3e2cf37479e787a7be3a46901742aa27c5e2c83f",
+      "restored_git_blob": "9a86d57044db7f784056e12adee800993973c425"
+    },
+    {
+      "path": "Windows/released_markers/fault-result.json",
+      "bytes": 5822,
+      "sha256": "08dcd36a14131d0732e08de2af0ce6984bc8530ef5dae52c5f112372b7b7f198",
+      "restored_git_blob": "18f87b3110ecdfe71e0c1bbd0148300f9dc6fb19"
+    },
+    {
+      "path": "Windows/released_markers/gametest-results.xml",
+      "bytes": 256,
+      "sha256": "fc2d1cd8c702534ea54fc7a296c3050d243099f0135eeff4e0f2295b8405ee45",
+      "restored_git_blob": "f472aea84de0700099dc871c040c4872a0b45575"
+    },
+    {
+      "path": "Windows/released_markers/resume-result.json",
+      "bytes": 3993,
+      "sha256": "067e2c042c376d8969a4d5fbd18a0e2ada4fad5df41dfa5c624ed74c8e480fec",
+      "restored_git_blob": "ed852d5d01488e6a9a5c14a629ffdf9b39e98c1b"
+    },
+    {
+      "path": "Windows/staged_witness/fault-result.json",
+      "bytes": 4755,
+      "sha256": "466fc6d915f9815f96ed8338ae1a822a64a3a1b21a3219120d15a9588f7a72d3",
+      "restored_git_blob": "5bb6c043113506c3b0a075642bde62b4d120c78d"
+    },
+    {
+      "path": "Windows/staged_witness/gametest-results.xml",
+      "bytes": 257,
+      "sha256": "eb104e57500bca37581bcd21f0f00599dce5b584a16a4b2bee513b986be773e3",
+      "restored_git_blob": "1a14a0e9d08cbd682c85c8c06a5912ea51836489"
+    },
+    {
+      "path": "Windows/staged_witness/resume-result.json",
+      "bytes": 4846,
+      "sha256": "559d9ab2a687d42ba01eb43b4c7a56814e6e59061d8d184f5156c078c09abf08",
+      "restored_git_blob": "570c5f60ad836746eac1a9ce52c6e6bd8a15e448"
+    },
+    {
+      "path": "Windows/verified-provider.json",
+      "bytes": 2484,
+      "sha256": "04edb9b3cad5d898f9b10f48ac76e56a8485f394e607a8ba987be45cbd0009b3",
+      "restored_git_blob": "8d59528f669480041cada1656b171aeffd8e6793"
+    },
+    {
+      "path": "preflight/Linux/donor-callback-metadata.json",
+      "bytes": 47983,
+      "sha256": "98c2c391d5fbb214799aa8a2fd29922da20c1128e5c6cfbf362535d689428f60",
+      "restored_git_blob": "e78b8207439105aad5d320872190e3c79965f6be"
+    },
+    {
+      "path": "preflight/Linux/god-acquisition/evidence.json",
+      "bytes": 2875,
+      "sha256": "b3d44b227ca2ffcc1703ad1a0dbf413e94cb3c50c7f3f3e4c6fd8d9e7d455db4",
+      "restored_git_blob": "dfea6608c3c46cdbb67288127b0c5b88b7e3c622"
+    },
+    {
+      "path": "preflight/Linux/god-acquisition/native.xml",
+      "bytes": 255,
+      "sha256": "24046daf63a234e094d91b78f82a1e4e3586311a4ce2890de03cdeb0a4e43891",
+      "restored_git_blob": "01cef2e605ed97bd5ad8cca50626f7fbb0b73f7f"
+    },
+    {
+      "path": "preflight/Linux/god-acquisition/result.json",
+      "bytes": 846,
+      "sha256": "05a7265cf0929ea556f300cc18a39d946913d32e720e183a2a46e468b3237e6f",
+      "restored_git_blob": "2e8b9d761e23a5275ee2958c29af91d804584e4f"
+    },
+    {
+      "path": "preflight/Linux/native.xml",
+      "bytes": 6538,
+      "sha256": "f354ca559635cc72a38318e3b80b634b0f5a5c0ba7795495095ed8effb96725f",
+      "restored_git_blob": "760b823ab4cd55349965e9665439328109395662"
+    },
+    {
+      "path": "preflight/Linux/result.json",
+      "bytes": 3640,
+      "sha256": "4b28b4e8e4ba9c45764f768218a0d67d5b5fce81611b2a790da1868d08a2c460",
+      "restored_git_blob": "29f545c069ee9a22fe84d0575026593e500a1854"
+    },
+    {
+      "path": "preflight/Windows/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "bytes": 1639,
+      "sha256": "c097782fd6057cc9bb96133c21b292d296a6ab9cf516af16b994f5426a5eb5b5",
+      "restored_git_blob": "d731426abdd9920727463d8b29afd0c27e8e18fe"
+    },
+    {
+      "path": "preflight/Windows/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "bytes": 814,
+      "sha256": "7922bc835cd6d7c4a4f6b0d993cff6e96d63611b8354323c9d269770b4b46106",
+      "restored_git_blob": "247e7a9fa2e69302a71ec6db72af0f7f5668aba8"
+    },
+    {
+      "path": "preflight/Windows/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "bytes": 801,
+      "sha256": "96532ae5056310437ebbed9881f1df0787ca2071751671812e787a541ed0590e",
+      "restored_git_blob": "5cc7df286a4b2fb9306c7ca1b79e24e2435123dd"
+    },
+    {
+      "path": "preflight/Windows/gametest-results.xml",
+      "bytes": 6539,
+      "sha256": "12a91a49328118a2dbd2efa87ea6210baede5f51d1400b6df0742ad1d336e3b2",
+      "restored_git_blob": "cf8684698f16ea35a3e8e496285c5ef0f64a18af"
+    },
+    {
+      "path": "preflight/Windows/qualification.json",
+      "bytes": 5048,
+      "sha256": "5b592ceda3e00ef3f98850e3be05389671904d8cb0e1333cf0018eb63223acbd",
+      "restored_git_blob": "c2d4a3521f1c6b5a81ee7002378ea611989df1b0"
+    }
+  ],
+  "source_tree": "04171acb7b6e79c2b3b4f6fe4f5b831d486cbca5",
+  "workflow_conclusion": "failure",
+  "workflow_failure_scope": "The separate rendered-client job failed native-vault capture metadata; all four workshop jobs passed.",
+  "activation": {
+    "property": "huntersgates.experimentalNativeWorkshops",
+    "default": true,
+    "required_native_runtimes": [
+      "hunter_society",
+      "slrforge"
+    ],
+    "explicit_false_disables": true,
+    "missing_runtime_disables": true,
+    "fixture_exercises_default_by_clearing_property": true
+  },
+  "preflight": {
+    "Linux": {
+      "native": {
+        "cases": 55,
+        "passed": 55,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "issues": []
+      },
+      "original_result": "preflight/Linux/result.json"
+    },
+    "Windows": {
+      "native": {
+        "cases": 55,
+        "passed": 55,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "issues": []
+      },
+      "units": {
+        "status": "pass",
+        "expected": 9,
+        "passed": 9,
+        "provider": {
+          "os_name": "Windows Server 2025",
+          "java_specification": "21",
+          "java_version": "21.0.13.1",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store_type": "NTFS",
+          "windows_lock_outcome": "denied_then_recovered",
+          "original_bytes_preserved": true
+        },
+        "report_sha256": {
+          "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": "7922bc835cd6d7c4a4f6b0d993cff6e96d63611b8354323c9d269770b4b46106",
+          "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": "c097782fd6057cc9bb96133c21b292d296a6ab9cf516af16b994f5426a5eb5b5",
+          "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": "96532ae5056310437ebbed9881f1df0787ca2071751671812e787a541ed0590e"
+        }
+      },
+      "original_qualification": "preflight/Windows/qualification.json"
+    }
+  },
+  "providers": {
+    "Linux": {
+      "status": "passed",
+      "expected": 6,
+      "passed": 6,
+      "source_mode": "exact_committed",
+      "cases": [
+        {
+          "cut": "furnishing_intent",
+          "run": "7bf0a70a-3248-4f61-aef2-f27025769e84",
+          "outcome": "protected_incomplete_furnishing",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 0,
+          "native_resume_ticks": 400,
+          "no_replay_ticks": 400
+        },
+        {
+          "cut": "fuel_witness",
+          "run": "61f06f48-2c59-4cbe-b98b-53d700b5b9c7",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1714,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "staged_witness",
+          "run": "633fa000-724c-453e-b2e1-80db222d555e",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "collecting_intent",
+          "run": "4ce56df7-acf2-4afa-9393-3ca2bdd3665f",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1501,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "capture_witness",
+          "run": "1e9b5c82-207c-4613-a8a6-c2a2e6ed0904",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "released_markers",
+          "run": "8757a5a5-894e-4274-a3f6-2e5524097089",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1579,
+          "no_replay_ticks": 300
+        }
+      ],
+      "source_manifest": {
+        "sha256": "a856ead362bf93f8bc33bd165edaefa122e2bbb5d3047ad73304386a6de80121",
+        "source_files": 2552,
+        "compiled_files": 3964,
+        "native_jars": 15
+      },
+      "host_report": "Linux/host-result.json",
+      "qualification_report": "Linux/qualification.json",
+      "verified_provider_report": "Linux/verified-provider.json"
+    },
+    "Windows": {
+      "status": "passed",
+      "expected": 6,
+      "passed": 6,
+      "source_mode": "exact_committed",
+      "cases": [
+        {
+          "cut": "furnishing_intent",
+          "run": "56cf5c7c-ad01-44fa-b327-c32963e3f67b",
+          "outcome": "protected_incomplete_furnishing",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 0,
+          "native_resume_ticks": 400,
+          "no_replay_ticks": 400
+        },
+        {
+          "cut": "fuel_witness",
+          "run": "db599a11-9414-43cb-90c7-4320570f81f3",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "staged_witness",
+          "run": "cf727e6f-2b1e-4a94-93ab-19d6a2e204df",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "collecting_intent",
+          "run": "688a95c1-d62d-4b07-a686-bf26da91bee6",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1501,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "capture_witness",
+          "run": "5c483aa4-5085-4d20-8f72-56d67d350d34",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "released_markers",
+          "run": "76cb0ce5-5b03-4c5c-90d0-a3ea96153654",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1579,
+          "no_replay_ticks": 300
+        }
+      ],
+      "source_manifest": {
+        "sha256": "acc568cbb826ab7e931873469e1962b20933ffe7664df842472c3fbc15433636",
+        "source_files": 2552,
+        "compiled_files": 3964,
+        "native_jars": 15
+      },
+      "host_report": "Windows/host-result.json",
+      "qualification_report": "Windows/qualification.json",
+      "verified_provider_report": "Windows/verified-provider.json"
+    }
+  },
+  "limitations": [
+    "No final combined-source acceptance.",
+    "No hardware power-loss claim.",
+    "Newer refusal controls and the separate genuine NPC acquisition case are not retroactively covered."
+  ]
+}

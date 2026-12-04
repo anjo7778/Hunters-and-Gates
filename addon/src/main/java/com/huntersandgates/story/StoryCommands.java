@@ -13,7 +13,8 @@ public final class StoryCommands {
     private StoryCommands() {}
     @SubscribeEvent public static void register(RegisterCommandsEvent event) {
         var root = Commands.literal("hunterstory").executes(c -> open(c.getSource()))
-                .then(Commands.literal("status").executes(c -> status(c.getSource())));
+                .then(Commands.literal("status").executes(c -> status(c.getSource())))
+                .then(Commands.literal("leave").executes(c -> leave(c.getSource())));
         for (var action : StoryNetwork.Action.values()) {
             if (action == StoryNetwork.Action.READ) continue;
             root.then(Commands.literal(action.name().toLowerCase(java.util.Locale.ROOT))
@@ -42,5 +43,11 @@ public final class StoryCommands {
         if (reply.accepted()) source.sendSuccess(() -> Component.literal(reply.message()), false);
         else source.sendFailure(Component.literal(reply.message()));
         return reply.accepted() ? 1 : 0;
+    }
+    private static int leave(CommandSourceStack source) throws CommandSyntaxException {
+        var result = com.huntersandgates.story.quest.CampaignQuestService.act(source.getPlayerOrException(), 0, "LEAVE");
+        if (result.ok()) source.sendSuccess(() -> Component.literal(result.message()), false);
+        else source.sendFailure(Component.literal(result.message()));
+        return result.ok() ? 1 : 0;
     }
 }

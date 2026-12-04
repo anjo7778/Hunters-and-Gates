@@ -1,9 +1,9 @@
-# Focused original NPC acquisition on Linux; no complete-source acceptance is implied.
-name: Food and Credits original NPC companion restoration diagnostic
+# Focused original NPC acquisition on Linux and Windows; no complete-source acceptance is implied.
+name: Food and Credits original NPC public-party restoration diagnostic
 'on':
   push:
     branches:
-    - diagnostic/food-credits-npc-companions-20261204
+    - diagnostic/food-credits-npc-public-party-20261204
 permissions:
   contents: read
 concurrency:
@@ -143,30 +143,35 @@ jobs:
         require(row.get('fresh_world_run') == (run / 'fresh-world.marker').read_text().strip()
                 and row.get('stage') == 5 and row.get('boss_dead') is True
                 and row.get('original_deaths') == 1 and row.get('original_drops') == 1
-                and row.get('original_core_owner') == row.get('finder'),
+                and row.get('original_core_owner') == row.get('finder') == row.get('finder_core_owner_after'),
                 'Companions did not resume after the original witnessed discovery and finder-bound drop.')
-        for key in ('fresh_world_run', 'instance', 'finder', 'finder_body', 'original_drop', 'original_core_owner'):
+        for key in ('fresh_world_run', 'instance', 'finder', 'finder_body', 'original_drop', 'original_core_owner', 'finder_core_owner_after'):
             uuid.UUID(row[key])
         resumed, excluded = row.get('resumed', []), row.get('excluded', [])
-        require(len(resumed) == 3 and len(excluded) == 4, 'Original companion/control counts changed.')
+        require(len(resumed) == 6 and len(excluded) == 1, 'Original public companion/control counts changed.')
         require(len({value['body'] for value in resumed + excluded} | {row['finder_body']}) == 8
                 and len({value['profile'] for value in resumed + excluded} | {row['finder']}) == 8,
                 'Companions overlap the original finder or excluded control identities.')
         for value in resumed + excluded:
             uuid.UUID(value['body']); uuid.UUID(value['profile'])
         for value in resumed:
-            require(value.get('original_admission') is True and value.get('no_ai') is False
-                    and value.get('instance') == row['instance'], 'A resumed original admission guard failed.')
+            require(value.get('public_party_verified') is True and value.get('no_ai') is False
+                    and value.get('original_core_denied') is True
+                    and value.get('private_aegis_admission') in ('original', 'revoked')
+                    and value.get('instance') == row['instance'], 'A resumed original public-party or private-core guard failed.')
             for key in ('player', 'gate', 'party', 'instance'):
                 uuid.UUID(value[key])
                 require(value[key] == resumed[0][key], 'Resumed companions do not share the original native party.')
-        require(sum(value.get('removed') is True for value in excluded) == 1
-                and all(value.get('removed') is True or value.get('no_ai') is True for value in excluded),
-                'A revoked control was resumed or the discarded original was replaced.')
+        require(sum(value.get('private_aegis_admission') == 'original' for value in resumed) == 3
+                and sum(value.get('private_aegis_admission') == 'revoked' for value in resumed) == 3,
+                'The exact three revoked private admissions must remain absent after ordinary combat resumes.')
+        require(excluded[0].get('removed') is True and excluded[0].get('reason') == 'DISCARDED',
+                'The discarded lifetime-control original was replaced or resumed.')
         (output / 'companion-restoration-validation.json').write_text(json.dumps({
             'scope': 'original_native_companion_restoration', 'status': 'complete', 'full_acceptance': False,
             'source_commit': os.environ['EXACT_SOURCE'], 'bytes': len(raw),
-            'sha256': hashlib.sha256(raw).hexdigest(), 'resumed_originals': 3, 'excluded_originals': 4,
+            'sha256': hashlib.sha256(raw).hexdigest(), 'resumed_originals': 6, 'excluded_originals': 1,
+            'original_private_admissions': 3, 'still_revoked_private_admissions': 3,
         }, indent=2) + '\n')
     - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
       if: always()

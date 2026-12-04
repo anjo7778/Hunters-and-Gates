@@ -265,3 +265,33 @@ Windows lock compatibility with the actual Minecraft process, native legacy
 save migration and the eventual Test Studio backup integration require their
 own acceptance. Verify the copy and test the candidate on a disposable copy
 of the world before any production adoption.
+
+## INT-09 / INT-10 — cross-domain performance baseline and budget contract
+
+Phase 8 PR #195 at `f49cb27f7e9034f4ee98e74bccb6a3a35bab2a1d` already owns
+regional sweep/reconciliation/lag telemetry. Retain its original measurements,
+`/huntersimulation status`, continuity tests, and source-specific acceptance;
+that older tested tree is not proof for this combined branch. This increment
+intentionally does not alter its regional collector or regional scheduler.
+
+`IntegrationPerformance` measures the existing disjoint Society growth, life,
+civic, commerce, city, transport ledger, workshop, history, monster ecology,
+road furniture, road traffic, recovery, native network and native journey work.
+The fixed 120-server-tick ring is per running server, excludes the current
+partial tick, expires old samples, drops the prior epoch on tick wrap/reset,
+and avoids counting nested callbacks twice. Absent optional providers produce
+no observations for their missing work. `/hgintegration performance` reports
+covered sample counts, mean/max measured domain and combined work, and counts
+above a provisional 10 ms observation target. That is an advisory diagnostic,
+not a tuned capacity limit, not whole-server MSPT/TPS, and not a reason to skip
+native tasks. No metrics are saved and server shutdown clears the session.
+
+`SimulationWorkBudget` centralizes the existing Society eight-item work limit
+and the city 1–16 item, 1 ms shared soft slice. Facility, civilian and business
+queues keep their existing order and at least one visit each when nonempty.
+Incidents, reconstruction, freight, training and native motion retain their
+original execution and caps. Tests cover window expiry, wrap/reset, missing
+domains, duplicate samples, independent sessions, overflow and minimum queue
+progress. Actual workload measurements, cross-domain budget admission,
+loaded/offscreen transition verification, larger population testing and native
+performance regressions remain mandatory before introducing adaptive limits.

@@ -3,6 +3,8 @@ package com.huntersandgates.command;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.WorldInfrastructureRegistry;
 import com.huntersandgates.integration.WorldClockDomains;
+import com.huntersandgates.integration.IntegrationPerformance;
+import com.huntersandgates.integration.IntegrationTickMetrics;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
 import com.huntersandgates.transport.service.TransportReadiness;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -26,6 +28,7 @@ public final class IntegrationCommands {
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
                 .then(Commands.literal("transport").executes(ctx -> transport(ctx.getSource())))
                 .then(Commands.literal("clock").executes(ctx -> clock(ctx.getSource())))
+                .then(Commands.literal("performance").executes(ctx -> performance(ctx.getSource())))
                 .then(Commands.literal("city")
                         .then(Commands.argument("country", IntegerArgumentType.integer(0, 31))
                                 .then(Commands.argument("city", IntegerArgumentType.integer(0, 8))
@@ -50,6 +53,25 @@ public final class IntegrationCommands {
         info(source, audit.modernActive() ? "Published plan identities agree; native service checks are separate."
                 : "No inconsistent published links detected. Full modern infrastructure is not active.");
         return 1;
+    }
+
+    private static int performance(CommandSourceStack source) {
+        var observed = IntegrationPerformance.snapshot(source.getServer());
+        if (observed.isEmpty() || observed.get().sampledTicks() == 0)
+            return fail(source, "No completed integration work samples in the current window.");
+        var metrics = observed.get();
+        info(source, "Integration work only (not whole-server MSPT/TPS): " + metrics.sampledTicks()
+                + "/" + IntegrationTickMetrics.WINDOW_TICKS + " observed ticks; latest=" + metrics.latestTick()
+                + "; mean=" + millis(metrics.meanNanos()) + " ms; max=" + millis(metrics.maxNanos()) + " ms");
+        info(source, "Ticks above advisory 10 ms observation target: " + metrics.aboveSoftTarget()
+                + ". No automatic throttling.");
+        for (var domain : metrics.domains())
+            info(source, domain.domain() + ": " + domain.sampledTicks() + " ticks, " + domain.calls()
+                    + " calls, mean=" + millis(domain.meanNanos()) + " ms, max=" + millis(domain.maxNanos()) + " ms");
+        return 1;
+    }
+    private static String millis(long nanos) {
+        return String.format(java.util.Locale.ROOT, "%.3f", nanos / 1_000_000.0);
     }
 
     private static int clock(CommandSourceStack source) {

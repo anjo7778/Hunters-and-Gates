@@ -6,6 +6,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.integration.WorldClockDomains;
+import com.huntersandgates.integration.SimulationWorkBudget;
 import com.huntersandgates.society.SocietyServices;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -165,10 +166,10 @@ public final class CityLifeService {
         LAST_TICK.put(server, now);
         var plan = InfrastructureServer.planFor(level).orElse(null);
         if (plan == null || !state.bind(plan.fingerprint())) return;
-        int work = Math.clamp(budget, 1, 16);
-        long deadline=System.nanoTime()+1_000_000;
+        var slice = SimulationWorkBudget.citySlice(budget, System.nanoTime());
+        int work = slice.maxWork();
         List<InfrastructurePlan.Facility> facilities = plan.facilities();
-        for (int i = 0; i < Math.min(work, facilities.size())&&(i==0||System.nanoTime()<deadline); i++) {
+        for (int i = 0; slice.allows(i, facilities.size()); i++) {
             if (state.facilityCursor >= facilities.size()) state.facilityCursor = 0;
             var facility = facilities.get(state.facilityCursor++);
             if (InfrastructureServer.isReady(level, facility.id())){
@@ -178,12 +179,12 @@ public final class CityLifeService {
             }
         }
         List<Civilian> people = new ArrayList<>(state.civilians.values());
-        for (int i = 0; i < Math.min(work, people.size())&&(i==0||System.nanoTime()<deadline); i++) {
+        for (int i = 0; slice.allows(i, people.size()); i++) {
             if (state.personCursor >= people.size()) state.personCursor = 0;
             processPerson(server, state, people.get(state.personCursor++), cycle, now, plan);
         }
         List<Business> shops=new ArrayList<>(state.businesses.values());
-        for(int i=0;i<Math.min(work,shops.size())&&(i==0||System.nanoTime()<deadline);i++){
+        for(int i=0;slice.allows(i, shops.size());i++){
             if(state.businessCursor>=shops.size())state.businessCursor=0;
             var shop=shops.get(state.businessCursor++);
             var property=state.property(shop.facility);

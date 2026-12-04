@@ -1,6 +1,8 @@
 package com.huntersandgates.monster;
 
 import com.huntersandgates.integration.SaveCheckpointGuard;
+import com.huntersandgates.integration.IntegrationPerformance;
+import com.huntersandgates.integration.IntegrationTickMetrics.Domain;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -297,15 +299,17 @@ public final class MonsterSocietyServer {
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         var server = event.getServer(); if (server.overworld() == null) return;
-        var saved = data(server, false);
-        MonsterGuardRuntime.tick(server,saved);
-        if (saved != null && saved.healthy(seed(server))) {
-            if (saved.state().advance(day(server),16) != 0) saved.setDirty();
-            if (server.overworld().getGameTime() % 20 == 0) {
-                if (saved.state().disasters().refresh(saved.state(),day(server))) saved.setDirty();
-                MonsterCivilDefense.tick(server,saved.state());
+        IntegrationPerformance.measure(server, Domain.MONSTER_ECOLOGY, () -> {
+            var saved = data(server, false);
+            MonsterGuardRuntime.tick(server,saved);
+            if (saved != null && saved.healthy(seed(server))) {
+                if (saved.state().advance(day(server),16) != 0) saved.setDirty();
+                if (server.overworld().getGameTime() % 20 == 0) {
+                    if (saved.state().disasters().refresh(saved.state(),day(server))) saved.setDirty();
+                    MonsterCivilDefense.tick(server,saved.state());
+                }
             }
-        }
+        });
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) { MonsterGuardRuntime.stopped(event.getServer()); MonsterCivilDefense.stopped(event.getServer()); ACTIVE.remove(event.getServer()); }
 }

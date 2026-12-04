@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-04T02:24:14.167Z",
+  "scope": "Current PR integration status, separately from accepted A2 full-client evidence",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 201,
+  "pull_request_url": "https://github.com/anjo7778/Hunters-and-Gates/pull/201",
+  "source": {
+    "feature_head": "a2dcbfe57025a5c52b9469aef58b3a371ed273ec",
+    "feature_tree": "76be3ebe79824c197cd6a7f2d87288504de45530",
+    "actual_authority_base": "e0115e0efe2bd53c6899655f4cf84148a2888292",
+    "tested_merge": "26d0c5e8fadb121aeea079c677bde6375d74b3ba",
+    "tested_merge_tree": "97992e34bd317a6a5512659565a35ff13830f3e5",
+    "actual_merge_parents": [
+      "e0115e0efe2bd53c6899655f4cf84148a2888292",
+      "a2dcbfe57025a5c52b9469aef58b3a371ed273ec"
+    ],
+    "note": "The live Authority Git ref and merge parents identify e0115e0; the PR response still listed the older fc5a base SHA. The merged tree includes newer Authority/Phase 6 changes and is not byte-identical to A2."
+  },
+  "accepted_feature_client": {
+    "source": "a2dcbfe57025a5c52b9469aef58b3a371ed273ec",
+    "status": "passed",
+    "checks": 5578,
+    "screenshots": 650,
+    "rendered_frames": 26033,
+    "world_frames": 25756,
+    "evidence_commit": "d6234540c4aed5e7c3f409a2ed053c2a4cadab1e",
+    "evidence_url": "https://github.com/anjo7778/Hunters-and-Gates/tree/d6234540c4aed5e7c3f409a2ed053c2a4cadab1e/docs/verification/sans-final-judgment-motion/hosted-a2dcbfe5",
+    "archive_sha256": "f123bd7cb64860cc1f311f74312a23ba4501a409422a386d051c67ffaa735b4f"
+  },
+  "merged_build": {
+    "run_id": 47244150790,
+    "job_id": 144742827137,
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47244150790/job/144742827137",
+    "conclusion": "failure",
+    "artifact": {
+      "id": 15799070275,
+      "bytes": 2476362,
+      "sha256": "8fb593a60a18ccf2eb6e6df9b35c592ab0db1f4dffdcfab6b4fd2caafa2f86c4",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47244150790/artifacts/15799070275"
+    },
+    "java_unit": {
+      "tests": 987,
+      "passed": 987,
+      "failed": 0,
+      "skipped": 0
+    },
+    "native": {
+      "tests": 1045,
+      "passed": 1044,
+      "failed": 1,
+      "skipped": 0
+    },
+    "without_optional_society": "not_run_after_native_failure",
+    "native_xml": {
+      "path": "gametest-world/gametest-results.xml",
+      "bytes": 125770,
+      "sha256": "30a154366f91f0d4f5a75b4642cb68aa970b867896016834632028fae417a204"
+    },
+    "final_judgment": {
+      "environment": {
+        "passed": 4,
+        "total": 4
+      },
+      "motion_lifecycle": {
+        "passed": 7,
+        "total": 7
+      },
+      "paid_controller": {
+        "passed": 6,
+        "total": 6
+      },
+      "gravity_and_ceiling_controller": {
+        "passed": 2,
+        "total": 2
+      },
+      "total_passed": 19
+    },
+    "failure": {
+      "test": "sustainedNativeCohortKeepsIdentityResourcesWorkAndCleanupBounded",
+      "phase": "Arena readiness before Cohort.populate",
+      "ready_chunks": 9,
+      "required_chunks": 25,
+      "entity_loaded_chunks": 11,
+      "preparation_ticks": 2000,
+      "elapsed_ms": 2287,
+      "source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyPopulationGameTests.java",
+      "identical_blob_in_fc5a_A2_e011_and_merge": "59a851a054ca060537b56f11c2e2614aa16faead"
+    }
+  },
+  "merged_city_prerequisite": {
+    "run_id": 47244150790,
+    "job_id": 144742827681,
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47244150790/job/144742827681",
+    "conclusion": "failure",
+    "failed_phase": "Native GameTest prerequisite with fullPackRuntime=true and cityRuntime=true, before rendered-city proof",
+    "artifact": {
+      "id": 15794766744,
+      "bytes": 36240,
+      "sha256": "f342a54592df12dd4713441e9f6911ac962b7faa0e59e08310b35e173b6eaf0b",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47244150790/artifacts/15794766744"
+    },
+    "native_xml": {
+      "path": "native-city-tests.xml",
+      "sha256": "0c9352da888a7d1b2ee9221f012ef45c23ea84cfae1a1ab5ea567ecb89bbed4a",
+      "cases": 1086,
+      "failures": 4
+    },
+    "rendered_result_present": false,
+    "failures": [
+      {
+        "test": "earnedWeaponRolesLeadToPaidReturningAutonomyWithoutRankOrSystemGrants",
+        "observation": "arsenal_pinning_lances left mana 11000 -> 11000; required initial cost 440; constructs=0; ADVANCED mastery.",
+        "interpretation": "The printed outcome=8 is encounter progress, not a cast status. The native refusal reason was not retained; exact cause is unresolved."
+      },
+      {
+        "test": "nativeTankerUsesPaidWornWarhammerWithoutRankGrant",
+        "observation": "700 ticks, 11 selected skills, last Taunt, two original donor rollHit attempts and zero successful returns; nativeAccuracy=.8875.",
+        "interpretation": "Both observed native hit rolls returned false. This does not establish why only two rolls occurred, or justify changing native accuracy, selection or the deadline."
+      },
+      {
+        "test": "sustainedNativeCohortKeepsIdentityResourcesWorkAndCleanupBounded",
+        "observation": "7/25 chunks ready after 2000 preparation ticks in 1551ms, before cohort creation."
+      },
+      {
+        "test": "coldFullSignalHeadsStayGeneratedUntilNativeEntityTickingThenCycleNormally",
+        "observation": "Native signal entity-chunk readiness did not complete after the ordinary forced ticket."
+      }
+    ]
+  },
+  "exact_authority_baseline": {
+    "source": "e0115e0efe2bd53c6899655f4cf84148a2888292",
+    "run_id": 47242815052,
+    "build_job_id": 144737526230,
+    "build_conclusion": "success",
+    "artifact": {
+      "id": 15794157235,
+      "bytes": 3028945,
+      "sha256": "e9acfe5465db65b04d5581743b3fbe24371c42499f8f562afd980f8d4f45e9d6",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47242815052/artifacts/15794157235"
+    },
+    "native": {
+      "tests": 1030,
+      "failed": 0,
+      "all_four_named_merge_city_failures_present_and_passing": true,
+      "xml_sha256": "768917249d606a45b9ae454df48539d0fe7c53190647b55cadc78ea2a39add97"
+    },
+    "without_optional_society": {
+      "tests": 613,
+      "failed": 0
+    },
+    "city_runtime_baseline": "queued_at_comparison; identical cityRuntime profile result unavailable",
+    "limitation": "The passing base build means these are not established baseline failures. It does not prove a deterministic integration regression or an infrastructure/transient cause."
+  },
+  "proposed_narrow_fixture_work": {
+    "status": "not_applied_or_tested",
+    "observation": "Pinned ChunkMap.prepareEntityTickingChunk requires getChunkRangeFuture(holder,2,FULL). Population preparation explicitly completes only its 25 forced arena chunks.",
+    "precedent": "NativeSocietyTournamentGameTests.completeNativeChunkDependencies already completes the finite radius-two FULL dependency union before waiting for actual native readiness.",
+    "candidate": "Prepare 81 FULL dependency chunks while retaining the original 25 forced tickets, readiness predicates, 2000-tick preparation limit, 120-tick warmup, 1200-tick workload and cleanup assertions; validate a focused native run before claiming a fix.",
+    "execution_blocker": "The execution environment became unavailable. The first root preparation/source-switch command was rejected before process creation, and no proposed code fix was applied.",
+    "no_speculative_weapon_fix": true
+  },
+  "conclusion": "Final Judgment choreography and its exact A2 full-client proof are complete. Current newer-base integration CI remains unresolved; PR stays draft and no merge, installation or release is claimed."
+}

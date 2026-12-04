@@ -56,6 +56,20 @@ public final class CityFoundations {
         }
     }
 
+    // Package-local checkpoint bridge for the isolated Living Nations policy.
+    // Legacy atomic-domain callers continue to use the unchanged capture path.
+    static long[] anchorWords(Terrain terrain) { return terrain.anchors.toLongArray(); }
+
+    static Terrain restoreAnchors(ChunkAccess chunk, long[] words) {
+        int height = chunk.getHeight();
+        if (height < 16 || height > 1024 || height % 16 != 0
+                || words == null || words.length > height * 4
+                || words.length > 0 && words[words.length - 1] == 0)
+            throw new IllegalArgumentException("Invalid bounded original foundation anchor mask");
+        return new Terrain(chunk.getPos(), chunk.getMinBuildHeight(),
+                chunk.getMaxBuildHeight(), BitSet.valueOf(words));
+    }
+
     /** Snapshot all protected chunks before the coordinator releases the first FEATURES operation. */
     public static void prepare(ServerLevel level, CityGenerationDomains.Domain domain, Map<Long, ChunkAccess> prepared) {
         if (!level.dimension().equals(Level.OVERWORLD) || WorldCityServer.coordinatedDomainsFor(level)

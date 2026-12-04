@@ -135,7 +135,7 @@ public final class TransportService {
         if(quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
         var actor=new Actor(ActorKind.PLAYER,player.getUUID());long now=clock(player.server);
         UUID id=UUID.randomUUID();
-        if(state.trip(id)!=null||!state.canBook(actor,quote.legs(),now)||!PlayerGuildFunds.spend(player,quote.fare()))
+        if(!state.canBook(id,actor,Purpose.PERSONAL,quote.legs(),now,"")||!PlayerGuildFunds.spend(player,quote.fare()))
             return fail("Finish your existing journey or fund the exact fare.");
         state.book(id,actor,Purpose.PERSONAL,quote.legs(),now,"");SocietyServices.changed(player.server);
         return new TripResult(true,"Ticket reserved for "+quote.fare()+" gold. "+quote.legs().size()+" leg(s); board each actual service in order. Unused fares are refundable.",id);
@@ -214,7 +214,7 @@ public final class TransportService {
         if(quote==null||!quote.equals(expected))return fail("Pickup, hospital, staff or physical road changed; no fare taken.");
         var state=state(player.server);var actor=new Actor(ActorKind.PLAYER,player.getUUID());
         var legs=List.of(quote.outbound(),quote.ride().route());
-        if(state==null||state.activeMedicalCrew(quote.ride().clinician())!=null
+        if(state==null||!state.hasRevisionRoom(3)||state.activeMedicalCrew(quote.ride().clinician())!=null
                 ||state.trips().size()>=TransportState.MAX_TRIPS||state.vehicles().size()>=TransportState.MAX_VEHICLES
                 ||state.routes().size()+legs.stream().filter(r->state.route(r.id())==null).count()>TransportState.MAX_ROUTES)
             return fail("Native dispatch capacity is full.");
@@ -223,9 +223,10 @@ public final class TransportService {
         for(var route:legs)state.register(route);
         SocietyServices.changed(player.server);
         UUID id=UUID.randomUUID();
-        if(state.trip(id)!=null||!state.canBook(actor,legs,now)||!PlayerGuildFunds.spend(player,quote.fare()))
+        String manifest=TransportState.medicalCrewManifest(quote.ride().clinician());
+        if(!state.canBook(id,actor,Purpose.EMERGENCY,legs,now,manifest)||!PlayerGuildFunds.spend(player,quote.fare()))
             return fail("The dispatch could not be funded; no additional fare taken.");
-        state.book(id,actor,Purpose.EMERGENCY,legs,now,TransportState.medicalCrewManifest(quote.ride().clinician()));
+        state.book(id,actor,Purpose.EMERGENCY,legs,now,manifest);
         SocietyServices.changed(player.server);
         return new TripResult(true,"Staffed ambulance reserved. Wait at pickup for the actual clinician; reopen Travel after assessment. Completed legs are paid; unused fare is refundable.",id);
     }
@@ -237,12 +238,12 @@ public final class TransportService {
         var current=CityMedicalResponse.ambulanceQuote(player);
         if(current==null||!current.equals(expected))return fail("The patient, route or staffed hospital changed. No fare taken.");
         var state=state(player.server);var route=current.route();var actor=new Actor(ActorKind.PLAYER,player.getUUID());
-        if(state==null||state.trips().size()>=TransportState.MAX_TRIPS
+        if(state==null||!state.hasRevisionRoom(2)||state.trips().size()>=TransportState.MAX_TRIPS
                 ||state.route(route.id())==null&&state.routes().size()>=TransportState.MAX_ROUTES)return fail("Native transport capacity is full.");
         long cycle=clock(player.server);
         state.register(route);SocietyServices.changed(player.server);
         UUID id=UUID.randomUUID();
-        if(state.trip(id)!=null||!state.canBook(actor,List.of(route),cycle)||!PlayerGuildFunds.spend(player,route.fare()))
+        if(!state.canBook(id,actor,Purpose.EMERGENCY,List.of(route),cycle,"")||!PlayerGuildFunds.spend(player,route.fare()))
             return fail("A medical ticket could not be funded. No additional fare taken.");
         state.book(id,actor,Purpose.EMERGENCY,List.of(route),cycle,"");
         SocietyServices.changed(player.server);
@@ -317,8 +318,10 @@ public final class TransportService {
                 return fail("Buy the ticket at the departure facility.");
             if(purpose==Purpose.PERSONAL&&quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
         }
+        UUID id = UUID.randomUUID();
+        if (!state.canBook(id, actor, purpose, quote.legs(), cycle, cargo)) return fail("The exact ticket or cargo manifest is no longer admissible; no fare taken.");
         if (!spend(server, actor, quote.fare())) return fail("The native gold account cannot pay that fare.");
-        UUID id = UUID.randomUUID(); state.book(id, actor, purpose, quote.legs(), cycle, cargo); data.setDirty();
+        state.book(id, actor, purpose, quote.legs(), cycle, cargo); data.setDirty();
         return new TripResult(true, "Ticket reserved for " + quote.fare() + " gold; boarding eligibility in " + Math.max(0,quote.departure()-cycle) + " game seconds.", id);
     }
 
@@ -376,7 +379,7 @@ public final class TransportService {
             state.advanceOffscreen(id, cycle);
         }
         // Revenue is transferred into the same public gold account as civilian/property services.
-        for (var entry : List.copyOf(state.revenue.entrySet())) if (entry.getValue() > 0
+        for (var entry : List.copyOf(state.revenue.entrySet())) if (entry.getValue() > 0 && state.hasRevisionRoom(1)
                 && CityLifeService.creditPublic(server, entry.getKey(), entry.getValue())) {
             state.revenue.put(entry.getKey(), 0L); state.changed();
         }
@@ -431,7 +434,7 @@ public final class TransportService {
                 || player.distanceToSqr(Vec3.atCenterOf(dealer.entrance())) > 24 * 24) return fail("Choose a completed dealership and nearby garage or parking facility.");
         if (state.vehicles.size() >= TransportState.MAX_VEHICLES || !ModList.get().isLoaded("automobility")) return fail("The native vehicle engine or registration capacity is unavailable.");
         if (!CityLifeService.canUseGarage(player,garage)) return fail("Choose public parking or a garage you own, rent, or have permission to use.");
-        if (state.revenue(dealer.countryId()) > TransportState.MAX_MONEY - offer.price || !PlayerGuildFunds.spend(player, offer.price)) return fail("This vehicle costs " + offer.price + " gold.");
+        if (!state.hasRevisionRoom(2) || state.revenue(dealer.countryId()) > TransportState.MAX_MONEY - offer.price || !PlayerGuildFunds.spend(player, offer.price)) return fail("This vehicle costs " + offer.price + " gold.");
         UUID id = UUID.randomUUID();
         state.registerVehicle(new Vehicle(id, new Actor(ActorKind.PLAYER, player.getUUID()), model, garage,
                 VehicleStatus.STORED, UUID.nameUUIDFromBytes(("vehicle:" + id).getBytes(StandardCharsets.UTF_8)), null, null, -1,

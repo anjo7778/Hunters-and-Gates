@@ -129,6 +129,26 @@ final class TransportStateTest {
         assertSame(cargo,s.vehicle(cargo.id()));assertSame(idle,s.vehicle(idle.id()));assertSame(parked,s.vehicle(parked.id()));
         assertEquals(3,s.vehicles().size());assertEquals(Long.MAX_VALUE,s.changes());
     }
+    @Test void exactPaidBookingPreflightRejectsInvalidManifestAndIdentityWithoutChangingLedger(){
+        var s=state();var legs=List.of(s.route("a"));UUID id=UUID.randomUUID();long revision=s.changes();
+        assertTrue(s.canBook(id,ACTOR,Purpose.COMMUTE,legs,0,""));
+        assertFalse(s.canBook(null,ACTOR,Purpose.COMMUTE,legs,0,""));
+        assertFalse(s.canBook(id,ACTOR,null,legs,0,""));
+        assertFalse(s.canBook(id,ACTOR,Purpose.FREIGHT,legs,0,null));
+        assertFalse(s.canBook(id,ACTOR,Purpose.FREIGHT,legs,0,"x".repeat(513)));
+        assertFalse(s.canBook(id,ACTOR,Purpose.EMERGENCY,legs,0,TransportState.STAFFED_DISPATCH+"bad"));
+        assertFalse(s.canBook(id,ACTOR,Purpose.EMERGENCY,legs,0,TransportState.MEDICAL_DISPATCH));
+        assertEquals(revision,s.changes());assertTrue(s.trips().isEmpty());assertEquals(0,s.revenue(0));
+        var paid=s.book(id,ACTOR,Purpose.COMMUTE,legs,0,"");assertEquals(5,paid.refundable());
+        var other=new Actor(ActorKind.CIVILIAN,UUID.randomUUID());
+        assertFalse(s.canBook(id,other,Purpose.COMMUTE,legs,0,""));
+        assertTrue(s.canBook(UUID.randomUUID(),other,Purpose.COMMUTE,legs,0,""));
+        s.changes=Long.MAX_VALUE-1;
+        assertTrue(s.hasRevisionRoom(1));assertFalse(s.hasRevisionRoom(2));assertFalse(s.hasRevisionRoom(-1));
+        s.changes=Long.MAX_VALUE;
+        assertFalse(s.canBook(UUID.randomUUID(),other,Purpose.COMMUTE,legs,0,""));
+        assertSame(paid,s.trip(id));assertEquals(1,s.trips().size());
+    }
     @Test void sharedArrivalRequiresRevisionHeadroomForEveryPassenger(){
         var s=state();var v=vehicle(UUID.randomUUID(),"mtr:light_rail_3r_rht");s.registerVehicle(v);
         var one=s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");

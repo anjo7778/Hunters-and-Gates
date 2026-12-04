@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "actual_linux_altar_observer_run_registration",
+  "observed_utc": "2026-12-04 19:12:27 UTC",
+  "source": {
+    "commit": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+    "tree": "cf1b36a1319b57f14a556840b6c6991f10ab94c9",
+    "parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "branch": "diagnostic/phase6-linux-altar-observation-20261204",
+    "path": ".github/workflows/phase6-linux-altar-observation.yml",
+    "leaves": 7505,
+    "directories": 941,
+    "plan": "0521d0edcc1abd4f17eb8819284ee13cb5ad9e78"
+  },
+  "run": {
+    "id": 47405774337,
+    "attempt": 1,
+    "event": "push",
+    "branch": "diagnostic/phase6-linux-altar-observation-20261204",
+    "path": ".github/workflows/phase6-linux-altar-observation.yml",
+    "status": "queued",
+    "conclusion": null
+  },
+  "job": {
+    "id": 145295798475,
+    "name": "original-linux-npc-acquisition",
+    "status": "queued",
+    "conclusion": null
+  },
+  "intent": "0d8a9188745745894dcdc2ead8c8cd2277ec1854",
+  "branch_readback": "9dc7f8803b675a2d6a26f1ce5808b223c58691d9",
+  "original_full_log": {
+    "owner": "root",
+    "requests": 0
+  },
+  "artifacts": {
+    "requests": 0
+  },
+  "native_acceptance_granted": false
+}

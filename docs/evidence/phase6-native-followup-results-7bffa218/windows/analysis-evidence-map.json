@@ -1,0 +1,50 @@
+[
+  {
+    "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5e2b990f3d2fce3f90655ea1df65d87aeb3d6c2c"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/literal-selected-events.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c3ea86125372ec5c999bb4d14de7bb64b1978261"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/derived-original-observations.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "95409acf9746d1cedded0d1987230e454260c2c6"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/original-guard-source-equality.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f4b5969fbd2f9159cc7ad4750d45a9dedb5508ac"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/retention.original.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7b22703b31efbf2d56e132134d5c6fbec4539b4c"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/collection.original.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d560e721084e240dcaeea50b9290dcfa75b3ca26"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/strict.original.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b0b18bb5bcaba02e6fe434dd92448d5be9727c0b"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/source-binding.original.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fecac6965ce5f0ce929bbec80595d5379de8ecd7"
+  }
+]

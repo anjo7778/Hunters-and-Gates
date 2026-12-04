@@ -1,0 +1,44 @@
+{
+  "observed_utc": "2026-12-04 19:15:07 UTC",
+  "jobs": {
+    "47396223775": {
+      "jobs": [
+        {
+          "id": 145262329976,
+          "name": "original-npc-acquisition",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47396223775,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    "47401685199": {
+      "jobs": [
+        {
+          "id": 145281471086,
+          "name": "inspect-original-modern-journey",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47401685199,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    "47405774337": {
+      "jobs": [
+        {
+          "id": 145295798475,
+          "name": "original-linux-npc-acquisition",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47405774337,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    }
+  }
+}

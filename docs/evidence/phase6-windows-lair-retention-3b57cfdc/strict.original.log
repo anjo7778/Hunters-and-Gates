@@ -1,0 +1,29 @@
+2026-12-04T18:54:24.8306892Z {
+2026-12-04T18:54:24.8307120Z   "schema": 1,
+2026-12-04T18:54:24.8307327Z   "scope": "native_npc_first_aegis_acquisition",
+2026-12-04T18:54:24.8307544Z   "status": "pass",
+2026-12-04T18:54:24.8307712Z   "test": "huntersgates:npc_aegis_native_acquisition",
+2026-12-04T18:54:24.8307897Z   "expected": 1,
+2026-12-04T18:54:24.8308011Z   "passed": 1,
+2026-12-04T18:54:24.8308170Z   "fresh_world_run": "62322c35-56b3-4168-bc73-5ce4e3df7c32",
+2026-12-04T18:54:24.8308371Z   "npc_first_owner": true,
+2026-12-04T18:54:24.8308548Z   "original_use_and_resale": true,
+2026-12-04T18:54:24.8308696Z   "artifact_sha256": {
+2026-12-04T18:54:24.8308908Z     "native.xml": "55357384173b18d62e1e8b13a3b746018351e7d0a77afdf3ea710e1f1396accc",
+2026-12-04T18:54:24.8309224Z     "evidence.json": "dbf178dbb2b58084cf4eb038af550e0199250c745c64efcf89d06e4a482be5cc",
+2026-12-04T18:54:24.8309577Z     "fresh-world.marker": "ee1a3c3a992554b959bebf932d0e8c6ea27f3e2f1eed6086b543a1dad80dc952",
+2026-12-04T18:54:24.8309930Z     "source-manifest.json": "587f7bcb89555175ad775d22290942a0ea1969c9da87bea9f905eeba07fdc133",
+2026-12-04T18:54:24.8310344Z     "native-data/npc-aegis-acquired-inventory.nbt": "90ce8e6d1ef650497bd3b9c735c12d2fcb84e0d277f269a505b33e8357c32f63",
+2026-12-04T18:54:24.8310787Z     "native-data/huntersgates_unique_aegis.dat": "91b4ca847b8c78fa3d3a90aaf62f18f54840e590d0a0c084d5965bd1b60779b3",
+2026-12-04T18:54:24.8311225Z     "native-data/npc-aegis-funded-escrow.nbt": "9fa3458c795f156782dc3916cadf47c2d442e0a3fa6ff13e83f092c8fc2f3aaf",
+2026-12-04T18:54:24.8311644Z     "native-data/npc-aegis-restored-escrow.nbt": "ba1f664d8f5c8f1c6ef37f83651c9ba7f03edfa63aa35b34f104dc3ab77de927",
+2026-12-04T18:54:24.8312070Z     "native-data/npc-aegis-restored-ledger.dat": "8aa5a1b95c555bb4e978b21e8de4cce6dbd8c0b1dfbc979eef76dc4a091a16c9"
+2026-12-04T18:54:24.8312350Z   },
+2026-12-04T18:54:24.8312554Z   "source_manifest_sha256": "587f7bcb89555175ad775d22290942a0ea1969c9da87bea9f905eeba07fdc133",
+2026-12-04T18:54:24.8312859Z   "runtime_profile": "pack-cities-transport-society-no-tacz",
+2026-12-04T18:54:24.8313283Z   "source_files": 2971,
+2026-12-04T18:54:24.8313408Z   "compiled_files": 3255,
+2026-12-04T18:54:24.8313549Z   "workspace_bytes_verified": true,
+2026-12-04T18:54:24.8313734Z   "source_commit": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+2026-12-04T18:54:24.8313928Z   "committed_source_clean": true
+2026-12-04T18:54:24.8314055Z }

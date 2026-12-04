@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "reviewed_linux_original_altar_observer_launch_intent",
+  "owner": "root",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-linux-altar-observation-20261204",
+  "commit": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+  "tree": "cf1b36a1319b57f14a556840b6c6991f10ab94c9",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "source_manifest": "0af337b687a8eee9dfb8d6649740f4d160f65f84",
+  "source_review": "e545291b4045b8d39b645e0cd2ebfa788f5415b5",
+  "source_peers": [
+    "92b7efeae31d6baddd9fd01099e071b8ff174cca",
+    "78c89b6fde9d6da7da022106f79ab3963af9313f"
+  ],
+  "full_tree_plan": "0521d0edcc1abd4f17eb8819284ee13cb5ad9e78",
+  "root_tree_proof": "39016f500015e81f8b1c2364d9a3af03bc0aeda4",
+  "independent_tree_peer": "303c2f0e95dbdccb3bc0f5a8110c728104039c6c",
+  "filled_workflow": "31628d4c0fbbe5d0fc76a8316b11ed2be4c16e67",
+  "fresh_branch_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "operation": "atomic create absent branch at exact reviewed candidate; no existing ref movement",
+  "native_invocations_authorized": 1,
+  "original_full_job_log_owner": "root",
+  "original_log_request_budget": 1,
+  "original_job_log_requests_before_launch": 0,
+  "artifact_requests_before_launch": 0,
+  "scope": "Original Linux fullPack+city+transport finite NPC task and strict verifier, plus reviewed passive observation. No source qualification or repair claim.",
+  "created_utc": "2026-12-04 19:11:57 UTC"
+}

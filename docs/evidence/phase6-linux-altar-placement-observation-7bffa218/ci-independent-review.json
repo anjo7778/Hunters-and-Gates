@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "independent_linux_altar_observer_peer",
+  "reviewer": "phase6_ci_audit",
+  "status": "clear_for_static_source_and_target_scope",
+  "manifest_git_blob": "0af337b687a8eee9dfb8d6649740f4d160f65f84",
+  "patch_git_blob": "4c511a2769e496e926eda1e25177e746d76e95bb",
+  "proof": {
+    "size_bytes": 12416,
+    "sha256": "4246077597564f501d62393be4baf5065364646c8e708edcccc57b1c12eb377a",
+    "git_blob": "d0d754002e6de389d2754942b2a6868a6191c845"
+  },
+  "reproducible_native_target_checker": {
+    "size_bytes": 4677,
+    "sha256": "b347ae687cf2c34ec98940ae185e90cccf11046a90e5868cfbbf0d2c71d278de",
+    "git_blob": "3a103eea1c88433cafe8f419632d1ea10284c859"
+  },
+  "base_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "source": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "245ec857099cd7a775326db4f449272413075fc6",
+      "bytes": 86821,
+      "sha256": "fcd2521579a4cd686e7e2c074e5d7a421a84c10854d52f12268e984158f484ef"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java",
+      "git_blob": "960566b89c7d38af5f1c28b83cd0b5a335deafb4",
+      "bytes": 15673,
+      "sha256": "06ef2f32ed37634cb21fb739edc08f441daaa3db9d503d987309c7614d67ded1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java",
+      "git_blob": "002e7c0d5b2dae1941fc52089a3c6d0d8efca267",
+      "bytes": 4529,
+      "sha256": "f86182ee9a8c990b4743a153dc2494b06f4098c8ea6ff5e3db8f3baf5e84ee77"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java",
+      "git_blob": "327b3eab5c7965a7fc735d9f4aae5c9a6ce6d337",
+      "bytes": 1057,
+      "sha256": "85471e8e2be837c4be1852d101a920e10575dd7e3b2d37b11026f77d5db19f12"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json",
+      "git_blob": "c7ba9d4c41afa442575325cd12e46990bfbec60e",
+      "bytes": 328,
+      "sha256": "4e54fdd69e870fd51c0669119d6748b61d2af0b2ef600ddd70c981f75b3ac1cc"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "git_blob": "9c069ba783b77eea85752864ee52b1538b8ffccf",
+      "bytes": 1043,
+      "sha256": "78aea1b29341d5561aec17eaeed3b96767949983c8bb7eff1ad37daf22df9ada"
+    }
+  ],
+  "findings": [
+    {
+      "area": "Complete patch preservation",
+      "finding": "All six candidate blobs and both replaced baselines were independently fetched and rehashed. The strict retained checker applied all ten hunks forward to the complete exact candidate files and backward to the complete original files, without fuzz or partial-file comparison. The fixture has five hunks; each other file has one. The patch is exactly two replacements and four additions."
+    },
+    {
+      "area": "Pinned primary ABI",
+      "finding": "The complete retained DivineAltars javap text 53e17ea9ede882195c786ab4b63d11bf99b2b91f was rehashed and parsed. Private static spawnSet(DungeonMobEntity,ServerLevel)I and findSpot(ServerLevel,DungeonMobEntity,int,int,List)Vec3 descriptors match the annotation and callback signatures. Actual CP owners/descriptors match findSpot@55 and spawnAltar@73 in spawnSet; DungeonMobEntity.blockPosition@1 and firstReachable@134/280 in findSpot. The two firstReachable sites are ordinals 0 and 1. The separate spawnSet warning-path blockPosition@181 is not this target. One WrapMethod and five WrapOperation handlers each have require=1 and exactly one original.call expression. These are compiled site counts, not runtime call counts."
+    },
+    {
+      "area": "Original call, object, result and exception fidelity",
+      "finding": "spawnSet/findSpot wrappers call the original once, return its unchanged value, and label returned_normally in finally. The four result-observing operation handlers call the original once and return the same BlockPos or CompoundTag object. Native exceptions are not caught or replaced by the wrappers. Observation-only helper failures are caught. No additional findSpot, firstReachable, spawnAltar, blockPosition, world, LOS, NBT or authority query is used to recreate a predicate. Native primary/fallback short-circuit execution remains original."
+    },
+    {
+      "area": "Fixture preservation",
+      "finding": "Both original raidBody.doHurtTarget(boss) sites remain once and in their original branches. Refused-melee npcRefusals++ stays after the call and is still skipped if the original throws. Accepted-melee lastAttack and attacks++ remain before the call. Original GodDominion.refuses queries, assertions, targets, movement, geometry, clocks and bounds are unchanged. New before/after observations wrap only those original calls; observer finish precedes the original close cleanup. super.observe() still runs before arm."
+    },
+    {
+      "area": "Optional source and actor scope",
+      "finding": "Both huntersgates.npcAegisAcquisition and plural huntersgates.npcAltarPlacementObservations are required. The one-target config is declared only in gameTest TOML with requiredMods hunter_society and slrdungeons. No God, CORE-target, production, build, workflow or verifier source is changed by this six-file patch. Capture scopes the original fixture thread/dungeon and existing originalNativeBosses membership, then the first matched body by exact reference. This records that existing membership rather than independently proving native spawn authority."
+    },
+    {
+      "area": "Passive and bounded capture",
+      "finding": "The helper reads held scalar actor state and cached room bounds, actual original operation arguments/returns, and a scalar taken.size(); it does not mutate the supplied native list or inspect returned NBT. ThreadLocal set/spot scopes restore previous scopes in finally. It captures the first 64 set calls, at most four spots per captured set, first/latest captured/first outside set summaries, and at most 401 authored melee pairs with only the latest completed pair retained for placement linkage. Output is bounded to 32768 UTF-8 bytes and 512 characters per line, otherwise an unavailable marker. Finish clears active scope and held references. Observation overhead exists; this is not a zero-perturbation claim."
+    }
+  ],
+  "interpretation_limits": [
+    "The latest completed captured fixture attack is temporal context, not proof that it caused a placement. A placement inside an ongoing attack can still refer to the previous completed pair; native AI attacks and intervening movement are not reconstructed.",
+    "After the 64-set or 401-attack capture budgets, counters may advance while retained observations remain older. The first/latest labels refer to captured observations.",
+    "Unreached, missing or unavailable native-return fields are not false operands. The original native fallback is only reached if its original primary call returns null.",
+    "Anchor outside the original cached room is a BlockPos comparison, not a whole altar-footprint, collision, LOS or admission conclusion.",
+    "The complete retained disassembly establishes static method/operation compatibility. No new JAR/class retrieval, javap, Java compilation, Mixin transformation, local JVM, Minecraft or native job was performed.",
+    "This peer does not identify the cause of the earlier Linux failure, change gameplay acceptance, verify a future full tree, or authorize a ref or run. Root must bind the actual reviewed source and workflow in the launch candidate."
+  ],
+  "original_requests": 0,
+  "source_edits": 0,
+  "ref_actions": 0
+}

@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "kind": "phase6_followup_component_result_and_diagnostic_custody_checkpoint",
+  "recorded_utc": "2026-12-04 19:21:25 UTC",
+  "base_evidence": {
+    "commit": "b633a907aa675e46b203bcb55104141ab4604f6a",
+    "tree": "1f641de6bc2a76f6f957b58426591b5368cca375",
+    "leaves": 7828,
+    "directories": 1008
+  },
+  "original_qualification": {
+    "source_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "test_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "ordered_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ],
+    "checks": 21,
+    "success": 17,
+    "failure": 4,
+    "terminal_snapshot": "c6e189a521a12ee24ec4ebb07de0d00f8f7add12",
+    "qualification_granted": false
+  },
+  "component_results": {
+    "windows": {
+      "source": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+      "tree": "c66fa7b6f45fd2bd9ce85f01254e54f0087ec9e7",
+      "run": 47395394951,
+      "job": 145259458288,
+      "conclusion": "success",
+      "scope": "One original fresh Windows NPC acquisition and unchanged hosted strict verifier, not full canonical preflight or final21.",
+      "native_elapsed_ticks": 3138,
+      "retained_original_room_chunks": 9,
+      "full_log": "e5d4fc51c346f60cde32db3ce7db1593146ffec0",
+      "custody": "0c1758b192014bf5549fd4877a4c182f857c8a52",
+      "analysis": "5e2b990f3d2fce3f90655ea1df65d87aeb3d6c2c",
+      "injury_or_unavailable_geometry_recovery_exercised": false
+    }
+  },
+  "pending_runs": {
+    "metadata_snapshot": "15a832004390db7b0edd2d679a0e9b1f8f766fa1",
+    "observed_utc": "2026-12-04 19:15:07 UTC",
+    "core": {
+      "source": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+      "run": 47396223775,
+      "job": 145262329976,
+      "status": "queued",
+      "purpose": "Observe actual first live target receiver and bounded original setter attempts; original custody guards retained."
+    },
+    "air_original_reader": {
+      "source": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+      "run": 47401685199,
+      "job": 145281471086,
+      "status": "queued",
+      "purpose": "One fixed original14331764-byte archive acquisition and custody-only watchdog/report recovery.",
+      "original_artifact": 15872616582,
+      "archive_acquisition": "reserved for this launched helper; not yet observed",
+      "original_full_helper_log_requests": 0,
+      "parser": "a6d618629ea60722f5df4cfec71a35523bb337f3",
+      "parser_root_review": "39793b3a78ceb8606d4a6fbc351c9f1bbba0cdf6"
+    },
+    "linux": {
+      "source": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+      "tree": "cf1b36a1319b57f14a556840b6c6991f10ab94c9",
+      "run": 47405774337,
+      "job": 145295798475,
+      "status": "queued",
+      "registration": "c1fda1613b1b2006ab3d7b8e8ec6cc466569696e",
+      "purpose": "Bounded passive actual native placement and existing fixture melee observations; no behavior repair claimed."
+    }
+  },
+  "custody_checkpoint": "559b4183e5648cecd67508730dafa3bd120d06d7",
+  "original_request_policy": "Single terminal full-log owner root for these follow-ups; no original retries or alternate endpoints. Historical custody ledgers remain authoritative.",
+  "prepared_pr_body": {
+    "blob": "b4756b95e72d4b56c60199e70a44294e8b1ff9e4",
+    "proof": "761538e0f3fbf5b8ab139ff558ee97302c1815dd",
+    "status": "prepared; publication checked separately",
+    "historical_suffix_characters_preserved": 5988
+  },
+  "remaining": [
+    "Resolve observed remaining native failures without weakening original actors/guard/custody/geometry/time limits.",
+    "All21required checks on final exact combined source and actual PR test merge.",
+    "Ordinary qualified merge, all12native release prerequisites and publisher, immutable public alpha.2 JAR.",
+    "Separate16-archive/schema3 activation and actual released-pack server plus Windows install/update/rollback/resync/repair.",
+    "Final documentation bound to actual outcomes."
+  ],
+  "mapped_payload_elements": [
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/inspect_original.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c79061effdd3ae34aa8d8bfec74bc8789cda593a"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10226585d1bf7352f9ef70ea114eb194656717cf"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/fixed-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1303617698fdf12720cfc931f5d2a47dceea9bc"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/exact-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9afdfafd9c43c6de1240a50ad8868ad38a75368d"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bed7d3ad6c22a3a29777e46a2700bab5c0429b6"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1c400e5fb4654a3642c21770447094595bf6e47"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-run-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bdcfe678f39b461ef13a48983b2ed1ec4b8bcf7"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-jobs-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8ff0b4401fa1e6f1deb84120fe414a6a5167e40"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-artifacts-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "909076f9ce7e78bc415fc48ac76bf508129c5bea"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-merge-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fff5f39caaedc6065deb8cc70934b190686d4e3"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d6e0d16d87544ca276e620514ce02cca2b2ad79"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/client-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39e38ff024e00b71d86f94f2cc47a1de0a8ebd13"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/tree-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23136094e87a855caf83143337f35480bc3cb3db"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b197b9f6823b5ff7d6e83a35ac141dc0cc4965d"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/tree-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6d41434c1bae801ecacac91a548d7b68edbe94f"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/parser/parse_custody_log.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6d618629ea60722f5df4cfec71a35523bb337f3"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/parser/exact-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f02c66b06613f8ae0b35925e3e344c46464db02"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/parser/static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "576da6eb5ae0ef904fd6d852a65b94295335d35a"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/parser/client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37ead6e73ef7ce2346e5850dd4e942482cbf0007"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/parser/client-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "687e5be82ae6b01274310d9e42f36737b7164dd3"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-followup-client-peers-7bffa218/air-reader-content-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d6e0d16d87544ca276e620514ce02cca2b2ad79"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-followup-client-peers-7bffa218/air-reader-content-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39e38ff024e00b71d86f94f2cc47a1de0a8ebd13"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-followup-client-peers-7bffa218/air-reader-parser-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37ead6e73ef7ce2346e5850dd4e942482cbf0007"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-followup-client-peers-7bffa218/air-reader-parser-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "687e5be82ae6b01274310d9e42f36737b7164dd3"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-followup-client-peers-7bffa218/checkpoint-b633-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "926b2faf98f9ca7bad8b80aba87422866aa9fdb7"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-followup-client-peers-7bffa218/checkpoint-b633-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99b6ca66258c6211ba93dd443ddeedac64dfe1a7"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-followup-client-peers-7bffa218/linux-altar-observer-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92b7efeae31d6baddd9fd01099e071b8ff174cca"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-followup-client-peers-7bffa218/linux-altar-observer-preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dc42a0298a654d25e0e53cf7eacf1e2db846086"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/windows/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5d4fc51c346f60cde32db3ce7db1593146ffec0"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/windows/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3584f69e4934741b81ddd99029d8c3aa5b204d94"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/windows/log-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65e8de2466a0be765ee3add78839a611be8e18f2"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/windows/log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c1758b192014bf5549fd4877a4c182f857c8a52"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/air/parser-root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39793b3a78ceb8606d4a6fbc351c9f1bbba0cdf6"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/air/launch-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98610450a739ab3ba314a860c74dfa76e8aa1c17"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/air/launch-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f035eda491ace92ee3d6d697dc84851cd6448cb"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/air/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a1c9ad3f24d24db32f0be8e34b57e638342a8f1"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/air/source-evidence-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77cc50da350ae8fce11d78b299c449e64615f1f7"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/air/parser-evidence-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "887433981af41ec5b84ad02567a50bfdc74287f9"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0af337b687a8eee9dfb8d6649740f4d160f65f84"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c511a2769e496e926eda1e25177e746d76e95bb"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4a736878a02330b7e68eb634320431ab7c4b20d"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/root-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e545291b4045b8d39b645e0cd2ebfa788f5415b5"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/root-tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39016f500015e81f8b1c2364d9a3af03bc0aeda4"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/full-tree-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0521d0edcc1abd4f17eb8819284ee13cb5ad9e78"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/workflow-filled.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31628d4c0fbbe5d0fc76a8316b11ed2be4c16e67"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/prior-checkpoint/cas-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56e5b7e7d4d6ca121a58ef85d7b453821dff54f2"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/prior-checkpoint/cas-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5740a41f5a02597d169cfa8766ea16826645a48f"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cd6c62844cabd03c5eab017fadfe509689acb73"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c511a2769e496e926eda1e25177e746d76e95bb"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0af337b687a8eee9dfb8d6649740f4d160f65f84"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/source-tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4a736878a02330b7e68eb634320431ab7c4b20d"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/complete-native-selection-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfb165a9e7a49898a5c811d7ea2bcf0b23621f86"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/original-unavailable-geometry.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5216cfe62f90eed4fc3e779db708b7d3f79152b3"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "506362678cc9665f8822d285cc179684b1fbdf94"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/source-and-target-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26d76e60717c3396d0567ac1572ee6303396c8f9"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/native-api-and-lifecycle-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4b98ab766f750ce8d81a9b9b16c77a55fcaa590"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/payload-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c4a8e055094ce8ee51ba323ae77d7630cd60acf"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/payload-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "802283227b565a0b282268be9fc9193aeffa888e"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/client-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92b7efeae31d6baddd9fd01099e071b8ff174cca"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/client-preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dc42a0298a654d25e0e53cf7eacf1e2db846086"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/ci-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78c89b6fde9d6da7da022106f79ab3963af9313f"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/ci-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0d754002e6de389d2754942b2a6868a6191c845"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/ci-native-target-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a103eea1c88433cafe8f419632d1ea10284c859"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/root-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e545291b4045b8d39b645e0cd2ebfa788f5415b5"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/unfilled-linux-wrapper-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54b57f2ac79eb4f9c2b423df6395deb67b3c0642"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/tree-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "303c2f0e95dbdccb3bc0f5a8110c728104039c6c"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/tree-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af101e6df28948c2bf2f6e2fff500b356096c0dd"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/tree-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dfbbd97db6601ca3e2b17f73eca9e3e4b48cd2d"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/launch-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d8a9188745745894dcdc2ead8c8cd2277ec1854"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/launch-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9dc7f8803b675a2d6a26f1ce5808b223c58691d9"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1fda1613b1b2006ab3d7b8e8ec6cc466569696e"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db9d9a80a4117c78908af91123c37070bcfeb273"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/author-evidence-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e43d4e405db8bebb8468d66235164e12e92e47dc"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/source/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "245ec857099cd7a775326db4f449272413075fc6"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/source/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "960566b89c7d38af5f1c28b83cd0b5a335deafb4"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/source/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "002e7c0d5b2dae1941fc52089a3c6d0d8efca267"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/source/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "327b3eab5c7965a7fc735d9f4aae5c9a6ce6d337"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/source/addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7ba9d4c41afa442575325cd12e46990bfbec60e"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/linux/source/addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c069ba783b77eea85752864ee52b1538b8ffccf"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e2b990f3d2fce3f90655ea1df65d87aeb3d6c2c"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/literal-selected-events.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3ea86125372ec5c999bb4d14de7bb64b1978261"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/derived-original-observations.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95409acf9746d1cedded0d1987230e454260c2c6"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/original-guard-source-equality.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4b5969fbd2f9159cc7ad4750d45a9dedb5508ac"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/retention.original.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b22703b31efbf2d56e132134d5c6fbec4539b4c"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/collection.original.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d560e721084e240dcaeea50b9290dcfa75b3ca26"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/strict.original.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0b18bb5bcaba02e6fe434dd92448d5be9727c0b"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-lair-retention-3b57cfdc/source-binding.original.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fecac6965ce5f0ce929bbec80595d5379de8ecd7"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/windows/analysis-evidence-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02ad4a42f85a73a49344e07777b44f3decba7246"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/windows/analysis-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8311ea32b37d760f5ad8ddcfbd79f42495459ef"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/core/interpretation-key.source-only.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8765b35ad728afa58c3917bb61cb783119c5621"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/custody-checkpoint.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "559b4183e5648cecd67508730dafa3bd120d06d7"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/queued-jobs-snapshot.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15a832004390db7b0edd2d679a0e9b1f8f766fa1"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/pr206-prepared-body.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4756b95e72d4b56c60199e70a44294e8b1ff9e4"
+    },
+    {
+      "path": "docs/evidence/phase6-native-followup-results-7bffa218/pr206-body-preservation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "761538e0f3fbf5b8ab139ff558ee97302c1815dd"
+    }
+  ],
+  "mapped_payload_count": 94,
+  "index_and_readme_scope": "This index and README are added separately to avoid self-referential identities. The complete tree plan records every leaf.",
+  "source_acceptance": false
+}

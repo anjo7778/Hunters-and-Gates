@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kind": "root_passive_linux_altar_observer_source_review",
+  "manifest": "0af337b687a8eee9dfb8d6649740f4d160f65f84",
+  "patch": "4c511a2769e496e926eda1e25177e746d76e95bb",
+  "source_checks": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "hunks": 5,
+      "before": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      },
+      "after": {
+        "size_bytes": 86821,
+        "sha256": "fcd2521579a4cd686e7e2c074e5d7a421a84c10854d52f12268e984158f484ef",
+        "git_blob": "245ec857099cd7a775326db4f449272413075fc6"
+      },
+      "strict_forward_and_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java",
+      "hunks": 1,
+      "before": null,
+      "after": {
+        "size_bytes": 15673,
+        "sha256": "06ef2f32ed37634cb21fb739edc08f441daaa3db9d503d987309c7614d67ded1",
+        "git_blob": "960566b89c7d38af5f1c28b83cd0b5a335deafb4"
+      },
+      "strict_forward_and_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java",
+      "hunks": 1,
+      "before": null,
+      "after": {
+        "size_bytes": 4529,
+        "sha256": "f86182ee9a8c990b4743a153dc2494b06f4098c8ea6ff5e3db8f3baf5e84ee77",
+        "git_blob": "002e7c0d5b2dae1941fc52089a3c6d0d8efca267"
+      },
+      "strict_forward_and_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java",
+      "hunks": 1,
+      "before": null,
+      "after": {
+        "size_bytes": 1057,
+        "sha256": "85471e8e2be837c4be1852d101a920e10575dd7e3b2d37b11026f77d5db19f12",
+        "git_blob": "327b3eab5c7965a7fc735d9f4aae5c9a6ce6d337"
+      },
+      "strict_forward_and_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json",
+      "hunks": 1,
+      "before": null,
+      "after": {
+        "size_bytes": 328,
+        "sha256": "4e54fdd69e870fd51c0669119d6748b61d2af0b2ef600ddd70c981f75b3ac1cc",
+        "git_blob": "c7ba9d4c41afa442575325cd12e46990bfbec60e"
+      },
+      "strict_forward_and_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "hunks": 1,
+      "before": {
+        "size_bytes": 908,
+        "sha256": "f581817585f9497411722bbcfc787f560d1e114779c735791a146e2cc35875f1",
+        "git_blob": "7493280884e7f75bbb4be304d01a7f8795372673"
+      },
+      "after": {
+        "size_bytes": 1043,
+        "sha256": "78aea1b29341d5561aec17eaeed3b96767949983c8bb7eff1ad37daf22df9ada",
+        "git_blob": "9c069ba783b77eea85752864ee52b1538b8ffccf"
+      },
+      "strict_forward_and_reverse": true
+    }
+  ],
+  "changes": "Two exact test-only replacements and four additions; ten hunks; original fixture lines apart from added observation wrapping are recovered byte-for-byte by reversal.",
+  "review": [
+    "Original observer registration occurs first; property-gated arm uses held fixture references. No native body, accepted provenance, lair/room/reach/chunk, clock/deadline/damage, or cleanup requirement changed.",
+    "Two original doHurtTarget calls remain once-only with original receivers, argument, ordering and exception propagation; observer before/after getters and finally cleanup do not replace native decisions.",
+    "spawnSet/findSpot/firstReachable/blockPosition/spawnAltar wrappers call originals once. Only actual held original-body/server/thread invocation and returned values are recorded; no additional world, authority or line-of-sight evaluation.",
+    "Set and spot scope restore enclosing thread locals in finally; fixture finish clears armed/held actors and retained observations. Missing pre-arm placement and intervening motion are explicitly unobserved.",
+    "Capture64 placement calls, four spots each, at most three retained placement sets, latest completed melee pair with401 pair cap, output32768UTF8bytes/512characters per line. Payload omission remains explicit."
+  ],
+  "client_source_peer": "92b7efeae31d6baddd9fd01099e071b8ff174cca",
+  "client_patch_proof": "0dc42a0298a654d25e0e53cf7eacf1e2db846086",
+  "wrapper_template": "ecf5a49eec83deaff965457ae6e9c39c73cf8788",
+  "wrapper_peer": "60ce34b30c4709e99ef1b2d1b288d6c03553bbdb",
+  "filled_wrapper": {
+    "size_bytes": 12755,
+    "sha256": "ee94a53524dedee3bcaad9826401b620ba585c71ddd64dcea72a4b05e3b23bb3",
+    "git_blob": "31628d4c0fbbe5d0fc76a8316b11ed2be4c16e67"
+  },
+  "wrapper_delta": "Exactly one ready/source map literal replacement; all remaining bytes preserved.",
+  "scope": "Static exact-byte root review; hosted compilation/injection/native efficacy not yet observed; diagnostic does not repair or qualify source.",
+  "reviewed_utc": "2026-12-04 19:06:10 UTC"
+}

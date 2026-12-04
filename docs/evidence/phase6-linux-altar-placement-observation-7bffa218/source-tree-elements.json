@@ -1,0 +1,38 @@
+[
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "245ec857099cd7a775326db4f449272413075fc6"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "960566b89c7d38af5f1c28b83cd0b5a335deafb4"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "002e7c0d5b2dae1941fc52089a3c6d0d8efca267"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "327b3eab5c7965a7fc735d9f4aae5c9a6ce6d337"
+  },
+  {
+    "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c7ba9d4c41afa442575325cd12e46990bfbec60e"
+  },
+  {
+    "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9c069ba783b77eea85752864ee52b1538b8ffccf"
+  }
+]

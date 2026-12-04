@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "prepared_pr206_followup_body_preservation",
+  "before": {
+    "size_bytes": 13268,
+    "sha256": "5de1e7b5e9d7d08ccc994b779330bc2d9d2bec4d92f3c8076d6495af2de8175e",
+    "git_blob": "46b44e96d453f8da1d2b5bd299bf20e26af2ba90"
+  },
+  "after": {
+    "size_bytes": 14266,
+    "sha256": "6b4117be74f8a3086b79e8287f85395d63125d31f0baa8c14e6d83098206b779",
+    "git_blob": "b4756b95e72d4b56c60199e70a44294e8b1ff9e4"
+  },
+  "protected_suffix_characters": 5988,
+  "protected_suffix_identity": {
+    "size_bytes": 5991,
+    "sha256": "7035992b28e4f5873a948f97186b34bceadf926e5cb213d9227043e0c610e602",
+    "git_blob": "18b38e49f3dfbca5c86c0378b3c0593f584c8eb2"
+  },
+  "protected_suffix_byte_equal": true,
+  "changed_scope": "Current qualification introduction, four diagnostic result paragraphs and current-status sentence; historical submission untouched.",
+  "prepared_only": true,
+  "source_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "created_utc": "2026-12-04 19:20:00 UTC"
+}

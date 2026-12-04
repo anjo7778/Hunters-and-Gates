@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "scope": "Pure V8 exact-source and preserved native javap checks only; no Java compilation, transformed class or Mixin/native execution.",
+  "manifest": {
+    "size_bytes": 3507,
+    "sha256": "b34b42e0fc89e18b567ce85be3b379c4ab02d0d61f0f3340b2a907b6e8222ac4",
+    "git_blob": "0af337b687a8eee9dfb8d6649740f4d160f65f84"
+  },
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "candidate": "245ec857099cd7a775326db4f449272413075fc6",
+      "hunks": 5,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java",
+      "base": null,
+      "candidate": "960566b89c7d38af5f1c28b83cd0b5a335deafb4",
+      "hunks": 1,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java",
+      "base": null,
+      "candidate": "002e7c0d5b2dae1941fc52089a3c6d0d8efca267",
+      "hunks": 1,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java",
+      "base": null,
+      "candidate": "327b3eab5c7965a7fc735d9f4aae5c9a6ce6d337",
+      "hunks": 1,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json",
+      "base": null,
+      "candidate": "c7ba9d4c41afa442575325cd12e46990bfbec60e",
+      "hunks": 1,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "base": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "candidate": "9c069ba783b77eea85752864ee52b1538b8ffccf",
+      "hunks": 1,
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "hunks": 10,
+  "native_input": {
+    "size_bytes": 330046,
+    "sha256": "53f0985f0e25b31b5e642d0b1237a8544a8367c5265da8bab857b41ac17b7134",
+    "git_blob": "53e17ea9ede882195c786ab4b63d11bf99b2b91f"
+  },
+  "native_methods": {
+    "spawnSet": {
+      "first_line": 4079,
+      "last_line": 4228,
+      "descriptor": "(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)I",
+      "size_bytes": 7207,
+      "sha256": "d5b17631b7341024f45904a514bb6d33a2f5f3c0a8a8aa4b1e06f83de8ca9190",
+      "git_blob": "d5201622152ccda9f51dfb659e73627badc6a6df"
+    },
+    "findSpot": {
+      "first_line": 4229,
+      "last_line": 4518,
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;",
+      "size_bytes": 12565,
+      "sha256": "e87d3ff382c31d8a94377fcb5bf5d7e21a1eb98a0ead8eb10ae070d229fc73a6",
+      "git_blob": "486719cb13c7b664ac167b65cea9028e63763cbe"
+    },
+    "firstReachable": {
+      "first_line": 4519,
+      "last_line": 4595,
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;",
+      "size_bytes": 4089,
+      "sha256": "8fb0974fee7144a11fed49155516bec3c3e002d784187462f29301932feb058b",
+      "git_blob": "9974079925410abc5f083f9981deecf78a706251"
+    },
+    "spawnAltar": {
+      "first_line": 4856,
+      "last_line": 5017,
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;",
+      "size_bytes": 8735,
+      "sha256": "f1543639bdad8dfaefc0bb07ac21c86a7bb2bf810ed00966c1116e0ca735c97b",
+      "git_blob": "deebf83fc82457d0d1d9342af9fbde5013bd1aba"
+    }
+  },
+  "actual_targets": [
+    {
+      "method": "spawnSet",
+      "name": "findSpot",
+      "offsets": [
+        55
+      ],
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;",
+      "literal_rows": [
+        "        55: invokestatic  #688                // Method findSpot:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;"
+      ]
+    },
+    {
+      "method": "spawnSet",
+      "name": "spawnAltar",
+      "offsets": [
+        73
+      ],
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;",
+      "literal_rows": [
+        "        73: invokestatic  #328                // Method spawnAltar:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;"
+      ]
+    },
+    {
+      "method": "findSpot",
+      "name": "blockPosition",
+      "offsets": [
+        1
+      ],
+      "descriptor": "()Lnet/minecraft/core/BlockPos;",
+      "literal_rows": [
+        "         1: invokevirtual #697                // Method fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.blockPosition:()Lnet/minecraft/core/BlockPos;"
+      ]
+    },
+    {
+      "method": "findSpot",
+      "name": "firstReachable",
+      "offsets": [
+        134,
+        280
+      ],
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;",
+      "literal_rows": [
+        "       134: invokestatic  #719                // Method firstReachable:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;",
+        "       280: invokestatic  #719                // Method firstReachable:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;"
+      ]
+    }
+  ],
+  "negative_controls": [
+    "changed original fixture assertion",
+    "wrong firstReachable return descriptor",
+    "wrong inherited blockPosition call-site owner",
+    "missing fallback ordinal"
+  ]
+}

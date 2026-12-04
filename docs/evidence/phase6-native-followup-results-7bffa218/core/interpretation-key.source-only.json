@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "kind": "core_target_observer_pre_evidence_interpretation_key",
+  "status": "source_only_no_new_runtime_evidence",
+  "diagnostic": {
+    "source_commit": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+    "tree": "24cee2b0fb63d25cf418a615b953276cc30f6423",
+    "run_id": 47396223775,
+    "job_id": 145262329976,
+    "original_log_owner": "root"
+  },
+  "inputs": {
+    "manifest": {
+      "size_bytes": 3906,
+      "sha256": "a13c83884a8c0175888a408e4ea75ecd7309e11784f7c1e87e964fef4014a3e6",
+      "git_blob": "4bb806526548afddbbf8515cf765cb6bb27ada0d"
+    },
+    "source_peer": {
+      "size_bytes": 5556,
+      "sha256": "a5380751a0d1a6423cf2377948fb212663394b9c5eff6984f589d94674bc04d0",
+      "git_blob": "87898acdd7cc08c7a07a50a3258c97f4904558fa"
+    },
+    "source_proof": {
+      "size_bytes": 6913,
+      "sha256": "4bc7293092e4410ae3f69b1b7a31d09044454a7ba60b1ecd8508f544a1f1e773",
+      "git_blob": "600d20886f274a8d0c155a077cfec5a796e18427"
+    },
+    "helper": {
+      "size_bytes": 21231,
+      "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588",
+      "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+    },
+    "escrow": {
+      "size_bytes": 19653,
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+    },
+    "production_target_injection": {
+      "size_bytes": 950,
+      "sha256": "297e3675e7bde8836203740e61c563f2ab4952463d44b02aef1989bb966d068c",
+      "git_blob": "5b648e23f02218fa2fbb1be0575c425a0c5d8075"
+    },
+    "fixture": {
+      "size_bytes": 85608,
+      "sha256": "1bc1de45d55038e5af7741cbddbc3e34be1b813e3cc47eb54cf9d7c2c71a74cf",
+      "git_blob": "3be7c2e0cb1d043172108e4653b4a1449a0cce55"
+    }
+  },
+  "interpretation": [
+    {
+      "record": "HG_NPC_CORE_LIVE_TARGET",
+      "meaning": "One frozen snapshot from the first reached original isAlive return of true within a captured original escrow call. native_phase distinguishes tick from collect. Check captured/capture_attempted, target_observation_errors, actual_target_alive_return, and same_as_last_getTarget_return before connecting target facts to the original guard."
+    },
+    {
+      "record": "snapshot target identity",
+      "meaning": "target_uuid/type/java_class/tick/position/removal state describe the observed receiver. same_as_watched_body, same_as_original_boss/player and original_helper_reference_index are held object-reference comparisons. Negative helper index is not absence from all native helpers if held_helper_references_omitted is nonzero. NBT provenance is explicitly unavailable."
+    },
+    {
+      "record": "snapshot last_captured_setter",
+      "meaning": "Last retained completed nonnull setter attempt on the exact armed original body/thread. Argument identity/UUID, entry tick, sequence, normal return and first eight bounded caller frames are facts about that attempt. Normal return is not proof that the requested target became current. Null calls are counted but have no stack record. Captured-token completion order need not equal call-entry order under nesting."
+    },
+    {
+      "record": "HG_NPC_CORE_COLLECTION",
+      "meaning": "First/last captured invocations among the first256 original escrow ticks. Preserve calls, uncaptured_calls, same_uuid_other_body_calls, observation_errors, native_tick_returned_normally and aggregate collection return/true counts. A retained last row is not necessarily the last actual call when capped."
+    },
+    {
+      "record": "native tick target guard",
+      "meaning": "Production tick requires one filtered original drop before evaluating getTarget()!=null && getTarget().isAlive(). A reached tick.target_alive=true refuses before distance/navigation and collectCore. That observation does not itself identify how the target was selected."
+    },
+    {
+      "record": "native collect target guard",
+      "meaning": "Production collectCore reaches the target condition only after earlier nonnull/server/thread/pickup-delay/distance/LOS checks pass. Preserve original short-circuit order and do not manufacture outcomes for absent fields."
+    },
+    {
+      "record": "arm and report boundary",
+      "meaning": "The fixture arms after copied-drop/missing-roster negative controls are restored in stage5 phase0, then executes its unchanged setTarget(null) and teleport. Finish reports on lot-present, phase0 terminal guard or fixture close. Missing records on an earlier-phase failure do not prove no live target or setter attempt."
+    },
+    {
+      "record": "existing null-clear cancellation",
+      "meaning": "Production TournamentHunterTargetMixin may cancel a null target request when TournamentService.opponents is true. Source existence is not evidence that this predicate was true in this run; no second authority query is introduced."
+    },
+    {
+      "record": "unavailable markers",
+      "meaning": "HG_NPC_CORE_LIVE_TARGET_UNAVAILABLE and HG_NPC_CORE_COLLECTION_UNAVAILABLE retain output/observation failure. Do not turn missing/capped data into a no-call or success claim."
+    }
+  ],
+  "limits": {
+    "escrow_capture_calls": 256,
+    "nonnull_setter_stack_requests": 32,
+    "caller_frames_per_request": 8,
+    "caller_frame_characters": 128,
+    "held_helper_references": 16,
+    "live_target_records": 1,
+    "live_target_utf8_bytes": 4096,
+    "collection_utf8_bytes": 8192,
+    "line_characters": 512
+  },
+  "original_requests": 0,
+  "source_changes": 0,
+  "native_execution": 0,
+  "behavioral_correction_proposed": false,
+  "next_step": "Interpret only root-provided saved terminal log/artifact bytes, bind actual runtime source/outcome, and preserve any new failure phase before selecting a cause or correction."
+}

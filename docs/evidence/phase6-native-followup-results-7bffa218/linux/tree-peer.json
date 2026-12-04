@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "independent_linux_altar_launch_tree_peer",
+  "status": "clear_for_exact_reviewed_candidate",
+  "candidate": {
+    "commit": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+    "tree": "cf1b36a1319b57f14a556840b6c6991f10ab94c9",
+    "ordered_parents": [
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ]
+  },
+  "proof": {
+    "size_bytes": 12907,
+    "sha256": "9ad07e39074d764691a50c4f0af79c88e9c3df22457c3b6939d233b982113919",
+    "git_blob": "af101e6df28948c2bf2f6e2fff500b356096c0dd"
+  },
+  "checker": {
+    "size_bytes": 7556,
+    "sha256": "fefa9fc721965437a6522ffed9aa8973c7b31138d547ad42b28586e477b32022",
+    "git_blob": "3dfbbd97db6601ca3e2b17f73eca9e3e4b48cd2d"
+  },
+  "source_peer": {
+    "size_bytes": 7869,
+    "sha256": "d3876384d389c0f70014917b108850391735f2c9caf8755c6be0f4670f7c48c2",
+    "git_blob": "78c89b6fde9d6da7da022106f79ab3963af9313f"
+  },
+  "findings": [
+    "Fresh candidate and baseline commit APIs bind the expected roots and the candidate's sole ordered parent 7bffa. Both complete recursive tree responses report truncated=false.",
+    "Every one of the 7500 baseline and 7505 candidate leaf tuples matches the immutable full plan. All 941 Git directory objects in each tree, including each root, independently reencode exactly from the actual API leaves.",
+    "The entire delta is seven planned entries: two test-source/resource replacements, four new test-source/resource files and one diagnostic workflow. All 7498 remaining original leaves are unchanged; no leaf is removed.",
+    "All 2653 addon/src/main production leaves, all 19 prior canonical workflow leaves, all 50 frozen canonical verifier/import/asset/workflow identities, and final journey source 11acf67e99fc799ce3a67b1ddc10859eefd2dac5 remain exact.",
+    "Filled workflow 31628d4c0fbbe5d0fc76a8316b11ed2be4c16e67 differs from reviewed template ecf5a49eec83deaff965457ae6e9c39c73cf8788 only inside the unique SPEC JSON literal: ready=false/null becomes ready=true and the exact six reviewed Git/byte/SHA256 source entries. Replacing that literal reproduces every template byte, including commands, permissions, evidence collection and time bounds.",
+    "The branch guard is exactly diagnostic/phase6-linux-altar-observation-20261204. Only the original NPC runtime step carries the plural huntersgates.npcAltarPlacementObservations opt-in; its six canonical binding identities also match the actual unchanged tree."
+  ],
+  "limits": [
+    "Static tree/source/byte comparison only. No YAML/Python runtime, Java compile, Mixin application or native gameplay claim.",
+    "The source peer preserves the actual native operation/result/exception behavior and bounds, but this diagnostic does not yet establish the earlier Linux failure's cause.",
+    "Root retains ref, launch, original-log and artifact ownership. This peer did not query or mutate a ref, fetch original logs/ZIPs, or launch/retry/cancel a run."
+  ]
+}

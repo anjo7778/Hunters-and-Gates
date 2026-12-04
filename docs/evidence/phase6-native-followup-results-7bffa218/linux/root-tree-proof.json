@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "root_complete_linux_observer_candidate_verification",
+  "candidate": {
+    "commit": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+    "tree": "cf1b36a1319b57f14a556840b6c6991f10ab94c9",
+    "parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "branch": "diagnostic/phase6-linux-altar-observation-20261204",
+    "path": ".github/workflows/phase6-linux-altar-observation.yml",
+    "leaves": 7505,
+    "directories": 941,
+    "plan": "0521d0edcc1abd4f17eb8819284ee13cb5ad9e78"
+  },
+  "full_tree_plan": "0521d0edcc1abd4f17eb8819284ee13cb5ad9e78",
+  "baseline": {
+    "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "leaves": 7500,
+    "directories": 941
+  },
+  "candidate_counts": {
+    "leaves": 7505,
+    "directories": 941,
+    "preserved": 7498,
+    "replacements": 2,
+    "additions": 5,
+    "deletions": 0
+  },
+  "verification": {
+    "entire_recursive_base_tree_not_truncated": true,
+    "entire_recursive_created_tree_not_truncated": true,
+    "all_leaf_path_mode_type_sha_tuples_equal": true,
+    "all_directory_hashes_recomputed_before_and_after": true,
+    "root_hashes_recomputed": true,
+    "actual_commit_parent_order": [
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ],
+    "actual_commit_tree_verified": true,
+    "production2653_unchanged": true,
+    "canonical_workflows19_unchanged": true
+  },
+  "source_review": "e545291b4045b8d39b645e0cd2ebfa788f5415b5",
+  "launch_state": "unreferenced_candidate_pending_independent_full_tree_peer",
+  "scope": "No native execution or qualification inferred from a correct tree."
+}

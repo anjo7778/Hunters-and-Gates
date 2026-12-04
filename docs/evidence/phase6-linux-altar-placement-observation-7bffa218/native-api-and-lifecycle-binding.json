@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "kind": "linux_altar_actual_call_and_optional_profile_binding",
+  "manifest": "0af337b687a8eee9dfb8d6649740f4d160f65f84",
+  "source_proof": "26d76e60717c3396d0567ac1572ee6303396c8f9",
+  "native_inputs": {
+    "divine_javap": {
+      "size_bytes": 330046,
+      "sha256": "53f0985f0e25b31b5e642d0b1237a8544a8367c5265da8bab857b41ac17b7134",
+      "git_blob": "53e17ea9ede882195c786ab4b63d11bf99b2b91f"
+    },
+    "divine_class": "890e693272f7beb75ec7090a847f016a97a4d45c",
+    "pinned_dungeons_jar": {
+      "bytes": 89310737,
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+    },
+    "static_inspector": "4ccb872ce2ac26c946e73feb5f8c7ec4c5dab3c8",
+    "root_recovery": "1b7be4b12bef4ab3ff1cd1772cc3dbfcf057f601"
+  },
+  "actual_native_operations": [
+    {
+      "method": "spawnSet",
+      "name": "findSpot",
+      "offsets": [
+        55
+      ],
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;",
+      "literal_rows": [
+        "        55: invokestatic  #688                // Method findSpot:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;"
+      ]
+    },
+    {
+      "method": "spawnSet",
+      "name": "spawnAltar",
+      "offsets": [
+        73
+      ],
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;",
+      "literal_rows": [
+        "        73: invokestatic  #328                // Method spawnAltar:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;"
+      ]
+    },
+    {
+      "method": "findSpot",
+      "name": "blockPosition",
+      "offsets": [
+        1
+      ],
+      "descriptor": "()Lnet/minecraft/core/BlockPos;",
+      "literal_rows": [
+        "         1: invokevirtual #697                // Method fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.blockPosition:()Lnet/minecraft/core/BlockPos;"
+      ]
+    },
+    {
+      "method": "findSpot",
+      "name": "firstReachable",
+      "offsets": [
+        134,
+        280
+      ],
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;",
+      "literal_rows": [
+        "       134: invokestatic  #719                // Method firstReachable:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;",
+        "       280: invokestatic  #719                // Method firstReachable:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;"
+      ]
+    }
+  ],
+  "wrapped_method": {
+    "owner": "fr/saruki/slrdungeons/dungeon/DivineAltars",
+    "name": "spawnSet",
+    "descriptor": "(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)I",
+    "access": "private static, from complete pinned javap",
+    "original_calls": 1
+  },
+  "call_semantics": [
+    "spawnSet wrapper creates only diagnostic context, forwards exact boss/level once, retains original int or exception, and restores prior ThreadLocal contexts in finally.",
+    "findSpot wrapper forwards exact level/boss/dx/dz/list once; original BlockPos getter and both firstReachable operation results are captured only when those native operations actually execute and return.",
+    "The fallback remains native short-circuited. Missing branch fields mean not captured/evaluated or observation error, never an invented false result.",
+    "spawnAltar forwards the actual native selected Vec3 once. Only nonnull-return presence is observed; no persistent-data read or created-entity lookup is added.",
+    "The fixture's two original raidBody.doHurtTarget(boss) calls retain counters, order, arguments, results and exceptions. Latest completed pre/post observations are supplemental and never fed into native combat or fixture acceptance."
+  ],
+  "actor_and_lifetime": {
+    "arming": "After unchanged original observe() registers listeners, on its same server thread. Any placement before that point is unobserved.",
+    "matching": "Exact fixture dungeon reference and existing IdentityHashMap-backed originalNativeBosses membership. First matching body reference is retained; different observed original bodies are counted/omitted. Existing stage3 original-body guard remains untouched.",
+    "assignment_relation": "Entry includes whether fixture boss is assigned and reference-equal; finish separately records bound-body equality to the fixture boss. These are observations, not admission or replacement acceptance.",
+    "transient_scope": "Nested calls mask/restore earlier ThreadLocal contexts; finally runs on normal/exceptional native return. Retained set/attack maps contain scalars/value lists, not old actor references.",
+    "close": "New finish runs before the unchanged original close operations. Its finally clears armed fixture/body/buffers and the watch's active contexts; no extra listener or task is registered. Hard process termination before close may omit output."
+  },
+  "held_getter_scope": {
+    "fields": [
+      "existing fixture references",
+      "boss tickCount",
+      "cached stageTick and supplied original fight(now)",
+      "UUID",
+      "position",
+      "health",
+      "delta-movement vector",
+      "held room min/max"
+    ],
+    "excluded": [
+      "entity/world/chunk lookup",
+      "new time read",
+      "target query or setter",
+      "authority/party/ownership predicate",
+      "LOS/collision/standability requery",
+      "NBT getter/save callback",
+      "movement/damage/knockback/native state mutation"
+    ],
+    "velocity": "The observer reads getDeltaMovement on the already-held boss before/after original melee. It does not call setDeltaMovement or a physics tick; the observation is velocity at that boundary, not proof of later displacement.",
+    "linkage_limit": "Standard inherited Minecraft getter usage and original fixture public APIs are retained. This audit does not claim a newly recovered complete Entity/LivingEntity getter-body proof or a new Java compilation."
+  },
+  "original_fixture": {
+    "npc": {
+      "size_bytes": 85575,
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+      "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    "god": {
+      "size_bytes": 65742,
+      "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    "arm_order": {
+      "first_line": 287,
+      "last_line": 294,
+      "text": "                    \"The original native gate resolves to the actual God upper-deposit pilot\");\n            civic.near(hunter.player, gate);\n            startedTick = stageTick = home.getGameTime();\n            beforeEntry();\n            observe();\n        }\n\n        String runProperty(){return PROPERTY;}\n"
+    },
+    "original_identity_observer": {
+      "first_line": 308,
+      "last_line": 321,
+      "text": "        void observe() {\n            spawnListener = event -> {\n                if (event.getLevel() != dungeon || !(event.getEntity() instanceof LivingEntity body)\n                        || !BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).equals(BOSS)) return;\n                boolean originalSpawn = StackWalker.getInstance().walk(frames -> frames.anyMatch(frame ->\n                        frame.getClassName().equals(DungeonMobLevelAdapter.class.getName()) && frame.getMethodName().equals(\"spawnExact\")));\n                if (originalSpawn) {\n                    helper.assertTrue(originalNativeBosses.size() < 8, \"The passive original-boss observer is finite\");\n                    originalNativeBosses.add(body);\n                }\n                // Observe only this existing event's scalar provenance. Native\n                // UUID admission happens after the event; this is not a grant.\n                try {\n                    if (!nativeBossFirstJoins.containsKey(body)) {\n"
+    },
+    "original_melee": {
+      "first_line": 576,
+      "last_line": 608,
+      "text": "        @Override void fight(long now)throws Exception{\n            helper.assertTrue(now-stageTick<10_000&&attacks<400&&raidBody.isAlive(),\"Real native NPC combat is finite: \"+status());\n            helper.assertTrue(originalGateUnloaded&&gateAbsent(),\"The real NPC fight never reloads or force-loads its original remote gate\");\n            var god=(DungeonMobEntity)boss;\n            if(!ordinaryMeleeRefused){\n                if(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)))return;\n                if(!approachForNpcMelee(true))return;\n                helper.assertTrue(GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),\n                    \"The actual native God protection is still closed at the original refused NPC attack\");\n                raidBody.doHurtTarget(boss);npcRefusals++;\n                helper.assertTrue(boss.getHealth()==initialBossHealth&&nativeHits==0\n                    &&dungeon.getGameRules().getBoolean(SlrGameRules.GOD_INVINCIBLE),\n                    \"The real native God protection refuses NPC melee; no divine licence or weapon exception is granted\");\n                ordinaryMeleeRefused=true;return;\n            }\n            if(!DivineAltars.isOpen(god)){\n                if(now%2!=0)return;\n                for(int i=0;i<DivineAltars.altarCount(god);i++){\n                    var altar=DivineAltars.interaction(god,i);if(altar==null||altar.isRemoved())continue;\n                    var approach=altarApproach(altar,i);\n                    if(approach==null||!moveWithinOriginalParty(approach))return;\n                    helper.assertTrue(hunter.player.canInteractWithEntity(altar,0)&&hunter.player.hasLineOfSight(altar),\n                        \"Every native altar strike comes from a real player in reach of the original interaction body\");\n                    hunter.player.attack(altar);altarStrikes++;return;\n                }\n                return;\n            }\n            if(lastAttack!=Long.MIN_VALUE&&now-lastAttack<20)return;\n            if(!approachForNpcMelee(false))return;\n            helper.assertTrue(!GodDominion.refuses(god,raidBody.damageSources().mobAttack(raidBody)),\n                \"The untouched native altar window permits this actual original NPC melee: open=\"+DivineAltars.isOpen(god)+\" \"+status());\n            lastAttack=now;attacks++;raidBody.doHurtTarget(boss);\n        }\n"
+    }
+  },
+  "optional_profile": {
+    "build_gradle": {
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    "compile_exclusion": {
+      "first_line": 138,
+      "last_line": 144,
+      "text": "        // This separate smoke exercises the real optional-dependency contract.\n        if (withoutSociety) {\n            java.exclude '**/NativeSociety*GameTests.java'\n            java.exclude '**/NativeWeaponFundsObservation.java'\n            java.exclude '**/NativeTransportCityLifeGameTests.java'\n            java.exclude '**/NativeTransportNpcMtrGameTests.java'\n            java.exclude '**/NativeTransportDispatchGameTests.java'\n"
+    },
+    "new_files_match": "Both optional-dependent added Java files match **/NativeSociety*GameTests.java; neither registers a test.",
+    "required_mods": [
+      "hunter_society",
+      "slrdungeons"
+    ],
+    "plugin": "Only literal properties and standard Mixin interfaces; no optional fixture/native imports. Both genuineNPC and npcAltarPlacementObservations properties must be true.",
+    "property_delivery": "Original Linux runtime step JAVA_TOOL_OPTIONS; original Gradle command and build.gradle forwarding remain unchanged.",
+    "wrapper_contract": "54b57f2ac79eb4f9c2b423df6395deb67b3c0642"
+  },
+  "bounds": {
+    "actual_set_capture_work": 64,
+    "spots_per_set": 4,
+    "retained_sets": "First1, latest1 captured, first captured selected anchor outside captured inclusive room min/max; duplicates removed (maximum3).",
+    "melee_capture_work": 401,
+    "retained_melee_between_sets": 1,
+    "utf8_bytes": 32768,
+    "line_characters": 512,
+    "original_collector_file_bytes": 8388608,
+    "original_collector_log_tail_bytes": 2097152,
+    "original_collector_line_characters": 1024
+  },
+  "limits": [
+    "Observer allocations and held getters can perturb timing; original timing/budget guards are unchanged.",
+    "Native placement outside the original authored room is a source-supported possibility, not proof of the old creation trajectory.",
+    "The derived inclusive block-coordinate room comparison is reporting only and never replaces the original room/reach assertion.",
+    "Latest captured set may precede terminal state once64 calls are exhausted. Existing first unavailable geometry retains its separate original observation time.",
+    "No Java/JVM/Mixin/native test, original endpoint retrieval, source-ref update or diagnostic launch was performed."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "independent_fixed_final_journey_original_reader_content_review",
+  "verdict": "CLEAR_STATIC_SOURCE_AND_CUSTODY_SCOPE",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "reviewed": {
+    "script": {
+      "size_bytes": 25052,
+      "sha256": "e3aac930c4fcc9044daaed4e48a6738d65254d260ace3fec67133f06bf235962",
+      "git_blob": "c79061effdd3ae34aa8d8bfec74bc8789cda593a"
+    },
+    "workflow": {
+      "size_bytes": 32652,
+      "sha256": "dc4e638315f5452654da69e954e1b715641fd82d2c53de968b43888a9229b6fc",
+      "git_blob": "10226585d1bf7352f9ef70ea114eb194656717cf"
+    },
+    "spec": {
+      "size_bytes": 1395,
+      "sha256": "b996b8e24dbfa1c17c785bae5aa371f29c5448c88f5b6427c9bc28af75cd8ee3",
+      "git_blob": "f1303617698fdf12720cfc931f5d2a47dceea9bc"
+    },
+    "baseline_workflow": {
+      "size_bytes": 28770,
+      "sha256": "65a732e70ada759796c2edf76df697ded4da530fdad0ca0cb2273171d87acbbb",
+      "git_blob": "567681f42f2a3fe55699fd41f90b39c70ce0d311"
+    },
+    "literal_derivation": {
+      "size_bytes": 31775,
+      "sha256": "cbf5e27ee283907fb7962de1b01f25d768b1ece1da56df812e918607b6b0c2e9",
+      "git_blob": "9afdfafd9c43c6de1240a50ad8868ad38a75368d"
+    },
+    "independent_proof": {
+      "size_bytes": 9334,
+      "sha256": "a24cf73c555d3d58a6b21b43c913c3bb6ec6920d3529cc51cdce354001297036",
+      "git_blob": "39e38ff024e00b71d86f94f2cc47a1de0a8ebd13"
+    }
+  },
+  "source_binding": {
+    "event_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "executed_checkout": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "ordered_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ],
+    "run": 47375370702,
+    "attempt": 1,
+    "job": 145188924073,
+    "artifact": 15872616582,
+    "artifact_bytes": 14331764,
+    "artifact_sha256": "aa9c2036b80fd3abd507ce15cbe2c2950bb5a3603423ca2a2af2530e76c7fe40"
+  },
+  "findings": [
+    "All ten literal Python spans apply once to the independently extracted baseline 434878ef and reverse completely. All eight non-script workflow spans plus the exact embedded script replacement apply and reverse completely. Empty import-sys removal is reversed at its recorded forward index. Embedded Python is exactly c79061ef; embedded JSON equals f1303617.",
+    "Independent saved terminal jobs/artifact API reads and fresh read-only run/merge API reads bind actual failure, attempt 1, PR event head 7bffa, checkout merge a4dd, ordered base/head parents, reusable job name and original 14,331,764-byte ZIP identity. The original runtime step failed; strict step was skipped; original collector/upload succeeded.",
+    "Checkout and clean-tree proofs run before and after inspection. Five fixed canonical collector/report source identities are read and hashed, with no verifier execution. Helper ancestry must be a sole-parent child of the actual tested merge; event-head and merge trees must match. Root/CI own the separate complete helper-tree review.",
+    "The script requests only one original artifact ZIP, with no retry loop or job-log endpoint. The token is restricted to fixed GitHub API requests. The signed storage redirect is HTTPS, host-allowlisted and fetched in a fresh credential-free request; onward redirects are disabled. Errors do not print arbitrary URL or credential data.",
+    "Archive custody verifies exact API size/SHA256 before parsing; 128 MiB ZIP, 16 MiB member, 512 MiB expanded and 512-member bounds remain. Names require original and normalized names to match, canonical paths and at most one trailing directory slash. Duplicate casefold names, symlinks, encryption and unsupported methods are refused. Every member is read through EOF and checked for declared length/CRC, including zero-byte/zero-CRC directories.",
+    "Every original file hash, original ZIP identity and canonical checkout state is checked again after inspection. The original ZIP and generated custody records are in the existing always-upload 90-day artifact. This preserves originals even when a portable selection is missing, oversized or omitted.",
+    "Raw result and watchdog remain exact original bytes. Collector gzip is checked for host-side lossless decompression equality; payload identity and original identity remain distinct. Complete runtime_cost, memory and native_waits values are explicitly derived JSON, with presence flags and the raw result identity; they are not original byte-range extracts.",
+    "Collector excerpts retain exact original UTF-8 line bytes, original line and byte offsets and identities. First/tail and long-line limits remain explicit. Excerpt omission or an absent field is not negative native evidence.",
+    "Portable payload is bounded to 4 MiB aggregate, with anchored named begin/end metadata, exact size/SHA256/Git identity and explicit omissions. Inspection receipt is first. The later order is conditional on present and individually eligible selections: report-sections is inserted at min(2,len(items)) before the receipt is prepended. A missing/oversized watchdog can therefore place excerpts before report-sections. Consumers must derive this actual order from the receipt rather than assume all six names always appear in one order.",
+    "This is a custody-only receipt: strict_replay.status is not_requested and executed is false. No strict/native/source acceptance follows from successful inspection. The old replay-specific receipt validator cannot be reused unchanged. PNGs receive archive CRC/hash checks only; no pixel decoding or manual visual acceptance is claimed."
+  ],
+  "limits": [
+    "No original ZIP, original job log, JVM, Gradle, gameplay, collector or verifier execution was performed in this peer review.",
+    "No Python or YAML runtime parsing was claimed; preservation checks used pure V8 on exact immutable text.",
+    "No source/ref mutation or launch was performed. Root owns the one future artifact request and helper log.",
+    "Actual AIR stall cause and source correction remain pending the original watchdog/report evidence; this review grants no runtime qualification."
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "kind": "root_fixed_air_custody_parser_review",
+  "parser": {
+    "size_bytes": 36289,
+    "sha256": "0b2db2a0f3c3baf126a9ecae8974b4d7c0962c59bc367118ffe859891a0079c1",
+    "git_blob": "a6d618629ea60722f5df4cfec71a35523bb337f3"
+  },
+  "baseline": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "delta": {
+    "size_bytes": 31887,
+    "sha256": "f4066530ac22eab6c78e9fbcca34cabad5acb0d846b009dd1b36d968eb40efa6",
+    "git_blob": "1f02c66b06613f8ae0b35925e3e344c46464db02"
+  },
+  "writer": "c79061effdd3ae34aa8d8bfec74bc8789cda593a",
+  "spec": {
+    "size_bytes": 1395,
+    "sha256": "b996b8e24dbfa1c17c785bae5aa371f29c5448c88f5b6427c9bc28af75cd8ee3",
+    "git_blob": "f1303617698fdf12720cfc931f5d2a47dceea9bc"
+  },
+  "helper_commit": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+  "literal_delta": {
+    "forward": true,
+    "reverse": true,
+    "spans": [
+      {
+        "label": "six allowed export names",
+        "index": 3252,
+        "beforeChars": 147,
+        "afterChars": 178
+      },
+      {
+        "label": "five original source identities and fixed actual binding",
+        "index": 3647,
+        "beforeChars": 365,
+        "afterChars": 2375
+      },
+      {
+        "label": "actual PR-head/test-merge/helper expectation",
+        "index": 12273,
+        "beforeChars": 1182,
+        "afterChars": 317
+      },
+      {
+        "label": "bounded complete-section header",
+        "index": 13168,
+        "beforeChars": 214,
+        "afterChars": 255
+      },
+      {
+        "label": "custody-only receipt and complete original-section cross-check",
+        "index": 14045,
+        "beforeChars": 7213,
+        "afterChars": 14210
+      },
+      {
+        "label": "receipt-derived conditional order state",
+        "index": 28560,
+        "beforeChars": 109,
+        "afterChars": 146
+      },
+      {
+        "label": "exact conditional frame order",
+        "index": 28836,
+        "beforeChars": 139,
+        "afterChars": 179
+      },
+      {
+        "label": "derive output plan from verified first receipt",
+        "index": 31501,
+        "beforeChars": 240,
+        "afterChars": 421
+      },
+      {
+        "label": "bind exact receipt-derived plan",
+        "index": 32651,
+        "beforeChars": 206,
+        "afterChars": 198
+      },
+      {
+        "label": "honest no-replay and parsed-section result",
+        "index": 33146,
+        "beforeChars": 104,
+        "afterChars": 338
+      },
+      {
+        "label": "explicit unavailable and no-replay limits",
+        "index": 34211,
+        "beforeChars": 96,
+        "afterChars": 287
+      }
+    ]
+  },
+  "shared_functions": [
+    {
+      "name": "fail",
+      "identity": {
+        "size_bytes": 61,
+        "sha256": "cf10cc24230e5746772707974e56301939cd2d5cf2c9f0cce2563a00956ea773",
+        "git_blob": "93f13adb5438527d1910c63bea7aa22c1ac3f2ba"
+      }
+    },
+    {
+      "name": "need",
+      "identity": {
+        "size_bytes": 51,
+        "sha256": "007149ec0be052acffbf0b304cae7f26337ff44e4c7b93e9b431d436733d09f0",
+        "git_blob": "a0dbf4a6430528055cf4db876c512ee353731b09"
+      }
+    },
+    {
+      "name": "object",
+      "identity": {
+        "size_bytes": 79,
+        "sha256": "d5696c4ebe47d1399983fadd19e1c431f718d34755bfba0420cf7d4136a98cda",
+        "git_blob": "6cd376cbdb4f5a73dbd1067bcc46170aa20211fd"
+      }
+    },
+    {
+      "name": "keys",
+      "identity": {
+        "size_bytes": 181,
+        "sha256": "ed19c149f85eaf9db52225ff495ee021e2ac22dc7745a80666041c9385aaa776",
+        "git_blob": "b696ef54fe92e931c0fd1a09719de0dd7c4a21c9"
+      }
+    },
+    {
+      "name": "int",
+      "identity": {
+        "size_bytes": 84,
+        "sha256": "46725e3a535ca30d88c6342b3901ff0d61c7d0c2f812e8b713cdac848dc06ba5",
+        "git_blob": "22c80318c3d4e298c7b5c72b9f005ea2af569ff4"
+      }
+    },
+    {
+      "name": "same",
+      "identity": {
+        "size_bytes": 366,
+        "sha256": "3b95923cd5d0abc14ed213a1d2d66bf40cd099459a226a2c4c28bad2e7958302",
+        "git_blob": "e999b876d1d0842bda5e98e5a9884f19c4c30d44"
+      }
+    },
+    {
+      "name": "validUnicode",
+      "identity": {
+        "size_bytes": 283,
+        "sha256": "b13b3f9d428da8a2d45105cfe780460cadb4e170d0f3f3485d08b0e6a6590911",
+        "git_blob": "33e602a3be511e6cb8161b6624d93501dec8b327"
+      }
+    },
+    {
+      "name": "utf8Length",
+      "identity": {
+        "size_bytes": 138,
+        "sha256": "2b3570783f0c8824f6cb68f1ba4a56dbef8ed5d12d70cb0575de6e5e203792b9",
+        "git_blob": "952b6ab97899266a61be234800c629b24df48855"
+      }
+    },
+    {
+      "name": "encodeUtf8Strict",
+      "identity": {
+        "size_bytes": 119,
+        "sha256": "af7c7f1ee97d4f3ad7191f1b64fd9a4c10709ff87094683fb71e597260507500",
+        "git_blob": "e0f61b52b61b934ae5bcd59368ca123ff556212a"
+      }
+    },
+    {
+      "name": "bytes",
+      "identity": {
+        "size_bytes": 83,
+        "sha256": "11f3fcdffcbd0f7bf7e68bdeceddcb7bab8ccf7808409bbef80db0a82b687d34",
+        "git_blob": "572cdf1e115c1cfd647e740c9ada449e072d7b6d"
+      }
+    },
+    {
+      "name": "identityBytes",
+      "identity": {
+        "size_bytes": 239,
+        "sha256": "31b0d77e7133291a484d70f4ebfc70898a7c857ad15868e5cc314d9f9aa03e02",
+        "git_blob": "eae7168975cf52bf332ca9ed904472aea65e5f6c"
+      }
+    },
+    {
+      "name": "checkIdentity",
+      "identity": {
+        "size_bytes": 239,
+        "sha256": "fa2740a1c6cd5f777134f35da7b123214e839d5319888f1db652df65febc2287",
+        "git_blob": "46b356dc8c88062852ecade977b6b595af7facf8"
+      }
+    },
+    {
+      "name": "decodeBase64Strict",
+      "identity": {
+        "size_bytes": 1365,
+        "sha256": "1feddbd454ddc0fefa4cb6ee3b8249bcad9b94871853e5f7da39a007b5084d43",
+        "git_blob": "13469b126781d252cab36e8f37f99aa754a19b8d"
+      }
+    },
+    {
+      "name": "decodeUtf8Strict",
+      "identity": {
+        "size_bytes": 818,
+        "sha256": "693993aa65f873a14ff92ba5c0950ff82a5957432cae0873ecad7b5e2f53ea04",
+        "git_blob": "3cce2596dec4279a79c8a016d81b9d49b140fad3"
+      }
+    },
+    {
+      "name": "strictJson",
+      "identity": {
+        "size_bytes": 2089,
+        "sha256": "777e2be05c216ed55cbcddb626df2d002581a2a948c400e9812c8b433a9b73cd",
+        "git_blob": "6df2ca96d935204c65286a304d225817a802ec7e"
+      }
+    },
+    {
+      "name": "frameBytes",
+      "identity": {
+        "size_bytes": 329,
+        "sha256": "ab00957b90e01c3a61f4d3d48772cf481ea7a236cc8f98909ab96269effbc532",
+        "git_blob": "b11c34e4e6f445ec3653edde374e8b846b208d02"
+      }
+    },
+    {
+      "name": "verifyGzipOriginal",
+      "identity": {
+        "size_bytes": 613,
+        "sha256": "4aafad3b2857a5cb952cea38da22e5e4ae59346d8b60ee3436e2b9698bee7292",
+        "git_blob": "69cb68461788f3c2507d8c1661fe3aea381e6495"
+      }
+    },
+    {
+      "name": "verifyCollectorExcerpt",
+      "identity": {
+        "size_bytes": 941,
+        "sha256": "02407f6edc1b332fa33d7b488d7cc2e80b1ff0c189b92d7a5ceca685bf03583a",
+        "git_blob": "089c98b757ee00cb477a38af54077e377f2c6175"
+      }
+    }
+  ],
+  "shared_utility_limits_prefix": {
+    "size_bytes": 3252,
+    "sha256": "b30673f8eb18765c6c5d8ef7cfe81ec7c3ee63215322861b6d33bef18f78d981",
+    "git_blob": "8f19e548566464e6d620db95d66b9083de4082a4"
+  },
+  "client_peer": "37ead6e73ef7ce2346e5850dd4e942482cbf0007",
+  "scope": [
+    "Read all eleven new spans including full receipt, conditional writer export ordering, actual source/run/job/archive binding, strict no-replay contract and complete derived-section versus raw report checks.",
+    "Verified eleven forward substitutions and indexed reversal to baseline; eighteen strict shared functions and utility/limits prefix remain byte-identical.",
+    "Only loaded the JavaScript source for exports/syntax; no actual or fabricated log has been parsed by this review.",
+    "Actual complete helper log binding and original gzip decoded identity remain subsequent checks; no native acceptance claim."
+  ],
+  "exports": [
+    "parseHostedLog",
+    "decodeBase64Strict",
+    "decodeUtf8Strict",
+    "encodeUtf8Strict",
+    "identityBytes",
+    "strictJson",
+    "frameBytes",
+    "verifyGzipOriginal",
+    "verifyCollectorExcerpt",
+    "limits"
+  ],
+  "limits": {
+    "logBytes": 16777216,
+    "logLines": 150000,
+    "headerChars": 16384,
+    "payloadTotal": 4194304,
+    "summaryBytes": 1048576,
+    "jsonDepth": 64,
+    "jsonNodes": 100000,
+    "memberBytes": 16777216,
+    "members": 512,
+    "collectorBytes": 8388608
+  },
+  "reviewed_utc": "2026-12-04 19:04:51 UTC"
+}

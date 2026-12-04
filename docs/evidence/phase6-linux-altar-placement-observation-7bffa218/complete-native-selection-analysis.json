@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "complete_pinned_linux_altar_selection_analysis",
+  "actual_lane": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "run": 47375370476,
+    "job": 145188921829,
+    "log": "aeb20a5b3ae0dde618a80d9d5be269dfef4b7162",
+    "geometry": "5216cfe62f90eed4fc3e779db708b7d3f79152b3",
+    "prior_analysis": "44e9ee3cc109eca28cecc7dc338beb382f866ab2"
+  },
+  "new_primary_inputs": {
+    "divine_javap": {
+      "size_bytes": 330046,
+      "sha256": "53f0985f0e25b31b5e642d0b1237a8544a8367c5265da8bab857b41ac17b7134",
+      "git_blob": "53e17ea9ede882195c786ab4b63d11bf99b2b91f"
+    },
+    "mob_javap": {
+      "size_bytes": 311068,
+      "sha256": "07b87d6cf53120c43f813698c27c9782c3974d07ae9be6645a014d064adbe65a",
+      "git_blob": "c48795b91ae36dc307f2dc1285c16fb3746b7f61"
+    },
+    "divine_class": "890e693272f7beb75ec7090a847f016a97a4d45c",
+    "mob_class": "d17d57fe1c0e110064457f22645edc133219e3e9",
+    "inspector": "4ccb872ce2ac26c946e73feb5f8c7ec4c5dab3c8",
+    "root_recovery": "1b7be4b12bef4ab3ff1cd1772cc3dbfcf057f601"
+  },
+  "findings": [
+    {
+      "method": "DivineAltars.findSpot",
+      "javap_lines": [
+        4229,
+        4518
+      ],
+      "offsets": [
+        0,
+        14,
+        25,
+        134,
+        144,
+        280,
+        329,
+        370
+      ],
+      "fact": "Reads actual boss.blockPosition once. Primary candidates lie in the horizontal radius3 disk around the requested diagonal and vertical ±4. If none passes, fallback candidates lie in the horizontal radius2–4 annulus around actual boss feet with vertical ±3. Both lists sort by squared distance to the requested diagonal. If neither yields a candidate, returns bottom-center of the boss feet. No authored-room/instance boundary query occurs."
+    },
+    {
+      "method": "DivineAltars.firstReachable/reachableSpot/standable/inSight",
+      "javap_lines": [
+        4519,
+        4855
+      ],
+      "fact": "Spacing rejects points within squared distance4 of prior chosen positions; acceptance requires existing loaded cells, sturdy floor, two open nonfluid cells, no intersection with boss bounding box, and COLLIDER/NONE ray to boss beam target. These predicates do not enforce the fixture's original lair or player three-block reach."
+    },
+    {
+      "method": "DivineAltars.spawnSet/restore/upkeep",
+      "javap_lines": [
+        2163,
+        2387,
+        3341,
+        3460,
+        4079,
+        4228
+      ],
+      "fact": "spawnSet obtains each native findSpot result and forwards it to native spawnAltar; restore discards prior pieces and invokes spawnSet with the actual boss. Existing live pieces are retained at their saved anchors by upkeep. Later moving the boss does not move a still-present stranded altar."
+    },
+    {
+      "method": "DungeonMobEntity.registerGoals/customServerAiStep/serverTick/hurt",
+      "javap_lines": [
+        1939,
+        2094,
+        2758,
+        2895,
+        4067,
+        4128
+      ],
+      "fact": "Registers native state-aware melee/stroll and hurt-target/player-target goals. Movement locks stop navigation only in their original native state/ability conditions. Server tick selects native abilities against its target. Accepted damage delegates to Monster.hurt, then native flinch/posture work. These methods do not record the actual old placement/trajectory or establish which movement mechanism displaced that boss."
+    },
+    {
+      "method": "DungeonMobEntity.attributes",
+      "javap_lines": [
+        1849,
+        1938
+      ],
+      "fact": "Actual knockback resistance is delegated to DungeonBalance.baseKnockbackResistance(tier); the recovered class does not supply that value. No zero/full-resistance value or actual knockback cause is inferred."
+    },
+    {
+      "method": "original NPC fixture",
+      "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "lines": [
+        373,
+        608
+      ],
+      "fact": "Original actor guidance is finite and room/reach/collision/LOS guarded. Closest-to-current-player choice does not impose a boss-centering policy. Source does not prove that choice caused this recorded outside altar."
+    }
+  ],
+  "actual_limit": "Original first unavailable altar0 was [4116.5,97,3983.5] while lair maxZ3979; no permitted in-room player position can satisfy its unchanged3m eye reach. The original record followed85 altar strikes/80 fixture attacks, but did not retain the native set creation pose, selected search branch or preceding attack position/velocity history.",
+  "causal_status": "No causal combat movement correction established. Native room-unbounded placement is a source mechanism, not proof of the old boss trajectory.",
+  "authorized_next_observation": {
+    "property": "huntersgates.npcAltarPlacementObservations",
+    "scope": "Original Linux fullPackRuntime+cityRuntime+transportRuntime profile only, separate from Windows retention and CORE target-source revisions.",
+    "actual_calls": "Bounded exact original spawnSet/findSpot inputs and returns, actual original candidate getter/search return values, and the immediately preceding unchanged fixture melee call's held actor/boss pre/post position/health/delta-movement facts.",
+    "preserve": "Original calls once, original results/exceptions, original room/reach/LOS/targets/actors/native damage/knockback/deadlines; no added world or authority query, forced motion or global/per-tick combat instrumentation."
+  },
+  "scope": "Remote saved Git inputs only. No local JVM, class execution, original log/archive endpoint or source/ref/run action."
+}

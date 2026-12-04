@@ -1,0 +1,2016 @@
+{
+  "total_count": 13,
+  "jobs": [
+    {
+      "id": 145188923181,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8nLQ",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188923181",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188923181",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T16:28:23Z",
+      "completed_at": "2026-12-04T16:44:22Z",
+      "name": "build-and-test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T16:28:24Z",
+          "completed_at": "2026-12-04T16:28:26Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T16:28:26Z",
+          "completed_at": "2026-12-04T16:28:34Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T16:28:34Z",
+          "completed_at": "2026-12-04T16:28:34Z"
+        },
+        {
+          "name": "Validate exact release branch and addon version",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-04T16:28:34Z",
+          "completed_at": "2026-12-04T16:28:34Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T16:28:34Z",
+          "completed_at": "2026-12-04T16:28:34Z"
+        },
+        {
+          "name": "Enforce family contribution ownership",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-04T16:28:34Z",
+          "completed_at": "2026-12-04T16:28:34Z"
+        },
+        {
+          "name": "Assemble family PR outputs without requiring workers to commit aggregates",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-04T16:28:34Z",
+          "completed_at": "2026-12-04T16:28:34Z"
+        },
+        {
+          "name": "Require deterministic family source and generated catalogues",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T16:28:34Z",
+          "completed_at": "2026-12-04T16:28:35Z"
+        },
+        {
+          "name": "Validate pack definition",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T16:28:35Z",
+          "completed_at": "2026-12-04T16:31:13Z"
+        },
+        {
+          "name": "Verify NPC acquisition evidence negative controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T16:31:13Z",
+          "completed_at": "2026-12-04T16:31:13Z"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T16:31:13Z",
+          "completed_at": "2026-12-04T16:31:17Z"
+        },
+        {
+          "name": "Audit exact native gate and Forgeworks resource contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T16:31:17Z",
+          "completed_at": "2026-12-04T16:32:01Z"
+        },
+        {
+          "name": "Verify asset permissions, source hashes and required notices",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-04T16:32:01Z",
+          "completed_at": "2026-12-04T16:32:02Z"
+        },
+        {
+          "name": "Build addon and run unit tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-04T16:32:02Z",
+          "completed_at": "2026-12-04T16:35:17Z"
+        },
+        {
+          "name": "Test native System integration in a disposable game world",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-04T16:35:17Z",
+          "completed_at": "2026-12-04T16:42:21Z"
+        },
+        {
+          "name": "Earn the authentic God discovery in a separate always-fresh native world",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-04T16:42:21Z",
+          "completed_at": "2026-12-04T16:43:10Z"
+        },
+        {
+          "name": "Require exactly one genuine God acquisition and original saved receipts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-04T16:43:10Z",
+          "completed_at": "2026-12-04T16:43:11Z"
+        },
+        {
+          "name": "Acquire the NPC-first Aegis through its separate always-fresh native world",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 18,
+          "started_at": "2026-12-04T16:43:11Z",
+          "completed_at": "2026-12-04T16:44:16Z"
+        },
+        {
+          "name": "Require exactly one genuine NPC acquisition and original custody receipts",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 19,
+          "started_at": "2026-12-04T16:44:16Z",
+          "completed_at": "2026-12-04T16:44:16Z"
+        },
+        {
+          "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T16:44:16Z",
+          "completed_at": "2026-12-04T16:44:17Z"
+        },
+        {
+          "name": "Verify player powers with optional Hunter Society absent",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 21,
+          "started_at": "2026-12-04T16:44:17Z",
+          "completed_at": "2026-12-04T16:44:17Z"
+        },
+        {
+          "name": "Collect scrubbed test evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T16:44:17Z",
+          "completed_at": "2026-12-04T16:44:17Z"
+        },
+        {
+          "name": "Package verified first-party addon and checksums",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23,
+          "started_at": "2026-12-04T16:44:17Z",
+          "completed_at": "2026-12-04T16:44:17Z"
+        },
+        {
+          "name": "Upload addon",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24,
+          "started_at": "2026-12-04T16:44:17Z",
+          "completed_at": "2026-12-04T16:44:17Z"
+        },
+        {
+          "name": "Upload test results",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-04T16:44:17Z",
+          "completed_at": "2026-12-04T16:44:19Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48,
+          "started_at": "2026-12-04T16:44:19Z",
+          "completed_at": "2026-12-04T16:44:19Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 49,
+          "started_at": "2026-12-04T16:44:19Z",
+          "completed_at": "2026-12-04T16:44:19Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50,
+          "started_at": "2026-12-04T16:44:19Z",
+          "completed_at": "2026-12-04T16:44:19Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-12-04T16:44:19Z",
+          "completed_at": "2026-12-04T16:44:19Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188923181",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008777,
+      "runner_name": "GitHub Actions 1000008777",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188923448,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8oOA",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188923448",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188923448",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T16:30:08Z",
+      "completed_at": "2026-12-04T16:41:39Z",
+      "name": "city-smoke / independent-city-orders (3)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T16:30:09Z",
+          "completed_at": "2026-12-04T16:30:10Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T16:30:10Z",
+          "completed_at": "2026-12-04T16:30:17Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T16:30:17Z",
+          "completed_at": "2026-12-04T16:30:18Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T16:30:18Z",
+          "completed_at": "2026-12-04T16:30:18Z"
+        },
+        {
+          "name": "Install virtual display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T16:30:18Z",
+          "completed_at": "2026-12-04T16:30:26Z"
+        },
+        {
+          "name": "Prepare verified optional city fixture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T16:30:26Z",
+          "completed_at": "2026-12-04T16:30:31Z"
+        },
+        {
+          "name": "Compare actual generation in two independent worlds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T16:30:31Z",
+          "completed_at": "2026-12-04T16:41:31Z"
+        },
+        {
+          "name": "Require actual terrain and generation-order evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T16:41:31Z",
+          "completed_at": "2026-12-04T16:41:35Z"
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T16:41:35Z",
+          "completed_at": "2026-12-04T16:41:35Z"
+        },
+        {
+          "name": "Summarize retained generation failures without granting acceptance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T16:41:35Z",
+          "completed_at": "2026-12-04T16:41:35Z"
+        },
+        {
+          "name": "Upload independent-world evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T16:41:35Z",
+          "completed_at": "2026-12-04T16:41:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T16:41:37Z",
+          "completed_at": "2026-12-04T16:41:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T16:41:37Z",
+          "completed_at": "2026-12-04T16:41:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T16:41:37Z",
+          "completed_at": "2026-12-04T16:41:37Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T16:41:37Z",
+          "completed_at": "2026-12-04T16:41:37Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188923448",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008780,
+      "runner_name": "GitHub Actions 1000008780",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188923747,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8pYw",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188923747",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188923747",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T16:36:36Z",
+      "completed_at": "2026-12-04T16:52:18Z",
+      "name": "city-smoke / rendered-cities",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T16:36:36Z",
+          "completed_at": "2026-12-04T16:36:37Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T16:36:37Z",
+          "completed_at": "2026-12-04T16:36:49Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T16:36:49Z",
+          "completed_at": "2026-12-04T16:36:49Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T16:36:49Z",
+          "completed_at": "2026-12-04T16:36:49Z"
+        },
+        {
+          "name": "Install virtual display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T16:36:49Z",
+          "completed_at": "2026-12-04T16:36:59Z"
+        },
+        {
+          "name": "Prepare verified optional city fixture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T16:36:59Z",
+          "completed_at": "2026-12-04T16:37:09Z"
+        },
+        {
+          "name": "Verify optional city runtime and existing-world isolation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T16:37:09Z",
+          "completed_at": "2026-12-04T16:48:27Z"
+        },
+        {
+          "name": "Generate physical country cities and verify real save/rejoin",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T16:48:27Z",
+          "completed_at": "2026-12-04T16:52:12Z"
+        },
+        {
+          "name": "Require current successful client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T16:52:12Z",
+          "completed_at": "2026-12-04T16:52:15Z"
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T16:52:15Z",
+          "completed_at": "2026-12-04T16:52:15Z"
+        },
+        {
+          "name": "Retain native city regression XML",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T16:52:15Z",
+          "completed_at": "2026-12-04T16:52:15Z"
+        },
+        {
+          "name": "Upload bounded client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T16:52:15Z",
+          "completed_at": "2026-12-04T16:52:16Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T16:52:16Z",
+          "completed_at": "2026-12-04T16:52:16Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T16:52:16Z",
+          "completed_at": "2026-12-04T16:52:16Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-04T16:52:16Z",
+          "completed_at": "2026-12-04T16:52:17Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-04T16:52:17Z",
+          "completed_at": "2026-12-04T16:52:17Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188923747",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008795,
+      "runner_name": "GitHub Actions 1000008795",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188923753,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8paQ",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188923753",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188923753",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T16:43:07Z",
+      "completed_at": "2026-12-04T16:55:50Z",
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T16:43:08Z",
+          "completed_at": "2026-12-04T16:43:12Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T16:43:12Z",
+          "completed_at": "2026-12-04T16:43:23Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T16:43:23Z",
+          "completed_at": "2026-12-04T16:43:24Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T16:43:24Z",
+          "completed_at": "2026-12-04T16:43:24Z"
+        },
+        {
+          "name": "Install native display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T16:43:24Z",
+          "completed_at": "2026-12-04T16:43:58Z"
+        },
+        {
+          "name": "Prepare verified complete runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T16:43:58Z",
+          "completed_at": "2026-12-04T16:44:05Z"
+        },
+        {
+          "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T16:44:05Z",
+          "completed_at": "2026-12-04T16:55:33Z"
+        },
+        {
+          "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T16:55:33Z",
+          "completed_at": "2026-12-04T16:55:43Z"
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T16:55:43Z",
+          "completed_at": "2026-12-04T16:55:43Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T16:55:43Z",
+          "completed_at": "2026-12-04T16:55:46Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-04T16:55:46Z",
+          "completed_at": "2026-12-04T16:55:46Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-04T16:55:46Z",
+          "completed_at": "2026-12-04T16:55:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T16:55:46Z",
+          "completed_at": "2026-12-04T16:55:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T16:55:47Z",
+          "completed_at": "2026-12-04T16:55:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188923753",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008808,
+      "runner_name": "GitHub Actions 1000008808",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188923831,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8ptw",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188923831",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188923831",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T16:45:15Z",
+      "completed_at": "2026-12-04T17:08:46Z",
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T16:45:16Z",
+          "completed_at": "2026-12-04T16:45:16Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T16:45:16Z",
+          "completed_at": "2026-12-04T16:45:24Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T16:45:24Z",
+          "completed_at": "2026-12-04T16:45:24Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T16:45:24Z",
+          "completed_at": "2026-12-04T16:45:24Z"
+        },
+        {
+          "name": "Install native display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T16:45:24Z",
+          "completed_at": "2026-12-04T16:45:34Z"
+        },
+        {
+          "name": "Prepare verified complete runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T16:45:34Z",
+          "completed_at": "2026-12-04T16:45:37Z"
+        },
+        {
+          "name": "Generate the forward manifest in a fresh normal-noise modern world",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T16:45:37Z",
+          "completed_at": "2026-12-04T16:58:25Z"
+        },
+        {
+          "name": "Generate the opposite order in a separate fresh process and world",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T16:58:25Z",
+          "completed_at": "2026-12-04T17:08:40Z"
+        },
+        {
+          "name": "Compare all actual block IDs and independent physical plan identities",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T17:08:40Z",
+          "completed_at": "2026-12-04T17:08:42Z"
+        },
+        {
+          "name": "Collect bounded scrubbed generation diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T17:08:42Z",
+          "completed_at": "2026-12-04T17:08:43Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T17:08:43Z",
+          "completed_at": "2026-12-04T17:08:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T17:08:44Z",
+          "completed_at": "2026-12-04T17:08:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T17:08:44Z",
+          "completed_at": "2026-12-04T17:08:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T17:08:44Z",
+          "completed_at": "2026-12-04T17:08:44Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T17:08:44Z",
+          "completed_at": "2026-12-04T17:08:44Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188923831",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008810,
+      "runner_name": "GitHub Actions 1000008810",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188923844,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8pxA",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188923844",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188923844",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T17:12:54Z",
+      "completed_at": "2026-12-04T17:30:46Z",
+      "name": "client-smoke / rendered-client",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T17:12:55Z",
+          "completed_at": "2026-12-04T17:12:56Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T17:12:56Z",
+          "completed_at": "2026-12-04T17:13:04Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T17:13:04Z",
+          "completed_at": "2026-12-04T17:13:04Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T17:13:04Z",
+          "completed_at": "2026-12-04T17:13:04Z"
+        },
+        {
+          "name": "Install virtual display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T17:13:04Z",
+          "completed_at": "2026-12-04T17:13:12Z"
+        },
+        {
+          "name": "Prepare verified complete client pack",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T17:13:12Z",
+          "completed_at": "2026-12-04T17:13:20Z"
+        },
+        {
+          "name": "Assemble source-only family PR contributions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-04T17:13:20Z",
+          "completed_at": "2026-12-04T17:13:20Z"
+        },
+        {
+          "name": "Require current family sources and provider indexes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T17:13:20Z",
+          "completed_at": "2026-12-04T17:13:20Z"
+        },
+        {
+          "name": "Inspect exact pinned SLS artwork resolver",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T17:13:20Z",
+          "completed_at": "2026-12-04T17:13:24Z"
+        },
+        {
+          "name": "Exercise rendered client and real native skill connection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T17:13:24Z",
+          "completed_at": "2026-12-04T17:30:28Z"
+        },
+        {
+          "name": "Require current successful client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T17:30:28Z",
+          "completed_at": "2026-12-04T17:30:29Z"
+        },
+        {
+          "name": "Assemble indexed optional visual ZIP collection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T17:30:29Z",
+          "completed_at": "2026-12-04T17:30:29Z"
+        },
+        {
+          "name": "Upload indexed optional visual ZIP collection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-04T17:30:29Z",
+          "completed_at": "2026-12-04T17:30:30Z"
+        },
+        {
+          "name": "Upload verified optional SLR compatibility artwork",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-04T17:30:30Z",
+          "completed_at": "2026-12-04T17:30:32Z"
+        },
+        {
+          "name": "Upload verified optional Forgeworks materials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-04T17:30:32Z",
+          "completed_at": "2026-12-04T17:30:33Z"
+        },
+        {
+          "name": "Upload verified optional combat skill artwork",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-04T17:30:33Z",
+          "completed_at": "2026-12-04T17:30:34Z"
+        },
+        {
+          "name": "Upload verified optional Hunter Society materials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-04T17:30:34Z",
+          "completed_at": "2026-12-04T17:30:36Z"
+        },
+        {
+          "name": "Require current weighted body geometry and appearance evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-04T17:30:36Z",
+          "completed_at": "2026-12-04T17:30:39Z"
+        },
+        {
+          "name": "Require current Phase 3.17 history gameplay and archive evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-04T17:30:39Z",
+          "completed_at": "2026-12-04T17:30:39Z"
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T17:30:39Z",
+          "completed_at": "2026-12-04T17:30:39Z"
+        },
+        {
+          "name": "Upload bounded client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T17:30:39Z",
+          "completed_at": "2026-12-04T17:30:43Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-12-04T17:30:43Z",
+          "completed_at": "2026-12-04T17:30:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-04T17:30:44Z",
+          "completed_at": "2026-12-04T17:30:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-12-04T17:30:44Z",
+          "completed_at": "2026-12-04T17:30:44Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-12-04T17:30:44Z",
+          "completed_at": "2026-12-04T17:30:44Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188923844",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008847,
+      "runner_name": "GitHub Actions 1000008847",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188923925,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8qFQ",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188923925",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188923925",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T17:01:05Z",
+      "completed_at": "2026-12-04T17:20:06Z",
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T17:01:06Z",
+          "completed_at": "2026-12-04T17:01:08Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T17:01:08Z",
+          "completed_at": "2026-12-04T17:01:17Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T17:01:17Z",
+          "completed_at": "2026-12-04T17:01:17Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T17:01:17Z",
+          "completed_at": "2026-12-04T17:01:18Z"
+        },
+        {
+          "name": "Install native display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T17:01:18Z",
+          "completed_at": "2026-12-04T17:01:42Z"
+        },
+        {
+          "name": "Prepare verified complete runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T17:01:42Z",
+          "completed_at": "2026-12-04T17:01:46Z"
+        },
+        {
+          "name": "Generate the forward manifest in a fresh normal-noise modern world",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T17:01:46Z",
+          "completed_at": "2026-12-04T17:11:42Z"
+        },
+        {
+          "name": "Generate the opposite order in a separate fresh process and world",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T17:11:42Z",
+          "completed_at": "2026-12-04T17:20:01Z"
+        },
+        {
+          "name": "Compare all actual block IDs and independent physical plan identities",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T17:20:01Z",
+          "completed_at": "2026-12-04T17:20:02Z"
+        },
+        {
+          "name": "Collect bounded scrubbed generation diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T17:20:02Z",
+          "completed_at": "2026-12-04T17:20:03Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T17:20:03Z",
+          "completed_at": "2026-12-04T17:20:04Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T17:20:04Z",
+          "completed_at": "2026-12-04T17:20:04Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T17:20:04Z",
+          "completed_at": "2026-12-04T17:20:04Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T17:20:04Z",
+          "completed_at": "2026-12-04T17:20:04Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T17:20:04Z",
+          "completed_at": "2026-12-04T17:20:04Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188923925",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008832,
+      "runner_name": "GitHub Actions 1000008832",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188923955,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8qMw",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188923955",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188923955",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T17:10:02Z",
+      "completed_at": "2026-12-04T17:14:38Z",
+      "name": "native-staff / native-staff-candidate",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T17:10:03Z",
+          "completed_at": "2026-12-04T17:10:04Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T17:10:04Z",
+          "completed_at": "2026-12-04T17:10:12Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T17:10:12Z",
+          "completed_at": "2026-12-04T17:10:12Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T17:10:12Z",
+          "completed_at": "2026-12-04T17:10:13Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T17:10:13Z",
+          "completed_at": "2026-12-04T17:10:13Z"
+        },
+        {
+          "name": "Verify Wukong custody codec and dormant timer projection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T17:10:13Z",
+          "completed_at": "2026-12-04T17:10:20Z"
+        },
+        {
+          "name": "Prepare exact upstream source, native assets and license notices",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T17:10:20Z",
+          "completed_at": "2026-12-04T17:10:22Z"
+        },
+        {
+          "name": "Fetch existing hash-pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T17:10:22Z",
+          "completed_at": "2026-12-04T17:10:27Z"
+        },
+        {
+          "name": "Verify actual native registries, animations, stance custody and input guard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T17:10:27Z",
+          "completed_at": "2026-12-04T17:12:25Z"
+        },
+        {
+          "name": "Require all original native staff tests and inspected archives",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T17:12:25Z",
+          "completed_at": "2026-12-04T17:12:25Z"
+        },
+        {
+          "name": "Install virtual display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T17:12:25Z",
+          "completed_at": "2026-12-04T17:12:35Z"
+        },
+        {
+          "name": "Exercise actual staff controls, native combat and held renderer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T17:12:35Z",
+          "completed_at": "2026-12-04T17:14:06Z"
+        },
+        {
+          "name": "Require exact-source original native staff framebuffer evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-04T17:14:06Z",
+          "completed_at": "2026-12-04T17:14:31Z"
+        },
+        {
+          "name": "Archive bounded build diagnostics only",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-04T17:14:31Z",
+          "completed_at": "2026-12-04T17:14:31Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-04T17:14:31Z",
+          "completed_at": "2026-12-04T17:14:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-04T17:14:34Z",
+          "completed_at": "2026-12-04T17:14:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-04T17:14:34Z",
+          "completed_at": "2026-12-04T17:14:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-04T17:14:34Z",
+          "completed_at": "2026-12-04T17:14:34Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-04T17:14:34Z",
+          "completed_at": "2026-12-04T17:14:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-04T17:14:34Z",
+          "completed_at": "2026-12-04T17:14:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188923955",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008844,
+      "runner_name": "GitHub Actions 1000008844",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188923979,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8qSw",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188923979",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188923979",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T17:02:50Z",
+      "completed_at": "2026-12-04T17:11:38Z",
+      "name": "city-smoke / independent-city-orders (23)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T17:02:50Z",
+          "completed_at": "2026-12-04T17:02:52Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T17:02:52Z",
+          "completed_at": "2026-12-04T17:02:59Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T17:02:59Z",
+          "completed_at": "2026-12-04T17:02:59Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T17:02:59Z",
+          "completed_at": "2026-12-04T17:02:59Z"
+        },
+        {
+          "name": "Install virtual display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T17:02:59Z",
+          "completed_at": "2026-12-04T17:03:09Z"
+        },
+        {
+          "name": "Prepare verified optional city fixture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T17:03:09Z",
+          "completed_at": "2026-12-04T17:03:16Z"
+        },
+        {
+          "name": "Compare actual generation in two independent worlds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T17:03:16Z",
+          "completed_at": "2026-12-04T17:11:31Z"
+        },
+        {
+          "name": "Require actual terrain and generation-order evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T17:11:31Z",
+          "completed_at": "2026-12-04T17:11:34Z"
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T17:11:34Z",
+          "completed_at": "2026-12-04T17:11:34Z"
+        },
+        {
+          "name": "Summarize retained generation failures without granting acceptance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T17:11:34Z",
+          "completed_at": "2026-12-04T17:11:34Z"
+        },
+        {
+          "name": "Upload independent-world evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T17:11:34Z",
+          "completed_at": "2026-12-04T17:11:35Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T17:11:35Z",
+          "completed_at": "2026-12-04T17:11:35Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T17:11:35Z",
+          "completed_at": "2026-12-04T17:11:35Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T17:11:35Z",
+          "completed_at": "2026-12-04T17:11:36Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T17:11:36Z",
+          "completed_at": "2026-12-04T17:11:36Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188923979",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008833,
+      "runner_name": "GitHub Actions 1000008833",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188923993,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8qWQ",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188923993",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188923993",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T17:14:59Z",
+      "completed_at": "2026-12-04T17:32:42Z",
+      "name": "modern-smoke / native-modern",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T17:15:00Z",
+          "completed_at": "2026-12-04T17:15:01Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T17:15:01Z",
+          "completed_at": "2026-12-04T17:15:08Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T17:15:08Z",
+          "completed_at": "2026-12-04T17:15:08Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T17:15:08Z",
+          "completed_at": "2026-12-04T17:15:09Z"
+        },
+        {
+          "name": "Verify pinned complete native city and transport dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T17:15:09Z",
+          "completed_at": "2026-12-04T17:15:19Z"
+        },
+        {
+          "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T17:15:19Z",
+          "completed_at": "2026-12-04T17:26:40Z"
+        },
+        {
+          "name": "Reject stale transport test holders when switching to the city-only runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T17:26:40Z",
+          "completed_at": "2026-12-04T17:26:53Z"
+        },
+        {
+          "name": "Verify optional Society absence with city and transport engines installed",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T17:26:53Z",
+          "completed_at": "2026-12-04T17:32:24Z"
+        },
+        {
+          "name": "Restore the full test profile without inheriting absence-run outputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T17:32:24Z",
+          "completed_at": "2026-12-04T17:32:37Z"
+        },
+        {
+          "name": "Preserve exact-source native acceptance records",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T17:32:37Z",
+          "completed_at": "2026-12-04T17:32:37Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T17:32:37Z",
+          "completed_at": "2026-12-04T17:32:39Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T17:32:39Z",
+          "completed_at": "2026-12-04T17:32:39Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T17:32:39Z",
+          "completed_at": "2026-12-04T17:32:39Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T17:32:39Z",
+          "completed_at": "2026-12-04T17:32:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T17:32:39Z",
+          "completed_at": "2026-12-04T17:32:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188923993",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008851,
+      "runner_name": "GitHub Actions 1000008851",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188924073,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8qqQ",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188924073",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188924073",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T16:47:26Z",
+      "completed_at": "2026-12-04T18:06:02Z",
+      "name": "modern-smoke / rendered-journeys",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T16:47:27Z",
+          "completed_at": "2026-12-04T16:47:30Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T16:47:30Z",
+          "completed_at": "2026-12-04T16:47:52Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T16:47:52Z",
+          "completed_at": "2026-12-04T16:47:53Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T16:47:53Z",
+          "completed_at": "2026-12-04T16:47:53Z"
+        },
+        {
+          "name": "Install native display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T16:47:53Z",
+          "completed_at": "2026-12-04T16:48:25Z"
+        },
+        {
+          "name": "Prepare verified complete runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T16:48:25Z",
+          "completed_at": "2026-12-04T16:48:31Z"
+        },
+        {
+          "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 7,
+          "started_at": "2026-12-04T16:48:32Z",
+          "completed_at": "2026-12-04T18:05:55Z"
+        },
+        {
+          "name": "Independently verify original frames, every paid leg and native reload evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-04T18:05:55Z",
+          "completed_at": "2026-12-04T18:05:55Z"
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T18:05:55Z",
+          "completed_at": "2026-12-04T18:05:55Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T18:05:55Z",
+          "completed_at": "2026-12-04T18:05:58Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-04T18:05:58Z",
+          "completed_at": "2026-12-04T18:05:59Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19,
+          "started_at": "2026-12-04T18:05:59Z",
+          "completed_at": "2026-12-04T18:05:59Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T18:05:59Z",
+          "completed_at": "2026-12-04T18:05:59Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T18:05:59Z",
+          "completed_at": "2026-12-04T18:05:59Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188924073",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008813,
+      "runner_name": "GitHub Actions 1000008813",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145188924259,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhze8rYw",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145188924259",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145188924259",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T16:23:22Z",
+      "started_at": "2026-12-04T16:53:05Z",
+      "completed_at": "2026-12-04T16:58:38Z",
+      "name": "city-smoke / city-disabled-order-control",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T16:53:06Z",
+          "completed_at": "2026-12-04T16:53:07Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T16:53:07Z",
+          "completed_at": "2026-12-04T16:53:16Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T16:53:16Z",
+          "completed_at": "2026-12-04T16:53:16Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T16:53:16Z",
+          "completed_at": "2026-12-04T16:53:16Z"
+        },
+        {
+          "name": "Prepare the same pinned optional runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T16:53:16Z",
+          "completed_at": "2026-12-04T16:53:20Z"
+        },
+        {
+          "name": "Generate forward control in an ordinary fresh city-disabled world",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T16:53:20Z",
+          "completed_at": "2026-12-04T16:57:16Z"
+        },
+        {
+          "name": "Generate reverse control in a separate ordinary fresh world",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T16:57:16Z",
+          "completed_at": "2026-12-04T16:58:33Z"
+        },
+        {
+          "name": "Validate control evidence and report actual block differences",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T16:58:33Z",
+          "completed_at": "2026-12-04T16:58:34Z"
+        },
+        {
+          "name": "Upload diagnostic evidence without overriding city acceptance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T16:58:34Z",
+          "completed_at": "2026-12-04T16:58:35Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-04T16:58:35Z",
+          "completed_at": "2026-12-04T16:58:35Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-04T16:58:35Z",
+          "completed_at": "2026-12-04T16:58:35Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-04T16:58:35Z",
+          "completed_at": "2026-12-04T16:58:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-04T16:58:35Z",
+          "completed_at": "2026-12-04T16:58:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145188924259",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008822,
+      "runner_name": "GitHub Actions 1000008822",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 145254838153,
+      "run_id": 47375370702,
+      "workflow_name": "Hunter powers addon",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47375370702",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAh0dzviQ",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145254838153",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47375370702/job/145254838153",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-04T18:06:03Z",
+      "started_at": "2026-12-04T18:06:03Z",
+      "completed_at": "2026-12-04T18:06:02Z",
+      "name": "publish-prerelease",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145254838153",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

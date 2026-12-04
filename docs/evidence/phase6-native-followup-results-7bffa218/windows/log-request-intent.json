@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "one_request_original_job_log_intent",
+  "owner": "root",
+  "run": 47395394951,
+  "job": 145259458288,
+  "source": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+  "tree": "c66fa7b6f45fd2bd9ce85f01254e54f0087ec9e7",
+  "terminal_metadata": "3584f69e4934741b81ddd99029d8c3aa5b204d94",
+  "request_count_authorized": 1,
+  "requested_before": false,
+  "no_retry_on_transport_error": true,
+  "preserve_decoded_utf8_and_bom_before_analysis": true,
+  "archive_request_authorized": false,
+  "created_utc": "2026-12-04 19:03:43 UTC"
+}

@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "kind": "independent_linux_altar_static_source_and_native_target_proof",
+  "base_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "manifest": {
+    "size_bytes": 3507,
+    "sha256": "b34b42e0fc89e18b567ce85be3b379c4ab02d0d61f0f3340b2a907b6e8222ac4",
+    "git_blob": "0af337b687a8eee9dfb8d6649740f4d160f65f84"
+  },
+  "patch": {
+    "size_bytes": 28265,
+    "sha256": "fdc84e146a8b195a6f5186477c2b5c70f80cdc578a2e33c7ff5c639df6422d1b",
+    "git_blob": "4c511a2769e496e926eda1e25177e746d76e95bb"
+  },
+  "git_hash_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "strict_patch_checker": {
+    "size_bytes": 2719,
+    "sha256": "dba0ccce4d05c9d82e3be2db294379cd3f2838de80f6f8c1c5c1c8755426c3fb",
+    "git_blob": "e66d688c516cd5c4cc7822f8c604bf4c96afb999"
+  },
+  "native_target_checker": {
+    "size_bytes": 4677,
+    "sha256": "b347ae687cf2c34ec98940ae185e90cccf11046a90e5868cfbbf0d2c71d278de",
+    "git_blob": "3a103eea1c88433cafe8f419632d1ea10284c859"
+  },
+  "source_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base_git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "candidate": {
+        "size_bytes": 86821,
+        "sha256": "fcd2521579a4cd686e7e2c074e5d7a421a84c10854d52f12268e984158f484ef",
+        "git_blob": "245ec857099cd7a775326db4f449272413075fc6"
+      },
+      "baseline": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java",
+      "base_git_blob": null,
+      "candidate": {
+        "size_bytes": 15673,
+        "sha256": "06ef2f32ed37634cb21fb739edc08f441daaa3db9d503d987309c7614d67ded1",
+        "git_blob": "960566b89c7d38af5f1c28b83cd0b5a335deafb4"
+      },
+      "baseline": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java",
+      "base_git_blob": null,
+      "candidate": {
+        "size_bytes": 4529,
+        "sha256": "f86182ee9a8c990b4743a153dc2494b06f4098c8ea6ff5e3db8f3baf5e84ee77",
+        "git_blob": "002e7c0d5b2dae1941fc52089a3c6d0d8efca267"
+      },
+      "baseline": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java",
+      "base_git_blob": null,
+      "candidate": {
+        "size_bytes": 1057,
+        "sha256": "85471e8e2be837c4be1852d101a920e10575dd7e3b2d37b11026f77d5db19f12",
+        "git_blob": "327b3eab5c7965a7fc735d9f4aae5c9a6ce6d337"
+      },
+      "baseline": null
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json",
+      "base_git_blob": null,
+      "candidate": {
+        "size_bytes": 328,
+        "sha256": "4e54fdd69e870fd51c0669119d6748b61d2af0b2ef600ddd70c981f75b3ac1cc",
+        "git_blob": "c7ba9d4c41afa442575325cd12e46990bfbec60e"
+      },
+      "baseline": null
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "base_git_blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "candidate": {
+        "size_bytes": 1043,
+        "sha256": "78aea1b29341d5561aec17eaeed3b96767949983c8bb7eff1ad37daf22df9ada",
+        "git_blob": "9c069ba783b77eea85752864ee52b1538b8ffccf"
+      },
+      "baseline": {
+        "size_bytes": 908,
+        "sha256": "f581817585f9497411722bbcfc787f560d1e114779c735791a146e2cc35875f1",
+        "git_blob": "7493280884e7f75bbb4be304d01a7f8795372673"
+      }
+    }
+  ],
+  "strict_patch": {
+    "file_count": 6,
+    "hunk_count": 10,
+    "results": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "hunks": 5,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java",
+        "hunks": 1,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java",
+        "hunks": 1,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java",
+        "hunks": 1,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json",
+        "hunks": 1,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "hunks": 1,
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ]
+  },
+  "primary_native_disassembly": {
+    "size_bytes": 330046,
+    "sha256": "53f0985f0e25b31b5e642d0b1237a8544a8367c5265da8bab857b41ac17b7134",
+    "git_blob": "53e17ea9ede882195c786ab4b63d11bf99b2b91f"
+  },
+  "native_target_result": {
+    "native_class_header": [
+      "Classfile /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/native-altar-class-inspection/classes/fr/saruki/slrdungeons/dungeon/DivineAltars.class",
+      "  Last modified Dec 4, 2026; size 37775 bytes",
+      "  SHA-256 checksum 2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff",
+      "  Compiled from \"DivineAltars.java\"",
+      "public final class fr.saruki.slrdungeons.dungeon.DivineAltars",
+      "  minor version: 0",
+      "  major version: 65",
+      "  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER",
+      "  this_class: #16                         // fr/saruki/slrdungeons/dungeon/DivineAltars"
+    ],
+    "spawnSet": {
+      "header": "  private static int spawnSet(fr.saruki.slrdungeons.entity.mob.DungeonMobEntity, net.minecraft.server.level.ServerLevel);",
+      "line": 4079,
+      "descriptor": "(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerLevel;)I"
+    },
+    "findSpot": {
+      "header": "  private static net.minecraft.world.phys.Vec3 findSpot(net.minecraft.server.level.ServerLevel, fr.saruki.slrdungeons.entity.mob.DungeonMobEntity, int, int, java.util.List<net.minecraft.world.phys.Vec3>);",
+      "line": 4229,
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;"
+    },
+    "operation_bindings": [
+      {
+        "method": "spawnSet",
+        "operation": "findSpot",
+        "annotation_target": "Lfr/saruki/slrdungeons/dungeon/DivineAltars;findSpot(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;",
+        "compiled_count": 1,
+        "sites": [
+          {
+            "offset": 55,
+            "opcode": "invokestatic",
+            "constant_pool": 688,
+            "target": "fr/saruki/slrdungeons/dungeon/DivineAltars.findSpot:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;",
+            "line": 4116,
+            "literal": "55: invokestatic  #688                // Method findSpot:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;IILjava/util/List;)Lnet/minecraft/world/phys/Vec3;"
+          }
+        ]
+      },
+      {
+        "method": "spawnSet",
+        "operation": "spawnAltar",
+        "annotation_target": "Lfr/saruki/slrdungeons/dungeon/DivineAltars;spawnAltar(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;",
+        "compiled_count": 1,
+        "sites": [
+          {
+            "offset": 73,
+            "opcode": "invokestatic",
+            "constant_pool": 328,
+            "target": "fr/saruki/slrdungeons/dungeon/DivineAltars.spawnAltar:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;",
+            "line": 4125,
+            "literal": "73: invokestatic  #328                // Method spawnAltar:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/nbt/CompoundTag;"
+          }
+        ]
+      },
+      {
+        "method": "findSpot",
+        "operation": "blockPosition",
+        "annotation_target": "Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;blockPosition()Lnet/minecraft/core/BlockPos;",
+        "compiled_count": 1,
+        "sites": [
+          {
+            "offset": 1,
+            "opcode": "invokevirtual",
+            "constant_pool": 697,
+            "target": "fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.blockPosition:()Lnet/minecraft/core/BlockPos;",
+            "line": 4235,
+            "literal": "1: invokevirtual #697                // Method fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.blockPosition:()Lnet/minecraft/core/BlockPos;"
+          }
+        ]
+      },
+      {
+        "method": "findSpot",
+        "operation": "firstReachable",
+        "annotation_target": "Lfr/saruki/slrdungeons/dungeon/DivineAltars;firstReachable(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;",
+        "compiled_count": 2,
+        "sites": [
+          {
+            "offset": 134,
+            "opcode": "invokestatic",
+            "constant_pool": 719,
+            "target": "fr/saruki/slrdungeons/dungeon/DivineAltars.firstReachable:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;",
+            "line": 4295,
+            "literal": "134: invokestatic  #719                // Method firstReachable:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;"
+          },
+          {
+            "offset": 280,
+            "opcode": "invokestatic",
+            "constant_pool": 719,
+            "target": "fr/saruki/slrdungeons/dungeon/DivineAltars.firstReachable:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;",
+            "line": 4360,
+            "literal": "280: invokestatic  #719                // Method firstReachable:(Lnet/minecraft/server/level/ServerLevel;Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Ljava/util/List;Ljava/util/List;)Lnet/minecraft/core/BlockPos;"
+          }
+        ]
+      }
+    ],
+    "static_wrappers": 1,
+    "operation_wrappers": 5,
+    "original_calls": 6,
+    "require_one_annotations": 6,
+    "fixture_original_melee_sites": 2,
+    "helper_forbidden_calls_found": [],
+    "limits": "Static complete pinned disassembly/source matching only; no new class/JAR inspection, Java compilation or runtime injection claim."
+  },
+  "qualification": {
+    "original_native_endpoints_requested": 0,
+    "local_or_hosted_native_execution": 0,
+    "java_compilation": false,
+    "new_javap_execution": false,
+    "source_transformation_application": false,
+    "checks": "Executed pure V8 byte identities, strict whole-file patch forward/reverse and exact retained javap constant-pool/operation-site matching; manual original-call, scope, cleanup and bound review.",
+    "limits": "This proof does not establish runtime injection, diagnose the previous Linux failure or grant gameplay acceptance. The retained disassembly identity is checked; its class/JAR provenance is inherited from the preserved static-inspector artifact, not a new class/JAR download."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "evidence_branch_CAS_readback_receipt",
+  "observed_at": "2026-12-04 18:51:03 UTC",
+  "intent": "56e5b7e7d4d6ca121a58ef85d7b453821dff54f2",
+  "expected_old_sha": "25f4a07ced7419be1aced6c2cfee5da0b2089fd5",
+  "new_sha": "b633a907aa675e46b203bcb55104141ab4604f6a",
+  "tree": "1f641de6bc2a76f6f957b58426591b5368cca375",
+  "force": false,
+  "readback": {
+    "ref": "refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "node_id": "REF_kwDOWB8r6NoANXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtc291cmNlLWV2aWRlbmNlLTIwMjYxMjA0",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "object": {
+      "sha": "b633a907aa675e46b203bcb55104141ab4604f6a",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/b633a907aa675e46b203bcb55104141ab4604f6a"
+    }
+  },
+  "counts": {
+    "before": 7718,
+    "after": 7828,
+    "additions": 110,
+    "replacements": 0,
+    "deletions": 0,
+    "directories": 1008
+  },
+  "source_acceptance": false
+}

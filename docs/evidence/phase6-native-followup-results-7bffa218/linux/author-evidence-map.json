@@ -1,0 +1,110 @@
+[
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8cd6c62844cabd03c5eab017fadfe509689acb73"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/candidate.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4c511a2769e496e926eda1e25177e746d76e95bb"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0af337b687a8eee9dfb8d6649740f4d160f65f84"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/source-tree-elements.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f4a736878a02330b7e68eb634320431ab7c4b20d"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/complete-native-selection-analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cfb165a9e7a49898a5c811d7ea2bcf0b23621f86"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/original-unavailable-geometry.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5216cfe62f90eed4fc3e779db708b7d3f79152b3"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/source-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "506362678cc9665f8822d285cc179684b1fbdf94"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/source-and-target-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "26d76e60717c3396d0567ac1572ee6303396c8f9"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/native-api-and-lifecycle-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d4b98ab766f750ce8d81a9b9b16c77a55fcaa590"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/payload-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0c4a8e055094ce8ee51ba323ae77d7630cd60acf"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/payload-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "802283227b565a0b282268be9fc9193aeffa888e"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/client-independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "92b7efeae31d6baddd9fd01099e071b8ff174cca"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/client-preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0dc42a0298a654d25e0e53cf7eacf1e2db846086"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/ci-independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "78c89b6fde9d6da7da022106f79ab3963af9313f"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/ci-source-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d0d754002e6de389d2754942b2a6868a6191c845"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/ci-native-target-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3a103eea1c88433cafe8f419632d1ea10284c859"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/root-source-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e545291b4045b8d39b645e0cd2ebfa788f5415b5"
+  },
+  {
+    "path": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218/unfilled-linux-wrapper-contract.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "54b57f2ac79eb4f9c2b423df6395deb67b3c0642"
+  }
+]

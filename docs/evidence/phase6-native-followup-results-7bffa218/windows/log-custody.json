@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "single_original_job_log_custody",
+  "owner": "root",
+  "run": 47395394951,
+  "job": 145259458288,
+  "source": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+  "terminal_metadata": "3584f69e4934741b81ddd99029d8c3aa5b204d94",
+  "intent": "65e8de2466a0be765ee3add78839a611be8e18f2",
+  "request_count": 1,
+  "retrieval": "preserved",
+  "original_decoded_text_utf8": {
+    "size_bytes": 316613,
+    "sha256": "19138f08117d71557df7ea54e94edda7241a0ffb9315f63614e6f2627329a0ee",
+    "git_blob": "e5d4fc51c346f60cde32db3ce7db1593146ffec0"
+  },
+  "bom_preserved": true,
+  "normalization": "none",
+  "uploaded_git_blob": "e5d4fc51c346f60cde32db3ce7db1593146ffec0",
+  "artifact_downloads": 0,
+  "claim": "Custody of the single original decoded Actions job log; native results remain subject to literal evidence inspection.",
+  "recorded_utc": "2026-12-04 19:03:59 UTC"
+}

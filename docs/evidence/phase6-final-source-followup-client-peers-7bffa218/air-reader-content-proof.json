@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "kind": "independent_fixed_air_reader_literal_preservation",
+  "baseline_workflow": {
+    "size_bytes": 28770,
+    "sha256": "65a732e70ada759796c2edf76df697ded4da530fdad0ca0cb2273171d87acbbb",
+    "git_blob": "567681f42f2a3fe55699fd41f90b39c70ce0d311"
+  },
+  "baseline_extracted_script": {
+    "size_bytes": 22060,
+    "sha256": "262bfb7499f74de4776066cfd67d6cd24308658b626c6a667d0c56542d7a9020",
+    "git_blob": "434878efc59310b788f428fab3df32bdb09e4320"
+  },
+  "candidate_script": {
+    "size_bytes": 25052,
+    "sha256": "e3aac930c4fcc9044daaed4e48a6738d65254d260ace3fec67133f06bf235962",
+    "git_blob": "c79061effdd3ae34aa8d8bfec74bc8789cda593a"
+  },
+  "candidate_workflow": {
+    "size_bytes": 32652,
+    "sha256": "dc4e638315f5452654da69e954e1b715641fd82d2c53de968b43888a9229b6fc",
+    "git_blob": "10226585d1bf7352f9ef70ea114eb194656717cf"
+  },
+  "fixed_spec": {
+    "size_bytes": 1395,
+    "sha256": "b996b8e24dbfa1c17c785bae5aa371f29c5448c88f5b6427c9bc28af75cd8ee3",
+    "git_blob": "f1303617698fdf12720cfc931f5d2a47dceea9bc"
+  },
+  "derivation": {
+    "size_bytes": 31775,
+    "sha256": "cbf5e27ee283907fb7962de1b01f25d768b1ece1da56df812e918607b6b0c2e9",
+    "git_blob": "9afdfafd9c43c6de1240a50ad8868ad38a75368d"
+  },
+  "checks": {
+    "script_10_spans_forward_exact": true,
+    "script_indexed_reverse_exact": true,
+    "workflow_8_non_script_spans_forward_exact": true,
+    "workflow_complete_indexed_reverse_exact": true,
+    "embedded_script_exact": true,
+    "embedded_spec_object_exact": true,
+    "python_or_yaml_execution": false
+  },
+  "script_spans": [
+    {
+      "label": "remove unused verifier-execution import",
+      "index": 229,
+      "before_bytes": 11,
+      "after_bytes": 0
+    },
+    {
+      "label": "source-only collector/report binding",
+      "index": 689,
+      "before_bytes": 178,
+      "after_bytes": 539
+    },
+    {
+      "label": "function validate_spec",
+      "index": 3206,
+      "before_bytes": 1554,
+      "after_bytes": 1970
+    },
+    {
+      "label": "source proof map name",
+      "index": 5677,
+      "before_bytes": 40,
+      "after_bytes": 48
+    },
+    {
+      "label": "source proof label",
+      "index": 5852,
+      "before_bytes": 43,
+      "after_bytes": 58
+    },
+    {
+      "label": "previously reviewed exact optional directory slash",
+      "index": 8733,
+      "before_bytes": 39,
+      "after_bytes": 66
+    },
+    {
+      "label": "post-read wording",
+      "index": 10344,
+      "before_bytes": 39,
+      "after_bytes": 43
+    },
+    {
+      "label": "function replay",
+      "index": 10390,
+      "before_bytes": 1526,
+      "after_bytes": 758
+    },
+    {
+      "label": "existing-cadence timing excerpt marker",
+      "index": 11430,
+      "before_bytes": 40,
+      "after_bytes": 59
+    },
+    {
+      "label": "function main",
+      "index": 14454,
+      "before_bytes": 7084,
+      "after_bytes": 10005
+    }
+  ],
+  "workflow_spans": [
+    {
+      "label": "display name",
+      "index": 0,
+      "before_bytes": 55,
+      "after_bytes": 63
+    },
+    {
+      "label": "scope comment",
+      "index": 65,
+      "before_bytes": 111,
+      "after_bytes": 101
+    },
+    {
+      "label": "helper push branch",
+      "index": 183,
+      "before_bytes": 71,
+      "after_bytes": 64
+    },
+    {
+      "label": "fixed terminal PR-head/test-merge specification",
+      "index": 567,
+      "before_bytes": 644,
+      "after_bytes": 1266
+    },
+    {
+      "label": "validation label",
+      "index": 1851,
+      "before_bytes": 58,
+      "after_bytes": 58
+    },
+    {
+      "label": "early source identity validation",
+      "index": 2202,
+      "before_bytes": 44,
+      "after_bytes": 73
+    },
+    {
+      "label": "custody-only label",
+      "index": 3027,
+      "before_bytes": 70,
+      "after_bytes": 69
+    },
+    {
+      "label": "distinct custody artifact name",
+      "index": 32489,
+      "before_bytes": 58,
+      "after_bytes": 57
+    }
+  ],
+  "scope": "Pure V8 exact-byte review of immutable source. The empty import-sys replacement is reversed at its recorded forward index; no ambiguous empty-string replacement. No original log/ZIP or native execution.",
+  "actual_metadata": {
+    "job": {
+      "id": 145188924073,
+      "run_id": 47375370702,
+      "name": "modern-smoke / rendered-journeys",
+      "conclusion": "failure",
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "run_attempt": 1,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Install native display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Prepare verified complete runtime",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "number": 8,
+          "name": "Independently verify original frames, every paid leg and native reload evidence",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 9,
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 20,
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 21,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "artifact": {
+      "id": 15872616582,
+      "name": "huntersgates-modern-journeys-a4ddbb22b94804cec30a58550c6896834d661e34",
+      "bytes": 14331764,
+      "digest": "sha256:aa9c2036b80fd3abd507ce15cbe2c2950bb5a3603423ca2a2af2530e76c7fe40",
+      "workflow_run": {
+        "id": 47375370702,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "integration/phase6-native-closeout-20261204",
+        "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635"
+      }
+    },
+    "run": {
+      "id": 47375370702,
+      "head_sha": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "event": "pull_request",
+      "path": ".github/workflows/powers.yml",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    "merge": {
+      "sha": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+      "parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "7bffa218beb0731a061711d7f33fb78bca28f635"
+      ]
+    },
+    "raw_bindings": {
+      "saved_jobs": {
+        "size_bytes": 52388,
+        "sha256": "ee163d4633074704f8f12a939e3ff5efc0b0dfb0c2c7ff87bc14e68b3ed454d9",
+        "git_blob": "6410e091d467bf1f893f01c7674fc2427adf5387"
+      },
+      "saved_artifacts": {
+        "size_bytes": 13411,
+        "sha256": "3ade520721258a8b118f96509596041269cefab0a68d9d698387268a16596ba4",
+        "git_blob": "e628a47cfa4afe211c7d82fdc2758f1db2e6b5e6"
+      },
+      "fresh_run_api": {
+        "size_bytes": 14225,
+        "sha256": "f0b15dc80d4bd7b1d827a565cc19d15dcbcdb5a5adc3a894618962441589e324",
+        "git_blob": "2c103ec9e4f8daea482d248fc4e4949000cd67f6"
+      },
+      "fresh_merge_api": {
+        "size_bytes": 2703,
+        "sha256": "3057826341430d9045ad0feb7c3452480a681ef669976a24869432409c233640",
+        "git_blob": "e88d017122b070751a6f96cab2660db1facfb52b"
+      }
+    }
+  },
+  "actual_metadata_note": "Saved job/artifact API blobs were independently rehashed. Fresh read-only run and merge API identities are computed from actual responses in this review; those two complete responses are not separately uploaded by this peer."
+}

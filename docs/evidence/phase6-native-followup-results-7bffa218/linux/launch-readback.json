@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "linux_observer_launch_ref_readback",
+  "intent": "0d8a9188745745894dcdc2ead8c8cd2277ec1854",
+  "observed_utc": "2026-12-04 19:11:59 UTC",
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-linux-altar-observation-20261204",
+    "node_id": "REF_kwDOWB8r6NoAPXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtbGludXgtYWx0YXItb2JzZXJ2YXRpb24tMjAyNjEyMDQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-linux-altar-observation-20261204",
+    "object": {
+      "sha": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/69f28eadadcbcaa1a00efe3118b73f1858f7c572"
+    }
+  }
+}

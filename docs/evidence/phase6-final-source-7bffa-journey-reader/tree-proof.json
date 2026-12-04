@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "independent_fixed_final_journey_reader_full_tree_proof",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "inputs": {
+    "plan": {
+      "size_bytes": 1638730,
+      "sha256": "ff6e3087a676bc6107d5acda234c310f5ae7e207b4e82afbc0891391767c1ce9",
+      "git_blob": "dcca4340e09f225cc1fb47842a7b2603dd733545"
+    },
+    "git_helper": {
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    "workflow": {
+      "size_bytes": 32652,
+      "sha256": "dc4e638315f5452654da69e954e1b715641fd82d2c53de968b43888a9229b6fc",
+      "git_blob": "10226585d1bf7352f9ef70ea114eb194656717cf"
+    },
+    "script": {
+      "size_bytes": 25052,
+      "sha256": "e3aac930c4fcc9044daaed4e48a6738d65254d260ace3fec67133f06bf235962",
+      "git_blob": "c79061effdd3ae34aa8d8bfec74bc8789cda593a"
+    },
+    "spec": {
+      "size_bytes": 1395,
+      "sha256": "b996b8e24dbfa1c17c785bae5aa371f29c5448c88f5b6427c9bc28af75cd8ee3",
+      "git_blob": "f1303617698fdf12720cfc931f5d2a47dceea9bc"
+    },
+    "canonical50_from": {
+      "size_bytes": 9551,
+      "sha256": "66eb2a198229470009f4a93e08c63d5ae842127cf443b5878a81b7c2a1d49210",
+      "git_blob": "21349c4446c2a97cbb0193c9fbface917ed8f60f"
+    },
+    "candidate_commit": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+    "candidate_recursive_tree": "736c355bb4b9c5160e69e5cc4a61214b8ed0eda8",
+    "tested_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "baseline_recursive_tree": "eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "checker": {
+    "size_bytes": 5116,
+    "sha256": "26b57522df413f0907e16f5b803d3976375cd19e28f51ccf12689d259b949371",
+    "git_blob": "d6d41434c1bae801ecacac91a548d7b68edbe94f"
+  },
+  "result": {
+    "base": {
+      "commit": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+      "leaves": 7500,
+      "directories": 941,
+      "ordered_merge_parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "7bffa218beb0731a061711d7f33fb78bca28f635"
+      ]
+    },
+    "candidate": {
+      "commit": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+      "tree": "736c355bb4b9c5160e69e5cc4a61214b8ed0eda8",
+      "ordered_parents": [
+        "a4ddbb22b94804cec30a58550c6896834d661e34"
+      ],
+      "leaves": 7501,
+      "directories": 941
+    },
+    "delta": {
+      "preserved": 7500,
+      "replacements": 0,
+      "removals": 0,
+      "additions": [
+        {
+          "path": ".github/workflows/phase6-7bffa-journey-originals.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "10226585d1bf7352f9ef70ea114eb194656717cf"
+        }
+      ]
+    },
+    "protected": {
+      "production": 2653,
+      "canonical_workflows": 19,
+      "canonical_inputs": 50,
+      "all_baseline_sources_unchanged": true
+    },
+    "embedding": {
+      "complete_script_exact": true,
+      "spec_exact": true,
+      "artifact_fixed": true
+    },
+    "state": "static_tree_clear_no_launch_or_original_request"
+  },
+  "method": "Fresh complete Git API tree and commit retrievals; independent leaf-plan comparison, full native Git tree serialization/re-hashing for every directory, exact Python literal/spec embedding checks. No local/Python/native execution or original endpoint request."
+}

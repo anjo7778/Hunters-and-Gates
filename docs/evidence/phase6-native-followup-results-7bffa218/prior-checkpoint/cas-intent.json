@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "evidence_branch_expected_parent_CAS_intent",
+  "observed_at": "2026-12-04 18:51:00 UTC",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_sha": "25f4a07ced7419be1aced6c2cfee5da0b2089fd5",
+  "new_sha": "b633a907aa675e46b203bcb55104141ab4604f6a",
+  "tree": "1f641de6bc2a76f6f957b58426591b5368cca375",
+  "ordered_parents": [
+    "25f4a07ced7419be1aced6c2cfee5da0b2089fd5"
+  ],
+  "full_plan": "317adc8a2f8c042afba8ef980309f2432be783fd",
+  "root_review": "d3fadff4d46600f66d4cfd602712844fd3bd77d1",
+  "peer": "926b2faf98f9ca7bad8b80aba87422866aa9fdb7",
+  "counts": {
+    "before": 7718,
+    "after": 7828,
+    "additions": 110,
+    "replacements": 0,
+    "deletions": 0,
+    "directories": 1008
+  },
+  "force": false,
+  "scope": "Append only110 docs/evidence leaves; no integration/main/release update."
+}

@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_linux_altar_observation_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-linux-altar-observation-20261204",
+  "workflow_path": ".github/workflows/phase6-linux-altar-observation.yml",
+  "baseline": {
+    "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "identities": {
+    "workflow": {
+      "size_bytes": 11322,
+      "sha256": "9ea0069841b6991e78f36b44bc9f188a94538213b9c553e0a88fe4c2efe6211d",
+      "git_blob": "ecf5a49eec83deaff965457ae6e9c39c73cf8788"
+    },
+    "binding": {
+      "size_bytes": 4205,
+      "sha256": "f16e7e9200a15bdb9333fdf640d9b054f774c076fb7808624139e79260f981d7",
+      "git_blob": "e990bba68d6f22536511db0ca115f73c37f80613"
+    },
+    "canonical_workflow": {
+      "size_bytes": 17435,
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+    }
+  },
+  "observer_sources": null,
+  "future": {
+    "source_commit": null,
+    "source_tree": null,
+    "ordered_parents": null,
+    "full_tree_review": null,
+    "run_id": null,
+    "job_id": null,
+    "artifact": null
+  },
+  "runtime": {
+    "runner": "ubuntu-latest",
+    "timeout_minutes": 30,
+    "EXACT_SOURCE": "${{ github.sha }}",
+    "property": "huntersgates.npcAltarPlacementObservations=true",
+    "property_delivery": "Only original NPC step JAVA_TOOL_OPTIONS; original NPC property must separately gate source",
+    "command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest",
+    "if": "always() && steps.compile.outcome == 'success'",
+    "native_invocations": 1
+  },
+  "source_guard": {
+    "ready": false,
+    "reviewed_observer_sources": null,
+    "canonical": {
+      ".github/workflows/phase6-workshop-preflight.yml": {
+        "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+        "bytes": 17435,
+        "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4"
+      },
+      "addon/build.gradle": {
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+        "bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29"
+      },
+      "tools/verify_npc_aegis_acquisition.py": {
+        "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+        "bytes": 24023,
+        "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94"
+      },
+      "tools/verify_god_acquisition.py": {
+        "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+        "bytes": 15558,
+        "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f"
+      },
+      "tools/fetch_addon_dependencies.py": {
+        "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549",
+        "bytes": 3247,
+        "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf"
+      },
+      "tools/compatibility.py": {
+        "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+        "bytes": 7475,
+        "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d"
+      }
+    },
+    "source_count_bounds": [
+      1,
+      16
+    ],
+    "only_test_source": true,
+    "HEAD_equals_GITHUB_SHA_and_EXACT_SOURCE": true,
+    "tracked_clean": true
+  },
+  "strict": {
+    "path": "tools/verify_npc_aegis_acquisition.py",
+    "exact_source": true,
+    "original_step_identity": {
+      "size_bytes": 258,
+      "sha256": "86e8996d28d3ea6eba0bc7d0fc5a84ca19a090aa1248533f09648a0e34bc50ff",
+      "git_blob": "df738368cf89a6eca5e54df85c2c94d5f66284f1"
+    }
+  },
+  "collector": {
+    "original_step_identity": {
+      "size_bytes": 3784,
+      "sha256": "2cb358edf582c1eac73e6432e58724cc3fd5f1b5475d1ef4bb97ef75fb290753",
+      "git_blob": "c4dc6a3b1303f609381bc064ccef612ba9e03cc9"
+    },
+    "receipt_files": 9,
+    "file_bound": 8388608,
+    "log_tail_bound": 2097152,
+    "line_character_limit": 1024
+  },
+  "artifact": {
+    "name": "phase6-linux-altar-observation-${{ env.EXACT_SOURCE }}",
+    "path": "test-results/phase6-preflight/",
+    "retention_days": 90,
+    "if": "always()",
+    "if_no_files_found": "warn"
+  },
+  "scope": "Original Linux profile and finite native task/strict verifier retained. This diagnostic will contain only reviewed passive placement observation on baseline7bffa. No Windows retention or CORE target observer, no time/damage/room/reach alteration. Root owns exact tree/launch/one full log; all21 qualification remains necessary."
+}

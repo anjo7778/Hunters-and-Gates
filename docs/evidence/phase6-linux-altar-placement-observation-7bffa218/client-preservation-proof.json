@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "independent_linux_altar_observer_whole_source_preservation",
+  "manifest": {
+    "size_bytes": 3507,
+    "sha256": "b34b42e0fc89e18b567ce85be3b379c4ab02d0d61f0f3340b2a907b6e8222ac4",
+    "git_blob": "0af337b687a8eee9dfb8d6649740f4d160f65f84"
+  },
+  "patch": {
+    "size_bytes": 28265,
+    "sha256": "fdc84e146a8b195a6f5186477c2b5c70f80cdc578a2e33c7ff5c639df6422d1b",
+    "git_blob": "4c511a2769e496e926eda1e25177e746d76e95bb"
+  },
+  "files": [
+    {
+      "name": "fixture",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base_git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "candidate": {
+        "size_bytes": 86821,
+        "sha256": "fcd2521579a4cd686e7e2c074e5d7a421a84c10854d52f12268e984158f484ef",
+        "git_blob": "245ec857099cd7a775326db4f449272413075fc6"
+      },
+      "hunks": 5,
+      "full_forward_and_reverse": true
+    },
+    {
+      "name": "helper",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java",
+      "base_git_blob": null,
+      "candidate": {
+        "size_bytes": 15673,
+        "sha256": "06ef2f32ed37634cb21fb739edc08f441daaa3db9d503d987309c7614d67ded1",
+        "git_blob": "960566b89c7d38af5f1c28b83cd0b5a335deafb4"
+      },
+      "hunks": 1,
+      "full_forward_and_reverse": true
+    },
+    {
+      "name": "mixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java",
+      "base_git_blob": null,
+      "candidate": {
+        "size_bytes": 4529,
+        "sha256": "f86182ee9a8c990b4743a153dc2494b06f4098c8ea6ff5e3db8f3baf5e84ee77",
+        "git_blob": "002e7c0d5b2dae1941fc52089a3c6d0d8efca267"
+      },
+      "hunks": 1,
+      "full_forward_and_reverse": true
+    },
+    {
+      "name": "plugin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java",
+      "base_git_blob": null,
+      "candidate": {
+        "size_bytes": 1057,
+        "sha256": "85471e8e2be837c4be1852d101a920e10575dd7e3b2d37b11026f77d5db19f12",
+        "git_blob": "327b3eab5c7965a7fc735d9f4aae5c9a6ce6d337"
+      },
+      "hunks": 1,
+      "full_forward_and_reverse": true
+    },
+    {
+      "name": "config",
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json",
+      "base_git_blob": null,
+      "candidate": {
+        "size_bytes": 328,
+        "sha256": "4e54fdd69e870fd51c0669119d6748b61d2af0b2ef600ddd70c981f75b3ac1cc",
+        "git_blob": "c7ba9d4c41afa442575325cd12e46990bfbec60e"
+      },
+      "hunks": 1,
+      "full_forward_and_reverse": true
+    },
+    {
+      "name": "toml",
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "base_git_blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "candidate": {
+        "size_bytes": 1043,
+        "sha256": "78aea1b29341d5561aec17eaeed3b96767949983c8bb7eff1ad37daf22df9ada",
+        "git_blob": "9c069ba783b77eea85752864ee52b1538b8ffccf"
+      },
+      "hunks": 1,
+      "full_forward_and_reverse": true
+    }
+  ],
+  "hunks": 10,
+  "checks": {
+    "complete_strict_forward_all_six": true,
+    "complete_strict_reverse_all_six": true,
+    "all_original_nonchanged_bytes_preserved": true,
+    "no_native_or_java_execution": true
+  },
+  "supplemental_sources": {
+    "god": {
+      "size_bytes": 65742,
+      "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    "build_gradle": {
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    }
+  },
+  "scope": "Exact immutable text checked with original hunk line positions and every context/removal line. No native method execution, JVM, compilation, gameplay, original endpoint, or ref mutation."
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "independent_fixed_air_custody_parser_delta_peer",
+  "verdict": "CLEAR_STATIC_DELTA",
+  "reviewed_parser": {
+    "size_bytes": 36289,
+    "sha256": "0b2db2a0f3c3baf126a9ecae8974b4d7c0962c59bc367118ffe859891a0079c1",
+    "git_blob": "a6d618629ea60722f5df4cfec71a35523bb337f3"
+  },
+  "baseline_parser": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "literal_derivation": {
+    "size_bytes": 31887,
+    "sha256": "f4066530ac22eab6c78e9fbcca34cabad5acb0d846b009dd1b36d968eb40efa6",
+    "git_blob": "1f02c66b06613f8ae0b35925e3e344c46464db02"
+  },
+  "independent_proof": {
+    "size_bytes": 8354,
+    "sha256": "fb09cfa85329de335158af0fc7ef45f5d05951ae23a577d39f9822788336ecf4",
+    "git_blob": "687e5be82ae6b01274310d9e42f36737b7164dd3"
+  },
+  "writer": "c79061effdd3ae34aa8d8bfec74bc8789cda593a",
+  "fixed_spec": "f1303617698fdf12720cfc931f5d2a47dceea9bc",
+  "helper_commit": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+  "findings": [
+    "All eleven literal changes independently apply once to exact7852 and reverse completely at recorded indices. All18 named low-level strict helpers and the original utility/limits prefix compare byte-for-byte. Five canonical source identities were independently fetched and recomputed for size, SHA256 and Git blob identity; every hardcoded tuple matches.",
+    "Expected input is bound to the complete fixed f130 specification and exact reviewed helper17bfd. The PR event head7bffa remains distinct from executed mergea4dd; the original run, attempt, job, artifact and failure state remain fixed. Receipt, scope and every frame repeat the applicable source identities.",
+    "The first inspection frame must complete, verify base64, decoded length and both hashes before its receipt determines subsequent export order. plannedExportOrder follows the writer exactly: iterate watchdog/result/collector, place excerpts before an eligible collector, then insert derived sections at min(2,current item count), finally prefix inspection. Missing or individually oversized members are excluded from that plan; aggregate omissions still occupy their original ordered positions.",
+    "Frame names are restricted to the six intended outputs. Duplicate, nested, malformed, truncated, mismatched, undeclared or out-of-order frames fail closed. Aggregate omission must correspond to a payload that would exceed the unchanged4MiB budget at that point. Receipt accounting requires every expected retained frame or explicit aggregate omission and excludes extra exports.",
+    "Receipt validation requires actual original step7 failure and step8 skip, exact ZIP size/digest, bounded member identities and canonical paths, the hosted all-CRC/post-member/post-ZIP/source-clean claims, and all five canonical source rows. Those are explicitly hosted-reader claims; the parser does not independently download or inspect the ZIP.",
+    "The no-replay receipt requires status not_requested and executed false, with the exact writer scope. Returned facts grant no native or source acceptance. Existing raw versus gzip payload identities remain distinct; gzip original-byte verification waits for the separately supplied decoded bytes.",
+    "If the complete raw result frame is available and its receipt says it parsed, source/status/watchdog summary values are checked against it. If both complete raw result and derived report-section frames are available, runtime_cost, memory and native_waits presence and complete values are compared. Otherwise the result reports the narrower available scope; derived_sections_against_raw_report_verified is true only after that comparison.",
+    "Exact original collector excerpts retain line/byte/hash binding and bounded first/tail count accounting. Existing optional post-decompression verification checks each slice against independently decoded collector bytes. No excerpt omission or missing original is treated as evidence of native absence."
+  ],
+  "scope_limits": [
+    "No actual or synthetic reader log was parsed, and no original endpoint, native execution, source/ref change or launch was performed by this review.",
+    "Static preservation does not promise that future log data fits every unchanged strict JSON/log/frame bound. Failure at those bounds must remain explicit; no weakening or normalization is authorized.",
+    "The existing anchored timestamp recognition is unchanged from7852. This peer does not silently add BOM stripping or normalize frame payload bytes.",
+    "Root must independently bind the once-retrieved complete helper log to actual17bfd execution. ZIP custody and gzip decoding remain separately evidenced operations."
+  ]
+}

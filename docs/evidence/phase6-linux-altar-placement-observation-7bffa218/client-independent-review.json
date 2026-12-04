@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "independent_linux_native_altar_observer_actor_lifecycle_peer",
+  "verdict": "CLEAR_STATIC_SCOPED_REVIEW",
+  "manifest": {
+    "size_bytes": 3507,
+    "sha256": "b34b42e0fc89e18b567ce85be3b379c4ab02d0d61f0f3340b2a907b6e8222ac4",
+    "git_blob": "0af337b687a8eee9dfb8d6649740f4d160f65f84"
+  },
+  "patch": {
+    "size_bytes": 28265,
+    "sha256": "fdc84e146a8b195a6f5186477c2b5c70f80cdc578a2e33c7ff5c639df6422d1b",
+    "git_blob": "4c511a2769e496e926eda1e25177e746d76e95bb"
+  },
+  "preservation_proof": {
+    "size_bytes": 4031,
+    "sha256": "41ed4199bf2832b9f24489d09e706c37c0262f25f037afe42de78791f3cbc435",
+    "git_blob": "0dc42a0298a654d25e0e53cf7eacf1e2db846086"
+  },
+  "source": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "245ec857099cd7a775326db4f449272413075fc6",
+      "bytes": 86821,
+      "sha256": "fcd2521579a4cd686e7e2c074e5d7a421a84c10854d52f12268e984158f484ef",
+      "base_git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java",
+      "git_blob": "960566b89c7d38af5f1c28b83cd0b5a335deafb4",
+      "bytes": 15673,
+      "sha256": "06ef2f32ed37634cb21fb739edc08f441daaa3db9d503d987309c7614d67ded1",
+      "base_git_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java",
+      "git_blob": "002e7c0d5b2dae1941fc52089a3c6d0d8efca267",
+      "bytes": 4529,
+      "sha256": "f86182ee9a8c990b4743a153dc2494b06f4098c8ea6ff5e3db8f3baf5e84ee77",
+      "base_git_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java",
+      "git_blob": "327b3eab5c7965a7fc735d9f4aae5c9a6ce6d337",
+      "bytes": 1057,
+      "sha256": "85471e8e2be837c4be1852d101a920e10575dd7e3b2d37b11026f77d5db19f12",
+      "base_git_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json",
+      "git_blob": "c7ba9d4c41afa442575325cd12e46990bfbec60e",
+      "bytes": 328,
+      "sha256": "4e54fdd69e870fd51c0669119d6748b61d2af0b2ef600ddd70c981f75b3ac1cc",
+      "base_git_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "git_blob": "9c069ba783b77eea85752864ee52b1538b8ffccf",
+      "bytes": 1043,
+      "sha256": "78aea1b29341d5561aec17eaeed3b96767949983c8bb7eff1ad37daf22df9ada",
+      "base_git_blob": "7493280884e7f75bbb4be304d01a7f8795372673"
+    }
+  ],
+  "supplemental_source": {
+    "god": {
+      "size_bytes": 65742,
+      "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    "build_gradle": {
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    }
+  },
+  "findings": [
+    "Before the runtime reset, all six immutable source files, the original7276 fixture and7493 TOML, originalGod5f9 and build.gradle e417 were independently fetched and rehashed. The already-uploaded preservation proof was recovered and rehashed after reset. All10 unified-diff hunks apply and reverse at exact original line positions; every context/removal line and the entire original fixture/TOML reconstruction match.",
+    "The fixture arms only after super.observe() returns. That original observer still registers and retains the IdentityHashMap-backed originalNativeBosses set. New placement capture requires the exact fixture ServerLevel, arming thread and a member of that existing object-identity set, then binds its first held native body. It records whether that body is the fixture's later assigned boss; the observation does not grant or replace original boss authority.",
+    "Original initial-boss identity, generation/provenance, lair/reach, native window, combat bounds and cleanup assertions remain unchanged. This candidate does not include Windows lair retention or the separate CORE target observer. The original God source and production code are not edited.",
+    "Both original raidBody.doHurtTarget(boss) invocations retain their original receiver/argument and execute once. In the refused branch npcRefusals still increments only after normal return. In the ordinary branch lastAttack and attacks retain their original pre-call order. The new before/after hooks observe held values, return/exception status and the already-existing now value; they do not repeat GodDominion or altar authority queries.",
+    "Placement wrappers pass original receivers/arguments once and return the actual original results. Feet and firstReachable observations consume the already-evaluated values. The chosen-position list is only read for size; no native candidate list, altar, NBT, actor position/velocity, health or clock is mutated by this observer.",
+    "Nested placement/spot scopes save and clear their previous ThreadLocal state, then restore it in finally even when original calls throw or a nested invocation is out of scope. Normal observer errors are contained and counted. Fixture close invokes finish before existing cleanup; finish always closes/disarms and releases held fixture/body/maps in its own finally without altering original cleanup order.",
+    "Capture work is bounded to the first64 matching spawnSet invocations and at most4 returned spots each. Retention is first1, latest1 captured, and first selected outside a known original room, deduplicated by sequence. Later calls are counted as uncaptured. Up to401 original fixture melee pairs are observed; each set retains only the last completed pair. Missing branch or room fields remain unavailable, not inferred false.",
+    "Output uses existing close-time logging only, with a32KiB UTF-8 and512-character line guard. Oversized or failed formatting emits an explicit unavailable marker. The already-held firstUnavailableAltarGeometry is reused without a new world query. This peer does not claim marker survival after a hard process exit that bypasses fixture close.",
+    "Optional-profile isolation is source-bound: helper and target-mixin filenames match the existing **/NativeSociety*GameTests.java withoutSociety exclusion. The independent plugin imports no Society fixture types and requires both literal npcAegisAcquisition and npcAltarPlacementObservations properties. The new config is additionally gated by requiredMods hunter_society and slrdungeons. No new GameTest method/registration or canonical build/workflow change is introduced."
+  ],
+  "limits": [
+    "This peer covers exact source preservation, actor/reference scope, ordinary call ordering, cleanup and profile isolation. Native descriptor/call-site ABI and payload arithmetic controls remain separately authored/reviewed evidence.",
+    "No Java compilation, Mixin application, gameplay, native execution, original log/ZIP request, local executor, source/ref change or launch was performed.",
+    "Prior native placement before arming and motion between captured observations are explicitly unobserved. Before/after melee values do not prove the cause of subsequent native placement.",
+    "The original Linux altar refusal remains a failure. This observer is diagnostic only and does not repair geometry, alter room/reach bounds, extend deadlines, accept a different actor, change damage or grant a pass."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "root_owned_original_request_custody_checkpoint",
+  "recorded_utc": "2026-12-04 19:17:48 UTC",
+  "known_recent_root": {
+    "root_original_job_logs_consumed": [
+      145154767211,
+      145218502961,
+      145230029245,
+      145259458288
+    ],
+    "root_original_artifact_ZIPs_consumed": [
+      15863950227,
+      15856377223
+    ],
+    "pending_root_logs": [
+      {
+        "run": 47396223775,
+        "job": 145262329976,
+        "source": "ef1936e438d178fd8e7787fd3e21266b1796fedd"
+      },
+      {
+        "run": 47401685199,
+        "job": 145281471086,
+        "source": "17bfd0e51419232d361d018773a3c9fdedfaaa09"
+      },
+      {
+        "run": 47405774337,
+        "job": 145295798475,
+        "source": "69f28eadadcbcaa1a00efe3118b73f1858f7c572"
+      }
+    ],
+    "journey_original_archive_reservation": {
+      "artifact": 15872616582,
+      "helper": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+      "state": "reserved_for_one_helper_launch",
+      "intent": "98610450a739ab3ba314a860c74dfa76e8aa1c17",
+      "run": 47401685199,
+      "job": 145281471086
+    },
+    "scope": "known recent only; original 21 each consumed once or retrieval-failed by agents; historical ledgers authoritative",
+    "windows_single_log_intent": "65e8de2466a0be765ee3add78839a611be8e18f2",
+    "windows_single_log_request_started_utc": "2026-12-04 19:03:48 UTC"
+  },
+  "qualification_originals": {
+    "source_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "source_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "terminal21_snapshot": "c6e189a521a12ee24ec4ebb07de0d00f8f7add12",
+    "single_requests": 21,
+    "preserved": 18,
+    "retrieval_failures": 3,
+    "authoritative_ledgers": {
+      "native": "12df226b9fd49fe57a34c67eeeb9f2f3845cf1a6",
+      "client": "0d145537323d3c5e77fb5eaf033e07fe39557c92",
+      "ci": "53ac4c2faeeed8b458646f430fb3a449437b5d0f"
+    }
+  },
+  "scope": "This compact recent-request index is nonexhaustive. Earlier saved custody records remain authoritative; absence here is never permission for a repeated original endpoint request."
+}

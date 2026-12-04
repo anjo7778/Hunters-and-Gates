@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "source": {
+    "size_bytes": 75821,
+    "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+    "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+  },
+  "baseline": {
+    "size_bytes": 65742,
+    "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+    "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+  },
+  "original_spawn_guard": {
+    "size_bytes": 1118,
+    "sha256": "9c683500937f45cde3f413f6bde946ba6c8f10c8240e6b281939e8361158b77b",
+    "git_blob": "2841fe1a5bd624c7db22c1344d71d8aae5c24635",
+    "identical": true,
+    "text": "                boolean originalNativeSpawnAccepted = originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)\n                                && tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())\n                                && tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())\n                                && tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())\n                                && lair.bounds().contains(boss.blockPosition()) && boss.isAlive()\n                                && boss.getHealth() == boss.getMaxHealth();\n                try {\n                    if (!originalNativeSpawnAccepted) observeFailedNativeSpawnGuard(tag, now, stageTick);\n                } finally {\n                    // A diagnostic failure must never replace this original refusal.\n                    helper.assertTrue(originalNativeSpawnAccepted,\n                            \"The untouched native spawn carries its original instance/encounter/marker provenance and full health\");\n                }\n"
+  },
+  "original_force": {
+    "size_bytes": 406,
+    "sha256": "2bcfa62d94dc3700ac4f6e29085c1607d7ba83ffb407bf5e9eef2751306fa0ea",
+    "git_blob": "5b54053525d168e92dc81aa774451721a31651c2",
+    "identical": true,
+    "text": "        void force(int x, int z) {\n            long key = ChunkPos.asLong(x, z);\n            if (tickets.containsKey(key)) return;\n            helper.assertTrue(tickets.size() < 16, \"God acquisition fixture is bounded to at most sixteen room chunks\");\n            tickets.put(key, dungeon.getForcedChunks().contains(key));\n            dungeon.setChunkForced(x, z, true); dungeon.getChunk(x, z);\n        }\n\n"
+  },
+  "scope": "Exact full-string equality for the original asserted eight-way spawn guard and existing16-chunk force map. Prior complete source/tree reviews bind the remaining source changes; no Java or native replay."
+}

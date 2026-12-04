@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "scope": "V8 data-shape/retention controls only; not Java/Gson execution or actual diagnostic output.",
+  "helper": {
+    "size_bytes": 15673,
+    "sha256": "06ef2f32ed37634cb21fb739edc08f441daaa3db9d503d987309c7614d67ded1",
+    "git_blob": "960566b89c7d38af5f1c28b83cd0b5a335deafb4"
+  },
+  "original_geometry": {
+    "size_bytes": 2123,
+    "sha256": "c737992c828391fa8bae3d8c9add3a928bce3cb7b8ac1e3da16280e7dbe2bb3c",
+    "git_blob": "5216cfe62f90eed4fc3e779db708b7d3f79152b3"
+  },
+  "bounds": {
+    "captured_sets": 64,
+    "spots_per_set": 4,
+    "retained_sets_maximum": 3,
+    "melee_pairs_maximum": 401,
+    "output_bytes": 32768,
+    "line_characters": 512
+  },
+  "realistic_shape": {
+    "bytes": 20322,
+    "max_line": 212
+  },
+  "wide_shape": {
+    "bytes": 24250,
+    "max_line": 212
+  },
+  "retention_control": {
+    "captured": 64,
+    "uncaptured": 6,
+    "sequences": [
+      1,
+      22,
+      64
+    ]
+  },
+  "controls": [
+    "complete report keys from exact helper",
+    "three fully populated retained sets plus original geometry",
+    "wide numeric formatting model",
+    "oversized payload refusal model",
+    "long-line refusal model",
+    "first64-only retention with later calls counted",
+    "deduplicate retained first-outside/latest",
+    "zero captured calls"
+  ],
+  "limits": [
+    "All four spots and a complete preceding attack pair are modeled in all three retained sets; both search return values are populated conservatively even though native fallback is short-circuited.",
+    "Wide numeric modeling is a headroom check, not a universal Gson or arbitrary-future-data guarantee; the actual Java byte/line guards remain authoritative.",
+    "Close-time output is not guaranteed after abnormal process termination; overflow/formatting failure uses the bounded unavailable marker.",
+    "Latest1 means latest captured within first64; later native sets are counted without reconstructing placement."
+  ]
+}

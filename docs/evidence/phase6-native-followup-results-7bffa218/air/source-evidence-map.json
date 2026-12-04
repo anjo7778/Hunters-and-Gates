@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "kind": "fixed_journey_original_reader_complete_source_evidence_map",
+  "prefix": "docs/evidence/phase6-final-source-7bffa-journey-reader/",
+  "files_count": 15,
+  "total_bytes": 239137,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/inspect_original.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c79061effdd3ae34aa8d8bfec74bc8789cda593a",
+      "bytes": 25052,
+      "sha256": "e3aac930c4fcc9044daaed4e48a6738d65254d260ace3fec67133f06bf235962"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10226585d1bf7352f9ef70ea114eb194656717cf",
+      "bytes": 32652,
+      "sha256": "dc4e638315f5452654da69e954e1b715641fd82d2c53de968b43888a9229b6fc"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/fixed-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1303617698fdf12720cfc931f5d2a47dceea9bc",
+      "bytes": 1395,
+      "sha256": "b996b8e24dbfa1c17c785bae5aa371f29c5448c88f5b6427c9bc28af75cd8ee3"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/exact-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9afdfafd9c43c6de1240a50ad8868ad38a75368d",
+      "bytes": 31775,
+      "sha256": "cbf5e27ee283907fb7962de1b01f25d768b1ece1da56df812e918607b6b0c2e9"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bed7d3ad6c22a3a29777e46a2700bab5c0429b6",
+      "bytes": 10358,
+      "sha256": "f939105307886b35a36ab33428edc8a40918f26540e5e84f7b768f5759aa8d12"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1c400e5fb4654a3642c21770447094595bf6e47",
+      "bytes": 3070,
+      "sha256": "5bde06c8bba3efd6e00c19d7a7a755f0d181e24a5af6cd2afa1bcf51d3511da4"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-run-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bdcfe678f39b461ef13a48983b2ed1ec4b8bcf7",
+      "bytes": 15910,
+      "sha256": "453f1779cc2c6c7a22f4ff77e8b01fcffc2774f94ee2ce0822e2f498c17e320c"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-jobs-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8ff0b4401fa1e6f1deb84120fe414a6a5167e40",
+      "bytes": 73755,
+      "sha256": "02ec93511b265132aa48e161a9beff1f07a08a7cd16f0a89201300ed9638899c"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-artifacts-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "909076f9ce7e78bc415fc48ac76bf508129c5bea",
+      "bytes": 16195,
+      "sha256": "8edcc9eaa0aa5bf8cce1e4badd4fb1bddd4b1b6d0ac3717c68734ac6f028349a"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-merge-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fff5f39caaedc6065deb8cc70934b190686d4e3",
+      "bytes": 2906,
+      "sha256": "aee96b09a742e1207d8211937895371ffcfb81a38455d9af92ef18008beb15d4"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d6e0d16d87544ca276e620514ce02cca2b2ad79",
+      "bytes": 6172,
+      "sha256": "ffdd0419b340fb86b865115ee05bc2957301e84008acad9ba29e1857b7dc2840"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/client-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39e38ff024e00b71d86f94f2cc47a1de0a8ebd13",
+      "bytes": 9334,
+      "sha256": "a24cf73c555d3d58a6b21b43c913c3bb6ec6920d3529cc51cdce354001297036"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/tree-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23136094e87a855caf83143337f35480bc3cb3db",
+      "bytes": 2075,
+      "sha256": "1486453ed77b1197e2a2ed0221db1c06d056e59a0404f430b4081e7e0b93344d"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b197b9f6823b5ff7d6e83a35ac141dc0cc4965d",
+      "bytes": 3372,
+      "sha256": "041094a3434b76e839eeaa42f53d242db8b8f24ff4d5742592cd03f49d5a56ee"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/tree-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6d41434c1bae801ecacac91a548d7b68edbe94f",
+      "bytes": 5116,
+      "sha256": "26b57522df413f0907e16f5b803d3976375cd19e28f51ccf12689d259b949371"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/inspect_original.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c79061effdd3ae34aa8d8bfec74bc8789cda593a"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10226585d1bf7352f9ef70ea114eb194656717cf"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/fixed-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1303617698fdf12720cfc931f5d2a47dceea9bc"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/exact-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9afdfafd9c43c6de1240a50ad8868ad38a75368d"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bed7d3ad6c22a3a29777e46a2700bab5c0429b6"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1c400e5fb4654a3642c21770447094595bf6e47"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-run-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bdcfe678f39b461ef13a48983b2ed1ec4b8bcf7"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-jobs-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8ff0b4401fa1e6f1deb84120fe414a6a5167e40"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-artifacts-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "909076f9ce7e78bc415fc48ac76bf508129c5bea"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/original-merge-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fff5f39caaedc6065deb8cc70934b190686d4e3"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d6e0d16d87544ca276e620514ce02cca2b2ad79"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/client-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39e38ff024e00b71d86f94f2cc47a1de0a8ebd13"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/tree-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23136094e87a855caf83143337f35480bc3cb3db"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b197b9f6823b5ff7d6e83a35ac141dc0cc4965d"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-7bffa-journey-reader/tree-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6d41434c1bae801ecacac91a548d7b68edbe94f"
+    }
+  ],
+  "candidate": {
+    "commit": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+    "tree": "736c355bb4b9c5160e69e5cc4a61214b8ed0eda8",
+    "sole_parent": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "workflow_path": ".github/workflows/phase6-7bffa-journey-originals.yml"
+  },
+  "original_requests_by_author": 0,
+  "root_owns_launch_and_single_original_zip": true
+}

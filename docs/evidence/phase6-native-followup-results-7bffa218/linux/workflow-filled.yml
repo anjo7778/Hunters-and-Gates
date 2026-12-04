@@ -1,0 +1,183 @@
+name: Phase 6 Linux original altar placement observation
+
+on:
+  push:
+    branches: ['diagnostic/phase6-linux-altar-observation-20261204']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-linux-altar-observation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-linux-npc-acquisition:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase6-linux-altar-observation-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Bind reviewed altar observation and exact Linux source
+        shell: python {0}
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path, PurePosixPath
+          import re
+          import subprocess
+          
+          SPEC = json.loads(r'''{"ready":true,"reviewed_observer_sources":{"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java":{"git_blob":"245ec857099cd7a775326db4f449272413075fc6","bytes":86821,"sha256":"fcd2521579a4cd686e7e2c074e5d7a421a84c10854d52f12268e984158f484ef"},"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java":{"git_blob":"960566b89c7d38af5f1c28b83cd0b5a335deafb4","bytes":15673,"sha256":"06ef2f32ed37634cb21fb739edc08f441daaa3db9d503d987309c7614d67ded1"},"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java":{"git_blob":"002e7c0d5b2dae1941fc52089a3c6d0d8efca267","bytes":4529,"sha256":"f86182ee9a8c990b4743a153dc2494b06f4098c8ea6ff5e3db8f3baf5e84ee77"},"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java":{"git_blob":"327b3eab5c7965a7fc735d9f4aae5c9a6ce6d337","bytes":1057,"sha256":"85471e8e2be837c4be1852d101a920e10575dd7e3b2d37b11026f77d5db19f12"},"addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json":{"git_blob":"c7ba9d4c41afa442575325cd12e46990bfbec60e","bytes":328,"sha256":"4e54fdd69e870fd51c0669119d6748b61d2af0b2ef600ddd70c981f75b3ac1cc"},"addon/src/gameTest/resources/META-INF/neoforge.mods.toml":{"git_blob":"9c069ba783b77eea85752864ee52b1538b8ffccf","bytes":1043,"sha256":"78aea1b29341d5561aec17eaeed3b96767949983c8bb7eff1ad37daf22df9ada"}}}''')
+          CANONICAL = json.loads(r'''{".github/workflows/phase6-workshop-preflight.yml":{"git_blob":"b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530","bytes":17435,"sha256":"962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4"},"addon/build.gradle":{"git_blob":"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3","bytes":71260,"sha256":"17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29"},"tools/verify_npc_aegis_acquisition.py":{"git_blob":"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c","bytes":24023,"sha256":"3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94"},"tools/verify_god_acquisition.py":{"git_blob":"405dbc355ed605e84317968eeff733f3a09c7e4b","bytes":15558,"sha256":"cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f"},"tools/fetch_addon_dependencies.py":{"git_blob":"33684b91aefb377c85268b5c0960a96a8ef04549","bytes":3247,"sha256":"32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf"},"tools/compatibility.py":{"git_blob":"a0b8837c2bd983e88f77b5c51f0abb7febec9206","bytes":7475,"sha256":"b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d"}}''')
+          if SPEC.get('ready') is not True:
+              raise RuntimeError('UNLAUNCHED TEMPLATE: passive altar placement observer source review is pending')
+          reviewed = SPEC.get('reviewed_observer_sources')
+          if not isinstance(reviewed, dict) or not 1 <= len(reviewed) <= 16:
+              raise RuntimeError('Expected one bounded, reviewed test-only source map')
+          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          tree = subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip()
+          if not re.fullmatch(r'[0-9a-f]{40}', commit) or commit != os.environ['GITHUB_SHA'] or commit != os.environ['EXACT_SOURCE']:
+              raise RuntimeError('Checkout must be the exact triggering diagnostic commit')
+          if not re.fullmatch(r'[0-9a-f]{40}', tree):
+              raise RuntimeError('Missing exact checkout tree')
+          if subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], text=True).strip():
+              raise RuntimeError('Tracked source must be clean before original preparation')
+          def check(path, expected, observer=False):
+              relative = PurePosixPath(path)
+              if relative.is_absolute() or '..' in relative.parts or relative.as_posix() != path:
+                  raise RuntimeError('Noncanonical source path')
+              if observer and not path.startswith(('addon/src/gameTest/', 'addon/src/nativeTestSupport/', 'addon/src/testSupport/')):
+                  raise RuntimeError('Passive observer must remain in test-only source/resources')
+              source = Path(path)
+              if not source.is_file() or source.is_symlink():
+                  raise RuntimeError('Missing or linked reviewed source')
+              data = source.read_bytes()
+              actual = {'git_blob': hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest(),
+                        'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+              if actual != expected:
+                  raise RuntimeError('Reviewed source bytes changed: ' + path)
+              return actual
+          verified = {path: check(path, expected) for path, expected in CANONICAL.items()}
+          observations = {path: check(path, expected, True) for path, expected in reviewed.items()}
+          output = Path('test-results/phase6-preflight/npc-altar-source-binding.json')
+          output.parent.mkdir(parents=True, exist_ok=True)
+          receipt = {'schema': 1, 'status': 'source_binding_verified_before_native_execution',
+                     'source_commit': commit, 'source_tree': tree,
+                     'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                     'workflow': os.environ['GITHUB_WORKFLOW'], 'event': os.environ['GITHUB_EVENT_NAME'],
+                     'ref': os.environ['GITHUB_REF'], 'canonical_sources': verified,
+                     'reviewed_observer_sources': observations,
+                     'native_acceptance': False, 'scope': 'Binding only; original native and strict outcomes remain authoritative.'}
+          output.write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(receipt, separators=(',', ':')))
+      - name: Verify exact checkout and diagnostic test gate
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXACT_SOURCE"
+          python -m unittest discover -s tests -p test_phase6_workshop_preflight.py -v
+          python -m unittest discover -s tests -p test_god_acquisition.py -v
+          python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v
+      - name: Prepare verified native dependencies
+        id: deps
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile exact combined source, unit and native fixture classes
+        id: compile
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :assemble :compileTestJava :compileGameTestJava :compileClientTestJava
+      - name: Acquire the NPC-first Aegis in its own fresh native world
+        if: always() && steps.compile.outcome == 'success'
+        env:
+          JAVA_TOOL_OPTIONS: '-Dhuntersgates.npcAltarPlacementObservations=true'
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest
+      - name: Independently require the single NPC acquisition and original custody receipts
+        if: always()
+        run: python tools/verify_npc_aegis_acquisition.py --source "$EXACT_SOURCE" --output test-results/phase6-preflight/npc-aegis-acquisition
+      - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
+        if: always()
+        shell: python {0}
+        env:
+          NPC_EVIDENCE_OUTPUT: test-results/phase6-preflight/npc-aegis-acquisition
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'tools')
+          from compatibility import scrub
+
+          run = Path('addon/build/gametest-npc-aegis-acquisition')
+          output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          files = {
+              'native.xml': 'gametest-results.xml',
+              'evidence.json': 'npc-aegis-acquisition-evidence.json',
+              'fresh-world.marker': 'fresh-world.marker',
+              'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
+              'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
+              'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',
+              'native-data/npc-aegis-restored-ledger.dat': 'npc-aegis-restored-ledger.dat',
+              'native-data/huntersgates_unique_aegis.dat': 'world/data/huntersgates_unique_aegis.dat',
+          }
+          retained, unavailable = {}, {}
+          for name, relative in files.items():
+              path = run / relative
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              with path.open('rb') as stream:
+                  data = stream.read(8 * 1024 * 1024 + 1)
+              if len(data) > 8 * 1024 * 1024:
+                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'
+                  continue
+              target = output / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          log = run / 'logs/latest.log'
+          log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
+          if log.is_file() and not log.is_symlink():
+              size = log.stat().st_size
+              with log.open('rb') as stream:
+                  stream.seek(max(0, size - 2 * 1024 * 1024))
+                  tail = stream.read(2 * 1024 * 1024)
+              lines, omitted_overlong_lines = [], 0
+              for line in tail.decode('utf-8', errors='replace').splitlines(keepends=True):
+                  length = len(line.rstrip('\r\n'))
+                  if length > 1024:
+                      lines.append(f'[omitted diagnostic log line: {length} retained characters; limit 1024]\n')
+                      omitted_overlong_lines += 1
+                  else:
+                      lines.append(line)
+              clean = scrub(''.join(lines)).encode('utf-8')[-2 * 1024 * 1024:].decode('utf-8', errors='ignore')
+              (output / 'latest.scrubbed.log').write_text(clean, encoding='utf-8')
+              log_info = {'status': 'scrubbed_diagnostic', 'original_bytes': size,
+                          'retained_tail_bytes': len(tail), 'scrubbed_bytes': len(clean.encode('utf-8')),
+                          'omitted_overlong_lines': omitted_overlong_lines}
+          (output / 'diagnostics.json').write_text(json.dumps({
+              'schema': 1, 'status': 'diagnostic_only',
+              'source_commit': os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA'],
+              'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,
+          }, indent=2) + '\n', encoding='utf-8')
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase6-linux-altar-observation-${{ env.EXACT_SOURCE }}
+          path: test-results/phase6-preflight/
+          if-no-files-found: warn
+          retention-days: 90
+

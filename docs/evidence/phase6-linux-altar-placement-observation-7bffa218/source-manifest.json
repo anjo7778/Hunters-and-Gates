@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "bounded_actual_native_altar_placement_observation",
+  "base_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "diagnostic_properties": [
+    "huntersgates.npcAegisAcquisition",
+    "huntersgates.npcAltarPlacementObservations"
+  ],
+  "source": [
+    {
+      "name": "fixture",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base_git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "size_bytes": 86821,
+      "sha256": "fcd2521579a4cd686e7e2c074e5d7a421a84c10854d52f12268e984158f484ef",
+      "git_blob": "245ec857099cd7a775326db4f449272413075fc6",
+      "patch_hunks": 5
+    },
+    {
+      "name": "helper",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAltarPlacementObservationGameTests.java",
+      "base_git_blob": null,
+      "size_bytes": 15673,
+      "sha256": "06ef2f32ed37634cb21fb739edc08f441daaa3db9d503d987309c7614d67ded1",
+      "git_blob": "960566b89c7d38af5f1c28b83cd0b5a335deafb4",
+      "patch_hunks": 1
+    },
+    {
+      "name": "mixin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyDivineAltarObservationGameTests.java",
+      "base_git_blob": null,
+      "size_bytes": 4529,
+      "sha256": "f86182ee9a8c990b4743a153dc2494b06f4098c8ea6ff5e3db8f3baf5e84ee77",
+      "git_blob": "002e7c0d5b2dae1941fc52089a3c6d0d8efca267",
+      "patch_hunks": 1
+    },
+    {
+      "name": "plugin",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAltarPlacementObservationPlugin.java",
+      "base_git_blob": null,
+      "size_bytes": 1057,
+      "sha256": "85471e8e2be837c4be1852d101a920e10575dd7e3b2d37b11026f77d5db19f12",
+      "git_blob": "327b3eab5c7965a7fc735d9f4aae5c9a6ce6d337",
+      "patch_hunks": 1
+    },
+    {
+      "name": "config",
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_altar_placement_observation.mixins.json",
+      "base_git_blob": null,
+      "size_bytes": 328,
+      "sha256": "4e54fdd69e870fd51c0669119d6748b61d2af0b2ef600ddd70c981f75b3ac1cc",
+      "git_blob": "c7ba9d4c41afa442575325cd12e46990bfbec60e",
+      "patch_hunks": 1
+    },
+    {
+      "name": "toml",
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "base_git_blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "size_bytes": 1043,
+      "sha256": "78aea1b29341d5561aec17eaeed3b96767949983c8bb7eff1ad37daf22df9ada",
+      "git_blob": "9c069ba783b77eea85752864ee52b1538b8ffccf",
+      "patch_hunks": 1
+    }
+  ],
+  "patch": {
+    "size_bytes": 28265,
+    "sha256": "fdc84e146a8b195a6f5186477c2b5c70f80cdc578a2e33c7ff5c639df6422d1b",
+    "git_blob": "4c511a2769e496e926eda1e25177e746d76e95bb"
+  },
+  "scope": "Six test-only files; unchanged original God5f9, CORE observer, production, fixture geometry/actor/native calls/bounds, build.gradle and canonical workflows. No Windows-retention or CORE-target-observer source is included.",
+  "limits": {
+    "captured_set_calls": 64,
+    "find_spots_per_set": 4,
+    "retained_first_sets": 1,
+    "retained_latest_captured_sets": 1,
+    "retained_first_outside_sets": 1,
+    "melee_pairs": 401,
+    "retained_latest_completed_melee_pairs_between_placements": 1,
+    "output_utf8_bytes": 32768,
+    "output_line_characters": 512
+  },
+  "status": "source_only_unlaunched"
+}

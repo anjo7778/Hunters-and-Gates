@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "one_fixed_original_journey_reader_registration",
+  "observed_at": "2026-12-04 18:52:09 UTC",
+  "run_id": 47401685199,
+  "job_id": 145281471086,
+  "job_name": "inspect-original-modern-journey",
+  "event": "push",
+  "attempt": 1,
+  "source_commit": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+  "source_tree": "736c355bb4b9c5160e69e5cc4a61214b8ed0eda8",
+  "parent": "a4ddbb22b94804cec30a58550c6896834d661e34",
+  "branch": "diagnostic/phase6-7bffa-journey-originals-20261204",
+  "workflow": ".github/workflows/phase6-7bffa-journey-originals.yml",
+  "status_at_registration": "queued",
+  "launch_intent": "98610450a739ab3ba314a860c74dfa76e8aa1c17",
+  "branch_readback": "0f035eda491ace92ee3d6d697dc84851cd6448cb",
+  "original_zip": {
+    "artifact": 15872616582,
+    "state": "reserved_for_one_helper_launch",
+    "prior_requests_before_launch": 0,
+    "request_budget": 1
+  },
+  "helper_full_log": {
+    "owner": "/root",
+    "prior_requests": 0,
+    "request_budget": 1
+  },
+  "native_acceptance": false
+}

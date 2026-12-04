@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "source_reviewed_no_native_run_claim",
+  "base_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "source_map": {
+    "size_bytes": 1277,
+    "sha256": "8b40ddc745ac97e7844be4d693da24be3de180e6337738680fc537a48690b6ba",
+    "git_blob": "f4a736878a02330b7e68eb634320431ab7c4b20d"
+  },
+  "source_manifest": {
+    "size_bytes": 3507,
+    "sha256": "b34b42e0fc89e18b567ce85be3b379c4ab02d0d61f0f3340b2a907b6e8222ac4",
+    "git_blob": "0af337b687a8eee9dfb8d6649740f4d160f65f84"
+  },
+  "patch": {
+    "size_bytes": 28265,
+    "sha256": "fdc84e146a8b195a6f5186477c2b5c70f80cdc578a2e33c7ff5c639df6422d1b",
+    "git_blob": "4c511a2769e496e926eda1e25177e746d76e95bb"
+  },
+  "evidence_map": {
+    "size_bytes": 3785,
+    "sha256": "e3cbd96ffeb7541d87176b96e34e1d69b85da4003cc30bea6a468a34afedb610",
+    "git_blob": "e43d4e405db8bebb8468d66235164e12e92e47dc",
+    "files": 18,
+    "prefix": "docs/evidence/phase6-linux-altar-placement-observation-7bffa218"
+  },
+  "readme": {
+    "size_bytes": 5677,
+    "sha256": "076e014aa399574d01b2258becef0648ae0fdd2671c2f361b2f4b74175a248a3",
+    "git_blob": "8cd6c62844cabd03c5eab017fadfe509689acb73"
+  },
+  "reviews": {
+    "client": "92b7efeae31d6baddd9fd01099e071b8ff174cca",
+    "ci": "78c89b6fde9d6da7da022106f79ab3963af9313f",
+    "root": "e545291b4045b8d39b645e0cd2ebfa788f5415b5"
+  },
+  "author_proofs": {
+    "source": "26d76e60717c3396d0567ac1572ee6303396c8f9",
+    "native_api": "d4b98ab766f750ce8d81a9b9b16c77a55fcaa590",
+    "payload": "802283227b565a0b282268be9fc9193aeffa888e"
+  },
+  "root_owned_candidate": {
+    "commit": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+    "tree": "cf1b36a1319b57f14a556840b6c6991f10ab94c9",
+    "plan": "0521d0edcc1abd4f17eb8819284ee13cb5ad9e78",
+    "full_tree_review": "39016f500015e81f8b1c2364d9a3af03bc0aeda4",
+    "scope": "These identities were supplied by root; root owns final peer, refs and launch. No launch or runtime result is asserted here."
+  },
+  "limits": [
+    "Only test observation source; all original actors/authority/geometry/guards/deadlines remain.",
+    "Close-time evidence is bounded and may be absent after abnormal process termination.",
+    "Actual old placement/motion and new native effectiveness remain unmeasured.",
+    "No original log/ZIP endpoint, local Java/JVM or ref mutation occurred."
+  ]
+}

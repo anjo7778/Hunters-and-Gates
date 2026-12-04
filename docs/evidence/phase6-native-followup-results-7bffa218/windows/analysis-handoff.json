@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "completed_saved_log_component_analysis",
+  "source": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+  "tree": "c66fa7b6f45fd2bd9ce85f01254e54f0087ec9e7",
+  "sole_parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "run": 47395394951,
+  "job": 145259458288,
+  "attempt": 1,
+  "original_log": {
+    "size_bytes": 316613,
+    "sha256": "19138f08117d71557df7ea54e94edda7241a0ffb9315f63614e6f2627329a0ee",
+    "git_blob": "e5d4fc51c346f60cde32db3ce7db1593146ffec0"
+  },
+  "original_log_receipt": "0c1758b192014bf5549fd4877a4c182f857c8a52",
+  "terminal_metadata": "3584f69e4934741b81ddd99029d8c3aa5b204d94",
+  "evidence_map": {
+    "size_bytes": 1596,
+    "sha256": "d5b0b98c01a3b09e5aaf781cf83bbd32240cdd892a6930446486c2682f3fc24d",
+    "git_blob": "02ad4a42f85a73a49344e07777b44f3decba7246",
+    "files": 8,
+    "prefix": "docs/evidence/phase6-windows-lair-retention-3b57cfdc"
+  },
+  "analysis": {
+    "size_bytes": 14107,
+    "sha256": "0bba5701b18427187281e705903de5075a840ed3c68830f13f1d6a9abe3bfc6b",
+    "git_blob": "5e2b990f3d2fce3f90655ea1df65d87aeb3d6c2c"
+  },
+  "actual_outcome": {
+    "native_required_tests": 1,
+    "native_required_passed": 1,
+    "hosted_strict": "pass",
+    "native_elapsed_ticks": 3138,
+    "retained_original_room_chunks": 9,
+    "callback_original_spawn_observer_count": 0,
+    "actual_collection_calls": 2,
+    "collection_true_returns": 1,
+    "hosted_source_files": 2971,
+    "hosted_compiled_files": 3255,
+    "hosted_workspace_bytes_verified": true
+  },
+  "main_limit": "One isolated corrected-source Windows NPC run passed. Original eight-way identity/provenance/lair/alive/full-health guard and16-chunk force implementation are byte-identical. This saved-log analysis is not raw-archive/source/compiled-byte replay, full Windows preflight qualification or final21 qualification; Linux altar and CORE target cases remain separate.",
+  "unexercised": {
+    "melee_geometry_recovery": true,
+    "altar_geometry_recovery": true,
+    "native_injury_recovery": true
+  },
+  "operator_scope": "Root alone acquired original Actions log once. This analysis read only its preserved Git bytes, verified original UTF-8/BOM identity, retained exact timestamped ranges and separately labeled derived JSON. No original log/ZIP requests, new native/local JVM work, source edits or ref action."
+}

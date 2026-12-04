@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_additive_evidence_checkpoint_review",
+  "verdict": "CLEAR",
+  "candidate_commit": "b633a907aa675e46b203bcb55104141ab4604f6a",
+  "candidate_tree": "1f641de6bc2a76f6f957b58426591b5368cca375",
+  "ordered_parents": [
+    "25f4a07ced7419be1aced6c2cfee5da0b2089fd5"
+  ],
+  "parent_tree": "1800963de059ba7f7074927b48a4674c83bf0b2d",
+  "plan": "317adc8a2f8c042afba8ef980309f2432be783fd",
+  "checkpoint_index": "3405d33ef3edf676b58e5c587c053dce7a43d320",
+  "proof": {
+    "size_bytes": 13803,
+    "sha256": "3bcc7491566890c74efd77cb7a86e3020381be6960651aee4ddc742d762855db",
+    "git_blob": "99b6ca66258c6211ba93dd443ddeedac64dfe1a7"
+  },
+  "reusable_complete_tree_checker": {
+    "size_bytes": 2173,
+    "sha256": "f1457e991f1c3183f795464fa55c5425f3e3b499f2e43ed2e7767203e845140a",
+    "git_blob": "a0dace82fec58f0d061b6f128a39c808b323edf4"
+  },
+  "portable_hash_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "counts": {
+    "candidate_leaves": 7828,
+    "parent_leaves": 7718,
+    "preserved": 7718,
+    "additions": 110,
+    "replacements": 0,
+    "deletions": 0,
+    "candidate_directories": 1008,
+    "parent_directories": 987,
+    "unchanged_prior_workflows": 19,
+    "unchanged_production_leaves": 2653
+  },
+  "independent_checks": [
+    "Fetched actual candidate and parent commit APIs and complete untruncated recursive trees. Candidate tree and ordered sole parent match the frozen plan.",
+    "Reencoded all 1,008 candidate and 987 parent directory objects from their actual children, native Git tree modes, UTF-8 path ordering and object identities. Every directory and both roots match the API.",
+    "Independently reencoded the full 7,828 planned leaves and compared every planned directory identity and every leaf path/mode/type/SHA tuple against the actual candidate.",
+    "Compared every actual parent leaf with the candidate. All 7,718 remain exact; no replacements or removals exist. The 110 actual additions exactly match the 110 plan elements and all are below docs/evidence/.",
+    "Independently rehashed the frozen plan and checkpoint index. The index is present among actual additions and keeps 17-success/4-failure source status, 18-preserved/3-failed original-log retrieval counts and prior custody-ledger authority explicit."
+  ],
+  "limits": [
+    "This is an evidence-only historical checkpoint, not a replacement for the separately qualified source tree. No source or workflow acceptance follows from adding receipts.",
+    "New evidence files are bound by exact immutable Git leaf identity; this tree review does not repeat every enclosed runtime or semantic review.",
+    "The index is a timestamped snapshot. Pending/queued helper status inside it is not asserted as a fresh live status by this review.",
+    "No original log/ZIP endpoint, native execution, verifier replay, local executor, branch/ref write or source edit was performed. Root owns any later expected-parent ref update.",
+    "The reused checker is the exact uploaded a0dace82 source. The proof supplies the candidate/parent API identities, plan and every added path; no hidden local-only input is needed to repeat the tree checks."
+  ]
+}

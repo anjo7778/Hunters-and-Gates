@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "independent_unlaunched_fixed_journey_original_reader_tree_peer",
+  "reviewer": "phase6_ci_audit",
+  "decision": "clear",
+  "candidate": {
+    "commit": "17bfd0e51419232d361d018773a3c9fdedfaaa09",
+    "tree": "736c355bb4b9c5160e69e5cc4a61214b8ed0eda8",
+    "ordered_parents": [
+      "a4ddbb22b94804cec30a58550c6896834d661e34"
+    ],
+    "leaves": 7501,
+    "directories": 941
+  },
+  "plan": {
+    "size_bytes": 1638730,
+    "sha256": "ff6e3087a676bc6107d5acda234c310f5ae7e207b4e82afbc0891391767c1ce9",
+    "git_blob": "dcca4340e09f225cc1fb47842a7b2603dd733545"
+  },
+  "proof": {
+    "size_bytes": 3372,
+    "sha256": "041094a3434b76e839eeaa42f53d242db8b8f24ff4d5742592cd03f49d5a56ee",
+    "git_blob": "7b197b9f6823b5ff7d6e83a35ac141dc0cc4965d"
+  },
+  "checker": {
+    "size_bytes": 5116,
+    "sha256": "26b57522df413f0907e16f5b803d3976375cd19e28f51ccf12689d259b949371",
+    "git_blob": "d6d41434c1bae801ecacac91a548d7b68edbe94f"
+  },
+  "findings": [
+    "Both fresh recursive API responses are complete/nontruncated. All 941 directories in each source and helper tree independently reconstruct to the exact eb938 and736c roots.",
+    "The exact helper commit has sole parenta4dd. Its tested merge has ordered parents86b/7bffa and exacteb938 tree. All7500 baseline tuples remain intact; the only added leaf is the frozen102265 workflow, yielding7501 total. No source/workflow replacement or deletion occurred.",
+    "All2653 production leaves,19 canonical workflows,50 frozen canonical inputs and every other original leaf are unchanged.",
+    "The entire embedded Python matchesc790 and the fixed JSON spec matchesf130 exactly. Its original failed run/job/artifact, PR head versus tested merge, digest/size and helper branch agree with the frozen contracts.",
+    "Root retains branch creation and the single original artifact download/helper-log custody. This static peer performs no original request, native execution, source/ref write or acceptance promotion."
+  ],
+  "static_only": true,
+  "original_requests": 0,
+  "root_owns_launch": true
+}

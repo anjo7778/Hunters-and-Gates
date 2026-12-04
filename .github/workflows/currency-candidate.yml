@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'docs/evidence/phase6-native-closeout-source-review/**'
       - 'addon/src/main/java/com/huntersandgates/phone/PhoneCurrency*.java'
       - 'tools/prepare_currency_candidate.py'
       - '.github/workflows/currency-candidate.yml'

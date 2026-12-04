@@ -6,7 +6,7 @@
   "base_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
   "base_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
   "current_main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
-  "parent_reason": "The existing release head has exactly the current main tree. Retaining it as the sole parent preserves ordinary fast-forward release ancestry.",
+  "parent_reason": "The original source candidate retained release head 6dbf8145, whose tree exactly equals main86b, as its sole parent. This follow-up is its ordinary child and preserves fast-forward release ancestry.",
   "source_changes": [
     {
       "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
@@ -157,10 +157,11 @@
     "production_source_changed": false,
     "world_geometry_changed": false,
     "verifiers_changed": false,
-    "workflow_gates_changed": false,
     "dependency_or_pack_pins_changed": false,
     "diagnostic_workflows_imported": false,
-    "unrelated_features_removed": false
+    "unrelated_features_removed": false,
+    "workflow_gate_commands_changed": false,
+    "workflow_trigger_coverage_expanded": true
   },
   "qualification": {
     "required_source_leaves": 21,
@@ -173,5 +174,64 @@
     "active_pack": "0.6.0-alpha.1",
     "public_jar_selected": false,
     "required": "After final source qualification, pass the full release graph and publish its actual immutable JAR. Separately finalize and qualify the16-archive schema3 pack, including released-pack server compatibility and genuine Windows delivery."
+  },
+  "updated_at_utc": "2026-12-04 05:35:00 UTC",
+  "source_candidate_predecessor": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+  "ci_trigger_correction": {
+    "reason": "The initial seven-code-file source change registered only four workflows/17 required leaves. Four other original workflows have narrower pull_request path filters and did not register.",
+    "initial_candidate": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+    "initial_test_merge": "b28398bd03933aaa7d4a57c46d25062d0f810a8a",
+    "initial_registration_ledger": "4df407c578dcf8691aef88b20502db8682187b65",
+    "initial_started_job_checkpoint": "6ab139de19e1bf095bd644e01aa71c7e702022c9",
+    "initial_progress": "At05:32:09UTC CORE and Windows preflight had started; the other15 registered leaves were queued. No final-head qualification is inferred from these initial executions.",
+    "path_added": "docs/evidence/phase6-native-closeout-source-review/**",
+    "added_bytes_per_workflow": 64,
+    "workflow_changes": [
+      {
+        "path": ".github/workflows/delivery-smoke.yml",
+        "before": "8715c220c439d0c15a6533cbf9955f5d7ce89484",
+        "after": "124576414498e24cf13942f2387e35ca65e62f61",
+        "bytes_before": 6903,
+        "bytes_after": 6967,
+        "sha256_after": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+        "jobs_bytes_identical": true,
+        "exact_added_path": "- 'docs/evidence/phase6-native-closeout-source-review/**'"
+      },
+      {
+        "path": ".github/workflows/history-rules.yml",
+        "before": "17cd57260d2b41c787c7b08f3b62055754a46549",
+        "after": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+        "bytes_before": 3229,
+        "bytes_after": 3293,
+        "sha256_after": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+        "jobs_bytes_identical": true,
+        "exact_added_path": "- 'docs/evidence/phase6-native-closeout-source-review/**'"
+      },
+      {
+        "path": ".github/workflows/currency-candidate.yml",
+        "before": "50732b140a4454f4486a760c7544a43dc264f596",
+        "after": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+        "bytes_before": 1528,
+        "bytes_after": 1592,
+        "sha256_after": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+        "jobs_bytes_identical": true,
+        "exact_added_path": "- 'docs/evidence/phase6-native-closeout-source-review/**'"
+      },
+      {
+        "path": ".github/workflows/curios-dependency-audit.yml",
+        "before": "728bdde891ecb7134dec5a4e8b0e50af63e705b8",
+        "after": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+        "bytes_before": 2705,
+        "bytes_after": 2769,
+        "sha256_after": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+        "jobs_bytes_identical": true,
+        "exact_added_path": "- 'docs/evidence/phase6-native-closeout-source-review/**'"
+      }
+    ],
+    "patch": "ec9283e3d79ea3f6acf07a38bc5599b6b2b883c6",
+    "author_review": "4f40bc65f6bf7b466ab442843a615d3a5dc5b286",
+    "independent_review": "c35010b4e2e541e07dbeb3ba182255d220c417f6",
+    "preservation": "Removing the one added pull_request path line reproduces every original workflow byte. All jobs, commands, assertions, permissions, concurrency, time limits, other paths and triggers are unchanged.",
+    "qualification": "The synchronized head must register all eight original workflows and all21 required leaves. Initial candidate outcomes remain separately attributed and cannot qualify the synchronized source."
   }
 }

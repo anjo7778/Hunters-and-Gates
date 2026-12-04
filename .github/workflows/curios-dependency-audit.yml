@@ -3,6 +3,7 @@ name: Curios dependency audit
 on:
   pull_request:
     paths:
+      - 'docs/evidence/phase6-native-closeout-source-review/**'
       - '.github/workflows/curios-dependency-audit.yml'
   workflow_dispatch:
 

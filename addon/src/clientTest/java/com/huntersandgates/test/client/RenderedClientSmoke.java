@@ -57,6 +57,9 @@ import com.huntersandgates.client.settings.HunterTabletScreen;
 import com.huntersandgates.client.settings.NativeTabletShell;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import com.huntersandgates.society.network.SocietyView;
+import com.huntersandgates.society.generation.SocietyGenerationCarrier;
+import com.huntersandgates.society.generation.SocietyGenerationPlan;
+import com.huntersandgates.society.generation.SocietyGenerationStorage;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.country.CountryServer;
@@ -174,6 +177,7 @@ public final class RenderedClientSmoke {
     private Map<String,Object> operationsClickDiagnostic=Map.of();
     private final Queue<Step> steps = new ArrayDeque<>();
     private final Set<String> focusedGallery=focusedGallerySelection();
+    private volatile Map<String,Object> societyCreationBaseline=Map.of();
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
     private final List<Consumer<RenderLevelStageEvent>> familyFrameObservers=new ArrayList<>();
@@ -258,6 +262,7 @@ public final class RenderedClientSmoke {
     private String familyCaptureAbility;
     private final Set<String> galleryCasts=new HashSet<>();
     private final Map<String,Object> galleryGameplay=new LinkedHashMap<>();
+    private final SequentialBarrageProbe sequentialBarrage=new SequentialBarrageProbe();
     private final Map<String,Map<String,Object>> galleryNativeDenied=new LinkedHashMap<>();
     private final Map<String,Map<String,Object>> galleryQualificationFixtures=new LinkedHashMap<>();
     private final Map<String,Set<String>> galleryNativeModels=new LinkedHashMap<>();
@@ -354,6 +359,7 @@ public final class RenderedClientSmoke {
     }
 
     private void plan() {
+        boolean matureSocietyFixture = focusedGallery.isEmpty() && ModList.get().isLoaded("hunter_society");
         waitFor("title screen ready", () -> mc.screen instanceof TitleScreen && mc.getOverlay() == null);
         action("verify actual renderer environment at title",()->shaderEnvironment.sample("title"));
         action("open native creation screen for isolated flat world", () -> {
@@ -452,6 +458,21 @@ public final class RenderedClientSmoke {
         screenCapture("countries_creation");
         action("return from countries to creation power settings", () -> clickWidget("Done"));
         action("return to native world creation", () -> clickWidget("Done"));
+        if (matureSocietyFixture) {
+            // This full UI fixture exercises already available academy services.
+            // Select its baseline through the same local creation owner as a player.
+            action("open mature Society fixture creation settings", () -> clickWidget("Society and era settings"));
+            waitFor("mature Society fixture uses actual creation editor", () -> mc.screen != null
+                    && mc.screen.getClass().getName().equals("com.huntersandgates.client.settings.SocietyCreationScreen"));
+            action("select explicit Legacy baseline for mature Society services", () -> {
+                clickWidget("Mode: ORIGINAL");
+                check(widgets(mc.screen.children()).stream().anyMatch(widget -> widget.active && widget.visible
+                        && widget.getMessage().getString().equals("Mode: LEGACY")),
+                        "Actual creation editor did not select the explicit Legacy fixture baseline");
+            });
+            action("apply mature Society fixture creation baseline", () -> clickWidget("Use society settings"));
+            waitFor("mature Society fixture returns to native creation", () -> mc.screen instanceof CreateWorldScreen);
+        }
         action("create configured disposable world", () -> {
             creating = true;
             clickWidget(Component.translatable("selectWorld.create").getString());
@@ -459,6 +480,17 @@ public final class RenderedClientSmoke {
         waitFor("singleplayer joined", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
         action("verify actual renderer environment after join",()->shaderEnvironment.sample("joined"));
         action("retain client identity", () -> {playerId = mc.player.getUUID();creating=false;mc.getWindow().setTitle("Hunters & Gates automated verification - disposable");});
+        if (matureSocietyFixture) serverAction("actual native owner retained explicit Legacy fixture choice", p -> {
+            var owner = com.huntersandgates.society.SocietyServices.nativeData(p.server);
+            var snapshot = ((SocietyGenerationCarrier)(Object)owner).hg$getGenerationSnapshot();
+            check(snapshot.status() == SocietyGenerationStorage.Status.CONFIGURED
+                    && snapshot.settings().plan().mode() == SocietyGenerationPlan.Mode.LEGACY
+                    && snapshot.settings().eraPolicy() == null,
+                    "Full Society UI acceptance requires the explicit saved Legacy creation choice");
+            societyCreationBaseline = Map.of("selection", "actual_owner_creation_ui",
+                    "mode", snapshot.settings().plan().mode().name(),
+                    "era_policy_present", snapshot.settings().eraPolicy() != null);
+        });
         serverAction("native emergency quest rule is isolated before gameplay", p -> observeNativeEmergencyQuestFixture(p,"joined"));
         waitTicks("settle native startup and tutorial before short-lived casts",160);
         settingsPlan();
@@ -1805,6 +1837,8 @@ public final class RenderedClientSmoke {
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall")))
                 serverAwait("gallery actual owned blades ready for recall "+id,p->p.serverLevel().getEntitiesOfClass(PowerArmamentEntity.class,p.getBoundingBox().inflate(64),f->f.ownedBy(p)).stream().anyMatch(f->f.visualAge()>=f.chargeTicks()));
             familyProbe.ifPresent(probe->probe.beforeCast(familyProbeHost(skill),skill));
+            if(SequentialBarrageProbe.ID.equals(id))serverAction("observe original sequential Barrage invocation",
+                    p->sequentialBarrage.startServer(p,skill));
             action("gallery arm "+id,()->{
                 mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);FamilyRenderAudit.reset(id);
                 int kind=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD)?PowerConstructEntity.BONE
@@ -1812,12 +1846,15 @@ public final class RenderedClientSmoke {
                         :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&!Set.of("armament","arsenal_recall").contains(s.text("behavior","")))?PowerConstructEntity.SWORD
                         :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)?(skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM):-1;
                 beginCapture("family_"+id,kind);captureSource=id;captureAfterFrames=worldFrames+(kind<0?3:0);
+                if(SequentialBarrageProbe.ID.equals(id))sequentialBarrage.startClient();
                 if(kind==PowerConstructEntity.SPELL||kind==PowerConstructEntity.BONE)captureMinimumAge=2;
             });
             action("gallery native input "+id,()->{galleryInput=id;galleryInputStart=tick;mc.options.keyHotbarSlots[0].setDown(true);});
             serverAwait("gallery native cast "+id,p->{
                 if(!cooldown(p,id))return false;
+                if(SequentialBarrageProbe.ID.equals(id)&&!sequentialBarrage.nativeCommitted())return false;
                 var evidence=new LinkedHashMap<String,Object>();evidence.put("mana_before",galleryMana);evidence.put("mana_after",HunterMana.current(p));evidence.put("action_locked",com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p));evidence.put("evolution_eligible",PowerEvolution.canUse(p,skill));evidence.put("runtime_states",PowerRuntime.activeCount(p));evidence.put("operation_states",PowerOperations.activeCount(p));
+                if(SequentialBarrageProbe.ID.equals(id))evidence.put("native_formation",sequentialBarrage.nativeReceipt());
                 evidence.put("base_scale",galleryBaseScale);evidence.put("source_fx",p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(96),e->e.sourceAbility().equals(id)).size());
                 if(PowerSustain.autonomous(skill)){
                     var controls=com.huntersandgates.progression.PowerPreferences.controls(p,skill.family()).orElseThrow();
@@ -1904,6 +1941,10 @@ public final class RenderedClientSmoke {
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)){
                 action("gallery beam arm "+id,()->check(screenshots.containsKey("firing_"+id)||("firing_"+id).equals(captureName),"Firing capture must already be armed from its first actual gallery frame: "+id));
                 waitFor("gallery beam firing "+id,()->screenshots.containsKey("firing_"+id));
+                if(SequentialBarrageProbe.ID.equals(id)){
+                    waitFor("gallery all sequential firing nodes "+id,sequentialBarrage::complete);
+                    action("retain sequential Barrage render coverage",sequentialBarrage::finishClient);
+                }
             }
             if(id.equals("intangibility_1")){
                 serverAction("phase wall fixture",p->{for(int x=-1;x<=1;x++)for(int y=81;y<=83;y++)p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,2),Blocks.STONE.defaultBlockState());});
@@ -4137,6 +4178,7 @@ public final class RenderedClientSmoke {
     }
 
     private void disconnectTestWorld() {
+        sequentialBarrage.cleanup(mc);
         // Match vanilla PauseScreen: close the actual transport first.
         // Minecraft.disconnect alone waits for a server that was never notified.
         if (mc.level != null) mc.level.disconnect();
@@ -4775,6 +4817,12 @@ public final class RenderedClientSmoke {
                     if(frameFormationNodes!=((Number)autonomy.get("expected_nodes")).intValue()
                             ||frameFormationBones!=((Number)autonomy.get("expected_bones")).intValue()
                             ||captureName.startsWith("firing_")&&frameFormationFiring!=((Number)autonomy.get("expected_firing")).intValue())return;
+                }else if(SequentialBarrageProbe.ID.equals(captureSource)){
+                    // All eight real nodes must be visible, and every node must
+                    // submit a firing beam across this one cast's authored stagger.
+                    // The parallel-only instantaneous predicate misses its two-tick overlap.
+                    if(frameFormationNodes!=formation.get().integer("node_count",0)
+                            ||captureName.startsWith("firing_")&&!sequentialBarrage.frameReady(frameFormationNodes,frameFormationFiring))return;
                 }else if(frameFormationNodes!=formation.get().integer("node_count",0)
                         ||captureName.startsWith("firing_")&&frameFormationFiring!=frameFormationNodes)return;
             }
@@ -5134,6 +5182,7 @@ public final class RenderedClientSmoke {
                     capture.put("source_ability",captureSource);
                     capture.put("beam_length",frameGalleryBeamLength);
                     capture.put("render_component",frameFormationNodes>0?"formation_firing":PowerCatalog.get().abilities().get(captureSource).family().equals("sans")?"legacy_construct_2":"beam_firing");
+                    if(SequentialBarrageProbe.ID.equals(captureSource))capture.put("sequential_formation",sequentialBarrage.frameEvidence());
                 }
                 capture.put("viewpoint", captureKind==NATIVE_LOOT_CAPTURE?"test-only close first-person item view; reward unchanged":guiCapture ? "native world settings screen" : appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : equipmentCapture ? "equipment sample gallery" : captureKind >= 0 || captureSource!=null || captureKind == KINETIC_EFFECT_CAPTURE
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
@@ -5538,6 +5587,7 @@ public final class RenderedClientSmoke {
     private void fail(Throwable error) {
         if (finished) return;
         finished = true;
+        sequentialBarrage.cleanup(mc);
         try {
             Files.createDirectories(output);
             try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
@@ -5560,7 +5610,9 @@ public final class RenderedClientSmoke {
             evidence.put("schema", 1);
             evidence.put("status", status);
             evidence.put("verification_scope",focusedGallery.isEmpty()?"full":"focused_gallery");
+            evidence.put("society_creation_baseline",societyCreationBaseline);
             evidence.put("gallery_selection",focusedGallery.stream().sorted().toList());
+            evidence.put("sequential_barrage",sequentialBarrage.evidence());
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
             evidence.put("catalog_sha256",PowerCatalog.fingerprint());
             evidence.put("recorded_at", Instant.now().toString());

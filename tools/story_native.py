@@ -18,7 +18,8 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
 METHOD = re.compile(r"@GameTest\s*\([^)]*\)\s*public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(")
-STORY_MINIMUM = 29
+STORY_MINIMUM = 33
+CAMPAIGN_MINIMUM = 7
 # Explicit inclusion keeps this diagnostic focused. The minima prevent a lost
 # annotation or deleted suite from being hidden by the other selected tests.
 SOCIETY_SUITES = {
@@ -77,6 +78,8 @@ def methods(root=ROOT, *, without_society=False):
         current = [name.lower() for name in METHOD.findall(source)]
         if not current or len(current) != len(re.findall(r"@GameTest\b", source)):
             raise ValueError("Unsupported or missing story GameTests in " + path.name)
+        if path.name == "CampaignQuestGameTests.java" and len(current) < CAMPAIGN_MINIMUM:
+            raise ValueError("Missing required physical campaign GameTests")
         if len(current) < SOCIETY_SUITES.get(path.name, 1):
             raise ValueError("Missing required era/founding GameTests in " + path.name)
         if path in story_sources:

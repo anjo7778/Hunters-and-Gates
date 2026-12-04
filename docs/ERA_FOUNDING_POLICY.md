@@ -6,9 +6,20 @@ the world-creation owners. The four saved era IDs remain `FIRST_AWAKENING`,
 authoritative starting era; regional recognition continues to derive from real
 committed milestones in the same chronicle.
 
-The `huntersgates.test.originalSociety` development gate remains active until
-fresh-world acceptance is complete. These additions do not enable the
-experimental creation mode by changing a flag or replacing the owner.
+The ordinary **Hunters & Gates → Society and era settings** creation entry
+is available whenever the optional Hunter Society runtime is loaded. New
+local worlds default to **Original / First Awakening / Small (1,000)**. The
+same immutable `SocietyGenerationDraft.DEFAULT` supplies both the editor
+and creation without opening it. A blank society seed is resolved once from
+the actual world seed on the server.
+
+The existing mode control retains an explicit **Legacy** choice. The
+exact-world, exact-owner, fresh-level handoff and complete native founding
+preflight remain mandatory. Existing worlds are not converted, and
+dedicated-server creation retains its existing native path. Population
+presets remain subject to the native roster and 16,384-person service
+capacity; the 50,000-person Massive preset stays unavailable. This default
+does not change civilian country, city or transport choices.
 
 ## Frozen settings and compatibility
 
@@ -192,7 +203,17 @@ facilities, and opens their real lectern menus through the client's ordinary
 interaction packets. It retains nine framebuffer captures. The opaque country
 creation dashboard uses the same independently measured contrast criterion as
 the existing modern-world fixture; rendered worlds and menus retain the rich
-pixel-content check.
+pixel-content check. Exterior captures use a bounded, collision-checked view
+from the building's actual entrance side. They wait for actual client chunk-cache
+entries, matching facade blocks and the selected facade's nonempty solid sections
+to appear in the renderer's visible list after its solid draw pass. Each capture
+records its actual camera, unobstructed facade witnesses and same-frame section
+origins. An isolated test-only observer records native successful mesh commits;
+each drawn section must match both its current native rebuild task and compiled
+mesh, so a queued or in-flight replacement cannot reuse an old completion.
+The verifier checks these receipts against the saved facility geometry. Native
+cinematics finish naturally before observation. The unchanged overall explicit
+exploration limit is 128 requests, with at most 32 chunks in one view corridor.
 
 The world closes through ordinary native save/disconnect and reopens through the
 normal saved-world loader. The observer compares the actual disk domains with a
@@ -220,7 +241,11 @@ across eras. It requires the actual 0/80/200/200 native guild populations, disti
 frozen settings, increasing observed starting guild resources and different
 actual Life age cohorts. This final comparison is part of the required era gate.
 
-The fixture alone enables the existing development property
-`huntersgates.test.originalSociety`. Ordinary availability remains guarded until
-the actual four-era runs and required surrounding acceptance pass; adding this
-fixture or its workflow does not activate an unverified original-world default.
+The fixture uses the ordinary production creation path without a private
+founding-enablement property. It checks the visible Original / First
+Awakening / 1,000 defaults before selecting each test era, and retains all
+native founding, generated-civilian, regional institution and save/reopen
+requirements. Source-matched passes for all four worlds, their aggregate
+comparison and the surrounding native/rendered gates remain required for
+release. Historical checkpoint documents retain their earlier gated status;
+they are not instructions for the current creation screen.

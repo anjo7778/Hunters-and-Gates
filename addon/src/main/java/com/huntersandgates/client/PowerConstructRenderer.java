@@ -56,6 +56,7 @@ public final class PowerConstructRenderer extends EntityRenderer<PowerConstructE
                     var geometry=WorldPowerEffects.sansBeam(pose,buffers,Vec3.ZERO,
                             entity.visualDirection().scale(entity.beamLength()),observer,.27*entity.blasterWidth(),
                             palette,quality,packedLight);
+                    FamilyRenderAudit.submittedFormationBeam(entity.sourceAbility(),geometry.total());
                     com.huntersandgates.families.sans.client.SansRemoteCuesClient.observeSubmittedFirstRay(entity,geometry.total());
                     if(entity.beamLength()>256&&geometry.total()>0)FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"long_beam_geometry");
                     for(var ray:entity.visualCorridorRays())WorldPowerEffects.sansBeam(pose,buffers,ray.start().subtract(entity.muzzlePosition()),

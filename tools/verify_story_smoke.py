@@ -35,10 +35,12 @@ SCREENSHOTS = {
     "campaign_resumed": ("world", None, "huntersgates:story_realm"),
 }
 JOURNAL_ACTIONS = ("Start journal", "Later", "Revisit lead", "Follow lead", "Cautious", "Pause journal", "Resume")
+WELCOME_STEP = "settle native welcome prompts through actual Later controls"
 REQUIRED_CHECKS = (
     "create actual story fixture world",
     "actual story world joined",
     "prepare test-only native awakening without System access",
+    WELCOME_STEP,
     "resized journal controls fit actual framebuffer",
     "verify resized controls do not overlap",
     "actual authored sound starts in SoundManager",
@@ -114,6 +116,70 @@ def invalid_constant(value):
 def true_fields(value, fields, context):
     for field in fields:
         require(value.get(field) is True, context + " did not prove " + field)
+
+
+def verify_welcome(value, camera, checks):
+    """Require actual pending-state settlement before the observed native handoff.
+
+    A provider can already be dismissed or ineligible. Only a pending eligible
+    welcome requires a real Later action; no persisted tutorial state is reset.
+    """
+    value = mapping(value, "Welcome settlement")
+    started = integer(value.get("started_tick"), 1, 1_000_000, "Welcome observation tick")
+    settled = integer(value.get("settled_tick"), started, 1_000_000, "Welcome settlement tick")
+    integer(camera.get("handoff_tick"), settled + 1, 1_000_000, "Native handoff tick")
+    require(camera.get("optional_welcomes_settled_before_handoff") is True,
+            "Native handoff did not recheck optional welcome eligibility.")
+    ordered = (WELCOME_STEP, "open initial journal through actual client command",
+               "real native cinematic takes camera after story yields to null")
+    require(all(name in checks for name in ordered)
+            and [checks.index(name) for name in ordered] == sorted(checks.index(name) for name in ordered),
+            "Native welcomes were not settled before opening the journal and handing off its camera.")
+    providers = ("hunter_society", "sls")
+    states = {}
+    for phase in ("before", "after"):
+        state = value.get(phase)
+        require(type(state) is list and len(state) == 2
+                and all(type(entry) is dict for entry in state)
+                and [entry.get("provider") for entry in state] == list(providers),
+                "Welcome settlement must observe both pinned providers: " + phase)
+        states[phase] = {entry["provider"]: entry for entry in state}
+        for entry in state:
+            require(all(type(entry.get(field)) is bool for field in ("loaded", "eligible", "should_prompt")),
+                    "Welcome eligibility must use actual boolean state.")
+            require(entry["loaded"] or not (entry["eligible"] or entry["should_prompt"]),
+                    "An absent provider reported an eligible welcome.")
+            if entry["provider"] == "hunter_society":
+                require(entry["eligible"] == entry["loaded"], "Society welcome eligibility was bypassed.")
+            if phase == "after":
+                require(not (entry["eligible"] and entry["should_prompt"]),
+                        "An eligible native welcome remains pending after settlement.")
+    actions = value.get("later_actions")
+    require(type(actions) is list and len(actions) <= 2, "Welcome actions must be bounded to their two native session prompts.")
+    acted = {}
+    for action in actions:
+        mapping(action, "Native Later action")
+        provider = action.get("provider")
+        require(provider in providers and provider not in acted, "Unknown or repeated native welcome action.")
+        acted[provider] = integer(action.get("tick"), 1, settled, "Actual Later click tick")
+        expected_screen = ("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen" if provider == "hunter_society"
+                           else "com.nexs.sls.client.SLSTutorialWelcomeScreen")
+        require(action.get("control") == "Later" and action.get("screen") == expected_screen,
+                "Welcome settlement did not use the actual Later control.")
+        width = integer(action.get("screen_width"), 200, 2048, "Welcome screen width")
+        height = integer(action.get("screen_height"), 120, 1080, "Welcome screen height")
+        for axis, bound in (("x", width), ("y", height)):
+            coordinate = action.get(axis)
+            require(type(coordinate) in (int, float) and math.isfinite(coordinate) and 0 <= coordinate < bound,
+                    "Native Later action was outside its actual screen.")
+        require(type(action.get("step")) is str and 0 < len(action["step"]) <= 180,
+                "Native Later action lacks its observed fixture step.")
+    for provider in providers:
+        before, after = states["before"][provider], states["after"][provider]
+        require(before["loaded"] == after["loaded"], "A welcome provider changed during setup.")
+        if before["eligible"] and before["should_prompt"]:
+            require(provider in acted and acted[provider] >= started,
+                    "A pending native welcome disappeared without its real Later action.")
 
 
 def verify(evidence=EVIDENCE, expected=None):
@@ -208,12 +274,14 @@ def verify(evidence=EVIDENCE, expected=None):
     integer(pcm.get("elapsed_ms"), 700, 9999, "Actual custom PCM lifetime")
 
     camera = mapping(result.get("camera"), "Camera")
+    verify_welcome(result.get("welcome"), camera, checks)
     true_fields(camera, ("rendered_story_camera", "escape_restored_camera", "escape_restored_hud", "escape_stopped_owned_voice",
                          "null_screen_before_native_capture", "native_current_absent_at_story_close",
                          "original_camera_restored_before_native_capture", "native_camera_taken", "native_finished",
                          "native_restored_original_camera"), "Camera")
     require(camera.get("native_previous_camera") == "FIRST_PERSON" and camera.get("native_kind") == "GATE"
-            and camera.get("native_serial") == 71403 and camera.get("native_duration_ticks") == 120,
+            and camera.get("native_serial") == 71403 and camera.get("native_duration_ticks") == 120
+            and camera.get("native_ticks_at_finish") == 120,
             "Camera handoff did not exercise the real native Play owner.")
     integer(camera.get("native_frames"), 3, frames, "Actual native camera frames")
 

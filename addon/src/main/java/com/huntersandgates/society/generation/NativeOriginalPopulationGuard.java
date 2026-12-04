@@ -15,7 +15,7 @@ public final class NativeOriginalPopulationGuard {
     }
 
     /**
-     * The full experimental founding manifest opts into original identity
+     * The complete original founding manifest opts into original identity
      * protection, including later repair and operator revival. Settings-only
      * or guild-only fixtures and existing legacy worlds remain native.
      */

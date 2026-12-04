@@ -286,9 +286,30 @@ near/remote relay interaction, native player serialization, safe external
 return, corrupt-record escape, actual native death/respawn and attempt
 resumption, initial-System early access, native Hunter rig/UUID/voice retention,
 removal of follow-owner teleport behavior, walking extraction, and archive
-replay without progress mutation. These fixtures use explicit test damage and
-movement; they do not claim a human balance playthrough or a fully rendered
-acceptance pass merely because the code compiles.
+replay without progress mutation.
+
+The `guardianJourney`, `seekerJourney` and `vanguardJourney` native cases each
+completed all seven physical operations in a fresh native test world, with a
+successful process exit and completed world saves. Their respective paths are
+Rescue/Wardens/Guardian, Research/Seekers/Seeker and Research/Wardens/Vanguard.
+They require actual registered hostile deaths, protected wave and Sentinel
+activation, physical relay interactions, and the living companions' own
+navigation to extraction. The same actor UUIDs and voice bindings carry across
+chapters. Each journey leaves and resumes Ivo's unfinished operation with its
+existing discoveries, defeats and actor identities intact, then completes its
+chosen ending and revisits the matching physical aftermath without changing
+the final attempt, room or campaign record.
+
+These are controlled native journeys using explicit player movement and test
+damage. Native progression is checked immediately around noncombat campaign
+actions; ordinary combat remains under its native reward owner. The fixtures
+supply a pre-existing native System context after the landing, so their early
+access assertions do not prove earned initial selection; the earned Cartenon
+route has its own independent native fixture. The entity/player NBT round trips
+and Ivo's leave/resume sequence prove serialization and operation resumption,
+not a fresh-server disk reload. Successful world saves likewise do not prove a
+subsequent reload. These cases do not establish rendered presentation or human
+combat balance.
 
 The retained [initial journal verification receipt](evidence/story-era-voice/verification.json)
 identifies base `d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee` and its tested source

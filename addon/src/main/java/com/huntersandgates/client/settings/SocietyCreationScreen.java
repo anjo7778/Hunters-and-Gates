@@ -10,7 +10,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** Disposable-world test settings; only implemented founding/progression choices are editable here. */
+/** Local new-world settings; only implemented founding/progression choices are editable here. */
 final class SocietyCreationScreen extends Screen {
     private final Screen parent;
     private final Consumer<SocietyGenerationDraft> commit;
@@ -24,7 +24,7 @@ final class SocietyCreationScreen extends Screen {
     private int page;
 
     SocietyCreationScreen(Screen parent, SocietyGenerationDraft initial, Consumer<SocietyGenerationDraft> commit) {
-        super(Component.literal("Experimental original society"));
+        super(Component.literal("Starting society"));
         this.parent = parent; this.commit = commit; this.initial = initial;
         mode = initial.mode(); era = initial.era(); population = initial.population();
         progression = initial.dynamicProgression(); exceptional = initial.exceptionalAwakenings();
@@ -75,7 +75,7 @@ final class SocietyCreationScreen extends Screen {
             page = 1 - page; rebuildWidgets();
         }).bounds(x,y+72,w,20).build());
         int footer = height - 29;
-        addRenderableWidget(Button.builder(Component.literal("Use test settings"), b -> apply())
+        addRenderableWidget(Button.builder(Component.literal("Use society settings"), b -> apply())
                 .bounds(x,footer,(w-4)/2,20).build());
         addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> onClose())
                 .bounds(x+(w+4)/2,footer,(w-4)/2,20).build());
@@ -103,10 +103,10 @@ final class SocietyCreationScreen extends Screen {
 
     private String eraDescription() {
         return switch (era) {
-            case FIRST_AWAKENING -> "Starting chronology: the world's first Hunter awakenings.";
-            case DEVELOPING -> "Starting chronology: early Hunter history.";
-            case ESTABLISHED -> "Starting chronology: an established Hunter era.";
-            case VETERAN -> "Starting chronology: decades of prior Hunter history.";
+            case FIRST_AWAKENING -> "First-generation Hunters and no founding Hunter guilds. Formal Hunter services emerge through real regional activity.";
+            case DEVELOPING -> "Early Hunter guilds and academies. Advanced Hunter services develop through completed local Hunter trade or crafting.";
+            case ESTABLISHED -> "Established Hunter guilds, formal academies and advanced Hunter services, with years of prior world history.";
+            case VETERAN -> "Mature Hunter guilds and services, older adult founder cohorts and decades of prior world history.";
         };
     }
 
@@ -114,10 +114,10 @@ final class SocietyCreationScreen extends Screen {
         renderBackground(graphics, mouseX, mouseY, partialTick);
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawCenteredString(font, title, width / 2, 10, 0xFFFFFF);
-        graphics.drawCenteredString(font, "Disposable worlds only; native quotas must pass preflight.", width / 2, 22, 0xFFCF80);
+        graphics.drawCenteredString(font, "Choose this world's starting Hunter society.", width / 2, 22, 0xFFCF80);
         if (!notice.isEmpty()) graphics.drawCenteredString(font, notice, width / 2, height - 43, 0xFF7777);
         else if (height >= 210) graphics.drawCenteredString(font,
-                "Mortality, guild formation and event policies await integration.", width / 2, height - 43, 0xA0A0A0);
+                "Era sets the world's beginning; your progress is earned.", width / 2, height - 43, 0xA0A0A0);
     }
 
     @Override public void onClose() { if (minecraft != null) minecraft.setScreen(parent); }

@@ -34,7 +34,10 @@ public final class PowerFormationRenderer extends EntityRenderer<PowerFormationE
                     pose.scale(.65f,.28f,.65f);
                 else pose.scale(1.8f,1.8f,1.8f);
             }
-            skullRenderer.render(skull,skull.getYRot(),partial,pose,buffers,light);pose.popPose();
+            FamilyRenderAudit.beginFormationNode(entity.getUUID(),entity.visualOwner().orElse(null),entity.sourceAbility(),
+                    i,nodes.size(),node.age(),entity.visualCharge(i),node.length());
+            try{skullRenderer.render(skull,skull.getYRot(),partial,pose,buffers,light);}
+            finally{FamilyRenderAudit.endFormationNode();pose.popPose();}
             drawn++;if(node.kind()==PowerConstructEntity.BLASTER&&node.length()>0)firing++;
         }
         if(drawn>0)FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"formation_nodes_"+drawn);

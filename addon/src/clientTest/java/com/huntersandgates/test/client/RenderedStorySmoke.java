@@ -18,6 +18,7 @@ import com.huntersandgates.story.voice.LocalSpeechSound;
 import com.huntersandgates.story.voice.PcmWave;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
+import com.nexshey.huntersociety.client.HunterSocietyTutorialState;
 import fr.saruki.slrdungeons.cinematic.Cinematics;
 import fr.saruki.slrdungeons.client.cinematic.ClientCinematics;
 import fr.saruki.slrdungeons.network.CinematicNetwork;
@@ -109,6 +110,8 @@ public final class RenderedStorySmoke {
     private final Map<String, Object> audio = new LinkedHashMap<>();
     private final Map<String, Object> camera = new LinkedHashMap<>();
     private final Map<String, Object> layout = new LinkedHashMap<>();
+    private final Map<String, Object> welcome = new LinkedHashMap<>();
+    private final List<Map<String, Object>> welcomeActions = new ArrayList<>();
     private volatile Map<String, Object> nativeFixture = Map.of(), campaign = Map.of(), persistence = Map.of();
     private volatile Throwable asynchronousFailure;
     private volatile String savedJournal = "", savedQuest = "", beforePlaybackJournal = "";
@@ -124,6 +127,7 @@ public final class RenderedStorySmoke {
     private String savedWorldFolder = WORLD, captureName;
     private BooleanSupplier captureReady;
     private StorySceneScreen handedOffScene;
+    private Object handedOffNative;
     private CameraType originalCamera;
     private boolean originalHud;
     private StoryVoiceClient.PlaybackSnapshot recordedStart;
@@ -179,6 +183,15 @@ public final class RenderedStorySmoke {
         waitFor("native awakening synchronized and camera idle", () -> NativeHunterAccess.isAwakened(mc.player)
                 && !StorySceneDirector.otherDirectorBusy() && mc.player.hurtTime == 0);
         waitTicks("initial server and audio registration settle", 20);
+        // The native welcome managers defer their screens while another menu is open.
+        // Let their real schedules and Later controls finish before owning a camera.
+        steps.add(new Step("settle native welcome prompts through actual Later controls", () -> {
+            welcome.put("started_tick", tick); welcome.put("before", welcomeState());
+        }, () -> {
+            var state = welcomeState();
+            if (mc.screen != null || welcomePending(state)) return false;
+            welcome.put("after", state); welcome.put("settled_tick", tick); return true;
+        }));
         openJournal("initial");
         journalAction("Start journal", view -> view.started() && view.enabled() && view.offer().equals("AVAILABLE"));
         journalAction("Later", view -> view.offer().equals("DEFERRED"));
@@ -266,13 +279,21 @@ public final class RenderedStorySmoke {
         action("watch scene again before real native takeover", () -> click("Watch scene"));
         waitFor("second story camera actually rendered", () -> mc.screen instanceof StorySceneScreen scene && scene.hasRenderedCamera());
         action("real native cinematic takes camera after story yields to null", this::nativeTakeover);
-        waitFor("native cinematic renders with its own camera", () -> nativeRenderedFrames >= 3 && nativeCameraTaken());
-        capture("native_handoff", () -> mc.screen == null && nativeCameraTaken());
+        waitFor("native cinematic renders with its own camera", () -> {
+            check(nativeCurrent() == handedOffNative && nativeCameraTaken(),
+                    "The armed native cinematic ended or lost its camera before three world frames; native ticks="
+                            + read(handedOffNative, "ticks") + ", screen=" + screenType());
+            return nativeRenderedFrames >= 3 && mc.screen == null;
+        });
+        capture("native_handoff", () -> mc.screen == null && nativeCurrent() == handedOffNative && nativeCameraTaken());
         waitFor("native cinematic naturally releases its camera", () -> nativeCurrent() == null && !StorySceneDirector.otherDirectorBusy());
         action("native completion restores original presentation", () -> {
+            int nativeTicks = (int) read(handedOffNative, "ticks");
+            check(nativeTicks == 120, "The native cinematic was interrupted before its unchanged duration: " + nativeTicks);
             check(mc.screen == null && mc.options.getCameraType() == originalCamera && mc.options.hideGui == originalHud
                     && mc.getCameraEntity() == mc.player, "Native completion restored stale Story presentation");
             camera.put("native_finished", true); camera.put("native_restored_original_camera", true);
+            camera.put("native_ticks_at_finish", nativeTicks);
             camera.put("native_frames", nativeRenderedFrames); handoffArmed = false;
         });
         serverAction("playback and camera do not grant journal progress", player -> {
@@ -517,6 +538,8 @@ public final class RenderedStorySmoke {
     private void nativeTakeover() {
         handedOffScene = (StorySceneScreen) mc.screen;
         check(handedOffScene.hasRenderedCamera() && !StorySceneDirector.otherDirectorBusy(), "Story camera never owned the handoff");
+        check(welcome.containsKey("settled_tick") && !welcomePending(welcomeState()),
+                "A native welcome is still pending before the camera handoff");
         handoffArmed = true; storyClosedBeforeNative = false; nativeRenderedFrames = 0;
         var pos = mc.player.position();
         ClientCinematics.accept(new CinematicNetwork.Play(71403, Cinematics.Kind.GATE.ordinal(), true, -1,
@@ -525,6 +548,7 @@ public final class RenderedStorySmoke {
         check(storyClosedBeforeNative, "Story closure was not observed before native camera capture");
         check(mc.screen == null, "Native camera handoff retained a screen");
         check(nativeCameraTaken(), "Native director did not capture its camera after the story closed");
+        handedOffNative = nativeCurrent();
         check(readStatic(NATIVE_CAMERA, "previousType") == originalCamera, "Native camera captured Story's temporary camera type");
         check(!StoryVoiceClient.isPlayingAudio(), "Native takeover left owned story voice playing");
         check(!StoryScore.isPlaying() && StoryScore.activeTheme().isEmpty(), "Native takeover left owned original music playing");
@@ -533,6 +557,7 @@ public final class RenderedStorySmoke {
         camera.put("original_camera_restored_before_native_capture", true); camera.put("native_camera_taken", true);
         camera.put("native_previous_camera", originalCamera.name()); camera.put("native_kind", "GATE");
         camera.put("native_serial", 71403); camera.put("native_duration_ticks", 120);
+        camera.put("handoff_tick", tick); camera.put("optional_welcomes_settled_before_handoff", true);
     }
     private void screenClosing(ScreenEvent.Closing event) {
         if (!handoffArmed || event.getScreen() != handedOffScene) return;
@@ -551,6 +576,39 @@ public final class RenderedStorySmoke {
         Object currentNative = nativeCurrent();
         return currentNative != null && Boolean.TRUE.equals(read(currentNative, "cameraTaken"));
     }
+
+    private List<Map<String, Object>> welcomeState() {
+        boolean society = ModList.get().isLoaded("hunter_society"), system = ModList.get().isLoaded("sls");
+        boolean systemEligible = system && mc.player != null && systemWelcomeEligible();
+        return List.of(Map.of("provider", "hunter_society", "loaded", society, "eligible", society,
+                        "should_prompt", society && HunterSocietyTutorialState.shouldPrompt()),
+                Map.of("provider", "sls", "loaded", system, "eligible", systemEligible,
+                        "should_prompt", system && readPublicBoolean("com.nexs.sls.client.SLSTutorialState", "shouldPrompt")));
+    }
+    private boolean systemWelcomeEligible() {
+        // SLS is runtime-only in this fixture. Read its pinned public eligibility
+        // API without promoting the optional provider to a compile dependency.
+        try {
+            Class<?> type = Class.forName("com.nexs.sls.client.hud.SystemHudManager", false,
+                    RenderedStorySmoke.class.getClassLoader());
+            Object manager = type.getMethod("get").invoke(null);
+            return (boolean) type.getMethod("canUseSystem", net.minecraft.client.player.LocalPlayer.class).invoke(manager, mc.player);
+        } catch (ReflectiveOperationException failure) {
+            throw new IllegalStateException("Pinned public SLS welcome eligibility API changed", failure);
+        }
+    }
+    private static boolean readPublicBoolean(String type, String method) {
+        try {
+            return (boolean) Class.forName(type, false, RenderedStorySmoke.class.getClassLoader()).getMethod(method).invoke(null);
+        } catch (ReflectiveOperationException failure) {
+            throw new IllegalStateException("Pinned public welcome API changed: " + type + "." + method, failure);
+        }
+    }
+    private static boolean welcomePending(List<Map<String, Object>> state) {
+        return state.stream().anyMatch(provider -> Boolean.TRUE.equals(provider.get("eligible"))
+                && Boolean.TRUE.equals(provider.get("should_prompt")));
+    }
+    private String screenType() { return mc.screen == null ? "world" : mc.screen.getClass().getName(); }
 
     private static void disableEmergencyFixtureRule(GameRules rules) {
         var matches = new ArrayList<GameRules.Key<GameRules.BooleanValue>>();
@@ -639,7 +697,7 @@ public final class RenderedStorySmoke {
     private void worldFrame(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
         worldFrames++;
-        if (handoffArmed && mc.screen == null && nativeCameraTaken()) nativeRenderedFrames++;
+        if (handoffArmed && mc.screen == null && nativeCurrent() == handedOffNative && nativeCameraTaken()) nativeRenderedFrames++;
     }
     private void frame(RenderFrameEvent.Post event) {
         frames++;
@@ -711,15 +769,21 @@ public final class RenderedStorySmoke {
         finally { inTick = false; }
     }
     private boolean dismissKnownTutorial() {
-        String type = mc.screen == null ? "" : mc.screen.getClass().getName();
+        String type = screenType();
         boolean society = type.equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen");
         boolean system = type.equals("com.nexs.sls.client.SLSTutorialWelcomeScreen");
         if (!society && !system) return false;
         var screen = mc.screen; int width = Math.min(society ? 560 : 590, screen.width - 36);
         int height = Math.min(society ? 300 : 318, screen.height - 36);
         int left = (screen.width - width) / 2, top = (screen.height - height) / 2, button = (width - 60) / 3;
-        check(screen.mouseClicked(left + 14 + button + 8 + button / 2.0, top + height - 29, 0) && mc.screen != screen,
+        double x = left + 14 + button + 8 + button / 2.0, y = top + height - 29;
+        check(screen.mouseClicked(x, y, 0) && mc.screen != screen,
                 "Known tutorial LATER control failed");
+        welcomeActions.add(Map.of("provider", society ? "hunter_society" : "sls", "screen", type,
+                "control", "Later", "tick", tick, "screen_width", screen.width, "screen_height", screen.height,
+                "x", x, "y", y, "step", current == null ? "between steps" : current.name()));
+        LOG.info("Story verification: postponed {} welcome through its actual Later control at tick {}",
+                society ? "Hunter Society" : "System", tick);
         passed.add("postponed known optional tutorial in disposable session"); return true;
     }
     private void fail(Throwable error) {
@@ -740,6 +804,8 @@ public final class RenderedStorySmoke {
             result.put("human_visual_acceptance", "not_claimed"); result.put("human_audio_audition", "not_claimed");
             result.put("earned_temple_journey", "separate_native_gametest"); result.put("world_frames", worldFrames);
             result.put("layout", Map.copyOf(layout)); result.put("audio", Map.copyOf(audio)); result.put("camera", Map.copyOf(camera));
+            var welcomeEvidence = new LinkedHashMap<>(welcome); welcomeEvidence.put("later_actions", List.copyOf(welcomeActions));
+            result.put("welcome", welcomeEvidence);
             result.put("campaign", campaign); result.put("persistence", persistence); result.put("clicks", List.copyOf(clicks));
             result.put("authenticated_replies", List.copyOf(replies)); result.put("checks", List.copyOf(passed));
             result.put("screenshots", Map.copyOf(screenshots));

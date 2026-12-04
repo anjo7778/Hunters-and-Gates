@@ -101,7 +101,7 @@ public final class NativeOriginalGuildMembers {
     }
 
     /**
-     * Native seedNewGuild boundary before native team construction. Only experimental full-manifest
+     * Native seedNewGuild boundary before native team construction. Only committed full-manifest
      * founding saves opt in. Reject an unsuitable roster before subsequent
      * registration rather than silently registering the native template names.
      * Keep prior native reservations (including temporary names); the native
@@ -116,7 +116,7 @@ public final class NativeOriginalGuildMembers {
         if (!projectUnregistered(owner, guild, definitionId, true))
             throw new IllegalStateException("Original guild seed did not match its reserved unregistered roster: " + definitionId);
         // The native registry may use normalized strings. Retain both forms,
-        // and never remove another native reservation on this experimental path.
+        // and never remove another native reservation on this original founding path.
         for (var member : guild.hunters) {
             usedNames.add(member.name);
             usedNames.add(normalize(member.name));

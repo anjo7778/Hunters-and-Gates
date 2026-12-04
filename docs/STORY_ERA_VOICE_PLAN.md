@@ -31,7 +31,7 @@ After the final outcome is recorded, **Visit aftermath** returns to the resultin
 
 ## What the starting era changes
 
-**Creation availability in the reviewed candidate:** original Society creation is still behind the `huntersgates.test.originalSociety` development gate. The proposed Original / First Awakening / SMALL default has not been activated. The era behavior below applies to a world actually created with that saved original founding policy; opening Story cannot select an era or convert an existing world. The ordinary release path remains subject to the required fresh-world and rendered acceptance gates.
+**Creation availability:** when Hunter Society is installed, the new-world screen offers **Hunters & Gates → Society and era settings**. New local worlds default to **Original / First Awakening / Small (1,000)**, including when that editor is not opened. Its existing mode control retains an explicit **Legacy** choice. The era behavior below applies to a world actually created with that saved original founding policy; opening Story cannot select an era or convert an existing world. Release still requires source-matched fresh-world and rendered acceptance.
 
 All four settings describe a **modern civilian world**. First Awakening retains ordinary cities, roads, transport, government, homes, civilian trade and public services. Its early condition applies to Hunter organizations and specialist services.
 
@@ -145,16 +145,16 @@ This option is unnecessary for the bundled English dialogue. Other languages, ad
 
 [Voice pipeline and production records](STORY_VOICE_PIPELINE.md) contains configuration, stable voice identity behavior, provenance, exact asset coverage and reproduction instructions. The three expedition actors are wired to saved native identities; universal recorded conversations for every existing city NPC are outside the delivered cast.
 
-## Verification and remaining acceptance
+## Verification and acceptance scope
 
-The source behavior in this guide was reviewed against `df1c4aefa53efe3529a1f3950048d6e708cbcc83`, before the proposed default activation. A source review is not a passing hosted or rendered receipt.
+The [current draft pull request](https://github.com/anjo7778/Hunters-and-Gates/pull/203) records the tested revisions and their native, rendered and build receipts. Checks from an earlier source revision do not establish acceptance of a later candidate. A source review alone is not a passing hosted or rendered receipt.
 
 The implementation includes unit coverage for campaign transitions, real progress requirements, persistence, voice queues, exact authored-line coverage, audio identity, duration and cancellation. Native fixtures exercise actual saved entities and service boundaries. Audio production checks decode the committed files and compare the exported script, sound events, hashes and measured durations.
 
 Focused local checks have also exercised an actual optional Java-to-Piper request, its completed cache and cancellation. Asset and release checks require the exact reviewed recordings, metadata, notices and optional renderer wrapper; a broad audio-directory exemption is not used.
 
-Combined release acceptance requires receipts tied to the tested source for the native route suite, all four fresh-world era starts, ordinary earned initial-temple access, representative campaign branches and rendered client behavior. Pending hosted gates are not completed by this documentation update. Client acceptance must include readable layouts, real sound start/finish, mute and skip, camera restoration, death/rejoin and coexistence with the native temple. Human listening and pronunciation review remain distinct from these automated checks.
+Combined release acceptance requires receipts tied to the tested source for the native route suite, all four fresh-world era starts, ordinary earned initial-temple access, representative campaign branches and rendered client behavior. Client acceptance must include readable layouts, real sound start/finish, mute and skip, camera restoration, death/rejoin and coexistence with the native temple. Human listening and pronunciation review remain distinct from these automated checks.
 
 The retained [initial journal verification receipt](evidence/story-era-voice/verification.json) identifies base `d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee` and its original source blobs. It predates the physical campaign and packaged speech expansion; its counts and pending/incomplete fields are historical, not a current release-status summary. Current workflow artifacts must be checked for their own source revision and actual scope.
 
-This guide is an implementation and player-behavior reference, not a claim that those remaining acceptance runs have already passed or that a managed release has been published.
+This guide explains implementation and player behavior. The draft pull request and its source-matched receipts report acceptance status; publishing a managed release is a separate action.

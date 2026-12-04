@@ -5,10 +5,11 @@ import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.client.settings.*;
 import com.huntersandgates.country.CountryConfig;
-import com.huntersandgates.society.generation.OriginalSocietyExperimental;
 import com.huntersandgates.society.generation.SocietyGenerationPlan;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
@@ -19,6 +20,9 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.chunk.SectionRenderDispatcher;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
@@ -34,9 +38,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -54,6 +63,9 @@ public final class RenderedEraFoundingSmoke {
     private static final org.slf4j.Logger LOG = LogUtils.getLogger();
     private static final CountryConfig COUNTRIES = new CountryConfig(2, 1024, 1);
     private static final long WORLD_SEED = 24, SOCIETY_SEED = 718;
+    private static final Map<SectionRenderDispatcher.CompiledSection, MeshCompletion> MESH_COMPLETIONS = new WeakHashMap<>();
+    private static volatile Field nativeRebuildTask;
+    private static long meshCompletionSequence;
     private final Minecraft mc = Minecraft.getInstance();
     private final SocietyGenerationPlan.Era era = SocietyGenerationPlan.Era.valueOf(
             System.getProperty("huntersgates.eraSmokeEra", "FIRST_AWAKENING"));
@@ -79,11 +91,18 @@ public final class RenderedEraFoundingSmoke {
     private BooleanSupplier captureReady;
     private UUID playerId;
     private volatile Vec3 viewpoint;
+    private volatile FacilityView facilityView;
+    private volatile List<ViewCandidate> viewCandidates = List.of();
+    private Map<String, Object> drawnView = Map.of(), viewDiagnostic = Map.of();
+    private int drawnFrame = -1;
+    private int meshPassFrame = -1;
+    private Map<BlockPos, Long> meshPassCompletions = Map.of();
+    private Field visibleSections;
     private volatile InfrastructurePlan.Facility observed;
 
     public RenderedEraFoundingSmoke() {
-        if (!Boolean.getBoolean("huntersgates.eraSmoke") || !OriginalSocietyExperimental.enabled())
-            throw new IllegalStateException("Select the isolated gated era acceptance profile");
+        if (!Boolean.getBoolean("huntersgates.eraSmoke"))
+            throw new IllegalStateException("Select the isolated era acceptance profile");
         watchdog = new EraFixtureWatchdog(output, started);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::frame);
@@ -158,10 +177,12 @@ public final class RenderedEraFoundingSmoke {
         capture("country_draft", () -> mc.screen instanceof CountryScreen s && s.resultStatus().equals("draft_applied"));
         action("return from country editor", () -> click("Done"));
         action("return to ordinary creation tab", () -> click("Done"));
-        action("open actual original-society editor", () -> click("Original society test settings"));
+        action("open actual original-society editor", () -> click("Society and era settings"));
         waitFor("original society editor ready", this::societyScreen);
         action("confirm original mode and enter explicit society seed", () -> {
-            check(buttonLabel("Mode: ").equals("Mode: ORIGINAL"), "Fresh society draft must use original mode");
+            check(buttonLabel("Mode: ").equals("Mode: ORIGINAL")
+                    && buttonLabel("Population: ").equals("Population: 1000"),
+                    "Fresh society draft must use the supported original default");
             field("Optional signed society seed").setValue(Long.toString(SOCIETY_SEED));
         });
         for (int n = 0; n < 3; n++) action("select native supported population pass " + n, () -> {
@@ -170,6 +191,8 @@ public final class RenderedEraFoundingSmoke {
         action("open starting-era picker", () -> {
             check(buttonLabel("Population: ").equals("Population: 1000"), "Population picker did not retain 1000");
             click("Era and progression");
+            check(buttonLabel("Starting era: ").equals("Starting era: First Awakening"),
+                    "Fresh society draft must begin in First Awakening");
         });
         for (int n = 0; n < 4; n++) action("select actual starting era pass " + n, () -> {
             if (!buttonLabel("Starting era: ").equals(eraButton())) click(buttonLabel("Starting era: "));
@@ -188,9 +211,9 @@ public final class RenderedEraFoundingSmoke {
         action("return to selected era page", () -> click("Era and progression"));
         action("apply the actual selected founding draft", () -> {
             check(buttonLabel("Starting era: ").equals(eraButton()), "Rebuild lost selected era");
-            click("Use test settings");
+            click("Use society settings");
         });
-        action("reopen the same owner draft", () -> click("Original society test settings"));
+        action("reopen the same owner draft", () -> click("Society and era settings"));
         waitFor("original editor reconstructed from accepted draft", this::societyScreen);
         action("verify reconstructed seed and population", () -> {
             check(buttonLabel("Population: ").equals("Population: 1000")
@@ -199,7 +222,7 @@ public final class RenderedEraFoundingSmoke {
         });
         action("verify reconstructed selected enum", () -> check(buttonLabel("Starting era: ").equals(eraButton()), "Apply/reopen reverted the selected era"));
         capture("era_reopened", () -> societyScreen() && buttonLabel("Starting era: ").equals(eraButton()));
-        action("retain the actual accepted creation selection", () -> click("Use test settings"));
+        action("retain the actual accepted creation selection", () -> click("Use society settings"));
         action("create the real original modern world", () -> { creating = true; click(Component.translatable("selectWorld.create").getString()); });
         waitFor("fresh original world joined", this::joined);
         action("retain actual native player identity", () -> { creating = false; playerId = mc.player.getUUID(); });
@@ -221,9 +244,7 @@ public final class RenderedEraFoundingSmoke {
             serverAction("select actual " + name + " footprint", p -> select(kind));
             serverAwait("explore only selected " + name + " chunks", this::explore);
             serverAwait("verify native generated " + name + " blocks", p -> verifyFacility(p, kind));
-            serverAction("observe unmodified " + name + " exterior", p -> observe(p, kind));
-            waitFor(name + " actual world camera synchronized", this::viewReady);
-            waitTicks(name + " rendered world settles", 25);
+            prepareFacilityView(kind, name);
             capture(name + "_world", this::viewReady);
             terminal.openTerminal(() -> facilities.get(kind), "era " + name);
             action("retain actual " + name + " private terminal response", () -> {
@@ -255,9 +276,7 @@ public final class RenderedEraFoundingSmoke {
         serverAction("select saved civilian hospital", p -> select(FacilityKind.HOSPITAL));
         serverAwait("reload only saved hospital footprint", this::explore);
         serverAwait("verify identical saved hospital blocks", p -> verifyFacility(p, FacilityKind.HOSPITAL));
-        serverAction("observe the actual reopened hospital", p -> observe(p, FacilityKind.HOSPITAL));
-        waitFor("rejoined civilian world rendered", this::viewReady);
-        waitTicks("rejoined world render settles", 25);
+        prepareFacilityView(FacilityKind.HOSPITAL, "rejoined hospital");
         capture("hospital_rejoined", this::viewReady);
         action("finish with ordinary native world shutdown", () -> { if (mc.level != null) mc.level.disconnect(); mc.disconnect(new TitleScreen()); });
         waitFor("final native original server shutdown completed", () -> mc.getSingleplayerServer() == null && mc.level == null);
@@ -272,7 +291,7 @@ public final class RenderedEraFoundingSmoke {
 
     private boolean explore(ServerPlayer player) {
         var next = exploration.poll(); if (next == null) return true;
-        check(++chunkRequests <= 128, "Era fixture exceeded its fixed selected-footprint exploration budget");
+        check(++chunkRequests <= 128, "Era fixture exceeded its fixed facility-observation exploration budget");
         player.serverLevel().getChunk(next.x, next.z); return exploration.isEmpty();
     }
 
@@ -300,20 +319,168 @@ public final class RenderedEraFoundingSmoke {
         if (prior != null) check(hash.equals(prior.get("sha256")), "Civilian facility blocks changed across native save/reopen");
         scans.put(facility.id(), Map.of("kind", kind.name(), "sha256", hash, "blocks", volume, "palette", Map.copyOf(palette),
                 "terminal", List.of(facility.terminal().getX(), facility.terminal().getY(), facility.terminal().getZ()),
-                "generated", true, "reopened_verified", prior != null));
+                "generated", true, "reopened_verified", prior != null,
+                "view_geometry", Map.of("footprint", List.of(bounds.minX(), bounds.minZ(), bounds.maxX(), bounds.maxZ()),
+                        "ground_y", facility.groundY(), "facing", facility.facing().name(), "floors", kind.floors())));
         physical = Map.copyOf(scans); return true;
     }
 
-    private void observe(ServerPlayer player, FacilityKind kind) {
-        observed = facilities.get(kind); var bounds = observed.footprint();
-        viewpoint = new Vec3((bounds.minX() + bounds.maxX()) / 2.0,
-                observed.groundY() + Math.max(24, observed.kind().floors() * 5 + 12), bounds.minZ() - 26);
-        player.setGameMode(GameType.SPECTATOR);
-        player.teleportTo(player.serverLevel(), viewpoint.x, viewpoint.y, viewpoint.z, 0, 28);
+    private void prepareFacilityView(FacilityKind kind, String name) {
+        // The first lookup is bounded to this facility and a short entrance-side view corridor.
+        // Native generation, block contents, directors and rendering queues are never changed.
+        serverAction("plan bounded " + name + " facade observation", p -> planView(p, kind));
+        serverAwait("load bounded " + name + " observation corridor", this::explore);
+        waitFor(name + " native cinematic naturally released camera", () -> !StorySceneDirector.otherDirectorBusy());
+        serverAction("observe unmodified " + name + " exterior", p -> observe(p, kind));
+        waitFor(name + " actual client building and camera synchronized", this::clientViewReady);
+        action("aim actual observer toward " + name + " facade", this::aimObserver);
+        waitFor(name + " actual target facade sections drawn", this::viewReady);
     }
 
-    private boolean viewReady() { return joined() && viewpoint != null && mc.player.position().distanceToSqr(viewpoint) < 4
-            && observed != null && mc.level.hasChunkAt(observed.entrance()); }
+    private void planView(ServerPlayer player, FacilityKind kind) {
+        observed = facilities.get(kind); var b = observed.footprint(); var face = observed.facing();
+        int span = face.getAxis() == net.minecraft.core.Direction.Axis.Z ? b.width() : b.depth();
+        double distance = Math.max(24, span * .9), height = kind.floors() * 5;
+        Vec3 entrance = Vec3.atCenterOf(observed.entrance());
+        var candidates = new ArrayList<ViewCandidate>();
+        // Six finite, collision-checked views. Higher views are considered only if the lower
+        // view is obstructed by the actual unchanged terrain, vegetation or another structure.
+        for (int rise : List.of(6, 14, 22)) for (double offset : List.of(distance, distance - 8)) {
+            Vec3 feet = new Vec3(entrance.x + face.getStepX() * offset,
+                    observed.groundY() + height + rise, entrance.z + face.getStepZ() * offset);
+            candidates.add(new ViewCandidate(feet, feet.add(0, player.getEyeHeight(), 0)));
+        }
+        viewCandidates = List.copyOf(candidates); exploration.clear();
+        var required = new TreeSet<ChunkPos>(Comparator.comparingInt((ChunkPos p) -> p.x).thenComparingInt(p -> p.z));
+        for (var candidate : candidates) addChunks(required, observationBounds(observed, candidate.feet()));
+        check(required.size() <= 32, "Facade observer corridor exceeds its fixed per-view chunk bound");
+        exploration.addAll(required);
+    }
+
+    private void observe(ServerPlayer player, FacilityKind kind) {
+        var f = facilities.get(kind); var b = f.footprint(); var face = f.facing();
+        int height = kind.floors() * 5, middleX = b.minX() + b.width() / 2, middleZ = b.minZ() + b.depth() / 2;
+        int frontX = face.getStepX() < 0 ? b.minX() + 2 : face.getStepX() > 0 ? b.maxX() - 2 : middleX;
+        int frontZ = face.getStepZ() < 0 ? b.minZ() + 2 : face.getStepZ() > 0 ? b.maxZ() - 2 : middleZ;
+        BlockPos targetBlock = new BlockPos(frontX, f.groundY() + (height > 5 ? height / 2 + 2 : 4), frontZ);
+        Vec3 target = Vec3.atCenterOf(targetBlock);
+        var samples = new ArrayList<ViewBlock>();
+        for (int fraction : List.of(1, 3)) for (int h : List.of(height == 5 ? 1 : 4, height - 1)) {
+            BlockPos pos = new BlockPos(face.getAxis() == net.minecraft.core.Direction.Axis.Z ? b.minX() + b.width() * fraction / 4 : frontX,
+                    f.groundY() + h, face.getAxis() == net.minecraft.core.Direction.Axis.X ? b.minZ() + b.depth() * fraction / 4 : frontZ);
+            var state = player.serverLevel().getBlockState(pos);
+            check(state.is(Blocks.WHITE_CONCRETE), "Actual facade witness differs from the generated civilian wall: " + pos);
+            samples.add(new ViewBlock(pos, state));
+        }
+        var candidate = viewCandidates.stream().filter(v -> clearView(player, v, targetBlock, samples)).findFirst()
+                .orElseThrow(() -> new IllegalStateException("No safe unmodified entrance-side view of " + f.id()));
+        var facade = new AABB(face.getAxis() == net.minecraft.core.Direction.Axis.X ? frontX : b.minX() + 2,
+                f.groundY() + 1, face.getAxis() == net.minecraft.core.Direction.Axis.Z ? frontZ : b.minZ() + 2,
+                face.getAxis() == net.minecraft.core.Direction.Axis.X ? frontX + 1 : b.maxX() - 1,
+                f.groundY() + height + 1, face.getAxis() == net.minecraft.core.Direction.Axis.Z ? frontZ + 1 : b.maxZ() - 1);
+        var sections = new ArrayList<BlockPos>();
+        for (int y = Math.floorDiv((int)facade.minY, 16); y <= Math.floorDiv((int)facade.maxY - 1, 16); y++)
+            for (int z = Math.floorDiv((int)facade.minZ, 16); z <= Math.floorDiv((int)facade.maxZ - 1, 16); z++)
+                for (int x = Math.floorDiv((int)facade.minX, 16); x <= Math.floorDiv((int)facade.maxX - 1, 16); x++)
+                    sections.add(new BlockPos(x * 16, y * 16, z * 16));
+        check(!sections.isEmpty() && sections.size() <= 16, "Facade render-section bound exceeded");
+        var chunks = new TreeSet<ChunkPos>(Comparator.comparingInt((ChunkPos p) -> p.x).thenComparingInt(p -> p.z));
+        addChunks(chunks, observationBounds(f, candidate.feet()));
+        Vec3 look = target.subtract(candidate.eye());
+        float yaw = (float) Math.toDegrees(Math.atan2(-look.x, look.z));
+        float pitch = (float) -Math.toDegrees(Math.atan2(look.y, look.horizontalDistance()));
+        facilityView = new FacilityView(f.id(), candidate.feet(), candidate.eye(), targetBlock, yaw, pitch,
+                List.copyOf(samples), List.copyOf(sections), List.copyOf(chunks), facade);
+        observed = f; viewpoint = candidate.feet();
+        player.setGameMode(GameType.SPECTATOR);
+        player.teleportTo(player.serverLevel(), viewpoint.x, viewpoint.y, viewpoint.z, yaw, pitch);
+    }
+
+    private static AABB observationBounds(InfrastructurePlan.Facility f, Vec3 feet) {
+        var b = f.footprint();
+        return new AABB(Math.min(feet.x - .4, b.minX()), f.minimumY(), Math.min(feet.z - .4, b.minZ()),
+                Math.max(feet.x + .4, b.maxX() + 1), Math.max(feet.y + 2, f.maximumY() + 1), Math.max(feet.z + .4, b.maxZ() + 1));
+    }
+
+    private static void addChunks(Set<ChunkPos> result, AABB box) {
+        for (int z = Math.floorDiv((int)Math.floor(box.minZ), 16); z <= Math.floorDiv((int)Math.ceil(box.maxZ) - 1, 16); z++)
+            for (int x = Math.floorDiv((int)Math.floor(box.minX), 16); x <= Math.floorDiv((int)Math.ceil(box.maxX) - 1, 16); x++)
+                result.add(new ChunkPos(x, z));
+    }
+
+    private static boolean clearView(ServerPlayer player, ViewCandidate candidate, BlockPos target, List<ViewBlock> samples) {
+        var level = player.serverLevel(); var feet = candidate.feet();
+        if (!level.noCollision(new AABB(feet.x - .3, feet.y, feet.z - .3, feet.x + .3, feet.y + 1.8, feet.z + .3))
+                || !level.getFluidState(BlockPos.containing(candidate.eye())).isEmpty()) return false;
+        for (BlockPos pos : java.util.stream.Stream.concat(java.util.stream.Stream.of(target), samples.stream().map(ViewBlock::pos)).toList()) {
+            var hit = level.clip(new ClipContext(candidate.eye(), Vec3.atCenterOf(pos), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+            if (hit.getType() != HitResult.Type.BLOCK || !hit.getBlockPos().equals(pos)) return false;
+        }
+        return true;
+    }
+
+    private boolean clientViewReady() {
+        var view = facilityView;
+        if (!joined() || view == null || StorySceneDirector.otherDirectorBusy() || mc.player.position().distanceToSqr(view.feet()) > .04) return false;
+        // ClientLevel.hasChunk always returns true in the pinned runtime. Query its actual cache.
+        for (var chunk : view.chunks()) if (mc.level.getChunkSource().getChunk(chunk.x, chunk.z, ChunkStatus.FULL, false) == null) return false;
+        if (!mc.level.getBlockState(observed.terminal()).is(Blocks.LECTERN)
+                || !mc.level.getBlockState(view.target()).is(Blocks.WHITE_CONCRETE)) return false;
+        for (var sample : view.samples()) if (!mc.level.getBlockState(sample.pos()).equals(sample.state())) return false;
+        return true;
+    }
+
+    private void aimObserver() {
+        check(clientViewReady(), "The actual client facade or native camera is not ready");
+        var view = facilityView; drawnFrame = -1; drawnView = Map.of();
+        meshPassFrame = -1; meshPassCompletions = Map.of();
+        mc.player.setYRot(view.yaw()); mc.player.yRotO = view.yaw();
+        mc.player.setXRot(view.pitch()); mc.player.xRotO = view.pitch();
+    }
+
+    private boolean viewReady() { return clientViewReady() && drawnFrame == frames && !drawnView.isEmpty(); }
+
+    /** Read-only callback carrying the actual task that invoked the successful native commit. */
+    public static void meshCommitted(SectionRenderDispatcher.RenderSection section, SectionRenderDispatcher.CompiledSection compiled, Object task) {
+        if (!Boolean.getBoolean("huntersgates.eraSmoke")) return;
+        if (task == null || compiled == SectionRenderDispatcher.CompiledSection.UNCOMPILED || compiled.isEmpty(RenderType.solid())) return;
+        synchronized (MESH_COMPLETIONS) {
+            check(MESH_COMPLETIONS.size() < 8192 || MESH_COMPLETIONS.containsKey(compiled), "Bounded native mesh-completion observation exceeded");
+            // Separate mesh keys prevent a late older task from replacing the receipt for a
+            // newer successful task. Weak keys/values retain neither task nor renderer section.
+            MESH_COMPLETIONS.put(compiled, new MeshCompletion(new WeakReference<>(task), new WeakReference<>(compiled),
+                    section.getOrigin().immutable(), ++meshCompletionSequence));
+        }
+    }
+
+    private static Object currentRebuildTask(SectionRenderDispatcher.RenderSection section) {
+        try {
+            Field field = nativeRebuildTask;
+            if (field == null) { field = SectionRenderDispatcher.RenderSection.class.getDeclaredField("lastRebuildTask");
+                field.setAccessible(true); nativeRebuildTask = field; }
+            return field.get(section);
+        } catch (ReflectiveOperationException failure) { throw new IllegalStateException("Pinned native section task is unavailable", failure); }
+    }
+
+    private static MeshCompletion currentMeshCompletion(SectionRenderDispatcher.RenderSection section) {
+        Object task = currentRebuildTask(section);
+        synchronized (MESH_COMPLETIONS) {
+            var receipt = MESH_COMPLETIONS.get(section.getCompiled());
+            // A newer queued or in-flight task immediately invalidates the older completed mesh,
+            // even while vanilla has cleared dirty and continues drawing the previous buffers.
+            return task != null && receipt != null && receipt.task().get() == task
+                    && receipt.mesh().get() == section.getCompiled() && receipt.origin().equals(section.getOrigin()) ? receipt : null;
+        }
+    }
+
+    private record MeshCompletion(WeakReference<Object> task, WeakReference<SectionRenderDispatcher.CompiledSection> mesh,
+                                  BlockPos origin, long sequence) {}
+    private record ViewCandidate(Vec3 feet, Vec3 eye) {}
+    private record ViewBlock(BlockPos pos, BlockState state) {}
+    private record FacilityView(String facility, Vec3 feet, Vec3 eye, BlockPos target, float yaw, float pitch,
+                               List<ViewBlock> samples, List<BlockPos> sections, List<ChunkPos> chunks, AABB facade) {}
+    private static List<Integer> coordinates(BlockPos p) { return List.of(p.getX(), p.getY(), p.getZ()); }
+    private static List<Double> coordinates(Vec3 p) { return List.of(p.x, p.y, p.z); }
     private boolean joined() { return mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null; }
     private boolean societyScreen() { return mc.screen != null && mc.screen.getClass().getName().equals("com.huntersandgates.client.settings.SocietyCreationScreen"); }
     private String eraButton() { return "Starting era: " + switch (era) {
@@ -374,6 +541,80 @@ public final class RenderedEraFoundingSmoke {
 
     private void rendered(RenderLevelStageEvent event) {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) worldFrames++;
+        if (finished || !watchdog.active() || event.getStage() != RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS) return;
+        try {
+            drawnFrame = -1; drawnView = Map.of();
+            int previousMeshFrame = meshPassFrame;
+            var previousMeshes = meshPassCompletions;
+            meshPassFrame = -1; meshPassCompletions = Map.of();
+            if (!clientViewReady()) { viewDiagnostic = Map.of("reason", "actual_client_chunks_camera_or_facade_pending", "frame", frames + 1); return; }
+            var view = facilityView; var camera = event.getCamera(); var position = camera.getPosition();
+            var target = Vec3.atCenterOf(view.target()); var look = new Vec3(camera.getLookVector());
+            if (camera.getEntity() != mc.player || mc.options.getCameraType() != CameraType.FIRST_PERSON
+                    || position.distanceToSqr(view.eye()) > .04 || look.dot(target.subtract(position).normalize()) < .999
+                    || !mc.level.noCollision(mc.player.getBoundingBox())
+                    || !mc.level.getFluidState(BlockPos.containing(position)).isEmpty()
+                    || !event.getFrustum().isVisible(view.facade())) {
+                viewDiagnostic = Map.of("reason", "actual_camera_does_not_frame_facade", "frame", frames + 1,
+                        "position", coordinates(position), "expected_eye", coordinates(view.eye()), "target", coordinates(target)); return;
+            }
+            var sampleRows = new ArrayList<Map<String, Object>>();
+            for (var sample : view.samples()) {
+                var hit = mc.level.clip(new ClipContext(position, Vec3.atCenterOf(sample.pos()), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
+                if (hit.getType() != HitResult.Type.BLOCK || !hit.getBlockPos().equals(sample.pos())
+                        || !event.getFrustum().isVisible(new AABB(sample.pos()))) {
+                    viewDiagnostic = Map.of("reason", "actual_client_facade_witness_obstructed", "frame", frames + 1,
+                            "sample", coordinates(sample.pos())); return;
+                }
+                sampleRows.add(Map.of("position", coordinates(sample.pos()), "block", BuiltInRegistries.BLOCK.getKey(sample.state().getBlock()).toString(),
+                        "client_matches", true, "unobstructed", true, "in_frustum", true));
+            }
+            // Read-only access to the pinned vanilla render list. AFTER_SOLID_BLOCKS is fired
+            // immediately after this list's nonempty solid buffers have been drawn. Each mesh
+            // must also match its exact native successful commit and current rebuild task;
+            // dirtiness and global queue sizes cannot establish rebuild completion.
+            if (visibleSections == null) { visibleSections = LevelRenderer.class.getDeclaredField("visibleSections"); visibleSections.setAccessible(true); }
+            var targetSections = new HashMap<BlockPos, SectionRenderDispatcher.RenderSection>();
+            for (Object value : (List<?>)visibleSections.get(event.getLevelRenderer())) {
+                var section = (SectionRenderDispatcher.RenderSection)value;
+                if (view.sections().contains(section.getOrigin())) targetSections.put(section.getOrigin().immutable(), section);
+            }
+            var sectionRows = new ArrayList<Map<String, Object>>();
+            var currentCompletions = new HashMap<BlockPos, Long>();
+            for (var origin : view.sections()) {
+                var section = targetSections.get(origin);
+                var completion = section == null ? null : currentMeshCompletion(section);
+                if (section == null || completion == null || section.isDirty() || section.getCompiled() == SectionRenderDispatcher.CompiledSection.UNCOMPILED
+                        || section.getCompiled().isEmpty(RenderType.solid())) {
+                    viewDiagnostic = Map.of("reason", "target_solid_section_not_drawn", "frame", frames + 1,
+                            "section", coordinates(origin), "visible_target_sections", targetSections.size(),
+                            "required_target_sections", view.sections().size()); return;
+                }
+                sectionRows.add(Map.of("origin", coordinates(origin), "compiled", true, "solid", true, "visible", true, "dirty", false,
+                        "current_task_complete", true, "completion_id", completion.sequence()));
+                currentCompletions.put(origin, completion.sequence());
+            }
+            meshPassFrame = frames + 1; meshPassCompletions = Map.copyOf(currentCompletions);
+            // A completed future's callback may run on the worker that attaches it. The same
+            // exact task/mesh must therefore span two actual solid passes: a commit just after
+            // the previous draw cannot be reported as having been used by that earlier draw.
+            if (previousMeshFrame != frames || !previousMeshes.equals(meshPassCompletions)) {
+                viewDiagnostic = Map.of("reason", "current_completed_meshes_need_next_solid_pass", "frame", frames + 1,
+                        "required_target_sections", view.sections().size()); return;
+            }
+            var proof = new LinkedHashMap<String, Object>();
+            proof.put("source", "actual_client_facade_after_solid_blocks"); proof.put("facility", view.facility());
+            proof.put("camera_position", coordinates(position)); proof.put("camera_look", coordinates(look));
+            proof.put("camera_yaw", camera.getYRot()); proof.put("camera_pitch", camera.getXRot());
+            proof.put("expected_eye", coordinates(view.eye())); proof.put("observer_feet", coordinates(view.feet()));
+            proof.put("target", coordinates(target)); proof.put("camera_clear", true);
+            proof.put("player_camera", true); proof.put("first_person", true); proof.put("native_director_idle", true);
+            proof.put("facade_in_frustum", true); proof.put("client_chunks", view.chunks().stream().map(p -> List.of(p.x, p.z)).toList());
+            proof.put("facade_samples", List.copyOf(sampleRows)); proof.put("target_sections", List.copyOf(sectionRows));
+            proof.put("solid_render_frame", frames + 1); proof.put("solid_world_frame", worldFrames + 1);
+            proof.put("previous_completed_solid_frame", previousMeshFrame);
+            drawnView = Map.copyOf(proof); drawnFrame = frames + 1; viewDiagnostic = drawnView;
+        } catch (Throwable failure) { fail(failure); }
     }
 
     private void frame(RenderFrameEvent.Post event) {
@@ -392,7 +633,11 @@ public final class RenderedEraFoundingSmoke {
             shot.put("dimension", mc.level == null ? "creation" : mc.level.dimension().location().toString()); shot.put("era", era.name());
             if (mc.screen instanceof CityTerminalScreen terminal) {
                 shot.put("facility", terminal.snapshot().facility()); shot.put("rows", terminal.snapshot().rows().size());
-            } else if (mc.screen == null && observed != null) shot.put("facility", observed.id());
+            } else if (mc.screen == null && observed != null) {
+                shot.put("facility", observed.id());
+                check(drawnFrame == frames && !drawnView.isEmpty(), "No same-frame drawn civilian facade receipt");
+                shot.put("world_view", drawnView);
+            }
             if (societyScreen()) shot.put("visible_controls", widgets(mc.screen.children()).stream().filter(w -> w.active && w.visible)
                     .map(w -> w.getMessage().getString()).toList());
             boolean countryDraft = captureName.equals("country_draft");
@@ -480,9 +725,10 @@ public final class RenderedEraFoundingSmoke {
             result.put("watchdog_limit_ms", EraFixtureWatchdog.TOTAL_NANOS / 1_000_000);
             result.put("era", era.name()); result.put("world_seed", WORLD_SEED); result.put("society_seed", SOCIETY_SEED);
             result.put("world_folder", folder); result.put("current_step", current == null ? "complete" : current.name());
-            result.put("scope", "Actual UI-selected original world, native1000 population, real civilian generated facilities and packet menus, ordinary disk save/reopen. Test-only development gate and observer relocation/exploration; no synthetic era/history/roster/resources.");
+            result.put("scope", "Actual UI-selected original world, native1000 population, real civilian generated facilities and packet menus, ordinary disk save/reopen. Production creation path and observer relocation/exploration; no synthetic era/history/roster/resources.");
             result.put("checks", List.copyOf(passed)); result.put("clicks", List.copyOf(clicks)); result.put("screenshots", Map.copyOf(screenshots));
             result.put("capture_diagnostic", captureDiagnostic);
+            result.put("view_diagnostic", viewDiagnostic);
             result.put("fresh_load", probe.freshLoad); result.put("initial_native", probe.initial); result.put("ready_native", probe.ready);
             result.put("native_institutions", probe.institutions);
             result.put("actual_disk", probe.disk); result.put("loaded_before_ticks", probe.reloaded); result.put("live_reload", probe.liveReload);

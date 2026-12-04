@@ -314,8 +314,6 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir('era-test-world').get().asFile
             systemProperty 'huntersgates.eraSmoke', 'true'
             systemProperty 'huntersgates.eraSmokeEra', eraSmokeEra
-            // This property is confined to the disposable acceptance process.
-            systemProperty 'huntersgates.test.originalSociety', 'true'
             programArguments.addAll('--username', 'HG_Era_Test', '--width', '1280', '--height', '720')
         }
         cityClientSmoke {

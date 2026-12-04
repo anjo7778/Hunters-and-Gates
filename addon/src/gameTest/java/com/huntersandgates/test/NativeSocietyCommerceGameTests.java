@@ -24,6 +24,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -2615,18 +2618,41 @@ public final class NativeSocietyCommerceGameTests {
         }catch(Exception|AssertionError failure){actor.close();f.close();throw failure;}
     }
 
-    /** Controlled stock fixture, real native Pylon ticking and actual save
-     * readback. Independent of the separate assigned-city admission test. */
+    /** Controlled stock and transaction checkpoints, real native Pylon ticking
+     * and actual save readback. The automatic coordinator is paused only for
+     * this fixture; native absorption and all custody guards remain active.
+     * Independent of the separate assigned-city admission/scheduler tests. */
     @SuppressWarnings("unchecked")
     @GameTest(template="empty",batch="equipment_workshop_fuel",timeoutTicks=160)
     public static void nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness(GameTestHelper helper)throws Exception{
         if(!net.neoforged.fml.ModList.get().isLoaded("slrforge")){helper.succeed();return;}
         var level=helper.getLevel();var f=new Fixture(helper);var seller=TestHunters.unawakened(helper);
+        String schedulerKey="huntersgates.experimentalNativeWorkshops";
+        String previousScheduler=System.getProperty(schedulerKey);
         final boolean[] closed={false};
         Runnable cleanup=()->{
-            if(!closed[0]){closed[0]=true;seller.close();f.close();f.data.setDirty();level.getDataStorage().save();}
+            if(closed[0])return;closed[0]=true;
+            try{
+                try{seller.close();}finally{f.close();}
+                f.data.setDirty();level.getDataStorage().save();
+            }finally{
+                if(previousScheduler==null)System.clearProperty(schedulerKey);
+                else System.setProperty(schedulerKey,previousScheduler);
+            }
         };
+        helper.testInfo.addListener(new GameTestListener(){
+            @Override public void testStructureLoaded(GameTestInfo info){}
+            @Override public void testPassed(GameTestInfo info,GameTestRunner runner){cleanup.run();}
+            @Override public void testFailed(GameTestInfo info,GameTestRunner runner){cleanup.run();}
+            @Override public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner runner){cleanup.run();}
+        });
         try{
+            // Otherwise the ordinary 100-tick coordinator can settle between
+            // absorption and our explicit checkpoint, making the next advance
+            // legitimately release the remainder instead of settling it.
+            System.setProperty(schedulerKey,"false");
+            helper.assertTrue(!com.huntersandgates.society.commerce.WorkshopScheduler.enabled(),
+                "Only automatic workshop coordination is paused for the controlled fuel checkpoints");
             var buyer=f.hunter("Native fuel custodian",1000);
             var player=seller.player;
             for(int x=1;x<=7;x++)for(int z=1;z<=7;z++)helper.setBlock(new BlockPos(x,1,z),net.minecraft.world.level.block.Blocks.STONE);
@@ -2648,6 +2674,7 @@ public final class NativeSocietyCommerceGameTests {
             ((java.util.Map<UUID,CommerceState.Lot>)lotsField.get(f.state)).put(lot.id,lot);
             var fuel=Class.forName("com.huntersandgates.society.commerce.WorkshopFuel");
             var chargeType=Class.forName(fuel.getName()+"$Charge");var phaseType=Class.forName(fuel.getName()+"$Phase");
+            var phase=chargeType.getDeclaredMethod("phase");phase.setAccessible(true);
             var constructor=chargeType.getDeclaredConstructor(UUID.class,UUID.class,UUID.class,String.class,String.class,
                 int.class,BlockPos.class,BlockPos.class,CompoundTag.class,int.class,int.class,long.class,long.class,phaseType,int.class);
             constructor.setAccessible(true);
@@ -2680,14 +2707,22 @@ public final class NativeSocietyCommerceGameTests {
                 "Recover the positive insertion witness without inserting a second crystal");
             assertWorkshopCue(helper,cue,map.get(id),restored,level.getBlockEntity(station),source,"LOAD_CRYSTAL");
             helper.startSequence().thenIdle(25).thenExecute(()->{
+                if(closed[0]||helper.testInfo.isDone())return;
                 try{
                     int charged=NativeForgePowerGameTests.integer(source,"storedMana");
                     helper.assertTrue(charged>0&&cached.getStackInSlot(0).isEmpty(),"Ordinary native ticks absorb the original crystal");
                     assertWorkshopCue(helper,cue,map.get(id),restored,level.getBlockEntity(station),source,"CHARGED");
-                    helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
+                    var held=restored.lot(lot.id);
+                    String before=fuelFixtureState(phase,map.get(id),held,charged);
+                    helper.assertTrue(!com.huntersandgates.society.commerce.WorkshopScheduler.enabled()
+                        &&map.get(id)!=null&&phase.invoke(map.get(id)).toString().equals("INSERTED")
+                        &&held!=null&&held.status==CommerceState.LotStatus.WORKSHOP_FUEL&&held.stack.getInt("count")==2,
+                        "Controlled original stock remains held until the explicit native settlement; "+before);
+                    helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),
+                        "Observe real positive native charge and settle one unit; "+before);
                     var remaining=restored.lot(lot.id);
-                    helper.assertTrue(remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1,
-                        "Only one original fuel unit was consumed; surplus remains held");
+                    helper.assertTrue(remaining!=null&&remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1,
+                        "Only one original fuel unit was consumed; surplus remains held; "+fuelFixtureState(phase,map.get(id),remaining,charged));
                     var reloaded=CommerceState.fromTag(restored.toTag());
                     f.carrier.hg$setServices(new SocietyServicesState(services.life(),reloaded,services.civic(),services.policyRevision()));
                     var receipt=((java.util.Map<UUID,Object>)field.get(reloaded)).get(id);
@@ -2702,7 +2737,13 @@ public final class NativeSocietyCommerceGameTests {
                 }catch(Exception failure){helper.assertTrue(false,"Native fuel checkpoint: "+failure);}
                 finally{cleanup.run();}
             }).thenSucceed();
-        }catch(Exception|AssertionError failure){cleanup.run();throw failure;}
+        }catch(Exception|Error failure){cleanup.run();throw failure;}
+    }
+
+    private static String fuelFixtureState(java.lang.reflect.Method phase,Object receipt,CommerceState.Lot lot,int mana)
+            throws ReflectiveOperationException{
+        return "phase="+(receipt==null?"missing":phase.invoke(receipt))
+            +", status="+(lot==null?"missing":lot.status)+", count="+(lot==null?-1:lot.stack.getInt("count"))+", mana="+mana;
     }
 
     /** Observe the real machine's cue without changing either serialized

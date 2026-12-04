@@ -579,6 +579,133 @@ def formation_steps(ability):
             and step.get('node_count',0)>0 and step.get('behavior')!='armament']
 
 
+SEQUENTIAL_BARRAGE = "sans_blaster_barrage"
+BARRAGE_BINDING_FIELDS = {
+    "schema", "source_ability", "catalog_sha256", "controller_uuid", "owner_uuid", "native_event_uuid",
+    "cast_session_uuid", "world", "native_cast_tick", "native_paid", "payment_kind", "borrowed",
+    "expected_nodes", "mode", "charge_ticks", "duration_ticks", "firing_gap",
+    "created_in_native_invocation", "commit_observed",
+}
+BARRAGE_NODE_FIELDS = {
+    "index", "controller_uuid", "owner_uuid", "native_event_uuid", "source_ability", "audit_frame",
+    "local_age", "formation_age", "charge_ticks", "beam_length", "submitted_vertices",
+}
+BARRAGE_CAPTURE_FIELDS = {
+    "controller_uuid", "owner_uuid", "native_event_uuid", "source_ability", "catalog_sha256", "audit_frame", "nodes",
+}
+BARRAGE_CHECKS = (
+    "observe original sequential Barrage invocation",
+    "gallery native input sans_blaster_barrage",
+    "gallery native cast sans_blaster_barrage",
+    "gallery beam firing sans_blaster_barrage",
+    "gallery all sequential firing nodes sans_blaster_barrage",
+    "retain sequential Barrage render coverage",
+)
+
+
+def verify_sequential_barrage(result, formation):
+    """Eight submitted beam draws from one paid authored cast, plus an actual firing capture."""
+    failure = "Sequential Barrage "
+    authored = {"node_count": 8, "mode": "sequential", "charge_ticks": 24, "duration_ticks": 16, "firing_gap": 2}
+    if (type(formation) is not dict or formation.get("type") != "beam"
+            or any(type(formation.get(key)) is not type(value) or formation[key] != value for key, value in authored.items())):
+        raise ValueError(failure + "coverage is restricted to the exact authored eight-node sequential beam.")
+    proof = result.get("sequential_barrage")
+    if (type(proof) is not dict
+            or set(proof) != BARRAGE_BINDING_FIELDS | {"armed_frame", "last_observed_frame", "complete", "nodes"}):
+        raise ValueError(failure + "requires bounded original-cast render coverage.")
+    expected = {"schema": 1, "source_ability": SEQUENTIAL_BARRAGE, "catalog_sha256": CATALOG_SHA,
+                "world": "minecraft:overworld", "payment_kind": "PLAYER_MANA", "borrowed": False,
+                "expected_nodes": authored["node_count"], "mode": authored["mode"],
+                "charge_ticks": authored["charge_ticks"], "duration_ticks": authored["duration_ticks"],
+                "firing_gap": authored["firing_gap"], "created_in_native_invocation": True,
+                "commit_observed": True, "complete": True}
+    if any(type(proof.get(key)) is not type(value) or proof[key] != value for key, value in expected.items()):
+        raise ValueError(failure + "does not match the current catalog and paid native invocation.")
+    for field in ("controller_uuid", "owner_uuid", "native_event_uuid", "cast_session_uuid"):
+        value = proof.get(field)
+        try:
+            identity = UUID(value) if type(value) is str else None
+            if identity is None or identity.int == 0 or str(identity) != value:
+                raise ValueError("noncanonical or empty identity")
+        except (ValueError, TypeError, AttributeError) as error:
+            raise ValueError(failure + "requires canonical nonzero native identities: " + field) from error
+    for field, minimum in (("native_cast_tick", 0), ("native_paid", 1), ("armed_frame", 0), ("last_observed_frame", 0)):
+        if type(proof.get(field)) is not int or not minimum <= proof[field] <= 2**63 - 1:
+            raise ValueError(failure + "requires actual integer payment and observation clocks: " + field)
+    if proof["last_observed_frame"] <= proof["armed_frame"]:
+        raise ValueError(failure + "was not observed after its original invocation was armed.")
+    native = result.get("family_gameplay", {}).get(SEQUENTIAL_BARRAGE, {}).get("native_formation")
+    if (type(native) is not dict or set(native) != BARRAGE_BINDING_FIELDS
+            or any(type(native[key]) is not type(proof[key]) or native[key] != proof[key] for key in BARRAGE_BINDING_FIELDS)):
+        raise ValueError(failure + "render coverage is not bound to the same completed native cast.")
+
+    def nodes(rows, minimum, maximum):
+        if type(rows) is not list or not minimum <= len(rows) <= maximum:
+            raise ValueError(failure + "requires the bounded distinct submitted beam nodes.")
+        seen = {}
+        for row in rows:
+            if type(row) is not dict or set(row) != BARRAGE_NODE_FIELDS:
+                raise ValueError(failure + "node receipt has missing or unexpected fields.")
+            index = row.get("index")
+            if type(index) is not int or not 0 <= index < proof["expected_nodes"] or index in seen:
+                raise ValueError(failure + "node indices must be distinct members of the authored allocation.")
+            if any(type(row[field]) is not str or row[field] != proof[field]
+                   for field in ("controller_uuid", "owner_uuid", "native_event_uuid", "source_ability")):
+                raise ValueError(failure + "node belongs to a different controller, owner or native cast.")
+            if (type(row["audit_frame"]) is not int
+                    or not proof["armed_frame"] < row["audit_frame"] <= proof["last_observed_frame"]):
+                raise ValueError(failure + "node draw lies outside the armed original-cast observation.")
+            if (any(type(row[field]) is not int for field in ("local_age", "formation_age", "charge_ticks"))
+                    or row["charge_ticks"] != proof["charge_ticks"]
+                    or not proof["charge_ticks"] <= row["local_age"] < proof["charge_ticks"] + proof["duration_ticks"]
+                    or row["formation_age"] != row["local_age"] + index * proof["firing_gap"]):
+                raise ValueError(failure + "node did not draw during its authored sequential firing interval.")
+            length = row["beam_length"]
+            if (type(length) not in (int, float) or not math.isfinite(length) or not 0 < length <= formation.get("range", 24) + .01
+                    or type(row["submitted_vertices"]) is not int or not 1 <= row["submitted_vertices"] <= 100_000):
+                raise ValueError(failure + "node lacks finite beam geometry actually submitted for rendering.")
+            seen[index] = row
+        return seen
+
+    observed = nodes(proof["nodes"], proof["expected_nodes"], proof["expected_nodes"])
+    if set(observed) != set(range(proof["expected_nodes"])):
+        raise ValueError(failure + "never rendered every authored beam node in the same cast.")
+    screenshots = result.get("screenshots", {})
+    charge = screenshots.get("family_" + SEQUENTIAL_BARRAGE, {})
+    firing = screenshots.get("firing_" + SEQUENTIAL_BARRAGE, {})
+    capture = firing.get("sequential_formation")
+    if (type(capture) is not dict or set(capture) != BARRAGE_CAPTURE_FIELDS
+            or any(type(capture[field]) is not str or capture[field] != proof[field]
+                   for field in BARRAGE_CAPTURE_FIELDS - {"audit_frame", "nodes"})
+            or type(capture["audit_frame"]) is not int
+            or not proof["armed_frame"] < capture["audit_frame"] <= proof["last_observed_frame"]):
+        raise ValueError(failure + "firing screenshot is not bound to its actual original-cast draw frame.")
+    captured = nodes(capture["nodes"], 1, proof["expected_nodes"])
+    for index, row in captured.items():
+        first = observed[index]
+        if (row["audit_frame"] != capture["audit_frame"] or row["audit_frame"] < first["audit_frame"]
+                or row["local_age"] < first["local_age"] or row["formation_age"] < first["formation_age"]):
+            raise ValueError(failure + "capture must contain current-frame draws following each node's retained first draw.")
+    if len({row["formation_age"] for row in captured.values()}) != 1:
+        raise ValueError(failure + "capture mixes formation ages from different draw frames.")
+    if (any(type(frame.get("formation_nodes")) is not int or frame["formation_nodes"] != proof["expected_nodes"]
+            for frame in (charge, firing))
+            or type(firing.get("formation_firing_nodes")) is not int or firing["formation_firing_nodes"] != len(captured)
+            or firing.get("source_ability") != SEQUENTIAL_BARRAGE or firing.get("render_component") != "formation_firing"):
+        raise ValueError(failure + "capture does not retain the full allocation and its actual firing subset.")
+    audit = result.get("family_render_audit", {}).get(SEQUENTIAL_BARRAGE, [])
+    if (type(audit) is not list or "sans:formation_nodes_8" not in audit
+            or "sans:formation_firing_" + str(len(captured)) not in audit):
+        raise ValueError(failure + "capture lacks its matching production-renderer audit.")
+    checks = result.get("checks", [])
+    if type(checks) is not list or any(checks.count(check) != 1 for check in BARRAGE_CHECKS):
+        raise ValueError(failure + "requires each original invocation, firing capture and coverage checkpoint exactly once.")
+    positions = [checks.index(check) for check in BARRAGE_CHECKS]
+    if positions != sorted(positions):
+        raise ValueError(failure + "must observe the original invocation before input and retain coverage after its firing capture.")
+
+
 def verify_family_probes(catalog, result):
     for ability in catalog['abilities']:
         if any(step['type']=='extension' for step in ability['operators']):
@@ -876,6 +1003,32 @@ def verify_native_combat_interface(screenshots, checks):
             raise ValueError("Invalid native combat interface equipped menu evidence: " + name)
 
 
+def verify_society_creation_baseline(result):
+    baseline = result.get("society_creation_baseline")
+    if (type(baseline) is not dict
+            or set(baseline) != {"selection", "mode", "era_policy_present"}
+            or baseline.get("selection") != "actual_owner_creation_ui"
+            or baseline.get("mode") != "LEGACY"
+            or baseline.get("era_policy_present") is not False):
+        raise ValueError("Mature Society UI acceptance requires its actual owner-selected Legacy creation baseline.")
+    checks = result.get("checks", [])
+    required = (
+        "open mature Society fixture creation settings",
+        "mature Society fixture uses actual creation editor",
+        "select explicit Legacy baseline for mature Society services",
+        "apply mature Society fixture creation baseline",
+        "mature Society fixture returns to native creation",
+        "create configured disposable world",
+        "singleplayer joined",
+        "actual native owner retained explicit Legacy fixture choice",
+    )
+    if type(checks) is not list or any(checks.count(check) != 1 for check in required):
+        raise ValueError("Missing real creation UI or native saved-owner confirmation for the mature Society fixture.")
+    positions = [checks.index(check) for check in required]
+    if positions != sorted(positions):
+        raise ValueError("The mature Society baseline must be selected before creating its actual native world.")
+
+
 def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_shader_toggle=False):
     if require_shader_toggle and shader_mode not in ("complementary","photon"):
         raise ValueError("Shader toggle requires an active pinned shader mode.")
@@ -977,6 +1130,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
                     raise ValueError('Autonomy receipt disagrees with its threat-scaled default allocation: '+key)
                 if any(frame.get('formation_nodes')!=expected or frame.get('formation_bone_nodes')!=1 for frame in (charge,firing)) or firing.get('formation_firing_nodes')!=expected_firing:
                     raise ValueError('Autonomy did not render its mixed allocation and real firing skulls: '+key)
+            elif key == SEQUENTIAL_BARRAGE and formation.get('mode') == 'sequential':
+                verify_sequential_barrage(result, formation)
             elif charge.get('formation_nodes')!=expected or key in BEAMS and (firing.get('formation_nodes')!=expected or firing.get('formation_firing_nodes')!=expected):
                 raise ValueError('Formation did not render every configured skull and aligned firing beam: '+key)
         for field in fields:
@@ -1428,6 +1583,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_civic_layouts(screenshots)
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
+    verify_society_creation_baseline(result)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
     verify_colossus_menu(result)
     verify_sans_eye(result)

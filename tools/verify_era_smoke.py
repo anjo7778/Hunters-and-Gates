@@ -1,6 +1,6 @@
 """Accept current, genuinely UI-created original-era founding and save/reopen evidence.
 
-This is a rendered fixed-seed development gate, with a separate disposable world
+This is a rendered fixed-seed production-creation gate, with a separate disposable world
 per era. It observes native bootstrap and normal saves; it never accepts detached
 codec fixtures or synthetic chronicle/roster seeding as fresh-world proof.
 """
@@ -47,8 +47,10 @@ CHECKS = (
     "confirm no command-authority fixture or Player grant",
     "actual native bootstrap Life ages and original history ready",
     "verify native generated hospital blocks",
+    "hospital actual target facade sections drawn",
     "retain actual hospital private terminal response",
     "verify native generated supermarket blocks",
+    "supermarket actual target facade sections drawn",
     "retain actual supermarket private terminal response",
     "save and close the real original world",
     "native original world completely closed",
@@ -57,6 +59,7 @@ CHECKS = (
     "same actual original world rejoined",
     "verify real pre-tick loaded state and live civilian policy",
     "verify identical saved hospital blocks",
+    "rejoined hospital actual target facade sections drawn",
     "actual hospital_rejoined framebuffer captured",
     "final native original server shutdown completed",
 )
@@ -143,6 +146,104 @@ def availability(value, policy, context, *, initial=False):
     return value
 
 
+def vector(value, size, context, *, integral=False):
+    require(type(value) is list and len(value) == size
+            and all(type(v) is int if integral else type(v) in (int, float) and math.isfinite(v) for v in value),
+            context + " requires finite coordinates.")
+    require(all(abs(v) <= 30_000_000 for v in value), context + " is outside the bounded world.")
+    return tuple(value)
+
+
+def verify_facility_view(shot, facility, context):
+    geometry = mapping(facility.get("view_geometry"), context + " actual saved geometry")
+    min_x, min_z, max_x, max_z = vector(geometry.get("footprint"), 4, context + " footprint", integral=True)
+    require(1 <= max_x - min_x + 1 <= 192 and 1 <= max_z - min_z + 1 <= 192, "Invalid bounded facility footprint.")
+    ground = integer(geometry.get("ground_y"), 0, 255, context + " ground")
+    floors = integer(geometry.get("floors"), 1, 3, context + " floors")
+    require((facility.get("kind"), floors) in (("HOSPITAL", 3), ("SUPERMARKET", 1)), "Unexpected observed civilian facility.")
+    facing = geometry.get("facing")
+    require(facing in ("NORTH", "SOUTH", "WEST", "EAST"), "Missing actual entrance side.")
+    dx, dz = {"NORTH": (0, -1), "SOUTH": (0, 1), "WEST": (-1, 0), "EAST": (1, 0)}[facing]
+    width, depth, height = max_x - min_x + 1, max_z - min_z + 1, floors * 5
+    front_x = min_x + 2 if dx < 0 else max_x - 2 if dx > 0 else min_x + width // 2
+    front_z = min_z + 2 if dz < 0 else max_z - 2 if dz > 0 else min_z + depth // 2
+    target = (front_x + .5, ground + (height // 2 + 2 if height > 5 else 4) + .5, front_z + .5)
+    facade_min = (front_x if dx else min_x + 2, ground + 1, front_z if dz else min_z + 2)
+    facade_max = (front_x + 1 if dx else max_x - 1, ground + height + 1, front_z + 1 if dz else max_z - 1)
+    expected_sections = {(x * 16, y * 16, z * 16)
+                         for x in range(facade_min[0] // 16, (facade_max[0] - 1) // 16 + 1)
+                         for y in range(facade_min[1] // 16, (facade_max[1] - 1) // 16 + 1)
+                         for z in range(facade_min[2] // 16, (facade_max[2] - 1) // 16 + 1)}
+    view = mapping(shot.get("world_view"), context + " actual rendered facade")
+    require(view.get("source") == "actual_client_facade_after_solid_blocks" and view.get("facility") == shot.get("facility"),
+            "Facility image lacks the actual native solid-render observation.")
+    for flag in ("player_camera", "first_person", "native_director_idle", "camera_clear", "facade_in_frustum"):
+        require(view.get(flag) is True, "Actual civilian camera is not ready: " + flag)
+    require(type(view.get("solid_render_frame")) is int and view["solid_render_frame"] == shot.get("frame")
+            and type(view.get("solid_world_frame")) is int and view["solid_world_frame"] == shot.get("world_frame"),
+            "Facility render receipt does not belong to the captured frame.")
+    eye = vector(view.get("camera_position"), 3, context + " actual camera")
+    expected_eye = vector(view.get("expected_eye"), 3, context + " observer eye")
+    feet = vector(view.get("observer_feet"), 3, context + " observer feet")
+    require(vector(view.get("target"), 3, context + " actual facade target") == target,
+            "Camera does not target the selected building's actual entrance facade.")
+    entrance_x = min_x if dx < 0 else max_x if dx > 0 else math.trunc((min_x + max_x) / 2)
+    entrance_z = min_z if dz < 0 else max_z if dz > 0 else math.trunc((min_z + max_z) / 2)
+    distance = max(24, (width if dz else depth) * .9)
+    candidates = [(entrance_x + .5 + dx * offset, ground + height + rise, entrance_z + .5 + dz * offset)
+                  for rise in (6, 14, 22) for offset in (distance, distance - 8)]
+    require(any(sum((a - b) ** 2 for a, b in zip(feet, candidate)) < .0001 for candidate in candidates)
+            and abs(expected_eye[0] - feet[0]) < .001 and abs(expected_eye[2] - feet[2]) < .001
+            and 1 <= expected_eye[1] - feet[1] <= 2
+            and sum((a - b) ** 2 for a, b in zip(eye, expected_eye)) <= .04,
+            "Captured camera differs from its bounded safe entrance-side observer.")
+    look = vector(view.get("camera_look"), 3, context + " actual look")
+    length = math.sqrt(sum(v * v for v in look))
+    direction = tuple(t - e for t, e in zip(target, eye))
+    target_distance = math.sqrt(sum(v * v for v in direction))
+    require(.999 <= length <= 1.001 and target_distance > 1
+            and sum(a * b for a, b in zip(look, direction)) / target_distance >= .999,
+            "Actual camera does not face the building.")
+    yaw, pitch = vector([view.get("camera_yaw"), view.get("camera_pitch")], 2, context + " actual angles")
+    yaw, pitch = math.radians(yaw), math.radians(pitch)
+    forward = (-math.sin(yaw) * math.cos(pitch), -math.sin(pitch), math.cos(yaw) * math.cos(pitch))
+    require(sum(a * b for a, b in zip(look, forward)) >= .999, "Actual camera angles and look vector differ.")
+    chunks = view.get("client_chunks")
+    require(type(chunks) is list and 1 <= len(chunks) <= 32, "Missing bounded actual client chunk-cache observations.")
+    chunks = [vector(v, 2, context + " client chunk", integral=True) for v in chunks]
+    expected_chunks = {(x, z)
+                       for x in range(math.floor(min(feet[0] - .4, min_x)) // 16,
+                                      (math.ceil(max(feet[0] + .4, max_x + 1)) - 1) // 16 + 1)
+                       for z in range(math.floor(min(feet[2] - .4, min_z)) // 16,
+                                      (math.ceil(max(feet[2] + .4, max_z + 1)) - 1) // 16 + 1)}
+    require(len(chunks) == len(set(chunks)) and set(chunks) == expected_chunks,
+            "Actual client chunks do not cover the selected building and camera corridor.")
+    samples = view.get("facade_samples")
+    expected_samples = {(min_x + width * fraction // 4 if dz else front_x, ground + h,
+                         min_z + depth * fraction // 4 if dx else front_z)
+                        for fraction in (1, 3) for h in (1 if height == 5 else 4, height - 1)}
+    require(type(samples) is list and len(samples) == 4, "Missing the four spread-out actual facade witnesses.")
+    positions = []
+    for sample in samples:
+        sample = mapping(sample, context + " facade witness")
+        positions.append(vector(sample.get("position"), 3, context + " facade block", integral=True))
+        require(sample.get("block") == "minecraft:white_concrete" and all(sample.get(k) is True
+                for k in ("client_matches", "unobstructed", "in_frustum")), "Actual facade block is missing, obscured or offscreen.")
+    require(len(set(positions)) == 4 and set(positions) == expected_samples, "Facade witness positions differ from the actual building.")
+    sections = view.get("target_sections")
+    require(type(sections) is list and 1 <= len(sections) <= 16, "Missing actual target-section draw observations.")
+    origins, completions = [], []
+    for section in sections:
+        section = mapping(section, context + " drawn target section")
+        origins.append(vector(section.get("origin"), 3, context + " target section origin", integral=True))
+        require(all(section.get(k) is True for k in ("compiled", "solid", "visible", "current_task_complete"))
+                and section.get("dirty") is False, "The actual target section did not have its current completed visible solid mesh.")
+        completions.append(integer(section.get("completion_id"), 1, 2**63 - 1, context + " actual current-task completion"))
+    require(len(completions) == len(set(completions)), "Distinct target sections reused a single native completion receipt.")
+    require(len(origins) == len(set(origins)) and set(origins) == expected_sections,
+            "The actual render-list receipt does not cover every target facade section.")
+
+
 def verify(evidence=EVIDENCE, expected=None, era="FIRST_AWAKENING"):
     require(era in ERAS, "Select one authoritative starting era.")
     evidence = Path(evidence)
@@ -168,8 +269,8 @@ def verify(evidence=EVIDENCE, expected=None, era="FIRST_AWAKENING"):
     require(type(folder) is str and 0 < len(folder) <= 128 and folder not in (".", "..")
             and not any(c in folder for c in "/\\\x00") and all(ord(c) >= 32 for c in folder),
             "Missing safe actual native save folder.")
-    require(report.get("scope") == "Actual UI-selected original world, native1000 population, real civilian generated facilities and packet menus, ordinary disk save/reopen. Test-only development gate and observer relocation/exploration; no synthetic era/history/roster/resources.",
-            "The acceptance receipt must disclose its development gate and observation-only fixture.")
+    require(report.get("scope") == "Actual UI-selected original world, native1000 population, real civilian generated facilities and packet menus, ordinary disk save/reopen. Production creation path and observer relocation/exploration; no synthetic era/history/roster/resources.",
+            "The acceptance receipt must disclose its production creation path and observation-only fixture.")
     checks = report.get("checks")
     require(type(checks) is list and len(checks) <= 250 and all(type(v) is str for v in checks)
             and set(CHECKS).issubset(checks), "Missing actual creation, native bootstrap, civilian interaction or save/reopen.")
@@ -261,7 +362,7 @@ def verify(evidence=EVIDENCE, expected=None, era="FIRST_AWAKENING"):
             "Later-era academy policy has no actual available instructor in this founding world.")
     require(not policy["licensingAvailable"] or staff_total > 0,
             "Later-era institutional policy has no actual qualified Association staff.")
-    integer(report.get("explicit_chunk_requests"), 1, 128, "selected-footprint exploration")
+    integer(report.get("explicit_chunk_requests"), 1, 128, "bounded facility-observation exploration")
     require(disk.get("ordinary_shutdown") is True and disk.get("level_dat_present") is True and disk.get("era") == era,
             "Missing actual native files after ordinary integrated-server shutdown.")
     integer(disk.get("society_file_bytes"), 1, 64 * 1024 * 1024 - 1, "actual native society file")
@@ -289,7 +390,7 @@ def verify(evidence=EVIDENCE, expected=None, era="FIRST_AWAKENING"):
     for label in ("Hunters & Gates", "Physical cities: Off", "Use for this world", "Era and progression",
                   "Founding settings", "Create New World", "Close"):
         require(label in labels, "Missing actual creation/service input: " + label)
-    require(labels.count("Original society test settings") == 2 and labels.count("Use test settings") == 2,
+    require(labels.count("Society and era settings") == 2 and labels.count("Use society settings") == 2,
             "Original era selection must survive actual apply/reopen before world creation.")
 
     shots = mapping(report.get("screenshots"), "screenshots")
@@ -342,7 +443,9 @@ def verify(evidence=EVIDENCE, expected=None, era="FIRST_AWAKENING"):
         require(shots[name + "_world"].get("facility") == facility_id
                 and shots[name + "_terminal"].get("facility") == facility_id,
                 "Native service response and actual rendered facility differ.")
+        verify_facility_view(shots[name + "_world"], facility, name + " world")
         if name == "hospital":
+            verify_facility_view(shots["hospital_rejoined"], facility, "rejoined hospital")
             require(facility.get("reopened_verified") is True and shots["hospital_rejoined"].get("facility") == facility_id,
                     "Actual civilian blocks were not checked after native save/reopen.")
     return report

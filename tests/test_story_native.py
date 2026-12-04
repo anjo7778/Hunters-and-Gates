@@ -62,6 +62,25 @@ class StoryNativeEvidenceTests(unittest.TestCase):
             self.assertIsNotNone(re.fullmatch(expression, "huntersgates:" + method))
         self.assertIsNone(re.fullmatch(expression, "unexpected_native_case"))
 
+    def test_all_three_physical_endings_are_required_in_both_profiles(self):
+        required = {"guardianjourney", "seekerjourney", "vanguardjourney"}
+        for absent in (False, True):
+            names, expression, _ = story_native.methods(without_society=absent)
+            self.assertTrue(required.issubset(names))
+            self.assertGreaterEqual(len(names), story_native.STORY_MINIMUM)
+            self.assertLessEqual(len(expression), 4096)
+        with tempfile.TemporaryDirectory() as folder:
+            root, directory = self.copy_selection(folder)
+            suite = directory / "CampaignQuestGameTests.java"
+            source = suite.read_text()
+            source, count = re.subn(r"@GameTest\([^)]*\)(\s+public static void guardianJourney)",
+                                   r"@RemovedTest\1", source, count=1)
+            self.assertEqual(1, count)
+            suite.write_text(source)
+            for absent in (False, True):
+                with self.assertRaisesRegex(ValueError, "Missing required physical campaign"):
+                    story_native.methods(root, without_society=absent)
+
     def test_absent_provider_requires_only_actual_compiled_story_suites(self):
         full, _, all_sources = story_native.methods()
         absent, expression, sources = story_native.methods(without_society=True)

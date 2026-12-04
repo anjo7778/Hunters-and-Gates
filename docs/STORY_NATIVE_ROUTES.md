@@ -159,8 +159,9 @@ labels rather than extra saved-era ordinal values.
 The reconciled main source `86bfb6838065cc5703cf5fb989d1bc70b76e7c15` contains
 those exact APIs and the existing founding owner. Its creation screen now retains
 the selected era through its local draft and the existing atomic generation/history
-transaction. The original `huntersgates.test.originalSociety` development gate
-remains in place until actual founding acceptance. New original drafts now freeze
+transaction. The ordinary creation screen offers all four eras and defaults
+to Original / First Awakening / Small (1,000), with an explicit Legacy mode.
+The same default applies when its editor is not opened. New original drafts freeze
 `EraFoundingPolicy` in the existing native generation transaction. Its saved
 values drive the native actor/guild and Civic/Life projections; the picker alone
 is not evidence that those projections have passed fresh-world acceptance.

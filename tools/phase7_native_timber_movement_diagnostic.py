@@ -1,4 +1,4 @@
-"""Bounded isolated native timber baseline; never a full acceptance substitute."""
+"""Bounded isolated native timber after diagnostic; never a full acceptance substitute."""
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -45,6 +45,7 @@ SOURCE_PATHS=[
     'addon/src/gameTest/resources/META-INF/neoforge.mods.toml',
     'addon/src/main/java/com/huntersandgates/citylife/TimberEvents.java',
     'addon/src/main/java/com/huntersandgates/society/commerce/TimberService.java',
+    'addon/src/main/java/com/huntersandgates/society/mixin/TimberIdleStrollMixin.java',
     'addon/src/main/java/com/huntersandgates/society/commerce/TimberState.java',
     'addon/src/main/java/com/huntersandgates/society/commerce/CommerceState.java',
     'addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java',
@@ -81,16 +82,16 @@ def prepare():
         'ref':os.environ['GITHUB_REF'],'files':files})
     save('selection.json',{'cases':CASES,'filter':FILTER,'selected':4,'registered':717,
         'runtime':'Original fullPackRuntime=true/cityRuntime=true; transport absent',
-        'expected_mods':EXPECTED_MODS,'baseline_property':{'huntersgates.timberMovementBaseline':'true'},
+        'expected_mods':EXPECTED_MODS,'baseline_property':{'huntersgates.timberMovementBaseline':'false'},
         'game_test_timeout_ticks':1000,'original_work_guard_ticks':950,'original_replay_ticks':100,
         'process_minutes':20,'job_minutes':30,'full_acceptance':False,
-        'scope':'Two original complete timber cases plus controlled idle-stroll and combat-preemption cases; no historical-cause claim.'})
+        'scope':'After the narrow idle-start guard: two original complete timber cases plus controlled idle-stroll and combat-preemption cases; no historical-cause claim.'})
     init=OUT/'diagnostic-init.gradle'
     init.write_text('''import groovy.json.JsonOutput
 allprojects {
     tasks.withType(JavaExec).configureEach {
         if (name == 'runGameTestServer') {
-            systemProperty 'huntersgates.timberMovementBaseline', 'true'
+            systemProperty 'huntersgates.timberMovementBaseline', 'false'
             doFirst {
                 def record = [executable: javaLauncher.get().executablePath.asFile.toString(),
                     workingDirectory: gameDirectory.get().asFile.toString(), allJvmArgs: allJvmArgs,
@@ -201,7 +202,7 @@ def collect():
         if len(observations)>256:errors.append('Movement observation bounds exceeded')
     else:errors.append('No original native server log')
     launch=load('native-java-launch.json') if (OUT/'native-java-launch.json').is_file() else {}
-    if '-Dhuntersgates.timberMovementBaseline=true' not in launch.get('allJvmArgs',[]):errors.append('Native baseline system property not authenticated')
+    if '-Dhuntersgates.timberMovementBaseline=false' not in launch.get('allJvmArgs',[]):errors.append('Native after-mode system property not authenticated')
     exit_record=load('native-exit.json') if (OUT/'native-exit.json').is_file() else None
     if exit_record is None:errors.append('No original native process exit')
     failing=[c for c in cases if c['issues']]
@@ -211,7 +212,7 @@ def collect():
         'native_cases':cases,'nonpassing_cases':failing,'actual_mods':actual_mods,'selection_witnesses':selections,
         'completion_counts':completions,'movement_observations':observations,
         'independent_semantic_review_required':True,
-        'scope':'Original before evidence only. An intended failure, a missing stimulus and an unrelated failure remain distinct; none constitutes full acceptance or proof of the historical city failure cause.'}
+        'scope':'Original after-run evidence for the narrow idle-start guard. Missing stimulus and unrelated failure remain distinct from demonstrated protection; actual native outcomes require independent semantic review and never establish full acceptance or the historical city failure cause.'}
     save('result.json',result)
     if (OUT/'native-stdout.log').is_file():
         # The complete byte-for-byte log is retained in its authenticated gzip.

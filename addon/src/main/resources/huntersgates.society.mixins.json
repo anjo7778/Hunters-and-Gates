@@ -33,6 +33,7 @@
     "CivicPlayerClearMixin",
     "CivicOperationObservationMixin",
     "CommerceEquipmentMixin",
+    "TimberIdleStrollMixin",
     "NpcArtifactGroundJumpMixin",
     "CommerceSecurityMixin",
     "CommerceSecurityRelationMixin",

@@ -1,8 +1,8 @@
-name: Phase 7 native timber movement diagnostic
+name: Phase 7 native timber movement after diagnostic
 
 on:
   push:
-    branches: ['diagnostic/phase7-timber-movement-20261203']
+    branches: ['diagnostic/phase7-timber-movement-after-20261203']
 
 permissions:
   contents: read
@@ -12,8 +12,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  native-timber-baseline:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase7-timber-movement-20261203'
+  native-timber-after:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase7-timber-movement-after-20261203'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -28,11 +28,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Freeze exact source and original full-city native launch profile
+      - name: Freeze exact after source and original full-city native launch profile
         run: python tools/phase7_native_timber_movement_diagnostic.py prepare
       - name: Prepare the original hash-pinned native dependencies
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Exercise original timber and controlled native movement before correction
+      - name: Exercise original timber and controlled native movement after the idle-start guard
         run: python tools/phase7_native_timber_movement_diagnostic.py run
       - name: Preserve complete original evidence and verify exact native selection
         if: always()

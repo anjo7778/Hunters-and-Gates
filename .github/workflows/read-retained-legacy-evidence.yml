@@ -1,0 +1,146 @@
+name: Read retained legacy failure
+on:
+  push:
+    branches: ['evidence/legacy-88998-20261204']
+    paths: ['.github/workflows/read-retained-legacy-evidence.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  retained-failure:
+    if: github.repository == 'anjo7778/Hunters-and-Gates' && github.ref == 'refs/heads/evidence/legacy-88998-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Authenticate and read the original failed artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, json, os, urllib.error, urllib.parse, urllib.request, zipfile
+          import xml.etree.ElementTree as ET
+          
+          REPOSITORY = "anjo7778/Hunters-and-Gates"
+          ARTIFACT = 15816208866
+          EXPECTED_SIZE = 33871
+          EXPECTED_SHA256 = "d8835dd724a5689ffd9ca70a97cc1ad9c1f3199979ecc709c0cf77f53c253d9a"
+          EXPECTED_HEAD = "88998fed9c189b44e495499c766c185612b13a63"
+          EXPECTED_MERGE = "96f8c28b2d83473bb9a2912013f986d301998204"
+          EXPECTED_RUN = 47275474487
+          API = "https://api.github.com/repos/" + REPOSITORY + "/actions/artifacts/" + str(ARTIFACT)
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, file_pointer, code, message, headers, new_url):
+                  return None
+          
+          opener = urllib.request.build_opener(NoRedirect)
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28",
+                     "User-Agent": "Hunters-and-Gates-retained-evidence"}
+          
+          def bounded_read(response, limit):
+              data = response.read(limit + 1)
+              if len(data) > limit:
+                  raise RuntimeError("Retained evidence exceeded its original read bound")
+              return data
+          
+          try:
+              with opener.open(urllib.request.Request(API, headers=headers), timeout=30) as response:
+                  metadata = json.loads(bounded_read(response, 1024 * 1024))
+              assert metadata["id"] == ARTIFACT
+              assert metadata["size_in_bytes"] == EXPECTED_SIZE
+              assert metadata["digest"] == "sha256:" + EXPECTED_SHA256
+              assert metadata["name"] == "currency-preserved-legacy-" + EXPECTED_MERGE
+              assert not metadata["expired"]
+              assert metadata["workflow_run"]["id"] == EXPECTED_RUN
+              assert metadata["workflow_run"]["head_sha"] == EXPECTED_HEAD
+              try:
+                  with opener.open(urllib.request.Request(API + "/zip", headers=headers), timeout=30) as response:
+                      archive = bounded_read(response, EXPECTED_SIZE)
+              except urllib.error.HTTPError as redirect:
+                  if redirect.code not in (301, 302, 303, 307, 308):
+                      raise
+                  location = redirect.headers["Location"]
+                  target = urllib.parse.urlparse(location)
+                  assert target.scheme == "https" and target.hostname and not target.username and not target.password
+                  # The API credential is never forwarded to the signed storage URL.
+                  with urllib.request.urlopen(urllib.request.Request(location), timeout=30) as response:
+                      archive = bounded_read(response, EXPECTED_SIZE)
+              assert len(archive) == EXPECTED_SIZE
+              assert hashlib.sha256(archive).hexdigest() == EXPECTED_SHA256
+          except Exception as error:
+              raise RuntimeError("Original artifact retrieval/authentication failed: " + type(error).__name__) from None
+          
+          report = {
+              "kind": "read_only_original_failed_artifact_diagnostic",
+              "acceptance": "not_claimed",
+              "source_head": EXPECTED_HEAD,
+              "tested_merge": EXPECTED_MERGE,
+              "run": EXPECTED_RUN,
+              "failed_job": 144848186785,
+              "artifact": ARTIFACT,
+              "artifact_size": len(archive),
+              "artifact_sha256": hashlib.sha256(archive).hexdigest(),
+              "native_reports": [],
+              "runtime_summary": [],
+          }
+          wanted = {
+              "installinglightmanpreservestheexistingnativewalletanditsfractionalmoney",
+              "legacyinvestigationrefundretainsescrowuntilthenativewalletcanreceiveitexactly",
+              "nativetankerusespaidwornpolearmthroughnativemelee",
+              "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+              "nativetankerusespaidwornmacethroughnativemelee",
+          }
+          with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+              members = bundle.infolist()
+              assert len(members) <= 100
+              assert len({item.filename for item in members}) == len(members)
+              assert sum(item.file_size for item in members) <= 64 * 1024 * 1024
+              report["members"] = [{"path": item.filename, "bytes": item.file_size} for item in members]
+              for item in members:
+                  if item.filename.endswith(".xml"):
+                      assert item.file_size <= 4 * 1024 * 1024
+                      raw = bundle.read(item)
+                      assert b"<!DOCTYPE" not in raw and b"<!ENTITY" not in raw
+                      root = ET.fromstring(raw)
+                      cases = root.findall(".//testcase")
+                      failures = []
+                      targeted = []
+                      for case in cases:
+                          issues = [(kind, case.find(kind)) for kind in ("failure", "error", "skipped")]
+                          issues = [(kind, node) for kind, node in issues if node is not None]
+                          if case.get("name", "").lower().split(".")[-1] in wanted:
+                              targeted.append({"name": case.get("name"), "seconds": case.get("time"),
+                                               "issues": [kind for kind, _ in issues]})
+                          for kind, node in issues:
+                              failures.append({"name": case.get("name"), "kind": kind,
+                                               "message": (node.get("message") or "")[:4096],
+                                               "text": (node.text or "")[:4096]})
+                      report["native_reports"].append({
+                          "path": item.filename, "sha256": hashlib.sha256(raw).hexdigest(),
+                          "cases": len(cases), "issue_count": len(failures),
+                          "issues": failures[:16], "issues_truncated": len(failures) > 16,
+                          "targeted_original_cases": targeted,
+                      })
+                  elif item.filename.endswith("legacy-currency-runtime.json"):
+                      assert item.file_size <= 2 * 1024 * 1024
+                      raw = bundle.read(item)
+                      data = json.loads(raw)
+                      summary = {"path": item.filename, "sha256": hashlib.sha256(raw).hexdigest(),
+                                 "top_level_keys": sorted(data)}
+                      for key in ("status", "mode", "backend", "observations", "legacy", "currency", "privateGold"):
+                          if key in data and len(json.dumps(data[key])) <= 8192:
+                              summary[key] = data[key]
+                      source = data.get("source", {})
+                      if isinstance(source, dict):
+                          summary["source_identity"] = {key: source[key] for key in
+                              ("source_commit", "git_head", "dirty_worktree", "source_tree_sha256") if key in source}
+                      report["runtime_summary"].append(summary)
+          
+          # Never replace the original failed gate or classify this extraction as a native pass.
+          print("HG_RETAINED_LEGACY_EVIDENCE_BEGIN")
+          print(json.dumps(report, indent=2))
+          print("HG_RETAINED_LEGACY_EVIDENCE_END")
+          PY

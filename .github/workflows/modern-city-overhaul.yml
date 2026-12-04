@@ -253,6 +253,10 @@ jobs:
           retention-days: 14
 
   native-country-sites:
+    strategy:
+      fail-fast: false
+      matrix:
+        society: [present, absent]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -292,15 +296,17 @@ jobs:
         working-directory: addon
         shell: bash
         run: |
-          ./gradlew --no-daemon -PcityProviderPreview=true -PcityCivilization=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :test :runCityProviderNative
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityCivilization=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :test :runCityProviderNative
           python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/city-civilization-native-result.json --world build/city-provider-native-country-sites/world --source "$GITHUB_SHA"
-          ./gradlew --no-daemon -PcityProviderPreview=true -PcityCivilization=true -PcityCivilizationReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :runCityProviderNative
+          ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityCivilization=true -PcityCivilizationReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :runCityProviderNative
           python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/city-civilization-reopen-result.json --world build/city-provider-native-country-sites/world --source "$GITHUB_SHA" --reopen
       - name: Preserve original source, saved-owner and native failure evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: native-country-sites-${{ github.sha }}
+          name: native-country-sites-${{ matrix.society }}-${{ github.sha }}
           path: |
             docs/modern-city-overhaul/vendor/cityworld-civilization/
             work/vendor-build/native-country-sites/hg-terrain-build.json

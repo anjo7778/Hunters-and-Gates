@@ -104,10 +104,33 @@ def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : 
 // so a full-runtime compilation cannot leak stale holders into a later absence
 // run (or make that run silently inherit the previous classpath).
 def cityProviderPreviewEnabled = providers.gradleProperty('cityProviderPreview').map { it.toBoolean() }.getOrElse(false)
+
+// Explicit isolated GPL terrain candidate; never replaces the ordinary locked dependency.
+def cityTerrainPath = providers.gradleProperty('cityTerrainJar').getOrNull()
+def cityTerrainHash = providers.gradleProperty('cityTerrainSha256').getOrNull()
+if ((cityTerrainPath == null) != (cityTerrainHash == null))
+    throw new GradleException('Supply both cityTerrainJar and cityTerrainSha256 for the isolated terrain trial.')
+def cityTerrainCandidate = cityTerrainPath == null ? null : file(cityTerrainPath)
+if (cityTerrainCandidate != null) {
+    if (!cityProviderPreviewEnabled || !(cityTerrainHash ==~ /[0-9a-f]{64}/) || !cityTerrainCandidate.isFile())
+        throw new GradleException('The terrain candidate requires the isolated city provider profile and its verified SHA-256.')
+    if (MessageDigest.getInstance('SHA-256').digest(cityTerrainCandidate.bytes).encodeHex().toString() != cityTerrainHash)
+        throw new GradleException('City terrain candidate integrity mismatch.')
+    def source = new JsonSlurper().parse(file('../docs/modern-city-overhaul/vendor/cityworld/source.json'))
+    if (MessageDigest.getInstance('SHA-256').digest(file('../docs/modern-city-overhaul/vendor/cityworld/terrain.patch').bytes).encodeHex().toString() != source.patch_sha256)
+        throw new GradleException('City terrain source patch does not match its manifest.')
+    new java.util.jar.JarFile(cityTerrainCandidate).withCloseable { jar ->
+        def attrs = jar.manifest.mainAttributes
+        if (attrs.getValue('Implementation-Version') != source.version ||
+                attrs.getValue('Build-Commit') != source.revision + '+hg-' + source.patch_sha256 ||
+                jar.getEntry('me/daddychurchill/CityWorld/worldgen/TellusTerrainBridge.class') == null)
+            throw new GradleException('City terrain candidate lacks the exact original/modified source identity.')
+    }
+}
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -127,6 +150,8 @@ def transportMods = allMods.findAll { it.runtimeGroup == 'transport' }
 def lostCities = allMods.find { it.projectID == 269024 }
 // Isolated development profile. This does not change pack.lock.json or a user's world.
 def providerPins = new JsonSlurper().parse(file('modern-city-dependencies.lock.json')).mods
+
+def providerFiles = providerPins.collect { pin -> cityTerrainCandidate != null && pin.modId == 'cityworld' ? cityTerrainCandidate : file(".runtime-libs/${pin.filename}") }
 def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
 if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid isolated city preview run label.')
 def cityPreviewDirectory = 'city-provider-preview' + (cityPreviewRun ? '-' + cityPreviewRun : '')
@@ -141,6 +166,10 @@ if (slr == null || epicFight == null || hunterSociety == null || slrDungeons == 
 sourceSets {
     test { java.srcDir 'src/testSupport/java' }
     gameTest {
+        if (cityTerrainCandidate != null) {
+            java.srcDir 'src/cityTerrainTest/java'
+            resources.srcDir 'src/cityTerrainTest/resources'
+        }
         java.srcDir 'src/testSupport/java'
         java.srcDir 'src/nativeTestSupport/java'
         java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)
@@ -300,6 +329,15 @@ neoForge {
             systemProperty 'huntersgates.cityProviderNative', 'true'
             systemProperty 'huntersgates.cityProviderNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
         }
+        cityTerrainNative {
+            server()
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            programArgument '--nogui'
+            gameDirectory = layout.buildDirectory.dir('city-terrain-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+            systemProperty 'huntersgates.cityTerrainNative', 'true'
+            systemProperty 'huntersgates.cityTerrainSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+        }
         gameTestServer {
             type = 'gameTestServer'
             sourceSet = sourceSets.gameTest
@@ -442,10 +480,10 @@ neoForge {
 }
 
 dependencies {
-    if (cityProviderPreviewEnabled) providerPins.each { pin -> gameTestCompileOnly files(".runtime-libs/${pin.filename}") }
-    providerPins.each { pin -> cityProviderCompileOnly files(".runtime-libs/${pin.filename}") }
-    providerPins.each { pin -> cityProviderTestCompileOnly files(".runtime-libs/${pin.filename}") }
-    if (cityProviderPreviewEnabled) providerPins.each { pin -> localRuntime files(".runtime-libs/${pin.filename}") }
+    if (cityProviderPreviewEnabled) gameTestCompileOnly files(providerFiles)
+    cityProviderCompileOnly files(providerFiles)
+    cityProviderTestCompileOnly files(providerFiles)
+    if (cityProviderPreviewEnabled) localRuntime files(providerFiles)
     compileOnly files(".runtime-libs/${slr.filename}")
     compileOnly files(".runtime-libs/${epicFight.filename}")
     compileOnly files(".runtime-libs/${hunterSociety.filename}")
@@ -1257,3 +1295,18 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
     }
 }
 tasks.named('runCityProviderNative').configure { dependsOn prepareCityProviderNative, verifyGameTestRuntimeIsolation }
+
+
+def prepareCityTerrainNative = tasks.register('prepareCityTerrainNative') {
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')
+    doLast {
+        if (cityTerrainCandidate == null) throw new GradleException('The combined terrain trial requires its explicit source-verified candidate.')
+        def directory = layout.buildDirectory.dir('city-terrain-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+        if (new File(directory, 'world').exists()) throw new GradleException('Preserve the existing combined-world trial; choose another cityPreviewRun.')
+        directory.mkdirs()
+        new File(directory, 'city-terrain-native.marker').text = 'ISOLATED COMBINED TERRAIN TEST; NOT A PLAYER WORLD\n'
+        new File(directory, 'eula.txt').text = 'eula=true\n'
+        new File(directory, 'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-seed=9\nlevel-type=huntersgates:modern_city_terrain_trial\nview-distance=2\nsimulation-distance=3\nmax-tick-time=180000\n'
+    }
+}
+tasks.named('runCityTerrainNative').configure { dependsOn prepareCityTerrainNative, verifyGameTestRuntimeIsolation }

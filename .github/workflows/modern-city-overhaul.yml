@@ -98,3 +98,58 @@ jobs:
             addon/build/city-provider-preview/logs/
             addon/build/city-provider-preview/crash-reports/
           retention-days: 14
+  combined-terrain-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch the exact original GPL source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Sablednah/CityWorld-ReForged
+          ref: 96353dc12247ed15cefcc4385f59e9b03e29149c
+          path: work/vendor-research/cityworld
+          persist-credentials: false
+      - name: Verify original runtime dependencies
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+      - name: Rebuild the exact isolated terrain source
+        id: terrain
+        run: |
+          python tools/build_cityworld_terrain.py --checkout work/vendor-research/cityworld --output work/vendor-build/cityworld-ci --tellus addon/.runtime-libs/Tellus-neoforge-1.21.1-0.8.4.jar --build
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          data=json.loads(Path('work/vendor-build/cityworld-ci/hg-terrain-build.json').read_text())
+          assert data['status']=='BUILT_NOT_GAMEPLAY_VERIFIED'
+          with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as output:
+              output.write('jar='+data['jar']+'\nsha256='+data['jar_sha256']+'\n')
+          PY
+      - name: Generate actual combined geographic terrain and city blocks
+        working-directory: addon
+        run: ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true "-PcityTerrainJar=${{ steps.terrain.outputs.jar }}" "-PcityTerrainSha256=${{ steps.terrain.outputs.sha256 }}" :runCityTerrainNative
+      - name: Independently verify native geographic spawn, physical roads and rural terrain
+        run: python tools/verify_city_terrain_native.py addon/build/city-terrain-native/city-terrain-native-result.json --source "$GITHUB_SHA"
+      - name: Preserve original source identities and native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: combined-terrain-native-${{ github.sha }}
+          path: |
+            docs/modern-city-overhaul/vendor/cityworld/
+            work/vendor-build/cityworld-ci/hg-terrain-build.json
+            work/vendor-build/cityworld-ci/hg-terrain-build.log
+            addon/build/city-terrain-native/city-terrain-native-result.json
+            addon/build/city-terrain-native/logs/
+            addon/build/city-terrain-native/crash-reports/
+          retention-days: 14

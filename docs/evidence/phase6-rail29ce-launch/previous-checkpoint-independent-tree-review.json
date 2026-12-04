@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "independent_evidence_only_full_tree_and_reporting_review",
+  "verdict": "CLEAR",
+  "reviewer": "phase6_ci_audit",
+  "commit": "d801d483dceb9abdab8724b65af404b5c1e47a65",
+  "tree": "83aa5777696fde7340e5d48f3911df3b3edc68fd",
+  "parent": "b8540cfc1afca98a9dc59895cac1909f2acf8fbb",
+  "base_tree": "9620bb3466c4bb9409b8d37e3856a2495e9dd1e8",
+  "candidate_leaves": 7081,
+  "base_leaves": 6980,
+  "added_leaves": 101,
+  "replaced": 0,
+  "removed": 0,
+  "base_git_trees_reencoded": 890,
+  "candidate_git_trees_reencoded": 896,
+  "planned_inventory_sha1": "87f80b1bdb780581e83cc7eaf8d56b7ef3e71a84",
+  "plan_sha256": "1b4aac15d602beec0ea9df5886acd7758d2c96c4519ff1f2a394c85bce767252",
+  "all_new_paths_under_docs_evidence": true,
+  "source_and_workflows_preserved": true,
+  "workflow_count": 19,
+  "reviewed_reporting": [
+    {
+      "path": "docs/evidence/phase6-rail0f-terminal-and-site7b-review/README.md",
+      "blob": "da5ed15f8a857762ff534af5d062549278b7ca41"
+    },
+    {
+      "path": "docs/evidence/phase6-rail0f-terminal-and-site7b-review/rail0f-root-byte-review.json",
+      "blob": "047301f0ac678729ccf223c26e9f315490c97d94"
+    },
+    {
+      "path": "docs/evidence/phase6-rail0f-terminal-and-site7b-review/site7b06-root-byte-review.json",
+      "blob": "77217447eea8d70ec41d8911366fbe4af1f167e3"
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/README.md",
+      "blob": "c3a807611dab74da62eabe3e53f4fb69796d4dc8"
+    }
+  ],
+  "original_bundle_maps": [
+    {
+      "kind": "rail0f_failure",
+      "map_blob": "fd897c1bdf76121d6fbdb9f18ea7655f9fc54913",
+      "entries": 24,
+      "every_path_mode_type_blob_matches_candidate": true
+    },
+    {
+      "kind": "site7b_success",
+      "map_blob": "265fc81a638a31b37fdadbdcf0e03562777e19af",
+      "entries": 25,
+      "every_path_mode_type_blob_matches_candidate": true
+    }
+  ],
+  "reporting_findings": [
+    "Canonical integration60b remains unqualified with exactly19 successful and2 failed required jobs; diagnostic results are not promoted to another source.",
+    "Rail0f preserves actual runtime failure and hosted/unchanged local strict failure despite successful command process return. Its complete74-event trace establishes the grouped refusal, disembark and actual Exit/native clear, without selecting an unobserved false guard operand.",
+    "Both successful TRAIN comparator records remain partial observations within the failed complete rail report; no whole-journey acceptance is claimed.",
+    "Site7b is clearly limited to its own complete client workflow and three unchanged hosted/local strict results. Selected/rejected site coordinates were not emitted and are not inferred as measured facts; natural portal entry remains unclaimed.",
+    "Lossless report/log streams and compact representative frames are distinguished from original ZIPs/remaining PNGs retained in Actions/local custody. The source-specific original expiry/availability is not extended by this evidence tree.",
+    "Release/activation work remains pending. The documented release expansion is12 native execution jobs plus1 separate publisher."
+  ],
+  "method": [
+    "Fetched actual candidate Git commit and both complete nontruncated recursive Git trees independently.",
+    "Reencoded all890 base and896 candidate Git tree objects, including Git byte ordering, modes, names, raw SHA-1 object IDs and headers; every directory and root matched.",
+    "Compared all6980 prior leaf identities exactly and matched every101 addition to the prepared plan. Reproduced a canonical full7081-leaf inventory digest equal to the complete planned inventory.",
+    "Independently fetched and Git-hash verified four reporting blobs and both exact original-bundle mappings. All49 mapped original bundle entries are present unchanged."
+  ],
+  "limits": [
+    "Evidence-only structural/reporting review. No ref/index/source/workflow change, native execution, rerun, release or acceptance promotion.",
+    "This review does not repeat the site owner's original archive/CRC/image/verifier work; those source-bound original receipts and root byte review are preserved with distinct attribution.",
+    "The compiled admission observation source is reviewed separately and is not approved or launched by this checkpoint receipt."
+  ]
+}

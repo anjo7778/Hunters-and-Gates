@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "independent_exact_rail_approach_wrapper_review",
+  "verdict": "clear",
+  "path": ".github/workflows/phase6-rail-approach-diagnostic.yml",
+  "branch": "diagnostic/phase6-rail-approach-20261204",
+  "candidate": {
+    "git_blob": "f797d7071b68d6e9b8cb3f8aff03ac815eaac511",
+    "bytes": 2180
+  },
+  "baseline": "32a84591206d379bc25be45e0dc71d1eda95470a",
+  "canonical_workflow": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+  "checks": [
+    "Both remote wrapper blob bytes independently fetched and Git-hash verified.",
+    "Reversing only workflow display name and the exact push-branch value reproduces every baseline byte.",
+    "Complete job suffix is unchanged from the reviewed protocol wrapper.",
+    "Removing only the unchanged dedicated runtime JAVA_TOOL_OPTIONS env reproduces the exact1936-byte canonical rendered-journeys job, including final blank line."
+  ],
+  "preserved": {
+    "contents_permission": "read",
+    "jobs": 1,
+    "steps": 9,
+    "job_minutes": 90,
+    "command_minutes": 78,
+    "fixture_minutes": 75,
+    "full_original_runtime_command": true,
+    "strict_verifier": true,
+    "always_collector_and_artifact": true,
+    "pinned_actions": true,
+    "passive_observer_property": "huntersgates.railProtocolObservation=true"
+  },
+  "scope": "Static wrapper peer only. No source correction, compilation/native pass, complete candidate tree, ref creation, launch or retry is approved or performed by this receipt."
+}

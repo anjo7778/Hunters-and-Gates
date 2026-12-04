@@ -169,6 +169,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         int groundMaxNodes,groundMaxEdges,groundMaxProbes,groundMaxWaypoints;
         double groundMaxSegment,groundMaxRise,groundMaxDrop,groundMaxFinderDisplacement;
         boolean groundRecoveryRequired,altarGroundLogged;
+        GroundRecoveryObservation groundRecoveryObservation;
+        java.util.Map<String,Object> firstGroundRecoveryRejection=java.util.Map.of(),lastGroundRecoveryRejection=java.util.Map.of();
+        int groundRecoveryAttempts,groundRecoveryRejections,groundRecoveryObservationErrors;
+        static final int GROUND_RECOVERY_SAMPLE_LIMIT=2,GROUND_RECOVERY_FACE_LIMIT=8,GROUND_RECOVERY_BYTES=6144;
+        static final class GroundRecoveryObservation {
+            final java.util.Map<String,Object> facts=new LinkedHashMap<>();
+            final java.util.Map<String,Integer> guards=new LinkedHashMap<>();
+            final List<java.util.Map<String,Object>> supports=new ArrayList<>(),descents=new ArrayList<>();
+            java.util.Map<String,Object> firstFailure=java.util.Map.of(),lastFailure=java.util.Map.of(),pickables=java.util.Map.of(),blockFaces=java.util.Map.of();
+            int supportQueries,descentCandidates;boolean blockQueryUsed;
+        }
         record GroundSupport(Vec3 point,net.minecraft.world.phys.AABB shape){}
         record GroundNode(GroundSupport support,GroundNode parent,int length){}
         static final class GroundSearch {
@@ -225,6 +236,28 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         NpcEntrantCombatObservation entrantCombatObservation;
         NpcNativeSpawnProvenanceObservation.Scope spawnProvenance;
         long lastEntrantAttack=-1;
+        EntrantApproachObservation entrantApproachObservation;
+        int entrantApproachCalls,entrantApproachCompleted,entrantApproachAborted,entrantApproachFailed,entrantApproachSelected,entrantApproachObservationErrors;
+        boolean entrantApproachLogged;
+        final java.util.Map<String,Integer> entrantApproachCounts=emptyEntrantApproachCounts(),entrantApproachFalseGuards=emptyEntrantApproachFalseGuards();
+        java.util.Map<String,Object> firstEntrantApproachFailure=java.util.Map.of(),lastEntrantApproachFailure=java.util.Map.of();
+        static final class EntrantApproachObservation {
+            final java.util.Map<String,Object> facts=new LinkedHashMap<>();
+            final java.util.Map<String,Integer> counts=emptyEntrantApproachCounts(),falseGuards=emptyEntrantApproachFalseGuards();
+            java.util.Map<String,Object> candidate,volume,firstRejected=java.util.Map.of(),lastRejected=java.util.Map.of(),firstBlockedClip=java.util.Map.of();
+            java.util.Map<String,Integer> volumeChecks;String volumeScope;int candidates;boolean completed;
+        }
+        static java.util.Map<String,Integer> emptyEntrantApproachCounts(){
+            var values=new LinkedHashMap<String,Integer>();
+            for(var key:List.of("outside_native_reach","endpoint_volume_refused","full_sweep_refused","native_clip_blocked","eligible"))values.put(key,0);
+            return values;
+        }
+        static java.util.Map<String,Integer> emptyEntrantApproachFalseGuards(){
+            var values=new LinkedHashMap<String,Integer>();
+            for(var scope:List.of("endpoint","sweep"))for(var guard:List.of("room_min","room_max","core_clear","entities_loaded","entity_ticking","no_collision"))
+                values.put(scope+"."+guard,0);
+            return values;
+        }
         List<Portal12Entity> custodyPortalSample=List.of();
         net.minecraft.world.phys.AABB custodyPortalQueryBounds;
         Vec3 custodyNavigationNext;
@@ -505,16 +538,18 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         boolean clearAltarVolume(Entity moving,net.minecraft.world.phys.AABB volume){
             var min=BlockPos.containing(volume.minX,volume.minY,volume.minZ);
             var max=BlockPos.containing(Math.nextDown(volume.maxX),Math.nextDown(volume.maxY),Math.nextDown(volume.maxZ));
-            if(!lair.bounds().contains(min)||!lair.bounds().contains(max))return false;
+            if(!observeGroundRecoveryGuard("body_room_min",volume,0,lair.bounds().contains(min))
+                    ||!observeGroundRecoveryGuard("body_room_max",volume,0,lair.bounds().contains(max)))return false;
             for(int x=min.getX()>>4;x<=max.getX()>>4;x++)for(int z=min.getZ()>>4;z<=max.getZ()>>4;z++)
-                if(!dungeon.areEntitiesLoaded(ChunkPos.asLong(x,z))
-                        ||!dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4)))return false;
-            return dungeon.noCollision(moving,volume);
+                if(!observeGroundRecoveryGuard("body_entities_loaded",volume,ChunkPos.asLong(x,z),dungeon.areEntitiesLoaded(ChunkPos.asLong(x,z)))
+                        ||!observeGroundRecoveryGuard("body_entity_ticking",volume,ChunkPos.asLong(x,z),dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4))))return false;
+            return observeGroundRecoveryCollision(moving,volume,dungeon.noCollision(moving,volume));
         }
         boolean clearAltarPlayerPoint(net.minecraft.world.phys.AABB volume,Entity originalAltar){
             if(!clearAltarVolume(hunter.player,volume))return false;
-            return dungeon.getEntities(hunter.player,volume,other->other!=originalAltar&&!other.isSpectator()
-                &&other.isPickable()&&other.getBoundingBox().intersects(volume)).isEmpty();
+            var overlaps=dungeon.getEntities(hunter.player,volume,other->other!=originalAltar&&!other.isSpectator()
+                &&other.isPickable()&&other.getBoundingBox().intersects(volume));
+            return observeGroundRecoveryPickables(volume,overlaps);
         }
         Vec3 altarAim(Entity altar,Vec3 eyes,boolean center){
             var bounds=altar.getBoundingBox();
@@ -665,10 +700,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         boolean altarGroundProbeReady(net.minecraft.world.phys.AABB volume){
             var min=BlockPos.containing(volume.minX,volume.minY,volume.minZ);
             var max=BlockPos.containing(Math.nextDown(volume.maxX),Math.nextDown(volume.maxY),Math.nextDown(volume.maxZ));
-            if(!lair.bounds().contains(min)||!lair.bounds().contains(max))return false;
+            if(!observeGroundRecoveryGuard("support_room_min",volume,0,lair.bounds().contains(min))
+                    ||!observeGroundRecoveryGuard("support_room_max",volume,0,lair.bounds().contains(max)))return false;
             for(int x=min.getX()>>4;x<=max.getX()>>4;x++)for(int z=min.getZ()>>4;z<=max.getZ()>>4;z++)
-                if(!dungeon.areEntitiesLoaded(ChunkPos.asLong(x,z))
-                        ||!dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4)))return false;
+                if(!observeGroundRecoveryGuard("support_entities_loaded",volume,ChunkPos.asLong(x,z),dungeon.areEntitiesLoaded(ChunkPos.asLong(x,z)))
+                        ||!observeGroundRecoveryGuard("support_entity_ticking",volume,ChunkPos.asLong(x,z),dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4))))return false;
             return true;
         }
         List<GroundSupport> altarGroundSupports(double x,double z,double minimum,double maximum,GroundSearch search){
@@ -678,21 +714,21 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             // the original room; an optional lower step must not reject its floor.
             double lower=Math.max(minimum-ALTAR_SUPPORT_EPS,lair.bounds().min().getY());
             double upper=Math.min(maximum+ALTAR_SUPPORT_EPS,lair.bounds().max().getY()+1.0);
-            if(lower>=upper)return List.of();
+            if(lower>=upper)return observeGroundRecoverySupports(minimum,maximum,null,"empty_room_intersection",0,List.of());
             var probe=new net.minecraft.world.phys.AABB(box.minX+ALTAR_SUPPORT_EPS,lower,box.minZ+ALTAR_SUPPORT_EPS,
                 box.maxX-ALTAR_SUPPORT_EPS,upper,box.maxZ-ALTAR_SUPPORT_EPS);
-            if(!altarGroundProbeReady(probe))return List.of();
+            if(!altarGroundProbeReady(probe))return observeGroundRecoverySupports(minimum,maximum,probe,"original_readiness_refused",0,List.of());
             var levels=new java.util.TreeMap<Double,GroundSupport>(java.util.Comparator.reverseOrder());int faces=0;
             for(var shape:dungeon.getBlockCollisions(hunter.player,probe))for(var part:shape.toAabbs()){
-                if(++faces>ALTAR_ROUTE_FACES){if(search!=null)search.limited=true;return List.of();}
+                if(++faces>ALTAR_ROUTE_FACES){if(search!=null)search.limited=true;return observeGroundRecoverySupports(minimum,maximum,probe,"original_face_cap",faces,List.of());}
                 if(search!=null)search.faces++;
                 double top=part.maxY;
                 if(top<minimum-ALTAR_SUPPORT_EPS||top>maximum+ALTAR_SUPPORT_EPS||top<lower||top>upper
                         ||part.maxX<=probe.minX||part.minX>=probe.maxX||part.maxZ<=probe.minZ||part.minZ>=probe.maxZ)continue;
                 levels.putIfAbsent(top,new GroundSupport(new Vec3(x,top,z),part));
-                if(levels.size()>ALTAR_ROUTE_LEVELS){if(search!=null)search.limited=true;return List.of();}
+                if(levels.size()>ALTAR_ROUTE_LEVELS){if(search!=null)search.limited=true;return observeGroundRecoverySupports(minimum,maximum,probe,"original_level_cap",faces,List.of());}
             }
-            return List.copyOf(levels.values());
+            return observeGroundRecoverySupports(minimum,maximum,probe,"returned",faces,List.copyOf(levels.values()));
         }
         GroundSupport altarGroundSupport(Vec3 point){
             for(var support:altarGroundSupports(point.x,point.z,point.y,point.y,null))
@@ -792,18 +828,27 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             groundInvalidations++;altarGroundTransition=null;altarGroundPath.clear();groundRecoveryRequired=true;altarGroundWait(reason,now);
         }
         boolean recoverAltarGroundStart(long now,String kind)throws Exception{
-            var from=hunter.player.position();
-            if(altarGroundSupport(from)!=null&&clearAltarPlayerPoint(altarGroundBox(from),null)){groundRecoveryRequired=false;return true;}
-            // A listener-teleported test player is not assumed to settle through gravity.
-            // This is an explicit, downward-only, collision-qualified projection.
-            for(var support:altarGroundSupports(from.x,from.z,from.y-1,from.y,null)){
-                var to=support.point();double descent=from.y-to.y;
-                if(descent<=ALTAR_SUPPORT_EPS||descent>1+ALTAR_SUPPORT_EPS||!clearAltarGroundSegment(from,to))continue;
-                altarGroundTransition=new GroundTransition(++groundTransitionSequence,groundPlans,from,to,
-                    hunter.player.maxUpStep(),List.of(to),kind);
-                advanceAltarGroundTransition(now);return false;
-            }
-            groundRecoveryRequired=true;altarGroundWait("no_clear_supported_descent_within_one_metre",now);return false;
+            beginGroundRecoveryObservation(now,kind);
+            try{
+                var from=hunter.player.position();
+                if(altarGroundSupport(from)!=null&&clearAltarPlayerPoint(altarGroundBox(from),null)){groundRecoveryRequired=false;return true;}
+                // A listener-teleported test player is not assumed to settle through gravity.
+                // This is an explicit, downward-only, collision-qualified projection.
+                for(var support:altarGroundSupports(from.x,from.z,from.y-1,from.y,null)){
+                    var to=support.point();double descent=from.y-to.y;
+                    if(descent<=ALTAR_SUPPORT_EPS||descent>1+ALTAR_SUPPORT_EPS){
+                        observeGroundRecoveryDescent(to,descent,"original_downward_limit_refused");continue;
+                    }
+                    boolean clear=clearAltarGroundSegment(from,to);
+                    observeGroundRecoveryDescent(to,descent,clear?"original_sweep_clear":"original_sweep_refused");
+                    if(!clear)continue;
+                    altarGroundTransition=new GroundTransition(++groundTransitionSequence,groundPlans,from,to,
+                        hunter.player.maxUpStep(),List.of(to),kind);
+                    advanceAltarGroundTransition(now);return false;
+                }
+                groundRecoveryRequired=true;altarGroundWait("no_clear_supported_descent_within_one_metre",now);
+                retainGroundRecoveryRejection();return false;
+            }finally{groundRecoveryObservation=null;}
         }
         void advanceAltarGroundTransition(long now)throws Exception{
             var step=altarGroundTransition;if(step==null||lastNavigationTick==now)return;
@@ -874,6 +919,110 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             altarGroundTransition=new GroundTransition(++groundTransitionSequence,groundPlans,from,destination.point(),maxUpStep,segments,"standing_edge");
             advanceAltarGroundTransition(now);
         }
+        void beginGroundRecoveryObservation(long now,String kind){
+            groundRecoveryAttempts++;
+            try{
+                var row=new GroundRecoveryObservation();row.facts.put("attempt",groundRecoveryAttempts);
+                row.facts.put("game_time",now);row.facts.put("combat_elapsed_ticks",now-stageTick);row.facts.put("kind",kind);
+                row.facts.put("player",coordinates(hunter.player.position()));row.facts.put("player_bounds",boxCoordinates(hunter.player.getBoundingBox()));
+                row.facts.put("pending_transition",altarGroundTransition!=null);row.facts.put("invalidations",groundInvalidations);
+                row.facts.put("transitions_started",groundTransitionSequence);row.facts.put("completed_transitions",groundCompletedTransitions);
+                row.facts.put("recovery_required_on_entry",groundRecoveryRequired);groundRecoveryObservation=row;
+            }catch(Exception failure){groundRecoveryObservationErrors++;groundRecoveryObservation=null;}
+        }
+        boolean observeGroundRecoveryGuard(String guard,net.minecraft.world.phys.AABB volume,long chunk,boolean result){
+            var row=groundRecoveryObservation;
+            if(row!=null)try{
+                row.guards.merge(guard+":"+result,1,Integer::sum);
+                if(!result){
+                    var facts=new LinkedHashMap<String,Object>();facts.put("guard",guard);facts.put("original_return",false);
+                    facts.put("volume",boxCoordinates(volume));if(guard.contains("loaded")||guard.contains("ticking"))facts.put("chunk",chunk);
+                    if(row.firstFailure.isEmpty())row.firstFailure=facts;row.lastFailure=facts;
+                }
+            }catch(Exception failure){groundRecoveryObservationErrors++;}
+            return result;
+        }
+        boolean observeGroundRecoveryCollision(Entity moving,net.minecraft.world.phys.AABB volume,boolean result){
+            observeGroundRecoveryGuard("native_no_collision",volume,0,result);
+            var row=groundRecoveryObservation;
+            if(row!=null&&!result&&!row.blockQueryUsed)try{
+                row.blockQueryUsed=true;var samples=new ArrayList<List<Double>>();int seen=0;boolean complete=true;
+                // One extra read-only shape enumeration on the first original collision
+                // refusal per attempt. It is diagnostic, never used by a movement guard.
+                outer:for(var shape:dungeon.getBlockCollisions(moving,volume))for(var part:shape.toAabbs()){
+                    if(seen==GROUND_RECOVERY_FACE_LIMIT){complete=false;break outer;}seen++;
+                    if(samples.size()<GROUND_RECOVERY_SAMPLE_LIMIT)samples.add(boxCoordinates(part));
+                }
+                row.blockFaces=java.util.Map.of("additional_read_only_query",true,"volume",boxCoordinates(volume),
+                    "faces_examined",seen,"count_complete",complete,"samples",samples,"omitted_from_examined",seen-samples.size());
+            }catch(Exception failure){groundRecoveryObservationErrors++;}
+            return result;
+        }
+        boolean observeGroundRecoveryPickables(net.minecraft.world.phys.AABB volume,List<Entity> overlaps){
+            boolean result=overlaps.isEmpty();observeGroundRecoveryGuard("original_pickable_query_empty",volume,0,result);
+            var row=groundRecoveryObservation;
+            if(row!=null&&!result)try{
+                var samples=new ArrayList<java.util.Map<String,Object>>();
+                for(var other:overlaps){if(samples.size()==GROUND_RECOVERY_SAMPLE_LIMIT)break;
+                    samples.add(java.util.Map.of("uuid",other.getStringUUID(),"type",other.getType().toString(),
+                        "bounds",boxCoordinates(other.getBoundingBox())));}
+                row.pickables=java.util.Map.of("original_query",true,"snapshot","last_nonempty_original_query","volume",boxCoordinates(volume),
+                    "total",overlaps.size(),"samples",samples,"omitted",overlaps.size()-samples.size());
+            }catch(Exception failure){groundRecoveryObservationErrors++;}
+            return result;
+        }
+        List<GroundSupport> observeGroundRecoverySupports(double minimum,double maximum,net.minecraft.world.phys.AABB probe,
+                String outcome,int faces,List<GroundSupport> result){
+            var row=groundRecoveryObservation;
+            if(row!=null)try{
+                row.supportQueries++;var samples=new ArrayList<java.util.Map<String,Object>>();
+                for(int i=0;i<result.size();i++){if(i!=0&&i!=result.size()-1)continue;var value=result.get(i);
+                    samples.add(java.util.Map.of("point",coordinates(value.point()),"shape",boxCoordinates(value.shape()),
+                        "descent_from_actual_player",hunter.player.getY()-value.point().y));}
+                var facts=new LinkedHashMap<String,Object>();facts.put("query",row.supportQueries);facts.put("minimum",minimum);facts.put("maximum",maximum);
+                facts.put("probe",probe==null?List.of():boxCoordinates(probe));facts.put("outcome",outcome);facts.put("faces_examined",faces);
+                facts.put("returned_levels",result.size());facts.put("samples",samples);facts.put("omitted_levels",result.size()-samples.size());
+                retainGroundRecoverySample(row.supports,facts);
+            }catch(Exception failure){groundRecoveryObservationErrors++;}
+            return result;
+        }
+        void observeGroundRecoveryDescent(Vec3 to,double descent,String outcome){
+            var row=groundRecoveryObservation;
+            if(row!=null)try{
+                row.descentCandidates++;retainGroundRecoverySample(row.descents,java.util.Map.of("candidate",row.descentCandidates,
+                    "to",coordinates(to),"descent",descent,"outcome",outcome));
+            }catch(Exception failure){groundRecoveryObservationErrors++;}
+        }
+        void retainGroundRecoverySample(List<java.util.Map<String,Object>> rows,java.util.Map<String,Object> facts){
+            if(rows.size()==GROUND_RECOVERY_SAMPLE_LIMIT)rows.remove(1);rows.add(facts);
+        }
+        void retainGroundRecoveryRejection(){
+            groundRecoveryRejections++;var row=groundRecoveryObservation;if(row==null)return;
+            try{
+                row.facts.put("rejection",groundRecoveryRejections);row.facts.put("outcome","no_clear_supported_descent_within_one_metre");
+                row.facts.put("original_guard_counts",row.guards);row.facts.put("first_original_false_guard",row.firstFailure);
+                row.facts.put("last_original_false_guard",row.lastFailure);row.facts.put("support_queries",row.supportQueries);
+                row.facts.put("support_samples",row.supports);row.facts.put("support_queries_omitted",row.supportQueries-row.supports.size());
+                row.facts.put("descent_candidates",row.descentCandidates);row.facts.put("descent_samples",row.descents);
+                row.facts.put("descent_candidates_omitted",row.descentCandidates-row.descents.size());
+                row.facts.put("original_pickable_overlap",row.pickables);row.facts.put("diagnostic_block_faces",row.blockFaces);
+                row.facts.put("pickable_query_evaluated",row.guards.containsKey("original_pickable_query_empty:true")
+                    ||row.guards.containsKey("original_pickable_query_empty:false"));
+                if(firstGroundRecoveryRejection.isEmpty())firstGroundRecoveryRejection=row.facts;
+                lastGroundRecoveryRejection=row.facts;
+            }catch(Exception failure){groundRecoveryObservationErrors++;}
+        }
+        java.util.Map<String,Object> boundedGroundRecovery(java.util.Map<String,Object> original){
+            if(original.isEmpty())return original;
+            var facts=new LinkedHashMap<>(original);var gson=new GsonBuilder().setPrettyPrinting().create();
+            if((gson.toJson(facts)+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8).length>GROUND_RECOVERY_BYTES){
+                facts.remove("diagnostic_block_faces");facts.remove("original_pickable_overlap");
+                facts.put("optional_collision_samples_omitted_for_byte_cap",true);
+            }
+            if((gson.toJson(facts)+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8).length>GROUND_RECOVERY_BYTES)
+                throw new IllegalStateException("bounded recovery observation exceeds "+GROUND_RECOVERY_BYTES+" bytes");
+            return facts;
+        }
         void logAltarGroundRoute(){
             if(altarGroundLogged||stage<4)return;altarGroundLogged=true;
             try{
@@ -896,6 +1045,12 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 facts.put("maximum_rise",groundMaxRise);facts.put("maximum_drop",groundMaxDrop);facts.put("maximum_finder_displacement",groundMaxFinderDisplacement);
                 facts.put("first_plan",firstGroundPlan);facts.put("last_plan",lastGroundPlan);facts.put("last_wait",lastGroundWait);
                 facts.put("pending_transition",altarGroundTransition!=null);facts.put("recovery_required",groundRecoveryRequired);
+                facts.put("recovery_attempts",groundRecoveryAttempts);facts.put("recovery_rejections",groundRecoveryRejections);
+                facts.put("recovery_observation_errors",groundRecoveryObservationErrors);
+                facts.put("recovery_observation_caps",java.util.Map.of("samples",GROUND_RECOVERY_SAMPLE_LIMIT,
+                    "diagnostic_faces_per_attempt",GROUND_RECOVERY_FACE_LIMIT,"bytes_per_rejection",GROUND_RECOVERY_BYTES));
+                facts.put("first_recovery_rejection",boundedGroundRecovery(firstGroundRecoveryRejection));
+                facts.put("last_recovery_rejection",boundedGroundRecovery(lastGroundRecoveryRejection));
                 facts.put("segments",altarGroundSegments);facts.put("omitted_segments",groundMoves-altarGroundSegments.size());
                 String text=new GsonBuilder().setPrettyPrinting().create().toJson(facts)+"\n";
                 while(text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>32768&&altarGroundSegments.size()>5){
@@ -1182,29 +1337,146 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         boolean clearEntrantVolume(net.minecraft.world.phys.AABB volume,ItemEntity drop){
             var min=BlockPos.containing(volume.minX,volume.minY,volume.minZ);
             var max=BlockPos.containing(Math.nextDown(volume.maxX),Math.nextDown(volume.maxY),Math.nextDown(volume.maxZ));
-            if(!lair.bounds().contains(min)||!lair.bounds().contains(max)
-                    ||!horizontallyClearOfOriginalCore(volume,drop.getBoundingBox()))return false;
+            if(!observeEntrantApproachGuard("room_min",0,lair.bounds().contains(min))
+                    ||!observeEntrantApproachGuard("room_max",0,lair.bounds().contains(max))
+                    ||!observeEntrantApproachGuard("core_clear",0,horizontallyClearOfOriginalCore(volume,drop.getBoundingBox())))return false;
             for(int x=min.getX()>>4;x<=max.getX()>>4;x++)for(int z=min.getZ()>>4;z<=max.getZ()>>4;z++)
-                if(!dungeon.areEntitiesLoaded(ChunkPos.asLong(x,z))
-                        ||!dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4)))return false;
-            return dungeon.noCollision(hunter.player,volume);
+                if(!observeEntrantApproachGuard("entities_loaded",ChunkPos.asLong(x,z),dungeon.areEntitiesLoaded(ChunkPos.asLong(x,z)))
+                        ||!observeEntrantApproachGuard("entity_ticking",ChunkPos.asLong(x,z),dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4))))return false;
+            return observeEntrantApproachGuard("no_collision",0,dungeon.noCollision(hunter.player,volume));
         }
-        Vec3 entrantApproach(LivingEntity target,ItemEntity drop){
+        Vec3 entrantApproach(LivingEntity target,ItemEntity drop,long now){
             var before=hunter.player.position();var bounds=target.getBoundingBox();
             double radius=Math.max(bounds.getXsize(),bounds.getZsize())*.5+hunter.player.getBbWidth()*.5+.5;
             double range=hunter.player.entityInteractionRange();var candidates=new ArrayList<Vec3>();
-            for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
-                    new Vec3(radius,0,0),new Vec3(-radius,0,0),new Vec3(0,0,radius),new Vec3(0,0,-radius),
-                    new Vec3(radius,0,radius),new Vec3(-radius,0,radius),new Vec3(radius,0,-radius),new Vec3(-radius,0,-radius))){
-                var candidate=target.position().add(offset).add(0,height,0);var delta=candidate.subtract(before);
-                var eye=candidate.add(0,hunter.player.getEyeHeight(),0);
-                if(bounds.distanceToSqr(eye)>=range*range||!clearEntrantVolume(hunter.player.getBoundingBox().move(delta),drop)
-                        ||!clearEntrantVolume(hunter.player.getBoundingBox().expandTowards(delta),drop))continue;
-                var sight=dungeon.clip(new net.minecraft.world.level.ClipContext(eye,target.getEyePosition(),
-                    net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,hunter.player));
-                if(sight.getType()==net.minecraft.world.phys.HitResult.Type.MISS)candidates.add(candidate);
-            }
-            return candidates.stream().min(java.util.Comparator.comparingDouble(value->value.distanceToSqr(before))).orElse(null);
+            beginEntrantApproachObservation(target,drop,now,before,bounds,radius,range);
+            try{
+                for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
+                        new Vec3(radius,0,0),new Vec3(-radius,0,0),new Vec3(0,0,radius),new Vec3(0,0,-radius),
+                        new Vec3(radius,0,radius),new Vec3(-radius,0,radius),new Vec3(radius,0,-radius),new Vec3(-radius,0,-radius))){
+                    var candidate=target.position().add(offset).add(0,height,0);var delta=candidate.subtract(before);
+                    var eye=candidate.add(0,hunter.player.getEyeHeight(),0);double distanceSquared=bounds.distanceToSqr(eye);
+                    boolean outside=distanceSquared>=range*range;beginEntrantApproachCandidate(candidate,eye,distanceSquared,outside);
+                    if(outside){finishEntrantApproachCandidate("outside_native_reach");continue;}
+                    if(!observedEntrantApproachVolume("endpoint",hunter.player.getBoundingBox().move(delta),drop)){
+                        finishEntrantApproachCandidate("endpoint_volume_refused");continue;
+                    }
+                    if(!observedEntrantApproachVolume("sweep",hunter.player.getBoundingBox().expandTowards(delta),drop)){
+                        finishEntrantApproachCandidate("full_sweep_refused");continue;
+                    }
+                    var targetEye=target.getEyePosition();
+                    var sight=dungeon.clip(new net.minecraft.world.level.ClipContext(eye,targetEye,
+                        net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,hunter.player));
+                    boolean visible=sight.getType()==net.minecraft.world.phys.HitResult.Type.MISS;
+                    observeEntrantApproachClip(eye,targetEye,sight);
+                    finishEntrantApproachCandidate(visible?"eligible":"native_clip_blocked");
+                    if(visible)candidates.add(candidate);
+                }
+                var selected=candidates.stream().min(java.util.Comparator.comparingDouble(value->value.distanceToSqr(before))).orElse(null);
+                finishEntrantApproachObservation(selected);return selected;
+            }finally{if(entrantApproachObservation!=null&&!entrantApproachObservation.completed)entrantApproachAborted++;entrantApproachObservation=null;}
+        }
+        void beginEntrantApproachObservation(LivingEntity target,ItemEntity drop,long now,Vec3 before,
+                net.minecraft.world.phys.AABB bounds,double radius,double range){
+            entrantApproachCalls++;
+            try{
+                var row=new EntrantApproachObservation();row.facts.put("call",entrantApproachCalls);row.facts.put("game_time",now);
+                row.facts.put("custody_elapsed_ticks",now-stageTick);row.facts.put("player",hunter.player.getStringUUID());
+                row.facts.put("target",target.getStringUUID());row.facts.put("original_drop",drop.getStringUUID());
+                row.facts.put("player_position",coordinates(before));row.facts.put("player_bounds",boxCoordinates(hunter.player.getBoundingBox()));
+                row.facts.put("player_eye_height",hunter.player.getEyeHeight());row.facts.put("target_position",coordinates(target.position()));
+                row.facts.put("target_bounds",boxCoordinates(bounds));row.facts.put("target_type",target.getType().toString());
+                row.facts.put("core_position",coordinates(drop.position()));row.facts.put("core_bounds",boxCoordinates(drop.getBoundingBox()));
+                row.facts.put("native_range",range);row.facts.put("radius",radius);entrantApproachObservation=row;
+            }catch(Exception failure){entrantApproachObservationErrors++;entrantApproachObservation=null;}
+        }
+        void beginEntrantApproachCandidate(Vec3 candidate,Vec3 eye,double distanceSquared,boolean outside){
+            var row=entrantApproachObservation;if(row==null)return;
+            try{
+                row.candidates++;row.candidate=new LinkedHashMap<>();row.candidate.put("index",row.candidates);
+                row.candidate.put("position",coordinates(candidate));row.candidate.put("eye",coordinates(eye));
+                row.candidate.put("range_distance_squared",distanceSquared);row.candidate.put("range_rejected",outside);
+                row.candidate.put("endpoint_evaluated",false);row.candidate.put("sweep_evaluated",false);row.candidate.put("clip_evaluated",false);
+            }catch(Exception failure){entrantApproachObservationErrors++;row.candidate=null;}
+        }
+        boolean observedEntrantApproachVolume(String scope,net.minecraft.world.phys.AABB volume,ItemEntity drop){
+            var row=entrantApproachObservation;
+            if(row!=null&&row.candidate!=null)try{
+                row.volume=new LinkedHashMap<>();row.volumeChecks=new LinkedHashMap<>();row.volumeScope=scope;
+                row.volume.put("volume",boxCoordinates(volume));row.volume.put("checks",row.volumeChecks);
+                row.volume.put("first_false_guard",java.util.Map.of());row.candidate.put(scope+"_evaluated",true);row.candidate.put(scope,row.volume);
+            }catch(Exception failure){entrantApproachObservationErrors++;row.volume=null;row.volumeChecks=null;row.volumeScope=null;}
+            try{
+                boolean result=clearEntrantVolume(volume,drop);
+                if(row!=null&&row.volume!=null)try{row.volume.put("original_return",result);}catch(Exception failure){entrantApproachObservationErrors++;}
+                return result;
+            }finally{if(row!=null){row.volume=null;row.volumeChecks=null;row.volumeScope=null;}}
+        }
+        boolean observeEntrantApproachGuard(String guard,long chunk,boolean result){
+            var row=entrantApproachObservation;
+            if(row!=null&&row.volume!=null&&row.volumeChecks!=null)try{
+                row.volumeChecks.merge(guard+":"+result,1,Integer::sum);
+                if(!result){row.falseGuards.merge(row.volumeScope+"."+guard,1,Integer::sum);
+                    var facts=new LinkedHashMap<String,Object>();facts.put("guard",guard);facts.put("original_return",false);
+                    if(guard.equals("entities_loaded")||guard.equals("entity_ticking"))facts.put("chunk",chunk);
+                    row.volume.put("first_false_guard",facts);}
+            }catch(Exception failure){entrantApproachObservationErrors++;}
+            return result;
+        }
+        void observeEntrantApproachClip(Vec3 from,Vec3 to,net.minecraft.world.phys.BlockHitResult hit){
+            var row=entrantApproachObservation;if(row==null||row.candidate==null)return;
+            try{
+                var block=hit.getBlockPos();row.candidate.put("clip_evaluated",true);
+                var facts=java.util.Map.of("from",coordinates(from),"to",coordinates(to),"type",hit.getType().name(),
+                    "hit",coordinates(hit.getLocation()),"block",List.of(block.getX(),block.getY(),block.getZ()),
+                    "face",hit.getDirection().name(),"inside",hit.isInside());
+                row.candidate.put("clip",facts);
+                if(hit.getType()!=net.minecraft.world.phys.HitResult.Type.MISS&&row.firstBlockedClip.isEmpty())
+                    row.firstBlockedClip=java.util.Map.of("index",row.candidates,"position",row.candidate.get("position"),"clip",facts);
+            }catch(Exception failure){entrantApproachObservationErrors++;}
+        }
+        void finishEntrantApproachCandidate(String outcome){
+            var row=entrantApproachObservation;if(row==null||row.candidate==null)return;
+            try{
+                row.counts.merge(outcome,1,Integer::sum);row.candidate.put("outcome",outcome);
+                if(!outcome.equals("eligible")){if(row.firstRejected.isEmpty())row.firstRejected=row.candidate;row.lastRejected=row.candidate;}
+            }catch(Exception failure){entrantApproachObservationErrors++;}
+        }
+        void finishEntrantApproachObservation(Vec3 selected){
+            var row=entrantApproachObservation;if(row==null)return;
+            try{
+                row.completed=true;entrantApproachCompleted++;
+                for(var entry:row.counts.entrySet())entrantApproachCounts.merge(entry.getKey(),entry.getValue(),Integer::sum);
+                for(var entry:row.falseGuards.entrySet())entrantApproachFalseGuards.merge(entry.getKey(),entry.getValue(),Integer::sum);
+                if(selected!=null){entrantApproachSelected++;return;}
+                entrantApproachFailed++;row.facts.put("failed_call",entrantApproachFailed);row.facts.put("candidate_counts",row.counts);
+                row.facts.put("false_guards",row.falseGuards);row.facts.put("first_blocked_clip",row.firstBlockedClip);
+                row.facts.put("first_rejected",row.firstRejected);row.facts.put("last_rejected",row.lastRejected);
+                if(firstEntrantApproachFailure.isEmpty())firstEntrantApproachFailure=row.facts;lastEntrantApproachFailure=row.facts;
+            }catch(Exception failure){entrantApproachObservationErrors++;}
+        }
+        void logEntrantApproachObservation(){
+            if(entrantApproachLogged||stage<4)return;entrantApproachLogged=true;
+            try{
+                var facts=new LinkedHashMap<String,Object>();facts.put("schema",1);facts.put("scope","original_native_entrant_approach");
+                String source=System.getenv("EXACT_SOURCE");if(source==null||source.isBlank())source=System.getenv("GITHUB_SHA");
+                facts.put("source_commit",source==null||source.isBlank()?"local":source);facts.put("fresh_world_run",runId.toString());
+                facts.put("diagnostic_only",true);facts.put("stage",stage);facts.put("instance",instance.id().toString());
+                facts.put("player",hunter.player.getStringUUID());facts.put("finder",raidBody.getStringUUID());
+                facts.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
+                facts.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
+                facts.put("caps",java.util.Map.of("bytes",16384,"positions_per_call",24,"failed_call_samples",2,"rejected_candidate_samples_per_call",2,
+                    "blocked_clip_samples_per_failed_call",1,"false_guard_keys",12));
+                facts.put("calls",entrantApproachCalls);facts.put("completed_calls",entrantApproachCompleted);facts.put("aborted_calls",entrantApproachAborted);
+                facts.put("no_candidate_calls",entrantApproachFailed);facts.put("selected_calls",entrantApproachSelected);
+                facts.put("candidate_counts",entrantApproachCounts);facts.put("false_guards",entrantApproachFalseGuards);
+                facts.put("observation_errors",entrantApproachObservationErrors);
+                facts.put("first_no_candidate",firstEntrantApproachFailure);facts.put("last_no_candidate",lastEntrantApproachFailure);
+                String text=new GsonBuilder().create().toJson(facts)+"\n";
+                if(text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>16384)throw new IllegalStateException("entrant approach observation exceeds16384 bytes");
+                Files.writeString(Path.of("npc-entrant-approach-observation.json"),text,java.nio.charset.StandardCharsets.UTF_8);
+                LogUtils.getLogger().info("HG_NPC_ENTRANT_APPROACH_OBSERVATION {}",new GsonBuilder().setPrettyPrinting().create().toJson(facts));
+            }catch(Exception failure){LogUtils.getLogger().warn("HG_NPC_ENTRANT_APPROACH_UNAVAILABLE {}",failure.toString());}
         }
         void assistOriginalNonbossCombat(LivingEntity target,ItemEntity drop,long now)throws Exception{
             // This is the already-qualified entrant's ordinary public-party role after
@@ -1216,7 +1488,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }
             if(!hunter.player.canInteractWithEntity(target,0)||!hunter.player.hasLineOfSight(target)
                     ||!clearEntrantVolume(hunter.player.getBoundingBox(),drop)){
-                var candidate=entrantApproach(target,drop);
+                var candidate=entrantApproach(target,drop,now);
                 if(candidate==null){entrantCombatObservation.waiting("no_safe_player_approach");return;}
                 if(lastNavigationTick==now){entrantCombatObservation.waiting("original_one_step_per_tick");return;}
                 var before=hunter.player.position();var delta=candidate.subtract(before);double distance=delta.length();
@@ -1811,7 +2083,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
-            logAltarNavigation();logAltarGroundRoute();
+            logAltarNavigation();logAltarGroundRoute();logEntrantApproachObservation();
             if(spawnProvenance!=null)spawnProvenance.close();
             if(entrantCombatObservation!=null)entrantCombatObservation.close();
             if(coreCollectionObservation!=null)coreCollectionObservation.close();

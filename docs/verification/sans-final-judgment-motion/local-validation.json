@@ -1,6 +1,6 @@
 {
-  "candidate_commit": "54f69c0c1af70921b44a67cc7634e2ab329732ae",
-  "candidate_tree": "60f6f371c3b606c149eb8fdc5da9e6df74f051e8",
+  "candidate_commit": "89dafe25efeebed406a508ae4a17e8bea526150f",
+  "candidate_tree": "32fb0394084e43997fac3a33ed1265e6fa27b233",
   "java": {
     "tests": 598,
     "failures": 0,
@@ -50,7 +50,27 @@
     "uncompressed_log_sha256": "f4f1089e06664195c9fbb86fae03b05a58bcacfafc196f6927fcdf7e4499669e"
   },
   "source_scope": "The 598 Java unit cases, 593 Python cases and 17 native cases ran before the accepted Authority documentation and installed-pack metadata merge. The native run included the final Java sources and both native fixture corrections. The metadata merge changed no Java, Python test/tool sources, ability definitions or external runtime dependency bytes. Focused metadata validation is recorded separately.",
-  "rendered": "pending",
+  "rendered": {
+    "status": "focused_passed",
+    "source_commit": "89dafe25efeebed406a508ae4a17e8bea526150f",
+    "verification_scope": "focused_gallery",
+    "gallery_selection": [
+      "sans_final_judgment"
+    ],
+    "checks": 175,
+    "rendered_frames": 1755,
+    "world_frames": 1515,
+    "total_pngs": 18,
+    "required_authority_pngs": 10,
+    "report": "rendered/result.json",
+    "report_sha256": "e9b65d8082cd303c53579a4352226933d8118bd59e257dab5112e0372e3e9603",
+    "validator": "Unchanged tools/sans_authority_evidence.py::verify_sans_authority passed; every saved PNG digest and size matches the original result.",
+    "scope": "Final Judgment focused gallery plus all four paid Authority roots, original ten required Authority captures, and complete owner/source/claim/terrain/observer cleanup. This does not run the complete client/reconnect/shader suite.",
+    "fixture": "Fully resistant target for caster pose acceptance; rendered victim throw motion and a natural progression playthrough are not claimed.",
+    "presentation_review": "All four actual command PNGs were inspected for full-body caster visibility and unobstructed arm poses. Existing native held items are visible; this is not a Sans costume preview or full Motion Lab visual parity.",
+    "launch": "Pinned task preparation and client-test compilation, then the exact generated ModDev client classpath launched without a concurrent Gradle process; 896 MiB heap, two JVM processors and two llvmpipe threads. All mods, native timing and assertion gates retained.",
+    "prior_attempts": "Earlier externally killed clients and the corrected local symlink/loader bootstrap failure are not counted as passes. Successful run observed Java exit 0."
+  },
   "limits": [
     "Focused fixtures are not a natural complete player playthrough.",
     "Synthetic earlier Authority qualification prerequisites are disclosed in the fixtures.",
@@ -71,5 +91,7 @@
       "tools/packlib.py": "8608289b1af4f7f88c4ee9fb61ea63f65c180e67917339a688d4dbb7d08ec264",
       "tests/test_pack.py": "f7a2744f3c0978c7e778ce1c805d0d507181954864d2db1ca5f5660fdffea52d"
     }
-  }
+  },
+  "native_candidate_commit": "54f69c0c1af70921b44a67cc7634e2ab329732ae",
+  "native_candidate_tree": "60f6f371c3b606c149eb8fdc5da9e6df74f051e8"
 }

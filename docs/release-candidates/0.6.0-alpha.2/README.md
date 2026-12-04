@@ -1,3 +1,7 @@
+HISTORICAL PHASE 4 DRAFT: superseded by ../0.6.0-alpha.3/.
+The independent Phase 6 alpha.2 release owns its own qualified source and pins.
+Do not activate this earlier Phase 4 proposal or retarget the alpha.2 release.
+
 # Phase 4 activation draft: 0.6.0-alpha.2
 
 This directory is inactive. Current main's selected pack definition is preserved.

@@ -907,7 +907,8 @@ public final class RenderedModernTransitJourneys {
         if(mc.player==null||mc.level==null||mc.screen!=null||leg.vehicle==0||!VehicleRidingMovement.isRiding(leg.vehicle))return false;
         var vehicle=MinecraftClientData.getInstance().vehicles.stream().filter(v->v.getId()==leg.vehicle).findFirst().orElse(null);
         if(vehicle==null)return false;
-        if(vehicle.getTransportMode()==org.mtr.core.data.TransportMode.AIRPLANE){
+        if(vehicle.getTransportMode()==org.mtr.core.data.TransportMode.AIRPLANE
+                ||vehicle.getTransportMode()==org.mtr.core.data.TransportMode.TRAIN){
             for(var pair:vehicle.getVehicleCarsAndPositions()){
                 var expected=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
                 for(var bogie:pair.right()){
@@ -917,7 +918,9 @@ public final class RenderedModernTransitJourneys {
                 // Original renderer constructor is used ONLY on this client
                 // thread. Its lighting lookup is never called by the server.
                 var original=new PositionAndRotation(expected,pair.left(),true);
-                var pure=NativeAirCarPose.read(pair.left(),pair.right(),vehicle.getReversed());
+                var pure=vehicle.getTransportMode()==org.mtr.core.data.TransportMode.AIRPLANE
+                        ?NativeAirCarPose.read(pair.left(),pair.right(),vehicle.getReversed())
+                        :NativeAirCarPose.readTrain(pair.left(),pair.right(),vehicle.getReversed());
                 for(var local:List.of(new Vec3(0,0,0),new Vec3(2,3,-14),new Vec3(-2,5,14))){
                     var nativePoint=original.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
                     require(pure.transform(local).distanceToSqr(nativePoint)<1e-10,"Lighting-free native rider pose differs from the actual renderer");
@@ -951,8 +954,8 @@ public final class RenderedModernTransitJourneys {
         double separation=p.position().distanceToSqr(new Vec3(head.x(),head.y(),head.z()));
         leg.maximumRawHeadDistance=Math.max(leg.maximumRawHeadDistance,Math.sqrt(separation));
         double distance=p.position().distanceTo(leg.previous);long elapsed=Math.max(0,now-leg.lastTick);
-        if(airMode(ride)){
-            Vec3 rider=nativeAirRiderPose(vehicle,p.getUUID());
+        if(coherentRiderSampling(ride)){
+            Vec3 rider=nativeRiderPose(vehicle,p.getUUID());
             double error=p.position().distanceTo(rider);
             leg.maximumRiderPoseError=Math.max(leg.maximumRiderPoseError,error);
             // Native client movement arrives through ordinary player packets.
@@ -962,7 +965,7 @@ public final class RenderedModernTransitJourneys {
             var decision=NativePassengerObservation.assess(error,distance,elapsed,Math.sqrt(separation),allowance);
             if(decision==NativePassengerObservation.Decision.DEFER_DELAYED_POSITION||decision==NativePassengerObservation.Decision.DEFER_SAME_NATIVE_TICK){
                 if(++leg.deferredRiderSamples==1||leg.deferredRiderSamples%40==0)
-                    LOG.info("Native air passenger sample deferred journey={} tick={} reason={} rider_error={} passenger={} native_rider={}",ride.name,now,decision,error,p.position(),rider);
+                    LOG.info("Native passenger sample deferred journey={} tick={} reason={} rider_error={} passenger={} native_rider={}",ride.name,now,decision,error,p.position(),rider);
                 return false;
             }
             require(decision!=NativePassengerObservation.Decision.INVALID,"Invalid native passenger observation");
@@ -987,15 +990,23 @@ public final class RenderedModernTransitJourneys {
 
     /** Same original non-gangway local rider coordinates and native car pose
      * used by MTR's renderer. Read-only geometry; never moves or boards a body. */
-    private static Vec3 nativeAirRiderPose(org.mtr.core.data.Vehicle vehicle,UUID identity){
+    private static boolean coherentRiderSampling(Ride ride){
+        return airMode(ride)||ride.filter.equals("RAIL")||ride.filter.equals("METRO");
+    }
+    private static Vec3 nativeRiderPose(org.mtr.core.data.Vehicle vehicle,UUID identity){
         var riders=new ArrayList<org.mtr.core.data.VehicleRidingEntity>();
         vehicle.vehicleExtraData.iterateRidingEntities(r->{if(r.uuid.equals(identity))riders.add(r);});
-        require(riders.size()==1,"Actual native air rider record is missing or duplicated");
+        require(riders.size()==1,"Actual native rider record is missing or duplicated");
         var rider=riders.getFirst();var cars=vehicle.getVehicleCarsAndPositions();
         require(rider.isOnVehicle()&&!rider.getIsOnGangway()&&cars.size()==1&&rider.getRidingCar()==0,
-                "Air continuity requires the original single-car native rider");
+                "Continuity requires the original single-car native rider");
         var pair=cars.getFirst();
-        var pose=NativeAirCarPose.read(pair.left(),pair.right(),vehicle.getReversed());
+        require(vehicle.getTransportMode()==org.mtr.core.data.TransportMode.AIRPLANE
+                        ||vehicle.getTransportMode()==org.mtr.core.data.TransportMode.TRAIN,
+                "Coherent sampling requires the original supported native transport mode");
+        var pose=vehicle.getTransportMode()==org.mtr.core.data.TransportMode.AIRPLANE
+                ?NativeAirCarPose.read(pair.left(),pair.right(),vehicle.getReversed())
+                :NativeAirCarPose.readTrain(pair.left(),pair.right(),vehicle.getReversed());
         Vec3 point=pose.transform(new Vec3(rider.getX(),rider.getY(),rider.getZ()));
         require(Double.isFinite(point.x)&&Double.isFinite(point.y)&&Double.isFinite(point.z),"Non-finite actual native rider pose");
         return point;
@@ -1176,7 +1187,7 @@ public final class RenderedModernTransitJourneys {
                 values.put("native_route",Long.toString(l.nativeRoute));
             }
             if(!l.clockPause.isEmpty())values.put("native_clock_pause_probe",l.clockPause);
-            if(airMode(ride))values.put("rider_observation",Map.of("deferred_samples",l.deferredRiderSamples,"maximum_pose_error",l.maximumRiderPoseError,
+            if(coherentRiderSampling(ride))values.put("rider_observation",Map.of("deferred_samples",l.deferredRiderSamples,"maximum_pose_error",l.maximumRiderPoseError,
                     "coherent_pose_limit",NativePassengerObservation.MAX_RIDER_POSE_ERROR,"original_jump_base",8,"original_jump_per_tick",12,
                     "native_renderer_comparisons",l.nativePoseComparisons,"maximum_compared_pitch",l.maximumComparedPitch,
                     "maximum_raw_head_distance",l.maximumRawHeadDistance));

@@ -1,0 +1,16 @@
+# The unchanged complete rendered-journey gate; no shortened scene or acceptance substitute.
+name: Food and Credits original train continuity diagnostic
+on:
+  push:
+    branches:
+      - diagnostic/food-credits-train-continuity-20261204
+permissions:
+  contents: read
+concurrency:
+  group: food-credits-train-continuity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  original-complete-journeys:
+    uses: ./.github/workflows/modern-world.yml
+    with:
+      journeys_only: true

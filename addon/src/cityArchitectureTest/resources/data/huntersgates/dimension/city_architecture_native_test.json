@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "cityworld:city",
+    "made_with": 73,
+    "style": "modern",
+    "biome_source": {
+      "type": "cityworld:climate"
+    },
+    "settings": {
+      "world": {
+        "maxBuildingFloors": 16
+      },
+      "spawns": {
+        "spawnBeings": 0.0,
+        "spawnBaddies": 0.0,
+        "spawnVagrants": 0.0,
+        "spawnAnimals": 0.0,
+        "wildAnimals": false,
+        "cityAnimals": false
+      },
+      "shops": {
+        "enabled": false
+      },
+      "features": {
+        "includeSchematics": true
+      }
+    }
+  }
+}

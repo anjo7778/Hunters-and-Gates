@@ -35,6 +35,8 @@ jobs:
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
           python tools/fetch_city_provider_dependencies.py
+      - name: Verify original architecture is reproducible
+        run: python tools/build_city_architecture.py --check
       - name: Run Python regressions
         if: matrix.society == 'present'
         run: python -m unittest discover -s tests
@@ -53,6 +55,14 @@ jobs:
           WORLD=addon/build/gametest-world
           if [ "${{ matrix.society }}" = absent ]; then WORLD=addon/build/gametest-without-society; fi
           python tools/verify_roads_native.py "$WORLD" --source "$GITHUB_SHA"
+      - name: Verify actual original buildings and native upstairs navigation
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture :runCityProviderNative
+          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture/city-provider-native-result.json --source "$GITHUB_SHA" --architecture
       - name: Preserve exact native reports, including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -62,6 +72,8 @@ jobs:
             addon/build/test-results/
             addon/build/city-provider-native/city-provider-native-result.json
             addon/build/city-provider-native/logs/
+            addon/build/city-provider-native-architecture/city-provider-native-result.json
+            addon/build/city-provider-native-architecture/logs/
             addon/build/gametest-world/logs/
             addon/build/gametest-world/*results*.xml
             addon/build/gametest-world/road-evidence/
@@ -162,6 +174,10 @@ jobs:
             addon/build/city-terrain-native/crash-reports/
           retention-days: 14
   combined-terrain-rendered:
+    strategy:
+      fail-fast: false
+      matrix:
+        architecture: [false, true]
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -200,16 +216,18 @@ jobs:
           PY
       - name: Capture actual combined cities, geographic terrain and native rejoin
         working-directory: addon
-        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true "-PcityTerrainJar=${{ steps.terrain.outputs.jar }}" "-PcityTerrainSha256=${{ steps.terrain.outputs.sha256 }}" -PcityPreviewTerrain=true :runCityProviderPreview
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true "-PcityTerrainJar=${{ steps.terrain.outputs.jar }}" "-PcityTerrainSha256=${{ steps.terrain.outputs.sha256 }}" -PcityPreviewTerrain=true -PcityArchitecture=${{ matrix.architecture }} :runCityProviderPreview
       - name: Verify all four actual frames and saved-world geography
         run: |
-          python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed 9 --terrain tellus
+          ARCHITECTURE=
+          if [ "${{ matrix.architecture }}" = true ]; then ARCHITECTURE=--architecture; fi
+          python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed 9 --terrain tellus $ARCHITECTURE
           python tools/export_city_preview_world.py addon/build/city-provider-preview --output addon/build/city-tellus-dev-export --source "$GITHUB_SHA" --seed 9
       - name: Preserve original source identities and native evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: combined-terrain-rendered-${{ github.sha }}
+          name: combined-terrain-rendered-${{ matrix.architecture }}-${{ github.sha }}
           path: |
             docs/modern-city-overhaul/vendor/cityworld/
             work/vendor-build/cityworld-ci/hg-terrain-build.json

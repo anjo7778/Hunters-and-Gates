@@ -1,0 +1,61 @@
+"""Synthetic verifier contracts only; these are not native-world receipts."""
+from pathlib import Path
+import importlib.util,json,sys,tempfile,unittest
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
+import verify_city_provider_native as verifier
+
+class CityArchitectureEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.path=Path(self.temp.name)/"result.json"
+    def sample(self):
+        checks=[{"name":"unselected_native_generator_not_adopted"},
+            {"name":"native_planning_without_chunk_generation","lot":"test/lot/-131/227","district":"test/district/-14/22"},
+            {"name":"native_full_road_blocks_and_clearance","paved_columns":220,"clear_columns":150,"materials":{"roads:asphalt":320}},
+            {"name":"native_architecture_material_library_identity","provider":"7.3.1/adapter-3-architecture-1-roads-2.0.0","configuration":"a"*64}]
+        initial=[[0,64,0],[1,64,0],[2,65,0],[3,66,0],[4,67,0],[5,68,0],[6,69,0],[7,69,0]]
+        room=[[7,69,0],[8,69,1],[9,69,2],[10,69,3],[10,69,4],[10,69,5],[10,69,6],[10,69,7],[10,69,8],[10,69,9],[10,69,10]]
+        for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01"):
+            checks+=[{"name":"native_original_building_blocks_and_access_path_"+name,"schematic":name,"materials":{"minecraft:polished_andesite_stairs":20,"minecraft:light_blue_bed":12,"minecraft:barrel":6},"native_path_nodes":len(initial)+len(room),"native_initial_path":initial,"native_room_path":room,"landing_goal":[7,69,0],"goal":[10,69,10],"native_path_end":[10,69,10]},
+                     {"name":"native_villager_enters_and_reaches_upper_home_"+name,"server_ticks":100,"actor_ticks":98,"no_ai":False,"landing_arrival":[7.5,69,.5],"start":[0.5,64,0.5],"end":[10.5,69,10.5],"goal":[10,69,10]}]
+        return {"schema":1,"status":"passed","source":"expected","checks":checks}
+    def verify(self,data,architecture=True):
+        self.path.write_text(json.dumps(data),encoding="utf-8")
+        return verifier.verify(self.path,"expected",architecture)
+    def test_two_attributed_native_buildings_are_required(self):
+        self.assertEqual(8,len(self.verify(self.sample())["checks"]))
+        data=self.sample();data["checks"].pop()
+        with self.assertRaises(ValueError):self.verify(data)
+    def test_legacy_road_gate_cannot_silently_claim_architecture(self):
+        data=self.sample();data["checks"]=data["checks"][:3]
+        self.verify(data,False)
+        with self.assertRaises(ValueError):self.verify(data)
+    def test_failed_status_or_wrong_source_are_rejected(self):
+        for key,value in (("status","failed"),("source","other")):
+            data=self.sample();data[key]=value
+            with self.assertRaises(ValueError):self.verify(data)
+    def test_disabled_ai_still_body_or_no_upstairs_arrival_cannot_pass(self):
+        for key,value in (("no_ai",True),("actor_ticks",0),("end",[.5,64,.5]),("end",[10.5,66,10.5])):
+            data=self.sample();data["checks"][5][key]=value
+            with self.assertRaises(ValueError):self.verify(data)
+    def test_donor_building_or_missing_stairs_cannot_substitute(self):
+        data=self.sample();data["checks"][4]["schematic"]="another_building"
+        with self.assertRaises(ValueError):self.verify(data)
+        data=self.sample();data["checks"][6]["materials"]["minecraft:polished_andesite_stairs"]=0
+        with self.assertRaises(ValueError):self.verify(data)
+    def test_reachable_cached_path_to_another_goal_cannot_pass(self):
+        data=self.sample();data["checks"][4]["native_path_end"]=[10,64,10]
+        with self.assertRaises(ValueError):self.verify(data)
+        data=self.sample();data["checks"][5]["goal"]=[11,69,10]
+        with self.assertRaises(ValueError):self.verify(data)
+    def test_room_arrival_without_actual_upstairs_landing_is_rejected(self):
+        data=self.sample();data["checks"][5]["landing_arrival"]=[7.5,64,.5]
+        with self.assertRaises(ValueError):self.verify(data)
+        data=self.sample();data["checks"][4]["native_initial_path"][-1]=[7,64,0]
+        with self.assertRaises(ValueError):self.verify(data)
+    def test_missing_material_policy_and_duplicate_proof_are_rejected(self):
+        data=self.sample();data["checks"][3]["configuration"]=""
+        with self.assertRaises(ValueError):self.verify(data)
+        data=self.sample();data["checks"][7]=data["checks"][5]
+        with self.assertRaises(ValueError):self.verify(data)
+if __name__=="__main__":unittest.main()

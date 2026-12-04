@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:cut_sandstone",
+    "minecraft:quartz_pillar"
+  ]
+}

@@ -27,6 +27,13 @@ class CityProviderShutdownPolicyTest {
         assertEquals(512,calls.get());
         assertTrue(CityGenerationNativeBudget.limit(()->true,512).getAsBoolean());
     }
+    @Test void secondaryProviderShutdownIsAllowedWithoutAdoptingUnrelatedGenerators(){
+        assertTrue(CityGenerationHookPolicy.providerShutdown("huntersgates:cityworld","7.3.1/adapter-3-architecture-1-roads-2.0.0"));
+        assertTrue(CityGenerationHookPolicy.providerShutdown("huntersgates:cityworld","7.3.1+hg.terrain.1/adapter-2-roads-2.0.0"));
+        assertFalse(CityGenerationHookPolicy.providerShutdown("other:cityworld","7.3.1/adapter-3"));
+        assertFalse(CityGenerationHookPolicy.providerShutdown("huntersgates:cityworld","7.3.2/adapter-3"));
+        assertFalse(CityGenerationHookPolicy.providerShutdown("huntersgates:cityworld",null));
+    }
     @Test void nativeEarlyStopIsPreserved(){
         var calls=new AtomicInteger();
         var pass=CityGenerationNativeBudget.limit(()->calls.incrementAndGet()<2,512);

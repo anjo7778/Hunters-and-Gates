@@ -1,9 +1,11 @@
 """Verify the ordinary-server native provider component, not full city acceptance."""
 import argparse
 import json
+import math
+import re
 from pathlib import Path
 
-def verify(path,source=None):
+def verify(path,source=None,architecture=False):
     data=json.loads(Path(path).read_text(encoding="utf-8-sig"))
     if data.get("schema")!=1 or data.get("status")!="passed":
         raise ValueError("Native provider component did not pass: "+str(data.get("error",data.get("status"))))
@@ -11,7 +13,11 @@ def verify(path,source=None):
         raise ValueError("Native provider evidence belongs to another source")
     checks=data.get("checks",[])
     wanted={"unselected_native_generator_not_adopted","native_planning_without_chunk_generation","native_full_road_blocks_and_clearance"}
-    if len(checks)!=3 or {x.get("name") for x in checks}!=wanted:
+    if architecture:
+        wanted|={"native_architecture_material_library_identity"}
+        for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01"):
+            wanted|={"native_original_building_blocks_and_access_path_"+name,"native_villager_enters_and_reaches_upper_home_"+name}
+    if len(checks)!=len(wanted) or {x.get("name") for x in checks}!=wanted:
         raise ValueError("Missing/duplicate native provider checks")
     road=next(x for x in checks if x["name"]=="native_full_road_blocks_and_clearance")
     if not 32<=road.get("paved_columns",0)<=256 or not 32<=road.get("clear_columns",0)<=256 or not road.get("materials"):
@@ -21,9 +27,59 @@ def verify(path,source=None):
     planned=next(x for x in checks if x["name"]=="native_planning_without_chunk_generation")
     if not planned.get("lot","").endswith("/lot/-131/227") or not planned.get("district","").endswith("/district/-14/22"):
         raise ValueError("Native negative-coordinate identity is incorrect")
+    if architecture:
+        verify_architecture(checks)
     return data
 
+
+def verify_architecture(checks):
+    records={x["name"]:x for x in checks}
+    identity=records["native_architecture_material_library_identity"]
+    if "adapter-3-architecture-1" not in identity.get("provider","") or not re.fullmatch(r"[0-9a-f]{64}",identity.get("configuration","")):
+        raise ValueError("Missing actual native architecture policy identity")
+    for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01"):
+        building=records["native_original_building_blocks_and_access_path_"+name]
+        if building.get("schematic") != name:
+            raise ValueError("A different building cannot stand in for original HG architecture")
+        materials=building.get("materials",{})
+        for material_id,minimum in {"minecraft:polished_andesite_stairs":20,"minecraft:light_blue_bed":12,"minecraft:barrel":6}.items():
+            if type(materials.get(material_id)) is not int or not minimum<=materials[material_id]<=10000:
+                raise ValueError("Missing actual original furniture/stair blocks")
+        if type(building.get("native_path_nodes")) is not int or not 8<=building["native_path_nodes"]<=4096:
+            raise ValueError("Missing native navigation path")
+        if (not isinstance(building.get("goal"),list) or len(building["goal"])!=3
+                or any(type(v) is not int for v in building["goal"])
+                or building.get("native_path_end")!=building["goal"]):
+            raise ValueError("Native path endpoint is not the actual upstairs goal")
+        walk=records["native_villager_enters_and_reaches_upper_home_"+name]
+        if (walk.get("no_ai") is not False or type(walk.get("server_ticks")) is not int or not 1<=walk["server_ticks"]<=400
+                or type(walk.get("actor_ticks")) is not int or not 10<=walk["actor_ticks"]<=1000):
+            raise ValueError("Native walker did not tick with ordinary AI")
+        for field in ("start","end","goal"):
+            values=walk.get(field)
+            if not isinstance(values,list) or len(values)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in values):
+                raise ValueError("Invalid actual native walker position")
+        for key,endpoint in (("native_initial_path",building.get("landing_goal")),("native_room_path",building["goal"])):
+            route=building.get(key)
+            if (not isinstance(route,list) or not 1<=len(route)<=4096 or route[-1]!=endpoint
+                    or any(not isinstance(at,list) or len(at)!=3 or any(type(v) is not int for v in at) for at in route)):
+                raise ValueError("Missing exact native landing/room path")
+        if building["native_path_nodes"]!=len(building["native_initial_path"])+len(building["native_room_path"]):
+            raise ValueError("Native path node observations disagree")
+        landing=walk.get("landing_arrival");landing_goal=building.get("landing_goal")
+        if (not isinstance(landing,list) or len(landing)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in landing)
+                or not isinstance(landing_goal,list) or len(landing_goal)!=3 or any(type(v) is not int for v in landing_goal)
+                or landing[1]<landing_goal[1]-.1
+                or sum((a-b)**2 for a,b in zip(landing,[landing_goal[0]+.5,landing_goal[1],landing_goal[2]+.5]))>=2.25):
+            raise ValueError("Missing actual body arrival on the upstairs landing")
+        start,end,goal=(walk[x] for x in ("start","end","goal"))
+        if goal!=building["goal"]:
+            raise ValueError("Native walker and planned route have different upstairs goals")
+        if (end[1]<start[1]+4 or end[1]<goal[1]-.1 or landing[1]<start[1]+4 or sum((a-b)**2 for a,b in zip(start,end))<25
+                or sum((a-b)**2 for a,b in zip(end,[goal[0]+.5,goal[1],goal[2]+.5]))>=2.25):
+            raise ValueError("Native walker did not physically reach the upstairs goal")
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("result",type=Path);p.add_argument("--source");a=p.parse_args();d=verify(a.result,a.source)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("result",type=Path);p.add_argument("--source");p.add_argument("--architecture",action="store_true");a=p.parse_args();d=verify(a.result,a.source,a.architecture)
     print("Verified",len(d["checks"]),"real native provider component checks; full integration remains separate")
 if __name__=="__main__":main()

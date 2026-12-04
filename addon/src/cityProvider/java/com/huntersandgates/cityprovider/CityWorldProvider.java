@@ -24,7 +24,7 @@ import net.neoforged.fml.common.Mod;
 public final class CityWorldProvider implements CityGenerationProvider {
     public CityWorldProvider(){CityGenerationProviders.register(this);}
     @Override public ResourceLocation id(){return ResourceLocation.fromNamespaceAndPath("huntersgates","cityworld");}
-    @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+"/adapter-2-roads-2.0.0";}
+    @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+(architectureEnabled()?"/adapter-3-architecture-1-roads-2.0.0":"/adapter-2-roads-2.0.0");}
     @Override public boolean supports(ServerLevel level){return level.getChunkSource().getGenerator() instanceof CityWorldChunkGenerator;}
     @Override public String configurationHash(ServerLevel level){
         if(!supports(level))throw new IllegalArgumentException("Not a CityWorld level");
@@ -43,11 +43,13 @@ public final class CityWorldProvider implements CityGenerationProvider {
         }
         encoded+="\nRoads=2.0.0; surface="+com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY;
 
+        if(architectureEnabled())encoded+="\nArchitecture="+CityArchitectureIdentity.capture(level);
         if(earthSettings(encodedTree).isPresent())encoded+="\nTellus projection="+TellusOrigin.projectionMode();
         String resolved=CityWorldSettingsData.CODEC.encodeStart(JsonOps.INSTANCE,generator.resolvedSettings()).getOrThrow().toString();
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest((encoded+"\n"+resolved).getBytes(StandardCharsets.UTF_8)));}
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
     }
+    private static boolean architectureEnabled(){return net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture");}
     @Override public Optional<Origin> countryOrigin(ServerLevel level){
         if(!supports(level))return Optional.empty();
         var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);

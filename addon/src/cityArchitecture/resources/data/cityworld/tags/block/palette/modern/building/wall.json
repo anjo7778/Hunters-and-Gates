@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:white_concrete",
+    "minecraft:light_gray_concrete",
+    "minecraft:smooth_quartz"
+  ]
+}

@@ -58,6 +58,8 @@ public final class CityProviderPreview {
     private final Path output=mc.gameDirectory.toPath().resolve("provider-evidence");
     private final List<Map<String,Object>> checks=new java.util.concurrent.CopyOnWriteArrayList<>(), frames=new java.util.concurrent.CopyOnWriteArrayList<>();
     private final long started=System.nanoTime();
+    private final boolean architecture=net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture");
+    private static final java.util.Set<String> ORIGINAL_BUILDINGS=java.util.Set.of("hg_corner_apartments_01","hg_courtyard_apartments_01");
     private final boolean tellus=Boolean.getBoolean("huntersgates.cityPreviewTerrain");
     private int ruralStage;
     private boolean ruralCaptured;
@@ -175,7 +177,7 @@ public final class CityProviderPreview {
             }else if(stage==5&&capture==null){
                 var level=mc.getSingleplayerServer().overworld();
                 operation=CompletableFuture.supplyAsync(()->{
-                    var homes=CityWorldAPI.findLots(level,city,lot->lot.lotClass().contains("House")||lot.lotClass().contains("Apartment")||"Apartments".equals(lot.interior()),768,1,90_000L);
+                    var homes=CityWorldAPI.findLots(level,city,lot->architecture?lot.schematicName()!=null&&ORIGINAL_BUILDINGS.contains(lot.schematicName()):lot.lotClass().contains("House")||lot.lotClass().contains("Apartment")||"Apartments".equals(lot.interior()),768,1,90_000L);
                     if(homes.isEmpty())throw new IllegalStateException("No actual residence within the bounded preview area");
                     var house=homes.getFirst();var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),lot->lot.isRoad()&&lot.naturePercent()<.6,128,8,30_000L);
                     if(roads.isEmpty())throw new IllegalStateException("No native residential road for a clear street view");
@@ -318,14 +320,16 @@ public final class CityProviderPreview {
     }
     private void positionAtResidence(LotInfo lot){
         var level=player().serverLevel();int x=lot.chunk().getMinBlockX(),z=lot.chunk().getMinBlockZ(),y=lot.streetLevel();
+        int minX=architecture?x-16:x,maxX=architecture?x+32:x+16,minZ=architecture?z-16:z,maxZ=architecture?z+32:z+16;
         var counts=new LinkedHashMap<String,Integer>();var furnishings=new ArrayList<BlockPos>();var eyes=new ArrayList<BlockPos>();BlockPos eye=null;
         // Read the original generated room. No furnishing, carving, or block injection by this fixture.
-        for(int yy=y+1;yy<=Math.min(y+14,level.getMaxBuildHeight()-3);yy++)for(int zz=z;zz<z+16;zz++)for(int xx=x;xx<x+16;xx++){
+        for(int yy=y+1;yy<=Math.min(y+14,level.getMaxBuildHeight()-3);yy++)for(int zz=minZ;zz<maxZ;zz++)for(int xx=minX;xx<maxX;xx++){
+            if(architecture&&!CityWorldAPI.lotAtIfPlanned(level,new BlockPos(xx,y,zz)).map(value->lot.schematicName().equals(value.schematicName())).orElse(false))continue;
             var pos=new BlockPos(xx,yy,zz);var state=level.getBlockState(pos);
             String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
             if(id.contains("bed")||id.contains("chest")||id.contains("barrel")||id.contains("furnace")||id.contains("crafting_table")||id.contains("bookshelf"))
                 {counts.merge(id,1,Integer::sum);furnishings.add(pos.immutable());}
-            if(yy<=y+14&&xx>=x+3&&xx<=x+12&&zz>=z+3&&zz<=z+12&&state.isAir()&&level.getBlockState(pos.above()).isAir()
+            if(yy<=y+14&&xx>=minX+3&&xx<=maxX-4&&zz>=minZ+3&&zz<=maxZ-4&&state.isAir()&&level.getBlockState(pos.above()).isAir()
                     &&level.getBlockState(pos.below()).isSolidRender(level,pos.below()))eyes.add(pos.immutable());
         }
         eyes.sort(java.util.Comparator.<BlockPos>comparingInt(at->roomClearance(level,at)).reversed());
@@ -351,6 +355,11 @@ public final class CityProviderPreview {
         }
         if(look==null)look=chosen.add(3,player().getEyeHeight(),3);
         if(firstObservation)checks.add(Map.of("step","observed original residence furniture","blocks",furniture,"lot",lot.toString(),"eye",BlockPos.containing(chosen).toShortString()));
+        if(firstObservation&&architecture){
+            if(!ORIGINAL_BUILDINGS.contains(lot.schematicName())||furniture.getOrDefault("minecraft:light_blue_bed",0)<12)
+                throw new IllegalStateException("The architecture preview requires the actual original furnished building");
+            checks.add(Map.of("step","observed original HG architecture","schematic",lot.schematicName(),"blocks",furniture,"provider",initialBinding.version(),"configuration",initialBinding.configurationHash()));
+        }
         setView(chosen,look);
     }
     private int roomClearance(ServerLevel level,BlockPos at){
@@ -447,7 +456,7 @@ public final class CityProviderPreview {
     private synchronized void report(String status,Throwable error){
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
-            data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
+            data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",architecture?"original_1":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
             if(mc.player!=null){data.put("actual_yaw",mc.player.getYRot());data.put("actual_pitch",mc.player.getXRot());data.put("creative_flight",mc.player.getAbilities().flying);data.put("native_on_ground",mc.player.onGround());}
             if(viewTarget!=null){data.put("requested_yaw",viewYaw);data.put("requested_pitch",viewPitch);data.put("client_at_requested_view",atViewTarget());}

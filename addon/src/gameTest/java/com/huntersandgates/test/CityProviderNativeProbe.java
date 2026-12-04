@@ -42,6 +42,20 @@ public final class CityProviderNativeProbe {
     private static int phase;
     private static long started;
     private static boolean finished;
+    private static final List<ChunkPos> architectureTickets=new ArrayList<>();
+    private static net.minecraft.world.entity.npc.Villager walker;
+    private static TestHunters architectureObserver;
+    private static net.minecraft.world.phys.Vec3 walkStart;
+    private static BlockPos walkGoal,landingGoal;
+    private static net.minecraft.world.phys.Vec3 landingArrival;
+    private static int walkLeg,walkCursor,lastWalkInputTick;
+    private static List<BlockPos> walkRoute=List.of();
+    private static List<BlockPos> walkCandidates;
+    private static final List<BlockPos> observedSteps=new ArrayList<>();
+    private static Map<String,Object> architectureObservation;
+    private static int walkTicks,architectureVariant;
+    private static final List<Map<String,Object>> walkTrace=new ArrayList<>();
+    private static final List<String> ARCHITECTURE=List.of("hg_corner_apartments_01","hg_courtyard_apartments_01");
     private static final ChunkPos COLD=new ChunkPos(-131,227);
     private CityProviderNativeProbe(){}
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
@@ -54,7 +68,7 @@ public final class CityProviderNativeProbe {
             require(server.overworld().getChunkSource().getGenerator() instanceof FlatLevelSource,"Unselected native main world is the fixture's real flat generator");
             require(CityGenerationProviders.forWorld(server.overworld()).isEmpty()&&CityProviderServer.bindingFor(server.overworld()).isEmpty(),"The adapter must not adopt a flat native world");
             CHECKS.add(Map.of("name","unselected_native_generator_not_adopted"));
-            var key=ResourceKey.create(Registries.DIMENSION,ResourceLocation.fromNamespaceAndPath("huntersgates","city_provider_native_test"));
+            var key=ResourceKey.create(Registries.DIMENSION,ResourceLocation.fromNamespaceAndPath("huntersgates",Boolean.getBoolean("huntersgates.cityArchitectureProof")?"city_architecture_native_test":"city_provider_native_test"));
             city=server.getLevel(key);require(city!=null,"The ordinary native server must load its actual CityWorld dimension");
             provider=CityGenerationProviders.forWorld(city).orElseThrow();
             require(!city.hasChunk(COLD.x,COLD.z),"Metadata-only target starts unloaded");provider.peekLot(city,COLD);
@@ -93,12 +107,164 @@ public final class CityProviderNativeProbe {
                 require(materials.getOrDefault("roads:asphalt",0)>=32,"The selected city palette must physically generate native Roads asphalt");
                 var snapshot=provider.peekLot(city,chunk).orElseThrow();require(snapshot.road()&&snapshot.nativeType().equals(lot.lotClass()),"Provider snapshot must describe the actual native road");
                 CHECKS.add(Map.of("name","native_full_road_blocks_and_clearance","chunk",List.of(chunk.x,chunk.z),"paved_columns",paved,"clear_columns",clear,"materials",materials,"generation_wall_ms",(System.nanoTime()-before)/1_000_000));
-                finish(null);
+                if(Boolean.getBoolean("huntersgates.cityArchitectureProof")){
+                    require(net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture"),"Original native architecture module is required");
+                    var fingerprint=provider.configurationHash(city);
+                    require(provider.version().contains("adapter-3-architecture-1")&&fingerprint.matches("[0-9a-f]{64}"),"Actual native material/library identity is absent");
+                    CHECKS.add(Map.of("name","native_architecture_material_library_identity","provider",provider.version(),"configuration",fingerprint));
+                    pending=findOriginalArchitecture();
+                    phase=3;report("running",null);
+                }else finish(null);
+            }else if(phase==3){
+                @SuppressWarnings("unchecked") var found=(List<LotInfo>)pending.join();
+                require(!found.isEmpty(),"The native generator did not plan an original HG building within its bound");
+                prepareArchitectureWalk(found.getFirst());phase=4;report("running",null);
+            }else if(phase==4){
+                walkTicks++;
+                require(walker!=null&&walker.isAlive()&&!walker.isNoAi(),"Native walker must retain ordinary AI during real physics settlement");
+                require(walkTicks<=200,"Native walker did not settle on the actual sidewalk: ticks="+walker.tickCount+" position="+walker.position()+" entitiesLoaded="+city.areEntitiesLoaded(walker.chunkPosition().toLong())+" entityTicking="+city.isPositionEntityTicking(walker.blockPosition()));
+                if(walkTicks%20==0)com.mojang.logging.LogUtils.getLogger().info("HG_ARCHITECTURE_NATIVE_READY wait={} actorTicks={} entityLoaded={} entityTicking={} onGround={}",walkTicks,walker.tickCount,city.areEntitiesLoaded(walker.chunkPosition().toLong()),city.isPositionEntityTicking(walker.blockPosition()),walker.onGround());
+                if(walker.tickCount>=2&&walker.onGround()){
+                    startArchitecturePath();walkTicks=0;phase=5;report("running",null);
+                }
+            }else if(phase==5){
+                walkTicks++;driveNativeWalkInput();
+                if(walkTicks%20==1&&walker!=null){
+                    var current=walker.getNavigation().getPath();
+                    walkTrace.add(Map.of("tick",walkTicks,"position",walker.position().toString(),"on_ground",walker.onGround(),"velocity",walker.getDeltaMovement().toString(),"wanted_y",walker.getMoveControl().getWantedY(),"brain_goal",walker.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).map(value->value.getTarget().currentBlockPosition().toString()).orElse("none"),"path",current==null?"none":current.canReach()+" index="+current.getNextNodeIndex()+"/"+current.getNodeCount()+" target="+current.getTarget()+" end="+current.getEndNode()));
+                }
+                require(walker!=null&&walker.isAlive()&&!walker.isNoAi(),"Native building walker must remain alive with ordinary AI");
+                require(walkTicks<=400,"Directed native villager did not reach the upper home within 400 real server ticks: "+walker.position()+" goal="+walkGoal+" actorTicks="+walker.tickCount+" trace="+walkTrace);
+                if(walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkGoal))<2.25&&walker.getY()>=walkGoal.getY()-.1){
+                    if(walkLeg==0){landingArrival=walker.position();startRoomPath();walkLeg=1;report("running",null);return;}
+                    require(walker.tickCount>=10&&walker.position().distanceToSqr(walkStart)>=25,"Actual native body movement/ticks are required");
+                    CHECKS.add(Map.of("name","native_villager_enters_and_reaches_upper_home_"+ARCHITECTURE.get(architectureVariant),"server_ticks",walkTicks,"actor_ticks",walker.tickCount,"start",List.of(walkStart.x,walkStart.y,walkStart.z),"end",List.of(walker.getX(),walker.getY(),walker.getZ()),"goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()),"no_ai",walker.isNoAi(),"landing_arrival",List.of(landingArrival.x,landingArrival.y,landingArrival.z)));
+                    clearArchitectureWalk();
+                    if(++architectureVariant<ARCHITECTURE.size()){
+                        pending=findOriginalArchitecture();phase=3;report("running",null);
+                    }else finish(null);
+                }
             }
         }catch(Throwable failure){finish(failure);}
     }
+    private static CompletableFuture<List<LotInfo>> findOriginalArchitecture(){
+        String name=ARCHITECTURE.get(architectureVariant);
+        return CompletableFuture.supplyAsync(()->CityWorldAPI.findLots(city,BlockPos.ZERO,entry->name.equals(entry.schematicName()),1024,1,30_000L));
+    }
+    private static void prepareArchitectureWalk(LotInfo lot){
+        walkTicks=0;observedSteps.clear();walkTrace.clear();
+        var chunk=lot.chunk();
+        for(int z=chunk.z-1;z<=chunk.z+1;z++)for(int x=chunk.x-1;x<=chunk.x+1;x++){
+            if(!city.getForcedChunks().contains(ChunkPos.asLong(x,z))){city.setChunkForced(x,z,true);architectureTickets.add(new ChunkPos(x,z));}
+            city.getChunk(x,z,ChunkStatus.FULL,true);
+        }
+        int minX=(chunk.x-1)*16,minZ=(chunk.z-1)*16,y=lot.streetLevel();
+        var footprint=new java.util.HashSet<Long>();
+        for(int z=chunk.z-1;z<=chunk.z+1;z++)for(int x=chunk.x-1;x<=chunk.x+1;x++){
+            var at=new ChunkPos(x,z);
+            if(CityWorldAPI.lotAtIfPlanned(city,at.getMiddleBlockPosition(y)).map(value->lot.schematicName().equals(value.schematicName())).orElse(false))footprint.add(at.toLong());
+        }
+        var doors=new ArrayList<BlockPos>();var beds=new ArrayList<BlockPos>();var census=new TreeMap<String,Integer>();
+        for(int yy=y;yy<=y+17;yy++)for(int z=minZ;z<minZ+48;z++)for(int x=minX;x<minX+48;x++){
+            if(!footprint.contains(ChunkPos.asLong(x>>4,z>>4)))continue;
+            var at=new BlockPos(x,yy,z);var state=city.getBlockState(at);String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+            if(id.equals("minecraft:polished_andesite_stairs"))observedSteps.add(at);
+            if(id.equals("minecraft:polished_andesite_stairs")||id.equals("minecraft:light_blue_bed")||id.equals("minecraft:birch_door")||id.equals("minecraft:furnace")||id.equals("minecraft:barrel"))census.merge(id,1,Integer::sum);
+            if(state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock&&state.getValue(net.minecraft.world.level.block.DoorBlock.HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER&&yy<=y+2)doors.add(at);
+            if(state.getBlock() instanceof net.minecraft.world.level.block.BedBlock&&yy>=y+5)for(var direction:net.minecraft.core.Direction.Plane.HORIZONTAL){
+                var beside=at.relative(direction);if(clearStanding(beside))beds.add(beside);
+            }
+        }
+        require(census.getOrDefault("minecraft:polished_andesite_stairs",0)>=20&&census.getOrDefault("minecraft:light_blue_bed",0)>=12&&census.getOrDefault("minecraft:barrel",0)>=6&&!doors.isEmpty()&&!beds.isEmpty(),"Native original building lacks required furniture/stairs/entrance: "+census);
+        // Cafe/public and residential/stair entrances have different purposes.
+        // Choose the actual supported entry nearest the observed native lower flight
+        // before the body is spawned; never reposition an admitted actor to force a path.
+        int lowestStep=observedSteps.stream().mapToInt(BlockPos::getY).min().orElseThrow();
+        doors.sort(java.util.Comparator.comparingDouble(door->observedSteps.stream().filter(at->at.getY()==lowestStep).mapToDouble(door::distSqr).min().orElseThrow()));
+        walker=net.minecraft.world.entity.EntityType.VILLAGER.create(city);require(walker!=null,"Actual native villager factory is unavailable");
+        for(var door:doors){
+            var facing=city.getBlockState(door).getValue(net.minecraft.world.level.block.DoorBlock.FACING);
+            var start=door.relative(facing,2);if(!clearStanding(start))continue;
+            architectureObserver=TestHunters.observerInLevel(city,start);
+            walker.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(start));
+            walker.finalizeSpawn(city,city.getCurrentDifficultyAt(start),net.minecraft.world.entity.MobSpawnType.COMMAND,null);walker.setPersistenceRequired();
+            require(city.addFreshEntity(walker),"Actual native walker world admission failed");
+            walkStart=walker.position();walkCandidates=List.copyOf(beds);
+            architectureObservation=Map.of("schematic",lot.schematicName(),"materials",census,"entrance",List.of(door.getX(),door.getY(),door.getZ()));
+            return;
+        }
+        throw new IllegalStateException("No actual supported native sidewalk beside original entrance: "+lot.schematicName());
+    }
+    private static net.minecraft.world.level.pathfinder.Path exactNativePath(BlockPos goal){
+        // A directed task retires its previous navigation before planning; createPath
+        // is stateful and may otherwise return an unrelated existing cached path.
+        walker.getNavigation().stop();var path=walker.getNavigation().createPath(goal,0);
+        if(path==null||!path.canReach()||path.getEndNode()==null||!goal.equals(path.getTarget())
+                ||path.getEndNode().x!=goal.getX()||path.getEndNode().y!=goal.getY()||path.getEndNode().z!=goal.getZ())return null;
+        return path;
+    }
+    private static List<List<Integer>> pathNodes(net.minecraft.world.level.pathfinder.Path path){
+        var nodes=new ArrayList<List<Integer>>();
+        for(int i=0;i<path.getNodeCount();i++){var node=path.getNode(i);nodes.add(List.of(node.x,node.y,node.z));}
+        return List.copyOf(nodes);
+    }
+    private static void issueNativeWalk(BlockPos goal,net.minecraft.world.level.pathfinder.Path path){
+        walkGoal=goal;walkCursor=0;lastWalkInputTick=-10;
+        var route=new ArrayList<BlockPos>();for(int i=0;i<path.getNodeCount();i++){var at=path.getNode(i);route.add(new BlockPos(at.x,at.y,at.z));}
+        walkRoute=List.copyOf(route);walker.getNavigation().stop();driveNativeWalkInput();
+    }
+    /** Same ordinary Brain walk-input pattern as the native layered-road fixture.
+     * The caller supplies nearby nodes from the exact native path; no body motion,
+     * flags, activity lists, native path budget or elapsed clock is changed. */
+    private static void driveNativeWalkInput(){
+        if(walker==null||walkRoute.isEmpty())return;
+        int before=walkCursor;
+        for(int i=walkCursor;i<=Math.min(walkCursor+6,walkRoute.size()-1);i++)
+            if(walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkRoute.get(i)))<=1.5625)walkCursor=i;
+        if(before!=walkCursor||walkTicks-lastWalkInputTick>=10){
+            var next=walkRoute.get(Math.min(walkCursor+3,walkRoute.size()-1));
+            walker.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,new net.minecraft.world.entity.ai.memory.WalkTarget(next,1.0F,0));
+            lastWalkInputTick=walkTicks;
+        }
+    }
+    private static void startArchitecturePath(){
+        int upperY=walkCandidates.stream().mapToInt(BlockPos::getY).min().orElseThrow();
+        for(var stair:observedSteps){
+            var landing=stair.above();if(landing.getY()!=upperY)continue;
+            var path=exactNativePath(landing);if(path==null||path.getNodeCount()<8)continue;
+            landingGoal=landing;walkLeg=0;issueNativeWalk(landing,path);
+            var observation=new java.util.LinkedHashMap<String,Object>(architectureObservation);
+            observation.put("initial_path_nodes",path.getNodeCount());observation.put("native_initial_path",pathNodes(path));
+            observation.put("landing_goal",List.of(landing.getX(),landing.getY(),landing.getZ()));
+            observation.put("ground_settlement_actor_ticks",walker.tickCount);architectureObservation=observation;
+            return;
+        }
+        throw new IllegalStateException("No exact native route from the actual entrance to the observed upper landing: "+architectureObservation);
+    }
+    private static void startRoomPath(){
+        for(var goal:walkCandidates.stream().filter(at->at.getY()==landingGoal.getY()).sorted(java.util.Comparator.comparingDouble(at->at.distSqr(landingGoal))).toList()){
+            var path=exactNativePath(goal);if(path==null)continue;
+            issueNativeWalk(goal,path);
+            var observation=new java.util.LinkedHashMap<String,Object>(architectureObservation);
+            observation.put("name","native_original_building_blocks_and_access_path_"+ARCHITECTURE.get(architectureVariant));
+            observation.put("native_path_nodes",((Number)observation.get("initial_path_nodes")).intValue()+path.getNodeCount());
+            observation.put("native_path_end",List.of(path.getEndNode().x,path.getEndNode().y,path.getEndNode().z));
+            observation.put("native_room_path",pathNodes(path));observation.put("goal",List.of(goal.getX(),goal.getY(),goal.getZ()));CHECKS.add(Map.copyOf(observation));
+            return;
+        }
+        throw new IllegalStateException("Actual upstairs landing has no native route to an upper room: "+walker.position());
+    }
+    private static boolean clearStanding(BlockPos at){
+        return city.getBlockState(at).isAir()&&city.getBlockState(at.above()).isAir()&&!city.getBlockState(at.below()).getCollisionShape(city,at.below()).isEmpty();
+    }
+    private static void clearArchitectureWalk(){
+        if(walker!=null){walker.discard();walker=null;}
+        if(architectureObserver!=null){architectureObserver.close();architectureObserver=null;}
+        if(city!=null)for(var chunk:architectureTickets)city.setChunkForced(chunk.x,chunk.z,false);
+        architectureTickets.clear();
+    }
     private static void finish(Throwable failure){
-        finished=true;
+        finished=true;clearArchitectureWalk();
         try{
             report(failure==null?"passed":"failed",failure);
             if(failure!=null)com.mojang.logging.LogUtils.getLogger().error("HG_CITY_PROVIDER_NATIVE_FAILED",failure);

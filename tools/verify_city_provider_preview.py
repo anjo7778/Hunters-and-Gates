@@ -42,7 +42,7 @@ def verify_terrain(result):
         raise ValueError("Actual rural column observations disagree with supported count")
 
 
-def verify(root, source=None, seed=None, terrain=None):
+def verify(root, source=None, seed=None, terrain=None, architecture=False):
     root=Path(root).resolve()
     result=json.loads((root/"result.json").read_text(encoding="utf-8"))
     if result.get("schema")!=2:
@@ -77,6 +77,21 @@ def verify(root, source=None, seed=None, terrain=None):
         hashes.add(frame["sha256"])
     if len(hashes)!=len(names):
         raise ValueError("Repeated frame substituted for different scenes")
+    mode=result.get("architecture_mode","legacy")
+    if mode not in ("legacy","original_1"):
+        raise ValueError("Unknown native architecture mode")
+    if architecture and mode!="original_1":
+        raise ValueError("Original architecture was not loaded")
+    if mode=="original_1":
+        observations=[x for x in result.get("checks",[]) if x.get("step")=="observed original HG architecture"]
+        if len(observations)!=1:
+            raise ValueError("Missing/duplicate original native architecture observation")
+        observed=observations[0]
+        if (observed.get("schematic") not in ("hg_corner_apartments_01","hg_courtyard_apartments_01")
+                or "adapter-3-architecture-1" not in observed.get("provider","")
+                or type(observed.get("blocks",{}).get("minecraft:light_blue_bed")) is not int
+                or observed["blocks"]["minecraft:light_blue_bed"]<12):
+            raise ValueError("Original architecture preview lacks actual original beds or native identity")
     rooms=[x for x in result.get("checks",[]) if x.get("step")=="observed original residence furniture"]
     if len(rooms)!=1 or not rooms[0].get("blocks"):
         raise ValueError("Missing actual native furniture-block observation")
@@ -85,7 +100,7 @@ def verify(root, source=None, seed=None, terrain=None):
     return result
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);a=p.parse_args()
-    result=verify(a.evidence,a.source,a.seed,a.terrain)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);p.add_argument("--architecture",action="store_true");a=p.parse_args()
+    result=verify(a.evidence,a.source,a.seed,a.terrain,a.architecture)
     print("Verified generator PREVIEW ONLY:",len(result["frames"]),"native frames; final integration/visual acceptance still separate")
 if __name__=="__main__":main()

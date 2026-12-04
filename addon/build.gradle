@@ -104,6 +104,8 @@ def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : 
 // so a full-runtime compilation cannot leak stale holders into a later absence
 // run (or make that run silently inherit the previous classpath).
 def cityProviderPreviewEnabled = providers.gradleProperty('cityProviderPreview').map { it.toBoolean() }.getOrElse(false)
+def cityArchitectureEnabled = providers.gradleProperty('cityArchitecture').map { it.toBoolean() }.getOrElse(false)
+if (cityArchitectureEnabled && !cityProviderPreviewEnabled) throw new GradleException('Original city architecture requires the isolated city provider profile.')
 
 // Explicit isolated GPL terrain candidate; never replaces the ordinary locked dependency.
 def cityTerrainPath = providers.gradleProperty('cityTerrainJar').getOrNull()
@@ -130,7 +132,7 @@ if (cityTerrainCandidate != null) {
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -166,6 +168,7 @@ if (slr == null || epicFight == null || hunterSociety == null || slrDungeons == 
 sourceSets {
     test { java.srcDir 'src/testSupport/java' }
     gameTest {
+        if (cityArchitectureEnabled) resources.srcDir 'src/cityArchitectureTest/resources'
         if (cityTerrainCandidate != null) {
             java.srcDir 'src/cityTerrainTest/java'
             resources.srcDir 'src/cityTerrainTest/resources'
@@ -208,6 +211,10 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+    cityArchitecture {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
     cityProvider {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
@@ -231,6 +238,9 @@ sourceSets {
 
 configurations {
     localRuntime
+    cityArchitectureImplementation.extendsFrom implementation
+    cityArchitectureCompileOnly.extendsFrom compileOnly
+    cityArchitectureRuntimeOnly.extendsFrom runtimeOnly, localRuntime
     cityProviderImplementation.extendsFrom implementation
     cityProviderCompileOnly.extendsFrom compileOnly
     cityProviderRuntimeOnly.extendsFrom runtimeOnly, localRuntime
@@ -279,6 +289,7 @@ neoForge {
     version = neo_version
     addModdingDependenciesTo sourceSets.gameTest
     addModdingDependenciesTo sourceSets.cityProvider
+    addModdingDependenciesTo sourceSets.cityArchitecture
     addModdingDependenciesTo sourceSets.cityProviderTest
     addModdingDependenciesTo sourceSets.clientTest
     // Workshop persistence regressions use real Minecraft NBT and BlockPos.
@@ -291,6 +302,9 @@ neoForge {
         }
         huntersgates_test {
             sourceSet sourceSets.gameTest
+        }
+        huntersgates_city_architecture {
+            sourceSet sourceSets.cityArchitecture
         }
         huntersgates_city_provider {
             sourceSet sourceSets.cityProvider
@@ -336,6 +350,7 @@ neoForge {
             programArgument '--nogui'
             gameDirectory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             systemProperty 'huntersgates.cityProviderNative', 'true'
+            systemProperty 'huntersgates.cityArchitectureProof', cityArchitectureEnabled.toString()
             systemProperty 'huntersgates.cityProviderNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
         }
         cityTerrainNative {
@@ -484,6 +499,7 @@ neoForge {
         }
         configureEach {
             if (cityProviderPreviewEnabled) loadedMods.add(mods.huntersgates_city_provider)
+            if (cityArchitectureEnabled) loadedMods.add(mods.huntersgates_city_architecture)
             logLevel = org.slf4j.event.Level.INFO
         }
     }
@@ -1302,6 +1318,7 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
         new File(directory,'city-provider-native.marker').text = 'ISOLATED NATIVE COMPONENT TEST; NOT A PLAYER WORLD\n'
         new File(directory,'eula.txt').text = 'eula=true\n'
         new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
+        if (cityArchitectureEnabled) new File(directory,'server.properties').append('level-seed=9\n')
     }
 }
 tasks.named('runCityProviderNative').configure { dependsOn prepareCityProviderNative, verifyGameTestRuntimeIsolation }

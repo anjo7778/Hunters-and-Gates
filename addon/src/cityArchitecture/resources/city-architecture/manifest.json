@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "policy": "hg_city_architecture_1",
+  "provenance": "Original Hunters & Gates architecture; reproducible from tools/build_city_architecture.py. No donor schematic/artwork.",
+  "acceptance": "Native generation, access, rendering and save/rejoin must be verified separately. No property/business/NPC owner is granted by this library.",
+  "files": [
+    {
+      "path": "Lowrise/hg_corner_apartments_01.nbt",
+      "sha256": "e9b2fd1b02ae20c4e8d49ad546a748288230ac4a3eef2e44055ce7baf7163510",
+      "size": 47447
+    },
+    {
+      "path": "Lowrise/hg_corner_apartments_01.nbt.yml",
+      "sha256": "fdb6c895399e830c0ee1ca41613271b8724af336e9f14b8b25002c66854ea33f",
+      "size": 199
+    },
+    {
+      "path": "Midrise/hg_corner_apartments_01.nbt",
+      "sha256": "e9b2fd1b02ae20c4e8d49ad546a748288230ac4a3eef2e44055ce7baf7163510",
+      "size": 47447
+    },
+    {
+      "path": "Midrise/hg_corner_apartments_01.nbt.yml",
+      "sha256": "fdb6c895399e830c0ee1ca41613271b8724af336e9f14b8b25002c66854ea33f",
+      "size": 199
+    },
+    {
+      "path": "Neighborhood/hg_corner_apartments_01.nbt",
+      "sha256": "e9b2fd1b02ae20c4e8d49ad546a748288230ac4a3eef2e44055ce7baf7163510",
+      "size": 47447
+    },
+    {
+      "path": "Neighborhood/hg_corner_apartments_01.nbt.yml",
+      "sha256": "fdb6c895399e830c0ee1ca41613271b8724af336e9f14b8b25002c66854ea33f",
+      "size": 199
+    },
+    {
+      "path": "Lowrise/hg_courtyard_apartments_01.nbt",
+      "sha256": "1d481680e1b0ef47b217d60f7666a75edb93922bd0045d71cca9d37e2a59f53e",
+      "size": 47545
+    },
+    {
+      "path": "Lowrise/hg_courtyard_apartments_01.nbt.yml",
+      "sha256": "a288ab9d10d12b1238b10b01d34cf8eaa1baa9b1f03232bd34cb41f1ebbef4fa",
+      "size": 198
+    },
+    {
+      "path": "Midrise/hg_courtyard_apartments_01.nbt",
+      "sha256": "1d481680e1b0ef47b217d60f7666a75edb93922bd0045d71cca9d37e2a59f53e",
+      "size": 47545
+    },
+    {
+      "path": "Midrise/hg_courtyard_apartments_01.nbt.yml",
+      "sha256": "a288ab9d10d12b1238b10b01d34cf8eaa1baa9b1f03232bd34cb41f1ebbef4fa",
+      "size": 198
+    },
+    {
+      "path": "Neighborhood/hg_courtyard_apartments_01.nbt",
+      "sha256": "1d481680e1b0ef47b217d60f7666a75edb93922bd0045d71cca9d37e2a59f53e",
+      "size": 47545
+    },
+    {
+      "path": "Neighborhood/hg_courtyard_apartments_01.nbt.yml",
+      "sha256": "a288ab9d10d12b1238b10b01d34cf8eaa1baa9b1f03232bd34cb41f1ebbef4fa",
+      "size": 198
+    }
+  ]
+}

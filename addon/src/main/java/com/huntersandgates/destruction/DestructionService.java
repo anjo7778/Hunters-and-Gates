@@ -78,10 +78,18 @@ public final class DestructionService {
     private static final class Session {
         final ArrayDeque<Pending> pending=new ArrayDeque<>();
         final Map<UUID,Integer> requests=new HashMap<>();
-        long tick=-1;
+        long tick=-1,policyRevision;
+        DestructionPolicy lastPolicy;
         int inspected,mutated,particles,queued,repairCursor,sectionCursor,refundCursor,submissions;
         boolean repairing;
         void budget(long now){if(tick!=now){tick=now;inspected=mutated=particles=submissions=0;requests.clear();}}
+        long revisionFor(DestructionPolicy policy) {
+            if(lastPolicy==null)lastPolicy=policy;
+            else if(!lastPolicy.equals(policy)) {
+                policyRevision=Math.incrementExact(policyRevision);lastPolicy=policy;
+            }
+            return policyRevision;
+        }
     }
     private DestructionService(){}
     private static TagKey<Block> tag(String id){return TagKey.create(Registries.BLOCK,ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,id));}
@@ -120,13 +128,15 @@ public final class DestructionService {
         long interrupted=saved.sections().stream().filter(s->s.cancelled).count();
         if(interrupted>0)notice+=" "+interrupted+" structural jobs stopped when their authority became unavailable.";
         if(saved.ledger().jobs().stream().anyMatch(j->j.closed()&&j.available()>0))notice+=" Some paid repair requests are awaiting settlement.";
-        return new Snapshot(saved.ledger().changes(),true,canEdit(viewer),saved.ledger().policy(),pending,conflicts,notice);
+        var policy=saved.ledger().policy();
+        var session=SESSIONS.computeIfAbsent(viewer.getServer(),ignored->new Session());
+        return new Snapshot(session.revisionFor(policy),true,canEdit(viewer),policy,pending,conflicts,notice);
     }
     public static Snapshot apply(ServerPlayer viewer,long expectedRevision,DestructionPolicy policy) {
         Snapshot old=snapshot(viewer);String reason=null;
         if(!old.healthy())return old;
         if(!old.canEdit())reason="Only the world owner or a server operator can change these settings.";
-        else if(old.revision()!=expectedRevision)reason="World records changed. Reload the current settings before applying.";
+        else if(old.revision()!=expectedRevision)reason="Destruction settings changed. Reload the current settings before applying.";
         if(reason!=null)return new Snapshot(old.revision(),old.healthy(),old.canEdit(),old.policy(),old.pending(),old.conflicts(),reason);
         var saved=data(viewer.getServer());saved.ledger().policy(policy);saved.setDirty();
         if(!policy.physical())cancelPending(viewer.getServer());
@@ -489,7 +499,7 @@ public final class DestructionService {
             }
             ledger.advanceRepairCursor(job.id(),entry.id());saved.setDirty();
         }
-        // Completed jobs release their capacity and cannot pin every future incident after 256 repairs.
+        // Closed, fully settled jobs can be explicitly acknowledged; they still count toward capacity until retirement.
         for(var job:ledger.jobs())if(!job.closed()&&ledger.progress(job.incident()).pending()==0)ledger.closeRepair(job.id());
         int refunds=0,checked=0;var jobs=ledger.jobs();
         while(checked++<jobs.size()&&refunds<8&&session.inspected<policy.perTickInspections()) {

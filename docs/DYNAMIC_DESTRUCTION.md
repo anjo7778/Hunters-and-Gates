@@ -319,13 +319,27 @@ complete every disaster, city-life or recovery feature in Phase 4.17.
 
 ## Verification status
 
-Before the execution environment was reset, the complete development checkout
-passed `:compileJava` and `:compileGameTestJava`, and isolated unit tests
-passed. The full Gradle test task did not finish, and native GameTests did not
-complete. Source was subsequently reconstructed into immutable Git blobs;
-later settlement-safety fixes and their added tests require fresh verification.
+The first complete core was verified at commit
+`d40a97db4e420ae849e990b2a4f08765852a8a91` in
+[CI run 47232759481](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47232759481):
 
-Exact assembled-commit CI, native loaded-world destruction/repair tests,
-rendered client checks and combined-city acceptance remain pending. The
-earlier compilation and isolated tests are development evidence; they do not
-establish final pack compatibility, city-branch acceptance or a live release.
+- The full addon build, unit tests, pack validation and asset verification passed.
+- All 23 destruction native tests appear in the native XML report with no
+  failures or skips, including actual paid casts, native wallet restoration,
+  external block edits and public-refund NBT preservation.
+- The 17 applicable destruction tests also passed with optional Hunter Society
+  absent. The six native-wallet/gate tests are deliberately excluded in that mode.
+- The focused pure Java suite contains 41 passing tests. The 20 asset tests and
+  the complete 82-record asset verifier also passed.
+
+Settings use a session revision that advances only when the immutable policy
+changes. Ongoing attacks, block journals and payment records cannot make the
+owner's form perpetually stale during combat. A separate native settings test
+checks this behavior; consult the current exact-head checks on
+[PR #202](https://github.com/anjo7778/Hunters-and-Gates/pull/202) for that final
+revision and the rendered-client gates.
+
+These results establish the tested core, not combined acceptance of the
+separate city-services branch or a live release. Public workshop integration,
+physical rebuilding crews and the other city follow-ons still require the
+combined acceptance work listed above.

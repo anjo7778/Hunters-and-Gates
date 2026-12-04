@@ -193,6 +193,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
         final Set<LivingEntity> originalNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         final Set<LivingEntity> reloadedNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         int nativeBossJoinObservations;
+        int nativeKeepAliveResponses;
         NativeSocietyGateRightsGameTests.Fixture civic;
         TestHunters hunter;
         Connection connection;
@@ -379,6 +380,15 @@ public final class NativeSocietyGodAcquisitionGameTests {
         }
 
         boolean tick() throws Exception {
+            // This transport has no LocalPlayer. Answer only the actual native
+            // outbound challenge with its exact ID, just as that client would.
+            // Do not reset keepalive fields, clocks or the connection check.
+            for (var packet : hunter.drainOutboundPackets())
+                if (packet instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket keepAlive) {
+                    helper.assertTrue(++nativeKeepAliveResponses <= 32, "Native keepalive responses stay bounded within the original acquisition wall limit");
+                    hunter.player.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(keepAlive.getId()));
+                    LogUtils.getLogger().info("HG_NATIVE_TEST_KEEPALIVE_RESPONSE count={}",nativeKeepAliveResponses);
+                }
             helper.assertTrue(hunter.player.isAlive() && !hunter.player.isRemoved()
                             && server.getPlayerList().getPlayer(hunter.player.getUUID()) == hunter.player
                             && connection.isConnected(), "The exact registered survival entrant remains connected: " + status());
@@ -710,7 +720,9 @@ public final class NativeSocietyGodAcquisitionGameTests {
             row.put("boss", boss.getStringUUID()); row.put("boss_type", BOSS.toString());
             row.put("boss_initial_health", initialBossHealth); row.put("boss_initial_max_health", initialBossMaxHealth);
             row.put("boss_health_unmodified", true); row.put("boss_ai_unmodified", true); row.put("native_player_attacks", attacks);
-            row.put("original_native_spawn_observed", originalNativeBosses.contains(boss));
+            row.put("original_native_spawn_observed", originalNativeBosses.contains(boss) || reloadedNativeBosses.contains(boss));
+            row.put("original_native_body_reloaded", reloadedNativeBosses.contains(boss));
+            row.put("native_keepalive_responses", nativeKeepAliveResponses);
             row.put("native_damage_hits", nativeHits); row.put("native_damage", damage); row.put("native_attack_attribute", lastAttackAttribute);
             row.put("native_attack_events", attackEvents); row.put("native_attack_cancellations", canceledAttacks);
             row.put("native_incoming_events", incomingEvents); row.put("native_incoming_cancellations", canceledIncoming);

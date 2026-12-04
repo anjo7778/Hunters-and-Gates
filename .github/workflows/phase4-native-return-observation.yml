@@ -46,7 +46,7 @@ jobs:
                   log=root/'logs/latest.log'
                   if log.is_file():
                       with log.open('rb') as f:f.seek(max(0,log.stat().st_size-4*1024*1024));raw=f.read(4*1024*1024)
-                      text=scrub(raw.decode('utf-8',errors='replace'));(out/'native-bounded-scrubbed.log').write_text(text,encoding='utf-8');record['observations']=[line for line in text.splitlines() if 'HG_RETURN_PORTAL_OBSERVATION' in line or 'HG_NATIVE_GOD_INITIAL_STATE' in line or 'HG_NATIVE_GOD_JOIN_ORIGIN' in line]
+                      text=scrub(raw.decode('utf-8',errors='replace'));(out/'native-bounded-scrubbed.log').write_text(text,encoding='utf-8');record['observations']=[line for line in text.splitlines() if 'HG_RETURN_PORTAL_OBSERVATION' in line or 'HG_NATIVE_GOD_INITIAL_STATE' in line or 'HG_NATIVE_GOD_JOIN_ORIGIN' in line or 'HG_NATIVE_TEST_KEEPALIVE_RESPONSE' in line]
               record['changed_paths']=subprocess.check_output(['git','diff','--name-only','38c860df285979206fb953d67541f03864ba1b80','HEAD'],text=True).splitlines()
               assert set(record['changed_paths'])=={'.github/workflows/phase4-native-return-observation.yml','addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java','addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java'}
               (out/'diagnostic.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')

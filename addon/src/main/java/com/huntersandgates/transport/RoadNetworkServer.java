@@ -66,7 +66,11 @@ public final class RoadNetworkServer {
         NOTICES.remove(level);
         var geometry = WorldCityServer.planFor(level);
         // Avoid even resolving optional native classes when that runtime is absent.
-        if (geometry.isEmpty() || !LostCitiesIntegration.available()) return;
+        var nativePlanning=WorldCityServer.usesNativeProvider(level)
+                ? com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).flatMap(p->p.planning(level))
+                : Optional.<com.huntersandgates.worldgen.provider.CityPlanningIntegration>empty();
+        if(WorldCityServer.usesNativeProvider(level)&&nativePlanning.filter(p->p.fullInfrastructure(level)).isEmpty())return;
+        if (geometry.isEmpty() || nativePlanning.isEmpty() && !LostCitiesIntegration.available()) return;
         var countries = CountryServer.data(level.getServer());
         if (!countries.healthy()) {
             pause(level, "Saved country data could not be read. Road planning is paused.");
@@ -85,16 +89,26 @@ public final class RoadNetworkServer {
         }
         try {
             String dimension = level.dimension().location().toString();
-            String profile = LostCitiesIntegration.selectedProfile(level);
-            String nativeFingerprint = LostCitiesRoadCandidates.policyFingerprint(dimension, profile);
+            String profile = nativePlanning.isPresent()?nativePlanning.orElseThrow().policy():LostCitiesIntegration.selectedProfile(level);
             var terrain = WorldCityServer.terrainFor(level).orElse(null);
+            String nativeFingerprint = nativePlanning.isPresent()
+                    ? com.huntersandgates.transport.roads.ProviderStreetLayout.fingerprint(profile,geometry.orElseThrow(),terrain)
+                    : LostCitiesRoadCandidates.policyFingerprint(dimension, profile);
             RoadNetworkPlan plan;
             Diagnostics diagnostics;
             if (saved == null) {
-                var hints = LostCitiesRoadCandidates.candidates(level.getSeed(), dimension, profile, geometry.get(), terrain);
-                if (!nativeFingerprint.equals(hints.nativeStreetFingerprint()))
-                    throw new IllegalStateException("Native street policy changed during road initialization");
-                plan = RoadNetworkPlan.create(level.getSeed(), countries.state().countries(), geometry.get(), terrain, hints.anchors());
+                int nativeSamples;
+                if(nativePlanning.isPresent()){
+                    plan=RoadNetworkPlan.create(level.getSeed(),countries.state().countries(),geometry.orElseThrow(),terrain,
+                            com.huntersandgates.transport.roads.ProviderStreetLayout.anchors(geometry.orElseThrow(),terrain));
+                    nativeSamples=0; // Requested HG streets are not fabricated observations of native lots.
+                }else{
+                    var hints = LostCitiesRoadCandidates.candidates(level.getSeed(), dimension, profile, geometry.get(), terrain);
+                    if (!nativeFingerprint.equals(hints.nativeStreetFingerprint()))
+                        throw new IllegalStateException("Native street policy changed during road initialization");
+                    plan = RoadNetworkPlan.create(level.getSeed(), countries.state().countries(), geometry.get(), terrain, hints.anchors());
+                    nativeSamples=hints.samples();
+                }
                 // The actual fresh-city survey is one-shot provenance. An unset
                 // initialized flag alone cannot authorize a legacy world's future construction.
                 boolean freshCity = !((ServerLevelData) level.getLevelData()).isInitialized()
@@ -103,7 +117,7 @@ public final class RoadNetworkServer {
                         : RoadNetworkSavedData.Origin.EXISTING_WORLD_PLAN_ONLY;
                 saved = RoadNetworkSavedData.create(plan, nativeFingerprint, origin);
                 storage.set(RoadNetworkSavedData.NAME, saved);
-                diagnostics = new Diagnostics(true, hints.samples(), freshCity);
+                diagnostics = new Diagnostics(true, nativeSamples, freshCity);
             } else {
                 plan = saved.restore(countries.state().countries(), geometry.get(), terrain, nativeFingerprint);
                 diagnostics = new Diagnostics(false, 0, saved.origin() == RoadNetworkSavedData.Origin.NEW_CITY_WORLD);

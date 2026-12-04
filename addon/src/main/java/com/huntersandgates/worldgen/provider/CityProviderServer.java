@@ -24,7 +24,8 @@ public final class CityProviderServer {
     private static final Map<ServerLevel,CityProviderBinding> ACTIVE=new ConcurrentHashMap<>();
     private CityProviderServer(){}
     public static Optional<CityProviderBinding> bindingFor(ServerLevel level){return Optional.ofNullable(ACTIVE.get(level));}
-    @SubscribeEvent(priority=EventPriority.LOWEST)
+    // Bind after city geometry, before the full coordinator durably saves its activation.
+    @SubscribeEvent(priority=EventPriority.LOW)
     public static void loaded(LevelEvent.Load event){
         if(!(event.getLevel() instanceof ServerLevel level)||!Level.OVERWORLD.equals(level.dimension()))return;
         CountryServer.requireThread(level.getServer());ACTIVE.remove(level);

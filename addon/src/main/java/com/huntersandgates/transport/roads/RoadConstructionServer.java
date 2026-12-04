@@ -50,7 +50,9 @@ public final class RoadConstructionServer {
     /** Only the full-world coordinator may authorize a missing checkpoint before spawn. */
     public static void initialize(ServerLevel level, boolean freshAuthorized) {
         CountryServer.requireThread(level.getServer()); ACTIVE.remove(level); RoadFurnitureServer.clear(level);
-        if (!Level.OVERWORLD.equals(level.dimension()) || !LostCitiesIntegration.available())
+        boolean providerConstruction=WorldCityServer.usesNativeProvider(level)&&com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level)
+                .flatMap(p->p.planning(level)).map(p->p.fullInfrastructure(level)).orElse(false);
+        if (!Level.OVERWORLD.equals(level.dimension()) || (WorldCityServer.usesNativeProvider(level)?!providerConstruction:!LostCitiesIntegration.available()))
             throw new IllegalStateException("Road construction requires the reviewed city runtime in the Overworld");
         var graph = RoadNetworkServer.planFor(level).orElseThrow(); var geometry = WorldCityServer.planFor(level).orElseThrow();
         var terrain = WorldCityServer.terrainFor(level).orElseThrow(); var infrastructure = InfrastructureServer.planFor(level).orElseThrow();
@@ -60,8 +62,7 @@ public final class RoadConstructionServer {
         if (saved == null && fileExists) saved = RoadConstructionSavedData.unreadableFile();
         if (saved == null && !freshAuthorized) throw new IllegalStateException("Existing worlds cannot acquire physical roads by loading a missing file");
         if (saved != null && !saved.healthy()) throw new IllegalStateException("Physical-road checkpoint is unreadable and preserved");
-        var streets = LostCitiesStreetReservations.create(level.getSeed(), level.dimension().location().toString(),
-                LostCitiesIntegration.selectedProfile(level), geometry, terrain, graph);
+        var streets = CityStreetReservations.create(level,geometry,terrain,graph);
         var access = RoadAccessPlanner.create(graph, streets, infrastructure, terrain.countries(), terrain);
         RoadConstructionPlan plan; RoadFurniturePlan furniture; Diagnostics diagnostics;
         if (saved == null) {

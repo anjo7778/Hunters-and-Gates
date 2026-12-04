@@ -1,0 +1,116 @@
+package com.huntersandgates.test;
+
+import com.google.gson.GsonBuilder;
+import com.huntersandgates.city.infrastructure.*;
+import com.huntersandgates.transport.RoadNetworkServer;
+import com.huntersandgates.transport.roads.RoadConstructionServer;
+import com.huntersandgates.worldgen.WorldCityServer;
+import com.huntersandgates.worldgen.provider.CityGenerationProviders;
+import com.huntersandgates.worldgen.provider.CityProviderServer;
+import java.nio.file.Files;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.storage.LevelResource;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/** First physical construction component, not full transportation/city acceptance. No existing player save is admitted. */
+@EventBusSubscriber(modid=HuntersGatesTestMod.MOD_ID,value=Dist.DEDICATED_SERVER)
+public final class CityConstructionNativeProbe {
+    private static final List<Map<String,Object>> CHECKS=new ArrayList<>();
+    private static final List<net.minecraft.world.level.ChunkPos> chunks=new ArrayList<>();
+    private static ServerLevel level;private static InfrastructurePlan.Facility hospital;
+    private static long began;private static int cursor,waiting;private static boolean started,finished;
+    private CityConstructionNativeProbe(){}
+    private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
+    @SubscribeEvent(priority=EventPriority.HIGHEST) public static void begin(LevelEvent.Load event){
+        if(Boolean.getBoolean("huntersgates.cityConstructionNative")&&event.getLevel() instanceof ServerLevel candidate&&candidate.dimension().equals(Level.OVERWORLD))began=System.nanoTime();
+    }
+    @SubscribeEvent public static void start(ServerStartedEvent event){
+        if(!Boolean.getBoolean("huntersgates.cityConstructionNative"))return;
+        level=event.getServer().overworld();
+        try{
+            require(Files.isRegularFile(FMLPaths.GAMEDIR.get().resolve("city-provider-native.marker")),"Only the marked isolated native fixture is admitted");
+            require(ModernWorldServer.enabled(level)&&WorldCityServer.usesNativeProvider(level),"The original HG activation transaction did not enable the selected native construction profile");
+            var provider=CityGenerationProviders.forWorld(level).orElseThrow();var planning=provider.planning(level).orElseThrow();
+            require(planning.fullInfrastructure(level),"Metadata-only/native geometry profiles cannot claim physical construction");
+            var roads=RoadConstructionServer.planFor(level).orElseThrow();var facilities=InfrastructureServer.planFor(level).orElseThrow();
+            var rail=com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElseThrow();
+            var geometry=WorldCityServer.planFor(level).orElseThrow();var terrain=WorldCityServer.terrainFor(level).orElseThrow();
+            require(provider.configurationHash(level).equals(CityProviderServer.bindingFor(level).orElseThrow().configurationHash()),"Provider must bind before the full activation checkpoint saves all owners");
+            var nativeGenerator=(me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator)level.getChunkSource().getGenerator();
+            require(nativeGenerator.externalConstruction(),"Explicit original native construction flag is required");
+            for(var site:geometry.sites())if(terrain.admitted(site.countryId(),site.cityId())){
+                var nativeSite=nativeGenerator.getContext(level).citySites.siteAt(site.centerX(),site.centerZ());
+                require(nativeSite!=null&&nativeSite.level()==roads.cityGrade(site.countryId(),site.cityId()).orElseThrow(),"Final native city ground must use the original road owner's reconciled tier");
+            }
+            CHECKS.add(Map.of("name","existing_owners_and_final_native_grades_active","city_sites",geometry.siteCount(),"admitted",terrain.admittedSiteCount(),"facilities",facilities.facilities().size(),"roads",roads.fingerprint(),"rail",rail.fingerprint(),"infrastructure",facilities.fingerprint()));
+            hospital=facilities.facilities().stream().filter(f->f.kind()==FacilityKind.HOSPITAL&&!InfrastructureServer.isReady(level,f.id())).findFirst().orElseThrow(()->new IllegalStateException("Fixture has no genuinely unbuilt hospital to exercise"));
+            var box=hospital.footprint();
+            for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new net.minecraft.world.level.ChunkPos(x,z));
+            CHECKS.add(Map.of("name","facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));
+            started=true;
+        }catch(Throwable failure){finish(event.getServer(),failure);}
+    }
+    @SubscribeEvent public static void tick(ServerTickEvent.Post event){
+        if(!started||finished||event.getServer()!=level.getServer())return;
+        try{
+            require(System.nanoTime()-began<1_200_000_000_000L,"Native construction component exceeded twenty real minutes");
+            if(cursor<chunks.size()){
+                var position=chunks.get(cursor);var chunk=level.getChunk(position.x,position.z,ChunkStatus.FULL,true);
+                require(chunk.hasData(InfrastructureServer.GENERATION_PROOF)&&chunk.getData(InfrastructureServer.GENERATION_PROOF).equals("committed"),"Native override did not commit exactly one original HG FEATURES transaction");
+                require(chunk.hasData(InfrastructureServer.CHUNK_PROOF)&&chunk.getData(InfrastructureServer.CHUNK_PROOF).equals(InfrastructureServer.planFor(level).orElseThrow().fingerprint()),"A FULL chunk lacks the actual original infrastructure construction receipt");
+                cursor++;return;
+            }
+            if(!InfrastructureServer.isReady(level,hospital.id())){require(++waiting<=100,"Actual chunk completion never reached the original facility-ready owner");return;}
+            int beds=0,doors=0;var box=hospital.footprint();
+            var digest=java.security.MessageDigest.getInstance("SHA-256");
+            for(int y=hospital.groundY();y<=hospital.groundY()+12;y++)for(int z=box.minZ();z<=box.maxZ();z++)for(int x=box.minX();x<=box.maxX();x++){
+                var state=level.getBlockState(new BlockPos(x,y,z));if(state.getBlock() instanceof BedBlock)beds++;if(state.getBlock() instanceof DoorBlock)doors++;
+                digest.update((state.toString()+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
+            require(beds>=2&&doors>=2,"Actual native hospital lacks its original furnished beds/entrance");
+            for(var room:hospital.rooms()){
+                var center=room.center();require(level.getBlockState(center).getCollisionShape(level,center).isEmpty()&&level.getBlockState(center.above()).getCollisionShape(level,center.above()).isEmpty(),"Original facility room has no actual standing body clearance: "+room.kind());
+            }
+            var entrance=hospital.entrance();
+            var surface=RoadConstructionServer.planFor(level).orElseThrow().surface(entrance.getX(),entrance.getZ());
+            require(surface.isPresent(),"The actual facility entrance is disconnected from the original road access plan");
+            CHECKS.add(Map.of("name","actual_original_hospital_constructed_and_ready","facility",hospital.id(),"full_chunks",chunks.size(),"beds",beds,"doors",doors,"rooms",hospital.rooms().size(),"block_sha256",java.util.HexFormat.of().formatHex(digest.digest())));
+            finish(event.getServer(),null);
+        }catch(Throwable failure){finish(event.getServer(),failure);}
+    }
+    private static void write(Map<String,Object> data)throws java.io.IOException{
+        Files.writeString(FMLPaths.GAMEDIR.get().resolve("city-construction-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
+    }
+    private static void finish(MinecraftServer server,Throwable failure){
+        if(finished)return;finished=true;
+        var data=new LinkedHashMap<String,Object>();data.put("schema",1);data.put("native_version","7.3.1+hg.civilization.2");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
+        if(failure!=null){data.put("error",failure.toString());failure.printStackTrace();}
+        try{
+            if(failure==null)NativeStopEvidence.observe(server,()->{
+                try{
+                    net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+                    var files=new TreeMap<String,String>();
+                    try(var paths=Files.list(server.getWorldPath(LevelResource.ROOT).resolve("data"))){
+                        for(var path:paths.filter(p->p.getFileName().toString().startsWith("huntersgates_")&&p.toString().endsWith(".dat")).toList())files.put(path.getFileName().toString(),java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))));
+                    }
+                    data.put("saved_owner_sha256",files);data.put("native_stop_completed",true);data.put("status","passed");data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);write(data);
+                }catch(Exception failed){failed.printStackTrace();}
+            });
+            write(data);
+        }catch(Exception failed){failed.printStackTrace();}finally{server.halt(false);}
+    }
+}

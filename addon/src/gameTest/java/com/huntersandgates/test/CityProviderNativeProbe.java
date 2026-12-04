@@ -61,7 +61,7 @@ public final class CityProviderNativeProbe {
     private CityProviderNativeProbe(){}
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
     @SubscribeEvent public static void started(ServerStartedEvent event){
-        if(!Boolean.getBoolean("huntersgates.cityProviderNative")||Boolean.getBoolean("huntersgates.cityFacilityNative")||Boolean.getBoolean("huntersgates.cityCivilizationNative"))return;
+        if(!Boolean.getBoolean("huntersgates.cityProviderNative")||Boolean.getBoolean("huntersgates.cityFacilityNative")||Boolean.getBoolean("huntersgates.cityCivilizationNative")||Boolean.getBoolean("huntersgates.cityConstructionNative"))return;
         server=event.getServer();started=System.nanoTime();
         try{
             require(server.isDedicatedServer(),"Provider native proof requires a normal dedicated server");

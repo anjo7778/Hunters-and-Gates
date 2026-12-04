@@ -52,6 +52,10 @@ public final class WorldCityServer {
     public static Optional<List<CityGenerationDomains.Domain>> coordinatedDomainsFor(ServerLevel level) {
         return Optional.ofNullable(PLANS.get(level)).map(ActivePlan::domains);
     }
+    /** Native CityWorld writes at FEATURES; it must not inherit Lost Cities' earlier atomic CARVERS writers. */
+    public static Optional<List<CityGenerationDomains.Domain>> featureDomainsFor(ServerLevel level){
+        return usesNativeProvider(level)?Optional.of(List.of()):coordinatedDomainsFor(level);
+    }
     /** Present only in the creation session that actually sampled terrain; rejoin never resamples. */
     public static Optional<CityTerrainSampler.Diagnostics> terrainDiagnosticsFor(ServerLevel level) {
         return Optional.ofNullable(PLANS.get(level)).map(ActivePlan::diagnostics);

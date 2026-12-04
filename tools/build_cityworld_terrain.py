@@ -107,9 +107,9 @@ def main() -> None:
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--tellus', type=Path, required=True)
     parser.add_argument('--build', action='store_true')
-    parser.add_argument('--profile', choices=['terrain', 'civilization'], default='terrain')
+    parser.add_argument('--profile', choices=['terrain', 'civilization', 'construction'], default='terrain')
     args = parser.parse_args()
-    source = SOURCE if args.profile == 'terrain' else SOURCE.parent / 'cityworld-civilization'
+    source = SOURCE if args.profile == 'terrain' else SOURCE.parent / ('cityworld-construction' if args.profile == 'construction' else 'cityworld-civilization')
     result = prepare(args.checkout.resolve(), args.output.resolve(), args.tellus.resolve(), source)
     receipt = args.output / 'hg-terrain-build.json'
     receipt.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')

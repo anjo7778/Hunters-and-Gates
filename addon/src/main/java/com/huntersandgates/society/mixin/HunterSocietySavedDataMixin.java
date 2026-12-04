@@ -2,6 +2,7 @@ package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.NativeSocietyGrowthBridge;
 import com.huntersandgates.society.NativePowerStorage;
+import com.huntersandgates.society.NativeNpcSystemBridge;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,7 +25,8 @@ public abstract class HunterSocietySavedDataMixin {
             if (existing != null && existing != incoming) {
                 NativeSocietyGrowthBridge.preserveIdentity(existing, incoming);
                 NativePowerStorage.preserveIdentity(existing, incoming);
-            }
+                NativeNpcSystemBridge.preserveIdentity(existing,incoming);
+            } else if(existing==null) NativeNpcSystemBridge.prepareRegistration(owner,incoming);
         }
     }
 

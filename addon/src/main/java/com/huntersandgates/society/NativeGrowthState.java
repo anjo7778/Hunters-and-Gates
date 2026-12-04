@@ -239,6 +239,16 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                 saturatedAdd(sequence, consumed), nextEvolution);
     }
 
+    /** Package-private reward preparation. Caller must co-commit the exact settled quest in this same profile. */
+    NativeGrowthState awardSystemQuest(com.huntersandgates.evolution.system.NpcSystemEnrollment enrollment,
+                                       com.huntersandgates.evolution.system.NpcSystemState.Policy policy) {
+        if(evolution==null||!hunterId.equals(enrollment.state().hunter())||enrollment.rewardXp(policy)<=0)
+            throw new IllegalArgumentException("No owned earned System quest reward");
+        return new NativeGrowthState(hunterId,growth,curve,baseAwakeningPower,basePowerCeiling,
+                nativeMasteryPotential,trainingSessions,raids,wins,lastEvaluationCycle,sequence,
+                evolution.award(enrollment.rewardXp(policy)));
+    }
+
     /** Native Hunter Society exposes E..S; our private extension retains higher ranks. */
     public String nativeRegisteredRank() {
         HumanRank registered = growth.registeredRank();

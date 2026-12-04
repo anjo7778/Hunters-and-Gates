@@ -56,12 +56,17 @@ public record NpcSystemState(UUID hunter, UUID awakening, Selection selection, l
     }
     /** Only call once, for a verified original awakening. Persist even NONE; never reroll an existing decision. */
     public static NpcSystemState select(UUID hunter, UUID awakening, long worldSalt, Policy policy, Counters baseline) {
+        return select(hunter, awakening, worldSalt, policy, baseline, true);
+    }
+    /** Runtime adapters may select only from supported native quest producers. */
+    public static NpcSystemState select(UUID hunter, UUID awakening, long worldSalt, Policy policy,
+                                        Counters baseline, boolean supportAvailable) {
         Objects.requireNonNull(policy);
         long draw = mix(worldSalt ^ mix(hunter.getMostSignificantBits()) ^ Long.rotateLeft(mix(hunter.getLeastSignificantBits()), 23)
                 ^ mix(awakening.getMostSignificantBits()) ^ Long.rotateLeft(mix(awakening.getLeastSignificantBits()), 41));
         Selection chosen = Selection.NONE;
         if (policy.enabled() && Long.remainderUnsigned(draw, 1_000_000L) < policy.chancePerMillion())
-            chosen = Selection.values()[1 + (int) Long.remainderUnsigned(mix(draw ^ 0x35c98f27a6bd1123L), 3)];
+            chosen = Selection.values()[1 + (int) Long.remainderUnsigned(mix(draw ^ 0x35c98f27a6bd1123L), supportAvailable ? 3 : 2)];
         return new NpcSystemState(hunter, awakening, chosen, 0, baseline, null);
     }
     /** Selection is permanent; policy merely suspends future activity and access. */

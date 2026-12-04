@@ -163,6 +163,7 @@ public final class NativeSocietyGrowthBridge {
             if (owner == null) owner = HunterSocietySavedData.get(server.overworld());
             if (owner.getHunterProfile(profile.hunterId) == profile) owner.setDirty();
         }
+        if(owner!=null)NativeNpcSystemBridge.reconcile(server,owner,profile);
     }
 
     /**
@@ -195,6 +196,7 @@ public final class NativeSocietyGrowthBridge {
             } else {
                 restoreContinuation(profile, state);
             }
+            NativeNpcSystemBridge.reconcile(server,owner,profile);
             return OptionalInt.of(next.evolution().progress().level()
                     .subtract(state.evolution().progress().level())
                     .min(java.math.BigInteger.valueOf(Integer.MAX_VALUE)).intValueExact());
@@ -309,6 +311,7 @@ public final class NativeSocietyGrowthBridge {
         nextSweep = 0;
         registrations.clear();
         queuedRegistrations.clear();
+        NativeNpcSystemBridge.reset();
     }
 
     /** Bounded reconciliation only. Native society remains the activity scheduler. */
@@ -319,6 +322,7 @@ public final class NativeSocietyGrowthBridge {
         // Native catch-up uses world history, not current play. Adopt its final
         // counters once, rather than granting new extension growth for that history.
         if (!data.isWorldAgeInitialized()) return;
+        NativeNpcSystemBridge.beginSweep(server,data);
         long now = server.overworld().getGameTime();
         for (int work = 0; work < PROFILES_PER_TICK; work++) {
             UUID id;
@@ -345,6 +349,7 @@ public final class NativeSocietyGrowthBridge {
                 changed = true;
             }
             changed |= observe(profile, data);
+            changed |= NativeNpcSystemBridge.reconcile(server,data,profile);
             var state = carrier(profile).hg$getGrowth();
             if (state == null) {
                 if (changed) data.setDirty();
@@ -392,7 +397,7 @@ public final class NativeSocietyGrowthBridge {
                 && !profile.retirementRequested;
     }
 
-    private static void refreshMainPresence(MinecraftServer server, SocietyHunterProfile profile) {
+    static void refreshMainPresence(MinecraftServer server, SocietyHunterProfile profile) {
         if (profile.presenceEntityId == null) return;
         // getEntity only observes loaded entities; this never requests a chunk.
         for (ServerLevel level : server.getAllLevels()) {

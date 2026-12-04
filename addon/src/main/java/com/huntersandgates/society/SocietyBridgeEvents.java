@@ -28,7 +28,15 @@ public final class SocietyBridgeEvents {
     }
 
     @SubscribeEvent
+    public static void commands(net.neoforged.neoforge.event.RegisterCommandsEvent event) {
+        if (ModList.get().isLoaded("hunter_society")) NativeNpcSystemBridge.commands(event);
+    }
+
+    @SubscribeEvent
     public static void stopped(ServerStoppedEvent event) {
-        if (ModList.get().isLoaded("hunter_society")) NativeSocietyGrowthBridge.reset();
+        if (ModList.get().isLoaded("hunter_society")) {
+            NativeSocietyGrowthBridge.reset();
+            NativeNpcSystemSettings.stopped(event.getServer());
+        }
     }
 }

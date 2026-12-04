@@ -2615,6 +2615,26 @@ public final class NativeSocietyCommerceGameTests {
         }catch(Exception|AssertionError failure){actor.close();f.close();throw failure;}
     }
 
+    /** Diagnostic only: same original case after two actual scheduler alignments. */
+    @net.minecraft.gametest.framework.GameTestGenerator
+    public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> observedFuelAlignments(){
+        if(!"^huntersgates:observed_fuel_alignment_".equals(System.getProperty("huntersgates.gameTestFilter","")))return java.util.List.of();
+        var tests=new java.util.ArrayList<net.minecraft.gametest.framework.TestFunction>();
+        for(int offset:new int[]{0,10})tests.add(new net.minecraft.gametest.framework.TestFunction("observed_fuel_alignment_"+offset,
+                "huntersgates:observed_fuel_alignment_"+offset,"huntersgates:empty",160,0,true,h->{
+            long start=h.getLevel().getGameTime();
+            h.startSequence().thenWaitUntil(()->{
+                h.assertTrue(h.getLevel().getGameTime()-start<=20,"Only actual bounded scheduler ticks prepare the observation");
+                h.assertTrue(h.getLevel().getGameTime()%20==offset,"Wait for the original native scheduler alignment");
+            }).thenExecute(()->{
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FUEL_ALIGNMENT offset={} tick={} prepTicks={}",offset,h.getLevel().getGameTime(),h.getLevel().getGameTime()-start);
+                try{nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness(h);}
+                catch(Exception failure){throw new IllegalStateException("Original native fuel observation",failure);}
+            });
+        }));
+        return tests;
+    }
+
     /** Controlled stock fixture, real native Pylon ticking and actual save
      * readback. Independent of the separate assigned-city admission test. */
     @SuppressWarnings("unchecked")
@@ -2651,6 +2671,7 @@ public final class NativeSocietyCommerceGameTests {
             var constructor=chargeType.getDeclaredConstructor(UUID.class,UUID.class,UUID.class,String.class,String.class,
                 int.class,BlockPos.class,BlockPos.class,CompoundTag.class,int.class,int.class,long.class,long.class,phaseType,int.class);
             constructor.setAccessible(true);
+            var phaseReader=chargeType.getDeclaredMethod("phase");phaseReader.setAccessible(true);
             Object intent=java.lang.Enum.valueOf((Class)phaseType,"INTENT");UUID id=UUID.randomUUID();
             Object charge=constructor.newInstance(id,buyer.hunterId,lot.id,"controlled-workshop","a".repeat(64),0,
                 station,pylon,lot.stack,0,50,level.getGameTime(),f.cycle,intent,-1);
@@ -2684,8 +2705,17 @@ public final class NativeSocietyCommerceGameTests {
                     int charged=NativeForgePowerGameTests.integer(source,"storedMana");
                     helper.assertTrue(charged>0&&cached.getStackInSlot(0).isEmpty(),"Ordinary native ticks absorb the original crystal");
                     assertWorkshopCue(helper,cue,map.get(id),restored,level.getBlockEntity(station),source,"CHARGED");
-                    helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
+                    Object beforeCharge=map.get(id);
+                    var beforeLot=restored.lot(lot.id);
+                    com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FUEL_CHECKPOINT stage=before_advance phase={} status={} count={} mana={} tick={}",
+                        beforeCharge==null?"missing":phaseReader.invoke(beforeCharge),beforeLot.status,beforeLot.stack.getInt("count"),charged,level.getGameTime());
+                    boolean progressed=(Boolean)advance.invoke(null,level,beforeCharge);
                     var remaining=restored.lot(lot.id);
+                    Object afterCharge=map.get(id);
+                    com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FUEL_CHECKPOINT stage=after_advance progressed={} phase={} status={} count={} mana={} tick={}",
+                        progressed,afterCharge==null?"missing":phaseReader.invoke(afterCharge),remaining.status,remaining.stack.getInt("count"),
+                        NativeForgePowerGameTests.integer(source,"storedMana"),level.getGameTime());
+                    helper.assertTrue(progressed,"Observe real positive native charge and settle one unit");
                     helper.assertTrue(remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1,
                         "Only one original fuel unit was consumed; surplus remains held");
                     var reloaded=CommerceState.fromTag(restored.toTag());

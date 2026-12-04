@@ -11,6 +11,7 @@ import com.huntersandgates.test.NativeAirArrivalPreview;
 import com.huntersandgates.test.BoardingApproachPath;
 import com.huntersandgates.test.NativePassengerObservation;
 import com.huntersandgates.test.NativeAirCarPose;
+import com.huntersandgates.test.NativeBoardingInput;
 import com.huntersandgates.transport.service.*;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -138,6 +139,11 @@ public final class RenderedModernTransitJourneys {
         double maximumRiderPoseError;
         double maximumRawHeadDistance;
         int nativePoseComparisons;
+        Door selectedBoardingDoor;
+        NativeBoardingInput.Pulse boardingPulse;
+        String boardingPulsePhase="";
+        int boardingPulseAttempts;
+        final ArrayDeque<Map<String,Object>> boardingHandshake=new ArrayDeque<>();
         double maximumComparedPitch;
         Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){
             this.route=route;this.origin=origin;this.destination=destination;originPlatform=from;destinationPlatform=to;
@@ -371,11 +377,14 @@ public final class RenderedModernTransitJourneys {
         if(ride.filter.equals("FLIGHT")||ride.charter)observeFlightBoarding(ride,leg);
         require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
         boolean bounded=boundedNativeWait(ride);
-        if(bounded&&!nativeWait(ride,leg))return false;
+        if(bounded&&!nativeWait(ride,leg)){if(airMode(ride))stopWalking();return false;}
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
-            stopWalking();
+            if(airMode(ride)&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle))))
+                continueNativeBoardingInput(ride,leg);
+            else stopWalking();
             return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
         }
+        if(leg.boardingPulse!=null){stopWalking();leg.boardingPulse=null;leg.boardingPulsePhase="";}
         if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
         long now=System.nanoTime();
         // Keep a bounded recent window throughout the existing finite wait.
@@ -483,6 +492,7 @@ public final class RenderedModernTransitJourneys {
             return false;
         }
         leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
+        leg.selectedBoardingDoor=selected;
         leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);
         if(airMode(ride)){
             if(atAirDoorPad(selected.target)){
@@ -499,6 +509,43 @@ public final class RenderedModernTransitJourneys {
         Vec3 delta=target.subtract(mc.player.position());
         mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(allowJump&&delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
+    }
+    /** Native startRiding can publish a client mount before its ordinary
+     * movement schedules the riding packet. Keep one bounded inward input
+     * pulse until that native scheduling is observed, then release input.
+     * This cannot satisfy the authoritative server boarding predicate above. */
+    private void continueNativeBoardingInput(Ride ride,Leg leg){
+        stopWalking();
+        if(mc.player==null||mc.level==null||mc.screen!=null)return;
+        try{
+            var nativeRider=NativeClientBoardingProbe.read();var door=leg.selectedBoardingDoor;
+            require(door!=null&&nativeRider.vehicle()==leg.vehicle&&nativeRider.car()==door.car,
+                    "Native boarding input lost its exact selected aircraft or car");
+            if(leg.boardingPulse==null){leg.boardingPulse=new NativeBoardingInput.Pulse(nativeRider,System.nanoTime());leg.boardingPulseAttempts++;}
+            var decision=leg.boardingPulse.observe(nativeRider,System.nanoTime());
+            if(!decision.phase().equals(leg.boardingPulsePhase)){
+                leg.boardingPulsePhase=decision.phase();
+                var facts=new LinkedHashMap<String,Object>();facts.put("phase",decision.phase());facts.put("attempt",leg.boardingPulseAttempts);
+                facts.put("client_tick",mc.level.getGameTime());facts.put("native_rider",NativeClientBoardingProbe.facts(nativeRider));
+                facts.put("local_displacement",decision.localDisplacement());facts.put("forward_requested",decision.forward());
+                if(leg.boardingHandshake.size()==MAX_BOARDING_DECISIONS)leg.boardingHandshake.removeFirst();leg.boardingHandshake.addLast(Map.copyOf(facts));
+                h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_boarding_handshake",Map.of(
+                        "policy","ordinary_native_boarding_input_v1","ticket",ride.ticket.toString(),"vehicle",Long.toString(leg.vehicle),
+                        "history",List.copyOf(leg.boardingHandshake),"input_release_after_nanos",NativeBoardingInput.MAX_INPUT_NANOS,
+                        "local_displacement_release_threshold",NativeBoardingInput.MAX_LOCAL_DISPLACEMENT,
+                        "scope","Read-only native scheduling witness and ordinary inward key input only; server admission remains required"));
+                LOG.info("Native boarding handshake {} {}",ride.name,new com.google.gson.Gson().toJson(facts));
+            }
+            require(!decision.failed(),"Bounded ordinary native boarding input failed: "+decision.phase());
+            if(!decision.forward())return;
+            var target=NativeClientBoardingProbe.inward(nativeRider,door.box).orElseThrow(()->
+                    new IllegalStateException("Selected original native doorway has no safe adjacent cabin floor"));
+            var inward=target.direction();
+            require(Double.isFinite(inward.x)&&Double.isFinite(inward.z)&&inward.horizontalDistanceSqr()>1e-8,
+                    "Native cabin input requires a finite inward direction from one exact car pose");
+            mc.player.setYRot((float)Math.toDegrees(Math.atan2(-inward.x,inward.z)));mc.player.setXRot(0);
+            mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(false);
+        }catch(RuntimeException|Error failure){stopWalking();throw failure;}
     }
     /** Read-only diagnostics are separate from the approved native AIR wait.
      * They never feed nativeWaitProgress, choose a doorway or change movement input. */
@@ -531,7 +578,8 @@ public final class RenderedModernTransitJourneys {
         }
         long now=System.nanoTime();
         if(leg.flightPending!=null||mc.player==null||mc.level==null||mc.getSingleplayerServer()==null
-                ||leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)
+                ||leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)&&leg.nativeReading!=null
+                        &&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle))
                 ||leg.flightRequestedAt!=0&&now-leg.flightRequestedAt<BOARDING_DECISION_NANOS)return;
         var server=mc.getSingleplayerServer();
         leg.flightRequestedClient=flightClientSnapshot();leg.flightRequestedAt=now;
@@ -546,7 +594,9 @@ public final class RenderedModernTransitJourneys {
             var vehicles=MinecraftClientData.getInstance().vehicles;
             return Map.of("tick",mc.level==null?-1:mc.level.getGameTime(),"player",mc.player==null?"":mc.player.getUUID().toString(),
                     "position",mc.player==null?List.of():point(mc.player.position()),"visible_vehicle_count",vehicles.size(),
-                    "vehicle_ids",vehicles.stream().limit(256).map(v->Long.toString(v.getId())).sorted().toList(),"vehicle_ids_truncated",vehicles.size()>256);
+                    "vehicle_ids",vehicles.stream().limit(256).map(v->Long.toString(v.getId())).sorted().toList(),"vehicle_ids_truncated",vehicles.size()>256,
+                    "native_rider",NativeClientBoardingProbe.facts(NativeClientBoardingProbe.read()),
+                    "movement_input",mc.player==null?List.of():List.of(mc.player.xxa,mc.player.zza));
         }catch(RuntimeException|LinkageError failure){return Map.of("observation_error",NativeFlightObservation.error(failure));}
     }
     private static boolean airMode(Ride ride){return ride.filter.equals("FLIGHT")||ride.filter.equals("CHARTER");}

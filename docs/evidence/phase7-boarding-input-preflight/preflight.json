@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04T02:01:34.270884+00:00",
+  "base_commit": "c165529a82719c90a8a3451d6687f5b7e06a32d6",
+  "base_tree": "604a44fd80db88f6a6fe1d2b35727c18167af7f1",
+  "status": "not_accepted",
+  "local_compile_exit": 1,
+  "local_compile_outcome": "Gradle daemon disappeared during compileJava; compileClientTestJava and JUnit not reached. No source compiler error or process-termination cause established.",
+  "log_bytes": 16483,
+  "log_sha256": "ee01cb4b52cc5d4cdf86f89a5c8084c0fffcd1ecda2d3f021f02480b9beaf0a1",
+  "files": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "361ace1fc5d322cb7b85db4db611bd37f92dd164f07f184b375552e70a69fb8b",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeClientBoardingProbe.java": "d074c35f9ae417a6f0c95ac95f473fe9172f0e897cd1009ea7411207780b5846",
+    "addon/src/testSupport/java/com/huntersandgates/test/NativeBoardingInput.java": "392db355f045d7c277d00db5cd69cd2a52ab965aa499f42fa532ecbc5fa8bd60",
+    "addon/src/test/java/com/huntersandgates/test/NativeBoardingInputTest.java": "d58fe6e5860efb549b449a28a5cc1c6459fea7f361344e1c6fd7c8657b78cd61"
+  },
+  "prior_exact_proposal_controls": {
+    "cases": 7,
+    "passed": 7,
+    "scope": "Inherited exact-file pure controller/geometry tests; no new execution claimed."
+  },
+  "native_before_after": "pending",
+  "unchanged_full_fixture_process_job_minutes": [
+    120,
+    123,
+    135
+  ]
+}

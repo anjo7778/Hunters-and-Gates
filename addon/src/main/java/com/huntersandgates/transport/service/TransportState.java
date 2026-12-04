@@ -317,8 +317,12 @@ public final class TransportState {
         changed(); return true;
     }
 
+    public boolean canClaimRefund(Actor actor, long amount) {
+        return actor != null && changes < Long.MAX_VALUE && amount > 0 && refund(actor) == amount;
+    }
+
     public boolean claimRefund(Actor actor, long amount) {
-        if (changes == Long.MAX_VALUE || amount <= 0 || refund(actor) != amount) return false;
+        if (!canClaimRefund(actor, amount)) return false;
         refunds.remove(actor); changed(); return true;
     }
 

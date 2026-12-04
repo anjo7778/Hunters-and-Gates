@@ -3,7 +3,7 @@ name: Phase 6 Windows initial boss observation diagnostic
 on:
   push:
     branches:
-      - diagnostic/phase6-windows-boss-lifecycle-20261204
+      - diagnostic/phase6-npc-collection-observation-20261204
 
 permissions:
   contents: read
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   windows-workshop-qualification:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase6-windows-boss-lifecycle-20261204'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/diagnostic/phase6-npc-collection-observation-20261204'
     runs-on: windows-latest
     timeout-minutes: 40
     env:

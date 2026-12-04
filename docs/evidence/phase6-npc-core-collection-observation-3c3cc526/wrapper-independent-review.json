@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "independent_npc_collection_windows_wrapper_review",
+  "base": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+  "parent_workflow": {
+    "bytes": 8860,
+    "sha256": "270089b17e4c562d25be1da9782726d178432309adb49c15ae68982b7953c389",
+    "git_blob": "d606e4e08743bd02eff6efe218d270b62e3b5730"
+  },
+  "candidate_workflow": {
+    "bytes": 8868,
+    "sha256": "9df21728e418b9dd083b38f59ab8092faf14fbafedc72072fa5ab83ed38e4eab",
+    "git_blob": "b7ed7d916ef0c138c0ce58a7dee677057b080adf"
+  },
+  "exact_two_branch_substitutions": true,
+  "all_other_bytes_preserved": true,
+  "steps": 13,
+  "timeout_minutes": 40,
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "phase6-windows-initial-boss-diagnostic-${{ github.ref }}",
+    "cancel-in-progress": false
+  },
+  "finding": "No material static launch blocker. Original full Windows preflight/9 provider/55native/NPC strict verifier, all action pins/step conditions/Java flags/collector/artifact unchanged. Read-only comparison; no workflow or native execution."
+}

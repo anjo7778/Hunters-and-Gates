@@ -1,0 +1,74 @@
+2026-12-04T06:50:56.8369826Z [06:50:56] [Server thread/INFO] [minecraft/GameTestServer]: [_]
+2026-12-04T06:50:56.9377243Z [06:50:56] [Server thread/INFO] [minecraft/GameTestServer]: [_]
+2026-12-04T06:50:56.9379767Z [06:50:56] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_PHASE0_TERMINAL {
+2026-12-04T06:50:56.9381076Z   "schema": 1,
+2026-12-04T06:50:56.9381727Z   "status": "diagnostic_only_original_guard_failed",
+2026-12-04T06:50:56.9382651Z   "scope": "First/last existing phase-0 wait returns; no current authority recheck",
+2026-12-04T06:50:56.9383523Z   "trigger": "post_discovery_deadline",
+2026-12-04T06:50:56.9384116Z   "frozen_guard_pass": false,
+2026-12-04T06:50:56.9384671Z   "original_bound_native_ticks": 4000,
+2026-12-04T06:50:56.9386077Z   "post_discovery_bound_evaluated_this_call": true,
+2026-12-04T06:50:56.9394638Z   "stage_tick": 2063,
+2026-12-04T06:50:56.9414000Z   "npc_phase": 0,
+2026-12-04T06:50:56.9442614Z   "home_game_time_at_failed_bound": 6063,
+2026-12-04T06:50:56.9443875Z   "elapsed_native_ticks": 4000,
+2026-12-04T06:50:56.9444389Z   "original_body": "559de58c-cd33-49c3-b34f-3b6f12e4b4fd",
+2026-12-04T06:50:56.9445345Z   "original_drop": "8008f380-b337-4698-b2ee-66513c0eacd9",
+2026-12-04T06:50:56.9445880Z   "core_pickup_tick": 0,
+2026-12-04T06:50:56.9447322Z   "last_scoped_portal_count": -1,
+2026-12-04T06:50:56.9448438Z   "last_navigation_tick": 2062,
+2026-12-04T06:50:56.9448873Z   "navigation_steps": 162,
+2026-12-04T06:50:56.9449559Z   "waits": [
+2026-12-04T06:50:56.9449843Z     {
+2026-12-04T06:50:56.9450111Z       "last": {
+2026-12-04T06:50:56.9451069Z         "homeGameTime": 6062,
+2026-12-04T06:50:56.9458013Z         "raidBodyTick": 5997,
+2026-12-04T06:50:56.9458448Z         "bodyX": 4090.8335870887554,
+2026-12-04T06:50:56.9459143Z         "bodyY": 99.0,
+2026-12-04T06:50:56.9459720Z         "bodyZ": 4140.528199814115,
+2026-12-04T06:50:56.9460130Z         "playerX": 4087.9859207588993,
+2026-12-04T06:50:56.9490297Z         "playerY": 99.0,
+2026-12-04T06:50:56.9490788Z         "playerZ": 4139.429204825801,
+2026-12-04T06:50:56.9491636Z         "originalDropX": 4090.8335870887554,
+2026-12-04T06:50:56.9492093Z         "originalDropY": 99.0,
+2026-12-04T06:50:56.9493139Z         "originalDropZ": 4140.528199814115,
+2026-12-04T06:50:56.9493513Z         "scopedPortalCount": -1,
+2026-12-04T06:50:56.9493845Z         "corePickupTick": 0,
+2026-12-04T06:50:56.9494169Z         "portalQueryEvaluated": false
+2026-12-04T06:50:56.9494497Z       },
+2026-12-04T06:50:56.9494717Z       "observations": 3999,
+2026-12-04T06:50:56.9494980Z       "first": {
+2026-12-04T06:50:56.9495576Z         "homeGameTime": 2064,
+2026-12-04T06:50:56.9495933Z         "raidBodyTick": 1999,
+2026-12-04T06:50:56.9497252Z         "bodyX": 4090.5929964564684,
+2026-12-04T06:50:56.9497674Z         "bodyY": 99.4768,
+2026-12-04T06:50:56.9498041Z         "bodyZ": 4140.892727374148,
+2026-12-04T06:50:56.9498448Z         "playerX": 4087.9859207588993,
+2026-12-04T06:50:56.9498873Z         "playerY": 99.0,
+2026-12-04T06:50:56.9499958Z         "playerZ": 4139.429204825801,
+2026-12-04T06:50:56.9500935Z         "originalDropX": 4090.5929964564684,
+2026-12-04T06:50:56.9509802Z         "originalDropY": 99.4768,
+2026-12-04T06:50:56.9510784Z         "originalDropZ": 4140.892727374148,
+2026-12-04T06:50:56.9511806Z         "scopedPortalCount": -1,
+2026-12-04T06:50:56.9512802Z         "corePickupTick": 0,
+2026-12-04T06:50:56.9514341Z         "portalQueryEvaluated": false
+2026-12-04T06:50:56.9515323Z       },
+2026-12-04T06:50:56.9516181Z       "branch": "missing_core_lot"
+2026-12-04T06:50:56.9517333Z     },
+2026-12-04T06:50:56.9518122Z     {
+2026-12-04T06:50:56.9518415Z       "last": {},
+2026-12-04T06:50:56.9520156Z       "observations": 0,
+2026-12-04T06:50:56.9521032Z       "first": {},
+2026-12-04T06:50:56.9521899Z       "branch": "empty_scoped_portal_query"
+2026-12-04T06:50:56.9522861Z     },
+2026-12-04T06:50:56.9523604Z     {
+2026-12-04T06:50:56.9523907Z       "last": {},
+2026-12-04T06:50:56.9524751Z       "observations": 0,
+2026-12-04T06:50:56.9525626Z       "first": {},
+2026-12-04T06:50:56.9526740Z       "branch": "bounded_party_movement_pending"
+2026-12-04T06:50:56.9527806Z     }
+2026-12-04T06:50:56.9528617Z   ]
+2026-12-04T06:50:56.9529425Z }
+2026-12-04T06:50:56.9531404Z [06:50:56] [Server thread/INFO] [co.hu.te.TestHunters/]: HG_TEST_NATIVE_KEEPALIVE_REPLIES handled=1 source=actual_successful_outbound_packets
+2026-12-04T06:50:57.1360712Z [06:50:57] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition
+2026-12-04T06:50:57.1371832Z net.minecraft.gametest.framework.GameTestAssertException: Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=b40061aa-7a6d-4e59-a539-dbff94c95a63 boss=0.0/5683.44 attacks=85 hits=69 damage=3921.5736122131348 attackEvents=0 canceledAttacks=0 incomingEvents=95 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=559de58c-cd33-49c3-b34f-3b6f12e4b4fd health=616.30817 removed=null nativeBodyLoaded=true

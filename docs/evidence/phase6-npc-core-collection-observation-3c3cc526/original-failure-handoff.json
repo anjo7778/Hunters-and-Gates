@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-windows-boss-lifecycle-3c3cc526",
+  "source": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+  "tree": "e53168253318057d0b6b1bf349194dc29e8b9cfb",
+  "run": 47282504658,
+  "job": 144871241073,
+  "conclusion": "failure",
+  "artifact_id": 15817281159,
+  "archive_sha256": "edf2d46ed2e19e3359148e71f140bc855da7b419ef6683a596fb6f338b751452",
+  "files": 23,
+  "bytes": 2131454,
+  "mapping_blob": "06370735123df833586ecf6a5974213c74887941",
+  "all_blobs_uploaded_and_local_git_hash_equal": true,
+  "review_blob": "03e908b3122a15ed2e4914b27bbc0b413b490aee",
+  "local_bundle": "/dev/shm/phase6-windows-boss-lifecycle-3c3c/bundle",
+  "scope": "Original failed diagnostic; 55 workshop plus 9 Windows unit cases passed, NPC acquisition failed at original phase0 bound. No PR/release acceptance."
+}

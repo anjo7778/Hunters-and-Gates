@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "independent_original_artifact_failure_receipt",
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run": 47274969211,
+  "job": 144846976945,
+  "attempt": 1,
+  "artifact": 15818632618,
+  "artifact_api_size": 14871464,
+  "artifact_api_sha256": "d384adb37d3a1dc53b2705568599a0dad643ae3cd7f7a264eb9a96557b386cbd",
+  "artifact_actual_identity": {
+    "size_bytes": 14871464,
+    "sha256": "d384adb37d3a1dc53b2705568599a0dad643ae3cd7f7a264eb9a96557b386cbd",
+    "git_blob": "eb567f1c25ca46d0544070e3a05475ff4cccfbca"
+  },
+  "archive_member_count": 49,
+  "all49_member_crcs_independently_verified": true,
+  "hosted_runtime_step": "failure",
+  "hosted_strict_step": "skipped",
+  "independent_strict_replay": "FAIL",
+  "runtime_success_marker_present": false,
+  "full_original_hosted_log_actually_uploaded_git_blob": "011e1945c1ed5b39c0fbda6a955655d4930328c3",
+  "originals": {
+    "result.original.json.gz": {
+      "original_identity": {
+        "size_bytes": 1453851,
+        "sha256": "e854ba03a3c46300573f37e94b085929c74dea5eb1f5ca15114a6cae4b60e95a",
+        "git_blob": "4bb583ab44493ca210fd023c33ec892b0eec1b88"
+      },
+      "archive_member": "result.json",
+      "lossless_gzip": true
+    },
+    "client-diagnostic.original.log.gz": {
+      "original_identity": {
+        "size_bytes": 255986,
+        "sha256": "ffd5c31f77d16c39e2074a4101377dc0dd3051551c1ddf81ced94bd0bc50a3c1",
+        "git_blob": "f3d364c03369b29d62759f838663420123d1f670"
+      },
+      "archive_member": "diagnostic-latest.log.txt",
+      "lossless_gzip": true
+    },
+    "watchdog.original.txt": {
+      "original_identity": {
+        "size_bytes": 21020,
+        "sha256": "500e2307a7bad9c1b528a36d7fe0883eeaa8b09e440bf37aa3756ffae8410570",
+        "git_blob": "5e3fa16d797a0babe63d6c37d01dcc1a411f2148"
+      },
+      "archive_member": "diagnostic-watchdog-modern-smoke.txt",
+      "lossless_gzip": false
+    },
+    "hosted-job.original.log.gz": {
+      "original_identity": {
+        "size_bytes": 4856212,
+        "sha256": "2c01adbe8b7b632940abf62e46aeada53eb362c1ce9a9b50dfb03b73c225733e",
+        "git_blob": "011e1945c1ed5b39c0fbda6a955655d4930328c3"
+      },
+      "archive_member": null,
+      "lossless_gzip": true
+    },
+    "international_train_leg1_arrival.png": {
+      "original_identity": {
+        "size_bytes": 404558,
+        "sha256": "1936ed39129faf1c9d297e639ad0885f40fcea26684512884385e6e0b270aac2",
+        "git_blob": "1c02e516104677eb0f56dd8b9b9e8444ad5982ae"
+      },
+      "archive_member": "international_train_leg1_arrival.png",
+      "lossless_gzip": false
+    },
+    "return_train_leg1_arrival.png": {
+      "original_identity": {
+        "size_bytes": 214432,
+        "sha256": "61c19378129e63fdb854b0b30059997063c76ce9867da10c65a609f22b95daca",
+        "git_blob": "dbdf0e76270cfc3523790f71956105764d47d7a4"
+      },
+      "archive_member": "return_train_leg1_arrival.png",
+      "lossless_gzip": false
+    },
+    "metro_transfer_leg1_arrival.png": {
+      "original_identity": {
+        "size_bytes": 301234,
+        "sha256": "a6f6d52f4721aeae12c2347acb55be43c2ba751ffe53b7e53e9cc566661e3ef7",
+        "git_blob": "19043ec95d469c60f7f63746458f4a5da54581b4"
+      },
+      "archive_member": "metro_transfer_leg1_arrival.png",
+      "lossless_gzip": false
+    },
+    "metro_transfer_leg2_arrival.png": {
+      "original_identity": {
+        "size_bytes": 274445,
+        "sha256": "37200035e668881c53494649e9dcf0dab3d2d746d23b423dd6c2a52cf2a590f8",
+        "git_blob": "23c7fa23030f148408da2d91438d888391bce3a5"
+      },
+      "archive_member": "metro_transfer_leg2_arrival.png",
+      "lossless_gzip": false
+    },
+    "passenger_flight_leg1_arrival.png": {
+      "original_identity": {
+        "size_bytes": 174669,
+        "sha256": "f601657b65105da330ee2d5f1f9676a13faba42d380bb6d0d3da8a29a6ba28d2",
+        "git_blob": "1a39022175aea4845a473129fb52f754d81cf15e"
+      },
+      "archive_member": "passenger_flight_leg1_arrival.png",
+      "lossless_gzip": false
+    }
+  },
+  "selected_frame_visual_review": {
+    "reviewed": [
+      "international_train_leg1_arrival.png",
+      "return_train_leg1_arrival.png",
+      "metro_transfer_leg1_arrival.png",
+      "metro_transfer_leg2_arrival.png",
+      "passenger_flight_leg1_arrival.png"
+    ],
+    "original_bytes_preserved": true,
+    "limits": [
+      "The five arrival PNGs are original and manually inspected. The return-train frame is heavily occluded by its carriage, and the first metro frame views the passenger through the door. UUID, ticket, door and alighting assertions rely on their original runtime receipts, not pixels alone.",
+      "All46 original PNGs are retained in the verified Actions ZIP and member manifest. Only the five original native-arrival PNGs are duplicated in this compact Git bundle."
+    ]
+  },
+  "all_original_frames_in_actions_zip": 46,
+  "selected_original_frames_in_this_bundle": 5,
+  "no_source_or_ref_mutation": true,
+  "no_local_jvm_gradle_minecraft": true,
+  "derived_timeline_uncompressed_identity": {
+    "size_bytes": 190112,
+    "sha256": "043d2c128fe9af30f9543fdb228de272fe3c49381dc593821a30d1e62fc16a77",
+    "git_blob": "f127a8cb2b621a4fe5dccf25242426fc052d2e6a"
+  },
+  "scope": "Preserved exact failed source-specific original, with clearly labeled independent verification and partial observations. No passing full-gate or release claim."
+}

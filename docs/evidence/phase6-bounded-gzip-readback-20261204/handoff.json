@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "bounded_gzip_readback_handoff",
+  "prefix": "docs/evidence/phase6-bounded-gzip-readback-20261204",
+  "files_count": 9,
+  "total_bytes": 154613,
+  "manifest": {
+    "git_blob": "63447f9b4a406dd59738bdc019e58cb521b329d1",
+    "bytes": 2563,
+    "sha256": "1a8edf4d42ea04d2d0bbee9f6d8f30e08252b2afbd25a26615a5dbde6d75d667",
+    "actually_uploaded": true
+  },
+  "tree_elements": {
+    "git_blob": "a1ae8a9ab1d00feb9570fcb30a776ed1f07a67cb",
+    "bytes": 1726,
+    "sha256": "1ca9bc798f21bf0481762083bc06d42251e58846179063aca4dc2437e25e4e56",
+    "actually_uploaded": true
+  },
+  "helper": {
+    "name": "bounded-gzip.js",
+    "git_blob": "efdcf9067d386f87d95fd6b7ca294607a036dcf8",
+    "sha256": "fe7f35662ee88f30aba89cae688bfe8dd74c46f055dca4d4d1be2c5905e69edd",
+    "bytes": 4393,
+    "actually_uploaded": true
+  },
+  "upstream": {
+    "name": "pako_inflate-2.1.0.js",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "bytes": 111926,
+    "actually_uploaded": true
+  },
+  "peer": {
+    "name": "client-peer-review.json",
+    "git_blob": "09d9dfd9b453cf957394b163b48dbd3d76806220",
+    "bytes": 3538,
+    "sha256": "d6eb5054191b1fcb3f5c45d811ef22839776b90ce5abc25ecbd6e6234f3b237a",
+    "actually_uploaded": true
+  },
+  "controls": {
+    "status": "passed",
+    "total": 53,
+    "positive_byte_oracles": 3,
+    "negative_controls": 50,
+    "results": {
+      "name": "controls.json",
+      "git_blob": "a3e2f8ea78e76ea4e16ef4a7158268163719e717",
+      "sha256": "366ead310eea08e109dc1114d87148df5bf5450cc0eef46f3a5012e3f478cda1",
+      "bytes": 8059,
+      "actually_uploaded": true
+    }
+  },
+  "interface": "createBoundedGzipDecoder(pinnedPakoSource,{sha256,gitBlob})(Uint8Array,{bytes,sha256,git_blob}) => Uint8Array",
+  "limits": {
+    "compressed": 4194304,
+    "original": 8388608,
+    "chunk": 32768,
+    "profile": "single method8 gzip member with FLG0"
+  },
+  "ownership": "Root owns any actual framed original readback and future evidence ref; this author decoded only test vectors.",
+  "no_ref_change": true,
+  "no_actual_original_decode": true,
+  "no_native_runtime_or_acceptance": true
+}

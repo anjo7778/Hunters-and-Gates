@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "kind": "diagnostic_core_terminal_metadata_only",
+  "observed_at_utc": "2026-12-04 03:16:19 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": {
+    "commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+    "parent": "558a3998d492c184bb54294fd359381613b45ebf"
+  },
+  "run_id": 47253572949,
+  "job": {
+    "id": 144775143748,
+    "name": "diagnostic-core",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47253572949,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Validate exact release branch and addon version",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Enforce family contribution ownership",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 6
+      },
+      {
+        "name": "Assemble family PR outputs without requiring workers to commit aggregates",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7
+      },
+      {
+        "name": "Require deterministic family source and generated catalogues",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Validate pack definition",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Verify NPC acquisition evidence negative controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Prepare verified native dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Audit exact native gate and Forgeworks resource contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Verify asset permissions, source hashes and required notices",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Build addon and run unit tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Test native System integration in a disposable game world",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Earn the authentic God discovery in a separate always-fresh native world",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Require exactly one genuine God acquisition and original saved receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      },
+      {
+        "name": "Acquire the NPC-first Aegis through its separate always-fresh native world",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 18
+      },
+      {
+        "name": "Require exactly one genuine NPC acquisition and original custody receipts",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 19
+      },
+      {
+        "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Verify player powers with optional Hunter Society absent",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 21
+      },
+      {
+        "name": "Collect scrubbed test evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Upload test results",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 44
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 45
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 46
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 47
+      }
+    ]
+  },
+  "artifact_metadata_from_api": {
+    "id": 15804756950,
+    "name": "phase6-diagnostic-core-27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "size_in_bytes": 816463,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15804756950",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15804756950/zip",
+    "expired": false,
+    "created_at": "2026-12-04T03:14:46Z",
+    "expires_at": "2026-12-11T03:14:45Z",
+    "updated_at": "2026-12-04T03:14:46Z",
+    "digest": "sha256:9280ff14a145b1a1e752b56fff130d7eda98f96797b7ffd5e914a0e74e0513d9",
+    "workflow_run": {
+      "id": 47253572949,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-postmerge-native-20261204",
+      "head_sha": "27bbf4d52f3482081e20ab9ba9ec24e554003828"
+    }
+  },
+  "original_job_log_attempt": {
+    "attempts": 1,
+    "status": "tool_error",
+    "message": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed",
+    "unchanged_repeat_performed": false
+  },
+  "archive_reference_received": true,
+  "original_zip_bytes_independently_hashed": false,
+  "original_zip_crc_verified": false,
+  "original_xml_and_phase0_interpreted": false,
+  "scope": "Hosted step/API metadata only. Native failure retained; no assertion cause, protocol coverage, receipt replay, archive hash/CRC, or acceptance claim."
+}

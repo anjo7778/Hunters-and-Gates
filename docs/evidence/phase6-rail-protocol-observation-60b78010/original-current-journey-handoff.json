@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-pr206-60b-journey-failure",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "executed_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "run_id": 47300429954,
+  "job_id": 144930310495,
+  "artifact_id": 15826992235,
+  "status": "failed",
+  "scope": "Original current-source failure; not acceptance. Runtime and strict verifier failed despite process-step success. No post-motion native-server sample retained.",
+  "local_bundle": "/dev/shm/phase6-client-20261204/pr206-60b/journey/bundle",
+  "file_count": 16,
+  "total_bytes": 508445,
+  "all_files_actually_uploaded_and_returned_sha_verified": true,
+  "elements_identity": {
+    "size_bytes": 3126,
+    "sha256": "a13ea64f678910a28a696c11562b60a0ed57451f57fa444c7abb43efb63d2818",
+    "git_blob": "db9ffd002f7575df14e8f372193aa00db7837555"
+  },
+  "files": [
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44fbc4dac683787a68d04e022b03c47ab8f81de3",
+      "bytes": 3655,
+      "sha256": "0d3abffdfa222affe8a3d38b4138919650ab96a5f3bf669427baedf4d932d121",
+      "git_blob": "44fbc4dac683787a68d04e022b03c47ab8f81de3"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50939bbfa57d3bce6bdee440b533c456840be772",
+      "bytes": 10596,
+      "sha256": "8ed5b1c367ff40a149d234898b1f86e84936aad1b32cb7ec2db8235973ff6ed2",
+      "git_blob": "50939bbfa57d3bce6bdee440b533c456840be772"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7efcf9543e6c5a8b91138ec06e083a80e2e655cb",
+      "bytes": 3508,
+      "sha256": "7d048e4a466b821ed5c5b92061866705224de8065dddf9dbc6780c5713305020",
+      "git_blob": "7efcf9543e6c5a8b91138ec06e083a80e2e655cb"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/capture-coverage.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "474fa97e0fcd21a788aa09570eec8e28bab37968",
+      "bytes": 8305,
+      "sha256": "4d9cc81a5ebabaeff42e1eb37805d185839fd38254bfbd661cc5714732da3532",
+      "git_blob": "474fa97e0fcd21a788aa09570eec8e28bab37968"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/checkout.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b0c5d875e3ff6af3aab7e28795f898872e34c53",
+      "bytes": 617,
+      "sha256": "3cf372e50945a65adae0b312b9d7da97d282201041a3d7bb5da708ec79ac2e81",
+      "git_blob": "2b0c5d875e3ff6af3aab7e28795f898872e34c53"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/controller-events.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "803b008a0015937241569b5d2c0db1c95f87f65a",
+      "bytes": 17835,
+      "sha256": "97dfb51affe98a35a1b8ce686dc0aca60a333cf5fadcd04e584b352f7d22a83a",
+      "git_blob": "803b008a0015937241569b5d2c0db1c95f87f65a"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/diagnostic-latest.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ae8d5c742239464391bfadebe01d75ddfcc8ea0",
+      "bytes": 14905,
+      "sha256": "e325348861b6470ea051f8bd54a8195a003dd9790632af466e3c448f6aa7960c",
+      "git_blob": "1ae8d5c742239464391bfadebe01d75ddfcc8ea0"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/hosted-job.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfcb3e03ce6b51c76b8851e40a8d3974dfd2866d",
+      "bytes": 205589,
+      "sha256": "b5cee460ca36f5b668321505b9f48c41186883d188b17271a8b26719391a9ceb",
+      "git_blob": "dfcb3e03ce6b51c76b8851e40a8d3974dfd2866d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/independent-failure-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6968e31ee4538cda36757b81a8ed55f2bc193a4a",
+      "bytes": 127461,
+      "sha256": "4d15506980374e494d5dd261c14484cbe4bc6ba35384013dfb758297442e987e",
+      "git_blob": "6968e31ee4538cda36757b81a8ed55f2bc193a4a"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/independent-replay.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6268bf3c2f79a349bd8b91a1219c52950fa855e",
+      "bytes": 2170,
+      "sha256": "6e52a13b9b80f14d108d472b57b3afdce882c7c5699f8a33a4117c6d9478b147",
+      "git_blob": "b6268bf3c2f79a349bd8b91a1219c52950fa855e"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/lossless-originals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f26dbdc4a3b8ec36185e61ae743023fe75a017c",
+      "bytes": 3199,
+      "sha256": "a74ec8766a86c7f5bbdebebd8d3d7f840d67eaef0821395130856bd45d1c08b7",
+      "git_blob": "5f26dbdc4a3b8ec36185e61ae743023fe75a017c"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/result.original.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d81ea5789edd71949fffead1645b18095c4844d",
+      "bytes": 64068,
+      "sha256": "3e66e95baa091f95f59e422a2f9cfa8536ff39dadbf625a3827af0d6a39a78c2",
+      "git_blob": "8d81ea5789edd71949fffead1645b18095c4844d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/rider-events.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efdfbfcaf79e4171770fb56a41fe5a1452a0cc9b",
+      "bytes": 30694,
+      "sha256": "6f5fc3ab8eef47aa79ff6542868c108467154b65385f27f31954c284aa1c49a6",
+      "git_blob": "efdfbfcaf79e4171770fb56a41fe5a1452a0cc9b"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/source-closure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ead179567484f286bf62b9a4f529c382043a85d",
+      "bytes": 8160,
+      "sha256": "990dc0e9613ec43fffff9cbda96ff68fabeca27ada9c683e11438dfee2fac150",
+      "git_blob": "7ead179567484f286bf62b9a4f529c382043a85d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/terminal-job-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9847551c3ea69b97324d8b5aecf61e1372057634",
+      "bytes": 2888,
+      "sha256": "e636240499de1d68fd14ab908f63794657601c296f8083e30524d2035ee51ae9",
+      "git_blob": "9847551c3ea69b97324d8b5aecf61e1372057634"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-journey-failure/terminal-postures.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51106ad9ec320f7350d78efc2aab556eba743285",
+      "bytes": 4795,
+      "sha256": "7d9b569fb2592ac0bd3ad08995b82cc9f27500cd0612522915a1708ea39421fe",
+      "git_blob": "51106ad9ec320f7350d78efc2aab556eba743285"
+    }
+  ]
+}

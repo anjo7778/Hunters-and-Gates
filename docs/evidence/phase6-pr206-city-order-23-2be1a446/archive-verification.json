@@ -1,0 +1,54 @@
+{
+  "archive": "/dev/shm/phase6-pr206-generation-2be1/city23/original.zip",
+  "bytes": 2626415,
+  "sha256": "10cd31b44a5b3fda5e3d98f983df37e9f72d9656af0a3da5a3bb98d53cc77e6c",
+  "git_blob": "dfff1d5bf25c66fd1c79d959bc5e78a14bff843c",
+  "members": [
+    {
+      "name": "diagnostic-latest.log.txt",
+      "bytes": 262054,
+      "sha256": "81ad55133cb18219fdb43630014416814ce5c0881565ff77c540178a17e44b9e"
+    },
+    {
+      "name": "forward_creation.png",
+      "bytes": 72828,
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa"
+    },
+    {
+      "name": "forward_regional_1.png",
+      "bytes": 576066,
+      "sha256": "70ad9f6bc22381202030eb825d83902eac528c6ca3ecb20e5a04a94f0c7e78d4"
+    },
+    {
+      "name": "forward_regional_2.png",
+      "bytes": 598315,
+      "sha256": "280e6669fb3320ed2ffa48ab9b8c39f79edf26e25ee4cd43ad9882cd1ea4422a"
+    },
+    {
+      "name": "generation-diagnostics.json",
+      "bytes": 34712,
+      "sha256": "ea9bfd796ed750d56d58b9c0e4a6507def1e5a6291eef9219be8ad6dba11fdcb"
+    },
+    {
+      "name": "result.json",
+      "bytes": 9941689,
+      "sha256": "62efa67a1bd40dc227f193cba1cfa7f43422a78ea3d490994372b75e0c60a17c"
+    },
+    {
+      "name": "reverse_creation.png",
+      "bytes": 72835,
+      "sha256": "0a68060b9091b3a89bb74213fd3e534ee0a1304f31d9ca0faf8b73de7bab8127"
+    },
+    {
+      "name": "reverse_regional_1.png",
+      "bytes": 578746,
+      "sha256": "2b7e79fecbdbd0798a372475db4dc814ebfb758eeb5f5e07824a686e53f12530"
+    },
+    {
+      "name": "reverse_regional_2.png",
+      "bytes": 556355,
+      "sha256": "901f476fcd9b6edfeb723c08805d721ee3870d0ecf0444b8af02c2c472a4561e"
+    }
+  ],
+  "all_crcs_verified": true
+}

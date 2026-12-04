@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "reviewer": "merge_native_systems",
+  "workflow_blob": "ad89dfe3ffdf9579dccaebefc25dc37c88eaacc9",
+  "python_blob": "41a9bdb6e8d02d4ffd7aad533f89f5fa59e29562",
+  "spec_blob": "bfb4d9e18107995f3cfb4c0f24221b8b04f012e5",
+  "prior_delta_review": "4f728f06472c9348c2dcc54249139c2eeac39551",
+  "result": "Clear in the reviewed frozen metadata and bounded export scope.",
+  "findings": [
+    "Frozen CORE fields exactly match my independently retrieved terminal API artifact/job metadata and preserve failure.",
+    "Source27bb and tree83357166 are fixed; the inspection still requires the actual selected original run/job/artifact/source bindings.",
+    "Additional Python behavior only re-reads already verified original ZIPs, independently rehashes them, and emits base64 with kind/artifact ID/size/hash begin markers and matching end markers.",
+    "The total export cap is4MiB; actual frozen original ZIP sum is964506 bytes. No derived/repacked bytes replace an original ZIP.",
+    "Report eligibility does not claim completed export; downstream readers must require all matching end markers and independently verify every exact size/hash.",
+    "Exact workflow and embedded Python bodies match; all three reviewed Git blob identities were independently recomputed.",
+    "No new runtime, source mutation, receipt waiver, credentials in storage requests, or acceptance grant is introduced."
+  ],
+  "limitations": [
+    "Read-through and independent string/hash checks only; no local Python/JVM execution.",
+    "CITY/MODERN terminal metadata belongs to the respective peer owners and root; my independent API match here is CORE.",
+    "Root retains final helper commit/tree and launch ownership; native assertion diagnosis awaits returned originals."
+  ]
+}

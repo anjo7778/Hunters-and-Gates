@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "kind": "derived_original_archive_review",
+  "source_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "scope": "Read-only original artifact review. No native execution or rebuilt compiled-byte claim.",
+  "xml": {
+    "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": {
+      "sha256": "db7e73d9ac55b560ec81d951db54f43ae9873298c928c2c074231a95ddaed12c",
+      "bytes": 1633,
+      "records": 4,
+      "unique_class_name_pairs": 4,
+      "failure_nodes": 0,
+      "error_nodes": 0,
+      "skipped_nodes": 0,
+      "bad_cases": [],
+      "nonzero_suite_counters": []
+    },
+    "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": {
+      "sha256": "b4618fe4c9f4582be250ec31a7b118cefed1a7168b40b1be8562bcce7baeda76",
+      "bytes": 811,
+      "records": 3,
+      "unique_class_name_pairs": 3,
+      "failure_nodes": 0,
+      "error_nodes": 0,
+      "skipped_nodes": 0,
+      "bad_cases": [],
+      "nonzero_suite_counters": []
+    },
+    "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": {
+      "sha256": "711fb880ed52ccb9ff0f5e96bd4552ad8f1eaca30d23da03bdb6e9a6e4ba22c6",
+      "bytes": 801,
+      "records": 2,
+      "unique_class_name_pairs": 2,
+      "failure_nodes": 0,
+      "error_nodes": 0,
+      "skipped_nodes": 0,
+      "bad_cases": [],
+      "nonzero_suite_counters": []
+    },
+    "gametest-results.xml": {
+      "sha256": "debc768e5bcf40ae8eca2057e131fd9fe01ca8519b1b48f594f68ca3134d9880",
+      "bytes": 6539,
+      "records": 55,
+      "unique_class_name_pairs": 55,
+      "failure_nodes": 0,
+      "error_nodes": 0,
+      "skipped_nodes": 0,
+      "bad_cases": [],
+      "nonzero_suite_counters": []
+    },
+    "npc-aegis-acquisition/native.xml": {
+      "sha256": "bddcafc5de781a60947b3752bc0f9adee01c056ef6a87ee2dd3bf31a855f4834",
+      "bytes": 259,
+      "records": 1,
+      "unique_class_name_pairs": 1,
+      "failure_nodes": 0,
+      "error_nodes": 0,
+      "skipped_nodes": 0,
+      "bad_cases": [],
+      "nonzero_suite_counters": []
+    }
+  },
+  "acquisition": {
+    "god": {
+      "status": "unavailable",
+      "missing_directory": "god-acquisition"
+    },
+    "npc": {
+      "strict_verifier_git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "strict_verifier_bytes_equal_exact_source": true,
+      "original_inputs": "/dev/shm/phase6-60b-native-evidence/preflight-windows/originals/npc-aegis-acquisition",
+      "missing_inputs": [],
+      "status": "pass",
+      "unchanged_strict_replay": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "92e89bf3-965f-4ceb-a1ed-f3077db28b4f",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "bddcafc5de781a60947b3752bc0f9adee01c056ef6a87ee2dd3bf31a855f4834",
+          "evidence.json": "fdf8bfb985432b8e7a3840943c54a64a26302950ac166121b812ef4505eb9854",
+          "fresh-world.marker": "e22980736eea34e9b8f99a64c55dae9e34175ec55055ef8bd0d7a5c3ae3177d6",
+          "source-manifest.json": "29312a39c533c68f6ddf4224080b52aa8707ad67b17107d70e8b0016778aead2",
+          "native-data/npc-aegis-acquired-inventory.nbt": "7ee264df2958e4c20eb236203d5d3d06a14cecb5c311068d2b4d94f562477312",
+          "native-data/huntersgates_unique_aegis.dat": "da48b4e7cc8a6b45d7ab8c1e7da7be4882bb71c2e51095fc07c0cc337b78c89e",
+          "native-data/npc-aegis-funded-escrow.nbt": "39a56a21d1292184ba65e1acacad4b68cfcafa3fc17885f849e3fbcabaa53b13",
+          "native-data/npc-aegis-restored-escrow.nbt": "f876f936af778962720bdd81a1a221d46cde0a5403ffcb4fb10b1e8817667fd7",
+          "native-data/npc-aegis-restored-ledger.dat": "29aeb0132a09cf0faf31b95a4c154e263fddb4f386fe163c3ce5a35fce0f5414"
+        },
+        "source_manifest_sha256": "29312a39c533c68f6ddf4224080b52aa8707ad67b17107d70e8b0016778aead2",
+        "runtime_profile": "pack-cities-transport-society-no-tacz",
+        "source_files": 2968,
+        "compiled_files": 3252,
+        "workspace_bytes_verified": false
+      },
+      "exact_git_source_binding": {
+        "commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+        "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+        "parents": [
+          "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+        ],
+        "commit_binding": {
+          "source_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+          "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+          "parents": [
+            "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+          ],
+          "commit_binding_method": "Original GitHub Git commit API; explicit verified tree traversal, no fabricated local commit",
+          "original_commit_api_sha256": "e20b8c58bbe9aa1dcc1e6e6d32284e515c6a86367e266c2dd768eb6af667b0f7",
+          "tree_leaf_count": 5812,
+          "full_tree_reencoded_git_sha_verified": true
+        },
+        "all_declared_source_files_independently_verified": true,
+        "source_files": 2968,
+        "source_bytes": 20950233,
+        "ordered_actual_source_binding_sha256": "4f95b1b552e781822f08b0595a5e56430e206543d566395ca8cb51b197c7b02c",
+        "selected_sources": {
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+            "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+            "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+            "bytes": 65742
+          },
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+            "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+            "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+            "bytes": 85575
+          },
+          "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+            "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+            "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+            "bytes": 8786
+          }
+        },
+        "compiled_class_bytes_independently_verified": false
+      },
+      "original_hosted_result": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "92e89bf3-965f-4ceb-a1ed-f3077db28b4f",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "bddcafc5de781a60947b3752bc0f9adee01c056ef6a87ee2dd3bf31a855f4834",
+          "evidence.json": "fdf8bfb985432b8e7a3840943c54a64a26302950ac166121b812ef4505eb9854",
+          "fresh-world.marker": "e22980736eea34e9b8f99a64c55dae9e34175ec55055ef8bd0d7a5c3ae3177d6",
+          "source-manifest.json": "29312a39c533c68f6ddf4224080b52aa8707ad67b17107d70e8b0016778aead2",
+          "native-data/npc-aegis-acquired-inventory.nbt": "7ee264df2958e4c20eb236203d5d3d06a14cecb5c311068d2b4d94f562477312",
+          "native-data/huntersgates_unique_aegis.dat": "da48b4e7cc8a6b45d7ab8c1e7da7be4882bb71c2e51095fc07c0cc337b78c89e",
+          "native-data/npc-aegis-funded-escrow.nbt": "39a56a21d1292184ba65e1acacad4b68cfcafa3fc17885f849e3fbcabaa53b13",
+          "native-data/npc-aegis-restored-escrow.nbt": "f876f936af778962720bdd81a1a221d46cde0a5403ffcb4fb10b1e8817667fd7",
+          "native-data/npc-aegis-restored-ledger.dat": "29aeb0132a09cf0faf31b95a4c154e263fddb4f386fe163c3ce5a35fce0f5414"
+        },
+        "source_manifest_sha256": "29312a39c533c68f6ddf4224080b52aa8707ad67b17107d70e8b0016778aead2",
+        "runtime_profile": "pack-cities-transport-society-no-tacz",
+        "source_files": 2968,
+        "compiled_files": 3252,
+        "workspace_bytes_verified": true,
+        "source_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+        "committed_source_clean": true
+      }
+    }
+  }
+}

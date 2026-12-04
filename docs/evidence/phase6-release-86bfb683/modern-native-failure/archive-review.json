@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "run_id": 47241328903,
+  "job_id": 144733225004,
+  "artifact_id": 15793112251,
+  "bytes": 33826,
+  "sha256": "c1c5a52f6692ecb19f86a2da4b3653c4162e11170940f2556588ae01e443c9c2",
+  "git_blob": "f80ae1aa85c73b2272589aa4b2caa63a4bdc9a7e",
+  "members": [
+    {
+      "member": "full-landmark-failure-observation.json",
+      "bytes": 36360,
+      "sha256": "9f3a71f56adcf01f4c0d3138f16d2c978f5a4c8015933aff7751a19b540eec06",
+      "crc32": "e63e58fb"
+    },
+    {
+      "member": "full-native.xml",
+      "bytes": 133399,
+      "sha256": "bd00b089095fef6d39b824a27acceac825eb2bd5f15d1748967b4a6bca70fe54",
+      "crc32": "46f70594"
+    },
+    {
+      "member": "full-coarse-survey-cost.json",
+      "bytes": 1066,
+      "sha256": "ced51f9011a532b17d284dd5d78fc00ae4a97fc3420c04e71ea9ee0af3460649",
+      "crc32": "e0ba774f"
+    },
+    {
+      "member": "full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "ab635311d83759582b2c48d66312e675933b7544090f52303cff5c354a59a2db",
+      "crc32": "8f42b614"
+    },
+    {
+      "member": "full-weapon-funds-observations.log",
+      "bytes": 65194,
+      "sha256": "df0d2e7772c91b733fca65d598b1add209961e588eda71079a0ff14f66d6e971",
+      "crc32": "01709043"
+    },
+    {
+      "member": "source.json",
+      "bytes": 167,
+      "sha256": "1d4d496e054fe579052da43da03a90259e7a002b185bc54e36e28144e038dabd",
+      "crc32": "8ef28126"
+    },
+    {
+      "member": "weapon-funds-retention.json",
+      "bytes": 1305,
+      "sha256": "f140349c85f5c89fc5a125f536666dbd825f768a3970067d6d09c5214d7768a5",
+      "crc32": "8200cbda"
+    }
+  ],
+  "all_crc_read": "passed",
+  "xml_reports": [
+    {
+      "member": "full-native.xml",
+      "cases": 1111,
+      "bad": [
+        {
+          "case": "diagonalnativebodiespassoutsidetheactualforwardsweep",
+          "class": "huntersgates:empty",
+          "kind": "failure",
+          "message": "(5672622, -60, 6530914) Diagonal native traffic entity IO did not become ready",
+          "text": null
+        },
+        {
+          "case": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+          "class": "huntersgates:empty",
+          "kind": "failure",
+          "message": "(5672609, -60, 6531448) Native landmark must eventually finish, rather than being deferred forever",
+          "text": null
+        }
+      ]
+    }
+  ]
+}

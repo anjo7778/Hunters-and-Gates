@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "archive": {
+    "bytes": 2627511,
+    "git_blob": "dcde42ad4345eab334f637b85a177abf67c3d7ca",
+    "sha256": "3c94baae42b34205ff93e8f9aa0c2f9b34aabe48b68ff93569c0d04d93f90770"
+  },
+  "all_CRCs_verified": true,
+  "members": [
+    {
+      "member": "diagnostic-latest.log.txt",
+      "CRC32": "6ac28d27",
+      "bytes": 262054,
+      "git_blob": "ddd367b1235d9a5637c423078d719273537b0b7f",
+      "sha256": "0938e467e14ce04d9c97897759bafa316b41fd7da09da8a7015673679cf95b9f"
+    },
+    {
+      "member": "forward_creation.png",
+      "CRC32": "0047e67e",
+      "bytes": 72828,
+      "git_blob": "6d1887e8fe6228b7734888da26eab5f18321adc3",
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa"
+    },
+    {
+      "member": "forward_regional_1.png",
+      "CRC32": "0ea9e9b2",
+      "bytes": 569406,
+      "git_blob": "cf88174a6ec7cab7f1e562d2c05718f61043a656",
+      "sha256": "51a8bc322dd289357d262a58e989985de7a8fa8ba1a884c3f00f03701b1436c5"
+    },
+    {
+      "member": "forward_regional_2.png",
+      "CRC32": "7cebf5fe",
+      "bytes": 599027,
+      "git_blob": "0559c2452edcc7698cdf162d13b352960468832f",
+      "sha256": "5947a538d8f3ff0cd8ba5926eadaac833347156901507ab546e862d8c7782370"
+    },
+    {
+      "member": "generation-diagnostics.json",
+      "CRC32": "08d9fb19",
+      "bytes": 34712,
+      "git_blob": "cc588938bd1c07f41b390465134bcca9cba35919",
+      "sha256": "1552defb39297ef6ad14e2649c4db805af950edcb4fb24f5c17a89fb2746ef3f"
+    },
+    {
+      "member": "result.json",
+      "CRC32": "c5de41dc",
+      "bytes": 9941758,
+      "git_blob": "6a927a13db0defcd4abf922feda07e489c1cc771",
+      "sha256": "450fe08f4fae76544ac2f8e174904b2fc78d291abb3ec8c1dd700f9ebf727049"
+    },
+    {
+      "member": "reverse_creation.png",
+      "CRC32": "82135d6e",
+      "bytes": 72835,
+      "git_blob": "36071c73b88343c1ac3d82147434cfafdea8d1b2",
+      "sha256": "0a68060b9091b3a89bb74213fd3e534ee0a1304f31d9ca0faf8b73de7bab8127"
+    },
+    {
+      "member": "reverse_regional_1.png",
+      "CRC32": "5952244c",
+      "bytes": 571094,
+      "git_blob": "034deb207c4a7515462dc793897bd0b3888207ae",
+      "sha256": "ff1bd0f792025e4852492c1735b32f7f312f3c59dee3df87341f8db5ed0abf9b"
+    },
+    {
+      "member": "reverse_regional_2.png",
+      "CRC32": "d250b23e",
+      "bytes": 574728,
+      "git_blob": "af56712def90325389cf3a0b823a5d95d4e11437",
+      "sha256": "007629a8ead8a12cb3abc61645c9a28c7ff36fc002c6b2e71908f5d29a78c25f"
+    }
+  ]
+}

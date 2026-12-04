@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "root_full_recursive_checkpoint_verification",
+  "candidate": "4ff5aa6272bdf494510c57d86bb2926c21dec2ae",
+  "parent": "40269b0bc495097153ccbdf3a19a5235267fd663",
+  "tree": "710d61dbbeb20c528ca52c972c36dc8ef2992466",
+  "expected_plan": "54e5b3b93001db98b8c708fe720f9a3a298bec7a",
+  "leaf_count": 7478,
+  "preserved": 7376,
+  "additions": 102,
+  "directory_count_including_root": 940,
+  "all_leaf_tuples_match": true,
+  "all_directory_hashes_match": true,
+  "ordered_parents_match": true,
+  "docs_only": true,
+  "reference_updated": false,
+  "native_qualification": false
+}

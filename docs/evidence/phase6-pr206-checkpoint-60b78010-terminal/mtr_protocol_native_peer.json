@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "scope": "Independent read-only review of proposed actual-call semantics and exact retained descriptors only; no implementation, JVM, compilation, packet generation or native run",
+  "verdict": "No material static target/semantics blocker found; final implemented hooks still require byte-target, scope, budget and exception review",
+  "proposal": {
+    "bytes": 6517,
+    "git_blob": "31567ad92853cb5becd100719b5aba0ac86920e1",
+    "sha256": "4a102288c8b2bed654780b8f149aef0302e8bc3b4dc2c32f827bcf46c57686a8"
+  },
+  "binding": {
+    "bytes": 24752,
+    "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935",
+    "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270"
+  },
+  "native_jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "size": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "verified_native_hooks": [
+    {
+      "owner": "org/mtr/client/VehicleRidingMovement",
+      "method": "sendUpdate",
+      "descriptor": "(Z)V",
+      "class_sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73",
+      "code_sha256": "efea96b8ffa7bcf0973fe31065b246487c9dc6d410940e47fde3c27839c58418"
+    },
+    {
+      "owner": "org/mtr/registry/RegistryClient",
+      "method": "sendPacketToServer",
+      "descriptor": "(Lorg/mtr/packet/PacketHandler;)V",
+      "class_sha256": "a4883ccbd25ee6d982a2124d0f6c5b6edce7fa7edf0480bf5ee1b185776b9e3e",
+      "code_sha256": "e5bce1ea085f8377dd85b7ae85b16f5ecd4411d70b7c629a1eafa8c39eaae58b"
+    },
+    {
+      "owner": "org/mtr/registry/RegistryClient",
+      "method": "lambda$sendPacketToServer$6",
+      "descriptor": "([B)V",
+      "class_sha256": "a4883ccbd25ee6d982a2124d0f6c5b6edce7fa7edf0480bf5ee1b185776b9e3e",
+      "code_sha256": "0e2d49a4658ad47d39e6a0d093567dd63fd2551fc3148e84770562faf0e01004"
+    },
+    {
+      "owner": "org/mtr/client/VehicleRidingMovement",
+      "method": "stopRiding",
+      "descriptor": "()V",
+      "class_sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73",
+      "code_sha256": "5250c15d3e0e2c2ee07d657bee1b3391287a98e2c01f975ab04f61eddf2766a3"
+    },
+    {
+      "owner": "org/mtr/client/VehicleRidingMovement",
+      "method": "movePlayer",
+      "descriptor": "(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V",
+      "class_sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73",
+      "code_sha256": "65722038ea66f52d2bc9e54aaaf5f1e9d7be485a8713c14ec4a61e05e3ea5f26"
+    }
+  ],
+  "verified_first_party_compiled_hooks": {
+    "jar_sha256": "f049da19957ae748704af93fbbf941eeb451b0788cadccefb28ca88c9a5b3087",
+    "verified_hook_methods": [
+      {
+        "owner": "com/huntersandgates/transport/service/MtrTicketGuard",
+        "method": "allowPacket",
+        "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
+        "code_sha256": "578064ef7cfe85c850abf1fb8997f03c5f59e630db93137ca23ced1cc82c4e7d"
+      },
+      {
+        "owner": "com/huntersandgates/transport/service/MtrTicketGuard",
+        "method": "reject",
+        "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z",
+        "code_sha256": "0b084256f53821557b88cd7684337a9560d08fa6e96706e0e69a595707f50067"
+      },
+      {
+        "owner": "com/huntersandgates/transport/service/TransportPassengerNetwork",
+        "method": "disembark",
+        "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;J)V",
+        "code_sha256": "2514656abb059c883bc0ad0fffddbce0c3bf7394c483304374ab374eb1a9166d"
+      },
+      {
+        "owner": "com/huntersandgates/transport/service/TransportPassengerNetwork",
+        "method": "lambda$register$1",
+        "descriptor": "(Lcom/huntersandgates/transport/service/TransportPassengerNetwork$Exit;Lnet/neoforged/neoforge/network/handling/IPayloadContext;)V",
+        "code_sha256": "ce0a38267c64a6a84f930a2fe534e8f3bd9b9646c2108530f7e1055d36cadec5"
+      },
+      {
+        "owner": "com/huntersandgates/transport/service/TransportPassengerClient",
+        "method": "lambda$setup$0",
+        "descriptor": "(J)V",
+        "code_sha256": "022d7eeca7aedf9ba2c63827bf1f9996aa74e5cc836e6dad9eab6b56d5e1fee4"
+      }
+    ]
+  },
+  "production_source_tree_comparison": {
+    "3433c7a1faa079f1da73576db6866569741b94b0": {
+      "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2",
+      "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java": "2d7f455a567f906eb7713935c4848356e1dd1ef5",
+      "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java": "15587756fc00671e14f5510018c749f076b7b2f5",
+      "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java": "9e2f4fd54d468d89d778225ad4fc196533a50202",
+      "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientRidingAccessor.java": "1eecc9c5427dac0259201e81a7f231ae286212b2",
+      "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrPassengerPacketMixin.java": "1ecaab79114e9671fc0f0f407baf9e2798333c62"
+    },
+    "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb": {
+      "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java": "8fb4f459f381f68b8b5a2b63ea5316f01f6f61a2",
+      "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java": "2d7f455a567f906eb7713935c4848356e1dd1ef5",
+      "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerClient.java": "15587756fc00671e14f5510018c749f076b7b2f5",
+      "addon/src/main/java/com/huntersandgates/transport/service/TransportPassengerNetwork.java": "9e2f4fd54d468d89d778225ad4fc196533a50202",
+      "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrClientRidingAccessor.java": "1eecc9c5427dac0259201e81a7f231ae286212b2",
+      "addon/src/main/java/com/huntersandgates/transport/service/mixin/MtrPassengerPacketMixin.java": "1ecaab79114e9671fc0f0f407baf9e2798333c62"
+    }
+  },
+  "findings": [
+    "Actual retained first-party JAR independently hashed to f049da19957ae748704af93fbbf941eeb451b0788cadccefb28ca88c9a5b3087; allowPacket, reject, disembark, Exit handler and client callback descriptors plus method-code hashes exactly match the proposal binding.",
+    "Native sendUpdate can return without transport dispatch. RegistryClient serialization/scheduling, actual send-consumer dispatch, first-party allowPacket receipt/result, selected reject reason, and client Exit/native-clear events are distinct surfaces; the proposal preserves this distinction.",
+    "PacketBufferSender.send builds one runnable per buffer segment; its original scheduling consumer must remain unchanged. Exactly-once means once for each actual original callback invocation, not one send callback per whole logical packet. Raw byte arrays must be forwarded untouched, without equality/deduplication, early execution, retries or extra callbacks.",
+    "A wrapped original call must execute once with identical arguments and preserve its return or thrown exception; capture failures must not mask native exceptions. No observer may repeat allowPacket/reject, authority checks, isRiding, native floor tests, packet synthesis or stopRiding.",
+    "Compiled disembark returns without a send when connection is null; callback return cannot be called delivery. Actual Exit handler invokes the held receiver once. The client callback conditionally invokes the original native stop then may clear the queued move; the observer must not repeat either action."
+  ],
+  "limitations": [
+    "No actual3f packet, refusal or native-clear cause is established by these static surfaces.",
+    "Proposal has no final test-mixin implementation: selection, descriptors/ordinals, consumer wrapper capture, context ownership, lifetime/cleanup, optional profile gates and finite budgets must be reviewed on concrete code.",
+    "Independent source equality here covers compiled cb7 tree3433 and current60b treec9 for the six listed production files. No separate3f whole-tree audit was performed in this narrow review."
+  ]
+}

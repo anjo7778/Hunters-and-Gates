@@ -1,0 +1,176 @@
+{
+  "source_manifest": {
+    "base_source": {
+      "git_blob": "65cacb985a37d502887307c7e602285544ca6899",
+      "bytes": 112194,
+      "sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a"
+    },
+    "candidate_source": {
+      "git_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+      "bytes": 114461,
+      "sha256": "a92e033581fdfd0fd769ae724df282897b576d3952e401e7abeaeab0ab7231cc"
+    },
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "patch": {
+      "git_blob": "518e00b4aa587795733fdac3e1e329092f951ac7",
+      "bytes": 4422,
+      "sha256": "bf6266c85b1daf342b42ef6382064b952166e0fbaeeaa69e35238d26d0539970"
+    },
+    "status": "isolated_review_draft",
+    "scope": "Same-car original-floor segment selection only; no refs, JVM or runtime qualification."
+  },
+  "isolated_git_apply_forward_reverse_exact": true,
+  "pinned_jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "independently_equal_pinned_members": {
+    "org/mtr/resource/BlockbenchElement.class": {
+      "bytes": 6419,
+      "git_blob": "b34a66250826b8aa69c81672dd6795232f655c08",
+      "sha256": "dd0e324778bd351d29a4c884b0398343c35b57ef6e89168978e8556ac5bf3286"
+    },
+    "org/mtr/model/BlockbenchModelLoader.class": {
+      "bytes": 11917,
+      "git_blob": "b230421f8c72287ac446bfa83cd7f9ddd6817b49",
+      "sha256": "55e512985e2ae4b6d72a3272bb3268c4aa68018011d2d68e057720749c9383b7"
+    },
+    "org/mtr/model/BuiltVehicleModelHolder.class": {
+      "bytes": 15756,
+      "git_blob": "f45e28a55af8a65bdc71c1e4a334401958e6ddea",
+      "sha256": "aa665f4ebfa7dff7f401c0cb4a6a9c2c102ac37b00969c971bf608a8686389b6"
+    },
+    "org/mtr/resource/ModelProperties.class": {
+      "bytes": 7400,
+      "git_blob": "313a9b4df44b7d563b87d143dca26b3ff77abe7b",
+      "sha256": "d0716afb2d6c5e8d2e3c80b99335c804e29d3375ec112f812833608b07f180f9"
+    },
+    "org/mtr/resource/ModelPropertiesPart$1.class": {
+      "bytes": 1400,
+      "git_blob": "d6265fc3d3719c21f6ecdb254c5b0799c828a0a4",
+      "sha256": "0483bece6b1128c8212d0d348047981d5fd7640f85c4f283fb9468cc3d1d74c9"
+    },
+    "org/mtr/resource/ModelPropertiesPart.class": {
+      "bytes": 46045,
+      "git_blob": "1fcf12cf7848a3e8c7281749e55a7e781a2a5160",
+      "sha256": "a940f269150570120a222386e02ba8806c9c1dc36f3dc56421d2d8356a2f4934"
+    },
+    "org/mtr/model/MutableBox.class": {
+      "bytes": 2040,
+      "git_blob": "bd3042883aeaeaefa270e479abf375adc26645c9",
+      "sha256": "2f86c82b9e067b2ce9f1fb10acb87c3c2158dcd2c9e043d123e256c5a841b00e"
+    },
+    "org/mtr/model/NewOptimizedModelGroup.class": {
+      "bytes": 10096,
+      "git_blob": "312bdfe19337c835442f1ffed611e03a205925c0",
+      "sha256": "57e8671d04c4c08d351877ba2f96bbf77bf35b4a4803cdff5e955dadbce6a1d0"
+    },
+    "org/mtr/model/ObjModelLoader.class": {
+      "bytes": 14636,
+      "git_blob": "21ec6b6668f782416049f301c5bc4ce4be2cc528",
+      "sha256": "6a32b5949074e38f191a0f5c6bb27adeac45aff73c9cc6dc784215b3126025ed"
+    },
+    "org/mtr/render/RenderVehicleHelper.class": {
+      "bytes": 10417,
+      "git_blob": "6faf877a3d79086f2bd00abc9ddeae7e4c641ce2",
+      "sha256": "eb3988785ece4fe375ff75e2e9f510329d20cb08f929eec8c06d75693fa8b76b"
+    },
+    "org/mtr/resource/VehicleModel.class": {
+      "bytes": 10922,
+      "git_blob": "6f031254d439e9fddf44ae8f6558513542ea3404",
+      "sha256": "34a128ba0e6e52f740a870799e7b87d07e6a007c0b98db42c9a9d3ca98dbef30"
+    },
+    "org/mtr/resource/VehicleResource.class": {
+      "bytes": 22959,
+      "git_blob": "24f02fcc0a1d713d030cb0968430419dd407cc4b",
+      "sha256": "c03cdc809dc5b425752a74f3e8c745d9544fd06e7345aacfc666fafd22fd1563"
+    },
+    "org/mtr/resource/VehicleResourceCache.class": {
+      "bytes": 4607,
+      "git_blob": "23b2a78b08d304a0e5e67af522d988c7cb02dd64",
+      "sha256": "59ed244baac1c4b1f8061286b3c3a4cc9a7952a9968fcb2365201456c6251ca2"
+    },
+    "assets/mtr/mtr_custom_resources.json": {
+      "bytes": 941466,
+      "git_blob": "3f5467f7a4358fee8193d4324f2374bee3139233",
+      "sha256": "ea26abb62849fbf3290efb97554b97bc7d5ecb9a311ff53c23239f0b0b241026"
+    },
+    "assets/mtr/models/vehicle/light_rail.bbmodel": {
+      "bytes": 166450,
+      "git_blob": "a1ed0a1f8d4d120b071e025a8076f351b3a2702b",
+      "sha256": "8d2e85d6d6911270083dc71a552a431c42cda7eceadc8fb110d264d0d4c0bfb7"
+    },
+    "assets/mtr/properties/vehicle/light_rail_3r.json": {
+      "bytes": 8751,
+      "git_blob": "8d36ea256b1f07d6f1ab305b4aac81d6e1ed1ead",
+      "sha256": "a39e8c372aeee63ada6971925eeba511c380d19b66010b33a2dfd4d4b1a9c6c9"
+    },
+    "assets/mtr/properties/definition/light_rail_rht.json": {
+      "bytes": 4099,
+      "git_blob": "fa0a0305c7d8b1a829ac3ed81b863fda1d17b101",
+      "sha256": "d6e42ce0342befedc8287bc3a0225afed770298aee273c55133fce9a91ca7ec7"
+    }
+  },
+  "original_report": {
+    "bytes": 764324,
+    "git_blob": "2426d6da8c2378d9625d1adac991c51100586d9d",
+    "sha256": "53552086cfec39837f2270f956d307fee1ba7607e2b8691fb9e266969ee7aa9a"
+  },
+  "original_observed_rider": {
+    "native_relative_position": [
+      1.1596342431302924,
+      1.0,
+      0.6089318835359452
+    ],
+    "actual_forward_input": 0.0,
+    "client_posture": {
+      "position": [
+        286.3403657568697,
+        85.0,
+        -193.5069709164148
+      ],
+      "jump_key": false,
+      "shift_down": false,
+      "forward_key": false,
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "crouch_key": false,
+      "on_ground": false,
+      "client_tick": 37161,
+      "crouching": false
+    },
+    "selected_native_door": {
+      "native_platform_validation": true,
+      "world_target": [
+        286.125,
+        85.05,
+        -193.0
+      ],
+      "car": 0,
+      "native_model": "light_rail_3r_rht",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ]
+    },
+    "car": 0,
+    "ticket": "21355700-d55d-4ca6-8de0-b8ce00c90285",
+    "journey": "metro_transfer",
+    "last_authoritative_riding_vehicle": "",
+    "native_vehicle": "-7381122440913178068",
+    "ordinary_input_requests": 0,
+    "native_model": "light_rail_3r_rht",
+    "native_floor_target": [],
+    "phase": "client_riding_unacknowledged"
+  },
+  "earlier_same_leg_actual_body_width": 0.6000000238418579,
+  "width_observation_scope": "Earlier standing_forward_requested body box, not a separately logged width at rider callback."
+}

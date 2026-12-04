@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "kind": "independent_main86_rail_approach_source_review",
+  "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "evidence": {
+    "original_full_job_log": {
+      "blob": "04ca654f8ce8fc246e53c342803b8e08332c3e2e",
+      "bytes": 1469520
+    },
+    "original_height_loss_row": {
+      "blob": "36e1e165a57ba23d0f80510c655061cd8885cfe3",
+      "bytes": 2454
+    },
+    "checkout_lines": [
+      "2026-12-04T02:35:39.7819668Z Uses: anjo7778/Hunters-and-Gates/.github/workflows/modern-world.yml@refs/heads/main (86bfb6838065cc5703cf5fb989d1bc70b76e7c15)",
+      "2026-12-04T02:35:40.3513000Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +86bfb6838065cc5703cf5fb989d1bc70b76e7c15:refs/remotes/origin/main",
+      "2026-12-04T02:35:42.8214315Z  * [new ref]         86bfb6838065cc5703cf5fb989d1bc70b76e7c15 -> origin/main",
+      "2026-12-04T02:35:42.8285291Z 86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "2026-12-04T02:35:43.4540399Z 86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "2026-12-04T03:08:39.5319005Z   name: huntersgates-modern-journeys-86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "2026-12-04T03:08:41.3788554Z Artifact huntersgates-modern-journeys-86bfb6838065cc5703cf5fb989d1bc70b76e7c15.zip successfully finalized. Artifact ID 15805680983",
+      "2026-12-04T03:08:41.3790284Z Artifact huntersgates-modern-journeys-86bfb6838065cc5703cf5fb989d1bc70b76e7c15 has been successfully uploaded! Final size is 8907867 bytes. Artifact ID is 15805680983"
+    ]
+  },
+  "source_blobs": {
+    "RenderedModernTransitJourneys": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+    "InfrastructurePlan": "f8e2f9376e746a5c3be4b6faeb6973bdd44bf41f",
+    "RailInfrastructureGeneration": "80e2b22bcf1501673e72970b621039d5e0bea844"
+  },
+  "original_git_blob_hashes_independently_recomputed": true,
+  "observations": {
+    "boarding_decision_rows": 231,
+    "all_sampled_selected_none": true,
+    "all_sampled_native_door_boxes_zero": true,
+    "decision_interval_millis": 2000,
+    "last188": {
+      "center_floor_cell_air": true,
+      "player_y": 85,
+      "crouched": true,
+      "on_ground": true,
+      "not_one_fixed_position": true
+    },
+    "last_fixed_position": [
+      -766.8675245601993,
+      85,
+      -431.26623369530245
+    ],
+    "rows_exactly_at_last_fixed_position": 88,
+    "terminal_trigger": {
+      "client_tick": 22118,
+      "position": [
+        -768.0535805957338,
+        83,
+        -431.5494833028199
+      ],
+      "velocity": [
+        -0.12415016189904254,
+        -0.0784000015258789,
+        -0.029653382024694624
+      ],
+      "crouching": false,
+      "shift_down": false,
+      "crouch_key": true,
+      "forward_key": false
+    },
+    "terminal_server": {
+      "server_tick": 22119,
+      "pose": "STANDING",
+      "nearby_original_bodies": 0
+    },
+    "first_drift": {
+      "trigger_tick": 12924,
+      "server_tick": 12926,
+      "nearby_targeting_types": [
+        "slrdungeons:grave_bat",
+        "slrdungeons:ancient_skeleton"
+      ],
+      "contact_or_hurt_callback_observed": false
+    }
+  },
+  "source_geometry": {
+    "terminal": [
+      -773,
+      72,
+      -417
+    ],
+    "facing": "SOUTH",
+    "entrance_from_exact_terminal_offset": [
+      -776,
+      72,
+      -417
+    ],
+    "ground_y": 71,
+    "intended_east_landing_blocks": {
+      "x_inclusive": [
+        -773,
+        -768
+      ],
+      "z_inclusive": [
+        -431,
+        -429
+      ],
+      "y": 84
+    },
+    "conditional_normal_width": 0.6,
+    "conditional_corner_block": [
+      -768,
+      84,
+      -431
+    ],
+    "conditional_overlap_x": 0.1675245601992401,
+    "conditional_overlap_z": 0.03376630469756492,
+    "limits": "The original log does not record the actual player AABB or corner block collision shape. These are intended source geometry and a conditional ordinary-width calculation, not measured collision support."
+  },
+  "source_behavior": {
+    "rail_release_crouch_only_after_nonnull_selected": true,
+    "rail_direct_forward_steering_after_actual_posture_release": true,
+    "air_only_uses_supported_waypoint_path": true,
+    "existing_door_native_itinerary_model_platform_predicates_preserved": true
+  },
+  "conclusion": "The controller directly steers an uncrouched rail passenger to the selected native doorway without a supported path from the current position. The logged posture and intended geometry make unsafe corner traversal a concrete possible boundary. The actual selected target, release and first forward step are unsampled, so this does not establish the original fall or collision cause.",
+  "smallest_missing_observation": [
+    "Bounded first nonnull rail door selection including native object ID/model/car/target and exact current player AABB/posture/velocity.",
+    "Bounded actual overlapping loaded support shapes before crouch release and at the first forward-key transition.",
+    "Retain the existing original height-loss failure and all native admission/assertion/clock/deadline boundaries."
+  ],
+  "scope": "Read-only source/original-log review. No new native execution, code/ref mutation, or causal acceptance."
+}

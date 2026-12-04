@@ -1,0 +1,9 @@
+# Fresh native staff evidence on release source 86bfb683
+
+This component is [job144733225300 in release run47241328903](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47241328903/job/144733225300), executed on `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`, tree `6c37101c5bfc0e960ba60a69738298e091f5aa47`. The component passed. This bundle does not declare the whole release graph accepted or the version published; the same graph's city leaf failed separately.
+
+Original artifact15791879354 is retained unchanged (6,828,489 bytes; SHA-256 `cfbcbb98cf060ca9b8fa82382868c8620d84afc65285d063b124c6980b351696`). All36 members independently passed size, SHA-256 and CRC checks. The five original native XML cases passed exactly once without errors, failures or skips. The unchanged client verifier independently passed all29 original PNGs,4 original stances and21 neutral combo observations against the exact release source. The full ZIP contains each original framebuffer and both original bounded logs. Selected original XML/JSON receipts are also exposed separately without byte changes; `originals/client-result.json` maps to archive member `client-evidence/result.json`.
+
+The original hosted native-results receipt includes the inspected native runtime and corresponding-source archive, with61 authored Java sources. Those JAR bytes are not included in this diagnostic artifact, so the independent replay does not claim to re-inspect the missing archives. It also does not claim independent human visual or gameplay signoff.
+
+`archive-review.json` and `original-data-review.json` are derived independent reviews. `api-metadata.json` contains decoded API values, not raw HTTP response bytes. The replay used unchanged verifiers from the clean d9 checkout whose complete tree equals86b. No local JVM, native rerun, source change, workflow modification, ref mutation or publication is part of this evidence.

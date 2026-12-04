@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "independent direct inspection of unaltered original frames",
+  "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "images": [
+    {
+      "file": "phone_identity.png",
+      "observations": [
+        "All 12 phone tabs are readable.",
+        "The ID panel reports ACTIVE rank S and issuing country 5, with physical copy available.",
+        "The text explicitly says copies are owner-bound and possession alone grants no access."
+      ],
+      "bytes": 57365,
+      "sha256": "c20d7046e8b675cdb7b21b5defc8dfcce5fa586ba74e3832e86242cb306cd9ac",
+      "git_blob": "6ad77c8db33c35c90bd1a8bb05242036d3a30c61"
+    },
+    {
+      "file": "sanctuary_vault_rejoined.png",
+      "observations": [
+        "The native System Vault has 54 visible storage slots, with one worn iron sword in the first slot.",
+        "The 27 main inventory slots are empty; a distinct blue sword and phone remain in the hotbar.",
+        "Native background HUD/notices remain visible."
+      ],
+      "bytes": 157722,
+      "sha256": "bf4d6de23ba0ed2960911aa111a4ddd16f3a1f0495a976b0a38d4e46b0d9c563",
+      "git_blob": "caf35040a697b6508c31ef1ec6c0167c464e57eb"
+    }
+  ],
+  "limits": [
+    "These two stills are the entire manual image scope for this review; they are not substituted for the unchanged strict verifiers.",
+    "Exact original-item serial/custody, gameplay, permissions and reconnect are established by the original runtime receipts/strict verification, not inferred from pixels.",
+    "Other 695 PNGs are retained in the original complete Actions ZIP/local verified copy and fully identified in the member manifest; they are not copied into this compact bundle."
+  ]
+}

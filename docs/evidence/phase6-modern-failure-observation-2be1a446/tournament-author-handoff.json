@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "source_element": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4be061794c037345f35c520408aed7abbe61ceac",
+    "size": 18450
+  },
+  "evidence_prefix": "docs/evidence/phase6-tournament-return-observation-2be1a446",
+  "file_count": 4,
+  "total_bytes": 17147,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/README.md",
+      "sha": "322389dc49dfc8b0d10d4e45735e347aeb6f15aa",
+      "size": 4217,
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/candidate.patch",
+      "sha": "b553e771cb752c0bcfab6e243c7476a387ba6ea9",
+      "size": 8535,
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/source-manifest.json",
+      "sha": "4bb090e1a4e5333a362628e71ffb03a23cc85d99",
+      "size": 2313,
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/independent-client-review.json",
+      "sha": "60b2da59efbd44c224da2d04333196edcf0acda5",
+      "size": 2082,
+      "uploaded": true
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "322389dc49dfc8b0d10d4e45735e347aeb6f15aa"
+    },
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b553e771cb752c0bcfab6e243c7476a387ba6ea9"
+    },
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bb090e1a4e5333a362628e71ffb03a23cc85d99"
+    },
+    {
+      "path": "docs/evidence/phase6-tournament-return-observation-2be1a446/independent-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60b2da59efbd44c224da2d04333196edcf0acda5"
+    }
+  ],
+  "peer_review_blob": "60b2da59efbd44c224da2d04333196edcf0acda5",
+  "original_modern_failure_handoff": "e50d8515cca92fa9fe4fa92614e0fc73a1298803",
+  "scope": "One fixture file, failure-only held-reference snapshot. Exact original predicate/message,100tick bound,one-delay callback and actual section transitions preserved. Existing modern artifact collector unchanged.",
+  "native_or_compile_result": false,
+  "actually_uploaded_blobs": true,
+  "canonical_source_index_or_ref_mutation_by_author": false,
+  "isolated_candidate_source_written": true
+}

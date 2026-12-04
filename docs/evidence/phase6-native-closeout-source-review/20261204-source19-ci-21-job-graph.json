@@ -1,0 +1,587 @@
+{
+  "schema": 1,
+  "base": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "scope": "Static inherited canonical workflow graph for planned19-source PR update plus explicit closeout-review document; no dispatch or result claim.",
+  "unchanged_workflows": {
+    ".github/workflows/compatibility.yml": {
+      "sha": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "sha256": "50d92c98a441e9418e9567a4221d78320f28918e000fe357965ad8f516a6304e",
+      "bytes": 2311
+    },
+    ".github/workflows/curios-dependency-audit.yml": {
+      "sha": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+      "bytes": 2769
+    },
+    ".github/workflows/currency-candidate.yml": {
+      "sha": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+      "bytes": 1592
+    },
+    ".github/workflows/delivery-smoke.yml": {
+      "sha": "124576414498e24cf13942f2387e35ca65e62f61",
+      "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+      "bytes": 6967
+    },
+    ".github/workflows/history-rules.yml": {
+      "sha": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+      "bytes": 3293
+    },
+    ".github/workflows/phase6-workshop-preflight.yml": {
+      "sha": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "bytes": 17435
+    },
+    ".github/workflows/phase6-workshop-restart.yml": {
+      "sha": "25074473744e00f55d64fafc54136238db8408f6",
+      "sha256": "4258cb4eec94423a06e23d06f2769d4bda19d9ce07b8be7322dafc23658a30db",
+      "bytes": 3442
+    },
+    ".github/workflows/powers.yml": {
+      "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "bytes": 12714
+    },
+    ".github/workflows/wukong-staff-port.yml": {
+      "sha": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      "sha256": "461937b66b1dac0780e3efd754816191bc8d9625cdb5837ee1791565d18b12e8",
+      "bytes": 7715
+    },
+    ".github/workflows/client.yml": {
+      "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "bytes": 4561
+    },
+    ".github/workflows/city-client.yml": {
+      "sha": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9",
+      "bytes": 7185
+    },
+    ".github/workflows/modern-world.yml": {
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "bytes": 14277
+    }
+  },
+  "root_workflows": [
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "pull_request_paths": [],
+      "matching_planned_paths": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+        "docs/evidence/phase6-native-closeout-source-review/final-source19-review.json"
+      ],
+      "qualification_on_same_repo_integration_phase6_branch": true
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "pull_request_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/**",
+        ".github/workflows/curios-dependency-audit.yml"
+      ],
+      "matching_planned_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/final-source19-review.json"
+      ],
+      "qualification_on_same_repo_integration_phase6_branch": true
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "pull_request_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/**",
+        "addon/src/main/java/com/huntersandgates/phone/PhoneCurrency*.java",
+        "tools/prepare_currency_candidate.py",
+        ".github/workflows/currency-candidate.yml"
+      ],
+      "matching_planned_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/final-source19-review.json"
+      ],
+      "qualification_on_same_repo_integration_phase6_branch": true
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+      "pull_request_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/**",
+        "manifest.json",
+        "pack.lock.json",
+        "overrides/**",
+        "tools/packlib.py",
+        "tools/patch_automobility.py",
+        "tests/test_pack_runtime.py",
+        ".github/workflows/delivery-smoke.yml"
+      ],
+      "matching_planned_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/final-source19-review.json"
+      ],
+      "qualification_on_same_repo_integration_phase6_branch": true
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "pull_request_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/**",
+        "addon/src/main/java/com/huntersandgates/history/**",
+        "tools/history-smoke/**",
+        ".github/workflows/history-rules.yml"
+      ],
+      "matching_planned_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/final-source19-review.json"
+      ],
+      "qualification_on_same_repo_integration_phase6_branch": true
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "pull_request_paths": [
+        "addon/**",
+        "tools/audit_phase6_callback.py",
+        "tools/verify_phase6_workshop_preflight.py",
+        "tools/verify_phase6_workshop_windows.py",
+        "tools/verify_god_acquisition.py",
+        "tools/verify_npc_aegis_acquisition.py",
+        "tests/test_phase6_workshop_preflight.py",
+        "tests/test_phase6_workshop_windows.py",
+        "tests/test_god_acquisition.py",
+        "tests/test_npc_aegis_evidence.py",
+        ".github/workflows/phase6-workshop-preflight.yml"
+      ],
+      "matching_planned_paths": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+      ],
+      "qualification_on_same_repo_integration_phase6_branch": true
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "git_blob": "25074473744e00f55d64fafc54136238db8408f6",
+      "pull_request_paths": [
+        "addon/**",
+        "tools/run_workshop_restart.py",
+        "tools/verify_workshop_restart.py",
+        "tests/test_workshop_restart.py",
+        ".github/workflows/phase6-workshop-restart.yml"
+      ],
+      "matching_planned_paths": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+      ],
+      "qualification_on_same_repo_integration_phase6_branch": true
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "pull_request_paths": [
+        "addon/**",
+        "powers/**",
+        "tools/family_content.py",
+        "tools/family_research.py",
+        "tools/fetch_addon_dependencies.py",
+        "tools/audit_phase6_native_resources.py",
+        "tools/verify_god_acquisition.py",
+        "tools/verify_npc_aegis_acquisition.py",
+        "tools/verify_city_smoke.py",
+        "tools/verify_city_terrain_audit.py",
+        "tools/summarize_city_generation_failures.py",
+        "tools/city_terrain_evidence.py",
+        "tools/city_physical_evidence.py",
+        ".github/workflows/city-client.yml",
+        ".github/workflows/modern-world.yml",
+        "tools/verify_modern_smoke.py",
+        "tools/verify_modern_journeys.py",
+        "tools/verify_modern_ferry.py",
+        "tools/compare_modern_generation_order.py",
+        "tools/collect_addon_results.py",
+        "tools/publish_power_release.py",
+        "tools/wukong_provider.py",
+        "tools/prepare_wukong_provider.py",
+        "tools/prepare_wukong_staff*.mjs",
+        "tools/migrate_wukong_staff_runtime.mjs",
+        "tools/verify_wukong_staff_client.py",
+        "wukong-port-compile/**",
+        ".github/workflows/wukong-staff-port.yml",
+        "tools/packlib.py",
+        "tools/patch_automobility.py",
+        "tests/**",
+        "manifest.json",
+        "pack.lock.json",
+        "overrides/**",
+        ".github/workflows/powers.yml",
+        ".github/workflows/client.yml",
+        "tools/verify_client_smoke.py",
+        "tools/verify_interface_journeys.py",
+        "tools/verify_tournament_enrollment.py",
+        "tools/verify_asset_library.py",
+        "tools/convert_spirit_mesh.py",
+        "asset-library/**",
+        "visuals/generate_city_packs.py",
+        "visuals/generate_dungeon_pack.py",
+        "visuals/generate_slr_compat_pack.py",
+        "visuals/generate_forgeworks_pack.py",
+        "visuals/generate_combat_compat_packs.py",
+        "visuals/generate_hunter_society_pack.py",
+        "tools/inspect_sls_icons.py"
+      ],
+      "matching_planned_paths": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+      ],
+      "qualification_on_same_repo_integration_phase6_branch": true
+    }
+  ],
+  "required_executing_leaves": [
+    {
+      "root_workflow": ".github/workflows/compatibility.yml",
+      "implementation_workflow": ".github/workflows/compatibility.yml",
+      "job": "compatibility",
+      "caller_chain": [],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 20,
+      "job_guard": null,
+      "steps": 9
+    },
+    {
+      "root_workflow": ".github/workflows/curios-dependency-audit.yml",
+      "implementation_workflow": ".github/workflows/curios-dependency-audit.yml",
+      "job": "audit",
+      "caller_chain": [],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 5,
+      "job_guard": null,
+      "steps": 1
+    },
+    {
+      "root_workflow": ".github/workflows/currency-candidate.yml",
+      "implementation_workflow": ".github/workflows/currency-candidate.yml",
+      "job": "currency-trial",
+      "caller_chain": [],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 25,
+      "job_guard": null,
+      "steps": 6
+    },
+    {
+      "root_workflow": ".github/workflows/delivery-smoke.yml",
+      "implementation_workflow": ".github/workflows/delivery-smoke.yml",
+      "job": "upgrade",
+      "caller_chain": [],
+      "matrix": {},
+      "runner": "windows-latest",
+      "timeout_minutes": 20,
+      "job_guard": null,
+      "steps": 4
+    },
+    {
+      "root_workflow": ".github/workflows/history-rules.yml",
+      "implementation_workflow": ".github/workflows/history-rules.yml",
+      "job": "history-rules",
+      "caller_chain": [],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 5,
+      "job_guard": null,
+      "steps": 3
+    },
+    {
+      "root_workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "implementation_workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "exact-workshop-preflight",
+      "caller_chain": [],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 30,
+      "job_guard": "github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'integration/phase6-')",
+      "steps": 16
+    },
+    {
+      "root_workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "implementation_workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "windows-workshop-qualification",
+      "caller_chain": [],
+      "matrix": {},
+      "runner": "windows-latest",
+      "timeout_minutes": 40,
+      "job_guard": "github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'integration/phase6-')",
+      "steps": 13
+    },
+    {
+      "root_workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "implementation_workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job": "native-process-restart",
+      "caller_chain": [],
+      "matrix": {
+        "runner": "ubuntu-latest",
+        "provider": "Linux"
+      },
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 45,
+      "job_guard": "github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'integration/phase6-')",
+      "steps": 9
+    },
+    {
+      "root_workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "implementation_workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job": "native-process-restart",
+      "caller_chain": [],
+      "matrix": {
+        "runner": "windows-latest",
+        "provider": "Windows"
+      },
+      "runner": "windows-latest",
+      "timeout_minutes": 45,
+      "job_guard": "github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'integration/phase6-')",
+      "steps": 9
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/wukong-staff-port.yml",
+      "job": "native-staff-candidate",
+      "caller_chain": [
+        "native-staff"
+      ],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 35,
+      "job_guard": null,
+      "steps": 14
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/client.yml",
+      "job": "rendered-client",
+      "caller_chain": [
+        "client-smoke"
+      ],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 35,
+      "job_guard": null,
+      "steps": 20
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/city-client.yml",
+      "job": "rendered-cities",
+      "caller_chain": [
+        "city-smoke"
+      ],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 35,
+      "job_guard": null,
+      "steps": 11
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/city-client.yml",
+      "job": "independent-city-orders",
+      "caller_chain": [
+        "city-smoke"
+      ],
+      "matrix": {
+        "seed": "3"
+      },
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 40,
+      "job_guard": null,
+      "steps": 10
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/city-client.yml",
+      "job": "independent-city-orders",
+      "caller_chain": [
+        "city-smoke"
+      ],
+      "matrix": {
+        "seed": "23"
+      },
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 40,
+      "job_guard": null,
+      "steps": 10
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/city-client.yml",
+      "job": "city-disabled-order-control",
+      "caller_chain": [
+        "city-smoke"
+      ],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 35,
+      "job_guard": null,
+      "steps": 8
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/modern-world.yml",
+      "job": "native-modern",
+      "caller_chain": [
+        "modern-smoke"
+      ],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 35,
+      "job_guard": null,
+      "steps": 10
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/modern-world.yml",
+      "job": "rendered-journeys",
+      "caller_chain": [
+        "modern-smoke"
+      ],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 90,
+      "job_guard": null,
+      "steps": 9
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/modern-world.yml",
+      "job": "rendered-coastal-ferry",
+      "caller_chain": [
+        "modern-smoke"
+      ],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 45,
+      "job_guard": null,
+      "steps": 9
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/modern-world.yml",
+      "job": "independent-modern-orders",
+      "caller_chain": [
+        "modern-smoke"
+      ],
+      "matrix": {
+        "seed": "24"
+      },
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 60,
+      "job_guard": null,
+      "steps": 10
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/modern-world.yml",
+      "job": "independent-modern-orders",
+      "caller_chain": [
+        "modern-smoke"
+      ],
+      "matrix": {
+        "seed": "29"
+      },
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 60,
+      "job_guard": null,
+      "steps": 10
+    },
+    {
+      "root_workflow": ".github/workflows/powers.yml",
+      "implementation_workflow": ".github/workflows/powers.yml",
+      "job": "build-and-test",
+      "caller_chain": [],
+      "matrix": {},
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 30,
+      "job_guard": null,
+      "steps": 24
+    }
+  ],
+  "counts": {
+    ".github/workflows/compatibility.yml": 1,
+    ".github/workflows/curios-dependency-audit.yml": 1,
+    ".github/workflows/currency-candidate.yml": 1,
+    ".github/workflows/delivery-smoke.yml": 1,
+    ".github/workflows/history-rules.yml": 1,
+    ".github/workflows/phase6-workshop-preflight.yml": 2,
+    ".github/workflows/phase6-workshop-restart.yml": 2,
+    ".github/workflows/powers.yml": 12
+  },
+  "total": 21,
+  "publisher": "unchanged push-only release guard, excluded from PR required executing count",
+  "required_final_tree_check": "Confirm all canonical workflow blobs remain these exact2be hashes and at least one actual changed file under docs/evidence/phase6-native-closeout-source-review/ exists. Then bind generated test-merge source to actual fresh eight registrations/21 leaves."
+}

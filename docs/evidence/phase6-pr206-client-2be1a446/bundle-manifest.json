@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-pr206-client-2be1a446",
+  "purpose": "Exact current-source client component acceptance; independent replay and two original selected frames",
+  "artifact_id": 15814501549,
+  "archive_sha256": "7338f2c74200bb083d52c7b966c1bd0591ebbb170bcff398bf0fb744c9d770db",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 3216,
+      "sha256": "e0cafa2b0ca02a773ae15ad705896659901ed9eec1f779bf87a7c447309860f1",
+      "git_blob": "92b771d9fa763e07abb4ef3497cb9cb4c6692815"
+    },
+    {
+      "path": "archive-member-manifest.json",
+      "size_bytes": 200281,
+      "sha256": "286ae605c0907b9a486f765e20e762538ac8d0076fc28e7ee4388e9711e49846",
+      "git_blob": "af708cf9376c256ef1c4a5f626b2a2ced39a8c3a"
+    },
+    {
+      "path": "hosted-checkout-and-verdicts.original.log",
+      "size_bytes": 1751,
+      "sha256": "f6b661a81e0d942fe6a14ceeaeb3399a699712aacd649df83c530b39037109b9",
+      "git_blob": "3a6d1c68fcf62ec2f4bb587cf2181adfe42946d5"
+    },
+    {
+      "path": "hosted-job.original.log.txt.gz",
+      "size_bytes": 245161,
+      "sha256": "b17574b29aa8b06008a3fc7bfbed7d76abfd975e0d2a3b3535fa1dec69fe796f",
+      "git_blob": "3b61ae3c45a10ae42684f7b4db9166bf636fd807"
+    },
+    {
+      "path": "hosted-success.json",
+      "size_bytes": 10390,
+      "sha256": "63496ef2f320c2a4967f8051a194d068274721dc3ebe702a72502c6856e046f4",
+      "git_blob": "35ecc276b2aa5c9ccd1f674b82e88aba36d04581"
+    },
+    {
+      "path": "independent-verifier-results.json",
+      "size_bytes": 1124,
+      "sha256": "6b076a2b2de5448aaad718fddddf37cab7e2537afe4857f7ffb7dab3d8524cf9",
+      "git_blob": "0628e698cf6740d2c7ee0be24089d4c1ea262083"
+    },
+    {
+      "path": "phone_identity.png",
+      "size_bytes": 57365,
+      "sha256": "c20d7046e8b675cdb7b21b5defc8dfcce5fa586ba74e3832e86242cb306cd9ac",
+      "git_blob": "6ad77c8db33c35c90bd1a8bb05242036d3a30c61"
+    },
+    {
+      "path": "result.original.json",
+      "size_bytes": 1943047,
+      "sha256": "db8de2710ce231df58fe1ad6bef6a817a752ee2e1b5d54a84cd42c32bab7c292",
+      "git_blob": "d2b1218171e54071f72f7de5c5093da99ea85e87"
+    },
+    {
+      "path": "sanctuary_vault_rejoined.png",
+      "size_bytes": 164610,
+      "sha256": "c717a642919ec6d2c1751d5f1c80a8d49029f21f3bac94f0a191cc20619f9632",
+      "git_blob": "eb18881cb47debdc7b464ed71564fc9f2ca1e33f"
+    },
+    {
+      "path": "selected-images-review.json",
+      "size_bytes": 1767,
+      "sha256": "2cc2c5bb0e88ea50685b325f6995bddbae1ee98d7c4f7c0fac91b3510eb8a34f",
+      "git_blob": "ffa90689c8eae2d3b3c1d543962cde4005a65ff4"
+    },
+    {
+      "path": "source-binding.json",
+      "size_bytes": 8401,
+      "sha256": "78658e23510236dbc6fc0378dee6e970819e143b70f3e980b5ad260a56296757",
+      "git_blob": "e0c34ab237137c7a96d0fc5b766ccc2b286583bb"
+    }
+  ],
+  "file_manifest_excludes_itself": true,
+  "git_upload_status": "These are computed identities; actual successful immutable uploads are recorded separately in the handoff."
+}

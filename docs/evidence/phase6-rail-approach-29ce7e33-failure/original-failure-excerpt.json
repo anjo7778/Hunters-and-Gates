@@ -1,0 +1,334 @@
+{
+  "scope": "Exact selected lines from the complete original decoded hosted log; line numbers are one-based.",
+  "original": {
+    "bytes": 765508,
+    "sha256": "2818bf9e0011170e7a9a51d8ee1d89e6b5b463c2ca0161204151a09bf02fe1f4",
+    "git_blob": "c33a4aa06932ee4ac852fe215eb497e8785136bb"
+  },
+  "lines": [
+    {
+      "line": 106,
+      "text": "2026-12-04T11:12:26.2932748Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +29ce7e33090949240800878d9f37411b203d1fcd:refs/remotes/origin/diagnostic/phase6-rail-approach-20261204"
+    },
+    {
+      "line": 112,
+      "text": "2026-12-04T11:12:29.4045194Z 29ce7e33090949240800878d9f37411b203d1fcd"
+    },
+    {
+      "line": 124,
+      "text": "2026-12-04T11:12:29.9061998Z 29ce7e33090949240800878d9f37411b203d1fcd"
+    },
+    {
+      "line": 562,
+      "text": "2026-12-04T11:14:07.6207324Z > Task :compileJava"
+    },
+    {
+      "line": 746,
+      "text": "2026-12-04T11:14:49.6135765Z > Task :compileClientTestJava"
+    },
+    {
+      "line": 1108,
+      "text": "2026-12-04T11:15:05.7066617Z > Task :runModernClientSmoke"
+    },
+    {
+      "line": 3726,
+      "text": "2026-12-04T11:31:16.4102433Z [11:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: require complete generated native rail connections"
+    },
+    {
+      "line": 3727,
+      "text": "2026-12-04T11:31:16.5065787Z [11:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: automatic native rail registration and depot paths ready"
+    },
+    {
+      "line": 3728,
+      "text": "2026-12-04T11:31:16.6064717Z [11:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record actual native rail operations"
+    },
+    {
+      "line": 3729,
+      "text": "2026-12-04T11:31:16.7072431Z [11:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated international_train stops"
+    },
+    {
+      "line": 3730,
+      "text": "2026-12-04T11:31:16.8100609Z [11:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only international_train endpoint footprints"
+    },
+    {
+      "line": 3731,
+      "text": "2026-12-04T11:31:16.9102833Z [11:31:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-50, -28] nativeTicks=2 elapsedMillis=102 explicitRequests=1"
+    },
+    {
+      "line": 3732,
+      "text": "2026-12-04T11:31:17.0065751Z [11:31:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-49, -28] nativeTicks=2 elapsedMillis=102 explicitRequests=2"
+    },
+    {
+      "line": 3733,
+      "text": "2026-12-04T11:31:17.1090540Z [11:31:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-48, -28] nativeTicks=1 elapsedMillis=81 explicitRequests=3"
+    },
+    {
+      "line": 3734,
+      "text": "2026-12-04T11:31:17.2071111Z [11:31:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-50, -27] nativeTicks=3 elapsedMillis=111 explicitRequests=4"
+    },
+    {
+      "line": 3735,
+      "text": "2026-12-04T11:31:17.3065587Z [11:31:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-49, -27] nativeTicks=2 elapsedMillis=101 explicitRequests=5"
+    },
+    {
+      "line": 3736,
+      "text": "2026-12-04T11:31:17.5065018Z [11:31:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[-48, -27] nativeTicks=2 elapsedMillis=110 explicitRequests=6"
+    },
+    {
+      "line": 3737,
+      "text": "2026-12-04T11:31:17.6072022Z [11:31:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[25, -9] nativeTicks=2 elapsedMillis=101 explicitRequests=7"
+    },
+    {
+      "line": 3738,
+      "text": "2026-12-04T11:31:17.6072904Z [11:31:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[26, -9] nativeTicks=1 elapsedMillis=68 explicitRequests=8"
+    },
+    {
+      "line": 3739,
+      "text": "2026-12-04T11:31:17.7065621Z [11:31:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[27, -9] nativeTicks=2 elapsedMillis=105 explicitRequests=9"
+    },
+    {
+      "line": 3740,
+      "text": "2026-12-04T11:31:17.8080405Z [11:31:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[25, -8] nativeTicks=3 elapsedMillis=104 explicitRequests=10"
+    },
+    {
+      "line": 3741,
+      "text": "2026-12-04T11:31:17.9100226Z [11:31:17] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[26, -8] nativeTicks=2 elapsedMillis=102 explicitRequests=11"
+    },
+    {
+      "line": 3742,
+      "text": "2026-12-04T11:31:18.1065805Z [11:31:18] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_ENDPOINT_FULL chunk=[27, -8] nativeTicks=2 elapsedMillis=107 explicitRequests=12"
+    },
+    {
+      "line": 3743,
+      "text": "2026-12-04T11:31:18.1066974Z [11:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed international_train endpoints"
+    },
+    {
+      "line": 3744,
+      "text": "2026-12-04T11:31:18.2066744Z [11:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before international_train tickets"
+    },
+    {
+      "line": 3745,
+      "text": "2026-12-04T11:31:18.2090127Z [11:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real international_train tickets lectern"
+    },
+    {
+      "line": 3746,
+      "text": "2026-12-04T11:31:18.3066043Z [11:31:18] [Server thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_APPROACH name=international_train tickets facility=f/0/1/rail_station/0 terminal=BlockPos{x=-773, y=72, z=-417} facing=south standing=BlockPos{x=-774, y=72, z=-417} floor=Block{minecraft:smooth_stone}"
+    },
+    {
+      "line": 3747,
+      "text": "2026-12-04T11:31:18.4065706Z [11:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets physical lectern synchronized"
+    },
+    {
+      "line": 3748,
+      "text": "2026-12-04T11:31:18.4068508Z [11:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=1 result=not_clicked screen=none tick=11025/player=(-773.5, 71.92159999847412, -416.5)/eye=(-773.5, 73.5416000032425, -416.5)/on_ground=true/velocity=(0.0, -0.1552320045166016, 0.0)/reach=true/native_range=4.5/hit=MISS@(-770.5026813149452, 70.18510161280632, -416.5)/hit_block=BlockPos{x=-771, y=70, z=-417}/hit_side=up/floor=Block{minecraft:void_air}/dry=false/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3749,
+      "text": "2026-12-04T11:31:18.5073543Z [11:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=11026/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=true"
+    },
+    {
+      "line": 3750,
+      "text": "2026-12-04T11:31:28.4065865Z [11:31:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=2 result=not_clicked screen=none tick=11225/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3751,
+      "text": "2026-12-04T11:31:28.4068173Z [11:31:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=11226/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3752,
+      "text": "2026-12-04T11:31:38.5066473Z [11:31:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=3 result=not_clicked screen=none tick=11426/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3753,
+      "text": "2026-12-04T11:31:38.5069329Z [11:31:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=11427/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3754,
+      "text": "2026-12-04T11:31:48.5067495Z [11:31:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=4 result=not_clicked screen=none tick=11627/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3755,
+      "text": "2026-12-04T11:31:48.5091418Z [11:31:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=11628/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3756,
+      "text": "2026-12-04T11:31:58.5066933Z [11:31:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=5 result=not_clicked screen=none tick=11827/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3757,
+      "text": "2026-12-04T11:31:58.6066177Z [11:31:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=11828/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3758,
+      "text": "2026-12-04T11:32:08.5091764Z [11:32:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=6 result=not_clicked screen=none tick=12028/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3759,
+      "text": "2026-12-04T11:32:08.5095289Z [11:32:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=12028/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3760,
+      "text": "2026-12-04T11:32:09.3081781Z [11:32:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Emergency quest: Survive the assault. Time allowed: 3:00. Failure will be penalised. [Refuse]"
+    },
+    {
+      "line": 3761,
+      "text": "2026-12-04T11:32:18.5066546Z [11:32:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=7 result=not_clicked screen=none tick=12228/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3762,
+      "text": "2026-12-04T11:32:18.5069102Z [11:32:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=12228/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3763,
+      "text": "2026-12-04T11:32:28.6066208Z [11:32:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=8 result=not_clicked screen=none tick=12428/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3764,
+      "text": "2026-12-04T11:32:28.6069303Z [11:32:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=12429/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3765,
+      "text": "2026-12-04T11:32:38.6081754Z [11:32:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=9 result=not_clicked screen=none tick=12630/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3766,
+      "text": "2026-12-04T11:32:38.6084090Z [11:32:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=12630/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3767,
+      "text": "2026-12-04T11:32:48.6081999Z [11:32:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=10 result=not_clicked screen=none tick=12831/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3768,
+      "text": "2026-12-04T11:32:48.7082955Z [11:32:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=12831/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3769,
+      "text": "2026-12-04T11:32:58.6065996Z [11:32:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=11 result=not_clicked screen=none tick=13030/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3770,
+      "text": "2026-12-04T11:32:58.7081897Z [11:32:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=13031/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3771,
+      "text": "2026-12-04T11:33:08.7066762Z [11:33:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=12 result=not_clicked screen=none tick=13230/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3772,
+      "text": "2026-12-04T11:33:08.7069292Z [11:33:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=13231/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3773,
+      "text": "2026-12-04T11:33:18.7073783Z [11:33:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=13 result=not_clicked screen=none tick=13432/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3774,
+      "text": "2026-12-04T11:33:18.7076592Z [11:33:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=13432/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3775,
+      "text": "2026-12-04T11:33:28.7067201Z [11:33:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=14 result=not_clicked screen=none tick=13632/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3776,
+      "text": "2026-12-04T11:33:28.8092466Z [11:33:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=13633/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3777,
+      "text": "2026-12-04T11:33:38.8066305Z [11:33:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=15 result=not_clicked screen=none tick=13832/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3778,
+      "text": "2026-12-04T11:33:38.8068611Z [11:33:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=13833/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3779,
+      "text": "2026-12-04T11:33:48.8102784Z [11:33:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=16 result=not_clicked screen=none tick=14034/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3780,
+      "text": "2026-12-04T11:33:48.8105098Z [11:33:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=14033/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3781,
+      "text": "2026-12-04T11:33:58.8083469Z [11:33:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=17 result=not_clicked screen=none tick=14234/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3782,
+      "text": "2026-12-04T11:33:58.8111536Z [11:33:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=14233/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3783,
+      "text": "2026-12-04T11:34:08.8069159Z [11:34:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=18 result=not_clicked screen=none tick=14433/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3784,
+      "text": "2026-12-04T11:34:08.9065507Z [11:34:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=14434/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3785,
+      "text": "2026-12-04T11:34:18.8112661Z [11:34:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=19 result=not_clicked screen=none tick=14633/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3786,
+      "text": "2026-12-04T11:34:18.8116189Z [11:34:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=14634/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3787,
+      "text": "2026-12-04T11:34:28.8066445Z [11:34:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=20 result=not_clicked screen=none tick=14833/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3788,
+      "text": "2026-12-04T11:34:28.9066275Z [11:34:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=14834/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3789,
+      "text": "2026-12-04T11:34:38.9073112Z [11:34:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=21 result=not_clicked screen=none tick=15035/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3790,
+      "text": "2026-12-04T11:34:38.9101798Z [11:34:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=15035/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3791,
+      "text": "2026-12-04T11:34:48.9092939Z [11:34:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=22 result=not_clicked screen=none tick=15236/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3792,
+      "text": "2026-12-04T11:34:48.9121464Z [11:34:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=15235/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3793,
+      "text": "2026-12-04T11:34:58.9066938Z [11:34:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=23 result=not_clicked screen=none tick=15436/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3794,
+      "text": "2026-12-04T11:34:58.9071170Z [11:34:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=15436/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3795,
+      "text": "2026-12-04T11:35:08.9066002Z [11:35:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_WAIT name=international_train tickets sample=24 result=not_clicked screen=none tick=15636/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false"
+    },
+    {
+      "line": 3796,
+      "text": "2026-12-04T11:35:09.0065709Z [11:35:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_SERVER_OBSERVED name=international_train tickets tick=15636/player=(-773.5, 72.0, -416.5)/eye=(-773.5, 73.62000000476837, -416.5)/on_ground=true/velocity=(0.0, -0.0784000015258789, 0.0)/reach=true/native_range=4.5/hit=BLOCK@(-772.9463463458462, 73.0, -416.5)/hit_block=MutableBlockPos{x=-773, y=72, z=-417}/hit_side=up/floor=Block{minecraft:smooth_stone}/dry=true/clear=true/main_hand=1 minecraft:paper/sneaking=false/awaiting_native_teleport_ack=false"
+    },
+    {
+      "line": 3797,
+      "text": "2026-12-04T11:35:19.9066303Z HUNTERS_GATES_CITY_WATCHDOG_FAILED: modern-smoke step deadline; step=international_train tickets physical lectern synchronized; diagnostic=diagnostic-watchdog-modern-smoke.txt"
+    },
+    {
+      "line": 3799,
+      "text": "2026-12-04T11:35:20.6066436Z > Task :runModernClientSmoke FAILED"
+    },
+    {
+      "line": 3804,
+      "text": "2026-12-04T11:35:20.6070873Z Execution failed for task ':runModernClientSmoke'."
+    },
+    {
+      "line": 3813,
+      "text": "2026-12-04T11:35:20.6073606Z BUILD FAILED in 22m 7s"
+    }
+  ]
+}

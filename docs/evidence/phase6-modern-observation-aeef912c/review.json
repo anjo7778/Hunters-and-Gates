@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "verdict": "FAILED_DIAGNOSTIC_FULL_NATIVE_SUITE",
+  "source": "aeef912c179447fe3463f0b4fd79538a823675fd",
+  "tree": "45da969344a77d592dc4aa7b24c1726e135a4b91",
+  "parents": [
+    "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+  ],
+  "run": 47288595100,
+  "job": 144891223135,
+  "attempt": 1,
+  "artifact": 15820991037,
+  "artifact_actual": {
+    "bytes": 32069,
+    "sha256": "4d67cfaed22868028653e0254631e9c0856f5ed7c47b17fa461a2f04f577c6b5",
+    "git_blob": "fedf8a0fdb02659b3afd021056363193b4185768"
+  },
+  "archive_member_count": 6,
+  "all_six_original_crcs_verified": true,
+  "full_native": {
+    "xml_git_blob": "5d1f6af5f360f19ca04e468b3ec0d2547cb6cd7b",
+    "records": 1111,
+    "distinct_classname_name_pairs": 1102,
+    "passed_records": 1107,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0,
+    "failed_cases": [
+      {
+        "classname": "huntersgates:formation_arena",
+        "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+        "time": "9.916",
+        "nodes": [
+          {
+            "tag": "failure",
+            "message": "(-10817993, -60, 11435212) Each survival weapon technique pays its single native initial cost: arsenal_pinning_lances outcome=8 mana=11000.0 -> 11000.0 cost=440 position=(-1.08179845E7, -58.0, 1.14352205E7) mastery=ADVANCED constructs=0",
+            "text": null
+          }
+        ]
+      },
+      {
+        "classname": "huntersgates:formation_arena",
+        "name": "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+        "time": "0.144",
+        "nodes": [
+          {
+            "tag": "failure",
+            "message": "(-10818006, -60, 11438416) The still-live native paid source has a fresh warning older than four ticks",
+            "text": null
+          }
+        ]
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+        "time": "1.301",
+        "nodes": [
+          {
+            "tag": "failure",
+            "message": "(-10817982, -60, 11438520) Native recovery fixture entity chunks did not become ready",
+            "text": null
+          }
+        ]
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+        "time": "2.085",
+        "nodes": [
+          {
+            "tag": "failure",
+            "message": "(-10817995, -60, 11438558) net.minecraft.gametest.framework.GameTestAssertException: The explicit residence fixture must finish native entity IO and enter ticking status",
+            "text": null
+          }
+        ]
+      }
+    ]
+  },
+  "originally_targeted_cases": [
+    {
+      "classname": "huntersgates:formation_arena",
+      "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+      "xml_time_seconds": "0.006",
+      "bad_nodes": []
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+      "xml_time_seconds": "0.867",
+      "bad_nodes": []
+    }
+  ],
+  "targeted_observer_records_present": false,
+  "targeted_case_limit": "Both targeted cases passed with the unchanged assertions. Their failure-only snapshots were not emitted. This does not show which constituent caused the prior 2be failure, a production correction, or complete suite acceptance.",
+  "profile_outcomes": {
+    "full_native": "failure",
+    "city_only_isolation": "skipped",
+    "without_society": "skipped",
+    "restore_full_profile": "skipped",
+    "unit_xml_retained": false
+  },
+  "original_log": {
+    "requests": 1,
+    "result": "Transport closed",
+    "decoded_log_returned": false,
+    "record": "original-log-request.json",
+    "no_repeat_requested": true
+  },
+  "funds_retention": {
+    "matched_lines": 21,
+    "retained_lines": 21,
+    "original_native_log_bytes": 25278131,
+    "scanned_bytes": 25278131,
+    "oversized_or_capacity_drops": 0,
+    "scan_limit_reached": false,
+    "scope": "Original retained funds records only; no unrelated failure cause inferred."
+  },
+  "source_facts": [
+    {
+      "case": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+      "source": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "facts": "The original conjunction reports pinning_lances at callback counter 8 with mana 11000\u219211000, required initial cost 440 and zero tracked own constructs. Counter8 is fixture progress, not a native refusal code or independent receipt of eight useful hits. Actual admission/refusal, post-cast cooldown and intermediate execution predicates were not retained."
+    },
+    {
+      "case": "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+      "source": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "facts": "The failed assertion calls SansRemoteCues.canAffect(source,viewer.player,0) from the authored delay 7 callback. The assertion text says still-live, but does not separately record current source removal, frame freshness, audience/delivery/history state, stable node key or warned-volume predicate. No constituent or root cause is established."
+    },
+    {
+      "case": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+      "source": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "facts": "The original 180-false-readiness-check guard failed before fixture.publish. Readiness requires all selected chunks to satisfy both native areEntitiesLoaded and isPositionEntityTicking. The failed chunk/constituent and actual IO/worker state are unobserved."
+    },
+    {
+      "case": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+      "source": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "facts": "The original 240-check residence readiness guard failed before the supplied target behavior assertion. It requires native entity IO and entity-ticking readiness. Actual failed chunk/constituent and native asynchronous state are unobserved."
+    }
+  ],
+  "limitations": [
+    "Four failed fixture source files and remote-cue production predicate are byte-identical to2be; exact selected-source hashes are in source-binding.json. No causal relationship to the observation-only edits is proved.",
+    "The compact archive declares the exact source commit and the original explicit-ref checkout step passed. It does not retain a complete source manifest or compiled bodies; no clean-workspace/compiled-byte reinspection is claimed.",
+    "XML durations are recorded stopwatch values, not a derived native-tick rate or independently observed admission/worker timeline.",
+    "This is a separate aeef diagnostic source; it neither overwrites the failed current 2be gate nor supplies Society-absence/full combined acceptance.",
+    "No native rerun, timeout change, source fix, ref/index/commit mutation or local JVM was performed by this reviewer."
+  ]
+}

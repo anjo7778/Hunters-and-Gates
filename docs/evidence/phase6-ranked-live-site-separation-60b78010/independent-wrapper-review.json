@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "review_type": "independent static exact-byte workflow review",
+  "verdict": "No material launch blocker in the wrapper.",
+  "wrapper": {
+    "path": ".github/workflows/phase6-ranked-live-separation-diagnostic.yml",
+    "size_bytes": 4644,
+    "sha256": "1630d64507a1c179e38b19b4667824c1965a9cd7acc161bd82b7684760084d66",
+    "git_blob": "63e14384291034d31c32ae93919d8c47ebe9bdd6",
+    "remote_blob_independently_fetched": true
+  },
+  "canonical": {
+    "path": ".github/workflows/client.yml",
+    "size_bytes": 4561,
+    "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+    "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+    "remote_blob_independently_fetched": true
+  },
+  "source_plan": {
+    "parent": null,
+    "scope": "Final parent/source/tree not asserted by this wrapper-only review."
+  },
+  "proof": {
+    "permissions_and_jobs_suffix_byte_identical": true,
+    "suffix": {
+      "size_bytes": 4488,
+      "sha256": "354404d1ac299664a6dd474c40b0e6462255d4ab23892f1dbe6d4f986807fe75",
+      "git_blob": "fddc72a6061ef421449bb5aa7212b9317229e557"
+    },
+    "all20_declared_steps_byte_identical": true,
+    "all_action_pins_and_step_conditions_byte_identical": true,
+    "contents_permission": "read",
+    "job_timeout_minutes": 35,
+    "command_timeout_minutes": 25,
+    "command_root_task": ":runClientSmoke",
+    "full_pack_runtime": true,
+    "strict_verifiers": [
+      "tools/verify_client_smoke.py",
+      "tools/verify_phase2_appearance.py",
+      "tools/verify_history_client.py"
+    ],
+    "always_collector_and_original_artifact_preserved": true,
+    "yaml_parse": "passed",
+    "bash_n_original_shell_bodies": 11
+  },
+  "triggers": {
+    "push_branch": "diagnostic/phase6-ranked-live-separation-20261204",
+    "workflow_dispatch": "Preserved from the canonical workflow; no dispatch performed.",
+    "original_header": "name: Rendered hunter client\n\non:\n  workflow_call:\n  workflow_dispatch:\n\n",
+    "candidate_header": "name: Phase 6 ranked live site separation diagnostic\n\non:\n  push:\n    branches: ['diagnostic/phase6-ranked-live-separation-20261204']\n  workflow_dispatch:\n\n"
+  },
+  "limits": [
+    "Source correction and complete final commit/tree require their separate review.",
+    "No local JVM, Gradle, Minecraft, Java compilation or native execution.",
+    "No ref, launch, cancellation or retry performed by this review."
+  ]
+}

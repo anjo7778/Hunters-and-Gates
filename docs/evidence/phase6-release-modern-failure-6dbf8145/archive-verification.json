@@ -1,0 +1,92 @@
+{
+  "artifact_id": 15810916701,
+  "bytes": 32012,
+  "sha256": "bbd3e7488999b6b493cb424eb579def73cf3dd9d69b751fc7dbd5b301f7a4a7b",
+  "git_blob": "254f7877c743ce37d22ccdfe712991cbf38facb5",
+  "members": [
+    {
+      "member": "full-coarse-survey-cost.json",
+      "bytes": 1067,
+      "sha256": "693a2af80916eb1858cb9aa5171d6890e0229b9a69ac425e77ca51bf76ad491c",
+      "git_blob": "fc9f64ae92d867dec922078d755e50b2951ca6fc",
+      "crc_verified": true
+    },
+    {
+      "member": "full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "f0163c4f293bed90c3d6d256f54252359f0e490c7ac4d94dbbe0f4423f10ee6a",
+      "git_blob": "229aed68361dd9f2e6b9f2753033343cd267f2f7",
+      "crc_verified": true
+    },
+    {
+      "member": "full-native.xml",
+      "bytes": 133841,
+      "sha256": "21fc8d75a02edaededba9127bad6eefa12ebd648d49522676af4f7499376ef02",
+      "git_blob": "1b31832a32e72d77bb8b04714ee0143abf40e3ba",
+      "crc_verified": true
+    },
+    {
+      "member": "full-weapon-funds-observations.log",
+      "bytes": 65124,
+      "sha256": "e14f97461953d77b266aa7e1a322f3e7e99b512a50609a0ecb3ad9b3d023e85f",
+      "git_blob": "9b94182a5f7ee2371b825da8150b71628d5704d7",
+      "crc_verified": true
+    },
+    {
+      "member": "source.json",
+      "bytes": 167,
+      "sha256": "abe97644932ad0b032ad54c61446fb60f0469edea5f2a339a423ec7da0dfaa75",
+      "git_blob": "1a7ef45ea47375a1f619c38523b36d0d59985cbc",
+      "crc_verified": true
+    },
+    {
+      "member": "weapon-funds-retention.json",
+      "bytes": 1305,
+      "sha256": "416a1ba51305b2b0799d1ff53b680a81a55c5babbfbd9ca1f5507ffdd6f009f2",
+      "git_blob": "b90d10b33ae380bd1457d808bdfc8e8d5604284e",
+      "crc_verified": true
+    }
+  ],
+  "xml": [
+    {
+      "member": "full-native.xml",
+      "records": 1111,
+      "unique_pairs": 1102,
+      "bad": [
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+          "time": "7.549",
+          "kind": "failure",
+          "message": "(5682653, -60, -13698769) Each survival weapon technique pays its single native initial cost: arsenal_pinning_lances outcome=8 mana=11000.0 -> 11000.0 cost=440 position=(5682661.5, -58.0, -1.36987605E7) mastery=ADVANCED constructs=0",
+          "text": ""
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+          "time": "2.438",
+          "kind": "failure",
+          "message": "(5682677, -60, -13695527) Native fire fixture did not obtain ticking entity sections",
+          "text": ""
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+          "time": "1.693",
+          "kind": "failure",
+          "message": "(5682664, -60, -13695461) Native recovery fixture entity chunks did not become ready",
+          "text": ""
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+          "time": "2.114",
+          "kind": "failure",
+          "message": "(5682651, -60, -13695423) net.minecraft.gametest.framework.GameTestAssertException: The explicit residence fixture must finish native entity IO and enter ticking status",
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "local": "/dev/shm/phase6-ci-release-6db-native-failure"
+}

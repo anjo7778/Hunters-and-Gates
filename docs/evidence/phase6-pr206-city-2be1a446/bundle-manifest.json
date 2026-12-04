@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run_id": 47274969211,
+  "attempt": 1,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/README.md",
+      "size_bytes": 1213,
+      "sha256": "50f8903e5356129e5728af2dd26015722aeeb66691850016583eeb57393b654c",
+      "git_blob": "5747bca73bae2e33d1a6b06f52425c2e64f153b9"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/archive-member-manifest.json",
+      "size_bytes": 3352,
+      "sha256": "ad4df7233eb66f84e77335314bdc6067b86681b0fc5e53cd383e747c80b8b9aa",
+      "git_blob": "abf74eb6902037e6d56782b075063d5eb24a5805"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/diagnostic-latest.log.txt.gz",
+      "size_bytes": 19773,
+      "sha256": "5646f01a582b29eeb29455417c4a0768ee4a0708818645e83a79abf2a0899e53",
+      "git_blob": "9b8abe7640874fbcaef80b68b7e01b40c10ccb65"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/frames/cities_creation.png",
+      "size_bytes": 72828,
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa",
+      "git_blob": "6d1887e8fe6228b7734888da26eab5f18321adc3"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/frames/city_rejoined.png",
+      "size_bytes": 564974,
+      "sha256": "05728d4d3f2c16757db5cd887decb98ce2d3545dd23613658f3acff30f0d221f",
+      "git_blob": "87b1c7b43f1f9f5ed35f2e0d83264a86bdfaac98"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/frames/roads_status.png",
+      "size_bytes": 516827,
+      "sha256": "7ec67d00f9e333d871f468e05506404d08a70e9f870597dd3d02a5d61d3075f1",
+      "git_blob": "f7a7162df6fabb418ea683c0a6051130bb745b89"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/independent-replay.json",
+      "size_bytes": 506,
+      "sha256": "19fd4b9d08040c21162368e6ba2a24783a72ecff5bca5259c6a7af51ebd7bd94",
+      "git_blob": "9953723852e8da91a11890801794549953b12a5a"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/independent-review.json",
+      "size_bytes": 3822,
+      "sha256": "74b97bd703fafdfda85711b5a5fd44fbd1f3e41b5785dd2437bed34f17ec32eb",
+      "git_blob": "331f4c443b85d9abd0ec85c802d3e1bfb1dafabd"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/native-city-tests.xml",
+      "size_bytes": 125513,
+      "sha256": "f2b3a6da6af95cbce94b692a19d46f1767bb9a97447f55d866b35e31a41896bc",
+      "git_blob": "85b6c2eb407e2ec6606e5ab0f60cdef0ee5ba988"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/result.json.gz",
+      "size_bytes": 85102,
+      "sha256": "7e6a2b9415a0dd07721df7047e51a23221dd6ec34f34302a24e7cc2a9179791c",
+      "git_blob": "0bf59bc874b0020998acabffc683e8489253bbe3"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/source-binding.json",
+      "size_bytes": 7746,
+      "sha256": "36e757a42185f3795adc3a8c92697552b6ba109ee1e96175b4d7cb87123d2528",
+      "git_blob": "63154ba74d5db35864a97ccaa6a9ce9dc7bd13ea"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/terrain-calibration.json.gz",
+      "size_bytes": 7359,
+      "sha256": "dc9efe00a7b056cff13df9e51fb7b162f4448ada7edcf15c8db9b382ab9b6d6e",
+      "git_blob": "5c959b196742ceae557a88887a28ca19c09d635a"
+    }
+  ],
+  "artifact_id": 15816751124,
+  "originals_unchanged": true,
+  "binary_receipts": "Git identities are computed here; separate final handoff explicitly records successful immutable uploads."
+}

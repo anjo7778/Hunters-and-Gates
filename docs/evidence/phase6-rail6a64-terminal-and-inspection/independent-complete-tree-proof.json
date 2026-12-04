@@ -1,0 +1,401 @@
+{
+  "schema": 1,
+  "parent": "396a386d1568bb2bf6975edc92defaf148ba861d",
+  "parent_tree": "855f48c961eb3f698218e3bb1073c61f9245c00f",
+  "parent_subtrees": 909,
+  "parent_leaves": 7235,
+  "candidate": "8ae98e6465026fe1d833d483264914bc3ba11687",
+  "candidate_tree": "66c2dee23ea6bcd310774027c9ec1d9627735dd7",
+  "candidate_subtrees": 916,
+  "candidate_leaves": 7296,
+  "all_prior_leaves_preserved": true,
+  "source_or_workflow_changes": 0,
+  "replacements": 0,
+  "deletions": 0,
+  "additions": [
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/PAKO-LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a934ef8db478453e38b2f29af67610916fa9fc99"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3e5d5a20b7a465edc4ba7d701ccba5c1e27316e"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/bounded-gzip.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efdcf9067d386f87d95fd6b7ca294607a036dcf8"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/client-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09d9dfd9b453cf957394b163b48dbd3d76806220"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/controls.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4438a85f75f1d7920cb66fea0b74264b0cda47b"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/controls.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3e2f8ea78e76ea4e16ef4a7158268163719e717"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efa0a93c3e63a11d68c0a8e9bfe991728e73a347"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63447f9b4a406dd59738bdc019e58cb521b329d1"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/pako_inflate-2.1.0.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/primary-source-and-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c01e9c3cd030e5a25c676a0c0f6c9ddd98f8cc47"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/root-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d27c6c03bb66d21c3457c45338d49140b788fcaa"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1ae8a9ab1d00feb9570fcb30a776ed1f07a67cb"
+    },
+    {
+      "path": "docs/evidence/phase6-bounded-gzip-readback-20261204/upstream-inflate-test-vectors.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef844af7dfc7a594e68d3de2203bffa3712871d9"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-outage-plan/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d95a07565cc20217057c3cbae186bcd21800743e"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-outage-plan/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "820ae26da8b5f6ce10a34c1785640cae54aa6577"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-outage-plan/plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b48c32eac7702a33cdcac20a265b3de493b3e1fb"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-outage-plan/rendered-lane-reference.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "414c968513f3e32259213933e94734b8484e4387"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-outage-plan/tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c9be769d0d53c6f7f126b63f9442e2771701d9b"
+    },
+    {
+      "path": "docs/evidence/phase6-hosted-reader-transport-parser/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23d95165c565046c5c4d10c9cbfa400644f6d953"
+    },
+    {
+      "path": "docs/evidence/phase6-hosted-reader-transport-parser/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3200766df304c941dd793f395782354a2f93d43"
+    },
+    {
+      "path": "docs/evidence/phase6-hosted-reader-transport-parser/hosted-reader-frame-parser.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7852e040beff662ebf95dbcabb83d4003375c934"
+    },
+    {
+      "path": "docs/evidence/phase6-hosted-reader-transport-parser/parser-synthetic-control-results.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b3610073c2b3d4df1195be9ef11aded48040330"
+    },
+    {
+      "path": "docs/evidence/phase6-hosted-reader-transport-parser/parser-synthetic-controls.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5cbd56afc2fabdfb633cfe9c8f29df2262e4233"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-reader-log-parser/root-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ed2951f5e3566ae510e76bdba2a00cd22336eb9"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "968e4d600e4106e715b17cddfa861e8be03d0cc4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/collector-excerpts.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c9d8e2fc3c9c4e41cb7619782f8ed834e5f408c"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/filled-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fa028dd2a17c9541ea8cf3c7f62946a954c82d9"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/full-reader-tree-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "009abea002831fad48ac714d07b9d82ffdbb8e27"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/independent-prelaunch-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "260bf90aa36d2c1536e020efbc631318b1a36b72"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/independent-prelaunch-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f89285bb37ef46399b2d0fe9a0a163d42af2d56"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/independent-tree-spec-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c095aae4de22a378df62a227c0cbc57ba2330a16"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da8dbcf347f7d39ebe225e9bbcf75f1dbbcd52e3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/original-air-warning-selection.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28b7ff000b54cdef0ec6c41493b2c597c9883e72"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/original-collector.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b32279b57fc657bb6f60839f84b735f51798221d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff22eda561861e46d97062f4cc4788d52ce4aabc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/reader-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d6e003a4ceda0a1ecfc0659e257b6ee632613de"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/reader-terminal-artifacts-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1194c2a3eaf8918a6e6f41a3138fa5fc4b9aca5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/reader-terminal-jobs-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "091ed292e8c5b4d64aedde9b380b047e3ca31124"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/reader-terminal-run-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "939cdaaf7123e49131368815bda9a076422180eb"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/reader-workflow.yml.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5de5785583bdd037352bcf8bf525f314cd5f8437"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/root-original-job-log-byte-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12fcbc48e6fa2ed12f249795a9826302ca0bd094"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/root-prelaunch-tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd1e484c46bc4dc35941667619ef769b482fe2a2"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/root-readback-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a523277dd27a413f84141e2476ee978e66b3fbf"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/runtime-memory-waits.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b5f05c8f705bd8bd4efb41d96e404a0e2080728"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-inspection/tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f45d59ae03f22259dcc6255eb028313fb00a551"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fdf6f31679f3c558bcd7560e97354f81c288719"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/complete-controller-blocks.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e0adef9e957ea519a8a51e3d0ccdf4017664634"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/literal-log-selection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "314f186493cb587d7deaee54af3364613dd7f6f3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d8a24a9fc47046920536afcd4a950e2e255c01d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/original-request-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f93ee480029deb8893b183943a2aab5e5b1a29a4"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/preliminary-log-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49b87cbf212b594564df179701daaf7732ef711a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/terminal-artifacts-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a07b809f1628496db6dc1d710f3f6b5343031e57"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/terminal-jobs-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2340b09f2cb1454941983d71bbbd2ffaf6c55337"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/terminal-run-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e87d292d5937cbe34e2ef024d28de16243f3514b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail6a64-launch-and-reader-preparation/checkpoint-full-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d450ca272b258cbf7ae136d03b676becddf75ad"
+    },
+    {
+      "path": "docs/evidence/phase6-rail6a64-launch-and-reader-preparation/checkpoint-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fc3a12178b7de0e80d4c82e21c098987f0d1d85"
+    },
+    {
+      "path": "docs/evidence/phase6-rail6a64-launch-and-reader-preparation/reader-author-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5695139265a160a6260f2095b7ebcfbf8e965ce"
+    },
+    {
+      "path": "docs/evidence/phase6-rail6a64-launch-and-reader-preparation/reader-author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0d1771a194926de71ee7365ccb4e7f9bd3e20fa"
+    },
+    {
+      "path": "docs/evidence/phase6-rail6a64-terminal-and-inspection/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4ed7d10de6f967c20b1989e1128fb5f1d9f4d7c"
+    },
+    {
+      "path": "docs/evidence/phase6-rail6a64-terminal-and-inspection/original-log-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cc327ecac60423c9fe70dd96567026a84b4ae31"
+    },
+    {
+      "path": "docs/evidence/phase6-rail6a64-terminal-and-inspection/original-log-tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99ab19cea54e92bf9d072bb6c2f93c7610e5ad73"
+    }
+  ],
+  "planned_additions_match": true,
+  "complete_expected_leaf_plan_match": true,
+  "all_git_tree_hashes_reproduced": true,
+  "corrected_readme": {
+    "path": "docs/evidence/phase6-rail6a64-terminal-and-inspection/README.md",
+    "blob": "d4ed7d10de6f967c20b1989e1128fb5f1d9f4d7c",
+    "bytes": 2576,
+    "sha256": "7f2ff63a219403a1b2e23783fd1fe84b591c6c3627f5dc2927688d648786e6d8"
+  },
+  "plan": {
+    "blob": "989fd7c2fced4cab9273842ce502f92f0d301ea9",
+    "bytes": 1509182
+  },
+  "source_workflow_preservation_counts": {
+    "workflows": 19,
+    "production": 2653
+  },
+  "added_leaf_count": 61
+}

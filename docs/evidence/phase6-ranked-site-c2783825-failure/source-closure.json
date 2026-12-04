@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "head": "c2783825d644d3d75201b10a9beab3674e3159d4",
+  "tree": "a38a1554b9f3e16c577f70211ac0c53f1b4233a0",
+  "expected_artifact_source": "c2783825d644d3d75201b10a9beab3674e3159d4",
+  "actual_execution_binding": "Pending original terminal checkout and source receipts; complete source-tree comparison only.",
+  "files": [
+    {
+      "path": ".github/workflows/city-client.yml",
+      "bytes": 7185,
+      "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9",
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+      "bytes": 275960,
+      "sha256": "c1341a653041f40407849cf096addc84f97e6ad1f9c25e577b31c764eb4d2aec",
+      "git_blob": "cd7df4fbc2b4b39a62b7309a6f7aa0e497811990"
+    },
+    {
+      "path": "asset-library/modern-infrastructure.json",
+      "bytes": 51737,
+      "sha256": "72c1caaefd9161949a1db4e529421ffd494cdf56f35b23174871af00cb85bd6b",
+      "git_blob": "75c643b7df40b615f3bde767f6e37416012a708c"
+    },
+    {
+      "path": "tools/city_physical_evidence.py",
+      "bytes": 22036,
+      "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+      "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+    },
+    {
+      "path": "tools/city_terrain_evidence.py",
+      "bytes": 16432,
+      "sha256": "605def07698979b6ab3db928bfdcdd1cff59ecbc3fd76c02cf1ecf50f24ed3b7",
+      "git_blob": "d64307545e026ccadd3f8447386feb908b08dc5f"
+    },
+    {
+      "path": "tools/compatibility.py",
+      "bytes": 7475,
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    },
+    {
+      "path": "tools/family_evidence.py",
+      "bytes": 4892,
+      "sha256": "e5fc3f20ac4336be4c6615ebf976b52819a262244b4b83b0e89f4b0c4320b266",
+      "git_blob": "66226773f280865247c120dda8bdcb38a4597a50"
+    },
+    {
+      "path": "tools/osteoforge_evidence.py",
+      "bytes": 15031,
+      "sha256": "d107bc071ed6d73daa13abd2a3ba3390c1d49908a69e7e169e553654e0774654",
+      "git_blob": "20ba2196b6931670e65df645adf9232bb70dd273"
+    },
+    {
+      "path": "tools/packlib.py",
+      "bytes": 36561,
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    {
+      "path": "tools/road_topology_evidence.py",
+      "bytes": 16692,
+      "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+      "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2"
+    },
+    {
+      "path": "tools/sans_eye_evidence.py",
+      "bytes": 19335,
+      "sha256": "389fbc3ddac37441ddda8d2fa89d79981309aac9df74799ec924b52b68b955cf",
+      "git_blob": "0b9aab9d68e4367d657715aa98258a7c897e14fc"
+    },
+    {
+      "path": "tools/sans_menu_evidence.py",
+      "bytes": 18135,
+      "sha256": "2e6fa6c4d5b7cc2b1fbbe92374c3fe90ea0eb4cd40cf53ce0195a9121425ad75",
+      "git_blob": "45bb3744269127f0517af377707b243361112851"
+    },
+    {
+      "path": "tools/sans_remote_evidence.py",
+      "bytes": 11810,
+      "sha256": "4f6ed43b7fb54c647ea3eedc98b1264736be5b2172e0769ed606ccf88abf27f6",
+      "git_blob": "7ab6fa7310ebcc5f14c842a8d7d654b3fb87316d"
+    },
+    {
+      "path": "tools/verify_air_timetable.py",
+      "bytes": 14299,
+      "sha256": "6b3b3295a9a5b2af20f47e186c1a62802265bb309f308c273b1b7fc35ffce7da",
+      "git_blob": "40fb6021ba433f97c29dd382cd51f7abc89f46cd"
+    },
+    {
+      "path": "tools/verify_city_smoke.py",
+      "bytes": 34130,
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    {
+      "path": "tools/verify_city_terrain_audit.py",
+      "bytes": 38694,
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "tools/verify_history_client.py",
+      "bytes": 5336,
+      "sha256": "f302123afa8dcafacaef6a2a24ea6c633453ef7939d2c179e4e00ec1258ab580",
+      "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0"
+    },
+    {
+      "path": "tools/verify_interface_journeys.py",
+      "bytes": 14631,
+      "sha256": "f259f42cd1e124f681684c4db5b0c28939779d1c93cd93e159c587670b05917d",
+      "git_blob": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed"
+    },
+    {
+      "path": "tools/verify_modern_costs.py",
+      "bytes": 11744,
+      "sha256": "20dc6fabc49234ae498f4f9370c1fc0ae5cc076c59a5e93058bc6f3a38f325c4",
+      "git_blob": "6b253f5566f5430c1e420af0ce7f981704d30422"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_native_clock_pause.py",
+      "bytes": 3981,
+      "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4",
+      "git_blob": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696"
+    },
+    {
+      "path": "tools/verify_native_gui_text.py",
+      "bytes": 10828,
+      "sha256": "354e55467d58639e1769a34d63af614920428e88dfe5885bd58dbeb12d63298f",
+      "git_blob": "3e85d86a8438e99fbe24b75762243267533d0aa6"
+    },
+    {
+      "path": "tools/verify_native_timetable.py",
+      "bytes": 14618,
+      "sha256": "82e29cf021cab8ad285f0e3895300e433ffe4cd1f6cb133f8b1b8a12d7bc3ff0",
+      "git_blob": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e"
+    },
+    {
+      "path": "tools/verify_phase2_appearance.py",
+      "bytes": 24705,
+      "sha256": "e2bc1245c75c6cdd36f4f7be60414ece6f9db1f19568149d8e7d560e2d089c29",
+      "git_blob": "824b3582ca784a42cccb338f97566e90632f6764"
+    },
+    {
+      "path": "tools/verify_phase2_controls.py",
+      "bytes": 13574,
+      "sha256": "933e5d351afe68d198ce15942ea914f5bbb89b4dd136704f1c25a69611622931",
+      "git_blob": "16989c92a47464b8a6b01f94e5165014bfe17f46"
+    },
+    {
+      "path": "tools/verify_phase2_render_budget.py",
+      "bytes": 7176,
+      "sha256": "0ca7a33316bdebc5699073624cdf97350acef4ac2f5b80f9f6160c0d24b0d55e",
+      "git_blob": "b94e01141befd499fc5af465eb5d3e657381cdaf"
+    },
+    {
+      "path": "tools/verify_tournament_enrollment.py",
+      "bytes": 9656,
+      "sha256": "c0c27c35481537635bceb5765ea47998db9d8cab0acb7d8332fefcbd7f56f649",
+      "git_blob": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631"
+    }
+  ],
+  "all_local_verifier_import_and_required_asset_bytes_match_complete_remote_tree": true,
+  "remote_tree_truncated": false,
+  "verifier_source_directory": "/dev/shm/phase6-client-20261204/pr206/source",
+  "scope": "Unchanged verifiers/imports/assets prepared for originals; no native execution or acceptance.",
+  "parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "execution_kind": "isolated push-only diagnostic"
+}

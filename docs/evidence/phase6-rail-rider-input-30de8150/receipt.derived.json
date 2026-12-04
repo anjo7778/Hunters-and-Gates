@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "status": "FAILED",
+  "kind": "preserved_source_specific_original_rail_diagnostic_failure",
+  "source": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "run": 47288331045,
+  "job": 144890370037,
+  "artifact_id": 15821832673,
+  "archive_members": 38,
+  "original_checks": 786,
+  "original_capture_keys": 36,
+  "original_runtime_status": "failed",
+  "original_error": "java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded",
+  "hosted_runtime_command_step": "success is process status only; original HUNTERS_GATES_MODERN_SMOKE_FAILED marker is present",
+  "hosted_strict_step": "failure",
+  "independent_unchanged_strict_replay": "FAIL: The modern-world run did not finish successfully.",
+  "failure_boundary": "Unchanged no-door validated-platform-height refusal during metro_transfer leg1; not a deadline failure.",
+  "metro_event_summary": [
+    {
+      "line": 6295,
+      "utc": "2026-12-04T08:07:57.0312074Z",
+      "phase": "selected_door_observed",
+      "client_tick": 37095,
+      "position": [
+        290.5,
+        85.0,
+        -190.5
+      ]
+    },
+    {
+      "line": 6370,
+      "utc": "2026-12-04T08:07:57.0327455Z",
+      "phase": "firm_support_before_path_release",
+      "client_tick": 37095,
+      "position": [
+        290.5,
+        85.0,
+        -190.5
+      ]
+    },
+    {
+      "line": 6445,
+      "utc": "2026-12-04T08:07:57.1309518Z",
+      "phase": "ordinary_path_input_requested",
+      "client_tick": 37097,
+      "position": [
+        290.5,
+        85.0,
+        -190.5
+      ]
+    },
+    {
+      "line": 6522,
+      "utc": "2026-12-04T08:07:57.7332445Z",
+      "phase": "airborne_path_input_requested",
+      "client_tick": 37110,
+      "position": [
+        288.45235014387345,
+        84.53584062504456,
+        -190.5
+      ]
+    },
+    {
+      "line": 6576,
+      "utc": "2026-12-04T08:07:59.1390642Z",
+      "phase": "crouched_support_recovery_requested",
+      "client_tick": 37138,
+      "position": [
+        286.0030881988008,
+        85.0,
+        -191.91897882873957
+      ]
+    },
+    {
+      "line": 6673,
+      "utc": "2026-12-04T08:07:59.7360655Z",
+      "phase": "standing_forward_requested",
+      "client_tick": 37150,
+      "position": [
+        285.5041505157624,
+        85.0,
+        -191.50745725698704
+      ]
+    },
+    {
+      "line": 6748,
+      "utc": "2026-12-04T08:08:00.3307460Z",
+      "phase": "client_riding_unacknowledged",
+      "client_tick": 37161,
+      "position": [
+        286.3403657568697,
+        85.0,
+        -193.5069709164148
+      ]
+    }
+  ],
+  "selected_original_vehicle": "-7381122440913178068",
+  "selected_original_model": "light_rail_3r_rht",
+  "selected_original_car": 0,
+  "recorded_native_door": [
+    1.25,
+    1.0,
+    -0.875,
+    1.5,
+    1.0,
+    0.875
+  ],
+  "new_rider_event": {
+    "phase": "client_riding_unacknowledged",
+    "journey": "metro_transfer",
+    "ticket": "21355700-d55d-4ca6-8de0-b8ce00c90285",
+    "native_vehicle": "-7381122440913178068",
+    "car": 0,
+    "native_model": "light_rail_3r_rht",
+    "selected_native_door": {
+      "native_platform_validation": true,
+      "world_target": [
+        286.125,
+        85.05,
+        -193.0
+      ],
+      "car": 0,
+      "native_model": "light_rail_3r_rht",
+      "native_door_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ]
+    },
+    "client_posture": {
+      "position": [
+        286.3403657568697,
+        85.0,
+        -193.5069709164148
+      ],
+      "jump_key": false,
+      "shift_down": false,
+      "forward_key": false,
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "crouch_key": false,
+      "on_ground": false,
+      "client_tick": 37161,
+      "crouching": false
+    },
+    "ordinary_input_requests": 0,
+    "actual_forward_input": 0.0,
+    "native_relative_position": [
+      1.1596342431302924,
+      1.0,
+      0.6089318835359452
+    ],
+    "native_floor_target": [],
+    "last_authoritative_riding_vehicle": ""
+  },
+  "final_height_observation": "Original last snapshot records client/server Y84 against validated-platform Y85 after native doors ceased qualifying; the unchanged guard rejects.",
+  "full_gate_complete": false,
+  "reload": {},
+  "original_byte_custody": [
+    {
+      "bundle_file": "result.original.json.gz",
+      "origin": "ZIP result.json",
+      "original": {
+        "git_blob": "2426d6da8c2378d9625d1adac991c51100586d9d",
+        "bytes": 764324,
+        "sha256": "53552086cfec39837f2270f956d307fee1ba7607e2b8691fb9e266969ee7aa9a"
+      },
+      "gzip": {
+        "git_blob": "2c7514870e7f7cacebd6aecfbdc950b7d2b441ed",
+        "bytes": 65231,
+        "sha256": "88bb043c110241bf50770ffa2e2ab5eb4d37a115b3799c5e538f5cade12ff133"
+      },
+      "lossless_roundtrip_verified": true
+    },
+    {
+      "bundle_file": "client.original.log.txt.gz",
+      "origin": "ZIP diagnostic-latest.log.txt",
+      "original": {
+        "git_blob": "2c5bc07622fe6b070cf01b7ea3df523c0e9affc3",
+        "bytes": 261154,
+        "sha256": "4840b58c7fa42446b5c2c94aefa7254f142473feac5e867a09e32566537b9af0"
+      },
+      "gzip": {
+        "git_blob": "b4112210c84bf4fe317c5302541d3331fa73286f",
+        "bytes": 15024,
+        "sha256": "3958dd96cd054ec99883e8a2e8a26404d419eb6c5a6f044f1677a179bb8fb914"
+      },
+      "lossless_roundtrip_verified": true
+    },
+    {
+      "bundle_file": "job.original.log.txt.gz",
+      "origin": "completed hosted job144890370037 decoded log",
+      "original": {
+        "git_blob": "0afa2ce1f2948c67a7a530f8f75900ce9f99ed16",
+        "bytes": 2644162,
+        "sha256": "122c4138a8009a16d345f44c7f3c7f9464e0e6036d8da8aa93613ae404975afc"
+      },
+      "gzip": {
+        "git_blob": "2490e3fae13a8a8fe3b2b92d8b7ad96ea524a1f2",
+        "bytes": 207264,
+        "sha256": "5c2fade833fe8e41b28985e9292fc2fd1051b86f8c8f2bced7071088766bd156"
+      },
+      "lossless_roundtrip_verified": true
+    }
+  ],
+  "limits": [
+    "Only client_riding_unacknowledged was emitted:0 ordinary input requests, no target, no relative-motion or server-ack event. No particular unrecorded return guard is inferred from the event alone.",
+    "The recorded native model/door/local position permit source-grounded floor analysis, but this bundle itself does not establish the original runtime cache decomposition or the exact later removal/closure callback.",
+    "Completed earlier train legs and36 retained capture keys do not qualify the failed full journey. No Metro completion, flight, charter, private-aircraft or save/reopen acceptance.",
+    "All38 archive members were read and CRC/hash checked. No image was manually reviewed for this failure bundle; all36 original PNG bytes remain in the verified Actions archive, with exact member identities retained.",
+    "No rerun, timeout/geometry/identity relaxation or source mutation is part of this evidence bundle."
+  ]
+}

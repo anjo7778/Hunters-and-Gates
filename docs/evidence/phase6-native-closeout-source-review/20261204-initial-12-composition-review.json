@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "kind": "independent_static_twelve_source_composition_review",
+  "reviewer": "merge_client_acceptance",
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "outcome": "no_new_source_interaction_or_packaging_blocker_found",
+  "source_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "size_bytes": 11691,
+      "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+      "base_blob": null,
+      "change": "addition"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "size_bytes": 85575,
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+      "base_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "git_blob": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "size_bytes": 2391,
+      "sha256": "87c3b54a8c7f48fa913228b9d12fcc43e91772dc607bd849301a1bc6adad9e83",
+      "base_blob": null,
+      "change": "addition"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "size_bytes": 8330,
+      "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+      "base_blob": null,
+      "change": "addition"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "git_blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "size_bytes": 937,
+      "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61",
+      "base_blob": null,
+      "change": "addition"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "git_blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "size_bytes": 908,
+      "sha256": "f581817585f9497411722bbcfc787f560d1e114779c735791a146e2cc35875f1",
+      "base_blob": "7534084bb8522e4c62baae45ae4e4ddaac99ca25",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "git_blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "size_bytes": 329,
+      "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239",
+      "base_blob": null,
+      "change": "addition"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "size_bytes": 65742,
+      "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+      "base_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10",
+      "size_bytes": 30661,
+      "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+      "base_blob": "b813a43991c8d0c13581cf769e6fcd1c013baf17",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "git_blob": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "size_bytes": 10115,
+      "sha256": "01bba86f3b372d9d3f06e88220db6e35063dac1ffeadaf3966feea88d189a82c",
+      "base_blob": "32787084b16e73a01f67352abb9498efe1f2cf2e",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "git_blob": "4be061794c037345f35c520408aed7abbe61ceac",
+      "size_bytes": 18450,
+      "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+      "base_blob": "5604edc51cb8c88284a4fe013ff510f08da09fe7",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "git_blob": "65cacb985a37d502887307c7e602285544ca6899",
+      "size_bytes": 112194,
+      "sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a",
+      "base_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+      "change": "replacement"
+    }
+  ],
+  "packaging_and_scope": [
+    "All12 intended paths are restricted to gameTest or clientTest. No production source, dependency pin, verifier, workflow or collector is part of this12-source port.",
+    "Unchanged addon/build.gradle separates main, gameTest and clientTest mod source sets. Normal client/server load only main; the ordinary JAR uses main output plus the preexisting exact staff entries. No test source/output is added to that JAR.",
+    "GameTest TOML differs from exact2be only by the NPC observation mixin declaration requiring hunter_society. Its config uses the property plugin and require/defaultRequire1; no optional native class needs loading through these mixins in the without-Society profile.",
+    "The plugin reads the existing huntersgates.npcAegisAcquisition boolean. Only the existing dedicated fresh NPC run sets it true before JVM startup; God/general/absence/restart runs do not. Unannotated observer/helper classes are not additional GameTest holders.",
+    "Existing profile-specific GameTest output and runtime-isolation gate remain exact. Society GameTest holders stay excluded in the absence profile."
+  ],
+  "interaction_review": [
+    "NPC72762d retains the exact6eee fixture plus the five already-reviewed observer additions; it arms only after original negative controls restore the actual native roster, and finishes/closes on core presence or fixture teardown. Exact original-body/drop/thread scope and finally-restored nested call context remain mandatory.",
+    "God5f9 is the existing superclass of the NPC fixture. Its first-join identity cache and failure-only initial-boss diagnostic do not change method signatures, original identity guard, native callbacks, fixture authority or subclass fields. The cache remains per fixture and bounded.",
+    "NPC mixins wrap the unchanged NativeAegisDiscovery/NpcAegisEscrow production methods. Five exact production/build bindings match2be; earlier actual compiled-target review remains applicable. No second authority query or changed operation return/exception is introduced.",
+    "The landmark helper/fixture and EntityDeparture diagnostics have disjoint classes and failure-only outputs. Original assertions remain frozen and preserved in finally. Their helpers do not call or share the NPC observer state.",
+    "Client65cac composes exact reviewed1803 rider-input source with only the bounded explore-method delta. All other source is exact1803; gameTest classes and mixins are not part of the clientTest mod run."
+  ],
+  "workflow_coverage": [
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "size_bytes": 2311,
+      "sha256": "50d92c98a441e9418e9567a4221d78320f28918e000fe357965ad8f516a6304e",
+      "required_leaves": [
+        "compatibility"
+      ],
+      "matched_planned_paths": [
+        "unfiltered pull_request"
+      ]
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "size_bytes": 2769,
+      "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+      "required_leaves": [
+        "audit"
+      ],
+      "matched_planned_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/final-composition.json"
+      ]
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "size_bytes": 1592,
+      "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+      "required_leaves": [
+        "currency-trial"
+      ],
+      "matched_planned_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/final-composition.json"
+      ]
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+      "size_bytes": 6967,
+      "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+      "required_leaves": [
+        "upgrade"
+      ],
+      "matched_planned_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/final-composition.json"
+      ]
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "size_bytes": 3293,
+      "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+      "required_leaves": [
+        "history-rules"
+      ],
+      "matched_planned_paths": [
+        "docs/evidence/phase6-native-closeout-source-review/final-composition.json"
+      ]
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "size_bytes": 17435,
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "required_leaves": [
+        "windows-workshop-qualification",
+        "exact-workshop-preflight"
+      ],
+      "matched_planned_paths": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java"
+      ]
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "git_blob": "25074473744e00f55d64fafc54136238db8408f6",
+      "size_bytes": 3442,
+      "sha256": "4258cb4eec94423a06e23d06f2769d4bda19d9ce07b8be7322dafc23658a30db",
+      "required_leaves": [
+        "native-process-restart (windows-latest, Windows)",
+        "native-process-restart (ubuntu-latest, Linux)"
+      ],
+      "matched_planned_paths": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java"
+      ]
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "required_leaves": [
+        "build-and-test",
+        "city-smoke / independent-city-orders (23)",
+        "client-smoke / rendered-client",
+        "modern-smoke / native-modern",
+        "city-smoke / city-disabled-order-control",
+        "modern-smoke / rendered-journeys",
+        "modern-smoke / independent-modern-orders (24)",
+        "city-smoke / independent-city-orders (3)",
+        "modern-smoke / rendered-coastal-ferry",
+        "city-smoke / rendered-cities",
+        "modern-smoke / independent-modern-orders (29)",
+        "native-staff / native-staff-candidate"
+      ],
+      "matched_planned_paths": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java"
+      ]
+    }
+  ],
+  "coverage_condition": "The final integration must modify a review file under docs/evidence/phase6-native-closeout-source-review/**. The four existing filtered auxiliary workflows require that path; source-only changes would not trigger them. No workflow relaxation is proposed. Registration and all21 real results must be checked for the final exact head.",
+  "prior_reviews": [
+    "9357972e9a2f9451f40fcc181943036d6efe2a11",
+    "92a44af3333b33cab6917c3f573f14da2c7f7af0",
+    "60b2da59efbd44c224da2d04333196edcf0acda5",
+    "4b6607d9856e84fb7dff9375b661b25ecf885d13",
+    "ecea29ab9d87729b997509dc8eed716f6606183c"
+  ],
+  "limits": [
+    "This is a composition review, not compilation, native execution or qualification. Four separately proposed refusal-observer fixture edits are not included here.",
+    "Current2be is18passed/3failed. Ordinary-input diagnostic30de now has an actual Metro1 platform-height failure and no ordinary_input_requested event; client65cac inherits that still-under-investigation rider-input method. Endpoint3f5 remains running. This review does not claim either controller change cures the old failures.",
+    "The12 files do not include diagnostic workflow wrappers. The final complete tree must preserve every unrelated baseline leaf and be independently reviewed before all21 unchanged gates run."
+  ]
+}

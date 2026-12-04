@@ -62,6 +62,7 @@ public final class NativeTransportLandmarkGameTests {
         Boolean priorActive;
         boolean priorChecked, started, closed, completed, allReadyAtBuild, ticketAtBuild;
         int builds, ticks;
+        long admissionNanos;
         @SuppressWarnings("unchecked") Scope(GameTestHelper h) throws ReflectiveOperationException {
             this.h = h; level = h.getLevel(); data = LandmarkHandler.Data.get(level);
             active = (Map<ServerLevel, Boolean>)field(ModernWorldServer.class, "ACTIVE").get(null);
@@ -77,6 +78,7 @@ public final class NativeTransportLandmarkGameTests {
             NativeLandmarkBuildObservation.watch(this); started = true;
             data.record(kind, at); call(markPending, data, kind);
             call(raise, null, level, data);
+            admissionNanos = System.nanoTime(); // Passive elapsed observation only; never a completion or timeout condition.
             h.assertTrue(get(raising) == kind && at.equals(get(raisingAt)) && builds == 0,
                     "Original native admission retains its pending job without synchronous construction");
             h.assertTrue(ticketText().contains("slrdungeons_landmark"), "The native owner actually holds its original chunk ticket");
@@ -91,8 +93,12 @@ public final class NativeTransportLandmarkGameTests {
             ticks++;
             // Normal LevelTickEvent advances the original pending job; no manual world clock or repeated native driver.
             if (builds == 0) {
-                if (ticks >= 2300) NativeLandmarkFailureObservation.failed(h, data, at, kind, ticks, builds);
-                h.assertTrue(ticks < 2300, "Native landmark must eventually finish, rather than being deferred forever");
+                boolean withinOriginalBound = ticks < 2300;
+                try {
+                    if (!withinOriginalBound) NativeLandmarkFailureObservation.failed(h, data, at, kind, ticks, builds, admissionNanos);
+                } finally {
+                    h.assertTrue(withinOriginalBound, "Native landmark must eventually finish, rather than being deferred forever");
+                }
                 return;
             }
             h.assertTrue(builds == 1 && allReadyAtBuild && ticketAtBuild,

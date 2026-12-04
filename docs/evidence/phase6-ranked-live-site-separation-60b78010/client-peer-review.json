@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "review_type": "Independent exact-source review of the bounded native live-site separation fixture correction",
+  "verdict": "No material source/API/ownership/bounds blocker found for the exact frozen two-file candidate.",
+  "scope": "ClientTest-only fixture selection and immutable earlier native-room retention; no production or acceptance result is asserted.",
+  "base": {
+    "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb"
+  },
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+      "before": {
+        "bytes": 22176,
+        "sha256": "aca8f3877a1503378c0e2b51a611005dd5b40d749c3a67cabca1a3cc869f8a47",
+        "git_blob": "c691188913ee1886b67626a5e4284c365c93e4d1"
+      },
+      "candidate": {
+        "bytes": 25410,
+        "sha256": "dbd670462afdf969015af31d88179b4645ad093f57c5897091b2b3492a626f9b",
+        "git_blob": "6acf8c9fcae664b90078bcd3ff3923443964ae63"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "before": {
+        "bytes": 22092,
+        "sha256": "8a72cf8d1612a4b292c365b85bc06d5724cc9af9adbaf0352f3456308c65c1bd",
+        "git_blob": "944440972b00657c7397815847ce51a516b1f6c0"
+      },
+      "candidate": {
+        "bytes": 28019,
+        "sha256": "8050d5b0aa0643f877ed4b7e98268c1a06982cee72e2d3abc3170cf055b49aae",
+        "git_blob": "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+      }
+    }
+  ],
+  "combined_patch": {
+    "bytes": 15725,
+    "sha256": "342468913bab23991ff1915b231ef03fc8e36d1d0cbf0119d8475449778d586b",
+    "git_blob": "c3099097f05b2f182efe5babfbc91d1554f2abc1"
+  },
+  "authored_after_original_observer": {
+    "bytes": 11693,
+    "sha256": "3a666a4de1d1cd06b016e538f2c1b6ea39e2becdef6de7f3a415f5f5c5290522",
+    "git_blob": "29fdfd63d7fbb30c3c599fab43d9f08b4c3dea37"
+  },
+  "author_freeze_confirmed": true,
+  "original_failure": {
+    "source": "c2783825d644d3d75201b10a9beab3674e3159d4",
+    "run_id": 47307849860,
+    "job_id": 144955327238,
+    "handoff": "3cdf203b3c45d9c8ffc990c00ff5b371b78a5fbe",
+    "status": "failure",
+    "held_chest": [
+      6153,
+      97,
+      4122
+    ],
+    "earlier_native_shrine_bounds": [
+      [
+        6145,
+        96,
+        4114
+      ],
+      [
+        6161,
+        104,
+        4130
+      ]
+    ]
+  },
+  "world_run_and_capture": [
+    "The unchanged disposable-world/property/server-thread/survival guards precede footprint initialization. SS, the original first automatic rank, resets finite retained values and creates a local fixture-run identity; subsequent ranks require the same normalized absolute saved-world root, world name and overworld seed.",
+    "The actual original controller performs both the normal world reopen and the later inside-Sanctuary reopen between upper fixtures and live trials. Immutable saved-world values survive those server/level object replacements; no native server, level, entity, instance, room-list or authority object is retained by these new records.",
+    "Each footprint is captured from already-validated actual gate/instance/participant/ledger state inside the original room inspection. Dimensions and instance UUIDs are values; min/max are explicit immutable BlockPos copies. The existing successful awaitAndMine path has no false-return point after retainRooms, so the same accepted rank is not recaptured on a later poll.",
+    "All three original SS/NATIONAL/GOD ranks must have been captured, and the saved-world identity must still match, before live selection. The local UUID is fixture bookkeeping, not an independently authenticated native-world identifier."
+  ],
+  "geometry_and_limits": [
+    "At most256 retained native-room values across the three ranks. The live exclusion list contains same-dimension retained records plus same-dimension current native registry rooms, capped at512 room entries; overflow fails before any candidate claim.",
+    "The inclusive overlap check uses exactly the original live prior-state snapshot and cleanup bounds: site+(-2,-2,-2) through site+(sizeX+1,sizeY+1,sizeZ+1). Shared block coordinates are rejected; truly disjoint boxes remain eligible.",
+    "There are at most16 calls to the original public native allocator. Exclusion uses only already-retained or current native room metadata and integer bounds; no rejected-candidate chunk, block, block-entity, world mutation or preload is introduced.",
+    "Selected-site chunk warmup, all original no-block-entity checks, native generator inputs and all subsequent actor/custody/mining/combat/portal/deadline methods remain byte-identical to the previously reviewed source."
+  ],
+  "lease_and_cleanup": [
+    "Each newly generated lease UUID enters the fixture-owned list before its native claim. Rejected leases remain held during the bounded search, preventing immediate reuse of the same lowest slot.",
+    "Selected and rejected lease UUIDs are released through the original native releaseAll API in the original cleanup finally boundary. Only newly owned UUIDs are included; no other gate/instance lease is acquired or retired.",
+    "No rejected candidate is added to the prior-state map. Physical restoration remains confined to the selected site's original snapshot; foreign generated geometry is neither deleted nor rewritten by the selection change.",
+    "The original9e542 failure-only held-block-entity observer is byte-identical and still feeds the unchanged original refusal."
+  ],
+  "native_binding": {
+    "independent_receipt": "a764474b893f2f7a3f24c65b13bff6e7a4e3aad4",
+    "facts": "The exact pinned native allocator separates gate-string and physical-dimension namespace maps. Native lease release/registry pruning does not prove physical block removal. Current-registry exclusions supplement, rather than replace, the retained original footprints.",
+    "callable_api": "LevelResource.ROOT/getWorldPath, getSeed, listInstances, Instance.dimension/rooms/id and immutable room bounds match existing baseline compiled call patterns and the pinned owner methods; no new reflective/private API access."
+  },
+  "verification": {
+    "strict_no_fuzz_combined_forward_and_reverse_hunks": 11,
+    "strict_no_fuzz_authored_forward_and_reverse_hunks": 10,
+    "full_original_reconstruction": true,
+    "original_observer_exact": true,
+    "selected_native_section_exact": true,
+    "remaining_combat_methods_exact": true,
+    "focused_python_arithmetic_controls": [
+      "observed SS shrine overlap refused",
+      "shared last cleanup cell refused",
+      "one cell outside accepted",
+      "vertically disjoint accepted",
+      "later separated native grid site accepted"
+    ],
+    "checks": [
+      {
+        "path": "/dev/shm/phase6-ranked-live-separation-independent-review/source-checks.json",
+        "size_bytes": 2352,
+        "sha256": "86eb97ea3b782d8d098c703b28363f1f56ad615a6261d0226c164fbab2ceb69b",
+        "git_blob": "0cb4307379185eb80b72a7ba7a467b75387c9cdd",
+        "actually_uploaded": true
+      },
+      {
+        "path": "/dev/shm/phase6-ranked-live-separation-independent-review/check_sources.py",
+        "size_bytes": 6092,
+        "sha256": "378d0ee2554395e0567a5264d1fee1a40eddd0b5d01a9c51435d4430eed41a7e",
+        "git_blob": "2b15e9ee10b9b5ef77a6dc097ae6b4b7981baaf4",
+        "actually_uploaded": true
+      }
+    ]
+  },
+  "wrapper_review": "80dbc565349bb10e3cbc4d84bbcbbf5867b41b71",
+  "limits": [
+    "No Java compilation, JVM, Gradle, Minecraft, native replay or hosted acceptance performed by this review.",
+    "The original c278 snapshot and logs do not record individual chest placement/removal or a post-reopen allocator/registry snapshot; the source-supported ownership separation does not fabricate those events.",
+    "The bounds fail closed when complete original footprint custody, room capacity or a separated candidate is unavailable. Hosted qualification of the complete unchanged client gate remains required.",
+    "This review performs no source/index/ref mutation, launch, cancellation, rerun, clock, geometry, timing, authority or verifier change."
+  ]
+}

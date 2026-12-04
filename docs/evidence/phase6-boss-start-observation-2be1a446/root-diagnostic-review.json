@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "kind": "root_reviewed_initial_boss_observation_diagnostic",
+  "prepared_at_utc": "2026-12-04 06:03:00 UTC",
+  "parent": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "parent_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "branch": "diagnostic/phase6-windows-initial-boss-20261204",
+  "source_patch_verification": {
+    "base": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+    "source": "d87a6316bc13fa3388b6689a36afbfa8dc32a1d8",
+    "patch": "f37f2f77e711a4bd0573e15fa5394b931fd29c34",
+    "hunks": 2,
+    "exact": true
+  },
+  "original_expression_byte_identical": true,
+  "workflow_verification": {
+    "canonical_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+    "original_job": "5b00a8765fcf172a32191b15968c8cba372019c3",
+    "original_job_bytes": 8632,
+    "workflow": "992b03996234369f56ff976d98561d0b62ebd9ee",
+    "exact_canonical_job_extracted": true,
+    "exact_reversible_three_plumbing_changes": true,
+    "original_blob_excludes_yaml_jobs_header": true
+  },
+  "independent_review": "f623fa15e473a09f05ceb81a9ee141e2af6fea29",
+  "original_failed_windows": {
+    "source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "run": 47274969158,
+    "job": 144846949361,
+    "artifact": 15813087429,
+    "original_zip": "37528497d4258d986c987ecc4f4137c9d6447baf",
+    "verified_file_count": 22,
+    "verified_bytes": 1997462,
+    "all_original_zip_member_crcs": 10,
+    "npc_required_xml_records": 1,
+    "npc_failures": 1,
+    "other_native_passes": 55,
+    "provider_unit_passes": 9
+  },
+  "preserved_original_files": [
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/README.md",
+      "sha": "8d415ccd4f5b9814e33411ee0af5106eb9f243b8",
+      "bytes": 1768,
+      "sha256": "d276b58a47dcf8fc4b877f99a9f690a9224565ca72ae2b272a7a7b8d5b71574c"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/archive-verification.json",
+      "sha": "5b5e02d5ac59e960faf23d01f207c84567058aeb",
+      "bytes": 4113,
+      "sha256": "3acfcb9699db3b185d7e9e618dba73f340424db4e136ce2032adcd5e5149f8b7"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/artifact-api.json",
+      "sha": "20a12ad4cd2f5ce7844f12039bc7bce4014529d1",
+      "bytes": 817,
+      "sha256": "352fb1594291e0578350fd3ca829cbd00d68ed5f2b11fab85d65cf86e809cf10"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/independent-client-review.json",
+      "sha": "f5ffb45424a2d849c2326b6300ff1dd71a0cde00",
+      "bytes": 6160,
+      "sha256": "842697a9537459ad4b1f29ca55aa574d94ef77266ffc1ad3c6baa4e3fe2e3a7e"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/independent-native-review.json",
+      "sha": "6d073206981cd8ad962ad5fdfe69ada6cbb8e025",
+      "bytes": 5045,
+      "sha256": "68d429c942028b4839c8794f4696138cce35ec213fbca070c3906d89129c5298"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/job-api.json",
+      "sha": "e51130439424566b65dda2d76d9e7f1341b05a70",
+      "bytes": 3228,
+      "sha256": "ba4570bd23a504ab05414697c51ff72129d21fde23f1d78268cb293179194b55"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/original-failure-context.log.txt",
+      "sha": "bc314eb829bcbeb607a09e589b90ac218b5ceb7b",
+      "bytes": 10068,
+      "sha256": "6a52a4983275300d3ade086031a5c9c5dfde072c004e1648ad490db3ce238589"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/original-job.log.txt",
+      "sha": "4470f461c17d39bd3df09aa47a697a7404edb974",
+      "bytes": 496330,
+      "sha256": "8b08a4ae8d958cba81a2e667ba8267c6b0aaf9854c21de1c6a6ac8b3f5d1ef9d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/original.zip",
+      "sha": "37528497d4258d986c987ecc4f4137c9d6447baf",
+      "bytes": 298367,
+      "sha256": "793550099538b47f66bf451603804cf3a1927c583b63292d318925784d184144"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "sha": "9a6822c4d04e498b92f1657e56e6cae209e82d18",
+      "bytes": 1633,
+      "sha256": "670fb7ec0b2d062fcec42d91d519c40515f06d0c81dec2150313a6f0a323c3a8"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "sha": "2ac02d9521ee9f4807637350b61f39aaaee69b78",
+      "bytes": 814,
+      "sha256": "2f5e59b1f6c21804774798bc86c348eb5085606fc5d327638a8dc2813fd05fb7"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "sha": "9aebfa891f4053c4a283591443fe699ab2b3cecd",
+      "bytes": 800,
+      "sha256": "4f675bb4dbcf8cf6c32c05e37829097747e019dd11748d56153e70d6e8a4b0aa"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/gametest-results.xml",
+      "sha": "65f71d448acf95ca38c45dc88b729fc8d96d55d9",
+      "bytes": 6537,
+      "sha256": "2159ff0b5e7c80a2eed4e204d19adc8c9bd6bc034c8d131c5627d4dcdcedc905"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/npc-aegis-acquisition/diagnostics.json",
+      "sha": "fa9854dceb85dee0ee4de2fdd383c2e1ce196720",
+      "bytes": 1179,
+      "sha256": "614868d410fea5c43c8015c1b4f9c6487496b816108cd952665e2da8f0cfda59"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/npc-aegis-acquisition/fresh-world.marker",
+      "sha": "8a561ce9e570a053df577b15e7bed0b1fb45be25",
+      "bytes": 37,
+      "sha256": "29c680619b319b2d21bbdeb4aa147c54f7830d5ea195ddf724c1295a0029943d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/npc-aegis-acquisition/latest.scrubbed.log.txt",
+      "sha": "60eaadbc83e8f69837868361d0b4eb1fda208f86",
+      "bytes": 75512,
+      "sha256": "bb2d25c06926c2d1700fe7215f78c23c71df9c66ad44162b7422a2569ced8fbc"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/npc-aegis-acquisition/native.xml",
+      "sha": "19e32001f4fefde4620fe183288860a260099fc0",
+      "bytes": 417,
+      "sha256": "24ad68d393020dbd46aec8655ac5db341273ffe99ad7f9cac0dd42df17ca10ca"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/npc-aegis-acquisition/source-manifest.json",
+      "sha": "15f172fa18b9c69eb5161c4a7915215c81f29d95",
+      "bytes": 1056226,
+      "sha256": "0a080284f27118e74af008006041e84bd9ac6265244801123aceb89725fb881a"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/originals/qualification.json",
+      "sha": "8b04524bd9a51a75a32ac9dad70294e5a5a3df95",
+      "bytes": 5048,
+      "sha256": "420ea8764a7d0df42c09d9152481d45f796b84186859ffed880450ed5553abc0"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/receipt.json",
+      "sha": "036e4cf271e028522a414a3cba3a1b1064dff322",
+      "bytes": 6676,
+      "sha256": "39b15380f92b17a6849557c0cffbc647a09103d073b275b4509659c06fea243c"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/run-api.json",
+      "sha": "bdfc7639f295ab40750579307bb8ef4a5bd7f620",
+      "bytes": 15030,
+      "sha256": "811c41cb2bb46dc4da2f5d1605a520ed1539b47ccc67dcedeb4df27cf19ce8b9"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-windows-initial-boss-failure-2be1a446/source-bindings.json",
+      "sha": "b46c9a414da5888c86a7984028929a301f164786",
+      "bytes": 1657,
+      "sha256": "3eb6c49184b243fb9e816c24515b4cb8dce30712d7a534dc69f0ba7f3630a877"
+    }
+  ],
+  "boundaries": {
+    "original_short_circuit_predicate_evaluated_once": true,
+    "original_assert_message_preserved_in_finally": true,
+    "successful_guard_additional_snapshot_reads": 0,
+    "successful_guard_additional_reporting": 0,
+    "only_failure_held_reference_scalar_reads": true,
+    "post_predicate_snapshot_not_claimed_as_original_operand_trace": true,
+    "original_guard_retained_on_diagnostic_error": true,
+    "maximum_snapshot_characters": 8192,
+    "maximum_line_characters": 512,
+    "world_or_authority_lookup_added": false,
+    "clock_reads_added": false,
+    "actors_items_geometry_movement_state_or_limits_changed": false,
+    "all_original_windows_run_commands_and_conditions_unchanged": true,
+    "diagnostic_permissions": "contents:read",
+    "diagnostic_branch_specific_concurrency_cancel_in_progress": false,
+    "local_JVM_Gradle_Minecraft_javap_started": false
+  },
+  "status": "reviewed_awaiting_actual_hosted_compilation_and_original_Windows_execution",
+  "source_pr206_unchanged": true,
+  "original_failed_constituent_identified": false,
+  "whole_source_release_or_activation_accepted": false
+}

@@ -144,6 +144,19 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         int unavailableAltarObservations,altarGeometryRecoveries;
         long firstAltarGeometryRecovery=-1;
         boolean waitingForAltarGeometry;
+        enum Phase0Wait { MISSING_CORE_LOT, EMPTY_SCOPED_PORTAL_QUERY, BOUNDED_PARTY_MOVEMENT_PENDING }
+        record Phase0PortalQuery(boolean nativeExitAnchorUsed,
+            double minX,double minY,double minZ,double maxX,double maxY,double maxZ){}
+        record Phase0Observation(long homeGameTime,int raidBodyTick,
+            double bodyX,double bodyY,double bodyZ,double playerX,double playerY,double playerZ,
+            double originalDropX,double originalDropY,double originalDropZ,int scopedPortalCount,long corePickupTick,
+            boolean portalQueryEvaluated,Phase0PortalQuery portalQuery){}
+        final long[] phase0WaitCounts=new long[Phase0Wait.values().length];
+        final Phase0Observation[] phase0FirstWait=new Phase0Observation[Phase0Wait.values().length];
+        final Phase0Observation[] phase0LastWait=new Phase0Observation[Phase0Wait.values().length];
+        int phase0LastPortalCount=-1;
+        Phase0PortalQuery phase0LastPortalQuery;
+        boolean phase0TerminalLogged;
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
         Consumer<EntityJoinLevelEvent> helperObserver;
@@ -155,6 +168,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         NativeAegisDiscovery.NpcParty admittedParty;
         Mob threat;
         CommerceState commerce;
+        NativeCoreCollectionObservation.Watch coreCollectionWatch;
         Lot frame,core,alternative;
         UUID originalDrop;
         long openingCycle,framePaid,npcGoldBeforeBid,usedAt,readyAt,uniqueRevision;
@@ -592,8 +606,67 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
+        void observePhase0Wait(Phase0Wait wait,long now,ItemEntity drop,int portalCount){
+            // Cache only an already-evaluated false-return branch. These scalar
+            // reads do not revalidate authority or request a native entity tick.
+            int index=wait.ordinal();phase0WaitCounts[index]++;
+            // A missing-core return precedes the query; never attach stale bounds.
+            var query=portalCount<0?null:phase0LastPortalQuery;
+            var observed=new Phase0Observation(now,raidBody.tickCount,
+                raidBody.getX(),raidBody.getY(),raidBody.getZ(),
+                hunter.player.getX(),hunter.player.getY(),hunter.player.getZ(),
+                drop.getX(),drop.getY(),drop.getZ(),portalCount,corePickupTick,query!=null,query);
+            if(phase0FirstWait[index]==null)phase0FirstWait[index]=observed;
+            phase0LastWait[index]=observed;
+        }
+        @Override void observeFailedEntrantGuard(){
+            if(stage==5&&afterPhase==0)reportPhase0Terminal("entrant_guard",null);
+        }
+        void reportPhase0Terminal(String trigger,Long now){
+            if(phase0TerminalLogged)return;
+            phase0TerminalLogged=true;
+            NativeCoreCollectionObservation.finish(coreCollectionWatch,trigger);
+            try{
+                var row=new LinkedHashMap<String,Object>();
+                row.put("schema",1);row.put("status","diagnostic_only_original_guard_failed");
+                row.put("scope","First/last existing phase-0 wait returns; no current authority recheck");
+                row.put("trigger",trigger);row.put("frozen_guard_pass",false);row.put("original_bound_native_ticks",4000);
+                row.put("post_discovery_bound_evaluated_this_call",now!=null);
+                row.put("stage_tick",stageTick);row.put("npc_phase",afterPhase);
+                // The entrant guard precedes the original clock read. Do not
+                // perform a new clock read or label cached time as current.
+                if(now!=null){
+                    row.put("home_game_time_at_failed_bound",now);row.put("elapsed_native_ticks",now-stageTick);
+                }
+                row.put("original_body",admittedParty==null?"":admittedParty.body().toString());
+                row.put("original_drop",originalDrop==null?"":originalDrop.toString());
+                row.put("core_pickup_tick",corePickupTick);row.put("last_scoped_portal_count",phase0LastPortalCount);
+                row.put("last_navigation_tick",lastNavigationTick);row.put("navigation_steps",navigationSteps);
+                var waits=new ArrayList<java.util.Map<String,Object>>();
+                for(var wait:Phase0Wait.values()){
+                    int index=wait.ordinal();
+                    waits.add(java.util.Map.of("branch",wait.name().toLowerCase(java.util.Locale.ROOT),
+                        "observations",phase0WaitCounts[index],
+                        "first",phase0FirstWait[index]==null?java.util.Map.of():phase0FirstWait[index],
+                        "last",phase0LastWait[index]==null?java.util.Map.of():phase0LastWait[index]));
+                }
+                row.put("waits",waits);
+                String json=new GsonBuilder().setPrettyPrinting().create().toJson(row);
+                // The existing collector keeps a 2 MiB tail and omits lines
+                // longer than 1024 characters. Fixed scalar rows stay smaller.
+                if(json.length()>8192||json.lines().anyMatch(line->line.length()>512)){
+                    LogUtils.getLogger().warn("HG_NPC_PHASE0_TERMINAL_UNAVAILABLE payload_bound");return;
+                }
+                LogUtils.getLogger().info("HG_NPC_PHASE0_TERMINAL {}",json);
+            }catch(RuntimeException unavailable){
+                LogUtils.getLogger().warn("HG_NPC_PHASE0_TERMINAL_UNAVAILABLE serialization_failed");
+            }
+        }
         @Override boolean afterDrops(long now)throws Exception{
-            helper.assertTrue(now-stageTick<4000,"Native post-discovery custody completes within its bounded journey: "+status());
+            boolean withinPostDiscoveryBound=now-stageTick<4000;
+            String originalBoundMessage="Native post-discovery custody completes within its bounded journey: "+status();
+            if(!withinPostDiscoveryBound&&afterPhase==0)reportPhase0Terminal("post_discovery_deadline",now);
+            helper.assertTrue(withinPostDiscoveryBound,originalBoundMessage);
             if(afterPhase==0){
                 helper.assertTrue(originalGateUnloaded&&gateAbsent(),"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded");
                 var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)
@@ -614,20 +687,40 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     active.put("hs_active_gate_npcs",exact);
                     helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
                         "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
+                    coreCollectionWatch=NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now);
                 }
                 raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
                 core=commerce.lot(originalDrop);
-                if(core==null)return false; // The production native entity tick performs collection.
+                if(core==null){
+                    observePhase0Wait(Phase0Wait.MISSING_CORE_LOT,now,drop,-1);
+                    return false; // The production native entity tick performs collection.
+                }
+                NativeCoreCollectionObservation.finish(coreCollectionWatch,"fixture_core_lot_present");
                 helper.assertTrue(drop.isRemoved()&&drop.getItem().isEmpty()&&core.owner.equals(Owner.hunter(finder()))
                     &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
                     &&!UniqueAegisLedger.get(server).issued(),
                     "The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease");
                 if(corePickupTick==0)corePickupTick=home.getGameTime();
-                var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,hunter.player.getBoundingBox().inflate(192),
+                // Native completion owns the stored return exit, while the
+                // participant can still be in the distant original boss room.
+                // Translate the same query box; never expand its extent or load it.
+                var portalBounds=hunter.player.getBoundingBox();
+                var nativeExit=instance.dimension().equals(dungeon.dimension())?instance.exit().orElse(null):null;
+                if(nativeExit!=null)
+                    portalBounds=portalBounds.move(Vec3.atBottomCenterOf(nativeExit).subtract(hunter.player.position()));
+                var queryBounds=portalBounds.inflate(192);
+                var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,queryBounds,
                     value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString()));
-                if(portals.isEmpty())return false;
+                phase0LastPortalQuery=new Phase0PortalQuery(nativeExit!=null,
+                    queryBounds.minX,queryBounds.minY,queryBounds.minZ,queryBounds.maxX,queryBounds.maxY,queryBounds.maxZ);
+                phase0LastPortalCount=portals.size();
+                if(portals.isEmpty()){
+                    observePhase0Wait(Phase0Wait.EMPTY_SCOPED_PORTAL_QUERY,now,drop,phase0LastPortalCount);return false;
+                }
                 helper.assertTrue(portals.size()==1,"Native boss completion creates one original scoped return portal");
-                if(!moveWithinOriginalParty(portals.getFirst().position()))return false;
+                if(!moveWithinOriginalParty(portals.getFirst().position())){
+                    observePhase0Wait(Phase0Wait.BOUNDED_PARTY_MOVEMENT_PENDING,now,drop,phase0LastPortalCount);return false;
+                }
                 portals.getFirst().mobInteract(hunter.player,InteractionHand.MAIN_HAND);
                 afterPhase=1;return false;
             }
@@ -925,6 +1018,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            NativeCoreCollectionObservation.finish(coreCollectionWatch,"fixture_close");
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
             if(helperSurvivalControl!=null)NeoForge.EVENT_BUS.unregister(helperSurvivalControl);

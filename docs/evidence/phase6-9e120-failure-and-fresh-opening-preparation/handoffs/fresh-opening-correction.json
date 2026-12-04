@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "FINAL_SOURCE_FROZEN_CI_PEER_PENDING_NATIVE_QUALIFICATION_PENDING",
+  "source_map": {
+    "size_bytes": 781,
+    "sha256": "ab42d184ec218f6f6fb589a1726df4a6f3584454b35a63f3d3b7f3280e344e3b",
+    "git_blob": "e1d22f5face61d3c995457e959e7adf4c137978e"
+  },
+  "evidence_map": {
+    "size_bytes": 5715,
+    "sha256": "186f3aa4ead2bdbcec9b5a084666a177bd311aa779e68d08574dd82994bde449",
+    "git_blob": "e6cfcc4c4f811e22de746cdf9c9216e7e68dac60"
+  },
+  "source_files": 1,
+  "evidence_files": 10,
+  "evidence_bytes": 109889,
+  "final_source": {
+    "size_bytes": 124586,
+    "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+    "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+  },
+  "full_patch": {
+    "size_bytes": 13733,
+    "sha256": "f0e0fd1cdea4170719e0d084ab9796f804e7089431978af270d48dec92ff6ab0",
+    "git_blob": "ae13b5cc8bd0ff5c2bf9c9f0c5fc328d0fe85e2a"
+  },
+  "native_final_peer": "51ac7facd2e57a0a5fe96efa9077316311916e45",
+  "ci_final_peer": null,
+  "actual_basis": "Original9e report4c9239 and exact first-party closed-door operand/Exit sequence; complete analysis35e961 is included.",
+  "limits": "No source or ref mutation by this handoff. Root appends the actual CI peer before source ref action. All original qualification gates remain required. The alternative initial-side and conditional post-Exit native analyses remain explicitly source/observation limited.",
+  "supersedes": "c718 source and d529 patch are superseded only by the two explicit hold expressions; their initial reviews retain that exact scope."
+}

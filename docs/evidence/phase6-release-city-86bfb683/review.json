@@ -1,0 +1,41 @@
+{
+  "artifact_id": 15792068271,
+  "failure": {
+    "classname": "huntersgates:empty",
+    "message": "(-3868505, -60, -13580636) Native fuel checkpoint: net.minecraft.gametest.framework.GameTestAssertException: Only one original fuel unit was consumed; surplus remains held",
+    "name": "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+    "xml_time": "1.848"
+  },
+  "job_id": 144733224535,
+  "kind": "Preserved failed native prerequisite; no rendered acceptance",
+  "log_limit": "Both dedicated original log requests failed with Transport closed; only original artifact XML/calibration are available here.",
+  "native_xml": {
+    "error_records": 0,
+    "failure_records": 1,
+    "passed_records": 1051,
+    "skipped_records": 0,
+    "testcase_records": 1052,
+    "unique_classname_name_pairs": 1043
+  },
+  "no_source_ref_workflow_mutation_or_native_rerun": true,
+  "original_archive": {
+    "bytes": 34461,
+    "crc_verified": true,
+    "sha256": "5f2df220872a6c943faf8bc407cec0d2e54301dbf55e06c7c1a3248793671de1"
+  },
+  "original_pngs": 0,
+  "rendered_result_present": false,
+  "run_id": 47241328903,
+  "schema": 1,
+  "smallest_proposed_scope": "Observe the actual pre-manual-advance phase/status/count/ticks without changing assertions or bounds. Separately assess conditionally advancing only an INSERTED charge, requiring either INSERTED or already SETTLED before the unchanged held/count assertion. Global coordinator opt-out is not part of the proposed diagnostic; automatic default-on scheduler proof remains intact. No behavioral correction or execution is included.",
+  "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "source_supported_explanation": [
+    "The controlled component fixture restores INTENT and explicitly advances it to INSERTED, then waits 25 ordinary native ticks before another manual advance.",
+    "WorkshopScheduler defaults on when both required native mods are present and can advance an existing fuel charge at its ordinary 100-tick interval through SocietyServices.tick.",
+    "If the scheduler settles INSERTED to SETTLED during that wait, the CHARGED cue still passes because it explicitly accepts SETTLED.",
+    "The subsequent successful manual advance can then release SETTLED to STORED with count1. The fixture expects WORKSHOP_FUEL and count1, so that otherwise valid release branch would fail the observed composite assertion.",
+    "The original XML does not report actual phase/status/count, scheduler next tick, guild bootstrap or world-age state. This is a source-supported explanation, not a measured claim of which field differed or of an extra fuel burn."
+  ],
+  "timing_and_batch_assessment": "Pinned GameTest batches run sequentially. The selected huntersgates namespace contains this one case in equipment_workshop_fuel and no batch hook. With the same scheduler queue and ordinary monotonic game time, a next=now+100 interval cannot both settle and release inside the 25-tick wait. Other test clock writers are synchronous Sanctuary controls in a different batch and restore time in finally. These are source constraints, not an observed trace of this failure.",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47"
+}

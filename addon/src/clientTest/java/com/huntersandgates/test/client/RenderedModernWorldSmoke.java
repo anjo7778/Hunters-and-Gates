@@ -91,6 +91,7 @@ public final class RenderedModernWorldSmoke {
     private final Map<String,Object> ticketTransactions=new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String,Object> nativeWaitEvidence=new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String,Object> nativeJourneyObservations=new java.util.concurrent.ConcurrentHashMap<>();
+    private Map<String,Object> railProtocolEvidence=Map.of();
     private final List<Map<String,Object>> memorySamples=new ArrayList<>();
     private long memorySampleAt;
     private volatile Map<String,Object> worldEvidence=Map.of(),facilityEvidence=Map.of(),serviceEvidence=Map.of(),reloadEvidence=Map.of();
@@ -531,7 +532,11 @@ public final class RenderedModernWorldSmoke {
         try{
             tick++;
             if(generationFailure!=null)throw new IllegalStateException("Modern generation-order load failed",generationFailure);
-            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){sampleMemory();report("running",null);}
+            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){
+                sampleMemory();
+                if(RailPassengerProtocolObservation.enabled())railProtocolEvidence=RailPassengerProtocolObservation.currentSnapshot();
+                report("running",null);
+            }
             if(mc.screen!=null&&mc.screen.getClass().getName().equals("org.mtr.screen.BetaWarningScreen")){
                 // The exact pinned client requires twenty seconds of visible warning
                 // before its ordinary Escape handler accepts acknowledgement.
@@ -577,6 +582,8 @@ public final class RenderedModernWorldSmoke {
                 "gc_collections",collections,"gc_millis",collectionMillis,"step",step==null?"startup":step.name));
     }
     private void report(String status,String error){try{
+        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&("passed".equals(status)||"failed".equals(status))
+                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;
         Map<String,Object> evidence=new LinkedHashMap<>();evidence.put("schema",1);evidence.put("status",status);evidence.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));evidence.put("recorded_at",Instant.now().toString());evidence.put("current_step",step==null?"startup":step.name);evidence.put("error",error);
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
@@ -584,9 +591,11 @@ public final class RenderedModernWorldSmoke {
         evidence.put("fixture",FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
+        if("passed".equals(status)||"failed".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));
+        if(!railProtocol.isEmpty())evidence.put("native_rail_protocol_observation",railProtocol);
         if(!observerProtection.snapshot().isEmpty())evidence.put("observer_protection",observerProtection.snapshot());
         evidence.put("scope",orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
         if(orderProbe!=null)evidence.put("generation_order",orderEvidence);

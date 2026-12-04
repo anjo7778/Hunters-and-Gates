@@ -1,0 +1,17 @@
+{
+  "source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "files": [
+    {
+      "path": "tools/verify_wukong_staff_client.py",
+      "bytes": 9674,
+      "sha256": "2c77e28161dc427a0e022b68320bcb4f50e48da228ffe9c5c54920754ee9ead5",
+      "git_blob": "97dcd7033cb3a204ab54d03a7cf81399a55648a1"
+    },
+    {
+      "path": "tools/verify_native_gui_text.py",
+      "bytes": 10828,
+      "sha256": "354e55467d58639e1769a34d63af614920428e88dfe5885bd58dbeb12d63298f",
+      "git_blob": "3e85d86a8438e99fbe24b75762243267533d0aa6"
+    }
+  ]
+}

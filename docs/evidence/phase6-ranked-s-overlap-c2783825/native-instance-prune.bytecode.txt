@@ -1,0 +1,39 @@
+net/solocraft/dungeon/runtime/DungeonInstanceSavedData.pruneCompletedEmptyInstances()I code_sha256=a252880adf92631d83a3786ed3a26fbb3ffefe2a6e6d97f50cf813e95d69de71 bytes=52
+   0 aload_0                       
+   1 getfield         000c         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.instances:Ljava/util/Map;
+   4 invokeinterface  00570100     java/util/Map.size:()I
+   9 0x3c                          
+  10 aload_0                       
+  11 getfield         000c         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.instances:Ljava/util/Map;
+  14 invokeinterface  00ba0100     java/util/Map.entrySet:()Ljava/util/Set;
+  19 invokedynamic    00be0000     (18, 4, 191)
+  24 invokeinterface  00c20200     java/util/Set.removeIf:(Ljava/util/function/Predicate;)Z
+  29 pop                           
+  30 0x1b                          
+  31 aload_0                       
+  32 getfield         000c         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.instances:Ljava/util/Map;
+  35 invokeinterface  00570100     java/util/Map.size:()I
+  40 0x64                          
+  41 0x3d                          
+  42 0x1c                          
+  43 ifle             0007         target=50
+  46 aload_0                       
+  47 invokevirtual    007d         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.setDirty:()V
+  50 0x1c                          
+  51 ireturn                       
+net/solocraft/dungeon/runtime/DungeonInstanceSavedData.lambda$pruneCompletedEmptyInstances$0(Ljava/util/Map$Entry;)Z code_sha256=b395b624d958f55b54033b9be9e9aa59f8f48daaf394f820a49b5daef617197a bytes=41
+   0 aload_0                       
+   1 invokeinterface  01690100     java/util/Map$Entry.getValue:()Ljava/lang/Object;
+   6 checkcast        0066         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance
+   9 invokevirtual    016e         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.completed:()Z
+  12 ifeq             001b         target=39
+  15 aload_0                       
+  16 invokeinterface  01690100     java/util/Map$Entry.getValue:()Ljava/lang/Object;
+  21 checkcast        0066         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance
+  24 invokevirtual    0171         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.participants:()Ljava/util/Set;
+  27 invokeinterface  01740100     java/util/Set.isEmpty:()Z
+  32 ifeq             0007         target=39
+  35 iconst_1                      
+  36 goto             0004         target=40
+  39 iconst_0                      
+  40 ireturn                       

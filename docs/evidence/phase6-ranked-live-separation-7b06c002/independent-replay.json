@@ -1,0 +1,578 @@
+{
+  "schema": 1,
+  "kind": "client",
+  "head": "7b06c002d5c58b86a392e5690a9ce023ad25b698",
+  "tree": "75febf197d7a810dff502ba044a172e13a7b6c37",
+  "expected_source": "7b06c002d5c58b86a392e5690a9ce023ad25b698",
+  "artifact_id": 15832860749,
+  "independently_verified_archive_sha256": "b04c394c861b143e333ef156c8dbe5961687abeb39bf817dd8bcb2451514986a",
+  "all_original_members_crc_verified": true,
+  "source_files_rehashed": 32,
+  "mode": "Unchanged verify APIs against untouched extracted original bytes; no collect or native execution.",
+  "verdicts": [
+    {
+      "module": "verify_client_smoke",
+      "phase": "verify",
+      "status": "passed",
+      "returned_mapping_summary": {
+        "schema": 1,
+        "status": "passed",
+        "verification_scope": "full",
+        "gallery_selection": {
+          "type": "list",
+          "length": 0
+        },
+        "source_commit": "7b06c002d5c58b86a392e5690a9ce023ad25b698",
+        "catalog_sha256": "c1341a653041f40407849cf096addc84f97e6ad1f9c25e577b31c764eb4d2aec",
+        "recorded_at": "2026-12-04T10:46:12.382682523Z",
+        "input": "synthetic native-widget clicks/edits and KeyMapping transitions through native SLR mixin and local network connection",
+        "fixture": "isolated flat survival world; native class setup is test-only; Authority gallery temporarily sets native System/level 100 on this disposable player and restores both before reconnect; the final native window fixture also restores its test-only System flag",
+        "human_visual_acceptance": "not_claimed",
+        "rendered_frames": 25771,
+        "physical_keyboard_and_epic_fight_guard": "not_claimed",
+        "world_frames": 25444,
+        "family_probe_checks": {
+          "type": "dict",
+          "length": 47
+        },
+        "camera_type": "THIRD_PERSON_BACK",
+        "frame_intervals_ms": {
+          "type": "dict",
+          "length": 6
+        },
+        "shader_environment": {
+          "type": "dict",
+          "length": 3
+        },
+        "shader_checkpoints": {
+          "type": "dict",
+          "length": 0
+        },
+        "shader_gallery_color_evidence": {
+          "type": "dict",
+          "length": 0
+        },
+        "shader_toggle_checkpoints": {
+          "type": "dict",
+          "length": 0
+        },
+        "compatibility_mods": {
+          "type": "dict",
+          "length": 2
+        },
+        "eye_render_diagnostic": {
+          "type": "dict",
+          "length": 9
+        },
+        "eye_acceptance_diagnostic": {
+          "type": "dict",
+          "length": 14
+        },
+        "sans_remote_cue_diagnostic": {
+          "type": "dict",
+          "length": 11
+        },
+        "sans_osteoforge_cycle_diagnostic": {
+          "type": "dict",
+          "length": 3
+        },
+        "field_render_diagnostic": {
+          "type": "dict",
+          "length": 4
+        },
+        "observed_render_types": {
+          "type": "list",
+          "length": 5
+        },
+        "family_render_audit": {
+          "type": "dict",
+          "length": 317
+        },
+        "family_native_casts": {
+          "type": "list",
+          "length": 310
+        },
+        "family_gameplay": {
+          "type": "dict",
+          "length": 310
+        },
+        "family_native_qualification_denied": {
+          "type": "dict",
+          "length": 5
+        },
+        "family_qualification_fixtures": {
+          "type": "dict",
+          "length": 2
+        },
+        "family_native_models": {
+          "type": "dict",
+          "length": 14
+        },
+        "formation_performance": {
+          "type": "dict",
+          "length": 12
+        },
+        "phase2_appearance": {
+          "type": "dict",
+          "length": 72
+        },
+        "phase2_parkour": {
+          "type": "dict",
+          "length": 19
+        },
+        "phase2_camera": {
+          "type": "dict",
+          "length": 4
+        },
+        "phase2_live_defense": {
+          "type": "dict",
+          "length": 6
+        },
+        "phase2_hand_lifecycle": {
+          "type": "dict",
+          "length": 12
+        },
+        "phase2_controls": {
+          "type": "dict",
+          "length": 20
+        },
+        "phase2_appearance_panel": {
+          "type": "dict",
+          "length": 6
+        },
+        "phase2_render_budget": {
+          "type": "dict",
+          "length": 5
+        },
+        "checks": {
+          "type": "list",
+          "length": 5687
+        },
+        "screenshots": {
+          "type": "dict",
+          "length": 653
+        },
+        "capture_diagnostics": {
+          "type": "dict",
+          "length": 587
+        },
+        "observed_beam_geometry": {
+          "type": "dict",
+          "length": 4
+        },
+        "world_settings": {
+          "type": "dict",
+          "length": 24
+        },
+        "native_emergency_quest_fixture": {
+          "type": "dict",
+          "length": 8
+        },
+        "countries": {
+          "type": "dict",
+          "length": 23
+        },
+        "phase6_gate_deposit": {
+          "type": "dict",
+          "length": 9
+        },
+        "phase6_native_ore_trial": {
+          "type": "dict",
+          "length": 20
+        },
+        "phase6_live_ore_trial": {
+          "type": "dict",
+          "length": 10
+        },
+        "phase6_ranked_live_trials": {
+          "type": "list",
+          "length": 5
+        },
+        "phase6_expansion_layouts": {
+          "type": "list",
+          "length": 3
+        },
+        "phase6_upper_outcrops": {
+          "type": "list",
+          "length": 3
+        },
+        "phase6_upper_generated_ores": {
+          "type": "list",
+          "length": 3
+        },
+        "phase6_curios_artifacts": {
+          "type": "dict",
+          "length": 46
+        },
+        "phase6_sanctuary": {
+          "type": "dict",
+          "length": 57
+        },
+        "monster_society": {
+          "type": "dict",
+          "length": 10
+        },
+        "phone": {
+          "type": "dict",
+          "length": 10
+        },
+        "monster_response": {
+          "type": "dict",
+          "length": 22
+        },
+        "incident_operations_click_diagnostic": {
+          "type": "dict",
+          "length": 17
+        },
+        "society_services": {
+          "type": "dict",
+          "length": 25
+        },
+        "world_history": {
+          "type": "dict",
+          "length": 14
+        },
+        "player_academy": {
+          "type": "dict",
+          "length": 24
+        },
+        "academy_position_diagnostic": {
+          "type": "dict",
+          "length": 13
+        },
+        "guild_administration": {
+          "type": "dict",
+          "length": 31
+        },
+        "tournaments": {
+          "type": "dict",
+          "length": 30
+        },
+        "tournament_npc_enrollment": {
+          "type": "dict",
+          "length": 40
+        },
+        "gate_access": {
+          "type": "dict",
+          "length": 39
+        },
+        "npc_combat": {
+          "type": "dict",
+          "length": 10
+        },
+        "npc_kinetic": {
+          "type": "dict",
+          "length": 29
+        },
+        "npc_squad": {
+          "type": "dict",
+          "length": 46
+        },
+        "native_presentation": {
+          "type": "dict",
+          "length": 24
+        },
+        "city_resource_packs": {
+          "type": "dict",
+          "length": 19
+        },
+        "native_sls_icons": {
+          "type": "dict",
+          "length": 7
+        },
+        "native_sls_window": {
+          "type": "dict",
+          "length": 3
+        },
+        "icon_visible_cells": {
+          "type": "dict",
+          "length": 2
+        },
+        "society_visible_textures": {
+          "type": "dict",
+          "length": 2
+        }
+      },
+      "summary_scope": "Large returned original report remains in original artifact; only field types/counts summarized here.",
+      "duration_seconds": 0.26100095100991894
+    },
+    {
+      "module": "verify_phase2_appearance",
+      "phase": "verify",
+      "status": "passed",
+      "returned_mapping_summary": {
+        "phase2_shaped_armor_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "key_audit_scope": "Recorded bindings; shared keys require context/input testing.",
+        "project_settings": {
+          "type": "dict",
+          "length": 12
+        },
+        "native_moonless_innate_client": "wom:biped/skill/moonless_lunar_echo",
+        "phase2_1024_slim_first": {
+          "type": "dict",
+          "length": 11
+        },
+        "png_sha256_after_rejoin": "1fcc7603b8e472d0204317ae06d5bc541ab3b211b6e034fe53a4370d06585d3f",
+        "phase2_agony_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "shared_keys_for_context_review": {
+          "type": "dict",
+          "length": 20
+        },
+        "phase2_shaped_armor_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "native_moonless_neutral_mapping": {
+          "type": "list",
+          "length": 3
+        },
+        "phase2_agony_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "native_agony_server_animation": "wom:biped/combat/agony_auto_1",
+        "phase2_8192_slim_third": {
+          "type": "dict",
+          "length": 11
+        },
+        "phase2_shaped_third_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "native_moonless_server_animation": "wom:biped/combat/moonless_auto_1",
+        "body_settings_after_rejoin": {
+          "type": "dict",
+          "length": 12
+        },
+        "phase2_shaped_armor": {
+          "type": "dict",
+          "length": 11
+        },
+        "phase2_shaped_first": {
+          "type": "dict",
+          "length": 11
+        },
+        "phase2_flat_front": {
+          "type": "dict",
+          "length": 11
+        },
+        "phase2_64_classic": {
+          "type": "dict",
+          "length": 11
+        },
+        "phase2_moonless_innate": {
+          "type": "dict",
+          "length": 11
+        },
+        "key_mappings": {
+          "type": "list",
+          "length": 120
+        },
+        "phase2_moonless_innate_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "phase2_agony_innate_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "project_source": "original synthetic PNG in Studio v2 format",
+        "phase2_agony_innate_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "phase2_rejoined_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "phase2_shaped_front": {
+          "type": "dict",
+          "length": 11
+        },
+        "phase2_shaped_third_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "phase2_rejoined": {
+          "type": "dict",
+          "length": 11
+        },
+        "native_agony_client_animation": "wom:biped/combat/agony_auto_1",
+        "native_agony_innate_client": "wom:biped/skill/agony_rising_eagle",
+        "native_moonless_client_animation": "wom:biped/combat/moonless_auto_1",
+        "fresh_texture_after_rejoin": true,
+        "phase2_moonless_chain_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "native_moonless_innate_mapping": {
+          "type": "dict",
+          "length": 7
+        },
+        "phase2_moonless_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "phase2_moonless_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "native_moonless_chain_client": {
+          "type": "list",
+          "length": 3
+        },
+        "phase2_moonless_chain": {
+          "type": "dict",
+          "length": 11
+        },
+        "project_identity": {
+          "type": "dict",
+          "length": 7
+        },
+        "phase2_shaped_first_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "native_agony_innate_mapping": {
+          "type": "dict",
+          "length": 7
+        },
+        "phase2_1024_slim_third": {
+          "type": "dict",
+          "length": 11
+        },
+        "native_agony_mapped": {
+          "type": "list",
+          "length": 6
+        },
+        "phase2_moonless_chain_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "phase2_moonless_innate_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "native_moonless_innate_execution": {
+          "type": "dict",
+          "length": 7
+        },
+        "native_moonless_chain_server": {
+          "type": "list",
+          "length": 3
+        },
+        "phase2_agony_innate": {
+          "type": "dict",
+          "length": 11
+        },
+        "phase2_agony": {
+          "type": "dict",
+          "length": 11
+        },
+        "phase2_shaped_front_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "loaded_mods": {
+          "type": "dict",
+          "length": 4
+        },
+        "shaped_jump": {
+          "type": "dict",
+          "length": 2
+        },
+        "phase2_rejoined_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "model_after_rejoin": "slim",
+        "phase2_agony_chain_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "native_agony_neutral_mapping": {
+          "type": "list",
+          "length": 4
+        },
+        "phase2_shaped_third": {
+          "type": "dict",
+          "length": 11
+        },
+        "invalid_import_preserved_selection": true,
+        "account_fallback_restored": true,
+        "phase2_agony_chain": {
+          "type": "dict",
+          "length": 11
+        },
+        "native_agony_chain_client": {
+          "type": "list",
+          "length": 4
+        },
+        "phase2_agony_chain_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "native_agony_innate_execution": {
+          "type": "dict",
+          "length": 7
+        },
+        "native_moonless_mapped": {
+          "type": "list",
+          "length": 5
+        },
+        "resolution_after_rejoin": 1024,
+        "phase2_shaped_first_native_mesh": {
+          "type": "dict",
+          "length": 17
+        },
+        "shaped_walk": {
+          "type": "dict",
+          "length": 4
+        },
+        "native_agony_chain_server": {
+          "type": "list",
+          "length": 4
+        },
+        "phase2_shaped_front_native_mesh_before": {
+          "type": "dict",
+          "length": 17
+        },
+        "phase2_moonless": {
+          "type": "dict",
+          "length": 11
+        }
+      },
+      "summary_scope": "Large returned original report remains in original artifact; only field types/counts summarized here.",
+      "duration_seconds": 3.779956812999444
+    },
+    {
+      "module": "verify_history_client",
+      "phase": "verify",
+      "status": "passed",
+      "return_value": {
+        "scout_accept_command": true,
+        "native_incident_archived": true,
+        "owner_command": true,
+        "private_excluded": true,
+        "defense_accept_command": true,
+        "initially_absent": true,
+        "defense_player_attributed_damage": true,
+        "scout_real_survey": true,
+        "defense_rejoin_verified": true,
+        "fixture": "Test-only published reports and private record; no invented played raid or completed objective.",
+        "defense_native_loss_confirmed": true,
+        "publications_archived": 18,
+        "save_rejoin_verified": true,
+        "defense_private_archived_once": true
+      },
+      "duration_seconds": 0.020321992997196503
+    }
+  ],
+  "status": "passed"
+}

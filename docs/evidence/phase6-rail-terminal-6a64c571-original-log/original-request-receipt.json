@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "source": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "run_id": 47331688003,
+  "job_id": 145036654707,
+  "terminal_original_job_log_requests": 1,
+  "request_started": "2026-12-04 13:29:18 UTC",
+  "request_ended": "2026-12-04 13:29:19 UTC",
+  "outcome": "decoded tool text successfully returned and preserved exactly as UTF-8",
+  "identity": {
+    "blob": "4d8a24a9fc47046920536afcd4a950e2e255c01d",
+    "bytes": 4575104,
+    "sha256": "7f7908d605c53ebef5fdb4281d765aedd9d942b381c25714c48ff373e0fecdf3",
+    "format": "Exact decoded tool text encoded as UTF-8; original leading/chunk BOMs preserved",
+    "job_id": 145036654707,
+    "request_count": 1
+  },
+  "original_zip_downloads_by_this_agent": 0,
+  "original_zip_handling": "Reserved for the reviewed hosted reader; root owns its one terminal readback.",
+  "retries": 0,
+  "native_reruns": 0,
+  "source_or_ref_changes": 0,
+  "note": "The native peer's separate unsuccessful read of an already-preserved Git blob was not another original GitHub Actions log request."
+}

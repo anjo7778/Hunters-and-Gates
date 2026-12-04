@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "status": "STATIC_READY_FOR_FUTURE_PUBLISHED_BYTES_AND_ACTIVATION_PR",
+  "observed_at_utc": "2026-12-04T11:26:29.896648+00:00",
+  "reviewed_source": {
+    "commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb"
+  },
+  "scope": "Readiness mapping only; no source qualification, publication or activation acceptance is granted.",
+  "prepared_definition": {
+    "commit": "800057b123c03a28e0cff820d4c59fc52da4acdc",
+    "tree": "566f4a02879e13060ec515b4386d8f937527d673",
+    "status": "INCOMPLETE_NOT_FOR_INSTALL_OR_COMMIT",
+    "target_version": "0.6.0-alpha.2",
+    "schema": 3,
+    "installed_archives": 16,
+    "curseforge": 13,
+    "external_runtime": 2,
+    "first_party": 1,
+    "preserved_curseforge_records": 10,
+    "preserved_override_files": 6,
+    "all_planned_sides": "both",
+    "first_party_placeholder": "Exact active alpha.1 pin remains until actual published alpha.2 bytes are supplied.",
+    "original_ten_records_equal": true,
+    "six_original_overrides_equal": true,
+    "current_four_baseline_and_delivery_files_equal": true,
+    "added_curseforge_records": [
+      {
+        "name": "The Lost Cities",
+        "projectID": 269024,
+        "fileID": 9730707,
+        "filename": "lostcities-1.21-8.4.8.jar",
+        "url": "https://mediafilez.forgecdn.net/files/9730/707/lostcities-1.21-8.4.8.jar",
+        "sha256": "b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b",
+        "size": 1433676,
+        "side": "both",
+        "runtimeGroup": "cities",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/the-lost-cities/files/9730707"
+      },
+      {
+        "name": "Minecraft Transit Railway",
+        "projectID": 266707,
+        "fileID": 8371973,
+        "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+        "url": "https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar",
+        "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+        "size": 110673298,
+        "side": "both",
+        "runtimeGroup": "transport",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/minecraft-transit-railway/files/8371973"
+      },
+      {
+        "name": "Curios API",
+        "projectID": 309927,
+        "fileID": 6529130,
+        "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+        "url": "https://edge.forgecdn.net/files/6529/130/curios-neoforge-9.5.1%2B1.21.1.jar",
+        "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+        "size": 410690,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/curios/files/6529130"
+      }
+    ],
+    "external_runtime_records": [
+      {
+        "name": "Automobility",
+        "projectID": 658286,
+        "filename": "automobility-0.5.0.b+1.21.1-neoforge-hg1.jar",
+        "url": "https://github.com/FoundationGames/Automobility/releases/download/0.5.0.b%2B1.21.1/automobility-0.5.0.b%2B1.21.1-neoforge.jar",
+        "sha256": "ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e",
+        "size": 1238327,
+        "side": "both",
+        "runtimeGroup": "transport",
+        "source": "https://github.com/FoundationGames/Automobility/releases/tag/0.5.0.b%2B1.21.1",
+        "sourceArtifact": {
+          "name": "Automobility",
+          "filename": "automobility-0.5.0.b+1.21.1-neoforge.jar",
+          "url": "https://github.com/FoundationGames/Automobility/releases/download/0.5.0.b%2B1.21.1/automobility-0.5.0.b%2B1.21.1-neoforge.jar",
+          "sha256": "06f66575d4451cf003ff44ab52cf0f825d0ced7f0b250bcb037f143115a0a1a5",
+          "size": 1238335
+        },
+        "compatibilityPatch": "automobility-client-entity-mixin-v1"
+      },
+      {
+        "name": "Simple Planes",
+        "projectID": 388908,
+        "filename": "simpleplanes-1.21.1-5.3.9.jar",
+        "url": "https://cdn.modrinth.com/data/74piZbBF/versions/tGW6Zlf9/simpleplanes-1.21.1-5.3.9.jar",
+        "sha256": "7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1",
+        "size": 904148,
+        "side": "both",
+        "runtimeGroup": "transport",
+        "source": "https://modrinth.com/mod/simple-planes/version/tGW6Zlf9",
+        "sourceRepository": "https://github.com/przemykomo/simple-planes",
+        "sourceCommit": "3b1617cbdd6a88c645f9af6fb1ebad6714fbc798",
+        "license": "LGPL-3.0",
+        "modrinthProjectID": "74piZbBF",
+        "modrinthVersionID": "tGW6Zlf9"
+      }
+    ],
+    "automobility_source_artifact": "Separately hash-verified transformation input, not a seventeenth installed archive."
+  },
+  "gates": [
+    {
+      "id": "public_first_party_release",
+      "source_files": [
+        ".github/workflows/powers.yml",
+        "tools/publish_power_release.py"
+      ],
+      "required_before_activation": true,
+      "trigger": "Successful exact-source release-branch push using the unchanged canonical publish-prerelease job.",
+      "build_artifact": "huntersgates-<executed_source_sha>",
+      "build_members": [
+        "huntersgates-0.6.0-alpha.2.jar",
+        "SHA256SUMS",
+        "release.json"
+      ],
+      "build_receipt_fields": [
+        "repository",
+        "source_sha",
+        "version",
+        "tag",
+        "filename",
+        "size",
+        "sha256",
+        "tests",
+        "bundled_providers"
+      ],
+      "public_tag": "huntersgates-v0.6.0-alpha.2",
+      "public_assets_only": [
+        "huntersgates-0.6.0-alpha.2.jar",
+        "SHA256SUMS"
+      ],
+      "bind": [
+        "Actual executed release-source commit/tree and all required successful source jobs; do not substitute an older equal-tree result.",
+        "Build artifact ID/digest, original ZIP/member hashes, release.json source SHA, JAR size/SHA256 and independent build-job outputs.",
+        "Actual public prerelease ID, draft=false, prerelease=true, published_at, direct tag commit and release.target_commitish.",
+        "Publisher permits source commit and current main to differ only when their trees match; preserve both actual identities.",
+        "Actual public asset IDs, uploaded states, names, sizes, API sha256 digests and browser_download_urls.",
+        "Download public JAR and SHA256SUMS; hash both originals and compare the JAR to the build receipt and exact checksum line."
+      ],
+      "public_receipt_limit": "release.json is retained in the build artifact; it is not a third public release asset."
+    },
+    {
+      "id": "offline_definition_finalization",
+      "source_blob": "7ad915d9e384c59e12f93d8024312af5f74a9272",
+      "trigger": "Explicit later use only after actual publication provenance has been established.",
+      "writes": "A new isolated output directory only.",
+      "output": [
+        "manifest.json",
+        "pack.lock.json",
+        "six unchanged override files",
+        "activation.patch",
+        "verified-release-pin.json",
+        "preparation.json"
+      ],
+      "required_status": "READY_FOR_ACTIVATION_CI_NOT_ACTIVATED",
+      "preparation_fields": [
+        "base_commit",
+        "jar_sha256",
+        "jar_bytes",
+        "delivered_archives",
+        "preserved_cf_records",
+        "preserved_override_files",
+        "release_or_ci_dispatched",
+        "activation_acceptance"
+      ],
+      "last_two_fields_must_remain_false": true,
+      "limits": "Offline helper hashes actual JAR and validates metadata/definition, but does not verify publication provenance, qualify source, install, publish or activate.",
+      "hosted_fallback": {
+        "source_blob": "d0d47282c911442bea07245c8424c11d07202688",
+        "launched_by_this_review": false,
+        "strict_identity": "current main == direct public tag == release.target_commitish == workflow sole parent",
+        "same_tree_different_sha": "Fails this wrapper's exact-identity contract; do not loosen it or claim it supports that case.",
+        "artifact": "phase6-alpha2-finalization-<workflow_sha>",
+        "retention_days": 7,
+        "members": [
+          "api/*.json",
+          "source-boundary.json",
+          "published/JAR",
+          "published/SHA256SUMS",
+          "finalizer.stdout.txt",
+          "finalizer.stderr.txt",
+          "finalized/*",
+          "finalization-receipt.json"
+        ],
+        "not_activated": true
+      }
+    },
+    {
+      "id": "released_pack_server_compatibility",
+      "workflow": ".github/workflows/compatibility.yml",
+      "job": "compatibility",
+      "workflow_blob": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "trigger": "Unfiltered pull_request, main push, manual dispatch or weekly schedule; definition activation PR is included.",
+      "runner": "ubuntu-latest",
+      "timeout_minutes": 20,
+      "executed_source": "Default PR checkout is the actual generated merge SHA/tree; retain it, PR head and base.",
+      "commands": [
+        "python tools/family_content.py generate --check",
+        "python -m unittest discover -s tests -v",
+        "python tools/compatibility.py --output test-results --accept-eula"
+      ],
+      "artifact": "neoforge-1.21.1-results-<run_id>",
+      "retention_days": 7,
+      "required_members": [
+        "result.json",
+        "junit.xml",
+        "server-console.log",
+        "installer.log"
+      ],
+      "optional_members": [
+        "logs/*.log",
+        "crash-reports/*.txt"
+      ],
+      "result_requirements": {
+        "schema": 1,
+        "commit": "actual executed merge/source SHA",
+        "status": "pass",
+        "minecraft": "1.21.1",
+        "neoforge": "exact activated lock value",
+        "stages": {
+          "manifest": "pass",
+          "mod_downloads": "pass",
+          "loader_install": "pass",
+          "startup": "pass",
+          "tick_save_shutdown": "pass"
+        },
+        "mods": "16 exact lock names/SHA256/mod_ids/sides, including the actual published alpha.2 JAR hash.",
+        "client_gameplay": "not_tested"
+      },
+      "junit_requirements": {
+        "testcase": "startup_tick_save_shutdown",
+        "tests": 1,
+        "failures": 0
+      },
+      "behavior": "Actual released archives installed into a disposable NeoForge server; startup, 15 seconds after readiness, save-all flush, stop and successful exit under the unchanged timeout.",
+      "limits": "Artifact existence alone is not a pass. No real player-world, client gameplay, manual playtest or persistent server-world artifact is established."
+    },
+    {
+      "id": "windows_delivery",
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "job": "upgrade",
+      "workflow_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+      "trigger": "pull_request only; manifest.json and pack.lock.json are included path filters.",
+      "direct_main_push_triggers_this_gate": false,
+      "runner": "windows-latest",
+      "timeout_minutes": 20,
+      "executed_definitions": "Exact PR base SHA as previous, exact PR head SHA as candidate; distinct commits; candidate shared delivery library.",
+      "artifact": null,
+      "required_original_evidence": "Original terminal job log plus API run/job/attempt/runner/step metadata; this workflow has no upload-artifact step or JSON transaction receipt.",
+      "required_exact_pass_checkpoints": [
+        "Install exact previous published pack",
+        "Update to exact candidate; preserve world, controls, runtime settings and other instance",
+        "Rollback restores previous published JARs and ownership",
+        "Resync candidate after rollback",
+        "Missing addon blocks launch verification and is repaired"
+      ],
+      "required_helper_log_hashes": {
+        "packlib.py": {
+          "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c",
+          "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56"
+        },
+        "patch_automobility.py": {
+          "git_blob": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44",
+          "sha256": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b"
+        }
+      },
+      "verified_at_every_check": [
+        "Installed commit/version and exact first_party/external_runtime records.",
+        "Exact managed JAR name set, size and SHA256; all16 candidate archives are side both.",
+        "No pending transaction; rollback restores previous published files/ownership.",
+        "Disposable save/options/runtime-config/other-profile marker bytes remain intact.",
+        "Missing candidate add-on is rejected by verify_installed before resync repairs it."
+      ],
+      "limits": "Real Windows filesystem/library transactions and real public downloads. Not an EXE UI test, real player-world load or Minecraft runtime. The temporary installed record is not retained by the workflow."
+    }
+  ],
+  "studio": {
+    "version": "0.5.2",
+    "reviewed_delivery_commit": "597ce243ebad10f3e7d4a1bfc654cb1532f4e937",
+    "current_packlib_and_patch_helper_match_prepared_protocol": true,
+    "definition_schema": 3,
+    "installed_ownership_record_schema": 1,
+    "exe_rebuild_required_by_detected_protocol_change": false,
+    "fresh_exe_or_ui_smoke_test": false,
+    "limit": "Hash equality supports reuse of the existing reviewed protocol; it is not new executable qualification."
+  },
+  "remaining_required_facts": [
+    "Final composed source acceptance on its exact executed identities.",
+    "Actual immutable public alpha.2 release assets and source/tree identity.",
+    "Fresh main/definition comparison before finalizer and before activation PR.",
+    "Successful exact activation PR compatibility and Windows gates on finalized public-byte pins.",
+    "Actual activation merge commit/tree and active manifest/lock/first-party pin after merge."
+  ],
+  "completion_claim": false,
+  "source_acceptance_claim": false,
+  "release_acceptance_claim": false,
+  "activation_acceptance_claim": false
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "source_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "source_branch": "diagnostic/phase6-rail-air-stall-observation-20261204",
+  "source_workflow": ".github/workflows/phase6-rail-air-stall-observation.yml",
+  "run_id": 47351621447,
+  "run_attempt": 1,
+  "job_id": 145105267837,
+  "job_name": "rendered-journeys",
+  "job_conclusion": null,
+  "artifact_id": null,
+  "artifact_name": "huntersgates-modern-journeys-9e12006541ef97a888b330ed24735e2aef48b819",
+  "artifact_bytes": null,
+  "artifact_sha256": null,
+  "expected_seed": 24,
+  "expected_country_size": 1024
+}

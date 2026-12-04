@@ -1,0 +1,83 @@
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -402,41 +402,46 @@
+     private boolean explore(ServerPlayer p){
+         require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");
+         var level=p.serverLevel();
+-        if(pendingEndpoint==null){
+-            ChunkPos next=exploration.peek();if(next==null)return true;
+-            require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");
+-            var source=(CityGenerationCoordinator.ChunkSourceAccess)level.getChunkSource();
+-            UUID owner=UUID.randomUUID();int ticketLevel=ChunkLevel.byStatus(ChunkStatus.FULL);
+-            source.huntersgates$distanceManager().addTicket(ENDPOINT_TICKET,next,ticketLevel,owner);
++        // Drain at most four already-completed original endpoint proofs per poll.
++        // An incomplete native future yields immediately, retaining its one ticket;
++        // the next ordered request may begin only after the prior ticket is released.
++        for(int completed=0;completed<4;completed++){
++            if(pendingEndpoint==null){
++                ChunkPos next=exploration.peek();if(next==null)return true;
++                require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");
++                var source=(CityGenerationCoordinator.ChunkSourceAccess)level.getChunkSource();
++                UUID owner=UUID.randomUUID();int ticketLevel=ChunkLevel.byStatus(ChunkStatus.FULL);
++                source.huntersgates$distanceManager().addTicket(ENDPOINT_TICKET,next,ticketLevel,owner);
++                try{
++                    // Both public getChunk and getChunkFuture managed-block the server
++                    // thread. Use the existing native invoker so ordinary world ticks
++                    // continue while the original city/FEATURES dependency graph runs.
++                    // Its temporary UNKNOWN ticket expires after one tick; this one
++                    // fixture-owned ticket retains only the admitted endpoint FULL.
++                    pendingEndpoint=new EndpointRequest(level,next,owner,
++                            source.huntersgates$requestChunk(next.x,next.z,ChunkStatus.FULL,true),
++                            level.getGameTime(),System.nanoTime());
++                }catch(RuntimeException|Error failure){
++                    source.huntersgates$distanceManager().removeTicket(ENDPOINT_TICKET,next,ticketLevel,owner);
++                    throw failure;
++                }
++            }
++            var request=pendingEndpoint;
++            require(request.level()==level,"Endpoint exploration cannot change its native world");
++            if(!request.future().isDone())return false;
+             try{
+-                // Both public getChunk and getChunkFuture managed-block the server
+-                // thread. Use the existing native invoker so ordinary world ticks
+-                // continue while the original city/FEATURES dependency graph runs.
+-                // Its temporary UNKNOWN ticket expires after one tick; this one
+-                // fixture-owned ticket retains only the admitted endpoint FULL.
+-                pendingEndpoint=new EndpointRequest(level,next,owner,
+-                        source.huntersgates$requestChunk(next.x,next.z,ChunkStatus.FULL,true),
+-                        level.getGameTime(),System.nanoTime());
+-            }catch(RuntimeException|Error failure){
+-                source.huntersgates$distanceManager().removeTicket(ENDPOINT_TICKET,next,ticketLevel,owner);
+-                throw failure;
+-            }
+-            return false;
+-        }
+-        var request=pendingEndpoint;
+-        require(request.level()==level,"Endpoint exploration cannot change its native world");
+-        if(!request.future().isDone())return false;
+-        try{
+-            var result=request.future().join();var chunk=result==null?null:result.orElse(null);
+-            require(chunk!=null&&chunk.getPos().equals(request.position())
+-                            &&chunk.getPersistedStatus().isOrAfter(ChunkStatus.FULL),
+-                    "The original native endpoint request did not complete the exact FULL chunk: "+request.position());
+-            require(request.position().equals(exploration.remove()),"Native endpoint exploration order changed");
+-            LOG.info("HG_NATIVE_ENDPOINT_FULL chunk={} nativeTicks={} elapsedMillis={} explicitRequests={}",
+-                    request.position(),level.getGameTime()-request.tick(),
+-                    (System.nanoTime()-request.started())/1_000_000,explicitRequests);
+-            return exploration.isEmpty();
+-        }finally{releaseEndpoint();}
++                var result=request.future().join();var chunk=result==null?null:result.orElse(null);
++                require(chunk!=null&&chunk.getPos().equals(request.position())
++                                &&chunk.getPersistedStatus().isOrAfter(ChunkStatus.FULL),
++                        "The original native endpoint request did not complete the exact FULL chunk: "+request.position());
++                require(request.position().equals(exploration.remove()),"Native endpoint exploration order changed");
++                LOG.info("HG_NATIVE_ENDPOINT_FULL chunk={} nativeTicks={} elapsedMillis={} explicitRequests={}",
++                        request.position(),level.getGameTime()-request.tick(),
++                        (System.nanoTime()-request.started())/1_000_000,explicitRequests);
++                if(exploration.isEmpty())return true;
++            }finally{releaseEndpoint();}
++        }
++        return false;
+     }
+ 
+     private void releaseEndpoint(){

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "kind": "Proposed bounded passive actual-call surfaces; not implemented or launched",
+  "source_scope": "Separate test-only candidate; current60b remains untouched",
+  "native_jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+  "compiled_first_party_artifact_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba; six reviewed production source files are byte-identical cb7/3f/60b",
+  "hooks": [
+    {
+      "owner": "org/mtr/client/VehicleRidingMovement",
+      "method": "sendUpdate",
+      "descriptor": "(Z)V",
+      "kind": "original native update attempt",
+      "observe": "Original dismount argument, existing scalar rider/siding/car/local coordinates, existing timer, normal return versus original exception; original called exactly once. Do not label the method returning as wire dispatch."
+    },
+    {
+      "owner": "org/mtr/registry/RegistryClient",
+      "method": "sendPacketToServer",
+      "descriptor": "(Lorg/mtr/packet/PacketHandler;)V",
+      "kind": "actual native update serialized/scheduled",
+      "observe": "Filter actual PacketUpdateVehicleRidingEntities argument. At its sole PacketBufferSender.send(Consumer,Consumer) call, associate the actual immutable native update with a bounded wrapper around only the original send consumer, pass the scheduler consumer unchanged and call each original consumer exactly once. This preserves original scheduling while distinguishing serialization from transport dispatch. Exact wrapper/capture syntax still requires implementation and byte-target review."
+    },
+    {
+      "owner": "org/mtr/registry/RegistryClient",
+      "method": "lambda$sendPacketToServer$6",
+      "descriptor": "([B)V",
+      "kind": "actual transport dispatch endpoint",
+      "observe": "Pinned endpoint calls PacketDistributor.sendToServer(CustomPacketPayload,CustomPacketPayload[]) exactly once. A correlated send-consumer wrapper may record before/normal return/exception. Do not alter raw bytes, enqueue another payload, decode via authority APIs or call original again. A return still is not server receipt."
+    },
+    {
+      "owner": "com/huntersandgates/transport/service/MtrTicketGuard",
+      "method": "allowPacket",
+      "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
+      "kind": "actual existing first-party admission invocation/result",
+      "observe": "Original exact player/content arguments, bounded identity extraction from that immutable input, frozen boolean return or original exception. No additional guard/authority/ticket/world lookup. Call original once."
+    },
+    {
+      "owner": "com/huntersandgates/transport/service/MtrTicketGuard",
+      "method": "reject",
+      "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z",
+      "kind": "actual rejecting branch reason",
+      "observe": "Original exact player/native ID/reason arguments from the existing guard only; original return/exception retained. This records the already-selected reason and avoids rerunning constituent predicates."
+    },
+    {
+      "owner": "com/huntersandgates/transport/service/TransportPassengerNetwork",
+      "method": "disembark",
+      "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;J)V",
+      "kind": "actual server disembark request",
+      "observe": "Original player/vehicle and whether original PacketDistributor.sendToPlayer invocation happened; connection-null branch is not delivery. Preserve original one call/exception and no new packet."
+    },
+    {
+      "owner": "com/huntersandgates/transport/service/TransportPassengerNetwork",
+      "method": "lambda$register$1",
+      "descriptor": "(Lcom/huntersandgates/transport/service/TransportPassengerNetwork$Exit;Lnet/neoforged/neoforge/network/handling/IPayloadContext;)V",
+      "kind": "actual client Exit payload handler",
+      "observe": "Original payload vehicle and existing receiver.accept invocation/normal return/exception, with original consumer called once. Do not invoke receiver a second time or re-register it."
+    },
+    {
+      "owner": "com/huntersandgates/transport/service/TransportPassengerClient",
+      "method": "lambda$setup$0",
+      "descriptor": "(J)V",
+      "kind": "actual existing client disembark callback",
+      "observe": "Original native ID and actual matching callback invocation. Existing native clear invocation can be observed directly without repeating its isRiding predicates."
+    },
+    {
+      "owner": "org/mtr/client/VehicleRidingMovement",
+      "method": "stopRiding",
+      "descriptor": "()V",
+      "kind": "actual native rider clear",
+      "observe": "Before/after existing native rider IDs and timer/pose scalars, normal return/exception. This method calls original sendUpdate(true) before clearing IDs; it must not be invoked by the observer."
+    },
+    {
+      "owner": "org/mtr/client/VehicleRidingMovement",
+      "method": "movePlayer",
+      "descriptor": "(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V",
+      "kind": "optional native clear not routed through stopRiding",
+      "observe": "This existing method has direct ID-clear paths following failed native floor/gangway handling. Only if needed, observe an actual before-nonzero/after-zero transition around its original call, not a repeated floor/authority test. Keep per-call observation bounded and avoid logging normal frames."
+    }
+  ],
+  "implementation_requirements": [
+    "All target methods/descriptors are pinned to actual retained class bytes; current production source identity is independently compared.",
+    "Test-only optional-MTR activation and actual disposable actor/native ID scope are required; no production mixin/config changes.",
+    "Use one bounded in-memory event buffer and capped output; no per-tick I/O or exhaustive thread/world scans.",
+    "Record monotonic/wall time only as observations, never as acceptance, timeout, pacing or clock changes.",
+    "Preserve original arguments/call counts/order/return values/exceptions; observer failures cannot mask native exceptions or alter native state.",
+    "No current native run, trigger, guard or source is changed by this proposal.",
+    "No packet data should be manually synthesized, repaired, resent or added. Final transport dispatch and actual receipt are distinct events."
+  ]
+}

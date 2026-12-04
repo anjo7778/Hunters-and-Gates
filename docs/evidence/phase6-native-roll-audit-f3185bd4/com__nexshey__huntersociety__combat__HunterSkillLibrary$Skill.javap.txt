@@ -1,0 +1,148 @@
+Compiled from "HunterSkillLibrary.java"
+public final class com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill extends java.lang.Record {
+  private final java.lang.String name;
+    descriptor: Ljava/lang/String;
+
+  private final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind kind;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  private final int minimumRank;
+    descriptor: I
+
+  private final int baseCooldownTicks;
+    descriptor: I
+
+  private final int fatigueCost;
+    descriptor: I
+
+  private final double idealMinRange;
+    descriptor: D
+
+  private final double idealMaxRange;
+    descriptor: D
+
+  private final double potency;
+    descriptor: D
+
+  private final boolean major;
+    descriptor: Z
+
+  public com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill(java.lang.String, com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind, int, int, int, double, double, double, boolean);
+    descriptor: (Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #7                  // Field name:Ljava/lang/String;
+       9: aload_0
+      10: aload_2
+      11: putfield      #13                 // Field kind:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      14: aload_0
+      15: iload_3
+      16: putfield      #17                 // Field minimumRank:I
+      19: aload_0
+      20: iload         4
+      22: putfield      #21                 // Field baseCooldownTicks:I
+      25: aload_0
+      26: iload         5
+      28: putfield      #24                 // Field fatigueCost:I
+      31: aload_0
+      32: dload         6
+      34: putfield      #27                 // Field idealMinRange:D
+      37: aload_0
+      38: dload         8
+      40: putfield      #31                 // Field idealMaxRange:D
+      43: aload_0
+      44: dload         10
+      46: putfield      #34                 // Field potency:D
+      49: aload_0
+      50: iload         12
+      52: putfield      #37                 // Field major:Z
+      55: return
+
+  public final java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: invokedynamic #41,  0             // InvokeDynamic #0:toString:(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: invokedynamic #45,  0             // InvokeDynamic #0:hashCode:(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #49,  0             // InvokeDynamic #0:equals:(Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public java.lang.String name();
+    descriptor: ()Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field name:Ljava/lang/String;
+       4: areturn
+
+  public com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind kind();
+    descriptor: ()Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field kind:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+       4: areturn
+
+  public int minimumRank();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field minimumRank:I
+       4: ireturn
+
+  public int baseCooldownTicks();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #21                 // Field baseCooldownTicks:I
+       4: ireturn
+
+  public int fatigueCost();
+    descriptor: ()I
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field fatigueCost:I
+       4: ireturn
+
+  public double idealMinRange();
+    descriptor: ()D
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field idealMinRange:D
+       4: dreturn
+
+  public double idealMaxRange();
+    descriptor: ()D
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field idealMaxRange:D
+       4: dreturn
+
+  public double potency();
+    descriptor: ()D
+    Code:
+       0: aload_0
+       1: getfield      #34                 // Field potency:D
+       4: dreturn
+
+  public boolean major();
+    descriptor: ()Z
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field major:Z
+       4: ireturn
+}

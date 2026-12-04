@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "kind": "additive_docs_only_evidence_mapping",
+  "ready": false,
+  "prefix": "docs/evidence/phase6-final21-reader-preparation",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df8e487b91f8ed500ad89ba282161a5ae814d74d",
+      "bytes": 14838,
+      "sha256": "0f353b4736d516ab2c0fff859e0366412c4dbafc8a4c5a1b2396935b52d83876"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/inspect-final21-originals.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "bytes": 78372,
+      "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/workflow.template.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27ee32e001b31b0b00d448fe63e7cc632be7ce1c",
+      "bytes": 105040,
+      "sha256": "416ddec2f015f54161b200893e6f87cecc8d534e69ee59971d49b4bb46e55e43"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/spec.unfilled.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bdfbdcd399e3b264ca42b366390713df4040270",
+      "bytes": 16396,
+      "sha256": "82182a75741cab2940701deb5da37db1f959f09d511f9c0158519bc2ff8e5314"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/components/source-api-zip.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13e6b1872c76945b40ac52d563dd00d8b5c65815",
+      "bytes": 19156,
+      "sha256": "f2538de7a547a9dbe349ab067373a3e3d9491db5c053a418e32112aaac259c88"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/components/replay-adapters.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb661aa8b6bb2f821f28b3819ffd02874aea45da",
+      "bytes": 17697,
+      "sha256": "be8c0910acb64b2959c966d53261750714f495e7afc78e9f3143ed09ecdce61b"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/components/custody-export.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1352beef53e44eabf2fe1a13be470748fa200cd6",
+      "bytes": 29553,
+      "sha256": "aceade6ab984f9b1f3c3bc07e09c6fabc230afec7b2ffa9c52dba7e34756bfcf"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/author-static-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ceee251b480224d69caea262f1588ed078d59d7",
+      "bytes": 12041,
+      "sha256": "0fdb30a8b6fa933432dd2835dfc56b825d2a4c3dcd434be0fca6fb6a3806ad11"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/contracts/native-replay-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73532bc66a70f4fbd5cfe078176443f3be0f5970",
+      "bytes": 24295,
+      "sha256": "6bf941a9be03f630bdf41d318317b8f0dcb8583e3e6a303afe8e32dd00656191"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/contracts/rendered-replay-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb5cd3a013d10e6cd47f30632291559c1a4dcff5",
+      "bytes": 18285,
+      "sha256": "620654a7aa1ae40327e807fc42afa2c4a6a1ee4f59a51ade729c21e4718c8565"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/reviews/root-full-static-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83846f8c8a05959a1a2b1bd297285da9ec638b07",
+      "bytes": 5957,
+      "sha256": "18ad20f5a6916bbe0e69df6a49ac077b8f299e02b767086b8f587e5b2288a3d2"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/reviews/native-adapter-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bda5a593bc91ce2a160d69d4e85b31463b54706c",
+      "bytes": 4179,
+      "sha256": "927379654b8e19f2629608538d052d56b730672fce4cd42a8bffe0891cc4bf0a"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/reviews/rendered-adapter-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7120110c15366f1802105d380f33c524b4b3f848",
+      "bytes": 9917,
+      "sha256": "4a812fb98bc095406ef2c987405aa30c0ae6991a2f3cbc61d30854a26d138e05"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-reader-preparation/reviews/superseded-native-adapter-findings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ae3009cece3e00fd295ffd7c313308409b85161",
+      "bytes": 4427,
+      "sha256": "0cb57cee1beac63f9a4bee599f9391abf5e686d022fc01d7256d697d508bbf5f"
+    }
+  ],
+  "total_files": 14,
+  "total_bytes": 360153,
+  "scope": "These are immutable already-uploaded blobs under docs/evidence only. The workflow remains a nonactive template; root owns any future source/spec/tree/ref/launch."
+}

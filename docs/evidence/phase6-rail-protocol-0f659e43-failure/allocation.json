@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "isolated_rail_protocol_diagnostic_original_allocation",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-rail-protocol-20261204",
+  "event": "push",
+  "head": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "ordered_parents": [
+    "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+  ],
+  "workflow": ".github/workflows/phase6-rail-protocol-diagnostic.yml",
+  "run_id": 47310854524,
+  "run_attempt": 1,
+  "job_id": 144965520608,
+  "job_name": "rendered-journeys",
+  "run_created_at": "2026-12-04T09:54:10Z",
+  "job_started_at": "2026-12-04T09:54:12Z",
+  "initial_status": "in_progress",
+  "initial_active_steps": [
+    {
+      "number": 5,
+      "name": "Install native display and software OpenGL"
+    }
+  ],
+  "sole_original_owner": "/root/phase6_ci_audit",
+  "expected_artifact_name": "huntersgates-modern-journeys-0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "source_manifest": "77b555a9814b5f1abfc9485df3b2231eeb621dd8",
+  "wrapper": "32a84591206d379bc25be45e0dc71d1eda95470a",
+  "whole_tree_peer": "e6e99ce43db4bab927437eae0ed050802938bef8",
+  "limits": [
+    "Diagnostic only; current60b canonical21-leaf result remains19success/2failure.",
+    "No terminal originals requested while job active.",
+    "Exactly one terminal full-log/artifact retrieval is allocated here; failures preserved without repeat.",
+    "No original packet correlation or previous failure cause is inferred from the new instrumentation."
+  ]
+}

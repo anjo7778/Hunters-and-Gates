@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "analysis_reader_synthetic_controls",
+  "controls_passed": 10,
+  "controls": [
+    "partial_original-return_values_and_order_preserved",
+    "absent_later_operands_not_reconstructed_as_false",
+    "true_negative-car_result_remains_dismount_scope",
+    "bodyless_later_row_keeps_explicit_older_body_time",
+    "boolean_is_not_a_distance_number",
+    "native_long_requires_exact_original_decimal_string",
+    "duplicate_operand_order_rejected",
+    "newer_invented_cached-body_ordinal_rejected",
+    "over-cap_guide_contexts_rejected",
+    "original0f_report_cannot_be_promoted_to29ce"
+  ],
+  "actual_original_report_untouched": {
+    "bytes": 760855,
+    "sha256": "c763bca6df9b1b263f702e08561d81e88753a9f93516e6bbfdf551e663e5f40c",
+    "git_blob": "7d541f478835966255691ab510a03e5133bdca40"
+  },
+  "reader": {
+    "bytes": 13460,
+    "sha256": "4132ceb0067a9c5c72a8690038ce6f9f75046d2e56363412a9771e5734ffb906",
+    "git_blob": "4861ee4c78aab187c050c5cd5943949b4f3aa1e8"
+  },
+  "baseline_reader": {
+    "bytes": 8127,
+    "sha256": "7d1f8335c0eb88b24e7455716d8c7bdf91b697b4962975a22bba098abf14b0f3",
+    "git_blob": "078def59a265475f166c8698fc95f292c64b8f4c"
+  },
+  "scope": "Pure Python analysis-reader controls only. New operands/guide rows are synthetic in-memory values. No actual29ce trace, JVM, native execution, strict gameplay acceptance or original mutation."
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "root_current_source_and_separate_diagnostic_binding",
+  "recorded_utc": "2026-12-04 09:37:50 UTC",
+  "source": {
+    "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "sole_parent": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "complete_leaf_count": 5812,
+    "complete_leaf_verification": true,
+    "actual_test_merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+    "ordered_test_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+    ],
+    "same_complete_test_merge_tree": true
+  },
+  "qualification": {
+    "required_leaves": 21,
+    "success": 19,
+    "failure": 2,
+    "pending": 0,
+    "terminal_ledger_blob": "e41117b5627659e35675708152010db3525d0fc5",
+    "qualified": false,
+    "failed_jobs": [
+      144930309767,
+      144930310495
+    ],
+    "original_owner": "/root/merge_client_acceptance"
+  },
+  "separate_site_diagnostic": {
+    "head": "c2783825d644d3d75201b10a9beab3674e3159d4",
+    "tree": "a38a1554b9f3e16c577f70211ac0c53f1b4233a0",
+    "sole_parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "complete_leaves": 5858,
+    "complete_leaf_verification": true,
+    "branch": "diagnostic/phase6-ranked-live-site-20261204",
+    "readback_exact": true,
+    "run": 47307849860,
+    "job": 144955327238,
+    "observed_status": "queued",
+    "observed_status_time": "2026-12-04 09:36 UTC",
+    "sole_terminal_original_owner": "/root/merge_client_acceptance",
+    "observer": "9e542ff174fd0bc09107f6556adf427d44ec3901",
+    "wrapper": "677ebceae80385acde6c9f819f812fb78e8fcf39",
+    "job_minutes": 35,
+    "runtime_minutes": 25,
+    "existing_workflows_unchanged": 19
+  },
+  "unchanged_refs": {
+    "main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "release_alpha2": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "release_ref_last_verified": "earlier session read; not freshly re-read for this receipt"
+  },
+  "publication": "alpha.2 unpublished and inactive; no current source merge/release/activation",
+  "limits": [
+    "API status is not substituted for original native evidence.",
+    "Passive diagnostics are separate executions and cannot qualify the ordinary required jobs.",
+    "No old failure cause inferred from a later success.",
+    "No local JVM, Gradle, Minecraft or javap executed."
+  ]
+}

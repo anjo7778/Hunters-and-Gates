@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kind": "source_specific_hosted_rendered_component_review",
+  "status": "client_original_hosted_pass_city_api_pass_no_independent_archive_replay",
+  "reviewed_at_utc": "2026-12-04T04:33:45Z",
+  "run_id": 47242255457,
+  "source": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "client": {
+    "job_id": 144786832487,
+    "runtime_marker": "HUNTERS_GATES_CLIENT_SMOKE_PASSED",
+    "runtime_checks": 5687,
+    "runtime_screenshots": 653,
+    "strict_verifiers": [
+      {
+        "tool": "tools/verify_client_smoke.py",
+        "original_line": 14800,
+        "conclusion": "success"
+      },
+      {
+        "tool": "tools/verify_phase2_appearance.py",
+        "original_line": 15003,
+        "conclusion": "success"
+      },
+      {
+        "tool": "tools/verify_history_client.py",
+        "original_line": 15020,
+        "conclusion": "success"
+      }
+    ],
+    "original_log": {
+      "size_bytes": 2346767,
+      "sha256": "df32ef2b035a0da8df8fc8f8f1401c2f7270a4b75f8075eea614c930d24bbf32",
+      "git_blob": "056597cc91deeb439ff33e2c01a290d24f65ef35",
+      "uploaded_blob": "056597cc91deeb439ff33e2c01a290d24f65ef35",
+      "line_count": 15101,
+      "format": "Exact connector-decoded UTF-8 complete job log, not a ZIP member."
+    },
+    "original_selected_lines": [
+      35,
+      107,
+      109,
+      113,
+      124,
+      125,
+      14771,
+      14782,
+      14784,
+      14785,
+      14800,
+      14987,
+      14988,
+      15003,
+      15004,
+      15005,
+      15020,
+      15080,
+      15081
+    ],
+    "selection": {
+      "size_bytes": 2291,
+      "sha256": "e28e0b01078626fa70ea388852ad269a03e12ad6970f54b7a89163726ac59f08",
+      "git_blob": "1155cf6643ed392b3334d226fce94f39f94eedd7"
+    },
+    "checkout_binding_lines": [
+      35,
+      107,
+      109,
+      113,
+      124,
+      125
+    ],
+    "artifact_id": 15808960138
+  },
+  "city": {
+    "job_id": 144786832351,
+    "api_conclusion": "success",
+    "original_native_prerequisite_step": "success",
+    "original_rendered_step": "success",
+    "strict_verifier_step": "success",
+    "artifact_id": 15808295620,
+    "job_log_fetch_attempts": 1,
+    "job_log_fetch_result": "Transport closed",
+    "runtime_marker_read": false
+  },
+  "independently_performed": {
+    "client_original_log_read": true,
+    "client_original_utf8_hash_computed": true,
+    "source_commit_tree_parent_read": true,
+    "archive_download": false,
+    "archive_crc": false,
+    "archive_member_hashes": false,
+    "local_verifier_replay": false,
+    "manual_frame_inspection": false
+  },
+  "limits": [
+    "Artifact digests and sizes are GitHub API metadata, not independently computed ZIP-byte identities.",
+    "No image or receipt bytes were recovered from either ZIP while the local executor was unavailable.",
+    "City runtime counts and individual fuel phase were not read from this job; successful API steps do not supply those missing details.",
+    "These are two passing components of a graph with separate core and journey failures; no release/publication or whole-graph acceptance is claimed."
+  ]
+}

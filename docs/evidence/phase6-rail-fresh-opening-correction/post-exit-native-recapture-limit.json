@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "kind": "read_only_native_semantics_and_observer_scope",
+  "source_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "source_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "question": "Can a later successful native local collision mount after the delivered Exit remain locally attached without a new boarding send or an observed protocol event?",
+  "result": "Yes, conditional on that later native startRiding call succeeding; this mechanism is source-proven, but the actual post-Exit collision/remount call is not recorded.",
+  "originals": {
+    "report": {
+      "size_bytes": 992870,
+      "sha256": "23fd42b03602ed03388da7c1d94df1a6157f3cb7787a3309056ad466d7b7e47c",
+      "git_blob": "4c9239e6e81711e31002952c567da549c1bcbe37"
+    },
+    "events": [
+      {
+        "sequence": 62,
+        "observation_nanos": "2180603983908",
+        "thread": "Server thread",
+        "context": 3,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 26,
+        "kind": "allow_packet_return",
+        "facts": {
+          "returned_normally": true,
+          "original_boolean_result": false,
+          "evaluated_operands": {
+            "route_available": true,
+            "door_multiplier": -1,
+            "destination_platform_present": true,
+            "origin_platform_present": true,
+            "required_origin_platform": "-4426940969739704766",
+            "distance_squared": 26.07749509042263,
+            "origin_ready": true,
+            "departure_cycle": "1374",
+            "server_cycle": "1625",
+            "this_platform": "-4426940969739704766",
+            "destination_stop_present": true,
+            "origin_stop_present": true
+          },
+          "operand_order": [
+            "server_cycle",
+            "origin_stop_present",
+            "origin_platform_present",
+            "destination_stop_present",
+            "destination_platform_present",
+            "route_available",
+            "departure_cycle",
+            "origin_ready",
+            "distance_squared",
+            "this_platform",
+            "required_origin_platform",
+            "door_multiplier"
+          ],
+          "operand_capture_available": true,
+          "operand_omissions": 0,
+          "operand_scope": "Original call returns in original order only. Absent operands were not captured; short-circuited operands remain unknown. No reconstructed re-evaluation."
+        }
+      },
+      {
+        "sequence": 69,
+        "observation_nanos": "2180637176258",
+        "thread": "Render thread",
+        "context": 3,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 30,
+        "kind": "native_stop_riding_return",
+        "facts": {
+          "native_vehicle": "0",
+          "native_siding": "0",
+          "native_car": 0,
+          "send_position_update_time": "0",
+          "native_cooldown": 0,
+          "native_shift_holding_ticks": 0,
+          "native_local_position": [
+            1.2593376799653129,
+            1,
+            0.3903493980646148
+          ],
+          "returned_normally": true
+        }
+      },
+      {
+        "sequence": 74,
+        "observation_nanos": "2180637546225",
+        "thread": "Server thread",
+        "context": 3,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 34,
+        "kind": "allow_packet_return",
+        "facts": {
+          "returned_normally": true,
+          "original_boolean_result": true,
+          "evaluated_operands": {},
+          "operand_order": [],
+          "operand_capture_available": true,
+          "operand_omissions": 0,
+          "operand_scope": "Original call returns in original order only. Absent operands were not captured; short-circuited operands remain unknown. No reconstructed re-evaluation."
+        }
+      }
+    ],
+    "snapshot_captured_nanos": "4141508080060",
+    "snapshot_is_terminal": false,
+    "events_total": 74,
+    "events_dropped": 0,
+    "observer_errors": 0,
+    "all_native_wait_riding_values_empty": true
+  },
+  "source_custody": {
+    "native_dependency_lock": {
+      "path": "addon/dependencies.lock.json",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b",
+      "same_exact_9e_tree_leaf": true
+    },
+    "native_jar": {
+      "name": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+      "bytes": 110673298,
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "scope": "Bound by earlier preserved whole-JAR/class audit; no new JAR download or rehash in this review."
+    },
+    "riding_class": {
+      "member": "org/mtr/client/VehicleRidingMovement.class",
+      "bytes": 19746,
+      "sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73"
+    },
+    "retained_protocol_bytecode": {
+      "size_bytes": 159786,
+      "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+      "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+    },
+    "retained_prior_riding_bytecode": {
+      "size_bytes": 78678,
+      "sha256": "3ea22c47272bff387ef27ea130fdd0a47d117c44f2116d5557bea51547e8aa13",
+      "git_blob": "72eca32ed5186849b8ea2358d913f2ba69fe76c6"
+    },
+    "protocol_binding": {
+      "size_bytes": 24752,
+      "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+      "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+    },
+    "prior_riding_binding": {
+      "size_bytes": 6215,
+      "sha256": "6611fd009b27671244f9e97df400517ac8b8d181e9283efb4f486b1ebe337132",
+      "git_blob": "e73fa81d85f796dd9daa8ee3c18e26861cfd2a0d"
+    },
+    "observer": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "size_bytes": 5003,
+      "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+      "git_blob": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+      "exact_9e_tree_leaf": true
+    }
+  },
+  "method_facts": [
+    {
+      "method": "VehicleRidingMovement.stopRiding()V",
+      "code_sha256": "5250c15d3e0e2c2ee07d657bee1b3391287a98e2c01f975ab04f61eddf2766a3",
+      "offsets": "0..16",
+      "fact": "Calls sendUpdate(true) before clearing depot, siding and vehicle IDs to0. It does not add an exclusion/ban for the departed vehicle or change the ordinary input fields."
+    },
+    {
+      "method": "VehicleRidingMovement.canMountOn(J)Z",
+      "code_sha256": "9840889039ac96ed518d4fae4efd386ab2cd9fd403c52a0494f370f68fa00f19",
+      "offsets": "0..32",
+      "fact": "Allows current native ID0 or the same requested ID, provided LocalPlayer.isPassenger() is false. There is no door, pending-update, cooldown, ticket or authoritative admission operand in this method. Caller-side conditions remain separate."
+    },
+    {
+      "method": "VehicleRidingMovement.startRiding(ObjectArrayList,JJJIDDDD)V",
+      "code_sha256": "23c361b71d5b36bb3bf9cdce89a6394f7b75b32759a758ffc347251cfd00a06a",
+      "offsets": "2 canMountOn;44 boxContains;50..101 identity/local-coordinate/cache writes;104..113 immediate-send conditional",
+      "fact": "After canMountOn and a containing caller-supplied box, writes native local depot/siding/vehicle/car/coordinates and clears riding position/yaw caches. It never writes sendPositionUpdateTime. The immediate sendUpdate(false) branch is taken only if the newly stored vehicle ID equals0, so it is skipped for the selected nonzero signed vehicle."
+    },
+    {
+      "method": "VehicleRidingMovement.movePlayer(JJILObjectArrayList;...PositionAndRotation;)V",
+      "code_sha256": "65722038ea66f52d2bc9e54aaaf5f1e9d7be485a8713c14ec4a61e05e3ea5f26",
+      "offsets": "14..32 exact vehicle/car and cooldown reset;69..132 input threshold;179..208 timer arm;983..1050 world-space position path",
+      "fact": "Once local vehicle/car match, ordinary xxa/zza only contribute when absolute magnitude exceeds0.5. A zero pending timer is armed to currentTimeMillis+1000 only when the resulting transformed x/z motion is nonzero. The native cache/transformForwards/world-space movePlayer path is later in the method and is not guarded by a newly armed timer or a successful server boarding result. It can therefore update local pose while the update timer remains0, if its existing native floor/gangway branches permit."
+    },
+    {
+      "method": "VehicleRidingMovement.tick()V",
+      "code_sha256": "0a2b41cc1ab269152f0a230511d463fc29bad8eeaaed40b26d73c66b8cde45ab",
+      "offsets": "224..289",
+      "fact": "A due positive pending timer or an original driving-control state change triggers sendUpdate(false). Merely having a nonzero local vehicle ID is not an unconditional repeated boarding-send trigger. Other original stop/cooldown/driver conditions remain active."
+    },
+    {
+      "method": "VehicleRidingMovement.sendUpdate(Z)V",
+      "code_sha256": "efea96b8ffa7bcf0973fe31065b246487c9dc6d410940e47fde3c27839c58418",
+      "offsets": "0..5 and100..107",
+      "fact": "Nonzero native vehicle is required; the native packet is created/sent and the timer is cleared. Thus a successful dismount send during stopRiding leaves the timer0 before identities are cleared."
+    }
+  ],
+  "observer_boundary": {
+    "actual_hooks": [
+      "sendUpdate begin/return",
+      "stopRiding begin/return",
+      "movePlayer's actual pending-timer write",
+      "movePlayer's two direct vehicle-clear writes"
+    ],
+    "absent_hooks": [
+      "startRiding entry/return",
+      "canMountOn",
+      "collision caller/box result",
+      "every movePlayer frame",
+      "position-setter or local riding identity after every frame"
+    ],
+    "consequence": "All74 retained events and zero drops/errors establish completeness only for these scoped hooks. A later successful startRiding with zero relative input can avoid all of them. The current final visibility record is server registration/view state, not a private client-riding dump or authoritative admission.",
+    "current_trace_boundary": "The report retains native vehicle/siding/timer0 at stop return and a subsequent successful car=-1 dismount permission. It does not contain a later private-local-ID or collision-entry record; all1090 simulator riding observations are empty."
+  },
+  "missing_proof": {
+    "class": "org/mtr/render/RenderVehicles.class",
+    "historical_computed_git_blob": "a30fe6f3e90b969c0eddfc5bbe7c9e3dcf285ec5",
+    "historical_sha256": "d3a1a94517c66d8c917247a4b0f439e1d59127431e333292c7ef2c221bcd50f5",
+    "single_preserved_blob_read_result": "GitHub404; not uploaded at this identity",
+    "scope": "The retained selections do not contain the exact collision caller body or its supplied box/door branches. No JAR was fetched and no caller eligibility or actual remount is inferred."
+  },
+  "conclusions": {
+    "supported": "The existing native protocol has a conditional silent local remount/pose path and current hooks would not record its start by itself.",
+    "not_established": [
+      "The exact post-Exit collision or box",
+      "A measured post-Exit remount",
+      "Why the original client/server positions followed the fleet",
+      "Any authoritative boarding, native admission repair or proposed source fix"
+    ],
+    "source_mutated": false,
+    "refs_mutated": false,
+    "native_executed": false
+  }
+}

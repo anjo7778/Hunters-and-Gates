@@ -1,0 +1,452 @@
+{
+  "S_original_log": {
+    "binding_cleanup_line": 13555,
+    "binding_cleanup_was_bound": true,
+    "native_boss_death_position": [
+      16398.5,
+      97,
+      4104.5
+    ],
+    "native_completion_line": 13552,
+    "native_instance": "802e052f-9889-480b-957a-3c20d5d7d30a",
+    "native_normal_death_positions": [
+      [
+        16402.5,
+        97,
+        4109.5
+      ],
+      [
+        16394.5,
+        97,
+        4109.5
+      ]
+    ],
+    "placed_ore_blocks": 18
+  },
+  "automatic_upper_outcrops": [
+    {
+      "actual_return_portal": false,
+      "automatic_blocks": 22,
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "dungeon": "slrdungeons:demon_kingdoms_deep",
+      "gate_uuid": "cde98612-3952-4ae3-936f-4821b1a509ae",
+      "instance_uuid": "da5b896d-bf78-483e-9067-ab1701ee38a1",
+      "native_binding_cleared": true,
+      "native_completion_unchanged": true,
+      "native_entry": true,
+      "native_threat": 7,
+      "one_receipt": true,
+      "ore_counts": {
+        "huntersgates:abyssium_ore": 12,
+        "huntersgates:aetherium_ore": 10
+      },
+      "physical_outcrops": true,
+      "rank": "SS",
+      "raw_mined": {
+        "huntersgates:raw_abyssium": 1,
+        "huntersgates:raw_aetherium": 1
+      },
+      "remaining_ores": {
+        "huntersgates:abyssium_ore": 11,
+        "huntersgates:aetherium_ore": 9
+      },
+      "save_rejoin": false,
+      "society_raid_finished": true,
+      "society_solo_confirmed": true,
+      "survival_break": true
+    },
+    {
+      "actual_return_portal": false,
+      "automatic_blocks": 26,
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "dungeon": "slrdungeons:kamishs_ember",
+      "gate_uuid": "caec40a4-fdae-47cf-9fba-ebda4bddd759",
+      "instance_uuid": "d91fb4df-52fd-4173-a02a-24386750e720",
+      "native_binding_cleared": true,
+      "native_completion_unchanged": true,
+      "native_entry": true,
+      "native_threat": 8,
+      "one_receipt": true,
+      "ore_counts": {
+        "huntersgates:abyssium_ore": 12,
+        "huntersgates:astralite_ore": 14
+      },
+      "physical_outcrops": true,
+      "rank": "NATIONAL",
+      "raw_mined": {
+        "huntersgates:raw_abyssium": 1,
+        "huntersgates:raw_astralite": 1
+      },
+      "remaining_ores": {
+        "huntersgates:abyssium_ore": 11,
+        "huntersgates:astralite_ore": 13
+      },
+      "save_rejoin": false,
+      "society_raid_finished": true,
+      "society_solo_confirmed": true,
+      "survival_break": true
+    },
+    {
+      "actual_return_portal": false,
+      "automatic_blocks": 20,
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "dungeon": "slrdungeons:the_absolute_being",
+      "gate_uuid": "d98e287c-630a-4edd-abce-d4cdbf07998d",
+      "instance_uuid": "dd1e8e4c-8051-40e4-863b-f5911279a84c",
+      "native_binding_cleared": true,
+      "native_completion_unchanged": true,
+      "native_entry": true,
+      "native_threat": 9,
+      "one_receipt": true,
+      "ore_counts": {
+        "huntersgates:astralite_ore": 12,
+        "huntersgates:primordium_ore": 2,
+        "huntersgates:voidsteel_ore": 6
+      },
+      "physical_outcrops": true,
+      "rank": "GOD",
+      "raw_mined": {
+        "huntersgates:raw_astralite": 1,
+        "huntersgates:raw_primordium": 1,
+        "huntersgates:raw_voidsteel": 1
+      },
+      "remaining_ores": {
+        "huntersgates:astralite_ore": 11,
+        "huntersgates:primordium_ore": 1,
+        "huntersgates:voidsteel_ore": 5
+      },
+      "save_rejoin": false,
+      "society_raid_finished": true,
+      "society_solo_confirmed": true,
+      "survival_break": true
+    }
+  ],
+  "body_rejoin": {
+    "account_fallback_restored": true,
+    "body_settings_after_rejoin": {
+      "chestHeight": 7.85,
+      "chestProjection": 0.85,
+      "chestWidth": 1.0,
+      "clothShell": 0.14,
+      "connectedLayers": true,
+      "enabled": true,
+      "hipWidth": 1.075,
+      "layerGap": 0.08,
+      "layers": true,
+      "limbTaper": 0.12,
+      "shoulderWidth": 1.025,
+      "waistContour": 0.06
+    },
+    "fresh_texture_after_rejoin": true,
+    "model_after_rejoin": "slim",
+    "png_sha256_after_rejoin": "1fcc7603b8e472d0204317ae06d5bc541ab3b211b6e034fe53a4370d06585d3f",
+    "resolution_after_rejoin": 1024
+  },
+  "history_rejoin": {
+    "defense_accept_command": true,
+    "defense_native_loss_confirmed": true,
+    "defense_player_attributed_damage": true,
+    "defense_private_archived_once": true,
+    "defense_rejoin_verified": true,
+    "fixture": "Test-only published reports and private record; no invented played raid or completed objective.",
+    "initially_absent": true,
+    "native_incident_archived": true,
+    "owner_command": true,
+    "private_excluded": true,
+    "publications_archived": 18,
+    "save_rejoin_verified": true,
+    "scout_accept_command": true,
+    "scout_real_survey": true
+  },
+  "kind": "derived exact field selection plus explicitly source-bound interpretation",
+  "original_result": {
+    "git_blob": "60abffed436cf605b7078d2639d57fa1106b24f6",
+    "sha256": "e374404f4fcac75342c0b783e38267a11bd16346c1b244e392b370692b4207a8",
+    "size_bytes": 1939719
+  },
+  "ranked_live_trials": [
+    {
+      "actual_player_block_break": true,
+      "actual_portal_entry": false,
+      "boss_deaths": 1,
+      "boss_entity": "huntersgates:orc_warrior",
+      "controlled_combat_damage": true,
+      "definition": "huntersgates:ore_gallery_trial",
+      "dimension": "sololeveling:dungeon_dimension_d",
+      "effective_level": 2,
+      "live_native_waves": 2,
+      "native_completed": true,
+      "native_generator": true,
+      "native_return_portal": true,
+      "normal_deaths": 2,
+      "normal_entity": "huntersgates:green_slime",
+      "rank": "D",
+      "raw_mined": {
+        "huntersgates:raw_argentite": 1
+      },
+      "remaining_ores": {
+        "huntersgates:argentite_ore": 5
+      },
+      "species_materials": {
+        "huntersgates:orc_war_sigil": 1,
+        "huntersgates:slime_residue": 2
+      }
+    },
+    {
+      "actual_player_block_break": true,
+      "actual_portal_entry": false,
+      "boss_deaths": 1,
+      "boss_entity": "sololeveling:skeleton_brute",
+      "controlled_combat_damage": true,
+      "definition": "huntersgates:mithril_crypt_trial",
+      "dimension": "sololeveling:dungeon_dimension_c",
+      "effective_level": 12,
+      "live_native_waves": 2,
+      "native_completed": true,
+      "native_generator": true,
+      "native_return_portal": true,
+      "normal_deaths": 2,
+      "normal_entity": "sololeveling:skeleton_warrior",
+      "rank": "C",
+      "raw_mined": {
+        "huntersgates:raw_argentite": 1,
+        "huntersgates:raw_mithril": 1
+      },
+      "remaining_ores": {
+        "huntersgates:argentite_ore": 3,
+        "huntersgates:mithril_ore": 5
+      },
+      "species_materials": {}
+    },
+    {
+      "actual_player_block_break": true,
+      "actual_portal_entry": false,
+      "boss_deaths": 1,
+      "boss_entity": "sololeveling:gem_golem",
+      "controlled_combat_damage": true,
+      "definition": "huntersgates:adamantite_vault_trial",
+      "dimension": "sololeveling:dungeon_dimension_b",
+      "effective_level": 25,
+      "live_native_waves": 2,
+      "native_completed": true,
+      "native_generator": true,
+      "native_return_portal": true,
+      "normal_deaths": 2,
+      "normal_entity": "sololeveling:mini_gem_golem",
+      "rank": "B",
+      "raw_mined": {
+        "huntersgates:raw_adamantite": 1,
+        "huntersgates:raw_mithril": 1
+      },
+      "remaining_ores": {
+        "huntersgates:adamantite_ore": 7,
+        "huntersgates:mithril_ore": 5
+      },
+      "species_materials": {}
+    },
+    {
+      "actual_player_block_break": true,
+      "actual_portal_entry": false,
+      "boss_deaths": 1,
+      "boss_entity": "huntersgates:young_dragon",
+      "controlled_combat_damage": true,
+      "definition": "huntersgates:orichalcum_den_trial",
+      "dimension": "sololeveling:dungeon_dimension_a",
+      "effective_level": 45,
+      "live_native_waves": 2,
+      "native_completed": true,
+      "native_generator": true,
+      "native_return_portal": true,
+      "normal_deaths": 2,
+      "normal_entity": "huntersgates:orc_warrior",
+      "rank": "A",
+      "raw_mined": {
+        "huntersgates:raw_adamantite": 1,
+        "huntersgates:raw_orichalcum": 1
+      },
+      "remaining_ores": {
+        "huntersgates:adamantite_ore": 5,
+        "huntersgates:orichalcum_ore": 9
+      },
+      "species_materials": {
+        "huntersgates:orc_war_sigil": 2,
+        "huntersgates:young_dragon_scale": 1
+      }
+    },
+    {
+      "actual_player_block_break": true,
+      "actual_portal_entry": false,
+      "boss_deaths": 1,
+      "boss_entity": "sololeveling:cerberus",
+      "controlled_combat_damage": true,
+      "definition": "huntersgates:aetherium_vault_trial",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "effective_level": 70,
+      "live_native_waves": 2,
+      "native_completed": true,
+      "native_generator": true,
+      "native_return_portal": true,
+      "normal_deaths": 2,
+      "normal_entity": "sololeveling:demon_knight",
+      "rank": "S",
+      "raw_mined": {
+        "huntersgates:raw_aetherium": 1,
+        "huntersgates:raw_orichalcum": 1
+      },
+      "remaining_ores": {
+        "huntersgates:aetherium_ore": 9,
+        "huntersgates:orichalcum_ore": 7
+      },
+      "species_materials": {}
+    }
+  ],
+  "sanctuary": {
+    "client_melee_packet_observed": true,
+    "fixture": "Temporary native System/level eligibility and empty gear in disposable world; no natural unlock claim",
+    "foreign_checkpoint_rejected": true,
+    "health_not_refunded": true,
+    "inside_checkpoint_retained": true,
+    "inside_disconnect": true,
+    "inside_logout_cleanup": true,
+    "inside_no_resumed_simulation": true,
+    "inside_rejoin": true,
+    "logout_target_uuid": "f5b46bb4-1946-4c99-8779-1114871876a4",
+    "native_ai_displacement": 2.9730326691406552,
+    "native_ai_health_damage": 3.0,
+    "native_ai_ticks": 55,
+    "native_entry": true,
+    "native_gallery": true,
+    "native_lab_preview": true,
+    "native_return": true,
+    "native_save_rejoin": true,
+    "native_sparring": true,
+    "no_progression_rewards": true,
+    "origin": [
+      0.5,
+      81.0,
+      0.5
+    ],
+    "owner_checkpoint_verified": true,
+    "owner_uuid": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+    "plot_index": 0,
+    "practice_target_uuid": "f1cd354e-a177-4747-a061-a9b0dad4f9ad",
+    "reentered_same_plot": true,
+    "rejoin_return": true,
+    "sanctuary_gallery_captured": true,
+    "sanctuary_inside_rejoined_captured": true,
+    "sanctuary_rejoined_captured": true,
+    "sanctuary_residence_captured": true,
+    "sanctuary_sparring_captured": true,
+    "sanctuary_target_captured": true,
+    "sanctuary_vault_deposit_captured": true,
+    "sanctuary_vault_rejoined_captured": true,
+    "spar_target_uuid": "31ef623c-bc42-44b5-8600-8ce8b1d32e4f",
+    "target_finisher_intercepted": false,
+    "target_health_damage": 0.968817949295044,
+    "transient_cleanup": true,
+    "unlock_level": 200,
+    "vault_damage": 37,
+    "vault_deposit_inventory_count": 0,
+    "vault_deposit_storage_count": 1,
+    "vault_deposited": true,
+    "vault_deposited_sha256": "5f4b72bee188b99974dd61ba8c042b96761db5c998f9d861d91d46197413b9ec",
+    "vault_first_rejoin": true,
+    "vault_fixture": "One explicitly provisioned worn, named and serialized native sword; no acquisition or reward claim",
+    "vault_inside_rejoin": true,
+    "vault_item": "minecraft:iron_sword",
+    "vault_rejoined_sha256": "5f4b72bee188b99974dd61ba8c042b96761db5c998f9d861d91d46197413b9ec",
+    "vault_serial": "0114907a-6a04-47db-b6c8-ec9f8cb19948",
+    "vault_slots": 54,
+    "vault_stack_sha256": "5f4b72bee188b99974dd61ba8c042b96761db5c998f9d861d91d46197413b9ec",
+    "vault_withdrawn": true,
+    "vault_withdrawn_inventory_count": 1,
+    "vault_withdrawn_sha256": "5f4b72bee188b99974dd61ba8c042b96761db5c998f9d861d91d46197413b9ec",
+    "vault_withdrawn_storage_count": 0
+  },
+  "saved_eye_capture": {
+    "captured_frame": 24467,
+    "case": "saved_rejoined",
+    "combat": true,
+    "commands": [],
+    "draw": {
+      "camera": "third_person_front",
+      "cast": {},
+      "center": [
+        -0.125,
+        -0.21875,
+        -0.2535
+      ],
+      "core_argb": -620810179,
+      "frame": 24467,
+      "head_matrix": [
+        0.9373859,
+        -0.0042055678,
+        0.014013257,
+        -0.0,
+        -0.0041139396,
+        -0.93747085,
+        -0.006154885,
+        -0.0,
+        0.014040442,
+        0.0060926504,
+        -0.9373753,
+        0.0,
+        0.008649867,
+        -0.20861924,
+        -2.4842362,
+        1.0
+      ],
+      "kind": "BONE",
+      "layer_calls": 1,
+      "opacity": 0.9488055976759641,
+      "player": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+      "quads": 2,
+      "renderer": "epicfight_native",
+      "side": "right",
+      "source_id": 3900,
+      "steady": true,
+      "world_tick": 15923
+    },
+    "mastery": "TRANSCENDENT",
+    "native_cast": {},
+    "probe": "sans_eye",
+    "save": {
+      "disconnected": true,
+      "new_epoch": 2,
+      "old_epoch": 1,
+      "rejoined_settings": "1:always_on:right",
+      "saved_settings": "1:always_on:right",
+      "server_player_changed": true,
+      "world_changed": true
+    },
+    "settings": "1:always_on:right",
+    "window": {
+      "cast_frames": 0,
+      "draw_frames": 2,
+      "first_frame": 24466,
+      "last_frame": 24467,
+      "layer_frames": 2,
+      "minimum_opacity": 0.9434226590479717,
+      "samples": 2
+    },
+    "wire": {
+      "argb": -419483587,
+      "entity_id": 3900,
+      "owner": "bcea6c39-8116-346a-aa3e-4bd30f40bfae",
+      "pulses": true,
+      "received_tick": 15912,
+      "sequence": 383,
+      "side": "right",
+      "steady": true,
+      "world_epoch": 2
+    }
+  },
+  "schema": 1,
+  "site_and_lease_limits": [
+    "The original success report does not serialize the selected site origin, the footprint-run UUID, the retained exclusion list, or the number/UUIDs of rejected leases. No such scalar is reconstructed or presented as original.",
+    "The exact executed source requires all three same-world retained upper-rank footprints after real reconnect, combines current same-dimension rooms, rejects overlapping inclusive original envelopes, and retains every rejected owned lease until original cleanup. Full runtime success covers that mandatory path, but is not a new per-lease post-cleanup map dump.",
+    "The S native death positions are original log facts. A proposed site origin such as16384 would be a source-derived inference and is intentionally not labeled a measured selected-site record.",
+    "Binding cleanup wasBound=true is the original native-binding cleanup marker; it is not a general assertion that all foreign world geometry was removed. The patch deletes no foreign geometry.",
+    "Ranked combat uses the original explicitly controlled fixture damage. Actual return portal presence is proved; entry through that portal remains false in every original ranked receipt."
+  ]
+}

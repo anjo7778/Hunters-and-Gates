@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "frozen_native_rail_approach_wrapper_review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "path": ".github/workflows/phase6-rail-approach-diagnostic.yml",
+  "branch": "diagnostic/phase6-rail-approach-20261204",
+  "blob": "f797d7071b68d6e9b8cb3f8aff03ac815eaac511",
+  "bytes": 2180,
+  "sha256": "2c641c3fb59e8200a00fa361985d834545f09df4313a98884b72e9d339e86c95",
+  "basis": {
+    "reviewed_wrapper": "32a84591206d379bc25be45e0dc71d1eda95470a",
+    "canonical_workflow": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    "changed_lines": [
+      "workflow display name",
+      "exact dedicated push branch"
+    ],
+    "job_body_byte_identical_to_reviewed_wrapper": true
+  },
+  "preserved": {
+    "original_job": "  rendered-journeys:\n    runs-on: ubuntu-latest\n    timeout-minutes: 90\n    env:\n      LIBGL_ALWAYS_SOFTWARE: 'true'\n      ALSOFT_DRIVERS: 'null'\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Install native display and software OpenGL\n        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1\n      - name: Prepare verified complete runtime\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Exercise actual modern creation, paid journeys and same-world save/reopen\n        working-directory: addon\n        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke\n      - name: Independently verify original frames, every paid leg and native reload evidence\n        run: python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24\n      - name: Collect bounded scrubbed client diagnostics\n        if: always()\n        run: python tools/verify_modern_smoke.py --collect-only\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-journeys-${{ github.sha }}\n          path: addon/build/modern-test-world/modern-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n\n",
+    "job_minutes": 90,
+    "runtime_minutes": 78,
+    "internal_fixture_minutes": 75,
+    "strict_verifier": true,
+    "always_collectors": true,
+    "action_pins": true
+  },
+  "runtime_addition": "JAVA_TOOL_OPTIONS=-Dhuntersgates.railProtocolObservation=true, as in prior reviewed wrapper",
+  "scope": "Prepared workflow only. No source acceptance, branch creation, dispatch or native execution."
+}

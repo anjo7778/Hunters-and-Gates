@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "tree_truncated": false,
+  "complete_tree_entries": 6567,
+  "selected_actual_api_leaves": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d",
+      "size": 18830,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a9b856e5686446ccd76e3495368a9a69157bb42",
+      "size": 115025,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/3a9b856e5686446ccd76e3495368a9a69157bb42"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab752294ec08a8d9bc0911b9377f77267d2b4844",
+      "size": 1603,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/ab752294ec08a8d9bc0911b9377f77267d2b4844"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d7f455a567f906eb7713935c4848356e1dd1ef5",
+      "size": 8402,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/2d7f455a567f906eb7713935c4848356e1dd1ef5"
+    }
+  ],
+  "scope": "Selected actual GitHub recursive tree leaves. Full original tree was independently retrieved before this candidate; these baseline bytes must hash to these exact blobs."
+}

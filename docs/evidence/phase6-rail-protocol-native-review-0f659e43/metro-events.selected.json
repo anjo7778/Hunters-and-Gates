@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "kind": "derived_exact_context_selection_from_original_report",
+  "original_result": {
+    "bytes": 760855,
+    "sha256": "c763bca6df9b1b263f702e08561d81e88753a9f93516e6bbfdf551e663e5f40c",
+    "git_blob": "7d541f478835966255691ab510a03e5133bdca40"
+  },
+  "context": 3,
+  "events": [
+    {
+      "sequence": 49,
+      "observation_nanos": "2263866047958",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 0,
+      "kind": "controller_selected_context",
+      "facts": {}
+    },
+    {
+      "sequence": 50,
+      "observation_nanos": "2270655098549",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 0,
+      "kind": "native_timer_armed_after_original_write",
+      "facts": {
+        "native_vehicle": "-6102504590837156401",
+        "native_siding": "2837044889326364292",
+        "native_car": 0,
+        "send_position_update_time": "1796380300764",
+        "native_cooldown": 0,
+        "native_shift_holding_ticks": 0.0,
+        "native_local_position": [
+          0.824999988079071,
+          1.0,
+          -0.699999988079071
+        ],
+        "original_move_vehicle": "-6102504590837156401"
+      }
+    },
+    {
+      "sequence": 51,
+      "observation_nanos": "2271675641788",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 23,
+      "kind": "native_send_update_begin",
+      "facts": {
+        "native_vehicle": "-6102504590837156401",
+        "native_siding": "2837044889326364292",
+        "native_car": 0,
+        "send_position_update_time": "1796380300764",
+        "native_cooldown": 1,
+        "native_shift_holding_ticks": 0.0,
+        "native_local_position": [
+          0.3194186561912469,
+          1.0,
+          -0.19446711208447276
+        ],
+        "original_exit_argument": false
+      }
+    },
+    {
+      "sequence": 52,
+      "observation_nanos": "2271675806471",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 24,
+      "kind": "native_packet_send_scheduling_begin",
+      "facts": {
+        "packet_vehicle": "-6102504590837156401",
+        "packet_siding": "2837044889326364292",
+        "packet_car": 0,
+        "packet_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "packet_local_position": [
+          0.3194186561912469,
+          1.0,
+          -0.19446711208447276
+        ],
+        "packet_characters": 359
+      }
+    },
+    {
+      "sequence": 53,
+      "observation_nanos": "2271675824327",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 25,
+      "kind": "native_transport_consumer_begin",
+      "facts": {
+        "scheduled_call": 24,
+        "scope": "Original byte-array consumer invocation; no client/world reads here.",
+        "segment_bytes": 1024
+      }
+    },
+    {
+      "sequence": 54,
+      "observation_nanos": "2271675845138",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 25,
+      "kind": "native_transport_consumer_return",
+      "facts": {
+        "returned_normally": true
+      }
+    },
+    {
+      "sequence": 55,
+      "observation_nanos": "2271675846870",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 24,
+      "kind": "native_packet_send_scheduling_return",
+      "facts": {
+        "returned_normally": true
+      }
+    },
+    {
+      "sequence": 56,
+      "observation_nanos": "2271675850045",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 23,
+      "kind": "native_send_update_return",
+      "facts": {
+        "native_vehicle": "-6102504590837156401",
+        "native_siding": "2837044889326364292",
+        "native_car": 0,
+        "send_position_update_time": "0",
+        "native_cooldown": 1,
+        "native_shift_holding_ticks": 0.0,
+        "native_local_position": [
+          0.3194186561912469,
+          1.0,
+          -0.19446711208447276
+        ],
+        "returned_normally": true
+      }
+    },
+    {
+      "sequence": 57,
+      "observation_nanos": "2271680341739",
+      "thread": "Server thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 26,
+      "kind": "allow_packet_begin",
+      "facts": {
+        "packet_vehicle": "-6102504590837156401",
+        "packet_siding": "2837044889326364292",
+        "packet_car": 0,
+        "packet_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "packet_local_position": [
+          0.3194186561912469,
+          1.0,
+          -0.19446711208447276
+        ],
+        "packet_characters": 359
+      }
+    },
+    {
+      "sequence": 58,
+      "observation_nanos": "2271680821727",
+      "thread": "Server thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 27,
+      "kind": "existing_reject_begin",
+      "facts": {
+        "actual_vehicle": "-6102504590837156401",
+        "already_selected_reason": "Wait at your departure platform for the booked service's open doors.",
+        "binding": "Exact armed actor; actual vehicle argument is retained without treating -1 as a vehicle sentinel."
+      }
+    },
+    {
+      "sequence": 59,
+      "observation_nanos": "2271680874104",
+      "thread": "Server thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 28,
+      "kind": "server_disembark_begin",
+      "facts": {
+        "actual_vehicle": "-6102504590837156401",
+        "binding": "Exact armed actor; actual vehicle argument is retained independently of the selected body.",
+        "original_connection_present": true
+      }
+    },
+    {
+      "sequence": 60,
+      "observation_nanos": "2271681083313",
+      "thread": "Server thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 28,
+      "kind": "server_disembark_return",
+      "facts": {
+        "returned_normally": true
+      }
+    },
+    {
+      "sequence": 61,
+      "observation_nanos": "2271681106537",
+      "thread": "Server thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 27,
+      "kind": "existing_reject_return",
+      "facts": {
+        "returned_normally": true,
+        "original_boolean_result": false
+      }
+    },
+    {
+      "sequence": 62,
+      "observation_nanos": "2271681108510",
+      "thread": "Server thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 26,
+      "kind": "allow_packet_return",
+      "facts": {
+        "returned_normally": true,
+        "original_boolean_result": false
+      }
+    },
+    {
+      "sequence": 63,
+      "observation_nanos": "2271712541716",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 29,
+      "kind": "client_exit_handler_begin",
+      "facts": {
+        "actual_vehicle": "-6102504590837156401",
+        "binding": "Exact armed client object; actual Exit argument may differ from current/selected native ID."
+      }
+    },
+    {
+      "sequence": 64,
+      "observation_nanos": "2271712587353",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 30,
+      "kind": "native_stop_riding_begin",
+      "facts": {
+        "native_vehicle": "-6102504590837156401",
+        "native_siding": "2837044889326364292",
+        "native_car": 0,
+        "send_position_update_time": "0",
+        "native_cooldown": 0,
+        "native_shift_holding_ticks": 0.0,
+        "native_local_position": [
+          0.3194186561912469,
+          1.0,
+          -0.19446711208447276
+        ],
+        "original_exit_argument": true
+      }
+    },
+    {
+      "sequence": 65,
+      "observation_nanos": "2271712596396",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 31,
+      "kind": "native_send_update_begin",
+      "facts": {
+        "native_vehicle": "-6102504590837156401",
+        "native_siding": "2837044889326364292",
+        "native_car": 0,
+        "send_position_update_time": "0",
+        "native_cooldown": 0,
+        "native_shift_holding_ticks": 0.0,
+        "native_local_position": [
+          0.3194186561912469,
+          1.0,
+          -0.19446711208447276
+        ],
+        "original_exit_argument": true
+      }
+    },
+    {
+      "sequence": 66,
+      "observation_nanos": "2271712710024",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 32,
+      "kind": "native_packet_send_scheduling_begin",
+      "facts": {
+        "packet_vehicle": "-6102504590837156401",
+        "packet_siding": "2837044889326364292",
+        "packet_car": -1,
+        "packet_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "packet_local_position": [
+          0.3194186561912469,
+          1.0,
+          -0.19446711208447276
+        ],
+        "packet_characters": 360
+      }
+    },
+    {
+      "sequence": 67,
+      "observation_nanos": "2271712722362",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 32,
+      "kind": "native_packet_send_scheduling_return",
+      "facts": {
+        "returned_normally": true
+      }
+    },
+    {
+      "sequence": 68,
+      "observation_nanos": "2271712724996",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 31,
+      "kind": "native_send_update_return",
+      "facts": {
+        "native_vehicle": "-6102504590837156401",
+        "native_siding": "2837044889326364292",
+        "native_car": 0,
+        "send_position_update_time": "0",
+        "native_cooldown": 0,
+        "native_shift_holding_ticks": 0.0,
+        "native_local_position": [
+          0.3194186561912469,
+          1.0,
+          -0.19446711208447276
+        ],
+        "returned_normally": true
+      }
+    },
+    {
+      "sequence": 69,
+      "observation_nanos": "2271712732096",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 30,
+      "kind": "native_stop_riding_return",
+      "facts": {
+        "native_vehicle": "0",
+        "native_siding": "0",
+        "native_car": 0,
+        "send_position_update_time": "0",
+        "native_cooldown": 0,
+        "native_shift_holding_ticks": 0.0,
+        "native_local_position": [
+          0.3194186561912469,
+          1.0,
+          -0.19446711208447276
+        ],
+        "returned_normally": true
+      }
+    },
+    {
+      "sequence": 70,
+      "observation_nanos": "2271712736343",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 29,
+      "kind": "client_exit_handler_return",
+      "facts": {
+        "returned_normally": true
+      }
+    },
+    {
+      "sequence": 71,
+      "observation_nanos": "2271712792095",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 33,
+      "kind": "native_transport_consumer_begin",
+      "facts": {
+        "scheduled_call": 32,
+        "scope": "Original byte-array consumer invocation; no client/world reads here.",
+        "segment_bytes": 1024
+      }
+    },
+    {
+      "sequence": 72,
+      "observation_nanos": "2271712865784",
+      "thread": "Render thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 33,
+      "kind": "native_transport_consumer_return",
+      "facts": {
+        "returned_normally": true
+      }
+    },
+    {
+      "sequence": 73,
+      "observation_nanos": "2271713022826",
+      "thread": "Server thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 34,
+      "kind": "allow_packet_begin",
+      "facts": {
+        "packet_vehicle": "-6102504590837156401",
+        "packet_siding": "2837044889326364292",
+        "packet_car": -1,
+        "packet_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "packet_local_position": [
+          0.3194186561912469,
+          1.0,
+          -0.19446711208447276
+        ],
+        "packet_characters": 360
+      }
+    },
+    {
+      "sequence": 74,
+      "observation_nanos": "2271713103665",
+      "thread": "Server thread",
+      "context": 3,
+      "session": 1,
+      "context_is_current_session": true,
+      "call": 34,
+      "kind": "allow_packet_return",
+      "facts": {
+        "returned_normally": true,
+        "original_boolean_result": true
+      }
+    }
+  ]
+}

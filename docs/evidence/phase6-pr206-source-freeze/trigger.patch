@@ -1,0 +1,40 @@
+--- a/.github/workflows/curios-dependency-audit.yml
++++ b/.github/workflows/curios-dependency-audit.yml
+@@ -3,6 +3,7 @@
+ on:
+   pull_request:
+     paths:
++      - 'docs/evidence/phase6-native-closeout-source-review/**'
+       - '.github/workflows/curios-dependency-audit.yml'
+   workflow_dispatch:
+ 
+--- a/.github/workflows/currency-candidate.yml
++++ b/.github/workflows/currency-candidate.yml
+@@ -3,6 +3,7 @@
+   workflow_dispatch:
+   pull_request:
+     paths:
++      - 'docs/evidence/phase6-native-closeout-source-review/**'
+       - 'addon/src/main/java/com/huntersandgates/phone/PhoneCurrency*.java'
+       - 'tools/prepare_currency_candidate.py'
+       - '.github/workflows/currency-candidate.yml'
+--- a/.github/workflows/delivery-smoke.yml
++++ b/.github/workflows/delivery-smoke.yml
+@@ -2,6 +2,7 @@
+ on:
+   pull_request:
+     paths:
++      - 'docs/evidence/phase6-native-closeout-source-review/**'
+       - 'manifest.json'
+       - 'pack.lock.json'
+       - 'overrides/**'
+--- a/.github/workflows/history-rules.yml
++++ b/.github/workflows/history-rules.yml
+@@ -4,6 +4,7 @@
+     branches: ['development/phase-3.17-world-history']
+   pull_request:
+     paths:
++      - 'docs/evidence/phase6-native-closeout-source-review/**'
+       - 'addon/src/main/java/com/huntersandgates/history/**'
+       - 'tools/history-smoke/**'
+       - '.github/workflows/history-rules.yml'

@@ -1,0 +1,262 @@
+--- a/README.md
++++ b/README.md
+@@ -1,10 +1,24 @@
+ # Hunters & Gates
+ 
+-The managed pack currently selects **0.6.0-alpha.1**. The additional **Phase 6
+-source is an unreleased 0.6.0-alpha.2 candidate** in
+-[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190).
+-Its [completion status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) records the
+-required final qualification, immutable publication and separate pack activation.
++Phase 6 source acceptance is complete. [PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190)
++is merged at `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`, preserving the exact
++qualified tree `6c37101c5bfc0e960ba60a69738298e091f5aa47`. All 21 required
++execution leaves are accepted; the original Linux preflight failure and its
++single unchanged repeat remain recorded in the
++[source acceptance and delivery status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md).
++
++The accepted source includes native material and equipment acquisition, paid
++crafting and research, bounded city workshop manufacture and recovery, unique
++item custody, and owner-scoped System archive, vault and Sanctuary services.
++It preserves the delivered Sans baseline below and the original progression,
++combat, item and economy owners. Historical catalogue targets and the broader
++Phase 3.16/3.17 plans retain their own scope and evidence requirements.
++
++**Alpha.2 publication is pending; managed-pack activation is pending.** The
++current managed pack still selects **0.6.0-alpha.1**. Its pin changes only after
++the actual released alpha.2 JAR and the separate released-pack compatibility and
++Windows installation/recovery checks are verified. Source acceptance does not
++update an existing local installation or establish human playtesting.
+ 
+ The published **0.5.0-alpha.1 society release** implements Phase 3.1–3.15
+ around the native Hunter Society population: careers and academies, relationships
+--- a/WORK_CONTINUATION.md
++++ b/WORK_CONTINUATION.md
+@@ -1,6 +1,50 @@
+-# Phase 6 continuation — candidate, not released
+-
+-## Current Phase 6 acceptance checkpoint
++# Phase 6 closeout — source accepted; delivery pending
++
++## Current closeout — source accepted, delivery pending
++
++Phase 6 source acceptance is complete. PR #190 merged at
++`86bfb6838065cc5703cf5fb989d1bc70b76e7c15`, with ordered parents `d720e76b` and
++`d9f63ea8`. Its tree `6c37101c5bfc0e960ba60a69738298e091f5aa47` exactly equals
++qualified candidate `d9f63ea8` and executed PR merge `3726d7c7`.
++
++All 21 required execution leaves are accepted. The original Linux preflight
++failed its Tanker hit assertion after two native threshold misses; its complete
++originals were preserved before exactly one unchanged repeat passed. Windows'
++carried latest-attempt row is not counted as a second execution. The conditional
++PR publisher was skipped and is not a publication result. The
++[current completion record](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) binds the
++source, exact runs, independent original reviews and coverage limits.
++
++| Delivery stage | Current recorded state |
++|---|---|
++| Source acceptance and merge | Complete; exact tree retained |
++| Target addon version | `0.6.0-alpha.2` |
++| Immutable alpha.2 publication | Pending; fill from the actual release result |
++| Public JAR name, bytes and SHA256 | Pending; independently download and verify the released asset |
++| Separate managed-pack activation | Pending; current active pin remains `0.6.0-alpha.1` |
++| Activated runtime definition | Pending; intended schema 3 has 13 CurseForge, two reviewed external runtime and one first-party archive |
++| Released-pack server and Windows delivery | Pending for the actual alpha.2 pin; alpha.1 passes do not qualify it |
++
++Root completes publication through the existing release procedure, then records
++the immutable release tag/commit/tree, workflow and public asset identity. The
++separate activation must use those actual released bytes, preserve reviewed
++dependency and override identities, and pass its own compatibility and Windows
++install/update/rollback/resync/repair checks. Schema-3 delivery requires the
++published Test Studio 0.5.2 delivery library. Do not replace these pending fields
++with a diagnostic JAR, a release template or results from the older active pack.
++
++The source-qualified client passed 5,687 checks and all three strict verifiers;
++the complete journey passed 1,376 checks and 58 captures; both actual providers
++passed all six workshop process cuts. The successful NPC run recorded zero
++unavailable-altar/recovery events, and both observed AIR arrivals used ordinary
++destination-platform evidence. These results do not claim a physical-input
++playtest or hardware power-loss atomicity.
++
++The Sans delivery record and all earlier recovery/qualification records below
++are retained history. Their earlier draft, active-pin and remaining-source-gate
++statements apply to their named checkpoints; use this section for current work.
++
++## Historical pre-merge Phase 6 acceptance checkpoint
+ 
+ The active task remains **finish Phase 6**, target **0.6.0-alpha.2**, through
+ source acceptance, immutable publication and separate managed-pack activation.
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -2,11 +2,16 @@
+ 
+ This records the accepted direction separately from implementation status.
+ The first implementation is the player-power alpha described in POWERS_ALPHA.md.
+-The repository manifest/lock currently pin `0.6.0-alpha.1`; the
+-[Sans release receipt](verification/sans-0.6.0-alpha.1.json) records its
+-publication and activation. Version-specific milestone descriptions below
+-retain their historical releases. The Phase 6 `0.6.0-alpha.2` candidate remains
+-subject to [final source qualification, publication and separate activation](PHASE6_NATIVE_COMPLETION_STATUS.md).
++Current source checkpoint: Phase 6 is accepted and merged through
++[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190) at `86bfb683`,
++with the exact qualified tree `6c37101c5bfc0e960ba60a69738298e091f5aa47` and all
++21 required execution leaves accepted. **Alpha.2 publication and separate
++managed-pack activation remain pending.** The current active pin is still
++`0.6.0-alpha.1`; the [completion record](PHASE6_NATIVE_COMPLETION_STATUS.md)
++keeps source acceptance, publication and installed-pack qualification distinct.
++The [Sans release receipt](verification/sans-0.6.0-alpha.1.json) records the
++alpha.1 publication and activation. Version-specific milestone descriptions
++retain their original release history.
+ Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
+ Phases 3.16 (Advanced Hunter Society Simulation) and 3.17 (Dynamic World History
+ and Story) are accepted future work, not implemented;
+@@ -1623,16 +1628,27 @@
+ configure competition frequency. Simulated outcomes and repeatable training
+ cannot mint rare items or bypass normal progression.
+ 
+-## 6. Advanced gates, equipment, endgame and System services — source candidate; final qualification pending
+-
+-The integrated implementation and its source-specific evidence are tracked in
+-[the current completion status](PHASE6_NATIVE_COMPLETION_STATUS.md) and
+-[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190). The latest
+-original combined trial failed four of its twenty-one required execution leaves.
+-Reviewed corrections still require final-source native/rendered execution;
+-component results and an earlier release do not establish Phase 6 completion.
+-The scope below remains the accepted direction. Alpha.2 is not yet published
+-or selected by the managed pack.
++## 6. Advanced gates, equipment, endgame and System services — source accepted; delivery pending
++
++The integrated implementation is accepted at merged source `86bfb683`, exact
++tree `6c37101c5bfc0e960ba60a69738298e091f5aa47`. The
++[current completion record](PHASE6_NATIVE_COMPLETION_STATUS.md) retains all 21
++required execution leaves, strict original evidence and the preserved earlier
++failures. Alpha.2 publication and its separate managed-pack activation remain
++pending.
++
++The delivered source includes paid material/equipment acquisition and commerce;
++original-item ownership and supported NPC equipment use; bounded native workshop
++manufacture with actual stock, fuel, work and settlement; and owner-scoped
++System archive, vault, Sanctuary facilities, practice and paid material research.
++Regional industrial context reads the existing configured history owner and
++actual production receipts. Native progression and the original gate, combat,
++economy and saved-world owners remain authoritative.
++
++The subphase table and examples below retain the accepted design direction.
++They do not convert every historical catalogue row or prototype into a fully
++verified mechanic, complete the separate Phase 3.16/3.17 programmes, or establish
++human balance, camera/combat feel or universal performance acceptance.
+ 
+ This phase covers world-facing endgame content and the general item economy.
+ Individual power-family expansion and related evolution policy remain owned by
+--- a/docs/PHASE6_NATIVE_COMPLETION_STATUS.md
++++ b/docs/PHASE6_NATIVE_COMPLETION_STATUS.md
+@@ -1,6 +1,106 @@
+-# Phase 6 native completion candidate
+-
+-## Qualification checkpoint — 2026-12-03
++# Phase 6 source acceptance and delivery closeout
++
++## Current source acceptance and delivery state
++
++**Source acceptance is complete. Alpha.2 publication and pack activation are
++pending.** [PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190)
++merged at `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`, with ordered parents
++`d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee` and
++`d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36`. Its tree
++`6c37101c5bfc0e960ba60a69738298e091f5aa47` exactly equals the qualified d9
++candidate and executed PR merge `3726d7c709efcf73698f6be857a79bca257968d6`.
++
++All **21 required execution leaves** are accepted. Powers run
++[47227833394](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47227833394)
++contains the twelve core, native, rendered, generation-order and native-staff
++leaves. Both workshop preflight providers and both process-restart providers
++also pass, alongside compatibility, Windows upgrade, history, currency and audit
++gates. Compatibility and upgrade at this stage used the active alpha.1 pack;
++they do not qualify a future alpha.2 activation. The conditional PR publisher
++was skipped and is not included as a successful release.
++
++### Exact original acceptance evidence
++
++| Area | Current-source result | Original evidence |
++|---|---|---|
++| Core | 951 unit records; 1,011 full native and 595 Society-absence native records, zero failures/errors/skips; strict genuine player and NPC acquisition receipts pass | [Core and modern originals](evidence/phase6-native-d9f63ea8/README.md) |
++| Modern native | 1,111 full native and 681 Society-absence records, zero failures/errors/skips; city-only isolation and full-profile restoration pass | [Core and modern originals](evidence/phase6-native-d9f63ea8/README.md) |
++| Rendered hunter client | 5,687 checks, 653 capture keys, 697 original PNGs; all three unchanged strict verifiers pass | [Rendered originals](evidence/phase6-rendered-3726d7c7/README.md) |
++| Rendered city and coastal ferry | City 58 checks/five frames; ferry 179 checks/nine frames, both paid journeys, native clock pause and saved/reopened fleet | [Rendered originals](evidence/phase6-rendered-3726d7c7/README.md) |
++| Complete modern journey | 1,376 checks/58 captures, seven passenger journeys/six native legs, paid charter and reopen; existing strict verifier passes | [Journey originals](evidence/phase6-full-journey-3726d7c7/README.md) |
++| Required workshop preflight | 55 required native cases pass on each actual provider; genuine acquisition receipts pass; Windows' original provider checks pass | [Run 47227833447](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47227833447) |
++| Abrupt native process recovery | Six distinct original interruption/reopen cuts pass on Linux/ext4 and Windows/NTFS; independent strict replay and all 2,961 source rows per provider match d9 | [Restart originals and review](evidence/phase6-workshop-restart-d9f63ea8/README.md) |
++
++Native XML counts above are testcase records, not unique display-name counts.
++The current modern suites include the previously failing landmark and NPC
++Babylon cases. Their passing results do not establish the causes of the earlier
++source-specific failures.
++
++The first d9 Linux preflight attempt remains a recorded failure: 54/55 cases
++passed, and the Tanker case recorded two native misses at accuracy 0.8875.
++Inspection of the exact pinned original `rollHit` method established that these
++false returns are threshold misses, without a geometry/admission early return.
++The original archives were backed up before exactly one unchanged repeat passed.
++The native RNG, accuracy, behavior, assertion and 700-tick limit were unchanged.
++The original draws/seeds and their statistical independence were not observed.
++See the [pinned native audit](evidence/phase6-native-roll-audit-f3185bd4/README.md).
++
++### Accepted implementation scope
++
++The accepted source retains the delivered Sans/native staff baseline and adds
++native material and equipment acquisition, graded commerce and supported native
++NPC use, actual unique-item custody, paid specialist work and material research,
++bounded native city workshops, and owner-scoped private System services.
++The archive, original-item vault, Sanctuary residence, movement course,
++nonlethal practice, trophy gallery and laboratory preserve native progression
++and item ownership. Research consumes the original material, real coal and
++native gold through the existing commission owner before recording a private
++discovery.
++
++The workshop coordinator defaults on only when both Hunter Society and
++Forgeworks are loaded; `huntersgates.experimentalNativeWorkshops=false` remains
++an explicit opt-out. Existing deed/body authorization, actual stock and fuel,
++native machine work, bounded scheduling, ordered checkpoints and original-output
++settlement remain required. Industrial context reads configured native regional
++history and actual completed production evidence; it does not promote the
++broader Phase 3.16/3.17 programme or historical catalogue targets into completed
++gameplay. Earlier industrial and content documents remain implementation journals.
++
++### Delivery fields awaiting actual results
++
++| Field | Current value |
++|---|---|
++| Target version | `0.6.0-alpha.2` |
++| Published tag, release URL, source commit/tree and publication run | Pending |
++| Public JAR filename, byte size and independently checked SHA256 | Pending |
++| Separate activation PR and merged definition commit | Pending |
++| Current managed addon | `0.6.0-alpha.1` |
++| Intended activated definition | Schema 3; 13 CurseForge + two reviewed external runtime + one first-party archive; Studio 0.5.2 delivery library |
++| Actual alpha.2 compatibility and Windows install/update/rollback/resync/repair receipts | Pending |
++
++Fill publication and activation fields only from the actual released asset and
++the independently verified activated definition. Preserve the existing
++[release procedure](RELEASING.md) and [runtime delivery contract](PACK_RUNTIME_DELIVERY.md).
++Source qualification does not update a user's local installation.
++
++### Coverage boundaries retained
++
++The successful genuine NPC run recorded 120 altar strikes but zero unavailable
++altar/recovery events; that run does not exercise the new retry branch. Both
++observed AIR arrivals used ordinary destination-platform evidence, with zero
++finite-final-stop witnesses. The public aircraft's live identity was established
++through arrival; its later absence is compatible with the independently checked
++current saved/reopened fleet, without an observed removal-callback claim.
++Compiled/runtime manifests remain original hosted witnesses; local original
++reviews used Python with no local JVM or recompilation. These results do not
++establish human playtesting, universal frame-rate performance, hardware
++power-loss atomicity or recovery on every filesystem provider.
++
++All earlier records below retain their original sources, outcomes and limits.
++Their former current-status, active-pin and remaining-source-gate statements are
++historical and are superseded by this leading section; no failed run is relabeled.
++
++## Historical qualification checkpoint — 2026-12-03
+ 
+ **Release target: 0.6.0-alpha.2.** This document records the component
+ qualification assembled before final-source acceptance, publication and pack

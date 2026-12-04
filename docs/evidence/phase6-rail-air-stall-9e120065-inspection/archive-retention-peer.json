@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "independent_unlaunched_9e_reader_original_zip_retention_peer",
+  "reviewer": "phase6_ci_audit",
+  "status": "clear_within_five_substitution_scope",
+  "before": {
+    "git_blob": "e6d7c5f473c12049b597e048caf75a1c948d11d5",
+    "bytes": 28643,
+    "sha256": "3d4faab6d84eb9d6e5b5db1536d2ad99e7ef03a9f5214eb05b33a37f4672c68b"
+  },
+  "after": {
+    "git_blob": "567681f42f2a3fe55699fd41f90b39c70ce0d311",
+    "bytes": 28770,
+    "sha256": "65a732e70ada759796c2edf76df697ded4da530fdad0ca0cb2273171d87acbbb"
+  },
+  "derivation": {
+    "git_blob": "78dd06db3a95c65c35100dc49845f9cce96f16f7",
+    "bytes": 2789,
+    "sha256": "850e7f678224fe8775f07ccf12447d4b2bdd3088bb721df4121505e6c71d2720"
+  },
+  "actual_checks": {
+    "fresh_blob_hashes_match": true,
+    "complete_forward_and_reverse_bytes_equal": true,
+    "unique_substitutions": 5,
+    "ready_false": true,
+    "source_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "run_id": 47351621447,
+    "job_id": 145105267837,
+    "terminal_fields_unfilled": true,
+    "canonical_artifact_name_fixed_but_not_observed": true
+  },
+  "scope": [
+    "Exactly five unique substitutions reproduce the complete candidate and reverse to every original parent byte.",
+    "The one already-authorized download now targets OUT/original.zip. Safe extraction reads that same retained file; no additional download or retry is introduced.",
+    "Original API metadata are written through write_json before download, establishing the existing OUT directory. The retained ZIP is beneath the unchanged always-upload rail-original-inspection/ path and90-day retention.",
+    "The download/credential/redirect functions, exact source/API binding, size/SHA check, member CRC/hash functions, original verifier/replay and source checks are byte-unchanged.",
+    "The selected portable-items loop still names only original report, watchdog, collector and derived receipts. Neither the new retained original.zip nor PNG bodies are added to framed log payloads.",
+    "The original2,000,000-byte report,8MiB collector,4MiB aggregate portable,128MiB archive/16MiB member/512MiB expanded/512-member bounds remain unchanged.",
+    "Summary retained-path/scope and upload-step label match the actual new output path. If later replay or selected-output inspection fails, an already-downloaded ZIP remains under always-upload custody.",
+    "The prior executed6a reader is not modified. The candidate remains ready=false; actual terminal conclusion/artifact ID/size/digest and root full-tree review are pending. Its canonical artifact name is already fixed from the actual source but does not claim the artifact exists."
+  ],
+  "limits": [
+    "Static remote/V8 byte and source review only; no Python/YAML runtime execution, original log/ZIP request, native action, source/ref or launch.",
+    "Original whole-ZIP hash before extraction is the unchanged reader's exact download check; this narrow review does not invent a new post-replay ZIP rehash.",
+    "No native/strict/manual-visual acceptance is granted by archive retention."
+  ],
+  "native_acceptance_granted": false
+}

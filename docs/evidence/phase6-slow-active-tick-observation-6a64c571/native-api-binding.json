@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "phase6_slow_tick_jdk21_api_binding",
+  "source_helper": "92ed8dc275135acd6e50191d166c07599bd49efe",
+  "source_probe": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+  "original_mixin": {
+    "git_blob": "50a5694638ff477f6d85e8c94990f5dfc297a6c4",
+    "bytes": 1005,
+    "sha256": "65c103411ca4e9b101d4b3364e439725e0363a36d5cbf24218e06297c77f4201",
+    "actual_target": "MinecraftServer.tickServer(Ljava/util/function/BooleanSupplier;)V",
+    "hooks": [
+      "HEAD",
+      "RETURN"
+    ],
+    "change": "unchanged"
+  },
+  "actual_prior_environment": {
+    "original_report": "ff22eda561861e46d97062f4cc4788d52ce4aabc",
+    "java_version": "21.0.13.1",
+    "meaning": "The prior actual run reports Java21. This review uses Java21 public API declarations; it does not disassemble or execute the new helper on that JVM."
+  },
+  "public_api": [
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html#getThreadInfo(long,int)",
+      "declaration": "ThreadInfo getThreadInfo(long id, int maxDepth)",
+      "visibility": "public interface method",
+      "semantics": "Requests at most maxDepth stack elements for one platform-thread ID. Null is allowed for unavailable/dead/virtual threads. It does not request owned monitor/synchronizer collections. Candidate uses64, observes null/error explicitly and never enables CPU/contention monitoring."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#threadId()",
+      "declaration": "public final long threadId()",
+      "semantics": "Stable ID of the held actual Thread, not name-based selection."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#%3Cinit%3E(java.lang.ThreadGroup,java.lang.Runnable,java.lang.String,long,boolean)",
+      "declaration": "public Thread(ThreadGroup, Runnable, String, long, boolean)",
+      "semantics": "Candidate uses the5-argument platform-thread constructor with inheritable-thread-local copying disabled, then makes only that new observer thread a daemon before start."
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadInfo.html",
+      "declaration": "public StackTraceElement[] getStackTrace()",
+      "semantics": "Candidate reads only the returned bounded ThreadInfo snapshot: thread/state/lock labels and stack elements, with further retained text caps."
+    }
+  ],
+  "limits": [
+    "Public Java21 documentation and unchanged executed mixin/source binding only; no new JVM, compiler, binary ABI or Mixin runtime test.",
+    "Stack capture is a JVM management request and may perturb/safepoint the observed process. Request duration is measured, but per-call wall latency cannot be promised.",
+    "Original HEAD/RETURN probe has no thrown-exit hook. Accepted stacks require both exact token revalidation and an observed MinecraftServer.tickServer frame; depth-limited or absent frames are omitted and counted.",
+    "No source condition, authority call, native/world/tick operation, timer, movement or geometry predicate is added or relaxed."
+  ]
+}

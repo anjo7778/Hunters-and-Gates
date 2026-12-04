@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "independent_evidence_only_complete_tree_and_reporting_review",
+  "status": "CLEAR_NO_MATERIAL_BLOCKER",
+  "observed_at_utc": "2026-12-04 11:50:07 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "commit": "8d64922dd0580ae526d54f549aaba22445ba98ca",
+  "parent": "4c10bf382582f5bb125d94b0dc444328b95e34c3",
+  "tree": "cd5ccc4359480552f5b5ee756537ac66c053ad6b",
+  "base_tree": "d088c83ab7e2871799cf130a691f0274c2f91d7a",
+  "base_leaves": 7134,
+  "candidate_leaves": 7191,
+  "base_git_trees_reencoded": 899,
+  "candidate_git_trees_reencoded": 906,
+  "additions": 57,
+  "replacements": 0,
+  "removals": 0,
+  "all_prepared_leaf_tuples_match": true,
+  "leaf_tuple_sha1": "ef6edcf19c03672f1e24c57576f21a15efc0aeb2",
+  "all_original_leaf_modes_types_hashes_preserved": true,
+  "all_additions_docs_evidence": true,
+  "top_level_workflows_preserved": 19,
+  "plan_sha256": "757a9db79bf8477f61bdb0958c81703c5f87a9c9b0edf5b957bb820906634222",
+  "plan": "/dev/shm/phase6-rail29ce-terminal-preparation-checkpoint-prepared.json",
+  "recursive_api_truncated": false,
+  "reviewed_index": {
+    "path": "docs/evidence/phase6-rail29ce-terminal-and-closeout-preparation/README.md",
+    "blob": "bf5b92ca9fb107cfac13e657e9ecb040ac2bde18"
+  },
+  "independent_reporting_checks": {
+    "original_29ce_bundle": {
+      "files": 23,
+      "tree_elements": "98bb5f860f14adc3ed7760f52f682268a13ad8df",
+      "all_exact_original_owner_uploaded_blobs_preserved": true,
+      "run": 47323049240,
+      "job": 145007136142,
+      "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+      "runtime": "failed",
+      "hosted_strict": "skipped",
+      "unchanged_local_strict": "failed",
+      "watchdog_step_ms": 240058,
+      "step_limit_ms": 240000,
+      "total_elapsed_ms": 1194616,
+      "total_limit_ms": 4500000,
+      "completed_check_records": 631,
+      "screenshot_keys": 27,
+      "rail_admission_guide_snapshot_present": false,
+      "zip_members": 30,
+      "zip_and_png_bodies_not_claimed_uploaded": true,
+      "earlier_Metro_cause_not_inferred": true
+    },
+    "native_source_review": {
+      "files": 3,
+      "map": "93af8026a06f4aba476455c5acebf7909877173c",
+      "all_tree_tuples_match": true,
+      "review": "18d3771d2b3095ef2f582a1809408579d58abb6d",
+      "unknown_actual_target_block_and_inference_limits_preserved": true
+    },
+    "preparation": {
+      "schema": 1,
+      "scope": "Independent static evidence-preparation verification; no template renderer, completed receipt, native process, source change or final acceptance executed.",
+      "prepared_files_independently_hashed": 20,
+      "actual_activation_sections_all_null": 7,
+      "source_21_labels_match_original_60b_ledger": true,
+      "old_job_outcomes_not_copied": true,
+      "release_12_plus_publisher_separate": true,
+      "schema3_16_archives": true,
+      "windows5_actual_outcomes_unfilled": true,
+      "template_span_reconstruction": [
+        {
+          "path": "README.md",
+          "baseline_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+          "replacement_spans": 9,
+          "all_unselected_bytes_preserved": true
+        },
+        {
+          "path": "WORK_CONTINUATION.md",
+          "baseline_blob": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372",
+          "replacement_spans": 1,
+          "all_unselected_bytes_preserved": true
+        },
+        {
+          "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+          "baseline_blob": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7",
+          "replacement_spans": 1,
+          "all_unselected_bytes_preserved": true
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "baseline_blob": "6e7d643ee068408c946b20851e72026d25ee1adb",
+          "replacement_spans": 2,
+          "all_unselected_bytes_preserved": true
+        },
+        {
+          "path": "docs/RELEASING.md",
+          "baseline_blob": "58bece9764390f16fbf90263f717adcb541d5299",
+          "replacement_spans": 2,
+          "all_unselected_bytes_preserved": true
+        }
+      ],
+      "replacement_spans_total": 15
+    },
+    "qualification_boundary": {
+      "canonical_60b_successes": 19,
+      "canonical_60b_failures": 2,
+      "standalone_7b_client_success_not_promoted_to_source_acceptance": true,
+      "required_final_source_leaves": 21,
+      "required_release_prerequisites": 12,
+      "separate_publisher": 1,
+      "activation_archives": 16,
+      "definition_schema": 3,
+      "actual_release_activation_and_delivery_unfilled": true,
+      "phase6_completion_not_claimed": true
+    }
+  },
+  "nonblocking_notes": [
+    {
+      "path": "docs/evidence/phase6-closeout-documentation-template-60b78010/README.md",
+      "finding": "The optional preview/ link points to local preparation content that is not included in this compact checkpoint. The five complete templates are present under templates/ and are independently byte-verified; no native result or final acceptance relies on the absent preview.",
+      "impact": "Minor draft-navigation limitation only; it does not alter the fixed 16-file preparation mapping, source preservation, receipt states or qualification boundary."
+    }
+  ],
+  "scope_limits": [
+    "Read-only API/Git-object/Python comparison and independent tree reconstruction only.",
+    "All 20 declared preparation file sizes, SHA256 values and Git blob IDs were checked; all 15 exact replacement spans were independently reconstructed from five frozen 60b baseline objects and matched whole template bytes.",
+    "The unpublished final-document renderer was not executed with a completed receipt, and no further template control suite was added.",
+    "No local JVM, Gradle, native run, new original log/artifact request, commit, ref, release, activation or canonical file change.",
+    "This is clearance of the exact additive evidence checkpoint, not source qualification, publication or activation acceptance."
+  ]
+}

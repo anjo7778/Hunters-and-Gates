@@ -1,0 +1,208 @@
+{
+  "site_refusal": {
+    "block_entity_removed": false,
+    "site": [
+      6144,
+      96,
+      4096
+    ],
+    "block_entity_class": "net.minecraft.world.level.block.entity.ChestBlockEntity",
+    "fixture_lease": "f0b88c15-c068-4477-9754-b72de3adab98",
+    "capture_complete": true,
+    "prior_block_count": 15818,
+    "block_entity_type": "minecraft:chest",
+    "rank": "S",
+    "scope": "held object returned by the original pre-generation site check",
+    "dungeon": "huntersgates:aetherium_vault_trial",
+    "checked_position": [
+      6153,
+      97,
+      4122
+    ],
+    "held_block_state": "Block{minecraft:chest}[facing=east,type=single,waterlogged=false]",
+    "layout_size": [
+      29,
+      13,
+      27
+    ],
+    "dimension": "sololeveling:dungeon_dimension_s",
+    "fixture_active_same_object": true,
+    "block_entity_absent": false,
+    "held_block_id": "minecraft:chest",
+    "fixture_instance_id": "",
+    "block_entity_position": [
+      6153,
+      97,
+      4122
+    ],
+    "schema": 1
+  },
+  "automatic_upper_instances": [
+    {
+      "instance_uuid": "7acb1660-68a4-48f9-b6c4-ce3e7a588342",
+      "one_receipt": true,
+      "survival_break": true,
+      "physical_outcrops": true,
+      "native_entry": true,
+      "save_rejoin": false,
+      "native_threat": 7,
+      "ore_counts": {
+        "huntersgates:aetherium_ore": 10,
+        "huntersgates:abyssium_ore": 12
+      },
+      "native_completion_unchanged": true,
+      "gate_uuid": "0322e306-613d-4ca4-a831-bef4f7289614",
+      "rank": "SS",
+      "automatic_blocks": 22,
+      "dungeon": "slrdungeons:demon_kingdoms_deep",
+      "society_raid_finished": true,
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "actual_return_portal": false,
+      "remaining_ores": {
+        "huntersgates:aetherium_ore": 9,
+        "huntersgates:abyssium_ore": 11
+      },
+      "native_binding_cleared": true,
+      "society_solo_confirmed": true,
+      "raw_mined": {
+        "huntersgates:raw_abyssium": 1,
+        "huntersgates:raw_aetherium": 1
+      }
+    },
+    {
+      "instance_uuid": "925ee9eb-586a-4957-9538-77bf590a224f",
+      "one_receipt": true,
+      "survival_break": true,
+      "physical_outcrops": true,
+      "native_entry": true,
+      "save_rejoin": false,
+      "native_threat": 8,
+      "ore_counts": {
+        "huntersgates:astralite_ore": 14,
+        "huntersgates:abyssium_ore": 12
+      },
+      "native_completion_unchanged": true,
+      "gate_uuid": "e9b96d0d-1057-4fe9-9fd9-bcf81669d2ad",
+      "rank": "NATIONAL",
+      "automatic_blocks": 26,
+      "dungeon": "slrdungeons:kamishs_ember",
+      "society_raid_finished": true,
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "actual_return_portal": false,
+      "remaining_ores": {
+        "huntersgates:astralite_ore": 13,
+        "huntersgates:abyssium_ore": 11
+      },
+      "native_binding_cleared": true,
+      "society_solo_confirmed": true,
+      "raw_mined": {
+        "huntersgates:raw_astralite": 1,
+        "huntersgates:raw_abyssium": 1
+      }
+    },
+    {
+      "instance_uuid": "be0633a3-a581-4a62-abf0-eafc8d21e0b3",
+      "one_receipt": true,
+      "survival_break": true,
+      "physical_outcrops": true,
+      "native_entry": true,
+      "save_rejoin": false,
+      "native_threat": 9,
+      "ore_counts": {
+        "huntersgates:primordium_ore": 2,
+        "huntersgates:voidsteel_ore": 6,
+        "huntersgates:astralite_ore": 12
+      },
+      "native_completion_unchanged": true,
+      "gate_uuid": "fdbd37a7-4049-4194-87e9-f5ccecf4e264",
+      "rank": "GOD",
+      "automatic_blocks": 20,
+      "dungeon": "slrdungeons:the_absolute_being",
+      "society_raid_finished": true,
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "actual_return_portal": false,
+      "remaining_ores": {
+        "huntersgates:primordium_ore": 1,
+        "huntersgates:voidsteel_ore": 5,
+        "huntersgates:astralite_ore": 11
+      },
+      "native_binding_cleared": true,
+      "society_solo_confirmed": true,
+      "raw_mined": {
+        "huntersgates:raw_primordium": 1,
+        "huntersgates:raw_voidsteel": 1,
+        "huntersgates:raw_astralite": 1
+      }
+    }
+  ],
+  "direct_upper_instances": [
+    {
+      "native_generator": true,
+      "no_refill": true,
+      "gate_uuid": "7d91f8ff-7a4c-48ec-b466-5d77e1ec551d",
+      "native_loot_types_checked": 2,
+      "explicit_observer": true,
+      "one_receipt": true,
+      "ore_counts": {
+        "huntersgates:aetherium_ore": 10,
+        "huntersgates:abyssium_ore": 12
+      },
+      "dungeon": "slrdungeons:demon_kingdoms_deep",
+      "instance_uuid": "3e4e658f-f07d-4aca-a1d2-7ae33b3d4f4a",
+      "rank": "SS",
+      "actual_survival_break": false,
+      "automatic_gate_entry": false,
+      "remaining_ores": {
+        "huntersgates:aetherium_ore": 9,
+        "huntersgates:abyssium_ore": 11
+      },
+      "dimension": "sololeveling:dungeon_dimension_s"
+    },
+    {
+      "native_generator": true,
+      "no_refill": true,
+      "gate_uuid": "51fa9da8-516b-44e0-931d-156d5ad1e8ad",
+      "native_loot_types_checked": 2,
+      "explicit_observer": true,
+      "one_receipt": true,
+      "ore_counts": {
+        "huntersgates:astralite_ore": 14,
+        "huntersgates:abyssium_ore": 12
+      },
+      "dungeon": "slrdungeons:kamishs_ember",
+      "instance_uuid": "fa8146dc-df64-43e5-adfa-613788be0dd9",
+      "rank": "NATIONAL",
+      "actual_survival_break": false,
+      "automatic_gate_entry": false,
+      "remaining_ores": {
+        "huntersgates:astralite_ore": 13,
+        "huntersgates:abyssium_ore": 11
+      },
+      "dimension": "sololeveling:dungeon_dimension_s"
+    },
+    {
+      "native_generator": true,
+      "no_refill": true,
+      "gate_uuid": "7055fb29-7501-4044-b32e-d7466e788fa9",
+      "native_loot_types_checked": 3,
+      "explicit_observer": true,
+      "one_receipt": true,
+      "ore_counts": {
+        "huntersgates:primordium_ore": 2,
+        "huntersgates:voidsteel_ore": 6,
+        "huntersgates:astralite_ore": 12
+      },
+      "dungeon": "slrdungeons:the_absolute_being",
+      "instance_uuid": "a0cd04a1-fb68-49d4-b0e7-e6f21be61ce8",
+      "rank": "GOD",
+      "actual_survival_break": false,
+      "automatic_gate_entry": false,
+      "remaining_ores": {
+        "huntersgates:primordium_ore": 1,
+        "huntersgates:voidsteel_ore": 5,
+        "huntersgates:astralite_ore": 11
+      },
+      "dimension": "sololeveling:dungeon_dimension_s"
+    }
+  ]
+}

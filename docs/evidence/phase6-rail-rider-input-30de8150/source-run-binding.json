@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "source": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "tree": "4353fbcf8ae7556c2738dd527bd769b3b775611a",
+  "parent": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "source_java_blob": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9",
+  "run": 47288331045,
+  "job": 144890370037,
+  "artifact": {
+    "id": 15821832673,
+    "name": "huntersgates-modern-journeys-30de8150133501ccf37099611e6959dc0f5514a8",
+    "size_in_bytes": 14281244,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15821832673",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15821832673/zip",
+    "expired": false,
+    "created_at": "2026-12-04T08:08:06Z",
+    "expires_at": "2026-12-18T08:08:04Z",
+    "updated_at": "2026-12-04T08:08:06Z",
+    "digest": "sha256:68354c6b5449987ae8e30b6c63d39010629ef1e41061c989905cdd8bc96ce70c",
+    "workflow_run": {
+      "id": 47288331045,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-rail-rider-input-20261204",
+      "head_sha": "30de8150133501ccf37099611e6959dc0f5514a8"
+    }
+  },
+  "executed_checkout_original_lines": [
+    {
+      "line": 106,
+      "text": "2026-12-04T07:30:42.8033856Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +30de8150133501ccf37099611e6959dc0f5514a8:refs/remotes/origin/diagnostic/phase6-rail-rider-input-20261204"
+    },
+    {
+      "line": 111,
+      "text": "2026-12-04T07:30:45.4372535Z [command]/usr/bin/git rev-parse refs/remotes/origin/diagnostic/phase6-rail-rider-input-20261204"
+    },
+    {
+      "line": 112,
+      "text": "2026-12-04T07:30:45.4390176Z 30de8150133501ccf37099611e6959dc0f5514a8"
+    },
+    {
+      "line": 123,
+      "text": "2026-12-04T07:30:45.8630061Z [command]/usr/bin/git log -1 --format=%H"
+    },
+    {
+      "line": 124,
+      "text": "2026-12-04T07:30:45.8649887Z 30de8150133501ccf37099611e6959dc0f5514a8"
+    }
+  ],
+  "source_in_original_result": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "verifier_closure_scope": "All32 exact files independently matched complete30de tree before replay; see verified-source-closure.json.",
+  "original_full_job_log_uploaded_blob": "0afa2ce1f2948c67a7a530f8f75900ce9f99ed16",
+  "archive_independently_verified": {
+    "archive_bytes_independently_verified": 14281244,
+    "archive_sha256_independently_verified": "68354c6b5449987ae8e30b6c63d39010629ef1e41061c989905cdd8bc96ce70c",
+    "all_members_read_crc_verified": true,
+    "expanded_bytes": 15918226
+  }
+}

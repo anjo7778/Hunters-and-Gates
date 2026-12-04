@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "kind": "ranked_live_s_actual_site_overlap_and_native_owner_review",
+  "source": "c2783825d644d3d75201b10a9beab3674e3159d4",
+  "tree": "a38a1554b9f3e16c577f70211ac0c53f1b4233a0",
+  "run": 47307849860,
+  "job": 144955327238,
+  "artifact": 15829225648,
+  "observed_failure": {
+    "message": "Fixture site contains no block entities",
+    "rank": "S",
+    "site": [
+      6144,
+      96,
+      4096
+    ],
+    "layout_size": [
+      29,
+      13,
+      27
+    ],
+    "held_block_entity_position": [
+      6153,
+      97,
+      4122
+    ],
+    "held_block_entity": "minecraft:chest",
+    "removed": false,
+    "held_state": {
+      "facing": "east",
+      "type": "single",
+      "waterlogged": false
+    },
+    "selected_fixture_lease": "f0b88c15-c068-4477-9754-b72de3adab98",
+    "generation_instance_id": "",
+    "capture_complete": true
+  },
+  "same_run_original_owner_context": {
+    "automatic_rank": "SS",
+    "dungeon": "slrdungeons:demon_kingdoms_deep",
+    "gate": "0322e306-613d-4ca4-a831-bef4f7289614",
+    "instance": "7acb1660-68a4-48f9-b6c4-ce3e7a588342",
+    "origin": [
+      6144,
+      96,
+      4096
+    ],
+    "recorded_shrine_bounds": {
+      "min": [
+        6145,
+        96,
+        4114
+      ],
+      "max": [
+        6161,
+        104,
+        4130
+      ]
+    },
+    "refusal_relative_to_room_min": [
+      8,
+      1,
+      8
+    ],
+    "native_generation_callback_line": 10576,
+    "native_success_line": 10581,
+    "placed_shrine_line": 10584,
+    "later_direct_probe_rejections_of_same_origin": [
+      10756,
+      10793
+    ],
+    "direct_probe_actual_origins": {
+      "SS": [
+        4096,
+        96,
+        4096
+      ],
+      "NATIONAL": [
+        12288,
+        96,
+        4096
+      ],
+      "GOD": [
+        14336,
+        96,
+        4096
+      ]
+    },
+    "cross_run_limit": "The old60b direct NATIONAL origin6144 must not be substituted for current c278; current c278 explicitly rejected that site."
+  },
+  "native_allocation_contract": {
+    "pinned_inputs": {
+      "jar": {
+        "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/slrdungeons-0.34.1-beta.jar",
+        "bytes": 89310737,
+        "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+      },
+      "class": {
+        "member": "fr/saruki/slrdungeons/compat/solocraft/GateOpener.class",
+        "bytes": 10775,
+        "sha256": "561c0ea0c5282a2e6207a75f16615d2a4edc851681d8e79ac9b217bc497454ea"
+      },
+      "structure": {
+        "member": "data/slrdungeons/structure/demon_kingdom_shrine.nbt",
+        "bytes": 8093,
+        "sha256": "5e9e4016a68f7137f24bfcb2fc63a670be23892b2b3eaf175d6204e884cea9f5"
+      },
+      "additional_classes": [
+        {
+          "jar": "SLR1.3.3.jar",
+          "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+          "member": "net/solocraft/dungeon/runtime/DungeonSiteAllocator.class",
+          "bytes": 11018,
+          "sha256": "3b0b6e70be23fa03f7b23b2337d97a7556ae23c48801b57f914ea1cbfc664959"
+        },
+        {
+          "jar": "SLR1.3.3.jar",
+          "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+          "member": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData.class",
+          "bytes": 16205,
+          "sha256": "6d01818bce7e2d499039ab9bacb000b239eb9600225d7ba63449fec83d46a09d"
+        },
+        {
+          "jar": "slrdungeons-0.34.1-beta.jar",
+          "jar_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+          "member": "fr/saruki/slrdungeons/dungeon/InstanceHousekeeping.class",
+          "bytes": 13995,
+          "sha256": "f4062304175aba89947d970ad739362016b21d560978b7f8238fb532ff50c608"
+        },
+        {
+          "jar": "slrdungeons-0.34.1-beta.jar",
+          "jar_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+          "member": "fr/saruki/slrdungeons/compat/solocraft/SoloCraftCompat.class",
+          "bytes": 21865,
+          "sha256": "629888c0ec12d02ebb4a35f5fabb3df0cd8782774b71f1d06cd81f5f013eb4fe"
+        }
+      ]
+    },
+    "gate_claim": {
+      "class": "fr.saruki.slrdungeons.compat.solocraft.GateOpener",
+      "method": "claimSite",
+      "namespace": "sololeveling:gates",
+      "owner": "actual gate UUID",
+      "invoke_offset": 31
+    },
+    "gate_release": {
+      "method": "releaseSite",
+      "namespace": "sololeveling:gates",
+      "owner": "actual gate UUID",
+      "invoke_offset": 13
+    },
+    "fixture_claim": {
+      "class": "NativeOreTrialLiveProbe",
+      "method": "beginRank",
+      "namespace": "sololeveling:dungeon_dimension_s",
+      "owner": "fresh fixture lease UUID"
+    },
+    "allocator": "DungeonSiteAllocator.claimSlot stores maps by the supplied string key; siteFor maps identical slot numbers to identical coordinates independently of namespace. SavedData save/load retain supplied Dimension, Owner and Slot.",
+    "consequence": "A successful dimension-keyed fixture lease is not proof of global physical vacancy against native gate-keyed allocations. Native gate release does not release a different fixture lease key/owner."
+  },
+  "shrine_asset_match": {
+    "member": "data/slrdungeons/structure/demon_kingdom_shrine.nbt",
+    "original_bytes": 8093,
+    "original_sha256": "5e9e4016a68f7137f24bfcb2fc63a670be23892b2b3eaf175d6204e884cea9f5",
+    "decoded_bytes": 94575,
+    "decoded_sha256": "d18bb1cf0cfa1543ff5eb189f31b64f97addef3e6e33e0cb396497a8c3734b98",
+    "size": [
+      17,
+      9,
+      17
+    ],
+    "chests": [
+      {
+        "position": [
+          8,
+          1,
+          8
+        ],
+        "state": {
+          "Name": "minecraft:chest",
+          "Properties": {
+            "facing": "south",
+            "type": "single",
+            "waterlogged": "false"
+          }
+        },
+        "nbt": {
+          "id": "minecraft:chest",
+          "LootTable": "slrdungeons:chests/demon_kingdom_shrine"
+        }
+      }
+    ],
+    "observed_room_min": [
+      6145,
+      96,
+      4114
+    ],
+    "observed_refusal_position": [
+      6153,
+      97,
+      4122
+    ],
+    "relative_refusal_position": [
+      8,
+      1,
+      8
+    ],
+    "limitation": "The exact template resource and recorded placed room match the chest center, type, single and non-waterlogged properties. The source facing is south and observed facing is east, compatible with native rotation but the actual room rotation was not recorded. No individual block-placement callback or current allocator SavedData dump was recorded."
+  },
+  "established_mechanism": "The live trial selected an envelope overlapping an earlier actual automatic native SS room. Its per-dimension claim does not establish separation from native gate-owned geometry. The original block-entity guard correctly refused the occupied site before generation.",
+  "cleanup_findings": [
+    "NativeUpperGeneratedOreProbe retains its own successful physical-dimension lease and releases only rejected leases and its own generated-instance identity. Its GateOpener.releaseSite call releases the gate namespace/UUID, not that separate lease.",
+    "The automatic upper fixture returns by public unbind and ordinary Society cleanup while explicitly retaining incomplete native dungeon geometry. Direct-generation separation sees and rejects the earlier room before save/rejoin.",
+    "Pinned unbind removes the participant and invokes pruneCompletedEmptyInstances; that prune requires completed=true and an empty participant set. Separate housekeeping can also prune old unattended instances or reclaim a full registry. No actual later housekeeping callback or post-rejoin registry snapshot is present in retained evidence."
+  ],
+  "correction_boundary": {
+    "supported_direction": "Bounded native fixture site selection must preserve separation from actual earlier native geometry before selected-site chunk work. Keep the existing no-block-entity guard, original selected-site warmup, generator, players, bodies, ore quotas and deadlines.",
+    "proposed_limit": 16,
+    "ownership": "Retain every rejected own fixture lease until selected-site cleanup so lowest-slot allocation makes progress; release only those exact fixture-owned leases.",
+    "unresolved_implementation_gap": "The original report does not prove room metadata remains present after real save/rejoin. Current-registry-only exclusion is not yet frozen. A retained immutable footprint of earlier actually generated test-owned rooms is a possible fallback requiring separate root scope review.",
+    "forbidden_shortcuts": [
+      "delete or clear the preexisting chest",
+      "retire another native instance or gate",
+      "relax the no-block-entity assertion",
+      "change native allocator or lifetime",
+      "advance clocks or enlarge existing runtime deadlines"
+    ]
+  },
+  "limits": [
+    "No exact current allocator SavedData or post-rejoin native room-registry dump is retained.",
+    "The held chest center and shape match the original shrine template; source facing south versus observed east is compatible with rotation, but no exact rotation or individual placement callback was recorded.",
+    "The observer source did not change the original failure predicate. This review proposes no native production change and does not claim any implemented or qualified repair.",
+    "No JVM, Gradle, Minecraft, javap, native rerun, new artifact download, canonical source/index/ref mutation occurred."
+  ]
+}

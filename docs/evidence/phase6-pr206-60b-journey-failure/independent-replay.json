@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "journey",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "expected_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "artifact_id": 15826992235,
+  "independently_verified_archive_sha256": "682e1763315509fa02e9df86f22b7a4f5812007303df5ba96e5f5548af876c29",
+  "all_original_members_crc_verified": true,
+  "source_files_rehashed": 32,
+  "mode": "Unchanged verify APIs against untouched extracted original bytes; no collect or native execution.",
+  "verdicts": [
+    {
+      "module": "verify_modern_journeys",
+      "phase": "verify",
+      "status": "failed",
+      "exception_type": "ValueError",
+      "error": "The modern-world run did not finish successfully.",
+      "traceback": "Traceback (most recent call last):\n  File \"/dev/shm/phase6-client-20261204/pr206-60b/replay_originals.py\", line 59, in <module>\n    returned = module.verify(**args)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_modern_journeys.py\", line 522, in verify\n    facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_modern_smoke.py\", line 210, in verify\n    facts = validate(mapping(result, \"Modern-world report\"), expected_source or os.environ.get(\"GITHUB_SHA\"), expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_modern_smoke.py\", line 71, in validate\n    require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_city_smoke.py\", line 89, in require\n    raise ValueError(message)\nValueError: The modern-world run did not finish successfully.\n",
+      "duration_seconds": 0.24694720401021186
+    }
+  ],
+  "status": "failed"
+}

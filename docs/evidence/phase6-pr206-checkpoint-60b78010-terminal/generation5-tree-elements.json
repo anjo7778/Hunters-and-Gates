@@ -1,0 +1,290 @@
+[
+  {
+    "path": "docs/evidence/phase6-disabled-60b78010/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "628aadae73b85a0341e75160fb0cdaeb716b7e7e"
+  },
+  {
+    "path": "docs/evidence/phase6-disabled-60b78010/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c8b6e596c8f235a27b8f71396cd6103d3b160d0f"
+  },
+  {
+    "path": "docs/evidence/phase6-disabled-60b78010/artifact.api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6d66a7958d8e26fa934440e2d5ea6c2315d12b35"
+  },
+  {
+    "path": "docs/evidence/phase6-disabled-60b78010/comparison.independent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f581f107f91c8dbe850cdcbc0754f45d3d29bc46"
+  },
+  {
+    "path": "docs/evidence/phase6-disabled-60b78010/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "80409e88ed1acf35cef6a670efe5e29b938f033c"
+  },
+  {
+    "path": "docs/evidence/phase6-disabled-60b78010/job.original.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cf88f182642d794977c311aa6806b2f151850bea"
+  },
+  {
+    "path": "docs/evidence/phase6-disabled-60b78010/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "999fd5ff837a1761f483620b49dff60cea00eaf2"
+  },
+  {
+    "path": "docs/evidence/phase6-disabled-60b78010/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bd00788cb995e7041bbcca480bf9557f6348b9ac"
+  },
+  {
+    "path": "docs/evidence/phase6-disabled-60b78010/terminal-job.tool.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "04fef76472dabb0948d4942c502b586afe1ccb81"
+  },
+  {
+    "path": "docs/evidence/phase6-disabled-60b78010/verified-source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f5a2b32eba5358a8dfa262bfadead966a40d4c7a"
+  },
+  {
+    "path": "docs/evidence/phase6-city3-60b78010/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e25ce8504dc3d5ee21f7a55957b8c717ec50e23e"
+  },
+  {
+    "path": "docs/evidence/phase6-city3-60b78010/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3f7bb49a5b20171175c11df2c890731f5a01d018"
+  },
+  {
+    "path": "docs/evidence/phase6-city3-60b78010/artifact.api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bc71e3113aaff94b7da3b21e38ec22c215aacbad"
+  },
+  {
+    "path": "docs/evidence/phase6-city3-60b78010/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8701ca620b775e9f3ec7d896c620420f53240a7c"
+  },
+  {
+    "path": "docs/evidence/phase6-city3-60b78010/job.original.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2b756f85aab62d772fc86dda79a46d36e758b73b"
+  },
+  {
+    "path": "docs/evidence/phase6-city3-60b78010/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e24057fac837d877166a83ee9be059cd76a41367"
+  },
+  {
+    "path": "docs/evidence/phase6-city3-60b78010/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "846283c94e6b9a6253844eb3c077cdba3d14ee3c"
+  },
+  {
+    "path": "docs/evidence/phase6-city3-60b78010/terminal-job.tool.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "27ead1b1c55a962c08e202e414879fb2907c4a9f"
+  },
+  {
+    "path": "docs/evidence/phase6-city3-60b78010/verified-source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f5a2b32eba5358a8dfa262bfadead966a40d4c7a"
+  },
+  {
+    "path": "docs/evidence/phase6-city23-60b78010/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e553a64f2fac9bc979376ef2a5f9a6864cba3e14"
+  },
+  {
+    "path": "docs/evidence/phase6-city23-60b78010/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a367e1c6e7aa2a930f7a4febcd2ce1daf3958831"
+  },
+  {
+    "path": "docs/evidence/phase6-city23-60b78010/artifact.api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "91299095a27f671bdf71f58a691581e3697c77b9"
+  },
+  {
+    "path": "docs/evidence/phase6-city23-60b78010/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "78cbd71530ce3cd42d3e65da2427adb8f97b5c4c"
+  },
+  {
+    "path": "docs/evidence/phase6-city23-60b78010/job.original.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "79fbb8b5b5b06cffcadbb898fe5dad109f43a64a"
+  },
+  {
+    "path": "docs/evidence/phase6-city23-60b78010/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dcde42ad4345eab334f637b85a177abf67c3d7ca"
+  },
+  {
+    "path": "docs/evidence/phase6-city23-60b78010/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2ecf19e0ea8736c6ffa2456c15757e89c78aaa0c"
+  },
+  {
+    "path": "docs/evidence/phase6-city23-60b78010/terminal-job.tool.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "35b465250c7a169433105c2c10dff60a4e2b39fc"
+  },
+  {
+    "path": "docs/evidence/phase6-city23-60b78010/verified-source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f5a2b32eba5358a8dfa262bfadead966a40d4c7a"
+  },
+  {
+    "path": "docs/evidence/phase6-modern24-60b78010/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "be9d245736138a685216442869d7e8c8eb0940c2"
+  },
+  {
+    "path": "docs/evidence/phase6-modern24-60b78010/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "71925bd6a25ac3fae32ee2eb44b8be067459082f"
+  },
+  {
+    "path": "docs/evidence/phase6-modern24-60b78010/artifact.api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bfb8f15214ad0ed7ad6ecdace7dac9c6df656aa2"
+  },
+  {
+    "path": "docs/evidence/phase6-modern24-60b78010/comparison.independent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "48bb431df5cb5b2d3fa601707a5ab2d5b76db919"
+  },
+  {
+    "path": "docs/evidence/phase6-modern24-60b78010/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "de787e6ffa805087e40cf30fe19eee1d68d87470"
+  },
+  {
+    "path": "docs/evidence/phase6-modern24-60b78010/job.original.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "19e8f5983c94e5388d6ad94cd1dc9048e79872cb"
+  },
+  {
+    "path": "docs/evidence/phase6-modern24-60b78010/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "35612579c91648bb6422651c18b1002985c9ab60"
+  },
+  {
+    "path": "docs/evidence/phase6-modern24-60b78010/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "28df2a1c8c6e2e46d55fea0b9cec5a9adb92f1ce"
+  },
+  {
+    "path": "docs/evidence/phase6-modern24-60b78010/terminal-job.tool.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b3b5637d6ec340931c509220c37202b1b8db6328"
+  },
+  {
+    "path": "docs/evidence/phase6-modern24-60b78010/verified-source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f5a2b32eba5358a8dfa262bfadead966a40d4c7a"
+  },
+  {
+    "path": "docs/evidence/phase6-modern29-60b78010/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "aa6b4315030ef2e538188410b614e73e63f896e3"
+  },
+  {
+    "path": "docs/evidence/phase6-modern29-60b78010/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7ef1e562bcab02aade88a095b3db306c5007f901"
+  },
+  {
+    "path": "docs/evidence/phase6-modern29-60b78010/artifact.api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "219cccbd34d4b1a9f2595bd6942d52cc93963133"
+  },
+  {
+    "path": "docs/evidence/phase6-modern29-60b78010/comparison.independent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5e5b8475218970516776233caab9a1c08e48cc6c"
+  },
+  {
+    "path": "docs/evidence/phase6-modern29-60b78010/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a87a0d207c561ca2914d7468192e49891caa66bd"
+  },
+  {
+    "path": "docs/evidence/phase6-modern29-60b78010/job.original.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b80137821d043baaead11625171b74e2daca7112"
+  },
+  {
+    "path": "docs/evidence/phase6-modern29-60b78010/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "531d932514bb2b88eb97cb04ecb88e69949c825d"
+  },
+  {
+    "path": "docs/evidence/phase6-modern29-60b78010/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f0b6cc85f81e93097a835eb775f796e27bcba370"
+  },
+  {
+    "path": "docs/evidence/phase6-modern29-60b78010/terminal-job.tool.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a2a3fcdcdcaa7ce8318a2944f3cccf5333cca56c"
+  },
+  {
+    "path": "docs/evidence/phase6-modern29-60b78010/verified-source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f5a2b32eba5358a8dfa262bfadead966a40d4c7a"
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "kind": "root_independent_rail_protocol_exact_source_review",
+  "base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "patch": "a4a8fa5d262f9745875f96133fa37b05f7213c47",
+  "manifest": "77b555a9814b5f1abfc9485df3b2231eeb621dd8",
+  "remote_source_blobs_and_manifest_bindings_verified": true,
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "before_blob": null,
+      "candidate_blob": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d",
+      "hunks": 1,
+      "exact_reconstruction": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "before_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+      "candidate_blob": "3a9b856e5686446ccd76e3495368a9a69157bb42",
+      "hunks": 2,
+      "exact_reconstruction": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "before_blob": "e91d25c24029fc5c7a2853e721e4ed93bdea73e8",
+      "candidate_blob": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "hunks": 2,
+      "exact_reconstruction": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "before_blob": null,
+      "candidate_blob": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+      "hunks": 1,
+      "exact_reconstruction": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "before_blob": null,
+      "candidate_blob": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+      "hunks": 1,
+      "exact_reconstruction": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "before_blob": null,
+      "candidate_blob": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+      "hunks": 1,
+      "exact_reconstruction": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "before_blob": null,
+      "candidate_blob": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+      "hunks": 1,
+      "exact_reconstruction": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "before_blob": null,
+      "candidate_blob": "862c667595f2e89c161df91696290dd648de69e0",
+      "hunks": 1,
+      "exact_reconstruction": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "before_blob": null,
+      "candidate_blob": "ab752294ec08a8d9bc0911b9377f77267d2b4844",
+      "hunks": 1,
+      "exact_reconstruction": true
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "before_blob": "23f3fb950b737fb665c900f6e6dbb05aab091589",
+      "candidate_blob": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+      "hunks": 1,
+      "exact_reconstruction": true
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "before_blob": null,
+      "candidate_blob": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+      "hunks": 1,
+      "exact_reconstruction": true
+    }
+  ],
+  "files_count": 11,
+  "hunks": 13,
+  "additions": 8,
+  "replacements": 3,
+  "all_client_test_only": true,
+  "method": "Exact original context with no offsets/fuzz; reconstruct all candidate bytes from the bound original files, including eight new files. All remote candidate Git hashes, bytes and SHA256 were independently verified against this manifest.",
+  "source_review": {
+    "original_native_calls_args_results_exceptions_preserved": true,
+    "original_scheduler_and_each_byte_array_forwarded": true,
+    "original_guard_movement_geometry_and_bounds_unchanged": true,
+    "terminal_report_guard_prevents_second_snapshot": true,
+    "held_controller_door_initialized_nonnull": true,
+    "output_cap_bytes": 131072,
+    "context_limit": 16,
+    "first_event_limit": 16,
+    "last_event_limit": 80,
+    "no_zero_vehicle_noop_event_flood": true,
+    "separate_dedicated_property_and_modern_smoke_required": true,
+    "pinned_mtr_version": "4.1.0-beta.2"
+  },
+  "limits": [
+    "Static source review, not compilation or native runtime qualification.",
+    "Actual loaded hooks and observer enablement must be checked in the new original runtime.",
+    "Actor identity scope, finite retention and racing scalar observations remain as explicitly documented by the helper and independent reviews.",
+    "No original native rejection or rider-clear cause is inferred."
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "line": 9484,
+    "text": "2026-12-04T13:19:02.7610162Z [13:19:02] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3632ms or 72 ticks behind"
+  },
+  {
+    "line": 9497,
+    "text": "2026-12-04T13:22:14.1580520Z [13:22:14] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 176441ms or 3528 ticks behind"
+  },
+  {
+    "line": 9519,
+    "text": "2026-12-04T13:27:25.3580867Z [13:27:25] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 296229ms or 5924 ticks behind"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_9e_reader_archive_retention_derivative",
+  "ready": false,
+  "before": {
+    "git_blob": "e6d7c5f473c12049b597e048caf75a1c948d11d5",
+    "size_bytes": 28643,
+    "sha256": "3d4faab6d84eb9d6e5b5db1536d2ad99e7ef03a9f5214eb05b33a37f4672c68b"
+  },
+  "after": {
+    "size_bytes": 28770,
+    "sha256": "65a732e70ada759796c2edf76df697ded4da530fdad0ca0cb2273171d87acbbb",
+    "git_blob": "567681f42f2a3fe55699fd41f90b39c70ce0d311"
+  },
+  "edits": [
+    {
+      "before": "download_original(WORK / \"original.zip\")",
+      "after": "download_original(OUT / \"original.zip\")"
+    },
+    {
+      "before": "inspect_zip(WORK / \"original.zip\", destination)",
+      "after": "inspect_zip(OUT / \"original.zip\", destination)"
+    },
+    {
+      "before": "                         \"original_zip\": zip_identity, \"members\": members, \"all_member_crcs_checked\": True,",
+      "after": "                         \"original_zip\": zip_identity, \"original_zip_retained_in_inspection_artifact\": \"original.zip\",\n                         \"members\": members, \"all_member_crcs_checked\": True,"
+    },
+    {
+      "before": "\"Full ZIP and PNG bodies remain in the original artifact and are not duplicated into portable output.\"",
+      "after": "\"Complete original ZIP is also retained in this inspection artifact; ZIP and PNG bodies are not emitted in portable log frames.\""
+    },
+    {
+      "before": "      - name: Retain original text evidence and inspection receipts",
+      "after": "      - name: Retain complete original ZIP, text evidence and inspection receipts"
+    }
+  ],
+  "inverse_exact": true,
+  "scope": [
+    "Only the already-authorized single downloaded original ZIP moves from temporary work to the existing always-upload output directory. It is extracted from that exact retained path.",
+    "The download function, authentication/redirect logic, exact original ZIP identity checks, ZIP/member caps, full-member CRC/hash checks, verifier invocation, source proof, report limit2000000B, collector8MiB, portable4MiB, frame schema, report/status handling and native runtime are byte-unchanged.",
+    "The summary records the retained original.zip path, and the summary scope/upload-step label truthfully describes the complete-archive custody.",
+    "No original ZIP or PNG binary is added to portable log frames. Always-upload path/retention90days/action pin remain byte-unchanged.",
+    "All future terminal conclusion/artifact fields remain null; no original request, helper commit/ref or workflow run has occurred.",
+    "This derivative does not change the prior executed6a reader or its recorded scope."
+  ],
+  "original_zip_requests": 0,
+  "original_log_requests": 0,
+  "ref_changes": 0,
+  "native_acceptance_granted": false
+}

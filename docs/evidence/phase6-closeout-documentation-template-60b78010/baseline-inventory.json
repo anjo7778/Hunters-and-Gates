@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "state": "UNPUBLISHED_DRAFT",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "baseline_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "baseline_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "target_file_count": 5,
+  "files": [
+    {
+      "path": "README.md",
+      "role": "exact documentation baseline",
+      "bytes": 13705,
+      "sha256": "f8f811d08561c3eae9cc5823e4ad05676a43e73d1a0789d4b305f4a1510cd5d1",
+      "git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6"
+    },
+    {
+      "path": "WORK_CONTINUATION.md",
+      "role": "exact documentation baseline",
+      "bytes": 37253,
+      "sha256": "ca0b9d29aae442ab7087a01fc2e72353ed261b8cc7b342752aed71f520f87aa4",
+      "git_blob": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372"
+    },
+    {
+      "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+      "role": "exact documentation baseline",
+      "bytes": 40666,
+      "sha256": "aca43a3b627d0893cc0c41208eb2a5af7acb93ee16083661f051897f4a186f9f",
+      "git_blob": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "role": "exact documentation baseline",
+      "bytes": 127506,
+      "sha256": "a795155c40a0c70fe62054b0b8b4d0fc329ff4531640028ebd71413c9fea5b4e",
+      "git_blob": "6e7d643ee068408c946b20851e72026d25ee1adb"
+    },
+    {
+      "path": "docs/RELEASING.md",
+      "role": "exact documentation baseline",
+      "bytes": 9232,
+      "sha256": "a7953453572147c8a643c43fd67c00f44a40a6131aacde1eb7ce826edab392b4",
+      "git_blob": "58bece9764390f16fbf90263f717adcb541d5299"
+    },
+    {
+      "path": "docs/PACK_RUNTIME_DELIVERY.md",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 4070,
+      "sha256": "67a231c2ce7d69ead9d8287e67183cc1497d2d3cedcfc9e088fae698e5d55091",
+      "git_blob": "3e751fb4597248d1356fac7386f79e565f310279"
+    },
+    {
+      "path": "docs/PHASE6_COMPLETION_ACCEPTANCE.md",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 39007,
+      "sha256": "7f568796e20363bd60a0eb3e9701afbbac9e6ad0e418f460e237fe67c24784d2",
+      "git_blob": "2a1c131c16df349e8dde447c8a12d14b80ec3ecd"
+    },
+    {
+      "path": "docs/PHASE6_ARTIFACTS_AND_RUNESTONES.md",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 7960,
+      "sha256": "5031490e0db273675488d6d77b2e30f37ed1b36f4f83d248cb1fb8813ce8d2fa",
+      "git_blob": "c7254f2ec38adb2ed4f7e1d01965c16cb85e3336"
+    },
+    {
+      "path": "docs/PHASE6_ECONOMY_AND_DISCOVERY.md",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 9924,
+      "sha256": "3513489aa39b0b7eabdc3e8f40c99d753dc0012d934f6984509fab9e619b8a8a",
+      "git_blob": "a6e9bc1412f8baa43d3912df56b93352cb92a123"
+    },
+    {
+      "path": "manifest.json",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 1236,
+      "sha256": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f",
+      "git_blob": "d94f8a243f0aac7908213597e0fe888dfcebd6e0"
+    },
+    {
+      "path": "pack.lock.json",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 5864,
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 252,
+      "sha256": "3ccbfd30aadf46abe15a4c15209085be647192982d04b99082aaaee23173d526",
+      "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397"
+    },
+    {
+      "path": "addon/src/main/resources/data/huntersgates/equipment/catalog.json",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 836599,
+      "sha256": "bd1a95b946cae0c0b331889126a57e8a0877721929f520e21c0eaa6fdf493fb1",
+      "git_blob": "6e9b9ad44cf2a1077db2c820bc42c9c1574219ce"
+    },
+    {
+      "path": "tools/publish_power_release.py",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 36598,
+      "sha256": "9667efc609f9d7face54287c080cc3458a28b59c4c0b9fd148b2d91a7f57b49c",
+      "git_blob": "593ef578c0d444dbd994600b6351d3a2efffde76"
+    },
+    {
+      "path": "tools/packlib.py",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 36561,
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    {
+      "path": "tools/patch_automobility.py",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 2059,
+      "sha256": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b",
+      "git_blob": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": ".github/workflows/city-client.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 7185,
+      "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9",
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/wukong-staff-port.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 7715,
+      "sha256": "461937b66b1dac0780e3efd754816191bc8d9625cdb5837ee1791565d18b12e8",
+      "git_blob": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+    },
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 2311,
+      "sha256": "50d92c98a441e9418e9567a4221d78320f28918e000fe357965ad8f516a6304e",
+      "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374"
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 6967,
+      "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+      "git_blob": "124576414498e24cf13942f2387e35ca65e62f61"
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 1592,
+      "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+      "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 3293,
+      "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+      "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 2769,
+      "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+      "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 17435,
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "role": "read-only contract reference; no proposed edit",
+      "bytes": 3442,
+      "sha256": "4258cb4eec94423a06e23d06f2769d4bda19d9ce07b8be7322dafc23658a30db",
+      "git_blob": "25074473744e00f55d64fafc54136238db8408f6"
+    }
+  ],
+  "active_definition_at_baseline": {
+    "pack": "0.6.0-alpha.1",
+    "lock_schema": 2,
+    "curseforge": 10,
+    "external": 0,
+    "first_party": 1,
+    "overrides": 6
+  },
+  "catalogue_precision": {
+    "artifact_and_runestone_target_entries": 225,
+    "target_composition": {
+      "artifacts": 60,
+      "ordinary_skill_runestones": 100,
+      "ordinary_equipment_runestones": 50,
+      "exceptional_runestones": 15
+    },
+    "equipment_catalogue_rows_at_baseline": 362,
+    "target_count_is_not_all_catalogue_rows_or_manual_playtest_count": true
+  },
+  "no_current_acceptance_claim": true
+}

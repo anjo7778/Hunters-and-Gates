@@ -1,0 +1,55 @@
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java
+@@ -145,13 +145,17 @@
+         long firstAltarGeometryRecovery=-1;
+         boolean waitingForAltarGeometry;
+         enum Phase0Wait { MISSING_CORE_LOT, EMPTY_SCOPED_PORTAL_QUERY, BOUNDED_PARTY_MOVEMENT_PENDING }
++        record Phase0PortalQuery(boolean nativeExitAnchorUsed,
++            double minX,double minY,double minZ,double maxX,double maxY,double maxZ){}
+         record Phase0Observation(long homeGameTime,int raidBodyTick,
+             double bodyX,double bodyY,double bodyZ,double playerX,double playerY,double playerZ,
+-            double originalDropX,double originalDropY,double originalDropZ,int scopedPortalCount,long corePickupTick){}
++            double originalDropX,double originalDropY,double originalDropZ,int scopedPortalCount,long corePickupTick,
++            boolean portalQueryEvaluated,Phase0PortalQuery portalQuery){}
+         final long[] phase0WaitCounts=new long[Phase0Wait.values().length];
+         final Phase0Observation[] phase0FirstWait=new Phase0Observation[Phase0Wait.values().length];
+         final Phase0Observation[] phase0LastWait=new Phase0Observation[Phase0Wait.values().length];
+         int phase0LastPortalCount=-1;
++        Phase0PortalQuery phase0LastPortalQuery;
+         boolean phase0TerminalLogged;
+         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
+@@ -605,10 +609,12 @@
+             // Cache only an already-evaluated false-return branch. These scalar
+             // reads do not revalidate authority or request a native entity tick.
+             int index=wait.ordinal();phase0WaitCounts[index]++;
++            // A missing-core return precedes the query; never attach stale bounds.
++            var query=portalCount<0?null:phase0LastPortalQuery;
+             var observed=new Phase0Observation(now,raidBody.tickCount,
+                 raidBody.getX(),raidBody.getY(),raidBody.getZ(),
+                 hunter.player.getX(),hunter.player.getY(),hunter.player.getZ(),
+-                drop.getX(),drop.getY(),drop.getZ(),portalCount,corePickupTick);
++                drop.getX(),drop.getY(),drop.getZ(),portalCount,corePickupTick,query!=null,query);
+             if(phase0FirstWait[index]==null)phase0FirstWait[index]=observed;
+             phase0LastWait[index]=observed;
+         }
+@@ -691,8 +697,18 @@
+                     &&!UniqueAegisLedger.get(server).issued(),
+                     "The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease");
+                 if(corePickupTick==0)corePickupTick=home.getGameTime();
+-                var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,hunter.player.getBoundingBox().inflate(192),
++                // Native completion owns the stored return exit, while the
++                // participant can still be in the distant original boss room.
++                // Translate the same query box; never expand its extent or load it.
++                var portalBounds=hunter.player.getBoundingBox();
++                var nativeExit=instance.dimension().equals(dungeon.dimension())?instance.exit().orElse(null):null;
++                if(nativeExit!=null)
++                    portalBounds=portalBounds.move(Vec3.atBottomCenterOf(nativeExit).subtract(hunter.player.position()));
++                var queryBounds=portalBounds.inflate(192);
++                var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,queryBounds,
+                     value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString()));
++                phase0LastPortalQuery=new Phase0PortalQuery(nativeExit!=null,
++                    queryBounds.minX,queryBounds.minY,queryBounds.minZ,queryBounds.maxX,queryBounds.maxY,queryBounds.maxZ);
+                 phase0LastPortalCount=portals.size();
+                 if(portals.isEmpty()){
+                     observePhase0Wait(Phase0Wait.EMPTY_SCOPED_PORTAL_QUERY,now,drop,phase0LastPortalCount);return false;

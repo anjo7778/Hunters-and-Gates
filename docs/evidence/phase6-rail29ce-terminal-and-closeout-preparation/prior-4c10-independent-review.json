@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "independent_evidence_only_rail29ce_launch_checkpoint_review",
+  "verdict": "CLEAR",
+  "reviewer": "phase6_ci_audit",
+  "commit": "4c10bf382582f5bb125d94b0dc444328b95e34c3",
+  "tree": "d088c83ab7e2871799cf130a691f0274c2f91d7a",
+  "parent": "d801d483dceb9abdab8724b65af404b5c1e47a65",
+  "base_tree": "83aa5777696fde7340e5d48f3911df3b3edc68fd",
+  "base_leaves": 7081,
+  "candidate_leaves": 7134,
+  "added": 53,
+  "replaced": 0,
+  "removed": 0,
+  "base_git_trees_reencoded": 896,
+  "candidate_git_trees_reencoded": 899,
+  "plan_sha256": "e9ae77136cef587b887febd709bbd109e903e14a77b10d77eb962aaabbba2867",
+  "planned_inventory_sha1": "8033812650217e9cc37166a6aba74ca99a89a272",
+  "new_paths_only_docs_evidence": true,
+  "base_workflow_count": 19,
+  "reviewed_reporting_blobs": [
+    {
+      "path": "docs/evidence/phase6-rail29ce-launch/README.md",
+      "sha": "7e789ccc56a1d9b08861f96d57684935c828d2f5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail29ce-launch/actual-launch-allocation.json",
+      "sha": "2cef6f0c8030e7078ac89eba9ed47a05f2aed14d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/README-root-launch.md",
+      "sha": "8069fac88b064358570c0937f64e5d8f9d9f8af8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-native-review-0f659e43/README.md",
+      "sha": "3dd083d8922c3ac6654672768955707e2e19f85f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-native-review-0f659e43/independent-native-review.json",
+      "sha": "e7ba7e053d07351755125209b54ebd926d6cdda2"
+    }
+  ],
+  "supplemental_native_bundle": {
+    "map": "e95548f7763b0c1d3db42181cc38c871bdfb7428",
+    "files": 9,
+    "all_exact_candidate_paths_modes_types_and_shas_match": true
+  },
+  "launch_identity": {
+    "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+    "tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+    "sole_parent": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+    "run": 47323049240,
+    "job": 145007136142,
+    "attempt": 1,
+    "event": "push",
+    "snapshot_utc": "2026-12-04 11:13:55 UTC",
+    "snapshot_meaning": "Original full runtime step7 active; no terminal gameplay/strict/artifact claim."
+  },
+  "reporting_findings": [
+    "Index source/run/job/attempt/branch/workflow match the separately and independently verified actual launch allocation; source closure contains52 exact29ce files.",
+    "Canonical integration60b remains19 successful and2 failed required jobs; site7b's three strict results remain a separate component success. No new integration qualification or release/activation is claimed.",
+    "Final observer descriptions bind c7ab/69ee/7243/a5ba, preserve once-only actual calls and original short-circuit/exception semantics, and distinguish finite separate guide retention from the unchanged16/80 protocol limits and128KiB total.",
+    "The cached latest nonnull body is explicitly an older observed row with its own time/phase, not a fresh body sample at a later bodyless invalidation.",
+    "Original0f compound refusal, server disembark and actual Exit/native clear remain established; the false grouped operand, actual closing deadline and precise path slowdown remain unobserved.",
+    "The nominal[1000,5800) interval is explicitly conditioned on automatic unblocked10000ms native dwell and attributed to the preserved pinned-method review. It is not presented as a measured guard-time deadline, universal duration or sole cause.",
+    "Main86b, activealpha1 and pendingalpha2/final qualification/activation/released-pack acceptance boundaries remain explicit."
+  ],
+  "method": [
+    "Fetched actual candidate commit and complete nontruncated candidate tree independently; reused the immutable complete d801 API tree already independently verified for the exact sole parent.",
+    "Reencoded all896 base and899 candidate Git tree objects, including byte ordering, modes, raw SHA-1 IDs and Git object headers. Every subtree/root matched.",
+    "Compared all7081 prior leaves exactly and all53 documentation/evidence additions against the prepared plan; reproduced its complete7134-leaf inventory digest.",
+    "Git-hash verified and read the selected reporting blobs; independently fetched/hashed the9-file native supplement map and matched every mapped candidate entry."
+  ],
+  "limits": [
+    "Evidence-only full-tree and reporting review. No source/ref/index/workflow/rerun mutation and no native execution.",
+    "Live29ce terminal originals were not requested for this review; its sole retrieval owner remains phase6_ci_audit.",
+    "Supplemental native source/timing analysis remains attributed to its author and pinned artifacts; this checkpoint review does not manufacture a new guard operand, previous-run cause, or gameplay pass.",
+    "Existing static source/wrapper/full-tree reviews and synthetic sizing controls remain distinct from future native compilation/injection and original strict qualification."
+  ]
+}

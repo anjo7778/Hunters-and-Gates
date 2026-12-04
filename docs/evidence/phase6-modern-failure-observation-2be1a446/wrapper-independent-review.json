@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_original_job_wrapper_review",
+  "base_source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "canonical_workflow": {
+    "bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "workflow": {
+    "bytes": 7372,
+    "sha256": "4782eba175365269d2bfb391e7bad392fb813b73d50769470211393f15765767",
+    "git_blob": "9eb1071bbdf16ae9daa331de6756179ec0ba4454"
+  },
+  "canonical_job": {
+    "bytes": 7058,
+    "sha256": "440ebc5b01a009f7726b9ab15996b1c9aa40fbee94237bcfe71e40ea5f3dc790",
+    "git_blob": "0b71737b02179c92f2bdd22acaff997a67652e32"
+  },
+  "finding": "No material issue found",
+  "exact_original_body_occurrences_in_canonical": 1,
+  "allowed_job_delta": [
+    "exact diagnostic event/ref condition",
+    "checkout exact github.sha"
+  ],
+  "unchanged": [
+    "Every original step and command",
+    "Every timeout, assertion and case selection",
+    "Action pins, permissions and always-run original collectors",
+    "No publisher or additional native job"
+  ],
+  "validation": {
+    "yaml_parsed": true,
+    "bash_syntax_blocks": 6,
+    "embedded_python_AST": 1
+  },
+  "limitations": [
+    "Static workflow verification only; source patches and final commit/tree/launch reviewed separately.",
+    "No native execution or acceptance claim."
+  ]
+}

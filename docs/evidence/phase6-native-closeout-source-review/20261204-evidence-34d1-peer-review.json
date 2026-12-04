@@ -1,0 +1,668 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_evidence_tree_review",
+  "commit": "34d1eadd06422ad026cd09187b734101e5243537",
+  "tree": "ac34ab9203b2c4855054eda317c0c0c0542971c5",
+  "ordered_parents": [
+    "89da9ed2f72c58e3ecd8f0bf4b0b308401f4ef74"
+  ],
+  "base_tree": "6991c16e1974aa1370e4e768e74a94c9334a8082",
+  "base_leaf_count": 6388,
+  "candidate_leaf_count": 6496,
+  "preserved_base_leaves": 6388,
+  "changed": [],
+  "removed": [],
+  "additions": [
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a758b572279f1e9264a3279c77374f3d477f018"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c34e07a35396f226d69695d33a14ce4765717019"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1526e6d6ba23ce48af8b4f9aad9418a6314e1802"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/incremental.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "474d2d1b8ecb5eec7247e9752fe0ebcae443618e"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/original-journey-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74058f6f0d8d22d1483e6a5e653a97da763b1414"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/original-journey-tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c56efc24f0027569245dae26f0f640fa13f82dd6"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/parent-source-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf8baf1df855c257a931bf6a6ef8532f3906462e"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/peer-combined-wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecea29ab9d87729b997509dc8eed716f6606183c"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/peer-method-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b6607d9856e84fb7dff9375b661b25ecf885d13"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3361c0004fe7035a180842bfb24a767f8d50066e"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/source-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8fbe253c84dbf6056aea2d104502c6901bcd2320"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "843571367d78bcf5e541823a64d42916f833130f"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/source-tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b045bfe9dd40652f0779c9766a23dc72981db0e7"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/terminal-original-source-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13293deba904d5e8ed0f266183c758ef2ebe2d2e"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/wrapper-author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3618416ab2e06c7eab48665f19e6fe5325f16c5"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/wrapper.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0488b79c41aa8b872cf052fe9c6147764f15e9e"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdf198b9df4ec2e8575d1b082cca80fb1b756a27"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "712c3792502b66d8d76795b2d5983ab151f5bd5b"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/original-log-request.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02abb456b8507f309f96d5b882fbf93723269736"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fedf8a0fdb02659b3afd021056363193b4185768"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edaca0255381fc7bf1dddbb81f1349b8ff3568fc"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d1f6af5f360f19ca04e468b3ec0d2547cb6cd7b"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7a8ad1313f7465917093f2af3805d5638a597b8"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-weapon-funds-observations.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfbb158ba1f9919049013c87812ed713259159fc"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9b54a648dfa085c0129ca4812f239185900d693"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80bb4db5e53fb498cc4f6725f546747b0f9e7423"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/raw-byte-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e36516b7721321965fef0e9922937b8f5239d51d"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b0c1df73090c8a91c6cc04bae832b6a31081c26"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0a857ece6ae987cb5aaf119186bbb5025444f07"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/terminal-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4e85f4f56de9f3e53aa930f38bf4b1f1550123f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed4bc0cc96a238ae88f74dbdc4c6ab0135ffd9b0"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/archive-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35edc308a62959f3e66ddb827f09b4829532eec9"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/artifact-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d71291c094c3a5f14fbc1fe72a8f74f4a2d7db1"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/audit_native_receipts.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bae8c95ceac7532b4d537bf2bbd020455be75f0"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/collection-original-job-lines.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a885adee4d226b15b61eb9a5043a24b4c72771a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/collection-original-payload.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "913b7c2377b3cea29d54fa6ab37edd4e6a7e5481"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "419e882d2991b5dde3c0f34bc77f63efe4310cc3"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/original-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7ed7d916ef0c138c0ce58a7dee677057b080adf"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9c5f73fb597a9a32d8e57005ebd49589677271d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85c12caedb78a1ed3ab9875b8cd9160f5249f0b1"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2861b932ebce3c144425359640996bdefcfdd029"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3ad34f3859d5f6c3eb0967c0c27d1259e1f84a2"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/gametest-results.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d3e9f5d049f3c3532268e44b278c905b936f1de"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/diagnostics.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd6c78fcb7446742ee3ba5f25c5fc8e17a1bd6e9"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "677cb7a9354d201cc5060f1eae339cb75c036576"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/fresh-world.marker",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e97523d4cd88e5d6c32a45bd49bb6a040ac9bd2b"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/latest.scrubbed.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "723cac6fcfab0464fe4f9e90a8eafd90efa13392"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f36b07afa543b4e01f59c97142fe4430c20545f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f68ee5061e6448c618b949752143ccda45a1d94"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/qualification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7c32b3f10cbc5161d04cb0aad9a307a7f0fe54a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/pre-run-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88d3eb816f7bf766458bf94aaec14fc18427aceb"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4958b51fedaa4754e7a1e87475e9c2ff1589d74"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/strict-original-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8b94847b94b5c8949fd65cc2c16b0dcb5dc9e5e"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/strict-windows-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c316f6d0c7ffc887269a2cfcb7ce96c10a1305d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/terminal-job-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3c301336ca31963eb38ea130b6adb1f625d3b7a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/NativeAegisDiscovery.class",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "819cc2d25d02f0f85470e8501086e67d1e003670"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/NpcAegisEscrow.class",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1ff0b3ff46072f1d3da44110477a6153fe3f9aa"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "696a66c96fa2d2e1e2d8a8d76c7595f7ccfe4f51"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3994c824f268941376ab397b1342fbc1204d7c5c"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f3b6855a8311a5ed73adf61dcc2b17367f401b0"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/ci-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2285cc8ec2e7efec2c0c15b59bd440e280285b07"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/client-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9357972e9a2f9451f40fcc181943036d6efe2a11"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/compiled-artifact-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8acb5ca767c291694c02b815d021c186f8064c12"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/current-pr206-terminal-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "225f43683a513a850f7286b22ab670951e9d2ecf"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/injection-target-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef00225935b7b6393fa9346e409605cc9757e63f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/original-addon-release.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb7440bdfe16b5bed250acdcd43de8bb99513136"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/original-failure-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7333d47e75647d21f20fc6eae98e78fdb4b38359"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/production-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f01614a9880a96bf652a119a8e2b418453d64ac"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/pure_class_reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e394f0155976d5835fb99c32f4ada053394c399"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6d83cae938ebd059bc42f8c1a6cc3ec50b7ee59"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bc5fffb8fa7d0011b1b4054b21eecfd7708f314"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/verify_injection_targets.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e330243ca4c56c44edfc6306be5291d948c21d7"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/wrapper-author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7988e255387f69953eca5ec865b2409b99a78cc"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/wrapper-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d9ca08ae7f305d5188ac8377a937b70e516de49"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/wrapper.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb39eb92818827b8615fb21a833be30658123ce5"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8eb593fac9745952987f99a7bfb2bd0a5b36619b"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/added-evidence-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb70d566d67898213c9986a77bdd310b23da8f55"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/endpoint-full-tree-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5643b0d1e53aa4077edf5bfff9fe3bb21156183"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/endpoint-original-allocation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d690d0bb8470a87a34ac0797d451d01073ffb61f"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/modern-aeef-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80cf426f4e01bcb8656f97d78e20446f1f8d9826"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/modern-aeef-tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cfbe783effa175c36c8eecbcd64a7f74d94d316"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/npc-46e-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "781b6e196950c0aec2397816e7481c3bdcbd6ffa"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/npc-46e-tree-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e572086230a072ffddee01fb0cf35e6f5fcae9da"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/prior-air-profiler-applicability.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80856855f5d26c7a32bb6ad165f7ca8281d50851"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/prior-checkpoint-full-tree-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "debfdb1897516e6608c4494470da5fa9ad7eb1a3"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a466457aeb98cb2bc67c701686799484ebf46fea"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-checkpoint-20261204T0811Z/terminal-original-source-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13293deba904d5e8ed0f266183c758ef2ebe2d2e"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62954fd4134988ea6f669e54698dd10f4754f57c"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "953156d5d1a4f94505888e51fc1af73d902f6910"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/charter-endpoints.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c08ff86298107551ad1b081bbe7054be8d4d2b9"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/checkout-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0959402bf3f8d18ac8220cce182d6ec8a5d5b910"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/client-diagnostic.original.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc45211dd9abdafcd5629899a8d09914b1db79ac"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/derived-charter-endpoints.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4008681065e326909cd516ec936f884b5c4a416"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/derived-step-timeline.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a28cedcece782722e6257e2e94606ba8309df46"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/failure-and-partial-leg-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc40e8671a5a79efc7cb584436225ed49536cd1d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/hosted-job.original.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1e8952974bd2705e1acf68ccef84fbed4a7aa48"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/independent-strict-replay.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4c33c566b74cdbec7da54a8914225deeaa83199"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/international_train_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c02e516104677eb0f56dd8b9b9e8444ad5982ae"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09a0e6b02b00d9b3ab5f6c7c7734e0963f7f200a"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/metro_transfer_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19043ec95d469c60f7f63746458f4a5da54581b4"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/metro_transfer_leg2_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23c7fa23030f148408da2d91438d888391bce3a5"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/passenger_flight_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a39022175aea4845a473129fb52f754d81cf15e"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0739c2aa81fb726c7e31be147c295e037801aa75"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/result.original.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "258d36650a992e46ddca6613cadcb190460e5bc2"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/return_train_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbdf0e76270cfc3523790f71956105764d47d7a4"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "914e0362e53431cf8dca76f9a9b9081b43782367"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/terminal-api-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9492d7012cda4775f58d5c8b6ca9e82bcfcc858d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/watchdog.original.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e3fa16d797a0babe63d6c37d01dcc1a411f2148"
+    }
+  ],
+  "all_additions_docs_evidence_regular_blobs": true,
+  "all_29_owned_journey_and_endpoint_review_files_match_actual_uploads": true,
+  "scope": "Complete nontruncated immutable Git trees compared by path/mode/type/blob, plus exact owned uploaded evidence bindings; no source/ref/native/runtime mutation and no new qualification verdict."
+}

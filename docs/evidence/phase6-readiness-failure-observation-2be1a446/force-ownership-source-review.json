@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "scope": "Read-only source review of a possible shared forced-chunk ownership mechanism; no observed removal or repair claim",
+  "source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "findings": {
+    "native_force_api": "setChunkForced maintains one boolean/set/ticket per coordinate; it has no caller lease count",
+    "authored_batches": {
+      "roadside": "huntersgates_native_transport_recovery",
+      "ready_residence": "huntersgates_citylife_ready_views",
+      "hidden_residence": "huntersgates_citylife_hidden_views",
+      "commute_shared_helper": "huntersgates_citylife_ready_passengers"
+    },
+    "same_batch_sharing_partner_identified": false,
+    "native_batch_runner": "Groups by batchName with partition cap50; waits for whole current tracker, runs batch-finished handling, clears all forced chunks, then starts next batch",
+    "recovery_fixture_other_callers": "Three incident tests use separate private/public/freight batches and close their recovery fixture before helper.succeed",
+    "readiness_failure_operands_and_force_removal_unrecorded": true
+  },
+  "derived_hidden_residence_geometry": {
+    "original_XML_structure_origin": [
+      -10817995,
+      -60,
+      11438558
+    ],
+    "origin_binding": "JUnitLikeTestReporter uses GameTestInfo.getStructureBlockPos; helper.absolutePos(ZERO) returns that origin",
+    "apartment_min": [
+      102928,
+      80,
+      385696
+    ],
+    "apartment_max_xz": [
+      102959,
+      385727
+    ],
+    "candidate_forced_chunk_x": [
+      6432,
+      6435
+    ],
+    "candidate_forced_chunk_z": [
+      24105,
+      24108
+    ],
+    "candidate_chunk_count": 16,
+    "actual_owned_forced_list": "Not recorded by the original; original helper adds only coordinates not already forced"
+  },
+  "roadside_geometry": {
+    "original_planner_seed": 23,
+    "original_planner_origin": [
+      805376,
+      800000
+    ],
+    "actual_road_garage_chunk_set": "Computed by existing native fixture/planners; not measured in the failed XML. No Java execution used in this source review."
+  },
+  "native_source_archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+  "additional_source_bindings": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportWorldEventGameTests.java",
+      "git_blob": "43eea4d22e1c38c1d09eec4aea498b1c21af8d75",
+      "sha256": "ee2264f2c0b67cb4a51f6326dc699553c5d19b392a2d87c8ae98720771f87a88"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCityLifeGameTests.java",
+      "git_blob": "674aa397e34f6407005b1532261f45eb2efd4187",
+      "sha256": "2f366794c942b42e57f71be825c92b47cd0dc0a5ec5dc83d00310d77aef1beaa"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/FacilityKind.java",
+      "git_blob": "8628f36690469aacca1c2cef28fdeb72ebd29eea",
+      "sha256": "f5d0ba57777907160ee7182a714177a3a7d5255bcc7d300f3cc686def8de8621"
+    }
+  ],
+  "native_bindings": [
+    {
+      "member": "net/minecraft/gametest/framework/GameTestRunner.java",
+      "sha256": "abfbaad0ff667c8ac8fd30d13ce37bc9708040637ba4a5b4db2fa9e47229538a",
+      "size": 10080
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestBatchFactory.java",
+      "sha256": "b5ed35759d7d303aeb8b73ef2bdec48c0ca40552b314a561c81f40cd6b6ea1c7",
+      "size": 3023
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestInfo.java",
+      "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57",
+      "size": 12018
+    },
+    {
+      "member": "net/minecraft/gametest/framework/JUnitLikeTestReporter.java",
+      "sha256": "1ba97b06d42e4836ac482610088d270e975aece03fc18887aec63c7f5605c963",
+      "size": 3331
+    }
+  ],
+  "limits": [
+    "Distinct authored batch labels do not prove an unrelated actor never removed a ticket.",
+    "No original force-removal callback or first-false chunk state exists in this artifact.",
+    "No fixture ownership or native deadline change is proposed from this hypothesis."
+  ]
+}

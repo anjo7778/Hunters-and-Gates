@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "root_original_site7b_byte_review",
+  "source": "7b06c002d5c58b86a392e5690a9ce023ad25b698",
+  "tree": "75febf197d7a810dff502ba044a172e13a7b6c37",
+  "run": 47316082727,
+  "job": 144983370533,
+  "handoff_blob": "7f89121bf014ecf8795245321d11ec4bd3c74aa5",
+  "elements_blob": "265fc81a638a31b37fdadbdcf0e03562777e19af",
+  "files": 25,
+  "bytes": 1125199,
+  "all_file_size_sha256_git_hashes_match": true,
+  "lossless_streams": [
+    {
+      "file": "original-result.json.gz",
+      "size_bytes": 1939719,
+      "sha256": "e374404f4fcac75342c0b783e38267a11bd16346c1b244e392b370692b4207a8",
+      "git_blob": "60abffed436cf605b7078d2639d57fa1106b24f6",
+      "exact_original_bytes_equal": true
+    },
+    {
+      "file": "original-appearance.json.gz",
+      "size_bytes": 56725,
+      "sha256": "45f1597c1aedfc70fb04bacb04f949813650126bb0b5179d14ed4d29b9cd6d59",
+      "git_blob": "b925a324d07f7f37f84330df2f674e8f2762398d",
+      "exact_original_bytes_equal": true
+    },
+    {
+      "file": "original-diagnostic.log.txt.gz",
+      "size_bytes": 261664,
+      "sha256": "ae24e97a5d9951b9f8b7de04384adc7c436d6135e69e8afdd0e6f7cbe6d78703",
+      "git_blob": "261598693b33d86c8ad8f2a8467bb89545188191",
+      "exact_original_bytes_equal": true
+    },
+    {
+      "file": "original-hosted-job.log.txt.gz",
+      "size_bytes": 2343549,
+      "sha256": "b05accc70c595e153b65223dce74b2c160577f9f9bb5d19c3b78e38cd3554e1e",
+      "git_blob": "1b0806569defcfb8ac214129485abf37007df018",
+      "exact_original_bytes_equal": true
+    }
+  ],
+  "all_original_line_excerpts_byte_equal": true,
+  "original_zip": {
+    "size_bytes": 113363806,
+    "sha256": "b04c394c861b143e333ef156c8dbe5961687abeb39bf817dd8bcb2451514986a",
+    "git_blob": "707ab2ec5e9e359c09105cf78b16c61796501760",
+    "all_700_member_crcs_valid": true,
+    "original_report_logs_appearance_and_three_selected_png_bytes_equal": true
+  },
+  "runtime": {
+    "status": "passed",
+    "checks": 5687,
+    "captures": 653
+  },
+  "unchanged_owner_replays": [
+    {
+      "module": "verify_client_smoke",
+      "status": "passed"
+    },
+    {
+      "module": "verify_phase2_appearance",
+      "status": "passed"
+    },
+    {
+      "module": "verify_history_client",
+      "status": "passed"
+    }
+  ],
+  "scope": "Independent root byte/CRC/original-decoding/excerpt/member check. The assigned client owner replayed all three unchanged strict APIs. No original retrieval repeated, native run, fixture mutation, or unrecorded selected-site/rejected-lease scalar inference."
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "Independent narrow final21 bounded gzip ceiling/integration review",
+  "status": "CLEAR_STATIC_ONE_LINE_DELTA",
+  "baseline": {
+    "size_bytes": 4393,
+    "sha256": "fe7f35662ee88f30aba89cae688bfe8dd74c46f055dca4d4d1be2c5905e69edd",
+    "git_blob": "efdcf9067d386f87d95fd6b7ca294607a036dcf8"
+  },
+  "candidate": {
+    "size_bytes": 4394,
+    "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+    "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+  },
+  "exact_delta": "Only MAX_ORIGINAL changes from 8 * 1024 * 1024 to 32 * 1024 * 1024. Reversing that one line reproduces the complete reviewed baseline byte-for-byte.",
+  "preserved": [
+    "Pinned pako source size/SHA256/Git check before CommonJS evaluation",
+    "4MiB compressed maximum",
+    "Exact expected original-size allocation",
+    "32KiB output chunks and before-copy remaining-size check",
+    "One method8 FLG0 gzip member",
+    "Complete raw-DEFLATE input consumption",
+    "CRC32 and ISIZE",
+    "Independent full original SHA256 and Git blob"
+  ],
+  "integration": {
+    "writer_git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+    "gzip_original_profile": "gzip.GzipFile(filename='', mode='wb', compresslevel=9, mtime=0); matches the accepted FLG0 single-member profile.",
+    "parser_contract": "Pass the independently authenticated frameBytes(frame) and exact frame.header.original object, whose fields are bytes, sha256 and git_blob. Compressed payload identity and expanded original identity remain distinct.",
+    "required_use": "Decode frames sequentially; no retained aggregate decoded-buffer claim. Verify original identity again through the readback parser's verifyGzipOriginal.",
+    "bound_alignment": "Final21 selected/replay text and member-manifest originals are bounded at32MiB; source/inspection/log/XML categories have lower bounds. The4MiB aggregate portable payload limit still bounds each compressed frame. The parser must enforce each category's original limit too."
+  },
+  "limits": [
+    "No original decoded, no repeated controls or new runtime/native acceptance.",
+    "The old8MiB decoder remains unchanged for its existing reader.",
+    "This review does not clear the whole final21 inspector or claim that a compressed hash proves original bytes before decompression."
+  ],
+  "review_method": "Read exact newly fetched immutable bytes, independently recompute both identities, perform exact single-line reversal and inspect all existing validation/allocation boundaries."
+}

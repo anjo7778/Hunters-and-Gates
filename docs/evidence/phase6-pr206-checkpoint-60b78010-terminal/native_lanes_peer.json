@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "Independent narrow review of six-lane summary and limits",
+  "reviewer": "phase6_ci_audit",
+  "files": [
+    {
+      "path": "/dev/shm/phase6-native-60b78010-bundle/README.md",
+      "size": 8389,
+      "sha256": "25da3d20fc38f43b585862921bb068551bb11120f61c0af327cbb002a8fbdb81",
+      "git_blob": "6edf3d878c09ea8eb9c78d20d988588ac0bf3cf6"
+    },
+    {
+      "path": "/dev/shm/phase6-native-60b78010-bundle/qualification-summary.json",
+      "size": 18760,
+      "sha256": "6c7065e99ca5226e8e91628b8ebb354096d4d233703e025aaf2fdd41a102d606",
+      "git_blob": "9f6aa292bc1481260f661c1ee5d2152db272927c"
+    }
+  ],
+  "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "executed_merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "verdict": "No material inconsistency found in the two reviewed documents",
+  "checked": [
+    "Six lanes only; no complete21, publication or activation assertion.",
+    "CORE record counts951/1011/595 and God/NPC1 each are distinct from unique-case counts.",
+    "Original compiled-byte verification true is explicitly separate from local false and unavailable class/JAR reinspection.",
+    "Both restart6/6 summaries keep interrupted native owner/region/world bytes outside compact Git evidence and preserve the exact original artifact manifests.",
+    "Source file counts2933/2934,2967/2968 and2970 are profile-specific and tied to exact60b/d5e tree.",
+    "Actual NPC successful collection counts do not identify prior failed causes; all melee/altar wait/recovery observations are zero.",
+    "Three CORE recovery simulation cycles are not described as elapsed gameplay days.",
+    "CORE one Transport closed full-log request remains explicit, without retry or fabricated log.",
+    "Record source identities match the independent current21 metadata ledger; no old-source pass is promoted."
+  ],
+  "limits": [
+    "Review is of reporting consistency and evidence limits only; reviewer did not redownload, rehash original ZIPs, rerun strict verifiers, inspect images or reproduce the author native evidence checks.",
+    "Original bytes and their independent verification remain the assigned native owner work.",
+    "No source/index/ref or native execution occurred."
+  ]
+}
+

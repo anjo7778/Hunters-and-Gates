@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "reviewer": "phase6_ci_audit",
+  "result": "clear_declared_source_composition_and_canonical_trigger_graph",
+  "base": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "base_leaf_count": 5538,
+  "scope": "Exact19-source proposal against2be plus inherited canonical workflow graph. The final whole tree/parent, added evidence paths and actual new test-merge/executions are not yet reviewed here.",
+  "source_counts": {
+    "paths": 19,
+    "replacements": 11,
+    "additions": 8,
+    "java": 17,
+    "game_test_java": 16,
+    "client_test_java": 1,
+    "game_test_resources": 2,
+    "actual_remote_source_blob_hashes_recomputed": 19
+  },
+  "composition": [
+    {
+      "group": "genuine NPC actual-call observation",
+      "paths": 7,
+      "notes": "Exact3930 helper/7276 fixture and gated wrap methods plus separate test config. Wrappers preserve each actual original call/return/exception; source observations are bounded and close/reset with the fixture. Required hunter_society plus unchanged genuine-NPC property selects activation."
+    },
+    {
+      "group": "landmark observation",
+      "paths": 2,
+      "notes": "Exact7694 helper/8e6 caller; passive admission timestamp plus terminal state only. Existing2300 observations/2400 GameTest/2301 sequence bounds and original guard retained; no generation/clock/work pumping."
+    },
+    {
+      "group": "tournament departure failure observation",
+      "paths": 1,
+      "notes": "Exact4be caller; original compound guard result frozen before bounded retained-body snapshot and reasserted in finally. No new departure/cleanup action."
+    },
+    {
+      "group": "initial God identity/lifecycle observation",
+      "paths": 1,
+      "notes": "Exact5f9; preserves original initial native boss guard and message, records bounded post-predicate identity/lifecycle facts without relaxing native authority."
+    },
+    {
+      "group": "rendered real input and endpoint polling",
+      "paths": 1,
+      "notes": "Exact90abe = reviewed1803 ordinary input plus bounded4-proof endpoint poll plus adjacent actual-floor segment target. Original native rider acknowledgement, admission, paid route/model/car/body, movement/alighting/save-reopen checks and deadlines remain unchanged. No native packets/timers/geometry overwritten."
+    },
+    {
+      "group": "entity-readiness failure observation",
+      "paths": 3,
+      "notes": "Exact367b/3fd3/68c6; pure generic helper, existing180/240 guards/assertions/cleanup in finally. No getChunkNow/load/force mutation or authority repeat."
+    },
+    {
+      "group": "Arsenal and Sans cue failure observations",
+      "paths": 4,
+      "notes": "Exact79fb/d05e/bac3/4503. Original Arsenal cast/cooldown/short-circuited mana/cost and message evaluated once in original order; sole Sans canAffect at originaldelay7. Bounded failures only, original assertions in finally. Cache/channel rereads removed."
+    }
+  ],
+  "isolation_and_compatibility": [
+    "All19 mapped paths are under addon/src/gameTest or addon/src/clientTest. No src/main, production assets, canonical workflows, build, lock/manifest, verifier or package dependencies are in the source delta.",
+    "Test mod TOML preserves its prior configs/dependency and appends one requiredMods=[hunter_society] observation config. Plugin applies only Boolean.getBoolean(huntersgates.npcAegisAcquisition), already set by the canonical dedicated task.",
+    "Canonical build keeps Society compileOnly for compilation while withoutSociety removes runtime jar and Society test holders. New observer helper/mixins are not GameTest holders; requiredMods/property gates avoid their activation in ordinary/absence runs. Actual hosted absence/isolation checks remain required.",
+    "All17 Java packages compared against67 exact base production packages without collision. All31 existing @GameTest annotation blocks in changed files are byte-identical; the seven new Java files add no @GameTest annotations.",
+    "No diagnostic wrapper is included in the19-source mapping. Existing canonical full/native/absence/restored isolation, genuine acquisitions, strict zero-skip receipts, funds retention, rendered strict gates and native staff remain required."
+  ],
+  "canonical_execution_graph": {
+    "root_workflows": 8,
+    "inherited_workflow_files_including_reusable": 12,
+    "required_leaves": 21,
+    "counts": {
+      ".github/workflows/compatibility.yml": 1,
+      ".github/workflows/curios-dependency-audit.yml": 1,
+      ".github/workflows/currency-candidate.yml": 1,
+      ".github/workflows/delivery-smoke.yml": 1,
+      ".github/workflows/history-rules.yml": 1,
+      ".github/workflows/phase6-workshop-preflight.yml": 2,
+      ".github/workflows/phase6-workshop-restart.yml": 2,
+      ".github/workflows/powers.yml": 12
+    },
+    "all19_base_workflow_files_scanned": true,
+    "matching_pr_workflows": 8,
+    "branch_condition": "same-repository integration/phase6-* pull request against main",
+    "required_doc_path": "docs/evidence/phase6-native-closeout-source-review/**",
+    "publisher": "Unchanged push-only release guard; not an executing PR qualification leaf."
+  },
+  "previous_failures": "PR206 exact2be remains18success/3failure. No component diagnostic or static review is promoted to final-source acceptance.",
+  "remaining_final_checks": [
+    "Actual immutable tree must contain exactly these19 source blobs and only approved evidence/document changes elsewhere.",
+    "All canonical workflow/build/production/pin bytes and inherited modes must remain exact2be; sole intended parent and changed closeout-review document must be checked.",
+    "After root updates the ref, bind actual generated PR merge/head/tree, discover all eight workflows and21 fresh leaves, then inspect actual original outcomes."
+  ],
+  "evidence": {
+    "declared-source-comparison.json": {
+      "bytes": 10922,
+      "git_blob": "45502e8e513f5b39c6e38158645e4b89f9c03486",
+      "sha256": "1988e552cc0eaacccb0a6b12fb38ce8400d476d08dc2f6c802579a323020ad51"
+    },
+    "canonical-21-trigger-review.json": {
+      "bytes": 25623,
+      "git_blob": "88df96661d341b33a53202fca04d912cc8905b75",
+      "sha256": "3a49c82f891d20609bf4cebb537c3d016a7402ba24ccc35fdd3bdaaa9e31b826"
+    },
+    "source-set-and-case-checks.json": {
+      "bytes": 5821,
+      "git_blob": "7523c29e2e3002e211e56d101c204e229f7620f5",
+      "sha256": "5d5102b866edae4db8f85b480321c5236bb3cae5c540a01c5ac92f8343bc29a1"
+    },
+    "all-pr-trigger-scan.json": {
+      "bytes": 9201,
+      "git_blob": "23b44998ebad8ef9f526a2ac0d8d596b4a6ea592",
+      "sha256": "1cb0469184672f6d7ac015a13818d8dc66aa5146e57330fb0d7f5ce157d4e5ab"
+    },
+    "remote-object-checks.json": {
+      "bytes": 5128,
+      "git_blob": "ce8ee2cdf5d820fa9e31eacba9a3f73f120c1048",
+      "sha256": "63bd15451e38baa368c6459fe3d7e0997720bdcb08b51b1db4e973b8779b4b73"
+    }
+  }
+}

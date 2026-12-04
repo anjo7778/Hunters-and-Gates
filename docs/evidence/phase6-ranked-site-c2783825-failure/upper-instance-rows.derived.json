@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "scope": "Exact parsed existing result fields and literal original log lines; no native query or ownership inference.",
+  "upper_fields": {
+    "phase6_upper_outcrops": [
+      {
+        "instance_uuid": "7acb1660-68a4-48f9-b6c4-ce3e7a588342",
+        "one_receipt": true,
+        "survival_break": true,
+        "physical_outcrops": true,
+        "native_entry": true,
+        "save_rejoin": false,
+        "native_threat": 7,
+        "ore_counts": {
+          "huntersgates:aetherium_ore": 10,
+          "huntersgates:abyssium_ore": 12
+        },
+        "native_completion_unchanged": true,
+        "gate_uuid": "0322e306-613d-4ca4-a831-bef4f7289614",
+        "rank": "SS",
+        "automatic_blocks": 22,
+        "dungeon": "slrdungeons:demon_kingdoms_deep",
+        "society_raid_finished": true,
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "actual_return_portal": false,
+        "remaining_ores": {
+          "huntersgates:aetherium_ore": 9,
+          "huntersgates:abyssium_ore": 11
+        },
+        "native_binding_cleared": true,
+        "society_solo_confirmed": true,
+        "raw_mined": {
+          "huntersgates:raw_abyssium": 1,
+          "huntersgates:raw_aetherium": 1
+        }
+      },
+      {
+        "instance_uuid": "925ee9eb-586a-4957-9538-77bf590a224f",
+        "one_receipt": true,
+        "survival_break": true,
+        "physical_outcrops": true,
+        "native_entry": true,
+        "save_rejoin": false,
+        "native_threat": 8,
+        "ore_counts": {
+          "huntersgates:astralite_ore": 14,
+          "huntersgates:abyssium_ore": 12
+        },
+        "native_completion_unchanged": true,
+        "gate_uuid": "e9b96d0d-1057-4fe9-9fd9-bcf81669d2ad",
+        "rank": "NATIONAL",
+        "automatic_blocks": 26,
+        "dungeon": "slrdungeons:kamishs_ember",
+        "society_raid_finished": true,
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "actual_return_portal": false,
+        "remaining_ores": {
+          "huntersgates:astralite_ore": 13,
+          "huntersgates:abyssium_ore": 11
+        },
+        "native_binding_cleared": true,
+        "society_solo_confirmed": true,
+        "raw_mined": {
+          "huntersgates:raw_astralite": 1,
+          "huntersgates:raw_abyssium": 1
+        }
+      },
+      {
+        "instance_uuid": "be0633a3-a581-4a62-abf0-eafc8d21e0b3",
+        "one_receipt": true,
+        "survival_break": true,
+        "physical_outcrops": true,
+        "native_entry": true,
+        "save_rejoin": false,
+        "native_threat": 9,
+        "ore_counts": {
+          "huntersgates:primordium_ore": 2,
+          "huntersgates:voidsteel_ore": 6,
+          "huntersgates:astralite_ore": 12
+        },
+        "native_completion_unchanged": true,
+        "gate_uuid": "fdbd37a7-4049-4194-87e9-f5ccecf4e264",
+        "rank": "GOD",
+        "automatic_blocks": 20,
+        "dungeon": "slrdungeons:the_absolute_being",
+        "society_raid_finished": true,
+        "dimension": "sololeveling:dungeon_dimension_s",
+        "actual_return_portal": false,
+        "remaining_ores": {
+          "huntersgates:primordium_ore": 1,
+          "huntersgates:voidsteel_ore": 5,
+          "huntersgates:astralite_ore": 11
+        },
+        "native_binding_cleared": true,
+        "society_solo_confirmed": true,
+        "raw_mined": {
+          "huntersgates:raw_primordium": 1,
+          "huntersgates:raw_voidsteel": 1,
+          "huntersgates:raw_astralite": 1
+        }
+      }
+    ],
+    "phase6_upper_generated_ores": [
+      {
+        "native_generator": true,
+        "no_refill": true,
+        "gate_uuid": "7d91f8ff-7a4c-48ec-b466-5d77e1ec551d",
+        "native_loot_types_checked": 2,
+        "explicit_observer": true,
+        "one_receipt": true,
+        "ore_counts": {
+          "huntersgates:aetherium_ore": 10,
+          "huntersgates:abyssium_ore": 12
+        },
+        "dungeon": "slrdungeons:demon_kingdoms_deep",
+        "instance_uuid": "3e4e658f-f07d-4aca-a1d2-7ae33b3d4f4a",
+        "rank": "SS",
+        "actual_survival_break": false,
+        "automatic_gate_entry": false,
+        "remaining_ores": {
+          "huntersgates:aetherium_ore": 9,
+          "huntersgates:abyssium_ore": 11
+        },
+        "dimension": "sololeveling:dungeon_dimension_s"
+      },
+      {
+        "native_generator": true,
+        "no_refill": true,
+        "gate_uuid": "51fa9da8-516b-44e0-931d-156d5ad1e8ad",
+        "native_loot_types_checked": 2,
+        "explicit_observer": true,
+        "one_receipt": true,
+        "ore_counts": {
+          "huntersgates:astralite_ore": 14,
+          "huntersgates:abyssium_ore": 12
+        },
+        "dungeon": "slrdungeons:kamishs_ember",
+        "instance_uuid": "fa8146dc-df64-43e5-adfa-613788be0dd9",
+        "rank": "NATIONAL",
+        "actual_survival_break": false,
+        "automatic_gate_entry": false,
+        "remaining_ores": {
+          "huntersgates:astralite_ore": 13,
+          "huntersgates:abyssium_ore": 11
+        },
+        "dimension": "sololeveling:dungeon_dimension_s"
+      },
+      {
+        "native_generator": true,
+        "no_refill": true,
+        "gate_uuid": "7055fb29-7501-4044-b32e-d7466e788fa9",
+        "native_loot_types_checked": 3,
+        "explicit_observer": true,
+        "one_receipt": true,
+        "ore_counts": {
+          "huntersgates:primordium_ore": 2,
+          "huntersgates:voidsteel_ore": 6,
+          "huntersgates:astralite_ore": 12
+        },
+        "dungeon": "slrdungeons:the_absolute_being",
+        "instance_uuid": "a0cd04a1-fb68-49d4-b0e7-e6f21be61ce8",
+        "rank": "GOD",
+        "actual_survival_break": false,
+        "automatic_gate_entry": false,
+        "remaining_ores": {
+          "huntersgates:primordium_ore": 1,
+          "huntersgates:voidsteel_ore": 5,
+          "huntersgates:astralite_ore": 11
+        },
+        "dimension": "sololeveling:dungeon_dimension_s"
+      }
+    ]
+  },
+  "log_rows": [
+    {
+      "line": 10581,
+      "text": "2026-12-04T09:56:36.3881113Z [09:56:36] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_RESULT dungeon=slrdungeons:demon_kingdoms_deep success=true instance=7acb1660-68a4-48f9-b6c4-ce3e7a588342 message=Generated slrdungeons:demon_kingdoms_deep as instance 7acb1660-68a4-48f9-b6c4-ce3e7a588342."
+    },
+    {
+      "line": 10606,
+      "text": "2026-12-04T09:56:36.6852209Z [09:56:36] [Server thread/INFO] [co.hu.eq.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_CAPACITY rank=SS instance=7acb1660-68a4-48f9-b6c4-ce3e7a588342 columns=18 candidates=65 quota=22"
+    },
+    {
+      "line": 10607,
+      "text": "2026-12-04T09:56:36.6853844Z [09:56:36] [Server thread/INFO] [co.hu.eq.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_OUTCROPS rank=SS gate=0322e306-613d-4ca4-a831-bef4f7289614 instance=7acb1660-68a4-48f9-b6c4-ce3e7a588342 status=PLACED planned=22 placed=22"
+    },
+    {
+      "line": 10610,
+      "text": "2026-12-04T09:56:36.6858993Z [09:56:36] [Server thread/INFO] [co.hu.te.cl.NativeExpansionOutcropClientProbe/]: HG_PHASE6_UPPER_ENTRY_PROGRESS rank=SS tick=14340 state=CONFIRMED generating=false generated=true instance=7acb1660-68a4-48f9-b6c4-ce3e7a588342 playerBound=true raidActive=true raidEntered=true feedback="
+    },
+    {
+      "line": 10636,
+      "text": "2026-12-04T09:56:38.7840995Z [09:56:38] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_RESULT dungeon=slrdungeons:kamishs_ember success=true instance=925ee9eb-586a-4957-9538-77bf590a224f message=Generated slrdungeons:kamishs_ember as instance 925ee9eb-586a-4957-9538-77bf590a224f."
+    },
+    {
+      "line": 10663,
+      "text": "2026-12-04T09:56:39.0851062Z [09:56:39] [Server thread/INFO] [co.hu.eq.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_CAPACITY rank=NATIONAL instance=925ee9eb-586a-4957-9538-77bf590a224f columns=35 candidates=134 quota=26"
+    },
+    {
+      "line": 10664,
+      "text": "2026-12-04T09:56:39.0852803Z [09:56:39] [Server thread/INFO] [co.hu.eq.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_OUTCROPS rank=NATIONAL gate=e9b96d0d-1057-4fe9-9fd9-bcf81669d2ad instance=925ee9eb-586a-4957-9538-77bf590a224f status=PLACED planned=26 placed=26"
+    },
+    {
+      "line": 10665,
+      "text": "2026-12-04T09:56:39.1901366Z [09:56:39] [Server thread/INFO] [co.hu.te.cl.NativeExpansionOutcropClientProbe/]: HG_PHASE6_UPPER_ENTRY_PROGRESS rank=NATIONAL tick=14386 state=CONFIRMED generating=false generated=true instance=925ee9eb-586a-4957-9538-77bf590a224f playerBound=true raidActive=true raidEntered=true feedback="
+    },
+    {
+      "line": 10692,
+      "text": "2026-12-04T09:56:41.0841501Z [09:56:40] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_RESULT dungeon=slrdungeons:the_absolute_being success=true instance=be0633a3-a581-4a62-abf0-eafc8d21e0b3 message=Generated slrdungeons:the_absolute_being as instance be0633a3-a581-4a62-abf0-eafc8d21e0b3."
+    },
+    {
+      "line": 10719,
+      "text": "2026-12-04T09:56:41.3877727Z [09:56:41] [Server thread/INFO] [co.hu.eq.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_CAPACITY rank=GOD instance=be0633a3-a581-4a62-abf0-eafc8d21e0b3 columns=47 candidates=188 quota=20"
+    },
+    {
+      "line": 10720,
+      "text": "2026-12-04T09:56:41.3879473Z [09:56:41] [Server thread/INFO] [co.hu.eq.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_OUTCROPS rank=GOD gate=fdbd37a7-4049-4194-87e9-f5ccecf4e264 instance=be0633a3-a581-4a62-abf0-eafc8d21e0b3 status=PLACED planned=20 placed=20"
+    },
+    {
+      "line": 10721,
+      "text": "2026-12-04T09:56:41.3881458Z [09:56:41] [Server thread/INFO] [co.hu.te.cl.NativeExpansionOutcropClientProbe/]: HG_PHASE6_UPPER_ENTRY_PROGRESS rank=GOD tick=14435 state=CONFIRMED generating=false generated=true instance=be0633a3-a581-4a62-abf0-eafc8d21e0b3 playerBound=true raidActive=true raidEntered=true feedback="
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "error_type": "ValueError",
+  "error": "The modern-world run did not finish successfully.",
+  "elapsed_seconds": 0.01363659300841391,
+  "source": "fa2d039415c3fe8a6037664b3ff2b7052ffbe1f7",
+  "scope": "Unchanged strict verifier, untouched original inputs; first refusal only, later predicates not reached.",
+  "setup_limit": "An earlier import stopped before verification because modern-infrastructure.json was absent from the reconstructed closure; an added recovery newline was then removed and exact Git bytes verified before this final attempt.",
+  "stdout": ""
+}

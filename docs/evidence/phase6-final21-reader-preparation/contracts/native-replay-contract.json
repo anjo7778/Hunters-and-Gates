@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "kind": "preparation_only_native_original_artifact_replay_contract",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "author": "merge_native_systems",
+  "scope": "Source and preserved derived-manifest review only; no original transfer, Python execution, JVM, native test, workflow launch or ref change.",
+  "ready": false,
+  "future": {
+    "source_head": null,
+    "executed_merge": null,
+    "source_tree": null,
+    "run_id": null,
+    "attempt": null,
+    "job_id": null,
+    "conclusion": null,
+    "artifact_id": null,
+    "artifact_name": null,
+    "artifact_bytes": null,
+    "artifact_sha256": null,
+    "qualification": null
+  },
+  "reference": {
+    "plan_git_blob": "b48c32eac7702a33cdcac20a265b3de493b3e1fb",
+    "readme_git_blob": "d95a07565cc20217057c3cbae186bcd21800743e",
+    "summary_git_blob": "9f6aa292bc1481260f661c1ee5d2152db272927c",
+    "reconstruction_helper_git_blob": "72781eae5638a2a0daef154f142ecd8541972bb1",
+    "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "status": "Historical inputs only; the helper hardcodes these identities and cannot be used unchanged for a future source."
+  },
+  "source_bindings": [
+    {
+      "path": "tools/verify_god_acquisition.py",
+      "size_bytes": 15558,
+      "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f",
+      "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b"
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "size_bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    },
+    {
+      "path": "tools/verify_phase6_workshop_preflight.py",
+      "size_bytes": 8088,
+      "sha256": "2428c95abd7fabfaf8b219f95d6a236008a6c81f5ed5c2a4f9a27d701728303e",
+      "git_blob": "fa833cdff410db72f37397105ffa53f116e2cdb9"
+    },
+    {
+      "path": "tools/verify_phase6_workshop_windows.py",
+      "size_bytes": 7392,
+      "sha256": "1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52",
+      "git_blob": "ff071835fe65d190c18e6490257e317d37f07ed7"
+    },
+    {
+      "path": "tools/verify_workshop_restart.py",
+      "size_bytes": 18342,
+      "sha256": "237b7e6c5affd369d5b4782afc935b785b1d8270a639d0114c8654d4e0dcf6e9",
+      "git_blob": "5580aff33a5d73cbf289020b4b8f8822c59c5d07"
+    },
+    {
+      "path": "tools/run_workshop_restart.py",
+      "size_bytes": 13389,
+      "sha256": "4e76e9c72022585039cc5118c2314933d8cd109a688103dac368005e0a3d0d71",
+      "git_blob": "cc474a042a2b372bd096b0c0894e69a3674989ff"
+    },
+    {
+      "path": "tools/verify_wukong_staff_client.py",
+      "size_bytes": 9674,
+      "sha256": "2c77e28161dc427a0e022b68320bcb4f50e48da228ffe9c5c54920754ee9ead5",
+      "git_blob": "97dcd7033cb3a204ab54d03a7cf81399a55648a1"
+    },
+    {
+      "path": "tools/verify_native_gui_text.py",
+      "size_bytes": 10828,
+      "sha256": "354e55467d58639e1769a34d63af614920428e88dfe5885bd58dbeb12d63298f",
+      "git_blob": "3e85d86a8438e99fbe24b75762243267533d0aa6"
+    }
+  ],
+  "workflow_bindings": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "size_bytes": 3442,
+      "sha256": "4258cb4eec94423a06e23d06f2769d4bda19d9ce07b8be7322dafc23658a30db",
+      "git_blob": "25074473744e00f55d64fafc54136238db8408f6"
+    }
+  ],
+  "future_source_binding": [
+    "Freeze original run/attempt/job/full job name/conclusion/workflow path, artifact ID/name/API bytes/SHA256 before binary transfer. Match the artifact's own run provenance and tested source.",
+    "Distinguish PR API head from actually executed merge. CORE/native-modern/staff historically executed d5e merge; preflight/restart explicitly checked out 60b head. Re-read the actual future workflow checkout expressions.",
+    "Verify actual commit tree and ordered merge parents. Inspect unchanged verifier/import closure from that exact clean checkout; do not substitute current main or an equal-looking older head.",
+    "Independently hash every declared source-manifest entry against actual source bytes and its Git tree blob. Do not replace this with a selected-file check or the old helper's hardcoded source count.",
+    "Retain original hosted steps, original receipts, replay outputs, independent source binding and packaging omissions separately. Any missing input, exception, failed native case or nonpassing original carrier remains explicit."
+  ],
+  "acquisition": {
+    "reconstruction": "Copy unchanged named original bytes into separate no-symlink reconstruction directories, outside both original extraction and clean source checkout. Preserve original artifacts and hashes; record copied path mappings. Never synthesize a receipt, marker, NBT or ledger.",
+    "god": {
+      "artifact_prefix": "god-acquisition/",
+      "directory_basename": "gametest-god-acquisition",
+      "map": {
+        "native.xml": "gametest-results.xml",
+        "evidence.json": "god-acquisition-evidence.json",
+        "fresh-world.marker": "fresh-world.marker",
+        "source-manifest.json": "god-acquisition-source.json",
+        "native-data/god-acquired-inventory.nbt": "god-acquired-inventory.nbt",
+        "native-data/huntersgates_unique_aegis.dat": "world/data/huntersgates_unique_aegis.dat",
+        "native-data/huntersgates_exceptional_crystals.dat": "world/data/huntersgates_exceptional_crystals.dat",
+        "native-data/huntersgates_exceptional_treasure.dat": "world/data/huntersgates_exceptional_treasure.dat",
+        "native-data/huntersgates_gate_deposits.dat": "world/data/huntersgates_gate_deposits.dat"
+      },
+      "api": "verify_god_acquisition.verify_run(reconstructed_directory, None)",
+      "return": "tuple (result_dict, original_file_map); result.status == 'pass', or raises",
+      "limits": "Named inputs default 2 MiB; marker 128 bytes; source-manifest validation up to 8 MiB. Actual per-file reads in the unchanged verifier remain authoritative."
+    },
+    "npc": {
+      "artifact_prefix": "npc-aegis-acquisition/",
+      "directory_basename": "gametest-npc-aegis-acquisition",
+      "map": {
+        "native.xml": "gametest-results.xml",
+        "evidence.json": "npc-aegis-acquisition-evidence.json",
+        "fresh-world.marker": "fresh-world.marker",
+        "source-manifest.json": "npc-aegis-acquisition-source.json",
+        "native-data/npc-aegis-acquired-inventory.nbt": "npc-aegis-acquired-inventory.nbt",
+        "native-data/npc-aegis-funded-escrow.nbt": "npc-aegis-funded-escrow.nbt",
+        "native-data/npc-aegis-restored-escrow.nbt": "npc-aegis-restored-escrow.nbt",
+        "native-data/npc-aegis-restored-ledger.dat": "npc-aegis-restored-ledger.dat",
+        "native-data/huntersgates_unique_aegis.dat": "world/data/huntersgates_unique_aegis.dat"
+      },
+      "api": "verify_npc_aegis_acquisition.verify_run(reconstructed_directory, None)",
+      "dependency": "Exact tools/verify_god_acquisition.py on the source-local import path.",
+      "return": "tuple (result_dict, original_file_map); result.status == 'pass', or raises",
+      "limits": "Funded/restored escrow checkpoints have 8 MiB compressed-file limits; other named inputs default 2 MiB and marker 128 bytes. Although source manifest is initially admitted at 8 MiB, NPC's final file-hash loop reads it with the default 2 MiB limit. Native checkpoint-read receipts separately retain their original 64 MiB NBT budget."
+    },
+    "compiled_boundary": "Both APIs with source_root=None truthfully return workspace_bytes_verified:false. They enforce declared source/compiled/profile identities and original NBT/data hashes, but do not hash actual compiled .class bodies. Independently validate every source entry, preserve original hosted workspace_bytes_verified:true separately, and never manufacture class files or change the replay's false field.",
+    "hosted_comparison": "Compare every replay result key with its original hosted result, treating only the documented workspace_bytes_verified false-versus-true boundary specially. Hosted-only source_commit/committed_source_clean remain original hosted facts bound independently to the actual tested source.",
+    "prohibited_replay_entrypoint": "Do not use acquisition main() as the offline replay: it requires the actual compiled workspace and copies outputs. Do not run Gradle/Java to satisfy it."
+  },
+  "preflight": {
+    "linux": {
+      "artifact_name": "phase6-workshop-diagnostic-<actual checked-out head>",
+      "root_native_xml": "native.xml",
+      "other_evidence": [
+        "god-acquisition/",
+        "npc-aegis-acquisition/"
+      ],
+      "cli": "python -B tools/verify_phase6_workshop_preflight.py --source <actual head> --report <original/native.xml> --output <separate derived/result.json>",
+      "semantics": "From exact clean checkout, methods(ROOT) derives the original 55 mandatory cases. verify_report returns status 'pass' or 'fail'; callers must inspect it. CLI requires HEAD == --source and exits 1 on failure. XML bound is 16 MiB."
+    },
+    "windows": {
+      "artifact_name": "phase6-workshop-windows-<actual checked-out head>",
+      "root_native_xml": "gametest-results.xml",
+      "unit_reports": [
+        "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+        "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+        "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml"
+      ],
+      "other_evidence": [
+        "qualification.json",
+        "npc-aegis-acquisition/"
+      ],
+      "cli": "python -B tools/verify_phase6_workshop_windows.py --source <actual head> --native-report <original/gametest-results.xml> --unit-reports <original root> --output <separate derived directory/qualification.json>",
+      "semantics": "Requires exact HEAD/clean tracked files, original 55 native cases and exact 9 unit cases, and one original HG_WORKSHOP_SAVE_PROVIDER record. Provider proof retains Windows/Java21/WindowsFileSystemProvider/file-store and denied_then_recovered/original-bytes-preserved facts. Result status is 'pass' or 'fail'; CLI exits 1 on failure. Native/unit XML bound 16 MiB.",
+      "mutation_boundary": "The CLI copies originals into output.parent. Its output must be in a distinct derived directory, never the original extraction. Linux-hosted Python replay is not a new Windows execution."
+    }
+  },
+  "restart": {
+    "artifact_names": [
+      "phase6-workshop-restart-Linux-<actual head>",
+      "phase6-workshop-restart-Windows-<actual head>"
+    ],
+    "api": "verify_workshop_restart.verify_run(original_root / 'host-result.json', expected_source=<actual head>, required_os='Linux' or 'Windows')",
+    "cli": "python -B tools/verify_workshop_restart.py --source <actual head> --require-os <Linux|Windows> --report <original/host-result.json> --output <separate derived/provider-result.json>",
+    "return": "A result dict with status 'passed' (not 'pass'), expected 6 and passed 6, or raises.",
+    "roots": [
+      "host-result.json",
+      "prepared-source.json"
+    ],
+    "original_summaries": "Retain any original verified-provider.json and qualification.json; they are comparison inputs, not substitutes for the six raw cut directories.",
+    "cuts": [
+      "furnishing_intent",
+      "fuel_witness",
+      "staged_witness",
+      "collecting_intent",
+      "capture_witness",
+      "released_markers"
+    ],
+    "each_cut_files": [
+      "fault-result.json",
+      "resume-result.json",
+      "fault.nbt",
+      "result.nbt",
+      "startup-level.nbt",
+      "gametest-results.xml",
+      "interrupted-native-files/<every exact relative key in fault_owner_sha256>"
+    ],
+    "raw_owner_coverage": "Preserve every recorded owner file, including level.dat, playerdata/*.dat, data/hunter_society.dat, data/huntersgates_countries.dat, data/huntersgates_infrastructure.dat, region/*.mca and entities/*.mca. Follow the original hash map in full; historical seven files per cut is not a future whitelist.",
+    "acceptance": "Unchanged verifier requires six unique cuts and fresh run UUIDs, each same-world fault/resume pair with distinct original process identities, intended abrupt halt 73 without graceful saving, resume exit 0, neither timed out, required actual provider/OS/Java/seed, original owners and native outcomes. It verifies every raw owner digest plus fault/result/startup NBT digests and one passing native XML per cut. Native reload semantics come from those original process receipts; Python does not recreate the JVM reload.",
+    "source_compiled_boundary": "verify_run invokes verify_manifest(prepared-source.json) without repository. It checks manifest shape/profile/launch/source/compiled/mod declarations; it does not hash the absent compiled/JAR/launch-argument bodies. The original run_workshop_restart.py called verify_manifest(manifest, ROOT) before native launch. Preserve that hosted compiled-byte authority, independently hash all source entries, and report the replay limitation separately. The canonical restart result has no workspace_bytes_verified field.",
+    "canonical_read_limits": {
+      "json_default_bytes": 8388608,
+      "prepared_source_json_bytes": 16777216,
+      "native_xml_bytes": 2097152,
+      "raw_hash_stream_block_bytes": 1048576,
+      "raw_hash_file_size_limit": null
+    },
+    "prohibited_entrypoint": "Never invoke tools/run_workshop_restart.py for read-only inspection: its main prepares/launches the original native fault/resume Java processes.",
+    "custody": "Keep the original ZIP and every raw world member through replay. The historical compact Git bundle deliberately omitted restart ZIP/world bytes; its manifests and computed archive IDs do not recreate original-byte custody."
+  },
+  "native_lanes": {
+    "core": {
+      "artifact_name": "huntersgates-test-results-<executed merge>",
+      "inputs": [
+        "gametest-world/gametest-results.xml",
+        "gametest-without-society/gametest-results.xml",
+        "test-results/test/TEST-*.xml",
+        "god-acquisition/",
+        "npc-aegis-acquisition/"
+      ],
+      "reference_counts": {
+        "unit_records": 951,
+        "full_records": 1011,
+        "full_unique_pairs": 1002,
+        "absence_records": 595,
+        "absence_unique_pairs": 586,
+        "god_records": 1,
+        "npc_records": 1
+      },
+      "scope": "Independent XML and acquisition replay; original build/native/absence command outcomes remain hosted facts. Packaged huntersgates-<merge> is a build artifact, not a public release."
+    },
+    "modern": {
+      "artifact_name": "huntersgates-modern-native-<executed merge>",
+      "inputs": [
+        "source.json",
+        "full-native.xml",
+        "without-society.xml"
+      ],
+      "reference_counts": {
+        "full_records": 1111,
+        "absence_records": 681
+      },
+      "scope": "Bind source.json to actual merge, inspect full/absence XML and retain present bounded diagnostics. Original :test, city-only runtime isolation, absence execution and restored-full-profile isolation are hosted step/log facts; the archive does not reproduce them."
+    },
+    "staff": {
+      "artifact_name": "wukong-native-staff-diagnostics",
+      "inputs": [
+        "client-evidence/result.json",
+        "client-evidence/<every required original PNG>",
+        "gametest-results.xml",
+        "native-results.json",
+        "MIGRATION_STAGE.json",
+        "WUKONG-ASSET-PROVENANCE.json"
+      ],
+      "api": "verify_wukong_staff_client.verify(original_client_evidence_directory, expected=<actual executed merge>)",
+      "cli": "python -B tools/verify_wukong_staff_client.py --evidence <original/client-evidence> --expected-source <actual executed merge>",
+      "dependency": "Exact source-local tools/verify_native_gui_text.py::_decode_png (3e85d86a8438e99fbe24b75762243267533d0aa6), using Python standard-library struct/zlib/collections. Its own PNG decode input limit is 40 MiB; separate proposed archive custody bounds are not a change to this verifier.",
+      "return": "Summary dict with no status key, or raises; CLI exits 0 only on success.",
+      "capture_contract": "29 original PNGs: idle/dodge/heavy/after-heavy, four stance captures, 21 combo captures. Original native actor/animation/pose/texture/focus/frame/hash checks remain; report bound is 1,000,000 bytes. The staff verifier itself requires each PNG to be 1,000..4,000,000 bytes before calling the shared decoder.",
+      "scope": "Native XML independently retained and checked. PNG decoding is not manual visual inspection. Bind this constant artifact name to the fixed original run/artifact ID."
+    },
+    "xml_rule": "Count records separately from unique (classname,name) pairs; retain all failure/error/skipped/disabled evidence and suite counters. Historical counts are reference facts, not blanket future acceptance. Required coverage must be bound to unchanged actual source and hosted commands."
+  },
+  "archive_custody": {
+    "before_transfer": "Require ready plus all fixed actual source/run/job/artifact identities and exact API compressed size/SHA. Retrieve each original archive only through the reviewed official API-to-storage boundary.",
+    "credential_boundary": "Authorization only on the exact GitHub API request. Refuse unexpected API responses; storage request contains no Authorization and refuses onward redirects. Do not print signed URLs or credentials.",
+    "complete_zip": "Validate member count, original filename equality (including NUL truncation rejection), safe relative names/no drive or traversal, duplicate/colliding paths, no encryption/symlink/special files, declared and streamed per-member/total bounds, all original CRCs and member hashes including empty entries. Preserve the original ZIP unchanged and record original compressed identity.",
+    "extraction": "Use a fresh owned directory outside the source checkout; keep extraction, reconstruction and derived output separate. No source or original-member edits. Packaging/cap refusal is an explicit inspection limitation, never an acceptance waiver.",
+    "portability": "Portable text/gzip/base64 limits are separate from extraction limits. Omitted portable originals must remain explicitly unavailable until separately retained; no truncation, manifest-only substitution or fake replay of omitted restart worlds.",
+    "ratios": "Do not use an arbitrary compressed-to-expanded ratio as a replacement for actual bounded streaming; native region files can contain highly compressible padding.",
+    "proposed_caps_status": "The following are source-review proposals with headroom over preserved historical manifests, not launched/frozen limits or canonical verifier acceptance limits. Freeze them with actual future metadata; an over-bound artifact requires explicit review, never automatic widening.",
+    "proposed_caps": [
+      {
+        "lanes": [
+          "core"
+        ],
+        "zip_bytes": 16777216,
+        "members": 512,
+        "one_member_bytes": 16777216,
+        "expanded_bytes": 67108864
+      },
+      {
+        "lanes": [
+          "preflight-linux",
+          "preflight-windows"
+        ],
+        "zip_bytes": 8388608,
+        "members": 128,
+        "one_member_bytes": 16777216,
+        "expanded_bytes": 33554432
+      },
+      {
+        "lanes": [
+          "restart-linux",
+          "restart-windows"
+        ],
+        "zip_bytes": 16777216,
+        "members": 256,
+        "one_member_bytes": 16777216,
+        "expanded_bytes": 67108864
+      },
+      {
+        "lanes": [
+          "staff"
+        ],
+        "zip_bytes": 16777216,
+        "members": 128,
+        "one_member_bytes": 8388608,
+        "expanded_bytes": 33554432
+      },
+      {
+        "lanes": [
+          "native-modern"
+        ],
+        "zip_bytes": 8388608,
+        "members": 128,
+        "one_member_bytes": 16777216,
+        "expanded_bytes": 33554432
+      }
+    ]
+  },
+  "plan_erratum": {
+    "superseded_claim": "b48c plan's canonical_per_file_read_bound_bytes=8388608 cannot be applied to every restart-world or archive member.",
+    "correction": "8 MiB is restart bounded()'s default JSON read limit. digest() streams complete raw files in 1 MiB blocks without its own size cap. Use explicit custody caps independently and retain all bytes. Historical CORE debug.log is 9,726,623 bytes, already larger than 8 MiB.",
+    "no_source_change": true
+  },
+  "reference_archive_sizes": [
+    {
+      "lane": "core",
+      "manifest_git_blob": "5699bbe2d09917ed5ed464f008ba21380f5b7a15",
+      "compressed_bytes": 3017945,
+      "member_count": 262,
+      "expanded_bytes": 25209236,
+      "max_member": {
+        "path": "gametest-without-society/logs/debug.log",
+        "bytes": 9726623
+      },
+      "interrupted_native_files": 0,
+      "interrupted_native_total_bytes": 0,
+      "original_zip_retrieved_for_this_review": false
+    },
+    {
+      "lane": "preflight-linux",
+      "manifest_git_blob": "89cf0af48b2cab48bbcf913d69de42f91429fd17",
+      "compressed_bytes": 2593587,
+      "member_count": 25,
+      "expanded_bytes": 4321398,
+      "max_member": {
+        "path": "npc-aegis-acquisition/source-manifest.json",
+        "bytes": 1060734
+      },
+      "interrupted_native_files": 0,
+      "interrupted_native_total_bytes": 0,
+      "original_zip_retrieved_for_this_review": false
+    },
+    {
+      "lane": "preflight-windows",
+      "manifest_git_blob": "3a1399e5cd7c3595889f6ffa47f40a535dfc4b45",
+      "compressed_bytes": 2307893,
+      "member_count": 17,
+      "expanded_bytes": 3214328,
+      "max_member": {
+        "path": "npc-aegis-acquisition/source-manifest.json",
+        "bytes": 1060734
+      },
+      "interrupted_native_files": 0,
+      "interrupted_native_total_bytes": 0,
+      "original_zip_retrieved_for_this_review": false
+    },
+    {
+      "lane": "restart-linux",
+      "manifest_git_blob": "ee7729f6e290e2bea25afff33da065a29fb9e868",
+      "compressed_bytes": 6099513,
+      "member_count": 139,
+      "expanded_bytes": 9541218,
+      "max_member": {
+        "path": "prepared-source.json",
+        "bytes": 1341082
+      },
+      "interrupted_native_files": 42,
+      "interrupted_native_total_bytes": 6556254,
+      "original_zip_retrieved_for_this_review": false
+    },
+    {
+      "lane": "restart-windows",
+      "manifest_git_blob": "f4d0524d7d6486518ddf77a8a6a5fa4fedf95b3e",
+      "compressed_bytes": 6108364,
+      "member_count": 139,
+      "expanded_bytes": 9759392,
+      "max_member": {
+        "path": "prepared-source.json",
+        "bytes": 1345301
+      },
+      "interrupted_native_files": 42,
+      "interrupted_native_total_bytes": 6759279,
+      "original_zip_retrieved_for_this_review": false
+    },
+    {
+      "lane": "staff",
+      "manifest_git_blob": "ec0ecc0f9945adcfa36aad16a7b6f7610411cf9d",
+      "compressed_bytes": 6757269,
+      "member_count": 36,
+      "expanded_bytes": 7069529,
+      "max_member": {
+        "path": "client-evidence/staff_idle.png",
+        "bytes": 328407
+      },
+      "interrupted_native_files": 0,
+      "interrupted_native_total_bytes": 0,
+      "original_zip_retrieved_for_this_review": false
+    },
+    {
+      "lane": "native-modern",
+      "manifest_git_blob": "0ecf45ab86b94696795f4492d75fa0ac2deb60b6",
+      "compressed_bytes": 50236,
+      "member_count": 9,
+      "expanded_bytes": 285045,
+      "max_member": {
+        "path": "full-native.xml",
+        "bytes": 133155
+      },
+      "original_zip_retrieved_for_this_review": false
+    }
+  ],
+  "evidence_scope": "All source strings and derived manifests used here were independently Git/SHA256 rehashed in V8. No original ZIP, world bytes or native log was retrieved, no verifier ran, and no new native/compiled/visual acceptance is claimed."
+}

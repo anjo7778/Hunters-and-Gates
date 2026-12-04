@@ -1,0 +1,236 @@
+{
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run_id": 47274969211,
+  "attempt": 1,
+  "kind": "independent_current_source_ferry_component_review",
+  "job_id": 144846977005,
+  "artifact_id": 15817775622,
+  "hosted_job_conclusion": "success",
+  "independent_strict_verdict": "PASS",
+  "original_checks": 179,
+  "original_screenshots": 9,
+  "full_original_archive": {
+    "size_bytes": 3005818,
+    "sha256": "2358fd6e36883135fa9bcfd6b09be24ea5e7c3c419a83d31003f5baf86be553e",
+    "git_blob": "bada4deba72e9ae75425c2cd7c279f2ea17e3b55"
+  },
+  "all_zip_members_crc_verified": true,
+  "zip_member_count": 11,
+  "lossless_originals": {
+    "result.json": {
+      "original": {
+        "size_bytes": 275191,
+        "sha256": "132df86c789142e25eee350d69aab9666a0e2a751ab2833c5fe4c6b58fd4095b",
+        "git_blob": "bda0fbdfd933e98c7d5ed840419fcb4ac81d2c73"
+      },
+      "lossless_gzip": {
+        "size_bytes": 21866,
+        "sha256": "29cbebeb9ceddb2f3d5216b9adcc4c7039806185bec9cf51ddda555795f3ef0a",
+        "git_blob": "60920dcc4d3fe53e3d53dfadbf9946cd8aeb7985"
+      },
+      "decompressed_original_bytes_equal": true,
+      "original_zip_member": true
+    },
+    "diagnostic-latest.log.txt": {
+      "original": {
+        "size_bytes": 261514,
+        "sha256": "af79da7117b63863da4960ff23c4f1bd910b0546082f55ff3702ff38dd708b6c",
+        "git_blob": "3c6495deae36ae420b16fddee13bb3109f8b5eed"
+      },
+      "lossless_gzip": {
+        "size_bytes": 24960,
+        "sha256": "26f4c0460bd99c0e55c77919e208e2b4d0a34926342359aed721d4d549928aae",
+        "git_blob": "01dd0716a14ac03040d6752034c1bd1b73d74de4"
+      },
+      "decompressed_original_bytes_equal": true,
+      "original_zip_member": true
+    },
+    "hosted-job.original.log.txt": {
+      "original": {
+        "size_bytes": 1307613,
+        "sha256": "922b3e4fa599edd7f42f4d2137fe048a36fe3e27a1eebd5b5356f6f95e110db1",
+        "git_blob": "28ab097cb383270e2d9b1269d653bf99c6b6c7e6"
+      },
+      "lossless_gzip": {
+        "size_bytes": 134461,
+        "sha256": "93fc5fb27a9ba8bb664962d7e60603e88d7a2bbd4f0b8810367c69c3df49e4bf",
+        "git_blob": "a2ad396ba1a9f6ea582ccdc8ac41e4595516f8e1"
+      },
+      "decompressed_original_bytes_equal": true,
+      "original_zip_member": false,
+      "origin": "Single completed hosted job-log retrieval"
+    }
+  },
+  "retained_original_frames": [
+    "coastal_ferry_leg1_moving.png",
+    "coastal_ferry_leg1_arrival.png",
+    "return_ferry_leg1_arrival.png"
+  ],
+  "scope": "Source-specific component only; does not qualify the failed or pending other source gates.",
+  "actual_runtime_marker": "2026-12-04T06:51:42.9409848Z [06:51:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_PASSED: 179 checks, 9 screenshots",
+  "paid_native_journeys": {
+    "coastal_ferry_journey": {
+      "ticket": "55325e58-93b8-4e23-9a10-a4829a42a996",
+      "paid": 2,
+      "gold_before": 1000000,
+      "gold_after": 999998,
+      "origin": "f/5/1/island_estate/0",
+      "destination": "f/5/1/port/0",
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 24,
+      "leg": {
+        "mode": "FERRY",
+        "native_vehicle": "8601911086903742271",
+        "native_model": "oak_boat_medium_two_level",
+        "start_tick": 3719,
+        "arrival_tick": 4211,
+        "travelled_metres": 131.1652604101055,
+        "maximum_observed_step": 15.581900846032141,
+        "maximum_altitude": 64.0,
+        "alighting": {
+          "journey": "coastal_ferry",
+          "client_tick_after_exit": 4276,
+          "expected_platform_position": [
+            2960.5,
+            64.0,
+            -1572.5
+          ],
+          "distance_squared": 0.0,
+          "destination_platform": "1919815117779819673",
+          "server_vertical_velocity": -0.0784000015258789,
+          "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+          "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+          "client_position_after_exit": [
+            2960.5,
+            64.0,
+            -1572.5
+          ],
+          "leg": 1,
+          "native_vehicle": "8601911086903742271",
+          "server_on_ground": true,
+          "server_position": [
+            2960.5,
+            64.0,
+            -1572.5
+          ],
+          "server_tick": 4278
+        }
+      }
+    },
+    "return_ferry_journey": {
+      "ticket": "c30f5389-f504-419b-b393-acb13a85072a",
+      "paid": 2,
+      "gold_before": 999998,
+      "gold_after": 999996,
+      "origin": "f/5/1/port/0",
+      "destination": "f/5/1/island_estate/0",
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 24,
+      "leg": {
+        "mode": "FERRY",
+        "native_vehicle": "2942446232958885967",
+        "native_model": "oak_boat_medium_two_level",
+        "start_tick": 7729,
+        "arrival_tick": 8211,
+        "travelled_metres": 129.94725262441142,
+        "maximum_observed_step": 2.4719132815173923,
+        "maximum_altitude": 64.0,
+        "alighting": {
+          "journey": "return_ferry",
+          "client_tick_after_exit": 8277,
+          "expected_platform_position": [
+            2944.5,
+            64.0,
+            -1674.5
+          ],
+          "distance_squared": 0.0,
+          "destination_platform": "-6476086385941155522",
+          "server_vertical_velocity": -0.0784000015258789,
+          "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+          "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+          "client_position_after_exit": [
+            2944.5,
+            64.0,
+            -1674.5
+          ],
+          "leg": 1,
+          "native_vehicle": "2942446232958885967",
+          "server_on_ground": true,
+          "server_position": [
+            2944.5,
+            64.0,
+            -1674.5
+          ],
+          "server_tick": 8278
+        }
+      }
+    }
+  },
+  "controlled_pause": {
+    "native_millis_after": 1796366777910,
+    "server_tick_after": 7882,
+    "observed_wall_millis": 24000,
+    "server_position_after": [
+      2964.017303668383,
+      63.5,
+      -1576.8051087225404
+    ],
+    "world_frames": 518,
+    "maximum_client_head_separation": 0.4166614339066601,
+    "native_millis_before": 1796366777910,
+    "allowed_distance": 48.0,
+    "native_head_before": [
+      2957.5521629918035,
+      63.0,
+      -1578.1424536203922
+    ],
+    "server_tick_before": 7882,
+    "ticket": "c30f5389-f504-419b-b393-acb13a85072a",
+    "native_head_after": [
+      2957.5521629918035,
+      63.0,
+      -1578.1424536203922
+    ],
+    "kind": "controlled_integrated_server_pause_v1",
+    "maximum_client_passenger_separation": 5.256922423986071,
+    "requested_wall_millis": 24000,
+    "server_position_before": [
+      2964.017303668383,
+      63.5,
+      -1576.8051087225404
+    ],
+    "native_vehicle": "2942446232958885967"
+  },
+  "pause_observation_count": 24,
+  "reopened_passenger_receipt": {
+    "arrived_count": 2,
+    "route_preload_requests": 0,
+    "duplicate_ticket_count": 0,
+    "tickets": [
+      "55325e58-93b8-4e23-9a10-a4829a42a996",
+      "c30f5389-f504-419b-b393-acb13a85072a"
+    ]
+  },
+  "reopened_wallet": 999996,
+  "native_reopen_delta_millis": 3300,
+  "game_tick_reopen_delta": 66,
+  "visual_review": {
+    "actually_viewed_original_pngs": [
+      "coastal_ferry_leg1_moving.png",
+      "coastal_ferry_leg1_arrival.png",
+      "return_ferry_leg1_arrival.png"
+    ],
+    "observations": [
+      "Original outbound moving frame shows the native wooden ferry with the player aboard and the port behind it.",
+      "Both original arrival frames show the player on the real destination dock with the native ferry beside it."
+    ],
+    "limits": [
+      "Three representative original frames were manually viewed; the unchanged strict verifier checked all9 originals.",
+      "The controlled pause and same-world reopen are proved by original runtime receipts, not dedicated still images.",
+      "Six original PNGs remain only in the complete original Actions ZIP and bound member manifest.",
+      "This source/run provides no universal rendering or native performance guarantee."
+    ]
+  }
+}

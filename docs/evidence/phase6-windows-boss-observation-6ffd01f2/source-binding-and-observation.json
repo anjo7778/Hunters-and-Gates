@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "source_commit": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+  "source_tree": "eae2b265a65c7ca32528ec1d178a2c402fdc9a9a",
+  "sole_parent": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "source_files": 2960,
+  "source_bytes": 20858877,
+  "all_declared_source_bytes_verified": true,
+  "ordered_source_bindings_sha256": "08b54e7521a3efc5e514e231479f00a1ffae34c2884bd475547d8c44a935ef70",
+  "source_changes_from_parent": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java"
+  ],
+  "changed_source_binding": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "bytes": 61854,
+      "git_blob": "d87a6316bc13fa3388b6689a36afbfa8dc32a1d8",
+      "sha256": "dd1812014ee1011165a4c9e6393803e09c9b7691fb4e08c144c9bdc22cd4e431"
+    }
+  ],
+  "original_compiled_manifest_entries": 3238,
+  "compiled_class_bytes_reinspected": false,
+  "dedicated_scrubbed_log_guard": {
+    "schema": 1,
+    "status": "diagnostic_only_original_guard_failed",
+    "scope": "Post-predicate scalar snapshot of existing original boss references; no world lookup",
+    "frozen_original_guard_pass": false,
+    "snapshot_conjuncts": {
+      "alive": true,
+      "marker_matches": true,
+      "runtime_spawn_tag": true,
+      "observed_original_object": false,
+      "encounter_matches": true,
+      "instance_matches": true,
+      "inside_original_lair": true,
+      "full_health": true
+    },
+    "cached_home_game_time": 139,
+    "original_stage_tick": 138,
+    "stage_elapsed_native_ticks": 1,
+    "fixture_stage": 3,
+    "boss_uuid": "[UUID]",
+    "boss_tick_count": 43,
+    "boss_position": [
+      3950.5,
+      99.0,
+      4058.5
+    ],
+    "boss_block_position": [
+      3950,
+      99,
+      4058
+    ],
+    "boss_health": 5683.44,
+    "boss_max_health": 5683.44,
+    "boss_removed": false,
+    "boss_removal_reason": "none",
+    "original_spawn_observer_count": 1,
+    "expected_provenance": {
+      "instance": "[UUID]",
+      "marker": "boss_spawn_0",
+      "encounter": "r10:boss:boss_wave"
+    },
+    "observed_provenance": {
+      "instance": "[UUID]",
+      "marker": "boss_spawn_0",
+      "encounter": "r10:boss:boss_wave"
+    },
+    "original_lair_min": [
+      3935,
+      96,
+      4050
+    ],
+    "original_lair_max": [
+      3965,
+      109,
+      4080
+    ],
+    "original_marker_position": [
+      3950,
+      99,
+      4058
+    ]
+  },
+  "narrow_55_and_9_qualification_binds_diagnostic_source": true,
+  "native_failure_preserved": true,
+  "limits": [
+    "All declared source bytes match exact remote6ffd tree; unchanged objects read from cached parentGit objects, changed God source read directly from exact6ffd GitHub file.",
+    "The original NPC test remains failed. The observer snapshot identifies the recorded object-membership refusal only for this diagnostic run.",
+    "No observed-set member UUID/lifecycle history is present, so body replacement/reload is not established.",
+    "Canonical compiled bodies were not retained or rebuilt."
+  ]
+}

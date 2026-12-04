@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "independent_city_disabled_generation_control",
+  "reviewed_at_utc": "2026-12-04 06:33:32 UTC",
+  "source_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "actual_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run_id": 47274969211,
+  "job_id": 144846976921,
+  "artifact_id": 15816041729,
+  "job_conclusion": "success",
+  "original_archive": {
+    "bytes": 59758,
+    "sha256": "bff8c737b73077e6df451a38fa0389c66ffcd2aacc4022274fbfd1f97856f7f0",
+    "git_blob": "e73a819f718bc878d36897caccdaa5b6271ad2ef",
+    "members": [
+      {
+        "name": "city-order-control-forward/city-order-control-evidence/result.json",
+        "bytes": 206055,
+        "sha256": "5273f2e3d5f18c183005e7e46ff234b6820452eb88b22e83a6331a63eaefd6e1",
+        "git_blob": "5155ec1b6d06f249222ba446b59efa5999b3070f"
+      },
+      {
+        "name": "city-order-control-reverse/city-order-control-evidence/result.json",
+        "bytes": 207115,
+        "sha256": "4d49274f9d2ffa98e8fb7cc1a985e9a94ba35957f5638cf4839340c8ea56bc00",
+        "git_blob": "6a5c3c098ac13ced67bbe493d751dc595437cb00"
+      },
+      {
+        "name": "city-order-control-comparison.json",
+        "bytes": 74078,
+        "sha256": "ac19da748ff4436cc169c58f401bfe2b38444b6c29c65f423d7d30d88745c70c",
+        "git_blob": "dc804cb94003f80d20fadd69f32377fe57c51f4c"
+      }
+    ],
+    "all_crcs_verified": true
+  },
+  "original_job_log": {
+    "bytes": 267872,
+    "sha256": "4e24af9cceebbf8b6feed691a73b0c3e8f6a17883c6e645533f1915fb2e186e7",
+    "git_blob": "54e290da89ab4b2aaf9e67d5344f1454bd2771ca",
+    "log_fetch_count": 1
+  },
+  "replay": {
+    "status": "diagnostic_completed",
+    "source_identity": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "seed": 3,
+    "city_audit_acceptance": false,
+    "scope": "City-disabled normal-world control only; does not pass or replace the strict city-world audit.",
+    "captures_validated": true,
+    "normal_worlds_distinct": true,
+    "same_runtime": true,
+    "matched_manifest_chunks": 98,
+    "explicit_full_requests": 196,
+    "hash_scope": "all block registry IDs in the complete build-height 16x16 chunk, ordered y/z/x; mutable state properties excluded",
+    "request_order_reversed": true,
+    "base_height_samples_equal": true,
+    "feature_pipeline_equal": true,
+    "base_height_and_feature_inputs_equal": true,
+    "all_block_hashes_equal": false,
+    "all_block_counts_equal": false,
+    "differing_hash_chunks": 97,
+    "differing_count_chunks": 97,
+    "different_block_ids": 60,
+    "entire_original_comparison_reproduced_byte_for_byte": true,
+    "original_comparison_sha256": "ac19da748ff4436cc169c58f401bfe2b38444b6c29c65f423d7d30d88745c70c",
+    "verifier_git_blob": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9",
+    "new_native_execution": false
+  },
+  "source_binding_files": 21,
+  "scope": "The diagnostic control completed and its entire comparison reproduced byte for byte. It does not pass, replace or override either strict city-world audit.",
+  "limits": [
+    "97 of98 sampled chunks differ in complete-height block IDs and counts, involving60 block IDs, despite equal recorded base-height and feature-pipeline inputs.",
+    "This evidence does not identify the causal scheduler stage of those differences.",
+    "No local native/JVM/Gradle execution, retry or evidence modification."
+  ]
+}

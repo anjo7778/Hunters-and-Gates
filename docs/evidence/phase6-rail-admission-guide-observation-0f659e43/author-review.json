@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "rail_admission_and_guide_observation_author_review",
+  "status": "frozen for root-owned diagnostic qualification; no native execution",
+  "base_source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "base_tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "source_manifest": {
+    "bytes": 2007,
+    "sha256": "af24888e7446430949dbc40190a6e2ff21a811e846b7cf7729725c774de9c24e",
+    "git_blob": "e9c6ca0e1fe9ba947d3eea4cfb1d5c5164a2f432"
+  },
+  "patch": {
+    "bytes": 31275,
+    "sha256": "9e87777fa534c3fb61836eb1dd254e037991c5fdb65f81396f0d8ae32c7e0582",
+    "git_blob": "a5ba5eeca5e95495a9d4261b1871a970b4220478"
+  },
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "baseline": {
+        "bytes": 18830,
+        "sha256": "a64c14f90fce987377dae8403037bb9e4db6946a499c1f55164be7dcb5bd2656",
+        "git_blob": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d"
+      },
+      "candidate": {
+        "bytes": 27139,
+        "sha256": "8b405f526e1db0d5b3a356f32a39dec75d0be26dd1dafa0902460c001fabbdeb",
+        "git_blob": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "baseline": {
+        "bytes": 115025,
+        "sha256": "6074abb716d17d98be077401f9436585b1662c7b90bd313f35ead26f89215a5d",
+        "git_blob": "3a9b856e5686446ccd76e3495368a9a69157bb42"
+      },
+      "candidate": {
+        "bytes": 116878,
+        "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+        "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "baseline": {
+        "bytes": 1603,
+        "sha256": "84030d43faa2ebfd7f0d87f93dc08866f0be2e21e2bc9038fad8beb9575513c3",
+        "git_blob": "ab752294ec08a8d9bc0911b9377f77267d2b4844"
+      },
+      "candidate": {
+        "bytes": 11429,
+        "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+        "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+      }
+    }
+  ],
+  "actual_target_proof": {
+    "bytes": 14239,
+    "sha256": "a198b520f18cc8e0e3057a51a02759f8937a885b6463c294899756d4603af49f",
+    "git_blob": "779777b8a7c8d859d0432ec2c2f60985dba2995e"
+  },
+  "author_controls": {
+    "bytes": 10556,
+    "sha256": "cb1be3135609c87b1ddcdbe72237babef39e05b257e2fa32ab6b8bc9b0b3b8ca",
+    "git_blob": "d7f63f3538c019be2da6c8736f36a522623cc710"
+  },
+  "independent_client_review": {
+    "bytes": 6403,
+    "sha256": "f642616c36d7c27aada1d16a40664c3fb552d45a27970363486721708fe71824",
+    "git_blob": "1fbdfc3e71b9d2803ef7152220cda16be5ec566d"
+  },
+  "source_checks": {
+    "three_file_patch_forward_and_reverse_exact": true,
+    "whole_controller_reversal_exact": true,
+    "guide_sites": 11,
+    "original_protocol_methods_byte_identical": [
+      "public static void select(",
+      "private static Context client(",
+      "private static Context server(",
+      "private static Map<String,Object> nativeState(",
+      "public static Call beginNative(",
+      "public static void endNative(",
+      "public static void nativeWrite(",
+      "private static Packet packet(",
+      "public static Call beginPacket(",
+      "public static Consumer<byte[]> observeDispatch(",
+      "private static Call beginDispatch(",
+      "public static Call beginAdmission(",
+      "public static Call beginRejection(",
+      "public static Call beginDisembark(",
+      "public static Call beginClientExit(",
+      "public static void end(",
+      "private static void append("
+    ],
+    "original_protocol_and_total_caps_preserved": true,
+    "guide_does_not_append_protocol_or_query_world": true
+  },
+  "admission_sites": 18,
+  "original_native_invocation_contract": "Each targeted original operation executes once, with the same receiver/arguments. Returned values are recorded after the original return; original exceptions stay on the original path. No observation value participates in any native or controller decision.",
+  "scope_cleanup": "The inherited exact armed client/first-server-reference/ticket/car/vehicle observation scope is unchanged. Admission ThreadLocal masks nested unarmed calls and restores/removes scope before return reporting. Delayed original packet callbacks retain their original behavior.",
+  "short_circuit_semantics": "Absent map keys are uncaptured, not false. Optional Stop/Platform values are returned unchanged and recorded only as presence. Original next-route/stableId calls can be skipped. No getter/authority/world requery is used to fill a missing value.",
+  "guide_scope": "11 actual branch/plan/input sites; held original path/index/body/support values only. Labels for compound conditions remain compound. No additional planner, collision, chunk, readiness, motion or native clock operation. Passive nanos only order observations.",
+  "bounds": {
+    "original_protocol_first": 16,
+    "original_protocol_last": 80,
+    "admission_keys_per_call": 24,
+    "authored_keys": 18,
+    "guide_contexts": 3,
+    "guide_first_transitions": 2,
+    "guide_last_transitions": 6,
+    "guide_latest_observation": 1,
+    "guide_first_plan_first_nodes": 32,
+    "guide_most_recent_plan_first_nodes": 32,
+    "guide_invalidation_labels": 16,
+    "combined_output_bytes": 131072,
+    "guide_latest_nonnull_body_observation": 1
+  },
+  "retention_limits": "The guide is a separately bounded cache within the original total serialization cap. Intermediate transitions/plans can be absent and older contexts evicted. Plans retain their first32 nodes, not their last32. One latest nonnull-body row per guide context preserves its original observation time/phase/index across later bodyless invalidations; it is not a fresh sample at that later time. Over-cap handling emits the original explicit observer-unavailable summary and never changes the original journey outcome.",
+  "synthetic_size_control": {
+    "kind": "synthetic_serialization_headroom_not_java_execution",
+    "actual_original_protocol_rows": 74,
+    "actual_original_protocol_bytes": 42123,
+    "extended_actual_protocol_and_full_guide_buffers_bytes": 111615,
+    "unchanged_output_cap": 131072,
+    "remaining_bytes": 19457,
+    "synthetic_unauthorized_guide_expansion_exceeds_cap": true,
+    "original_protocol_sequences_unchanged": true,
+    "later_bodyless_invalidation_preserves_distinct_prior_body_row": true,
+    "limits": "Python pretty JSON sizing uses actual 0f protocol rows plus deliberately full new finite guide/operand values. It is not a guarantee that every future trace fits or a JVM/Gson execution. The unchanged Java whole-output cap explicitly returns an observer-only unavailable summary if exceeded, without changing the original journey status."
+  },
+  "preserved": "No production source, native assets, gameplay, actor/ownership, authority, route, geometry, clock, deadlines, workflow, verifier, version or pin changes. Parent0f profile/gating/terminal result serialization retained.",
+  "remaining_limits": [
+    "No Java compilation, Mixin application or native execution.",
+    "No measured instrumentation overhead.",
+    "Original0f proved a grouped refusal and delivered exit, not its individual false operand or every guide interval.",
+    "No genuine correction or future pass is claimed. Root owns the unchanged full-job diagnostic wrapper and launch."
+  ],
+  "independent_client_review_scope": "Initial full source peer before the latest-nonnull-body refinement; a separately bound final delta peer supersedes only the helper retention scope.",
+  "independent_ci_review": {
+    "bytes": 9678,
+    "sha256": "ca2e89d9cd385138ec7d8b9cf227267c3f8b9eb68bff03fe4ac9e9c562f11b52",
+    "git_blob": "b55ba864103f13a992e3929bbfca9a3cc1df7d80"
+  },
+  "independent_ci_delta_proof": {
+    "bytes": 3772,
+    "sha256": "996d574fd937ad7453af85d684251171eb926212d84915816faa6feea81122c8",
+    "git_blob": "702ec6104b931fc9ca12bfa981004bb668f73924"
+  },
+  "independent_client_final_review": {
+    "bytes": 5380,
+    "sha256": "47ffc59c2eb6bdc7d7fa4b77c34466ae014190d9979505eb965ef7ee7e619510",
+    "git_blob": "4a984e8ea0bf096cc47ce2c516421398191769e8"
+  },
+  "independent_client_final_review_scope": "Final c7ab helper retention clearance, retaining all original initial-peer call/control findings and explicitly superseding only the earlier retention scope.",
+  "source_blob_uploads_confirmed": true
+}

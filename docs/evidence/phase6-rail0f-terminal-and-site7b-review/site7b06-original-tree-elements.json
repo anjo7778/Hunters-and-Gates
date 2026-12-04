@@ -1,0 +1,152 @@
+[
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c3a807611dab74da62eabe3e53f4fb69796d4dc8"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/allocation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7c737335a5142fd0621565ee18f4617d2abc54d6"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "883fd697e413c2a743f625d89de8fa33787b897c"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/checkout.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f9f31cedf69cebcc50d88b0b6026e04e1e29fd4a"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/frames/phone_identity.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6ad77c8db33c35c90bd1a8bb05242036d3a30c61"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/frames/probe_sans_twin_blasters_eye_saved_rejoined.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b7fff0da4448190c7fe4eb715074edae635ac6cb"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/frames/sanctuary_vault_rejoined.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cc13ae8207c4a922d16a38d8d309906b7b516ae4"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "58a002f951416b960d25f28527d159c4ed33f8a9"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c2f7bd425489d04cb05d3bd56ddd00ba8203915c"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/original-appearance.json.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "568e38dbc99918f9be3171175ca98c8fa6e8de68"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/original-diagnostic.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2913e205cb55e2dae4bfa6fc528675f9c16d843c"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/original-hosted-job.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f516fc123f11999ab19953c18fa39b863153ede9"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/original-result.json.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cff36960f971f98a5b792413a799cf7859cd0d51"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/original-stream-provenance.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "60b6c4f3046b042d0d325ad99fa2777159b11702"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/ranked-and-rejoin-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5d1953b55aec46503a669084d5988bd14dc3aa56"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/ranked-trials.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c2c6e5717d65bd3db10be92b3b1248b9a691a0b7"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "20e3bb885f5e6ec5eec9ac8c334bb6888e066b6c"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/runtime-and-strict.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2d37a9ce05775b7cf079bee26b3ca63eb299bcab"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/source-closure.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "09de7c12e9b85f21ff576dfda8f8b0e1eeb11285"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/source-execution-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "16543db079d73f5a1c401f780e1baadaf3436a94"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/terminal-artifact-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a2e296536cb39a7655453b8ad2e051c74033c5c7"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7075f0d00729de6b3c3378edf39273fe93febd4a"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/terminal-run-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "589dddbf7ce12b7257845a0e869758168aaf3e76"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/upper-native.original-selected-lines.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b5bfa8ac95d49f68df3374146e1bb35cff27fe2b"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-live-separation-7b06c002/visual-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cdfc9ceee09dd3e7cc8972f4a2c4e5232c70122a"
+  }
+]

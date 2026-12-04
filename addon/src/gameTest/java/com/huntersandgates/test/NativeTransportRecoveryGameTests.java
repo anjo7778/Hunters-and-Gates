@@ -49,7 +49,14 @@ public final class NativeTransportRecoveryGameTests {
             try {
                 if (!published[0]) {
                     if (!fixture.entityChunksReady()) {
-                        if (++readyTicks[0] >= 180) helper.fail("Native recovery fixture entity chunks did not become ready");
+                        if (++readyTicks[0] >= 180) {
+                            try {
+                                NativeEntityReadinessFailureObservation.failed(helper, "roadside-recovery", fixture.chunks,
+                                        fixture.garage.groundY() + 1, readyTicks[0], 180, List.of(fixture.owner.player, fixture.intruder.player));
+                            } finally {
+                                helper.fail("Native recovery fixture entity chunks did not become ready");
+                            }
+                        }
                         return;
                     }
                     fixture.publish(helper); published[0] = true;

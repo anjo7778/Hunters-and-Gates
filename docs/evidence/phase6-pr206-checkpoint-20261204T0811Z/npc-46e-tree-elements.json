@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-npc-collection-46e1c7ff",
+  "source": {
+    "commit": "46e1c7ffaa3bfdb93e5867f226d419efffd9f54e",
+    "tree": "e367400d2bc9f349d5d62cb40cdbd37b1be8b8d1",
+    "parent": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8"
+  },
+  "file_count": 25,
+  "total_bytes": 3022310,
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed4bc0cc96a238ae88f74dbdc4c6ab0135ffd9b0"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9c5f73fb597a9a32d8e57005ebd49589677271d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "419e882d2991b5dde3c0f34bc77f63efe4310cc3"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/original-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7ed7d916ef0c138c0ce58a7dee677057b080adf"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/artifact-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d71291c094c3a5f14fbc1fe72a8f74f4a2d7db1"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/terminal-job-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3c301336ca31963eb38ea130b6adb1f625d3b7a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/archive-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35edc308a62959f3e66ddb827f09b4829532eec9"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/pre-run-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88d3eb816f7bf766458bf94aaec14fc18427aceb"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/strict-original-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8b94847b94b5c8949fd65cc2c16b0dcb5dc9e5e"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/strict-windows-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c316f6d0c7ffc887269a2cfcb7ce96c10a1305d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4958b51fedaa4754e7a1e87475e9c2ff1589d74"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/collection-original-job-lines.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a885adee4d226b15b61eb9a5043a24b4c72771a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/collection-original-payload.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "913b7c2377b3cea29d54fa6ab37edd4e6a7e5481"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/qualification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7c32b3f10cbc5161d04cb0aad9a307a7f0fe54a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/gametest-results.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d3e9f5d049f3c3532268e44b278c905b936f1de"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85c12caedb78a1ed3ab9875b8cd9160f5249f0b1"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2861b932ebce3c144425359640996bdefcfdd029"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3ad34f3859d5f6c3eb0967c0c27d1259e1f84a2"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f36b07afa543b4e01f59c97142fe4430c20545f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "677cb7a9354d201cc5060f1eae339cb75c036576"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f68ee5061e6448c618b949752143ccda45a1d94"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/diagnostics.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd6c78fcb7446742ee3ba5f25c5fc8e17a1bd6e9"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/fresh-world.marker",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e97523d4cd88e5d6c32a45bd49bb6a040ac9bd2b"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/latest.scrubbed.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "723cac6fcfab0464fe4f9e90a8eafd90efa13392"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/audit_native_receipts.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bae8c95ceac7532b4d537bf2bbd020455be75f0"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "size": 6396,
+      "sha": "ed4bc0cc96a238ae88f74dbdc4c6ab0135ffd9b0",
+      "sha256": "a6ba6bda8ab1596e6c266cfe0db15331e4ab20ac3ab793c74273314b35895956",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "original.zip",
+      "size": 2236628,
+      "sha": "c9c5f73fb597a9a32d8e57005ebd49589677271d",
+      "sha256": "f7344f3c49d0bb0c30f869649c159e66364e7a11e3039280ead61633707caf77",
+      "verification": "prior_create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "original-job.log.txt",
+      "size": 556882,
+      "sha": "419e882d2991b5dde3c0f34bc77f63efe4310cc3",
+      "sha256": "2f2539494bdebeb9b9c59b372e52f10e6ae9943f943fa171325994e8e0c956c3",
+      "verification": "prior_create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "original-workflow.yml",
+      "size": 8868,
+      "sha": "b7ed7d916ef0c138c0ce58a7dee677057b080adf",
+      "sha256": "9df21728e418b9dd083b38f59ab8092faf14fbafedc72072fa5ab83ed38e4eab",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "artifact-api.json",
+      "size": 1108,
+      "sha": "7d71291c094c3a5f14fbc1fe72a8f74f4a2d7db1",
+      "sha256": "cd3be128003aafe9263722e25e9f43e224367845d25137c153ee49231ce2bdc0",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "terminal-job-api.json",
+      "size": 4097,
+      "sha": "a3c301336ca31963eb38ea130b6adb1f625d3b7a",
+      "sha256": "84688321686e7fac1ad78d330694cb9c389420ff8af9b3164791dc22379a07fc",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "archive-manifest.json",
+      "size": 5113,
+      "sha": "35edc308a62959f3e66ddb827f09b4829532eec9",
+      "sha256": "93a7afdaa56e86784e713b8336734fe00d6ac3a116383929fe67d40b84901757",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "pre-run-source-binding.json",
+      "size": 7327,
+      "sha": "88d3eb816f7bf766458bf94aaec14fc18427aceb",
+      "sha256": "b5aa2d9822dd9a39c935646ed8d5dab5805f0ae2991f379e6699ba58278897b1",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "strict-original-review.json",
+      "size": 7809,
+      "sha": "b8b94847b94b5c8949fd65cc2c16b0dcb5dc9e5e",
+      "sha256": "d741b7bcbb2a0e6f7362d6eb8148f4f7f6bb3aacdd92d66baa76f93800803e34",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "strict-windows-review.json",
+      "size": 5168,
+      "sha": "8c316f6d0c7ffc887269a2cfcb7ce96c10a1305d",
+      "sha256": "4886a33ce01c9da148ed26c9a49266f66f57dfc96fad9e2cb540d4a655e05cda",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "review.json",
+      "size": 4928,
+      "sha": "f4958b51fedaa4754e7a1e87475e9c2ff1589d74",
+      "sha256": "78178a9d025f4c60e5fb719297d7b35148c1220b512b53e01abfc99d227471f6",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "collection-original-job-lines.log",
+      "size": 14038,
+      "sha": "2a885adee4d226b15b61eb9a5043a24b4c72771a",
+      "sha256": "8a0ba8bba910aa2adc1ae0476991e5897f2803f83f5ce1659a8d2fbeeef1be68",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "collection-original-payload.json",
+      "size": 7848,
+      "sha": "913b7c2377b3cea29d54fa6ab37edd4e6a7e5481",
+      "sha256": "c96269a4044f2d8c804ece21294988c93937e98281ace0f7b9e24b71455051cb",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/qualification.json",
+      "size": 5048,
+      "sha": "f7c32b3f10cbc5161d04cb0aad9a307a7f0fe54a",
+      "sha256": "d8272b786656b1e030b17fbb061ab0bc8fcaab238ec77fcc0b8fd30d63a5575f",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/gametest-results.xml",
+      "size": 6539,
+      "sha": "7d3e9f5d049f3c3532268e44b278c905b936f1de",
+      "sha256": "7c7994154136b1047575016b35e4347fc77a0e26a947abf00d631b5bade4e4a3",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "size": 1634,
+      "sha": "85c12caedb78a1ed3ab9875b8cd9160f5249f0b1",
+      "sha256": "f5cd87b1295719791ebed03a9bb0869bfeaba1727926c4f68a881d90d62a6508",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "size": 814,
+      "sha": "2861b932ebce3c144425359640996bdefcfdd029",
+      "sha256": "ffd41be538deecae56f1e7ac5642b681445ce6bc1176f0b103e657d27d942b8c",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "size": 801,
+      "sha": "b3ad34f3859d5f6c3eb0967c0c27d1259e1f84a2",
+      "sha256": "0575500b55523acda4392558b38885ebc443ba96a6677731514a59d4cf448927",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/native.xml",
+      "size": 262,
+      "sha": "0f36b07afa543b4e01f59c97142fe4430c20545f",
+      "sha256": "b6e3cd27d4af79316d95ef607c4eeabd0d6f178e0cb5d6f57faca949f965b4ab",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/evidence.json",
+      "size": 5774,
+      "sha": "677cb7a9354d201cc5060f1eae339cb75c036576",
+      "sha256": "1a0b1e7ed8eada27a3df27525c0aad4419120fbb5570bde5b12309c25874bd4d",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/result.json",
+      "size": 1645,
+      "sha": "8f68ee5061e6448c618b949752143ccda45a1d94",
+      "sha256": "c480df92d0a67daf333113bb3266d10bf096438a04e421734ec05b2e2d2145c1",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/diagnostics.json",
+      "size": 1750,
+      "sha": "dd6c78fcb7446742ee3ba5f25c5fc8e17a1bd6e9",
+      "sha256": "09cc6129d1eca36bd684ed37593ee1f67bffca48ed2e88f339ffbbd200bfa366",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/fresh-world.marker",
+      "size": 37,
+      "sha": "e97523d4cd88e5d6c32a45bd49bb6a040ac9bd2b",
+      "sha256": "cf3fcece2ed25c4aad50f05bc8b742320875299e92dccb5bc6858443309cacc8",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "originals/npc-aegis-acquisition/latest.scrubbed.log",
+      "size": 122208,
+      "sha": "723cac6fcfab0464fe4f9e90a8eafd90efa13392",
+      "sha256": "f2de34af212519540e83aacc3dd8fa0e90c54a7e30b6bf124736a909940ed671",
+      "verification": "create_blob_returned_exact_SHA"
+    },
+    {
+      "path": "audit_native_receipts.py",
+      "size": 9588,
+      "sha": "8bae8c95ceac7532b4d537bf2bbd020455be75f0",
+      "sha256": "0647d3e0f20c99dd5f4bbe5568a57b7293579f6d30d08c1637ad852225131e43",
+      "verification": "create_blob_returned_exact_SHA"
+    }
+  ]
+}

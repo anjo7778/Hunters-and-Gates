@@ -1,0 +1,51 @@
+{
+  "artifact_id": 15813654889,
+  "bytes": 123063,
+  "sha256": "8dd98b20f230494e344c719a7bf392c6750c3ab589e4646198d53987ae5850b9",
+  "git_blob": "af5d2412e74cc46c23d53337dd967ab8f96e94ce",
+  "member_count": 6,
+  "members": [
+    {
+      "member": "installer.log",
+      "bytes": 481252,
+      "sha256": "99add30762947e1995750bdc7e1ee25a6354128bed08ef7030bbbfc98c025c61",
+      "git_blob": "5c06f639c69d0a738b31a323706da7d8800c5f5e",
+      "crc_verified": true
+    },
+    {
+      "member": "junit.xml",
+      "bytes": 138,
+      "sha256": "7a0d505068ab9b9a5c606fb2e2ef5c906944c94678327895a2324af15af0db19",
+      "git_blob": "045bc11e57b25c7460e4147d2a95f0972ca9ea50",
+      "crc_verified": true
+    },
+    {
+      "member": "logs/debug.log",
+      "bytes": 598736,
+      "sha256": "84d3bc33b563b32be417e3d163f1545f2ee2f67395a15aaf4935635b15c7abe1",
+      "git_blob": "9808d4949b8627b41dbaadf4b9b7e386042822ff",
+      "crc_verified": true
+    },
+    {
+      "member": "logs/latest.log",
+      "bytes": 72760,
+      "sha256": "e2867bd866995b23e023fe1fd52e3c7303367d28763c7b7aa165ba61ae54db0e",
+      "git_blob": "89053525f00ae2ebc0572562745f0009fa476f7b",
+      "crc_verified": true
+    },
+    {
+      "member": "result.json",
+      "bytes": 2751,
+      "sha256": "1781c25a03b9e93b57ab1c1742b4a781a221183b135bb27a3de2cfbf28ce6113",
+      "git_blob": "48b6ae4fcf43d52e9b6f4046d4a190022fdb3fa1",
+      "crc_verified": true
+    },
+    {
+      "member": "server-console.log",
+      "bytes": 65009,
+      "sha256": "59a470f3cb2ab39c665f4a9fe01e7364550ef6509b276b6f2571a2d668365c2f",
+      "git_blob": "d5075ffda6f65b85fe8ab0def974889cd4939e15",
+      "crc_verified": true
+    }
+  ]
+}

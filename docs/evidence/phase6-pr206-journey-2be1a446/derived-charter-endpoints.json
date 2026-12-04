@@ -1,0 +1,2383 @@
+{
+  "scope": "Derived ordered marker selection from the original hosted log; complete exact enclosing excerpt is retained.",
+  "original_line_range_inclusive": [
+    9435,
+    9580
+  ],
+  "count": 144,
+  "rows": [
+    {
+      "line": 9436,
+      "utc": "2026-12-04T07:28:29.8681922Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[30, 11] nativeTicks=2 elapsedMillis=93 explicitRequests=183"
+    },
+    {
+      "line": 9437,
+      "utc": "2026-12-04T07:28:30.0681388Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[31, 11] nativeTicks=2 elapsedMillis=98 explicitRequests=184"
+    },
+    {
+      "line": 9438,
+      "utc": "2026-12-04T07:28:30.2711196Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[32, 11] nativeTicks=2 elapsedMillis=100 explicitRequests=185"
+    },
+    {
+      "line": 9439,
+      "utc": "2026-12-04T07:28:30.4661799Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[33, 11] nativeTicks=3 elapsedMillis=150 explicitRequests=186"
+    },
+    {
+      "line": 9440,
+      "utc": "2026-12-04T07:28:30.6686019Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[34, 11] nativeTicks=2 elapsedMillis=102 explicitRequests=187"
+    },
+    {
+      "line": 9441,
+      "utc": "2026-12-04T07:28:30.8660488Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[35, 11] nativeTicks=2 elapsedMillis=100 explicitRequests=188"
+    },
+    {
+      "line": 9442,
+      "utc": "2026-12-04T07:28:31.0682083Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[36, 11] nativeTicks=1 elapsedMillis=49 explicitRequests=189"
+    },
+    {
+      "line": 9443,
+      "utc": "2026-12-04T07:28:31.2661098Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[37, 11] nativeTicks=2 elapsedMillis=99 explicitRequests=190"
+    },
+    {
+      "line": 9444,
+      "utc": "2026-12-04T07:28:31.4751641Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[38, 11] nativeTicks=2 elapsedMillis=100 explicitRequests=191"
+    },
+    {
+      "line": 9445,
+      "utc": "2026-12-04T07:28:31.7661125Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[39, 11] nativeTicks=4 elapsedMillis=200 explicitRequests=192"
+    },
+    {
+      "line": 9446,
+      "utc": "2026-12-04T07:28:32.0662171Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[40, 11] nativeTicks=3 elapsedMillis=144 explicitRequests=193"
+    },
+    {
+      "line": 9447,
+      "utc": "2026-12-04T07:28:32.1661206Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[41, 11] nativeTicks=2 elapsedMillis=82 explicitRequests=194"
+    },
+    {
+      "line": 9448,
+      "utc": "2026-12-04T07:28:32.3662586Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[30, 12] nativeTicks=3 elapsedMillis=100 explicitRequests=195"
+    },
+    {
+      "line": 9449,
+      "utc": "2026-12-04T07:28:32.5682143Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[31, 12] nativeTicks=2 elapsedMillis=81 explicitRequests=196"
+    },
+    {
+      "line": 9450,
+      "utc": "2026-12-04T07:28:32.8661392Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[32, 12] nativeTicks=2 elapsedMillis=99 explicitRequests=197"
+    },
+    {
+      "line": 9451,
+      "utc": "2026-12-04T07:28:33.0683508Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[33, 12] nativeTicks=2 elapsedMillis=99 explicitRequests=198"
+    },
+    {
+      "line": 9452,
+      "utc": "2026-12-04T07:28:33.1660953Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[34, 12] nativeTicks=2 elapsedMillis=100 explicitRequests=199"
+    },
+    {
+      "line": 9453,
+      "utc": "2026-12-04T07:28:33.3660972Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[35, 12] nativeTicks=2 elapsedMillis=99 explicitRequests=200"
+    },
+    {
+      "line": 9454,
+      "utc": "2026-12-04T07:28:33.6661386Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[36, 12] nativeTicks=3 elapsedMillis=149 explicitRequests=201"
+    },
+    {
+      "line": 9455,
+      "utc": "2026-12-04T07:28:33.8673818Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[37, 12] nativeTicks=3 elapsedMillis=150 explicitRequests=202"
+    },
+    {
+      "line": 9456,
+      "utc": "2026-12-04T07:28:34.0671902Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[38, 12] nativeTicks=1 elapsedMillis=50 explicitRequests=203"
+    },
+    {
+      "line": 9457,
+      "utc": "2026-12-04T07:28:34.2661082Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[39, 12] nativeTicks=2 elapsedMillis=114 explicitRequests=204"
+    },
+    {
+      "line": 9458,
+      "utc": "2026-12-04T07:28:34.4681383Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[40, 12] nativeTicks=2 elapsedMillis=100 explicitRequests=205"
+    },
+    {
+      "line": 9459,
+      "utc": "2026-12-04T07:28:34.7702484Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[41, 12] nativeTicks=3 elapsedMillis=149 explicitRequests=206"
+    },
+    {
+      "line": 9460,
+      "utc": "2026-12-04T07:28:34.9711613Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[30, 13] nativeTicks=3 elapsedMillis=150 explicitRequests=207"
+    },
+    {
+      "line": 9461,
+      "utc": "2026-12-04T07:28:35.1741555Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[31, 13] nativeTicks=2 elapsedMillis=130 explicitRequests=208"
+    },
+    {
+      "line": 9462,
+      "utc": "2026-12-04T07:28:35.3668787Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[32, 13] nativeTicks=2 elapsedMillis=111 explicitRequests=209"
+    },
+    {
+      "line": 9463,
+      "utc": "2026-12-04T07:28:35.6711112Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[33, 13] nativeTicks=3 elapsedMillis=197 explicitRequests=210"
+    },
+    {
+      "line": 9464,
+      "utc": "2026-12-04T07:28:35.7660952Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[34, 13] nativeTicks=1 elapsedMillis=60 explicitRequests=211"
+    },
+    {
+      "line": 9465,
+      "utc": "2026-12-04T07:28:36.0667869Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[35, 13] nativeTicks=3 elapsedMillis=161 explicitRequests=212"
+    },
+    {
+      "line": 9466,
+      "utc": "2026-12-04T07:28:36.1709088Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[36, 13] nativeTicks=2 elapsedMillis=100 explicitRequests=213"
+    },
+    {
+      "line": 9467,
+      "utc": "2026-12-04T07:28:36.4661459Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[37, 13] nativeTicks=4 elapsedMillis=200 explicitRequests=214"
+    },
+    {
+      "line": 9468,
+      "utc": "2026-12-04T07:28:36.7661449Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[38, 13] nativeTicks=3 elapsedMillis=103 explicitRequests=215"
+    },
+    {
+      "line": 9469,
+      "utc": "2026-12-04T07:28:36.8667031Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[39, 13] nativeTicks=2 elapsedMillis=99 explicitRequests=216"
+    },
+    {
+      "line": 9470,
+      "utc": "2026-12-04T07:28:37.1660873Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[40, 13] nativeTicks=3 elapsedMillis=149 explicitRequests=217"
+    },
+    {
+      "line": 9471,
+      "utc": "2026-12-04T07:28:37.3660979Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[41, 13] nativeTicks=1 elapsedMillis=49 explicitRequests=218"
+    },
+    {
+      "line": 9472,
+      "utc": "2026-12-04T07:28:37.6671323Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[30, 14] nativeTicks=3 elapsedMillis=153 explicitRequests=219"
+    },
+    {
+      "line": 9473,
+      "utc": "2026-12-04T07:28:37.8660991Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[31, 14] nativeTicks=2 elapsedMillis=100 explicitRequests=220"
+    },
+    {
+      "line": 9474,
+      "utc": "2026-12-04T07:28:38.0669482Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[32, 14] nativeTicks=1 elapsedMillis=50 explicitRequests=221"
+    },
+    {
+      "line": 9475,
+      "utc": "2026-12-04T07:28:38.3707051Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[33, 14] nativeTicks=2 elapsedMillis=99 explicitRequests=222"
+    },
+    {
+      "line": 9476,
+      "utc": "2026-12-04T07:28:38.5667447Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[34, 14] nativeTicks=2 elapsedMillis=100 explicitRequests=223"
+    },
+    {
+      "line": 9477,
+      "utc": "2026-12-04T07:28:38.7711331Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[35, 14] nativeTicks=0 elapsedMillis=28 explicitRequests=224"
+    },
+    {
+      "line": 9478,
+      "utc": "2026-12-04T07:28:38.9660826Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[36, 14] nativeTicks=3 elapsedMillis=135 explicitRequests=225"
+    },
+    {
+      "line": 9479,
+      "utc": "2026-12-04T07:28:39.1682423Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[37, 14] nativeTicks=3 elapsedMillis=134 explicitRequests=226"
+    },
+    {
+      "line": 9480,
+      "utc": "2026-12-04T07:28:39.3660450Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[38, 14] nativeTicks=3 elapsedMillis=132 explicitRequests=227"
+    },
+    {
+      "line": 9481,
+      "utc": "2026-12-04T07:28:39.5661048Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[39, 14] nativeTicks=2 elapsedMillis=104 explicitRequests=228"
+    },
+    {
+      "line": 9482,
+      "utc": "2026-12-04T07:28:39.7751289Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[40, 14] nativeTicks=2 elapsedMillis=100 explicitRequests=229"
+    },
+    {
+      "line": 9483,
+      "utc": "2026-12-04T07:28:39.9660994Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[41, 14] nativeTicks=2 elapsedMillis=100 explicitRequests=230"
+    },
+    {
+      "line": 9484,
+      "utc": "2026-12-04T07:28:40.0665249Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[30, 15] nativeTicks=1 elapsedMillis=70 explicitRequests=231"
+    },
+    {
+      "line": 9485,
+      "utc": "2026-12-04T07:28:40.2670903Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[31, 15] nativeTicks=2 elapsedMillis=104 explicitRequests=232"
+    },
+    {
+      "line": 9486,
+      "utc": "2026-12-04T07:28:40.5660827Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[32, 15] nativeTicks=3 elapsedMillis=116 explicitRequests=233"
+    },
+    {
+      "line": 9487,
+      "utc": "2026-12-04T07:28:40.6686895Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[33, 15] nativeTicks=2 elapsedMillis=103 explicitRequests=234"
+    },
+    {
+      "line": 9488,
+      "utc": "2026-12-04T07:28:40.8670839Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[34, 15] nativeTicks=1 elapsedMillis=70 explicitRequests=235"
+    },
+    {
+      "line": 9489,
+      "utc": "2026-12-04T07:28:41.0692150Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[35, 15] nativeTicks=2 elapsedMillis=107 explicitRequests=236"
+    },
+    {
+      "line": 9490,
+      "utc": "2026-12-04T07:28:41.2679549Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[36, 15] nativeTicks=2 elapsedMillis=102 explicitRequests=237"
+    },
+    {
+      "line": 9491,
+      "utc": "2026-12-04T07:28:41.5672459Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[37, 15] nativeTicks=2 elapsedMillis=100 explicitRequests=238"
+    },
+    {
+      "line": 9492,
+      "utc": "2026-12-04T07:28:41.6660640Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[38, 15] nativeTicks=2 elapsedMillis=103 explicitRequests=239"
+    },
+    {
+      "line": 9493,
+      "utc": "2026-12-04T07:28:41.8692890Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[39, 15] nativeTicks=2 elapsedMillis=97 explicitRequests=240"
+    },
+    {
+      "line": 9494,
+      "utc": "2026-12-04T07:28:42.1660600Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[40, 15] nativeTicks=2 elapsedMillis=100 explicitRequests=241"
+    },
+    {
+      "line": 9495,
+      "utc": "2026-12-04T07:28:42.3660788Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[41, 15] nativeTicks=2 elapsedMillis=103 explicitRequests=242"
+    },
+    {
+      "line": 9496,
+      "utc": "2026-12-04T07:28:42.5661268Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[30, 16] nativeTicks=2 elapsedMillis=98 explicitRequests=243"
+    },
+    {
+      "line": 9497,
+      "utc": "2026-12-04T07:28:42.7661159Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[31, 16] nativeTicks=2 elapsedMillis=100 explicitRequests=244"
+    },
+    {
+      "line": 9498,
+      "utc": "2026-12-04T07:28:42.9661126Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[32, 16] nativeTicks=2 elapsedMillis=102 explicitRequests=245"
+    },
+    {
+      "line": 9499,
+      "utc": "2026-12-04T07:28:43.0660138Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[33, 16] nativeTicks=1 elapsedMillis=96 explicitRequests=246"
+    },
+    {
+      "line": 9500,
+      "utc": "2026-12-04T07:28:43.2661202Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[34, 16] nativeTicks=1 elapsedMillis=81 explicitRequests=247"
+    },
+    {
+      "line": 9501,
+      "utc": "2026-12-04T07:28:43.4663128Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[35, 16] nativeTicks=2 elapsedMillis=103 explicitRequests=248"
+    },
+    {
+      "line": 9502,
+      "utc": "2026-12-04T07:28:43.6681326Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[36, 16] nativeTicks=2 elapsedMillis=96 explicitRequests=249"
+    },
+    {
+      "line": 9503,
+      "utc": "2026-12-04T07:28:43.8665366Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[37, 16] nativeTicks=1 elapsedMillis=67 explicitRequests=250"
+    },
+    {
+      "line": 9504,
+      "utc": "2026-12-04T07:28:44.0681913Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[38, 16] nativeTicks=2 elapsedMillis=103 explicitRequests=251"
+    },
+    {
+      "line": 9505,
+      "utc": "2026-12-04T07:28:44.2660262Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[39, 16] nativeTicks=2 elapsedMillis=97 explicitRequests=252"
+    },
+    {
+      "line": 9506,
+      "utc": "2026-12-04T07:28:44.4690912Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[40, 16] nativeTicks=2 elapsedMillis=100 explicitRequests=253"
+    },
+    {
+      "line": 9507,
+      "utc": "2026-12-04T07:28:44.6665584Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[41, 16] nativeTicks=2 elapsedMillis=104 explicitRequests=254"
+    },
+    {
+      "line": 9508,
+      "utc": "2026-12-04T07:28:45.3682353Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-60, -9] nativeTicks=11 elapsedMillis=552 explicitRequests=255"
+    },
+    {
+      "line": 9509,
+      "utc": "2026-12-04T07:28:45.5681486Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-59, -9] nativeTicks=1 elapsedMillis=67 explicitRequests=256"
+    },
+    {
+      "line": 9510,
+      "utc": "2026-12-04T07:28:45.7678635Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-58, -9] nativeTicks=2 elapsedMillis=104 explicitRequests=257"
+    },
+    {
+      "line": 9511,
+      "utc": "2026-12-04T07:28:45.9660327Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-57, -9] nativeTicks=2 elapsedMillis=102 explicitRequests=258"
+    },
+    {
+      "line": 9512,
+      "utc": "2026-12-04T07:28:46.1660531Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-56, -9] nativeTicks=2 elapsedMillis=101 explicitRequests=259"
+    },
+    {
+      "line": 9513,
+      "utc": "2026-12-04T07:28:46.3660531Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-55, -9] nativeTicks=2 elapsedMillis=102 explicitRequests=260"
+    },
+    {
+      "line": 9514,
+      "utc": "2026-12-04T07:28:46.5660771Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-54, -9] nativeTicks=2 elapsedMillis=96 explicitRequests=261"
+    },
+    {
+      "line": 9515,
+      "utc": "2026-12-04T07:28:46.7660929Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-53, -9] nativeTicks=2 elapsedMillis=99 explicitRequests=262"
+    },
+    {
+      "line": 9516,
+      "utc": "2026-12-04T07:28:46.9666452Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-52, -9] nativeTicks=2 elapsedMillis=103 explicitRequests=263"
+    },
+    {
+      "line": 9517,
+      "utc": "2026-12-04T07:28:47.1671175Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-51, -9] nativeTicks=2 elapsedMillis=75 explicitRequests=264"
+    },
+    {
+      "line": 9518,
+      "utc": "2026-12-04T07:28:47.3661122Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-50, -9] nativeTicks=2 elapsedMillis=102 explicitRequests=265"
+    },
+    {
+      "line": 9519,
+      "utc": "2026-12-04T07:28:47.5661702Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-49, -9] nativeTicks=2 elapsedMillis=104 explicitRequests=266"
+    },
+    {
+      "line": 9520,
+      "utc": "2026-12-04T07:28:47.7660870Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-60, -8] nativeTicks=2 elapsedMillis=98 explicitRequests=267"
+    },
+    {
+      "line": 9521,
+      "utc": "2026-12-04T07:28:47.9661194Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-59, -8] nativeTicks=2 elapsedMillis=99 explicitRequests=268"
+    },
+    {
+      "line": 9522,
+      "utc": "2026-12-04T07:28:48.1701231Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-58, -8] nativeTicks=2 elapsedMillis=110 explicitRequests=269"
+    },
+    {
+      "line": 9523,
+      "utc": "2026-12-04T07:28:48.3671340Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-57, -8] nativeTicks=2 elapsedMillis=100 explicitRequests=270"
+    },
+    {
+      "line": 9524,
+      "utc": "2026-12-04T07:28:48.5664149Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-56, -8] nativeTicks=2 elapsedMillis=99 explicitRequests=271"
+    },
+    {
+      "line": 9525,
+      "utc": "2026-12-04T07:28:48.7662597Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-55, -8] nativeTicks=2 elapsedMillis=102 explicitRequests=272"
+    },
+    {
+      "line": 9526,
+      "utc": "2026-12-04T07:28:48.9660358Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-54, -8] nativeTicks=2 elapsedMillis=95 explicitRequests=273"
+    },
+    {
+      "line": 9527,
+      "utc": "2026-12-04T07:28:49.1660377Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-53, -8] nativeTicks=2 elapsedMillis=99 explicitRequests=274"
+    },
+    {
+      "line": 9528,
+      "utc": "2026-12-04T07:28:49.3660553Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-52, -8] nativeTicks=3 elapsedMillis=118 explicitRequests=275"
+    },
+    {
+      "line": 9529,
+      "utc": "2026-12-04T07:28:49.5660785Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-51, -8] nativeTicks=1 elapsedMillis=63 explicitRequests=276"
+    },
+    {
+      "line": 9530,
+      "utc": "2026-12-04T07:28:49.7660896Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-50, -8] nativeTicks=1 elapsedMillis=71 explicitRequests=277"
+    },
+    {
+      "line": 9531,
+      "utc": "2026-12-04T07:28:49.9663093Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-49, -8] nativeTicks=2 elapsedMillis=102 explicitRequests=278"
+    },
+    {
+      "line": 9532,
+      "utc": "2026-12-04T07:28:50.1660946Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-60, -7] nativeTicks=1 elapsedMillis=95 explicitRequests=279"
+    },
+    {
+      "line": 9533,
+      "utc": "2026-12-04T07:28:50.3661510Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-59, -7] nativeTicks=1 elapsedMillis=72 explicitRequests=280"
+    },
+    {
+      "line": 9534,
+      "utc": "2026-12-04T07:28:50.5660472Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-58, -7] nativeTicks=2 elapsedMillis=102 explicitRequests=281"
+    },
+    {
+      "line": 9535,
+      "utc": "2026-12-04T07:28:50.7660493Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-57, -7] nativeTicks=2 elapsedMillis=96 explicitRequests=282"
+    },
+    {
+      "line": 9536,
+      "utc": "2026-12-04T07:28:50.9660749Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-56, -7] nativeTicks=2 elapsedMillis=100 explicitRequests=283"
+    },
+    {
+      "line": 9537,
+      "utc": "2026-12-04T07:28:51.1660708Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-55, -7] nativeTicks=2 elapsedMillis=102 explicitRequests=284"
+    },
+    {
+      "line": 9538,
+      "utc": "2026-12-04T07:28:51.3670039Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-54, -7] nativeTicks=2 elapsedMillis=99 explicitRequests=285"
+    },
+    {
+      "line": 9539,
+      "utc": "2026-12-04T07:28:51.5685452Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-53, -7] nativeTicks=2 elapsedMillis=103 explicitRequests=286"
+    },
+    {
+      "line": 9540,
+      "utc": "2026-12-04T07:28:51.7669173Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-52, -7] nativeTicks=2 elapsedMillis=102 explicitRequests=287"
+    },
+    {
+      "line": 9541,
+      "utc": "2026-12-04T07:28:51.9660494Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-51, -7] nativeTicks=2 elapsedMillis=95 explicitRequests=288"
+    },
+    {
+      "line": 9542,
+      "utc": "2026-12-04T07:28:52.1665326Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-50, -7] nativeTicks=2 elapsedMillis=100 explicitRequests=289"
+    },
+    {
+      "line": 9543,
+      "utc": "2026-12-04T07:28:52.3681237Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-49, -7] nativeTicks=2 elapsedMillis=102 explicitRequests=290"
+    },
+    {
+      "line": 9544,
+      "utc": "2026-12-04T07:28:52.5660939Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-60, -6] nativeTicks=2 elapsedMillis=74 explicitRequests=291"
+    },
+    {
+      "line": 9545,
+      "utc": "2026-12-04T07:28:52.7660355Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-59, -6] nativeTicks=2 elapsedMillis=109 explicitRequests=292"
+    },
+    {
+      "line": 9546,
+      "utc": "2026-12-04T07:28:52.9660536Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-58, -6] nativeTicks=2 elapsedMillis=101 explicitRequests=293"
+    },
+    {
+      "line": 9547,
+      "utc": "2026-12-04T07:28:53.1661394Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-57, -6] nativeTicks=2 elapsedMillis=96 explicitRequests=294"
+    },
+    {
+      "line": 9548,
+      "utc": "2026-12-04T07:28:53.3676619Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-56, -6] nativeTicks=2 elapsedMillis=99 explicitRequests=295"
+    },
+    {
+      "line": 9549,
+      "utc": "2026-12-04T07:28:53.5696391Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-55, -6] nativeTicks=2 elapsedMillis=104 explicitRequests=296"
+    },
+    {
+      "line": 9550,
+      "utc": "2026-12-04T07:28:53.7671095Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-54, -6] nativeTicks=1 elapsedMillis=65 explicitRequests=297"
+    },
+    {
+      "line": 9551,
+      "utc": "2026-12-04T07:28:53.9660852Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-53, -6] nativeTicks=2 elapsedMillis=101 explicitRequests=298"
+    },
+    {
+      "line": 9552,
+      "utc": "2026-12-04T07:28:54.1681554Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-52, -6] nativeTicks=2 elapsedMillis=102 explicitRequests=299"
+    },
+    {
+      "line": 9553,
+      "utc": "2026-12-04T07:28:54.3663561Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-51, -6] nativeTicks=2 elapsedMillis=97 explicitRequests=300"
+    },
+    {
+      "line": 9554,
+      "utc": "2026-12-04T07:28:54.5660724Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-50, -6] nativeTicks=2 elapsedMillis=101 explicitRequests=301"
+    },
+    {
+      "line": 9555,
+      "utc": "2026-12-04T07:28:54.7660928Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-49, -6] nativeTicks=2 elapsedMillis=109 explicitRequests=302"
+    },
+    {
+      "line": 9556,
+      "utc": "2026-12-04T07:28:54.9660810Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-60, -5] nativeTicks=2 elapsedMillis=97 explicitRequests=303"
+    },
+    {
+      "line": 9557,
+      "utc": "2026-12-04T07:28:55.1681481Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-59, -5] nativeTicks=2 elapsedMillis=100 explicitRequests=304"
+    },
+    {
+      "line": 9558,
+      "utc": "2026-12-04T07:28:55.3660682Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-58, -5] nativeTicks=2 elapsedMillis=104 explicitRequests=305"
+    },
+    {
+      "line": 9559,
+      "utc": "2026-12-04T07:28:55.5673255Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-57, -5] nativeTicks=2 elapsedMillis=99 explicitRequests=306"
+    },
+    {
+      "line": 9560,
+      "utc": "2026-12-04T07:28:55.7660480Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-56, -5] nativeTicks=1 elapsedMillis=66 explicitRequests=307"
+    },
+    {
+      "line": 9561,
+      "utc": "2026-12-04T07:28:55.9660871Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-55, -5] nativeTicks=2 elapsedMillis=101 explicitRequests=308"
+    },
+    {
+      "line": 9562,
+      "utc": "2026-12-04T07:28:56.1660242Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-54, -5] nativeTicks=2 elapsedMillis=96 explicitRequests=309"
+    },
+    {
+      "line": 9563,
+      "utc": "2026-12-04T07:28:56.3660817Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-53, -5] nativeTicks=2 elapsedMillis=98 explicitRequests=310"
+    },
+    {
+      "line": 9564,
+      "utc": "2026-12-04T07:28:56.5660170Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-52, -5] nativeTicks=2 elapsedMillis=102 explicitRequests=311"
+    },
+    {
+      "line": 9565,
+      "utc": "2026-12-04T07:28:56.7660823Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-51, -5] nativeTicks=2 elapsedMillis=96 explicitRequests=312"
+    },
+    {
+      "line": 9566,
+      "utc": "2026-12-04T07:28:56.9660650Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-50, -5] nativeTicks=2 elapsedMillis=111 explicitRequests=313"
+    },
+    {
+      "line": 9567,
+      "utc": "2026-12-04T07:28:57.1660889Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-49, -5] nativeTicks=2 elapsedMillis=103 explicitRequests=314"
+    },
+    {
+      "line": 9568,
+      "utc": "2026-12-04T07:28:57.3680961Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-60, -4] nativeTicks=2 elapsedMillis=97 explicitRequests=315"
+    },
+    {
+      "line": 9569,
+      "utc": "2026-12-04T07:28:57.5692215Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-59, -4] nativeTicks=3 elapsedMillis=107 explicitRequests=316"
+    },
+    {
+      "line": 9570,
+      "utc": "2026-12-04T07:28:57.7660946Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-58, -4] nativeTicks=2 elapsedMillis=102 explicitRequests=317"
+    },
+    {
+      "line": 9571,
+      "utc": "2026-12-04T07:28:57.9667258Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-57, -4] nativeTicks=2 elapsedMillis=100 explicitRequests=318"
+    },
+    {
+      "line": 9572,
+      "utc": "2026-12-04T07:28:58.1660945Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-56, -4] nativeTicks=2 elapsedMillis=100 explicitRequests=319"
+    },
+    {
+      "line": 9573,
+      "utc": "2026-12-04T07:28:58.3660679Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-55, -4] nativeTicks=2 elapsedMillis=102 explicitRequests=320"
+    },
+    {
+      "line": 9574,
+      "utc": "2026-12-04T07:28:58.5661323Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-54, -4] nativeTicks=2 elapsedMillis=96 explicitRequests=321"
+    },
+    {
+      "line": 9575,
+      "utc": "2026-12-04T07:28:58.7660736Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-53, -4] nativeTicks=2 elapsedMillis=98 explicitRequests=322"
+    },
+    {
+      "line": 9576,
+      "utc": "2026-12-04T07:28:58.9660361Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-52, -4] nativeTicks=2 elapsedMillis=101 explicitRequests=323"
+    },
+    {
+      "line": 9577,
+      "utc": "2026-12-04T07:28:59.1660938Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-51, -4] nativeTicks=2 elapsedMillis=109 explicitRequests=324"
+    },
+    {
+      "line": 9578,
+      "utc": "2026-12-04T07:28:59.3680989Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-50, -4] nativeTicks=2 elapsedMillis=100 explicitRequests=325"
+    },
+    {
+      "line": 9579,
+      "utc": "2026-12-04T07:28:59.5660942Z",
+      "text": "HG_NATIVE_ENDPOINT_FULL chunk=[-49, -4] nativeTicks=2 elapsedMillis=106 explicitRequests=326"
+    }
+  ],
+  "parsed_rows": [
+    {
+      "line": 9436,
+      "utc": "2026-12-04T07:28:29.8681922Z",
+      "chunk": [
+        30,
+        11
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 93,
+      "explicit_requests": 183
+    },
+    {
+      "line": 9437,
+      "utc": "2026-12-04T07:28:30.0681388Z",
+      "chunk": [
+        31,
+        11
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 98,
+      "explicit_requests": 184
+    },
+    {
+      "line": 9438,
+      "utc": "2026-12-04T07:28:30.2711196Z",
+      "chunk": [
+        32,
+        11
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 185
+    },
+    {
+      "line": 9439,
+      "utc": "2026-12-04T07:28:30.4661799Z",
+      "chunk": [
+        33,
+        11
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 150,
+      "explicit_requests": 186
+    },
+    {
+      "line": 9440,
+      "utc": "2026-12-04T07:28:30.6686019Z",
+      "chunk": [
+        34,
+        11
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 187
+    },
+    {
+      "line": 9441,
+      "utc": "2026-12-04T07:28:30.8660488Z",
+      "chunk": [
+        35,
+        11
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 188
+    },
+    {
+      "line": 9442,
+      "utc": "2026-12-04T07:28:31.0682083Z",
+      "chunk": [
+        36,
+        11
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 49,
+      "explicit_requests": 189
+    },
+    {
+      "line": 9443,
+      "utc": "2026-12-04T07:28:31.2661098Z",
+      "chunk": [
+        37,
+        11
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 190
+    },
+    {
+      "line": 9444,
+      "utc": "2026-12-04T07:28:31.4751641Z",
+      "chunk": [
+        38,
+        11
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 191
+    },
+    {
+      "line": 9445,
+      "utc": "2026-12-04T07:28:31.7661125Z",
+      "chunk": [
+        39,
+        11
+      ],
+      "native_ticks": 4,
+      "elapsed_millis": 200,
+      "explicit_requests": 192
+    },
+    {
+      "line": 9446,
+      "utc": "2026-12-04T07:28:32.0662171Z",
+      "chunk": [
+        40,
+        11
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 144,
+      "explicit_requests": 193
+    },
+    {
+      "line": 9447,
+      "utc": "2026-12-04T07:28:32.1661206Z",
+      "chunk": [
+        41,
+        11
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 82,
+      "explicit_requests": 194
+    },
+    {
+      "line": 9448,
+      "utc": "2026-12-04T07:28:32.3662586Z",
+      "chunk": [
+        30,
+        12
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 100,
+      "explicit_requests": 195
+    },
+    {
+      "line": 9449,
+      "utc": "2026-12-04T07:28:32.5682143Z",
+      "chunk": [
+        31,
+        12
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 81,
+      "explicit_requests": 196
+    },
+    {
+      "line": 9450,
+      "utc": "2026-12-04T07:28:32.8661392Z",
+      "chunk": [
+        32,
+        12
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 197
+    },
+    {
+      "line": 9451,
+      "utc": "2026-12-04T07:28:33.0683508Z",
+      "chunk": [
+        33,
+        12
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 198
+    },
+    {
+      "line": 9452,
+      "utc": "2026-12-04T07:28:33.1660953Z",
+      "chunk": [
+        34,
+        12
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 199
+    },
+    {
+      "line": 9453,
+      "utc": "2026-12-04T07:28:33.3660972Z",
+      "chunk": [
+        35,
+        12
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 200
+    },
+    {
+      "line": 9454,
+      "utc": "2026-12-04T07:28:33.6661386Z",
+      "chunk": [
+        36,
+        12
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 149,
+      "explicit_requests": 201
+    },
+    {
+      "line": 9455,
+      "utc": "2026-12-04T07:28:33.8673818Z",
+      "chunk": [
+        37,
+        12
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 150,
+      "explicit_requests": 202
+    },
+    {
+      "line": 9456,
+      "utc": "2026-12-04T07:28:34.0671902Z",
+      "chunk": [
+        38,
+        12
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 50,
+      "explicit_requests": 203
+    },
+    {
+      "line": 9457,
+      "utc": "2026-12-04T07:28:34.2661082Z",
+      "chunk": [
+        39,
+        12
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 114,
+      "explicit_requests": 204
+    },
+    {
+      "line": 9458,
+      "utc": "2026-12-04T07:28:34.4681383Z",
+      "chunk": [
+        40,
+        12
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 205
+    },
+    {
+      "line": 9459,
+      "utc": "2026-12-04T07:28:34.7702484Z",
+      "chunk": [
+        41,
+        12
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 149,
+      "explicit_requests": 206
+    },
+    {
+      "line": 9460,
+      "utc": "2026-12-04T07:28:34.9711613Z",
+      "chunk": [
+        30,
+        13
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 150,
+      "explicit_requests": 207
+    },
+    {
+      "line": 9461,
+      "utc": "2026-12-04T07:28:35.1741555Z",
+      "chunk": [
+        31,
+        13
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 130,
+      "explicit_requests": 208
+    },
+    {
+      "line": 9462,
+      "utc": "2026-12-04T07:28:35.3668787Z",
+      "chunk": [
+        32,
+        13
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 111,
+      "explicit_requests": 209
+    },
+    {
+      "line": 9463,
+      "utc": "2026-12-04T07:28:35.6711112Z",
+      "chunk": [
+        33,
+        13
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 197,
+      "explicit_requests": 210
+    },
+    {
+      "line": 9464,
+      "utc": "2026-12-04T07:28:35.7660952Z",
+      "chunk": [
+        34,
+        13
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 60,
+      "explicit_requests": 211
+    },
+    {
+      "line": 9465,
+      "utc": "2026-12-04T07:28:36.0667869Z",
+      "chunk": [
+        35,
+        13
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 161,
+      "explicit_requests": 212
+    },
+    {
+      "line": 9466,
+      "utc": "2026-12-04T07:28:36.1709088Z",
+      "chunk": [
+        36,
+        13
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 213
+    },
+    {
+      "line": 9467,
+      "utc": "2026-12-04T07:28:36.4661459Z",
+      "chunk": [
+        37,
+        13
+      ],
+      "native_ticks": 4,
+      "elapsed_millis": 200,
+      "explicit_requests": 214
+    },
+    {
+      "line": 9468,
+      "utc": "2026-12-04T07:28:36.7661449Z",
+      "chunk": [
+        38,
+        13
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 103,
+      "explicit_requests": 215
+    },
+    {
+      "line": 9469,
+      "utc": "2026-12-04T07:28:36.8667031Z",
+      "chunk": [
+        39,
+        13
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 216
+    },
+    {
+      "line": 9470,
+      "utc": "2026-12-04T07:28:37.1660873Z",
+      "chunk": [
+        40,
+        13
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 149,
+      "explicit_requests": 217
+    },
+    {
+      "line": 9471,
+      "utc": "2026-12-04T07:28:37.3660979Z",
+      "chunk": [
+        41,
+        13
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 49,
+      "explicit_requests": 218
+    },
+    {
+      "line": 9472,
+      "utc": "2026-12-04T07:28:37.6671323Z",
+      "chunk": [
+        30,
+        14
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 153,
+      "explicit_requests": 219
+    },
+    {
+      "line": 9473,
+      "utc": "2026-12-04T07:28:37.8660991Z",
+      "chunk": [
+        31,
+        14
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 220
+    },
+    {
+      "line": 9474,
+      "utc": "2026-12-04T07:28:38.0669482Z",
+      "chunk": [
+        32,
+        14
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 50,
+      "explicit_requests": 221
+    },
+    {
+      "line": 9475,
+      "utc": "2026-12-04T07:28:38.3707051Z",
+      "chunk": [
+        33,
+        14
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 222
+    },
+    {
+      "line": 9476,
+      "utc": "2026-12-04T07:28:38.5667447Z",
+      "chunk": [
+        34,
+        14
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 223
+    },
+    {
+      "line": 9477,
+      "utc": "2026-12-04T07:28:38.7711331Z",
+      "chunk": [
+        35,
+        14
+      ],
+      "native_ticks": 0,
+      "elapsed_millis": 28,
+      "explicit_requests": 224
+    },
+    {
+      "line": 9478,
+      "utc": "2026-12-04T07:28:38.9660826Z",
+      "chunk": [
+        36,
+        14
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 135,
+      "explicit_requests": 225
+    },
+    {
+      "line": 9479,
+      "utc": "2026-12-04T07:28:39.1682423Z",
+      "chunk": [
+        37,
+        14
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 134,
+      "explicit_requests": 226
+    },
+    {
+      "line": 9480,
+      "utc": "2026-12-04T07:28:39.3660450Z",
+      "chunk": [
+        38,
+        14
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 132,
+      "explicit_requests": 227
+    },
+    {
+      "line": 9481,
+      "utc": "2026-12-04T07:28:39.5661048Z",
+      "chunk": [
+        39,
+        14
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 104,
+      "explicit_requests": 228
+    },
+    {
+      "line": 9482,
+      "utc": "2026-12-04T07:28:39.7751289Z",
+      "chunk": [
+        40,
+        14
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 229
+    },
+    {
+      "line": 9483,
+      "utc": "2026-12-04T07:28:39.9660994Z",
+      "chunk": [
+        41,
+        14
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 230
+    },
+    {
+      "line": 9484,
+      "utc": "2026-12-04T07:28:40.0665249Z",
+      "chunk": [
+        30,
+        15
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 70,
+      "explicit_requests": 231
+    },
+    {
+      "line": 9485,
+      "utc": "2026-12-04T07:28:40.2670903Z",
+      "chunk": [
+        31,
+        15
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 104,
+      "explicit_requests": 232
+    },
+    {
+      "line": 9486,
+      "utc": "2026-12-04T07:28:40.5660827Z",
+      "chunk": [
+        32,
+        15
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 116,
+      "explicit_requests": 233
+    },
+    {
+      "line": 9487,
+      "utc": "2026-12-04T07:28:40.6686895Z",
+      "chunk": [
+        33,
+        15
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 103,
+      "explicit_requests": 234
+    },
+    {
+      "line": 9488,
+      "utc": "2026-12-04T07:28:40.8670839Z",
+      "chunk": [
+        34,
+        15
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 70,
+      "explicit_requests": 235
+    },
+    {
+      "line": 9489,
+      "utc": "2026-12-04T07:28:41.0692150Z",
+      "chunk": [
+        35,
+        15
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 107,
+      "explicit_requests": 236
+    },
+    {
+      "line": 9490,
+      "utc": "2026-12-04T07:28:41.2679549Z",
+      "chunk": [
+        36,
+        15
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 237
+    },
+    {
+      "line": 9491,
+      "utc": "2026-12-04T07:28:41.5672459Z",
+      "chunk": [
+        37,
+        15
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 238
+    },
+    {
+      "line": 9492,
+      "utc": "2026-12-04T07:28:41.6660640Z",
+      "chunk": [
+        38,
+        15
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 103,
+      "explicit_requests": 239
+    },
+    {
+      "line": 9493,
+      "utc": "2026-12-04T07:28:41.8692890Z",
+      "chunk": [
+        39,
+        15
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 97,
+      "explicit_requests": 240
+    },
+    {
+      "line": 9494,
+      "utc": "2026-12-04T07:28:42.1660600Z",
+      "chunk": [
+        40,
+        15
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 241
+    },
+    {
+      "line": 9495,
+      "utc": "2026-12-04T07:28:42.3660788Z",
+      "chunk": [
+        41,
+        15
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 103,
+      "explicit_requests": 242
+    },
+    {
+      "line": 9496,
+      "utc": "2026-12-04T07:28:42.5661268Z",
+      "chunk": [
+        30,
+        16
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 98,
+      "explicit_requests": 243
+    },
+    {
+      "line": 9497,
+      "utc": "2026-12-04T07:28:42.7661159Z",
+      "chunk": [
+        31,
+        16
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 244
+    },
+    {
+      "line": 9498,
+      "utc": "2026-12-04T07:28:42.9661126Z",
+      "chunk": [
+        32,
+        16
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 245
+    },
+    {
+      "line": 9499,
+      "utc": "2026-12-04T07:28:43.0660138Z",
+      "chunk": [
+        33,
+        16
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 96,
+      "explicit_requests": 246
+    },
+    {
+      "line": 9500,
+      "utc": "2026-12-04T07:28:43.2661202Z",
+      "chunk": [
+        34,
+        16
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 81,
+      "explicit_requests": 247
+    },
+    {
+      "line": 9501,
+      "utc": "2026-12-04T07:28:43.4663128Z",
+      "chunk": [
+        35,
+        16
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 103,
+      "explicit_requests": 248
+    },
+    {
+      "line": 9502,
+      "utc": "2026-12-04T07:28:43.6681326Z",
+      "chunk": [
+        36,
+        16
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 96,
+      "explicit_requests": 249
+    },
+    {
+      "line": 9503,
+      "utc": "2026-12-04T07:28:43.8665366Z",
+      "chunk": [
+        37,
+        16
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 67,
+      "explicit_requests": 250
+    },
+    {
+      "line": 9504,
+      "utc": "2026-12-04T07:28:44.0681913Z",
+      "chunk": [
+        38,
+        16
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 103,
+      "explicit_requests": 251
+    },
+    {
+      "line": 9505,
+      "utc": "2026-12-04T07:28:44.2660262Z",
+      "chunk": [
+        39,
+        16
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 97,
+      "explicit_requests": 252
+    },
+    {
+      "line": 9506,
+      "utc": "2026-12-04T07:28:44.4690912Z",
+      "chunk": [
+        40,
+        16
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 253
+    },
+    {
+      "line": 9507,
+      "utc": "2026-12-04T07:28:44.6665584Z",
+      "chunk": [
+        41,
+        16
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 104,
+      "explicit_requests": 254
+    },
+    {
+      "line": 9508,
+      "utc": "2026-12-04T07:28:45.3682353Z",
+      "chunk": [
+        -60,
+        -9
+      ],
+      "native_ticks": 11,
+      "elapsed_millis": 552,
+      "explicit_requests": 255
+    },
+    {
+      "line": 9509,
+      "utc": "2026-12-04T07:28:45.5681486Z",
+      "chunk": [
+        -59,
+        -9
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 67,
+      "explicit_requests": 256
+    },
+    {
+      "line": 9510,
+      "utc": "2026-12-04T07:28:45.7678635Z",
+      "chunk": [
+        -58,
+        -9
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 104,
+      "explicit_requests": 257
+    },
+    {
+      "line": 9511,
+      "utc": "2026-12-04T07:28:45.9660327Z",
+      "chunk": [
+        -57,
+        -9
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 258
+    },
+    {
+      "line": 9512,
+      "utc": "2026-12-04T07:28:46.1660531Z",
+      "chunk": [
+        -56,
+        -9
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 101,
+      "explicit_requests": 259
+    },
+    {
+      "line": 9513,
+      "utc": "2026-12-04T07:28:46.3660531Z",
+      "chunk": [
+        -55,
+        -9
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 260
+    },
+    {
+      "line": 9514,
+      "utc": "2026-12-04T07:28:46.5660771Z",
+      "chunk": [
+        -54,
+        -9
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 96,
+      "explicit_requests": 261
+    },
+    {
+      "line": 9515,
+      "utc": "2026-12-04T07:28:46.7660929Z",
+      "chunk": [
+        -53,
+        -9
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 262
+    },
+    {
+      "line": 9516,
+      "utc": "2026-12-04T07:28:46.9666452Z",
+      "chunk": [
+        -52,
+        -9
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 103,
+      "explicit_requests": 263
+    },
+    {
+      "line": 9517,
+      "utc": "2026-12-04T07:28:47.1671175Z",
+      "chunk": [
+        -51,
+        -9
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 75,
+      "explicit_requests": 264
+    },
+    {
+      "line": 9518,
+      "utc": "2026-12-04T07:28:47.3661122Z",
+      "chunk": [
+        -50,
+        -9
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 265
+    },
+    {
+      "line": 9519,
+      "utc": "2026-12-04T07:28:47.5661702Z",
+      "chunk": [
+        -49,
+        -9
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 104,
+      "explicit_requests": 266
+    },
+    {
+      "line": 9520,
+      "utc": "2026-12-04T07:28:47.7660870Z",
+      "chunk": [
+        -60,
+        -8
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 98,
+      "explicit_requests": 267
+    },
+    {
+      "line": 9521,
+      "utc": "2026-12-04T07:28:47.9661194Z",
+      "chunk": [
+        -59,
+        -8
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 268
+    },
+    {
+      "line": 9522,
+      "utc": "2026-12-04T07:28:48.1701231Z",
+      "chunk": [
+        -58,
+        -8
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 110,
+      "explicit_requests": 269
+    },
+    {
+      "line": 9523,
+      "utc": "2026-12-04T07:28:48.3671340Z",
+      "chunk": [
+        -57,
+        -8
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 270
+    },
+    {
+      "line": 9524,
+      "utc": "2026-12-04T07:28:48.5664149Z",
+      "chunk": [
+        -56,
+        -8
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 271
+    },
+    {
+      "line": 9525,
+      "utc": "2026-12-04T07:28:48.7662597Z",
+      "chunk": [
+        -55,
+        -8
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 272
+    },
+    {
+      "line": 9526,
+      "utc": "2026-12-04T07:28:48.9660358Z",
+      "chunk": [
+        -54,
+        -8
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 95,
+      "explicit_requests": 273
+    },
+    {
+      "line": 9527,
+      "utc": "2026-12-04T07:28:49.1660377Z",
+      "chunk": [
+        -53,
+        -8
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 274
+    },
+    {
+      "line": 9528,
+      "utc": "2026-12-04T07:28:49.3660553Z",
+      "chunk": [
+        -52,
+        -8
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 118,
+      "explicit_requests": 275
+    },
+    {
+      "line": 9529,
+      "utc": "2026-12-04T07:28:49.5660785Z",
+      "chunk": [
+        -51,
+        -8
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 63,
+      "explicit_requests": 276
+    },
+    {
+      "line": 9530,
+      "utc": "2026-12-04T07:28:49.7660896Z",
+      "chunk": [
+        -50,
+        -8
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 71,
+      "explicit_requests": 277
+    },
+    {
+      "line": 9531,
+      "utc": "2026-12-04T07:28:49.9663093Z",
+      "chunk": [
+        -49,
+        -8
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 278
+    },
+    {
+      "line": 9532,
+      "utc": "2026-12-04T07:28:50.1660946Z",
+      "chunk": [
+        -60,
+        -7
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 95,
+      "explicit_requests": 279
+    },
+    {
+      "line": 9533,
+      "utc": "2026-12-04T07:28:50.3661510Z",
+      "chunk": [
+        -59,
+        -7
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 72,
+      "explicit_requests": 280
+    },
+    {
+      "line": 9534,
+      "utc": "2026-12-04T07:28:50.5660472Z",
+      "chunk": [
+        -58,
+        -7
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 281
+    },
+    {
+      "line": 9535,
+      "utc": "2026-12-04T07:28:50.7660493Z",
+      "chunk": [
+        -57,
+        -7
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 96,
+      "explicit_requests": 282
+    },
+    {
+      "line": 9536,
+      "utc": "2026-12-04T07:28:50.9660749Z",
+      "chunk": [
+        -56,
+        -7
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 283
+    },
+    {
+      "line": 9537,
+      "utc": "2026-12-04T07:28:51.1660708Z",
+      "chunk": [
+        -55,
+        -7
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 284
+    },
+    {
+      "line": 9538,
+      "utc": "2026-12-04T07:28:51.3670039Z",
+      "chunk": [
+        -54,
+        -7
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 285
+    },
+    {
+      "line": 9539,
+      "utc": "2026-12-04T07:28:51.5685452Z",
+      "chunk": [
+        -53,
+        -7
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 103,
+      "explicit_requests": 286
+    },
+    {
+      "line": 9540,
+      "utc": "2026-12-04T07:28:51.7669173Z",
+      "chunk": [
+        -52,
+        -7
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 287
+    },
+    {
+      "line": 9541,
+      "utc": "2026-12-04T07:28:51.9660494Z",
+      "chunk": [
+        -51,
+        -7
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 95,
+      "explicit_requests": 288
+    },
+    {
+      "line": 9542,
+      "utc": "2026-12-04T07:28:52.1665326Z",
+      "chunk": [
+        -50,
+        -7
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 289
+    },
+    {
+      "line": 9543,
+      "utc": "2026-12-04T07:28:52.3681237Z",
+      "chunk": [
+        -49,
+        -7
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 290
+    },
+    {
+      "line": 9544,
+      "utc": "2026-12-04T07:28:52.5660939Z",
+      "chunk": [
+        -60,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 74,
+      "explicit_requests": 291
+    },
+    {
+      "line": 9545,
+      "utc": "2026-12-04T07:28:52.7660355Z",
+      "chunk": [
+        -59,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 109,
+      "explicit_requests": 292
+    },
+    {
+      "line": 9546,
+      "utc": "2026-12-04T07:28:52.9660536Z",
+      "chunk": [
+        -58,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 101,
+      "explicit_requests": 293
+    },
+    {
+      "line": 9547,
+      "utc": "2026-12-04T07:28:53.1661394Z",
+      "chunk": [
+        -57,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 96,
+      "explicit_requests": 294
+    },
+    {
+      "line": 9548,
+      "utc": "2026-12-04T07:28:53.3676619Z",
+      "chunk": [
+        -56,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 295
+    },
+    {
+      "line": 9549,
+      "utc": "2026-12-04T07:28:53.5696391Z",
+      "chunk": [
+        -55,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 104,
+      "explicit_requests": 296
+    },
+    {
+      "line": 9550,
+      "utc": "2026-12-04T07:28:53.7671095Z",
+      "chunk": [
+        -54,
+        -6
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 65,
+      "explicit_requests": 297
+    },
+    {
+      "line": 9551,
+      "utc": "2026-12-04T07:28:53.9660852Z",
+      "chunk": [
+        -53,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 101,
+      "explicit_requests": 298
+    },
+    {
+      "line": 9552,
+      "utc": "2026-12-04T07:28:54.1681554Z",
+      "chunk": [
+        -52,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 299
+    },
+    {
+      "line": 9553,
+      "utc": "2026-12-04T07:28:54.3663561Z",
+      "chunk": [
+        -51,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 97,
+      "explicit_requests": 300
+    },
+    {
+      "line": 9554,
+      "utc": "2026-12-04T07:28:54.5660724Z",
+      "chunk": [
+        -50,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 101,
+      "explicit_requests": 301
+    },
+    {
+      "line": 9555,
+      "utc": "2026-12-04T07:28:54.7660928Z",
+      "chunk": [
+        -49,
+        -6
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 109,
+      "explicit_requests": 302
+    },
+    {
+      "line": 9556,
+      "utc": "2026-12-04T07:28:54.9660810Z",
+      "chunk": [
+        -60,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 97,
+      "explicit_requests": 303
+    },
+    {
+      "line": 9557,
+      "utc": "2026-12-04T07:28:55.1681481Z",
+      "chunk": [
+        -59,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 304
+    },
+    {
+      "line": 9558,
+      "utc": "2026-12-04T07:28:55.3660682Z",
+      "chunk": [
+        -58,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 104,
+      "explicit_requests": 305
+    },
+    {
+      "line": 9559,
+      "utc": "2026-12-04T07:28:55.5673255Z",
+      "chunk": [
+        -57,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 99,
+      "explicit_requests": 306
+    },
+    {
+      "line": 9560,
+      "utc": "2026-12-04T07:28:55.7660480Z",
+      "chunk": [
+        -56,
+        -5
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 66,
+      "explicit_requests": 307
+    },
+    {
+      "line": 9561,
+      "utc": "2026-12-04T07:28:55.9660871Z",
+      "chunk": [
+        -55,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 101,
+      "explicit_requests": 308
+    },
+    {
+      "line": 9562,
+      "utc": "2026-12-04T07:28:56.1660242Z",
+      "chunk": [
+        -54,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 96,
+      "explicit_requests": 309
+    },
+    {
+      "line": 9563,
+      "utc": "2026-12-04T07:28:56.3660817Z",
+      "chunk": [
+        -53,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 98,
+      "explicit_requests": 310
+    },
+    {
+      "line": 9564,
+      "utc": "2026-12-04T07:28:56.5660170Z",
+      "chunk": [
+        -52,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 311
+    },
+    {
+      "line": 9565,
+      "utc": "2026-12-04T07:28:56.7660823Z",
+      "chunk": [
+        -51,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 96,
+      "explicit_requests": 312
+    },
+    {
+      "line": 9566,
+      "utc": "2026-12-04T07:28:56.9660650Z",
+      "chunk": [
+        -50,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 111,
+      "explicit_requests": 313
+    },
+    {
+      "line": 9567,
+      "utc": "2026-12-04T07:28:57.1660889Z",
+      "chunk": [
+        -49,
+        -5
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 103,
+      "explicit_requests": 314
+    },
+    {
+      "line": 9568,
+      "utc": "2026-12-04T07:28:57.3680961Z",
+      "chunk": [
+        -60,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 97,
+      "explicit_requests": 315
+    },
+    {
+      "line": 9569,
+      "utc": "2026-12-04T07:28:57.5692215Z",
+      "chunk": [
+        -59,
+        -4
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 107,
+      "explicit_requests": 316
+    },
+    {
+      "line": 9570,
+      "utc": "2026-12-04T07:28:57.7660946Z",
+      "chunk": [
+        -58,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 317
+    },
+    {
+      "line": 9571,
+      "utc": "2026-12-04T07:28:57.9667258Z",
+      "chunk": [
+        -57,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 318
+    },
+    {
+      "line": 9572,
+      "utc": "2026-12-04T07:28:58.1660945Z",
+      "chunk": [
+        -56,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 319
+    },
+    {
+      "line": 9573,
+      "utc": "2026-12-04T07:28:58.3660679Z",
+      "chunk": [
+        -55,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 102,
+      "explicit_requests": 320
+    },
+    {
+      "line": 9574,
+      "utc": "2026-12-04T07:28:58.5661323Z",
+      "chunk": [
+        -54,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 96,
+      "explicit_requests": 321
+    },
+    {
+      "line": 9575,
+      "utc": "2026-12-04T07:28:58.7660736Z",
+      "chunk": [
+        -53,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 98,
+      "explicit_requests": 322
+    },
+    {
+      "line": 9576,
+      "utc": "2026-12-04T07:28:58.9660361Z",
+      "chunk": [
+        -52,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 101,
+      "explicit_requests": 323
+    },
+    {
+      "line": 9577,
+      "utc": "2026-12-04T07:28:59.1660938Z",
+      "chunk": [
+        -51,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 109,
+      "explicit_requests": 324
+    },
+    {
+      "line": 9578,
+      "utc": "2026-12-04T07:28:59.3680989Z",
+      "chunk": [
+        -50,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 100,
+      "explicit_requests": 325
+    },
+    {
+      "line": 9579,
+      "utc": "2026-12-04T07:28:59.5660942Z",
+      "chunk": [
+        -49,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 106,
+      "explicit_requests": 326
+    }
+  ],
+  "summary": {
+    "charter_count": 144,
+    "charter_unique_chunks": 144,
+    "native_ticks_histogram": {
+      "2": 105,
+      "3": 18,
+      "1": 17,
+      "4": 2,
+      "0": 1,
+      "11": 1
+    },
+    "elapsed_millis_min": 28,
+    "elapsed_millis_median": 100.0,
+    "elapsed_millis_max": 552,
+    "elapsed_millis_sum": 15153,
+    "native_ticks_sum": 300,
+    "first": {
+      "line": 9436,
+      "utc": "2026-12-04T07:28:29.8681922Z",
+      "chunk": [
+        30,
+        11
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 93,
+      "explicit_requests": 183
+    },
+    "last": {
+      "line": 9579,
+      "utc": "2026-12-04T07:28:59.5660942Z",
+      "chunk": [
+        -49,
+        -4
+      ],
+      "native_ticks": 2,
+      "elapsed_millis": 106,
+      "explicit_requests": 326
+    },
+    "prior_passenger_flight_count": 144,
+    "same_complete_chunk_set": true,
+    "order_is_reversed_endpoint_blocks_of_72": true,
+    "prior_first": {
+      "line": 8890,
+      "utc": "2026-12-04T07:11:50.5661293Z",
+      "chunk": [
+        -60,
+        -9
+      ],
+      "native_ticks": 3,
+      "elapsed_millis": 118,
+      "explicit_requests": 39
+    },
+    "prior_last": {
+      "line": 9034,
+      "utc": "2026-12-04T07:12:38.8661328Z",
+      "chunk": [
+        41,
+        16
+      ],
+      "native_ticks": 1,
+      "elapsed_millis": 88,
+      "explicit_requests": 182
+    },
+    "charter_first_72_seconds": 15.000423,
+    "charter_final_72_last_minus_first_seconds": 14.197859
+  },
+  "timing_limit": "These values time the source request-to-client-observation interval, not isolated generation-worker CPU or exact native future completion; the original endpoint proof is unchanged."
+}

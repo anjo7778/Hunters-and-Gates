@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_remote_git_tree_and_composition_proof",
+  "plan_git_sha": "8590830c9158428d19cfaf03f104cd4b565f3668",
+  "base": {
+    "sha": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+    "leaves": 5946,
+    "tree_objects": 685
+  },
+  "candidate": {
+    "commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "sha": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+    "leaves": 5998,
+    "tree_objects": 689,
+    "parents": [
+      "29ce7e33090949240800878d9f37411b203d1fcd"
+    ]
+  },
+  "preserved": 5945,
+  "replacements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "old": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+      "new": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+    }
+  ],
+  "additions": 52,
+  "documentation_additions": 51,
+  "production_preserved": 2653,
+  "existing_workflows_preserved": 21,
+  "plan_all_entries_matched": true,
+  "all_tree_objects_reencoded": true,
+  "map_entry_counts": {
+    "source_map": 1,
+    "evidence_map": 8,
+    "original_map": 23,
+    "prior_native_map": 3
+  },
+  "wrapper": {
+    "blob": "27693e2f706d4dac03edb0ca23622b0a589d49da",
+    "parent_blob": "f797d7071b68d6e9b8cb3f8aff03ac815eaac511",
+    "changed_lines": [
+      {
+        "line": 1,
+        "old": "name: Phase 6 native rail approach diagnostic",
+        "new": "name: Phase 6 native rail terminal diagnostic"
+      },
+      {
+        "line": 5,
+        "old": "    branches: ['diagnostic/phase6-rail-approach-20261204']",
+        "new": "    branches: ['diagnostic/phase6-rail-terminal-20261204']"
+      }
+    ],
+    "complete_permissions_and_job_suffix_byte_identical": true,
+    "observation_flag_scope": "Only existing native exercise step; JAVA_TOOL_OPTIONS=-Dhuntersgates.railProtocolObservation=true, byte-identical to29ce wrapper",
+    "unchanged_job_minutes": 90,
+    "unchanged_command_minutes": 78,
+    "unchanged_seed": 24,
+    "unchanged_strict_verifier_collectors_and_uploads": true
+  },
+  "source": {
+    "blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+    "base_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+    "patch_blob": "9230192913b5c5e724f45d781478de7a64ba3882",
+    "forward_reverse_hunks": 3,
+    "exact_forward_reverse": true
+  },
+  "readme_links": 4,
+  "reporting": {
+    "original_29ce_failure_retained": true,
+    "no_prior_protocol_calls_inferred_from_missing_trace": true,
+    "compact_bundle_excludes_full_zip_and_png_bodies_explicitly": true,
+    "original_and_derived_files_labeled": true,
+    "prepared_observation_only_no_native_or_release_acceptance": true
+  }
+}

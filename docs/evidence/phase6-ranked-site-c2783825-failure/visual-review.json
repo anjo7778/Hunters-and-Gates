@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "scope": "Manual view of one byte-exact original failure frame only.",
+  "member": "failure-frame.png",
+  "identity": {
+    "bytes": 220361,
+    "sha256": "5e247d5ab760a5399596142e054e424315fc2d6b30bf773632ba87d75043a7ea",
+    "git_blob": "37b750db02af055e49ff1cc8821755463d243e52"
+  },
+  "observation": "The player stands on a stone platform with prior C/B/A rank advancement notices visible. The rejected S site and held chest are not depicted.",
+  "limits": "This still does not establish chest location/ownership or any earlier placement/cleanup callback. The other 654 PNGs remain only in the verified original archive and complete member manifest; no complete image acceptance is claimed."
+}

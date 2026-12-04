@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "phase6_native_six_lane_evidence_handoff",
+  "source_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "executed_merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "local_bundle": "/dev/shm/phase6-native-60b78010-bundle",
+  "prefix": "docs/evidence/phase6-native-60b78010",
+  "files": 127,
+  "bytes": 21415050,
+  "tree_elements_blob": "4bafc72655839d1939a2805c2acc039086a8d89e",
+  "full_manifest_blob": "666bb9f5b5f94779579320fc91cc73435cd3f1e4",
+  "readme_blob": "6edf3d878c09ea8eb9c78d20d988588ac0bf3cf6",
+  "qualification_summary_blob": "9f6aa292bc1481260f661c1ee5d2152db272927c",
+  "all_127_path_blobs_actually_uploaded": true,
+  "refs_or_source_changes": false,
+  "lanes": {
+    "core": {
+      "run": 47300429954,
+      "job": 144930309373,
+      "artifact": 15823683933,
+      "status": "success",
+      "original_zip_blob": "964b8606f3c3b2a0614ffef2653e6778e06a4561",
+      "review_blob": "4847749af64a077350fdac71b0401bd929fa65d6",
+      "units": 951,
+      "full_native": 1011,
+      "absence_native": 595,
+      "god": 1,
+      "npc": 1
+    },
+    "staff": {
+      "run": 47300429954,
+      "job": 144930309679,
+      "artifact": 15823712896,
+      "status": "success",
+      "original_zip_blob": "8e21df8e134aa68cae5084bfbbaab146d0dfbe05",
+      "review_blob": "84d2f287800d4c33e5dbb7d3db9e5fac0e7f29d4",
+      "native": 5,
+      "stances": 4,
+      "combos": 21,
+      "pngs": 29
+    },
+    "linux_preflight": {
+      "run": 47300429840,
+      "job": 144930308854,
+      "artifact": 15822704953,
+      "status": "success",
+      "original_zip_blob": "05c8c1e4a3c46751a40aebc63513835c5d1aacbe",
+      "review_blob": "7a4f4c101163e7b49c2a7d368aa28565b4c0b886",
+      "workshop_review_blob": "97dceae2fbc7404ee42ea5e0ac45cdc607920fa1",
+      "god": 1,
+      "npc": 1,
+      "native": 55
+    },
+    "windows_preflight": {
+      "run": 47300429840,
+      "job": 144930308374,
+      "artifact": 15825020450,
+      "status": "success",
+      "original_zip_blob": "632ff190d5ca9519c300e4bf3a5a6b7dd4887f45",
+      "review_blob": "a59f6eca7946780966ed0ca30f4c2778004924fb",
+      "workshop_review_blob": "5adc0d68baa84aea8ba576dd3db05ebafebdd0d5",
+      "npc": 1,
+      "native": 55,
+      "windows_provider_units": 9
+    },
+    "linux_restart": {
+      "run": 47300429933,
+      "job": 144930310455,
+      "artifact": 15825505839,
+      "status": "success",
+      "review_blob": "3890d6f0168f47ac340e05305847f04d52ced24d",
+      "cuts": 6,
+      "native_world_zip_in_git": false
+    },
+    "windows_restart": {
+      "run": 47300429933,
+      "job": 144930309858,
+      "artifact": 15824746040,
+      "status": "success",
+      "review_blob": "8d2aef1c494e2fcd67bd363a039fe37f8133703c",
+      "cuts": 6,
+      "native_world_zip_in_git": false
+    }
+  },
+  "boundaries": [
+    "Six assigned leaves only; no complete 21-leaf/publication/activation claim.",
+    "Actual source SHA256s independently verified; local compiled-byte verification false, original hosted true.",
+    "One core terminal log request returned Transport closed; no retry, original artifact verified.",
+    "All three NPC collections succeed exactly once in recorded window; no earlier failure cause claim.",
+    "All melee/altar unavailable/recovery counts zero; only CORE exercised three native return-injury recovery cycles.",
+    "Both restart original world ZIPs verified locally, excluded from compact Git bundle."
+  ],
+  "independent_peer_review": "CI agent cleared README/qualification-summary by read-only review; immutable receipt follows additively."
+}

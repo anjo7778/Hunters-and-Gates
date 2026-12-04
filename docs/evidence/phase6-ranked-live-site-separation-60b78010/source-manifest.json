@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "base60b": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree60b": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "status": "frozen for independent review; no compilation or native execution",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+      "bytes": 25410,
+      "sha256": "dbd670462afdf969015af31d88179b4645ad093f57c5897091b2b3492a626f9b",
+      "sha": "6acf8c9fcae664b90078bcd3ff3923443964ae63"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "bytes": 28019,
+      "sha256": "8050d5b0aa0643f877ed4b7e98268c1a06982cee72e2d3abc3170cf055b49aae",
+      "sha": "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+    }
+  ],
+  "observer_base": "9e542ff174fd0bc09107f6556adf427d44ec3901",
+  "original_60b_blobs": {
+    "NativeExpansionOutcropClientProbe.java": "c691188913ee1886b67626a5e4284c365c93e4d1",
+    "NativeOreTrialLiveProbe.java": "944440972b00657c7397815847ce51a516b1f6c0"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "scope": "Synthetic pure-V8 transport controls only; all source/run/artifact IDs are deliberate test values, not actual future qualification. No original logs/ZIPs, native execution, image display or gzip decompression.",
+  "checks": 24,
+  "passed": 24,
+  "failed": 0,
+  "rows": [
+    {
+      "name": "complete partial/failing inspection transport, explicit omission and exact index reconstruction",
+      "status": "passed",
+      "detail": {
+        "frames": 25,
+        "omissions": 1
+      }
+    },
+    {
+      "name": "verified PNG data URL and separately verified gzip original",
+      "status": "passed",
+      "detail": "No decoder or real PNG/native acceptance exercised."
+    },
+    {
+      "name": "unlogged omissions retain unverified full-index boundary",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "truncated frame refuses missing END",
+      "status": "passed",
+      "detail": "FINAL21_READER_TRUNCATED_FRAME_MISSING_END"
+    },
+    {
+      "name": "mismatched END identity",
+      "status": "passed",
+      "detail": "FINAL21_READER_END_HEADER_MISMATCH"
+    },
+    {
+      "name": "duplicate frame name",
+      "status": "passed",
+      "detail": "FINAL21_READER_DUPLICATE_EXPORT_NAME"
+    },
+    {
+      "name": "wrong helper commit",
+      "status": "passed",
+      "detail": "FINAL21_READER_HEADER_SOURCE"
+    },
+    {
+      "name": "wrong source role identity",
+      "status": "passed",
+      "detail": "FINAL21_READER_HEADER_SOURCE"
+    },
+    {
+      "name": "wrong artifact for selected PNG",
+      "status": "passed",
+      "detail": "FINAL21_READER_HEADER_SCOPE"
+    },
+    {
+      "name": "unknown export name",
+      "status": "passed",
+      "detail": "FINAL21_READER_UNKNOWN_EXPORT_NAME"
+    },
+    {
+      "name": "duplicate metadata key",
+      "status": "passed",
+      "detail": "FINAL21_READER_JSON_DUPLICATE_KEY"
+    },
+    {
+      "name": "malformed noncanonical base64 padding",
+      "status": "passed",
+      "detail": "FINAL21_READER_BASE64_NONCANONICAL_PAD_BITS"
+    },
+    {
+      "name": "hash mismatch with canonical base64",
+      "status": "passed",
+      "detail": "FINAL21_READER_PAYLOAD_DIGEST"
+    },
+    {
+      "name": "missing terminal index",
+      "status": "passed",
+      "detail": "FINAL21_READER_SCOPE_ORDER_OR_TIMESTAMP"
+    },
+    {
+      "name": "missing terminal scope",
+      "status": "passed",
+      "detail": "FINAL21_READER_MISSING_SUMMARY_INDEX_OR_SCOPE"
+    },
+    {
+      "name": "index totals disagree",
+      "status": "passed",
+      "detail": "FINAL21_READER_INDEX_BUDGET_TOTALS"
+    },
+    {
+      "name": "full reconstructed index digest disagrees",
+      "status": "passed",
+      "detail": "FINAL21_READER_RECONSTRUCTED_INDEX_DIGEST"
+    },
+    {
+      "name": "scope cannot grant native acceptance",
+      "status": "passed",
+      "detail": "FINAL21_READER_FINAL_SCOPE_MISMATCH"
+    },
+    {
+      "name": "unfilled future identities refused",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "name": "aggregate4MiB payload bound",
+      "status": "passed",
+      "detail": "FINAL21_READER_AGGREGATE_PAYLOAD_BOUND"
+    },
+    {
+      "name": "per-category original ceiling",
+      "status": "passed",
+      "detail": "FINAL21_READER_ORIGINAL_BYTES"
+    },
+    {
+      "name": "aggregate2MiB PNG bound",
+      "status": "passed",
+      "detail": "FINAL21_READER_PNG_AGGREGATE_BOUND"
+    },
+    {
+      "name": "512 visible candidate bound",
+      "status": "passed",
+      "detail": "FINAL21_READER_VISIBLE_CANDIDATE_COUNT"
+    },
+    {
+      "name": "1MiB framing metadata bound",
+      "status": "passed",
+      "detail": "FINAL21_READER_FRAMING_METADATA_BOUND"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "base": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "base_tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "branch": "diagnostic/phase6-rail-air-stall-observation-20261204",
+  "workflow": ".github/workflows/phase6-rail-air-stall-observation.yml",
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "before": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9",
+      "after": "64368730f1ec37761289e5f31a929b47c9d0b919",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "before": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "after": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "before": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b",
+      "after": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "before": null,
+      "after": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "change": "addition"
+    },
+    {
+      "path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+      "before": null,
+      "after": "2f2034e707a38991158fd48447658462c61ba834",
+      "change": "addition"
+    }
+  ],
+  "elements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64368730f1ec37761289e5f31a929b47c9d0b919"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92ed8dc275135acd6e50191d166c07599bd49efe"
+    },
+    {
+      "path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f2034e707a38991158fd48447658462c61ba834"
+    }
+  ],
+  "source_only_root_tree": "ad44b63ed64aec44b6723f68c829bacc77256651",
+  "source_only_leaves": 6000,
+  "preexisting_leaves_preserved": 5995,
+  "production_change_count": 0,
+  "preexisting_workflow_change_count": 0,
+  "original_failures_remain_unresolved": true,
+  "qualified": false,
+  "pending": "Add final peer/evidence manifests before concrete candidate commit/ref.",
+  "preserved_workflows": 22,
+  "preserved_production_leaves": 2653
+}

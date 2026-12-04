@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "unpublished-phase6-final-documentation-template",
+  "state": "UNPUBLISHED_DRAFT_NOT_APPLIED",
+  "baseline": {
+    "commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "inventory_blob": "ef817dd2ffd7a4d1b7495334598aca75007d66ab"
+  },
+  "local_root": "/dev/shm/phase6-final-doc-template",
+  "file_count": 16,
+  "total_bytes": 399369,
+  "blob_map": {
+    "size_bytes": 4276,
+    "sha256": "392c91e38aed18de04684c831770ddec5beaaef4e4b74becc902d4b33c8c8b1f",
+    "git_blob": "695501bb5b7c7b7834a3d69a2cf53910b5a1285a",
+    "actually_uploaded": true
+  },
+  "patch_template": {
+    "path": "patch-template.diff",
+    "size_bytes": 24885,
+    "sha256": "90aab4db6af569dc8d6506a397c93545f449b64e19860029c5e5bf7478fa6194",
+    "git_blob": "261a9ecddf8ca65739df22b2e1e136d8f102fed4",
+    "actually_uploaded": true
+  },
+  "receipt_template": {
+    "path": "final-receipt.template.json",
+    "size_bytes": 16826,
+    "sha256": "cd23c664584fdf249cdb3ee927a30087577b624abbc43d0bcb388bef872c4aab",
+    "git_blob": "113419e08f3581a572f84fbcef7151fffd2bce94",
+    "actually_uploaded": true
+  },
+  "field_and_span_inventory": {
+    "path": "FINALIZATION_FIELDS.md",
+    "size_bytes": 4138,
+    "sha256": "ee9c3bdac072c880471ca28a28ae9baa31c993e8cc56f581b39946fe9f3798fc",
+    "git_blob": "e217a75a636318e9db4a9eeeaae7303bc6150785",
+    "actually_uploaded": true
+  },
+  "replacement_plan": {
+    "path": "replacement-plan.json",
+    "size_bytes": 33631,
+    "sha256": "fb2348c01c3125c5dccfd662ae769840d1728502119de888a6b6ce01029fd04d",
+    "git_blob": "62e5390e4e9d0b05129db3bde3d522495b01e622",
+    "actually_uploaded": true
+  },
+  "target_documents": [
+    "README.md",
+    "WORK_CONTINUATION.md",
+    "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+    "docs/ROADMAP.md",
+    "docs/RELEASING.md"
+  ],
+  "replacement_spans": 15,
+  "required_text_placeholders": 19,
+  "protected_historical_future_scope_regions": 9,
+  "root_requested_wording_corrections": [
+    "One retained-feature list in current README selection paragraph; alpha.1 receipt explicitly labeled historical Sans alpha.1 release and activation receipt.",
+    "Activation with16 archives is qualified by actual operational checks; it is not merged before those checks."
+  ],
+  "required_stage_boundaries": [
+    "All21 source leaves on exact qualified tree",
+    "Actual12 release prerequisites plus separate publisher, actual public JAR/checksum and source/main tree equality",
+    "Separate schema3 activation:13CF+2external+1first-party=16 top-level archives",
+    "Actual released-pack server and Windows five original-log checkpoints, distinct from old active-pin source CI"
+  ],
+  "scope_limits": [
+    "225 is60 artifacts+100ordinary skill runestones+50ordinary equipment runestones+15exceptional runestones, not all362 baseline equipment JSON rows or exhaustive manual playtests.",
+    "Controlled ranked-fixture combat and actual_portal_entry=false retained; automated keys do not imply human playtesting.",
+    "Historical Sans and Phase3.16/3.17/future Phase4/7 text remains byte-identical outside approved current active-pin spans.",
+    "Root separately owns historical intro pointers in PHASE6_COMPLETION_ACCEPTANCE.md and PHASE6_FINAL_HANDOFF.md.",
+    "Final receipt path stays a required placeholder; root intends docs/verification/phase6-0.6.0-alpha.2.json, absent at baseline.",
+    "Auxiliary renderer is unpublished and has not been given a completed final receipt; no new tests beyond the existing draft byte-preservation generation were run."
+  ],
+  "current_final_outcomes_populated": false,
+  "canonical_files_changed": false,
+  "index_or_refs_changed": false,
+  "workflow_or_native_execution": false,
+  "publication_or_activation_claim": false
+}

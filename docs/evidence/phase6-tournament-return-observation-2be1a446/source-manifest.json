@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "scope": "Observation-only failed tournament-return guard. No native or compilation result.",
+  "source_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+  "original": {
+    "git_blob_sha": "5604edc51cb8c88284a4fe013ff510f08da09fe7",
+    "sha256": "4250f11a08bae649641cb8bc5bf7c535c978a80a8c996a6cd2b5149531997a68",
+    "size": 11686
+  },
+  "candidate": {
+    "git_blob_sha": "4be061794c037345f35c520408aed7abbe61ceac",
+    "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+    "size": 18450
+  },
+  "patch": {
+    "git_blob_sha": "b553e771cb752c0bcfab6e243c7476a387ba6ea9",
+    "sha256": "8c7384c8d6e5b1c814db4ca810dbb1b240955ffc469340a1517fa56673995568",
+    "size": 8535
+  },
+  "validation": {
+    "original_conjunction_bytes_and_order_unchanged": true,
+    "original_assertion_message_unchanged": true,
+    "original_source_reconstructed_by_removing_only_observer": true,
+    "original_annotation_timeout_ticks": 100,
+    "original_delayed_callback_ticks": 1,
+    "native_section_transition_code_unchanged": true,
+    "source_file_count": 1,
+    "native_jvm_executed": false,
+    "new_native_world_or_entity_lookup": false,
+    "new_clock_read": false,
+    "existing_modern_artifact_collector_retains_file": true
+  },
+  "bounds": {
+    "maximum_witnesses": 2,
+    "file_bytes": 8192,
+    "line_characters": 512,
+    "observations_per_original_delayed_callback": 1
+  },
+  "output_files": [
+    "addon/build/modern-native-evidence/full-tournament-return-failure-observation.json",
+    "addon/build/modern-native-evidence/without-society-tournament-return-failure-observation.json"
+  ],
+  "limits": [
+    "Snapshot conjuncts are post-predicate read-only observations; the original boolean remains false regardless.",
+    "No destination chunk, collision, liquid, support or native admission query is added.",
+    "Intermediate Post-drain pose/health is not recorded.",
+    "If payload or I/O is unavailable the original assertion still fails via finally.",
+    "Existing modern collector retains the sibling folder; no workflow is modified."
+  ]
+}

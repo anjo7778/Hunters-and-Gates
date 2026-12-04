@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "running_rail_protocol_snapshot_candidate",
+  "base_commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "base_tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "before": {
+        "size_bytes": 27139,
+        "sha256": "8b405f526e1db0d5b3a356f32a39dec75d0be26dd1dafa0902460c001fabbdeb",
+        "git_blob": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9"
+      },
+      "after": {
+        "size_bytes": 32725,
+        "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+        "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      },
+      "actually_uploaded": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "before": {
+        "size_bytes": 56287,
+        "sha256": "885a8a2084f658e293506e59c028feb9a67d0574a1ffe0e04f026301730ec9df",
+        "git_blob": "96df6c910ff834e25d2aa9fded7acb37e9d28793"
+      },
+      "after": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "actually_uploaded": true
+    }
+  ],
+  "patch": {
+    "size_bytes": 10222,
+    "sha256": "f34a3397c52c6e0fba1ee9d042c135413f87a9fa655e5ee2b51eb839cad04860",
+    "git_blob": "6c6b940a2552ef6510ac96bd38524fb0db9afc57"
+  },
+  "composition_dependency": {
+    "owner": "merge_native_systems",
+    "required_method": "public static void ModernRuntimeCostProbe.finishSlowTickObservation()",
+    "purpose": "One passed/failed-only call before the unchanged runtime_cost snapshot; the sampler author supplies this accessor in a separate exact-source delta.",
+    "standalone_against_6a64_compilation_claim": false
+  },
+  "no_refs_changed": true,
+  "no_jvm_or_native_execution": true
+}

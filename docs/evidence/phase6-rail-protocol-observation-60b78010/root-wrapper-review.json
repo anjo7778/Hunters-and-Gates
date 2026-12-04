@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "independent_exact_rail_protocol_wrapper_review",
+  "base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "wrapper": {
+    "bytes": 2180,
+    "sha256": "a7483bd97ffa84f544957f462083a1782bf43bf8dd98f545d09e2bf9ae3f6fba",
+    "sha": "32a84591206d379bc25be45e0dc71d1eda95470a"
+  },
+  "canonical_workflow": {
+    "bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "canonical_job": {
+    "bytes": 1936,
+    "sha256": "f4dda47d32d10f4ba20a77d46c4d5aa3ba0d5f1cce2d5658f203e8bdb3142ded",
+    "sha": "3e975d00ae16108c2b7aa7b76d79226f075a8766"
+  },
+  "exact_job_reversal": true,
+  "only_job_delta": "        env:\n          JAVA_TOOL_OPTIONS: '-Dhuntersgates.railProtocolObservation=true'\n",
+  "branch": "diagnostic/phase6-rail-protocol-20261204",
+  "permissions": {
+    "contents": "read"
+  },
+  "job_timeout_minutes": 90,
+  "command_timeout_minutes": 78,
+  "fixture_total_minutes": 75,
+  "property_matches_candidate": true,
+  "build_source": {
+    "bytes": 71260,
+    "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+    "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+  },
+  "limits": [
+    "Static source and exact-byte review only; no JVM or hosted execution.",
+    "Standard JAVA_TOOL_OPTIONS inheritance enables the dedicated observation flag only for the original runtime step; original modernSmoke setup remains unchanged.",
+    "Root owns final combined tree, parent, ref and launch."
+  ]
+}

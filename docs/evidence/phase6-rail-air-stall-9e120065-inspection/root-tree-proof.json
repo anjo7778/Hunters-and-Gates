@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "root_fresh_full_tree_pre_ref_verification",
+  "candidate_commit": "a2b89e423588c1d901721e4e96583058c2978ddd",
+  "tree": "3afa372bc40e3445ed047cffcc762cc248ccf8fe",
+  "ordered_parents": [
+    "9e12006541ef97a888b330ed24735e2aef48b819"
+  ],
+  "parent_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "expected_leaf_count": 6051,
+  "actual_leaf_count": 6051,
+  "full_tuple_comparison": true,
+  "computed_root": "3afa372bc40e3445ed047cffcc762cc248ccf8fe",
+  "directory_count": 695,
+  "all_directory_hashes_match": true,
+  "preserved": 6050,
+  "added": 1,
+  "only_added_path": ".github/workflows/phase6-rail-air-stall-evidence-reader.yml",
+  "plan_blob": "a728d6d62d8472731e21266c60529727f26ca7d4",
+  "observed_utc": "2026-12-04 15:28:18 UTC",
+  "native_acceptance_granted": false,
+  "branch_created": false
+}

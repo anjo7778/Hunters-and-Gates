@@ -1,0 +1,20 @@
+[
+  {
+    "path": "docs/evidence/phase6-slowtick-original-9e120065/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "083db3539fe69cc99518c568c656f9ce8bd8bd88"
+  },
+  {
+    "path": "docs/evidence/phase6-slowtick-original-9e120065/independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "609e5f8f47f472aa5c54ee0bc5d539b37bef204b"
+  },
+  {
+    "path": "docs/evidence/phase6-slowtick-original-9e120065/slow-tick-selection.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b05a65f7ffec8d003fb621a41c388bbd009cdec3"
+  }
+]

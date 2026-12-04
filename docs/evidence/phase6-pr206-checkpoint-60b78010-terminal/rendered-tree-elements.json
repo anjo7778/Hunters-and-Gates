@@ -1,0 +1,200 @@
+[
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d797f9ac198161a999bb56f20dd986591600ddc4"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/bundle-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e7c039601bbfbd278a1d6da8345c5eeaac1c719c"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/city/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a6197d83f6e58611a3b2426c67802328a3d5677b"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/city/diagnostic-latest.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0cca800869a836744610e57f032eb12fbe887c8e"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/city/frames/cities_creation.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6d1887e8fe6228b7734888da26eab5f18321adc3"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/city/frames/city_rejoined.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4cb35e92f2886cf0bfd0abdd12aa93998419ea97"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/city/frames/roads_status.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "56301e99d6b6a17dfcc5797724b10e7d4b4a01e4"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/city/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "61e7c0e58edc623469a36654518b23a7bc6b6087"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/city/independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "357f2b8b52a601ba3adb94eb5f31b33e38012039"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/city/native-city-tests.original.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a8b49047e166a0e69fea093cc489136354154cd6"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/city/result.original.json.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "73b936c1de7da22e9bb5b15bdf47ff214063e174"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/city/terrain-calibration.original.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e6bda83e12f1b709e9865949f74f4a1055d0bc2a"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/NativeOreTrialLiveProbe.exact.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "944440972b00657c7397815847ce51a516b1f6c0"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "33a87427e408bbca0c91d9d84d9e8cf9f4d88140"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/diagnostic-latest.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "74a4750e446eeda243fb1a2c0fc3396d9ad0c196"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/frames/failure-frame.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "88e7f26c5be143b64c76d1bf44b5281757e14117"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/hosted-job.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "085d188b53080be339e80dd1dc345835a3405651"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6507c9c3511166ae58a6da801521b35792d7fbd3"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5a99de8f745c14b2bce73dfbc950f8d42970bee4"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/result.original.json.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0215311b90c0c1093201950d98f75cc76a8717c5"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/runtime-failure.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a9199c0ddc8ab72ac5e5b3a22e45e753bd33e87a"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5cc3799c4e179dfa77374722520e332b769a65a5"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/diagnostic-latest.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "529ec783eb0300e0e4b31c214c358bb090217a8e"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/frames/coastal_ferry_leg1_arrival.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "48df28df5c92d0e4dde09ae91392ae300ea14318"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/frames/coastal_ferry_leg1_moving.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f80cccbf9e6bc4c6ae67c0ca14149cab95414348"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/frames/return_ferry_leg1_arrival.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "563644fc9c042711c501db2ae3cf1d8bb751bc00"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e625de0eba973183d2ce7fcf2ea120c9a618f9b"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "954d89539e8daa2b3ddab33f989b8406fd2552a7"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/result.original.json.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9395c74f394a35e1f109777f3c5958d79c134ebe"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/lossless-originals.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "18dc50a437798a3a92a2d2db7ab369a1f8f06ad3"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/source-closure.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7ead179567484f286bf62b9a4f529c382043a85d"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/terminal-log-retrieval-limit.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "48fed172b22b987d556309e231ff73cb2e992307"
+  },
+  {
+    "path": "docs/evidence/phase6-pr206-60b-rendered/terminal-original-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "91c63b53996fc796aca0fd9fe5b68e3000b8d5af"
+  }
+]

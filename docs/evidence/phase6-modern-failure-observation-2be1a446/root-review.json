@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "root_review_of_three_failure_observation_sources_and_complete_native_job",
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "sources_and_wrapper": {
+    "sources": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "base": "b813a43991c8d0c13581cf769e6fcd1c013baf17",
+        "candidate": "76945f869378d096109fae6f1a0b21c89fe42b10",
+        "hunks": 8
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "base": "32787084b16e73a01f67352abb9498efe1f2cf2e",
+        "candidate": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+        "hunks": 3
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "base": "5604edc51cb8c88284a4fe013ff510f08da09fe7",
+        "candidate": "4be061794c037345f35c520408aed7abbe61ceac",
+        "hunks": 2
+      }
+    ],
+    "wrapper": {
+      "canonical_job": "0b71737b02179c92f2bdd22acaff997a67652e32",
+      "workflow": "9eb1071bbdf16ae9daa331de6756179ec0ba4454",
+      "plumbing_hunks": 1,
+      "body_exact_after_two_insertions": true
+    }
+  },
+  "independent_reviews": {
+    "tournament": "60b2da59efbd44c224da2d04333196edcf0acda5",
+    "landmark": "92a44af3333b33cab6917c3f573f14da2c7f7af0",
+    "wrapper": "20c75398db258cc5fa214022312a5c5a650e7279"
+  },
+  "review": "All three exact source replacements and their patches were read. Patches strictly reconstruct the uploaded candidates from the immutable 2be originals. Original false conditions are frozen before diagnostic work and asserted with the original messages in finally. The one passive native-admission timestamp is observational only. Added landmark task, dependency, queue and pool inspections read bounded existing state after failure; no generation work or waiting is requested. Tournament reads held original actor and witnesses only.",
+  "limits": [
+    "No changed test bounds, work driving, native authority, target, clock, ownership, inventory, success criterion or full-case selection.",
+    "Original tournament constituent and landmark cause remain unproved; post-failure racing snapshots cannot prove permanent deadlock or pre-failure throughput.",
+    "The original 2300-observation,2400-test,2301-sequence bounds were also present in historical6db and27 sources. Any prior derived claim of240/260 for these exact files is incorrect.",
+    "No local JVM, Gradle, Minecraft or javap; no compilation or native acceptance claim.",
+    "Complete original Ubuntu35-minute native-modern job retained, with only exact push-branch condition and github.sha checkout plumbing. This separate diagnostic cannot qualify current PR source."
+  ],
+  "original_failure_handoff": "e50d8515cca92fa9fe4fa92614e0fc73a1298803"
+}

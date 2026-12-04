@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run_id": 47274969211,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/README.md",
+      "size_bytes": 1213,
+      "sha256": "50f8903e5356129e5728af2dd26015722aeeb66691850016583eeb57393b654c",
+      "git_blob": "5747bca73bae2e33d1a6b06f52425c2e64f153b9",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/archive-member-manifest.json",
+      "size_bytes": 3352,
+      "sha256": "ad4df7233eb66f84e77335314bdc6067b86681b0fc5e53cd383e747c80b8b9aa",
+      "git_blob": "abf74eb6902037e6d56782b075063d5eb24a5805",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/bundle-manifest.json",
+      "size_bytes": 3629,
+      "sha256": "0fa6092dd539e9c20e137a08d525286b123a5843c0895814b43c635426d78fe6",
+      "git_blob": "1c63752e12cba6c915085454cb8acfabb8164c31",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/diagnostic-latest.log.txt.gz",
+      "size_bytes": 19773,
+      "sha256": "5646f01a582b29eeb29455417c4a0768ee4a0708818645e83a79abf2a0899e53",
+      "git_blob": "9b8abe7640874fbcaef80b68b7e01b40c10ccb65",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/frames/cities_creation.png",
+      "size_bytes": 72828,
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa",
+      "git_blob": "6d1887e8fe6228b7734888da26eab5f18321adc3",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/frames/city_rejoined.png",
+      "size_bytes": 564974,
+      "sha256": "05728d4d3f2c16757db5cd887decb98ce2d3545dd23613658f3acff30f0d221f",
+      "git_blob": "87b1c7b43f1f9f5ed35f2e0d83264a86bdfaac98",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/frames/roads_status.png",
+      "size_bytes": 516827,
+      "sha256": "7ec67d00f9e333d871f468e05506404d08a70e9f870597dd3d02a5d61d3075f1",
+      "git_blob": "f7a7162df6fabb418ea683c0a6051130bb745b89",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/independent-replay.json",
+      "size_bytes": 506,
+      "sha256": "19fd4b9d08040c21162368e6ba2a24783a72ecff5bca5259c6a7af51ebd7bd94",
+      "git_blob": "9953723852e8da91a11890801794549953b12a5a",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/independent-review.json",
+      "size_bytes": 3822,
+      "sha256": "74b97bd703fafdfda85711b5a5fd44fbd1f3e41b5785dd2437bed34f17ec32eb",
+      "git_blob": "331f4c443b85d9abd0ec85c802d3e1bfb1dafabd",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/native-city-tests.xml",
+      "size_bytes": 125513,
+      "sha256": "f2b3a6da6af95cbce94b692a19d46f1767bb9a97447f55d866b35e31a41896bc",
+      "git_blob": "85b6c2eb407e2ec6606e5ab0f60cdef0ee5ba988",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/result.json.gz",
+      "size_bytes": 85102,
+      "sha256": "7e6a2b9415a0dd07721df7047e51a23221dd6ec34f34302a24e7cc2a9179791c",
+      "git_blob": "0bf59bc874b0020998acabffc683e8489253bbe3",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/source-binding.json",
+      "size_bytes": 7746,
+      "sha256": "36e757a42185f3795adc3a8c92697552b6ba109ee1e96175b4d7cb87123d2528",
+      "git_blob": "63154ba74d5db35864a97ccaa6a9ce9dc7bd13ea",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-city-2be1a446/terrain-calibration.json.gz",
+      "size_bytes": 7359,
+      "sha256": "dc9efe00a7b056cff13df9e51fb7b162f4448ada7edcf15c8db9b382ab9b6d6e",
+      "git_blob": "5c959b196742ceae557a88887a28ca19c09d635a",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/README.md",
+      "size_bytes": 1350,
+      "sha256": "16409db8f9863652013773e98cf5fb65abd86fc86cc937c87ce9627603f1a327",
+      "git_blob": "1a5ba52c2001242fe68bc8807ad928e0f126be8b",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/archive-member-manifest.json",
+      "size_bytes": 3909,
+      "sha256": "5518594e904c80a9b22ebc9d54b8fbd262005db6a503c55514ce85a5b0d5cb63",
+      "git_blob": "ecef07a237f378493728d95c37b15563da7fbc02",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/bundle-manifest.json",
+      "size_bytes": 3416,
+      "sha256": "5a21d6937999bbd1c1de8b409ae4b727f8504afc04d7a2676cfd5f9d085bd356",
+      "git_blob": "85da5d64d39cc9932c53e64d444a3e2fe75c9733",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/diagnostic-latest.log.txt.gz",
+      "size_bytes": 24960,
+      "sha256": "26f4c0460bd99c0e55c77919e208e2b4d0a34926342359aed721d4d549928aae",
+      "git_blob": "01dd0716a14ac03040d6752034c1bd1b73d74de4",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/frames/coastal_ferry_leg1_arrival.png",
+      "size_bytes": 454002,
+      "sha256": "72c047f05e09c761493a4012f134bb9456a3743fac63b87b9b06c501a7e4aae0",
+      "git_blob": "ce533f59925ad6dc26e619414189320afd7e31c4",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/frames/coastal_ferry_leg1_moving.png",
+      "size_bytes": 501730,
+      "sha256": "0e99bfbcdfab09d1161e4aa889b8ed318b2c9951ac634e95ac0877df88967c7a",
+      "git_blob": "975b3db3aa647a985b4bb7a5647599b5ef04a49e",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/frames/return_ferry_leg1_arrival.png",
+      "size_bytes": 407455,
+      "sha256": "2c1d0afde538bca1e6dbaf3847296224d8df5b24ee27d5909a22bb78f06f81b3",
+      "git_blob": "a6688e90a62d451fe9c27b224cf59a4c245a0d87",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/hosted-job.original.log.txt.gz",
+      "size_bytes": 134461,
+      "sha256": "93fc5fb27a9ba8bb664962d7e60603e88d7a2bbd4f0b8810367c69c3df49e4bf",
+      "git_blob": "a2ad396ba1a9f6ea582ccdc8ac41e4595516f8e1",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/independent-replay.json",
+      "size_bytes": 506,
+      "sha256": "a1aebc8055e752f2202173ef8f7ce98c0ee2e2fe72ccb4e9423bc4cefc6ac9cf",
+      "git_blob": "18be0db53a4160ecd36cf7107fd04170fb7799a3",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/independent-review.json",
+      "size_bytes": 8317,
+      "sha256": "9e3b7fb785bdeaaccb64c2cc7244dd5b32f5b3102b1f847419f487e8f1ae3534",
+      "git_blob": "97ea643dcff1594dde7b6e30153520289024a405",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/result.json.gz",
+      "size_bytes": 21866,
+      "sha256": "29cbebeb9ceddb2f3d5216b9adcc4c7039806185bec9cf51ddda555795f3ef0a",
+      "git_blob": "60920dcc4d3fe53e3d53dfadbf9946cd8aeb7985",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/source-binding.json",
+      "size_bytes": 7746,
+      "sha256": "36e757a42185f3795adc3a8c92697552b6ba109ee1e96175b4d7cb87123d2528",
+      "git_blob": "63154ba74d5db35864a97ccaa6a9ce9dc7bd13ea",
+      "uploaded": true
+    }
+  ],
+  "tree_elements": {
+    "size_bytes": 4653,
+    "sha256": "7667372aec605dda5f891c3a9e9aa8027ac73ceb8490aa6d7d0964fb88ddf505",
+    "git_blob": "577a7202d1281f3936ac3b46471fcb84854d01ef"
+  },
+  "local_root": "/dev/shm/phase6-client-20261204/pr206/city-ferry-bundle",
+  "components": {
+    "city": {
+      "job_id": 144846977013,
+      "artifact_id": 15816751124,
+      "artifact_bytes": 2223620,
+      "artifact_sha256": "b1952551935d0d403add36d0bca261554efcd3554811e21755c1a0e6c16707ad",
+      "verified_members": 9,
+      "strict": "PASS",
+      "checks": 58,
+      "frames": 5,
+      "native_xml_records": 1052,
+      "manually_viewed_original_frames": 5,
+      "retained_original_frames": 3,
+      "full_hosted_log": "one retrieval failed with Transport closed; original archive diagnostic log retained"
+    },
+    "ferry": {
+      "job_id": 144846977005,
+      "artifact_id": 15817775622,
+      "artifact_bytes": 3005818,
+      "artifact_sha256": "2358fd6e36883135fa9bcfd6b09be24ea5e7c3c419a83d31003f5baf86be553e",
+      "verified_members": 11,
+      "strict": "PASS",
+      "checks": 179,
+      "frames": 9,
+      "paid_journeys": 2,
+      "manually_viewed_and_retained_original_frames": 3,
+      "controlled_pause_millis": 24000,
+      "pause_world_frames": 518,
+      "pause_observations": 24,
+      "full_hosted_log": "retained lossless gzip from one completed retrieval",
+      "pause_reopen_scope": "original runtime receipts; no dedicated still-image claim"
+    }
+  },
+  "qualification_scope": "Only exact-source city/ferry components. Other failed or pending gates remain separate.",
+  "refs_mutated": false
+}

@@ -1,0 +1,53 @@
+{
+  "all_original_members_unchanged": true,
+  "artifact_id": 15789334305,
+  "completed_at_utc": "2026-12-04T00:55:52.637092+00:00",
+  "elapsed_seconds": 58.713268478997634,
+  "equivalent_candidate": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "executed_source": "3726d7c709efcf73698f6be857a79bca257968d6",
+  "expected_country_size": 1024,
+  "expected_seed": 24,
+  "facts": {
+    "checks": 1376,
+    "facilities": 8,
+    "identities": {
+      "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882",
+      "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0",
+      "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+      "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+      "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95"
+    },
+    "native_legs": 6,
+    "native_vehicles": 5,
+    "owned_original_frames": 6,
+    "owned_private_aircraft": 3,
+    "passenger_journeys": 7,
+    "piloted_private_flights": 2,
+    "road_navigation_verified": true,
+    "runtime_cost": {
+      "resource_samples": 2852,
+      "returned_work_items": 162090,
+      "sampled_chunk_holders_max": 9659,
+      "sampled_jvm_heap_committed_max_bytes": 8589934592,
+      "sampled_jvm_heap_used_max_bytes": 8240145600,
+      "sampled_visible_entities_max": 68,
+      "server_tick_max_nanos": 45071075035,
+      "server_tick_mean_nanos": 13597831.818928452,
+      "server_ticks": 56983,
+      "transport_passes": 56886
+    },
+    "screenshots": 58,
+    "seed": 24,
+    "source_commit": "3726d7c709efcf73698f6be857a79bca257968d6"
+  },
+  "job_id": 144686737579,
+  "kind": "Independent unchanged strict journey verifier replay on exact original archive members",
+  "no_native_process_or_source_change": true,
+  "outcome": "PASS",
+  "run_id": 47227833394,
+  "schema": 1,
+  "shared_source_clean": true,
+  "started_at_utc": "2026-12-04T00:54:53.883467+00:00",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "verifier": "tools/verify_modern_journeys.py:verify"
+}

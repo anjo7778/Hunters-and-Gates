@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "run": 47323049240,
+  "job": 145007136142,
+  "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "artifact": 15837660531,
+  "bytes": 10330225,
+  "sha256": "be16da6aedd2c5c0a98e352bddde99cf094215cbac6cca375ce3b2646eb082f8",
+  "git_blob": "102f82db2a40c36f5dea3df1edb6c6fe3fc0625a",
+  "git_blob_uploaded": false,
+  "members": [
+    {
+      "name": "airport.png",
+      "bytes": 622659,
+      "compressed_bytes": 611896,
+      "crc32": "7494b220",
+      "sha256": "148964d54862161b17bb7d3ec2e14ed13d64440b85c178fd3222021110399adb",
+      "git_blob": "318cbf59b1ea3b0621cdd9f5bd76a19f21c6e026",
+      "directory": false
+    },
+    {
+      "name": "border_taxi_moving.png",
+      "bytes": 565530,
+      "compressed_bytes": 554917,
+      "crc32": "b6ab7d81",
+      "sha256": "13c0c2ee91368108310b618fab60747451de9ca937138e06d3a46a6a7673f746",
+      "git_blob": "d478ec14fae4a9f821d8d5f3f05fdd47d509b478",
+      "directory": false
+    },
+    {
+      "name": "border_taxi_paid_ticket.png",
+      "bytes": 114615,
+      "compressed_bytes": 88707,
+      "crc32": "30bbe8fa",
+      "sha256": "faec4cf7f366772a9652429729a9e56da4e88de1546e95a4fa50529dbc612db3",
+      "git_blob": "198f1c7f5f8908f7d1c5d83be736eacd38b4164a",
+      "directory": false
+    },
+    {
+      "name": "border_taxi_boarded.png",
+      "bytes": 586050,
+      "compressed_bytes": 576666,
+      "crc32": "fb790f64",
+      "sha256": "38fa0c3d13693e64bf3cf046435280eaf6159d1bab4438610d0a437746f3c744",
+      "git_blob": "f3dfbc4edfa9dad1dbec15fa5cd2db8228b2adb5",
+      "directory": false
+    },
+    {
+      "name": "bus_moving.png",
+      "bytes": 469035,
+      "compressed_bytes": 455319,
+      "crc32": "f89626b3",
+      "sha256": "4fc9279a0931bd63368601e01e06969f8681ecf0420e1cfa269ace5b4c0757f4",
+      "git_blob": "ca4241039afa77a7b08e32fefae369adcb2298ca",
+      "directory": false
+    },
+    {
+      "name": "bus_boarded.png",
+      "bytes": 572866,
+      "compressed_bytes": 559065,
+      "crc32": "133e2133",
+      "sha256": "8a73395c7b4fe08e37f9ac96f133dbad9573404ffbc65e4530f17ffe91999612",
+      "git_blob": "df15847944930b0d862d9dcdcd4a07ddb33f212d",
+      "directory": false
+    },
+    {
+      "name": "bus_paid_ticket.png",
+      "bytes": 128128,
+      "compressed_bytes": 101478,
+      "crc32": "96b74016",
+      "sha256": "2c7246a763a7fd17ef088aa4cb39af269383374b509d5bff43711794b6edc1ea",
+      "git_blob": "872084074a665c8f9daf1322e3194f4fcd6829a1",
+      "directory": false
+    },
+    {
+      "name": "bus_terminal.png",
+      "bytes": 734080,
+      "compressed_bytes": 708696,
+      "crc32": "de38330a",
+      "sha256": "84b95501ff77537fd3061f3f7e4acf3714e6f9f10141cc39fd467a0045c03ec0",
+      "git_blob": "bc4d8b9c789b603dbf6b977be988ed0f6438ba4b",
+      "directory": false
+    },
+    {
+      "name": "creation.png",
+      "bytes": 96723,
+      "compressed_bytes": 67805,
+      "crc32": "9cf6ced4",
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a",
+      "git_blob": "10df14c1b3ffb5a83397a42288a8581ed19661af",
+      "directory": false
+    },
+    {
+      "name": "diagnostic-latest.log.txt",
+      "bytes": 259834,
+      "compressed_bytes": 24136,
+      "crc32": "c3ed1d84",
+      "sha256": "120b8a680f93ffbe2a19bd42b16023c306cf4078b9ab45e9c62bc5042b68e196",
+      "git_blob": "b9376e69d83d3bfc18a4bad914156bf8e628d72f",
+      "directory": false
+    },
+    {
+      "name": "diagnostic-watchdog-modern-smoke.txt",
+      "bytes": 16188,
+      "compressed_bytes": 2640,
+      "crc32": "8c617969",
+      "sha256": "922951f730db7347873a0a11788a954b296f62f312b7327ce7be4a29ad11dcbc",
+      "git_blob": "ea0c3f62f96d78ca733cbbd5975caca27dbff9d5",
+      "directory": false
+    },
+    {
+      "name": "hospital.png",
+      "bytes": 764620,
+      "compressed_bytes": 738023,
+      "crc32": "bf5d4b69",
+      "sha256": "2192643306768e2ae214fbc20b78b9f5f1a80c60c310b693c01531f1a2079844",
+      "git_blob": "06f84d1202c5107912ec545da0e886a54f131cfa",
+      "directory": false
+    },
+    {
+      "name": "hospital_treatment.png",
+      "bytes": 115925,
+      "compressed_bytes": 90006,
+      "crc32": "eb4d8c96",
+      "sha256": "274df50a6c8e098f21cd5632a96087ebaa2054eb89e9c9b3dfb453932f4ff3e9",
+      "git_blob": "025319cb0d8bdc900132a09f3218602dcd4c91b5",
+      "directory": false
+    },
+    {
+      "name": "parking.png",
+      "bytes": 956055,
+      "compressed_bytes": 928761,
+      "crc32": "e5098ea5",
+      "sha256": "9230707d4deef62d87b10038225ba7104984e2618461d39799bf249c6350fe27",
+      "git_blob": "89b731b5a7a903287b6c06022cea7d0501c49a46",
+      "directory": false
+    },
+    {
+      "name": "penthouse.png",
+      "bytes": 114198,
+      "compressed_bytes": 102944,
+      "crc32": "ec5b88b8",
+      "sha256": "735ae21b1b2bc13ae89846f10495c3155d3685b040eca24ccb7dfaa1040909dd",
+      "git_blob": "eec6f0da941bd98481762dc0890722c3bdffb431",
+      "directory": false
+    },
+    {
+      "name": "property_offer.png",
+      "bytes": 79000,
+      "compressed_bytes": 51959,
+      "crc32": "ad9ffbde",
+      "sha256": "1994fa0e5e6b36df79e065fc5acaaa347da4bb7bb1d0c33d583243a4a35f6849",
+      "git_blob": "9c079e604e03debf1a2e9d79f99b819a3fcb99d5",
+      "directory": false
+    },
+    {
+      "name": "property_owned.png",
+      "bytes": 105245,
+      "compressed_bytes": 78860,
+      "crc32": "ea5933ff",
+      "sha256": "5341078619362f706883999a55da83714fb0f1177910254293f1141eee4041ad",
+      "git_blob": "a904107b40756c49fad9274f2ad76cb8476d85ca",
+      "directory": false
+    },
+    {
+      "name": "rail_station.png",
+      "bytes": 200333,
+      "compressed_bytes": 189348,
+      "crc32": "0892ba69",
+      "sha256": "905ceadf7b46921a220024dc7cca4347bd4bcf0b7c8008639d2c22097a06aa9e",
+      "git_blob": "0a0ffd6eecf45f2be9c5e788fec728f3d384cfef",
+      "directory": false
+    },
+    {
+      "name": "result.json",
+      "bytes": 116938,
+      "compressed_bytes": 19308,
+      "crc32": "dc96b437",
+      "sha256": "53c41e043f9b61e42fdb1e5fe482b7061ce166978c2d4687374f4b09895cb085",
+      "git_blob": "6eea19529aff009997f8a52fe0cd901fe653f401",
+      "directory": false
+    },
+    {
+      "name": "road_directions_active.png",
+      "bytes": 129572,
+      "compressed_bytes": 103172,
+      "crc32": "22c9e61f",
+      "sha256": "46a03245eff089523406b58ab4da5081a6875c44725e4b291354611a09e702bb",
+      "git_blob": "3423867b297b46a6ea40c71fd3cd6d2750db5344",
+      "directory": false
+    },
+    {
+      "name": "shop_purchase.png",
+      "bytes": 113698,
+      "compressed_bytes": 86169,
+      "crc32": "aadbf7d4",
+      "sha256": "0fa859387e2eb78af01bcae4b63a9ab58c19f18063d3d6f6c5db5defe042d0a5",
+      "git_blob": "ff54f26752f2deda8d02df6dab76851af8e9d6a6",
+      "directory": false
+    },
+    {
+      "name": "supermarket.png",
+      "bytes": 183017,
+      "compressed_bytes": 172472,
+      "crc32": "563321bd",
+      "sha256": "8060551bdc3153e814e47793acb8228ec77d020fcb37fcdfe506f81a8401610c",
+      "git_blob": "9292ee5d6480d86c7c69576adca7c7ff4927dbaf",
+      "directory": false
+    },
+    {
+      "name": "training_center.png",
+      "bytes": 377247,
+      "compressed_bytes": 365065,
+      "crc32": "1c902ee3",
+      "sha256": "b16411037a1a4417772cbeef97d2d066d85d6fee1bb6731888d019c786afff03",
+      "git_blob": "f2517e37fb5baf63ae835b303f030d4717bdd32e",
+      "directory": false
+    },
+    {
+      "name": "training_systems.png",
+      "bytes": 73470,
+      "compressed_bytes": 44401,
+      "crc32": "0bef7b0c",
+      "sha256": "6bbec87bf1f31f249f1fb1021d19dd257429a1d48116f7d976f7aef726969f65",
+      "git_blob": "1ac6bb0f09b7dcc30e82fd6b633a48bc672ecd8a",
+      "directory": false
+    },
+    {
+      "name": "vehicle_city_bus.png",
+      "bytes": 610379,
+      "compressed_bytes": 594216,
+      "crc32": "25c1117a",
+      "sha256": "bbfdca41d85369d904d3a67549065f147e61cd46f6b139705b71fd84c0726b62",
+      "git_blob": "a77fa2fcc4c179fa5e85c1fd72a5ee72af6ee8c8",
+      "directory": false
+    },
+    {
+      "name": "vehicle_ambulance.png",
+      "bytes": 618102,
+      "compressed_bytes": 601836,
+      "crc32": "6742066f",
+      "sha256": "763fcc78da3c0ba171a67582562eaaaad7441e08275b283187aab81dd4d04509",
+      "git_blob": "68385be2f55df32c7553e0e4bb8241bece7990ec",
+      "directory": false
+    },
+    {
+      "name": "vehicle_city_car.png",
+      "bytes": 618898,
+      "compressed_bytes": 602743,
+      "crc32": "c04ccbc9",
+      "sha256": "51e65e5d1222087431f352c91f492025f780cee5bf14d53e960a19ddbaec8dda",
+      "git_blob": "0622848679131cfb75bb92b1927ad1b21a48fcfb",
+      "directory": false
+    },
+    {
+      "name": "vehicle_city_taxi.png",
+      "bytes": 619623,
+      "compressed_bytes": 603495,
+      "crc32": "222127f8",
+      "sha256": "0aeb9a40fe3315c42f23f1dd84d9f5d97b6bbc22605e7b1f4411e585aff5992b",
+      "git_blob": "db0325fc564e732fe0d204b1096f87af7067bd4f",
+      "directory": false
+    },
+    {
+      "name": "vehicle_delivery_van.png",
+      "bytes": 617425,
+      "compressed_bytes": 601279,
+      "crc32": "c5ce26f3",
+      "sha256": "d90cd80a5893747f45d674f8a1148356b32f31f09ef52d5dab4dc78a66a46ddd",
+      "git_blob": "a4f39d688eb9b4809b8840f581b521da8f5e1b66",
+      "directory": false
+    },
+    {
+      "name": "vehicle_freight_truck.png",
+      "bytes": 617229,
+      "compressed_bytes": 600923,
+      "crc32": "71d23880",
+      "sha256": "bf1fe88cd8e237a0011a3e7111fc182af701ee256c6381de8af936bf9a8c134e",
+      "git_blob": "8cd90f1511fa8c5d8430dd59e1f2b855a78afffa",
+      "directory": false
+    }
+  ],
+  "all_crc_checks_passed": true,
+  "uncompressed_bytes": 11196682,
+  "unsafe_or_duplicate_names": false
+}

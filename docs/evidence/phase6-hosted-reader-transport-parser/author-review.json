@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "bounded_pure_v8_hosted_reader_transport_author_review",
+  "status": "FROZEN_REVIEWABLE",
+  "parser": {
+    "name": "hosted-reader-frame-parser.js",
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "actually_uploaded": true
+  },
+  "controls": {
+    "name": "parser-synthetic-controls.js",
+    "size_bytes": 10715,
+    "sha256": "648dcba98acf32bbcc825a28425d1b0c829141fd8e72c87e345987fd6ed84e47",
+    "git_blob": "e5cbd56afc2fabdfb633cfe9c8f29df2262e4233",
+    "actually_uploaded": true
+  },
+  "control_results": {
+    "name": "parser-synthetic-control-results.json",
+    "size_bytes": 2331,
+    "sha256": "f55deb0a2720b2231c269259c91f62213f804845345e5ef59c24261bc1ede676",
+    "git_blob": "6b3610073c2b3d4df1195be9ef11aded48040330",
+    "actually_uploaded": true
+  },
+  "reader": {
+    "workflow": "6da24cc6f4c797a1bb6624317077a91f54900f9b",
+    "python": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2",
+    "unfilled_spec": "ac0be9131a0e3aae9d9fa31767d0f3d57c458846",
+    "reader_peer": "075fdaca6c8fbb07df96de003887f7edc119823b"
+  },
+  "checks": {
+    "pure_v8_evaluation": true,
+    "synthetic_controls_passed": 20,
+    "synthetic_controls_failed": 0,
+    "original_logs_fetched": false,
+    "original_artifacts_downloaded": false,
+    "local_runtime_invoked": false,
+    "refs_changed": false,
+    "sha_and_git_uploads_checked": true
+  },
+  "guarantees": [
+    "Anchored timestamp-only normalization and exact framed records",
+    "Strict JSON, canonical base64, byte size/SHA256/Git blob bindings",
+    "Filled original spec and independent reader-commit binding are required",
+    "Receipt-declared exports must be delivered completely or explicitly omitted under the actual aggregate budget",
+    "Duplicate/missing/truncated/out-of-order frames and malformed metadata fail",
+    "Original failure and replay result remain independent of import completion"
+  ],
+  "limits": {
+    "logBytes": 16777216,
+    "logLines": 150000,
+    "headerChars": 16384,
+    "payloadTotal": 4194304,
+    "summaryBytes": 1048576,
+    "jsonDepth": 64,
+    "jsonNodes": 100000,
+    "memberBytes": 16777216,
+    "members": 512,
+    "collectorBytes": 8388608
+  },
+  "residual_scope": [
+    "The caller must authenticate original full-job-log acquisition independently",
+    "No gzip decoder is included; compressed identity is independent, decoded original identity remains pending until verifyGzipOriginal receives separately decoded bytes",
+    "No independent original ZIP/CRC check is claimed by this parser",
+    "No PNG rendering or human-playtest claim",
+    "Synthetic controls do not establish real artifact or native acceptance",
+    "No broader optional tests are required for freezing this version"
+  ]
+}

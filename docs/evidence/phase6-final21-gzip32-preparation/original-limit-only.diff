@@ -1,0 +1,11 @@
+--- a/bounded_gzip.js
++++ b/bounded_gzip_final21.js
+@@ -8,7 +8,7 @@
+   const SOURCE_GIT = "1a98d5055b5c8a0c21914c063dfada51e235115f";
+   const SOURCE_SHA256 = "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc";
+   const MAX_COMPRESSED = 4 * 1024 * 1024;
+-  const MAX_ORIGINAL = 8 * 1024 * 1024;
++  const MAX_ORIGINAL = 32 * 1024 * 1024;
+   const CHUNK_BYTES = 32768;
+   const fail = code => { throw new Error("GZIP_READBACK_" + code); };
+   if (!hashes || typeof hashes.sha256 !== "function" || typeof hashes.gitBlob !== "function") fail("DIGEST_CALLBACKS");

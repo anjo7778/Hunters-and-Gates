@@ -1,0 +1,419 @@
+[32m[05:58:48.090] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.259, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui] 
+[m[32m[05:58:48.092] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM [IP]+2-LTS 
+[m[32m[05:58:48.094] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version [IP] by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure 
+[m[32m[05:58:48.278] [main/INFO] [loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver 
+[m[32m[05:58:48.340] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/tmp/hunters-gates-ci-tosdxxkj/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER 
+[m[32m[05:58:48.730] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.259:server] 
+[m[32m[05:58:48.758] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.259-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-universal.jar]], reader: mod manifest] 
+[m[32m[05:58:48.768] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "epic x parcool-neoforge-21.0.0-1.21.1.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:48.775] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "epic-fight-[IP]-mc1.21.1-neoforge.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:48.780] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "geckolib-neoforge-1.21.1-4.9.5.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:48.786] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "huntersgates-0.6.0-alpha.1.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:48.799] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ParCool-1.21.1-[IP]-NF.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:48.805] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "SLHS-1.0.11.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:48.815] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "SLR1.3.3.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:48.823] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "slrdungeons-0.34.1-beta.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:48.829] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "slrforge-1.0.0.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:48.832] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sls-1.2.2.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:48.836] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "WeaponsOfMiracles-2.0.178.jar" [locator: {mods folder locator at /tmp/hunters-gates-ci-tosdxxkj/mods}, reader: mod manifest] 
+[m[32m[05:58:49.079] [main/INFO] [loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 4 dependencies adding them to mods collection 
+[m[32m[05:58:49.079] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [parent: neoforge-21.1.259-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[05:58:49.079] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "wukong-native-staff-1.0.0-neoforge-staff-port.1.jar" [parent: huntersgates-0.6.0-alpha.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[05:58:49.079] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "playeranimator-2.0.4+1.21.1-forge.jar" [parent: slrdungeons-0.34.1-beta.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[05:58:49.080] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.259.jar" [parent: neoforge-21.1.259-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[05:58:49.082] [main/INFO] [loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Epic Fight [IP] (epicfight)
+		Epic Parcool 21.0.0 (epicparcool)
+		GeckoLib 4 4.9.5 (geckolib)
+		Hunters and Gates 0.6.0-alpha.1 (huntersgates)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.259 (neoforge)
+		ParCool! [IP] (parcool)
+		Player Animator 2.0.4+1.21.1 (playeranimator)
+		Solo Leveling System [ADDON] 1.2.0 (sls)
+		Solo Leveling: Hunter Society [IP] (hunter_society)
+		SoloCraft: Dungeon Expansion 0.34.1-beta (slrdungeons)
+		SoloCraft: Forgeworks 1.0.0 (slrforge)
+		SoloCraft: Reawakening 1.3.3 (sololeveling)
+		Weapons of miracle 2.0.178 (wom)
+		Wukong Compact Native Staff Port 1.0.0-neoforge-staff-port.1 (wukong) 
+[m[32m[05:58:49.826] [main/INFO] [mixin/]: Compatibility level set to JAVA_17 
+[m[32m[05:58:49.835] [main/INFO] [mixin/]: Compatibility level set to JAVA_21 
+[m[32m[05:58:49.950] [main/INFO] [LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui] 
+[m[33m[05:58:50.033] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[05:58:50.053] [main/WARN] [mixin/]: Reference map 'slrdungeons.refmap.json' for slrdungeons.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[05:58:50.057] [main/WARN] [mixin/]: Reference map 'mixins.epicparcool.refmap.json' for epicparcool.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[05:58:50.058] [main/WARN] [mixin/]: Reference map 'epicfight.mixins.refmap.json' for epicfight.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[1;31m[05:58:50.702] [main/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class com/alrex/parcool/common/attachment/client/Animation for invalid dist DEDICATED_SERVER 
+[m[33m[05:58:50.724] [main/WARN] [mixin/]: Error loading class: com/alrex/parcool/common/attachment/client/Animation (java.lang.RuntimeException: Attempted to load class com/alrex/parcool/common/attachment/client/Animation for invalid dist DEDICATED_SERVER) 
+[m[33m[05:58:50.725] [main/WARN] [mixin/]: @Mixin target com.alrex.parcool.common.attachment.client.Animation was not found epicparcool.mixins.json:ParCoolMixinAnimation from mod epicparcool 
+[mWARN StatusConsoleListener Advanced terminal features are not available in this environment
+[05:58:52] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[05:58:58] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.259, for MC 1.21.1
+[05:58:59] [modloading-worker-0/INFO] [fr.sa.sl.ut.SlrLog/]: [SLRDungeons] SoloCraft: Dungeon Expansion loading
+[05:58:59] [modloading-worker-0/INFO] [fr.sa.sl.ut.SlrLog/]: [SLRDungeons] generic.max_health ceiling raised from 1024.0 to 1000000.0 so God creatures can exceed it
+[05:58:59] [modloading-worker-0/INFO] [ne.sl.SlrForgeMod/]: Epic Fight found: registering the slrforge:bone_bow weapon type.
+[05:58:59] [modloading-worker-0/INFO] [fr.sa.sl.ut.SlrLog/]: [SLRDungeons] Declared 52 dungeon(s) and 279 creature(s).
+[05:59:00] [modloading-worker-0/INFO] [co.ne.hu.HunterSociety/]: Loading Solo Leveling: Hunter Society [IP]
+[05:59:00] [modloading-sync-worker/INFO] [co.p1.wu.WukongMoveset/]: Registering complete Great Sage animation set
+[05:59:01] [modloading-sync-worker/INFO] [fr.sa.sl.ut.SlrLog/]: [SLRDungeons] Registered attributes for 279 creature(s).
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:guard
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:impact_guard
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_active, epicfight:parry_motion_counter, epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:parrying
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:resisting_damage_type, epicfight:tick_record, epicfight:stacks] for epicfight:adaptive_skin
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record, epicfight:entity_id] for epicfight:vengeance
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:fall_distance, epicfight:slam_protect_next_fall] for epicfight:meteor_slam
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:jump_count, epicfight:jump_key_pressed_last_tick] for epicfight:phantom_ascent
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:count, wukong:dodge_played, wukong:direction, wukong:reset_timer] for wukong:dodge
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:playing_staff_spin, wukong:magicarts_cfda] for wukong:staff_spin
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:protect_next_fall, wukong:derive_timer, wukong:play_sound, wukong:repeating_derive_timer, wukong:can_jump_heavy, wukong:damage_reduce, wukong:can_first_timer, wukong:can_second_timer, wukong:stars_consumed, wukong:is_special_success, wukong:can_first_derive, wukong:add_beans, wukong:charged4_timer, wukong:is_in_special_attack, wukong:last_stack, wukong:is_charging, wukong:stance, wukong:key_pressing, wukong:red_timer, wukong:can_second_derive] for wukong:smash_heavy_attack
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:protect_next_fall, wukong:pillar_jianghaifan_timer, wukong:derive_timer, wukong:pillar_fashu_stack, wukong:play_sound, wukong:repeating_derive_timer, wukong:can_jump_heavy, wukong:damage_reduce, wukong:can_first_timer, wukong:pillar_feng_yu_zhuan, wukong:can_second_timer, wukong:stars_consumed, wukong:is_special_success, wukong:can_first_derive, wukong:add_beans, wukong:charged4_timer, wukong:is_in_special_attack, wukong:last_stack, wukong:is_charging, wukong:key_pressing, wukong:pillar_fashu_timer, wukong:red_timer, wukong:can_second_derive, wukong:pillar_jianghaifan] for wukong:pillar_heavy_attack
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:thrust_meters_back, wukong:thrust_is_charging, wukong:thrust_play_sound, wukong:thrust_fashu_stack, wukong:repeating_derive_timer, wukong:thrust_fashu_timer, wukong:thrust_retreat_timer, wukong:thrust_last_stack, wukong:can_second_timer, wukong:thrust_can_first_derive, wukong:is_repeating_derive, wukong:is_special_success, wukong:thrust_key_pressing, wukong:is_in_special_attack, wukong:thrust_can_second_derive, wukong:thrust_second_back, wukong:is_attack_key_down, wukong:key_pressing, wukong:red_timer, wukong:thrust_protect_next_fall, wukong:thrust_step_back, wukong:thrust_charged4_timer, wukong:thrust_juesick_back, wukong:stars_consumed, wukong:thrust_derive_timer_two, wukong:add_beans, wukong:charged4_timer, wukong:last_stack, wukong:is_charging, wukong:thrust_derive_timer] for wukong:thrust_heavy_attack
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wukong:protect_next_fall, wukong:play_sound, wukong:damage_reduce, wukong:can_first_timer, wukong:greatsage_red_timer, wukong:can_second_timer, wukong:greatsage_two_timer, wukong:greatsage_three_timer, wukong:stars_consumed, wukong:is_special_success, wukong:greatsage_stars_consumed, wukong:add_beans, wukong:charged4_timer, wukong:is_in_special_attack, wukong:greatsage_one_timer, wukong:last_stack, wukong:greatsage_pillar, wukong:is_charging, wukong:greatsage_number, wukong:greatsage_four_timer, wukong:greatsage_charged4_timer, wukong:key_pressing, wukong:red_timer, wukong:can_second_derive] for wukong:greatsage_heavy_attack
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:target_id] for wom:ender_obscuris
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:timer_refresh, wom:dodge] for wom:dodge_master
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:registered_health, wom:timer, wom:cooldown, wom:timer_refresh, wom:active, wom:dodge, wom:registered_position] for wom:time_travel
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:cooldown] for wom:punishment_kick
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:holding_rmb, wom:consumprion_value, epicfight:penalty, epicfight:penalty_restore_counter, wom:parrying, wom:last_active] for wom:counter_attack
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:charge, wom:timer, wom:cooldown, wom:consumprion_value, wom:vengence_duration, epicfight:penalty, wom:timer_refresh, epicfight:penalty_restore_counter, wom:holding_stance] for wom:vengeful_parry
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:holding_rmb, wom:charge, wom:cooldown, epicfight:penalty, epicfight:penalty_restore_counter, wom:parrying] for wom:perfect_bulwark
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:charge, wom:cycle] for wom:soul_protection
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:charge, wom:cycle] for wom:shulker_cloak
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:holding_rmb, wom:timer, epicfight:penalty, wom:active, epicfight:penalty_restore_counter] for wom:buster_parade
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:timer_refresh, wom:active, wom:duree] for wom:pain_anticipation
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:timer_refresh, wom:active, wom:duree] for wom:latent_retribution
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:rate, wom:power] for wom:critical_knowledge
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:recovery_rate, wom:cooldown, wom:max_shield] for wom:heart_shield
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:step, wom:melody_index, wom:saved_elapsed_time] for wom:dancing_blade
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:stage, wom:timer, wom:cycle, wom:timer_refresh, wom:active, wom:duree] for wom:meditation
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:cooldown] for wom:dopamine
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:last_active] for wom:manipulator
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:rate, wom:power, wom:stack] for wom:lethal_focus
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:jump_key_up, wom:angle, wom:timer, wom:timer_refresh, wom:wall_running, wom:wall_glide] for wom:spider_techniques
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:jump_key_up, wom:cooldown, wom:consumprion_value, wom:mermaid_movement, wom:water_dashing, wom:crawling, wom:diving] for wom:aqua_maneuvre
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:verso, wom:buffing, wom:stage, wom:timer, wom:consumprion_value, wom:active, wom:wall_running, wom:wall_glide] for wom:natural_sprinter
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer] for wom:lunatic_vivacity
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:registered_health, wom:holding_rmb, wom:timer, wom:consumprion_value] for wom:voodoo_magic
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:target_distance, wom:target_id] for wom:back_and_forth
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:combo, wom:cooldown] for wom:shooting_style
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:active] for wom:proximity_exploiter
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:stack] for wom:all_eyes_on_you
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:stack] for wom:all_eyes_on_me
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:cooldown] for wom:avatar_of_might
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:active, wom:stack, wom:attacks] for wom:agony_plunge
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:timer_refresh, wom:active] for wom:true_berserk
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:blackhole_vec, wom:holding_rmb, wom:timer, wom:darkness_target, wom:zoom, wom:darkness_portal_timer, wom:darkness_target_hited, wom:blackhole, wom:serius_focus, wom:active, wom:zoom_cooldown, wom:blackhole_timer, wom:darkness_target_reaped, wom:blackhole_active, wom:serius_focus_cooldown, wom:darkness_activate_portal, wom:witherccatharsis, wom:shoot, wom:timer_refresh, wom:ascending, wom:darkness_portal_vec, wom:shoot_cooldown, wom:witheraftereffect, wom:darkness_portal_angle, wom:darkness_target_vec] for wom:demonic_ascension
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:expiation, wom:verso, wom:buffing, wom:buffed, wom:timer, wom:timer_refresh, wom:redemptioon, wom:strenght] for wom:plunder_perdition
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:combo, wom:guard_point_result, wom:holding_rmb, wom:charging_time, wom:cooldown, wom:gesetz_sprengkopf, wom:charged, wom:parrying, wom:holding_stance, wom:guard_point] for wom:regierung
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:holding_rmb, wom:frequency, wom:timer, wom:cooldown, wom:timer_refresh, wom:holding_stance, wom:attacks, wom:second_draw, wom:saved_charge, wom:damage, wom:charge, wom:active, wom:stack, wom:charging, wom:timedslash] for wom:sakura_state
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:combo, wom:holding_rmb, wom:cooldown, wom:shoot, wom:using_item, wom:zoom, wom:zoom_cooldown, wom:reload_cooldown, wom:nofalldamage] for wom:ender_blast
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:combo, wom:holding_rmb, wom:cooldown, wom:side, wom:shoot, wom:using_item, wom:zoom, wom:zoom_cooldown, wom:reload_cooldown, wom:nofalldamage] for wom:ender_fusion
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:timer_refresh, wom:lunar_eclipse_stack, wom:echo, wom:crescent] for wom:lunar_eclipse
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:heat_level, wom:holding_rmb, wom:particle, wom:timer, wom:solar_crematorio, wom:timer_refresh, wom:timed_attack, wom:solar_obscuridad_ta_timer, wom:solar_obscuridad, wom:charge, wom:heating_speed, wom:stored_heat_level, wom:cycle, wom:solar_infernio, wom:charging] for wom:solar_arcano
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:serius_focus_cooldown, wom:serius_focus] for wom:rechargement
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:timer, wom:stack] for wom:unbreakable
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:sheath] for wom:satsujin_passive
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:catharsis, wom:basic_attack, wom:particle, wom:blink, wom:withercurse, wom:idle, wom:lapse] for wom:demon_mark_passive
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:stack] for wom:herrscher_passive
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:saved_charge, wom:holding_rmb, wom:charging_time, wom:timer, wom:charged, wom:movespeed, wom:timer_refresh, wom:active, wom:charged_attack, wom:charging] for wom:torment_passive
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:verso, wom:idle] for wom:lunar_echo_passive
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:heat_level, wom:particle, wom:timer, wom:solar_crematorio, wom:timer_refresh, wom:timed_attack, wom:solar_obscuridad_ta_timer, wom:solar_obscuridad, wom:charge, wom:heating_speed, wom:stored_heat_level, wom:cycle, wom:solar_infernio, wom:charging] for wom:solar_passive
+[05:59:01] [modloading-sync-worker/INFO] [epicfight/]: Data keys [wom:shell_anim, wom:super_reload, wom:bullet_loaded_old, wom:charge, wom:shell_delay, wom:shell_number, wom:bullet_overloaded, wom:charged, wom:cycle, wom:bullet_loaded, wom:active] for wom:napoleon_passive
+[05:59:01] [modloading-sync-worker/INFO] [fr.sa.sl.ut.SlrLog/]: [SLRDungeons] Linked against SoloCraft: DungeonLevelHelper, DungeonMobLevelAdapter, DungeonScalableEntity, ProceduralDungeonRank
+[05:59:02] [modloading-sync-worker/INFO] [fr.sa.sl.ut.SlrLog/]: [SLRDungeons] Content validated: 279 creature(s) across 52 dungeon(s).
+[05:59:02] [modloading-sync-worker/INFO] [fr.sa.sl.ut.SlrLog/]: [SLRDungeons] SoloCraft's 116 legacy packets renumbered by name, so a client and a server cannot disagree about which is which
+[05:59:02] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[05:59:02] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/hunters-gates-ci-tosdxxkj/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23128!/assets/.mcassetsroot' uses unexpected schema
+[05:59:02] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/hunters-gates-ci-tosdxxkj/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23128!/data/.mcassetsroot' uses unexpected schema
+[05:59:03] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[05:59:04] [Worker-Main-1/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:parcool:grant_parcool_guide - No component with type: 'patchouli:book'; No component with type: 'patchouli:book' missed input: {"patchouli:book":"parcool:parcool_guide"}; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: patchouli:guide_book
+[05:59:04] [Worker-Main-3/INFO] [epicfight/]: Generated conditional modifier: epicfight:bokken/generated/modifier/ochs
+[05:59:04] [Worker-Main-3/INFO] [epicfight/]: Generated moveset modifier: epicfight:bokken/generated/modifier/ochs
+[05:59:05] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe parcool:parcool_guide
+com.google.gson.JsonParseException: No component with type: 'patchouli:book'; No component with type: 'patchouli:book' missed input: {"patchouli:book":"parcool:parcool_guide"}; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: patchouli:guide_book
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287) ~[datafixerupper-8.0.16.jar%23100!/:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.crafting.RecipeManager.apply(RecipeManager.java:60) ~[server-1.21.1-20240808.144430-srg.jar%23128!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.crafting.RecipeManager.apply(RecipeManager.java:36) ~[server-1.21.1-20240808.144430-srg.jar%23128!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[server-1.21.1-20240808.144430-srg.jar%23128!/:?] {re:classloading}
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[server-1.21.1-20240808.144430-srg.jar%23128!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.Util.blockUntilDone(Util.java:872) ~[server-1.21.1-20240808.144430-srg.jar%23128!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.Util.blockUntilDone(Util.java:861) ~[server-1.21.1-20240808.144430-srg.jar%23128!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:204) ~[server-1.21.1-20240808.144430-srg.jar%23128!/:?] {re:classloading}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonServerLaunchHandler.runService(CommonServerLaunchHandler.java:32) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%2359!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2364!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+[05:59:05] [main/INFO] [minecraft/RecipeManager]: Loaded 1818 recipes
+[05:59:05] [main/INFO] [minecraft/AdvancementTree]: Loaded 1570 advancements
+[05:59:08] [main/WARN] [epicfight/]: Skill epicfight:air_slash doesn't exist in the registry.
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:napoleon from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:antitheus from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:shield from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:bokken from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:agony from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:dagger from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:blackstar from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:herrscher from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:trident from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:gesetz from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:clawed_gauntle from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:pickaxe from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:map from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:evil_tachi from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:ruine from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling slrforge:bone_bow from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:greatsword from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:sword from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:longsword from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:tachi from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:armor from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:moonless from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:solar from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:uchigatana from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:ender_blaster from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:shovel from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:crossbow from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:orbit from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:hoe from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:axe from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:torment from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:staff from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:satsujin from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:fist from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling wom:nova from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:bow from register
+[05:59:08] [main/INFO] [epicfight/]: Pulling epicfight:spear from register
+[05:59:08] [main/WARN] [epicfight/]: Error while deserializing datapack for minecraft:wooden_sword: No value present
+[05:59:08] [main/INFO] [ne.so.SololevelingMod/]: Loaded SLR dungeon data revision 1: 624 rooms, 52 dungeons, 111 mob pools (0 errors, 104 warnings)
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:abyssal_prison_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:abyssal_prison_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_catacombs_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_catacombs_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_moon_forest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:blood_moon_forest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:chaos_cathedral_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:chaos_cathedral_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_celestial_citadel_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_celestial_citadel_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_sewers_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:corrupted_sewers_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_desert_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_desert_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_forest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:cursed_forest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:death_marsh_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:death_marsh_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_city_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_city_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdom_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdom_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdoms_deep_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:demon_kingdoms_deep_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:dimensional_prison_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:dimensional_prison_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:dragon_realm_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:dragon_realm_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:eternal_ice_realm_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:eternal_ice_realm_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:fallen_god_temple_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:fallen_god_temple_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:forbidden_library_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:forbidden_library_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:forgotten_crypt_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:forgotten_crypt_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:frozen_valley_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:frozen_valley_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_bastion_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_bastion_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_canyon_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:giant_canyon_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:goblin_ruins_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:goblin_ruins_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:grey_fang_cave_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:grey_fang_cave_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:harpy_nest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:harpy_nest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_forge_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_forge_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_warzone_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infernal_warzone_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infested_mine_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:infested_mine_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:kamishs_ember_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:kamishs_ember_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:kobold_fortress_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:kobold_fortress_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:legion_of_the_dead_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:legion_of_the_dead_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:lost_jungle_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:lost_jungle_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:orc_citadel_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:orc_citadel_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:primordial_dragon_tomb_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:primordial_dragon_tomb_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:royal_necropolis_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:royal_necropolis_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:serpent_temple_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:serpent_temple_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:spider_realm_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:spider_realm_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:spore_forest_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:spore_forest_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:storm_highway_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:storm_highway_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:sunken_palace_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:sunken_palace_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_absolute_being_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_absolute_being_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_brilliant_fragment_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_brilliant_fragment_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_endless_muster_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_endless_muster_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_hour_of_the_blade_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_hour_of_the_blade_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_iron_body_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_iron_body_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_rulers_vigil_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_rulers_vigil_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_shifting_sanctum_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_shifting_sanctum_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_unending_front_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_unending_front_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_widening_rift_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:the_widening_rift_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:throne_of_the_fallen_monarch_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:throne_of_the_fallen_monarch_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:vampire_castle_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:vampire_castle_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:void_city_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:void_city_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:worlds_end_cache: Marker cache_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/WARN] [ne.so.SololevelingMod/]: [SLR dungeon data] slrdungeons:worlds_end_shrine: Marker shrine_loot is addon metadata only; schema v2 has no built-in loot behavior.
+[05:59:08] [main/INFO] [ne.sl.SlrForgeMod/]: 3 material_drops mappings name mobs that are not registered (namespaces: [sololeveling]). Expected if that mod is not installed; check for typos otherwise.
+[05:59:08] [main/INFO] [ne.sl.SlrForgeMod/]: Loaded drop chances for 6 material families and mappings for 311 mobs
+[05:59:09] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[05:59:09] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[05:59:09] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[05:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[05:59:09] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on [IP]:25565
+[05:59:09] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[05:59:09] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[05:59:09] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[05:59:09] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[05:59:09] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[05:59:09] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "disposable-ci-world"
+[05:59:15] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[05:59:15] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[05:59:16] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[05:59:16] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[05:59:17] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[05:59:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+[05:59:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+[05:59:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+[05:59:19] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 18%
+[05:59:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[05:59:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[05:59:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[05:59:21] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[05:59:21] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[05:59:22] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 6401 ms
+[05:59:22] [Server thread/INFO] [minecraft/DedicatedServer]: Done (12.746s)! For help, type "help"
+[05:59:22] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[05:59:22] [Server thread/WARN] [fr.sa.sl.ut.SlrLog/]: [SLRDungeons] God gates cannot appear: soloLevelingLevelCap is 150, God dungeons need level 285; set it to 300 or 0. (Lowest God minimum 300 less slrGateLevelMargin 15.)
+[05:59:22] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society background population bootstrap started: 5 active guild(s), 195 queued, 0 independent Hunters. Menus remain available while this completes.
+[05:59:22] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society integrity reconcile: 122 profile(s) checked, 244 repair(s) [dead roster 0, duplicate/invalid roster 0, identity 0, state 0, presence 0, affiliation 0, power 0, economy 0, loadout 122, combat 122, transfers 0].
+[05:59:22] [Server thread/INFO] [co.ne.hu.HunterSociety/]: [SLHS Compat] Dungeon Expansion has no legacy GateReservation API; using native 0.34+ Gate/party access plus SLHS raid occupancy.
+[05:59:22] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Dungeon Expansion compatibility enabled (9 gate ranks detected).
+[05:59:22] [Server thread/INFO] [co.ne.hu.HunterSociety/]: [SLHS Compat] Dungeon Expansion 0.34.1-beta detected | Gate rank API: OK | Reservation API: NATIVE / NOT REQUIRED | Entry API: OK | Instance repair: OK
+[05:59:22] [Server thread/INFO] [minecraft/MinecraftServer]: There are 0 of a max of 1 players online: 
+[05:59:22] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society integrity reconcile: 177 profile(s) checked, 110 repair(s) [dead roster 0, duplicate/invalid roster 0, identity 0, state 0, presence 0, affiliation 0, power 0, economy 0, loadout 55, combat 55, transfers 0].
+[05:59:27] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society population migration: 0 S-Rank NPC(s) normalized, 0 operational state(s) migrated.
+[05:59:27] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society world-rank migration: +28 D, +58 C, +55 B, +51 A, +23 S autonomous Hunter(s).
+[05:59:27] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society S-Rank class balance migration: 5 procedural Hunter(s) reclassified | S 42 | Assassin S 5.
+[05:59:27] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society background bootstrap complete: 200 active managed guild(s), 2770 Hunter profiles, 420 independent Hunters. Created this session: 195 guild(s) / 420 independent Hunter(s). Leadership updates: 0.
+[05:59:27] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society existing-world sync complete: Minecraft day 0 -> Society day 1 (0 historical day(s) replayed).
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (disposable-ci-world): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_c): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_igris): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (survival_dimension): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (cartenon_temple): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dimensional_rift): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_dkc): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_kasaka): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_b): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_snow): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_d): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_s): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (system_void_dimension): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_a): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (judgment_hall): All chunks are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[05:59:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[05:59:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/minecraft:overworld
+[05:59:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:dungeon_dimension_c
+[05:59:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:dungeon_dimension_igris
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:survival_dimension
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:cartenon_temple
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/minecraft:the_nether
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:dimensional_rift
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:dungeon_dimension_dkc
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:dungeon_dimension_kasaka
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:dungeon_dimension_b
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:dungeon_dimension_snow
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/minecraft:the_end
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:dungeon_dimension_d
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:dungeon_dimension_s
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:system_void_dimension
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/sololeveling:dungeon_dimension_a
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[disposable-ci-world]'/huntersgates:judgment_hall
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (disposable-ci-world): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_c): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_igris): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (survival_dimension): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (cartenon_temple): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dimensional_rift): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_dkc): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_kasaka): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_b): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_snow): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_d): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_s): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (system_void_dimension): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dungeon_dimension_a): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (judgment_hall): All chunks are saved
+[05:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

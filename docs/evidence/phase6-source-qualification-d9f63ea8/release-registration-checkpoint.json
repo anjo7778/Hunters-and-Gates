@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "Qualified-source merge and release registration checkpoint",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_qualification_receipt": "f4f68d3e274ab51f42cf4c276f1155eab334636a",
+  "source_candidate": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "executed_pr_merge": "3726d7c709efcf73698f6be857a79bca257968d6",
+  "qualified_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "source_merge": {
+    "pr": 190,
+    "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "ordered_parents": [
+      "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+      "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+    ],
+    "same_qualified_tree": true,
+    "verification": "Git API plus independent actual Git fetch; complete diff from qualified candidate is empty"
+  },
+  "initial_release_branch": {
+    "ref": "release/huntersgates-v0.6.0-alpha.2",
+    "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "pre_creation_checks": {
+      "branch": "404",
+      "tag": "404",
+      "release": "404",
+      "complete_release_collection_count": 12,
+      "matching_drafts": 0
+    },
+    "reread": true
+  },
+  "missing_registration": {
+    "checks": [
+      "Exact-head push workflow collections",
+      "Unfiltered latest Actions run collection",
+      "Source commit check-runs",
+      "Enabled powers workflow and exact branch configuration",
+      "Complete immutable commit message with no skip directive",
+      "Independent git ls-remote actual main and release pointers"
+    ],
+    "observed": "No push workflow registered for86b; root cause unknown",
+    "not_claimed": [
+      "GitHub outage causation",
+      "token type or suppression cause"
+    ]
+  },
+  "fresh_release_push": {
+    "commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "ordered_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    ],
+    "source_paths_changed": 0,
+    "independent_verification": "Git API and actual Git fetch",
+    "expected_previous_release_ref": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "force": false,
+    "updated_utc": "2026-12-04 01:10:43 UTC",
+    "reread": true,
+    "main_changed": false,
+    "required_fresh_release_leaves": 12,
+    "push_only_publisher_guard_unchanged": true
+  },
+  "independent_contract_review": "a087fa2590795691aabc76ab663eab560e534c36",
+  "activation_path": {
+    "helper_commit": "800057b123c03a28e0cff820d4c59fc52da4acdc",
+    "offline_finalizer_blob": "7ad915d9e384c59e12f93d8024312af5f74a9272",
+    "unmodified": true,
+    "still_unexecuted": true,
+    "requires_actual_published_bytes_and_provenance": true,
+    "source_binding_to_check": "actual release/direct tag target6db, exact qualified source tree equal reviewed current main; source6db is sole-parent child of reviewed main86b",
+    "unused_hosted_fallback_blob": "d0d47282c911442bea07245c8424c11d07202688",
+    "unused_hosted_fallback_stricter_main_sha_contract_unchanged": true
+  },
+  "current_scope": "Source merged and accepted; release registration pending; no publishedalpha2 or activealpha2 pin claimed."
+}

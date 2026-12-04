@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "scope": "Reviewed failure-only native readiness observations; no runtime or old-cause qualification",
+  "base": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "failed_original_source": "aeef912c179447fe3463f0b4fd79538a823675fd",
+  "local": "/dev/shm/phase6-native-readiness-observation",
+  "mapping_blob": "942e1fb04f6645cbf6511dec5663093ee1aa1ef7",
+  "source_file_count": 3,
+  "source_tree_elements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+    }
+  ],
+  "evidence_prefix": "docs/evidence/phase6-readiness-failure-observation-2be1a446",
+  "evidence_file_count": 11,
+  "evidence_bytes": 55554,
+  "evidence_tree_elements": [
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ef435334f61455c709c5ebb0f0d7e7719797b1b"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebce8652750511a2e5a6cbeaabee1ed0e524d56b"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4923f650757bfc72aa5842b425dbbb7effbc760a"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/baseline-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ac87d5c495334f685d1ca4d54104f6a5efad83d"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90933e8833bc5b1191e1786934cdda454f6e608"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/native-api-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99d4bd404036212f71ca7d4fa3a893d2716a15c2"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82628b179d1b7ac8bc556773977171316d039647"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/force-ownership-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "675dbd2ec974dc0ce9c7ca815bb984304ae4f8bb"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b872eb86c5172fba8b2e8f337e7238fb1a74d68"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/client-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a76f4516391c13cf2ba34c010b2a43e11eb09a2"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/ci-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d74018e57b3df68d28e97e4c4412dec6543c00c7"
+    }
+  ],
+  "patch": {
+    "blob": "ebce8652750511a2e5a6cbeaabee1ed0e524d56b",
+    "sha256": "fbbed2a2a651dd23680fcc22065748a86695944f2c973a42be27c8c5d36cb01c"
+  },
+  "independent_reviews": {
+    "root": "2b872eb86c5172fba8b2e8f337e7238fb1a74d68",
+    "client": "3a76f4516391c13cf2ba34c010b2a43e11eb09a2",
+    "CI": "d74018e57b3df68d28e97e4c4412dec6543c00c7"
+  },
+  "original_bounds": {
+    "roadside_false_readiness_observations": 180,
+    "roadside_test_timeout": 2200,
+    "residence_false_readiness_observations": 240,
+    "residence_test_timeout": 260
+  },
+  "original_assertions_and_messages_retained_in_finally": true,
+  "complete_original_callers_reconstructed_by_reversal": true,
+  "native_API_source_archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+  "native_API_members_verified": 16,
+  "output_bounds": {
+    "watched_chunks": 64,
+    "each_queue_scan": 256,
+    "tickets_per_chunk": 8,
+    "held_actors": 4,
+    "UTF8_bytes": 131072
+  },
+  "no_changes": [
+    "production",
+    "native actors/authority/geometry",
+    "chunk preparation/tickets",
+    "clock/pacing/wait bounds",
+    "normal workflows/build/verifiers/pins"
+  ],
+  "limits": [
+    "Original failed readiness constituent is not known.",
+    "Failure snapshot contains later non-atomic reads, not reconstructed short-circuit operands.",
+    "Existing native force tickets are not caller-refcounted, but no same-batch cleanup/overlap cause was established for these cases.",
+    "The helper serves both existing residence tests and the existing explicit-commute test through their unchanged shared readiness method.",
+    "No JVM, native runtime, rerun, ref or canonical index mutation was performed."
+  ],
+  "all_source_and_proof_blobs_uploaded_and_returned_SHA_verified": true
+}

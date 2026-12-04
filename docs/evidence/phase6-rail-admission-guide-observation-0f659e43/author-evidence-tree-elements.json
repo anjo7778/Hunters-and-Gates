@@ -1,0 +1,146 @@
+[
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "56ef09243ceab38612f93ec8ab85c6d4050f00aa",
+    "bytes": 6498,
+    "sha256": "a65a97ed66781c324fe2eca2c1e2322bad50f5e758d2eba5774493cc04d39aad"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/candidate.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a5ba5eeca5e95495a9d4261b1871a970b4220478",
+    "bytes": 31275,
+    "sha256": "9e87777fa534c3fb61836eb1dd254e037991c5fdb65f81396f0d8ae32c7e0582"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e9c6ca0e1fe9ba947d3eea4cfb1d5c5164a2f432",
+    "bytes": 2007,
+    "sha256": "af24888e7446430949dbc40190a6e2ff21a811e846b7cf7729725c774de9c24e"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/base-source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f6d01ff23d98ee569e52993dd3caba002aa30eeb",
+    "bytes": 1884,
+    "sha256": "e88541f09754eb699afba9ea3814a49ea105a015730c0ae8db666d488eb1ccd3"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/author-controls.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d7f63f3538c019be2da6c8736f36a522623cc710",
+    "bytes": 10556,
+    "sha256": "cb1be3135609c87b1ddcdbe72237babef39e05b257e2fa32ab6b8bc9b0b3b8ca"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/audit_candidate.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a7623e0d8864c306306358a12084b62d5e8220b9",
+    "bytes": 19043,
+    "sha256": "4a21e02f8a7e577aee82081907f8484d0e99a3a258433e1ed32e2b13af395599"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/author-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cf1bef46ab4b61de65ac463af8b024da5e134e88",
+    "bytes": 8599,
+    "sha256": "2c7ab5f0d3ff35002856423079a537b4a5fc10e200bec6dcac98d77d6aeedb45"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/independent-compiled-target-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "779777b8a7c8d859d0432ec2c2f60985dba2995e",
+    "bytes": 14239,
+    "sha256": "a198b520f18cc8e0e3057a51a02759f8937a885b6463c294899756d4603af49f"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/client-peer-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1fbdfc3e71b9d2803ef7152220cda16be5ec566d",
+    "bytes": 6403,
+    "sha256": "f642616c36d7c27aada1d16a40664c3fb552d45a27970363486721708fe71824"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/client-peer-controls.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6d05028425e23749954ce3b5bff77abd9288359e",
+    "bytes": 4454,
+    "sha256": "624d7e00131b4015f6d6ec68b5362bf6b43d6fcd30ff0a78353cf9500da26238"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/client-peer-checker.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1c3222008fe07bc7bc86030b54c2ae9f0887ffb9",
+    "bytes": 6740,
+    "sha256": "ca86c56ae379be790fe610a06b740fd6a79ac58b51b8866fd0103494a5040f66"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/client-peer-review.final.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4a984e8ea0bf096cc47ce2c516421398191769e8",
+    "bytes": 5380,
+    "sha256": "47ffc59c2eb6bdc7d7fa4b77c34466ae014190d9979505eb965ef7ee7e619510"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/client-latest-body-checks.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "73edbef253379b74e6bbe36721b678728695ee5b",
+    "bytes": 4587,
+    "sha256": "3bc305dd0bfcf02b142aa2c34fee4f3f36b158f7854075aea5356cda088c8004"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/client-latest-body-checker.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f7b983c7f55964954269023494670e1bc8033cf2",
+    "bytes": 8580,
+    "sha256": "7506dbd1fff09d3a1bdaf3837fa60671639157bb453d907435d5dea645464469"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/ci-peer-review.initial.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3f9fde5053fd5fc9bd8f19f0dfc5b8262b0e5d64",
+    "bytes": 7964,
+    "sha256": "a345975490fe1ebd5c02a86444b3f3e43d84ce87af3784352d54fd4bb20af4d9"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/ci-source-target-check.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a861546cf390033fefb7eed2696c9518e1af0fda",
+    "bytes": 8314,
+    "sha256": "191e08bca9e8f17340b84217df93c47fd95e2d27e2c8c65b8810f296a3a3e1f3"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/ci-peer-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b55ba864103f13a992e3929bbfca9a3cc1df7d80",
+    "bytes": 9678,
+    "sha256": "ca2e89d9cd385138ec7d8b9cf227267c3f8b9eb68bff03fe4ac9e9c562f11b52"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43/ci-latest-body-delta-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "702ec6104b931fc9ca12bfa981004bb668f73924",
+    "bytes": 3772,
+    "sha256": "996d574fd937ad7453af85d684251171eb926212d84915816faa6feea81122c8"
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "scope": "11 clientTest-only files; no production, build, workflow, assertion, native clock, timing-limit or authority change",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 18830,
+      "sha256": "a64c14f90fce987377dae8403037bb9e4db6946a499c1f55164be7dcb5bd2656",
+      "sha": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 115025,
+      "sha256": "6074abb716d17d98be077401f9436585b1662c7b90bd313f35ead26f89215a5d",
+      "sha": "3a9b856e5686446ccd76e3495368a9a69157bb42",
+      "before_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 56287,
+      "sha256": "885a8a2084f658e293506e59c028feb9a67d0574a1ffe0e04f026301730ec9df",
+      "sha": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "before_blob": "e91d25c24029fc5c7a2853e721e4ed93bdea73e8"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1731,
+      "sha256": "986f85fec221860da75df6b0db50fde6e5b03eddfbaaf46c23e03a720f24ae3a",
+      "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 5003,
+      "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+      "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 425,
+      "sha256": "539db5aa68ae76805be0cce641438c19ba0cfe0b4c49cbb98fc680ec647ab8d3",
+      "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1862,
+      "sha256": "a08e3b558506270b663ef10ac638856e7d1ea78b90b116528dd102483501a161",
+      "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2584,
+      "sha256": "076b191ccb204893d5a8baa4430517b118a2ff6e1f62e033c5f0c5ebbfa10b0d",
+      "sha": "862c667595f2e89c161df91696290dd648de69e0",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1603,
+      "sha256": "84030d43faa2ebfd7f0d87f93dc08866f0be2e21e2bc9038fad8beb9575513c3",
+      "sha": "ab752294ec08a8d9bc0911b9377f77267d2b4844",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 857,
+      "sha256": "8726414fc1b1fdbc2717bb3c430e404403fc03f5d6b9011ffb0aa3474c52b2b4",
+      "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+      "before_blob": "23f3fb950b737fb665c900f6e6dbb05aab091589"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 456,
+      "sha256": "f50c858d3b15f3f16e7bba7bc4dcce2d2cd8318f8e64a942b820fb25c38b3792",
+      "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+      "before_blob": null
+    }
+  ],
+  "patch": {
+    "bytes": 38572,
+    "sha256": "56dd9516069edeb7e2e024886d0d0a5cd6ef0516ef335c2b6ade6a0f64092a33",
+    "sha": "a4a8fa5d262f9745875f96133fa37b05f7213c47"
+  }
+}

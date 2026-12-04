@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "independent_four_workflow_trigger_delta_review",
+  "source_commit": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+  "source_tree": "c28bf670c95e95d4a49fcb0a458d08ce9ae9f750",
+  "patch_sha256": "41ddf63f3b3fe8d449a36c2750ce6714e97200189f849142cbb458bae983f580",
+  "added_line": "      - 'docs/evidence/phase6-native-closeout-source-review/**'\\n",
+  "added_bytes_per_file": 64,
+  "files": [
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "before_blob": "728bdde891ecb7134dec5a4e8b0e50af63e705b8",
+      "after_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "after_bytes": 2769,
+      "after_sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+      "unchanged_job": "audit"
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "before_blob": "50732b140a4454f4486a760c7544a43dc264f596",
+      "after_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "after_bytes": 1592,
+      "after_sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+      "unchanged_job": "currency-trial"
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "before_blob": "8715c220c439d0c15a6533cbf9955f5d7ce89484",
+      "after_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+      "after_bytes": 6967,
+      "after_sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+      "unchanged_job": "upgrade"
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "before_blob": "17cd57260d2b41c787c7b08f3b62055754a46549",
+      "after_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "after_bytes": 3293,
+      "after_sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+      "unchanged_job": "history-rules"
+    }
+  ],
+  "independent_checks": [
+    "Fetched all four original source files through immutable ad4 commit URLs and independently computed their exact Git blob/SHA256 identities.",
+    "Read all four local before/after candidate pairs and independently computed each candidate identity.",
+    "Each after file contains exactly one inserted64-byte path line. Removing exactly that line reproduces the complete original bytes.",
+    "Each entire jobs: suffix is byte-identical.",
+    "Parsed both forms with PyYAML BaseLoader; removing only the first added pull_request paths entry gives complete semantic equality.",
+    "No permissions, assertions, commands, timeout, action pin, concurrency or other trigger bytes changed.",
+    "History retains its prior push branch development/phase-3.17-world-history; the other three have no push trigger. No push path filters are invented."
+  ],
+  "conclusion": "No material source or scope blocker found for this trigger-only correction.",
+  "limits": [
+    "Static source review only; no actual registration, workflow execution or gate acceptance is claimed.",
+    "Initial ad4/b283 results remain source-specific and cannot qualify the revised future head.",
+    "No refs, canonical files, index, native process or job changed by this review."
+  ]
+}

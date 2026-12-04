@@ -7,7 +7,7 @@ import tempfile
 import unittest
 import uuid
 
-from tools.verify_npc_aegis_acquisition import CHECKPOINTS, CHECKPOINT_FILE_LIMIT, CHECKPOINT_NBT_BUDGET, FLAGS, TEST, WORLD, verify_evidence, verify_run, shared
+from tools.verify_npc_aegis_acquisition import verify_entrant_target_scope, CHECKPOINTS, CHECKPOINT_FILE_LIMIT, CHECKPOINT_NBT_BUDGET, FLAGS, TEST, WORLD, verify_evidence, verify_run, shared
 
 
 def original_evidence():
@@ -564,6 +564,68 @@ class NpcAegisEvidenceTests(unittest.TestCase):
                     with self.assertRaises(ValueError):verify_run(directory)
             target.write_text(json.dumps(manifest))
             self.assertEqual(verify_run(directory)[0]['passed'],1)
+
+
+class EntrantTargetScopeTests(unittest.TestCase):
+    INSTANCE = "68338de8-1dcc-4357-8801-f9fa44259843"
+    TARGET = "32574121-44f4-44d4-9123-c6860ee33932"
+
+    def target_guard(self):
+        # Original 6cef Ubuntu facts: the hall marker is outside, while its exact
+        # same-instance runtime-spawned body is the live hostile target in the lair.
+        return dict(eligible=True, reason="eligible", target=self.TARGET, tier="NORMAL",
+                    origin_instance=self.INSTANCE, origin_encounter="r8:hall_pack:hall_pack_wave",
+                    origin_marker="hall_0_0", origin_marker_in_original_lair=False,
+                    tracking_is_post_boss_origin_requirement=False,
+                    instance_matches=True, origin_encounter_present=True, origin_marker_unique=True,
+                    post_boss=True, nonboss=True, current_finder_target=True, alive=True,
+                    exact_loaded=True, entity_ticking=True, same_lair=True, native_hostile=True)
+
+    def verify(self, guard):
+        verify_entrant_target_scope(guard, instance=self.INSTANCE, target=self.TARGET)
+
+    def test_same_instance_hall_origin_is_admitted_without_rewriting_location(self):
+        for marker_inside in (False, True):
+            with self.subTest(marker_inside=marker_inside):
+                guard = self.target_guard()
+                guard["origin_marker_in_original_lair"] = marker_inside
+                before = copy.deepcopy(guard)
+                self.verify(guard)
+                self.assertEqual(guard, before)
+                self.assertIs(guard["origin_marker_in_original_lair"], marker_inside)
+
+    def test_current_body_and_original_provenance_guards_remain_mandatory(self):
+        for key in ("instance_matches", "origin_encounter_present", "origin_marker_unique",
+                    "post_boss", "nonboss", "current_finder_target", "alive", "exact_loaded",
+                    "entity_ticking", "same_lair", "native_hostile"):
+            for invalid in (False, None, 1):
+                with self.subTest(key=key, invalid=invalid):
+                    guard = self.target_guard()
+                    guard[key] = invalid
+                    with self.assertRaises(ValueError):
+                        self.verify(guard)
+
+    def test_wrong_instance_target_boss_or_fabricated_admission_is_rejected(self):
+        for key, value in (("origin_instance", str(uuid.uuid4())), ("target", str(uuid.uuid4())),
+                           ("tier", "BOSS"), ("tier", None), ("eligible", False),
+                           ("reason", "original_marker_outside_lair"),
+                           ("tracking_is_post_boss_origin_requirement", True)):
+            with self.subTest(key=key, value=value):
+                guard = self.target_guard()
+                guard[key] = value
+                with self.assertRaises(ValueError):
+                    self.verify(guard)
+
+    def test_marker_location_cannot_be_omitted_or_replaced_with_truthy_metadata(self):
+        for missing, value in ((True, None), (False, None), (False, 0), (False, 1), (False, "false")):
+            with self.subTest(missing=missing, value=value):
+                guard = self.target_guard()
+                if missing:
+                    del guard["origin_marker_in_original_lair"]
+                else:
+                    guard["origin_marker_in_original_lair"] = value
+                with self.assertRaises(ValueError):
+                    self.verify(guard)
 
 
 if __name__ == "__main__":

@@ -38,6 +38,26 @@ FLAGS = (
 )
 
 
+def verify_entrant_target_scope(guard: dict, *, instance: str, target: str) -> None:
+    """Require the current native body in the lair, retaining its actual origin location."""
+    require = shared.require
+    require(type(guard) is dict, "Missing original entrant target scope")
+    require(guard.get("eligible") is True and guard.get("reason") == "eligible"
+            and guard.get("target") == target, "Entrant scope must bind the admitted current target")
+    require(guard.get("tier") not in (None, "BOSS") and guard.get("origin_instance") == instance,
+            "Entrant target must be an original same-instance nonboss")
+    require(guard.get("tracking_is_post_boss_origin_requirement") is False,
+            "Completed encounter tracking must remain separately observable")
+    for key in ("instance_matches", "origin_encounter_present", "origin_marker_unique",
+                "post_boss", "nonboss", "current_finder_target", "alive", "exact_loaded",
+                "entity_ticking", "same_lair", "native_hostile"):
+        require(guard.get(key) is True, "Missing original entrant target guard: " + key)
+    # A hall-origin marker may be outside the boss room even when its exact native
+    # body is currently inside. Preserve the boolean; never rewrite it to true.
+    require(type(guard.get("origin_marker_in_original_lair")) is bool,
+            "The actual original marker location must remain observable")
+
+
 def verify_melee_geometry(row: dict) -> None:
     require = shared.require
     require(row.get("npc_melee_geometry_policy") == "recheck_native_geometry_within_original_combat_budget",

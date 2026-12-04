@@ -831,9 +831,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         goal=node;result="found";break;
                     }
                     if(node.length()>=ALTAR_ROUTE_WAYPOINTS)continue;
-                    for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
-                        if(dx==0&&dz==0)continue;
-                        for(var next:altarGroundSupports(at.x+dx,at.z+dz,at.y-1,at.y+Math.min(maxUpStep,4),search)){
+                    for(var column:NpcGroundColumns.neighbors(at.x,at.z)){
+                        for(var next:altarGroundSupports(column.x(),column.z(),at.y-1,at.y+Math.min(maxUpStep,4),search)){
                             if(search.edges>=ALTAR_ROUTE_EDGES){search.limited=true;break searchLoop;}search.edges++;
                             var key=altarGroundKey(next.point());if(seen.contains(key))continue;
                             var segments=altarGroundSegments(at,next.point(),maxUpStep);
@@ -1436,6 +1435,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             var originalMarkers=originalRecord==null?List.<net.solocraft.dungeon.runtime.DungeonInstanceSavedData.EncounterMarker>of():
                 originalRecord.markers().stream().filter(value->value.id().equals(originMarker)).toList();
             boolean markerPresent=originalMarkers.size()==1;
+            // Original same-instance hallway bodies can enter this lair after the boss dies.
+            // Keep their unique native origin marker as provenance; its original position is
+            // diagnostic only. The current body must still be inside the lair and natively hostile.
             boolean markerInLair=markerPresent&&lair.bounds().contains(originalMarkers.getFirst().position());
             boolean postBoss=stage==5&&afterPhase==0&&realDeaths==1&&realDrops==1&&boss.isDeadOrDying()&&companionsResumed;
             boolean nonboss=target instanceof DungeonMobEntity nativeMob&&nativeMob.tier()!=MobTier.BOSS
@@ -1450,7 +1452,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 !hostile?"not_native_hostile":!scopeHealthy?"native_spawn_observer_unhealthy":
                 !runtimeSpawn&&!witnessedAdd?"no_original_native_spawn_provenance":
                 !originalInstance?"wrong_or_absent_native_instance":originalRecord==null?"no_original_native_encounter":
-                !markerPresent?"no_unique_original_native_marker":!markerInLair?"original_marker_outside_lair":"eligible";
+                !markerPresent?"no_unique_original_native_marker":"eligible";
             var facts=new LinkedHashMap<String,Object>();facts.put("eligible",reason.equals("eligible"));facts.put("reason",reason);
             facts.put("target",target.getStringUUID());facts.put("type",target.getType().toString());facts.put("position",coordinates(target.position()));
             facts.put("tier",target instanceof DungeonMobEntity mob?mob.tier().name():"not_dungeon_mob");
@@ -1659,9 +1661,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         goal=node;result="found_supported_waypoint_route";break;
                     }
                     if(node.length()>=ALTAR_ROUTE_WAYPOINTS)continue;
-                    for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
-                        if(dx==0&&dz==0)continue;
-                        for(var next:altarGroundSupports(at.x+dx,at.z+dz,at.y,at.y,search)){
+                    for(var column:NpcGroundColumns.neighbors(at.x,at.z)){
+                        for(var next:altarGroundSupports(column.x(),column.z(),at.y,at.y,search)){
                             if(search.edges>=ALTAR_ROUTE_EDGES){search.limited=true;break searchLoop;}search.edges++;
                             var key=altarGroundKey(next.point());if(seen.contains(key))continue;
                             // Same-height edges need no unsupported rise corner or new step state.

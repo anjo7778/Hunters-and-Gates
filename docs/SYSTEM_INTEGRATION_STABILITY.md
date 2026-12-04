@@ -114,7 +114,7 @@ merge queues, or run Minecraft.
 | INT-04 | City provider/transport contract: stable sites, roads, ports, airports, rail, elevation, connectivity | Open |
 | INT-05 | Typed owner-thread events; bounded delivery, idempotency, no reentrant mutation | Open |
 | INT-06 | Exact dependency adapters and present/absent/version gates | Open |
-| INT-07 | Shared time/schedule contracts; preserve native timetable semantics and pause | Open |
+| INT-07 | Shared time/schedule contracts; preserve native timetable semantics and pause | Owner integrated; combined native acceptance pending |
 | INT-08 | Versioned migration, save/reopen and safe failure with backups | Open |
 | INT-09 | Measure shared tick budgets; bounded chunk loads and scheduler fairness | Open |
 | INT-10 | Read-only diagnostics with reason codes, owner and affected identities | Open |
@@ -240,35 +240,63 @@ story timing. Unit fixtures exercise stale stage, resolution, identity, clock,
 skipped repair and exact cumulative progress. Native verification remains open;
 standalone news, guild, economy and destruction candidates are not yet merged.
 
-## INT-07 — shared existing time-domain conversions
+## INT-07 — shared clock domains and the original Living Time owner
 
-The existing Living Time expansion branch was inspected at
-`fba9dd3096e442c272e2e8c451460bbcbe536a8b`; its `LivingTimeServer`, saved calendar,
-exact fractional phase position and `EcologyDayAnchor` remain the future
-calendar authorities. Do not create a competing calendar or import that
-branch's other progression features as part of this increment.
+The calendar, solar-rate and ecology owner classes are adopted from exact
+`2039177b3850b94c0a0fc4d7289cdcb64d26960a`. `LivingTimeServer`, its strict
+schema-1 checkpoint, exact fractional `CalendarPosition`, settings revision,
+activation epoch and `EcologyDayAnchor` remain the single authorities. This
+integration does not import the expansion's manual waits, time skips,
+progression policies or offline rewards.
 
-`WorldClockDomains` labels existing elapsed ticks, native solar dial and
-legacy Society service-cycle conversions. Transport seconds, civilian routine
-poll slots, solar routine choices, service-cycle clamping and no-Society
-country fallback now delegate to the shared contract. All existing units and
-persisted fields retain their meaning. Native MTR simulation/render clock,
-active cooldowns, native Society chronology, historical event source cycles,
-ecology anchors and personal story conditions are not rewritten. Solar zero
-still means 06:00; midnight is 18,000 solar units. `/hgintegration clock`
-observes elapsed and solar values without reading/initializing Society saves.
-Tests cover original boundaries, extreme inputs, slow/frozen sun, time-of-day
-edits and separation of source domains.
+The chosen 60/35/5/5-minute policy remains opt-in for new and existing worlds.
+One selected day is 126,000 completed native ticks at nominal 20 TPS. The
+original Overworld `LevelTickEvent.Pre/Post` hooks observe a single native
+tick and commit the exact calendar and native solar projection before native
+autosave. Changing phase durations preserves the exact current fraction.
+Daylight-rule pauses freeze the sun while elapsed gameplay continues. Sleep,
+external time/rate changes and mismatched save anchors pause calendar ownership
+without replaying missing time. Disabling returns the previous provider rate
+only while the clock still owns its exact native rate.
 
-The chosen 60/35/5/5-minute calendar (126,000 completed ticks at nominal
-20 TPS) is implemented separately in Living Time, not activated here. The
-combined tree still needs the Living Time adapter, exact save migration,
-monotonic calendar schedule watermark policy, native day/rate tests, and
-full transport and story regression evidence. The original elapsed poll slot
-is deliberately preserved, including its response cadence on a slow sun;
-future calendar settlement is not a reinterpretation of that saved value.
-This isolated follow-up branch is based on the exact event candidate and is
-not a release or a new active pack. Keep existing acceptance runs undisturbed.
+`WorldClockDomains` now exposes typed elapsed, solar, owned-calendar and
+migrated-ecology samples. Transport seconds, civilian routine poll slots,
+solar routine choices, native Society service cycles, the no-Society country
+fallback, native MTR simulation/render time, cooldowns, historical source
+cycles and story conditions retain all existing units and persisted fields.
+The original `CityLifeState.lastRoutineSlot` remains an elapsed poll slot,
+including its response cadence on a slow sun. No civil-date scheduler exists
+in this integration, so no unused calendar watermark is stored. The actual
+ecology consumer uses its original monotonic `EcologyDayAnchor`: activation
+keeps today's numeric ecology date, subsequent civil midnights advance it,
+and disable/re-enable does not reinterpret existing incident dates. Real
+casualties can settle against the existing incident source date during clock
+recovery; unavailable clock authority defers new ecology progression.
+
+`hunterclock status` and `hunterclock calendar` expose the original status and
+display calendar. `hunterclock enable`, `disable`, and `durations <daylight>
+<night> <sunrise> <sunset>` retain the original integrated-owner or dedicated
+level-four operator guard and settings-revision check. `/hgintegration clock`
+also reports the native rate/fraction, owner state and migrated ecology day
+without initializing Society saves. Solar zero still means 06:00; midnight is
+18,000 solar units. Civil display dates do not rewrite historical eras.
+
+Original schema-1 clock saves load without resetting their fraction, epoch,
+revision or ecology mapping. Unknown fields, future schemas and corrupt NBT
+remain read-only and retain their original payload. `SaveCheckpointGuard`
+also treats a primary, recovery-only `.dat_old`, inaccessible path or unreadable
+file as recovery evidence rather than permission to create a new epoch.
+
+The isolated genuine JUnit gate ran 53 tests successfully against 17 actual
+production sources and eight test classes: original calendar/state/ecology
+contracts, typed clock-domain regressions, unchanged native transport clock
+tests, checkpoint guards, and actual ecology codec comparisons. New native
+tests cover owner commands, native fraction/rate, 24 actual ticks under a
+frozen sun with elapsed transport continuing, external-rate conflicts,
+private native disk reopen, future payload preservation, and recovery-only
+and corrupt-file protection. Those native tests, mapped compilation, full
+transport/story regressions and complete process-restart acceptance still
+require the coordinated combined-tree run; the pure result is not that proof.
 
 ## INT-08 — preserve recovery evidence before fresh initialization
 

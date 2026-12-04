@@ -4,7 +4,6 @@ import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.WorldInfrastructureRegistry;
 import com.huntersandgates.integration.IntegrationDiagnosticCenter;
 import com.huntersandgates.integration.IntegrationHealthReport;
-import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.integration.IntegrationPerformance;
 import com.huntersandgates.integration.IntegrationTickMetrics;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
@@ -105,12 +104,21 @@ public final class IntegrationCommands {
 
     private static int clock(CommandSourceStack source) {
         var level = source.getServer().overworld();
-        var time = WorldClockDomains.routines(level.getGameTime(), level.getDayTime());
+        var samples = com.huntersandgates.evolution.time.LivingTimeServer.clocks(source.getServer());
+        var time = samples.routines();
         int minute = time.solar().civilMinute();
         info(source, "Elapsed native ticks=" + time.elapsed().ticks() + ", transport seconds="
                 + time.elapsed().transportSeconds() + ", routine poll slot=" + time.pollSlot());
         info(source, "Native solar time=" + time.solar().dayTime() + ", solar routine part=" + time.dayPart()
                 + ", dial minute of day=" + minute);
+        var clock = com.huntersandgates.evolution.time.LivingTimeServer.status(source.getServer());
+        info(source, "Living Time=" + (clock.healthy() ? clock.paused() ? "paused" : clock.enabled() ? "enabled" : "disabled" : "read-only recovery")
+                + ", settings revision=" + clock.settingsRevision() + ", native rate=" + level.getDayTimePerTick()
+                + ", native fraction=" + level.getDayTimeFraction());
+        samples.calendar().ifPresent(value -> info(source, "Calendar epoch=" + value.epoch()
+                + ", civil day=" + value.position().civilDay() + ", phase=" + value.position().phase()));
+        info(source, "Ecology day=" + samples.ecology().map(value -> Long.toString(value.day())).orElse("unavailable"));
+        info(source, clock.notice());
         info(source, "Society chronology, calendar dates and historical receipts retain their own source units.");
         return 1;
     }

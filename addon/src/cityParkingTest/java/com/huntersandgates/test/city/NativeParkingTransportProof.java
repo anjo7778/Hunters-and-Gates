@@ -17,6 +17,7 @@ import com.mojang.authlib.GameProfile;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import io.github.foundationgames.automobility.entity.AutomobileEntity;
 import io.netty.channel.embedded.EmbeddedChannel;
+import java.nio.channels.FileChannel;
 import java.nio.file.*;
 import java.security.MessageDigest;
 import java.time.Instant;
@@ -84,6 +85,7 @@ public final class NativeParkingTransportProof {
     private int stage,cursor,attempts,holdTicks,settleTicks,walkIndex,journeyLeg;
     private boolean finished,passed,recoveredFresh;private Movement moving;
     private Object commissioningRecovery=Map.of();
+    private JsonObject startup;
 
     public NativeParkingTransportProof(){
         require(Set.of("fresh","reopen").contains(phase)&&source.matches("[a-f0-9]{40}"),"Native parking proof requires phase and exact source commit");
@@ -109,7 +111,7 @@ public final class NativeParkingTransportProof {
                 var saved=prior.getAsJsonObject("custody").getAsJsonObject("saved");actor=UUID.fromString(saved.get("actor").getAsString());
                 for(String relative:ownerFiles())loadedOwners.put(relative,hash(world().resolve(relative)));
                 require(JSON.toJsonTree(loadedOwners).equals(priorStop.get("owners_sha256")),"An original owner file changed before cold reopen");
-                require(hash(world().resolve("level.dat")).equals(priorStop.get("level_file_sha256").getAsString()),"Native level data changed before reopen");
+                startup=observeReopenStartup(directory,world(),source,runId,actor,prior,priorStop,loadedOwners);
                 // Preserve the original numeric/string types and exact saved
                 // receipt across the process boundary; raw Map decoding turns
                 // integral ticket amounts into floating-point JSON values.
@@ -122,6 +124,57 @@ public final class NativeParkingTransportProof {
                 checks.add("distinct_process_reopened");
             }
         }catch(Exception failure){throw new IllegalStateException("Cannot start exact native parking proof",failure);}
+    }
+    /** Main has already saved native level.dat before ServerAboutToStart. Its
+     * exact original input is level.dat_old; only the ordinary LastPlayed write
+     * may differ in the primary. All evidence copies remain outside the world. */
+    static JsonObject observeReopenStartup(Path directory,Path world,String source,String runId,UUID actor,
+                                          JsonObject prior,JsonObject priorStop,Map<String,String> loadedOwners)throws Exception{
+        Path launchPath=directory.resolve("city-parking-reopen-launch.json");
+        String launchHash=hash(launchPath);var launch=read(launchPath);
+        require(launch.keySet().equals(Set.of("schema","status","phase","source","run_id","world_relative",
+                        "manifest","actor","predecessor_sha256","captured_utc","host_process_id","level_sha256","owners_sha256"))
+                &&launch.get("schema").toString().equals("1")&&launch.get("status").getAsString().equals("verified")
+                &&launch.get("phase").getAsString().equals("reopen")&&source.equals(launch.get("source").getAsString())
+                &&runId.equals(launch.get("run_id").getAsString())&&launch.get("world_relative").getAsString().equals("world")
+                &&source.equals(prior.get("source").getAsString())&&source.equals(priorStop.get("source").getAsString())
+                &&runId.equals(prior.get("run_id").getAsString())&&runId.equals(priorStop.get("run_id").getAsString())
+                &&prior.get("session").equals(priorStop.get("session"))&&prior.get("process_id").equals(priorStop.get("process_id"))
+                &&directory.resolve("world").toAbsolutePath().normalize().equals(world.toAbsolutePath().normalize())
+                &&prior.getAsJsonObject("infrastructure").get("fingerprint").equals(launch.get("manifest"))
+                &&actor.toString().equals(launch.get("actor").getAsString())
+                &&launch.getAsJsonPrimitive("host_process_id").isNumber()
+                &&launch.get("host_process_id").getAsString().matches("[1-9][0-9]{0,18}")
+                &&Long.parseLong(launch.get("host_process_id").getAsString())>0
+                &&hash(directory.resolve("city-parking-fresh-stopped.json")).equals(launch.get("predecessor_sha256").getAsString())
+                &&hash(directory.resolve("city-parking-fresh.json")).equals(priorStop.get("report_sha256").getAsString())
+                &&loadedOwners.keySet().equals(new HashSet<>(ownerFiles(actor)))
+                &&JSON.toJsonTree(loadedOwners).equals(launch.get("owners_sha256"))
+                &&JSON.toJsonTree(loadedOwners).equals(priorStop.get("owners_sha256")),
+                "Missing exact stopped-world pre-launch observation");
+        String inputHash=hash(world.resolve("level.dat_old")),primaryHash=hash(world.resolve("level.dat"));
+        require(inputHash.equals(launch.get("level_sha256").getAsString())
+                &&inputHash.equals(priorStop.get("level_file_sha256").getAsString())
+                &&inputHash.equals(hash(directory.resolve("original-native-owners/level.dat"))),
+                "Native reopen did not preserve the exact original pre-launch level bytes");
+        Instant observed=Instant.now();
+        NativeParkingCommissionCutProbe.verifyStartupLevel(world.resolve("level.dat_old"),world.resolve("level.dat"),
+                Instant.parse(launch.get("captured_utc").getAsString()),observed);
+        for(var entry:loadedOwners.entrySet())require(hash(world.resolve(entry.getKey())).equals(entry.getValue()),
+                "An original native owner changed during the startup observation: "+entry.getKey());
+        Path retained=directory.resolve("original-native-startup");
+        require(!Files.exists(retained,LinkOption.NOFOLLOW_LINKS),"Actual ordinary startup evidence already exists");
+        Files.createDirectory(retained);
+        for(var entry:Map.of("level.dat",primaryHash,"level.dat_old",inputHash).entrySet()){
+            Path original=world.resolve(entry.getKey()),copy=retained.resolve(entry.getKey());
+            Files.copy(original,copy,LinkOption.NOFOLLOW_LINKS);
+            try(var channel=FileChannel.open(copy,StandardOpenOption.WRITE)){channel.force(true);}
+            require(hash(original).equals(entry.getValue())&&hash(copy).equals(entry.getValue()),
+                    "Actual ordinary startup bytes changed while being retained");
+        }
+        require(hash(launchPath).equals(launchHash),"The immutable ordinary launch observation changed");
+        var result=new JsonObject();result.addProperty("launch_sha256",launchHash);result.addProperty("input_level_sha256",inputHash);
+        result.addProperty("startup_level_sha256",primaryHash);result.addProperty("captured_utc",observed.toString());return result;
     }
     private void loaded(LevelEvent.Load event){
         if(!phase.equals("reopen")||!(event.getLevel() instanceof ServerLevel actual)||!actual.dimension().equals(Level.OVERWORLD))return;
@@ -501,7 +554,8 @@ public final class NativeParkingTransportProof {
         result.put("endpoints",plan.facilities().stream().map(f->{var e=f.nativeEndpoint();return Map.of("id",f.id(),"lot_id",e.lotId(),"native_type","ParkingLot","country",f.countryId(),"city",f.cityId(),"chunk",List.of(e.chunkX(),e.chunkZ()),
                 "service",List.of(e.service().x()+.5,e.service().y(),e.service().z()+.5),"berth",List.of(e.berth().x()+.5,e.berth().y(),e.berth().z()+.5),"evidence",e.fingerprint());}).toList());return result;
     }
-    private List<String> ownerFiles(){return List.of("data/"+CityProviderServer.CHECKPOINT+".dat","data/"+InfrastructureSavedData.NAME+".dat","data/hunter_society.dat","playerdata/"+actor+".dat","data/"+LivingTimeSavedData.NAME+".dat");}
+    private List<String> ownerFiles(){return ownerFiles(actor);}
+    private static List<String> ownerFiles(UUID actor){return List.of("data/"+CityProviderServer.CHECKPOINT+".dat","data/"+InfrastructureSavedData.NAME+".dat","data/hunter_society.dat","playerdata/"+actor+".dat","data/"+LivingTimeSavedData.NAME+".dat");}
     private Path world(){return server.getWorldPath(LevelResource.ROOT);}
     private static String hash(Path path)throws Exception{require(Files.isRegularFile(path)&&!Files.isSymbolicLink(path),"Actual owner file absent: "+path);try(var stream=Files.newInputStream(path)){var md=MessageDigest.getInstance("SHA-256");var bytes=new byte[65536];int n;while((n=stream.read(bytes))>=0)if(n>0)md.update(bytes,0,n);return HexFormat.of().formatHex(md.digest());}}
     private static List<Double> coordinates(Vec3 p){return List.of(p.x,p.y,p.z);}
@@ -529,6 +583,7 @@ public final class NativeParkingTransportProof {
             record.put("checks",List.copyOf(checks));record.put("chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());record.put("binding",binding==null?null:bindingData());
             record.put("infrastructure",plan!=null&&InfrastructureServer.planFor(level).isPresent()?infrastructureData():null);record.put("journeys",journeys);record.put("custody",custody);record.put("living_time",livingTime);
             record.put("commissioning_recovery",commissioningRecovery);
+            if(phase.equals("reopen"))record.put("startup",startup);
             record.put("stage",stage);record.put("candidate_count",candidates.size());record.put("endpoint_count",endpoints.size());record.put("observation_attempts",attempts);record.put("cursor",cursor);
             record.put("loaded_owner_sha256",loadedOwners);record.put("offscreen_hold",offscreen);record.put("failure",failure==null?null:failure.toString());
             Files.writeString(directory.resolve("city-parking-"+phase+".json"),JSON.toJson(record));

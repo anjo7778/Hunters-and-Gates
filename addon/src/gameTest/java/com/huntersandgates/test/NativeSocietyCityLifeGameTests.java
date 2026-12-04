@@ -458,6 +458,7 @@ public final class NativeSocietyCityLifeGameTests {
     @FunctionalInterface interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
     static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
         var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
+        var required=new ArrayList<net.minecraft.world.level.ChunkPos>();
         var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};
         Runnable cleanup=()->{if(done[0])return;done[0]=true;observer.close();fixture.close();
             for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);};
@@ -471,15 +472,32 @@ public final class NativeSocietyCityLifeGameTests {
             var bounds=fixture.apartment.footprint();
             for(int x=Math.floorDiv(bounds.minX(),16)-1;x<=Math.floorDiv(bounds.maxX(),16)+1;x++)
                 for(int z=Math.floorDiv(bounds.minZ(),16)-1;z<=Math.floorDiv(bounds.maxZ(),16)+1;z++){
-                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
+                    var chunk=new net.minecraft.world.level.ChunkPos(x,z);required.add(chunk);
+                    if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(x,z,true);forced.add(chunk);}
                 }
             observer.player.setPos(Vec3.atBottomCenterOf(fixture.apartment.entrance()));fixture.level.addNewPlayer(observer.player);
+            long preparationStarted=System.nanoTime();
+            java.util.function.BooleanSupplier residenceReady=()->required.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
+                    &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
             helper.onEachTick(()->{
                 if(done[0])return;
                 try{
-                    boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
-                            &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
-                    if(!ready){helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status");return;}
+                    if(!residenceReady.getAsBoolean()){
+                        helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status; polls="+ticks[0]
+                                +", wallMillis="+(System.nanoTime()-preparationStarted)/1_000_000L+", pending="+required.stream()
+                                .filter(chunk->!fixture.level.areEntitiesLoaded(chunk.toLong())
+                                        ||!fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())))
+                                .map(chunk->chunk+"/forced="+fixture.level.getForcedChunks().contains(chunk.toLong())
+                                        +"/loaded="+fixture.level.areEntitiesLoaded(chunk.toLong())
+                                        +"/ticking="+fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ()))).toList());
+                        // GameTestServer runs unpaced ticks. Service native completion work for
+                        // at most one normal 50 ms tick, then let the next ordinary entity-manager
+                        // tick consume its IO inbox. Keep all 240 polls, the 260-tick test cap,
+                        // native readiness predicates and actual UUID assertions unchanged.
+                        long sliceEnd=System.nanoTime()+50_000_000L;
+                        fixture.level.getServer().managedBlock(()->residenceReady.getAsBoolean()||System.nanoTime()>=sliceEnd);
+                        return;
+                    }
                     assertion.check(fixture,observer);cleanup.run();helper.succeed();
                 }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
             });

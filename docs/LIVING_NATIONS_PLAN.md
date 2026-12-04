@@ -40,3 +40,21 @@ CountryModel uses inclusive radius, so the underlying full footprint is nominal 
 8. Native acceptance: ordinary and Society-absent runs, city generation in forward/reverse exploration order, district seams, dense capital and optional megacity stress, all existing road/metro/rail/ferry/air travel assertions, old-save reopen, new opt-in save/reopen, and performance/memory/disk measurements. Preserve existing timeouts and behavioral assertions unless reviewed evidence justifies a change. Test the actual new city generator integration rather than presuming Lost Cities compatibility.
 
 Keep this branch independent from active integration branches until the owner accepts exact-source verification. No release, main merge, Test Studio activation or managed pack changes are authorized by this design step.
+
+
+## District planning checkpoint
+
+The native source audit established a hard incompatibility with simply increasing city radii. `CityGenerationDomains` caps writers at 2,048, prepared coordinates at 8,192 and activation coordinates at 12,288, using write/read/activation aprons of 1/8/10 chunks. It merges interacting city footprints to avoid cyclic native waits. `CityGenerationCoordinator` holds the domain's terrain and write tickets until its atomic generation completes. `CityTerrainSurvey` retains nine selected sample points per city, not sufficient terrain evidence for an expanded district layout. `InfrastructurePlan` currently reserves facilities using bounded search near the city center, which needs district-aware reservations for larger footprints. No existing caps, survey policy, transport logic or native batch code are modified.
+
+`LivingDistrictPlan` adds an immutable on-demand subdivision of the canonical complete-chunk city footprint. It uses balanced half-open core rectangles, no more than 16 × 16 chunks (256 × 256 blocks) per district, with stable country/city/row/column IDs and a geometry-fingerprint-bound deterministic zoning policy. Canonical adjacent street/utility crossing candidates have identical boundary coordinates on both sides. They are candidates only, not physically generated streets, metro lines or approved routes. The existing road/transport owner must validate and reserve them. No per-chunk persistent index is allocated.
+
+| Default settlement | District grid | District count |
+| --- | --- | --- |
+| 1,536-block capital | 6 × 6 | 36 |
+| 1,024-block major city | 4 × 4 | 16 |
+| 512-block regional city | 2 × 2 | 4 |
+| Optional 4,096-block megacity | 16 × 16 | 256 |
+
+The agreed eight-country initial profile has 480 district records if every planned city is admitted. Individual district cores have at most 256 chunks, 324 with radius-1 writer apron, 1,156 with radius-9 prepared apron and 1,296 with radius-10 activation apron. These are arithmetic bounds, not measured live memory budgets. Shared aprons overlap; treating adjacent districts as independent native batches would be incorrect. The existing merge policy could join all adjacent districts back into one oversized domain.
+
+Next: implement and prove an ordered local dependency/ownership contract for district seams (including original terrain snapshots, native mutable writes, lighting, shutdown and reopen), district-level terrain admission, and transport-authority reservations. Only after that can the expanded physical generation opt-in be exposed. Both the preview and district planner remain unregistered. The new focused JUnit tests exercise exact coverage, nonoverlap, size caps, boundary crossing endpoints, deterministic zones, maximum megacity and legacy fingerprint preservation; execution and native validation remain separate gates.

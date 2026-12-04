@@ -13,6 +13,8 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import verify_god_acquisition as shared
+from verify_npc_altar_defense import verify_altar_defense
+from verify_npc_core_pickup import verify_core_pickup
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST = "huntersgates:npc_aegis_native_acquisition"
@@ -455,6 +457,8 @@ def verify_evidence(row: dict) -> dict:
     require(len(set(values)) == len(values), "Distinct native actors, originals and world identity were conflated")
     verify_melee_geometry(row)
     verify_altar_geometry(row)
+    verify_altar_defense(row.get("native_altar_defense"), instance=row["instance"],
+                        world=row["fresh_world_run"], boss=row["boss"])
     require(row.get("discovery_finder") == row["npc_profile"]
             and row.get("final_owner") == row["native_player_participant"],
             "The original NPC discoverer and final funded owner lineage do not agree")
@@ -467,7 +471,8 @@ def verify_evidence(row: dict) -> dict:
     return row
 
 
-def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, dict[str, Path]]:
+def verify_run(directory: Path, source_root: Path | None = None, *, require_combat: bool = False,
+               expected_source: str | None = None) -> tuple[dict, dict[str, Path]]:
     require = shared.require
     require(directory.name == WORLD and directory.is_dir() and not directory.is_symlink(),
             "Use the dedicated fresh native NPC acquisition world")
@@ -485,6 +490,12 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
                 "Native NPC acquisition suite contains a rejected case")
     evidence_raw = shared.bounded_bytes(directory / "npc-aegis-acquisition-evidence.json")
     row = verify_evidence(json.loads(evidence_raw))
+    if expected_source is not None:
+        require(row["native_altar_defense"]["source_commit"] == expected_source,
+                "Stationary altar defense belongs to another source commit")
+    pickup_path = directory / "npc-core-collection-observation.json"
+    combat_pickup = verify_core_pickup(json.loads(shared.bounded_bytes(pickup_path, 65_536)), row,
+                                     require_combat=require_combat, source_commit=expected_source)
     marker = shared.bounded_bytes(directory / "fresh-world.marker", 128).decode().strip()
     require(marker == row["fresh_world_run"], "NPC evidence belongs to another fresh world")
     manifest_path = directory / "npc-aegis-acquisition-source.json"
@@ -497,6 +508,9 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
         prefix + "equipment/NativeAegisDiscovery.java", prefix + "society/mixin/AegisNativePartyWitnessMixin.java",
         "addon/src/main/resources/huntersgates.society.mixins.json",
         "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NpcCorePickupCheck.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NpcCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NpcCoreEscrowObservationMixin.java",
     }
     require(required_sources.issubset(manifest["source_files"]), "NPC production/acceptance source hashes are absent")
     test_class = ("addon/build/classes/java/gameTest-" + source["runtime_profile"]
@@ -514,6 +528,7 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
         "native-data/npc-aegis-funded-escrow.nbt": directory / "npc-aegis-funded-escrow.nbt",
         "native-data/npc-aegis-restored-escrow.nbt": directory / "npc-aegis-restored-escrow.nbt",
         "native-data/npc-aegis-restored-ledger.dat": directory / "npc-aegis-restored-ledger.dat",
+        "npc-core-collection-observation.json": pickup_path,
     }
     hashes, sizes = {}, {}
     for name, path in files.items():
@@ -531,7 +546,7 @@ def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, 
                 "Native checkpoint input size disagrees with the actual original file: " + name)
     return {"schema": 1, "scope": "native_npc_first_aegis_acquisition", "status": "pass", "test": TEST,
             "expected": 1, "passed": 1, "fresh_world_run": marker, "npc_first_owner": True,
-            "original_use_and_resale": True, "artifact_sha256": hashes, **source}, files
+            "original_use_and_resale": True, "combat_core_pickup": combat_pickup, "artifact_sha256": hashes, **source}, files
 
 
 def main() -> None:
@@ -539,9 +554,11 @@ def main() -> None:
     parser.add_argument("--run-dir", type=Path, default=ROOT / "addon/build" / WORLD)
     parser.add_argument("--source", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--require-combat", action="store_true",
+                        help="Additionally require an actual live-target core pickup in this native run")
     args = parser.parse_args()
     commit = shared.assert_clean_source(ROOT, args.source)
-    result, files = verify_run(args.run_dir, ROOT)
+    result, files = verify_run(args.run_dir, ROOT, require_combat=args.require_combat, expected_source=commit)
     result.update(source_commit=commit, committed_source_clean=True)
     for name, path in files.items():
         destination = args.output / name

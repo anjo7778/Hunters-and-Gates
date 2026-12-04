@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from tools.verify_npc_altar_ground_route import CAPS, FALL_CAPS, LIMIT, POLICY, verify_file, verify_receipt
+from tools.verify_npc_altar_ground_route import CAPS, FALL_CAPS, LIMIT, POLICY, standing_column_edge, verify_file, verify_receipt
 
 SOURCE = "a" * 40
 
@@ -187,6 +187,45 @@ class GroundRouteEvidenceTest(unittest.TestCase):
             bad["segments"][0]["transition_end"][axis] = value
             with self.subTest(axis=axis), self.assertRaises(ValueError):
                 verify_receipt(bad, SOURCE)
+
+    def test_centered_columns_preserve_native_movement_limits(self):
+        for start, end in (
+            ([.25, 1, .5], [.5, 1, .5]),
+            ([.75, 1, .5], [1.5, 1, .5]),
+            ([-.75, 1, -.75], [-.5, 1, -.5]),
+            ([.5, 1, .5], [1.5, 1, 1.5]),
+        ):
+            with self.subTest(start=start, end=end):
+                self.assertTrue(standing_column_edge(start, end))
+        for start, end in (
+            ([.5, 1, .5], [.5, 1, .5]),  # Zero movement
+            ([.5005, 1, .5], [.5, 1, .5]),  # Below the real mover dead zone
+            ([.5, 1, .5], [1.25, 1, .5]),  # Not a block center
+            ([.99, 1, .99], [-.5, 1, -.5]),  # Exceeds the physical diagonal bound
+            ([.99, 1, .5], [2.5, 1, .5]),  # Skips an adjacent column
+        ):
+            with self.subTest(start=start, end=end):
+                self.assertFalse(standing_column_edge(start, end))
+
+    def test_fractional_start_retains_full_original_support_and_step_guards(self):
+        row = risen_receipt()
+        row["first_plan"]["start"][0] = .75
+        row["last_plan"]["start"][0] = .75
+        for segment in row["segments"]:
+            segment["transition_start"][0] = .75
+            segment["from"][0] = .75
+            segment["player_bounds_before"][0] += .25
+            segment["player_bounds_before"][3] += .25
+        row["segments"][0]["to"][0] = .75
+        row["segments"][1]["displacement"] = .75
+        row["maximum_segment"] = .75
+        verify_receipt(row, SOURCE)
+        for key, value in (("remaining_sweeps_revalidated", False),
+                           ("npc_displacement", .01), ("to_supported", False)):
+            broken = copy.deepcopy(row)
+            broken["segments"][-1][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_receipt(broken, SOURCE)
 
     def test_rise_requires_actual_native_step_height(self):
         row = risen_receipt()

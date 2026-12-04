@@ -3,6 +3,9 @@
 The active task in this integration branch is to finish the authorized food and
 Credits expansion while preserving existing worlds and the latest accepted source.
 Continue from [the combined integration record](docs/PHASE419_PHASE4_INTEGRATION.md).
+The latest follow-up addresses the observed NPC combat/pickup, rendered trial-site
+and centered route-reader failures. See [the completion follow-up](docs/PHASE419_COMPLETION_FOLLOWUP.md)
+for the actual failure evidence, narrow behavior changes and unchanged final gates.
 The candidate combines food head `7fd9ed6995c376dcc6cc98d55f9d09ceb6f154c4`,
 Phase 4 `0eaeff5456563bf853feda9d4f492ae1a74ffce8`, isolated food source
 `cd81a5cf1149fa64b028465dae60c226738b3818`, and accepted Phase 6 main

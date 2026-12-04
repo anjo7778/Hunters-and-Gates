@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.phys.AABB;
 import net.solocraft.entity.HunterEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -42,7 +43,7 @@ abstract class NpcCoreEscrowObservationMixin {
     private static List<ItemEntity> huntersgates$drops(ServerLevel level,Class<ItemEntity> type,AABB bounds,Predicate<? super ItemEntity> predicate,Operation<List<ItemEntity>> original){
         var result=original.call(level,type,bounds,predicate);NpcCoreCollectionObservation.value("admitted_drop_count",result.size());return result;
     }
-    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;"),require=4,allow=4)
+    @WrapOperation(method="tick",at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;"),require=2,allow=2)
     private static LivingEntity huntersgates$target(HunterEntity hunter,Operation<LivingEntity> original){
         var result=original.call(hunter);NpcCoreCollectionObservation.target(result);return result;
     }
@@ -60,6 +61,12 @@ abstract class NpcCoreEscrowObservationMixin {
     }
     @WrapOperation(method="tick",at=@At(value="INVOKE",target="Lcom/huntersandgates/society/commerce/NpcAegisEscrow;collectCore(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/item/ItemEntity;)Z"),require=1,allow=1)
     private static boolean huntersgates$collect(HunterEntity hunter,ItemEntity drop,Operation<Boolean> original){
-        boolean result=original.call(hunter,drop);NpcCoreCollectionObservation.value("collectCore",result);return result;
+        NpcCoreCollectionObservation.beforeCollection(hunter,drop);
+        boolean result=original.call(hunter,drop);NpcCoreCollectionObservation.value("collectCore",result);
+        NpcCoreCollectionObservation.afterCollection(hunter,drop,result);return result;
+    }
+    @WrapOperation(method="tick",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/ai/navigation/PathNavigation;moveTo(Lnet/minecraft/world/entity/Entity;D)Z"),require=1,allow=1)
+    private static boolean huntersgates$navigate(PathNavigation navigation,Entity drop,double speed,Operation<Boolean> original){
+        boolean result=original.call(navigation,drop,speed);NpcCoreCollectionObservation.value("navigation.moveTo",result);return result;
     }
 }

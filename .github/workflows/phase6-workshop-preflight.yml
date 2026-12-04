@@ -9,6 +9,8 @@ on:
       - 'tools/verify_phase6_workshop_windows.py'
       - 'tools/verify_god_acquisition.py'
       - 'tools/verify_npc_aegis_acquisition.py'
+      - 'tools/verify_npc_altar_defense.py'
+      - 'tools/verify_npc_core_pickup.py'
       - 'tools/verify_npc_altar_ground_route.py'
       - 'tools/verify_npc_entrant_approach.py'
       - 'tools/verify_npc_entrant_detour.py'
@@ -17,6 +19,7 @@ on:
       - 'tests/test_phase6_workshop_windows.py'
       - 'tests/test_god_acquisition.py'
       - 'tests/test_npc_aegis_evidence.py'
+      - 'tests/test_npc_altar_defense.py'
       - 'tests/test_npc_altar_ground_route.py'
       - 'tests/test_npc_entrant_approach.py'
       - 'tests/test_npc_entrant_detour.py'
@@ -56,6 +59,7 @@ jobs:
           python -m unittest discover -s tests -p test_phase6_workshop_preflight.py -v
           python -m unittest discover -s tests -p test_god_acquisition.py -v
           python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v
+          python -m unittest discover -s tests -p test_npc_altar_defense.py -v
       - name: Verify supported NPC ground-route evidence controls
         run: python -B -m unittest discover -s tests -p test_npc_altar_ground_route.py -v
       - name: Verify original NPC entrant-approach evidence controls
@@ -285,6 +289,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_phase6_workshop*.py' -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests -p test_npc_altar_defense.py -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify supported NPC ground-route evidence controls
         run: |

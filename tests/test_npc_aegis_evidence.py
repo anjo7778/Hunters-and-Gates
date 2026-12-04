@@ -8,6 +8,7 @@ import unittest
 import uuid
 
 from tools.verify_npc_aegis_acquisition import verify_entrant_target_scope, CHECKPOINTS, CHECKPOINT_FILE_LIMIT, CHECKPOINT_NBT_BUDGET, FLAGS, TEST, WORLD, verify_evidence, verify_run, shared
+from tools.verify_npc_core_pickup import verify_core_pickup
 
 
 def original_evidence():
@@ -45,7 +46,53 @@ def original_evidence():
              "instance", "boss", "original_source_gate", "original_core_drop", "original_frame_lot", "actual_replacement_original", "unique_identity")
     row.update({name: str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/" + name)) for name in names})
     row.update(discovery_finder=row["npc_profile"], final_owner=row["native_player_participant"])
+    row["native_altar_defense"] = {
+        "schema": 1, "scope": "original_native_stationary_altar_defense", "fresh_world_run": row["fresh_world_run"],
+        "full_acceptance": False, "source_commit": "a" * 40, "native_combat_tick_limit": 10_000, "native_cinematic_wait_ticks": 0,
+        "attempts": 0, "completed_invariant_checks": 0, "native_damage_hits": 0, "native_damage": 0,
+        "first_attack": {}, "last_attack": {},
+    }
     return row
+
+
+def original_core_collection(row, *, combat=True):
+    """Synthetic reader controls, not a claimed native pickup."""
+    body, finder, drop = (row[key] for key in ("npc_raid_body", "npc_profile", "original_core_drop"))
+    target = {"present":False}
+    if combat:
+        target = {"present":True, "id":str(uuid.uuid5(uuid.NAMESPACE_URL, "native-pickup-target")),
+                  "type":"entity.slrdungeons.first_draft", "alive":True, "removed":False,
+                  "health":250.0, "maximum_health":5000.0, "position":[2.0,98.0,3.0]}
+    native = {"body":body, "position":[1.0,98.0,2.0], "motion":[.1,0.0,.1], "pose":"STANDING",
+              "yaw":20.0, "pitch":0.0, "no_ai":False, "alive":True, "removed":False,
+              "health":1000.0, "maximum_health":1000.0, "absorption":0.0, "target":target,
+              "navigation":{"done":False, "stuck":False, "has_path":True, "nodes":3, "next_node":1,
+                            "can_reach":True, "distance_to_target":0.0, "target":[2,98,3]}}
+    comparison = {"before":native, "after":copy.deepcopy(native), "same_target_object":True,
+                  "same_navigation_object":True, "same_path_object":True, "unchanged":True}
+    pickup = {"schema":1, "scope":"actual_production_original_core_transfer", "game_time":1000,
+              "body":body, "finder":finder, "original_drop":drop, "combat_target_alive":combat,
+              "collector_returned":True, "snapshot_reads_do_not_replay_authority":True, "navigation_move_calls":0,
+              "body_state":comparison,
+              "production_guards":{"pickup_delay":False, "distance_squared":1.0, "line_of_sight":True,
+                                   "identity":True, "owner_returns":[finder,finder]},
+              "drop_before":{"id":drop, "position":[2.0,98.0,2.0], "removed":False, "alive":True,
+                             "count":1, "item":"huntersgates:aegis_core", "exact_loaded_entity":True, "original_lot_present":False},
+              "drop_after":{"id":drop, "position":[2.0,98.0,2.0], "removed":True, "alive":False,
+                            "count":0, "item":"minecraft:air"}, "lots_before":3, "lots_after":4,
+              "lot":{"present":True, "id":drop, "owner_kind":"HUNTER", "owner":finder, "status":"STORED",
+                     "count":1, "exact_original_stack":True, "exact_original_encoding":True},
+              "replay":{"scope":"removed_original_refusal_check", "accepted":False, "body_unchanged":True,
+                        "drop_unchanged":True, "lots_before":4, "lots_after":4, "commerce_changes_before":30,
+                        "commerce_changes_after":30, "same_original_lot":True}}
+    wait = {"game_time":980, "distance_squared":9.0, "navigation_move_calls":0, "preserved":True,
+            "body":copy.deepcopy(comparison)} if combat else {}
+    return {"schema":1, "scope":"original-native-npc-aegis-phase0-collection", "source_commit":"a"*40,
+            "body":body, "finder":finder, "original_drop":drop, "observation_errors":0, "collected":True,
+            "byte_limit":65536, "original_escrow_tick_calls":14, "native_post_hook_calls":280,
+            "call_counts":{"collectCore:true":1}, "pickup":pickup, "combat_navigation_waits":int(combat),
+            "combat_navigation_failures":0, "first_combat_navigation_wait":wait,
+            "last_combat_navigation_wait":copy.deepcopy(wait)}
 
 
 def observed_geometry_wait():
@@ -158,6 +205,9 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             prefix+'society/mixin/AegisNativePartyWitnessMixin.java',
             'addon/src/main/resources/huntersgates.society.mixins.json',
             'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/NpcCorePickupCheck.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/NpcCoreCollectionObservation.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/mixin/NpcCoreEscrowObservationMixin.java',
         }
         compiled_prefix='addon/build/classes/java/gameTest-'+profile+'/com/huntersandgates/test/'
         compiled={
@@ -171,12 +221,71 @@ class NpcAegisEvidenceTests(unittest.TestCase):
                   'source_files':{path:hashlib.sha256(path.encode()).hexdigest() for path in sources},
                   'compiled_files':{path:hashlib.sha256(path.encode()).hexdigest() for path in compiled}}
         (directory/'npc-aegis-acquisition-evidence.json').write_text(json.dumps(row))
+        (directory/'npc-core-collection-observation.json').write_text(json.dumps(original_core_collection(row)))
         (directory/'npc-aegis-acquisition-source.json').write_text(json.dumps(manifest))
         return manifest
 
     def test_complete_native_journey_accepts(self):
         row = original_evidence()
         self.assertEqual(verify_evidence(row), row)
+
+    def test_native_core_pickup_accepts_combat_and_ordinary_idle_without_fabricating_combat(self):
+        row = original_evidence()
+        combat = original_core_collection(row)
+        self.assertTrue(verify_core_pickup(combat, row, require_combat=True, source_commit="a"*40))
+        idle = original_core_collection(row, combat=False)
+        self.assertFalse(verify_core_pickup(idle, row))
+        with self.assertRaises(ValueError):
+            verify_core_pickup(idle, row, require_combat=True)
+        with self.assertRaises(ValueError):
+            verify_core_pickup(combat, row, source_commit="b"*40)
+
+    def test_native_core_pickup_refuses_widened_geometry_delay_or_ownership(self):
+        row = original_evidence()
+        for key, bad in (("pickup_delay",True), ("distance_squared",4.00001), ("distance_squared",float("nan")),
+                         ("line_of_sight",False), ("identity",False), ("owner_returns",[]),
+                         ("owner_returns",[row["npc_profile"],row["native_player_participant"]])):
+            document = original_core_collection(row);document["pickup"]["production_guards"][key] = bad
+            with self.subTest(key=key,bad=bad), self.assertRaises(ValueError):
+                verify_core_pickup(document,row)
+        document = original_core_collection(row);document["pickup"]["drop_before"]["position"][0] += .1
+        with self.assertRaises(ValueError):verify_core_pickup(document,row)
+
+    def test_native_core_pickup_refuses_any_target_ai_navigation_motion_or_health_change(self):
+        row = original_evidence()
+        for key,bad in (("no_ai",True),("health",999.0),("position",[1.01,98.0,2.0]),("motion",[0.0,0.0,0.0]),
+                        ("target",{"present":False}),("navigation",{"has_path":False})):
+            document=original_core_collection(row);document["pickup"]["body_state"]["after"][key]=bad
+            with self.subTest(key=key),self.assertRaises(ValueError):verify_core_pickup(document,row)
+        for key in ("same_target_object","same_navigation_object","same_path_object","unchanged"):
+            document=original_core_collection(row);document["pickup"]["body_state"][key]=False
+            with self.subTest(key=key),self.assertRaises(ValueError):verify_core_pickup(document,row)
+        document=original_core_collection(row);document["pickup"]["navigation_move_calls"]=1
+        with self.assertRaises(ValueError):verify_core_pickup(document,row)
+
+    def test_native_core_pickup_refuses_duplicate_originals_wrong_lots_or_mutating_replay(self):
+        row=original_evidence()
+        changes=(("drop_before","original_lot_present",True),("drop_before","exact_loaded_entity",False),
+                 ("drop_before","id",row["boss"]),("drop_after","count",1),("drop_after","removed",False),
+                 ("lot","owner",row["native_player_participant"]),("lot","count",2),
+                 ("lot","exact_original_stack",False),("lot","exact_original_encoding",False),
+                 ("replay","accepted",True),("replay","body_unchanged",False),("replay","same_original_lot",False),
+                 ("replay","lots_after",5),("replay","commerce_changes_after",31))
+        for section,key,bad in changes:
+            document=original_core_collection(row);document["pickup"][section][key]=bad
+            with self.subTest(section=section,key=key),self.assertRaises(ValueError):verify_core_pickup(document,row)
+        document=original_core_collection(row);document["pickup"]["lots_after"]=5
+        with self.assertRaises(ValueError):verify_core_pickup(document,row)
+
+    def test_distant_combat_navigation_must_remain_native_in_every_observed_wait(self):
+        row=original_evidence()
+        for key,bad in (("distance_squared",4.0),("navigation_move_calls",1),("preserved",False)):
+            document=original_core_collection(row);document["last_combat_navigation_wait"][key]=bad
+            with self.subTest(key=key),self.assertRaises(ValueError):verify_core_pickup(document,row)
+        document=original_core_collection(row);document["combat_navigation_failures"]=1
+        with self.assertRaises(ValueError):verify_core_pickup(document,row)
+        document=original_core_collection(row);document["last_combat_navigation_wait"]["body"]["after"]["no_ai"]=True
+        with self.assertRaises(ValueError):verify_core_pickup(document,row)
 
     def test_bounded_geometry_waits_disclose_only_observed_native_recoveries(self):
         row = observed_geometry_wait()
@@ -501,7 +610,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             directory=Path(temporary)/WORLD;self.complete_receipt(directory)
             result,files=verify_run(directory)
-            self.assertEqual((result['expected'],result['passed'],len(files)),(1,1,9))
+            self.assertEqual((result['expected'],result['passed'],len(files)),(1,1,10))
             for name in ('npc-aegis-funded-escrow.nbt','npc-aegis-restored-escrow.nbt','npc-aegis-restored-ledger.dat'):
                 with self.subTest(name=name):
                     path=directory/name;original=path.read_bytes();path.unlink()
@@ -564,6 +673,18 @@ class NpcAegisEvidenceTests(unittest.TestCase):
                     with self.assertRaises(ValueError):verify_run(directory)
             target.write_text(json.dumps(manifest))
             self.assertEqual(verify_run(directory)[0]['passed'],1)
+
+    def test_exact_source_rejects_foreign_native_receipts(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory=Path(temporary)/WORLD;self.complete_receipt(directory)
+            self.assertEqual(verify_run(directory,expected_source="a"*40)[0]["passed"],1)
+            with self.assertRaises(ValueError):verify_run(directory,expected_source="b"*40)
+            pickup=directory/"npc-core-collection-observation.json"
+            original=pickup.read_text();foreign=json.loads(original)
+            foreign["source_commit"]="b"*40;pickup.write_text(json.dumps(foreign))
+            with self.assertRaises(ValueError):verify_run(directory,expected_source="a"*40)
+            pickup.write_text(original)
+            self.assertEqual(verify_run(directory,expected_source="a"*40)[0]["passed"],1)
 
 
 class EntrantTargetScopeTests(unittest.TestCase):

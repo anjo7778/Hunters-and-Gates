@@ -22,7 +22,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.solocraft.entity.HunterEntity;
 
-/** Observes existing production calls only; never re-runs an admission or collection predicate. */
+/**
+ * Wraps production returns and records separate read-only native state snapshots.
+ * One explicit refusal check uses only the already removed empty original; live
+ * admission predicates and successful collection are never replayed.
+ */
 public final class NpcCoreCollectionObservation implements AutoCloseable {
     private static final int SAMPLE_LIMIT=16,CALL_LIMIT=32,BYTE_LIMIT=65_536,DAMAGE_LIMIT=32,TARGET_LIMIT=16;
     private static NpcCoreCollectionObservation current;
@@ -36,6 +40,13 @@ public final class NpcCoreCollectionObservation implements AutoCloseable {
     private List<Map<String,Object>> calls;
     private long hooks,ticks,droppedCalls,errors,damageEvents,untrackedTargetObservations;
     private boolean closed,collected;
+    private boolean checkingRemovedReplay;
+    private NpcCorePickupCheck.Body tickBody;
+    private NpcCorePickupCheck collectionCheck;
+    private double tickDistance=-1;
+    private int navigationCalls;
+    private long combatNavigationWaits,combatNavigationFailures;
+    private Map<String,Object> pickup=Map.of(),firstCombatWait=Map.of(),lastCombatWait=Map.of();
     private final List<Map<String,Object>> damageFirst=new ArrayList<>();
     private Map<String,Object> damageLast;
     private final Map<UUID,Target> targets=new LinkedHashMap<>();
@@ -80,13 +91,15 @@ public final class NpcCoreCollectionObservation implements AutoCloseable {
     }
     private static NpcCoreCollectionObservation active(){
         var value=current;
-        return value!=null&&!value.closed&&!value.collected&&value.thread==Thread.currentThread()?value:null;
+        return value!=null&&!value.closed&&!value.collected&&!value.checkingRemovedReplay
+            &&value.thread==Thread.currentThread()?value:null;
     }
     public static void hook(Entity entity){var value=active();if(value!=null&&value.hunter==entity)value.hooks++;}
     public static void begin(HunterEntity hunter){
         var value=active();if(value==null||value.hunter!=hunter)return;
         try{
             value.ticks++;value.row=new LinkedHashMap<>();value.calls=new ArrayList<>();
+            value.tickBody=NpcCorePickupCheck.body(hunter);value.tickDistance=-1;value.navigationCalls=0;
             value.row.put("native_tick",hunter.tickCount);value.row.put("game_time",hunter.level().getGameTime());
             value.row.put("body_position",position(hunter));value.row.put("drop_position",position(value.drop));
             var movement=hunter.getDeltaMovement();value.row.put("body_velocity",List.of(movement.x,movement.y,movement.z));
@@ -112,6 +125,9 @@ public final class NpcCoreCollectionObservation implements AutoCloseable {
     public static void value(String name,Object result){
         var value=active();if(value==null||value.row==null)return;
         try{
+            if(value.collectionCheck!=null)value.collectionCheck.guard(name,result);
+            else if(name.equals("distance_squared")&&result instanceof Number number)value.tickDistance=number.doubleValue();
+            if(name.equals("navigation.moveTo"))value.navigationCalls++;
             String outcome=result==null?"null":result instanceof Boolean?result.toString():"value";
             value.counts.merge(name+":"+outcome,1L,Long::sum);
             if(value.calls.size()<CALL_LIMIT){var call=new LinkedHashMap<String,Object>();call.put("call",name);call.put("result",result);value.calls.add(call);}
@@ -184,11 +200,33 @@ public final class NpcCoreCollectionObservation implements AutoCloseable {
     public static void admission(HunterEntity hunter,String branch,boolean accepted){
         var value=active();if(value!=null&&value.hunter==hunter)value(branch,accepted);
     }
+    public static void beforeCollection(HunterEntity hunter,ItemEntity drop){
+        var value=active();if(value==null||value.hunter!=hunter||value.drop!=drop)return;
+        try{value.collectionCheck=new NpcCorePickupCheck(hunter,drop,value.finder);}
+        catch(Throwable failure){value.errors++;value.collectionCheck=null;}
+    }
+    public static void afterCollection(HunterEntity hunter,ItemEntity drop,boolean accepted){
+        var value=active();if(value==null||value.hunter!=hunter||value.drop!=drop)return;
+        try{
+            if(accepted){
+                if(value.collectionCheck==null||!value.pickup.isEmpty())throw new IllegalStateException("Missing sole original transfer snapshot");
+                value.pickup=value.collectionCheck.transferred();value.pickup.put("navigation_move_calls",value.navigationCalls);
+                value.checkingRemovedReplay=true;
+                value.pickup.put("replay",value.collectionCheck.replay());
+            }
+        }catch(Throwable failure){value.errors++;}
+        finally{value.checkingRemovedReplay=false;value.collectionCheck=null;}
+    }
     public static void end(HunterEntity hunter){
         var value=active();if(value==null||value.hunter!=hunter||value.row==null)return;
         try{
+            if(value.tickBody!=null&&value.tickBody.liveTarget()&&value.tickDistance>4){
+                var wait=NpcCorePickupCheck.combatWait(hunter,value.tickBody,value.tickDistance,value.navigationCalls);
+                if(!Boolean.TRUE.equals(wait.get("preserved")))value.combatNavigationFailures++;
+                if(value.combatNavigationWaits++==0)value.firstCombatWait=wait;value.lastCombatWait=wait;
+            }
             value.last=value.row;if(value.first.size()<SAMPLE_LIMIT-1)value.first.add(value.row);
-            value.collected=value.calls.stream().anyMatch(call->"collectCore".equals(call.get("call"))&&Boolean.TRUE.equals(call.get("result")));
+            value.collected=!value.pickup.isEmpty();
         }catch(Throwable failure){value.errors++;}
         finally{value.row=null;value.calls=null;}
     }
@@ -205,6 +243,9 @@ public final class NpcCoreCollectionObservation implements AutoCloseable {
             document.put("sample_limit",SAMPLE_LIMIT);document.put("calls_per_sample_limit",CALL_LIMIT);document.put("byte_limit",BYTE_LIMIT);
             document.put("native_post_hook_calls",hooks);document.put("original_escrow_tick_calls",ticks);document.put("call_counts",counts);
             document.put("dropped_call_rows",droppedCalls);document.put("observation_errors",errors);document.put("collected",collected);
+            document.put("pickup",pickup);document.put("combat_navigation_waits",combatNavigationWaits);
+            document.put("combat_navigation_failures",combatNavigationFailures);
+            document.put("first_combat_navigation_wait",firstCombatWait);document.put("last_combat_navigation_wait",lastCombatWait);
             var damageRows=new ArrayList<>(damageFirst);
             if(damageLast!=null&&(damageRows.isEmpty()||damageRows.getLast()!=damageLast))damageRows.add(damageLast);
             document.put("damage_event_limit",DAMAGE_LIMIT);document.put("target_limit",TARGET_LIMIT);

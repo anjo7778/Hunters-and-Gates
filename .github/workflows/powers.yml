@@ -13,6 +13,8 @@ on:
       - 'tools/audit_phase6_native_resources.py'
       - 'tools/verify_god_acquisition.py'
       - 'tools/verify_npc_aegis_acquisition.py'
+      - 'tools/verify_npc_altar_defense.py'
+      - 'tools/verify_npc_core_pickup.py'
       - 'tools/verify_npc_altar_ground_route.py'
       - 'tools/verify_npc_entrant_approach.py'
       - 'tools/verify_npc_entrant_detour.py'

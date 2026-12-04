@@ -676,10 +676,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                         "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
                     coreCollectionObservation=NpcCoreCollectionObservation.watch(raidBody,drop,finder());
                 }
-                keepPlayerClearOfOriginalCore(drop);
-                raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
                 core=commerce.lot(originalDrop);
-                if(core==null){observeCustodyWait("original_core_escrow",now);return false;} // The production native entity tick performs collection.
+                if(core==null){
+                    keepPlayerClearOfOriginalCore(drop);
+                    if(!drop.isRemoved()&&drop.isAlive()){
+                        raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
+                    }
+                    observeCustodyWait("original_core_escrow",now);return false; // The production native entity tick performs collection.
+                }
                 helper.assertTrue(drop.isRemoved()&&drop.getItem().isEmpty()&&core.owner.equals(Owner.hunter(finder()))
                     &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
                     &&!UniqueAegisLedger.get(server).issued(),
@@ -690,7 +694,16 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString()));
                 custodyPortalQueryTick=now;custodyScopedPortalCount=portals.size();
                 custodyPortalSample=portals.stream().limit(2).toList();
-                if(portals.isEmpty()){observeCustodyWait("original_scoped_return_portal",now);return false;}
+                if(portals.isEmpty()){
+                    var recordedExit=instance.exit().orElse(null);
+                    if(recordedExit!=null&&!custodyPortalQueryBounds.contains(Vec3.atCenterOf(recordedExit))){
+                        // Approach only the original native exit in existing bounded party steps;
+                        // retain the same local portal query, real interaction and custody deadline.
+                        moveWithinOriginalParty(Vec3.atBottomCenterOf(recordedExit));
+                        observeCustodyWait("original_recorded_exit_approach",now);return false;
+                    }
+                    observeCustodyWait("original_scoped_return_portal",now);return false;
+                }
                 helper.assertTrue(portals.size()==1,"Native boss completion creates one original scoped return portal");
                 if(!moveWithinOriginalParty(portals.getFirst().position())){observeCustodyWait("original_party_navigation",now);return false;}
                 portals.getFirst().mobInteract(hunter.player,InteractionHand.MAIN_HAND);

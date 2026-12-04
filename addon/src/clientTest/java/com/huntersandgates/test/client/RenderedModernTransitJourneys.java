@@ -202,6 +202,7 @@ public final class RenderedModernTransitJourneys {
     public void appendJourneys(){
         append(train,null);append(returnTrain,train);append(metro,null);append(flight,null);append(charter,flight);
     }
+    public void appendAirDiagnosticJourneys(){append(flight,null);append(charter,flight);}
     public void appendFerryJourneys(){append(ferry,null);append(returnFerry,ferry);}
     public void appendReloadVerification(){
         h.serverAction("verify native passenger tickets after the real world reopen",p->{
@@ -488,6 +489,17 @@ public final class RenderedModernTransitJourneys {
         boolean bounded=boundedNativeWait(ride);
         if(bounded&&!nativeWait(ride,leg))return false;
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
+            if(Boolean.getBoolean("huntersgates.modernAirBoardingDiagnostic")&&airMode(ride)){
+                long observed=System.nanoTime();
+                if(observed-leg.diagnosticAt>=BOARDING_DECISION_NANOS){
+                    leg.diagnosticAt=observed;
+                    var mismatch=Map.<String,Object>of("client_vehicle",Long.toString(leg.vehicle),"client_position",point(mc.player.position()),
+                            "client_tick",mc.level.getGameTime(),"native_server_vehicle",leg.nativeReading==null?"unobserved":leg.nativeReading.ridingVehicle(),
+                            "native_server_tick",leg.nativeReading==null?-1L:leg.nativeReading.serverTick());
+                    h.nativeJourneyEvidence(ride.name+"_client_native_boarding",mismatch);
+                    LOG.info("HG_NATIVE_AIR_CLIENT_BOARDING {} {}",ride.name,new com.google.gson.Gson().toJson(mismatch));
+                }
+            }
             stopWalking();
             return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
         }

@@ -70,10 +70,11 @@ public final class RenderedModernWorldSmoke {
     private static final Logger LOG=LogUtils.getLogger();
     private static final String WORLD="hunters-gates-modern-smoke";
     private static final boolean FERRY_ONLY=Boolean.getBoolean("huntersgates.modernFerrySmoke");
+    private static final boolean AIR_DIAGNOSTIC=Boolean.getBoolean("huntersgates.modernAirBoardingDiagnostic");
     private static final boolean TAXI_DIAGNOSTIC=Boolean.getBoolean("huntersgates.modernTaxiDiagnostic");
     private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger("huntersgates.modernCountries",2),
             Integer.getInteger("huntersgates.modernCountrySize",1024),Integer.getInteger("huntersgates.modernRegionals",1));
-    private static final long TOTAL_LIMIT=TAXI_DIAGNOSTIC?1_800_000_000_000L:FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:4_500_000_000_000L,STEP_LIMIT=240_000_000_000L;
+    private static final long TOTAL_LIMIT=TAXI_DIAGNOSTIC?1_800_000_000_000L:AIR_DIAGNOSTIC?2_700_000_000_000L:FERRY_ONLY||!System.getProperty("huntersgates.modernOrder","").isEmpty()?2_700_000_000_000L:4_500_000_000_000L,STEP_LIMIT=240_000_000_000L;
     private final long seed=Long.parseLong(System.getProperty("huntersgates.modernSeed","24"));
     private final String generationOrder=System.getProperty("huntersgates.modernOrder","");
     private final ModernGenerationOrderProbe orderProbe=generationOrder.isEmpty()?null:new ModernGenerationOrderProbe(generationOrder,seed);
@@ -122,6 +123,7 @@ public final class RenderedModernWorldSmoke {
     public RenderedModernWorldSmoke(){
         if(!Boolean.getBoolean("huntersgates.modernSmoke"))throw new IllegalStateException("Select the isolated modern client profile");
         ModernRuntimeCostProbe.arm();
+        NativePassengerPacketObservation.arm();
         watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);
         observerProtection=new ModernObserverProtection(watchdog::active);
         NeoForge.EVENT_BUS.addListener(this::tick);
@@ -227,6 +229,7 @@ public final class RenderedModernWorldSmoke {
         serverAction("verify the automatic full-world activation",this::beginWorld);
 
         if(TAXI_DIAGNOSTIC)check(orderProbe==null&&!FERRY_ONLY,"Taxi diagnostic cannot combine fixture modes");
+        if(AIR_DIAGNOSTIC)check(!TAXI_DIAGNOSTIC&&!FERRY_ONLY&&orderProbe==null,"AIR diagnostic cannot combine fixture modes");
         if(orderProbe!=null){planOrder();return;}
         if(FERRY_ONLY){planFerry();return;}
 
@@ -238,6 +241,7 @@ public final class RenderedModernWorldSmoke {
             serverAction("position observer for "+kind,player->observe(player,kind));
             waitFor(kind+" client scene synchronized",this::viewReady);waitTicks(kind+" rendered scene settles",40);capture(kind.name().toLowerCase(Locale.ROOT),false);
         }
+        if(AIR_DIAGNOSTIC){planAirDiagnostic();return;}
         openTerminal(FacilityKind.PENTHOUSE);
         action("open native property page",()->click("Property"));
         waitFor("property page received",()->section(CityTerminalNetwork.Section.PROPERTY));
@@ -343,6 +347,18 @@ public final class RenderedModernWorldSmoke {
     }
 
     /** Separate natural-coast gate: genuine paid outbound/return rides and the same saved native fleet. */
+    /** Focused native reproduction only; the default complete gate is unchanged. */
+    private void planAirDiagnostic(){
+        action("begin focused native AIR boarding diagnostic",()->ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.JOURNEYS));
+        serverAction("protect only the disposable noncombat AIR observer",observerProtection::begin);
+        serverAwait("await original automatic native airport services",p->RailInfrastructureServer.nativeReady(p.serverLevel()));
+        transitJourneys.appendAirDiagnosticJourneys();
+        serverAction("retire focused AIR observer guard",observerProtection::end);
+        serverAction("save actual focused AIR world",p->p.server.saveEverything(false,true,true));
+        action("close focused AIR world normally",()->{if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
+        waitFor("focused native AIR server stopped normally",()->mc.level==null&&mc.getSingleplayerServer()==null);
+    }
+
     private void planFerry(){
         serverAction("require naturally admitted connected ferry ports",p->{
             var rail=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();
@@ -565,7 +581,7 @@ public final class RenderedModernWorldSmoke {
     }
     private boolean armNextStep(){
         step=steps.poll();
-        if(step==null){if(!watchdog.finish())return false;finished=true;report(TAXI_DIAGNOSTIC?"diagnostic_passed":"passed",null);LOG.info(TAXI_DIAGNOSTIC?"HG_TAXI_DIAGNOSTIC_COMPLETE: {} checks, {} screenshots":"HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
+        if(step==null){if(!watchdog.finish())return false;finished=true;report(TAXI_DIAGNOSTIC||AIR_DIAGNOSTIC?"diagnostic_passed":"passed",null);LOG.info(TAXI_DIAGNOSTIC?"HG_TAXI_DIAGNOSTIC_COMPLETE: {} checks, {} screenshots":AIR_DIAGNOSTIC?"HG_AIR_DIAGNOSTIC_COMPLETE: {} checks, {} screenshots":"HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
         LOG.info("Modern verification: {}",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;
         stepNeedsStart=true;report("running",null);return true;
     }
@@ -591,14 +607,15 @@ public final class RenderedModernWorldSmoke {
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
         if(!ticketTransactions.isEmpty())evidence.put("ticket_transactions",Map.copyOf(ticketTransactions));
-        evidence.put("fixture",TAXI_DIAGNOSTIC?(Boolean.getBoolean("huntersgates.modernTaxiBusPreparation")?"modern_taxi_after_bus_diagnostic":"modern_taxi_diagnostic"):FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
+        evidence.put("fixture",TAXI_DIAGNOSTIC?(Boolean.getBoolean("huntersgates.modernTaxiBusPreparation")?"modern_taxi_after_bus_diagnostic":"modern_taxi_diagnostic"):AIR_DIAGNOSTIC?"modern_air_boarding_diagnostic":FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
+        if(AIR_DIAGNOSTIC)evidence.put("native_packet_observation",NativePassengerPacketObservation.snapshot());
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));
         if(!observerProtection.snapshot().isEmpty())evidence.put("observer_protection",observerProtection.snapshot());
-        evidence.put("scope",TAXI_DIAGNOSTIC?"DIAGNOSTIC ONLY: one actual native paid taxi journey; not complete transport, reload or Phase4 acceptance.":orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
+        evidence.put("scope",AIR_DIAGNOSTIC?"DIAGNOSTIC ONLY: two original paid native AIR journeys and passenger packet outcomes; not full transport, owned aircraft, reopen, performance or Phase4 acceptance.":TAXI_DIAGNOSTIC?"DIAGNOSTIC ONLY: one actual native paid taxi journey; not complete transport, reload or Phase4 acceptance.":orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
         if(orderProbe!=null)evidence.put("generation_order",orderEvidence);
         evidence.put("world",worldEvidence);evidence.put("facilities",facilityEvidence);evidence.put("services",serviceEvidence);evidence.put("reload",reloadEvidence);evidence.put("journeys",Map.copyOf(journeyEvidence));evidence.put("explicit_chunk_requests",chunkRequests);evidence.put("checks",List.copyOf(passed));evidence.put("screenshots",Map.copyOf(screenshots));
         Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));

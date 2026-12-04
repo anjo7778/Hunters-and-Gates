@@ -4,6 +4,14 @@
   "package": "com.huntersandgates.test.client.mixin",
   "plugin": "com.huntersandgates.test.client.mixin.ModernRuntimeCostMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ModernRuntimeServerCostMixin", "ModernRuntimeLevelAccess", "ModernRuntimeTransportCostMixin", "ModernRuntimeWorkCostMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "mixins": [
+    "ModernRuntimeServerCostMixin",
+    "ModernRuntimeLevelAccess",
+    "ModernRuntimeTransportCostMixin",
+    "ModernRuntimeWorkCostMixin",
+    "ModernNativePassengerPacketObservationMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

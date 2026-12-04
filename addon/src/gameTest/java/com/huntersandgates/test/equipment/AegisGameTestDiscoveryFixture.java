@@ -60,5 +60,19 @@ public final class AegisGameTestDiscoveryFixture {
             CONTROLLED.remove(isolated);
         }
     }
+    /** Controlled isolated receipt for service-level ward tests, never evidence of natural God loot. */
+    public static void withIsolatedWardReceipt(MinecraftServer server,UUID finder,Consumer<ItemStack> action){
+        requireComponentWorld(server);
+        var previous=UniqueAegisLedger.get(server);
+        var storage=server.overworld().getDataStorage();
+        var isolated=new UniqueAegisLedger();
+        try{
+            storage.set(UniqueAegisLedger.NAME,isolated);
+            action.accept(seed(server,finder));
+        }finally{
+            storage.set(UniqueAegisLedger.NAME,previous);
+            CONTROLLED.remove(isolated);
+        }
+    }
     private AegisGameTestDiscoveryFixture(){}
 }

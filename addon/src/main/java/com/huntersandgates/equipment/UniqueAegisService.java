@@ -142,11 +142,13 @@ public final class UniqueAegisService {
                 if(ItemStack.matches(slot.read(),before))ledger.rollbackTransition(nextClaim,claim);
                 return Result.SLOT_CHANGED;
             }
-            if(!player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,DURATION,AMPLIFIER))){
+            int duration=ledger.evolution().durationTicks(ledger.evolutionEnabled());
+            if(!player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,duration,AMPLIFIER))){
                 if(slot.replace(after,before))ledger.rollbackTransition(nextClaim,claim);
                 return Result.EFFECT_REJECTED;
             }
             player.getCooldowns().addCooldown(after.getItem(),COOLDOWN);
+            AegisEvolutionEvents.arm(player,ledger,nextClaim,duration);
             return Result.ACTIVATED;
         }catch(RuntimeException failure){
             LogUtils.getLogger().error("Unique Aegis activation failed; retaining new token",failure);
@@ -192,11 +194,13 @@ public final class UniqueAegisService {
                 if(ItemStack.matches(slot.read(),before))ledger.rollbackTransition(next,claim);
                 return Result.SLOT_CHANGED;
             }
+            int duration=ledger.evolution().durationTicks(ledger.evolutionEnabled());
             if(!npcEligible(actor,authorizedActor)||actor.hasEffect(MobEffects.ABSORPTION)||actor.getAbsorptionAmount()>0
-                    ||!actor.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,DURATION,AMPLIFIER))){
+                    ||!actor.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,duration,AMPLIFIER))){
                 if(slot.replace(after,before)&&ItemStack.matches(slot.read(),before))ledger.rollbackTransition(next,claim);
                 return Result.EFFECT_REJECTED;
             }
+            AegisEvolutionEvents.arm(actor,ledger,next,duration);
             return Result.ACTIVATED;
         }catch(RuntimeException failure){
             LogUtils.getLogger().error("Unique NPC Aegis activation failed; retaining new token",failure);

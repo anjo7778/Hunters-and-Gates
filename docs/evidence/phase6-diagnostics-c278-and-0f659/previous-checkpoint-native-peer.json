@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "reviewer": "independent native systems peer",
+  "verdict": "No material evidence-tree or reviewed reporting issue found",
+  "candidate_commit": "88c2bdcbd3c39043d12b1e5df2d528e3de101b31",
+  "candidate_tree": "e83fc3383e080bd0848fd8c1459132d416531933",
+  "ordered_parents": [
+    "34d1eadd06422ad026cd09187b734101e5243537"
+  ],
+  "base_tree": "ac34ab9203b2c4855054eda317c0c0c0542971c5",
+  "actual_api_reads": {
+    "candidate_commit": true,
+    "parent_commit": true,
+    "both_recursive_trees_complete_not_truncated": true,
+    "actual_ranked_site_commit_and_run": {
+      "commit": "c2783825d644d3d75201b10a9beab3674e3159d4",
+      "tree": "a38a1554b9f3e16c577f70211ac0c53f1b4233a0",
+      "sole_parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "run": 47307849860,
+      "event": "push",
+      "attempt": 1
+    }
+  },
+  "independent_tree_encoding": {
+    "base": "ac34ab9203b2c4855054eda317c0c0c0542971c5",
+    "candidate": "e83fc3383e080bd0848fd8c1459132d416531933",
+    "all_actual_api_leaves_equal_frozen_plan": true
+  },
+  "delta": {
+    "preserved": 6496,
+    "added": 422,
+    "total": 6918,
+    "replacements": 0,
+    "removals": 0,
+    "all_additions_under_docs_evidence": true,
+    "all_prior_paths_modes_types_blob_identities_unchanged": true,
+    "production_build_workflow_version_pin_active_source_changes": 0
+  },
+  "personally_owned_bundle_entry_checks": [
+    {
+      "mapping": "4bafc72655839d1939a2805c2acc039086a8d89e",
+      "entries": 127,
+      "actual_tree_match": true
+    },
+    {
+      "mapping": "ba22fe1fdb175769fcd1f2e52392ada2d0a3fdf3",
+      "entries": 7,
+      "actual_tree_match": true
+    },
+    {
+      "mapping": "8d5eee6b27e6737293e77683f76b1835d1d492ce",
+      "entries": 5,
+      "actual_tree_match": true
+    }
+  ],
+  "reviewed_documents": {
+    "README.md": "2e9fa0b9ee222a5664c70480ba162ba7952b5b89",
+    "current-21-terminal-ledger.json": "e41117b5627659e35675708152010db3525d0fc5",
+    "current-rendered-README.md": "d797f9ac198161a999bb56f20dd986591600ddc4",
+    "current-journey-README.md": "44fbc4dac683787a68d04e022b03c47ab8f81de3",
+    "ranked-site-launch-README.md": "ff75dcf9ebaa4de49884b48bbbcba32d04069603"
+  },
+  "ledger_checks": {
+    "exact_unique_required_jobs": 21,
+    "completed": 21,
+    "success": 19,
+    "failure": 2,
+    "same_actual_head_all": true,
+    "attempt1_all": true,
+    "publisher_excluded": true
+  },
+  "reporting_findings": [
+    "The root index explicitly states19passed/twofailed and says60b is not qualified for merge or release.",
+    "Current rendered-client S refusal and current Metro positive-input/height refusal remain failures; original missing S-site/type and absent post-motion native-server sample are explicit.",
+    "The earlier3f failure, static protocol/floor/site analysis, and c278 changed-source diagnostic launch are separate scopes; none substitutes for required60b acceptance.",
+    "Native modern, source manifests and compiled-hosted versus local Python evidence remain scoped to owner receipts; static review is not a native rerun.",
+    "Release/activation remain pending; published-alpha1 compatibility/delivery is not promoted to future16-archive alpha2 qualification.",
+    "No original/derived conflation found in the reviewed index and current client/journey/diagnostic READMEs."
+  ],
+  "limits": [
+    "This peer review independently verifies all tree/commit identities and declared paths, not fresh downloads of every422 added file body or all21 original artifacts.",
+    "The previously completed personally owned six-lane original verification remains in64564b179d8649407d89c90914d3a7d37678eb27; other original owner reviews are retained without duplicate runtime/log retrieval.",
+    "No local JVM, Gradle, Minecraft, javap, native test, Git-index, checkout, source, ref or run mutation occurred."
+  ]
+}

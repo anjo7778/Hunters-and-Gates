@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-ranked-site-c2783825-failure",
+  "source": "c2783825d644d3d75201b10a9beab3674e3159d4",
+  "tree": "a38a1554b9f3e16c577f70211ac0c53f1b4233a0",
+  "parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "run_id": 47307849860,
+  "attempt": 1,
+  "job_id": 144955327238,
+  "artifact": {
+    "id": 15829225648,
+    "bytes": 106592729,
+    "sha256": "47d64e306678acec27aff764e74c2edf31d821ab98c13f51abe640e98db64cf4",
+    "all_members_independently_read_crc_checked": 658,
+    "pngs": 655,
+    "non_pngs": 3,
+    "original_zip_in_git": false
+  },
+  "local_bundle": "/dev/shm/phase6-client-20261204/ranked-site-c278/bundle",
+  "files": 21,
+  "bytes": 910219,
+  "every_bundle_blob_actually_uploaded": true,
+  "elements": {
+    "size_bytes": 4184,
+    "sha256": "f230048e937fedf8e693c76ce7ad1b2c1b8f2157eea3a6b5c222c8ff91f66b19",
+    "git_blob": "d51d0a3e1168015e65946edfc8359d19a9e0eefc",
+    "actually_uploaded": true
+  },
+  "uploads": [
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/README.md",
+      "sha": "cc5b1eb8e1ebffbb73a414474ceaad869981480d",
+      "bytes": 3470,
+      "sha256": "d80b039194c770f951f1af6bbae83d60f75221dcb016e14e287656354aae2026",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/archive-member-manifest.json",
+      "sha": "28a0466aabc97b73f5868d7e754db8430479dab5",
+      "bytes": 170024,
+      "sha256": "342ec5d2b11c0ee5cc02cc8f2818cdd53bfabd271b51e7fbc8bb40b996761292",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/automatic-upper-sites.derived.json",
+      "sha": "70e3650e4aa0e04b1aedeb40b38aba12db5fb3d0",
+      "bytes": 23382,
+      "sha256": "18b86640bce33a6c0d4213ac0335516399c4c1cef520fcc75c469f7faec8b8c0",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/automatic-upper-sites.original-excerpt.log.txt",
+      "sha": "600640cfcccb5dd42a1d5b2dba404efe17aeaf69",
+      "bytes": 13657,
+      "sha256": "90012f33d3dee4b9323d15d55b23c9c8389d07434a3f331f0c8c5122a79e930c",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/bundle-manifest.json",
+      "sha": "1cfe2fa7d5ac3e554feed75d45728e9a16d0fc5b",
+      "bytes": 4652,
+      "sha256": "c62a3f8e684056959d5658ea502e3af4ca4c6ea0434f715946b79f8ea92d6288",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/checkout.original-excerpt.log.txt",
+      "sha": "1a2a51598302276e908491268c7187ca5cfbb9cb",
+      "bytes": 599,
+      "sha256": "c3c5c31c28d78d0b0d11fe9d83c54108d39f6774caf9cba8b579543b3d52c2c2",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/diagnostic-latest.original.log.txt.gz",
+      "sha": "0441c582999a1e60ab546ab792afa5ab98239bd5",
+      "bytes": 22302,
+      "sha256": "8c648f563a6812d859f268dcd52693e5908b8ab4ff05ea05c8214e5f2c4706ff",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/failure-frame.png",
+      "sha": "37b750db02af055e49ff1cc8821755463d243e52",
+      "bytes": 220361,
+      "sha256": "5e247d5ab760a5399596142e054e424315fc2d6b30bf773632ba87d75043a7ea",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/hosted-job.original.log.txt.gz",
+      "sha": "99865c806671cb219e1abd6840c907c006aacd9e",
+      "bytes": 224822,
+      "sha256": "00cd7fb8cc7bc671337fb0170a06e28fd7697030f0e920a8b0b056ee80ded8f3",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/independent-failure-review.json",
+      "sha": "ae9b83ed7e18b0a6a1189f41b00317354b1a1554",
+      "bytes": 4362,
+      "sha256": "54dc70604b92b14fb2bf04ce46cdd7a8f5b74fcb976e550103c6df005b55434e",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/independent-replay.json",
+      "sha": "12920d664a7ad836add0c84b8697b03a33288873",
+      "bytes": 3069,
+      "sha256": "5c39492881a7a3538e69ea23cb3dab3ef54df12046178575bac32ce3df96cff1",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/lossless-originals.json",
+      "sha": "1c7671def1afac5e1137f1f05f0526bacf35ebe8",
+      "bytes": 3715,
+      "sha256": "b8150d6f5ecc7ad5f93c6dd2f55c06295f3d8ffe4e37715689bdf7bf45ed5a29",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/phase2-synthetic.original.appearance.json.gz",
+      "sha": "7d1e4de22be0e5c0aa4d0324094a9581feecbe8c",
+      "bytes": 2227,
+      "sha256": "34caffef844648c3da45111e0aaaee31128ce3a58030e7cded9f8d8bbe784d16",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/result.original.json.gz",
+      "sha": "99bd340e18b6697f2934c4c346219c5e2755d0dd",
+      "bytes": 177523,
+      "sha256": "865b3195ae1f8e52fe50bfcd91214f2dbab65de245085a4882e18ef1b69a1751",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/runtime-failure.original-excerpt.log.txt",
+      "sha": "1d694d6570d7814395bee5b2d32fe819d9ded0f8",
+      "bytes": 9066,
+      "sha256": "036e23d09d57b34a5f6217ab33e9520e4887d5d696d3bd4f9d06426c22f49a55",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/site-refusal.derived.json",
+      "sha": "be4ce058c113dcab4d237db02d1a9159acde3815",
+      "bytes": 1484,
+      "sha256": "491cee2847bb69acd495c41a72d26318ec639cc2b2801293db39e9a4c37b0d87",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/site-refusal.original-excerpt.log.txt",
+      "sha": "34fc66030237df4dc0a66d74e9d45ce879c51ae8",
+      "bytes": 2140,
+      "sha256": "07512d1af4104b4d1c5b2f5a709d905a8c846a4622a3d36bf167ce9f7bb2a92a",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/source-closure.json",
+      "sha": "06f4b190c9b1183affa4025d20426f637f3ebce3",
+      "bytes": 8084,
+      "sha256": "c97c74f0ba3371565195d0f78ab6f8d423ce893e254d88e43df925c4536aa332",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/terminal-job-api.json",
+      "sha": "e62080870e6367aa8af90b3d60092d668b2ce9e9",
+      "bytes": 4672,
+      "sha256": "bad90b89f083d9388285c7d01b6f0443f00c254c23c836bcb64b02f940f84efd",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/upper-instance-rows.derived.json",
+      "sha": "845707285da2c92f9019d796f4718b3094172c10",
+      "bytes": 9891,
+      "sha256": "e55c6ae69f096f3a5cf388fd029d3ad463e03e2511a48a4f74be5843ea96e7bb",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/visual-review.json",
+      "sha": "984cf2b7d05871bd3e8ccd797cd4c6fee061a441",
+      "bytes": 717,
+      "sha256": "750fb7b56b3f45daaef9593f15fb765fb8c838457f956fcd662a60f68ef9f34c",
+      "actually_uploaded": true
+    }
+  ],
+  "verdict": {
+    "job": "failure",
+    "command_process": "success",
+    "runtime": "failed at ranked live S begin",
+    "hosted_primary_strict": "failure",
+    "hosted_appearance_history": "skipped",
+    "unchanged_independent_three_verifiers": "all fail their original unsuccessful-run guards",
+    "later_frame_predicates_executed": false
+  },
+  "facts": {
+    "checks": 5462,
+    "capture_keys": 610,
+    "site": [
+      6144,
+      96,
+      4096
+    ],
+    "held_chest": [
+      6153,
+      97,
+      4122
+    ],
+    "automatic_ss_instance": "7acb1660-68a4-48f9-b6c4-ce3e7a588342",
+    "logged_shrine_min": [
+      6145,
+      96,
+      4114
+    ],
+    "logged_shrine_max": [
+      6161,
+      104,
+      4130
+    ],
+    "chest_relative_to_shrine_min": [
+      8,
+      1,
+      8
+    ]
+  },
+  "scope": [
+    "Original report, appearance receipt, bounded collector log and complete once-fetched hosted log are lossless gzip streams with decoded byte identities.",
+    "One original failure frame viewed and included; remaining654 PNGs remain in verified original ZIP/member manifest. No chest-site image or later strict frame acceptance claim.",
+    "Held chest and same-run logged room bounds are observed; exact native ownership/cleanup analysis is separate.",
+    "No source/ref/clock/assertion/geometry/authority mutation or rerun."
+  ],
+  "raw_hosted_log": {
+    "git_blob": "a9b46a54d2d7ed64b2c416627678b6ab0c231311",
+    "bytes": 2168188,
+    "sha256": "bd92fb7d5cf2334839a0d11c51c2277cfc8332f2da868ff04194722285f49215",
+    "actually_uploaded": true
+  }
+}

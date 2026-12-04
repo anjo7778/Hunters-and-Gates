@@ -1,0 +1,38 @@
+2026-12-04T09:58:01.1841092Z [09:58:01] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_LIVE_SITE_REFUSAL {
+2026-12-04T09:58:01.1870642Z   "schema": 1,
+2026-12-04T09:58:01.1901217Z   "capture_complete": true,
+2026-12-04T09:58:01.1912856Z   "block_entity_absent": false,
+2026-12-04T09:58:01.1946324Z   "scope": "held object returned by the original pre-generation site check",
+2026-12-04T09:58:01.1963117Z   "rank": "S",
+2026-12-04T09:58:01.1963473Z   "dungeon": "huntersgates:aetherium_vault_trial",
+2026-12-04T09:58:01.1963950Z   "dimension": "sololeveling:dungeon_dimension_s",
+2026-12-04T09:58:01.1964364Z   "fixture_lease": "f0b88c15-c068-4477-9754-b72de3adab98",
+2026-12-04T09:58:01.1967288Z   "fixture_active_same_object": true,
+2026-12-04T09:58:01.1967647Z   "fixture_instance_id": "",
+2026-12-04T09:58:01.1967964Z   "prior_block_count": 15818,
+2026-12-04T09:58:01.1968256Z   "site": [
+2026-12-04T09:58:01.1968494Z     6144,
+2026-12-04T09:58:01.1969039Z     96,
+2026-12-04T09:58:01.1969767Z     4096
+2026-12-04T09:58:01.1969993Z   ],
+2026-12-04T09:58:01.1970223Z   "layout_size": [
+2026-12-04T09:58:01.1970509Z     29,
+2026-12-04T09:58:01.1970690Z     13,
+2026-12-04T09:58:01.1970871Z     27
+2026-12-04T09:58:01.1971064Z   ],
+2026-12-04T09:58:01.1971288Z   "checked_position": [
+2026-12-04T09:58:01.1971540Z     6153,
+2026-12-04T09:58:01.1971739Z     97,
+2026-12-04T09:58:01.1971932Z     4122
+2026-12-04T09:58:01.1972125Z   ],
+2026-12-04T09:58:01.1972358Z   "block_entity_position": [
+2026-12-04T09:58:01.1972615Z     6153,
+2026-12-04T09:58:01.1972819Z     97,
+2026-12-04T09:58:01.1973010Z     4122
+2026-12-04T09:58:01.1973202Z   ],
+2026-12-04T09:58:01.1973429Z   "block_entity_type": "minecraft:chest",
+2026-12-04T09:58:01.1973929Z   "block_entity_class": "net.minecraft.world.level.block.entity.ChestBlockEntity",
+2026-12-04T09:58:01.1974439Z   "block_entity_removed": false,
+2026-12-04T09:58:01.1974694Z   "held_block_id": "minecraft:chest",
+2026-12-04T09:58:01.1975172Z   "held_block_state": "Block{minecraft:chest}[facing\u003deast,type\u003dsingle,waterlogged\u003dfalse]"
+2026-12-04T09:58:01.1975918Z }

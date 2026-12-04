@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "source_bound_protocol_interpretation_boundaries",
+  "source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "run": 47310854524,
+  "job": 144965520608,
+  "status": "Prepared before terminal originals; no new runtime trace has been read.",
+  "bindings": {
+    "helper": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d",
+    "native_jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "pinned_targets": "662f45c6f64b08af547e9f8a58ffef01afdb9e16",
+    "native_peer": "7b04a901b6ed84593371d928a5e982c8fb2c5f7c"
+  },
+  "event_semantics": [
+    {
+      "kind": "native_timer_armed_after_original_write",
+      "establishes": "The sole original movePlayer timer assignment executed after native transformed ordinary movement and its original zero-timer condition.",
+      "limits": "The observation does not create, extend or cancel the timer; subsequent elapsed observation is not a pass condition."
+    },
+    {
+      "kind": "native_send_update_begin/return",
+      "establishes": "Actual original sendUpdate(exit) invocation and normal-return/throw boundary, with native fields read at those points.",
+      "limits": "Invocation alone is not a send-dispatch or delivery receipt. Native zero-ID no-op calls are counted without event rows."
+    },
+    {
+      "kind": "native_packet_send_scheduling_begin/return",
+      "establishes": "Actual original PacketBufferSender.send invocation for the bounded immutable packet payload that matched the armed actor and selected vehicle/car.",
+      "limits": "Normal return is scheduling, not proof the transport callback ran or the server received this packet."
+    },
+    {
+      "kind": "native_transport_consumer_begin/return",
+      "establishes": "Each captured original native byte-array send consumer was actually invoked; scheduled_call links it to its captured scheduling token. The original array and scheduler are unchanged.",
+      "limits": "There may be multiple segments. Normal callback return does not prove remote receipt, simulator processing or a unique match to one server guard call."
+    },
+    {
+      "kind": "allow_packet_begin/return",
+      "establishes": "Actual original first-party guard invocation and its original boolean return/throw boundary for retained actor/packet scope.",
+      "limits": "True on packet_car<0 allows dismount processing; it is not boarding acceptance. True for an on-vehicle packet still does not prove simulator ride registration."
+    },
+    {
+      "kind": "existing_reject_begin/return",
+      "establishes": "The original private rejection method received the already-selected reason string and actual vehicle argument for the armed actual server actor.",
+      "limits": "No predicates are rerun. Any linkage to an allow call must respect complete same-thread nesting and retained context; no packet-ID bijection is recorded."
+    },
+    {
+      "kind": "server_disembark_begin/return",
+      "establishes": "Actual original disembark method invocation, its supplied ID and pre-call connection-presence observation.",
+      "limits": "Method observation is separate from actual client payload handling; a connection-presence read is not a transactional network-send proof."
+    },
+    {
+      "kind": "client_exit_handler_begin/return",
+      "establishes": "The actual registered client Exit handler ran for the exact armed client object, with its original payload ID.",
+      "limits": "The payload ID may differ from the selected or already-cleared native ID. Original stop behavior is separately observed."
+    },
+    {
+      "kind": "native_stop_riding_begin/return",
+      "establishes": "Actual native stopRiding invocation and resulting native fields; nested sends remain independently recorded.",
+      "limits": "The caller may be native tick logic or the existing exit receiver. The trace does not invent a caller or causal predicate when no complete retained nesting establishes it."
+    },
+    {
+      "kind": "native_move_player_clear_after_original_write",
+      "establishes": "One of the two original movePlayer vehicle-ID clear writes actually executed for the selected original body.",
+      "limits": "The common label does not distinguish the two sites. Pinned sites are missing native gangway endpoints at240 and empty original clamped-floor results at845; additional facts would be needed to select one."
+    }
+  ],
+  "retention": {
+    "first_events": 16,
+    "last_events": 80,
+    "contexts": 16,
+    "output_bytes": 131072,
+    "required_interpretation": [
+      "Check explicit output-cap/unavailable flags before interpreting missing events.",
+      "Use original integer/string native IDs without floating-point conversion; negative vehicle IDs are valid.",
+      "Retained first/tail gaps are omissions, not evidence of no intervening calls. Older context metadata may be evicted.",
+      "The first actual ServerPlayer reference is observation scope, not a second authority validation.",
+      "Observer sequence is its lock order across threads; it does not make native state snapshots atomic.",
+      "Terminal closure deliberately omits later return observations while continuing every original callback.",
+      "Native JSON identity, original gameplay status and strict verification remain separate source-specific evidence."
+    ]
+  },
+  "old_failures": "Neither the prior3f nor current60b unobserved packet/admission cause is inferred from this plan."
+}

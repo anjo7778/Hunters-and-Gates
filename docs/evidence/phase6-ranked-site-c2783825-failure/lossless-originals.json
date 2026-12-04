@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "streams": [
+    {
+      "path": "result.original.json.gz",
+      "origin": {
+        "artifact_id": 15829225648,
+        "member": "result.json"
+      },
+      "decoded_original": {
+        "bytes": 1881679,
+        "sha256": "eac2d456c34657be39341ee757f79cb9edf12a811f89192df26943f1984007e5",
+        "git_blob": "beda905ab5089f13f3ee1722ce34874ae364ea3b"
+      },
+      "gzip": {
+        "bytes": 177523,
+        "sha256": "865b3195ae1f8e52fe50bfcd91214f2dbab65de245085a4882e18ef1b69a1751",
+        "git_blob": "99bd340e18b6697f2934c4c346219c5e2755d0dd"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "diagnostic-latest.original.log.txt.gz",
+      "origin": {
+        "artifact_id": 15829225648,
+        "member": "diagnostic-latest.log.txt",
+        "scope": "Exact bounded scrubbed collector member."
+      },
+      "decoded_original": {
+        "bytes": 261634,
+        "sha256": "2482cc24d6412b9257264bd3ae87deb47c601a05837266f0eaa8676b846a639a",
+        "git_blob": "01af2401f0e81b965c388000717a3c69c030ca57"
+      },
+      "gzip": {
+        "bytes": 22302,
+        "sha256": "8c648f563a6812d859f268dcd52693e5908b8ab4ff05ea05c8214e5f2c4706ff",
+        "git_blob": "0441c582999a1e60ab546ab792afa5ab98239bd5"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "phase2-synthetic.original.appearance.json.gz",
+      "origin": {
+        "artifact_id": 15829225648,
+        "member": "phase2_synthetic.appearance.json"
+      },
+      "decoded_original": {
+        "bytes": 56725,
+        "sha256": "6a83c957993cb1f506778ba0e7705d5f95784c8505334e940d58d114714974ab",
+        "git_blob": "23e46b9ccf752922cf8c694194dd86f1432cf3d1"
+      },
+      "gzip": {
+        "bytes": 2227,
+        "sha256": "34caffef844648c3da45111e0aaaee31128ce3a58030e7cded9f8d8bbe784d16",
+        "git_blob": "7d1e4de22be0e5c0aa4d0324094a9581feecbe8c"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "hosted-job.original.log.txt.gz",
+      "origin": {
+        "job_id": 144955327238,
+        "immutable_original_blob": "a9b46a54d2d7ed64b2c416627678b6ab0c231311",
+        "scope": "Complete original decoded hosted log retrieved once."
+      },
+      "decoded_original": {
+        "bytes": 2168188,
+        "sha256": "bd92fb7d5cf2334839a0d11c51c2277cfc8332f2da868ff04194722285f49215",
+        "git_blob": "a9b46a54d2d7ed64b2c416627678b6ab0c231311"
+      },
+      "gzip": {
+        "bytes": 224822,
+        "sha256": "00cd7fb8cc7bc671337fb0170a06e28fd7697030f0e920a8b0b056ee80ded8f3",
+        "git_blob": "99865c806671cb219e1abd6840c907c006aacd9e"
+      },
+      "lossless_byte_equality_checked": true
+    }
+  ],
+  "raw_excerpts": {
+    "site_refusal_lines": [
+      13537,
+      13574
+    ],
+    "runtime_failure_context_lines": [
+      13526,
+      13600
+    ],
+    "checkout_lines": [
+      106,
+      108,
+      112,
+      123,
+      124
+    ],
+    "automatic_upper_lines": [
+      10575,
+      10576,
+      10581,
+      10582,
+      10584,
+      10586,
+      10588,
+      10590,
+      10592,
+      10594,
+      10596,
+      10598,
+      10600,
+      10602,
+      10604,
+      10610,
+      10630,
+      10631,
+      10636,
+      10637,
+      10639,
+      10641,
+      10643,
+      10645,
+      10647,
+      10649,
+      10651,
+      10653,
+      10655,
+      10657,
+      10659,
+      10661,
+      10665,
+      10686,
+      10687,
+      10692,
+      10693,
+      10695,
+      10697,
+      10699,
+      10701,
+      10703,
+      10705,
+      10707,
+      10709,
+      10711,
+      10713,
+      10715,
+      10717,
+      10721
+    ],
+    "line_numbering": "one-based",
+    "exact_selected_line_bytes_preserved": true
+  }
+}

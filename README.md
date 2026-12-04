@@ -1,5 +1,9 @@
 # Hunters & Gates
 
+The separate [Infinite Evolution, Sovereigns and Living Time expansion](docs/INFINITE_EVOLUTION_EXPANSION.md)
+records the complete accepted future feature set and the selected 105-minute
+day cycle. This is a design branch; its settings and gameplay are not activated.
+
 The managed pack currently selects **0.6.0-alpha.1**. The additional **Phase 6
 source is an unreleased 0.6.0-alpha.2 candidate** in
 [PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190).

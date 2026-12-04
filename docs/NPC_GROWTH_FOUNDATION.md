@@ -1,5 +1,11 @@
 # Human hunter growth integration
 
+**Future policy amendment:** [Infinite Evolution](INFINITE_EVOLUTION_EXPANSION.md)
+accepts earned NPC progression beyond X and replaces permanent potential
+ceilings with learning-efficiency talent. The implementation below remains the
+bounded baseline to migrate; the new design does not grant levels or rewrite
+saved characters. See the [versioned progression contract](expansions/infinite-evolution/NPC_AND_MONSTER_PROGRESSION.md).
+
 ## Ownership and implementation status
 
 The combined source candidate for the original Phase 3 baseline connects immutable human growth rules

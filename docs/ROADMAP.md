@@ -23,6 +23,29 @@ Later infrastructure retains the subphases below. This optional city foundation
 does not add Lost Cities to the managed pack.
 A published addon tag does not itself change the installed pack pin.
 
+## Accepted future expansion — Infinite Evolution, Sovereigns and Living Time
+
+The user approved [the complete conversation scope](INFINITE_EVOLUTION_EXPANSION.md)
+on `planning/infinite-evolution-living-time`. It includes supernatural combat,
+legendary encounters, dimensions, artifacts, dungeons, lifestyle, presentation,
+earned uncapped NPC/monster progression, optional NPC Systems, evil Hunters and
+guilds, rivalries, beyond-God development, a configurable calendar, time skips,
+offline policies and protected personal-story progression.
+
+The chosen cycle is 60 minutes daylight, 35 minutes night, 5 minutes sunrise
+and 5 minutes sunset: **105 minutes total**. Offline progression defaults off;
+combat and physical transport retain their native elapsed timing.
+
+For this future expansion, the accepted policy supersedes the older permanent
+NPC X/potential ceiling and player-only beyond-X progression below. Optional
+rare NPC Systems are separate from ordinary growth. Selective Authority,
+earned trials, saved mastery restrictions, player-exclusive families and
+Omega/God discovery-only equipment remain authoritative. The prior sections
+and historical verification still describe the earlier runtime.
+
+See [implementation status and the intended defaults](expansions/infinite-evolution/IMPLEMENTATION_STATUS.md).
+This checkpoint adds the design, not a playable implementation or a pack update.
+
 ## Project boundaries
 
 - Minecraft 1.21.1 / NeoForge; singleplayer first.

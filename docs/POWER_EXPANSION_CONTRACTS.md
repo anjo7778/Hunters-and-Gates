@@ -1,5 +1,12 @@
 # Complete-family expansion contracts
 
+**Future policy amendment:** [Infinite Evolution](INFINITE_EVOLUTION_EXPANSION.md)
+accepts earned NPC progression beyond X/God, selective earned Complete NPC
+Authority in its future preset, and optional rare NPC Systems. It preserves
+family eligibility, native ownership, saved world policy and actual trials.
+Earlier ceilings/defaults below remain the current baseline until a verified
+versioned migration implements that expansion.
+
 Status: integration and implementation in progress. This is the contract for
 the next source version; the active 0.4 starter release remains immutable.
 The [accepted specification](COMPLETE_FAMILY_EXPANSION.md) supersedes earlier

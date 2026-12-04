@@ -1,0 +1,99 @@
+{
+  "$schema": "defaults.schema.json",
+  "schema_version": 1,
+  "status": "accepted_design_only",
+  "applies_to": "future_new_world_preset",
+  "existing_world_policy": "preserve_until_explicit_versioned_migration",
+  "clock": {
+    "duration_unit": "nominal_real_minutes_at_20_tps",
+    "daylight_minutes": 60,
+    "night_minutes": 35,
+    "sunrise_minutes": 5,
+    "sunset_minutes": 5,
+    "phases_independently_configurable": true,
+    "editable_in_existing_world": true,
+    "elapsed_gameplay_timing": "preserve_native_completed_ticks",
+    "calendar_schema": null
+  },
+  "npc_progression": {
+    "level_cap": null,
+    "experience_multiplier": 1.0,
+    "talent_model": "learning_efficiency_not_permanent_ceiling",
+    "allow_surpassing_player": true,
+    "allow_earned_beyond_x": true,
+    "allow_earned_god_qualification": true,
+    "allow_earned_family_ascension": true,
+    "allow_earned_complete_authority_for_eligible_families": true,
+    "power_policy": "respect_saved_availability_ownership_and_mastery",
+    "preserve_player_exclusive_families": true,
+    "progression_owner": "existing_native_identity_and_versioned_growth_adapter",
+    "experience_curve": "native_curve_mapping_requires_audit",
+    "autonomous_training": true,
+    "autonomous_raids": true,
+    "learned_combat_and_counters": true,
+    "rivalries": true,
+    "earned_longevity_and_immortality": true,
+    "talent_distribution": null
+  },
+  "npc_system_users": {
+    "enabled": false,
+    "probability_per_eligible_awakening": null,
+    "world_population_limit": null,
+    "ordinary_npcs_receive_system": false,
+    "ownership": "separate_private_actor_scopes"
+  },
+  "monster_progression": {
+    "level_cap": null,
+    "mode": "natural_and_dynamic",
+    "preserve_beginner_ecosystems": true,
+    "adaptive_encounters": "explicit_opt_in_trials_only",
+    "evolution_requires_eligible_resources_and_outcomes": true,
+    "era_changes_require_events": true,
+    "growth_balance": null
+  },
+  "faction_conflicts": {
+    "evil_hunters": true,
+    "criminal_guilds": true,
+    "npc_hunter_combat": true,
+    "permanent_npc_deaths": true,
+    "autonomous_guild_wars": true,
+    "government_collapse": true,
+    "multiplayer_pvp": "preserve_server_setting",
+    "crime_threat_classification": "separate_from_hunter_rank",
+    "intensity_balance": null
+  },
+  "equipment": {
+    "npc_maximum_craft_grade": "X",
+    "omega_and_god_acquisition": "discovery_only",
+    "unique_artifact_custody": "one_authoritative_original_instance"
+  },
+  "simulation": {
+    "distant_regions_while_world_running": true,
+    "representations": ["physical", "regional", "distant"],
+    "player_relative_level_scaling": false,
+    "outcome_authority": "committed_activity_with_declared_provenance",
+    "catch_up_processing": "bounded_resumable_batches",
+    "work_budget": null
+  },
+  "offline_progression": {
+    "mode": "disabled",
+    "max_catch_up_calendar_days": null,
+    "backfill_time_from_disabled_policy": false,
+    "repeat_over_cap_time_on_later_login": false,
+    "personal_campaign_auto_completion": false
+  },
+  "manual_time_skip": {
+    "included": true,
+    "activities": ["sleep", "wait", "recovery", "travel", "training", "seclusion"],
+    "interrupt_for_critical_events": true,
+    "physical_operations_require_validated_adapters": true,
+    "maximum_admitted_duration": null
+  },
+  "story_and_history": {
+    "personal_objectives_require_participation": true,
+    "protect_required_campaign_availability": true,
+    "world_history_requires_committed_events": true,
+    "time_alone_advances_eras": false,
+    "calendar_changes_rewrite_old_events": false
+  }
+}

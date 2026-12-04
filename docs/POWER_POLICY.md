@@ -1,5 +1,11 @@
 # World power settings and NPC mastery candidate
 
+**Future policy amendment:** [Infinite Evolution](INFINITE_EVOLUTION_EXPANSION.md)
+accepts earned beyond-X NPC progression and separately configurable rare NPC
+System users. It preserves family availability, ownership and saved mastery
+controls. Statements below about the X ceiling and player-only System describe
+the earlier runtime; this design branch does not alter its implementation.
+
 This is part of the combined source candidate on PR #5. The repository manifest
 and lock now pin the starter-kit pack to `0.4.0-alpha.1`; merging, release publication and pack activation are
 separate gates. This document describes implemented contracts. Exact completed

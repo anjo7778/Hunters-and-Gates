@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hunters & Gates Infinite Evolution planning defaults",
+  "description": "Schema for an uninstalled design preset. Validation does not establish runtime support. Null balance values are unselected; they do not mean unrestricted execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "status", "applies_to", "existing_world_policy", "clock", "npc_progression", "npc_system_users", "monster_progression", "faction_conflicts", "equipment", "simulation", "offline_progression", "manual_time_skip", "story_and_history"],
+  "properties": {
+    "$schema": {"const": "defaults.schema.json"},
+    "schema_version": {"const": 1},
+    "status": {"const": "accepted_design_only"},
+    "applies_to": {"const": "future_new_world_preset"},
+    "existing_world_policy": {"const": "preserve_until_explicit_versioned_migration"},
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duration_unit", "daylight_minutes", "night_minutes", "sunrise_minutes", "sunset_minutes", "phases_independently_configurable", "editable_in_existing_world", "elapsed_gameplay_timing", "calendar_schema"],
+      "properties": {
+        "duration_unit": {"const": "nominal_real_minutes_at_20_tps"},
+        "daylight_minutes": {"$ref": "#/$defs/positiveNumber"},
+        "night_minutes": {"$ref": "#/$defs/positiveNumber"},
+        "sunrise_minutes": {"$ref": "#/$defs/positiveNumber"},
+        "sunset_minutes": {"$ref": "#/$defs/positiveNumber"},
+        "phases_independently_configurable": {"const": true},
+        "editable_in_existing_world": {"const": true},
+        "elapsed_gameplay_timing": {"const": "preserve_native_completed_ticks"},
+        "calendar_schema": {"const": null}
+      }
+    },
+    "npc_progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level_cap", "experience_multiplier", "talent_model", "allow_surpassing_player", "allow_earned_beyond_x", "allow_earned_god_qualification", "allow_earned_family_ascension", "allow_earned_complete_authority_for_eligible_families", "power_policy", "preserve_player_exclusive_families", "progression_owner", "experience_curve", "autonomous_training", "autonomous_raids", "learned_combat_and_counters", "rivalries", "earned_longevity_and_immortality", "talent_distribution"],
+      "properties": {
+        "level_cap": {"$ref": "#/$defs/levelCap"},
+        "experience_multiplier": {"$ref": "#/$defs/positiveNumber"},
+        "talent_model": {"const": "learning_efficiency_not_permanent_ceiling"},
+        "allow_surpassing_player": {"type": "boolean"},
+        "allow_earned_beyond_x": {"type": "boolean"},
+        "allow_earned_god_qualification": {"type": "boolean"},
+        "allow_earned_family_ascension": {"type": "boolean"},
+        "allow_earned_complete_authority_for_eligible_families": {"type": "boolean"},
+        "power_policy": {"const": "respect_saved_availability_ownership_and_mastery"},
+        "preserve_player_exclusive_families": {"const": true},
+        "progression_owner": {"const": "existing_native_identity_and_versioned_growth_adapter"},
+        "experience_curve": {"const": "native_curve_mapping_requires_audit"},
+        "autonomous_training": {"type": "boolean"},
+        "autonomous_raids": {"type": "boolean"},
+        "learned_combat_and_counters": {"type": "boolean"},
+        "rivalries": {"type": "boolean"},
+        "earned_longevity_and_immortality": {"type": "boolean"},
+        "talent_distribution": {"const": null}
+      }
+    },
+    "npc_system_users": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "probability_per_eligible_awakening", "world_population_limit", "ordinary_npcs_receive_system", "ownership"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "probability_per_eligible_awakening": {"type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 1},
+        "world_population_limit": {"type": ["integer", "null"], "minimum": 1},
+        "ordinary_npcs_receive_system": {"const": false},
+        "ownership": {"const": "separate_private_actor_scopes"}
+      },
+      "allOf": [{
+        "if": {"properties": {"enabled": {"const": true}}},
+        "then": {"properties": {
+          "probability_per_eligible_awakening": {"type": "number"},
+          "world_population_limit": {"type": "integer"}
+        }}
+      }]
+    },
+    "monster_progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level_cap", "mode", "preserve_beginner_ecosystems", "adaptive_encounters", "evolution_requires_eligible_resources_and_outcomes", "era_changes_require_events", "growth_balance"],
+      "properties": {
+        "level_cap": {"$ref": "#/$defs/levelCap"},
+        "mode": {"enum": ["static", "natural", "dynamic", "natural_and_dynamic", "adaptive_trials", "cataclysmic"]},
+        "preserve_beginner_ecosystems": {"const": true},
+        "adaptive_encounters": {"const": "explicit_opt_in_trials_only"},
+        "evolution_requires_eligible_resources_and_outcomes": {"const": true},
+        "era_changes_require_events": {"const": true},
+        "growth_balance": {"const": null}
+      }
+    },
+    "faction_conflicts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evil_hunters", "criminal_guilds", "npc_hunter_combat", "permanent_npc_deaths", "autonomous_guild_wars", "government_collapse", "multiplayer_pvp", "crime_threat_classification", "intensity_balance"],
+      "properties": {
+        "evil_hunters": {"type": "boolean"},
+        "criminal_guilds": {"type": "boolean"},
+        "npc_hunter_combat": {"type": "boolean"},
+        "permanent_npc_deaths": {"type": "boolean"},
+        "autonomous_guild_wars": {"type": "boolean"},
+        "government_collapse": {"type": "boolean"},
+        "multiplayer_pvp": {"const": "preserve_server_setting"},
+        "crime_threat_classification": {"const": "separate_from_hunter_rank"},
+        "intensity_balance": {"const": null}
+      }
+    },
+    "equipment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["npc_maximum_craft_grade", "omega_and_god_acquisition", "unique_artifact_custody"],
+      "properties": {
+        "npc_maximum_craft_grade": {"const": "X"},
+        "omega_and_god_acquisition": {"const": "discovery_only"},
+        "unique_artifact_custody": {"const": "one_authoritative_original_instance"}
+      }
+    },
+    "simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["distant_regions_while_world_running", "representations", "player_relative_level_scaling", "outcome_authority", "catch_up_processing", "work_budget"],
+      "properties": {
+        "distant_regions_while_world_running": {"type": "boolean"},
+        "representations": {"const": ["physical", "regional", "distant"]},
+        "player_relative_level_scaling": {"const": false},
+        "outcome_authority": {"const": "committed_activity_with_declared_provenance"},
+        "catch_up_processing": {"const": "bounded_resumable_batches"},
+        "work_budget": {"const": null}
+      }
+    },
+    "offline_progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "max_catch_up_calendar_days", "backfill_time_from_disabled_policy", "repeat_over_cap_time_on_later_login", "personal_campaign_auto_completion"],
+      "properties": {
+        "mode": {"enum": ["disabled", "passive", "limited", "full"]},
+        "max_catch_up_calendar_days": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "backfill_time_from_disabled_policy": {"const": false},
+        "repeat_over_cap_time_on_later_login": {"const": false},
+        "personal_campaign_auto_completion": {"const": false}
+      },
+      "allOf": [{
+        "if": {"properties": {"mode": {"enum": ["passive", "limited", "full"]}}},
+        "then": {"properties": {"max_catch_up_calendar_days": {"type": "number", "exclusiveMinimum": 0}}}
+      }]
+    },
+    "manual_time_skip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["included", "activities", "interrupt_for_critical_events", "physical_operations_require_validated_adapters", "maximum_admitted_duration"],
+      "properties": {
+        "included": {"const": true},
+        "activities": {"const": ["sleep", "wait", "recovery", "travel", "training", "seclusion"]},
+        "interrupt_for_critical_events": {"const": true},
+        "physical_operations_require_validated_adapters": {"const": true},
+        "maximum_admitted_duration": {"const": null}
+      }
+    },
+    "story_and_history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["personal_objectives_require_participation", "protect_required_campaign_availability", "world_history_requires_committed_events", "time_alone_advances_eras", "calendar_changes_rewrite_old_events"],
+      "properties": {
+        "personal_objectives_require_participation": {"const": true},
+        "protect_required_campaign_availability": {"const": true},
+        "world_history_requires_committed_events": {"const": true},
+        "time_alone_advances_eras": {"const": false},
+        "calendar_changes_rewrite_old_events": {"const": false}
+      }
+    }
+  },
+  "$defs": {
+    "positiveNumber": {"type": "number", "exclusiveMinimum": 0},
+    "levelCap": {
+      "description": "Null is no designed level cap, not an unbounded native number type. A runtime adapter must validate its supported range and translate native sentinel values explicitly.",
+      "type": ["integer", "null"],
+      "minimum": 1
+    }
+  }
+}

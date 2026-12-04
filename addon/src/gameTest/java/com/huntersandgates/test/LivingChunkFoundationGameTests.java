@@ -145,6 +145,33 @@ public final class LivingChunkFoundationGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void livingNationsEmptyAndExplicitFailureReceiptsNeverInventBuildings(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var geometry = geometry(42);
+        var pos = position(geometry);
+        var empty = chunk(level, pos);
+        LivingChunkFoundation.captureOriginal(empty, geometry, level.registryAccess());
+        LivingChunkFoundation.start(empty, geometry);
+        LivingChunkFoundation.finishEmpty(empty, geometry);
+        helper.assertTrue(!LivingChunkFoundation.protects(empty, geometry, 70),
+                "An actual no-construction outcome has no invented protection volume");
+        empty.setPersistedStatus(ChunkStatus.FEATURES);
+        helper.assertTrue(LivingChunkFoundation.requireReopen(empty, geometry) == LivingChunkFoundation.Stage.EMPTY,
+                "An empty completed native result can reopen without rerunning construction");
+        refuse(helper, () -> LivingChunkFoundation.start(empty, geometry));
+
+        var interrupted = chunk(level, pos);
+        LivingChunkFoundation.captureOriginal(interrupted, geometry, level.registryAccess());
+        LivingChunkFoundation.start(interrupted, geometry);
+        LivingChunkFoundation.fail(interrupted, geometry);
+        helper.assertTrue(interrupted.getData(LivingChunkFoundation.RECEIPT).stage() == LivingChunkFoundation.Stage.FAILED,
+                "An explicit native writer failure persists its failed state");
+        refuse(helper, () -> LivingChunkFoundation.requireReopen(interrupted, geometry));
+        refuse(helper, () -> LivingChunkFoundation.finishEmpty(interrupted, geometry));
+        helper.succeed();
+    }
+
     private static CitySitePlan geometry(long seed) {
         var settings = new LivingNationsPlan.Settings(new CountryConfig(1, 16384, 0),
                 3, 1536, 1024, 512);

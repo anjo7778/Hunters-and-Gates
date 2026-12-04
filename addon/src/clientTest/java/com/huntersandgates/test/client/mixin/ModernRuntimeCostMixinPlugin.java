@@ -18,7 +18,11 @@ public final class ModernRuntimeCostMixinPlugin implements IMixinConfigPlugin {
         mtr = mods != null && mods.getMods().stream().anyMatch(mod -> "mtr".equals(mod.getModId()));
     }
     @Override public boolean shouldApplyMixin(String target, String mixin) {
-        return enabled && (!mixin.endsWith(".NativeFerryBoardingPoseObservationMixin") || mtr);
+        boolean nativeMtr=mixin.endsWith(".NativeFerryBoardingPoseObservationMixin")
+                ||mixin.endsWith(".NativePassengerClientSendObservationMixin")
+                ||mixin.endsWith(".NativePassengerGuardObservationMixin")
+                ||mixin.endsWith(".NativePassengerApplyObservationMixin");
+        return enabled && (!nativeMtr || mtr);
     }
     @Override public String getRefMapperConfig() { return null; }
     @Override public void acceptTargets(Set<String> mine, Set<String> others) {}

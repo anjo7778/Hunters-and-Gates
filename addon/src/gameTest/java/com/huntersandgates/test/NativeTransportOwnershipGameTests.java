@@ -188,6 +188,57 @@ public final class NativeTransportOwnershipGameTests {
                 &&!com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,returnQuote).ok(),
                 "A real stored rental can be returned once without refunding its paid hire time");
     }
+    /** Wallet/cancellation controls use the same existing native booking owner;
+     * this does not claim to simulate a flight or physical door crossing. */
+    @GameTest(template="empty",batch="huntersgates_charter_booking_controls",timeoutTicks=100)
+    public static void paidCharterCancellationAndMissingNativeBodyRefundExactlyOnce(GameTestHelper helper)throws Exception {
+        var city=new NativeSocietyCityLifeGameTests.Fixture(helper,false);
+        var customer=TestHunters.unawakened(helper);city.registerPlayer(customer.player);
+        try {
+            customer.state().golds=1_000;
+            var server=city.level.getServer();var state=TransportService.state(server);
+            var actor=new Actor(ActorKind.PLAYER,customer.player.getUUID());long now=TransportService.clock(server);
+            var simulator=MtrNativeAdapter.simulator(city.level).orElseThrow();
+            var extra=new org.mtr.core.data.VehicleExtraData(new org.mtr.core.serializer.JsonReader(new org.mtr.libraries.com.google.gson.JsonObject()));
+            var body=new org.mtr.core.data.Vehicle(extra,null,org.mtr.core.data.TransportMode.AIRPLANE,simulator);
+            long nativeId=body.getId();UUID registration=PrivateAirService.recordId(city.level,nativeId);
+            for(int scenario=0;scenario<3;scenario++){
+                UUID ticket=UUID.randomUUID();
+                var route=new Route("charter/"+nativeId+"/"+ticket,"f/0/0/airport/0","f/1/0/airport/0",Mode.FLIGHT,0,
+                        1701,500,48,1,ServiceStatus.READY,"native_charter_controls_fixture",List.of("mtr/controls_fixture"));
+                state.register(route);
+                helper.assertTrue(com.nexshey.huntersociety.market.PlayerGuildFunds.spend(customer.player,500),"The original native wallet funds each separate booking");
+                state.book(ticket,actor,Purpose.PERSONAL,List.of(route),now,"");
+                state.registerVehicle(new Vehicle(registration,new Actor(ActorKind.PUBLIC,new UUID(0,1)),"mtr:a320",route.origin(),
+                        VehicleStatus.TRAVELLING,registration,null,customer.player.getUUID(),Long.MAX_VALUE,0,true,Set.of(),0,100,"mtr/123/"+nativeId));
+                helper.assertTrue(!TransportService.cancelTrip(server,UUID.randomUUID(),ticket).ok()
+                        &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(customer.player)==500,"A foreign actor cannot cancel or refund the customer's charter");
+                if(scenario==0){
+                    helper.assertTrue(TransportService.cancelTrip(server,customer.player.getUUID(),ticket).ok(),"The actual customer can cancel an unused charter");
+                    PrivateAirService.advance(city.level,state,Map.of(nativeId,body));
+                }else if(scenario==1){
+                    PrivateAirService.advance(city.level,state,Map.of());
+                    helper.assertTrue(state.trip(ticket).status()==Status.CANCELLED,"Loss of the original native aircraft cancels this exact booking");
+                }else{
+                    helper.assertTrue(state.materialize(ticket,registration,now),"The existing transport owner admits the matching boarded record");
+                    PrivateAirService.advance(city.level,state,Map.of(nativeId,body));
+                    helper.assertTrue(state.trip(ticket).materialized()&&!state.trip(ticket).terminal()
+                            &&!TransportService.cancelTrip(server,customer.player.getUUID(),ticket).ok(),"A boarded charter cannot cancel itself for a free flight");
+                    helper.assertTrue(state.arrivePhysical(ticket,registration,now),"The authoritative arrival settles the same paid flight");
+                    PrivateAirService.advance(city.level,state,Map.of(nativeId,body));
+                }
+                long expected=scenario==2?500:1000;
+                helper.assertTrue(com.nexshey.huntersociety.market.PlayerGuildFunds.balance(customer.player)==expected
+                        &&state.refund(actor)==0&&state.vehicle(registration).renter()==null
+                        &&PrivateAirService.reservation(state,nativeId)==null,"Cancellation/body loss refunds once; arrival stays paid and releases exclusivity");
+                PrivateAirService.advance(city.level,state,Map.of(nativeId,body));
+                helper.assertTrue(!TransportService.cancelTrip(server,customer.player.getUUID(),ticket).ok()
+                        &&com.nexshey.huntersociety.market.PlayerGuildFunds.balance(customer.player)==expected,"Repeated cancellation/expiry cannot mint another refund");
+            }
+            helper.succeed();
+        }finally{customer.close();city.close();}
+    }
+
     private static HunterSocietySavedData load(CompoundTag tag,HolderLookup.Provider registries)throws Exception{
         var load=HunterSocietySavedData.class.getDeclaredMethod("load",CompoundTag.class,HolderLookup.Provider.class);load.setAccessible(true);return (HunterSocietySavedData)load.invoke(null,tag,registries);
     }

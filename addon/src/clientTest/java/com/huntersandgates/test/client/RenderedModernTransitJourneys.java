@@ -126,7 +126,8 @@ public final class RenderedModernTransitJourneys {
         boolean boardingInputReleased;
         boolean boardingNativeUpdateQueued,boardingReleaseRendered;
         int boardingInputRenderPasses;
-        long boardingNativeUpdateDue;
+        long boardingNativeUpdateDue,boardingNativeUpdateCurrentDue;
+        boolean boardingNativeUpdateResetObserved;
         String boardingObservationFailure;
         Vec3 boardingInputLocalStart;
         int boardingLatchSamples;
@@ -449,6 +450,7 @@ public final class RenderedModernTransitJourneys {
     /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */
     void abandonEndpointExploration(){
         stopWalking();airBoardingInputLeg=null;NativeFerryBoardingPoseObservation.end();
+        NativePassengerAdmissionObservation.end();
         var server=mc.getSingleplayerServer();
         if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
     }
@@ -464,10 +466,15 @@ public final class RenderedModernTransitJourneys {
         boolean bounded=boundedNativeWait(ride);
         if(bounded&&!nativeWait(ride,leg))return false;
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
+            NativePassengerAdmissionObservation.begin(leg.vehicle);
             boolean acknowledged=!bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
             if(acknowledged||!airMode(ride)){stopWalking();if(airMode(ride)){leg.boardingInputReleased=true;airBoardingInputLeg=null;}}
             else continueAirBoardingInput(ride,leg);
             if(airMode(ride))observeBoardingLatch(ride,leg,acknowledged);
+            if(acknowledged){
+                h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_native_admission",NativePassengerAdmissionObservation.snapshot());
+                NativePassengerAdmissionObservation.end();
+            }
             if(acknowledged&&ferryPose)NativeFerryBoardingPoseObservation.end();
             return acknowledged;
         }
@@ -615,6 +622,7 @@ public final class RenderedModernTransitJourneys {
             if(mc.player.isShiftKeyDown()||mc.player.isCrouching()){stopWalking();return false;}
         }
         leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;leg.selectedDoor=selected;
+        NativePassengerAdmissionObservation.begin(leg.vehicle);
         leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);
         if(airMode(ride)){
             if(atAirDoorPad(selected.target)){
@@ -673,7 +681,11 @@ public final class RenderedModernTransitJourneys {
         }
         if(leg.boardingInputLocalStart==null&&local!=null)leg.boardingInputLocalStart=local;
         boolean reached=local!=null&&leg.boardingInputLocalStart!=null&&local.subtract(leg.boardingInputLocalStart).horizontalDistanceSqr()>=.25*.25;
-        if(elapsed>=AIR_BOARDING_INPUT_TICKS||reached||leg.boardingNativeUpdateQueued){
+        // A queued native update does not prove the original doorway was
+        // crossed: native startRiding can still repeat while the body overlaps
+        // that box. Retain only the existing bounded physical input until its
+        // observed local displacement or four actual client ticks ends it.
+        if(elapsed>=AIR_BOARDING_INPUT_TICKS||reached){
             leg.boardingInputReleased=true;stopWalking();observeBoardingLatch(ride,leg,true);
             return;
         }
@@ -692,6 +704,8 @@ public final class RenderedModernTransitJourneys {
         try{
             if(leg.boardingObservationFailure==null&&VehicleRidingMovement.isRiding(leg.boardingInputVehicle)){
                 long due=NativeBoardingUpdateObservation.DUE.getLong(null);
+                if(due==0&&leg.boardingNativeUpdateCurrentDue>0)leg.boardingNativeUpdateResetObserved=true;
+                leg.boardingNativeUpdateCurrentDue=due;
                 if(due>0){leg.boardingNativeUpdateQueued=true;leg.boardingNativeUpdateDue=due;}
             }
         }catch(ReflectiveOperationException|RuntimeException|LinkageError error){
@@ -723,6 +737,9 @@ public final class RenderedModernTransitJourneys {
         facts.put("observed_input_ticks",leg.boardingInputObservedTicks);facts.put("input_released",leg.boardingInputReleased);
         facts.put("native_render_passes",leg.boardingInputRenderPasses);facts.put("rendered_after_release",leg.boardingReleaseRendered);
         facts.put("native_update_queued",leg.boardingNativeUpdateQueued);facts.put("native_update_due_millis",leg.boardingNativeUpdateDue);
+        facts.put("native_update_queue_scope","ever_observed; a reset does not establish server admission");
+        facts.put("native_update_current_due_millis",leg.boardingNativeUpdateCurrentDue);
+        facts.put("native_update_reset_observed",leg.boardingNativeUpdateResetObserved);
         if(leg.boardingObservationFailure!=null)facts.put("native_update_observation_error",leg.boardingObservationFailure);
         if(leg.boardingInputLocalStart!=null)facts.put("native_local_start",point(leg.boardingInputLocalStart));
         var rider=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(leg.vehicle);
@@ -738,6 +755,7 @@ public final class RenderedModernTransitJourneys {
         h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_boarding_latch",Map.of("schema",1,
                 "kind","native_air_boarding_latch_v1","observations_total",leg.boardingLatchSamples,"history_limit",MAX_BOARDING_DECISIONS,
                 "history",List.copyOf(leg.boardingLatchHistory),"scope","Actual native client input/local rider and independent authoritative simulator acknowledgement; no packet or riding-state injection"));
+        h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_native_admission",NativePassengerAdmissionObservation.snapshot());
         LOG.info("Native AIR boarding latch {} {}",ride.name,new com.google.gson.Gson().toJson(facts));
     }
     private boolean atAirDoorPad(Vec3 door){
@@ -987,6 +1005,22 @@ public final class RenderedModernTransitJourneys {
             var playerId=mc.player.getUUID();long requested=leg.vehicle;leg.nativeRequestedAt=now;
             leg.nativePending=server.submit(()->{
                 var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native surface passenger left during wait");
+                if(ride.charter&&ride.ticket!=null){
+                    var ticket=TransportService.trip(server,ride.ticket);
+                    long cycle=TransportService.clock(server);
+                    var booking=new LinkedHashMap<String,Object>();
+                    booking.put("scope","Read-only exact paid charter during the original native boarding wait");
+                    booking.put("ticket",ride.ticket.toString());booking.put("present",ticket!=null);
+                    booking.put("server_tick",player.serverLevel().getGameTime());booking.put("transport_cycle",cycle);
+                    if(ticket!=null){
+                        booking.put("status",ticket.status().name());booking.put("materialized",ticket.materialized());
+                        booking.put("created_cycle",ticket.createdCycle());booking.put("age_game_seconds",cycle-ticket.createdCycle());
+                        booking.put("boarding_window_game_seconds",PrivateAirService.BOARDING_WINDOW_SECONDS);
+                        booking.put("paid",ticket.paid());
+                    }
+                    h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_paid_booking",Map.copyOf(booking));
+                    require(ticket!=null&&!ticket.terminal(),"The exact paid charter ended before authoritative boarding: "+booking);
+                }
                 if(airMode(ride)){
                     if(leg.airWaitObserver==null)leg.airWaitObserver=new NativeAirTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
                     return leg.airWaitObserver.read(player,requested);

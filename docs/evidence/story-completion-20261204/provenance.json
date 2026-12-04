@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source_commit": "2cccc10528da3d0de0977bef744b0e64681431a2",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47383813905",
+  "scope": "Original failed combined acceptance; no corrected-source acceptance asserted",
+  "jobs": {
+    "modern_native": 145218687486,
+    "rendered_journeys": 145218687662
+  },
+  "archives": {
+    "modern-native-2cccc105.zip": {
+      "bytes": 52407,
+      "sha256": "6d3c9b4daa9e5b8fc1ebe2232adb032d8daa3bc544878ec9e7ec5555b725d00c"
+    },
+    "modern-journeys-2cccc105.zip": {
+      "bytes": 13880661,
+      "sha256": "22386a8450dd0957b9c903f716e15617ab8e00b9960ad9fea5af328226d1057d"
+    }
+  },
+  "retained": {
+    "without-society.xml": {
+      "bytes": 86638,
+      "sha256": "a097e839255408ea39b7a0f2f67463834f73defd568bf642f5d93cebf160537c",
+      "original_unmodified": true
+    },
+    "full-native.xml": {
+      "bytes": 138713,
+      "sha256": "da02d361f4651d61242ecb12d2026d22c32f17f5e56f000c4bb47a0badeee2cd",
+      "original_unmodified": true
+    },
+    "source.json": {
+      "bytes": 167,
+      "sha256": "feee5fa4804448ac8a86100225b5ef208a587b0894370365543a2f08c896eeca",
+      "original_unmodified": true
+    },
+    "charter-first-latch.log": {
+      "bytes": 4375,
+      "sha256": "87f001302bb938582d8c737106d410e1f12af001092bc1c88e6e8cd6236ba1d5",
+      "original_unmodified": false
+    }
+  }
+}

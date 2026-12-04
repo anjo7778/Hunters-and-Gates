@@ -1,0 +1,43 @@
+{
+  "scope": "Focused native Sans remote cue cases only; not full hosted acceptance",
+  "process_exit": 0,
+  "cases": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "test_names": [
+    "remotecuesrespectactualgasterninetysixblockrendererboundary",
+    "remotecuescarryactualpaidgeometrytonativeaudienceandexpire"
+  ],
+  "source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java": "b816ef80506225efc5567475d7d9015f8c7090495ab2cdf3278283eb58ed58cf",
+    "addon/src/main/java/com/huntersandgates/families/sans/SansRemoteCues.java": "8a0b34fa28c4d2e227e2388bae2c3557389e72dd76d4cddcad13c8391a82de93",
+    "addon/src/main/java/com/huntersandgates/entity/PowerConstructEntity.java": "e5e8a45542baf2341e9c6c5ce40d62f2a321567d79130e2c734e860524a12b7c",
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": "2453869c0e5a6435d7a47e56b5d343721ce8b5c4d9f0ac5cc2b148893ede0c0f",
+    "addon/src/gameTest/java/com/huntersandgates/test/FormationGameTests.java": "8069053dd2bb57579dc5f680057c30a9a05e1af7a88f1b50c797f8b5617a8379",
+    "addon/dependencies.lock.json": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2"
+  },
+  "source_hashes_unchanged_through_run": true,
+  "game_heap_mib": 1280,
+  "gradle_heap_mib": 512,
+  "native_profile": "pack-cities-transport-no-society-no-tacz",
+  "command": [
+    "python",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PwithoutSociety=true",
+    "-PgameTestFilter=.*remotecues.*",
+    ":runGameTestServer"
+  ],
+  "report_sha256": "d90ac68e0900e3753d5c0f5ece7528330a35a07976d051fa761c7625faf05856",
+  "complete_dimension_save_observed": true,
+  "prior_startup_interruption": {
+    "log": "../corrected-isolated-runtime.log",
+    "native_exit": 137,
+    "xml_present": false,
+    "scope": "No tests started; never a native pass"
+  }
+}

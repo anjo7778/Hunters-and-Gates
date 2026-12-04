@@ -12,6 +12,9 @@ type="required"
 versionRange="[0.1.0,)"
 ordering="AFTER"
 side="SERVER"
+
+[[mixins]]
+config="huntersgates.city-parking-test.cuts.mixins.json"
 [[dependencies.huntersgates_city_parking_test]]
 modId="automobility"
 type="required"

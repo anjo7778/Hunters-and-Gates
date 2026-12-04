@@ -41,9 +41,9 @@ jobs:
         run: ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=integration :runCityRoadNativeReopen
       - name: Independently verify exact-source native street navigation and restart
         run: python tools/verify_native_street_navigation.py --directory addon/build/city-road-native-integration --expected-source "$GITHUB_SHA"
-      - name: Exercise paid native parking and original parcel custody across two server processes
+      - name: Exercise native parking interruption recovery, paid travel and original parcel custody
         run: python tools/run_native_parking_transport.py --source "$GITHUB_SHA" --run-label integration
-      - name: Independently verify paid native parking, original custody and time continuity
+      - name: Independently verify native commissioning, paid custody and time continuity
         run: python tools/verify_native_parking_transport.py --directory addon/build/city-parking-native-integration --expected-source "$GITHUB_SHA"
       - name: Preserve native road success or failure evidence
         if: always()
@@ -61,6 +61,7 @@ jobs:
             addon/build/city-parking-native-integration/logs/
             addon/build/city-parking-native-integration/crash-reports/
             addon/build/city-parking-native-integration/original-native-owners/
+            addon/build/city-parking-native-integration/commission-native-owners/
             addon/build/city-parking-native-integration/world/data/
             addon/build/city-parking-native-integration/world/playerdata/
             addon/build/city-parking-native-integration/world/level.dat

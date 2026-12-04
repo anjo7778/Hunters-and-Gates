@@ -54,8 +54,8 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_green_street_only_leaf_cannot_omit_paid_parking_or_independent_receipts(self):
         name = "native-city-smoke / native-street-navigation"
-        paid = ("Exercise paid native parking and original parcel custody across two server processes",
-                "Independently verify paid native parking, original custody and time continuity")
+        paid = ("Exercise native parking interruption recovery, paid travel and original parcel custody",
+                "Independently verify native commissioning, paid custody and time continuity")
         self.assertEqual(len(REQUIRED), 23)
         self.assertTrue(all(step in REQUIRED[name] for step in paid))
         for omitted in paid:

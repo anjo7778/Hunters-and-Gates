@@ -271,10 +271,12 @@ class NativeParkingVerifierTest(unittest.TestCase):
             (directory/"world/level.dat").write_bytes(b"original native level")
             reports[1]["level_file_sha256"] = proof.digest(directory/"world/level.dat")
             (directory/"city-parking-source.json").write_text(json.dumps(manifest))
+            (directory/"city-parking-native.marker").write_text(manifest["run_id"]+"\n")
             (directory/"city-parking-fresh.json").write_text(json.dumps(reports[0]))
             reports[1]["report_sha256"] = proof.digest(directory/"city-parking-fresh.json")
             (directory/"city-parking-fresh-stopped.json").write_text(json.dumps(reports[1]))
-            with patch.object(proof, "source_manifest", return_value=deepcopy(manifest)):
+            with patch.object(proof, "source_manifest", return_value=deepcopy(manifest)), \
+                    patch.object(proof.commissioning, "verify_files", return_value={}):
                 proof.prepare(directory, source, "reopen", proof.PROFILE)
             for relative, checksum in {**reports[1]["owners_sha256"], "level.dat": reports[1]["level_file_sha256"]}.items():
                 self.assertEqual(proof.digest(directory/"original-native-owners"/relative), checksum)
@@ -284,7 +286,8 @@ class NativeParkingVerifierTest(unittest.TestCase):
             for relative in (*reports[1]["owners_sha256"], "level.dat"):
                 with self.subTest(owner=relative):
                     path=directory/"world"/relative; original=path.read_bytes(); path.write_bytes(b"changed")
-                    with patch.object(proof, "source_manifest", return_value=deepcopy(manifest)), self.assertRaises(ValueError):
+                    with patch.object(proof, "source_manifest", return_value=deepcopy(manifest)), \
+                            patch.object(proof.commissioning, "verify_files", return_value={}), self.assertRaises(ValueError):
                         proof.prepare(directory, source, "reopen", proof.PROFILE)
                     path.write_bytes(original)
 
@@ -297,6 +300,7 @@ class NativeParkingVerifierTest(unittest.TestCase):
         self.assertEqual(dependencies["automobility"]["versionRange"], "[0.5.0.b]")
         self.assertEqual(dependencies["hunter_society"]["versionRange"], "[0.17.0.14]")
         self.assertTrue(all(row["side"]=="SERVER" and row["type"]=="required" for row in dependencies.values()))
+        self.assertEqual(metadata["mixins"], [{"config": "huntersgates.city-parking-test.cuts.mixins.json"}])
         old=root/"addon/src/cityRoadTest/resources/data/huntersgates_city_road_test/cityworld/world_settings/native_roads.json"
         new=resource/"data/huntersgates_city_parking_test/cityworld/world_settings/native_parking.json"
         self.assertEqual(json.loads(old.read_text()), json.loads(new.read_text()))

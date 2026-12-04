@@ -32,19 +32,51 @@ python tools/run_native_parking_transport.py --source "$GITHUB_SHA" --run-label 
 python tools/verify_native_parking_transport.py --directory addon/build/city-parking-native-paid-proof --expected-source "$GITHUB_SHA"
 ```
 
-The host invokes `runCityParkingNative` and `runCityParkingNativeReopen` in
-separate Gradle invocations and dedicated-server JVMs. It retains every process
-log and exit status and stops immediately when a process or native receipt
-fails. A successful process exit alone is insufficient: fresh must report all
-required checks and reach the actual `ServerStoppedEvent` before reopen can
-start. Reopen preparation hashes the original saved owners and `level.dat` and
-retains their original bytes before allowing the second launch. A previous
-world, report or run marker cannot be overwritten; choose a new run label.
+The host uses four separate Gradle invocations and dedicated-server JVMs on the
+same original world, with no file rollback or replacement generation:
+
+| Task | Actual boundary | Required outcome |
+| --- | --- | --- |
+| `runCityParkingPreparedCut` | Original infrastructure PREPARED is durable; CityLife is unchanged | Native `Runtime.halt(86)` |
+| `runCityParkingEconomicsCut` | Original CityLife economics are durable; infrastructure is still PREPARED | Native `Runtime.halt(87)` |
+| `runCityParkingNative` | Original startup recovery commits the same authorized manifest, then the full paid proof runs | All fresh checks and actual `ServerStoppedEvent` |
+| `runCityParkingNativeReopen` | The same normally stopped paid world reopens | All reopen checks and actual `ServerStoppedEvent` |
+
+The two intended native cuts surface as Gradle exit 1. A generic failed process
+never qualifies: the host requires the exact full source/run/session/PID/manifest
+halt marker, the receipt SHA, Gradle's actual child exit 86 or 87, original
+retained native owner files and the exact chained prior receipt. A normal
+`ServerStoppedEvent` cannot substitute for either abrupt cut. Failed, timed-out,
+reordered or missing processes stop the host without replacing their evidence.
+
+Only the explicit `recovered` commissioning phase can use existing infrastructure
+in paid-fresh. Its handoff verifies the original saved actor, reviewed endpoints,
+49 generated chunks, durable original economic payload and committed native
+owner before ordinary ticks or funding. It then retains every original paid
+fresh assertion. Fresh must complete and stop normally before ordinary reopen;
+preparation hashes the actual saved owners and `level.dat` and retains their
+original bytes. A previous world, report or run marker cannot be overwritten;
+choose a new run label.
 
 The exact profile is
 `pack-cities-transport-society-city-provider-preview-no-tacz`. Legacy provider,
 minimal pack, absent Society, omitted cities/transport and every candidate
 profile are rejected before the world is prepared.
+
+The cut observers are a required mixin only in the `cityParkingTest` mod. They
+observe successful returns from the existing durability methods and the head of
+the existing recovery method, without cancelling or replacing production work.
+The frozen source manifest requires both actual compiled helper/mixin classes
+and the test-only mixin resource. The production mod has no cut helper linkage.
+
+The independent verifier reads the retained original Society NBT byte-array
+payload, derives the authorized two-PARKING-property public bootstrap and
+requires unrelated original CityLife fields to remain unchanged. It decodes the
+native infrastructure NBT and recomputes the provider identity, measured
+pedestrian/berth endpoint fingerprints and complete frozen manifest. Only the
+original COMMITTED byte may change in that native owner between the actual
+PREPARED and recovered snapshots. Property ownership, exact per-country public
+funds and initial capital must match the original actor-authorized endpoints.
 
 ## Original endpoints and native paid journeys
 
@@ -67,7 +99,7 @@ queries must not load chunks or add tickets.
 The original player's wallet starts with 1,000 gold. Two actual paid taxi legs
 travel from one endpoint to the other and back, retaining each original ticket,
 vehicle and native entity identity. The evidence records the original fare,
-wallet before/after, actual mounted rider, route references, physical positions,
+wallet before/after, actual mounted rider, path fingerprint, physical positions,
 continuous movement and arrival. Each leg retains its 4,000-observed-tick bound,
 positive travel of at least route distance minus 12 blocks and a strict
 less-than-two-block maximum per-tick step.
@@ -113,7 +145,7 @@ the observed end of the actual reopened process.
 ## Evidence and CI gate
 
 Retain `city-parking-*.json`, `city-parking-native.marker`, `host-*.log`, native
-logs/crash reports, `original-native-owners/` and the disposable world's original
+logs/crash reports, `commission-native-owners/`, `original-native-owners/` and the disposable world's original
 owner/player files. The independent verifier checks phase reports against their
 actual stopped-report hashes, saved file hashes, exact runtime and compiled
 manifest. The host report contains process exits and measured wall times.
@@ -127,6 +159,6 @@ pending step cannot satisfy acceptance.
 The job's existing 35-minute timeout remains unchanged. The retained original
 road pair on source `60f1a4d` took 4m19s fresh plus 2m26s reopen, totaling 6m45s
 including Gradle startup/generation. That leaves at most 28m15s for new parking
-builds and processes. The full final-source parking wall time still must be
+builds and all four processes. The full final-source parking wall time still must be
 measured; narrower after-start timings or unit tests do not establish that the
 job fits or that the paid native proof passed.

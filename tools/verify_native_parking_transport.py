@@ -1,4 +1,4 @@
-"""Freeze and independently verify two native paid-parking processes.
+"""Freeze and independently verify native commissioning and paid-parking processes.
 
 Receipt tests are checker controls, not generated-world or paid-service evidence.
 The original world, compiled inputs, native owners and process reports are kept.
@@ -16,6 +16,8 @@ import re
 import struct
 import subprocess
 import uuid
+
+import verify_native_parking_commission as commissioning
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = "pack-cities-transport-society-city-provider-preview-no-tacz"
@@ -46,7 +48,10 @@ REQUIRED_COMPILED = {
     "addon/build/classes/java/main/com/huntersandgates/evolution/time/LivingTimeSavedData.class",
     "addon/build/classes/java/cityProvider/com/huntersandgates/cityprovider/CityWorldProvider.class",
     "addon/build/classes/java/cityParkingTest/com/huntersandgates/test/city/NativeParkingTransportProof.class",
+    "addon/build/classes/java/cityParkingTest/com/huntersandgates/test/city/NativeParkingCommissionCutProbe.class",
+    "addon/build/classes/java/cityParkingTest/com/huntersandgates/test/city/mixin/NativeParkingCommissionCutMixin.class",
     "addon/build/resources/cityParkingTest/META-INF/neoforge.mods.toml",
+    "addon/build/resources/cityParkingTest/huntersgates.city-parking-test.cuts.mixins.json",
     "addon/build/resources/cityParkingTest/data/huntersgates_city_parking_test/worldgen/world_preset/native_parking.json",
 }
 
@@ -122,7 +127,8 @@ def source_manifest(source: str, profile: str) -> dict:
         inventories.append(inventory)
     inputs = [ROOT / p for p in ("addon/build.gradle", "addon/gradle.properties", "pack.lock.json",
               "addon/dependencies.lock.json", "addon/modern-city-dependencies.lock.json",
-              "tools/verify_native_parking_transport.py", "tools/run_native_parking_transport.py")]
+              "tools/verify_native_parking_transport.py", "tools/verify_native_parking_commission.py",
+              "tools/run_native_parking_transport.py")]
     for name in SOURCE_SETS:
         inputs.extend(p for p in (ROOT / "addon/src" / name).rglob("*") if p.is_file())
     return {"schema": 1, "source_commit": source, "source_tree": tree, "runtime_profile": profile,
@@ -152,11 +158,11 @@ def world_file(directory: Path, name: str) -> Path:
 
 def prepare(directory: Path, source: str, phase: str, profile: str) -> None:
     directory = proof_directory(directory)
-    require(phase in ("fresh", "reopen"), "Unknown native parking phase")
+    require(phase in ("prepared", "economics", "recovered", "reopen"), "Unknown native parking preparation phase")
     manifest = source_manifest(source, profile)
-    if phase == "fresh":
+    if phase == "prepared":
         require(not any((directory / name).exists() for name in ("world", "city-parking-native.marker",
-                "city-parking-source.json", "city-parking-fresh.json", "city-parking-reopen.json")),
+                "city-parking-source.json", "city-parking-fresh.json", "city-parking-reopen.json", *commissioning.FILES.values())),
                 "Preserve the previous paid world/evidence and select a new run label")
         directory.mkdir(parents=True, exist_ok=True)
         manifest["run_id"] = str(uuid.uuid4())
@@ -178,8 +184,18 @@ def prepare(directory: Path, source: str, phase: str, profile: str) -> None:
         saved = read(directory / "city-parking-source.json")
         manifest["run_id"] = saved.get("run_id")
         require(saved == manifest, "Source, classes or native runtime changed between paid processes")
+        require(identity(saved.get("run_id")) and (directory/"city-parking-native.marker").read_text().strip() == saved["run_id"],
+                "Original native commissioning world marker changed")
+        if phase in ("economics", "recovered"):
+            prior = "prepared" if phase == "economics" else "economics"
+            commissioning.verify_files(directory, source, through=prior, live_boundary=True)
+            require(not any((directory/name).exists() for name in (commissioning.FILES[phase], "city-parking-fresh-stopped.json",
+                    "city-parking-reopen.json", "city-parking-reopen-stopped.json")),
+                    "Cut recovery cannot replace later evidence or treat a normal stopped run as an interruption")
+            return
         fresh = read(directory / "city-parking-fresh.json")
         stopped = read(directory / "city-parking-fresh-stopped.json")
+        commissioning.verify_files(directory, source, fresh=fresh)
         for value in (fresh, stopped):
             require(value.get("status") == "passed" and value.get("source") == source
                     and value.get("phase") == "fresh" and value.get("run_id") == saved["run_id"],
@@ -482,7 +498,7 @@ def validate(manifest: dict, fresh: dict, fresh_stop: dict, reopen: dict, reopen
     return errors
 
 
-def verify_files(directory: Path, source: str) -> dict:
+def verify_files(directory: Path, source: str, require_host_passed: bool = True) -> dict:
     manifest = read(directory / "city-parking-source.json")
     reports = [read(directory / f"city-parking-{name}.json") for name in ("fresh", "fresh-stopped", "reopen", "reopen-stopped")]
     errors = validate(manifest, *reports, source,
@@ -490,14 +506,16 @@ def verify_files(directory: Path, source: str) -> dict:
     try:
         current = source_manifest(source, PROFILE); current["run_id"] = manifest.get("run_id")
         require(current == manifest, "Source/classes/runtime changed during the native paid proof")
+        commissioning.verify_files(directory, source, fresh=reports[0], reopen=reports[2])
+        commissioning.verify_host(directory, source, reports[0], reports[2], require_passed=require_host_passed)
         for phase, stop, folder in (("fresh", reports[1], "original-native-owners"), ("reopen", reports[3], "world")):
             for name, checksum in {**stop["owners_sha256"], "level.dat": stop["level_file_sha256"]}.items():
                 require(digest(directory / folder / name) == checksum, phase + " original native file differs: " + name)
-    except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as failure:
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as failure:
         errors.append(str(failure))
     return {"schema": 1, "status": "blocked" if errors else "passed", "source": source,
             "run_id": manifest.get("run_id"), "errors": errors,
-            "scope": "original generated ParkingLot endpoints, native paid taxi and parcel custody across two real server processes"}
+            "scope": "original native commissioning across two abrupt cuts, committed paid taxi/freight and strict stopped-world reopen"}
 
 
 def main() -> None:
@@ -505,7 +523,7 @@ def main() -> None:
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--expected-source", required=True)
     parser.add_argument("--runtime-profile", default=PROFILE)
-    parser.add_argument("--prepare", choices=("fresh", "reopen"))
+    parser.add_argument("--prepare", choices=("prepared", "economics", "recovered", "reopen"))
     args = parser.parse_args()
     if args.prepare:
         prepare(args.directory, args.expected_source, args.prepare, args.runtime_profile)

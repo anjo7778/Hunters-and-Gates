@@ -155,6 +155,8 @@ def providerFiles = providerPins.collect { pin -> cityTerrainCandidate != null &
 def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
 if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid isolated city preview run label.')
 def cityPreviewDirectory = 'city-provider-preview' + (cityPreviewRun ? '-' + cityPreviewRun : '')
+def cityParkingProfiles = [prepared: 'CityParkingPreparedCut', economics: 'CityParkingEconomicsCut',
+                           recovered: 'CityParkingNative', reopen: 'CityParkingNativeReopen']
 
 if (cityProviderPreviewEnabled) runtimeMods = runtimeMods.findAll { it.projectID != 269024 }
 
@@ -369,8 +371,8 @@ neoForge {
                 systemProperty 'huntersgates.cityRoadNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             }
         }
-        ['fresh', 'reopen'].each { phase ->
-            register(phase == 'fresh' ? 'cityParkingNative' : 'cityParkingNativeReopen') {
+        cityParkingProfiles.each { phase, suffix ->
+            register(suffix.uncapitalize()) {
                 server()
                 sourceSet = sourceSets.cityParkingTest
                 loadedMods = [mods.huntersgates, mods.huntersgates_city_parking_test]
@@ -378,7 +380,8 @@ neoForge {
                 jvmArgument '-Xms512m'
                 jvmArgument '-Xmx4096m'
                 gameDirectory = layout.buildDirectory.dir('city-parking-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
-                systemProperty 'huntersgates.cityParkingNativePhase', phase
+                systemProperty 'huntersgates.cityParkingNativePhase', phase == 'reopen' ? 'reopen' : 'fresh'
+                systemProperty 'huntersgates.cityParkingCommissionPhase', phase == 'reopen' ? 'none' : phase
                 systemProperty 'huntersgates.cityParkingNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             }
         }
@@ -1372,8 +1375,8 @@ tasks.named('runCityProviderNative').configure { dependsOn prepareCityProviderNa
 
 // Independent paid endpoint proof. The original street component retains its
 // own source set, bounds, fixtures and run profiles unchanged.
-['fresh', 'reopen'].each { phase ->
-    def prepare = tasks.register(phase == 'fresh' ? 'prepareCityParkingNative' : 'prepareCityParkingNativeReopen', Exec) {
+cityParkingProfiles.each { phase, suffix ->
+    def prepare = tasks.register('prepare' + suffix, Exec) {
         dependsOn tasks.named('classes'), tasks.named('cityProviderClasses'), tasks.named('cityParkingTestClasses'), wukongRuntimeJar
         doFirst {
             if (!fullPackRuntime || !cityRuntime || !transportRuntime || withoutSociety || !cityProviderPreviewEnabled
@@ -1386,7 +1389,7 @@ tasks.named('runCityProviderNative').configure { dependsOn prepareCityProviderNa
                     '--expected-source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
         }
     }
-    tasks.named(phase == 'fresh' ? 'runCityParkingNative' : 'runCityParkingNativeReopen').configure { dependsOn prepare }
+    tasks.named('run' + suffix).configure { dependsOn prepare }
 }
 
 def prepareCityTerrainNative = tasks.register('prepareCityTerrainNative') {

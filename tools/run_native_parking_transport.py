@@ -1,4 +1,4 @@
-"""Run a fresh paid-native world and its strict reopen in two dedicated JVMs.
+"""Run native commissioning cuts, recovered paid travel and strict reopen.
 
 This host only launches the existing Gradle-owned profiles. It never creates a
 gameplay receipt, edits a native owner or reuses a failed disposable world.
@@ -16,6 +16,10 @@ import time
 import uuid
 
 from verify_native_parking_transport import ROOT, digest, exact_source, proof_directory, read, require, verify_files
+import verify_native_parking_commission as commissioning
+
+PROCESSES = (("prepared", ":runCityParkingPreparedCut"), ("economics", ":runCityParkingEconomicsCut"),
+             ("fresh", ":runCityParkingNative"), ("reopen", ":runCityParkingNativeReopen"))
 
 
 def now() -> str:
@@ -63,26 +67,38 @@ def main() -> None:
     directory.mkdir(parents=True)
     host = {"schema": 1, "status": "running", "source": args.source, "source_tree": source_tree,
             "started_utc": now(), "run_label": args.run_label, "processes": [],
-            "scope": "Separate actual dedicated-server paid parking processes; original native owners are retained"}
+            "scope": "Four actual dedicated processes: PREPARED cut, durable economic cut, recovered paid travel and normal stopped-world reopen"}
     report = directory / "city-parking-host.json"; write(report, host)
     environment = dict(os.environ); environment["GITHUB_SHA"] = args.source
     common = [str(args.gradle.resolve()), "--no-daemon", "--console=plain", "--max-workers=2",
               "-PfullPackRuntime=true", "-PcityRuntime=true", "-PtransportRuntime=true", "-PcityProviderPreview=true",
               "-PcityPreviewRun=" + args.run_label]
     try:
-        for phase, task in (("fresh", ":runCityParkingNative"), ("reopen", ":runCityParkingNativeReopen")):
+        for phase, task in PROCESSES:
             require(exact_source(args.source) == source_tree, "Current source tree changed between native paid processes")
             print(f"{phase}: launching exact native paid parking profile; retaining the original world", flush=True)
             row = {"phase": phase, **launch(common + [task], environment, directory / ("host-" + phase + ".log"), 1200)}
             host["processes"].append(row); write(report, host)
-            require(row["exit_code"] == 0 and not row["timed_out"], phase + " Gradle/native process did not finish successfully")
-            native = read(directory / ("city-parking-" + phase + ".json"))
-            stopped = read(directory / ("city-parking-" + phase + "-stopped.json"))
-            require(native.get("status") == stopped.get("status") == "passed", phase + " actual native run/stop did not pass")
+            if phase in commissioning.CUT_CODES:
+                native_file = directory/commissioning.FILES[phase]
+                native = read(native_file)
+                commissioning.verify_cut_log(directory/("host-"+phase+".log"), phase, native, digest(native_file),
+                                             row["exit_code"], row["timed_out"])
+                commissioning.verify_files(directory, args.source, through=phase, live_boundary=True)
+                require(not (directory/"city-parking-fresh-stopped.json").exists(),
+                        "An actual abrupt commissioning cut must not run normal ServerStopped hooks")
+                row["native_receipt_sha256"] = digest(native_file)
+            else:
+                require(row["exit_code"] == 0 and not row["timed_out"], phase + " Gradle/native process did not finish successfully")
+                native = read(directory / ("city-parking-" + phase + ".json"))
+                stopped = read(directory / ("city-parking-" + phase + "-stopped.json"))
+                require(native.get("status") == stopped.get("status") == "passed", phase + " actual native run/stop did not pass")
+                row["stopped_report_sha256"] = digest(directory / ("city-parking-" + phase + "-stopped.json"))
             row["native_process_id"] = native.get("process_id"); row["native_session"] = native.get("session")
-            row["run_id"] = native.get("run_id"); row["stopped_report_sha256"] = digest(directory / ("city-parking-" + phase + "-stopped.json"))
+            row["run_id"] = native.get("run_id")
             write(report, host)
-        result = verify_files(directory, args.source)
+        host["status"] = "verifying"; write(report, host)
+        result = verify_files(directory, args.source, require_host_passed=False)
         write(directory / "city-parking-verified.json", result)
         require(result["status"] == "passed", "; ".join(result["errors"]))
         host["status"] = "passed"

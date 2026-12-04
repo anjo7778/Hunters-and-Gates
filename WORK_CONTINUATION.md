@@ -1,4 +1,42 @@
-# Current Phase 4 target: 0.6.0-alpha.3
+# System integration source reconciliation — development candidate
+
+The isolated system candidate now includes the exact destruction source
+`c0f6bb774800a52933dbfd9d45f1d100bf6057ae` and Phase 8 regional telemetry source
+`f49cb27f7e9034f4ee98e74bccb6a3a35bab2a1d` on the shared stability/provider base
+`100bd62f18ad650cd474b25cd9f9e380058ffe05`. Their original histories and evidence
+remain source-specific. Existing pack pins and the candidate version remain
+unchanged. This record is not native combined acceptance, release or activation.
+Read `docs/SYSTEM_INTEGRATION_STABILITY.md` for the remaining gates.
+
+The following records retain each earlier branch's own scope and results.
+
+# Historical source: Phase 8 simulation baseline
+
+The user authorized starting Phase 8. Work is isolated on
+`feature/phase8-simulation-baseline`, based on released main
+`e0acb790c8fb7a35e0bcaa21a1b3b491ce120b28`.
+Read [`docs/PHASE8_SIMULATION_BASELINE.md`](docs/PHASE8_SIMULATION_BASELINE.md)
+for the scope, measurement boundaries, verification and remaining work.
+The candidate version is `0.5.0-alpha.8-phase8.1`; the managed release pin is
+unchanged. Preserve the ongoing Phase 6/7 and other development branches.
+No Phase 8 final integration or release acceptance is implied by this kickoff.
+
+The first slice is implemented and locally verified. Tested source
+`93a455549c2c7ab4d65bd42c6720aefe61fbfe19` passed the build/compilation,
+433 unit cases, 454 native cases and 291 native cases with optional Society
+absent. The source-bound population report is measured. Use
+`/huntersimulation status` to inspect bounded regional metrics as world owner
+or administrator in the development candidate. See the baseline document for
+the separate Python receipts and measurement limits.
+
+Next: profile larger population tiers and the synchronous native daily pass;
+prove injured-health continuity and real save/reopen; then coordinate the
+shared simulation interfaces with the other development lanes. Final hosted,
+rendered, integration and deployment gates remain separate. Keep the original
+results; do not turn this initial measured cohort into a world-scale claim.
+
+
+# Historical Phase 4 target: 0.6.0-alpha.3
 
 Alpha.2 is already reserved for the independent Phase 6 release qualification at
 6dbf81451f1718f97d61b16cbbeba03a386e5f7d. Preserve that branch/tag and published

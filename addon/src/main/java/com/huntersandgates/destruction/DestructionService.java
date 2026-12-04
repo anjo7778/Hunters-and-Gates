@@ -2,11 +2,11 @@ package com.huntersandgates.destruction;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.monster.MonsterGuardEntity;
 import com.huntersandgates.tournament.TournamentService;
 import com.mojang.logging.LogUtils;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.List;
@@ -104,7 +104,7 @@ public final class DestructionService {
         var saved=storage.get(factory,DestructionSavedData.NAME);
         if(saved==null) {
             var root=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
-            if(!Files.notExists(root.resolve("data").resolve(DestructionSavedData.NAME+".dat"))) {
+            if(SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"),DestructionSavedData.NAME)) {
                 saved=DestructionSavedData.unreadable();LogUtils.getLogger().error("Hunters & Gates preserved unreadable destruction checkpoint.");
             }else {
                 saved=new DestructionSavedData(server.overworld().getSeed());

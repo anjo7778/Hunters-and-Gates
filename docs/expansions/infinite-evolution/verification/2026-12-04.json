@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-12-04",
+  "status": "local_checkpoint_qualified",
+  "scope": "Isolated implementation checkpoint. Offline gameplay integration and the complete expansion remain unfinished. No merge, release or installation.",
+  "native_and_unit_source": "e5229eec8f62ccbe9eff02330f6b8209c2853abe",
+  "audit_source": "4f0e96e15b77986edfdf8347220fb8bf753ff4bd",
+  "intervening_changes": [
+    "tools/verify_offline_calendar_restart.py",
+    "tests/test_offline_calendar_restart_evidence.py"
+  ],
+  "native_java_build_workflow_assets_and_runtime_pins_unchanged": true,
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "unit": {
+    "cases": 262,
+    "suites": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "batch_child_jvms": 15,
+    "batch_interruption_barriers": 5
+  },
+  "native": {
+    "cases": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xml_sha256": "199c39c5336f658c16a1131b91f34d7d3a86c5e3401732b879f473e05d15e806"
+  },
+  "native_authority_source": {
+    "cases": 1,
+    "status": "passed",
+    "earned_authority": "NONE",
+    "post_attunement_trials_pending": true,
+    "controlled_prerequisites": true,
+    "xml_sha256": "bf9320831e63aeb05ef11108a1749f8fdc729feeb8ff098c03434da2aceb5284",
+    "evidence_sha256": "29014bd20f58d04edcaed5bd93e93889bd575de979ea3a198cd9803dae6a521b"
+  },
+  "audit": {
+    "status": "passed",
+    "source_mode": "exact_committed",
+    "operating_system": "Linux",
+    "file_store": "ext4",
+    "java": "21.0.13.1",
+    "manifest": {
+      "sha256": "dbc1680ec78246d333eab4a230cff4b9031866a2770f9761d058e14ebd92ff35",
+      "source_files": 3002,
+      "compiled_files": 4884,
+      "native_jars": 11
+    },
+    "native_clean_stops": 4,
+    "abrupt_verified_seals": 1,
+    "processes": [
+      {
+        "stage": "capture",
+        "pid": 34,
+        "exit": 0,
+        "timed_out": false,
+        "wall_seconds": 35.886
+      },
+      {
+        "stage": "seal-crash",
+        "pid": 109,
+        "exit": 86,
+        "timed_out": false,
+        "wall_seconds": 33.754
+      },
+      {
+        "stage": "resume",
+        "pid": 178,
+        "exit": 0,
+        "timed_out": false,
+        "wall_seconds": 39.255
+      },
+      {
+        "stage": "disable",
+        "pid": 250,
+        "exit": 0,
+        "timed_out": false,
+        "wall_seconds": 32.75
+      },
+      {
+        "stage": "blocked",
+        "pid": 323,
+        "exit": 0,
+        "timed_out": false,
+        "wall_seconds": 33.394
+      }
+    ],
+    "qualification_sha256": "b495fd7a36d80011c0879bd08300027d551871e5d19aabe7e67e56b1aeadbf61"
+  },
+  "evidence_rejection_controls": {
+    "passed": 22,
+    "failed": 0,
+    "checkpoint": 5,
+    "native_authority": 4,
+    "native_restart": 13
+  },
+  "hosted_workflow": {
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47423659409",
+    "last_observed_status": "queued",
+    "windows_qualification": "pending"
+  },
+  "selected_durations_minutes": {
+    "daylight": 60,
+    "night": 35,
+    "sunrise": 5,
+    "sunset": 5,
+    "total": 105
+  },
+  "offline_gameplay_enabled": false,
+  "not_qualified": [
+    "Windows execution",
+    "Host power loss",
+    "Interruption during final native shutdown saves",
+    "Production multi-domain offline gameplay",
+    "Rendered acceptance",
+    "Combined physical city and transport profile",
+    "Complete 25-group expansion"
+  ]
+}

@@ -11,6 +11,12 @@ adding it to the live pack yet. Managed-pack pins, installed worlds and main are
 unchanged. New per-world options start disabled. The [design preset](defaults.json)
 is still a design snapshot; it is never silently imported into a live world.
 
+The [latest qualified checkpoint](#qualification-follow-up-2026-12-04) passed
+262 affected unit cases, all 27 required native checkpoint cases, the independent
+native fragment-acquisition case, and five ordinary dedicated audit lifecycle
+processes on Linux. Offline gameplay integration and the complete 25-group
+expansion remain unfinished. Windows qualification is still pending.
+
 ## First source checkpoint
 
 | Component | Implemented behavior | Remaining acceptance |
@@ -218,7 +224,7 @@ and verifies that a deliberately corrupt disposable audit stays read-only.
 Observers surround the registered production events; they never invoke those
 callbacks themselves. Original `level.dat`, compressed audit NBT, process IDs,
 source/class/runtime hashes and logs are retained. The independent verifier
-redecodes the original bytes; twelve negative controls cover forged or missing
+redecodes the original bytes; thirteen negative controls cover forged or missing
 evidence, including rewritten summaries around altered native world metadata.
 
 The workflow runs this sequence on Linux and Windows, with the same original
@@ -242,3 +248,86 @@ adapter as evidence for Society, hunters, guilds, economy, transport or protecte
 campaign availability. The full 25-group expansion and rendered acceptance remain
 tracked above. Neither these components nor the audit command make it offline
 playable, merged, released or installed in the live pack.
+
+## Qualification follow-up (2026-12-04)
+
+The final native and affected-unit run used clean source
+[`e5229eec8f62ccbe9eff02330f6b8209c2853abe`](https://github.com/anjo7778/Hunters-and-Gates/commit/e5229eec8f62ccbe9eff02330f6b8209c2853abe).
+The ordinary dedicated audit sequence used clean source
+[`4f0e96e15b77986edfdf8347220fb8bf753ff4bd`](https://github.com/anjo7778/Hunters-and-Gates/commit/4f0e96e15b77986edfdf8347220fb8bf753ff4bd).
+The only intervening changes were to the Python restart verifier and its
+rejection controls: they now require the actual pinned SLHS/SLR filenames and
+SHA-256 values. Java sources, build settings, workflow, assets and runtime pins
+are identical between those two commits. Results remain attributed to their
+actual execution source in the [verification receipt](verification/2026-12-04.json).
+
+| Gate | Local result | Scope |
+| --- | --- | --- |
+| Affected JUnit suites | 262 cases in 44 suites; zero failures, errors or skips | Includes every required offline suite and the three actual pinned-bytecode compatibility controls |
+| Batch process recovery | 15 separate JVMs across five interruption barriers; passed | Generic original-file owners, plus separately qualified native ecology codec/kernel connection cases; no live gameplay backend claim |
+| Original native checkpoint | 27/27 cases passed; zero failures or skips | Original required damage, casualty, guild, witness, payment, domain, clock and serialization assertions retained |
+| Independent native Authority source | 1/1 case passed, original evidence verifier passed | Original God encounter, fragment drop, NPC custody and attunement; earned Authority remains NONE and later trials remain pending |
+| Dedicated audit lifecycle | 5/5 processes passed, host and independent original-byte verifiers passed | Linux, ext4, Java 21.0.13.1; four completed normal stops and one abrupt verified seal |
+| Evidence rejection controls | 22/22 passed | Five checkpoint, four independent-source and thirteen restart-verifier controls |
+| Hosted Linux/Windows workflow | Queued at last check | [Run 47423659409](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47423659409); no hosted or Windows pass is claimed |
+
+The native profile remains `pack-no-cities-no-transport-society-no-tacz`.
+Rendered acceptance and combined physical city/transport acceptance are separate
+gates. The dedicated audit manifest checked 3,002 source files, 4,884 compiled
+files and 11 pinned runtime JARs before each process.
+
+### Native failures resolved
+
+Two independent native Society checks were erasing an admitted faction pair's
+targets. The identity-restoration handler and tactical movement manager now
+exempt only the currently valid live pair. The checked compatibility seam
+requires the pinned handler's original owner, signature, two-call shape and
+current-target read, and refuses a changed native shape. The original identity,
+ally, story, canonical, withdrawal, target, damage and resource protections still
+run. The real native AI now produces the lethal hit and the original permanent
+death, guild removal and witness consequences pass their save/load checks.
+
+A confirmed native casualty now refreshes its existing civic license in the
+**actual current native cycle**, even if the daily observer already saw that
+person alive. The observer requires the exact native owner and profile, original
+permanent DEAD status, an existing nonplayer citizen/license and a non-stale
+observation. Repeated confirmation changes neither state nor dirty status.
+Deferred death observations retain the original event and reject its final
+cancelled state before adding civic death or killing evidence. The test does not
+advance a fictitious civic day to obtain a deceased license.
+
+The physical comparison uses the same native one-tick defensive recovery
+precondition for both synchronous damage samples. Payment observers attach to
+the new session after the prior cast session is retired. The mock connection
+recognizes only the actual synthetic hidden vanilla callback from its verified
+nest host. Positive health loss, damage ratios, payment and domain assertions,
+original timeouts and native gameplay handlers were preserved.
+
+An ordinary GameTest rerun also exposed an invalid fixture pairing: its loader
+created a new primary clock at native time 57 while retaining an older saved
+ecology anchor at 1242. The production clock correctly refused that rollback.
+`-PfreshGameTestWorld=true` now retains the entire previous disposable world and
+starts a fresh one for this checkpoint. The actual dedicated restart harness
+continues to reopen the same original world. No production clock protection was
+weakened.
+
+### Actual dedicated restart sequence
+
+1. **Capture:** untouched startup creates no audit file; the actual owner enable
+   command starts future capture, and normal shutdown writes departure one.
+2. **Seal and interrupt:** production startup seals the first return and excludes
+   all absence; the process then exits through `Runtime.halt(86)` without stop
+   callbacks.
+3. **Resume:** a new JVM reuses the original sealed receipt byte-for-byte; its
+   subsequent completed shutdown writes a distinct second departure.
+4. **Disable:** the actual owner command disables future capture while preserving
+   the second sealed receipt through shutdown.
+5. **Blocked:** deliberately corrupt bytes in this disposable audit file block
+   startup accounting and owner writes, and remain unchanged after shutdown.
+
+The selected 60/35/5/5 durations stayed intact, and the untouched clock remained
+disabled with no adopted epoch. The retained original `level.dat` content and
+native clocks were verified; only the permitted native `LastPlayed` timestamp
+could change on reopen. These results establish the disabled-policy audit and
+process-interruption scope described above. They do not activate gameplay,
+establish host power-loss durability or complete the remaining expansion.

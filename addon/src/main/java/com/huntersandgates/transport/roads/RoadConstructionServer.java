@@ -119,6 +119,12 @@ public final class RoadConstructionServer {
         return NativeProviderStreetObservation.observe(level, start, end, halfWidth);
     }
 
+    /** Current loaded evidence for a connected corridor. Not a construction receipt. */
+    public static Optional<NativeProviderStreetObservation.CorridorObservation> observeNativeCorridor(
+            ServerLevel level, List<Point> corners, int halfWidth) {
+        return NativeProviderStreetObservation.observeCorridor(level, corners, halfWidth);
+    }
+
     public static boolean traversableLoaded(ServerLevel level, int x, int z) {
         CountryServer.requireThread(level.getServer()); var active = ACTIVE.get(level); if (active == null) return false;
         var column = active.plan.surface(x, z); if (column.isEmpty() || column.get().shoulder()) return false;

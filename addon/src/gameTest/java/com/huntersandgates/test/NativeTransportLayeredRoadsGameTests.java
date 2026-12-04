@@ -4,6 +4,7 @@ import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstruction;
 import com.huntersandgates.transport.roads.NativeProviderStreetObservation;
 import com.huntersandgates.transport.roads.NativeStreetStrip;
+import com.huntersandgates.transport.roads.NativeStreetCorridor;
 import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.roads.RoadSurfacePalette;
@@ -86,7 +87,19 @@ public final class NativeTransportLayeredRoadsGameTests {
             var measured=NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY());
             h.assertTrue(measured.reason()==NativeStreetStrip.Reason.CLEAR
                     && measured.surface16()==Math.round(column.surfaceY()*16),"Native street observation uses actual asphalt collision elevation");
+            var corners=List.of(new NativeStreetStrip.Point(x-4,z),new NativeStreetStrip.Point(x,z),new NativeStreetStrip.Point(x+4,z));
+            NativeStreetStrip.Reader reader=(xx,zz)->{
+                var c=scene.plan.surface(xx,zz).orElseThrow();
+                return NativeProviderStreetObservation.inspectColumn(scene.level.getChunkSource().getChunkNow(xx>>4,zz>>4),xx,zz,c.floorY());
+            };
+            var connected=NativeStreetCorridor.inspect(corners,1,reader);
+            h.assertTrue(connected.clear()&&connected.distance()==8&&connected.centerline().size()==9,
+                    "Both connected segments expose a continuous measured native asphalt profile");
             scene.set(top,Blocks.CHEST.defaultBlockState());
+            var interrupted=NativeStreetCorridor.inspect(corners,1,reader);
+            h.assertTrue(!interrupted.clear()&&interrupted.failure().reason()==NativeStreetStrip.Reason.OBSTRUCTED
+                    &&interrupted.centerline().isEmpty()&&interrupted.footprint().isEmpty(),
+                    "A real obstruction invalidates the whole corridor, not just a partial route");
             h.assertTrue(NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY()).reason()==NativeStreetStrip.Reason.OBSTRUCTED,
                     "Native provider street inspection does not accept an inventory obstruction");
             for(int n=0;n<3;n++)h.assertTrue(!AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3)&&scene.level.getBlockState(top).is(Blocks.CHEST),"Observing an actual inventory obstacle denies traffic without repairing/removing it");
@@ -94,9 +107,13 @@ public final class NativeTransportLayeredRoadsGameTests {
             h.assertTrue(!AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3)&&scene.level.getBlockState(floor).isAir(),"Missing native asphalt denies traffic and remains missing");
             h.assertTrue(NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY()).reason()==NativeStreetStrip.Reason.NO_PAVEMENT,
                     "Native provider street inspection does not repair or accept missing pavement");
+            h.assertTrue(NativeStreetCorridor.inspect(corners,1,reader).failure().reason()==NativeStreetStrip.Reason.NO_PAVEMENT,
+                    "A missing original asphalt column also invalidates the connected corridor");
             scene.set(floor,beforeFloor);
             h.assertTrue(NativeProviderStreetObservation.inspectColumn(loaded,x,z,column.floorY()).equals(measured),
                     "Only exact physical restoration restores the original observation");
+            h.assertTrue(NativeStreetCorridor.inspect(corners,1,reader).equals(connected),
+                    "The complete measured corridor returns only after exact physical restoration");
             h.assertTrue(AutomobilityAdapter.clearRoad(scene.level,scene.plan,point,2.5,3),"Only restoring the exact native fixture block restores valid drive clearance");h.succeed();
         }finally{scene.close();}
     }

@@ -6,6 +6,7 @@ import com.huntersandgates.worldgen.provider.CityGenerationProvider;
 import com.huntersandgates.worldgen.provider.CityProviderBinding;
 import com.huntersandgates.worldgen.provider.CityProviderServer;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -24,7 +25,28 @@ public final class NativeProviderStreetObservation {
     private NativeProviderStreetObservation() {}
     public record Observation(CityProviderBinding provider, Point start, Point end, int halfWidth, Result evidence) {}
 
+    public record CorridorObservation(CityProviderBinding provider, List<Point> corners,
+                                      int halfWidth, NativeStreetCorridor.Result evidence) {
+        public CorridorObservation { corners=List.copyOf(corners); }
+    }
+    private record BoundReader(CityProviderBinding binding, Reader reader) {}
+
     public static Optional<Observation> observe(ServerLevel level, Point start, Point end, int halfWidth) {
+        return boundReader(level).map(bound -> new Observation(bound.binding(),start,end,halfWidth,
+                NativeStreetStrip.inspect(new NativeStreetStrip.Point(start.x(),start.z()),
+                        new NativeStreetStrip.Point(end.x(),end.z()),halfWidth,bound.reader())));
+    }
+
+    /** All segments share one provider identity and one request-local native lot cache.
+     * The result is still transient evidence, never a commissioned path or ticket. */
+    public static Optional<CorridorObservation> observeCorridor(ServerLevel level, List<Point> corners, int halfWidth) {
+        var frozen=List.copyOf(corners);
+        return boundReader(level).map(bound -> new CorridorObservation(bound.binding(),frozen,halfWidth,
+                NativeStreetCorridor.inspect(frozen.stream().map(at->new NativeStreetStrip.Point(at.x(),at.z())).toList(),
+                        halfWidth,bound.reader())));
+    }
+
+    private static Optional<BoundReader> boundReader(ServerLevel level) {
         CountryServer.requireThread(level.getServer());
         var binding=CityProviderServer.bindingFor(level);
         var selected=CityProviderServer.publishedProvider(level);
@@ -34,8 +56,7 @@ public final class NativeProviderStreetObservation {
         exact.requireSame(new CityProviderBinding(provider.id().toString(),provider.version(),level.getSeed(),
                 level.dimension().location().toString(),provider.configurationHash(level)));
         Map<ChunkPos,Optional<CityGenerationProvider.Lot>> lots=new HashMap<>();
-        var result=NativeStreetStrip.inspect(new NativeStreetStrip.Point(start.x(),start.z()),
-                new NativeStreetStrip.Point(end.x(),end.z()),halfWidth,(x,z)->{
+        Reader reader=(x,z)->{
             var pos=new ChunkPos(x>>4,z>>4);
             var chunk=level.getChunkSource().getChunkNow(pos.x,pos.z);
             if(chunk==null||chunk.getPersistedStatus().isBefore(ChunkStatus.FULL))return Column.unavailable(Reason.UNLOADED);
@@ -43,8 +64,8 @@ public final class NativeProviderStreetObservation {
             if(lot==null||!pos.equals(lot.chunk()))return Column.unavailable(Reason.UNPLANNED);
             if(!lot.road())return Column.unavailable(Reason.NOT_ROAD);
             return inspectColumn(chunk,x,z,lot.streetLevel());
-        });
-        return Optional.of(new Observation(exact,start,end,halfWidth,result));
+        };
+        return Optional.of(new BoundReader(exact,reader));
     }
 
     /** A conservative asphalt-only column observation. No neighbor chunk requests, block edits,

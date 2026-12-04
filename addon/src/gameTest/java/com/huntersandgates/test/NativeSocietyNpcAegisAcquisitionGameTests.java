@@ -992,6 +992,16 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }
             row.put("original_scoped_portal_count",custodyScopedPortalCount);
             row.put("portal_sample_limit",2);row.put("portal_sample",custodyPortalSample.stream().map(this::custodyEntity).toList());
+            var storedExit=instance.exit().orElse(null);
+            row.put("stored_instance_exit_present",storedExit!=null);
+            if(storedExit!=null){
+                long exitChunk=new ChunkPos(storedExit).toLong();
+                row.put("stored_instance_exit_block",List.of(storedExit.getX(),storedExit.getY(),storedExit.getZ()));
+                row.put("stored_instance_exit_chunk",exitChunk);
+                row.put("stored_exit_listed_in_fixture_tickets",tickets.containsKey(exitChunk));
+                row.put("stored_exit_entities_loaded_at_sample",dungeon.areEntitiesLoaded(exitChunk));
+                row.put("stored_exit_entity_ticking_at_sample",dungeon.isPositionEntityTicking(storedExit));
+            }
             row.put("next_chunk_observed_tick",custodyNavigationObservedTick);row.put("navigation_wait",custodyNavigationWait);
             if(custodyNavigationNext!=null){
                 row.put("observed_next_position",coordinates(custodyNavigationNext));

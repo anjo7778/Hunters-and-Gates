@@ -205,7 +205,7 @@
     "observed": "The legacy full profile failed the original final seller-native-gold plus Hunter-marketGold equals 1000 assertion after the funded 20-Gold trade. The same case passed in the full native-modern profile and the 55-case Windows workshop preflight.",
     "evidence_limit": "The original failed case does not retain the final two balances. No conclusion about money creation, loss, amount or ambient native simulation is established.",
     "follow_up": "Enable the existing bounded read-only funds observer for this exact item/role as well as its original Tanker mace target, and include actual balances/cycles in the unchanged failure predicate.",
-    "retained": "The exact 1000 conservation assertion, actual escrow claim, native ownership, combat, wear/break/redraw checks and original 700-tick test bound remain unchanged.",
+    "retained": "The exact 1000 conservation assertion, actual escrow claim, native ownership, combat, wear/break/redraw checks, 700-tick native combat observation limit and 800-tick GameTest timeout remain unchanged.",
     "artifact_retention": {
       "workflow": ".github/workflows/currency-economy.yml",
       "source": "Existing exact bounded single-line funds extractor in modern-world.yml, reused without refactoring that gate.",
@@ -225,8 +225,8 @@
       "size": 582808,
       "sha256": "284c126cfc46eeb40ffd4ab6bfc44b3a26c52bca1cf4029e639ad1126a8dde34"
     },
-    "follow_up": "Add at most six read-only snapshots, including a reserved snapshot before the original bound assertion; identify the existing wait branch and retain the original observation time for already-evaluated portal and chunk facts.",
-    "retained": "All original assertions, source-drop and party identities, authority lookups, movement/collection calls, 4000-tick stage bound, 16-ticket cap and 4-block navigation steps remain unchanged. Diagnostics do not add chunk loads, readiness predicates or witness-revoking authority queries.",
+    "follow_up": "Add at most six read-only snapshots, including a reserved snapshot before the original bound assertion; identify the existing wait branch and retain the original observation time for already-evaluated portal and navigation chunk facts. Record the actual stored native exit block and its current entity readiness through non-loading reads, so an empty scoped portal query can be compared with the original exit geometry and loading state.",
+    "retained": "All original assertions, source-drop and party identities, authority lookups, movement/collection calls, 4000-tick stage bound, 16-ticket cap and 4-block navigation steps remain unchanged. Diagnostics add no chunk loads or witness-revoking authority queries and never use diagnostic readiness observations to choose fixture progress.",
     "counterpart_observation": "The separate fresh Linux acquisition in the same-source build artifact passed its single original acquisition case. Its profile excludes cities and transport, while the failed Windows preflight includes both; this is not an isolated operating-system comparison and does not explain or waive the failed profile."
   },
   "legacy_currency_scope": {

@@ -243,9 +243,10 @@ Two other native failures need more evidence. The preserved-wallet full profile
 failed the original Tanker X-grade axe conservation assertion, although that case
 passed in native-modern and the Windows workshop preflight. The existing bounded
 money observer now also covers that exact axe/role, and the unchanged final
-assertion includes both actual balances and cycles. The 1,000-Gold total and
-original 700-tick limit remain required; the failure does not yet establish a
-payment defect or an ambient-simulation cause.
+assertion includes both actual balances and cycles. The 1,000-Gold total,
+700-tick native combat observation limit and 800-tick GameTest timeout remain
+required; the failure does not yet establish a payment defect or an
+ambient-simulation cause.
 The legacy workflow also retains those existing single-line observations using
 the modern native gate's bounded extractor: at most 128 MiB scanned, 32 KiB per
 row and 64 rows/256 KiB retained, with explicit truncation counters and source
@@ -259,6 +260,11 @@ original party navigation. They reuse the original portal results and chunk
 predicate observations with their actual observation times. They add no authority
 queries, chunk loads, movement or collection calls. All original assertions,
 the 4,000-tick stage limit, 16-ticket cap and four-block navigation step remain.
+The snapshots also record the actual stored native exit block and its current
+entity readiness through read-only, non-loading predicates. Those observations
+do not control fixture progress. They let an empty scoped portal query be
+compared with the original exit geometry and loading state, instead of leaving
+out-of-range and unavailable-exit explanations indistinguishable.
 
 This follow-up corrects two expectations and adds bounded diagnostics and their
 artifact retention, with no production, runtime-default, dependency or deadline changes. Neither

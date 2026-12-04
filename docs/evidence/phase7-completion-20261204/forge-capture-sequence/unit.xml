@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.test.client.ForgeCaptureSequenceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T21:35:56.504Z" hostname="cb0c1b27cefa" time="0.079">
+  <properties/>
+  <testcase name="mixedIdentitiesOutOfOrderPhasesAndDuplicateFramesCannotEnterTheSet()" classname="com.huntersandgates.test.client.ForgeCaptureSequenceTest" time="0.061"/>
+  <testcase name="actualObservedStrikeAndRejectionStorageStayBoundedWithoutReopeningOldIds()" classname="com.huntersandgates.test.client.ForgeCaptureSequenceTest" time="0.004"/>
+  <testcase name="noDrawAndEarlyAgeDoNotExpirePartialCandidateButLaterStrikeDoes()" classname="com.huntersandgates.test.client.ForgeCaptureSequenceTest" time="0.002"/>
+  <testcase name="missedImpactRetiresAAndOnlyCompleteBBecomesAvailable()" classname="com.huntersandgates.test.client.ForgeCaptureSequenceTest" time="0.004"/>
+  <testcase name="partialTimeoutCleanupAttemptsEveryOwnedPayloadOnceEvenIfOneCloseFails()" classname="com.huntersandgates.test.client.ForgeCaptureSequenceTest" time="0.003"/>
+  <testcase name="aLaterRetiredDrawCannotAuthorizeACaptureFromAnEarlierWorldFrame()" classname="com.huntersandgates.test.client.ForgeCaptureSequenceTest" time="0.001"/>
+  <testcase name="exactPhaseWindowsCannotAdmitAgeThreeFiveSixOrTen()" classname="com.huntersandgates.test.client.ForgeCaptureSequenceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

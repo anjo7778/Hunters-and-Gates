@@ -1,0 +1,13 @@
+{
+  "status": "startup_failed",
+  "gradle_exit": 1,
+  "java_exit": 137,
+  "journey_started": false,
+  "world_created": false,
+  "reason_proven": "Java process exited with status 137 during mod loading",
+  "oom_diagnosed": false,
+  "cgroup_memory_statistics_exposed": false,
+  "source_commit": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+  "source_tree": "8e9f47892725e94642ad793888520031993d95a1",
+  "recorded_utc": "2026-12-04T20:19:34Z"
+}

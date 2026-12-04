@@ -1,0 +1,133 @@
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java
+index d43e53d09..3979ae770 100644
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java
+@@ -170,6 +170,8 @@ public final class NativeSocietyExpandedWeaponGameTests {
+             String originalRank = profile.rank;
+             long originalXp = profile.xp;
+             long originalCeiling = profile.powerCeiling;
++            helper.assertTrue(profile.marketGold == 1000 && seller.state().golds == 0 && f.state.payments().isEmpty(),
++                    "The original buyer, seller and payment ledger have exactly the funded fixture balances before purchase");
+             var funds = new NativeWeaponFundsObservation(f, seller, profile, itemId, role);
+             funds.observe("before_purchase", f.state);
+             var lot = f.sellToNpc(seller, profile, original);
+@@ -177,6 +179,15 @@ public final class NativeSocietyExpandedWeaponGameTests {
+             funds.observe("after_purchase", f.state);
+             helper.assertTrue(profile.marketGold == 980 && seller.player.getMainHandItem().isEmpty(),
+                     "The native transaction pays for one original weapon before any compatibility evidence");
++            var sellerOwner = CommerceState.Owner.player(seller.player.getUUID());
++            var fundedPayments = f.state.payments();
++            helper.assertTrue(fundedPayments.size() == 1 && fundedPayments.getFirst().owner.equals(sellerOwner)
++                            && fundedPayments.getFirst().amount == 20 && seller.state().golds == 0
++                            && lot.bid == 0 && lot.bidder == null,
++                    "The sole original 20-gold seller payable replaces auction escrow without an early credit or duplicate bid");
++            var originalPayment = fundedPayments.getFirst();
++            helper.assertTrue(profile.marketGold + seller.state().golds + originalPayment.amount == 1000,
++                    "The original purchase conserves the actual buyer, seller and funded escrow at settlement");
+             helper.assertTrue(lot.equipped && profile.mainWeaponId.equals(BuiltInRegistries.ITEM.getKey(original.getItem()).toString()),
+                     "Ordinary paid ownership automatically selects the reviewed original through production role admission");
+             var hunter = f.materialize(profile);
+@@ -186,6 +197,9 @@ public final class NativeSocietyExpandedWeaponGameTests {
+             funds.observe("after_initial_native_draw", f.state);
+             helper.assertTrue(ItemStack.matches(original, hunter.getMainHandItem()),
+                     "The actual native drawer uses the sole paid item with its full wear and component identity");
++            helper.assertTrue(profile.marketGold == 980 && seller.state().golds == 0,
++                    "Materializing and drawing the original paid weapon neither charge nor credit either wallet");
++            requireOriginalPayment(helper, f.state, originalPayment);
+ 
+             observer.player.setNoGravity(true);
+             observer.player.setPos(hunter.position().add(4, 0, 0));
+@@ -240,6 +254,9 @@ public final class NativeSocietyExpandedWeaponGameTests {
+                 if (closed[0]) return;
+                 try {
+                     funds.tick();
++                    helper.assertTrue(seller.state().golds == 0,
++                            "The original seller remains unpaid throughout native combat until the actual authorized claim");
++                    requireOriginalPayment(helper, f.state, originalPayment);
+                     helper.assertTrue(hunter.isAlive() && !hunter.isRemoved() && target.isAlive(),
+                             "The exact anchored owner and hostile remain alive throughout actual native decision ticks");
+                     helper.assertTrue(level.getGameTime() - started < 700,
+@@ -251,6 +268,10 @@ public final class NativeSocietyExpandedWeaponGameTests {
+                                     + " target=" + hunter.getTarget() + " hand=" + hunter.getMainHandItem()
+                                     + " damageAttribute=" + hunter.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                     if (nativeHits[0] == 0) return;
++                    // The donor's native daily market can legitimately pay or
++                    // spend the buyer's gold between ticks. The synchronous
++                    // item lifecycle below must leave that live balance alone.
++                    long buyerBeforeLifecycle = profile.marketGold;
+                     String skill = hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL);
+                     helper.assertTrue(profile.combatSkillsUsed > skillsBefore && HunterSkillLibrary.skillsFor(profile).stream()
+                                     .anyMatch(value -> value.name().equals(skill)) && target.getLastHurtByMob() == hunter
+@@ -274,6 +295,7 @@ public final class NativeSocietyExpandedWeaponGameTests {
+                     helper.assertTrue(restored.lot(lot.id).owner.equals(lot.owner) && restored.lot(lot.id).equipped
+                                     && restored.lot(lot.id).stack.equals(lot.stack),
+                             "One original owner, selected slot, wear and components survive native saved-data serialization");
++                    requireOriginalPayment(helper, restored, originalPayment);
+                     // Install the deserialized commerce owner before redraw,
+                     // so the following lifecycle actually consumes restored
+                     // custody rather than merely inspecting an unused copy.
+@@ -302,15 +324,47 @@ public final class NativeSocietyExpandedWeaponGameTests {
+                     helper.assertTrue(restoredLot.status == CommerceState.LotStatus.CLAIMED && restoredLot.stack.isEmpty() && !restoredLot.equipped
+                                     && hunter.getMainHandItem().isEmpty() && profile.mainWeaponId.isBlank(),
+                             "Later native redraw cannot recreate the consumed original from a remembered item ID");
++                    helper.assertTrue(profile.marketGold == buyerBeforeLifecycle && seller.state().golds == 0
++                                    && f.data.getHunterProfile(profile.hunterId) == profile,
++                            "Native sheath, save, redraw and break preserve both actual wallets and the original live buyer");
++                    requireOriginalPayment(helper, restored, originalPayment);
++                    var beforeWrongOwner = restored.toTag();
++                    double observerGold = observer.state().golds;
++                    var wrongOwner = CommerceService.claimProceeds(observer.player, f.data, restored);
++                    helper.assertTrue(!wrongOwner.ok() && observer.state().golds == observerGold
++                                    && seller.state().golds == 0 && profile.marketGold == buyerBeforeLifecycle
++                                    && restored.toTag().equals(beforeWrongOwner),
++                            "The other real observer cannot claim, alter or duplicate the original seller's funded receipt");
++                    var otherPayments = restored.payments().stream()
++                            .filter(payment -> !payment.id.equals(originalPayment.id)).toList();
+                     funds.observe("before_native_claim", restored);
+                     var claim = CommerceService.claimProceeds(seller.player, f.data, restored);
+                     funds.observe("after_native_claim", restored, java.util.Map.of("claim_ok", claim.ok(), "claim_message", claim.message()));
+                     helper.assertTrue(claim.ok(), "The original funded sale has payable proceeds in the restored native escrow");
+-                    helper.assertTrue(seller.state().golds + profile.marketGold == 1000,
+-                            "The original funded transaction conserves actual native gold"
++                    helper.assertTrue(seller.state().golds == 20 && profile.marketGold == buyerBeforeLifecycle
++                                    && seller.state().golds + profile.marketGold == buyerBeforeLifecycle + originalPayment.amount
++                                    && restored.payments().equals(otherPayments)
++                                    && restored.payments().stream().noneMatch(payment -> payment.id.equals(originalPayment.id)
++                                            || payment.owner.equals(sellerOwner)),
++                            "The original funded claim conserves exact native wallets and its sole 20-gold escrow"
+                                     + " item=" + itemId + " role=" + role
+                                     + " seller=" + seller.state().golds + " buyer=" + profile.marketGold
+                                     + " cycle=" + f.data.getSimulationCycle() + " initialCycle=" + f.cycle);
++                    var paidTag = restored.toTag();
++                    var replay = CommerceService.claimProceeds(seller.player, f.data, restored);
++                    helper.assertTrue(!replay.ok() && seller.state().golds == 20
++                                    && profile.marketGold == buyerBeforeLifecycle && restored.toTag().equals(paidTag),
++                            "Immediate native collection replay cannot change either wallet or any original ledger entry");
++                    var paidRestored = CommerceState.fromTag(paidTag);
++                    var paidServices = f.carrier.hg$getServices();
++                    f.carrier.hg$setServices(new SocietyServicesState(paidServices.life(), paidRestored, paidServices.civic(),
++                            paidServices.policyRevision(), paidServices.cityLife(), paidServices.transport()));
++                    funds.observe("after_paid_state_restore", paidRestored);
++                    var replayAfterSave = CommerceService.claimProceeds(seller.player, f.data, paidRestored);
++                    helper.assertTrue(!replayAfterSave.ok() && seller.state().golds == 20
++                                    && profile.marketGold == buyerBeforeLifecycle && paidRestored.toTag().equals(paidTag),
++                            "The installed post-payment native save cannot restore or repay the consumed original receipt");
++                    funds.observe("after_paid_state_replay", paidRestored);
+                     com.mojang.logging.LogUtils.getLogger().info(
+                             "HG_NATIVE_MELEE_COMPAT item={} role={} automaticSelection=true nativeHits={} healthDamage={} nativeAttackAttribute={} nativeSkill={} originalWear={} redrawExact=true brokenRegrowth=false",
+                             itemId, role, nativeHits[0], damage[0], attackAttribute[0], skill, original.getDamageValue());
+@@ -330,6 +384,14 @@ public final class NativeSocietyExpandedWeaponGameTests {
+         }
+     }
+ 
++    private static void requireOriginalPayment(GameTestHelper helper, CommerceState state, CommerceState.Payment original) {
++        var payments = state.payments().stream().filter(payment -> payment.owner.equals(original.owner)).toList();
++        helper.assertTrue(payments.size() == 1 && payments.getFirst().id.equals(original.id)
++                        && payments.getFirst().owner.equals(original.owner)
++                        && payments.getFirst().amount == original.amount && payments.getFirst().reason.equals(original.reason),
++                "The exact sole original seller payment retains its identity, owner, amount and reason until collection");
++    }
++
+     private static int nativeMeleeDamage(String id) {
+         for (var definition : BattleAxeContent.all()) if (definition.id().equals(id)) return definition.damage();
+         for (var definition : PolearmContent.all()) if (definition.id().equals(id)) return definition.damage();

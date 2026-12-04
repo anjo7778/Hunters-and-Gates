@@ -1,0 +1,71 @@
+{
+  "scope": "Focused native paid melee matrix, installed payment ledger ownership, native save/claim/replay and real living-body sweep. Not full combined acceptance.",
+  "status": "pass",
+  "tests": 17,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "base_commit": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+  "tested_code_tree": "80b528a93813b3b8d1a4b346e800e0eb369d7a83",
+  "changes_from_base": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java",
+    "addon/gradle.properties"
+  ],
+  "version": "0.6.0-alpha.3",
+  "filter": "native(fighter|tanker)usespaidworn|nativeAutopilotPreservesALivingBodyWithoutSignalAssistance",
+  "runtime": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "withoutSociety": false
+  },
+  "process_limit_minutes": 20,
+  "native_observation_limit_ticks": 700,
+  "melee_test_limit_ticks": 800,
+  "artifacts": {
+    "native.xml": {
+      "sha256": "d8789c511d2610bae1506ba059e51ab17cc4caccb9a53b6ffe80fde9adcf4d20",
+      "bytes": 2107,
+      "original_sha256": "d8789c511d2610bae1506ba059e51ab17cc4caccb9a53b6ffe80fde9adcf4d20"
+    },
+    "native.log.gz": {
+      "sha256": "27dae8a733103873a98c44ddb535d4625b0e9da936f535976f8d46b009161a43",
+      "bytes": 15667,
+      "original_sha256": "95dd3d629d5a351d41673c65e94dec45d662e92318a68bff13be9e24856999af"
+    },
+    "fixture.java": {
+      "sha256": "2988394e79753d8e514eeebc24975bee6a4616c7db0f0d15839e703578b275a6",
+      "bytes": 30626,
+      "original_sha256": "2988394e79753d8e514eeebc24975bee6a4616c7db0f0d15839e703578b275a6"
+    },
+    "gradle.properties": {
+      "sha256": "383f68c1f6ab6e672a6b36b2a9c3ef90761fa33394992b7225b7133a09099b7d",
+      "bytes": 252,
+      "original_sha256": "383f68c1f6ab6e672a6b36b2a9c3ef90761fa33394992b7225b7133a09099b7d"
+    },
+    "source.patch": {
+      "sha256": "a290e04eb4a24d5658dab9800e4f6221da49aaa719f00c260efab7f90d3695e5",
+      "bytes": 13800,
+      "original_sha256": "a290e04eb4a24d5658dab9800e4f6221da49aaa719f00c260efab7f90d3695e5"
+    }
+  },
+  "case_names": [
+    "nativefighterusespaidwornhighkatanawithoutrankgrant",
+    "nativetankerusespaidwornkatanathroughnativemelee",
+    "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+    "nativetankerusespaidwornmacethroughnativemelee",
+    "nativetankerusespaidwornhighkatanawithoutrankgrant",
+    "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+    "nativefighterusespaidwornpolearmthroughnativemelee",
+    "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+    "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+    "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+    "nativeautopilotpreservesalivingbodywithoutsignalassistance",
+    "nativefighterusespaidwornkatanathroughnativemelee",
+    "nativefighterusespaidwornmacethroughnativemelee",
+    "nativefighterusespaidwornwarhammerwithoutrankgrant",
+    "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+    "nativetankerusespaidwornpolearmthroughnativemelee",
+    "nativetankerusespaidwornwarhammerwithoutrankgrant"
+  ]
+}

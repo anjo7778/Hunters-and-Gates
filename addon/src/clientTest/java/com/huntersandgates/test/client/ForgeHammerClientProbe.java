@@ -24,7 +24,7 @@ public final class ForgeHammerClientProbe {
     private static final int MAX_ATTEMPTS=30;
     private static volatile UUID actorId;
     private static volatile int actorNetworkId;
-    private static UUID capturedStrike;
+    private static volatile UUID completedStrike;
     private static volatile boolean active;
     private static BlockState oldAnvil;
     private static ItemStack originalHand;
@@ -50,10 +50,15 @@ public final class ForgeHammerClientProbe {
         body.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,original);
         require(level.addFreshEntity(body),"Cannot load original native smith body");
         originalHand=body.getMainHandItem().copy();
-        actorId=body.getUUID();actorNetworkId=body.getId();capturedStrike=null;attempts=0;next=level.getGameTime()+5;active=true;
+        actorId=body.getUUID();actorNetworkId=body.getId();completedStrike=null;attempts=0;next=level.getGameTime()+5;active=true;
     }
     public static void watch(){require(actorId!=null,"Missing native smith identity");ForgeHammerRenderer.watch(actorId);}
     public static void stopWatching(){ForgeHammerRenderer.watch(null);}
+    /** A missing draw supplies no native lifetime or phase-expiry evidence. */
+    public static ForgeHammerRenderer.Frame observedFrame(){
+        var frame=ForgeHammerRenderer.currentFrame();
+        return frame!=null&&frame.actor().equals(actorId)&&frame.anvil().equals(ANVIL)?frame:null;
+    }
     public static void serverTick(ServerPlayer p){
         if(!active||attempts>=MAX_ATTEMPTS)return;
         var level=p.serverLevel();long now=level.getGameTime();
@@ -73,7 +78,6 @@ public final class ForgeHammerClientProbe {
         var original=mc.level.getEntity(actorNetworkId);
         if(!(original instanceof HunterEntity body)||!body.getUUID().equals(actorId)
                 ||!ItemStack.matches(originalHand,body.getMainHandItem())
-                ||capturedStrike!=null&&!capturedStrike.equals(f.hammer())
                 ||!(f.attachment().equals("native_humanoid")||f.attachment().equals("epic_fight_tool_joint"))
                 ||f.palmOffset()<0||f.palmOffset()>.14)return false;
         var camera=mc.gameRenderer.getMainCamera();
@@ -87,19 +91,23 @@ public final class ForgeHammerClientProbe {
             default -> false;
         };
     }
-    public static Map<String,Object> frameEvidence(String phase){
-        var f=ForgeHammerRenderer.currentFrame();
+    /** The capture sequence retains this exact rendered witness before framebuffer readback. */
+    public static Map<String,Object> frameEvidence(ForgeHammerRenderer.Frame f){
         require(f!=null,"Current forge mesh submission missing");
-        if(phase.endsWith("raised"))capturedStrike=f.hammer();
-        require(f.hammer().equals(capturedStrike),"All three original frames must observe one complete actual strike");
         return Map.ofEntries(Map.entry("actor_uuid",f.actor().toString()),Map.entry("hammer_uuid",f.hammer().toString()),
                 Map.entry("anvil",List.of(f.anvil().getX(),f.anvil().getY(),f.anvil().getZ())),
                 Map.entry("age",f.age()),Map.entry("partial",f.partial()),Map.entry("angle",f.angle()),Map.entry("mesh_submitted",true),
                 Map.entry("attachment",f.attachment()),Map.entry("joint",f.joint()),Map.entry("palm_offset",f.palmOffset()),
                 Map.entry("original_held_item_retained",true));
     }
+    /** Called only after all three same-strike images and their exact receipts are published. */
+    public static void completeStrike(UUID strike){
+        require(active&&strike!=null&&completedStrike==null,"One complete actual forge strike must be published exactly once");
+        completedStrike=strike;
+    }
     public static void finish(ServerPlayer p){
         var level=p.serverLevel();active=false;
+        require(completedStrike!=null,"All three original frames must observe one complete actual strike");
         require(level.getEntity(actorId) instanceof HunterEntity,"Original render actor vanished");
         var body=(HunterEntity)level.getEntity(actorId);
         require(ItemStack.matches(originalHand,body.getMainHandItem())&&level.getBlockState(ANVIL).is(Blocks.ANVIL),
@@ -111,7 +119,7 @@ public final class ForgeHammerClientProbe {
         evidence=Map.of("scope","controlled_native_visual_only","actor_uuid",actorId.toString(),
                 "anvil",List.of(ANVIL.getX(),ANVIL.getY(),ANVIL.getZ()),
                 "attempts",attempts,"original_item_retained",true,"fixture_cleaned",true,
-                "completed_strike_uuid",capturedStrike.toString(),"original_hand_item","minecraft:iron_sword");
+                "completed_strike_uuid",completedStrike.toString(),"original_hand_item","minecraft:iron_sword");
     }
     public static Map<String,Object> evidence(){return evidence;}
     private static void require(boolean value,String message){if(!value)throw new IllegalStateException(message);}

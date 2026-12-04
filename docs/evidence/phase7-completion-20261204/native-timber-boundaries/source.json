@@ -1,0 +1,27 @@
+{
+  "source_base_commit": "05bca927f8a2273a72740ee516536f84b2ea9be3",
+  "source_base_tree": "1fb31532b4cc112c26d4de6c6d57ee1b1e6896f4",
+  "uncommitted_test_patch": true,
+  "test_source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java",
+  "test_source_sha256": "632f56c8ef8e157b3a5c64321bac551e232024d02147134734445495668c4746",
+  "patch_sha256": "2c31efb7ffff363093082297165f5c897c185ec9a9021bf4f1ae75c4ddcc275e",
+  "modified_addon_sources": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java"
+  ],
+  "read_only_review": "phase7_road_fix reviewed exact test hash before launch; no blocking findings",
+  "timeouts": {
+    "gametest_ticks_each": 1000,
+    "loop_ticks": 950,
+    "replacement_replay_ticks": 100,
+    "process_minutes": 20
+  },
+  "existing_native_world_preserved": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/prior-native-world",
+  "runtime": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "withoutSociety": false
+  },
+  "prepared_utc": "2026-12-04T21:03:17.055982+00:00",
+  "disk_free_start": 1051598848
+}

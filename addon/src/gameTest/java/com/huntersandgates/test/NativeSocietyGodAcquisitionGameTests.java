@@ -191,6 +191,12 @@ public final class NativeSocietyGodAcquisitionGameTests {
         final List<Runnable> cleanup = new ArrayList<>();
         final List<ItemEntity> originalDrops = new ArrayList<>();
         final Set<LivingEntity> originalNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        final List<Map<String,Object>> initialBossJoins = new ArrayList<>();
+        final List<Map<String,Object>> initialBossIncoming = new ArrayList<>();
+        final List<Map<String,Object>> initialBossDamage = new ArrayList<>();
+        List<String> firstInitialBossDamageStack = List.of();
+        int initialBossJoinCount, initialBossIncomingCount, initialBossDamageCount;
+        boolean initialBossObservationWritten;
         NativeSocietyGateRightsGameTests.Fixture civic;
         TestHunters hunter;
         Connection connection;
@@ -312,6 +318,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
                     helper.assertTrue(originalNativeBosses.size() < 8, "The passive original-boss observer is finite");
                     originalNativeBosses.add(body);
                 }
+                observeInitialBossJoin(body, originalSpawn, event.loadedFromDisk());
             };
             attackListener = event -> {
                 if (event.getEntity() == hunter.player && event.getTarget() == boss) {
@@ -319,11 +326,13 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 }
             };
             incomingListener = event -> {
+                observeInitialBossDamage(event.getEntity(), event.getSource(), event.getAmount(), event.isCanceled(), false);
                 if (event.getEntity() == boss && event.getSource().getEntity() == damageActor()) {
                     incomingEvents++; if (event.isCanceled()) canceledIncoming++;
                 }
             };
             damageListener = event -> {
+                observeInitialBossDamage(event.getEntity(), event.getSource(), event.getNewDamage(), false, true);
                 if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
                         || event.getSource().getDirectEntity() != damageActor() || !event.getSource().is(attackType())
                         || event.getNewDamage() <= 0) return;
@@ -355,10 +364,136 @@ public final class NativeSocietyGodAcquisitionGameTests {
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDropsEvent.class, dropsListener);
         }
 
+        /** Bounded passive diagnostics; never repair an operand or replace the original assertion. */
+        private Map<String,Object> initialBossFacts(LivingEntity body) {
+            var row = new LinkedHashMap<String,Object>();
+            var tag = body.getPersistentData();
+            row.put("uuid", body.getStringUUID());
+            row.put("type", BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).toString());
+            row.put("entity_tick", body.tickCount); row.put("fixture_stage", stage);
+            row.put("home_tick", home.getGameTime()); row.put("dungeon_tick", dungeon.getGameTime());
+            row.put("position", List.of(body.getX(),body.getY(),body.getZ()));
+            var box = body.getBoundingBox();
+            row.put("bounds", List.of(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ));
+            row.put("health", body.getHealth()); row.put("max_health", body.getMaxHealth());
+            row.put("alive", body.isAlive()); row.put("removed", body.isRemoved());
+            row.put("removal_reason", String.valueOf(body.getRemovalReason()));
+            row.put("no_ai", body instanceof net.minecraft.world.entity.Mob mob && mob.isNoAi());
+            row.put("runtime_spawn", tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG));
+            row.put("instance_tag", diagnosticText(tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG)));
+            row.put("encounter_tag", diagnosticText(tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)));
+            row.put("marker_tag", diagnosticText(tag.getString(DungeonMobLevelAdapter.MARKER_TAG)));
+            var last = body.getLastDamageSource();
+            row.put("last_damage_type", last == null ? "none" : diagnosticText(last.getMsgId()));
+            return row;
+        }
+
+        private static String diagnosticText(String text) {
+            return text.length() <= 256 ? text : text.substring(0,256) + "[truncated]";
+        }
+
+        private void observeInitialBossJoin(LivingEntity body, boolean originalSpawn, boolean loadedFromDisk) {
+            if (stage > 3) return;
+            try {
+                initialBossJoinCount++;
+                if (initialBossJoins.size() >= 8) return;
+                var row = initialBossFacts(body);
+                row.put("native_spawn_stack", originalSpawn); row.put("loaded_from_disk", loadedFromDisk);
+                initialBossJoins.add(row);
+            } catch (RuntimeException failure) {
+                LogUtils.getLogger().warn("HG_NATIVE_BOSS_DIAGNOSTIC_JOIN_UNAVAILABLE {}", diagnosticText(failure.toString()));
+            }
+        }
+
+        private void observeInitialBossDamage(LivingEntity body, net.minecraft.world.damagesource.DamageSource source,
+                                              float amount, boolean canceled, boolean applied) {
+            if (stage > 3 || body.level() != dungeon || !BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).equals(BOSS)) return;
+            try {
+                if (applied) initialBossDamageCount++; else initialBossIncomingCount++;
+                var rows = applied ? initialBossDamage : initialBossIncoming;
+                if (rows.size() >= 24) return;
+                var row = initialBossFacts(body);
+                row.put("damage_type", diagnosticText(source.getMsgId())); row.put("amount", amount); row.put("canceled", canceled);
+                var actor = source.getEntity(); var direct = source.getDirectEntity();
+                row.put("source_entity", actor == null ? "none" : actor.getStringUUID());
+                row.put("source_entity_type", actor == null ? "none" : BuiltInRegistries.ENTITY_TYPE.getKey(actor.getType()).toString());
+                row.put("direct_entity", direct == null ? "none" : direct.getStringUUID());
+                row.put("direct_entity_type", direct == null ? "none" : BuiltInRegistries.ENTITY_TYPE.getKey(direct.getType()).toString());
+                rows.add(row);
+                if (applied && amount > 0 && firstInitialBossDamageStack.isEmpty())
+                    firstInitialBossDamageStack = StackWalker.getInstance().walk(frames -> frames.limit(24)
+                            .map(frame -> diagnosticText(frame.toString())).toList());
+            } catch (RuntimeException failure) {
+                LogUtils.getLogger().warn("HG_NATIVE_BOSS_DIAGNOSTIC_DAMAGE_UNAVAILABLE {}", diagnosticText(failure.toString()));
+            }
+        }
+
+        private void writeInitialBossObservation() {
+            if (initialBossObservationWritten) return;
+            initialBossObservationWritten = true;
+            try {
+                var tag = boss.getPersistentData(); var row = new LinkedHashMap<String,Object>();
+                row.put("schema",1); row.put("status","diagnostic_only"); row.put("world_directory",runDirectory());
+                row.put("fresh_world_run",runId.toString()); row.put("current",initialBossFacts(boss));
+                row.put("checks",Map.of("original_native_body",originalNativeBosses.contains(boss),
+                        "runtime_spawn",tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG),
+                        "instance",tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString()),
+                        "encounter",tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key()),
+                        "marker",tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id()),
+                        "inside_lair",lair.bounds().contains(boss.blockPosition()),"alive",boss.isAlive(),
+                        "full_health",boss.getHealth()==boss.getMaxHealth()));
+                row.put("expected_instance",instance.id().toString()); row.put("expected_encounter",diagnosticText(encounter.key()));
+                row.put("expected_marker",diagnosticText(marker.id()));
+                row.put("marker_position",List.of(marker.position().getX(),marker.position().getY(),marker.position().getZ()));
+                row.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
+                row.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
+                row.put("current_body_loaded",dungeon.getEntity(boss.getUUID())==boss);
+                row.put("observed_native_bodies",originalNativeBosses.stream().map(body -> Map.of(
+                        "uuid",body.getStringUUID(),"same_object_as_current",body==boss,"removed",body.isRemoved(),
+                        "removal_reason",String.valueOf(body.getRemovalReason()))).toList());
+                var joins = new ArrayList<>(initialBossJoins); var incoming = new ArrayList<>(initialBossIncoming);
+                var applied = new ArrayList<>(initialBossDamage); var trace = new ArrayList<>(firstInitialBossDamageStack);
+                row.put("join_count",initialBossJoinCount); row.put("joins",joins);
+                row.put("incoming_count",initialBossIncomingCount); row.put("incoming",incoming);
+                row.put("applied_damage_count",initialBossDamageCount); row.put("applied_damage",applied);
+                row.put("first_applied_damage_stack",trace);
+                row.put("fixture_attacks",attacks); row.put("fixture_native_hits",nativeHits); row.put("fixture_native_damage",damage);
+                var gson = new GsonBuilder().setPrettyPrinting().create(); String json;
+                while (true) {
+                    row.put("omitted_history",Map.of("joins",initialBossJoinCount-joins.size(),
+                            "incoming",initialBossIncomingCount-incoming.size(),"applied_damage",initialBossDamageCount-applied.size(),
+                            "first_damage_stack_frames",firstInitialBossDamageStack.size()-trace.size()));
+                    row.put("history_truncated",initialBossJoinCount>joins.size()||initialBossIncomingCount>incoming.size()
+                            ||initialBossDamageCount>applied.size()||firstInitialBossDamageStack.size()>trace.size());
+                    json = gson.toJson(row) + "\n";
+                    if (json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= 64*1024) break;
+                    // Preserve every current assertion operand; trim only diagnostic history copies.
+                    if (!incoming.isEmpty()) incoming.removeLast();
+                    else if (!applied.isEmpty()) applied.removeLast();
+                    else if (!joins.isEmpty()) joins.removeLast();
+                    else if (!trace.isEmpty()) trace.removeLast();
+                    else {
+                        // Fixed keys, bounded strings, eight native identities and scalar geometry
+                        // already keep the remaining core below the limit. Retain its exact operands
+                        // independently even if a future extension accidentally enlarges that core.
+                        json = gson.toJson(Map.of("schema",1,"status","diagnostic_only","history_truncated",true,
+                                "current",row.get("current"),"checks",row.get("checks"),
+                                "omitted_history",row.get("omitted_history"))) + "\n";
+                        break;
+                    }
+                }
+                LogUtils.getLogger().info("HG_NATIVE_BOSS_INITIAL_OBSERVATION {}",json);
+                Files.writeString(Path.of("native-boss-spawn-diagnostic.json"),json);
+            } catch (java.io.IOException | RuntimeException failure) {
+                LogUtils.getLogger().warn("HG_NATIVE_BOSS_DIAGNOSTIC_WRITE_UNAVAILABLE {}",diagnosticText(failure.toString()));
+            }
+        }
+
         boolean tick() throws Exception {
             helper.assertTrue(hunter.player.isAlive() && !hunter.player.isRemoved()
                             && server.getPlayerList().getPlayer(hunter.player.getUUID()) == hunter.player
                             && connection.isConnected(), "The exact registered survival entrant remains connected: " + status());
+            hunter.respondToNativeKeepAlives();
             long now = home.getGameTime();
             if (now % 100 == 0) LogUtils.getLogger().info("HG_GOD_ACQUISITION_PROGRESS {}", status());
             if (stage == 0) {
@@ -439,6 +574,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
                         "The original native God mob pool spawns That Which Made Them");
                 boss = (LivingEntity) body;
                 var tag = boss.getPersistentData();
+                writeInitialBossObservation();
                 helper.assertTrue(originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
                                 && tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
                                 && tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
@@ -662,6 +798,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             var row = new LinkedHashMap<String, Object>();
             row.put("schema", 1); row.put("test", TEST); row.put("scope", "native_god_acquisition"); row.put("status", "pass");
             row.put("fresh_world_run", runId.toString()); row.put("world_directory", "gametest-god-acquisition");
+            row.put("native_client_keep_alive", hunter.nativeKeepAliveObservations());
             row.put("live_discovery", true); row.put("controlled_entrant", true); row.put("entrant_invulnerable", true);
             row.put("fixture_level", 350); row.put("fixture_stats", 3000); row.put("native_licence", 6); row.put("native_threat", 9);
             row.put("native_solo_power", soloPower); row.put("native_solo_requirement", soloRequirement);
@@ -750,9 +887,35 @@ public final class NativeSocietyGodAcquisitionGameTests {
             return level;
         }
 
+        private void writeClientProtocolObservation() {
+            if (hunter == null) return;
+            try {
+                var observations = hunter.nativeKeepAliveObservations();
+                var row = new LinkedHashMap<String,Object>();
+                row.put("schema",1); row.put("status","diagnostic_only"); row.put("world_directory",runDirectory());
+                row.put("fresh_world_run",runId == null ? "unprepared" : runId.toString()); row.put("fixture_stage",stage);
+                row.put("keep_alive",observations);
+                var gson = new GsonBuilder().setPrettyPrinting().create(); String json = gson.toJson(row) + "\n";
+                // The responder retains at most 64 scalar exchanges. Preserve its counters
+                // even if a future record extension would exceed this diagnostic file budget.
+                if (json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 64*1024) {
+                    row.put("keep_alive",Map.of("observed_challenges",observations.get("observed_challenges"),
+                            "responses_sent",observations.get("responses_sent"),"exercised",observations.get("exercised"),
+                            "history_truncated",true,"exchanges",List.of()));
+                    json = gson.toJson(row) + "\n";
+                }
+                Files.writeString(Path.of("native-client-protocol-diagnostic.json"),json);
+                LogUtils.getLogger().info("HG_NATIVE_CLIENT_PROTOCOL_OBSERVATION challenges={} responses={} exercised={} stage={}",
+                        observations.get("observed_challenges"),observations.get("responses_sent"),observations.get("exercised"),stage);
+            } catch (java.io.IOException | RuntimeException failure) {
+                LogUtils.getLogger().warn("HG_NATIVE_CLIENT_PROTOCOL_DIAGNOSTIC_WRITE_UNAVAILABLE {}",diagnosticText(failure.toString()));
+            }
+        }
+
         @Override public void close() {
             if (closed) return;
             closed = true;
+            writeClientProtocolObservation();
             var failures = new ArrayList<Throwable>();
             if (damageListener != null) NeoForge.EVENT_BUS.unregister(damageListener);
             if (deathListener != null) NeoForge.EVENT_BUS.unregister(deathListener);

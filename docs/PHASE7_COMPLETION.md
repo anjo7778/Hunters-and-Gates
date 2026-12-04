@@ -1,10 +1,13 @@
 # Phase 7 — implemented scope and completion gates
 
-**Latest continuation:** [3 December testing and reconciliation](PHASE7_TESTING_CONTINUATION.md)
-records the later canonical 9/11 result, authenticated failed 900-check diagnostic,
-timber fixture and native signal regressions, stricter facility capture readiness,
-and the local combined candidate. Acceptance remains open; the historical
-checkpoints below retain their original source and runtime boundaries.
+**Latest continuation:** [4 December completion follow-up](evidence/phase7-completion-20261204/README.md)
+records PR 204's original 9/12 result, exact failed taxi/ferry/payment evidence,
+bounded follow-up fixes and the additional inherited Windows/restart gates.
+Current source and authorization are recorded in
+[the continuation](../WORK_CONTINUATION.md). The current review is
+[PR 204](https://github.com/anjo7778/Hunters-and-Gates/pull/204).
+Acceptance remains open; the
+historical checkpoints below retain their original source and runtime boundaries.
 
 Recorded checkpoint: 2026-12-03. The required [PR 182 checks](https://github.com/anjo7778/Hunters-and-Gates/pull/182/checks) and their exact-source artifacts are the authority for final combined acceptance. The table below records passed gates, failed candidates and narrower follow-up results on their named sources and runtime profiles. A result does not certify later changes or another profile; every required gate must pass on the final combined revision. This page records no release or pack activation.
 
@@ -102,4 +105,4 @@ The [recorded native entry failure](evidence/phase7-completion/native-entry-race
 
 Require the latest combined revision's canonical build/unit/full native suite, optional-Society absence, complete rendered client, city generation/order checks, modern native and rendered journeys, compatibility, and existing save/rejoin assertions. The original international train and coastal journey checks, native gate-entry checks, ownership/conservation assertions and accepted timing budgets remain required. Compilation, a focused diagnostic or an older green run cannot stand in for any of them.
 
-Consult the [PR 182 checks](https://github.com/anjo7778/Hunters-and-Gates/pull/182/checks) and their exact-source artifacts for results newer than this recorded checkpoint. Successful development acceptance does not publish or activate the pack; promotion remains governed by [RELEASING.md](RELEASING.md).
+Consult the current [PR 204 checks](https://github.com/anjo7778/Hunters-and-Gates/pull/204/checks), [continuation](../WORK_CONTINUATION.md) and their exact-source artifacts for results newer than the historical checkpoints above. Successful development acceptance does not publish or activate the pack; promotion remains governed by [RELEASING.md](RELEASING.md).

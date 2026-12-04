@@ -1,0 +1,126 @@
+{
+  "head": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+  "tested_merge": "57bed37be591f5225d4d9ea7cec99818d047a400",
+  "tree": "8e9f47892725e94642ad793888520031993d95a1",
+  "workflow_run": 47415885324,
+  "job": 145331344630,
+  "artifact_id": 15892635188,
+  "artifact_sha256": "e23ec95a72bb8fbee99de612ce8f92d3677cffa96de724692e21d3190a51cf1d",
+  "status": "failed",
+  "diagnostic_scope": "canonical_full_client",
+  "current_step": "phase7_forge_impact screenshot saved",
+  "error": "java.lang.IllegalStateException: Timed out: phase7_forge_impact screenshot saved; screen=none",
+  "recorded_at": "2026-12-04T21:21:30.617424742Z",
+  "phase7_forge_visual": {},
+  "forge_capture_diagnostics": {
+    "phase7_forge_raised": {
+      "construct_kind": -1,
+      "frames_considered": 7,
+      "frame_limit": 20000,
+      "saturated": false,
+      "captured": true,
+      "first_rejection_counts": {
+        "WORLD_SETTLING": 3,
+        "SOURCE_NOT_DRAWN": 3
+      },
+      "last_rejection": "SOURCE_NOT_DRAWN",
+      "minimum_construct_age": 0,
+      "max_construct_age": 0,
+      "max_source_client_age": -1,
+      "max_source_server_age": -1,
+      "max_visible_source_client_age": -1,
+      "source_draw_frames": 0,
+      "source_visible_frames": 0
+    },
+    "phase7_forge_impact": {
+      "construct_kind": -1,
+      "frames_considered": 3588,
+      "frame_limit": 20000,
+      "saturated": false,
+      "captured": false,
+      "first_rejection_counts": {
+        "SOURCE_NOT_DRAWN": 3588
+      },
+      "last_rejection": "SOURCE_NOT_DRAWN",
+      "minimum_construct_age": 0,
+      "max_construct_age": 0,
+      "max_source_client_age": -1,
+      "max_source_server_age": -1,
+      "max_visible_source_client_age": -1,
+      "source_draw_frames": 0,
+      "source_visible_frames": 0
+    }
+  },
+  "forge_screenshots": {
+    "phase7_forge_raised": {
+      "forge_visual": {
+        "partial": 0.5150913,
+        "hammer_uuid": "95358fb5-948b-4c60-88b3-5bbcadfece31",
+        "age": 0,
+        "original_held_item_retained": true,
+        "attachment": "native_humanoid",
+        "angle": -31.361874,
+        "joint": "right_arm",
+        "anvil": [
+          0,
+          81,
+          4
+        ],
+        "palm_offset": 0.0,
+        "actor_uuid": "aef34653-12a3-436c-abad-f6b55e454cac",
+        "mesh_submitted": true
+      },
+      "width": 960,
+      "soul_state_marker": false,
+      "filename": "phase7_forge_raised.png",
+      "world_frame": 19371,
+      "construct_age": 0,
+      "sha256": "712d74f6cb675f12bdc6bae92b4f8957489ab5fd6d730840ea0403e48ea7baca",
+      "height": 540,
+      "construct_kind": -1,
+      "client_actor_scale": 1.0,
+      "sampled_colors": 299,
+      "render_frame": 19579,
+      "viewpoint": "controlled first-person workstation view"
+    }
+  },
+  "impact_frame_in_artifact": false,
+  "original_result_sha256": "0666679b784228f80ee8cd790a6cb1eae19e1ac1785fa3491dfd572acb5b20d4",
+  "original_diagnostic_log_sha256": "18adb22d229aba5d7aef5ceae383a2b5ed5c84865eeaa68e42915c97fd91cab8",
+  "limitation": "SOURCE_NOT_DRAWN is a generic rejection label. Successful raised capture also reports source_draw_frames=0, so those counters alone do not establish missing mesh submission.",
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47415885324/job/145331344630",
+  "total_original_png_members": 612,
+  "zip_digest_verified_against_github": true,
+  "preserved_files": [
+    {
+      "path": "original-result.json.gz",
+      "source_artifact_member": "result.json",
+      "original_bytes": 1746205,
+      "original_sha256": "0666679b784228f80ee8cd790a6cb1eae19e1ac1785fa3491dfd572acb5b20d4",
+      "stored_bytes": 159336,
+      "stored_sha256": "c297c3e1d367e44b377e7ac3edf5d8bcb9e9639574b7be80a4833bb2aeeda521",
+      "encoding": "gzip"
+    },
+    {
+      "path": "original-diagnostic-latest.log.txt.gz",
+      "source_artifact_member": "diagnostic-latest.log.txt",
+      "original_bytes": 261724,
+      "original_sha256": "18adb22d229aba5d7aef5ceae383a2b5ed5c84865eeaa68e42915c97fd91cab8",
+      "stored_bytes": 20292,
+      "stored_sha256": "3f24f8e9b26a586cbf53acb465a27c984155297f7ba5480ba2d8e9b17fc36e70",
+      "encoding": "gzip"
+    },
+    {
+      "path": "phase7_forge_raised.png",
+      "source_artifact_member": "phase7_forge_raised.png",
+      "original_bytes": 113548,
+      "original_sha256": "712d74f6cb675f12bdc6bae92b4f8957489ab5fd6d730840ea0403e48ea7baca",
+      "stored_bytes": 113548,
+      "stored_sha256": "712d74f6cb675f12bdc6bae92b4f8957489ab5fd6d730840ea0403e48ea7baca",
+      "encoding": "original",
+      "original_result_hash_verified": true
+    }
+  ],
+  "all_gzip_originals_verified_byte_identical": true,
+  "all_bundled_png_result_hashes_verified": true
+}

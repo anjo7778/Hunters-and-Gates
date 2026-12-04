@@ -1,0 +1,702 @@
+{
+  "head_commit": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+  "tested_merge_commit": "57bed37be591f5225d4d9ea7cec99818d047a400",
+  "tree": "8e9f47892725e94642ad793888520031993d95a1",
+  "run_id": 47415885324,
+  "job_id": 145331344498,
+  "artifact_id": 15891102291,
+  "artifact_sha256": "d2a1f415b6b31e1a4d61178e9b700193c6cfb9224ede5ad560c83527bf80e302",
+  "status": "passed",
+  "recorded_at": "2026-12-04T21:16:16.742140738Z",
+  "fixture": "modern_complete",
+  "fixture_total_limit_millis": 7200000,
+  "checks_recorded": 1381,
+  "all_screenshot_hashes_verified": true,
+  "journeys": {
+    "border_taxi_journey": {
+      "mode": "TAXI",
+      "native_ticks": 5367,
+      "road_distance": 1743,
+      "observed_distance": 1707.938562346098,
+      "maximum_observed_step": 9.734406911193785,
+      "gold_before": 929935,
+      "gold_after": 929921,
+      "fare": 14,
+      "route_corridor_preload_requests": 0,
+      "explicit_endpoint_chunk_requests": 6,
+      "continuity": "One saved vehicle UUID and an actual passenger throughout travel; bounded native arrival alighting only"
+    },
+    "private_charter_journey": {
+      "gold_before": 908308,
+      "gold_after": 907808,
+      "paid": 500,
+      "start_tick": 48615,
+      "arrival_tick": 51391,
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 144,
+      "chartered_native_aircraft": "8210930209791442537",
+      "movement": "MTR native fleet and passenger movement; no fixture teleport after boarding"
+    },
+    "bus_journey": {
+      "mode": "BUS",
+      "native_ticks": 563,
+      "road_distance": 210,
+      "observed_distance": 183.77087588340248,
+      "maximum_observed_step": 11.399146205512498,
+      "gold_before": 929936,
+      "gold_after": 929935,
+      "fare": 1,
+      "route_corridor_preload_requests": 0,
+      "explicit_endpoint_chunk_requests": 7,
+      "continuity": "One saved vehicle UUID and an actual passenger throughout travel; bounded native arrival alighting only"
+    },
+    "return_train_journey": {
+      "gold_before": 908319,
+      "gold_after": 908317,
+      "paid": 2,
+      "start_tick": 15122,
+      "arrival_tick": 27074,
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 12,
+      "chartered_native_aircraft": "0",
+      "movement": "MTR native fleet and passenger movement; no fixture teleport after boarding"
+    },
+    "reopened_private_aircraft_storage": {
+      "duplicate_body_count": 0
+    },
+    "native_passenger_reload": {
+      "route_preload_requests": 0,
+      "arrived_count": 5,
+      "duplicate_ticket_count": 0
+    },
+    "metro_transfer_journey": {
+      "gold_before": 908317,
+      "gold_after": 908313,
+      "paid": 4,
+      "start_tick": 27173,
+      "arrival_tick": 34966,
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 14,
+      "chartered_native_aircraft": "0",
+      "movement": "MTR native fleet and passenger movement; no fixture teleport after boarding"
+    },
+    "passenger_flight_journey": {
+      "gold_before": 908313,
+      "gold_after": 908308,
+      "paid": 5,
+      "start_tick": 36000,
+      "arrival_tick": 40076,
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 144,
+      "chartered_native_aircraft": "0",
+      "movement": "MTR native fleet and passenger movement; no fixture teleport after boarding"
+    },
+    "private_aircraft_reload": {
+      "exact_vehicle_records": 3,
+      "duplicate_body_count": 0
+    },
+    "international_train_journey": {
+      "gold_before": 908321,
+      "gold_after": 908319,
+      "paid": 2,
+      "start_tick": 12255,
+      "arrival_tick": 15034,
+      "route_preload_requests": 0,
+      "endpoint_chunk_requests": 12,
+      "chartered_native_aircraft": "0",
+      "movement": "MTR native fleet and passenger movement; no fixture teleport after boarding"
+    },
+    "road_vehicle_reload": {
+      "exact_vehicle_records": 6
+    }
+  },
+  "reload": {
+    "deed_preserved": true,
+    "city_terrain_resampled": false,
+    "game_tick_delta": 79,
+    "wallet": 769208,
+    "native_fleet": [
+      "-7238016099222521292",
+      "-5567973358258332779",
+      "-48664319599627405",
+      "5230790817746647013",
+      "8210930209791442537"
+    ],
+    "identities": {
+      "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+      "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882",
+      "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+      "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+      "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0"
+    },
+    "native_millis_delta": 3950
+  },
+  "observer_protection": {
+    "entry_server_tick": 3820,
+    "entry_ability_invulnerable": false,
+    "saved_entity_invulnerable": false,
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative.",
+    "exit_server_tick": 53212,
+    "saved_game_mode": "survival",
+    "saved_ability_invulnerable": false,
+    "cancelled_mob_damage_events": 0,
+    "entry_entity_invulnerable": false,
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "reopened_original_state_verified": true,
+    "entry_game_mode": "survival",
+    "active": false,
+    "removed_before_checkpoint": true,
+    "entity_or_ability_state_modified": false
+  },
+  "checks_tail": [
+    "reopened_property screenshot captured",
+    "close reopened terminal",
+    "finish with normal world shutdown",
+    "final native shutdown completed"
+  ],
+  "schema": 1,
+  "scope": "original_rendered_modern_complete_journeys_pass",
+  "source_scope": "Exact published bc1e157 and tested merge57bed share tree8e9f478; no qualification of later source changes or the separate coastal-ferry fixture.",
+  "artifact_metadata": "artifact-metadata.json",
+  "original_result": "original-result.json.gz",
+  "original_diagnostic_log": "original-diagnostic-latest.log.txt.gz",
+  "ci_strict_verifier": {
+    "status": "passed",
+    "command": "python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24",
+    "expected_source": "57bed37be591f5225d4d9ea7cec99818d047a400",
+    "stdout_excerpt": "ci-strict-verifier-output.txt",
+    "parsed_summary": "ci-strict-verifier-summary.json",
+    "job_conclusion": "success",
+    "summary": {
+      "source_commit": "57bed37be591f5225d4d9ea7cec99818d047a400",
+      "seed": 24,
+      "facilities": 8,
+      "identities": {
+        "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+        "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882",
+        "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+        "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+        "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0"
+      },
+      "native_vehicles": 5,
+      "checks": 1381,
+      "runtime_cost": {
+        "server_ticks": 53751,
+        "transport_passes": 53654,
+        "returned_work_items": 142012,
+        "resource_samples": 2690,
+        "sampled_chunk_holders_max": 6133,
+        "sampled_visible_entities_max": 80,
+        "sampled_jvm_heap_used_max_bytes": 8331984896,
+        "sampled_jvm_heap_committed_max_bytes": 8589934592,
+        "server_tick_mean_nanos": 10126648.496548902,
+        "server_tick_max_nanos": 31853127433
+      },
+      "screenshots": 59,
+      "passenger_journeys": 7,
+      "native_legs": 6,
+      "owned_original_frames": 6,
+      "owned_private_aircraft": 3,
+      "piloted_private_flights": 2,
+      "road_navigation_verified": true
+    }
+  },
+  "independent_local_repeat": {
+    "status": "passed",
+    "verifier": "unchanged tools/verify_modern_journeys.py",
+    "source": "57bed37be591f5225d4d9ea7cec99818d047a400",
+    "original_frames": 59,
+    "summary_counts": {
+      "checks": 1381,
+      "screenshots": 59,
+      "passenger_journeys": 7,
+      "native_legs": 6,
+      "owned_original_frames": 6,
+      "owned_private_aircraft": 3,
+      "piloted_private_flights": 2
+    },
+    "provenance": "Root task reported its independent unchanged verifier execution against all original PNGs and the exact expected merge source in this session."
+  },
+  "preserved_files": {
+    "original-result.json.gz": {
+      "artifact_id": 15891102291,
+      "artifact_member": "result.json",
+      "original_bytes": 1931919,
+      "original_sha256": "cc4599f23333df193002994250c7d3a672f23c2fcf372a5b8b953bb95d8b851e",
+      "stored_bytes": 131559,
+      "stored_sha256": "184c7bfe8027f4e0b6b388d6f0a9d5b1f3ac566277822465513800bb24ff39d6",
+      "encoding": "gzip; lossless wrapper with mtime=0",
+      "decoded_bytes_identical": true
+    },
+    "original-diagnostic-latest.log.txt.gz": {
+      "artifact_id": 15891102291,
+      "artifact_member": "diagnostic-latest.log.txt",
+      "original_bytes": 261844,
+      "original_sha256": "fa4e40b10e20d03ea47401f5ec5965b4a2fd65596e8f88c893315033a4e08787",
+      "stored_bytes": 22807,
+      "stored_sha256": "7847639189086a0878d7c2e8bb3141010f00fb829546cb5635934e93ada0b42c",
+      "encoding": "gzip; lossless wrapper with mtime=0",
+      "decoded_bytes_identical": true
+    },
+    "border_taxi_moving.png": {
+      "artifact_id": 15891102291,
+      "artifact_member": "border_taxi_moving.png",
+      "original_bytes": 491925,
+      "original_sha256": "6d1e378b7608d35d389b2e2f1dc0c75559c97092064ed8b4d96bf2e5fc2f9450",
+      "stored_bytes": 491925,
+      "stored_sha256": "6d1e378b7608d35d389b2e2f1dc0c75559c97092064ed8b4d96bf2e5fc2f9450",
+      "encoding": "unchanged original PNG bytes",
+      "decoded_bytes_identical": true
+    },
+    "private_plane_airborne.png": {
+      "artifact_id": 15891102291,
+      "artifact_member": "private_plane_airborne.png",
+      "original_bytes": 182029,
+      "original_sha256": "4a1e3d10815fe7e0d21d86f636bee3d517f5efc55c48de3c6935a9d286d9b656",
+      "stored_bytes": 182029,
+      "stored_sha256": "4a1e3d10815fe7e0d21d86f636bee3d517f5efc55c48de3c6935a9d286d9b656",
+      "encoding": "unchanged original PNG bytes",
+      "decoded_bytes_identical": true
+    },
+    "reopened_property.png": {
+      "artifact_id": 15891102291,
+      "artifact_member": "reopened_property.png",
+      "original_bytes": 96418,
+      "original_sha256": "32e4dfcb16be19b6b09e387b9152b73b23ee42ba3fb42372d0092ab3ec115799",
+      "stored_bytes": 96418,
+      "stored_sha256": "32e4dfcb16be19b6b09e387b9152b73b23ee42ba3fb42372d0092ab3ec115799",
+      "encoding": "unchanged original PNG bytes",
+      "decoded_bytes_identical": true
+    }
+  },
+  "full_artifact_frame_inventory": [
+    {
+      "name": "parking",
+      "filename": "parking.png",
+      "bytes": 1066658,
+      "sha256": "e211e6e3b3f204e65d1a593bdedd5840dc98669ea6dcd3716b8ede5180941541",
+      "bundled": false
+    },
+    {
+      "name": "airport",
+      "filename": "airport.png",
+      "bytes": 768438,
+      "sha256": "edde1e87596652c787420f7735d22d53b62034f426d1688df92a282227ab9fe3",
+      "bundled": false
+    },
+    {
+      "name": "training_center",
+      "filename": "training_center.png",
+      "bytes": 724100,
+      "sha256": "3c2e2507fdbe4bb38394721602f64bf640993ee2a3d6d14a38d6fdd3f632d9b9",
+      "bundled": false
+    },
+    {
+      "name": "metro_transfer_leg1_arrival",
+      "filename": "metro_transfer_leg1_arrival.png",
+      "bytes": 311132,
+      "sha256": "a353246c8bb64b3e5d27363ecb1a08a3bd662d792bc96351f1439b7681c6bc41",
+      "bundled": false
+    },
+    {
+      "name": "private_plane_parked",
+      "filename": "private_plane_parked.png",
+      "bytes": 319719,
+      "sha256": "345043b69f5802b04ea1d72173f4b6707bb689e11e2325987eeb7948eed400bd",
+      "bundled": false
+    },
+    {
+      "name": "international_train_leg1_boarded",
+      "filename": "international_train_leg1_boarded.png",
+      "bytes": 267594,
+      "sha256": "5662c396016437a7be38fd9a4279fce4bb4759225e82a1c3e2772dad52d5cbf5",
+      "bundled": false
+    },
+    {
+      "name": "supermarket",
+      "filename": "supermarket.png",
+      "bytes": 1140933,
+      "sha256": "8c13a9bea8d613f6d85fbbc2b85bb4d3d71cc28935838717d29b25480f1c8a07",
+      "bundled": false
+    },
+    {
+      "name": "bus_terminal",
+      "filename": "bus_terminal.png",
+      "bytes": 1222650,
+      "sha256": "fac28dee9fc7d6d234a68a312e5c7ceb156cb35a780ed09812c3e1fd5ad89bb7",
+      "bundled": false
+    },
+    {
+      "name": "metro_transfer_ticket",
+      "filename": "metro_transfer_ticket.png",
+      "bytes": 119275,
+      "sha256": "44bec61488e8c26100488ba67adff1acc43cb0e33a7aa30442b161cfec2cbe93",
+      "bundled": false
+    },
+    {
+      "name": "metro_transfer_leg2_boarded",
+      "filename": "metro_transfer_leg2_boarded.png",
+      "bytes": 245372,
+      "sha256": "bd8650358cbafdb7c3bf0a7053664fce1c8ccbe935483f3d4ca67cb813407850",
+      "bundled": false
+    },
+    {
+      "name": "private_charter_ticket",
+      "filename": "private_charter_ticket.png",
+      "bytes": 104354,
+      "sha256": "e499c3b7bac4eee083663560f5b5725df7832b9abe211c97680001df3a99a67d",
+      "bundled": false
+    },
+    {
+      "name": "reopened_private_helicopter",
+      "filename": "reopened_private_helicopter.png",
+      "bytes": 606232,
+      "sha256": "8428b840fa8a92299d589ca23631fd15cbb522b1fefec7189ae4bb9cb994bf5a",
+      "bundled": false
+    },
+    {
+      "name": "property_owned",
+      "filename": "property_owned.png",
+      "bytes": 104089,
+      "sha256": "0f53b78e9535968735abdc498bfc6237f5a9b79fe6f2d79580caecfe107fdcc1",
+      "bundled": false
+    },
+    {
+      "name": "private_charter_leg1_boarded",
+      "filename": "private_charter_leg1_boarded.png",
+      "bytes": 178607,
+      "sha256": "b2e15ae423a4448bff0b8f0af32ce69cd4274c6aa99b06fa62e1948ec028187d",
+      "bundled": false
+    },
+    {
+      "name": "shop_purchase",
+      "filename": "shop_purchase.png",
+      "bytes": 111547,
+      "sha256": "737edadeaef500f0a1180c9e90239e0f87c5146b7151428942e5c90f44da8e4d",
+      "bundled": false
+    },
+    {
+      "name": "return_train_leg1_moving",
+      "filename": "return_train_leg1_moving.png",
+      "bytes": 275396,
+      "sha256": "7339920e474bdd0382eeb367ce7af0beed0dc71dd052d4ab5182e59ebb06d9a1",
+      "bundled": false
+    },
+    {
+      "name": "property_offer",
+      "filename": "property_offer.png",
+      "bytes": 108576,
+      "sha256": "988580710480ec07a71902d8ad29c2835803f4142589b55b7af2c601451b9175",
+      "bundled": false
+    },
+    {
+      "name": "passenger_flight_leg1_moving",
+      "filename": "passenger_flight_leg1_moving.png",
+      "bytes": 138924,
+      "sha256": "df81777183ada91f16f2210a935b30881322a75918e0aa03aa99a98aaab66075",
+      "bundled": false
+    },
+    {
+      "name": "international_train_leg1_arrival",
+      "filename": "international_train_leg1_arrival.png",
+      "bytes": 258411,
+      "sha256": "e268850679b60a526e5681a6d4f0eef161e3ae5a5dd47794907485a85986bb75",
+      "bundled": false
+    },
+    {
+      "name": "metro_transfer_leg2_arrival",
+      "filename": "metro_transfer_leg2_arrival.png",
+      "bytes": 175267,
+      "sha256": "2575c164da924ac12985a260fdb6c4782282d2b759279b8c48d9e1cf5eff7b0d",
+      "bundled": false
+    },
+    {
+      "name": "road_directions_active",
+      "filename": "road_directions_active.png",
+      "bytes": 128631,
+      "sha256": "5e89b564d47b34cc0b45199165cab0c6d2dccda53603248ec4e9bbca5a60a417",
+      "bundled": false
+    },
+    {
+      "name": "vehicle_freight_truck",
+      "filename": "vehicle_freight_truck.png",
+      "bytes": 616295,
+      "sha256": "7ec3e2346e3fd12cb23416ab5728834b0aae217c87ca2423fdd57075dec1ce98",
+      "bundled": false
+    },
+    {
+      "name": "border_taxi_moving",
+      "filename": "border_taxi_moving.png",
+      "bytes": 491925,
+      "sha256": "6d1e378b7608d35d389b2e2f1dc0c75559c97092064ed8b4d96bf2e5fc2f9450",
+      "bundled": true
+    },
+    {
+      "name": "private_charter_leg1_arrival",
+      "filename": "private_charter_leg1_arrival.png",
+      "bytes": 164500,
+      "sha256": "38043620f4e5f5f8e15f4034d11735997e82449209bdb30f817673087b68191d",
+      "bundled": false
+    },
+    {
+      "name": "airport_exterior_supplement",
+      "filename": "airport_exterior_supplement.png",
+      "bytes": 887969,
+      "sha256": "48b83871e00fded264a76856852b48c5b13a59cd01a73c77a10a875305c08fbd",
+      "bundled": false
+    },
+    {
+      "name": "rail_station",
+      "filename": "rail_station.png",
+      "bytes": 761992,
+      "sha256": "7705de217443cd7e586395b7ced18c0f39219a5034b5a9445dca142841106b34",
+      "bundled": false
+    },
+    {
+      "name": "bus_moving",
+      "filename": "bus_moving.png",
+      "bytes": 484272,
+      "sha256": "aa50742a6a71ff433a1c83a0a0e7ba86bf6e37d259906e9daa03e815d40c2302",
+      "bundled": false
+    },
+    {
+      "name": "vehicle_city_car",
+      "filename": "vehicle_city_car.png",
+      "bytes": 620798,
+      "sha256": "44a89822d2d924c5d6e399b7091c5d9f18ddf2d0ea5828c2d98e3f7e0adebdf3",
+      "bundled": false
+    },
+    {
+      "name": "passenger_flight_leg1_boarded",
+      "filename": "passenger_flight_leg1_boarded.png",
+      "bytes": 155436,
+      "sha256": "ac865f565885afc21980e532c70c16b75f6ad5dad039495399711d55e53ff3b5",
+      "bundled": false
+    },
+    {
+      "name": "creation",
+      "filename": "creation.png",
+      "bytes": 96723,
+      "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a",
+      "bundled": false
+    },
+    {
+      "name": "private_hangar_plane",
+      "filename": "private_hangar_plane.png",
+      "bytes": 757508,
+      "sha256": "b2ce8adaaf5bcb596a6c2a733581ebdbab21bd58300ad7afc36b29a453a74d1c",
+      "bundled": false
+    },
+    {
+      "name": "private_helicopter_parked",
+      "filename": "private_helicopter_parked.png",
+      "bytes": 604923,
+      "sha256": "df85af8c886726738183052b9754a7a2fa2cc6fcc461200201878817c0141603",
+      "bundled": false
+    },
+    {
+      "name": "penthouse",
+      "filename": "penthouse.png",
+      "bytes": 595183,
+      "sha256": "96425478fc1fca7283beeb4f1e23fe6c99c0d26512e749c0c27a9811bf748d79",
+      "bundled": false
+    },
+    {
+      "name": "vehicle_city_bus",
+      "filename": "vehicle_city_bus.png",
+      "bytes": 610020,
+      "sha256": "315ad060ec37e46f281483b003983fffe38aa64fc0563dc962d4d90f46c32225",
+      "bundled": false
+    },
+    {
+      "name": "vehicle_delivery_van",
+      "filename": "vehicle_delivery_van.png",
+      "bytes": 617426,
+      "sha256": "1195e17e1bf7a3185090e9475c3ff437583879e5a0b08ebc5faa860c69e29672",
+      "bundled": false
+    },
+    {
+      "name": "return_train_leg1_boarded",
+      "filename": "return_train_leg1_boarded.png",
+      "bytes": 243999,
+      "sha256": "7f8b3a9829d4400ce0e1172981afef904dd791a38832a3f9d86c929c83f0fbec",
+      "bundled": false
+    },
+    {
+      "name": "bus_paid_ticket",
+      "filename": "bus_paid_ticket.png",
+      "bytes": 128647,
+      "sha256": "ab001a13f3ca2986b333de442d994bee1a472e37b64c4851fc92e22bdf4225a2",
+      "bundled": false
+    },
+    {
+      "name": "training_systems",
+      "filename": "training_systems.png",
+      "bytes": 113691,
+      "sha256": "74d3df20055f0cd5a0716bf9d34c8ab48174b164f1ff849e009a120d0a27bd17",
+      "bundled": false
+    },
+    {
+      "name": "passenger_flight_leg1_arrival",
+      "filename": "passenger_flight_leg1_arrival.png",
+      "bytes": 154371,
+      "sha256": "88a12d38447801fcdeebab5736399cb04f93ca39b1f1b08ab33675da75b174f8",
+      "bundled": false
+    },
+    {
+      "name": "border_taxi_boarded",
+      "filename": "border_taxi_boarded.png",
+      "bytes": 558118,
+      "sha256": "4d581625024cf1135350809824fe22f9b327e3a4cdc913459b94e18e961f7a13",
+      "bundled": false
+    },
+    {
+      "name": "hospital",
+      "filename": "hospital.png",
+      "bytes": 1339261,
+      "sha256": "3fa47261bdb84c36ec9ed835dbb7c5f199df93776c8eeb45ce30c867b4e92ac5",
+      "bundled": false
+    },
+    {
+      "name": "vehicle_ambulance",
+      "filename": "vehicle_ambulance.png",
+      "bytes": 618314,
+      "sha256": "52f1eb16aa014c61defd52d628e26a377da4bfe65878b39b9ef2ca86641a429c",
+      "bundled": false
+    },
+    {
+      "name": "return_train_ticket",
+      "filename": "return_train_ticket.png",
+      "bytes": 117753,
+      "sha256": "e11bf5f6555ccaa2aae7a0c7bf0b83c87b88f7a41288d0a028a951238598c3e0",
+      "bundled": false
+    },
+    {
+      "name": "metro_transfer_leg1_moving",
+      "filename": "metro_transfer_leg1_moving.png",
+      "bytes": 261846,
+      "sha256": "cfdf39ba58b72431dfac25f4f69591c457dbc9167d4e08f9402e8801fbc09c9a",
+      "bundled": false
+    },
+    {
+      "name": "vehicle_city_taxi",
+      "filename": "vehicle_city_taxi.png",
+      "bytes": 620486,
+      "sha256": "6099242349826d5f982dddd56460bb3a3b33bb60d6657cad36d3689196c44a8a",
+      "bundled": false
+    },
+    {
+      "name": "bus_boarded",
+      "filename": "bus_boarded.png",
+      "bytes": 576010,
+      "sha256": "3845c321cd9444d7d2d9425a310e3836762f49161619380e6cc8a86861ba29c2",
+      "bundled": false
+    },
+    {
+      "name": "hospital_treatment",
+      "filename": "hospital_treatment.png",
+      "bytes": 101822,
+      "sha256": "f9b2a8fcf3f456a5c51356dd3e26dc2751fff4e0a2ed93df3bb515c34e525f95",
+      "bundled": false
+    },
+    {
+      "name": "return_train_leg1_arrival",
+      "filename": "return_train_leg1_arrival.png",
+      "bytes": 295381,
+      "sha256": "362ca76e752e15f7ec642ce31e1d1a7907131230dff60697bc4de53aa8a2c7d5",
+      "bundled": false
+    },
+    {
+      "name": "private_charter_leg1_moving",
+      "filename": "private_charter_leg1_moving.png",
+      "bytes": 236467,
+      "sha256": "a430fd8e30dbe91b3d609b8f617aae122d9c9de3ef1b5a9fb06679ea408a31b5",
+      "bundled": false
+    },
+    {
+      "name": "private_helicopter_airborne",
+      "filename": "private_helicopter_airborne.png",
+      "bytes": 668233,
+      "sha256": "cd499a66c95da46658d41ece848db61947c125b0f62218bc03a24df19b47b59f",
+      "bundled": false
+    },
+    {
+      "name": "vehicle_reopened_city_bus",
+      "filename": "vehicle_reopened_city_bus.png",
+      "bytes": 610651,
+      "sha256": "8f34fb42b6efb1168ea4a86c82dd9c418c69f2940a9829e1fa81e1790f18b8f9",
+      "bundled": false
+    },
+    {
+      "name": "metro_transfer_leg1_boarded",
+      "filename": "metro_transfer_leg1_boarded.png",
+      "bytes": 277052,
+      "sha256": "32b8e3cd0dcac5752a5277bb518812013cb07e12109e05f159c2eef62cf704a0",
+      "bundled": false
+    },
+    {
+      "name": "international_train_ticket",
+      "filename": "international_train_ticket.png",
+      "bytes": 123149,
+      "sha256": "10a28e611987b0bb3c767cb4fcf9ccce7d57880342cd1346a319bdce06f0592a",
+      "bundled": false
+    },
+    {
+      "name": "reopened_property",
+      "filename": "reopened_property.png",
+      "bytes": 96418,
+      "sha256": "32e4dfcb16be19b6b09e387b9152b73b23ee42ba3fb42372d0092ab3ec115799",
+      "bundled": true
+    },
+    {
+      "name": "metro_transfer_leg2_moving",
+      "filename": "metro_transfer_leg2_moving.png",
+      "bytes": 300678,
+      "sha256": "3f9ca529f9745ba0a5dbe5769cfea469d17397f9e138cf503cbf2283a63806b7",
+      "bundled": false
+    },
+    {
+      "name": "passenger_flight_ticket",
+      "filename": "passenger_flight_ticket.png",
+      "bytes": 101140,
+      "sha256": "f799af5b8cb73a331e9838eb77c763d99fb76604d17aa4c0f7182944e0a16657",
+      "bundled": false
+    },
+    {
+      "name": "border_taxi_paid_ticket",
+      "filename": "border_taxi_paid_ticket.png",
+      "bytes": 112971,
+      "sha256": "324c9add56ba6b6efffd35e93da630b57656da6d0aa47df9bcc06e8d87f0eba0",
+      "bundled": false
+    },
+    {
+      "name": "private_plane_airborne",
+      "filename": "private_plane_airborne.png",
+      "bytes": 182029,
+      "sha256": "4a1e3d10815fe7e0d21d86f636bee3d517f5efc55c48de3c6935a9d286d9b656",
+      "bundled": true
+    },
+    {
+      "name": "international_train_leg1_moving",
+      "filename": "international_train_leg1_moving.png",
+      "bytes": 285811,
+      "sha256": "f24969b1d5d76afa90f8c18b0ca2cd7996224006d30cae498ecab76cf724877c",
+      "bundled": false
+    }
+  ],
+  "frame_inventory_scope": "Every original artifact frame hash was checked against original result.json; only the three explicitly bundled frames are duplicated here.",
+  "visual_scope": {
+    "border_taxi_moving.png": "Original native occupied taxi on constructed road.",
+    "private_plane_airborne.png": "Original private plane near the runway; this single frame is not standalone proof of a complete cruise.",
+    "reopened_property.png": "Reopened native property terminal shows player owner, permitted access and saved wallet.",
+    "completion_proof": "Completed movement/custody rely on native receipts and unchanged strict verifier together with the original frames."
+  },
+  "historical_road_blocker": {
+    "identified": false,
+    "final_bus_driver_stop": "clear",
+    "final_taxi_driver_stop": "clear",
+    "final_stuck_ticks": 0,
+    "limitation": "This successful run does not identify the historical stalled actor or qualify a later failed-mount correction."
+  }
+}

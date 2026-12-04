@@ -1,0 +1,13 @@
+{
+  "base_commit": "47ddf7f054d64a4809f417082ce95631ba898459",
+  "base_tree": "caa03e813bd27b2941aa07d634740104fb8dead7",
+  "original_road_sha256": "27213f987d50509fc75c6869f13e13f7adb1a4ba16dbb76544e98c5c1335cb34",
+  "fixed_road_sha256": "5b3cbb68d1110b9d94f6786594964b4420f03e80bf9269291f0b22804bb2c7e8",
+  "test_sha256": "0fd06c62e023f878d0da30377e0c8d71d9028f946f83448dc4ed28d83ad703fd",
+  "source_scope": "same new native regression against original and corrected road mount code",
+  "test_timeout_ticks": 260,
+  "process_limit_minutes": 20,
+  "original_passenger_safety_unchanged": true,
+  "prepared_utc": "2026-12-04T20:33:35Z",
+  "concurrent_nonruntime_change": "Root updated tools/publish_power_release.py release-description prose; native production and regression hashes unchanged."
+}

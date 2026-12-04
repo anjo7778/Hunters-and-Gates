@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04T20:46:27.665510+00:00",
+  "scope": "native civilian failed-mount AI rollback only",
+  "base_commit": "47ddf7f054d64a4809f417082ce95631ba898459",
+  "base_tree": "caa03e813bd27b2941aa07d634740104fb8dead7",
+  "original_native_outcome": "one expected required-test failure; final save interrupted, exit 130; never a pass",
+  "corrected_native_outcome": "three required tests passed; normal save and shutdown; Gradle exit 0",
+  "identical_compiled_regression_sha256": "35ed497c5b108215eea94f00e618d58a48c1fd8f32c2602dd3aedd82fb1ed2ee",
+  "source_and_class_sha256": {
+    "original": {
+      "road_source": "27213f987d50509fc75c6869f13e13f7adb1a4ba16dbb76544e98c5c1335cb34",
+      "regression_source": "0fd06c62e023f878d0da30377e0c8d71d9028f946f83448dc4ed28d83ad703fd",
+      "road_class": "914eee8594ae00d11af6d119c75264ed3b4de25e553bb6aa733fef0241e1ba68",
+      "regression_class": "35ed497c5b108215eea94f00e618d58a48c1fd8f32c2602dd3aedd82fb1ed2ee"
+    },
+    "corrected": {
+      "road_source": "5b3cbb68d1110b9d94f6786594964b4420f03e80bf9269291f0b22804bb2c7e8",
+      "regression_source": "0fd06c62e023f878d0da30377e0c8d71d9028f946f83448dc4ed28d83ad703fd",
+      "road_class": "35faa9233f725a0efa946ab406804520b427ed44ca59add742a54e81b5a90f9c",
+      "regression_class": "35ed497c5b108215eea94f00e618d58a48c1fd8f32c2602dd3aedd82fb1ed2ee"
+    }
+  },
+  "unchanged_limits": {
+    "process_minutes": 20,
+    "boarding_fixture_ticks": 260,
+    "living_body_fixture_ticks": 1600,
+    "gradle_workers": 2
+  },
+  "full_phase7_or_rendered_taxi_acceptance_claimed": false,
+  "evidence_sha256": {
+    "README.md": "90f37e3cf47a0eb9076f25947116f9537e5816e967bb9f6990fedbb3ecdee38b",
+    "fixed-code-observation.json": "ceeb2dd74446fba9c6783900fb9d5fd5efb74507b21cd1a1d929c88c8221d06a",
+    "fixed-code-results.xml": "8e11ed2aed084b1bf1034139f935121976d912ee5dc2a96f093bc5370592f643",
+    "fixed-code.log.gz": "5ab04a3e1fcff952e94e8e7fdba84733fb7d6fa4b384154cd7147b95c736b32d",
+    "native-regression.patch": "ef676166ca5e65142757efaa95d872092a05af8378114f95d14c8ca5e1d6a3eb",
+    "observe-native-shutdown.py": "9d10965c2084c310886146ffbc5402c2e8a05ae7690e815f1e7c7129cc646dba",
+    "original-code-observation.json": "492419f5222d385360ba135522bf6a995bab18feef263f7dc5581e930a144bc3",
+    "original-code-results.xml": "dcaf6c3624a700a6dd8631426ba4bf19456a33c5267a89af6446ec6a947e6d8c",
+    "original-code.log.gz": "643308e68c3dc560a7744a17040a6bfb78dfc2271bf0d64dc5a5bc7145422663",
+    "production-fix.patch": "8a3a5f4fe08d238a39d9e3673f7489eba4783578518186e88a7df2477ef481ee",
+    "run-fixed.sh": "5cc169eb12de5525bdd324306673bb370d2dbd8ecba6930eb631f46ff9ffd517",
+    "source.json": "5bbb614eb7f36ba84787b1295bc598b23afb1c8f1ad12e79af1db56b1849f613"
+  },
+  "uncompressed_log_sha256": {
+    "original-code.log": "4af972b574801c0ff1b44e0ec121814a1cbaead77f5fa0328087c59d00e10e8a",
+    "fixed-code.log": "4bc90f264e8bf5e84f2f35ceb3f52d88fc5dfcbde9b705f15c0649958923a66f"
+  }
+}

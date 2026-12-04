@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "tools/verify_modern_ferry.py",
+    "--evidence",
+    "addon/build/modern-test-world/modern-evidence",
+    "--expected-source",
+    "47ddf7f054d64a4809f417082ce95631ba898459",
+    "--expected-seed",
+    "70",
+    "--countries",
+    "8",
+    "--country-size",
+    "4096",
+    "--regionals",
+    "3",
+    "--require-clock-pause"
+  ],
+  "exit": 1,
+  "recorded_utc": "2026-12-04T20:31:32.620714+00:00"
+}

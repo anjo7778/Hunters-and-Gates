@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04T21:07:46.960579+00:00",
+  "scope": "reviewed test-only native timber boundary correction and original failure evidence",
+  "preserved_files": [
+    {
+      "path": "source.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/source.json",
+      "bytes": 1162,
+      "sha256": "cc3f2a9254396672244e5e3e32810855eaf89f56da3928a7712cadbf83c6118b"
+    },
+    {
+      "path": "launch.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/launch.json",
+      "bytes": 1257,
+      "sha256": "000813cc0c1fc54ff74446af497e950b455d1ec82b0ff252693ba8d2889ad1a0"
+    },
+    {
+      "path": "receipt.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/receipt.json",
+      "bytes": 6473,
+      "sha256": "a13d7236b7aa4518418e8190c74dbf686765287054fa5f20a493a5246b36160c"
+    },
+    {
+      "path": "native-results.xml",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/native-results.xml",
+      "bytes": 409,
+      "sha256": "4ead5e346d409014b87434c4dec4580a446ddb623f64b02dac58852809ba37de"
+    },
+    {
+      "path": "gradle.log.gz",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/gradle.log.gz",
+      "bytes": 12992,
+      "sha256": "a66831b6308dc005eebc412c94e508894ee2e0585cc152235110abe2f920032d"
+    },
+    {
+      "path": "native-latest.log.gz",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/native-latest.log.gz",
+      "bytes": 12692,
+      "sha256": "cfef5980b02c1f19aa44f5624e9dcf0514d31643f7e5e93eb9b73bd2f2d1fb0a"
+    },
+    {
+      "path": "timber-boundary.patch",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/timber-boundary.patch",
+      "bytes": 33392,
+      "sha256": "2c31efb7ffff363093082297165f5c897c185ec9a9021bf4f1ae75c4ddcc275e"
+    },
+    {
+      "path": "original-ci-native.xml.gz",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/original-ci/full-native.xml",
+      "bytes": 28454,
+      "sha256": "fa443fa41ff49da91805b2bf68277057cdc74cabd7ea2051f570d87fcde1b58a",
+      "original_bytes": 136260,
+      "original_sha256": "d767e2fbb35868248c43654696003f2426888540f2eb14e2afd5fb4e17635514"
+    }
+  ],
+  "compressed_logs_original_hashes": [
+    {
+      "file": "gradle.log.gz",
+      "bytes": 12992,
+      "sha256": "a66831b6308dc005eebc412c94e508894ee2e0585cc152235110abe2f920032d",
+      "original_bytes": 76928,
+      "original_sha256": "87593b53ac5a5c738e6b1d50f9eea26d88494cdf76694c215f4d441823c77c32",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/gradle.log"
+    },
+    {
+      "file": "native-latest.log.gz",
+      "bytes": 12692,
+      "sha256": "cfef5980b02c1f19aa44f5624e9dcf0514d31643f7e5e93eb9b73bd2f2d1fb0a",
+      "original_bytes": 83049,
+      "original_sha256": "480e92da299fba7cab5b00cbc4dca095bb86c6fa2b9d517d812f582a1d85ad91",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-world/logs/latest.log"
+    },
+    {
+      "file": "native-results.xml",
+      "bytes": 409,
+      "sha256": "4ead5e346d409014b87434c4dec4580a446ddb623f64b02dac58852809ba37de"
+    }
+  ],
+  "original_ci_xml_roundtrip_verified": true
+}

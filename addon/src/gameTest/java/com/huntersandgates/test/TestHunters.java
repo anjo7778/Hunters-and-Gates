@@ -2,15 +2,20 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.mojang.authlib.GameProfile;
+import com.mojang.logging.LogUtils;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.common.ClientboundKeepAlivePacket;
+import net.minecraft.network.protocol.common.ServerboundKeepAlivePacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
@@ -32,6 +37,9 @@ public final class TestHunters implements AutoCloseable {
     private final CommonListenerCookie cookie;
     private final EmbeddedChannel channel;
     private final boolean opposingLogin;
+    private final List<Map<String,Object>> nativeKeepAliveExchanges = new ArrayList<>();
+    private int nativeKeepAliveChallenges;
+    private int nativeKeepAliveResponses;
     private boolean observing;
     private boolean joinedNativeServer;
     private boolean closed;
@@ -162,6 +170,62 @@ public final class TestHunters implements AutoCloseable {
     void acknowledgeNativeTeleports(){
         for(var packet:drainOutboundPackets())if(packet instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)
             player.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
+    }
+
+    /** Opt-in client responses for fixtures that tick the original native connection.
+     * Only challenges actually sent through this transport supply response IDs;
+     * the original packet listener retains all timeout and challenge validation. */
+    void respondToNativeKeepAlives() {
+        var server = player.getServer();
+        if (closed || server == null || !server.isSameThread() || !connection.isConnected()
+                || player.connection.getConnection() != connection || connection.getPacketListener() != player.connection)
+            throw new IllegalStateException("Keep-alive responses require the original live native game connection");
+        channel.runPendingTasks();
+        channel.checkException();
+        var challenges = new ArrayList<ClientboundKeepAlivePacket>();
+        var outbound = channel.outboundMessages().iterator();
+        while (outbound.hasNext()) {
+            if (outbound.next() instanceof ClientboundKeepAlivePacket challenge) {
+                challenges.add(challenge);
+                outbound.remove();
+            }
+        }
+        // Retain every unrelated packet and protocol-configuration object in
+        // its original queue position; packet observers still own their output.
+        nativeKeepAliveChallenges += challenges.size();
+        for (var challenge : challenges) {
+            long observedAt = Util.getMillis();
+            var response = new ServerboundKeepAlivePacket(challenge.getId());
+            if (!player.connection.shouldHandleMessage(response))
+                throw new IllegalStateException("The original native listener refused a client keep-alive response");
+            boolean unhandled = channel.writeInbound(response);
+            channel.runPendingTasks();
+            channel.checkException();
+            nativeKeepAliveResponses++;
+            boolean connected = connection.isConnected();
+            boolean sameListener = connection.getPacketListener() == player.connection
+                    && player.connection.getConnection() == connection;
+            long respondedAt = Util.getMillis();
+            long worldTick = player.serverLevel().getGameTime();
+            if (nativeKeepAliveExchanges.size() < 64) nativeKeepAliveExchanges.add(Map.of(
+                    "challenge_id", challenge.getId(), "response_id", response.getId(),
+                    "observed_millis", observedAt, "responded_millis", respondedAt,
+                    "world_tick", worldTick, "connected_after", connected,
+                    "same_listener_after", sameListener, "unhandled_inbound", unhandled));
+            LogUtils.getLogger().info("HG_NATIVE_KEEP_ALIVE_RESPONSE challenge={} response={} observedMillis={} respondedMillis={} worldTick={} connected={} sameListener={} unhandled={}",
+                    challenge.getId(), response.getId(), observedAt, respondedAt, worldTick, connected, sameListener, unhandled);
+            if (unhandled || !connected || !sameListener)
+                throw new IllegalStateException("The original native connection did not consume its actual keep-alive response");
+        }
+    }
+
+    /** Bounded immutable observations; zero challenges means this protocol path was not exercised. */
+    Map<String,Object> nativeKeepAliveObservations() {
+        return Map.of("observed_challenges", nativeKeepAliveChallenges,
+                "responses_sent", nativeKeepAliveResponses,
+                "exercised", nativeKeepAliveChallenges > 0,
+                "history_truncated", nativeKeepAliveChallenges > nativeKeepAliveExchanges.size(),
+                "exchanges", List.copyOf(nativeKeepAliveExchanges));
     }
 
     @Override

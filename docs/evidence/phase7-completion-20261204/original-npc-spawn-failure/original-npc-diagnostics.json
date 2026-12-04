@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only",
+  "source_commit": "57bed37be591f5225d4d9ea7cec99818d047a400",
+  "original_receipts": {
+    "native.xml": {
+      "bytes": 420,
+      "sha256": "70f39ea7aca81ad39b68ad0fdf50a40a5a3ca6be0f42c3fafc7c2d1bbf447af6"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "88d1599fad926ce9011dac26a24f4006251625ec07c966c208bf4df35fe8d1e6"
+    },
+    "source-manifest.json": {
+      "bytes": 1052556,
+      "sha256": "a610f278214ceaf57cc05ba592563bfc7b4834241b3ed4c4f769978d0d556ac5"
+    }
+  },
+  "unavailable": {
+    "evidence.json": "missing_or_linked",
+    "native-data/npc-aegis-acquired-inventory.nbt": "missing_or_linked",
+    "native-data/npc-aegis-funded-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-ledger.dat": "missing_or_linked",
+    "native-data/huntersgates_unique_aegis.dat": "missing_or_linked"
+  },
+  "log": {
+    "status": "scrubbed_diagnostic",
+    "original_bytes": 69521,
+    "retained_tail_bytes": 69521,
+    "scrubbed_bytes": 69193,
+    "omitted_overlong_lines": 0
+  }
+}

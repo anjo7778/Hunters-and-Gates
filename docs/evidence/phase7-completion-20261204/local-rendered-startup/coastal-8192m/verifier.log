@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/72d8675a9424/phase7-road-replay/tools/verify_modern_ferry.py", line 159, in <module>
+    main()
+  File "/workspace/scratch/72d8675a9424/phase7-road-replay/tools/verify_modern_ferry.py", line 154, in main
+    print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.countries, args.country_size,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/72d8675a9424/phase7-road-replay/tools/verify_modern_ferry.py", line 133, in verify
+    facts = validate(result, source, seed, countries, size, regionals, require_clock_pause=require_clock_pause)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/72d8675a9424/phase7-road-replay/tools/verify_modern_ferry.py", line 39, in validate
+    require(result.get("schema") == 1 and result.get("fixture") == "coastal_ferry"
+  File "/workspace/scratch/72d8675a9424/phase7-road-replay/tools/verify_city_smoke.py", line 89, in require
+    raise ValueError(message)
+ValueError: The exact coastal-ferry run did not pass.

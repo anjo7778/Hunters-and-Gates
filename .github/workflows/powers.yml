@@ -166,6 +166,8 @@ jobs:
           files = {
               'native.xml': 'gametest-results.xml',
               'evidence.json': 'npc-aegis-acquisition-evidence.json',
+              'spawn-diagnostic.json': 'native-boss-spawn-diagnostic.json',
+              'client-protocol-diagnostic.json': 'native-client-protocol-diagnostic.json',
               'fresh-world.marker': 'fresh-world.marker',
               'source-manifest.json': 'npc-aegis-acquisition-source.json',
               'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',

@@ -858,6 +858,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             var row=new LinkedHashMap<String,Object>();
             row.put("schema",1);row.put("test",TEST);row.put("scope","native_npc_first_aegis_acquisition");row.put("status","pass");
             row.put("fresh_world_run",runId.toString());row.put("world_directory",runDirectory());
+            row.put("native_client_keep_alive",hunter.nativeKeepAliveObservations());
             row.put("native_public_party_admission",true);row.put("native_helper_spawn_observed",nativeHelpers.contains(raidBody));
             row.put("native_player_participant",hunter.player.getStringUUID());row.put("npc_profile",finder().toString());row.put("npc_raid_body",raidBody.getStringUUID());
             row.put("npc_rank",finderProfile.rank);row.put("npc_power",finderProfile.power);row.put("npc_system_or_god_access_granted",false);

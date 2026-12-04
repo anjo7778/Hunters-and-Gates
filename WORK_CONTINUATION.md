@@ -1,4 +1,140 @@
-# Current Phase 7 continuation — 2026-12-03 (Toronto)
+# Current Phase 7 continuation — 2026-12-04 (Toronto)
+
+This record supersedes the dated continuation and inherited history below.
+Phase 7 is still in review; combined acceptance, publication and activation are
+not complete. Continue the already authorized work through its original gates.
+
+- Existing PR 204 uses `integration/phase7-main-review-20261203`, based on
+  accepted main `86bfb6838065cc5703cf5fb989d1bc70b76e7c15`. The published
+  follow-up is `bc1e157a9327c97eef1dd521f00c843641f3f33e`, exact tree
+  `8e9f47892725e94642ad793888520031993d95a1`. The user explicitly approved
+  pushes and subsequent test-driven corrections on this branch and its CI.
+- Original run `47384401617` passed nine of twelve execution jobs. The three
+  failures were the paid Tanker katana's across-time total-gold assertion, a
+  real living blocker during the border taxi journey, and synchronous coastal
+  endpoint generation exceeding the existing 240-second step. Original
+  artifacts and exact observations are retained in
+  [the completion follow-up](docs/evidence/phase7-completion-20261204/README.md).
+- The published source uses the existing asynchronous endpoint loader for the
+  ferry, retains the exact living-body/sweep observation for road stops, and
+  preserves failed native payment snapshots independently of oversized logs.
+  It changes no living-body collision predicate or downstream boarding rule.
+- The inherited workshop workflow guards now admit Phase 7 branches while
+  preserving the existing Ubuntu preflight, Windows qualification and separate
+  Linux/Windows process-restart commands. All four execution jobs are required
+  in addition to the twelve powers jobs; skipped jobs are not acceptance.
+- Current acceptance run `47415885324`, workshop runs `47415885343` and
+  `47415885339`, compatibility `47415885316` and delivery `47415885568` belong
+  to published `bc1e157`. At the 21:01 UTC checkpoint, delivery smoke, both
+  Windows workshop jobs and Linux workshop preflight had passed. Four powers
+  jobs had passed: independent city order seed 23, native staff, rendered
+  cities/save-rejoin and independent modern order seed 29. Main native and the
+  full journey were running; other jobs were queued. Inspect actual final
+  jobs and artifacts before attributing any further result to this source.
+- The published run has now finished: eight of twelve powers execution jobs
+  passed, including disabled-city absence and the full rendered journey. Four
+  failed at the original NPC spawn assertion, timber wallet assertion, coastal
+  footing guard and forge impact capture. Compatibility, delivery and all four
+  Windows/Linux workshop preflight/restart jobs passed. There are no remaining
+  old-head jobs to cancel. These results belong only to the published tree.
+- At 21:04 UTC the main job completed with 975/975 JVM tests, 1,025/1,025
+  ordinary native tests and separate genuine God acquisition passing. Its
+  separate NPC-first Aegis test failed at the initial original boss
+  provenance/bounds/alive/full-health assertion, before acquisition or escrow.
+  The artifact does not identify which operand failed; no cause is established.
+  This was the ordinary no-cities/no-transport runtime, distinct from both
+  passing full-modern workshop acquisition runs. Diagnose the actual failure
+  without relaxing the original spawn, combat or acquisition requirements.
+- Both local diagnostic replays passed all eight initial boss checks; the
+  historical CI spawn failure remains unreproduced. The first replay instead
+  exposed an actual missing client keep-alive response: native timeout logged
+  out the original connected player after boss death. A test-only responder
+  echoes only actual outbound challenge IDs through the original inbound
+  channel, retaining native timeout and validation rules. The second canonical
+  ordinary-profile replay passed the entire NPC acquisition and its original
+  custody verifier, exercised one real challenge/response and saved normally.
+  Exact source, compiled classes, both outcomes and original receipts are in
+  [the protocol evidence](docs/evidence/phase7-completion-20261204/native-npc-client-protocol/README.md).
+- The published full rendered journey passed: 1,381 checks, all seven paid
+  passenger journeys, six native legs, owned road/private aircraft and original
+  same-world reopen. All 59 image hashes and the unchanged strict verifier
+  passed independently against the original artifact. This belongs to
+  `bc1e157`/merge `57bed37`, not subsequent corrections. The original result and all 59 original images are retained and independently
+  verified in `rendered-journeys-pass/`. The coastal follow-up reached its
+  boarding fixture, then failed the original departure-height guard: its client
+  had only void air beneath the expected platform and was falling. The existing
+  synchronization predicate proved position only; actual client dock/support
+  and server footing were not certified. The bounded preparation correction
+  retains the same two 240-second steps, observes the actual cached native
+  dock/support on client and server, performs the original single approach
+  teleport, and waits for genuine footing and native acknowledgement. It
+  changes no native boarding path, height guard, timetable or gameplay.
+  Combined compilation passed; the actual coastal CI replay is still required.
+- The rendered-client job failed its original 120-second forge-impact wait
+  after one real raised frame. Its fixture permanently locked the first strike
+  UUID, rejecting later genuine attempts if the impact window was missed.
+  The follow-up stages at most three original native framebuffers and immutable
+  renderer witnesses; it encodes, hashes and publishes only a complete set from
+  one strike. An observed missed phase or later real strike retires the entire
+  partial set. The one 120-second wait, 30 native attempts, 18-tick cadence and
+  exact phase/actor/hand/camera predicates remain. Seven pure ownership/sequence
+  regressions and the unchanged verifier negative controls passed. Final
+  combined client/native fixture compilation passed; actual full rendered CI
+  remains required on this source.
+- The published full-modern native run completed 1,128 cases with one failure:
+  timber's fixed 999-gold observation. Its original operands record native
+  cycle 12 to 13, wallet 999 to 1,049, daily salary 50 and no unpaid receipts.
+  That agrees with legitimate native daily income but is not direct runDaily
+  instrumentation. The follow-up test brackets the actual original actor's
+  work to require unchanged money and all three original output transitions,
+  while checking exact axe and timber transactions at their real boundaries.
+  Both focused full-modern timber cases now passed with normal save/shutdown:
+  599 and 619 paired native work events observed all three original output
+  identities, plus the original payment/save/replay and callback controls.
+  This focused replay did not reproduce a paid daily-income increase; the
+  original failed CI record remains the separate income-boundary observation.
+  The final complete full-modern matrix remains required.
+- An isolated, explicitly opt-in native income component passed: the unchanged
+  donor daily market added 2,466 gold to the 980-gold buyer while preserving
+  the original 20-gold seller escrow; native codec restoration and one-time
+  claim/replay passed. This disproves a fixed wallet total across elapsed
+  gameplay but does not establish the cause of the historical CI failure.
+  A test correction instead checks conservation at the actual purchase and
+  payment boundaries, original receipt ownership, installed saved state and
+  denied replay. Its final alpha.3 focused native replay passed all 17 cases:
+  sixteen paid-melee combinations and the actual living-body sweep. The final
+  source's complete native, absence and rendered matrix remains required.
+- The subsequent civilian boarding correction restores a real person's prior
+  AI policy when the native mount is vetoed or throws. The same compiled native
+  regression failed on the original code, then passed with the repair alongside
+  existing boarding/reload and living-body protection controls. All three fixed
+  cases saved and exited normally. This is an independently proved defect; it
+  does not identify the original taxi blocker. The boarding repair is commit
+  `05bca927f8a2273a72740ee516536f84b2ea9be3`, tree
+  `1fb31532b4cc112c26d4de6c6d57ee1b1e6896f4`. That commit's unfiltered ordinary native
+  replay selected 1,025 cases, then the JVM exited 137 without a final report;
+  the exact kill mechanism is unproven. Focused local native runs complete,
+  but do not retry the full suite here. The original full journey has now completed and its artifact is secured.
+  Publish the final reviewed/tested combined tree once the forge and coastal
+  follow-ups are ready; branch pushes and existing CI are already approved.
+- Both local coastal clients exited 137 before world creation, including an
+  isolated retry at the build's supported smaller heap. Their strict verifiers
+  failed, with zero gameplay observations; the cause of the process kill is
+  unproven. Do not retry graphical clients locally or treat these as ferry
+  evidence. Canonical CI remains required. Both Windows workshop jobs on
+  `bc1e157` have passed their actual native/provider/restart checks.
+- Keep the approved 120-minute fixture, 123-minute process and 135-minute CI
+  limits, each separate 45-minute AIR window, and every 240-second step/stall
+  guard. The complete taxi, rail, AIR, owned/private transport, coastal return
+  and same-world reopen evidence remain required on the final source.
+- Preserve the active released `0.6.0-alpha.1` pack until a new immutable addon
+  release and separate schema-3 activation pass their existing gates. The
+  combined source now uses `0.6.0-alpha.3`, distinct from the earlier Phase 6
+  alpha.2 release candidate. This version preparation does not establish
+  qualification or publication. No main merge, new release or pack activation
+  is recorded here.
+
+## Previous Phase 7 continuation — 2026-12-03 (Toronto)
 
 This current record supersedes historical Phase 7 active-source and time-budget
 notes below. Phase 7 is still in review and has not passed combined acceptance.

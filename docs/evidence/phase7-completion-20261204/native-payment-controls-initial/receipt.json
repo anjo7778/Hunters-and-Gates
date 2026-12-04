@@ -1,0 +1,62 @@
+{
+  "scope": "Initial focused native transaction-boundary correction and real living-body sweep; subsequent live-commerce identity strengthening is not covered by this result. Not full combined acceptance.",
+  "status": "pass",
+  "tests": 17,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "base_commit": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+  "tested_code_tree": "2e510a2c85ae7e093aa6d25ea70ab93d3aa629e1",
+  "changes_from_base": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java"
+  ],
+  "filter": "native(fighter|tanker)usespaidworn|nativeAutopilotPreservesALivingBodyWithoutSignalAssistance",
+  "runtime": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "withoutSociety": false
+  },
+  "process_limit_minutes": 20,
+  "artifacts": {
+    "native.xml": {
+      "sha256": "ce4c033cec27533ff928db9cd8e58dec32111e3f16dc13fa6161846a0fc6d080",
+      "bytes": 2107,
+      "original_sha256": "ce4c033cec27533ff928db9cd8e58dec32111e3f16dc13fa6161846a0fc6d080"
+    },
+    "native.log.gz": {
+      "sha256": "e468cfbf690797e47763e52da8bb21eda46d4740769225719f5bf89c98545764",
+      "bytes": 15652,
+      "original_sha256": "65beaa063a656e6ec4ec96489f7c6a734e3832d31457a439740d90e447a6c316"
+    },
+    "fixture.java": {
+      "sha256": "713cca3ab05ef4dc8d5eec06a98b3257dccbd966968170874441ec9f9773ea1a",
+      "bytes": 29734,
+      "original_sha256": "713cca3ab05ef4dc8d5eec06a98b3257dccbd966968170874441ec9f9773ea1a"
+    },
+    "source.patch": {
+      "sha256": "0f03b2dcb237c6d5a4e260baa937e3fa818dcb1ca90007f15c538bc58b271d4b",
+      "bytes": 12037,
+      "original_sha256": "0f03b2dcb237c6d5a4e260baa937e3fa818dcb1ca90007f15c538bc58b271d4b"
+    }
+  },
+  "case_names": [
+    "nativefighterusespaidwornhighkatanawithoutrankgrant",
+    "nativetankerusespaidwornkatanathroughnativemelee",
+    "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+    "nativetankerusespaidwornmacethroughnativemelee",
+    "nativetankerusespaidwornhighkatanawithoutrankgrant",
+    "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+    "nativefighterusespaidwornpolearmthroughnativemelee",
+    "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+    "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+    "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+    "nativeautopilotpreservesalivingbodywithoutsignalassistance",
+    "nativefighterusespaidwornkatanathroughnativemelee",
+    "nativefighterusespaidwornmacethroughnativemelee",
+    "nativefighterusespaidwornwarhammerwithoutrankgrant",
+    "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+    "nativetankerusespaidwornpolearmthroughnativemelee",
+    "nativetankerusespaidwornwarhammerwithoutrankgrant"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-12-04T21:13:45.944595+00:00",
+  "process_exit": 1,
+  "native_suite_seconds": 32.58,
+  "gradle_build_seconds": 92,
+  "native_shutdown": "all dimensions saved; normal exit after required test failure",
+  "original_ci_spawn_failure_reproduced": false,
+  "initial_spawn_checks": {
+    "full_health": true,
+    "alive": true,
+    "original_native_body": true,
+    "marker": true,
+    "instance": true,
+    "runtime_spawn": true,
+    "encounter": true,
+    "inside_lair": true
+  },
+  "observed_failure": "native keep-alive timeout disconnects original fixture player at stage5; donor logout retires its original helper; connected-entrant assertion fails",
+  "fixture_attacks_at_failure": 111,
+  "native_hits_at_failure": 94,
+  "boss_death_observed": true,
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "tested_source_sha256": "4c64d9027992a52e63cf78558597a65acc265823d440d8c817a87f1ab76bd271",
+  "fresh_world_run": "649e12aa-0361-454a-92ea-57ba23dcd676",
+  "results": [
+    {
+      "name": "huntersgates:npc_aegis_native_acquisition",
+      "time_seconds": "31.532",
+      "failures": [
+        "(6857240, -60, -10627715) The exact registered survival entrant remains connected: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=false instance=0fb816f2-ed1b-403a-b973-17edcb63f2ea boss=0.0/5672.8 attacks=111 hits=94 damage=5332.431701660156 attackEvents=0 canceledAttacks=0 incomingEvents=119 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=8a8db178-092d-44b0-ab6c-d5240933ce67 health=615.5669 removed=DISCARDED nativeBodyLoaded=false"
+      ]
+    }
+  ],
+  "sha256": {
+    "gametest-results.xml": "3f87c89e1ee56ebaf7788be930ade97aa8980e250fa60bb7e5520caab2fe2648",
+    "native-boss-spawn-diagnostic.json": "fb3b52380806faf07e2cca9e979efd2475aed9b0edb888760e195198c15ce873",
+    "npc-aegis-acquisition-source.json": "ce6d854e7504d664ffeeb246713d90b74bdeebbaba777bcc941e4d8dbf5c9ea2",
+    "fresh-world.marker": "eafebd59341342c80ec2fe2ee859496eff59c20ee5757de833b6c53cff273d6b"
+  }
+}

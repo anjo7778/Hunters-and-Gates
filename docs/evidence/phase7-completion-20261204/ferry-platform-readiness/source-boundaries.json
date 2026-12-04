@@ -1,0 +1,110 @@
+{
+  "kind": "read_only_source_boundary_verification",
+  "parent_head": "42ebfb6e3bf6b9716c8c8c601a4df768315936d8",
+  "candidate_source_sha256": "bd4706865810c2bfc9ad711931e3b159b97e0ee779ca8aa4dde7ee82639fbb74",
+  "checks": {
+    "appendLeg": {
+      "unchanged_from_parent_head": true,
+      "sha256": "cd60bd16bda17e66433e6ecdf19655921ee1f762081399b6dbf92c4fdead8b36"
+    },
+    "select": {
+      "unchanged_from_parent_head": true,
+      "sha256": "fe006644c767700af3e98d51ae0f58f3ddd9bffd7336676bad4da1108b43729d"
+    },
+    "explore": {
+      "unchanged_from_parent_head": true,
+      "sha256": "fe27cd6dfbc31cc86c4ecb71d72e5cde18570ba8a0657d884cd8cef085c1a7a7"
+    },
+    "releaseEndpoint": {
+      "unchanged_from_parent_head": true,
+      "sha256": "1e68fce0cf97754f07ce276230d30ce63c2c52029943ab84811038bc1d4745b9"
+    },
+    "walkIntoVehicle": {
+      "unchanged_from_parent_head": true,
+      "sha256": "531df4a92a6fd2c022826446bfc0a97fb873ef71709a3eeaeac10e5030980548"
+    },
+    "nativeWait": {
+      "unchanged_from_parent_head": true,
+      "sha256": "7af9f1e15562a587575f25f6d088a2ec2a7427eb9306d02bb4d0d6483a5bf2a3"
+    },
+    "guideSupportedDoor": {
+      "unchanged_from_parent_head": true,
+      "sha256": "00ddc5a5624e377daa75369205abf0caffec8ae4fac1392f677c0707eebc6ea3"
+    },
+    "observe": {
+      "unchanged_from_parent_head": true,
+      "sha256": "c1a87a24f548c9d0e996b35c9de2910d84bad7c1ce35d00d73758780e80f239b"
+    },
+    "non_ferry_origin_steps": {
+      "unchanged_except_indentation": true
+    },
+    "exploration_bounds": {
+      "max_requests": 1024,
+      "checkpoint_metres": 256,
+      "max_checkpoints": 32,
+      "unchanged": true
+    },
+    "modern_watchdog_source": {
+      "unchanged_from_parent_head": true,
+      "sha256": "30cd2dd9cd1b9706d7a8cc1611c6815e201667f54485466b383200770cd896a4",
+      "step_millis": 240000,
+      "coastal_total_millis": 2700000
+    }
+  },
+  "prior_native_geometry_controls": {
+    "source_commit": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+    "artifact": "/workspace/scratch/72d8675a9424/phase7_ci_audit/bc1e157/15890115509/full-native.xml",
+    "sha256": "d767e2fbb35868248c43654696003f2426888540f2eb14e2afd5fb4e17635514",
+    "cases": [
+      {
+        "name": "frozennativeferrycurvesrequirecontinuouswaterandpreserveexactsurvey",
+        "time": "0.052",
+        "status": "passed"
+      },
+      {
+        "name": "nearbyislandferryfitsnativeturnsinsideaprovednarrowinlet",
+        "time": "0.028",
+        "status": "passed"
+      },
+      {
+        "name": "actualferrydoorwayshavedryreachablequaysatbothnativestoppingends",
+        "time": "0.639",
+        "status": "passed"
+      },
+      {
+        "name": "realstationmetroairportanddockaccessreachesnativeboardingineveryfacing",
+        "time": "3.661",
+        "status": "passed"
+      }
+    ],
+    "sources": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRailInfrastructureGameTests.java",
+        "sha256": "06933603c6797a206e9ded6b538ab27ddd79c690fba360fba73cb7bdc4028a74",
+        "unchanged_from_published_bc1e157": true
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportWaterwayGameTests.java",
+        "sha256": "2a034e032b776ac8ff7f2e9bc4465e163d484c21ea426136a9529797860a071a",
+        "unchanged_from_published_bc1e157": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/WaterwayPlan.java",
+        "sha256": "1ce747da9402cf165c27f3cc801631c0649ab7a469e30aa9b19b7319c797a3de",
+        "unchanged_from_published_bc1e157": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureGeneration.java",
+        "sha256": "7973ab421c7f2ab054caafcf51fc5e2c92e32d48d7d5965d7adf5aa2cb818e1b",
+        "unchanged_from_published_bc1e157": true
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructurePlan.java",
+        "sha256": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb",
+        "unchanged_from_published_bc1e157": true
+      }
+    ]
+  },
+  "candidate_runtime_validation": "not run; combined client compilation and canonical CI remain required",
+  "cause_limit": "Client support/readiness gap observed. Original server dock block was not recorded; no production geometry defect asserted."
+}

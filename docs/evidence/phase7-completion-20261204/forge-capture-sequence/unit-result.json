@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "process_exit": 0,
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unit_seconds": "0.079",
+  "gradle_seconds": 21,
+  "source": {
+    "schema": 1,
+    "status": "prepared_not_run",
+    "base_head": "42ebfb6e3bf6b9716c8c8c601a4df768315936d8",
+    "scope": "pure unit test; no native server or rendered client",
+    "source_sha256": {
+      "addon/src/testSupport/java/com/huntersandgates/test/client/ForgeCaptureSequence.java": "f877c0450c7dc779b78cc814e125ddd68e7f705b375e5d9526b9bf8c6c39b555",
+      "addon/src/test/java/com/huntersandgates/test/client/ForgeCaptureSequenceTest.java": "46a3f10c57bc52171f87ba2a111b620054157b591e20067d5a9b911a160f1d01"
+    },
+    "process_limit_seconds": 1200
+  },
+  "compiled_sha256": {
+    "addon/build/classes/java/test/com/huntersandgates/test/client/ForgeCaptureSequence$Capture.class": "dbc5686719912fba4eb04378960b2ef6a17b2a8e8e78767054afa1a5a1e3df51",
+    "addon/build/classes/java/test/com/huntersandgates/test/client/ForgeCaptureSequence$CaptureResult.class": "d59236d0eb7e4f6b6d86d3955e66d00fb28b03e3e415d03b87d798d61453dbbf",
+    "addon/build/classes/java/test/com/huntersandgates/test/client/ForgeCaptureSequence$Observation.class": "a41fe0c624ae691bda5aaa08daadd237ed45c219a38f45164a114b9d9e32035f",
+    "addon/build/classes/java/test/com/huntersandgates/test/client/ForgeCaptureSequence$Phase.class": "b93f3c20f8007b9d67c07e255bfd526eed2d5719b0559fea3476c1801b6ef77b",
+    "addon/build/classes/java/test/com/huntersandgates/test/client/ForgeCaptureSequence$Rejection.class": "1ac3b8ccd373f437fe7e286808a2159d2c2b04bfe213c30158a9ad52cab3c276",
+    "addon/build/classes/java/test/com/huntersandgates/test/client/ForgeCaptureSequence.class": "8683b18a56d29a6fe122a45a40dbb457385b9352153a2d1369ec7cfa4fa70dfb",
+    "addon/build/classes/java/test/com/huntersandgates/test/client/ForgeCaptureSequenceTest$Payload.class": "2652b6d99d58bac456b842655e79b5139e5cacc4c3d5ee7bd5bc25967193f320",
+    "addon/build/classes/java/test/com/huntersandgates/test/client/ForgeCaptureSequenceTest.class": "092c49d086b7ccf688c03fbb7519052f826529355b614dab1dd874d71c4e0f0c"
+  },
+  "xml_sha256": "cf02e54051fc938addc38b98f0bf8b493556231a0211bd0daa03d7f419437924",
+  "log_sha256": "5cce40d32c66850970a78912bb4f7d40e5a2cb4be0f1af093dfa32ba42fba155",
+  "command_sha256": "45a59e460b6d1e1446bbcdf0c5fac385ed791426257475e75da083596b44ab20",
+  "cases": [
+    "mixedIdentitiesOutOfOrderPhasesAndDuplicateFramesCannotEnterTheSet()",
+    "actualObservedStrikeAndRejectionStorageStayBoundedWithoutReopeningOldIds()",
+    "noDrawAndEarlyAgeDoNotExpirePartialCandidateButLaterStrikeDoes()",
+    "missedImpactRetiresAAndOnlyCompleteBBecomesAvailable()",
+    "partialTimeoutCleanupAttemptsEveryOwnedPayloadOnceEvenIfOneCloseFails()",
+    "aLaterRetiredDrawCannotAuthorizeACaptureFromAnEarlierWorldFrame()",
+    "exactPhaseWindowsCannotAdmitAgeThreeFiveSixOrTen()"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "recorded_utc": "2026-12-04T21:05:49.275834+00:00",
+  "scope": "two original focused native timber cases; final-source combined acceptance remains required",
+  "source_base_commit": "05bca927f8a2273a72740ee516536f84b2ea9be3",
+  "source_base_tree": "1fb31532b4cc112c26d4de6c6d57ee1b1e6896f4",
+  "test_source_sha256": "632f56c8ef8e157b3a5c64321bac551e232024d02147134734445495668c4746",
+  "patch_sha256": "2c31efb7ffff363093082297165f5c897c185ec9a9021bf4f1ae75c4ddcc275e",
+  "source_unchanged_through_run": true,
+  "reviewed_by": "phase7_road_fix",
+  "process_exit": 0,
+  "elapsed_seconds": 97.817,
+  "runtime": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "withoutSociety": false
+  },
+  "timeouts": {
+    "gametest_ticks_each": 1000,
+    "loop_ticks": 950,
+    "replacement_replay_ticks": 100,
+    "process_minutes": 20
+  },
+  "tests": [
+    {
+      "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+      "time_seconds": "6.286",
+      "failures": []
+    },
+    {
+      "name": "postharvestcallbacksetupkeepsbusynavigationdenialandisolatesnativecontrols",
+      "time_seconds": "6.345",
+      "failures": []
+    }
+  ],
+  "native_money_observations": [
+    {
+      "actor": "974c0318-85f0-489d-9823-d4b21e99084f",
+      "paired_events": 599,
+      "credited_originals": 3,
+      "work_money_unchanged": true
+    },
+    {
+      "actor": "114f4f61-974f-4496-b844-cebcdf5d9013",
+      "paired_events": 619,
+      "credited_originals": 3,
+      "work_money_unchanged": true
+    }
+  ],
+  "output_observations": [
+    "[16:04:38] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=211 worldTick=288 bodyTicks=211 outputs=1 previousOutputs=0 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771",
+    "[16:04:39] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=360 worldTick=437 bodyTicks=360 outputs=2 previousOutputs=1 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771",
+    "[16:04:40] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=500 worldTick=577 bodyTicks=500 outputs=3 previousOutputs=2 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771",
+    "[16:04:46] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=222 worldTick=965 bodyTicks=222 outputs=1 previousOutputs=0 replayTicks=0 position=(-4075.628322024397, 100.0, -4062.656328904176) distanceSq=8.958315313490933",
+    "[16:04:46] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=380 worldTick=1123 bodyTicks=380 outputs=2 previousOutputs=1 replayTicks=0 position=(-4075.628322024397, 100.0, -4062.656328904176) distanceSq=8.958315313490933",
+    "[16:04:47] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=520 worldTick=1263 bodyTicks=520 outputs=3 previousOutputs=2 replayTicks=0 position=(-4075.628322024397, 100.0, -4062.656328904176) distanceSq=8.958315313490933"
+  ],
+  "economy_observations": [
+    "[16:04:37] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_ECONOMY_OBSERVATION ; baseline={cycle=0, marketGold=999, dailySalary=50, marketValue=4400}, previousCycle=0, currentCycle=1, worldTick=99, elapsed=22, bodyTicks=22, replayTicks=0, previousMarketGold=999, marketGold=999, dailySalary=50, marketValue=4400, marketSales=0, marketPurchases=1, paymentsEmpty=true, paymentCount=0, samplesTruncated=false, payments=[], originalLots=[axe=ff3f38c8-af3c-49f0-8d56-d3ba46bfacfb:Owner[kind=HUNTER, id=727bf697-2ec9-4e58-9b88-a1bf18c56b71]/STORED, Cell[x=-4073, y=100, z=-4064]=148edea7-12aa-3411-9c21-49ca6c04f602:absent, Cell[x=-4073, y=101, z=-4064]=53ee625c-b72a-3425-bc00-03eeb4f6cb55:absent, Cell[x=-4073, y=102, z=-4064]=ee41f915-ccbc-3e3a-9a8d-c14129d7f6ea:absent], commerceChanges=14, pendingCommerceActors=2811"
+  ],
+  "native_income_scope": "No forced clock, daily-handler call or new wallet assignment. This focused run observed initial cycle0->1 at elapsed22/worldTick99 with the worker wallet unchanged at999. It did not reproduce a paid salary increase. The independent original1128-case CI records cycle12->13/gold999->1049/dailySalary50; neither artifact instruments the precise donating handler invocation.",
+  "classes_sha256": {
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyTimberGameTests$TimberMoneyBoundary.class": "be2595c383e57e934d15162a76e0ed236baae9b167315124f95a16a9a102581a",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyTimberGameTests.class": "1e5e5d3f5f9d309d8a295e5e2fd7b5a2b007743331b80e756f23e72c639995c8",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyTimberGameTests$TimberMoneyBoundary$Snapshot.class": "da78efcc976d122c0c896aff07b59b921eba1c2d9699053fd98318fe775cea26"
+  },
+  "artifacts": [
+    {
+      "file": "gradle.log.gz",
+      "bytes": 12992,
+      "sha256": "a66831b6308dc005eebc412c94e508894ee2e0585cc152235110abe2f920032d",
+      "original_bytes": 76928,
+      "original_sha256": "87593b53ac5a5c738e6b1d50f9eea26d88494cdf76694c215f4d441823c77c32",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-timber-boundary-proof/gradle.log"
+    },
+    {
+      "file": "native-latest.log.gz",
+      "bytes": 12692,
+      "sha256": "cfef5980b02c1f19aa44f5624e9dcf0514d31643f7e5e93eb9b73bd2f2d1fb0a",
+      "original_bytes": 83049,
+      "original_sha256": "480e92da299fba7cab5b00cbc4dca095bb86c6fa2b9d517d812f582a1d85ad91",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7/addon/build/gametest-world/logs/latest.log"
+    },
+    {
+      "file": "native-results.xml",
+      "bytes": 409,
+      "sha256": "4ead5e346d409014b87434c4dec4580a446ddb623f64b02dac58852809ba37de"
+    }
+  ],
+  "disk_free_bytes": 820723712,
+  "observed_native_cycle_changes": [
+    {
+      "previous_cycle": 0,
+      "current_cycle": 1,
+      "world_tick": 99,
+      "elapsed_ticks": 22,
+      "wallet_before": 999,
+      "wallet_after": 999
+    }
+  ],
+  "observed_native_wallet_changes_between_events": [],
+  "observed_worker_wallet_increase_between_events": false
+}

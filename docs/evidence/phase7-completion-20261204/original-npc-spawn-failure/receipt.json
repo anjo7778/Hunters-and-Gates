@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "scope": "original_separate_npc_acquisition_initial_boss_failure",
+  "status": "failed",
+  "release_acceptance": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "workflow_run_id": 47415885324,
+  "job_id": 145331343795,
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47415885324/job/145331343795",
+  "published_head": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+  "tested_merge_commit": "57bed37be591f5225d4d9ea7cec99818d047a400",
+  "tree": "8e9f47892725e94642ad793888520031993d95a1",
+  "head_and_merge_trees_equal": true,
+  "main_native": {
+    "report": "original-main-native.xml.gz",
+    "total": 1025,
+    "passed": 1025,
+    "failed": 0,
+    "skipped": 0,
+    "paid_worn_melee_cases": [
+      "nativetankerusespaidwornkatanathroughnativemelee",
+      "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+      "nativefighterusespaidwornmacethroughnativemelee",
+      "nativetankerusespaidwornwarhammerwithoutrankgrant",
+      "nativefighterusespaidwornhighkatanawithoutrankgrant",
+      "nativefighterusespaidwornpolearmthroughnativemelee",
+      "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+      "nativefighterusespaidwornkatanathroughnativemelee",
+      "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+      "nativetankerusespaidwornpolearmthroughnativemelee",
+      "nativetankerusespaidwornmacethroughnativemelee",
+      "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+      "nativetankerusespaidwornhighkatanawithoutrankgrant",
+      "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+      "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+      "nativefighterusespaidwornwarhammerwithoutrankgrant"
+    ],
+    "paid_worn_melee_all_pass": true,
+    "living_body_obstruction_case_in_this_matrix": false
+  },
+  "god_acquisition": {
+    "report": "original-god-native.xml",
+    "result": "original-god-result.json",
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "runtime_profile": "pack-no-cities-no-transport-society-no-tacz"
+  },
+  "ordinary_units": {
+    "total": 975,
+    "passed": 975,
+    "failed": 0,
+    "skipped": 0,
+    "original_artifact_id": 15889893963,
+    "report_count": 237,
+    "note": "Original unit XML reports remain in the identified GitHub artifact; this compact bundle retains the native/God/NPC reports."
+  },
+  "npc_acquisition": {
+    "report": "original-npc-native.xml",
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "failed_cases": [
+      {
+        "test": {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:npc_aegis_native_acquisition",
+          "time": "4.955"
+        },
+        "failures": [
+          {
+            "message": "(-13045193, -60, -11491098) The untouched native spawn carries its original instance/encounter/marker provenance and full health"
+          }
+        ]
+      }
+    ],
+    "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+    "fresh_world_run": "74c1d2ea-6f6e-46b9-80a0-d89430e7488d",
+    "assertion_source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "assertion_start_line": 442,
+    "assertion_message_line": 448,
+    "caller_source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "caller_line": 123,
+    "conjuncts": [
+      "originalNativeBosses contains current body",
+      "runtime-spawn tag true",
+      "instance tag equals current native instance",
+      "encounter tag equals current native encounter",
+      "marker tag equals current native marker",
+      "position inside original lair bounds",
+      "alive",
+      "health equals maximum health"
+    ],
+    "individual_operands_recorded": false,
+    "failed_conjunct": "unknown",
+    "cause": "not established by these original artifacts",
+    "last_progress": {
+      "at": "2026-12-04T21:02:37.336Z",
+      "stage": 2,
+      "boss": "none",
+      "attacks": 0,
+      "hits": 0,
+      "damage": 0.0,
+      "helpers": 8,
+      "raid_body_health": 615.92706,
+      "raid_body_health_is_not_boss_health": true
+    },
+    "unloaded_admission_controls_passed_at": "2026-12-04T21:02:38.699Z",
+    "failure_at": "2026-12-04T21:02:38.990Z",
+    "unavailable_later_receipts": {
+      "evidence.json": "missing_or_linked",
+      "native-data/npc-aegis-acquired-inventory.nbt": "missing_or_linked",
+      "native-data/npc-aegis-funded-escrow.nbt": "missing_or_linked",
+      "native-data/npc-aegis-restored-escrow.nbt": "missing_or_linked",
+      "native-data/npc-aegis-restored-ledger.dat": "missing_or_linked",
+      "native-data/huntersgates_unique_aegis.dat": "missing_or_linked"
+    }
+  },
+  "passing_preflight_comparisons": [
+    {
+      "platform": "Linux",
+      "artifact_id": 15889110973,
+      "result_file": "original-linux-preflight-npc-result.json",
+      "source_commit": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+      "runtime_profile": "pack-cities-transport-society-no-tacz",
+      "expected": 1,
+      "passed": 1,
+      "source_manifest_sha256": "37e2c7f007ab210b3a7d971d956342b30d9e69cc8e8c6ef7670450af7d46d15d"
+    },
+    {
+      "platform": "Windows",
+      "artifact_id": 15885308082,
+      "result_file": "original-windows-preflight-npc-result.json",
+      "source_commit": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+      "runtime_profile": "pack-cities-transport-society-no-tacz",
+      "expected": 1,
+      "passed": 1,
+      "source_manifest_sha256": "dd21c51efd0c4192028c14e490e3fc0f5c32db74c37d2264fe1639542b3017d6"
+    }
+  ],
+  "runtime_comparison_limitation": "Different required runtime profiles are recorded, but they do not identify the failing assertion operand or establish causation. The separate God acquisition passed within the failing main job profile.",
+  "preserved_files": {
+    "original-npc-native.xml": {
+      "artifact_id": 15889893963,
+      "artifact_member": "npc-aegis-acquisition/native.xml",
+      "original_bytes": 420,
+      "original_sha256": "70f39ea7aca81ad39b68ad0fdf50a40a5a3ca6be0f42c3fafc7c2d1bbf447af6",
+      "stored_bytes": 420,
+      "stored_sha256": "70f39ea7aca81ad39b68ad0fdf50a40a5a3ca6be0f42c3fafc7c2d1bbf447af6",
+      "encoding": "unchanged original bytes",
+      "decoded_bytes_identical": true
+    },
+    "original-npc-latest.scrubbed.log.gz": {
+      "artifact_id": 15889893963,
+      "artifact_member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "original_bytes": 69193,
+      "original_sha256": "2806aa0462841d734fd2eea73cf0c9e2055360e63892d369591da0c6bb45a162",
+      "stored_bytes": 10520,
+      "stored_sha256": "8ff7397cc5358e7035923210c17d4d82192a0bdea2bd24e3492e8837ebdd5517",
+      "encoding": "gzip; lossless wrapper with mtime=0",
+      "decoded_bytes_identical": true
+    },
+    "original-npc-diagnostics.json": {
+      "artifact_id": 15889893963,
+      "artifact_member": "npc-aegis-acquisition/diagnostics.json",
+      "original_bytes": 1145,
+      "original_sha256": "fc692fb72eca8d724f9e13d3ef3aae34e1420ec5f8863310d954fcf252e630c1",
+      "stored_bytes": 1145,
+      "stored_sha256": "fc692fb72eca8d724f9e13d3ef3aae34e1420ec5f8863310d954fcf252e630c1",
+      "encoding": "unchanged original bytes",
+      "decoded_bytes_identical": true
+    },
+    "original-npc-source-manifest.json.gz": {
+      "artifact_id": 15889893963,
+      "artifact_member": "npc-aegis-acquisition/source-manifest.json",
+      "original_bytes": 1052556,
+      "original_sha256": "a610f278214ceaf57cc05ba592563bfc7b4834241b3ed4c4f769978d0d556ac5",
+      "stored_bytes": 285874,
+      "stored_sha256": "b168bb2bcb15f2ecf270da28176adeb73b653cdd37a5063dd92294d61c3f8f80",
+      "encoding": "gzip; lossless wrapper with mtime=0",
+      "decoded_bytes_identical": true
+    },
+    "original-npc-fresh-world.marker": {
+      "artifact_id": 15889893963,
+      "artifact_member": "npc-aegis-acquisition/fresh-world.marker",
+      "original_bytes": 37,
+      "original_sha256": "88d1599fad926ce9011dac26a24f4006251625ec07c966c208bf4df35fe8d1e6",
+      "stored_bytes": 37,
+      "stored_sha256": "88d1599fad926ce9011dac26a24f4006251625ec07c966c208bf4df35fe8d1e6",
+      "encoding": "unchanged original bytes",
+      "decoded_bytes_identical": true
+    },
+    "original-main-native.xml.gz": {
+      "artifact_id": 15889893963,
+      "artifact_member": "gametest-world/gametest-results.xml",
+      "original_bytes": 122142,
+      "original_sha256": "eadc7c3ca7927383aaf3386a1fa22ce5c5bdbac3b7a9b36f1733e6ed8669efa3",
+      "stored_bytes": 24536,
+      "stored_sha256": "ca293a7e3f4b6b840c9647b0c815c73326d0531a45e53d625a5d2d1e55dadc20",
+      "encoding": "gzip; lossless wrapper with mtime=0",
+      "decoded_bytes_identical": true
+    },
+    "original-god-native.xml": {
+      "artifact_id": 15889893963,
+      "artifact_member": "god-acquisition/native.xml",
+      "original_bytes": 255,
+      "original_sha256": "626379a19c2d90da8b19ffa4e7b6c25e2326fe9f8760ae41086435c318e1d37b",
+      "stored_bytes": 255,
+      "stored_sha256": "626379a19c2d90da8b19ffa4e7b6c25e2326fe9f8760ae41086435c318e1d37b",
+      "encoding": "unchanged original bytes",
+      "decoded_bytes_identical": true
+    },
+    "original-god-result.json": {
+      "artifact_id": 15889893963,
+      "artifact_member": "god-acquisition/result.json",
+      "original_bytes": 822,
+      "original_sha256": "7a7aaec93ff4f42f3acf122f3717adf9be2ba7a5dbefc60bf40c4ec7699b8684",
+      "stored_bytes": 822,
+      "stored_sha256": "7a7aaec93ff4f42f3acf122f3717adf9be2ba7a5dbefc60bf40c4ec7699b8684",
+      "encoding": "unchanged original bytes",
+      "decoded_bytes_identical": true
+    },
+    "original-linux-preflight-npc-result.json": {
+      "artifact_id": 15889110973,
+      "artifact_member": "npc-aegis-acquisition/result.json",
+      "original_bytes": 1616,
+      "original_sha256": "54c91bb6034a5ba5ef57ae3585616fa1b1c1ca0bdbe8670717081eb5415f2d11",
+      "stored_bytes": 1616,
+      "stored_sha256": "54c91bb6034a5ba5ef57ae3585616fa1b1c1ca0bdbe8670717081eb5415f2d11",
+      "encoding": "unchanged original bytes",
+      "decoded_bytes_identical": true
+    },
+    "original-windows-preflight-npc-result.json": {
+      "artifact_id": 15885308082,
+      "artifact_member": "npc-aegis-acquisition/result.json",
+      "original_bytes": 1645,
+      "original_sha256": "553ade76fa07d6ad065664d03e8446677bd74386a72d5b4fd67dca86d160381f",
+      "stored_bytes": 1645,
+      "stored_sha256": "553ade76fa07d6ad065664d03e8446677bd74386a72d5b4fd67dca86d160381f",
+      "encoding": "unchanged original bytes",
+      "decoded_bytes_identical": true
+    }
+  },
+  "original_receipts_hashes_verified": true,
+  "original_artifacts": [
+    {
+      "id": 15889893963,
+      "bytes": 824068,
+      "sha256": "061598470657cf49ef082974dcc0290b67f07faec4f34c6b7927c370b9182b2f",
+      "github_digest_verified": true
+    },
+    {
+      "id": 15889110973,
+      "bytes": 2597964,
+      "sha256": "acfbca0d2503548afdfc5e1113268e8edf740de3da863ab73f7bfa8743d4f6fe",
+      "github_digest_verified": true
+    },
+    {
+      "id": 15885308082,
+      "bytes": 2237879,
+      "sha256": "3ea285ee77f6ee3ada7a04df704c875074c3c0921cf5b651b3a057382cecc981",
+      "github_digest_verified": true
+    }
+  ],
+  "log_scope": {
+    "status": "scrubbed_diagnostic",
+    "original_bytes": 69521,
+    "retained_tail_bytes": 69521,
+    "scrubbed_bytes": 69193,
+    "omitted_overlong_lines": 0
+  },
+  "runner_log_download": "GitHub connector Transport closed; the complete retained CI-scrubbed diagnostic log is preserved losslessly."
+}

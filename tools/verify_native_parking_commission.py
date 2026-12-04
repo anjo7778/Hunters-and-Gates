@@ -27,6 +27,9 @@ SOURCE = re.compile(r"[a-f0-9]{40}")
 ENDPOINT = re.compile(r"native-parking/[a-f0-9]{64}")
 MAX_RECEIPT = 4 * 1024 * 1024
 CLOCK_FIELDS = ("game_time", "day_time", "native_rate_bits", "native_fraction_bits")
+# PrimaryLevelData's untouched NeoForge clock uses -1.0f for vanilla 1:1
+# progression. Commissioning cuts precede the explicit Living Time enable.
+VANILLA_RATE_BITS = -1082130432
 CITY_FIELDS = set(("schema infrastructure initialCapital externalInflow externalOutflow facilityCursor personCursor "
                    "incidentCursor density businessCursor parcelCursor hunterCursor properties civilians households "
                    "businesses incidents reports trainingSessions repairs parcels hunterJourneys publicFunds recovery").split())
@@ -105,7 +108,9 @@ def header(row, phase, source, run_id):
         require(stamp.utcoffset() is not None, "Commissioning timestamp lacks its timezone")
     except (KeyError, TypeError, AttributeError):
         raise ValueError("Missing actual commissioning process timestamp")
-    require(all(integer(row.get(key), 0, 0x7fffffff if key.endswith("bits") else 2**63-1) for key in CLOCK_FIELDS),
+    require(integer(row.get("game_time")) and integer(row.get("day_time"))
+            and integer(row.get("native_rate_bits"), VANILLA_RATE_BITS, VANILLA_RATE_BITS)
+            and integer(row.get("native_fraction_bits"), 0, 0),
             "Missing original pre-tick native clock at commissioning boundary")
     for field in ("society_sha256", "level_sha256", "player_sha256"):
         require(checksum(row.get(field)), "Missing actual commissioning owner bytes: " + field)

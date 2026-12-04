@@ -89,7 +89,7 @@ def fixture():
              "captured_utc":"2026-12-04T20:00:00Z", "phase":"prepared" if phase=="start" else phase,
              "status":{"start":"armed","prepared":"interrupted","economics":"interrupted","recovered":"recovered"}[phase],
              "world_relative":"world","manifest":manifest,"game_time":400,"day_time":400,
-             "native_rate_bits":1065353216,"native_fraction_bits":0,
+             "native_rate_bits":-1082130432,"native_fraction_bits":0,
              "society_sha256":sha(files[phase][gate.SOCIETY]),"level_sha256":sha(files[phase]["level.dat"]),"player_sha256":sha(files[phase][f"playerdata/{actor}.dat"])}
         if phase=="start":
             row.update(actor=actor,origin=endpoints[0][0],destination=endpoints[1][0],chunks=[[x,z] for z in range(-3,4) for x in range(-1,6)],
@@ -139,6 +139,18 @@ class NativeCommissionVerifierTest(unittest.TestCase):
                     elif defect=="predecessor": row["predecessor_sha256"]="0"*64
                     elif phase=="prepared": row["society_sha256"]="0"*64
                     else: row["input_society_sha256"]="0"*64
+                    with self.assertRaises(ValueError): gate.validate(records,hashes,source,run_id)
+
+    def test_pre_activation_clock_requires_the_exact_original_vanilla_sentinel(self):
+        self.assertEqual(struct.unpack(">i",struct.pack(">f",-1.0))[0],gate.VANILLA_RATE_BITS)
+        for field,values in (("native_rate_bits",(1065353216,1042983595,-2147483648,2143289344,False,-1082130432.0)),
+                             ("native_fraction_bits",(1,1065353216,-2147483648,False,0.0))):
+            for wrong in values:
+                with self.subTest(field=field,value=wrong):
+                    records,hashes,source,run_id,_=fixture()
+                    # Even a consistent altered clock at every cut cannot
+                    # substitute for this original not-yet-enabled owner.
+                    for row in records.values(): row[field]=wrong
                     with self.assertRaises(ValueError): gate.validate(records,hashes,source,run_id)
 
     def test_self_consistent_summary_cannot_hide_duplicate_bootstrap_or_private_property(self):

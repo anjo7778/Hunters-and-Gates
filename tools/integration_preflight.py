@@ -27,6 +27,21 @@ def source_errors(read):
         addon = json.loads(read("addon/dependencies.lock.json"))
         if pack["minecraft"] != addon["minecraft"]:
             errors.append("Minecraft version disagreement between locks")
+        # The Gradle runtime and installed launcher must agree with the pack,
+        # not merely with the shared mod JAR identities. Inspect these same
+        # files through read() so merge rehearsal also catches version drift.
+        manifest = json.loads(read("manifest.json"))["minecraft"]
+        if manifest["version"] != pack["minecraft"]:
+            errors.append("Minecraft version disagreement between manifest and pack")
+        if manifest["modLoaders"] != [{"id": "neoforge-" + pack["neoforge"], "primary": True}]:
+            errors.append("NeoForge loader disagreement between manifest and pack")
+        properties = read("addon/gradle.properties")
+        for key, expected in (("minecraft_version", pack["minecraft"]),
+                              ("neo_version", pack["neoforge"])):
+            # Require the repository's explicit, unambiguous key=value form.
+            values = re.findall(r"^[ \t]*" + key + r"[ \t]*=[ \t]*([^\r\n]*?)[ \t]*$", properties, re.MULTILINE)
+            if values != [expected]:
+                errors.append(f"Gradle {key} missing, ambiguous or disagrees with pack")
         installed = {}
         filenames = {}
         for label, entries in (

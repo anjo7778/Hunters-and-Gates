@@ -38,18 +38,18 @@ final class NativeFixtureReadiness {
             if (helper.testInfo.isDone()) return;
             try {
                 if (gameplayStarted[0] < 0) {
-                    helper.assertTrue(preparationTicks[0] < SETUP_TICK_BACKSTOP
-                                    && System.nanoTime() - preparationStarted < SETUP_NANOS,
-                            "Native fixture preparation exceeded its 30-second bound: " + name + "/" + diagnostic.get());
-                    if (!ready.getAsBoolean()) {
+                    boolean nativeReady = ready.getAsBoolean();
+                    if (preparationTicks[0] >= SETUP_TICK_BACKSTOP || System.nanoTime() - preparationStarted >= SETUP_NANOS)
+                        helper.fail("Native fixture preparation exceeded its 30-second bound or tick backstop: " + name + "/" + diagnostic.get());
+                    if (!nativeReady) {
                         preparationTicks[0]++;
                         return;
                     }
                     gameplayStarted[0] = helper.getTick();
                     com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_FIXTURE_READY name={} setup_ticks={} {}", name, preparationTicks[0], diagnostic.get());
                 }
-                helper.assertTrue(helper.getTick() - gameplayStarted[0] < gameplayTicks,
-                        "Native fixture exceeded its original gameplay tick budget: " + name + "/" + diagnostic.get());
+                if (helper.getTick() - gameplayStarted[0] >= gameplayTicks)
+                    helper.fail("Native fixture exceeded its original gameplay tick budget: " + name + "/" + diagnostic.get());
                 step.run();
             } catch (RuntimeException | Error failure) {
                 try { cleanup.run(); } catch (RuntimeException | Error cleanupFailure) { failure.addSuppressed(cleanupFailure); }

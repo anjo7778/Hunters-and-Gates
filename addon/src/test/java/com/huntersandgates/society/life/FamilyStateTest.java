@@ -41,6 +41,52 @@ class FamilyStateTest {
         assertEquals(1, child.supportedDays()); assertEquals(1, child.hardshipDays()); assertEquals(1, child.spentGold());
         assertFalse(restored.families().recordCare(first.id(), 90, true));
     }
+    @Test void adulthoodIsObservedOnceAndItsOriginalCheckpointSurvivesReload() {
+        LifeState state = parents(); var child = state.families().welcome(id(1), id(2), 20, "Child", 0, "Korea", true);
+        FamilyState families = state.families();
+        assertEquals(new FamilyState.Birthday(0, 17), families.observeBirthdayTransition(child.id(), 156));
+        var adulthood = families.observeBirthdayTransition(child.id(), 164);
+        assertEquals(new FamilyState.Birthday(17, 18), adulthood);
+        assertTrue(adulthood.cameOfAge());
+        String saved = state.toJson();
+        state = LifeState.fromJson(saved); families = state.families();
+        long unchanged = families.changes();
+        assertNull(families.observeBirthdayTransition(child.id(), 164));
+        assertNull(families.observeBirthdayTransition(child.id(), 163));
+        assertNull(families.observeBirthdayTransition(id(999), 164));
+        assertEquals(unchanged, families.changes());
+        assertEquals(saved, state.toJson());
+        var next = families.observeBirthdayTransition(child.id(), 172);
+        assertEquals(new FamilyState.Birthday(18, 19), next);
+        assertFalse(next.cameOfAge());
+        assertFalse(families.dependent(child.id()).hunterRegistered());
+        assertNull(state.person(child.id()));
+    }
+    @Test void skippingYearsRecordsOneObservedCrossingWithoutInventingIntermediateBirthdays() {
+        LifeState state = parents(); var child = state.families().welcome(id(1), id(2), 0, "Child", 0, "Korea", true);
+        var families = state.families();
+        assertFalse(families.observeBirthdayTransition(child.id(), 136).cameOfAge());
+        long before = families.changes();
+        var birthday = families.observeBirthdayTransition(child.id(), 200);
+        assertEquals(new FamilyState.Birthday(17, 25), birthday);
+        assertTrue(birthday.cameOfAge());
+        assertEquals(before + 1, families.changes());
+        var loaded = LifeState.fromJson(state.toJson()).families();
+        assertNull(loaded.observeBirthdayTransition(child.id(), 200));
+        assertFalse(loaded.observeBirthdayTransition(child.id(), 208).cameOfAge());
+    }
+    @Test void compatibilityBirthdayObservationKeepsTheSameBoundedAgeAndNoReplaySemantics() {
+        LifeState state = parents(); var child = state.families().welcome(id(1), id(2), 0, "Child", 0, "Korea", true);
+        var families = state.families();
+        assertFalse(families.observeBirthday(child.id(), 0));
+        assertTrue(families.observeBirthday(child.id(), 144));
+        assertNull(families.observeBirthdayTransition(child.id(), 144));
+        var later = families.observeBirthdayTransition(child.id(), 800);
+        assertEquals(new FamilyState.Birthday(18, 100), later);
+        assertFalse(later.cameOfAge());
+        assertFalse(families.observeBirthday(child.id(), Long.MAX_VALUE));
+        assertEquals(100, child.age(Long.MAX_VALUE));
+    }
     @Test void realRegistrationKeepsIdentityAndCanSupportAnotherGenerationWithoutStatInheritance() {
         LifeState state = parents(); var child = state.families().welcome(id(1), id(2), 0, "Child", 0, "Korea", true);
         assertFalse(state.families().confirmNativeRegistration(child.id(), 143));

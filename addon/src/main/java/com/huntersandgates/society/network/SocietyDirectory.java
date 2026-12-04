@@ -21,6 +21,7 @@ public final class SocietyDirectory {
         PROVIDERS(Page.SERVICES,"Specialists"), ORDERS(Page.SERVICES,"Work orders"), CONTRACTS(Page.SERVICES,"Contracts"), INSURANCE(Page.SERVICES,"Insurance"),
         LICENSE(Page.ASSOCIATION,"My license"), DEPARTMENTS(Page.ASSOCIATION,"Departments"), CASES(Page.ASSOCIATION,"Cases"), COUNCILS(Page.ASSOCIATION,"Councils"), EMERGENCIES(Page.ASSOCIATION,"Emergencies"),
         REPORTS(Page.NEWS,"Reports"), RANKINGS(Page.NEWS,"Standings"), CHALLENGES(Page.NEWS,"Challenges"), MEMORIALS(Page.NEWS,"Memorials"), OUTBREAKS(Page.NEWS,"Outbreaks"),
+        CLOCK(Page.SETTINGS,"Clock"), CALENDAR_SETTINGS(Page.SETTINGS,"Calendar"),
         SIMULATION(Page.SETTINGS,"World settings"), NATIONAL_LAWS(Page.SETTINGS,"National laws"), RECOGNITION(Page.SETTINGS,"Recognition"),
         EVENTS(Page.TOURNAMENTS,"Events"), VENUES(Page.TOURNAMENTS,"Venues"), BOUTS(Page.TOURNAMENTS,"Bouts"), STANDINGS(Page.TOURNAMENTS,"Standings"), ORGANIZER(Page.TOURNAMENTS,"Management");
 

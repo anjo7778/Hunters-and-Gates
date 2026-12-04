@@ -82,6 +82,14 @@ public final class FamilyState {
     }
     public record View(UUID id, String name, UUID firstParent, UUID secondParent, UUID guardian,
                        int age, Stage stage, Kinship kinship, int supportedDays, int hardshipDays) {}
+    /** One observed age advance; skipped ages do not imply additional birthday events. */
+    public record Birthday(int previousAge, int age) {
+        public Birthday {
+            if (previousAge < 0 || age <= previousAge || age > 100)
+                throw new IllegalArgumentException("Invalid observed birthday");
+        }
+        public boolean cameOfAge() { return previousAge < 18 && age >= 18; }
+    }
     private final LinkedHashMap<UUID, Dependent> dependents = new LinkedHashMap<>();
     private final Map<UUID, List<UUID>> childrenByParent = new LinkedHashMap<>();
     private boolean enabled = true;
@@ -194,9 +202,14 @@ public final class FamilyState {
         changes++; return true;
     }
     public boolean observeBirthday(UUID id, long cycle) {
-        Dependent child = dependents.get(id); if (child == null) return false;
-        int age = child.age(cycle); if (age <= child.lastObservedAge) return false;
-        child.lastObservedAge = age; changes++; return true;
+        return observeBirthdayTransition(id, cycle) != null;
+    }
+    /** Uses the original persisted age checkpoint, including after a restart or a skipped cycle. */
+    public Birthday observeBirthdayTransition(UUID id, long cycle) {
+        Dependent child = dependents.get(id); if (child == null) return null;
+        int age = child.age(cycle); if (age <= child.lastObservedAge) return null;
+        Birthday birthday = new Birthday(child.lastObservedAge, age);
+        child.lastObservedAge = age; changes++; return birthday;
     }
     public Dependent eligibleAdult(long cycle, Set<UUID> existingNativeIds) {
         return eligibleAdult(cycle, existingNativeIds, null);

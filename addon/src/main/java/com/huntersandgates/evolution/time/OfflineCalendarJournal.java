@@ -6,18 +6,28 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Version-one interval journal. Only admission, exclusion and explicit
- * abandonment exist yet. No operation can claim applied gameplay, advance
- * the world, or credit an owner. A pending interval blocks later admission.
+ * Interval accounting and verified terminal consumption. A pending interval
+ * blocks later admission until the actual durable batch completes or cancels.
+ * Terminal accounting preserves the committed prefix and every excluded tail;
+ * this record does not itself apply gameplay or credit an owner.
  */
 public record OfflineCalendarJournal(long worldSeed, UUID journalId, long sequence,
         Instant priorSealedThrough, OfflineCalendarAdmission.Departure departure,
-        Instant firstReturn, Status status) {
-    public enum Status { EMPTY, STOPPED, PENDING, EXCLUDED, REJECTED_CLOCK, REJECTED_RANGE, DISCARDED }
+        Instant firstReturn, Status status, OfflineCalendarResolution resolution) {
+    public enum Status { EMPTY, STOPPED, PENDING, EXCLUDED, REJECTED_CLOCK, REJECTED_RANGE, DISCARDED, APPLIED, CANCELLED }
+
+    /** Existing audit and admission records retain their exact version-one shape. */
+    public OfflineCalendarJournal(long worldSeed, UUID journalId, long sequence,
+            Instant priorSealedThrough, OfflineCalendarAdmission.Departure departure,
+            Instant firstReturn, Status status) {
+        this(worldSeed, journalId, sequence, priorSealedThrough, departure, firstReturn, status, null);
+    }
 
     public OfflineCalendarJournal {
         Objects.requireNonNull(journalId);
         Objects.requireNonNull(status);
+        boolean resolved = status == Status.APPLIED || status == Status.CANCELLED;
+        if (resolved != (resolution != null)) throw new IllegalArgumentException("Missing or unexpected offline resolution");
         if (status == Status.EMPTY) {
             if (sequence != 0 || priorSealedThrough != null || departure != null || firstReturn != null)
                 throw new IllegalArgumentException("Inconsistent empty offline journal");
@@ -32,8 +42,15 @@ public record OfflineCalendarJournal(long worldSeed, UUID journalId, long sequen
             } else {
                 if (firstReturn == null) throw new IllegalArgumentException("Missing offline first return");
                 Status classified = classify(departure, firstReturn);
-                if (status != classified && !(status == Status.DISCARDED && classified == Status.PENDING))
+                if (status != classified && !((status == Status.DISCARDED || resolved) && classified == Status.PENDING))
                     throw new IllegalArgumentException("Offline return does not match recorded disposition");
+                if (resolved) {
+                    var admitted = new OfflineCalendarJournal(worldSeed, journalId, sequence, priorSealedThrough,
+                            departure, firstReturn, Status.PENDING);
+                    var terminal = resolution.batch(admitted);
+                    if ((status == Status.APPLIED) != (terminal.disposition() == OfflineCalendarBatch.Disposition.COMPLETED))
+                        throw new IllegalArgumentException("Offline resolution and journal disposition disagree");
+                }
             }
         }
     }
@@ -83,9 +100,31 @@ public record OfflineCalendarJournal(long worldSeed, UUID journalId, long sequen
                 departure, firstReturn, Status.DISCARDED);
     }
 
-    /** Proposal only; no committed cursor or actual domain reward exists. */
+    /**
+     * Consume only the exact terminal batch. The persistence owner additionally
+     * re-reads that batch from its durable path before committing this receipt.
+     * Retrying a completed terminal seal is harmless; another proof is rejected.
+     */
+    public OfflineCalendarJournal resolve(OfflineCalendarBatch terminal) {
+        Objects.requireNonNull(terminal);
+        var proof = OfflineCalendarResolution.from(terminal);
+        var admitted = resolution == null ? this : new OfflineCalendarJournal(worldSeed, journalId, sequence,
+                priorSealedThrough, departure, firstReturn, Status.PENDING);
+        if (!admitted.pending() || !terminal.journal().equals(admitted))
+            throw new IllegalArgumentException("Offline terminal proof belongs to another admission");
+        if (resolution != null) {
+            if (!resolution.equals(proof)) throw new IllegalStateException("Offline terminal proof changed after consumption");
+            return this;
+        }
+        var disposition = terminal.disposition() == OfflineCalendarBatch.Disposition.COMPLETED ? Status.APPLIED : Status.CANCELLED;
+        return new OfflineCalendarJournal(worldSeed, journalId, sequence, priorSealedThrough,
+                departure, firstReturn, disposition, proof);
+    }
+
+    /** Original accounting remains available after terminal consumption. */
     public OfflineCalendarAdmission.Proposal proposal() {
-        if (status != Status.PENDING && status != Status.EXCLUDED && status != Status.DISCARDED) return null;
+        if (status != Status.PENDING && status != Status.EXCLUDED && status != Status.DISCARDED
+                && status != Status.APPLIED && status != Status.CANCELLED) return null;
         return OfflineCalendarAdmission.propose(departure, firstReturn);
     }
 

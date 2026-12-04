@@ -67,6 +67,80 @@ public final class NativeSocietyLineageGameTests {
         }
         helper.succeed();
     }
+    /** Controlled native cycle prerequisites; measured transitions use the production family owner and native codec. */
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void adulthoodHistoryOccursOnceAcrossNativeSaveReloadWithoutInventingACareer(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper)) {
+            var parents = f.parents();
+            // The original codec normalizes these constructor defaults from zero
+            // to one. Use its valid minimums before measuring unchanged profiles.
+            parents.forEach(parent -> {
+                parent.ambition = Math.max(1, parent.ambition);
+                parent.potential = Math.max(1, parent.potential);
+                parent.power = Math.max(1, parent.power);
+            });
+            var child = f.welcome(parents);
+            long year = (child.adulthoodCycle() - child.birthCycle()) / 18;
+            long seventeen = child.adulthoodCycle() - year;
+            long money = parents.get(0).marketGold + parents.get(1).marketGold;
+            f.cycle(seventeen);
+            LifeFamilyService.advance(f.server, f.data, f.life, seventeen, 4);
+            helper.assertTrue(child.supportedDays() == 2 && child.spentGold() == 2
+                            && parents.get(0).marketGold + parents.get(1).marketGold == money - 1,
+                    "The observed childhood birthday retains the original one-cycle native care payment");
+            var parentSnapshots = new HashMap<UUID, CompoundTag>();
+            parents.forEach(parent -> parentSnapshots.put(parent.hunterId, parent.save().copy()));
+            int population = f.data.allHunterProfiles().size();
+            long adulthood = child.adulthoodCycle(); f.cycle(adulthood);
+            LifeFamilyService.advance(f.server, f.data, f.life, adulthood, 4);
+            for (var parent : parents) {
+                var birthdays = birthdayMemories(f.life, parent.hunterId, child.id());
+                helper.assertTrue(birthdays.size() == 2
+                                && birthdays.stream().anyMatch(memory -> memory.cycle() == seventeen
+                                && memory.text().equals("Marked a child's birthday with the household."))
+                                && birthdays.stream().filter(memory -> memory.text().equals("A family member reached adulthood.")).count() == 1,
+                        "Each original parent records the actual childhood birthday and a single adulthood crossing");
+                helper.assertTrue(parentSnapshots.get(parent.hunterId).equals(parent.save()),
+                        "Reaching adulthood changes no original parent progression, wallet, equipment or native counters");
+            }
+            var restored = f.restore(helper);
+            var restoredLife = ((SocietyServicesCarrier) (Object) restored).hg$getServices().life();
+            CompoundTag beforeReplay = restored.save(new CompoundTag(), helper.getLevel().registryAccess());
+            LifeFamilyService.advance(f.server, restored, restoredLife, adulthood, 4);
+            helper.assertTrue(beforeReplay.equals(restored.save(new CompoundTag(), helper.getLevel().registryAccess())),
+                    "The original native save/load retains the whole family work checkpoint and cannot replay adulthood");
+            long nineteen = adulthood + year;
+            f.cycleField.setLong(restored, nineteen);
+            LifeFamilyService.advance(f.server, restored, restoredLife, nineteen, 4);
+            var finalReload = f.restore(helper, restored);
+            var finalLife = ((SocietyServicesCarrier) (Object) finalReload).hg$getServices().life();
+            for (var parent : parents) {
+                var birthdays = birthdayMemories(finalLife, parent.hunterId, child.id());
+                helper.assertTrue(birthdays.size() == 3
+                                && birthdays.stream().filter(memory -> memory.text().equals("A family member reached adulthood.")).count() == 1
+                                && birthdays.stream().anyMatch(memory -> memory.cycle() == nineteen
+                                && memory.text().equals("Marked an adult family member's birthday.")),
+                        "The next persisted adult birthday remains a birthday and cannot invent a second coming of age");
+                CompoundTag reloadedProfile = finalReload.getHunterProfile(parent.hunterId).save();
+                CompoundTag expectedProfile = parentSnapshots.get(parent.hunterId);
+                var comparedFields = new java.util.TreeSet<>(expectedProfile.getAllKeys());
+                comparedFields.addAll(reloadedProfile.getAllKeys());
+                var changedFields = comparedFields.stream().filter(key ->
+                        !java.util.Objects.equals(expectedProfile.get(key), reloadedProfile.get(key))).toList();
+                helper.assertTrue(changedFields.isEmpty(),
+                        "Both native reloads preserve each parent's exact original profile; changed fields: " + changedFields);
+            }
+            var adult = finalLife.families().dependent(child.id());
+            helper.assertTrue(adult.age(nineteen) == 19 && adult.stage(nineteen) == FamilyState.Stage.ADULT_CIVILIAN
+                            && adult.lastCareCycle() == seventeen && adult.supportedDays() == 2 && adult.spentGold() == 2
+                            && finalLife.person(child.id()) == null && finalReload.getHunterProfile(child.id()) == null
+                            && finalReload.allHunterProfiles().size() == population,
+                    "Birthday history preserves the civil identity and original age/care rules without granting a career or native Hunter slot");
+            System.out.println("HG_FAMILY_ADULTHOOD child=" + child.id()
+                    + " observedAges=17,18,19 adulthoodMemoriesPerParent=1 nativeProfilesUnchanged=true nativeSaveReload=true");
+        }
+        helper.succeed();
+    }
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void grownChildUsesOneRealNativePopulationVacancyWithTheSameIdentity(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
@@ -105,6 +179,10 @@ public final class NativeSocietyLineageGameTests {
                     "Native and lineage identity survive the actual shared save/load transaction");
         }
         helper.succeed();
+    }
+    private static List<LifeState.Memory> birthdayMemories(LifeState life, UUID parent, UUID child) {
+        return life.person(parent).memories().stream()
+                .filter(memory -> memory.kind().equals("BIRTHDAY") && child.equals(memory.other())).toList();
     }
     private static final class Fixture implements AutoCloseable {
         final MinecraftServer server; final HunterSocietySavedData data; final SocietyServicesCarrier carrier;
@@ -154,7 +232,10 @@ public final class NativeSocietyLineageGameTests {
             return life.families().dependent(child);
         }
         HunterSocietySavedData restore(GameTestHelper helper) throws Exception {
-            CompoundTag tag = data.save(new CompoundTag(), helper.getLevel().registryAccess());
+            return restore(helper, data);
+        }
+        HunterSocietySavedData restore(GameTestHelper helper, HunterSocietySavedData source) throws Exception {
+            CompoundTag tag = source.save(new CompoundTag(), helper.getLevel().registryAccess());
             var load = HunterSocietySavedData.class.getDeclaredMethod("load", CompoundTag.class, HolderLookup.Provider.class); load.setAccessible(true);
             return (HunterSocietySavedData) load.invoke(null, tag, helper.getLevel().registryAccess());
         }

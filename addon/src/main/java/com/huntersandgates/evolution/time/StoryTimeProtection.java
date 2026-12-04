@@ -24,13 +24,13 @@ public final class StoryTimeProtection {
         for (var event : history.snapshot().events()) {
             String kind = event.kind().name();
             if (!kind.startsWith("STORY_") || event.kind() == WorldChronicle.Kind.STORY_CASE_AVAILABLE) continue;
-            if (event.subjects().isEmpty() || event.causes().size() != 1)
+            if (event.subjects().isEmpty() || !hasParentShape(event))
                 return blocked("A private story record cannot be verified.");
             var player = event.subjects().getFirst();
             var parent = history.archivedEvent(event.causes().getFirst()).orElse(null);
             for (int depth = 0; parent != null && parent.kind().name().startsWith("STORY_")
                     && parent.kind() != WorldChronicle.Kind.STORY_CASE_AVAILABLE && depth < 4; depth++) {
-                if (parent.causes().size() != 1) { parent = null; break; }
+                if (!hasParentShape(parent)) { parent = null; break; }
                 parent = history.archivedEvent(parent.causes().getFirst()).orElse(null);
             }
             if (parent == null) return blocked("A private story dependency is unavailable.");
@@ -56,6 +56,13 @@ public final class StoryTimeProtection {
             }
         }
         return new Check(true, "No accepted or queued story objective is being advanced.");
+    }
+    private static boolean hasParentShape(WorldChronicle.Event event) {
+        // Native recovery completion has two distinct original causes: the
+        // player's acceptance and the real public recovery/resolution evidence.
+        // Follow the acceptance to its root; StoryObjectives.status below still
+        // verifies both causes, proof identity, source kind and exact episode.
+        return event.causes().size() == (event.kind() == WorldChronicle.Kind.STORY_RECOVERY_COMPLETED ? 2 : 1);
     }
     private static Check blocked(String reason) { return new Check(false, reason); }
 }

@@ -1,0 +1,252 @@
+"""Synthetic negative controls only; these tests are not native gameplay acceptance."""
+from __future__ import annotations
+
+from copy import deepcopy
+from fractions import Fraction
+import hashlib
+import importlib.util
+from pathlib import Path
+import struct
+import sys
+import unittest
+import uuid
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+spec = importlib.util.spec_from_file_location("gameplay_restart_verifier", ROOT / "tools/verify_offline_calendar_gameplay.py")
+verify = importlib.util.module_from_spec(spec); spec.loader.exec_module(verify)
+
+
+def point(value: Fraction) -> dict:
+    fraction = (value - 13_000) / 10_000
+    return {"day": 0, "phase": "NIGHT", "numerator": str(fraction.numerator), "denominator": str(fraction.denominator)}
+
+
+def checkpoint(status="APPLIED") -> dict:
+    journal_id = "00000000-0000-0000-0000-000000000001"
+    raw = hashlib.md5(("huntersgates:offline:v1:" + journal_id + ":1").encode()).digest()
+    journal = {"schema": 2 if status == "APPLIED" else 1, "seed": 606, "journal": journal_id, "sequence": 1,
+               "status": status, "departure": {"operation": str(uuid.UUID(bytes=raw, version=3)),
+                "stopped_at": "2026-01-01T00:00:00Z", "epoch": "00000000-0000-0000-0000-000000000002",
+                "revision": 1, "position": point(Fraction(17_999)), "settings": deepcopy(verify.SETTINGS), "mode": "LIMITED", "cap": "0.001"}}
+    if status in ("APPLIED", "PENDING"):
+        journal["first_return"] = "2026-01-01T00:00:30.000000001Z"
+        journal["proposal"] = {"observed_ticks": 600, "admitted_ticks": 100, "excluded_ticks": 500,
+                               "excluded_subtick_ns": 1, "end": point(Fraction(17_999) + Fraction(500, 21))}
+    if status == "APPLIED":
+        journal["resolution"] = {"disposition": "COMPLETED", "batch_revision": 6, "committed_ticks": 100,
+                "cancelled_ticks": 0, "excluded_ticks": 500, "excluded_subtick_ns": 1, "reason": "",
+                "required_owners": ["a", "b", "c"], "committed_owner_sha256": {name: "0" * 64 for name in ("a", "b", "c")}}
+    return {"schema": 1, "revision": 3 if status == "APPLIED" else 2, "configuration_revision": 0,
+            "configuration": {"mode": "LIMITED", "cap": "0.001", "domains": list(verify.DOMAINS)}, "journal": journal,
+            "departure": {"configuration_revision": 0, "domains": list(verify.DOMAINS), "monster_growth": 1,
+                "growth_revision": 1, "ecology_day": 63, "native_game_time": 1_512_001,
+                "ecology_sha256": "0" * 64, "living_time_sha256": "1" * 64, "native_solar_sha256": "2" * 64,
+                "protection_sha256": "3" * 64}}
+
+
+def terminal(journal: dict) -> dict:
+    admission = deepcopy(journal); resolution = admission.pop("resolution"); admission["schema"] = 1; admission["status"] = "PENDING"
+    return {"schema": 2, "admission": admission, "required_owners": resolution["required_owners"],
+            "revision": resolution["batch_revision"], "committed_ticks": resolution["committed_ticks"],
+            "disposition": "COMPLETED", "reason": "", "committed_owner_sha256": resolution["committed_owner_sha256"]}
+
+
+def ecology(*, day=64, xp="30", practices=1, trailing=b"", cursor=0, active=0) -> bytes:
+    """Invented format sample, explicitly not evidence of a real world or kernel run."""
+    data = bytearray()
+    def number(code, value): data.extend(struct.pack(">" + code, value))
+    def integer(value): number("i", value)
+    def long(value): number("q", value)
+    def text(value):
+        encoded = value.encode("ascii"); number("H", len(encoded)); data.extend(encoded)
+    def identity(value): data.extend(uuid.UUID(int=value).bytes)
+    def region(): integer(400); integer(400)
+    integer(11); long(606); long(day); number("B", cursor); integer(1)
+    region(); text("UNDEAD"); identity(10); long(0); long(day)
+    for value in (1, 16, 1, 0, 499, 1000, 120): integer(value)
+    identity(10); integer(0); long(0); long(0); long(-1); number("B", 0); number("B", 1)
+    identity(11); text("DEATH_WARDEN"); long(56); long(-1)
+    integer(0); integer(0); integer(0)  # missions, raid archive, diplomacy
+    long(1); integer(active); integer(0); integer(1)  # serial, leases, sightings, vitals
+    region(); identity(11); text("EXCEPTIONAL"); long(1); number("f", 1); long(63)
+    for _ in range(6): integer(0)  # native campaign bounded archives
+    long(day); integer(0); integer(0); integer(0); integer(0)  # disasters and native objective tracks
+    integer(1); identity(11); region(); number("B", 1); text("1"); text(xp); integer(0)
+    long(day); long(0); long(practices); long(0)
+    return bytes(data) + trailing
+
+
+def protected_fixture():
+    root = {"Data": {"Time": 1512098, "DayTime": 17999, "neoDayTimeFraction": 0.0,
+                     "neoDayTimePerTick": 5 / 21, "LastPlayed": 100, "UnrelatedOwner": {"amount": 8}}}
+    types = {(): 10, ("Data",): 10, ("Data", "Time"): 4, ("Data", "DayTime"): 4,
+             ("Data", "neoDayTimeFraction"): 5, ("Data", "neoDayTimePerTick"): 5,
+             ("Data", "LastPlayed"): 4, ("Data", "UnrelatedOwner"): 10, ("Data", "UnrelatedOwner", "amount"): 3}
+    inventory = {"player_directory": True, "files": {"hunter_society.dat": "a" * 64, "raids.dat": "b" * 64}}
+    return root, types, inventory
+
+
+class OfflineCalendarGameplayEvidenceTest(unittest.TestCase):
+    def test_controlled_pending_and_applied_accounting_are_accepted(self):
+        for status in ("STOPPED", "PENDING", "APPLIED"):
+            with self.subTest(status=status): self.assertEqual(verify.gameplay(checkpoint(status))["status"], status)
+
+    def test_extra_admitted_tick_cannot_hide_under_matching_summary(self):
+        data = checkpoint(); data["journal"]["proposal"]["admitted_ticks"] = 101
+        data["journal"]["proposal"]["excluded_ticks"] = 499; data["journal"]["resolution"]["committed_ticks"] = 101
+        with self.assertRaises(ValueError): verify.gameplay(data)
+
+    def test_recomputed_return_observation_is_rejected(self):
+        data = checkpoint(); data["journal"]["first_return"] = "2026-01-01T00:00:31.000000001Z"
+        with self.assertRaises(ValueError): verify.gameplay(data)
+
+    def test_subtick_remainder_and_excluded_tail_are_independently_conserved(self):
+        for field in ("excluded_ticks", "excluded_subtick_ns"):
+            data = checkpoint(); data["journal"]["resolution"][field] += 1
+            with self.subTest(field=field), self.assertRaises(ValueError): verify.gameplay(data)
+
+    def test_disabled_mode_or_unselected_domain_cannot_be_relabelled_limited(self):
+        data = checkpoint(); data["configuration"]["domains"] = ["calendar"]
+        with self.assertRaises(ValueError): verify.gameplay(data)
+        data = checkpoint(); data["journal"]["departure"]["mode"] = "FULL"
+        with self.assertRaises(ValueError): verify.gameplay(data)
+
+    def test_frozen_ecology_anchor_growth_and_game_time_reject_mutation(self):
+        for field, value in (("ecology_day", 64), ("monster_growth", 0), ("growth_revision", 2), ("native_game_time", 0)):
+            data = checkpoint(); data["departure"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError): verify.gameplay(data)
+
+    def test_missing_native_owner_and_forged_operation_are_rejected(self):
+        data = checkpoint(); data["journal"]["resolution"]["required_owners"] = ["a", "b"]
+        with self.assertRaises(ValueError): verify.gameplay(data)
+        data = checkpoint(); data["journal"]["departure"]["operation"] = str(uuid.uuid4())
+        with self.assertRaises(ValueError): verify.gameplay(data)
+
+    def test_actual_terminal_batch_exactly_proves_the_consumed_journal(self):
+        journal = checkpoint()["journal"]; batch = terminal(journal)
+        verify.terminal_batch(batch, journal)
+        for key, value in (("revision", 7), ("committed_ticks", 99), ("schema", 1), ("disposition", "CANCELLED")):
+            changed = deepcopy(batch); changed[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError): verify.terminal_batch(changed, journal)
+
+    def test_terminal_owner_fingerprint_cannot_change_after_consumption(self):
+        journal = checkpoint()["journal"]; batch = terminal(journal)
+        batch["committed_owner_sha256"] = dict(batch["committed_owner_sha256"], a="a" * 64)
+        with self.assertRaises(ValueError): verify.terminal_batch(batch, journal)
+
+    def test_recovery_binds_all_four_fingerprints_to_its_own_genuine_departure(self):
+        stopped = checkpoint("STOPPED"); current = checkpoint(); society = {"original": 1}
+        verify.bound_departure(current, stopped, society, society)
+        for field in ("ecology_sha256", "living_time_sha256", "native_solar_sha256", "protection_sha256"):
+            changed = deepcopy(current); changed["departure"][field] = "f" * 64
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                verify.bound_departure(changed, stopped, society, society)
+        with self.assertRaises(ValueError): verify.bound_departure(current, stopped, {"original": 2}, society)
+
+    def test_a_later_genuine_departure_has_its_own_native_protection_baseline(self):
+        stopped = checkpoint("STOPPED"); current = checkpoint()
+        stopped["departure"]["protection_sha256"] = current["departure"]["protection_sha256"] = "a" * 64
+        verify.bound_departure(current, stopped, {"normal_native_reconciliation": 2}, {"normal_native_reconciliation": 2})
+        with self.assertRaises(ValueError):
+            verify.bound_departure(current, checkpoint("STOPPED"), {"normal_native_reconciliation": 2}, {"original": 1})
+
+    def test_prepared_after_images_must_match_original_durable_owners(self):
+        before = {"level": {"Data": {"Time": 1512001, "DayTime": 17999, "neoDayTimeFraction": 0.0,
+                                    "neoDayTimePerTick": 0.2}},
+                  "clock": {"data": {"position": "before"}}, "monster": {"data": {"state": (0,)}}}
+        after = deepcopy(before); after["level"]["Data"]["DayTime"] = 18022
+        after["clock"]["data"]["position"] = "after"; after["monster"]["data"]["state"] = (30,)
+        images = [{"id": "calendar_native", "before": {"schema": 1, "world_seed": 606,
+                    "game_time": 1512001, "day_time": 17999, "fraction": 0.0, "rate": 0.2},
+                    "after": {"schema": 1, "world_seed": 606, "game_time": 1512001,
+                              "day_time": 18022, "fraction": 0.0, "rate": 0.2}},
+                  {"id": "calendar_saved", "before": before["clock"]["data"], "after": after["clock"]["data"]},
+                  {"id": "monster_ecology_" + "0" * 32, "before": before["monster"]["data"], "after": after["monster"]["data"]}]
+        verify.prepared_owner_images(images, before, after)
+        for owner in range(3):
+            changed = deepcopy(images); changed[owner]["after"]["injected"] = 1
+            with self.subTest(owner=owner), self.assertRaises(ValueError):
+                verify.prepared_owner_images(changed, before, after)
+
+    def test_native_ecology_reader_reaches_original_progression_fields(self):
+        self.assertEqual(verify.NativeEcologyReader(ecology()).parse()["xp"], "30")
+        self.assertEqual(verify.NativeEcologyReader(ecology(day=63, xp="0", practices=0)).parse()["practices"], 0)
+
+    def test_native_duplicate_xp_or_practice_is_rejected(self):
+        for data in (ecology(xp="60"), ecology(practices=2), ecology(day=63, xp="30", practices=1)):
+            with self.subTest(data=data[-50:]), self.assertRaises(ValueError): verify.NativeEcologyReader(data).parse()
+
+    def test_native_incomplete_or_physical_owner_and_trailing_data_rejected(self):
+        for data in (ecology(cursor=1), ecology(active=1), ecology(trailing=b"extra"), ecology()[:-1]):
+            with self.subTest(size=len(data)), self.assertRaises(ValueError): verify.NativeEcologyReader(data).parse()
+
+    def test_only_original_solar_fields_can_change_during_recovery(self):
+        before = {"Data": {"Time": 1, "DayTime": 17999, "neoDayTimeFraction": 0.0, "neoDayTimePerTick": 0.2,
+                           "LastPlayed": 100, "UnrelatedOwner": {"amount": 8}}}
+        after = deepcopy(before); after["Data"]["DayTime"] = 18022
+        verify.compare_non_solar(before, after)
+        for field in ("Time", "LastPlayed"):
+            changed = deepcopy(after); changed["Data"][field] += 1
+            with self.subTest(field=field), self.assertRaises(ValueError): verify.compare_non_solar(before, changed)
+        after["Data"]["UnrelatedOwner"]["amount"] = 9
+        with self.assertRaises(ValueError): verify.compare_non_solar(before, after)
+
+    def test_prelaunch_metadata_allows_only_native_last_played(self):
+        before = {"Data": {"Time": 1, "DayTime": 18022, "LastPlayed": 100}}
+        after = deepcopy(before); after["Data"]["LastPlayed"] = 101
+        verify.compare_without_last_played(before, after)
+        after["Data"]["DayTime"] += 1
+        with self.assertRaises(ValueError): verify.compare_without_last_played(before, after)
+
+    def test_numeric_tag_types_cannot_be_forged_as_matching_python_numbers(self):
+        data = checkpoint()
+        types = {("revision",): 4, ("configuration_revision",): 4, ("journal", "seed"): 4,
+                 ("journal", "sequence"): 4, ("departure", "monster_growth"): 1, ("departure", "native_game_time"): 4}
+        verify.gameplay(data, types)
+        types["departure", "monster_growth"] = 3
+        with self.assertRaises(ValueError): verify.gameplay(data, types)
+
+    def test_digest_matches_an_original_native_dedicated_solar_reference(self):
+        # Recorded from the genuine JVM's original native solar owner, not this
+        # Python encoder. The reference fixes primitive types and float bits.
+        root, _, _ = protected_fixture()
+        self.assertEqual(verify.solar_digest(root), "f507c4b7e41de4a079fe6d17caf43b7cc041efd0e703bb472fa8b7addcf32b74")
+        changed = deepcopy(root); changed["Data"]["Time"] += 1
+        self.assertNotEqual(verify.solar_digest(changed), verify.solar_digest(root))
+
+    def test_fourth_fingerprint_normalizes_only_native_solar_and_last_played(self):
+        root, types, inventory = protected_fixture(); original = verify.protection_fingerprint(root, types, inventory)
+        changed = deepcopy(root)
+        for field in ("DayTime", "neoDayTimeFraction", "neoDayTimePerTick", "LastPlayed"): changed["Data"][field] += 1
+        self.assertEqual(verify.protection_fingerprint(changed, types, inventory), original)
+        changed["Data"]["Time"] += 1
+        self.assertNotEqual(verify.protection_fingerprint(changed, types, inventory), original)
+        changed = deepcopy(root); changed["Data"]["UnrelatedOwner"]["amount"] += 1
+        self.assertNotEqual(verify.protection_fingerprint(changed, types, inventory), original)
+
+    def test_fourth_fingerprint_binds_original_protected_bytes_and_directory(self):
+        root, types, inventory = protected_fixture(); original = verify.protection_fingerprint(root, types, inventory)
+        changed = deepcopy(inventory); del changed["files"]["raids.dat"]
+        self.assertNotEqual(verify.protection_fingerprint(root, types, changed), original)
+        changed = deepcopy(inventory); changed["files"]["hunter_society.dat"] = "f" * 64
+        self.assertNotEqual(verify.protection_fingerprint(root, types, changed), original)
+        changed = deepcopy(inventory); changed["player_directory"] = False
+        self.assertNotEqual(verify.protection_fingerprint(root, types, changed), original)
+        changed = deepcopy(inventory); changed["files"]["huntersgates_living_time.dat"] = "f" * 64
+        with self.assertRaises(ValueError): verify.protection_fingerprint(root, types, changed)
+
+    def test_native_digest_preserves_tag_types_and_canonicalizes_compound_order(self):
+        a = {"a": 1, "b": "original"}; b = {"b": "original", "a": 1}
+        types = {(): 10, ("a",): 3, ("b",): 8}
+        self.assertEqual(verify.native_digest(a, types), verify.native_digest(b, types))
+        changed = dict(types); changed["a",] = 4
+        self.assertNotEqual(verify.native_digest(a, types), verify.native_digest(a, changed))
+
+    def test_native_digest_refuses_undisclosed_hash_tree_buckets(self):
+        names = ["".join("BB" if mask >> bit & 1 else "Aa" for bit in range(4)) for mask in range(16)]
+        root = {name: 1 for name in names}; types = {(): 10, **{(name,): 3 for name in names}}
+        with self.assertRaises(ValueError): verify.native_digest(root, types)
+
+
+if __name__ == "__main__": unittest.main()

@@ -187,7 +187,7 @@ public final class ManualWaitServer {
 
     public static Snapshot status(MinecraftServer server) {
         requireThread(server); var saved = data(server);
-        if (saved == null) return new Snapshot(true, null, "No native wait has been requested. Offline advancement remains disabled.");
+        if (saved == null) return new Snapshot(true, null, "No native wait has been requested. Offline advancement has its own per-world policy.");
         if (!saved.healthy(server.overworld().getSeed())) return new Snapshot(false, null, "The original native wait receipt is unreadable or belongs to another world and remains read-only.");
         return new Snapshot(true, saved.state(), receipt(saved.state()));
     }

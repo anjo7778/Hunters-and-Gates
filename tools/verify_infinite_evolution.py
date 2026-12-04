@@ -37,6 +37,14 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "twentyActualNativeSprintTicksKeepNormalRateAndFinishTheirOwnController",
     "nativeReplacementRevokesTheOldLeaseEvenForAnIdenticalBurstSize",
     "nativeWaitRejectsANonOwnerWithoutCreatingProgressOrStartingSprint",
+    "continuedLessonsKeepNativePaymentProgressAndTheEarnedAdvancedCertificate",
+    "continuedMentorshipStillRequiresPolicyResourcesAndExactCanonicalSuperiority",
+    "automaticContinuedStudyFindsANewMentorAfterGenuinePaidProgress",
+    "adulthoodHistoryOccursOnceAcrossNativeSaveReloadWithoutInventingACareer",
+    "countryOffsetsAnnualNoticesAndOpeningWindowsSurviveNativeDiskReopen",
+    "unknownCalendarPreferencesRemainVerbatimThroughNativeStorage",
+    "actualPhoneCalendarPreservesClockRejectsStaleEditsAndUsesOriginalOwnerCommands",
+    "closedCalendarCounterPreservesNativeWalletStockAndWagesBeforeOriginalPurchase",
 ))
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
@@ -49,7 +57,12 @@ REQUIRED_UNIT = frozenset((
     "CivilCalendarTest", "OfflineCalendarAdmissionTest", "OfflineCalendarJournalTest",
     "OfflineCalendarAuditStoreTest", "OfflineCalendarBatchTest", "OfflineCalendarBatchProcessTest",
     "OfflineCalendarPlayerProtectionTest", "OfflineCalendarMonsterPlannerTest",
-    "OfflineCalendarMonsterBatchOwnerTest", "FactionNativeCompatibilityPluginTest",
+    "OfflineCalendarMonsterBatchOwnerTest", "OfflineCalendarGameplayStoreTest",
+    "OfflineCalendarNativeMonsterOwnerTest", "OfflineCalendarTimeOwnersTest", "OfflineCalendarWorldProtectionTest",
+    "FactionNativeCompatibilityPluginTest",
+    "AcademyQualificationsTest", "LifeStateTest", "FamilyStateTest",
+    "CalendarPhoneFormTest", "CalendarInputsTest", "CalendarLocalTimeTest", "CalendarOpeningTest",
+    "CalendarPreferencesSavedDataTest", "CalendarPreferencesTest",
 ))
 
 

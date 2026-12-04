@@ -617,8 +617,17 @@ public final class CityLifeService {
         return false;
     }
     public static List<ShopOffer> shopOffers(MinecraftServer server,String id){
-        CityLifeState state=state(server);Business shop=state==null?null:state.business(id);if(shop==null)return List.of();
+        CityLifeState state=state(server);Business shop=state==null?null:state.business(id);if(shop==null||!shopOpening(server,id).open())return List.of();
         return shop.stock.entrySet().stream().map(e->new ShopOffer(e.getKey().name().toLowerCase(Locale.ROOT),e.getKey().label(),e.getKey().item(),e.getKey().price(),e.getValue())).toList();
+    }
+    /** Optional calendar admission applies before purchases; it never changes stock, native wages or service custody. */
+    public static com.huntersandgates.evolution.time.CalendarOpening shopOpening(MinecraftServer server,String id){
+        CityLifeState state=state(server);Property property=state==null?null:state.property(id);
+        if(property==null||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind))
+            return com.huntersandgates.evolution.time.CalendarOpening.unrestricted();
+        return com.huntersandgates.evolution.time.CalendarPreferencesServer.opening(server,property.country,
+                property.kind.equals("RESTAURANT")?com.huntersandgates.evolution.time.CalendarPreferences.Service.RESTAURANTS
+                        :com.huntersandgates.evolution.time.CalendarPreferences.Service.SHOPS);
     }
     public static Outcome buyGoods(ServerPlayer player,String id,String offer,int count){
         CountryServer.requireThread(player.server);
@@ -629,6 +638,7 @@ public final class CityLifeService {
                 ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)||!good.admitted(property.kind)
                 ||!property.mayEnter(player.getUUID(),cycle(player.server))||!nearService(player,id)
                 ||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
+        var opening=shopOpening(player.server,id);if(!opening.open())return fail(opening.message());
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(good.item()));
         if(item==Items.AIR||count>new ItemStack(item).getMaxStackSize())return fail("The original shop item is unavailable.");
         int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");

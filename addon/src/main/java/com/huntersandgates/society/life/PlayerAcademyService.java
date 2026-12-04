@@ -42,15 +42,18 @@ public final class PlayerAcademyService {
         boolean teacher=local>=0&&local==country&&LifeService.hasAvailablePlayerInstructor(player.getServer(),country);
         boolean disclosed=own!=null&&!own.concealed();
         boolean tracked=state.life().canTrackPlayerAcademy(player.getUUID());
-        boolean canEnroll=!active&&!complete&&tracked&&teacher&&disclosed
+        var opening=com.huntersandgates.evolution.time.CalendarPreferencesServer.opening(player.getServer(),country,
+                com.huntersandgates.evolution.time.CalendarPreferences.Service.ACADEMY);
+        boolean canEnroll=!active&&!complete&&tracked&&teacher&&disclosed&&opening.open()
                 &&profile.enroll(country,cycle,clears)!=profile;
-        boolean canExam=active&&teacher&&disclosed&&profile.exam(country,cycle,clears)!=profile;
+        boolean canExam=active&&teacher&&disclosed&&opening.open()&&profile.exam(country,cycle,clears)!=profile;
         boolean canWithdraw=active&&profile.withdraw()!=profile;
         String notice=complete?"All three practical qualifications have been earned."
                 :!tracked?"The academy registry is full. Existing students and certificates are preserved."
                 :local<0?"A living awakened Hunter with an active license must be in their registered region."
                 :!disclosed?"Only disclosed, verified native clears count. Disclose your record before enrolling or taking the examination."
                 :country!=local?"Return to the region of your enrollment to take the examination."
+                :!opening.open()?opening.message()
                 :!teacher?"No currently available published local instructor."
                 :active&&clears<enrollment.baseline()?"The recorded clear counter is below the enrollment checkpoint. No credit is invented."
                 :active&&!profile.ready(clears)?"Complete the remaining verified native gate clears since enrollment."

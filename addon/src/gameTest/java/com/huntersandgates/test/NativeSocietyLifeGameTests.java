@@ -263,7 +263,7 @@ public final class NativeSocietyLifeGameTests {
         helper.succeed();
     }
 
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         final MinecraftServer server; final HunterSocietySavedData data; final SocietyServicesCarrier carrier;
         final SocietyServicesState prior; final Tag quarantined; final LifeState life; final long cycle;
         final Map<MinecraftServer, CountrySavedData> countryCache;

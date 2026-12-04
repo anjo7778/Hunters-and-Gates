@@ -142,6 +142,12 @@ public final class SocietyPortal {
     private static Outcome act(ServerPlayer viewer, SocietyServicesState state, Request request, Scope scope) {
         var data = SocietyServices.nativeData(viewer.getServer());
         String verb = request.verb(), target = request.target(), value = request.value().strip();
+        if (verb.startsWith("calendar_")) {
+            if (request.page() != Page.SETTINGS || scope != null)
+                return new Outcome(false, "Open Calendar in the Society Policies page to edit world calendar preferences.");
+            var outcome = com.huntersandgates.evolution.time.CalendarPhone.act(viewer, verb, target, value);
+            return new Outcome(outcome.accepted(), outcome.message());
+        }
         if (verb.startsWith("tournament_")) {
             var outcome = TournamentService.action(viewer, verb, target, value);
             return new Outcome(outcome.ok(), outcome.message());
@@ -556,6 +562,7 @@ public final class SocietyPortal {
             case TOURNAMENTS -> result = TournamentService.directory(viewer);
             case OVERVIEW -> {
                 result.section(Section.SUMMARY);
+                result.addAll(com.huntersandgates.evolution.time.CalendarPhone.overview(viewer));
                 result.add(row("society", "Hunter society", List.of(
                         data.allHunterProfiles().size() + " native Hunter identities · " + GuildSavedData.get(viewer.serverLevel()).allGuilds().size() + " guilds",
                         "Society day " + Math.max(0, data.getSimulationCycle()) + " · independent and guild careers",
@@ -968,6 +975,7 @@ public final class SocietyPortal {
     }
 
     private static void settingsRows(ServerPlayer viewer, SocietyServicesState state, boolean edit, SocietyDirectory.Projection result) {
+        com.huntersandgates.evolution.time.CalendarPhone.settings(viewer, result);
         result.section(Section.SIMULATION);
         result.addAll(TournamentService.policyRows(viewer));
         result.add(row("life", "Hunter lives", List.of("Autonomous new career choices: " + on(state.life().autonomousCareers()),

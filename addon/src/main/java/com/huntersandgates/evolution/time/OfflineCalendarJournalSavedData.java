@@ -5,9 +5,13 @@ import java.math.BigInteger;
 import java.time.DateTimeException;
 import java.time.Instant;
 import java.util.Objects;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.saveddata.SavedData;
 
@@ -19,6 +23,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class OfflineCalendarJournalSavedData extends SavedData {
     public static final String NAME = "huntersgates_offline_calendar";
     public static final int SCHEMA = 1;
+    private static final int RESOLVED_SCHEMA = 2;
     private OfflineCalendarJournal state;
     private final CompoundTag original;
 
@@ -60,6 +65,11 @@ public final class OfflineCalendarJournalSavedData extends SavedData {
         update(expected.discard(operation));
     }
 
+    public void resolve(OfflineCalendarJournal expected, OfflineCalendarBatch terminal) {
+        requireCurrent(expected);
+        update(expected.resolve(terminal));
+    }
+
     private void requireCurrent(OfflineCalendarJournal expected) {
         if (!healthy() || state != expected) throw new IllegalStateException("Stale or read-only offline journal");
     }
@@ -70,11 +80,13 @@ public final class OfflineCalendarJournalSavedData extends SavedData {
 
     public static OfflineCalendarJournalSavedData load(CompoundTag root, HolderLookup.Provider registries) {
         try {
-            if (integer(root, "schema") != SCHEMA) throw new IllegalArgumentException("Unknown offline journal schema");
+            int schema = integer(root, "schema");
+            if (schema != SCHEMA && schema != RESOLVED_SCHEMA) throw new IllegalArgumentException("Unknown offline journal schema");
             var state = new OfflineCalendarJournal(number(root, "seed"), uuid(root, "journal"), number(root, "sequence"),
                     optionalInstant(root, "prior_through"),
                     has(root, "departure") ? readDeparture(compound(root, "departure")) : null,
-                    optionalInstant(root, "first_return"), OfflineCalendarJournal.Status.valueOf(string(root, "status", 32)));
+                    optionalInstant(root, "first_return"), OfflineCalendarJournal.Status.valueOf(string(root, "status", 32)),
+                    has(root, "resolution") ? readResolution(compound(root, "resolution")) : null);
             // Recompute the original admitted interval from its frozen inputs.
             // Exact tag equality also rejects unknown fields, wrong numeric types,
             // noncanonical fractions/identities, and tampered proposal totals.
@@ -93,12 +105,13 @@ public final class OfflineCalendarJournalSavedData extends SavedData {
 
     private static CompoundTag encode(OfflineCalendarJournal journal) {
         var root = new CompoundTag();
-        root.putInt("schema", SCHEMA); root.putLong("seed", journal.worldSeed());
+        root.putInt("schema", journal.resolution() == null ? SCHEMA : RESOLVED_SCHEMA); root.putLong("seed", journal.worldSeed());
         root.putString("journal", journal.journalId().toString());
         root.putLong("sequence", journal.sequence()); root.putString("status", journal.status().name());
         if (journal.priorSealedThrough() != null) root.putString("prior_through", journal.priorSealedThrough().toString());
         if (journal.departure() != null) root.put("departure", writeDeparture(journal.departure()));
         if (journal.firstReturn() != null) root.putString("first_return", journal.firstReturn().toString());
+        if (journal.resolution() != null) root.put("resolution", writeResolution(journal.resolution()));
         var proposal = journal.proposal();
         if (proposal != null) {
             var tag = new CompoundTag();
@@ -110,6 +123,36 @@ public final class OfflineCalendarJournalSavedData extends SavedData {
             root.put("proposal", tag);
         }
         return root;
+    }
+
+    private static CompoundTag writeResolution(OfflineCalendarResolution receipt) {
+        var tag = new CompoundTag();
+        tag.putString("disposition", receipt.disposition().name()); tag.putLong("batch_revision", receipt.batchRevision());
+        tag.putLong("committed_ticks", receipt.committedNativeTicks()); tag.putLong("cancelled_ticks", receipt.cancelledNativeTicks());
+        tag.putLong("excluded_ticks", receipt.excludedNativeTicks()); tag.putLong("excluded_subtick_ns", receipt.excludedSubTickNanos());
+        tag.putString("reason", receipt.reason());
+        var owners = new ListTag(); receipt.requiredOwners().forEach(id -> owners.add(StringTag.valueOf(id)));
+        tag.put("required_owners", owners);
+        var digests = new CompoundTag(); receipt.committedOwnerDigests().forEach(digests::putString);
+        tag.put("committed_owner_sha256", digests);
+        return tag;
+    }
+
+    private static OfflineCalendarResolution readResolution(CompoundTag tag) {
+        require(tag, "required_owners", Tag.TAG_LIST); require(tag, "reason", Tag.TAG_STRING);
+        String reason = tag.getString("reason");
+        if (reason.length() > 256) throw new IllegalArgumentException("Offline resolution reason exceeds capacity");
+        var list = tag.getList("required_owners", Tag.TAG_STRING);
+        if (list.isEmpty() || list.size() > OfflineCalendarBatch.MAX_OWNERS)
+            throw new IllegalArgumentException("Offline resolution owner capacity exceeded");
+        var owners = new ArrayList<String>();
+        for (Tag owner : list) owners.add(owner.getAsString());
+        var digestTag = compound(tag, "committed_owner_sha256"); var digests = new LinkedHashMap<String, String>();
+        if (digestTag.size() > OfflineCalendarBatch.MAX_OWNERS) throw new IllegalArgumentException("Offline terminal fingerprint capacity exceeded");
+        for (String key : digestTag.getAllKeys()) digests.put(key, string(digestTag, key, 64));
+        return new OfflineCalendarResolution(OfflineCalendarBatch.Disposition.valueOf(string(tag, "disposition", 16)),
+                number(tag, "batch_revision"), owners, number(tag, "committed_ticks"), number(tag, "cancelled_ticks"),
+                number(tag, "excluded_ticks"), number(tag, "excluded_subtick_ns"), reason, digests);
     }
 
     private static CompoundTag writeDeparture(OfflineCalendarAdmission.Departure stop) {

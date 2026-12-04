@@ -1,6 +1,7 @@
 package com.huntersandgates.society.life;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.society.NativeSocietyGrowthBridge;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.society.life.LifeState.Activity;
@@ -15,6 +16,7 @@ import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import com.nexshey.huntersociety.guild.NpcGuildBootstrap;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
@@ -34,6 +36,7 @@ public final class LifeService {
     public record AcademyView(int country, String name, List<String> instructors, int students, int completedLessons,
                               long graduates, long advancedGraduates) {}
     public record OutcomeCounters(long training, long raids, long wins) {}
+    private record Study(BigInteger level, boolean continued) {}
     private LifeService() {}
 
     /** At most budget identities and one millisecond; unfinished work is saved by the native owner. */
@@ -138,23 +141,25 @@ public final class LifeService {
                 state.academies().stream().anyMatch(a -> a.country() == country && a.instructors().contains(profile.hunterId)))
             com.huntersandgates.history.NativeChronicleRuntime.observeInstitution(server, data, country, cycle,
                     com.huntersandgates.history.WorldChronicle.Kind.ACADEMY_STAFFED_OBSERVED);
-        if (person.mentor() != null && AcademyQualifications.next(person.credential()) == null)
+        Study study = study(server, profile);
+        if (person.mentor() != null && !AcademyQualifications.acceptsLessons(person.credential(), study.continued()))
             state.releaseMentor(profile.hunterId,cycle);
         if (person.mentor() != null) {
             SocietyHunterProfile teacher = data.getHunterProfile(person.mentor());
             Person biography = state.person(person.mentor());
             int teacherCountry = teacher == null ? -1 : residence(server, teacher.hunterId);
             if (teacher == null || biography == null || !alive(teacher) || biography.career() != Career.INSTRUCTOR
+                    || study.continued() && !mentorLevelGap(server, study, teacher)
                     || country >= 0 && teacherCountry >= 0 && teacherCountry != country) state.releaseMentor(profile.hunterId, cycle);
         }
-        if (person.mentor() == null && AcademyQualifications.next(person.credential()) != null
-                && profile.discipline >= 55 && profile.level < 70 && rawIdle(profile)
+        if (person.mentor() == null && AcademyQualifications.acceptsLessons(person.credential(), study.continued())
+                && profile.discipline >= 55 && (study.continued() || profile.level < 70) && rawIdle(profile)
                 && profile.combatFatigue <= 75 && person.career() == Career.HUNTER) {
             for (UUID candidate : state.candidateMentors(country, person.specialty())) {
                 SocietyHunterProfile teacher = data.getHunterProfile(candidate);
-                if (teacher != null && teacher.level >= profile.level + 5 && rawIdle(teacher)
+                if (teacher != null && mentorLevelGap(server, study, teacher) && rawIdle(teacher)
                         && country >= 0 && residence(server, candidate) == country
-                        && state.assignMentor(profile.hunterId, candidate, cycle)) break;
+                        && state.assignMentor(profile.hunterId, candidate, cycle, study.continued())) break;
             }
         }
         if (!alreadyTrained && person.mentor() != null) lesson(server, data, state, profile, cycle);
@@ -214,11 +219,12 @@ public final class LifeService {
         Person biography = state.person(pupil.hunterId);
         SocietyHunterProfile teacher = biography == null || biography.mentor() == null ? null : data.getHunterProfile(biography.mentor());
         int country = residence(server, pupil.hunterId);
+        Study study = study(server, pupil);
         if (teacher == null || !rawIdle(pupil) || !rawIdle(teacher) || pupil.combatFatigue > 75
-                || teacher.combatFatigue > 85 || teacher.level < pupil.level + 5
+                || teacher.combatFatigue > 85 || !mentorLevelGap(server, study, teacher)
                 || country < 0 || residence(server, teacher.hunterId) != country
                 || pupil.trainingSessions == Long.MAX_VALUE
-                || !state.canCompleteLesson(pupil.hunterId, teacher.hunterId, cycle)) return false;
+                || !state.canCompleteLesson(pupil.hunterId, teacher.hunterId, cycle, study.continued())) return false;
         long fee = 5L + Math.clamp(teacher.level, 1, 100);
         if (pupil.marketGold < fee || teacher.marketGold < 0 || teacher.marketGold > Long.MAX_VALUE - fee) return false;
         pupil.marketGold -= fee; teacher.marketGold += fee;
@@ -231,10 +237,10 @@ public final class LifeService {
         pupil.combatFatigue = Math.min(100, pupil.combatFatigue + 8);
         teacher.combatFatigue = Math.min(100, teacher.combatFatigue + 2);
         pupil.releaseToIdleIfNotInjured();
-        if (state.completeLesson(pupil.hunterId, teacher.hunterId, cycle, pupil.trainingSessions)) {
+        if (state.completeLesson(pupil.hunterId, teacher.hunterId, cycle, pupil.trainingSessions, study.continued())) {
             var earned = state.assessPaidLesson(pupil.hunterId, teacher.hunterId, cycle,
                     pupil.trainingSessions, pupil.raids, pupil.wins);
-            if (earned != null && earned.tier() == AcademyQualifications.Tier.ADVANCED)
+            if (earned != null && !AcademyQualifications.acceptsLessons(earned, study.continued()))
                 state.releaseMentor(pupil.hunterId, cycle);
         }
         data.setDirty(); return true;
@@ -337,10 +343,28 @@ public final class LifeService {
         requireThread(server); var services = SocietyServices.state(server); if (services == null) return false;
         var data = HunterSocietySavedData.get(server.overworld()); var pupil = data.getHunterProfile(pupilId); var teacher = data.getHunterProfile(teacherId);
         int country = residence(server, pupilId);
-        if (pupil == null || teacher == null || !rawIdle(pupil) || !rawIdle(teacher) || teacher.level < pupil.level + 5
+        if (pupil == null || teacher == null || !rawIdle(pupil) || !rawIdle(teacher)
                 || country < 0 || residence(server, teacherId) != country) return false;
-        boolean accepted = services.life().assignMentor(pupilId, teacherId, Math.max(0, data.getSimulationCycle()));
+        Study study = study(server, pupil);
+        if (!mentorLevelGap(server, study, teacher)) return false;
+        boolean accepted = services.life().assignMentor(pupilId, teacherId, Math.max(0, data.getSimulationCycle()), study.continued());
         if (accepted) data.setDirty(); return accepted;
+    }
+
+    /** Read the existing canonical owner only while it can accept future native progression. */
+    private static Study study(MinecraftServer server, SocietyHunterProfile pupil) {
+        if (NativeSocietyGrowthBridge.evolutionGrowthActive(server, pupil)) {
+            var progress = NativeSocietyGrowthBridge.evolutionProgress(server, pupil.hunterId);
+            if (progress.isPresent()) return new Study(progress.get().level(), true);
+        }
+        return new Study(BigInteger.valueOf(pupil.level), false);
+    }
+
+    private static boolean mentorLevelGap(MinecraftServer server, Study pupil, SocietyHunterProfile teacher) {
+        BigInteger teacherLevel = BigInteger.valueOf(teacher.level);
+        if (pupil.continued()) teacherLevel = NativeSocietyGrowthBridge.evolutionProgress(server, teacher.hunterId)
+                .map(com.huntersandgates.society.EvolutionProgress::level).orElse(teacherLevel);
+        return AcademyQualifications.mentorLevelGap(pupil.level(), teacherLevel);
     }
     /** One paid lesson; callers must authorize management of this native student. */
     public static boolean trainAtAcademy(MinecraftServer server, UUID pupilId) {

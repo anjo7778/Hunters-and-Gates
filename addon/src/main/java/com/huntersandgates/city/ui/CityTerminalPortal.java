@@ -299,6 +299,8 @@ public final class CityTerminalPortal {
     }
     private static List<Row> services(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state){
         List<Row> rows=new ArrayList<>(institutions(f));var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
+        var opening=CityLifeService.shopOpening(player.server,f.id());
+        if(opening.restricted())rows.add(row("Opening hours",List.of(opening.message())));
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
         for(var offer:CityLifeService.shopOffers(player.server,f.id()))rows.add(new Row(offer.label(),List.of(offer.price()+" gold · "+offer.available()+" in stock"),offer.available()>0?List.of(new Action("Buy one","shop_buy",offer.id(),"1")):List.of()));
         if(f.kind()==FacilityKind.SHOP)for(var print:com.huntersandgates.society.commerce.CityPressService.offers(player,f.id()))

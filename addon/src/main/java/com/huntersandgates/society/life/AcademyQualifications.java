@@ -1,5 +1,6 @@
 package com.huntersandgates.society.life;
 
+import java.math.BigInteger;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -38,6 +39,17 @@ public final class AcademyQualifications {
         if (credential == null) return Tier.FOUNDATIONS;
         int index = credential.tier().ordinal() + 1;
         return index == Tier.values().length ? null : Tier.values()[index];
+    }
+
+    /** Further paid practice preserves the earned certificate; it does not invent another qualification. */
+    public static boolean acceptsLessons(Credential credential, boolean continuationActive) {
+        return continuationActive || next(credential) != null;
+    }
+
+    /** The same five-level teaching requirement, without narrowing continued levels to a primitive carrier. */
+    public static boolean mentorLevelGap(BigInteger pupil, BigInteger teacher) {
+        return pupil != null && teacher != null && pupil.signum() > 0 && teacher.signum() > 0
+                && teacher.compareTo(pupil.add(BigInteger.valueOf(5))) >= 0;
     }
 
     /** Call only after the owning native lesson transaction commits. At most one tier per actual assessment. */

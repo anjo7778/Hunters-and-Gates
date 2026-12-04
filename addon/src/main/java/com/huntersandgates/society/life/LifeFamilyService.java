@@ -77,8 +77,10 @@ public final class LifeFamilyService {
             UUID id = families.nextWork(); if (id == null) break;
             FamilyState.Dependent child = families.dependent(id);
             if (child != null) {
-                if (families.observeBirthday(id, cycle)) {
-                    String text = child.age(cycle) >= 18 ? "A child came of age and chose an independent future."
+                FamilyState.Birthday birthday = families.observeBirthdayTransition(id, cycle);
+                if (birthday != null) {
+                    String text = birthday.cameOfAge() ? "A family member reached adulthood."
+                            : birthday.age() >= 18 ? "Marked an adult family member's birthday."
                             : "Marked a child's birthday with the household.";
                     state.familyMemory(child.firstParent(), cycle, "BIRTHDAY", id, text);
                     state.familyMemory(child.secondParent(), cycle, "BIRTHDAY", id, text);

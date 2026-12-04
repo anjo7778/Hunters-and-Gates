@@ -12,9 +12,9 @@ import net.minecraft.nbt.CompoundTag;
 
 /**
  * Bounded planning and write-ahead commit protocol for original durable owners.
- * This class has no production registrations. An adapter must supply an
- * exclusive world lease, a complete owner roster, resource-aware planning and
- * verified native persistence before it may be installed in the server.
+ * The pre-level server barrier supplies an exclusive world lease, a complete
+ * selected owner roster, resource-aware planning and verified original-file
+ * persistence. No ordinary tick or player handler invokes this coordinator.
  */
 public final class OfflineCalendarBatchCoordinator {
     public static final long MAX_BATCH_NATIVE_TICKS = 1_728_000;
@@ -58,6 +58,8 @@ public final class OfflineCalendarBatchCoordinator {
         String exclusiveLeaseBlocker();
         /** All campaign, capacity and finite-resource prerequisites; runs before planning and before committing intent. */
         String admissionBlocker(Slice slice);
+        /** Validate each complete detached candidate against protected original dependencies before any installation is admitted. */
+        default String ownerCandidateBlocker(String owner, CompoundTag after) { return ""; }
     }
 
     public record Update(OfflineCalendarBatch state, int workUsed) {}
@@ -117,6 +119,10 @@ public final class OfflineCalendarBatchCoordinator {
             if (!denied.isEmpty()) return block(state, denied, spent);
             for (var image : images) if (!image.before().equals(owners.get(image.owner()).readDurable()))
                 return block(state, "Original owner changed before offline commit: " + image.owner(), spent);
+            for (var image : images) {
+                denied = checked(protection.ownerCandidateBlocker(image.owner(), image.after()));
+                if (!denied.isEmpty()) return block(state, denied, spent);
+            }
             nextIntent = new OfflineCalendarBatch.Intent(intent.fromTicks(), intent.throughTicks(), true, images);
         }
         var next = state.next(state.committedNativeTicks(), OfflineCalendarBatch.Disposition.RUNNING, "", nextIntent);
@@ -128,11 +134,36 @@ public final class OfflineCalendarBatchCoordinator {
         store.commit(state, next); return new Update(next, spent);
     }
 
+    /** Verify the terminal originals immediately before the lifecycle consumes the durable batch. */
+    public OfflineCalendarBatch verifyTerminal() throws IOException {
+        var state = Objects.requireNonNull(store.read(), "No offline terminal batch");
+        if (state.intent() != null || state.disposition() != OfflineCalendarBatch.Disposition.COMPLETED
+                && state.disposition() != OfflineCalendarBatch.Disposition.CANCELLED)
+            throw new IOException("Offline transaction is not terminal");
+        if (!state.requiredOwners().equals(new ArrayList<>(owners.keySet())))
+            throw new IOException("Required offline terminal owner set changed");
+        String exclusive = checked(protection.exclusiveLeaseBlocker());
+        if (!exclusive.isEmpty()) throw new IOException(exclusive);
+        if (state.committedNativeTicks() > 0) {
+            if (state.committedOwnerDigests().isEmpty()) throw new IOException("Offline terminal cursor has no verified original-owner fingerprints");
+            for (var owner : owners.values()) {
+                if (!OfflineCalendarNativeFile.digest(owner.readDurable()).equals(state.committedOwnerDigests().get(owner.id())))
+                    throw new IOException("Original owner changed before offline terminal consumption: " + owner.id());
+            }
+        }
+        return state;
+    }
+
     private Update begin(OfflineCalendarBatch state, long requestedBatchTicks) throws IOException {
+        if (state.committedNativeTicks() > 0 && state.committedOwnerDigests().isEmpty())
+            return block(state, "Offline legacy cursor has no committed original-owner fingerprints", 0);
         long through = state.committedNativeTicks() + Math.min(requestedBatchTicks, state.remainingNativeTicks());
         var images = new ArrayList<OfflineCalendarBatch.OwnerImage>(); long bytes = 0;
         for (var owner : owners.values()) {
             var before = Objects.requireNonNull(owner.readDurable());
+            if (state.committedNativeTicks() > 0
+                    && !OfflineCalendarNativeFile.digest(before).equals(state.committedOwnerDigests().get(owner.id())))
+                return block(state, "Original owner changed after the last offline cursor commit: " + owner.id(), 0);
             bytes = Math.addExact(bytes, Math.multiplyExact(before.sizeInBytes(), 2));
             if (bytes > OfflineCalendarBatchStore.MAX_BYTES * 3 / 4)
                 return block(state, "Offline owner snapshots exceed bounded journal capacity", 0);
@@ -176,7 +207,7 @@ public final class OfflineCalendarBatchCoordinator {
                 return block(state, "Offline owner changed before cursor commit: " + image.owner(), spent);
             var status = intent.throughTicks() == state.journal().proposal().admittedNativeTicks()
                     ? OfflineCalendarBatch.Disposition.COMPLETED : OfflineCalendarBatch.Disposition.RUNNING;
-            var next = state.next(intent.throughTicks(), status, "", null);
+            var next = state.next(intent.throughTicks(), status, "", null, OfflineCalendarBatchStore.ownerDigests(images));
             store.commit(state, next); state = next;
         }
         return new Update(state, spent);

@@ -224,7 +224,8 @@ public final class NativeSocietyGrowthBridge {
                 : Optional.of(state.evolution().progress());
     }
 
-    static boolean evolutionGrowthActive(MinecraftServer server, SocietyHunterProfile profile) {
+    /** Current admission for a real native actor, including the original world's progression policy. */
+    public static boolean evolutionGrowthActive(MinecraftServer server, SocietyHunterProfile profile) {
         if (server == null || profile == null || !server.isSameThread() || server.overworld() == null) return false;
         var owner = HunterSocietySavedData.get(server.overworld());
         if (owner.getHunterProfile(profile.hunterId) != profile) return false;

@@ -429,3 +429,13 @@ design branch.
 Successful arithmetic or JSON validation establishes only that the design
 package is internally consistent. Native save/reopen, installed-modpack
 integration, rendered behavior, and playable acceptance remain separate gates.
+
+## 12. Scoped calendar consumer implementation
+
+The first presentation and prospective service adapters are documented in
+[Calendar preferences](CALENDAR_PREFERENCES.md). They use the existing saved
+clock, version-1 no-leap civil calendar, original country identities, explicit
+owner-selected local offsets, annual notices and optional national holiday
+closures. The initial admission hooks cover native shop and restaurant
+purchases plus player academy enrollment/examination. The document lists the
+remaining original-owner consumers and keeps their qualification separate.

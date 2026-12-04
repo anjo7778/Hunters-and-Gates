@@ -19,6 +19,11 @@ public final class MonsterGuardRuntime {
     private static final Map<MinecraftServer, Map<MonsterSocietyState.Region, Core>> CORES = new WeakHashMap<>();
     private static final int[][] OFFSETS = {{6,0},{-6,0},{0,6},{0,-6},{8,0},{0,8},{-8,0},{0,-8}};
     private MonsterGuardRuntime() {}
+    /** Includes removed bodies whose native reconciliation has not run yet. Never settles or releases them. */
+    public static boolean hasPhysicalRepresentatives(MinecraftServer server) {
+        if (server == null || !server.isSameThread()) throw new IllegalStateException("Physical ecology inspection requires server thread");
+        return !ACTIVE.getOrDefault(server, Map.of()).isEmpty() || !CORES.getOrDefault(server, Map.of()).isEmpty();
+    }
     private static boolean authorized(ServerPlayer player, MonsterSocietySavedData saved) {
         MinecraftServer server=player.getServer();
         return server!=null && server.isSameThread() && com.huntersandgates.country.CountryServer.canEdit(player)

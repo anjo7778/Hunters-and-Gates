@@ -207,4 +207,77 @@ final class OfflineCalendarBatchTest {
         assertTrue(result.state().reason().contains("aggregate")); assertEquals(0, result.state().committedNativeTicks());
         for (var owner : originals) assertEquals(value(1), owner.readDurable());
     }
+
+    @Test void committedOwnerDigestsSurviveBetweenSlicesAndBlockEditedOriginals() throws IOException {
+        var f = fixture(2);
+        for (int step = 0; step < 8 && f.store.read().committedNativeTicks() == 0; step++) f.coordinator.step(2, 20);
+        var committed = f.store.read(); assertEquals(20, committed.committedNativeTicks()); assertNull(committed.intent());
+        assertEquals(OfflineCalendarNativeFile.digest(value(7)), committed.committedOwnerDigests().get("source"));
+        assertEquals(OfflineCalendarNativeFile.digest(value(1)), committed.committedOwnerDigests().get("target"));
+        assertEquals(2, OfflineCalendarBatchStore.encode(committed).getInt("schema"));
+        assertEquals(committed, new OfflineCalendarBatchStore(folder.resolve("work.nbt"), SEED).read());
+        f.target.put(value(9));
+        var blocked = f.coordinator.step(2, 20).state();
+        assertEquals(OfflineCalendarBatch.Disposition.BLOCKED, blocked.disposition());
+        assertTrue(blocked.reason().contains("last offline cursor")); assertEquals(20, blocked.committedNativeTicks());
+        assertNull(blocked.intent()); assertEquals(committed.committedOwnerDigests(), blocked.committedOwnerDigests());
+        assertEquals(value(7), f.source.readDurable()); assertEquals(value(9), f.target.readDurable());
+    }
+
+    @Test void terminalConsumptionRequiresUnchangedVerifiedOwnersAndFrozenHashesCannotBeEdited() throws IOException {
+        var f = fixture();
+        for (int step = 0; step < 8 && f.store.read().disposition() != OfflineCalendarBatch.Disposition.COMPLETED; step++) f.coordinator.step(2, 20);
+        var terminal = f.coordinator.verifyTerminal(); assertEquals(20, terminal.committedNativeTicks());
+        f.target.put(value(9)); byte[] bytes = Files.readAllBytes(folder.resolve("work.nbt"));
+        assertThrows(IOException.class, f.coordinator::verifyTerminal);
+        assertArrayEquals(bytes, Files.readAllBytes(folder.resolve("work.nbt")));
+
+        var freshDirectory = folder.resolve("other");
+        var store = new OfflineCalendarBatchStore(freshDirectory.resolve("work.nbt"), SEED);
+        var source = new FileOwner(freshDirectory, "source", -1); var target = new FileOwner(freshDirectory, "target", 1);
+        source.put(value(8)); target.put(value(0)); store.commit(null, OfflineCalendarBatch.start(admitted(2), List.of("source", "target")));
+        var coordinator = new OfflineCalendarBatchCoordinator(store, List.of(source, target), SAFE);
+        for (int step = 0; step < 8 && store.read().committedNativeTicks() == 0; step++) coordinator.step(2, 20);
+        var prior = store.read(); var changed = new java.util.HashMap<>(prior.committedOwnerDigests());
+        changed.put("source", "a".repeat(64));
+        var forged = prior.next(prior.committedNativeTicks(), OfflineCalendarBatch.Disposition.PAUSED, "Paused", null, changed);
+        assertThrows(IOException.class, () -> store.commit(prior, forged)); assertEquals(prior, store.read());
+    }
+
+    @Test void oldCommittedCursorWithoutOriginalDigestsFailsClosedInsteadOfReadmittingEditedFiles() throws IOException {
+        var f = fixture(2);
+        for (int step = 0; step < 8 && f.store.read().committedNativeTicks() == 0; step++) f.coordinator.step(2, 20);
+        var committed = f.store.read();
+        var legacy = new OfflineCalendarBatch(committed.journal(), committed.requiredOwners(), committed.revision(),
+                committed.committedNativeTicks(), committed.disposition(), committed.reason(), committed.intent());
+        NbtIo.writeCompressed(OfflineCalendarBatchStore.encode(legacy), folder.resolve("work.nbt"));
+        assertEquals(legacy, f.store.read());
+        var blocked = f.coordinator.step(2, 20).state();
+        assertEquals(OfflineCalendarBatch.Disposition.BLOCKED, blocked.disposition()); assertTrue(blocked.reason().contains("legacy"));
+        assertEquals(20, blocked.committedNativeTicks()); assertNull(blocked.intent());
+        assertEquals(value(7), f.source.readDurable()); assertEquals(value(1), f.target.readDurable());
+    }
+
+    @Test void candidateCampaignProtectionBlocksPreparedChangesBeforeAnyInstallation() throws IOException {
+        var f = fixture(); var inspected = new java.util.ArrayList<String>();
+        var protectedCoordinator = new OfflineCalendarBatchCoordinator(f.store, List.of(f.source, f.target),
+                new OfflineCalendarBatchCoordinator.Protection() {
+                    @Override public String exclusiveLeaseBlocker() { return ""; }
+                    @Override public String admissionBlocker(OfflineCalendarBatchCoordinator.Slice slice) { return ""; }
+                    @Override public String ownerCandidateBlocker(String owner, CompoundTag after) {
+                        inspected.add(owner);
+                        // Inspect the proposed future, not the still-safe original owner.
+                        if (owner.equals("target") && after.getInt("items") == 1) return "Candidate changes a protected campaign dependency";
+                        after.putInt("items", 99); // The callback receives an isolated copy.
+                        return "";
+                    }
+                });
+        protectedCoordinator.step(2, 20); var blocked = protectedCoordinator.step(2, 20).state();
+        assertEquals(List.of("source", "target"), inspected);
+        assertEquals(OfflineCalendarBatch.Disposition.BLOCKED, blocked.disposition()); assertFalse(blocked.intent().applying());
+        assertEquals(0, blocked.committedNativeTicks()); assertTrue(blocked.reason().contains("protected campaign"));
+        assertEquals(0, f.source.installs); assertEquals(0, f.target.installs);
+        assertEquals(value(8), f.source.readDurable()); assertEquals(value(0), f.target.readDurable());
+        assertEquals(value(8), blocked.intent().owners().getFirst().before());
+    }
 }

@@ -5,6 +5,7 @@ import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.evolution.time.LivingTimeServer;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.logging.LogUtils;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Locale;
 import java.util.List;
@@ -21,6 +22,7 @@ import com.huntersandgates.power.PowerCombat;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
@@ -78,6 +80,34 @@ public final class MonsterSocietyServer {
     public static MonsterSocietySavedData existingData(MinecraftServer server) {
         if (server == null || !server.isSameThread() || server.overworld() == null) return null;
         var saved = data(server,false); return saved != null && saved.healthy(seed(server)) ? saved : null;
+    }
+
+    /**
+     * Exact departure observation after the native final save has completed.
+     * This deliberately avoids data(): recovering a noSave entity's lease here
+     * would change the original final snapshot and could make an unsafe
+     * departure appear eligible. No absent ecology is created or adopted.
+     */
+    public static CompoundTag offlineDepartureSnapshot(MinecraftServer server) throws IOException {
+        if (server == null || !server.isSameThread() || server.overworld() == null)
+            throw new IOException("Offline departure requires the original server thread and overworld");
+        if (MonsterGuardRuntime.hasPhysicalRepresentatives(server))
+            throw new IOException("Native ecology still has physical representatives awaiting their native owners");
+        try { net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete(); }
+        catch (RuntimeException failure) { throw new IOException("Native ecology save queue did not drain", failure); }
+        var path = server.getWorldPath(LevelResource.ROOT).resolve("data").resolve(MonsterSocietySavedData.NAME + ".dat");
+        var durable = MonsterSocietySavedData.readOfflineSnapshot(path, seed(server));
+        var factory = new SavedData.Factory<MonsterSocietySavedData>(
+                MonsterSocietySavedData::unreadable, MonsterSocietySavedData::load, null);
+        var saved = server.overworld().getDataStorage().get(factory, MonsterSocietySavedData.NAME);
+        if (saved == null || !saved.healthy(seed(server)) || saved.isDirty()
+                || ACTIVE.containsKey(server) && ACTIVE.get(server) != saved)
+            throw new IOException("Native ecology departure cache is absent, dirty or divergent");
+        if (!durable.equals(saved.save(new CompoundTag(), server.registryAccess())))
+            throw new IOException("Native ecology final save differs from its original live owner");
+        if (saved.state().physicalGuards() != 0)
+            throw new IOException("Native ecology still has outstanding physical guard leases");
+        return durable;
     }
     public static List<MonsterDisasters.Incident> knownCrises(ServerPlayer viewer) {
         if (viewer == null || viewer.getServer() == null) return List.of();

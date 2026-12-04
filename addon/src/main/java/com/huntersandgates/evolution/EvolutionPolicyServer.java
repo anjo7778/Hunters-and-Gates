@@ -105,7 +105,7 @@ public final class EvolutionPolicyServer {
                 + ", supernatural combat " + state(policy.supernaturalCombat())
                 + ", NPC Partial Authority " + state(policy.npcPartialAuthority())
                 + ", NPC Complete Authority " + state(policy.npcPartialAuthority() && policy.npcCompleteAuthority())
-                + ". Offline progression is disabled."), false);
+                + ". Use /hunterclock offline status for the separate offline policy."), false);
         return 1;
     }
     private static String state(boolean enabled) { return enabled ? "enabled" : "disabled"; }

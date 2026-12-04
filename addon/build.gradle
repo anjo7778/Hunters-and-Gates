@@ -297,6 +297,14 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.workshopRestart', 'true'
         }
+        calendarClient {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('calendar-client-world').get().asFile
+            systemProperty 'huntersgates.calendarClient', 'true'
+            programArguments.addAll('--username', 'HG_Calendar_Test', '--width', '960', '--height', '540')
+        }
         clientSmoke {
             client()
             sourceSet = sourceSets.clientTest
@@ -769,7 +777,9 @@ tasks.register('prepareOfflineCalendarRestartEnvironment') {
         sources.addAll(sourceSets.gameTest.allSource.files)
         sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
                        file('../tools/run_offline_calendar_restart.py'), file('../tools/verify_offline_calendar_restart.py'),
-                       file('../tests/test_offline_calendar_restart_evidence.py')])
+                       file('../tests/test_offline_calendar_restart_evidence.py'),
+                       file('../tools/run_offline_calendar_gameplay.py'), file('../tools/verify_offline_calendar_gameplay.py'),
+                       file('../tests/test_offline_calendar_gameplay_evidence.py')])
         def compiled = new LinkedHashSet<File>()
         [sourceSets.main.output, sourceSets.gameTest.output].each { output ->
             output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }
@@ -1063,6 +1073,59 @@ def verifyFamilySources = tasks.register('verifyFamilySources', Exec) {
     commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
             'tools/family_content.py', 'generate', '--check'
 }
+
+def prepareCalendarClientEnvironment = tasks.register('prepareCalendarClientEnvironment') {
+    group = 'verification'
+    description = 'Prepares a fresh isolated integrated calendar client and binds source, classes and original providers.'
+    dependsOn tasks.named('clientTestClasses'), tasks.named('classes')
+    doLast {
+        if (!fullPackRuntime || cityRuntime || transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Calendar acceptance requires the pinned full Society profile without runtime candidates.')
+        def directory = layout.buildDirectory.dir('calendar-client-world').get().asFile
+        if (directory.exists()) throw new GradleException('Preserve prior calendar evidence before preparing another fresh client directory.')
+        directory.mkdirs()
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            if (MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString() != expectedHash)
+                throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes isolated calendar world.')
+            target.parent.toFile().mkdirs(); target.toFile().bytes = source.bytes
+        }
+        def root = projectDir.parentFile.toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> inputs ->
+            def result = new TreeMap<String, String>()
+            inputs.findAll { it.isFile() }.each { input ->
+                def path = input.toPath().toAbsolutePath().normalize()
+                if (!path.startsWith(root)) throw new GradleException('Calendar source escaped repository.')
+                result[root.relativize(path).toString().replace('\\', '/')] =
+                        MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+            }
+            result
+        }
+        def sources = new LinkedHashSet<File>()
+        sources.addAll(sourceSets.main.allSource.files); sources.addAll(sourceSets.clientTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
+                       file('../tools/verify_calendar_client.py'), file('../tests/test_calendar_client_evidence.py')])
+        def compiled = new LinkedHashSet<File>()
+        [sourceSets.main.output, sourceSets.clientTest.output].each { output ->
+            output.files.each { entry -> if (entry.isDirectory()) compiled.addAll(fileTree(entry).files) else compiled.add(entry) }
+        }
+        def natives = runtimeMods.collect { mod ->
+            def path = file(".runtime-libs/${mod.filename}")
+            if (!path.isFile() || MessageDigest.getInstance('SHA-256').digest(path.bytes).encodeHex().toString() != mod.sha256)
+                throw new GradleException("Missing or changed original calendar provider: ${mod.filename}")
+            [name: mod.filename, sha256: mod.sha256]
+        }
+        def evidence = new File(directory, 'calendar-client-evidence'); evidence.mkdirs()
+        new File(evidence, 'source-manifest.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(
+                [schema: 1, runtime_profile: gameTestProfile, fresh_run: UUID.randomUUID().toString(),
+                 source_files: hashes(sources), compiled_files: hashes(compiled), native_mods: natives])) + '\n'
+    }
+}
+tasks.named('runCalendarClient').configure { dependsOn prepareCalendarClientEnvironment }
 
 def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') {
     group = 'verification'

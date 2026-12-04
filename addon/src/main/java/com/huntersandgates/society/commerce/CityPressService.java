@@ -171,13 +171,14 @@ public final class CityPressService {
     }
     public static List<Offer> offers(ServerPlayer player,String shop){
         var services=SocietyServices.state(player.getServer());
-        if(services==null||!atCounter(player,shop,services.cityLife()))return List.of();
+        if(services==null||!atCounter(player,shop,services.cityLife())||!CityLifeService.shopOpening(player.getServer(),shop).open())return List.of();
         return services.commerce().lots.values().stream().filter(l->shop.equals(l.pressShop)&&l.status==LotStatus.STORED)
                 .limit(MAX_SHELF).map(l->new Offer(l.id,l.title,l.reserve)).toList();
     }
     public static CommerceService.Result buy(ServerPlayer player,String shop,UUID id){
         var services=SocietyServices.state(player.getServer());
         if(services==null||!atCounter(player,shop,services.cityLife()))return fail("Visit the actual completed, staffed public shop.");
+        var opening=CityLifeService.shopOpening(player.getServer(),shop);if(!opening.open())return fail(opening.message());
         var commerce=services.commerce();var lot=commerce.lots.get(id);
         if(lot==null||!shop.equals(lot.pressShop)||lot.status!=LotStatus.STORED||lot.owner.kind()!=Kind.HUNTER
                 ||lot.equipped||lot.reserve<1||commerce.payments.size()>=MAX_PAYMENTS)return fail("This original print is no longer for sale.");

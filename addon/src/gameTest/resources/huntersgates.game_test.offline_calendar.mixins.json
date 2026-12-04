@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.test.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["OfflineCalendarGameplayObservationMixin", "OfflineCalendarOwnerInstallObservationMixin", "OfflineCalendarTerminalObservationMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -56,7 +56,7 @@ public final class OfflineCalendarAuditServer {
             if (!next.equals(before)) OfflineCalendarAuditStore.commit(path(server), seed(server), before, next);
             session.checkpoint = next;
             return new Result(true, enabled
-                    ? "Offline audit enabled for future clean stops. Offline gameplay is still disabled; no catch-up or rewards will occur."
+                    ? "Offline audit enabled for future clean stops. This audit records excluded intervals and never grants catch-up or rewards; gameplay has a separate saved policy."
                     : "Offline audit disabled. Previous receipts remain preserved; no new stopped intervals will be recorded.");
         } catch (IOException | RuntimeException failure) {
             block(session, failure);
@@ -71,14 +71,14 @@ public final class OfflineCalendarAuditServer {
         if (session == null) return new Result(false, "Offline audit startup has not been observed.");
         if (session.blocked) return new Result(false, session.notice);
         var checkpoint = session.checkpoint;
-        if (checkpoint == null) return new Result(true, "Offline gameplay and audit capture are disabled. No departure has been recorded.");
+        if (checkpoint == null) return new Result(true, "Offline audit capture is disabled. No audit departure has been recorded.");
         var journal = checkpoint.journal();
         String detail = journal.status().name();
         var proposal = journal.proposal();
         if (proposal != null)
             detail += " | observed " + proposal.observedNativeTicks() + " nominal ticks | excluded "
                     + proposal.excludedNativeTicks() + " ticks and " + proposal.excludedSubTickNanos() + " ns";
-        return new Result(true, "Offline gameplay disabled | audit " + (checkpoint.capturing() ? "enabled" : "disabled")
+        return new Result(true, "Offline audit " + (checkpoint.capturing() ? "enabled" : "disabled")
                 + " | receipt " + journal.sequence() + ": " + detail + " | simulated 0 ticks");
     }
 

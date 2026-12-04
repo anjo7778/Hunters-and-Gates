@@ -27,7 +27,8 @@ import java.util.concurrent.locks.LockSupport;
  */
 final class CityFixtureWatchdog implements AutoCloseable {
     enum Fixture {
-        SMOKE("huntersgates.citySmoke", "city-smoke"), AUDIT("huntersgates.cityAudit", "city-audit"), MODERN("huntersgates.modernSmoke", "modern-smoke");
+        SMOKE("huntersgates.citySmoke", "city-smoke"), AUDIT("huntersgates.cityAudit", "city-audit"),
+        MODERN("huntersgates.modernSmoke", "modern-smoke"), CALENDAR("huntersgates.calendarClient", "calendar-client");
         final String property;
         final String label;
         Fixture(String property, String label) { this.property = property; this.label = label; }

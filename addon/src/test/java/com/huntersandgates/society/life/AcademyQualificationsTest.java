@@ -1,11 +1,40 @@
 package com.huntersandgates.society.life;
 
+import java.math.BigInteger;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static com.huntersandgates.society.life.AcademyQualifications.*;
 
 class AcademyQualificationsTest {
+    @Test void continuedTeachingUsesExactLevelDifferencesBeyondPrimitivePrecision() {
+        var enormous = BigInteger.TEN.pow(300);
+        for (var pupil : new BigInteger[]{BigInteger.ONE, BigInteger.valueOf(100),
+                BigInteger.valueOf(Long.MAX_VALUE), enormous}) {
+            assertFalse(mentorLevelGap(pupil, pupil));
+            assertFalse(mentorLevelGap(pupil, pupil.add(BigInteger.valueOf(4))));
+            assertTrue(mentorLevelGap(pupil, pupil.add(BigInteger.valueOf(5))));
+            assertTrue(mentorLevelGap(pupil, pupil.add(BigInteger.valueOf(6))));
+            assertFalse(mentorLevelGap(pupil, pupil.subtract(BigInteger.ONE)));
+        }
+        assertFalse(mentorLevelGap(null, enormous));
+        assertFalse(mentorLevelGap(enormous, null));
+        assertFalse(mentorLevelGap(BigInteger.ZERO, BigInteger.TEN));
+        assertFalse(mentorLevelGap(BigInteger.ONE.negate(), BigInteger.TEN));
+    }
+
+    @Test void continuedStudyNeverRewritesOrPromotesAFinishedCredential() {
+        UUID mentor = new UUID(1, 2);
+        var advanced = new Credential(Tier.ADVANCED, 40, mentor, 0, 40, 40, 12, 6);
+        assertNull(next(advanced));
+        assertFalse(acceptsLessons(advanced, false));
+        assertTrue(acceptsLessons(advanced, true));
+        assertTrue(acceptsLessons(null, false));
+        assertSame(advanced, assess(advanced, 41, mentor, 0, 41, 41, 12, 6));
+        assertSame(advanced, assess(advanced, Long.MAX_VALUE, mentor, 0,
+                Integer.MAX_VALUE, Long.MAX_VALUE, Long.MAX_VALUE, Long.MAX_VALUE));
+    }
+
     @Test void exhaustiveQualificationRequirementsAndReplay() {
         UUID mentor = new UUID(1, 2);
         for (int lessons = 0; lessons <= 50; lessons++)

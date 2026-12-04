@@ -145,6 +145,68 @@ class LifeStateTest {
         assertThrows(IllegalArgumentException.class, () -> LifeState.fromJson(malformed.toString()));
     }
 
+    @Test void continuedPaidLessonsRetainTheOriginalCredentialAndNativeReplayCheckpoint() {
+        LifeState state = advancedGraduate();
+        var credential = state.person(id(2)).credential();
+        String before = state.toJson();
+        assertFalse(state.completeLesson(id(2), id(1), 43, 41));
+        assertEquals(before, state.toJson());
+        assertTrue(state.canCompleteLesson(id(2), id(1), 43, true));
+        assertFalse(state.completeLesson(id(2), id(1), 43, 40, true));
+        assertTrue(state.completeLesson(id(2), id(1), 43, 41, true));
+        assertNull(state.assessPaidLesson(id(2), id(1), 43, 41, 12, 6));
+        assertSame(credential, state.person(id(2)).credential());
+        assertEquals(41, state.person(id(2)).lessons());
+        assertEquals(41, state.academies().iterator().next().completedLessons());
+
+        var loaded = LifeState.fromJson(state.toJson());
+        assertEquals(credential, loaded.person(id(2)).credential());
+        assertEquals(id(1), loaded.person(id(2)).mentor());
+        assertFalse(loaded.canCompleteLesson(id(2), id(1), 43, true));
+        assertFalse(loaded.completeLesson(id(2), id(1), 44, 41, true));
+        loaded.recordNativeTraining(id(2), 44, 42);
+        assertFalse(loaded.canCompleteLesson(id(2), id(1), 44, true));
+        assertFalse(loaded.canCompleteLesson(id(2), id(1), 45, false));
+        assertTrue(loaded.completeLesson(id(2), id(1), 45, 43, true));
+        assertEquals(42, loaded.person(id(2)).lessons());
+        assertEquals(43, loaded.person(id(2)).observedTraining());
+        assertEquals(credential, loaded.person(id(2)).credential());
+    }
+
+    @Test void advancedMentorshipOptInRetainsCapacityResidenceAndLivingInstructorRules() {
+        LifeState state = advancedGraduate();
+        state.releaseMentor(id(2), 43);
+        String before = state.toJson();
+        assertFalse(state.assignMentor(id(2), id(1), 44));
+        assertEquals(before, state.toJson());
+        assertTrue(state.assignMentor(id(2), id(1), 44, true));
+        for (int n = 3; n <= 6; n++) {
+            state.enroll(id(n), Career.HUNTER, Specialty.FRONTLINE, "Learn", false, 24, false, 0, 0, 0);
+            state.observe(id(n), 0, 0, 0, true, false, 0, Routine.AVAILABLE);
+        }
+        for (int n = 3; n <= 5; n++) assertTrue(state.assignMentor(id(n), id(1), 44, true));
+        assertFalse(state.assignMentor(id(6), id(1), 44, true));
+        state.observe(id(2), 45, 40, 12, true, false, 1, Routine.AVAILABLE);
+        assertFalse(state.canCompleteLesson(id(2), id(1), 45, true));
+        state.releaseMentor(id(2), 45);
+        assertFalse(state.assignMentor(id(2), id(1), 45, true));
+        state.observe(id(1), 46, 0, 0, false, true, 0, Routine.DECEASED);
+        assertFalse(state.canCompleteLesson(id(3), id(1), 46, true));
+        assertFalse(state.assignMentor(id(6), id(1), 46, true));
+    }
+
+    private static LifeState advancedGraduate() {
+        LifeState state = people(2);
+        assertTrue(state.changeCareer(id(1), Career.INSTRUCTOR, 1));
+        assertTrue(state.assignMentor(id(2), id(1), 2));
+        for (int n = 1; n <= 40; n++) {
+            assertTrue(state.completeLesson(id(2), id(1), n + 2L, n));
+            state.assessPaidLesson(id(2), id(1), n + 2L, n, 12, 6);
+        }
+        assertEquals(AcademyQualifications.Tier.ADVANCED, state.person(id(2)).credential().tier());
+        return state;
+    }
+
     @Test void changedCareerIsReversibleWithoutChangingNativeIdentityOrMasteryCounters() {
         LifeState state = people(1);
         assertTrue(state.changeCareer(id(1), Career.BLACKSMITH, 1));

@@ -8,6 +8,8 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Objects;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -54,7 +56,7 @@ public final class OfflineCalendarBatchStore {
         if (next.journal().worldSeed() != seed || !Objects.equals(expected, read()))
             throw new IOException("Stale or foreign offline work checkpoint");
         if (next.equals(expected)) return;
-        if (expected == null ? next.revision() != 0 || next.committedNativeTicks() != 0 || next.intent() != null
+        if (expected == null ? next.revision() != 0 || next.committedNativeTicks() != 0 || next.intent() != null || !next.committedOwnerDigests().isEmpty()
                     || next.disposition() != OfflineCalendarBatch.Disposition.RUNNING
                 : next.revision() != Math.addExact(expected.revision(), 1)
                     || !next.journal().equals(expected.journal()) || !next.requiredOwners().equals(expected.requiredOwners())
@@ -77,6 +79,22 @@ public final class OfflineCalendarBatchStore {
         }
     }
 
+    /** Retire only an exact terminal batch whose full accounting is already sealed by the gameplay journal owner. */
+    public void retire(OfflineCalendarBatch expected, OfflineCalendarJournal consumed) throws IOException {
+        Objects.requireNonNull(expected); Objects.requireNonNull(consumed);
+        if (consumed.worldSeed() != seed || consumed.resolution() == null || !Objects.equals(expected, read()))
+            throw new IOException("Stale or unconsumed offline terminal batch");
+        try {
+            if (!expected.journal().resolve(expected).equals(consumed))
+                throw new IllegalArgumentException("Offline terminal seal differs from its original batch");
+        } catch (RuntimeException invalid) {
+            throw new IOException("Offline batch cannot be retired without its exact terminal seal", invalid);
+        }
+        if (!Objects.equals(expected, read())) throw new IOException("Offline terminal batch changed before retirement");
+        Files.delete(file);
+        if (!Files.notExists(file, LinkOption.NOFOLLOW_LINKS)) throw new IOException("Offline terminal batch retirement did not verify");
+    }
+
     private static void verifyTransition(OfflineCalendarBatch before, OfflineCalendarBatch after) throws IOException {
         if (before.disposition() == OfflineCalendarBatch.Disposition.CANCELLED
                 || before.disposition() == OfflineCalendarBatch.Disposition.COMPLETED)
@@ -85,14 +103,21 @@ public final class OfflineCalendarBatchStore {
         if (after.committedNativeTicks() != before.committedNativeTicks()) {
             if (prior == null || !prior.applying() || next != null
                     || prior.throughTicks() != after.committedNativeTicks()
-                    || !prior.owners().stream().allMatch(OfflineCalendarBatch.OwnerImage::installed))
+                    || !prior.owners().stream().allMatch(OfflineCalendarBatch.OwnerImage::installed)
+                    || !after.committedOwnerDigests().equals(ownerDigests(prior.owners())))
                 throw new IOException("Offline cursor cannot advance before every owner acknowledgement");
             return;
         }
+        if (!before.committedOwnerDigests().equals(after.committedOwnerDigests()))
+            throw new IOException("Offline committed owner fingerprints cannot change without a verified cursor commit");
         if (prior == null) {
             if (next != null && (next.applying() || next.owners().stream().anyMatch(image -> image.ready()
                     || image.installed() || !image.before().equals(image.after()))))
                 throw new IOException("A new offline batch must begin from unmodified owner snapshots");
+            if (next != null && before.committedNativeTicks() > 0
+                    && (before.committedOwnerDigests().isEmpty() || next.owners().stream().anyMatch(image ->
+                            !OfflineCalendarNativeFile.digest(image.before()).equals(before.committedOwnerDigests().get(image.owner())))))
+                throw new IOException("Original offline owners differ from the last committed snapshots");
             return;
         }
         if (next == null) {
@@ -113,12 +138,16 @@ public final class OfflineCalendarBatchStore {
     }
 
     static CompoundTag encode(OfflineCalendarBatch state) {
-        var root = new CompoundTag(); root.putInt("schema", 1);
+        var root = new CompoundTag(); root.putInt("schema", state.committedOwnerDigests().isEmpty() ? 1 : 2);
         root.put("admission", OfflineCalendarJournalSavedData.create(state.journal()).save(new CompoundTag(), null));
         var required = new ListTag(); state.requiredOwners().forEach(id -> required.add(StringTag.valueOf(id)));
         root.put("required_owners", required); root.putLong("revision", state.revision());
         root.putLong("committed_ticks", state.committedNativeTicks());
         root.putString("disposition", state.disposition().name()); root.putString("reason", state.reason());
+        if (!state.committedOwnerDigests().isEmpty()) {
+            var digests = new CompoundTag(); state.committedOwnerDigests().forEach(digests::putString);
+            root.put("committed_owner_sha256", digests);
+        }
         if (state.intent() != null) {
             var intent = state.intent(); var tag = new CompoundTag();
             tag.putLong("from", intent.fromTicks()); tag.putLong("through", intent.throughTicks());
@@ -135,7 +164,7 @@ public final class OfflineCalendarBatchStore {
 
     private static OfflineCalendarBatch decode(CompoundTag root) {
         require(root, "schema", Tag.TAG_INT);
-        if (root.getInt("schema") != 1) throw new IllegalArgumentException("Unsupported offline batch schema");
+        if (root.getInt("schema") != 1 && root.getInt("schema") != 2) throw new IllegalArgumentException("Unsupported offline batch schema");
         require(root, "admission", Tag.TAG_COMPOUND);
         var journal = OfflineCalendarJournalSavedData.load(root.getCompound("admission"), null);
         if (!journal.healthy()) throw new IllegalArgumentException("Invalid offline batch admission");
@@ -161,8 +190,20 @@ public final class OfflineCalendarBatchStore {
             }
             intent = new OfflineCalendarBatch.Intent(tag.getLong("from"), tag.getLong("through"), tag.getBoolean("applying"), owners);
         }
+        var digests = new LinkedHashMap<String, String>();
+        if (root.contains("committed_owner_sha256")) {
+            require(root, "committed_owner_sha256", Tag.TAG_COMPOUND); var tag = root.getCompound("committed_owner_sha256");
+            if (tag.size() > OfflineCalendarBatch.MAX_OWNERS) throw new IllegalArgumentException("Offline fingerprint owner capacity exceeded");
+            for (String key : tag.getAllKeys()) { require(tag, key, Tag.TAG_STRING); digests.put(key, tag.getString(key)); }
+        }
         return new OfflineCalendarBatch(journal.state(), required, root.getLong("revision"), root.getLong("committed_ticks"),
-                OfflineCalendarBatch.Disposition.valueOf(root.getString("disposition")), root.getString("reason"), intent);
+                OfflineCalendarBatch.Disposition.valueOf(root.getString("disposition")), root.getString("reason"), intent, digests);
+    }
+
+    static Map<String, String> ownerDigests(java.util.List<OfflineCalendarBatch.OwnerImage> images) {
+        var result = new LinkedHashMap<String, String>();
+        for (var image : images) result.put(image.owner(), OfflineCalendarNativeFile.digest(image.after()));
+        return Map.copyOf(result);
     }
 
     private static void require(CompoundTag root, String key, int type) {

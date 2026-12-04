@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
@@ -50,7 +51,7 @@ public final class OfflineCalendarPlayerProtection {
     }
     public record Result(Check check, Audit audit) {}
     private record Entry(String relativeName, UUID owner, boolean level, boolean backup) {}
-    private record Stamp(String relativeName, long bytes, FileTime modified, String key, String sha256) {}
+    private record Stamp(String relativeName, long bytes, FileTime modified, String key, String sha256, String persistentSha256) {}
     private record Snapshot(boolean playerDirectoryPresent, List<Stamp> files) {
         Snapshot { files = List.copyOf(files); }
     }
@@ -63,10 +64,13 @@ public final class OfflineCalendarPlayerProtection {
     public static final class Audit {
         private final Path worldRoot;
         private final Snapshot snapshot;
-        private Audit(Path worldRoot, Snapshot snapshot) { this.worldRoot = worldRoot; this.snapshot = snapshot; }
+        private final boolean calendarWrites;
+        private Audit(Path worldRoot, Snapshot snapshot, boolean calendarWrites) {
+            this.worldRoot = worldRoot; this.snapshot = snapshot; this.calendarWrites = calendarWrites;
+        }
         public Check recheck() {
             try {
-                return snapshot.equals(capture(worldRoot, false)) ? safe()
+                return snapshot.equals(capture(worldRoot, false, calendarWrites)) ? safe()
                         : blocked(Code.FILES_CHANGED, "Saved player or level records changed after offline admission.");
             } catch (Refusal refused) {
                 return blocked(refused.code, refused.getMessage());
@@ -75,14 +79,45 @@ public final class OfflineCalendarPlayerProtection {
             }
         }
         public boolean unchanged() { return recheck().safe(); }
+        /**
+         * Departure-to-restart binding uses names and original contents. The
+         * pinned native launcher may update LastPlayed and rotate level.dat_old;
+         * those two launcher effects are still checked within each held startup
+         * audit, but do not change this persistent campaign fingerprint.
+         */
+        public String fingerprint() {
+            var root = new CompoundTag(); root.putInt("schema", 1);
+            root.putBoolean("player_directory", snapshot.playerDirectoryPresent());
+            var files = new ListTag();
+            for (var stamp : snapshot.files()) {
+                if (calendarWrites && stamp.relativeName().equals("level.dat_old")) continue;
+                var entry = new CompoundTag(); entry.putString("name", stamp.relativeName());
+                entry.putString("sha256", stamp.persistentSha256()); files.add(entry);
+            }
+            root.put("files", files); return OfflineCalendarNativeFile.digest(root);
+        }
     }
 
     public static Result inspect(Path worldRoot) {
+        return inspect(worldRoot, false);
+    }
+
+    /**
+     * The exclusive calendar transaction may replace only the primary native
+     * solar fields. The normalized primary fingerprint still includes elapsed
+     * Time, embedded Player, world identity and every unrelated NBT field.
+     * Backups and separate player files keep their exact original byte stamps.
+     */
+    public static Result inspectForCalendar(Path worldRoot) {
+        return inspect(worldRoot, true);
+    }
+
+    private static Result inspect(Path worldRoot, boolean calendarWrites) {
         if (worldRoot == null) return failed(Code.WORLD_UNAVAILABLE, "The saved world is unavailable.");
         try {
             Path root = worldRoot.toAbsolutePath().normalize();
-            Snapshot before = capture(root, true);
-            var audit = new Audit(root, before);
+            Snapshot before = capture(root, true, calendarWrites);
+            var audit = new Audit(root, before, calendarWrites);
             Check verified = audit.recheck();
             return verified.safe() ? new Result(safe(), audit) : new Result(verified, null);
         } catch (Refusal refused) {
@@ -92,7 +127,7 @@ public final class OfflineCalendarPlayerProtection {
         }
     }
 
-    private static Snapshot capture(Path root, boolean inspect) throws IOException {
+    private static Snapshot capture(Path root, boolean inspect, boolean calendarWrites) throws IOException {
         if (!Files.isDirectory(root, LinkOption.NOFOLLOW_LINKS))
             throw refuse(Code.WORLD_UNAVAILABLE, "The saved world directory is unavailable.");
         Path primaryLevel = root.resolve("level.dat");
@@ -159,8 +194,10 @@ public final class OfflineCalendarPlayerProtection {
             if (bytes.length != before.size() || !sameFile(before, after))
                 throw refuse(Code.FILES_CHANGED, "A saved record changed during the offline audit.");
             totalBytes += bytes.length;
-            stamps.add(new Stamp(entry.relativeName(), bytes.length, before.lastModifiedTime(), fileKey(before), digest(bytes)));
-            if (inspect) {
+            boolean normalizedPrimary = calendarWrites && entry.level() && !entry.backup();
+            String rawDigest = digest(bytes);
+            Stamp stamp = new Stamp(entry.relativeName(), bytes.length, before.lastModifiedTime(), fileKey(before), rawDigest, rawDigest);
+            if (inspect || normalizedPrimary) {
                 if (nbtRemaining <= 0) throw refuse(Code.CAPACITY_EXCEEDED, "Decoded player records exceed the bounded audit capacity.");
                 var accounter = new NbtAccounter(Math.min(MAX_ONE_NBT_BYTES, nbtRemaining), 128);
                 CompoundTag tag;
@@ -169,11 +206,39 @@ public final class OfflineCalendarPlayerProtection {
                     throw refuse(Code.CAPACITY_EXCEEDED, "Decoded player records exceed the bounded size or nesting capacity.");
                 }
                 nbtRemaining -= accounter.getUsage();
-                if (entry.level()) inspectLevel(tag, !entry.backup());
-                else inspectPlayer(entry.owner(), tag, !entry.backup());
+                if (inspect) {
+                    if (entry.level()) inspectLevel(tag, !entry.backup());
+                    else inspectPlayer(entry.owner(), tag, !entry.backup());
+                }
+                if (normalizedPrimary) {
+                    var invariant = calendarInvariant(tag);
+                    var persistentInvariant = invariant.copy(); persistentInvariant.getCompound("Data").remove("LastPlayed");
+                    stamp = new Stamp(entry.relativeName(), invariant.sizeInBytes(), FileTime.fromMillis(0), "",
+                            OfflineCalendarNativeFile.digest(invariant), OfflineCalendarNativeFile.digest(persistentInvariant));
+                }
             }
+            stamps.add(stamp);
         }
         return new Snapshot(present, stamps);
+    }
+
+    private static CompoundTag calendarInvariant(CompoundTag root) throws Refusal {
+        if (root == null || !root.contains("Data", Tag.TAG_COMPOUND))
+            throw refuse(Code.INVALID_LEVEL_DATA, "Native calendar metadata has no valid Data record.");
+        var data = root.getCompound("Data");
+        if (!data.contains("Time", Tag.TAG_LONG) || data.getLong("Time") < 0
+                || !data.contains("DayTime", Tag.TAG_LONG) || data.getLong("DayTime") < 0
+                || !data.contains("neoDayTimeFraction", Tag.TAG_FLOAT)
+                || !Float.isFinite(data.getFloat("neoDayTimeFraction"))
+                || data.getFloat("neoDayTimeFraction") < 0 || data.getFloat("neoDayTimeFraction") >= 1
+                || !data.contains("neoDayTimePerTick", Tag.TAG_FLOAT)
+                || !Float.isFinite(data.getFloat("neoDayTimePerTick")) || data.getFloat("neoDayTimePerTick") <= 0)
+            throw refuse(Code.INVALID_LEVEL_DATA, "Native solar fields have invalid types or values.");
+        if (data.contains("LastPlayed") && !data.contains("LastPlayed", Tag.TAG_LONG))
+            throw refuse(Code.INVALID_LEVEL_DATA, "Native launcher metadata has an invalid LastPlayed type.");
+        var invariant = root.copy(); var invariantData = invariant.getCompound("Data");
+        invariantData.remove("DayTime"); invariantData.remove("neoDayTimeFraction"); invariantData.remove("neoDayTimePerTick");
+        return invariant;
     }
 
     private static void inspectLevel(CompoundTag root, boolean authoritative) throws Refusal {

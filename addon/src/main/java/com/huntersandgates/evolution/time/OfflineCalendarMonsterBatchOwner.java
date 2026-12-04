@@ -14,10 +14,9 @@ import net.minecraft.nbt.Tag;
 
 /**
  * Connects the detached ecology planner to the process-recovery protocol.
- * There is no runtime registration or native persistence implementation here.
- * The injected backend remains the sole native SavedData owner and must force
- * and verify its real save path; the coordinator still requires every other
- * selected domain, player protection and exclusive world access.
+ * The startup barrier supplies the original SavedData persistence backend,
+ * which forces and verifies its real save path. The coordinator also requires
+ * both calendar owners, saved player/world protection and exclusive world access.
  */
 public final class OfflineCalendarMonsterBatchOwner implements OfflineCalendarBatchCoordinator.Owner {
     private static final Set<String> NATIVE_KEYS = Set.of("schema", "state");
@@ -122,7 +121,13 @@ public final class OfflineCalendarMonsterBatchOwner implements OfflineCalendarBa
     private static String bindingId(OfflineCalendarJournal journal, long day, boolean selected, boolean growth) {
         // These are immutable records with canonical scalar components. Include
         // the admission version so a future representation change fails closed.
-        String binding = "ecology-owner-v1\n" + OfflineCalendarAdmission.VERSION + "\n" + journal
+        // Preserve the original seven-component representation when the journal
+        // grows terminal receipt fields. Existing pending owner IDs must not
+        // change merely because a newer reader supports consumption.
+        String originalJournal = "OfflineCalendarJournal[worldSeed=" + journal.worldSeed() + ", journalId=" + journal.journalId()
+                + ", sequence=" + journal.sequence() + ", priorSealedThrough=" + journal.priorSealedThrough()
+                + ", departure=" + journal.departure() + ", firstReturn=" + journal.firstReturn() + ", status=" + journal.status() + "]";
+        String binding = "ecology-owner-v1\n" + OfflineCalendarAdmission.VERSION + "\n" + originalJournal
                 + "\n" + day + "\n" + selected + "\n" + growth;
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(binding.getBytes(StandardCharsets.UTF_8));

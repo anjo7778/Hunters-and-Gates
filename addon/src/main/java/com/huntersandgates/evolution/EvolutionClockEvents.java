@@ -2,11 +2,14 @@ package com.huntersandgates.evolution;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.evolution.time.LivingTimeServer;
-import com.huntersandgates.evolution.time.CivilCalendar;
+import com.huntersandgates.evolution.time.CalendarCommands;
 import com.huntersandgates.evolution.time.LivingTimeSettings;
 import com.huntersandgates.evolution.time.ManualWaitServer;
 import com.huntersandgates.evolution.time.OfflineCalendarAuditServer;
+import com.huntersandgates.evolution.time.OfflineCalendarServer;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import java.math.BigDecimal;
 import java.util.Locale;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -41,10 +44,12 @@ public final class EvolutionClockEvents {
     }
     @SubscribeEvent public static void started(ServerStartedEvent event) { OfflineCalendarAuditServer.started(event.getServer()); }
     @SubscribeEvent public static void stopping(ServerStoppingEvent event) {
+        OfflineCalendarServer.stopping(event.getServer());
         ManualWaitServer.stopping(event.getServer());
         OfflineCalendarAuditServer.stopping(event.getServer());
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
+        OfflineCalendarServer.stopped(event.getServer());
         OfflineCalendarAuditServer.stopped(event.getServer());
         ManualWaitServer.stop(event.getServer()); LivingTimeServer.stop(event.getServer());
     }
@@ -52,11 +57,25 @@ public final class EvolutionClockEvents {
     @SubscribeEvent public static void commands(RegisterCommandsEvent event) {
         var root = Commands.literal("hunterclock").executes(ctx -> status(ctx.getSource()));
         root.then(Commands.literal("status").executes(ctx -> status(ctx.getSource())));
-        root.then(Commands.literal("calendar").executes(ctx -> calendar(ctx.getSource())));
+        root.then(CalendarCommands.calendar());
+        root.then(CalendarCommands.preset());
         root.then(Commands.literal("waitstatus").executes(ctx -> waitStatus(ctx.getSource())));
         root.then(Commands.literal("offline").requires(LivingTimeServer::canEdit)
-                .then(Commands.literal("status").executes(ctx -> auditResult(ctx.getSource(), OfflineCalendarAuditServer.status(ctx.getSource()))))
+                .then(Commands.literal("status").executes(ctx -> offlineStatus(ctx.getSource())))
+                .then(Commands.literal("limited").then(Commands.literal("ecology")
+                        .then(Commands.argument("calendar_days", StringArgumentType.word()).executes(ctx -> {
+                            try {
+                                String days = StringArgumentType.getString(ctx, "calendar_days");
+                                if (days.length() > 64) throw new IllegalArgumentException("Calendar cap is too long");
+                                return offlineResult(ctx.getSource(), OfflineCalendarServer.configureLimitedEcology(ctx.getSource(), new BigDecimal(days)));
+                            } catch (IllegalArgumentException invalid) {
+                                ctx.getSource().sendFailure(Component.literal("Choose an explicit positive finite calendar-day cap: " + invalid.getMessage()));
+                                return 0;
+                            }
+                        }))))
+                .then(Commands.literal("disable").executes(ctx -> offlineResult(ctx.getSource(), OfflineCalendarServer.disable(ctx.getSource()))))
                 .then(Commands.literal("audit")
+                        .then(Commands.literal("status").executes(ctx -> auditResult(ctx.getSource(), OfflineCalendarAuditServer.status(ctx.getSource()))))
                         .then(Commands.literal("enable").executes(ctx -> auditResult(ctx.getSource(), OfflineCalendarAuditServer.capture(ctx.getSource(), true))))
                         .then(Commands.literal("disable").executes(ctx -> auditResult(ctx.getSource(), OfflineCalendarAuditServer.capture(ctx.getSource(), false))))));
         root.then(Commands.literal("wait").requires(EvolutionClockEvents::mayWait)
@@ -94,6 +113,15 @@ public final class EvolutionClockEvents {
         if (!result.accepted()) { source.sendFailure(Component.literal(result.message())); return 0; }
         source.sendSuccess(() -> Component.literal(result.message()), false); return 1;
     }
+    private static int offlineResult(CommandSourceStack source, OfflineCalendarServer.Result result) {
+        if (!result.accepted()) { source.sendFailure(Component.literal(result.message())); return 0; }
+        source.sendSuccess(() -> Component.literal(result.message()), false); return 1;
+    }
+    private static int offlineStatus(CommandSourceStack source) {
+        int gameplay = offlineResult(source, OfflineCalendarServer.status(source));
+        int audit = auditResult(source, OfflineCalendarAuditServer.status(source));
+        return Math.min(gameplay, audit);
+    }
     private static int waitResult(CommandSourceStack source, ManualWaitServer.Result result) {
         if (!result.accepted()) { source.sendFailure(Component.literal(result.message())); return 0; }
         source.sendSuccess(() -> Component.literal(result.message()),false); return 1;
@@ -113,20 +141,6 @@ public final class EvolutionClockEvents {
             source.sendFailure(Component.literal(result.message())); return 0;
         }
         return status(source);
-    }
-    private static int calendar(CommandSourceStack source) {
-        var current = LivingTimeServer.status(source.getServer());
-        if (!current.healthy() || current.paused() || current.position() == null) {
-            source.sendFailure(Component.literal(current.notice())); return 0;
-        }
-        var point = current.position();
-        var date = CivilCalendar.fromCivilDay(point.civilDay());
-        String time = String.format(Locale.ROOT, "%02d:%02d", point.civilMinute() / 60, point.civilMinute() % 60);
-        source.sendSuccess(() -> Component.literal("Civil calendar v" + CivilCalendar.VERSION + " | Year " + date.year()
-                + " | " + date.weekday() + ", " + date.month() + " " + date.dayOfMonth() + " | " + time
-                + " | Northern seasonal reference: " + date.northernReferenceSeason()
-                + " | World civil day " + (point.civilDay() + 1) + " (display only; not a historical era)"), false);
-        return 1;
     }
     private static int status(CommandSourceStack source) {
         var current = LivingTimeServer.status(source.getServer());

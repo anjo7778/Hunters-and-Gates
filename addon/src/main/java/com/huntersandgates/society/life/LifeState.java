@@ -334,11 +334,15 @@ public final class LifeState {
         changes++; return true;
     }
     public boolean assignMentor(UUID student, UUID instructor, long cycle) {
+        return assignMentor(student, instructor, cycle, false);
+    }
+    /** The native adapter alone supplies current, verified continued-study eligibility. Nothing is migrated here. */
+    public boolean assignMentor(UUID student, UUID instructor, long cycle, boolean continuedStudy) {
         Person pupil = people.get(student), teacher = people.get(instructor);
         if (pupil == null || teacher == null || !pupil.active || !teacher.active || student.equals(instructor)
                 || teacher.career != Career.INSTRUCTOR || pupil.specialty != teacher.specialty
                 || pupil.country < 0 || pupil.country != teacher.country || pupil.mentor != null
-                || AcademyQualifications.next(pupil.credential) == null
+                || !AcademyQualifications.acceptsLessons(pupil.credential, continuedStudy)
                 || pupilCounts.getOrDefault(instructor, 0) >= MAX_PUPILS) return false;
         pupil.mentor = instructor;
         pupilCounts.merge(instructor, 1, Integer::sum);
@@ -353,15 +357,21 @@ public final class LifeState {
         remember(pupil, cycle, "MENTOR", old, "Mentorship ended.", true); changes++;
     }
     public boolean canCompleteLesson(UUID student, UUID teacher, long cycle) {
+        return canCompleteLesson(student, teacher, cycle, false);
+    }
+    public boolean canCompleteLesson(UUID student, UUID teacher, long cycle, boolean continuedStudy) {
         Person p = people.get(student), t = people.get(teacher);
         return p != null && t != null && p.active && t.active && teacher.equals(p.mentor)
                 && t.career == Career.INSTRUCTOR && p.country >= 0 && p.country == t.country
-                && p.specialty == t.specialty && AcademyQualifications.next(p.credential) != null
+                && p.specialty == t.specialty && AcademyQualifications.acceptsLessons(p.credential, continuedStudy)
                 && cycle > p.lessonCycle && cycle > p.nativeTrainingCycle;
     }
     /** Call only after one native training transaction has actually completed. */
     public boolean completeLesson(UUID student, UUID teacher, long cycle, long nativeTrainingCount) {
-        if (!canCompleteLesson(student, teacher, cycle)) return false;
+        return completeLesson(student, teacher, cycle, nativeTrainingCount, false);
+    }
+    public boolean completeLesson(UUID student, UUID teacher, long cycle, long nativeTrainingCount, boolean continuedStudy) {
+        if (!canCompleteLesson(student, teacher, cycle, continuedStudy)) return false;
         Person p = people.get(student);
         if (nativeTrainingCount <= p.observedTraining) return false;
         p.lessonCycle = cycle; p.observedTraining = nativeTrainingCount; p.nativeTrainingCycle = cycle;

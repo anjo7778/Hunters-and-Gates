@@ -36,6 +36,7 @@ public final class HuntersGates {
         modBus.addListener(com.huntersandgates.phone.PhoneNetwork::register);
         com.huntersandgates.city.infrastructure.InfrastructureServer.ATTACHMENTS.register(modBus);
         com.huntersandgates.city.infrastructure.ModernTerrainBaseline.ATTACHMENTS.register(modBus);
+        com.huntersandgates.worldgen.LivingChunkFoundation.ATTACHMENTS.register(modBus);
         com.huntersandgates.transport.roads.RoadConstructionServer.ATTACHMENTS.register(modBus);
         if (ModList.get().isLoaded("mtr")) com.huntersandgates.transport.service.RailInfrastructureServer.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);

@@ -470,8 +470,10 @@ public final class TransportService {
 
     public static boolean claimRefund(MinecraftServer server, Actor actor) {
         var state = state(server); if (state == null) return false;
-        long amount = state.refund(actor); if (amount <= 0 || !credit(server, actor, amount)) return false;
-        state.claimRefund(actor, amount); SocietyServices.changed(server); return true;
+        long amount = state.refund(actor);
+        if (!state.canClaimRefund(actor, amount) || !credit(server, actor, amount)) return false;
+        if (!state.claimRefund(actor, amount)) throw new IllegalStateException("A paid native refund changed during server-thread settlement");
+        SocietyServices.changed(server); return true;
     }
 
     public static RoadVehicleRoute.Path roadPath(ServerLevel level, Route route) {

@@ -444,3 +444,23 @@ elapsed time and reaches its entire quoted duration before the existing exact
 cargo claim. No production behavior, world-clock speed, queue limits, cargo or
 payment owners, deadline, or original assertion is altered. Native compilation
 and exact-candidate CI remain required. The underlying regression is not yet fixed.
+
+## Transport revision headroom — route, vehicle and shared journey writes
+
+A static review of the PR #213 candidate found that several existing transport
+state methods changed their map or policy fields before `changed()` could
+reject an exhausted revision. The follow-up moves the refusal ahead of
+route, policy and native vehicle registration/capture writes, rejects exhausted
+reservation, movement, ownership and arrival operations, and leaves scheduled
+pruning/advancement idle at the limit. The bounded work cursor checks both
+increments for a new cycle. Shared arrival preflight checks room for one
+revision per current passenger before the native caller attempts settlement.
+
+Three regression fixtures cover unchanged route/options/vehicle custody,
+including RECOVERING cargo, sufficient versus insufficient shared arrival
+headroom with conserved revenue, and atomic scheduled cursor admission.
+Existing normal revision increments, clocks, fares, schema, native physical
+admission and test deadlines are retained. This is scoped to TransportState;
+other cross-owner callers still require their own transaction preflight. It
+is not a demonstrated root-cause fix for the freight timeout. Compile and
+run all native acceptance on this exact source before any merge.

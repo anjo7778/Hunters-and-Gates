@@ -464,3 +464,25 @@ admission and test deadlines are retained. This is scoped to TransportState;
 other cross-owner callers still require their own transaction preflight. It
 is not a demonstrated root-cause fix for the freight timeout. Compile and
 run all native acceptance on this exact source before any merge.
+
+## Funded transport entry points — wallet preflight
+
+Follow-up to PR #214: the Food/Credits branch #200 already has a saved
+public-currency authority, while this branch retains the native Gold path.
+Before combining those providers, make the exact ticket validation available
+as a side-effect-free preflight shared with the final booking constructor.
+Registered, medical and general paid ticket entry points now use the same
+identity, manifest, route and capacity checks before any wallet debit.
+
+Require enough ledger revisions for the complete registration/revenue pair
+on vehicle purchases, rentals and repairs, and for both transfer and native
+payload updates on used sales. Check the public revenue handoff before
+crediting the city treasury, and the owned-car reservation before creating
+its ticket. Guard the rental expiry sum and return removal. These checks
+are synchronous preflight only, not reservations or a transactional protocol
+for external banks. Existing prices, labels, clocks, wallet providers,
+refund owners, native physical admission and saved formats remain unchanged.
+The complete Food/Credits adapter and its durable provider-failure handling
+still need separate reconciliation. No freight timeout root cause is claimed.
+A regression fixture rejects invalid paid manifests and duplicate identities
+before any ledger writes. Hosted compilation and native acceptance are pending.

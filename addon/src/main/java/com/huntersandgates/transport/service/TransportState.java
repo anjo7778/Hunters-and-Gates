@@ -151,7 +151,9 @@ public final class TransportState {
         return effectiveClosures;
     }
     public void configure(Options next) { Objects.requireNonNull(next); requireRevision(); options = next; changed(); }
-    private void requireRevision() { if (changes == Long.MAX_VALUE) throw new IllegalStateException("Transport revision exhausted"); }
+    /** Server-thread preflight only; does not reserve revisions or change the ledger. */
+    public boolean hasRevisionRoom(int count) { return count >= 0 && changes <= Long.MAX_VALUE - count; }
+    private void requireRevision() { if (!hasRevisionRoom(1)) throw new IllegalStateException("Transport revision exhausted"); }
     void changed() { requireRevision(); changes++; }
 
     public void register(Route route) {
@@ -291,8 +293,21 @@ public final class TransportState {
         if(clinician==null)return null;
         return trips.values().stream().filter(t->!t.terminal()&&clinician.equals(t.clinician())).findFirst().orElse(null);
     }
-    /** Money is debited by the native wallet adapter after canBook and before this infallible commit. */
+    /** Validate the complete booking, including manifest and identity, before a wallet debit.
+     * No funds, revision or trip are reserved by this preflight. */
+    public boolean canBook(UUID id, Actor actor, Purpose purpose, List<Route> itinerary, long cycle, String cargo) {
+        if (id == null || purpose == null || itinerary == null || cargo == null || cargo.length() > 512) return false;
+        try { prepareBooking(id, actor, purpose, itinerary, cycle, cargo); return true; }
+        catch (IllegalArgumentException | IllegalStateException invalid) { return false; }
+    }
+    /** Same-thread callers preflight the exact arguments before charging. */
     public Trip book(UUID id, Actor actor, Purpose purpose, List<Route> itinerary, long cycle, String cargo) {
+        Trip trip = prepareBooking(id, actor, purpose, itinerary, cycle, cargo);
+        trips.put(id, trip); changed(); return trip;
+    }
+    private Trip prepareBooking(UUID id, Actor actor, Purpose purpose, List<Route> itinerary, long cycle, String cargo) {
+        if (id == null || purpose == null || itinerary == null || cargo == null || cargo.length() > 512)
+            throw new IllegalArgumentException("Invalid booking identity or manifest");
         if (trips.containsKey(id) || !canBook(actor, itinerary, cycle)) throw new IllegalStateException("Trip cannot be committed");
         boolean dispatch=medicalDispatchManifest(cargo);UUID clinician=medicalCrew(cargo);
         if(cargo!=null&&cargo.startsWith(STAFFED_DISPATCH)&&clinician==null
@@ -306,10 +321,9 @@ public final class TransportState {
             if (i > 0 && !itinerary.get(i - 1).destination.equals(route.origin)) throw new IllegalArgumentException("Unconnected transfer");
         }
         if (fare > MAX_MONEY) throw new IllegalArgumentException("Fare exceeds wallet bound");
-        Trip trip = new Trip(id, actor, purpose, itinerary.getFirst().origin, itinerary.getLast().destination,
+        return new Trip(id, actor, purpose, itinerary.getFirst().origin, itinerary.getLast().destination,
                 itinerary.stream().map(Route::id).toList(), 0, Status.WAITING, cycle,
                 departure(cycle, itinerary.getFirst().interval), cycle, 0, fare, fare, null, cargo, false, -1);
-        trips.put(id, trip); changed(); return trip;
     }
 
     public boolean cancel(Actor actor, UUID id, long cycle) {

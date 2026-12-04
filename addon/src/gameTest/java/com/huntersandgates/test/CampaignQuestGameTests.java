@@ -498,8 +498,19 @@ public final class CampaignQuestGameTests {
             });
         }
         Vec3 playerLead(Mob actor, Vec3 destination, BlockPos centre) {
-            var level = fixture.player().serverLevel();
-            var start = new BlockPos(actor.getBlockX(), 65, actor.getBlockZ());
+            var player = fixture.player(); var level = player.serverLevel();
+            var current = player.position();
+            var currentCell = new BlockPos(player.getBlockX(), 65, player.getBlockZ());
+            boolean retained = actor.position().distanceToSqr(current) < 8 * 8
+                    && Math.abs(currentCell.getX() - centre.getX()) <= 21
+                    && Math.abs(currentCell.getZ() - centre.getZ()) <= 21
+                    && safeLeadCell(actor, currentCell);
+            // Native navigation stops near the player, not at the exact cell
+            // centre. Keep the clear lead until the actor approaches, then
+            // advance from that reached player cell so a corner is not chosen
+            // forever from the actor's still-adjacent floored cell.
+            if (retained && actor.position().distanceToSqr(current) >= 3 * 3) return current;
+            var start = retained ? currentCell : new BlockPos(actor.getBlockX(), 65, actor.getBlockZ());
             var goal = BlockPos.containing(destination);
             var pending = new java.util.ArrayDeque<BlockPos>();
             var previous = new java.util.HashMap<BlockPos, BlockPos>();
@@ -529,7 +540,7 @@ public final class CampaignQuestGameTests {
                 return destination;
             }
             int dx = path.getFirst().getX() - start.getX(), dz = path.getFirst().getZ() - start.getZ();
-            Vec3 lead = null; var last = start;
+            Vec3 lead = retained ? current : null; var last = start;
             // At most six adjacent, straight, clear cells: no shortcut across a
             // corner or cover. Only the player's test input changes. The actor
             // keeps its original Brain, navigation and ordinary rescue checks.
@@ -537,6 +548,8 @@ public final class CampaignQuestGameTests {
                 var at = path.get(i);
                 if (at.getX() - last.getX() != dx || at.getZ() - last.getZ() != dz) break;
                 var candidate = Vec3.atBottomCenterOf(at);
+                // A companion can lag behind a valid lead. Hold it rather than
+                // abandoning the actor or failing before its real next tick.
                 if (actor.position().distanceToSqr(candidate) >= 8 * 8) break;
                 lead = candidate; last = at;
             }

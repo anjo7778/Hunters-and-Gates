@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "derived_original_failure_review",
+  "source_commit": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "qualified": false,
+  "run_id": 47274969211,
+  "job_id": 144846976878,
+  "artifact_id": 15814859630,
+  "xml_records": 1111,
+  "unique_class_name_pairs": 1102,
+  "failure_rows": [
+    {
+      "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+      "classname": "huntersgates:formation_arena",
+      "xml_seconds": "0.005",
+      "failures": [
+        {
+          "message": "(905743, -60, -4070616) Safe departure restores only the owned return, grants no health and preserves other section occupants",
+          "tag": "failure"
+        }
+      ]
+    },
+    {
+      "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+      "classname": "huntersgates:empty",
+      "xml_seconds": "0.487",
+      "failures": [
+        {
+          "message": "(905656, -60, -4067610) Native landmark must eventually finish, rather than being deferred forever",
+          "tag": "failure"
+        }
+      ]
+    }
+  ],
+  "error_nodes": 0,
+  "skipped_nodes": 0,
+  "absence_xml_present": false,
+  "original_suite_attributes": [
+    {},
+    {
+      "time": "688.417",
+      "timestamp": "2026-12-04T06:24:22.100133770Z"
+    }
+  ],
+  "tournament": {
+    "failed_constituent": "unrecorded",
+    "five_terminal_predicates": [
+      "original actor destination distance squared < .001",
+      "original return tag absent",
+      "shared pending fence absent",
+      "actor health <= predeparture captured health",
+      "neither original witness removed"
+    ],
+    "preceding_passed_guard": "After actual HIDDEN visibility, original position unchanged, TOURNAMENT pending and saved return tag retained. Existing TICKING call then one-delay assertion failed.",
+    "source_supported_contract": "restoreReturn moves only for finite nearby same-dimension standable destination, then removes saved tag regardless. Native loaded/body-collision/liquid/support checks remain authoritative.",
+    "observed_cause": null,
+    "same_source_core_case": {
+      "artifact_id": 15814681599,
+      "full_native_xml_seconds": "0.006",
+      "absence_xml_seconds": "0.008",
+      "both_passed": true,
+      "scope": "Separate current-source CORE executions; do not override modern failure."
+    }
+  },
+  "landmark": {
+    "original_bound": 2300,
+    "scheduled_observation_counts": [
+      2300
+    ],
+    "capture_nanos": 1849973,
+    "builds": 0,
+    "pending_kind": "FARWATCH",
+    "held_chunks": 25,
+    "full_chunks_now": 0,
+    "latest_completed_generation_statuses": {
+      "minecraft:structure_references": 25
+    },
+    "full_future_states": {
+      "pending": 25
+    },
+    "initialize_light_future_states": {
+      "pending": 25
+    },
+    "original_ticket": {
+      "center_x": 381250,
+      "center_z": 381250,
+      "native_type": "slrdungeons_landmark",
+      "native_timeout_ticks": 0,
+      "center_tickets_scanned": 1,
+      "center_scan_truncated": false,
+      "exact_native_type_and_key_matches": 1,
+      "matches": [
+        {
+          "object_identity_hint": "132443186",
+          "ticket_level": 31,
+          "force_ticks": false,
+          "native_description": "Ticket[slrdungeons_landmark 31 ([381250, 381250])] at 409045 force ticks false"
+        }
+      ],
+      "matching_details_omitted": 0
+    },
+    "level_wide_modern_features": {
+      "held_tickets": 0,
+      "policy": "canonical_native_modern_features_v1",
+      "held_features": 0,
+      "lighting": {
+        "active_scopes": 0,
+        "active_sessions": 0,
+        "policy": "native_uninitialized_features_light_v1"
+      },
+      "active_sessions": 0
+    },
+    "scope": "Terminal native state is non-atomic and observed at original bound. Future status does not establish the worker cause or guarantee eventual completion; parent independently reviewing."
+  },
+  "log_retrieval": {
+    "terminal_request_attempts": 2,
+    "decoded_log_retained": false,
+    "initial_attempt": "No usable structured-content object retained; orchestration failed storing undefined before saving the raw wrapper. No Transport closed claim is inferred for attempt1.",
+    "recovery_attempt": "Root explicitly authorized one read-only recovery request. Full raw response was saved before parsing and is an explicit Transport closed tool error, with no log bytes.",
+    "further_requests_stopped": true,
+    "raw_recovery_file": "terminal-log-recovery.raw-tool-response.json"
+  },
+  "limits": [
+    "Original artifact and all seven members retained byte-for-byte.",
+    "No production, fixture, native authority, geometry, clock, deadline, assertion, workflow, index or ref was changed.",
+    "The full native failure prevented later absence/profile-restoration qualification; no pass is inferred from absence of XML.",
+    "Current Windows identity diagnosis remains independent."
+  ]
+}

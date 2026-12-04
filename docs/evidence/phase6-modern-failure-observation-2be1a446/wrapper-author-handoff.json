@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "branch": "diagnostic/phase6-modern-failure-observation-20261204",
+  "workflow_element": {
+    "path": ".github/workflows/phase6-modern-failure-observation.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9eb1071bbdf16ae9daa331de6756179ec0ba4454"
+  },
+  "files": [
+    {
+      "name": "phase6-modern-failure-observation.yml",
+      "sha": "9eb1071bbdf16ae9daa331de6756179ec0ba4454",
+      "size": 7372
+    },
+    {
+      "name": "canonical-native-modern.job.yml",
+      "sha": "0b71737b02179c92f2bdd22acaff997a67652e32",
+      "size": 7058
+    },
+    {
+      "name": "job-plumbing.patch",
+      "sha": "a9a71069936c8c0b2409831354fed3a33408ff64",
+      "size": 556
+    },
+    {
+      "name": "wrapper-review.json",
+      "sha": "b756f7c87add1eaf78b8abf65145a64e947f84c7",
+      "size": 1870
+    }
+  ],
+  "all_blobs_actually_uploaded": true,
+  "full_canonical_native_modern_job_preserved_after_two_plumbing_reversals": true,
+  "peer_review_status": "requested; root owns launch",
+  "source_or_ref_changed": false
+}

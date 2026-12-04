@@ -53,9 +53,14 @@ jobs:
                   r=json.loads((original/'result.json').read_text());assert result.returncode==0 and r['source_commit']==os.environ['GITHUB_SHA'] and r['status']=='focused_passed'
                   assert r['verification_scope']=='focused_gallery' and r['gallery_selection']==['sans_soul_levitation']
                   for name in ['family_sans_soul_levitation','probe_sans_soul_levitation_paid_technique']:
-                      frame=r['screenshots'][name];assert frame['source_ability']=='sans_soul_levitation' and frame['world_frame']>0
+                      frame=r['screenshots'][name];assert frame['world_frame']>0
                       assert hashlib.sha256((original/frame['filename']).read_bytes()).hexdigest()==frame['sha256']
-                  assert r['screenshots']['probe_sans_soul_levitation_paid_technique']['family_phase']['native_airborne_flight'] is True
+                  probe=r['screenshots']['probe_sans_soul_levitation_paid_technique']
+                  gallery=r['capture_diagnostics']['family_sans_soul_levitation']
+                  assert probe['source_ability']=='sans_soul_levitation' and probe['family_phase']['native_airborne_flight'] is True
+                  assert gallery['source_ability']=='sans_soul_levitation' and gallery['captured'] is True and gallery['source_draw_frames']>0
+                  assert r['family_native_casts']==['sans_soul_levitation'] and 'sans:legacy_effect_2' in r['family_render_audit']['sans_soul_levitation']
+                  paid=r['family_gameplay']['sans_soul_levitation'];assert paid['mana_before']-paid['mana_after']==110
                   row.update(passed=True,checks=len(r['checks']),frames=len(r['screenshots']))
               except Exception as error:row.update(error=str(error))
               records.append(row);(out/'diagnostic.json').write_text(json.dumps(row,indent=2),encoding='utf-8');print(json.dumps({k:v for k,v in row.items() if k!='files'}))

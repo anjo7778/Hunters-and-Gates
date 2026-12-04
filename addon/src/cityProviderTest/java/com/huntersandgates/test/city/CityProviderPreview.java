@@ -98,7 +98,7 @@ public final class CityProviderPreview {
             }else if(stage==2&&joined()){
                 var level=mc.getSingleplayerServer().overworld();
                 if(!CityWorldAPI.isCityWorld(level))throw new IllegalStateException("Wrong actual chunk generator");
-                operation=CompletableFuture.supplyAsync(()->CityWorldAPI.nearestCity(level,BlockPos.ZERO,4,120_000L).orElseThrow());
+                operation=CompletableFuture.supplyAsync(()->CityWorldAPI.nearestCity(level,BlockPos.ZERO,4096,120_000L).orElseThrow());
                 next("bounded off-thread native city search");
             }else if(stage==3&&operation.isDone()){
                 city=(BlockPos)operation.join();

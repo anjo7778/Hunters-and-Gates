@@ -127,6 +127,10 @@ def lostCities = allMods.find { it.projectID == 269024 }
 // Isolated development profile. This does not change pack.lock.json or a user's world.
 def cityProviderPreviewEnabled = providers.gradleProperty('cityProviderPreview').map { it.toBoolean() }.getOrElse(false)
 def providerPins = new JsonSlurper().parse(file('modern-city-dependencies.lock.json')).mods
+def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
+if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid isolated city preview run label.')
+def cityPreviewDirectory = 'city-provider-preview' + (cityPreviewRun ? '-' + cityPreviewRun : '')
+
 if (cityProviderPreviewEnabled) runtimeMods = runtimeMods.findAll { it.projectID != 269024 }
 
 def parCool = allMods.find { it.projectID == 482378 }
@@ -245,7 +249,7 @@ neoForge {
             client()
             sourceSet = sourceSets.cityProviderTest
             loadedMods = [mods.huntersgates, mods.huntersgates_city_preview]
-            gameDirectory = layout.buildDirectory.dir('city-provider-preview').get().asFile
+            gameDirectory = layout.buildDirectory.dir(cityPreviewDirectory).get().asFile
             jvmArgument '-Xms512m'
             jvmArgument '-Xmx4096m'
             systemProperty 'huntersgates.cityProviderPreview', 'true'
@@ -1195,7 +1199,7 @@ def prepareCityProviderPreview = tasks.register('prepareCityProviderPreview') {
                     MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != pin.sha256)
                 throw new GradleException('Missing/changed generator; run tools/fetch_city_provider_dependencies.py')
         }
-        def directory = layout.buildDirectory.dir('city-provider-preview').get().asFile
+        def directory = layout.buildDirectory.dir(cityPreviewDirectory).get().asFile
         if (new File(directory, 'saves').exists())
             throw new GradleException('Preview world already exists; preserve it and select a fresh test worktree.')
         directory.mkdirs()

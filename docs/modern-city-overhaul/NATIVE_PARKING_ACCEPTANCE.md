@@ -70,6 +70,16 @@ preparation hashes the actual saved owners and `level.dat` and retains their
 original bytes. A previous world, report or run marker cannot be overwritten;
 choose a new run label.
 
+Ordinary paid reopen has its own immutable `city-parking-reopen-launch.json`,
+bound to the exact fresh-stopped receipt, source, run, actor and manifest. Both
+the host and Gradle preparation require the original five owner/player files
+plus `level.dat` to match their raw stopped hashes. The native startup observer
+retains the actual primary and backup under `original-native-startup/`; its
+`startup` report object binds their hashes to the launch. The same typed
+`LastPlayed`-only comparison applies within the actual fourth-process interval.
+The original loaded-owner inventory, cold Living Time state, escrow, body and
+parcel checks remain exact, as do all final stopped-world file comparisons.
+
 The exact profile is
 `pack-cities-transport-society-city-provider-preview-no-tacz`. Legacy provider,
 minimal pack, absent Society, omitted cities/transport and every candidate
@@ -157,7 +167,8 @@ the observed end of the actual reopened process.
 ## Evidence and CI gate
 
 Retain `city-parking-*.json`, `city-parking-native.marker`, `host-*.log`, native
-logs/crash reports, `commission-native-owners/`, `original-native-owners/` and the disposable world's original
+logs/crash reports, `commission-native-owners/`, `original-native-owners/`,
+`original-native-startup/` and the disposable world's original
 owner/player files. The independent verifier checks phase reports against their
 actual stopped-report hashes, saved file hashes, exact runtime and compiled
 manifest. The host report contains process exits and measured wall times.

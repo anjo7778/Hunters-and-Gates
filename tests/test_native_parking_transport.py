@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_native_parking_transport as proof
+import run_native_parking_transport as runner
 
 
 def uid(number):
@@ -87,6 +88,8 @@ def fixture():
     reopen["living_time"] = {"cold_start": clock(400), "after_reopen_ticks": clock(600)}
     reopen_stop["living_time"] = clock(600)
     reopen["loaded_owner_sha256"] = deepcopy(owners)
+    reopen["startup"] = {"launch_sha256": "a"*64, "input_level_sha256": fresh_stop["level_file_sha256"],
+                         "startup_level_sha256": "b"*64, "captured_utc": "2026-12-04T20:00:02Z"}
     reopen["offscreen_hold"] = {"ticks": 40, "players": 0, "entity": saved["entity"], "vehicle": saved["vehicle"],
                                "before_position": saved["position"], "after_position": saved["position"], "final_speed": 0}
     for field in ("progress", "elapsed", "escrow", "balance"):
@@ -277,6 +280,7 @@ class NativeParkingVerifierTest(unittest.TestCase):
             (directory/"city-parking-fresh-stopped.json").write_text(json.dumps(reports[1]))
             with patch.object(proof, "source_manifest", return_value=deepcopy(manifest)), \
                     patch.object(proof.commissioning, "verify_files", return_value={}):
+                runner.checkpoint_reopen_launch(directory, source)
                 proof.prepare(directory, source, "reopen", proof.PROFILE)
             for relative, checksum in {**reports[1]["owners_sha256"], "level.dat": reports[1]["level_file_sha256"]}.items():
                 self.assertEqual(proof.digest(directory/"original-native-owners"/relative), checksum)
@@ -311,6 +315,7 @@ class NativeParkingVerifierTest(unittest.TestCase):
             self.assertIn("./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=integration :"+task, leaf)
         self.assertLess(leaf.index("verify_native_street_navigation.py"), leaf.index("run_native_parking_transport.py"))
         self.assertIn('verify_native_parking_transport.py --directory addon/build/city-parking-native-integration --expected-source "$GITHUB_SHA"', leaf)
+        self.assertIn('addon/build/city-parking-native-integration/original-native-startup/', leaf)
 
 
 if __name__ == "__main__":

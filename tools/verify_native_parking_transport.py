@@ -27,6 +27,7 @@ DIGEST = re.compile(r"[a-f0-9]{64}")
 ENDPOINT = re.compile(r"native-parking/[a-f0-9]{64}")
 OWNER_NAMES = {"data/huntersgates_city_provider.dat", "data/huntersgates_infrastructure.dat", "data/hunter_society.dat",
                "data/huntersgates_living_time.dat"}
+REOPEN_LAUNCH = "city-parking-reopen-launch.json"
 BUILT_PROVIDER = "wukong-port-compile/build/libs/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar"
 REQUIRED = {
     "fresh": {"original_parking_commissioned", "owner_permission_denied", "idempotent_public_bootstrap",
@@ -156,6 +157,83 @@ def world_file(directory: Path, name: str) -> Path:
     return path
 
 
+def stopped_checkpoint(directory: Path, source: str, live_boundary: bool = False) -> tuple[dict, dict, dict]:
+    """Read the original successful fresh stop, optionally requiring all six live files."""
+    manifest = read(directory / "city-parking-source.json")
+    fresh = read(directory / "city-parking-fresh.json")
+    stopped = read(directory / "city-parking-fresh-stopped.json")
+    require(manifest.get("source_commit") == source and identity(manifest.get("run_id")),
+            "Ordinary reopen requires the exact original source/run manifest")
+    commissioning.verify_files(directory, source, fresh=fresh)
+    for value in (fresh, stopped):
+        require(integer(value.get("schema"), 1, 1) and value.get("status") == "passed" and value.get("source") == source
+                and value.get("phase") == "fresh" and value.get("run_id") == manifest["run_id"]
+                and value.get("failure") is None and "error" not in value
+                and identity(value.get("session")) and integer(value.get("process_id"), 1),
+                "Reopen requires the same exact fresh process to pass and stop normally")
+    require(stopped["session"] == fresh["session"] and stopped["process_id"] == fresh["process_id"]
+            and stopped.get("report_sha256") == digest(directory / "city-parking-fresh.json"),
+            "Original fresh report or process identity changed after the native stop")
+    actor = mapping(mapping(fresh.get("custody")).get("saved")).get("actor")
+    infrastructure = mapping(fresh.get("infrastructure"))
+    require(identity(actor) and actor == infrastructure.get("commissioner")
+            and commissioning.checksum(infrastructure.get("fingerprint")), "Missing original paid actor/native manifest")
+    owners = stopped.get("owners_sha256")
+    require(hash_inventory(owners) and set(owners) == OWNER_NAMES | {"playerdata/" + actor + ".dat"}
+            and commissioning.checksum(stopped.get("level_file_sha256")),
+            "Ordinary reopen requires the exact original five owners and native level checkpoint")
+    if live_boundary:
+        for name, checksum in {**owners, "level.dat": stopped["level_file_sha256"]}.items():
+            require(digest(world_file(directory, name)) == checksum,
+                    "Original saved native owner changed before reopen: " + name)
+    return manifest, fresh, stopped
+
+
+def verify_reopen_launch(directory: Path, source: str, live_boundary: bool = False) -> dict:
+    manifest, fresh, stopped = stopped_checkpoint(directory, source, live_boundary)
+    launch = commissioning.read(directory / REOPEN_LAUNCH)
+    keys = set(("schema status phase source run_id world_relative manifest actor predecessor_sha256 "
+                "captured_utc host_process_id level_sha256 owners_sha256").split())
+    require(set(launch) == keys and integer(launch.get("schema"), 1, 1) and launch.get("status") == "verified"
+            and launch.get("phase") == "reopen" and launch.get("source") == source
+            and launch.get("run_id") == manifest["run_id"] and launch.get("world_relative") == "world"
+            and launch.get("manifest") == fresh["infrastructure"]["fingerprint"]
+            and launch.get("actor") == fresh["custody"]["saved"]["actor"]
+            and launch.get("predecessor_sha256") == digest(directory / "city-parking-fresh-stopped.json")
+            and integer(launch.get("host_process_id"), 1)
+            and launch.get("level_sha256") == stopped["level_file_sha256"]
+            and launch.get("owners_sha256") == stopped["owners_sha256"],
+            "Missing exact stopped-bound ordinary reopen launch observation")
+    require(commissioning.timestamp_micros(launch.get("captured_utc")) >= commissioning.timestamp_micros(fresh.get("started_utc")),
+            "Ordinary reopen launch observation predates the original paid process")
+    return launch
+
+
+def verify_reopen_startup(directory: Path, source: str, fresh_stop: dict, reopen: dict, host: dict) -> None:
+    launch = verify_reopen_launch(directory, source)
+    startup = reopen.get("startup")
+    require(type(startup) is dict and set(startup) == {"launch_sha256", "input_level_sha256", "startup_level_sha256", "captured_utc"}
+            and startup.get("launch_sha256") == commissioning.digest(directory / REOPEN_LAUNCH)
+            and startup.get("input_level_sha256") == launch["level_sha256"] == fresh_stop["level_file_sha256"]
+            and commissioning.checksum(startup.get("startup_level_sha256")),
+            "Ordinary native reopen lost the exact original launch/startup hash chain")
+    folder = directory / "original-native-startup"
+    require(commissioning.digest(folder / "level.dat_old") == startup["input_level_sha256"]
+            and commissioning.digest(folder / "level.dat") == startup["startup_level_sha256"],
+            "Actual ordinary startup primary/backup level bytes changed")
+    commissioning.verify_startup_level(folder / "level.dat_old", folder / "level.dat",
+                                       launch["captured_utc"], startup["captured_utc"])
+    rows = host.get("processes")
+    require(type(rows) is list and len(rows) == 4 and rows[2].get("phase") == "fresh" and rows[3].get("phase") == "reopen"
+            and rows[3].get("launch_receipt_sha256") == startup["launch_sha256"],
+            "The fourth actual host process lacks its immutable stopped-bound launch receipt")
+    require(commissioning.timestamp_micros(rows[2].get("finished_utc")) <= commissioning.timestamp_micros(launch["captured_utc"])
+            <= commissioning.timestamp_micros(rows[3].get("started_utc"))
+            <= commissioning.timestamp_micros(startup["captured_utc"])
+            <= commissioning.timestamp_micros(rows[3].get("finished_utc")),
+            "Ordinary native startup observation is outside its actual stopped/launch/process interval")
+
+
 def prepare(directory: Path, source: str, phase: str, profile: str) -> None:
     directory = proof_directory(directory)
     require(phase in ("prepared", "economics", "recovered", "reopen"), "Unknown native parking preparation phase")
@@ -163,7 +241,7 @@ def prepare(directory: Path, source: str, phase: str, profile: str) -> None:
     if phase == "prepared":
         require(not any((directory / name).exists() for name in ("world", "city-parking-native.marker",
                 "city-parking-source.json", "city-parking-fresh.json", "city-parking-reopen.json",
-                *commissioning.FILES.values(), *commissioning.LAUNCH_FILES.values())),
+                REOPEN_LAUNCH, *commissioning.FILES.values(), *commissioning.LAUNCH_FILES.values())),
                 "Preserve the previous paid world/evidence and select a new run label")
         directory.mkdir(parents=True, exist_ok=True)
         manifest["run_id"] = str(uuid.uuid4())
@@ -195,20 +273,8 @@ def prepare(directory: Path, source: str, phase: str, profile: str) -> None:
                     "city-parking-reopen.json", "city-parking-reopen-stopped.json")),
                     "Cut recovery cannot replace later evidence or treat a normal stopped run as an interruption")
             return
-        fresh = read(directory / "city-parking-fresh.json")
+        verify_reopen_launch(directory, source, live_boundary=True)
         stopped = read(directory / "city-parking-fresh-stopped.json")
-        commissioning.verify_files(directory, source, fresh=fresh)
-        for value in (fresh, stopped):
-            require(value.get("status") == "passed" and value.get("source") == source
-                    and value.get("phase") == "fresh" and value.get("run_id") == saved["run_id"],
-                    "Reopen requires the same exact fresh process to pass and stop normally")
-        require(stopped.get("report_sha256") == digest(directory / "city-parking-fresh.json"),
-                "Original fresh report changed after the native stop")
-        require(stopped.get("level_file_sha256") == digest(directory / "world/level.dat"),
-                "Original saved native level.dat changed before reopen")
-        require(hash_inventory(stopped.get("owners_sha256")), "Missing stopped native owner hashes")
-        for name, checksum in stopped["owners_sha256"].items():
-            require(digest(world_file(directory, name)) == checksum, "Original saved native owner changed before reopen: " + name)
         for name, checksum in {**stopped["owners_sha256"], "level.dat": stopped["level_file_sha256"]}.items():
             target = directory / "original-native-owners" / name
             require(not any(p.is_symlink() for p in (target, *target.parents)), "Original owner evidence cannot follow links")
@@ -379,6 +445,11 @@ def validate(manifest: dict, fresh: dict, fresh_stop: dict, reopen: dict, reopen
             check(stop.get("report_sha256") == report_hashes.get(phase), phase + " report changed after native ServerStopped")
     check(fresh.get("process_id") != reopen.get("process_id") and fresh.get("session") != reopen.get("session"),
           "Paid reopen must use a distinct actual process and session")
+    startup = mapping(reopen.get("startup"))
+    check(set(startup) == {"launch_sha256", "input_level_sha256", "startup_level_sha256", "captured_utc"}
+          and all(commissioning.checksum(startup.get(key)) for key in ("launch_sha256", "input_level_sha256", "startup_level_sha256"))
+          and startup.get("input_level_sha256") == fresh_stop.get("level_file_sha256")
+          and timestamp(startup.get("captured_utc")), "Paid reopen lacks its actual stopped-bound native startup observation")
     binding = mapping(fresh.get("binding"))
     valid_binding = (type(binding) is dict and binding == reopen.get("binding") and binding.get("provider") == "huntersgates:cityworld"
                      and binding.get("dimension") == "minecraft:overworld" and binding.get("seed") == 9
@@ -509,7 +580,8 @@ def verify_files(directory: Path, source: str, require_host_passed: bool = True)
         current = source_manifest(source, PROFILE); current["run_id"] = manifest.get("run_id")
         require(current == manifest, "Source/classes/runtime changed during the native paid proof")
         commissioning.verify_files(directory, source, fresh=reports[0], reopen=reports[2])
-        commissioning.verify_host(directory, source, reports[0], reports[2], require_passed=require_host_passed)
+        host = commissioning.verify_host(directory, source, reports[0], reports[2], require_passed=require_host_passed)
+        verify_reopen_startup(directory, source, reports[1], reports[2], host)
         for phase, stop, folder in (("fresh", reports[1], "original-native-owners"), ("reopen", reports[3], "world")):
             for name, checksum in {**stop["owners_sha256"], "level.dat": stop["level_file_sha256"]}.items():
                 require(digest(directory / folder / name) == checksum, phase + " original native file differs: " + name)

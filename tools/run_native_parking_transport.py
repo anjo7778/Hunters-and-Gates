@@ -16,6 +16,7 @@ import time
 import uuid
 
 from verify_native_parking_transport import ROOT, digest, exact_source, proof_directory, read, require, verify_files
+import verify_native_parking_transport as parking
 import verify_native_parking_commission as commissioning
 
 PROCESSES = (("prepared", ":runCityParkingPreparedCut"), ("economics", ":runCityParkingEconomicsCut"),
@@ -50,6 +51,22 @@ def checkpoint_launch(directory: Path, source: str, phase: str) -> str:
         output.write(json.dumps(receipt, indent=2) + "\n")
         output.flush(); os.fsync(output.fileno())
     commissioning.verify_launch(directory, source, phase, live_boundary=True)
+    return digest(path)
+
+
+def checkpoint_reopen_launch(directory: Path, source: str) -> str:
+    manifest, fresh, stopped = parking.stopped_checkpoint(directory, source, live_boundary=True)
+    receipt = {"schema": 1, "status": "verified", "phase": "reopen", "source": source,
+               "run_id": manifest["run_id"], "world_relative": "world", "manifest": fresh["infrastructure"]["fingerprint"],
+               "actor": fresh["custody"]["saved"]["actor"], "predecessor_sha256": digest(directory/"city-parking-fresh-stopped.json"),
+               "captured_utc": now(), "host_process_id": os.getpid(), "level_sha256": stopped["level_file_sha256"],
+               "owners_sha256": stopped["owners_sha256"]}
+    path = directory/parking.REOPEN_LAUNCH
+    require(not any(parent.is_symlink() for parent in (path, *path.parents)), "Ordinary reopen launch evidence cannot follow links")
+    with path.open("x", encoding="utf-8") as output:
+        output.write(json.dumps(receipt, indent=2) + "\n")
+        output.flush(); os.fsync(output.fileno())
+    parking.verify_reopen_launch(directory, source, live_boundary=True)
     return digest(path)
 
 
@@ -100,6 +117,8 @@ def main() -> None:
             launch_hash = None
             if phase in ("economics", "fresh"):
                 launch_hash = checkpoint_launch(directory, args.source, "economics" if phase == "economics" else "recovered")
+            elif phase == "reopen":
+                launch_hash = checkpoint_reopen_launch(directory, args.source)
             print(f"{phase}: launching exact native paid parking profile; retaining the original world", flush=True)
             row = {"phase": phase, **launch(common + [task], environment, directory / ("host-" + phase + ".log"), 1200)}
             if launch_hash is not None: row["launch_receipt_sha256"] = launch_hash

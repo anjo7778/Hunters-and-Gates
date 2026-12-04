@@ -61,6 +61,7 @@ jobs:
             addon/build/city-parking-native-integration/logs/
             addon/build/city-parking-native-integration/crash-reports/
             addon/build/city-parking-native-integration/original-native-owners/
+            addon/build/city-parking-native-integration/original-native-startup/
             addon/build/city-parking-native-integration/commission-native-owners/
             addon/build/city-parking-native-integration/world/data/
             addon/build/city-parking-native-integration/world/playerdata/

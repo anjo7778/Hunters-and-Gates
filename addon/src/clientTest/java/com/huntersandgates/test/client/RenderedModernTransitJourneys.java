@@ -267,7 +267,24 @@ public final class RenderedModernTransitJourneys {
             // Start this disposable observer at the existing ground-level stair
             // foot, then let supported walking and actual open doors decide entry.
             // This setup occurs before the journey; no actor is relocated aboard.
-            if (airMode(ride)) {
+            if (ride.charter) {
+                // Buying requires the original terminal. Its actual open-door
+                // window is already running when the customer leaves that UI.
+                // Set up this independent journey on the existing landward
+                // platform, three blocks back from the boarding point, rather
+                // than at the stair foot 26 blocks from the actual doorway.
+                // This is outside the aircraft: boarding still requires normal
+                // forward input, the native platform check and a real open door.
+                var feet=stop.boarding().north(3);var position=Vec3.atBottomCenterOf(feet);
+                require(p.serverLevel().hasChunkAt(feet)
+                                &&p.serverLevel().getBlockState(feet.below()).getBlock() instanceof org.mtr.block.PlatformHelper
+                                &&p.serverLevel().noCollision(new AABB(position.add(-.3,0,-.3),position.add(.3,1.8,.3))),
+                        "The original charter has no loaded clear landward platform standoff");
+                viewpoint=position;
+                h.receipt(ride.name+"_air_waiting_pose",Map.of("setup_only",true,"standoff",point(viewpoint),
+                        "boarding_pad",point(Vec3.atBottomCenterOf(stop.boarding())),"landward_offset_blocks",3,
+                        "support","mtr:platform","boarding_requires_native_open_door",true));
+            } else if (airMode(ride)) {
                 var facility = stop.facility();var bounds = facility.footprint();
                 int direction = Long.signum(stop.entrance().getX()-stop.inside().getX());
                 var waiting = new ArrayList<BlockPos>();
@@ -290,6 +307,8 @@ public final class RenderedModernTransitJourneys {
             p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=true;
         });
         h.waitFor(ride.name+" actual platform synchronized",()->mc.player!=null&&mc.level!=null&&mc.screen==null&&mc.player.position().distanceToSqr(viewpoint)<4);
+        if(ride.charter)h.action("verify charter standoff is not already aboard the reserved native aircraft",()->
+                require(!VehicleRidingMovement.isRiding(ride.charterAircraft),"Charter fixture setup must stay outside the native aircraft"));
         for(int index=0;index<ride.expectedLegs;index++)appendLeg(ride,index);
         h.serverAction("verify completed "+ride.name+" itinerary",p->{
             var trip=TransportService.trip(p.server,ride.ticket);require(trip!=null&&trip.status()==Status.ARRIVED,"Native passenger did not arrive");

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "source_commit": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+  "source_tree": "09efa04e98a2ca7323dbf599c74a6789c7bf03f1",
+  "ordered_parents": [
+    "30de8150133501ccf37099611e6959dc0f5514a8"
+  ],
+  "branch": "diagnostic/phase6-endpoint-polling-20261204",
+  "run": 47294749486,
+  "job": 144911430292,
+  "job_name": "rendered-journeys",
+  "observed_utc": "2026-12-04 08:07:45 UTC",
+  "status": "in_progress",
+  "active_step": 7,
+  "active_step_name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+  "source_blob": "65cacb985a37d502887307c7e602285544ca6899",
+  "wrapper_blob": "210ead1822f92225a03503009d2103dfa20b3bb5",
+  "scope": "Actual push-run allocation only. Native runtime/strict acceptance pending; no rerun/ref/cancellation.",
+  "other_running_source": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "other_running_run": 47288331045,
+  "other_running_job": 144890370037
+}

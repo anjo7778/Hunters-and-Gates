@@ -1,0 +1,110 @@
+{
+  "scope": "Byte-identical source binding; not a new compile or runtime qualification",
+  "paths": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "sources": {
+        "cb7bf5cd543d3da0e149a0a61858338d87b807ba": {
+          "blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+          "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+          "size": 19653
+        },
+        "2be1a446c9cba652d411e6a87cf6c07633cb7bcd": {
+          "blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+          "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+          "size": 19653
+        },
+        "3c3cc526987928f91d5f0ee443d50fdf4e868ad8": {
+          "blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+          "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+          "size": 19653
+        }
+      },
+      "all_equal": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "sources": {
+        "cb7bf5cd543d3da0e149a0a61858338d87b807ba": {
+          "blob": "5417125541833abf18c2217062576a75a232580b",
+          "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+          "size": 22626
+        },
+        "2be1a446c9cba652d411e6a87cf6c07633cb7bcd": {
+          "blob": "5417125541833abf18c2217062576a75a232580b",
+          "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+          "size": 22626
+        },
+        "3c3cc526987928f91d5f0ee443d50fdf4e868ad8": {
+          "blob": "5417125541833abf18c2217062576a75a232580b",
+          "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+          "size": 22626
+        }
+      },
+      "all_equal": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/CommerceState.java",
+      "sources": {
+        "cb7bf5cd543d3da0e149a0a61858338d87b807ba": {
+          "blob": "7fa82164cf2da3005e9e7d5e2c1fde059fe6cba4",
+          "sha256": "b037233e84cc4392ed45271f28177869fc33a14b40eda1376e9251640257616c",
+          "size": 52088
+        },
+        "2be1a446c9cba652d411e6a87cf6c07633cb7bcd": {
+          "blob": "7fa82164cf2da3005e9e7d5e2c1fde059fe6cba4",
+          "sha256": "b037233e84cc4392ed45271f28177869fc33a14b40eda1376e9251640257616c",
+          "size": 52088
+        },
+        "3c3cc526987928f91d5f0ee443d50fdf4e868ad8": {
+          "blob": "7fa82164cf2da3005e9e7d5e2c1fde059fe6cba4",
+          "sha256": "b037233e84cc4392ed45271f28177869fc33a14b40eda1376e9251640257616c",
+          "size": 52088
+        }
+      },
+      "all_equal": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/SocietyServicesState.java",
+      "sources": {
+        "cb7bf5cd543d3da0e149a0a61858338d87b807ba": {
+          "blob": "0b18e4cd7d790a0373f8bc835e28dd364712aedb",
+          "sha256": "6ccbfbe58765d59e3b10bd059d4abe881858eb24a0826240cfdcb646cb650586",
+          "size": 4437
+        },
+        "2be1a446c9cba652d411e6a87cf6c07633cb7bcd": {
+          "blob": "0b18e4cd7d790a0373f8bc835e28dd364712aedb",
+          "sha256": "6ccbfbe58765d59e3b10bd059d4abe881858eb24a0826240cfdcb646cb650586",
+          "size": 4437
+        },
+        "3c3cc526987928f91d5f0ee443d50fdf4e868ad8": {
+          "blob": "0b18e4cd7d790a0373f8bc835e28dd364712aedb",
+          "sha256": "6ccbfbe58765d59e3b10bd059d4abe881858eb24a0826240cfdcb646cb650586",
+          "size": 4437
+        }
+      },
+      "all_equal": true
+    },
+    {
+      "path": "addon/build.gradle",
+      "sources": {
+        "cb7bf5cd543d3da0e149a0a61858338d87b807ba": {
+          "blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+          "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+          "size": 71260
+        },
+        "2be1a446c9cba652d411e6a87cf6c07633cb7bcd": {
+          "blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+          "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+          "size": 71260
+        },
+        "3c3cc526987928f91d5f0ee443d50fdf4e868ad8": {
+          "blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+          "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+          "size": 71260
+        }
+      },
+      "all_equal": true
+    }
+  ]
+}

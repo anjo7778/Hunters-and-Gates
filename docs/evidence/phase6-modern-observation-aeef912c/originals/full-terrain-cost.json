@@ -1,0 +1,10 @@
+{
+  "scope": "Actual native NoiseBasedChunkGenerator on detached reviewed Overworld inputs; not a full-world generation timing",
+  "elapsedNanos": 7348057666,
+  "seed": 23,
+  "schema": 1,
+  "loadedChunksUnchanged": true,
+  "sampleSpacingBlocks": 128,
+  "baseHeightCalls": 2000,
+  "coordinates": 1000
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_evidence_tree_comparison",
+  "candidate": "89da9ed2f72c58e3ecd8f0bf4b0b308401f4ef74",
+  "tree": "6991c16e1974aa1370e4e768e74a94c9334a8082",
+  "parent": "7a620b6c3787fe64c33544ce21a42505f877b4e6",
+  "parent_tree": "2f7b152e144e3a16931b865215dd05199de45c8b",
+  "nontruncated": true,
+  "base_leaves": 5965,
+  "candidate_leaves": 6388,
+  "added": 423,
+  "removed": [],
+  "changed": [],
+  "additions_outside_docs_evidence": [],
+  "all_original_path_mode_type_blob_entries_preserved": true,
+  "all_additions_regular_100644_blobs": true,
+  "expected_counts_match": true,
+  "scope": "Read-only immutable Git API objects; no ref/index/source mutation."
+}

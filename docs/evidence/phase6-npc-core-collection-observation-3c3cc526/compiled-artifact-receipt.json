@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "scope": "Original Actions build artifact used only for static compiled call-target inspection; not a public release or native qualification of the observer",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run": 47274969211,
+  "job": 144846976477,
+  "artifact": 15814447059,
+  "source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "original_zip": {
+    "bytes": 20069114,
+    "sha256": "c73c0d0326a92dfaac5f5d7e1dbf5fa91a5d793b6ee577c5ff93df1d21147fcd",
+    "git_blob": "2977a1893c4c3818731b4a33469d743d038015d9",
+    "uploaded_by_author": false
+  },
+  "original_zip_member_count": 3,
+  "original_crc_verification": "all three members verified on download",
+  "addon_jar": {
+    "bytes": 20762813,
+    "sha256": "f049da19957ae748704af93fbbf941eeb451b0788cadccefb28ca88c9a5b3087",
+    "git_blob": "fe7d2dca1e277e300fc33000fb777bf5f0dca794",
+    "uploaded_by_author": false
+  },
+  "release_json": {
+    "bytes": 2570,
+    "sha256": "c8513891b299e67aa83c595b83dee1c81216fb5db05a1b8605e494a01e1532cb",
+    "git_blob": "cb7440bdfe16b5bed250acdcd43de8bb99513136",
+    "uploaded_by_author": true
+  },
+  "classes": {
+    "NpcAegisEscrow.class": {
+      "bytes": 32626,
+      "sha256": "7fb3e05de1ecf9eea61bae36a80b9a57a3926cfc7e65578aa0f1b22c8021313e",
+      "git_blob": "b1ff0b3ff46072f1d3da44110477a6153fe3f9aa",
+      "uploaded_by_author": true
+    },
+    "NativeAegisDiscovery.class": {
+      "bytes": 32514,
+      "sha256": "e10f560fbcad8e961e0877dbaca89650df667e12f514325d0e0d22ccfc93456b",
+      "git_blob": "819cc2d25d02f0f85470e8501086e67d1e003670",
+      "uploaded_by_author": true
+    }
+  },
+  "large_original_zip_and_jar_not_added_to_compact_bundle": true
+}

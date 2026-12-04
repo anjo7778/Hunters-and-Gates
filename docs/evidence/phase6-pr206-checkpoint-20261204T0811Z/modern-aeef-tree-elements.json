@@ -1,0 +1,86 @@
+[
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cdf198b9df4ec2e8575d1b082cca80fb1b756a27"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "712c3792502b66d8d76795b2d5983ab151f5bd5b"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/original-log-request.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "02abb456b8507f309f96d5b882fbf93723269736"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fedf8a0fdb02659b3afd021056363193b4185768"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-coarse-survey-cost.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "edaca0255381fc7bf1dddbb81f1349b8ff3568fc"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-native.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5d1f6af5f360f19ca04e468b3ec0d2547cb6cd7b"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-terrain-cost.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d7a8ad1313f7465917093f2af3805d5638a597b8"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-weapon-funds-observations.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cfbb158ba1f9919049013c87812ed713259159fc"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/source.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b9b54a648dfa085c0129ca4812f239185900d693"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/weapon-funds-retention.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "80bb4db5e53fb498cc4f6725f546747b0f9e7423"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/raw-byte-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e36516b7721321965fef0e9922937b8f5239d51d"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7b0c1df73090c8a91c6cc04bae832b6a31081c26"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e0a857ece6ae987cb5aaf119186bbb5025444f07"
+  },
+  {
+    "path": "docs/evidence/phase6-modern-observation-aeef912c/terminal-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b4e85f4f56de9f3e53aa930f38bf4b1f1550123f"
+  }
+]

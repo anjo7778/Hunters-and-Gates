@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "reviewer": "phase6_ci_audit",
+  "status": "STATIC_REVIEW_CLEAR",
+  "base_commit": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "base_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "file": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base": {
+    "size_bytes": 104448,
+    "sha256": "26eb0ee24516445b760ce111bc53884511698507b4496109f56783cf89b5d724",
+    "git_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c"
+  },
+  "candidate": {
+    "size_bytes": 104907,
+    "sha256": "ed25333081860c6ea392f2cfefb72c91c44de1be5022bc1ca28ad35b4d91da88",
+    "git_blob": "14b192f8eb9c834a01f886fec0e2dcae802c57be"
+  },
+  "patch": {
+    "size_bytes": 5855,
+    "sha256": "13067028c3b4ca09182bb2b83e799367cf2a85188716fc853f86d558d4ed29c6",
+    "git_blob": "728c5b74fec205392d5fafa9131040a90333c272"
+  },
+  "independent_byte_checks": {
+    "git_blob_sha256_and_size_match_all_three_manifest_records": true,
+    "all_bytes_before_explore_and_from_releaseEndpoint_onward_identical": true,
+    "original_request_and_request_exception_cleanup_identical_after_removing_only_forced_return_after_new_request": true,
+    "original_world_and_isDone_guards_identical": true,
+    "original_FULL_position_order_and_log_checks_identical": true,
+    "original_release_finally_identical": true,
+    "only_success_return_change_continue_when_original_queue_still_nonempty": true
+  },
+  "control_flow_review": [
+    "Each poll has exactly one finite for loop with at most four iterations. It can complete at most four endpoint proofs and create at most four new ordered requests. An existing pending request consumes an iteration when it completes.",
+    "When there is no pending request, the same queue.peek supplies the next position and the same preincrement/MAX_REQUESTS assertion bounds total requests. No route, footprint, sorting or deduplication code changes.",
+    "Creation uses the same native FULL invoker, same level and original unique fixture owner. Request exceptions remove that exact owner ticket and propagate unchanged.",
+    "A newly returned future is inspected immediately instead of unconditionally deferring to another poll. The unchanged isDone guard returns false immediately for an incomplete future; join is never reached on that branch.",
+    "Existing world identity, exact native chunk position, persisted FULL and ordered queue removal assertions are preserved. Exceptional, cancelled, null or wrong native results are not turned into success.",
+    "Every entered proof block retains releaseEndpoint in finally. Only after that release can the next iteration create a request. The empty-queue return also runs that finally.",
+    "At most one fixture-owned ENDPOINT_TICKET is pending. The unchanged native invoker also creates its own temporary UNKNOWN ticket; batching may overlap those native one-tick tickets, so this is not a claim that the entire native ticket map has one entry.",
+    "After the fourth successful proof with remaining work, the method returns false and lets normal polling resume. It does not sleep, wait for worker progress, drive tasks or change the clock."
+  ],
+  "unchanged_boundaries": [
+    "The original !inJourney assertion remains first: no explicit route preloading during travel.",
+    "MAX_REQUESTS remains1024 and every original request increments it once. Same endpoint footprints and request order remain.",
+    "The separate completed-endpoint readiness check, ferry synchronous path, native boarding/riding, tickets, alighting, ownership and save/reopen assertions are byte-identical.",
+    "All existing client/native/global deadlines and all30de rider-input diagnostic source remain untouched. This candidate is based on06a/cb7, not a combination with the separate rider-input change.",
+    "No workflow, production file, native geometry, native timer or acceptance verifier is changed."
+  ],
+  "limits": [
+    "Static source/byte review only; no Java compiler, local JVM, native execution or measured performance improvement.",
+    "This reduces avoidable poll boundaries for ready futures but does not prove that the failed75-minute charter journey will finish or that actual native generation, vehicle availability, boarding or reload will succeed.",
+    "Per-poll work is bounded at four original requests/proofs. Its runtime cost and unchanged full-journey acceptance still require a real source-specific run.",
+    "The current2be failed runtime and unchanged strict failure remain preserved; partial arrivals are not promoted."
+  ]
+}

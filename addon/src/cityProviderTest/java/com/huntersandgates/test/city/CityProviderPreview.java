@@ -54,6 +54,7 @@ public final class CityProviderPreview {
     private final long seed=Long.getLong("huntersgates.cityPreviewSeed",9L);
     private int stage, worldFrames, captureAfter;
     private long stepStart=started;
+    private long betaWarningSeen;
     private String phase="native title screen", capture;
     private String lastScreen="";
     private boolean finished;
@@ -85,10 +86,20 @@ public final class CityProviderPreview {
         try {
             String screenClass=mc.screen==null?"none":mc.screen.getClass().getName();
             if(!lastScreen.equals(screenClass)){lastScreen=screenClass;LogUtils.getLogger().info("HG CITY PREVIEW screen {}",screenClass);}
-            if(dismissKnownTutorial())return;
             if(asynchronousFailure!=null)throw new IllegalStateException("Native server observation failed",asynchronousFailure);
             if(System.nanoTime()-started>900_000_000_000L||System.nanoTime()-stepStart>240_000_000_000L)
                 throw new IllegalStateException("Preview deadline: "+phase);
+            if(screenClass.equals("org.mtr.screen.BetaWarningScreen")){
+                // Same pinned MTR acknowledgement as the existing full modern client fixture.
+                // Its ordinary Escape handler only permits closing after the displayed 20 seconds.
+                if(betaWarningSeen==0)betaWarningSeen=System.nanoTime();
+                if(System.nanoTime()-betaWarningSeen>=21_000_000_000L){
+                    var warning=mc.screen;warning.keyPressed(256,0,0);
+                    if(mc.screen!=warning)checks.add(Map.of("step","acknowledged native MTR beta warning after its required display"));
+                }
+                return;
+            }
+            if(dismissKnownTutorial())return;
             if(mc.screen instanceof ConfirmScreen screen &&
                     (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))||
                      screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))) {
@@ -98,7 +109,7 @@ public final class CityProviderPreview {
                 click(Component.translatable("selectWorld.backupJoinSkipButton").getString());return;
             }
             if(stage==0&&mc.screen instanceof TitleScreen&&mc.getOverlay()==null){
-                mc.getWindow().setTitle("HG CityWorld furnished-city TEST â€” separate disposable world");
+                mc.getWindow().setTitle("HG CityWorld furnished-city TEST - separate disposable world");
                 CreateWorldScreen.openFresh(mc,new TitleScreen());next("select native finite-city preset");
             }else if(stage==1&&mc.screen instanceof CreateWorldScreen screen){
                 var state=screen.getUiState();
@@ -179,7 +190,7 @@ public final class CityProviderPreview {
                 });next("verify actual reopened provider and furniture");
             }else if(stage==15&&operation.isDone()){
                 operation.join();finished=true;report("PREVIEW_COMPLETE",null);
-                mc.getWindow().setTitle("HG furnished-city PREVIEW complete â€” visual review, not full acceptance");
+                mc.getWindow().setTitle("HG furnished-city PREVIEW complete - visual review, not full acceptance");
                 if(!Boolean.getBoolean("huntersgates.cityPreviewKeepOpen"))mc.stop();
             }
         }catch(Throwable error){
@@ -252,7 +263,7 @@ public final class CityProviderPreview {
     }
     private synchronized void report(String status,Throwable error){
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
-            data.put("schema",2);data.put("status",status);data.put("scope","GENERATOR PREVIEW ONLY â€” not integrated Tellus/Phase4/NPC/transport/save-rejoin acceptance");
+            data.put("schema",2);data.put("status",status);data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
             data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("screen_class",mc.screen==null?"none":mc.screen.getClass().getName());data.put("screen_title",mc.screen==null?"":mc.screen.getTitle().getString());data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());
             Files.writeString(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));

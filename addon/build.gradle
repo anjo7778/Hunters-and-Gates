@@ -144,6 +144,7 @@ sourceSets {
         java.srcDir 'src/testSupport/java'
         java.srcDir 'src/nativeTestSupport/java'
         java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)
+        output.resourcesDir = layout.buildDirectory.dir('resources/gameTest-' + gameTestProfile).get().asFile
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
@@ -170,6 +171,10 @@ sourceSets {
         if (!file('src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java').isFile())
             java.exclude '**/NativeSocietyWorkshopCityGameTests.java'
         if (!transportRuntime) java.exclude '**/NativeTransport*GameTests.java'
+        if (!cityProviderPreviewEnabled) {
+            java.exclude '**/CityProviderNativeProbe.java'
+            resources.exclude 'data/huntersgates/dimension/city_provider_native_test.json'
+        }
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
@@ -205,6 +210,8 @@ configurations {
     clientTestCompileOnly.extendsFrom compileOnly
     clientTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
 }
+
+tasks.named('processGameTestResources').configure { destinationDir = sourceSets.gameTest.output.resourcesDir }
 
 // Reproduce the reviewed staff source before either archive is assembled. The
 // source companion remains unloaded; only NeoForge's exact Jar-in-Jar entry is
@@ -283,6 +290,15 @@ neoForge {
             server()
             programArgument '--nogui'
             loadedMods = [mods.huntersgates]
+        }
+        cityProviderNative {
+            server()
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            programArgument '--nogui'
+            gameDirectory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+            systemProperty 'huntersgates.cityProviderNative', 'true'
+            systemProperty 'huntersgates.cityProviderNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
         }
         gameTestServer {
             type = 'gameTestServer'
@@ -426,6 +442,7 @@ neoForge {
 }
 
 dependencies {
+    if (cityProviderPreviewEnabled) providerPins.each { pin -> gameTestCompileOnly files(".runtime-libs/${pin.filename}") }
     providerPins.each { pin -> cityProviderCompileOnly files(".runtime-libs/${pin.filename}") }
     providerPins.each { pin -> cityProviderTestCompileOnly files(".runtime-libs/${pin.filename}") }
     if (cityProviderPreviewEnabled) providerPins.each { pin -> localRuntime files(".runtime-libs/${pin.filename}") }
@@ -1226,3 +1243,17 @@ def prepareCityProviderPreview = tasks.register('prepareCityProviderPreview') {
     }
 }
 tasks.named('runCityProviderPreview').configure { dependsOn prepareCityProviderPreview }
+
+def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')
+    doLast {
+        if (!cityProviderPreviewEnabled) throw new GradleException('Native provider proof requires the isolated city provider runtime.')
+        def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+        if (new File(directory, 'world').exists()) throw new GradleException('Preserve the previous native provider world; choose a fresh cityPreviewRun.')
+        directory.mkdirs()
+        new File(directory,'city-provider-native.marker').text = 'ISOLATED NATIVE COMPONENT TEST; NOT A PLAYER WORLD\n'
+        new File(directory,'eula.txt').text = 'eula=true\n'
+        new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
+    }
+}
+tasks.named('runCityProviderNative').configure { dependsOn prepareCityProviderNative, verifyGameTestRuntimeIsolation }

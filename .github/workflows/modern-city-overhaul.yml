@@ -36,6 +36,7 @@ jobs:
           python tools/fetch_addon_dependencies.py --full-pack
           python tools/fetch_city_provider_dependencies.py
       - name: Run Python regressions
+        if: matrix.society == 'present'
         run: python -m unittest discover -s tests
       - name: Run JVM and real native regressions with replacement generators loaded
         working-directory: addon
@@ -43,7 +44,9 @@ jobs:
         run: |
           ABSENT=false
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
-          ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test :compileCityProviderJava :compileCityProviderTestJava :runGameTestServer
+          ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test :compileCityProviderJava :compileCityProviderTestJava :runCityProviderNative :runGameTestServer
+      - name: Independently verify the native physical provider component
+        run: python tools/verify_city_provider_native.py addon/build/city-provider-native/city-provider-native-result.json --source "$GITHUB_SHA"
       - name: Preserve exact native reports, including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -51,6 +54,8 @@ jobs:
           name: city-provider-native-${{ matrix.society }}-${{ github.sha }}
           path: |
             addon/build/test-results/
+            addon/build/city-provider-native/city-provider-native-result.json
+            addon/build/city-provider-native/logs/
             addon/build/gametest-world/logs/
             addon/build/gametest-world/*results*.xml
             addon/build/gametest-without-society/logs/

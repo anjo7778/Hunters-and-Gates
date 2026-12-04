@@ -103,10 +103,11 @@ def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : 
 // filters. Keep every optional-runtime combination in its own output directory
 // so a full-runtime compilation cannot leak stale holders into a later absence
 // run (or make that run silently inherit the previous classpath).
+def cityProviderPreviewEnabled = providers.gradleProperty('cityProviderPreview').map { it.toBoolean() }.getOrElse(false)
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -125,7 +126,6 @@ def slrDungeons = allMods.find { it.projectID == 1679201 }
 def transportMods = allMods.findAll { it.runtimeGroup == 'transport' }
 def lostCities = allMods.find { it.projectID == 269024 }
 // Isolated development profile. This does not change pack.lock.json or a user's world.
-def cityProviderPreviewEnabled = providers.gradleProperty('cityProviderPreview').map { it.toBoolean() }.getOrElse(false)
 def providerPins = new JsonSlurper().parse(file('modern-city-dependencies.lock.json')).mods
 def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
 if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid isolated city preview run label.')
@@ -157,7 +157,13 @@ sourceSets {
             java.exclude '**/NativeTransportAircraftGameTests.java'
             java.exclude '**/NativeTransportOwnershipGameTests.java'
         }
-        if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
+        if (!cityRuntime || cityProviderPreviewEnabled) {
+            java.exclude '**/LostCities*GameTests.java'
+            // This native-rail fixture directly constructs Lost Cities' registered
+            // street planner. Keep it in the existing legacy city profile only;
+            // replacement-generator physical transport needs its own acceptance.
+            java.exclude '**/NativeTransportRoadPlanGameTests.java'
+        }
         // The mandatory combined workshop-city fixture directly imports the
         // genuine Phase 4 city types. Gear-only drafts do not own those
         // sources yet; combined trees must compile and execute the fixture.

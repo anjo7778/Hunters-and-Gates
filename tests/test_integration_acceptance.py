@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from integration_acceptance import REQUIRED, REQUIRED_GROUPS, validate_jobs, checkout_identity
+from integration_acceptance import COMPATIBILITY_REQUIRED, REQUIRED, REQUIRED_GROUPS, validate_jobs, checkout_identity
 
 HEAD = "a" * 40
 
@@ -68,6 +68,33 @@ class AcceptanceTests(unittest.TestCase):
         pages, needs = fixture()
         needs["modern-smoke"]["result"] = "failure"
         self.assertTrue(self.check(pages, needs))
+
+    def test_compatibility_requires_its_own_successful_native_server_evidence(self):
+        def check(pages, needs):
+            return validate_jobs(pages, needs, HEAD, 42, 1, scope="compatibility")
+        steps = [{"name": step, "status": "completed", "conclusion": "success"}
+                 for step in COMPATIBILITY_REQUIRED["compatibility"]]
+        job = {"id": 1, "name": "compatibility", "run_id": 42, "run_attempt": 1,
+               "head_sha": HEAD, "status": "completed", "conclusion": "success",
+               "steps": steps}
+        pages = [{"total_count": 1, "jobs": [job]}]
+        needs = {"compatibility": {"result": "success"}}
+        self.assertEqual(check(pages, needs), [])
+        for field, value in (("head_sha", "b" * 40), ("run_attempt", 2), ("run_id", 99),
+                             ("conclusion", "failure")):
+            bad = copy.deepcopy(pages)
+            bad[0]["jobs"][0][field] = value
+            self.assertTrue(check(bad, needs))
+        for step in steps:
+            bad = copy.deepcopy(pages)
+            for entry in bad[0]["jobs"][0]["steps"]:
+                if entry["name"] == step["name"]:
+                    entry["conclusion"] = "skipped"
+            self.assertTrue(check(bad, needs))
+        self.assertTrue(check(pages, {"compatibility": {"result": "failure"}}))
+        self.assertTrue(self.check(pages, needs))
+        powers_pages, powers_needs = fixture()
+        self.assertTrue(check(powers_pages, powers_needs))
 
     def test_checkout_requires_exact_ordered_event_parents_and_clean_tree(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -22,7 +22,7 @@ public record OfflineCalendarJournal(long worldSeed, UUID journalId, long sequen
             if (sequence != 0 || priorSealedThrough != null || departure != null || firstReturn != null)
                 throw new IllegalArgumentException("Inconsistent empty offline journal");
         } else {
-            Objects.requireNonNull(departure, "departure");
+            if (departure == null) throw new IllegalArgumentException("Missing offline departure");
             if (sequence < 1 || (sequence == 1) != (priorSealedThrough == null)
                     || !operationId(journalId, sequence).equals(departure.operationId())
                     || priorSealedThrough != null && departure.stoppedAt().isBefore(priorSealedThrough))
@@ -30,7 +30,7 @@ public record OfflineCalendarJournal(long worldSeed, UUID journalId, long sequen
             if (status == Status.STOPPED) {
                 if (firstReturn != null) throw new IllegalArgumentException("Stopped interval already has a return");
             } else {
-                Objects.requireNonNull(firstReturn, "firstReturn");
+                if (firstReturn == null) throw new IllegalArgumentException("Missing offline first return");
                 Status classified = classify(departure, firstReturn);
                 if (status != classified && !(status == Status.DISCARDED && classified == Status.PENDING))
                     throw new IllegalArgumentException("Offline return does not match recorded disposition");

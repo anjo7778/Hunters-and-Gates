@@ -99,7 +99,7 @@ final class OfflineCalendarJournalTest {
     }
 
     @Test void unknownAndTamperedSavedRecordsAreQuarantinedVerbatim() {
-        for (int kind = 0; kind < 7; kind++) {
+        for (int kind = 0; kind < 10; kind++) {
             var tag = encode(pending());
             switch (kind) {
                 case 0 -> tag.putInt("schema", 2);
@@ -109,6 +109,9 @@ final class OfflineCalendarJournalTest {
                 case 4 -> tag.getCompound("departure").getCompound("position").putString("numerator", "0001");
                 case 5 -> tag.putString("first_return", "not an instant");
                 case 6 -> tag.putString("status", "COMPLETED");
+                case 7 -> tag.remove("departure");
+                case 8 -> tag.remove("first_return");
+                case 9 -> tag.getCompound("departure").putString("cap", "10000000000000");
                 default -> throw new AssertionError();
             }
             var original = tag.copy(); var loaded = OfflineCalendarJournalSavedData.load(tag, null);

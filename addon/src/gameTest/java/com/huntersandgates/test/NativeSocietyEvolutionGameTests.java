@@ -188,11 +188,21 @@ public final class NativeSocietyEvolutionGameTests {
 
     private static float hit(LivingEntity target, net.minecraft.world.damagesource.DamageSource source, float amount) {
         target.setHealth(target.getMaxHealth());
+        // The fixture compares health durability, not a one-use absorption shield.
+        // Normalize that temporary buffer before EVERY sample. Native armor,
+        // blocking, damage admission and all fatal-hit handlers still run.
+        float previousAbsorption = target.getAbsorptionAmount();
+        target.setAbsorptionAmount(0);
         target.invulnerableTime = 0;
         target.hurtTime = 0;
         float before = target.getHealth();
-        target.hurt(source, amount);
-        return before - target.getHealth();
+        boolean admitted = target.hurt(source, amount);
+        float after = target.getHealth();
+        com.mojang.logging.LogUtils.getLogger().info(
+                "HG_NATIVE_EVOLUTION_SAMPLE target={} source={} requested={} admitted={} health={}/{} max={} previousAbsorption={} remainingAbsorption={} armor={} invulnerable={}",
+                target.getType(), source.getMsgId(), amount, admitted, before, after, target.getMaxHealth(),
+                previousAbsorption, target.getAbsorptionAmount(), target.getArmorValue(), target.isInvulnerable());
+        return before - after;
     }
 
     private static NativeGrowthCarrier carrier(SocietyHunterProfile profile) {

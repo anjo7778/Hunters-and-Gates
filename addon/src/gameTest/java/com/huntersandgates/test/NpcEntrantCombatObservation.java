@@ -35,7 +35,9 @@ final class NpcEntrantCombatObservation implements AutoCloseable {
     private Map<String,Object> initial,row,last,firstIneligible,lastIneligible;
     private LivingEntity target;
     private long attempts,hits,incomingEvents,cancelledIncoming,playerDamageEvents,moves,errors,ineligibleTargets;
-    private long shortestCadence=Long.MAX_VALUE;
+    private long shortestCadence=Long.MAX_VALUE,firstAttackTick=-1,lastObservedAttackTick=-1;
+    private long fullyChargedAttempts,invalidChargeAttempts,nonIncreasingTickAttempts,tickMismatches,intervalMismatches;
+    private double minimumNativeCharge=Double.POSITIVE_INFINITY,maximumNativeCharge=Double.NEGATIVE_INFINITY;
     private double outgoingDamage,playerDamage,largestStep;
     private long rowHits;private double rowDamage;
     private boolean closed;
@@ -59,11 +61,28 @@ final class NpcEntrantCombatObservation implements AutoCloseable {
             if(firstIneligible==null)firstIneligible=copy;lastIneligible=copy;
         }catch(Throwable failure){errors++;}
     }
-    void begin(LivingEntity target,long elapsed,long sincePrevious,Map<String,Object> guard,boolean coreClear){
+    void begin(LivingEntity target,long elapsed,long sincePrevious,float nativeCharge,long admittedTick,
+            Map<String,Object> guard,boolean coreClear){
         if(!active())return;
-        this.target=target;attempts++;rowHits=0;rowDamage=0;if(sincePrevious>=0)shortestCadence=Math.min(shortestCadence,sincePrevious);
+        this.target=target;attempts++;rowHits=0;rowDamage=0;
         try{
-            row=new LinkedHashMap<>();row.put("attempt",attempts);row.put("game_time",player.level().getGameTime());
+            long observedTick=player.level().getGameTime();
+            if(admittedTick!=observedTick)tickMismatches++;
+            long actualInterval=lastObservedAttackTick<0?-1:observedTick-lastObservedAttackTick;
+            if(sincePrevious!=actualInterval)intervalMismatches++;
+            if(lastObservedAttackTick>=0){
+                shortestCadence=Math.min(shortestCadence,actualInterval);
+                if(actualInterval<=0)nonIncreasingTickAttempts++;
+            }
+            if(firstAttackTick<0)firstAttackTick=observedTick;
+            lastObservedAttackTick=observedTick;
+            if(Float.isFinite(nativeCharge)){
+                minimumNativeCharge=Math.min(minimumNativeCharge,nativeCharge);
+                maximumNativeCharge=Math.max(maximumNativeCharge,nativeCharge);
+                if(nativeCharge>=1)fullyChargedAttempts++;else invalidChargeAttempts++;
+            }else invalidChargeAttempts++;
+            row=new LinkedHashMap<>();row.put("attempt",attempts);row.put("game_time",observedTick);
+            row.put("admitted_game_time",admittedTick);row.put("admitted_native_attack_strength",nativeCharge);
             row.put("custody_elapsed_ticks",elapsed);row.put("ticks_since_previous_attempt",sincePrevious);
             row.put("player_before",playerFacts());row.put("target",target.getStringUUID());
             row.put("target_type",BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());row.put("native_target_guard",guard);
@@ -117,7 +136,15 @@ final class NpcEntrantCombatObservation implements AutoCloseable {
             data.put("scope","original_native_entrant_post_boss_assistance");
             data.put("source_commit",System.getenv("GITHUB_SHA")==null?"local":System.getenv("GITHUB_SHA"));
             data.put("full_acceptance",false);data.put("autonomous_npc_raid_claim",false);
-            data.put("byte_limit",BYTE_LIMIT);data.put("row_limit",ROW_LIMIT);data.put("minimum_attack_cadence",20);
+            data.put("byte_limit",BYTE_LIMIT);data.put("row_limit",ROW_LIMIT);
+            data.put("attack_cadence_policy","native_full_charge_once_per_server_tick");
+            data.put("fixture_minimum_attack_interval_ticks",1);
+            data.put("fully_charged_attempts",fullyChargedAttempts);data.put("invalid_native_charge_attempts",invalidChargeAttempts);
+            data.put("non_increasing_native_tick_attempts",nonIncreasingTickAttempts);
+            data.put("admitted_tick_mismatches",tickMismatches);data.put("previous_interval_mismatches",intervalMismatches);
+            data.put("first_attack_game_time",firstAttackTick);data.put("last_attack_game_time",lastObservedAttackTick);
+            data.put("minimum_admitted_native_charge",attempts==0?null:minimumNativeCharge);
+            data.put("maximum_admitted_native_charge",attempts==0?null:maximumNativeCharge);
             data.put("initial_player",initial);data.put("final_player",playerFacts());data.put("attempts",attempts);
             data.put("native_player_attack_post_events",hits);data.put("native_player_attack_damage",outgoingDamage);
             data.put("player_incoming_events",incomingEvents);data.put("player_incoming_cancelled_observed",cancelledIncoming);

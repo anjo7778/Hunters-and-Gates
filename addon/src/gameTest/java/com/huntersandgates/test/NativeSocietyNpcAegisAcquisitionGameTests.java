@@ -256,6 +256,25 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         boolean entrantApproachLogged;
         final java.util.Map<String,Integer> entrantApproachCounts=emptyEntrantApproachCounts(),entrantApproachFalseGuards=emptyEntrantApproachFalseGuards();
         java.util.Map<String,Object> firstEntrantApproachFailure=java.util.Map.of(),lastEntrantApproachFailure=java.util.Map.of();
+        // A fallback only after the unchanged direct24 scan actually returns no candidate.
+        // Its supported horizontal waypoints never authorize an attack; the original
+        // native reach, sight, current-target and cooldown checks remain decisive.
+        final List<GroundSupport> entrantDetourPath=new ArrayList<>();
+        final Set<String> entrantDetourTriedGoals=new java.util.HashSet<>();
+        LivingEntity entrantDetourTarget;
+        GroundFallRecovery entrantDetourFall;
+        long lastEntrantDetourPlan=Long.MIN_VALUE,lastEntrantDetourFallSearch=Long.MIN_VALUE,lastEntrantDetourMove=Long.MIN_VALUE;
+        long entrantDetourMinPlan=Long.MAX_VALUE,entrantDetourMinFallSearch=Long.MAX_VALUE,entrantDetourMinMove=Long.MAX_VALUE;
+        int entrantDetourPlans,entrantDetourMoves,entrantDetourWaits,entrantDetourInvalidations;
+        int entrantDetourMaxNodes,entrantDetourMaxEdges,entrantDetourMaxProbes,entrantDetourMaxWaypoints;
+        int entrantDetourFallSearches,entrantDetourFallWindows,entrantDetourFallMaxWindows;
+        int entrantDetourFalls,entrantDetourFallsCompleted,entrantDetourFallsInvalidated,entrantDetourFallMoves,entrantDetourLevelMoves;
+        double entrantDetourMaxSegment,entrantDetourMaxFall,entrantDetourMaxFinderDisplacement;
+        boolean entrantDetourLogged;
+        java.util.Map<String,Object> firstEntrantDetourPlan=java.util.Map.of(),lastEntrantDetourPlanFacts=java.util.Map.of();
+        java.util.Map<String,Object> firstEntrantDetourMove=java.util.Map.of(),lastEntrantDetourMoveFacts=java.util.Map.of();
+        java.util.Map<String,Object> firstEntrantDetourFallSearch=java.util.Map.of(),lastEntrantDetourFallSearchFacts=java.util.Map.of();
+        java.util.Map<String,Object> lastEntrantDetourWait=java.util.Map.of();
         static final class EntrantApproachObservation {
             final java.util.Map<String,Object> facts=new LinkedHashMap<>();
             final java.util.Map<String,Integer> counts=emptyEntrantApproachCounts(),falseGuards=emptyEntrantApproachFalseGuards();
@@ -1606,6 +1625,215 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 LogUtils.getLogger().info("HG_NPC_ENTRANT_APPROACH_OBSERVATION {}",new GsonBuilder().setPrettyPrinting().create().toJson(facts));
             }catch(Exception failure){LogUtils.getLogger().warn("HG_NPC_ENTRANT_APPROACH_UNAVAILABLE {}",failure.toString());}
         }
+        boolean clearEntrantDetourSegment(Vec3 from,Vec3 to,ItemEntity drop){
+            var delta=to.subtract(from);
+            return clearAltarGroundSegment(from,to)
+                &&clearEntrantVolume(altarGroundBox(to),drop)
+                &&clearEntrantVolume(altarGroundBox(from).expandTowards(delta),drop);
+        }
+        void entrantDetourWait(String reason,long now){
+            entrantDetourWaits++;lastEntrantDetourWait=java.util.Map.of("reason",reason,"game_time",now,
+                "custody_elapsed_ticks",now-stageTick,"player",coordinates(hunter.player.position()),
+                "pending_fall",entrantDetourFall!=null);
+        }
+        void planEntrantDetour(LivingEntity target,ItemEntity drop,long now){
+            if(lastEntrantDetourPlan!=Long.MIN_VALUE){
+                helper.assertTrue(now-lastEntrantDetourPlan>=20,"Entrant detour replanning preserves the original twenty-tick navigation cadence");
+                entrantDetourMinPlan=Math.min(entrantDetourMinPlan,now-lastEntrantDetourPlan);
+            }
+            lastEntrantDetourPlan=now;entrantDetourPlans++;var search=new GroundSearch();
+            var start=hunter.player.position();var support=altarGroundSupport(start);
+            var bounds=target.getBoundingBox();double range=hunter.player.entityInteractionRange();
+            java.util.function.ToDoubleFunction<Vec3> distance=value->bounds.distanceToSqr(value.add(0,hunter.player.getEyeHeight(),0));
+            String result="no_route";GroundNode goal=null;
+            if(support==null||!clearEntrantVolume(altarGroundBox(start),drop))result="unsupported_or_unclear_start";
+            else if(entrantDetourTriedGoals.size()>=ALTAR_ROUTE_WAYPOINTS)result="goal_budget";
+            else{
+                if(distance.applyAsDouble(start)<range*range)entrantDetourTriedGoals.add(altarGroundKey(start));
+                var open=new java.util.PriorityQueue<GroundNode>(java.util.Comparator
+                    .comparingDouble((GroundNode value)->distance.applyAsDouble(value.support().point())).thenComparingInt(GroundNode::length));
+                var seen=new java.util.HashSet<String>();open.add(new GroundNode(support,null,0));seen.add(altarGroundKey(start));search.nodes=1;
+                searchLoop:while(!open.isEmpty()&&search.expanded<ALTAR_ROUTE_NODES&&!search.limited){
+                    var node=open.remove();search.expanded++;var at=node.support().point();
+                    if(node.parent()!=null&&!entrantDetourTriedGoals.contains(altarGroundKey(at))&&distance.applyAsDouble(at)<range*range){
+                        goal=node;result="found_supported_waypoint_route";break;
+                    }
+                    if(node.length()>=ALTAR_ROUTE_WAYPOINTS)continue;
+                    for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+                        if(dx==0&&dz==0)continue;
+                        for(var next:altarGroundSupports(at.x+dx,at.z+dz,at.y,at.y,search)){
+                            if(search.edges>=ALTAR_ROUTE_EDGES){search.limited=true;break searchLoop;}search.edges++;
+                            var key=altarGroundKey(next.point());if(seen.contains(key))continue;
+                            // Same-height edges need no unsupported rise corner or new step state.
+                            if(Math.abs(next.point().y-at.y)>ALTAR_SUPPORT_EPS
+                                    ||!clearEntrantDetourSegment(at,next.point(),drop)){search.blocked++;continue;}
+                            if(search.nodes>=ALTAR_ROUTE_NODES){search.limited=true;break searchLoop;}
+                            seen.add(key);search.nodes++;open.add(new GroundNode(next,node,node.length()+1));
+                        }
+                        if(search.limited)break searchLoop;
+                    }
+                }
+                if(goal==null&&search.limited)result="search_budget";
+            }
+            entrantDetourPath.clear();
+            if(goal!=null)for(var node=goal;node.parent()!=null;node=node.parent())entrantDetourPath.addFirst(node.support());
+            entrantDetourMaxNodes=Math.max(entrantDetourMaxNodes,search.nodes);entrantDetourMaxEdges=Math.max(entrantDetourMaxEdges,search.edges);
+            entrantDetourMaxProbes=Math.max(entrantDetourMaxProbes,search.probes);entrantDetourMaxWaypoints=Math.max(entrantDetourMaxWaypoints,entrantDetourPath.size());
+            var facts=new LinkedHashMap<String,Object>();facts.put("plan",entrantDetourPlans);facts.put("game_time",now);
+            facts.put("custody_elapsed_ticks",now-stageTick);facts.put("target",target.getStringUUID());facts.put("target_bounds",boxCoordinates(bounds));
+            facts.put("start",coordinates(start));facts.put("native_range",range);facts.put("player_eye_height",hunter.player.getEyeHeight());facts.put("result",result);
+            facts.put("nodes",search.nodes);facts.put("expanded_nodes",search.expanded);facts.put("edge_candidates",search.edges);
+            facts.put("neighbor_support_probes",search.probes);facts.put("support_faces_examined",search.faces);
+            facts.put("blocked_edges",search.blocked);facts.put("waypoints",entrantDetourPath.size());facts.put("tried_goals",entrantDetourTriedGoals.size());
+            facts.put("goal",goal==null?List.of():coordinates(goal.support().point()));facts.put("goal_is_attack_authority",false);
+            if(firstEntrantDetourPlan.isEmpty())firstEntrantDetourPlan=facts;lastEntrantDetourPlanFacts=facts;
+        }
+        boolean prepareEntrantDetourFall(ItemEntity drop,long now){
+            if(lastEntrantDetourFallSearch!=Long.MIN_VALUE&&now-lastEntrantDetourFallSearch<20)return false;
+            if(lastEntrantDetourFallSearch!=Long.MIN_VALUE)
+                entrantDetourMinFallSearch=Math.min(entrantDetourMinFallSearch,now-lastEntrantDetourFallSearch);
+            lastEntrantDetourFallSearch=now;entrantDetourFallSearches++;var from=hunter.player.position();
+            GroundSupport landing=null;int queries=0;double upper=from.y;
+            while(queries<ALTAR_FALL_WINDOWS&&upper>lair.bounds().min().getY()){
+                double lower=Math.max(lair.bounds().min().getY(),upper-1);
+                var supports=altarGroundSupports(from.x,from.z,lower,upper,null);queries++;
+                if(!supports.isEmpty()){landing=supports.getFirst();break;} // Never pass through a nearer actual support.
+                upper=lower;
+            }
+            entrantDetourFallWindows+=queries;entrantDetourFallMaxWindows=Math.max(entrantDetourFallMaxWindows,queries);
+            var facts=new LinkedHashMap<String,Object>();facts.put("search",entrantDetourFallSearches);facts.put("game_time",now);
+            facts.put("custody_elapsed_ticks",now-stageTick);facts.put("from",coordinates(from));facts.put("player_bounds",boxCoordinates(hunter.player.getBoundingBox()));
+            facts.put("support_windows",queries);facts.put("window_height",1);facts.put("room_min_y",lair.bounds().min().getY());
+            String result="no_landing";
+            if(landing!=null){
+                var to=landing.point();double descent=from.y-to.y;var segments=new ArrayList<Vec3>();
+                if(descent>ALTAR_SUPPORT_EPS&&descent<=ALTAR_FALL_SEGMENTS+ALTAR_SUPPORT_EPS){
+                    for(int index=1;index<=ALTAR_FALL_SEGMENTS;index++){
+                        double nextY=Math.max(to.y,from.y-index);segments.add(new Vec3(from.x,nextY,from.z));if(nextY==to.y)break;
+                    }
+                    Vec3 previous=from;boolean clear=clearEntrantVolume(altarGroundBox(from),drop);
+                    for(var next:segments){if(!clearEntrantDetourSegment(previous,next,drop)){clear=false;break;}previous=next;}
+                    if(clear&&!segments.isEmpty()&&segments.getLast().equals(to)){
+                        result="supported_landing_found";entrantDetourFall=new GroundFallRecovery(++entrantDetourFalls,entrantDetourFallSearches,from,to,segments);
+                        entrantDetourPath.clear();entrantDetourMaxFall=Math.max(entrantDetourMaxFall,descent);
+                    }else result="original_core_or_segment_refused";
+                    facts.put("landing",coordinates(to));facts.put("landing_support",boxCoordinates(landing.shape()));facts.put("segments",segments.size());
+                }else result="landing_outside_original_finite_descent";
+            }
+            facts.put("result",result);if(firstEntrantDetourFallSearch.isEmpty())firstEntrantDetourFallSearch=facts;lastEntrantDetourFallSearchFacts=facts;
+            return entrantDetourFall!=null;
+        }
+        boolean moveEntrantDetourSegment(Vec3 next,ItemEntity drop,long now,String kind,GroundSupport destination,boolean complete)throws Exception{
+            var from=hunter.player.position();var delta=next.subtract(from);boolean fall=kind.equals("supported_downward_recovery");
+            helper.assertTrue(lastNavigationTick!=now&&(fall||entrantDetourTarget!=null&&raidBody.getTarget()==entrantDetourTarget)
+                    &&clearEntrantVolume(hunter.player.getBoundingBox(),drop)&&clearEntrantDetourSegment(from,next,drop)
+                    &&(fall?delta.x==0&&delta.z==0&&delta.y<0&&delta.y>=-1-ALTAR_SUPPORT_EPS
+                        :Math.abs(delta.y)<=ALTAR_SUPPORT_EPS&&delta.length()<=Math.sqrt(2)+ALTAR_SUPPORT_EPS&&altarGroundSupport(from)!=null),
+                "Entrant detours retain actual support, original core clearance and every native-ready collision-qualified bounded segment");
+            var bodyPosition=raidBody.position();var bodyMotion=raidBody.getDeltaMovement();var bodyTarget=raidBody.getTarget();boolean bodyNoAi=raidBody.isNoAi();
+            var beforeBounds=hunter.player.getBoundingBox();moveWithinOriginalParty(next,false);var after=hunter.player.position();
+            if(after.equals(from))return false;
+            var actualSupport=altarGroundSupport(after);
+            helper.assertTrue(after.distanceToSqr(next)<=ALTAR_SUPPORT_EPS*ALTAR_SUPPORT_EPS&&after.distanceTo(from)<=4+ALTAR_SUPPORT_EPS
+                    &&clearEntrantVolume(hunter.player.getBoundingBox(),drop)&&(!complete||actualSupport!=null)
+                    &&raidBody.position().equals(bodyPosition)&&raidBody.getDeltaMovement().equals(bodyMotion)
+                    &&raidBody.getTarget()==bodyTarget&&raidBody.isNoAi()==bodyNoAi,
+                "Only the original player moves; completed detour edges and falls end on actual support without moving or changing the native NPC");
+            if(lastEntrantDetourMove!=Long.MIN_VALUE){
+                helper.assertTrue(now>lastEntrantDetourMove,"Entrant detour executes at most one original movement segment per tick");
+                entrantDetourMinMove=Math.min(entrantDetourMinMove,now-lastEntrantDetourMove);
+            }
+            lastEntrantDetourMove=now;entrantDetourMoves++;if(fall)entrantDetourFallMoves++;else entrantDetourLevelMoves++;
+            double distance=after.distanceTo(from),finderDistance=raidBody.position().distanceTo(bodyPosition);
+            entrantDetourMaxSegment=Math.max(entrantDetourMaxSegment,distance);entrantDetourMaxFinderDisplacement=Math.max(entrantDetourMaxFinderDisplacement,finderDistance);
+            var facts=new LinkedHashMap<String,Object>();facts.put("sequence",entrantDetourMoves);facts.put("game_time",now);facts.put("custody_elapsed_ticks",now-stageTick);
+            facts.put("kind",kind);facts.put("from",coordinates(from));facts.put("to",coordinates(after));facts.put("player_bounds_before",boxCoordinates(beforeBounds));
+            facts.put("core_bounds",boxCoordinates(drop.getBoundingBox()));facts.put("displacement",distance);facts.put("complete",complete);
+            facts.put("destination",coordinates(destination.point()));facts.put("destination_support",boxCoordinates(destination.shape()));
+            facts.put("to_supported",actualSupport!=null);facts.put("actual_support",actualSupport==null?List.of():boxCoordinates(actualSupport.shape()));
+            facts.put("original_endpoint_and_sweep_revalidated",true);facts.put("npc_displacement",finderDistance);facts.put("npc_motion_target_ai_unchanged",true);
+            facts.put("ticket_count",tickets.size());facts.put("attack_authorized",false);
+            facts.put("planned_target",entrantDetourTarget==null?"none":entrantDetourTarget.getStringUUID());
+            facts.put("current_target",raidBody.getTarget()==null?"none":raidBody.getTarget().getStringUUID());
+            facts.put("fall",fall?java.util.Map.of("id",entrantDetourFall.id,"search",entrantDetourFall.search,
+                "start",coordinates(entrantDetourFall.start),"landing",coordinates(entrantDetourFall.landing),
+                "segment",entrantDetourFall.next+1,"segments",entrantDetourFall.segments.size()):java.util.Map.of());
+            if(firstEntrantDetourMove.isEmpty())firstEntrantDetourMove=facts;lastEntrantDetourMoveFacts=facts;entrantCombatObservation.moved(distance);return true;
+        }
+        void advanceEntrantDetourFall(ItemEntity drop,long now)throws Exception{
+            var fall=entrantDetourFall;if(fall==null||lastNavigationTick==now)return;
+            var from=hunter.player.position();var landing=altarGroundSupport(fall.landing);
+            if(from.distanceToSqr(fall.expected())>ALTAR_SUPPORT_EPS*ALTAR_SUPPORT_EPS||landing==null){
+                entrantDetourFallsInvalidated++;entrantDetourFall=null;entrantDetourWait("actual_fall_position_or_support_changed",now);return;
+            }
+            Vec3 previous=from;
+            for(int i=fall.next;i<fall.segments.size();i++){
+                if(!clearEntrantDetourSegment(previous,fall.segments.get(i),drop)){entrantDetourWait("original_remaining_fall_sweep_refused",now);return;}
+                previous=fall.segments.get(i);
+            }
+            boolean complete=fall.next+1==fall.segments.size();
+            if(!moveEntrantDetourSegment(fall.segments.get(fall.next),drop,now,"supported_downward_recovery",landing,complete))return;
+            if(complete){entrantDetourFallsCompleted++;entrantDetourFall=null;}else fall.next++;
+        }
+        void ordinaryEntrantDetour(LivingEntity target,ItemEntity drop,long now)throws Exception{
+            if(lastNavigationTick==now)return;
+            if(entrantDetourTarget!=target){entrantDetourTarget=target;entrantDetourPath.clear();entrantDetourTriedGoals.clear();}
+            var from=hunter.player.position();
+            if(!clearEntrantVolume(hunter.player.getBoundingBox(),drop)){entrantDetourWait("original_start_volume_refused",now);return;}
+            if(altarGroundSupport(from)==null){
+                if(prepareEntrantDetourFall(drop,now))advanceEntrantDetourFall(drop,now);
+                else entrantDetourWait("no_clear_supported_downward_start",now);
+                return;
+            }
+            if(!entrantDetourPath.isEmpty()){
+                var goal=entrantDetourPath.getLast().point();double range=hunter.player.entityInteractionRange();
+                if(target.getBoundingBox().distanceToSqr(goal.add(0,hunter.player.getEyeHeight(),0))>=range*range)entrantDetourPath.clear();
+            }
+            if(entrantDetourPath.isEmpty()){
+                if(lastEntrantDetourPlan!=Long.MIN_VALUE&&now-lastEntrantDetourPlan<20){entrantDetourWait("original_replan_cadence",now);return;}
+                planEntrantDetour(target,drop,now);
+            }
+            if(entrantDetourPath.isEmpty()){entrantDetourWait("no_supported_core_clear_route",now);return;}
+            var next=entrantDetourPath.getFirst();var currentSupport=altarGroundSupport(next.point());var delta=next.point().subtract(from);
+            if(currentSupport==null||Math.abs(delta.y)>ALTAR_SUPPORT_EPS||delta.length()>Math.sqrt(2)+ALTAR_SUPPORT_EPS
+                    ||!clearEntrantDetourSegment(from,next.point(),drop)){
+                entrantDetourInvalidations++;entrantDetourPath.clear();entrantDetourWait("actual_supported_edge_changed",now);return;
+            }
+            if(moveEntrantDetourSegment(next.point(),drop,now,"supported_horizontal_waypoint",currentSupport,true))entrantDetourPath.removeFirst();
+        }
+        void logEntrantDetourObservation(){
+            if(entrantDetourLogged||stage<4)return;entrantDetourLogged=true;
+            try{
+                var facts=new LinkedHashMap<String,Object>();facts.put("schema",1);facts.put("scope","original_native_entrant_supported_detour");
+                String source=System.getenv("EXACT_SOURCE");if(source==null||source.isBlank())source=System.getenv("GITHUB_SHA");
+                facts.put("source_commit",source==null||source.isBlank()?"local":source);facts.put("fresh_world_run",runId.toString());
+                facts.put("diagnostic_only",true);facts.put("stage",stage);facts.put("instance",instance.id().toString());facts.put("player",hunter.player.getStringUUID());
+                facts.put("finder",raidBody.getStringUUID());facts.put("original_drop",originalDrop==null?"none":originalDrop.toString());
+                facts.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
+                facts.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
+                facts.put("caps",java.util.Map.of("bytes",16384,"nodes",ALTAR_ROUTE_NODES,"edges",ALTAR_ROUTE_EDGES,"waypoints",ALTAR_ROUTE_WAYPOINTS,
+                    "replan_ticks",20,"fall_windows",ALTAR_FALL_WINDOWS,"fall_segments",ALTAR_FALL_SEGMENTS,"fall_step",1,"samples_per_kind",2));
+                facts.put("direct_scan_positions",24);facts.put("direct_scan_failures",entrantApproachFailed);facts.put("prospective_pick_rays",0);
+                facts.put("plans",entrantDetourPlans);facts.put("moves",entrantDetourMoves);facts.put("horizontal_moves",entrantDetourLevelMoves);
+                facts.put("fall_moves",entrantDetourFallMoves);facts.put("invalidations",entrantDetourInvalidations);facts.put("waits",entrantDetourWaits);
+                facts.put("maximum_nodes",entrantDetourMaxNodes);facts.put("maximum_edges",entrantDetourMaxEdges);facts.put("maximum_support_probes",entrantDetourMaxProbes);
+                facts.put("maximum_waypoints",entrantDetourMaxWaypoints);facts.put("maximum_segment",entrantDetourMaxSegment);
+                facts.put("maximum_finder_displacement",entrantDetourMaxFinderDisplacement);
+                facts.put("minimum_replan_interval",entrantDetourMinPlan==Long.MAX_VALUE?0:entrantDetourMinPlan);
+                facts.put("minimum_move_interval",entrantDetourMinMove==Long.MAX_VALUE?0:entrantDetourMinMove);
+                facts.put("fall_searches",entrantDetourFallSearches);facts.put("fall_support_windows",entrantDetourFallWindows);facts.put("maximum_fall_windows",entrantDetourFallMaxWindows);
+                facts.put("falls_started",entrantDetourFalls);facts.put("falls_completed",entrantDetourFallsCompleted);facts.put("falls_invalidated",entrantDetourFallsInvalidated);
+                facts.put("pending_fall",entrantDetourFall!=null);facts.put("maximum_fall_descent",entrantDetourMaxFall);
+                facts.put("minimum_fall_search_interval",entrantDetourMinFallSearch==Long.MAX_VALUE?0:entrantDetourMinFallSearch);
+                facts.put("first_plan",firstEntrantDetourPlan);facts.put("last_plan",lastEntrantDetourPlanFacts);
+                facts.put("first_move",firstEntrantDetourMove);facts.put("last_move",lastEntrantDetourMoveFacts);
+                facts.put("first_fall_search",firstEntrantDetourFallSearch);facts.put("last_fall_search",lastEntrantDetourFallSearchFacts);facts.put("last_wait",lastEntrantDetourWait);
+                String text=new GsonBuilder().create().toJson(facts)+"\n";
+                if(text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>16384)throw new IllegalStateException("entrant detour observation exceeds16384 bytes");
+                Files.writeString(Path.of("npc-entrant-detour-observation.json"),text,java.nio.charset.StandardCharsets.UTF_8);
+                LogUtils.getLogger().info("HG_NPC_ENTRANT_DETOUR_OBSERVATION {}",new GsonBuilder().setPrettyPrinting().create().toJson(facts));
+            }catch(Exception failure){LogUtils.getLogger().warn("HG_NPC_ENTRANT_DETOUR_UNAVAILABLE {}",failure.toString());}
+        }
         void assistOriginalNonbossCombat(LivingEntity target,ItemEntity drop,long now)throws Exception{
             // This is the already-qualified entrant's ordinary public-party role after
             // the sole NPC boss kill. It is not evidence of a player-free autonomous raid.
@@ -1617,7 +1845,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(!hunter.player.canInteractWithEntity(target,0)||!hunter.player.hasLineOfSight(target)
                     ||!clearEntrantVolume(hunter.player.getBoundingBox(),drop)){
                 var candidate=entrantApproach(target,drop,now);
-                if(candidate==null){entrantCombatObservation.waiting("no_safe_player_approach");return;}
+                if(candidate==null){ordinaryEntrantDetour(target,drop,now);entrantCombatObservation.waiting("no_safe_player_approach");return;}
+                entrantDetourPath.clear();
                 if(lastNavigationTick==now){entrantCombatObservation.waiting("original_one_step_per_tick");return;}
                 var before=hunter.player.position();var delta=candidate.subtract(before);double distance=delta.length();
                 if(distance<.001){entrantCombatObservation.waiting("native_reach_or_sight_unavailable");return;}
@@ -1645,16 +1874,24 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     ||!clearEntrantVolume(hunter.player.getBoundingBox(),drop)){
                 entrantCombatObservation.waiting("native_attack_geometry_not_ready");return;
             }
-            if(hunter.player.getAttackStrengthScale(.5F)<1||lastEntrantAttack>=0&&now-lastEntrantAttack<20){
-                entrantCombatObservation.waiting("original_attack_cooldown");return;
+            // The native charge remains authoritative; the former extra 20-tick
+            // fixture throttle was not a donor combat admission requirement.
+            float nativeCharge=hunter.player.getAttackStrengthScale(.5F);
+            long nativeAttackTick=hunter.player.level().getGameTime();
+            if(!Float.isFinite(nativeCharge)||nativeCharge<1){
+                entrantCombatObservation.waiting("native_attack_not_fully_charged");return;
+            }
+            if(lastEntrantAttack>=0&&nativeAttackTick<=lastEntrantAttack){
+                entrantCombatObservation.waiting("original_server_tick_not_advanced");return;
             }
             helper.assertTrue(hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
                     &&hunter.player.getMainHandItem().is(ArtifactContent.GUARDIAN_PENDANT.get())
                     &&ItemStack.matches(prerequisiteFrame,hunter.player.getOffhandItem()),
                 "Post-boss assistance uses only the entrant's existing pendant and prerequisite frame without taking the original core");
-            entrantCombatObservation.begin(target,now-stageTick,lastEntrantAttack<0?-1:now-lastEntrantAttack,
-                guard.facts(),horizontallyClearOfOriginalCore(hunter.player.getBoundingBox(),drop.getBoundingBox()));
-            lastEntrantAttack=now;
+            entrantCombatObservation.begin(target,now-stageTick,lastEntrantAttack<0?-1:nativeAttackTick-lastEntrantAttack,
+                nativeCharge,nativeAttackTick,guard.facts(),
+                horizontallyClearOfOriginalCore(hunter.player.getBoundingBox(),drop.getBoundingBox()));
+            lastEntrantAttack=nativeAttackTick;
             try{hunter.player.attack(target);}finally{entrantCombatObservation.end();}
         }
         boolean originalPublicPartyPresent(HunterEntity body,OriginalHelper original){
@@ -1785,6 +2022,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     observation.put("custody_tick_bound",4000);entrantCombatObservation=NpcEntrantCombatObservation.watch(hunter.player,observation);
                 }
                 core=commerce.lot(originalDrop);
+                if(entrantDetourFall!=null){
+                    if(core==null)keepPlayerClearOfOriginalCore(drop);
+                    advanceEntrantDetourFall(drop,now);observeCustodyWait("original_supported_player_descent",now);return false;
+                }
                 if(core==null){
                     keepPlayerClearOfOriginalCore(drop);
                     var nativeTarget=raidBody.getTarget();
@@ -1802,7 +2043,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
                     &&!UniqueAegisLedger.get(server).issued(),
                     "The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease");
-                entrantCombatObservation.close();
+                entrantDetourPath.clear();entrantCombatObservation.close();
                 if(corePickupTick==0)corePickupTick=home.getGameTime();
                 custodyPortalQueryBounds=hunter.player.getBoundingBox().inflate(192);
                 var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,custodyPortalQueryBounds,
@@ -2211,7 +2452,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
-            logAltarNavigation();logAltarGroundRoute();logEntrantApproachObservation();
+            logAltarNavigation();logAltarGroundRoute();logEntrantApproachObservation();logEntrantDetourObservation();
             if(spawnProvenance!=null)spawnProvenance.close();
             if(entrantCombatObservation!=null)entrantCombatObservation.close();
             if(coreCollectionObservation!=null)coreCollectionObservation.close();

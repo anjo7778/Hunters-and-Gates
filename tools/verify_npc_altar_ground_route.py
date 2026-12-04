@@ -98,7 +98,8 @@ def verify_receipt(row, source_sha, require_complete=False):
     require(started == completed + invalidations + int(pending), "Lost or invented pending transition")
     require(moves <= 2 * (completed + invalidations + int(pending)), "Unbounded transition segments")
     if require_complete:
-        require(stage == 5 and not pending and not recovery, "Acquisition leaves an unfinished navigation transition")
+        require(stage == 5, "Original post-boss custody stage was not reached")
+        require(not pending and not recovery, "Acquisition leaves an unfinished navigation transition")
     replan = integer(row, "minimum_replan_interval", 0, 9_999)
     interval = integer(row, "minimum_move_interval", 0, 9_999)
     require((replan == 0 if plans < 2 else replan >= 20)

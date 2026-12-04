@@ -1,9 +1,9 @@
 # Focused original NPC acquisition on Linux and Windows; no complete-source acceptance is implied.
-name: Food and Credits original NPC supported ground-route qualification
+name: Food and Credits original NPC floor-support qualification
 'on':
   push:
     branches:
-    - diagnostic/food-credits-npc-ground-route-20261204
+    - diagnostic/food-credits-npc-floor-support-20261204
 permissions:
   contents: read
 concurrency:

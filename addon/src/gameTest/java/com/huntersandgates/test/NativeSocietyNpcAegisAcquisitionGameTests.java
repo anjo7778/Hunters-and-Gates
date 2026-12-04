@@ -674,15 +674,20 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         List<GroundSupport> altarGroundSupports(double x,double z,double minimum,double maximum,GroundSearch search){
             if(search!=null){if(search.probes>=ALTAR_ROUTE_EDGES){search.limited=true;return List.of();}search.probes++;}
             var box=altarGroundBox(new Vec3(x,maximum,z));
-            var probe=new net.minecraft.world.phys.AABB(box.minX+ALTAR_SUPPORT_EPS,minimum-ALTAR_SUPPORT_EPS,box.minZ+ALTAR_SUPPORT_EPS,
-                box.maxX-ALTAR_SUPPORT_EPS,maximum+ALTAR_SUPPORT_EPS,box.maxZ-ALTAR_SUPPORT_EPS);
+            // Enumerate only the part of the prospective support range inside
+            // the original room; an optional lower step must not reject its floor.
+            double lower=Math.max(minimum-ALTAR_SUPPORT_EPS,lair.bounds().min().getY());
+            double upper=Math.min(maximum+ALTAR_SUPPORT_EPS,lair.bounds().max().getY()+1.0);
+            if(lower>=upper)return List.of();
+            var probe=new net.minecraft.world.phys.AABB(box.minX+ALTAR_SUPPORT_EPS,lower,box.minZ+ALTAR_SUPPORT_EPS,
+                box.maxX-ALTAR_SUPPORT_EPS,upper,box.maxZ-ALTAR_SUPPORT_EPS);
             if(!altarGroundProbeReady(probe))return List.of();
             var levels=new java.util.TreeMap<Double,GroundSupport>(java.util.Comparator.reverseOrder());int faces=0;
             for(var shape:dungeon.getBlockCollisions(hunter.player,probe))for(var part:shape.toAabbs()){
                 if(++faces>ALTAR_ROUTE_FACES){if(search!=null)search.limited=true;return List.of();}
                 if(search!=null)search.faces++;
                 double top=part.maxY;
-                if(top<minimum-ALTAR_SUPPORT_EPS||top>maximum+ALTAR_SUPPORT_EPS
+                if(top<minimum-ALTAR_SUPPORT_EPS||top>maximum+ALTAR_SUPPORT_EPS||top<lower||top>upper
                         ||part.maxX<=probe.minX||part.minX>=probe.maxX||part.maxZ<=probe.minZ||part.minZ>=probe.maxZ)continue;
                 levels.putIfAbsent(top,new GroundSupport(new Vec3(x,top,z),part));
                 if(levels.size()>ALTAR_ROUTE_LEVELS){if(search!=null)search.limited=true;return List.of();}

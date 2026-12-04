@@ -72,11 +72,14 @@ class GroundRouteEvidenceTest(unittest.TestCase):
         verify_receipt(empty_receipt(), SOURCE)
         row = risen_receipt()
         verify_receipt(row, SOURCE)
+        with self.assertRaisesRegex(ValueError, "post-boss custody stage"):
+            verify_receipt(row, SOURCE, require_complete=True)
         pending = copy.deepcopy(row)
         pending.update(moves=1, completed_transitions=0, pending_transition=True,
                        minimum_move_interval=0, segments=[pending["segments"][0]])
         verify_receipt(pending, SOURCE)
-        with self.assertRaises(ValueError):
+        pending["stage"] = 5  # Isolate the pending guard; stage alone must not reject this control.
+        with self.assertRaisesRegex(ValueError, "unfinished navigation transition"):
             verify_receipt(pending, SOURCE, require_complete=True)
         row["stage"] = 5
         verify_receipt(row, SOURCE, require_complete=True)

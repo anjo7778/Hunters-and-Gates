@@ -15,6 +15,21 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Real native survival fixtures; prior mastery is seeded and is not claimed as earned gameplay. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansV2GameTests {
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void sansV2ManualConvergingFormationUsesOneSharedObservedAimPoint(GameTestHelper h){
+        try(var f=FormationGameTests.prepare(h,PowerMastery.MASTER)){
+            var p=f.player;f.state().Level=f.state().prevLevel=100;PowerProfiles.ensureAwakening(p);SansV2Loadouts.migrate(p);
+            h.assertTrue(SansV2BlasterMatrix.formation(p,"wall")&&SansV2BlasterMatrix.firing(p,"converging")&&SansV2BlasterMatrix.targeting(p,"manual")&&SansBlasterProfiles.quantity(p,3),"Earned manual convergence composes with the independently selected three-node wall");
+            var a=PowerCatalog.get().abilities().get(SansV2Loadouts.selected(p,SansV2Powers.GASTER_BLASTER_MANIPULATION));
+            var quote=SansBlasterProfiles.snapshot(p,a);var common=p.getEyePosition().add(0,.4,0).add(PowerTargets.aim(p).scale(quote.maximumRange(p)));
+            double mana=HunterMana.current(p);int price=NativeCastCommits.previewPlayerMana(p,a);HunterAbilityRegistry.cast(p,a.name());
+            var sources=h.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerFormationEntity.class,p.getBoundingBox().inflate(32),s->s.ownedBy(p));
+            h.assertTrue(sources.size()==1&&sources.getFirst().nodeCount()==3&&sources.getFirst().renderAdmitted()&&HunterMana.current(p)==mana-price,"One native payment admits all three manual rays");
+            var nodes=sources.getFirst().visualNodes();
+            h.assertTrue(nodes.stream().allMatch(n->n.enabled()&&n.direction().normalize().cross(common.subtract(n.position())).length()<.004),"Actual packed warned rays converge at the same manual aim point instead of accidentally remaining parallel");
+            h.assertTrue(nodes.getFirst().direction().distanceToSqr(nodes.getLast().direction())>.0001,"Distinct muzzles have distinct inward directions");
+        }h.succeed();
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=110)
     public static void sansV2BlasterMatrixKeepsFormationFiringAndTargetingIndependentAcrossPaidSources(GameTestHelper h){
         var f=FormationGameTests.prepare(h,PowerMastery.MASTER);var p=f.player;var target=FormationGameTests.enemy(h);

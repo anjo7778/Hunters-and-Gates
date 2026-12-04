@@ -40,6 +40,7 @@ public final class SansV2BlasterMatrix {
         public int charge(int original){return switch(firing){case CHARGED->Math.max(12,Math.min(400,(int)Math.ceil(original*1.5)));case DELAYED->Math.min(400,original+20);default->original;};}
         public boolean follows(){return formation==Formation.ORBITAL;}
         public double price(){return firing==Firing.CHARGED?1.15:1;}
+        public boolean commonManualPoint(){return firing==Firing.CONVERGING||firing==Firing.CHARGED||firing==Firing.RAPID_FIRE;}
         public Vec3 aim(LivingEntity actor,LivingEntity selected,Vec3 origin,Vec3 initial,double remaining){
             if(targeting==Targeting.MANUAL||selected==null)return initial;
             Vec3 point=selected.getEyePosition();

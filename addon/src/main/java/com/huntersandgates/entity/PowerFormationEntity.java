@@ -59,7 +59,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
     private SansBlasterProfiles.Quote blasters;private boolean profiled;private int maximumCharge;
     private Vec3[] profiledAim;
     private SansBlasterPlacement.Director placementDirector;
-    private SansBlasterPlacement.Placement[] placedBlasters;private Vec3[] directedTargets;private UUID placementTarget;
+    private SansBlasterPlacement.Placement[] placedBlasters;private Vec3[] directedTargets;private UUID placementTarget,matrixManualTarget;
     private final Map<UUID,BitSet> profileExposures=new HashMap<>();
     private int count,columns,charge,duration,gap,age;
     private Shape shape;
@@ -221,6 +221,11 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
         }
         entity.initialAim=aim;entity.anchor=actor.getEyePosition().add(0,.4,0);entity.aimPoint=entity.anchor.add(aim.scale(entity.range));
         var target=entity.profiled?SansBlasterProfiles.aimed(actor,entity.range):PowerTargets.aimed(actor,entity.range);if(target!=null)entity.aimPoint=target.getEyePosition();
+        if(entity.blasters.matrix().active()){
+            if(target!=null)entity.matrixManualTarget=target.getUUID();
+            if(entity.blasters.matrix().targeting()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Targeting.MANUAL)
+                entity.aimPoint=entity.anchor.add(aim.scale(entity.range));
+        }
         if(entity.placementDirector!=null&&target!=null)entity.placementTarget=target.getUUID();
         if(bone){
             var ground=actor.position().add(0,.1,0);var horizontal=aim.multiply(1,0,1).normalize();
@@ -645,7 +650,13 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                         ?candidates.sorted(Comparator.comparingDouble(LivingEntity::getHealth)).toList():candidates.toList();
                 selected=matrix.targeting()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Targeting.MANUAL||pool.isEmpty()?null:
                         pool.get(matrix.targeting()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Targeting.EXECUTION?0:i%pool.size());
+                if(selected==null&&matrix.targeting()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Targeting.MANUAL
+                        &&matrix.firing()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Firing.PURSUIT&&matrixManualTarget!=null
+                        &&level.getEntity(matrixManualTarget) instanceof LivingEntity marked&&SansBlasterProfiles.observed(actor,marked,nodeRange))selected=marked;
                 Vec3 manual=matrix.firing()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Firing.MANUAL&&local<nodeCharge-4?PowerTargets.aim(actor):initialAim;
+                if(matrix.commonManualPoint())manual=aimPoint.subtract(origin).normalize();
+                if(selected!=null&&matrix.firing()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Firing.PURSUIT
+                        &&matrix.targeting()==com.huntersandgates.families.sans.SansV2BlasterMatrix.Targeting.MANUAL)manual=selected.getEyePosition().subtract(origin).normalize();
                 target=origin.add(matrix.aim(actor,selected,origin,manual,nodeCharge-local).scale(nodeRange));
             }
             var nodeForward=placed==null&&!matrix.active()?forward:point(target.subtract(origin).normalize());

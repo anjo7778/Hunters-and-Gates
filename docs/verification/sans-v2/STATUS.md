@@ -54,12 +54,24 @@ unique-world/facility state. Current development changes replace retired
 positive cases with strict retirement cases, preserve hostile/shared-rig cases,
 give the physical NPC Wall an explicit native utility admission, and make the
 retained-technique family sweep exclude the three separately tested inert IDs.
-The latest full native rerun uses a fresh disposable world; its result is pending.
+Fresh-world candidate `0356512a36a0f3443262f5986681f920358676ab`
+(tree`10e565596511a4748c3ab0c2147f2a8df021509e`) completed1038 cases:
+1037 passed and one failed. Equivalent personal certification, Transcendent
+Blasters and Authority Coordination passed; the retained-technique player sweep
+attempted Restoration while Reconstruction's shared recovery clock was active.
+The next fixture waits for that actual clock rather than clearing it. It also
+requires exact native refusal evidence for every retired ID in the strict
+family collector, rather than accepting a silently omitted compatibility ID.
+Manual convergence now has a native packed-ray regression case: distinct
+muzzles must point toward the same manual aim point.
 No CI workflow or suite selector was changed.
 
 The first full Python workspace-temp rerun had842 cases,3 failures,10 errors
-and5 existing skips. Exact asset allowlisting, design metadata and a Windows
-fixture newline issue were corrected; a fresh complete rerun is pending.
+and5 existing skips. After exact asset allowlisting, design metadata, import
+context and a Windows fixture newline correction, the full rerun completed855
+cases:849 passed, zero assertion failures,5 existing platform skips and one
+Windows privilege1314 error in the strict real-symlink test. Its new strict
+retirement-coverage collector tests separately passed8/8 after that run.
 Full native and optional-mod acceptance remain independent of focused checks.
 
 ## Required remaining work

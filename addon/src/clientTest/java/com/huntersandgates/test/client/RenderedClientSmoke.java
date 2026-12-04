@@ -1680,7 +1680,7 @@ public final class RenderedClientSmoke {
         var selected=new java.util.LinkedHashSet<String>();
         for(String part:requested.split(",",-1)){
             String id=part.trim();
-            if(id.isEmpty()||!PowerCatalog.get().abilities().containsKey(id)||LEGACY_GALLERY.contains(id))
+            if(id.isEmpty()||!PowerCatalog.get().abilities().containsKey(id)||LEGACY_GALLERY.contains(id)||com.huntersandgates.families.sans.SansV2Powers.retired(id))
                 throw new IllegalArgumentException("Focused gallery requires exact nonlegacy ability IDs; invalid selector: "+id);
             if(!selected.add(id))throw new IllegalArgumentException("Duplicate focused gallery ability: "+id);
         }
@@ -1730,7 +1730,7 @@ public final class RenderedClientSmoke {
     }
     private void planFamilyGallery(){
         for(var skill:PowerCatalog.get().abilities().values()){
-            if(LEGACY_GALLERY.contains(skill.id())||!focusedGallery.isEmpty()&&!focusedGallery.contains(skill.id()))continue;
+            if(LEGACY_GALLERY.contains(skill.id())||com.huntersandgates.families.sans.SansV2Powers.retired(skill.id())||!focusedGallery.isEmpty()&&!focusedGallery.contains(skill.id()))continue;
             String id=skill.id();
             boolean projectile=skill.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.PROJECTILE);
             boolean projectionFormation=id.equals("weapon_projection_authority");

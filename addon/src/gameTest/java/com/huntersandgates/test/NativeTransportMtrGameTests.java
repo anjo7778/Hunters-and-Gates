@@ -77,6 +77,7 @@ public final class NativeTransportMtrGameTests {
                 var generate=new DepotOperationByIds();generate.addDepotId(depotId);MTR.sendMessageC2S(OperationProcessor.GENERATE_BY_DEPOT_IDS,level.getServer(),level,generate,null,null);stage[0]=1;
             },UpdateDataResponse.class);
         },UpdateDataResponse.class);
+        var routeObservation=mode==TransportMode.AIRPLANE?new AirplaneRouteObservation(level,simulator):null;
         helper.onEachTick(()->{
             ticks[0]++;var depot=simulator.depotIdMap.get(depotId);
             if(stage[0]==1&&depot!=null&&depot.getLastGeneratedStatus().toString().equals("SUCCESSFUL")&&!depot.getPath().isEmpty()){
@@ -88,8 +89,11 @@ public final class NativeTransportMtrGameTests {
                 // the actual final platform. Use the existing production
                 // arrival observer, which also requires stopped motion and
                 // the exact completed path, stop index and platform geometry.
-                if(NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(lastPlatform[0])))reached[0]=true;
-                if(reached[0]&&NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(firstPlatform[0])))returned[0]=true;
+                boolean atDestination=NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(lastPlatform[0]));
+                if(atDestination)reached[0]=true;
+                boolean atOrigin=reached[0]&&NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(firstPlatform[0]));
+                if(atOrigin)returned[0]=true;
+                if(routeObservation!=null)routeObservation.observe(vehicle,head,ticks[0],firstPlatform[0],lastPlatform[0],atDestination,atOrigin,reached[0],returned[0]);
                 if(head!=null&&head.position().y()>380)airborne[0]=true;
                 if(head!=null&&vehicle.getIsOnRoute()){min[0]=Math.min(min[0],head.position().x());max[0]=Math.max(max[0],head.position().x());}
             });
@@ -100,13 +104,107 @@ public final class NativeTransportMtrGameTests {
                     try{verifyPacketAuthorityAndNativeDiskReopen(helper,simulator,depot,key,s1,s2);}
                     catch(Exception failure){throw new RuntimeException(failure);}
                 }
+                if(routeObservation!=null)routeObservation.finish("original_success",ticks[0],stage[0],departed[0],reached[0],returned[0],airborne[0]);
                 helper.succeed();
             }
             // The boat's 576m native path at 30km/h plus three ten-second
             // platform dwells already exceeds the former 87.5-second window.
             // Preserve the actual timetable and observe the complete return.
+            if(routeObservation!=null&&ticks[0]==6900)routeObservation.finish("original_return_deadline",ticks[0],stage[0],departed[0],reached[0],returned[0],airborne[0]);
             if(ticks[0]==(mode==TransportMode.AIRPLANE?6900:3900))helper.fail("Native "+mode+" did not traverse path: stage="+stage[0]+", depot="+(depot==null?"absent":depot.getLastGeneratedStatus()+"/"+depot.getPath().size()+"/sidings"+depot.savedRails.size())+", progress="+min[0]+".."+max[0]+", destination="+reached[0]+", returned="+returned[0]+", airborne="+airborne[0]);
         });
+    }
+    /** Bounded read-only AIRPLANE observation. Uses the original head and arrival results;
+     * never calls a simulation, path-cache, serialization or arrival operation again. */
+    private static final class AirplaneRouteObservation {
+        private static final int MAX_SAMPLES=64,MAX_PATHS=4,MAX_PATH_SEGMENTS=48,MAX_BYTES=64*1024;
+        private static final String[] VEHICLE_FIELDS={"speed","railProgress","elapsedDwellTime","nextStoppingIndexAto",
+                "nextStoppingIndexManual","departureIndex","sidingDepartureTime","stoppingCooldown","doorCooldown",
+                "lastMovementMillis","deviation","deviationSpeedAdjustment"};
+        final net.minecraft.server.level.ServerLevel level;final org.mtr.core.simulation.Simulator simulator;
+        final long startedMillis,startedTick;final List<Map<String,Object>> samples=new ArrayList<>();
+        final Map<String,Object> paths=new LinkedHashMap<>();final Map<String,java.lang.reflect.Field> fields=new HashMap<>();
+        String previousKey="";int observations,droppedSamples,errors,omittedPaths;boolean finished;
+        AirplaneRouteObservation(net.minecraft.server.level.ServerLevel level,org.mtr.core.simulation.Simulator simulator){
+            this.level=level;this.simulator=simulator;startedMillis=simulator.getCurrentMillis();startedTick=level.getGameTime();
+        }
+        void observe(Vehicle vehicle,Vehicle.PositionAndTiltAngle head,int tick,long origin,long destination,
+                boolean atDestination,boolean atOrigin,boolean reached,boolean returned){
+            if(finished)return;observations++;
+            try{
+                var extra=vehicle.vehicleExtraData;
+                String key=vehicle.getId()+":"+vehicle.getIsOnRoute()+":"+vehicle.isMoving()+":"+extra.getStopIndex()+":"
+                        +extra.getDoorMultiplier()+":"+extra.getPreviousPlatformId()+":"+extra.getThisPlatformId()+":"
+                        +extra.getNextPlatformId()+":"+reached+":"+returned;
+                if(key.equals(previousKey)&&tick%200!=0&&tick!=6900)return;
+                previousKey=key;
+                String identity=Long.toString(vehicle.getId());
+                if(!paths.containsKey(identity)){
+                    if(paths.size()<MAX_PATHS){
+                        var segments=new ArrayList<Map<String,Object>>();
+                        for(int i=0;i<Math.min(MAX_PATH_SEGMENTS,extra.immutablePath.size());i++){
+                            var p=extra.immutablePath.get(i);var segment=new LinkedHashMap<String,Object>();
+                            segment.put("index",i);segment.put("saved_rail_id",Long.toString(p.getSavedRailBaseId()));
+                            segment.put("start_distance",p.getStartDistance());segment.put("end_distance",p.getEndDistance());
+                            segment.put("dwell_millis",p.getDwellTime());segment.put("stop_index",p.getStopIndex());
+                            segment.put("ordered_position_1",position(p.getOrderedPosition1()));segment.put("ordered_position_2",position(p.getOrderedPosition2()));
+                            segments.add(segment);
+                        }
+                        paths.put(identity,Map.of("native_path_size",extra.immutablePath.size(),"segments",segments,
+                                "omitted_segments",Math.max(0,extra.immutablePath.size()-MAX_PATH_SEGMENTS)));
+                    }else omittedPaths++;
+                }
+                var row=new LinkedHashMap<String,Object>();row.put("fixture_tick",tick);row.put("game_tick",level.getGameTime());
+                row.put("day_time",level.getDayTime());row.put("native_millis",simulator.getCurrentMillis());row.put("vehicle",identity);
+                row.put("origin_platform",Long.toString(origin));row.put("destination_platform",Long.toString(destination));
+                row.put("on_route",vehicle.getIsOnRoute());row.put("moving",vehicle.isMoving());row.put("reversed",vehicle.getReversed());
+                row.put("original_destination_match",atDestination);row.put("original_origin_match",atOrigin);
+                row.put("destination_seen",reached);row.put("origin_return_seen",returned);
+                row.put("head",head==null?null:List.of(head.position().x(),head.position().y(),head.position().z()));
+                row.put("door_multiplier",extra.getDoorMultiplier());row.put("stopping_point",extra.getStoppingPoint());row.put("stop_index",extra.getStopIndex());
+                row.put("previous_platform",Long.toString(extra.getPreviousPlatformId()));row.put("this_platform",Long.toString(extra.getThisPlatformId()));row.put("next_platform",Long.toString(extra.getNextPlatformId()));
+                row.put("previous_route",Long.toString(extra.getPreviousRouteId()));row.put("this_route",Long.toString(extra.getThisRouteId()));row.put("next_route",Long.toString(extra.getNextRouteId()));
+                row.put("speed_target",extra.getSpeedTarget());row.put("power_level",extra.getPowerLevel());
+                var raw=new LinkedHashMap<String,Object>();for(String name:VEHICLE_FIELDS)raw.put(name,field(vehicle,name));row.put("native_scalar_fields",raw);
+                if(samples.size()==MAX_SAMPLES){samples.removeFirst();droppedSamples++;}samples.add(row);
+            }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){errors++;}
+        }
+        Object field(Vehicle vehicle,String name)throws ReflectiveOperationException{
+            var field=fields.get(name);
+            if(field==null){
+                Class<?> type=Vehicle.class;
+                while(type!=null){try{field=type.getDeclaredField(name);break;}catch(NoSuchFieldException missing){type=type.getSuperclass();}}
+                if(field==null)throw new NoSuchFieldException(name);field.setAccessible(true);fields.put(name,field);
+            }
+            return field.get(vehicle);
+        }
+        void finish(String outcome,int tick,int stage,boolean departed,boolean reached,boolean returned,boolean airborne){
+            if(finished)return;finished=true;
+            try{
+                var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("kind","original_native_airplane_route_observation");
+                result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("outcome",outcome);
+                result.put("scope","Original native AIRPLANE route; immutable path/scalar reads and already-invoked arrival predicates only. No deadline or acceptance change.");
+                result.put("fixture_tick",tick);result.put("stage",stage);result.put("departed",departed);result.put("destination_seen",reached);
+                result.put("origin_return_seen",returned);result.put("airborne",airborne);result.put("original_return_bound_ticks",6900);
+                result.put("start_native_millis",startedMillis);result.put("end_native_millis",simulator.getCurrentMillis());
+                result.put("start_game_tick",startedTick);result.put("end_game_tick",level.getGameTime());result.put("observations",observations);
+                result.put("sample_limit",MAX_SAMPLES);result.put("observer_errors",errors);result.put("omitted_vehicle_paths",omittedPaths);
+                result.put("paths",paths);result.put("samples",samples);result.put("dropped_samples",droppedSamples);
+                byte[] bytes=encode(result);
+                while(bytes.length>MAX_BYTES&&!samples.isEmpty()){
+                    samples.removeFirst();droppedSamples++;result.put("dropped_samples",droppedSamples);bytes=encode(result);
+                }
+                if(bytes.length>MAX_BYTES){unavailable("byte_limit");return;}
+                var directory=java.nio.file.Path.of("").toAbsolutePath().normalize().getFileName().toString();
+                var path=java.nio.file.Path.of("..","modern-native-evidence",directory+"-airplane-route-observation.json");
+                java.nio.file.Files.createDirectories(path.getParent());java.nio.file.Files.write(path,bytes);
+                System.getLogger(NativeTransportMtrGameTests.class.getName()).log(System.Logger.Level.WARNING,
+                        "HG_NATIVE_AIRPLANE_ROUTE_OBSERVATION "+new String(bytes,java.nio.charset.StandardCharsets.UTF_8).trim());
+            }catch(java.io.IOException|RuntimeException|LinkageError failure){unavailable(failure.getClass().getSimpleName());}
+        }
+        static byte[] encode(Map<String,Object> value){return (new com.google.gson.Gson().toJson(value)+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8);}
+        static List<Long> position(Position p){return List.of(p.getX(),p.getY(),p.getZ());}
+        static void unavailable(String reason){System.getLogger(NativeTransportMtrGameTests.class.getName()).log(System.Logger.Level.WARNING,"HG_NATIVE_AIRPLANE_ROUTE_OBSERVATION_UNAVAILABLE "+reason);}
     }
     @SuppressWarnings("unchecked")
     private static void verifyPacketAuthorityAndNativeDiskReopen(GameTestHelper helper,org.mtr.core.simulation.Simulator simulator,Depot depot,String key,Position s1,Position s2)throws Exception{

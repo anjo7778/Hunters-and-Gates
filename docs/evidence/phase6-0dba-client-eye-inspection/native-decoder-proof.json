@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "kind": "static_client_decoder_source_and_embedding_proof",
+  "decoder": {
+    "size_bytes": 25271,
+    "sha256": "fd3ddafbf6211389979ea56fbbe998e63de5bb4609ba294105c6d5e9117090e1",
+    "git_blob": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+  },
+  "reader": {
+    "size_bytes": 27035,
+    "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+    "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+  },
+  "workflow": {
+    "size_bytes": 34962,
+    "sha256": "b7a96d3b1f2473991c5b63e6a7451ceb0801622428ab1112efd635634d17ad21",
+    "git_blob": "7e005cf8a1150b66237621c0684d0b9e4cb175da"
+  },
+  "unfilled_spec": {
+    "size_bytes": 1481,
+    "sha256": "49f2b10ef679dc981586b596d9594d30094e03eca8bbd80b3b44ba3592be5d93",
+    "git_blob": "7a5d00b99d1ac04ff422ca3ccbe6312e04ddc460"
+  },
+  "gzip32_wrapper": {
+    "size_bytes": 4394,
+    "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+    "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+  },
+  "pinned_pako": {
+    "size_bytes": 111926,
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "utility_git_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+  "checks": {
+    "fixed_spec_exact": true,
+    "workflow_spec_exact": true,
+    "embedded_python_exact": true,
+    "embedded_first_line": 48,
+    "embedded_last_line": 475,
+    "canonical_source_leaf_and_size_match": true,
+    "canonical_count": 5,
+    "current_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "used_utility_methods": [
+      "decodeBase64Strict",
+      "decodeUtf8Strict",
+      "encodeUtf8Strict",
+      "identityBytes",
+      "strictJson"
+    ],
+    "old_rail_parser_called": false,
+    "pako_source_ascii": true,
+    "gzip32_and_compressed_caps_exact": true,
+    "shared_producer_functions_identical": 12
+  },
+  "sources": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "current_tree_match": true
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "current_tree_match": true
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "current_tree_match": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "bytes": 447762,
+      "sha256": "431ac3f653ce0fa0cf4ee2cdfec95c0f4068ac53eb13a6ee7cfefef6170216c1",
+      "git_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391",
+      "current_tree_match": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "bytes": 37136,
+      "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd",
+      "current_tree_match": true
+    }
+  ],
+  "shared_producer_functions": [
+    {
+      "name": "unique",
+      "size_bytes": 166,
+      "sha256": "5f6bcffe442ea1594f2df4aeb6c9877725f77f7264416aca498413eaea7e0738",
+      "git_blob": "01c0bdf8b83566be4cd5895fab1e7f60af3244d9",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "invalid_constant",
+      "size_bytes": 77,
+      "sha256": "46a3affde64d30f966b26bde678bda20f25e29d7be032368d474fe4e927b8a51",
+      "git_blob": "c5340576eb1465ba3c38f30d0a68a7f6fe51c482",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "decode",
+      "size_bytes": 102,
+      "sha256": "4535dd0e46ef9eff08312af779bd3289096013d9f73abcb6f039337f22477bb8",
+      "git_blob": "bb3a74265a52dd85503f76e4fa0b1db849b85820",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "identity",
+      "size_bytes": 191,
+      "sha256": "50767022e0d786d3317a3b0f84de8850cce6b3ad562d78a28526157805a2f8f5",
+      "git_blob": "b3e4f102f2b58ecd94cf72da107927b00c02f5b9",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "read_bounded",
+      "size_bytes": 289,
+      "sha256": "574d5fe7030c7aff69d82cee35b19843936ae8f8b603582b764d76807f27ab04",
+      "git_blob": "fc892f0b2682205dbf5a9a23bdea280077064c1f",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "api",
+      "size_bytes": 515,
+      "sha256": "1f4a8e00a04587cf5a794d2aed2581c83d7f692fc3ae9a87e6da967df48c9693",
+      "git_blob": "e9ec43a3cfa6816335a990a018b292e869031709",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "git",
+      "size_bytes": 159,
+      "sha256": "3051d68ca19110fc4fe0e858b9b85c14aeccd55f7323ad393459869be5e49a36",
+      "git_blob": "81911b8f8e6f0f9ca041daeaa0a4274977d20646",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "source_proof",
+      "size_bytes": 635,
+      "sha256": "de91423fd5171663332144a76aa6826cfa19507eb703a4df12748388f86a49a3",
+      "git_blob": "314bb2bd212822c5526f1c7a6bcd0344604fd514",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "download_original",
+      "size_bytes": 2130,
+      "sha256": "d63ee669d193f78d818da271680f90e4771dac9ba1347674e919d6ae7c225299",
+      "git_blob": "101c99ba9ad7c0fed3fc0fbb398fd49640b57c34",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "inspect_zip",
+      "size_bytes": 1977,
+      "sha256": "b0706d711d14d01692f90ac178f9bcbf82c4c330cf6b79e6b3f362c257c86fbb",
+      "git_blob": "ef8673d538661d85aa03017ecfdfc4bd28cf3aba",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "check_originals",
+      "size_bytes": 303,
+      "sha256": "33d317e9b6023ee9bdb7e26651010f405461806e94acb97dbb03acd17f0a5919",
+      "git_blob": "bf6811977be43843a11de6ac2443b46e9fa7ac4d",
+      "byte_identical_to_ferry_reader": true
+    },
+    {
+      "name": "export_frames",
+      "size_bytes": 1154,
+      "sha256": "25bb0fc5726e9d0a9f6ad1b51aac06f99ff6235733f47548a47e49e80ee81973",
+      "git_blob": "1cdf8055b753453aab4266c69a48ec82f1f38cde",
+      "byte_identical_to_ferry_reader": true
+    }
+  ],
+  "failure_capture_source": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+    "git_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391",
+    "first_line": 5538,
+    "last_line": 5554,
+    "literal": "    private void fail(Throwable error) {\n        if (finished) return;\n        finished = true;\n        try {\n            Files.createDirectories(output);\n            try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {\n                image.writeToFile(output.resolve(\"failure-frame.png\"));\n            }\n        } catch (Throwable captureError) { LOG.warn(\"Cannot retain failed client framebuffer\", captureError); }\n        restoreLootCamera();\n        restoreArenaCamera();\n        NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);AppearancePanelProbe.cleanup(mc);ControlReviewProbe.cleanup(mc);\n        galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);\n        LOG.error(\"HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}\", current == null ? \"startup\" : current.name(), error);\n        report(\"failed\", error.toString());\n        mc.stop();\n    }",
+    "scope": "Original fail attempts main-render-target failure-frame before cleanup without a SHA/report membership write."
+  },
+  "limits": "Static byte/string/hash/source comparisons only. No decoder/producer/native execution, synthetic accepted-log test or original retrieval."
+}

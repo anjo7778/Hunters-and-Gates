@@ -1,0 +1,1783 @@
+{
+  "schema": 1,
+  "kind": "root_frozen_current_source_failure_evidence_checkpoint",
+  "frozen_at_utc": "2026-12-04 22:17:00 UTC",
+  "base_commit": "f79bddc9c071cef0e8860cbe19a0aafc13293b10",
+  "base_tree": "4c1faba80e3b4c42e010e9c94f9c94d5be63a705",
+  "preserve_base_leaves": 8085,
+  "mapped_bundle_leaves": 147,
+  "root_supplement_and_original_export_leaves": 68,
+  "pre_index_readme_additions": 215,
+  "metadata_snapshot": "81a17eccb5b573de64799aaf17c29b453b8a7533",
+  "current_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_qualified": false,
+  "root_custody_snapshot": "30ad6ffb19ad5809509a38a1652da7f08efa2737",
+  "current_original_custody_in_this_frozen_set": {
+    "requests_consumed": 16,
+    "complete_logs": 15,
+    "retrieval_failed_core": 1,
+    "scope": "Dated checkpoint input set only; later modern29 and future outcomes are excluded from these frozen bundles."
+  },
+  "ferry_original_recovery": {
+    "source": "8e8f85b70483f6cbcb82f35b5832d3d285e5683f",
+    "original_full_helper_log": "02aad46a6bd8daea45181a075fceb68caefaf2c2",
+    "visual": "40c8082a40c6b0d968ffa74e7c38ca17154d75c1",
+    "exports": [
+      {
+        "name": "inspection.json",
+        "bytes": 18221,
+        "sha256": "f1db3e7cd70bdd5a3ba3fdfac00bc5e7323e1dcecf5ef769097740f3d84dab6f",
+        "git_blob": "22764d7efb7ca0801cbba10d6f5f3d01dbc43427",
+        "encoding": "utf-8"
+      },
+      {
+        "name": "original-result.json",
+        "bytes": 70759,
+        "sha256": "38b2f7cd9e2f170e2579f244d65cc8cf63592da415ed82beca187f19800cab3d",
+        "git_blob": "42ac003118ce9f115fddff3c4e94696fe86488ef",
+        "encoding": "utf-8"
+      },
+      {
+        "name": "original-coastal_ferry_leg1_boarded.png",
+        "bytes": 43050,
+        "sha256": "e4522e132b93b788da9ae62fea62a2bead9b0272217490c1e27bce5518602150",
+        "git_blob": "059876df338670d962acf25984e5bd6ce4a88060",
+        "encoding": "base64"
+      },
+      {
+        "name": "original-creation.png",
+        "bytes": 97180,
+        "sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d",
+        "git_blob": "e16876d2ff07197a4cb33babb586cac791516d5f",
+        "encoding": "base64"
+      },
+      {
+        "name": "original-coastal_ferry_ticket.png",
+        "bytes": 100991,
+        "sha256": "b695568dbb45905d9f5703d9cfc71745441c6694d4350d259117ef313fd5f058",
+        "git_blob": "c761364fc7d0a8a8f9711e290d33407d70461228",
+        "encoding": "base64"
+      }
+    ]
+  },
+  "client_reader": {
+    "registration": "9ebf7ad2abdfa06b259379165f026bfdf7772115",
+    "run_id": 47433333659,
+    "job_id": 145392029623,
+    "state_at_last_metadata": "queued; original report not recovered in this checkpoint"
+  },
+  "failure_boundaries": [
+    "Ferry original authenticated boarding then image detail failure; exact recovered image is occluded; neither mesh identity nor corrected runtime is established here.",
+    "Rendered client original Eye prerequisite wait expired after120s; original report recovery pending.",
+    "Windows current native original reaches bossdeath and original-lair retention, then4000post-discovery bound with observed alive-target escrow refusal; target type/relationship unknown."
+  ],
+  "preservation": "Every existing evidence/source/workflow leaf remains exact; only docs/evidence additions. The inherited evidence-branch source must never be merged into integration.",
+  "tree_peer_and_cas": "Root must verify the actual complete new tree/sole parent and obtain an independent peer before fresh expected-SHA CAS; concrete proofs follow outside this self-referential tree.",
+  "supplements": [
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/status/current21-metadata.json",
+      "size_bytes": 4399,
+      "sha256": "f12faf62d1fe307bf0b8aaa6cdba94bdb8914a9096365b6dd170ad522290c22d",
+      "git_blob": "81a17eccb5b573de64799aaf17c29b453b8a7533"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/custody/current-ledger.json",
+      "size_bytes": 13833,
+      "sha256": "b7391f63337a4f96e985076315e1b6dc9a1d2556e24b253cd2c3275cff0b367e",
+      "git_blob": "30ad6ffb19ad5809509a38a1652da7f08efa2737"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/custody/native-owner-ledger.json",
+      "size_bytes": 13564,
+      "sha256": "15398a457c5302e2dc55305e33352dd238621ee87f74cf7bdfe54c4357f46eee",
+      "git_blob": "3aae83c1dcaf132ea890b02580a4f5d756ee5ebe"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/custody/ci-owner-ledger.json",
+      "size_bytes": 12881,
+      "sha256": "13508012a5af3e7c1bf21831cdd98164a3ad2230446f722fd592cff0e7b2c117",
+      "git_blob": "f1f87a472515caa4c2767e664c74c40b9e2d3794"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/custody/client-owner-ledger.json",
+      "size_bytes": 3093,
+      "sha256": "5043fcaf35ffc4fc2636fd1c82adde523664263f7ee8b4a7307f769ace269099",
+      "git_blob": "90112292f84482e5cfff07a5de45b92d9f5542fe"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/custody/native-lane-outcomes.json",
+      "size_bytes": 6740,
+      "sha256": "10613607cd6e4f15441e84486f320c4d1ccac8b887f45f32716019ee70121929",
+      "git_blob": "745048657f8b59c1d7b78ba6f58f20b24444c12c"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/initial-three-logs.json",
+      "size_bytes": 5716,
+      "sha256": "162bfea815914a81aea063c871aaf0138d0aa19a40b44c013cf109a823efe687",
+      "git_blob": "8b5fb4aa1057e6125926bdcf2b02648a96739e35"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/compatibility.json",
+      "size_bytes": 5288,
+      "sha256": "96b5c72892c15418e53db42e1d1fed99f8c2d92ca743302cb54fd3554d2a4391",
+      "git_blob": "ee290db76b24fb90a3895eb828f4faa8d49c4adb"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/staff.json",
+      "size_bytes": 4527,
+      "sha256": "89a50a6c356098efef3c83bb4ef87137222f746ada1867f0aa4112480de0306b",
+      "git_blob": "fa6c476b5be0d629ffc5280cac077b17b0503ddf"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/ferry-original-log.json",
+      "size_bytes": 3073,
+      "sha256": "31b0489cdda7c6c4f4150c6dff0991884be677503de7dc11469cca03dfc4180f",
+      "git_blob": "adb0e59f334b8b65512aee407ea91371690d5b43"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/client-original-log.json",
+      "size_bytes": 3630,
+      "sha256": "3aebd52ea59373fae5ec64f395cbe8232515ca87313fd8a63d1bd4705a8de161",
+      "git_blob": "f4170a4bb8ceaeaa9d06fa848e7bc85de6d30335"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/city-order-originals.json",
+      "size_bytes": 3405,
+      "sha256": "a6f971da471c2a5e65f6fc1c516472812d8cb920481f1c9ee3d7ce82a53d027a",
+      "git_blob": "0153e0277f522b2d11e7c50bcbdce86b73cbace1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/six-later-originals.json",
+      "size_bytes": 5292,
+      "sha256": "5f7558b4e5b0791420853e200ab017085cac3cc9af7d3c609958bd64221b7aba",
+      "git_blob": "f0441ddd655443341013e63c4a315edfb43a174a"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/windows/target-identity-gap.json",
+      "size_bytes": 14313,
+      "sha256": "e32e85089cd31e4cd13b347b919a8463bf950e4fa13ffa75bf6f5badfa5f9f5d",
+      "git_blob": "587aad6b1fc6930cbe953bd1b85721c0c71a6624"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/windows/existing-evidence-peer.json",
+      "size_bytes": 4614,
+      "sha256": "518bb5e9cc3e31ccf0ef853c85f308fc58dc726d790d3c805eae03be9d87ee2e",
+      "git_blob": "5761c102e00fa2e1e57ce9eb44bc1dd5cf816662"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/windows/existing-evidence-proof.json",
+      "size_bytes": 48049,
+      "sha256": "ac8a30378da39485e3287cda2d6cf72de44d4095a48429e5989326773c373ae5",
+      "git_blob": "cdd05988fd21e7a9c32f9d842587adc66fb56d32"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/core/retrieval-failure.json",
+      "size_bytes": 210,
+      "sha256": "94706eab5bc599a6309f59bd5b1923c166c13dc39ca3a08038dbaf0b15c51b01",
+      "git_blob": "c701e3d00536096d456f8b2730f755914e32ebeb"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/core/retrieval-receipt.json",
+      "size_bytes": 5636,
+      "sha256": "4e797b61eaa4159e5d8de6744e0380965547b836ce21daa6e8a72e2bd521755c",
+      "git_blob": "a2a4b54ada9172c68353e1a0477c74a2c0b99679"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/core/terminal-metadata.json",
+      "size_bytes": 42820,
+      "sha256": "e08e3a708d3fd2ee8688069caef2b8de113da858750d35b20ea1985cc0622fd2",
+      "git_blob": "68036ae7507ece7d3f6d82d0df02e17418adb9cf"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/core/single-request-intent.json",
+      "size_bytes": 1173,
+      "sha256": "543e03a213402094b4147c813dc8de77be1a6a7da07dcb84144b55cc94baf58f",
+      "git_blob": "c1f4ca107a47ddc909dc5701810639c91609bb02"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/core/consumed-ledger.json",
+      "size_bytes": 9398,
+      "sha256": "5bf5db8558d21fc49df0789a9d2c439caabcc2160abc569d1c212e87d4c7e4db",
+      "git_blob": "5a3bdac92a7ff57da18dfb752b8921f682c14bd3"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/ready-spec.json",
+      "size_bytes": 1546,
+      "sha256": "a50b280828a950776dd9160aff456b90f917f1a81e870a59b07967a6ea0cc024",
+      "git_blob": "97bf0ec71ed93fefa403112c44594f5191148a2e"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/ready-workflow.yml",
+      "size_bytes": 32015,
+      "sha256": "82680ca534beb95e53d6203a0e49d2fb57ccbf06efad779fd508db0a1965c2d8",
+      "git_blob": "01c5fb3b0ad2d1b079fbcbe083056ba9f4d6571d"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/full-tree-plan.json",
+      "size_bytes": 1408172,
+      "sha256": "9809910df186e43c695626dafea371fa5d856b3344c4ea036023c2769cf41ac5",
+      "git_blob": "793bd892433a9e19a0be18da20f57d6c03fc76a7"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/root-tree-proof.json",
+      "size_bytes": 881,
+      "sha256": "c849e8f9066bcf7873ed8f9aa5f255f8b9d4df1e4d6e1eceabe9df26a6a8c795",
+      "git_blob": "3051c8b287d114c2ec3a6b98f546366eb24f0895"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/tree-peer.json",
+      "size_bytes": 2037,
+      "sha256": "ca8d7dbdab0e7b09c3e937c7390fac7454502ffac8d4f316bebc98db2c689ddf",
+      "git_blob": "fc4e6b30ae00409dc50759ee1384a380c746659d"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/tree-peer-proof.json",
+      "size_bytes": 4780,
+      "sha256": "20227e2da0bfb8bbe5076c66e09c191f118639fc8c13f9417fca834a2c219cdf",
+      "git_blob": "6e9c68a9e5d4521b43661a922d24901a3ebb456f"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/launch-intent.json",
+      "size_bytes": 1779,
+      "sha256": "694fcae628ad1e84d2d8ad7b54db02678711b6b544227cc4e5c757f60c565c84",
+      "git_blob": "5977ced944a5f861cb5078a85d8a01afe0b16e65"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/launch-readback.json",
+      "size_bytes": 965,
+      "sha256": "fd576266a0bc288c77c94db04068a225088d94089d94c109fbf4a88e7730bc60",
+      "git_blob": "b07dc430fa899ac1dca03218fcb3aec12ccbf3dd"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/run-registration.json",
+      "size_bytes": 1182,
+      "sha256": "09e8ca17fc855f8af040a3ab70df5a69f461e67abb6c126a34ab4b1b9e9dfc44",
+      "git_blob": "f7bef3f1311b17f26b090978eca47abf16f1ebf7"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/terminal-metadata.json",
+      "size_bytes": 16768,
+      "sha256": "86bf34fd56b2b401929a7c781a914093a13b0efb7fcb369db957551f46c205b7",
+      "git_blob": "37afa98bc8e051197a754b51f3f7403f51ab961e"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/original-log-request-intent.json",
+      "size_bytes": 514,
+      "sha256": "e8ed758fb68701eb8042f3464c8b562513c74948aef8cd33f9f5e8895c182042",
+      "git_blob": "75d395ad39f84ce53d0f91b45eb28936ecf8ae5f"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/original-log-consumed-ledger.json",
+      "size_bytes": 10100,
+      "sha256": "77835051a1d7483ed2ab08c8a5a4e2772a4694193b04815c3da635bed0f34be8",
+      "git_blob": "480eec51226dd17bae8101772424d429ef2b44db"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/original-job.log",
+      "size_bytes": 528070,
+      "sha256": "8a8177b0c47c5065c8d76e31b2d643fc14d6d0a8c43bc0a8665f64695e6399ad",
+      "git_blob": "02aad46a6bd8daea45181a075fceb68caefaf2c2"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/original-log-custody.json",
+      "size_bytes": 808,
+      "sha256": "629519a379e28ea38d56507b4b594a96572c60151a080cb60c20533fd9512846",
+      "git_blob": "0250488bdccecb55662640f95f1199428dd276eb"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/recovery-proof.json",
+      "size_bytes": 29589,
+      "sha256": "a00de9c7236664ffe38b3c6d50265aacf096d3ced8ceb216fbe2259d0d716061",
+      "git_blob": "8e8f85b70483f6cbcb82f35b5832d3d285e5683f"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/original-visual-review.json",
+      "size_bytes": 1946,
+      "sha256": "9313ff24a3f76b34f6e930a2b223957a9385d4c22a4220da3a115c918aca7908",
+      "git_blob": "40c8082a40c6b0d968ffa74e7c38ca17154d75c1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/custody-artifact-metadata.json",
+      "size_bytes": 1256,
+      "sha256": "d8a0594e3600a36b690663d81e3a33f7343e33ba3993ea8823302c5c035ba521",
+      "git_blob": "6ed5e33fc15e75066630e60f76c92b4becf4f5cd"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/ready-spec.json",
+      "size_bytes": 1480,
+      "sha256": "04395f7602416b33412cf11da26b09ecc47e7b11b5a7e7fff5c4f23747bb0fb0",
+      "git_blob": "7c44ee890df7f37e66666043185a0930474e6f09"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/ready-workflow.yml",
+      "size_bytes": 34961,
+      "sha256": "461eb662628d328e5c26e0540a3e7cd20774e536213257266454bdc5b0444a69",
+      "git_blob": "4d694bf83428f37c00bfcedebf3f8af7a54ca85e"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/root-fill-review.json",
+      "size_bytes": 10268,
+      "sha256": "38fd937b920293d94b44540a3063d90644bb508f048eb2f719fe67115783cd76",
+      "git_blob": "f74069b8eee398ca701aafb4f7134040dac1f299"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/full-tree-plan.json",
+      "size_bytes": 1639701,
+      "sha256": "2d18212e3d7dd87269a902c0fc5c3f855cca55ce9157d112575aec26de414a62",
+      "git_blob": "4264b8407ad21cc275db5eb2fc22e07c04167357"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/root-tree-proof.json",
+      "size_bytes": 830,
+      "sha256": "0c2089af5af7a699966cb21ea694bb6917e30430a2f18ce14cead310d8b0b5de",
+      "git_blob": "d50369767a37c01ac55aec612682a8eeba0e1b54"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/tree-peer.json",
+      "size_bytes": 3939,
+      "sha256": "eb96574923e34485b356f5434de32dfa8983129f8b5d287697218dea465b019a",
+      "git_blob": "cc691ddafe056b48a32cf6704a4cff3d19811a5a"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/tree-peer-proof.json",
+      "size_bytes": 5029,
+      "sha256": "5f3b8c9daaef7dce9fa7d4cbc1f06cd80cb4f400ac1ca70d26f8c5397d457c35",
+      "git_blob": "52e4f63ad9eb3028b42a77b5a8531bd2d6810262"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/launch-intent.json",
+      "size_bytes": 1886,
+      "sha256": "24502aa3cea6bc1926a0355c9dbf3bfca4112b74ef13f489b81bdc0ba4ec6fa2",
+      "git_blob": "dcb878d8bd17f80c98fc67b9c532073a44f5dbb1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/launch-readback.json",
+      "size_bytes": 1000,
+      "sha256": "b61711cd46512bbb078adb0a089953f46233ea04c519c47b65e7139dc260c9b2",
+      "git_blob": "16832c41b94b87e6e62e0291406cc9b65020b5d8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/run-registration.json",
+      "size_bytes": 1388,
+      "sha256": "4c70ed27950817c3fbf2c111ba127f405faafcff6b932053d81055c21af370ae",
+      "git_blob": "9ebf7ad2abdfa06b259379165f026bfdf7772115"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/pr206/body.md",
+      "size_bytes": 18570,
+      "sha256": "c1fcc89fbe7ac978f03e5d33011822465a25d1bac5233bda8099488d191270ae",
+      "git_blob": "7a0c5d24d80ae941b0f8c275dc912756ee713732"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/pr206/update-intent.json",
+      "size_bytes": 832,
+      "sha256": "7e8b69379a5a5cc8fa317909d555f9d4d47927398abbace5bfaf6d7663d2899b",
+      "git_blob": "1f69f2b92f3d59c7a9513d10716311f2dca27b87"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/pr206/update-readback.json",
+      "size_bytes": 597,
+      "sha256": "91851caa5053c5092d4561f2d93e285a64374564d6906987a3441c6f726ee2c1",
+      "git_blob": "3884c1247ccde00bc29e7e9177ce41d350021d93"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/closeout/action-map.json",
+      "size_bytes": 17277,
+      "sha256": "8c278f43da95b4f0b5670c7e6de35d8e6bbf9a16dcd17c53342d96ada7018348",
+      "git_blob": "49e23a4b862201289f82f0c70be5370472d18dad"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/plan.json",
+      "size_bytes": 1906142,
+      "sha256": "41ee2687ca40590502e0896f8e3078d2c108b88965551e24b4916b588770d039",
+      "git_blob": "0af107b3d6fe117ed2b96011bafb4571c9018fb3"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/root.json",
+      "size_bytes": 1416,
+      "sha256": "7104ddd0426ec59364de7b392c6dfd8fad0ea2707193ddba75dc4e0ec107fb8a",
+      "git_blob": "fa3cd7e69a8582e815ec54423d8a8431f61a304b"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/peer.json",
+      "size_bytes": 2133,
+      "sha256": "44f05b643941b769fd9fe26e840b49b1c99938c8d6de84995a393725706635f4",
+      "git_blob": "8f357c86331d191af506ff59e464ef814b695e48"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/peer-proof.json",
+      "size_bytes": 34059,
+      "sha256": "100ed1259e696f587235d3a427db69cf45b646de14a6a554c8e980b76fd9c85f",
+      "git_blob": "46c1589a7b03ba3fdf2e898967c001e05acf3d04"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/cas-intent.json",
+      "size_bytes": 897,
+      "sha256": "15162244d7f45574410bf225ef63143b8ed19ad1798da21e6eedddfcee064db5",
+      "git_blob": "0fb4457c7e630920c0914b9294eb233ff8b3eab4"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/cas-readback.json",
+      "size_bytes": 1094,
+      "sha256": "09a310100e1e1c10132067b300796b17434e4fccf8afac18d8fbd379c1858007",
+      "git_blob": "75fc6b005c34d009a0a26189f1aa2852d03f66fb"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/input-maps/checkpoint-map.json",
+      "size_bytes": 24916,
+      "sha256": "e9e23f527b0fbaf634cacfc7555b0ae337d1c83b1adabc8c571ce0dd43a5b04f",
+      "git_blob": "e77f8daceaa02f404d9cbacf3874c1b0bff70073"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/input-maps/restart-map.json",
+      "size_bytes": 2569,
+      "sha256": "f948187e50e3fca1f2ac0d4afe154a2eb830e535d7f8f386e048bdd86c42958f",
+      "git_blob": "81a28b8b984cf113413fc40416dd1920b00a742a"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/input-maps/disabled-history-map.json",
+      "size_bytes": 6197,
+      "sha256": "f383a434f3c48358e9da329f19abc717667c275e8e7f03f2abc21cb3db8a5452",
+      "git_blob": "924747e17ed062750db515946d3b5e30a39f7288"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/input-maps/preflight-windows-map.json",
+      "size_bytes": 1997,
+      "sha256": "6e77fd2be0fa6352c86aba04517c951fa7dde67041f000b21e88d14b62ddcf36",
+      "git_blob": "77ba158956608b85cb9b51f20cf7a0245a49f89b"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/input-maps/preflight-linux-map.json",
+      "size_bytes": 1750,
+      "sha256": "3ac55a113e0c1241a029c4dccf3a057a3b9dad8358de48a323d54e8f222d6df6",
+      "git_blob": "e1aa2ddf9b2bcbbd3b93d60dcec36791e5f79bf1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-originals/inspection.json",
+      "size_bytes": 18221,
+      "sha256": "f1db3e7cd70bdd5a3ba3fdfac00bc5e7323e1dcecf5ef769097740f3d84dab6f",
+      "git_blob": "22764d7efb7ca0801cbba10d6f5f3d01dbc43427",
+      "binary": false
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-originals/original-result.json",
+      "size_bytes": 70759,
+      "sha256": "38b2f7cd9e2f170e2579f244d65cc8cf63592da415ed82beca187f19800cab3d",
+      "git_blob": "42ac003118ce9f115fddff3c4e94696fe86488ef",
+      "binary": false
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-originals/original-coastal_ferry_leg1_boarded.png",
+      "size_bytes": 43050,
+      "sha256": "e4522e132b93b788da9ae62fea62a2bead9b0272217490c1e27bce5518602150",
+      "git_blob": "059876df338670d962acf25984e5bd6ce4a88060",
+      "binary": true
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-originals/original-creation.png",
+      "size_bytes": 97180,
+      "sha256": "0467ef35d4d33edd6a092e675938cbc79ebb2803a972ae275b82e0ec512d269d",
+      "git_blob": "e16876d2ff07197a4cb33babb586cac791516d5f",
+      "binary": true
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-originals/original-coastal_ferry_ticket.png",
+      "size_bytes": 100991,
+      "sha256": "b695568dbb45905d9f5703d9cfc71745441c6694d4350d259117ef313fd5f058",
+      "git_blob": "c761364fc7d0a8a8f9711e290d33407d70461228",
+      "binary": true
+    }
+  ],
+  "tree_elements_before_index_readme": [
+    {
+      "path": "docs/evidence/phase6-0dba-checkpoint-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa812420bf0db0e0b092cff268676e09b4f053c8"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-checkpoint-preparation/prepared-index.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b64b0f7bfbdfebc1b12c2e15bb36a6487df6b4bb"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b804f912e3fc1e023ac6fe49fa066a6354a57d32"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1af091e74308d0b8221c850dab7bb790ba43a01c"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/client-reader-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f21169e3aff3fcbb6cdfb0db9d5e791513da2a6"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/client-reader-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f103293c1e725ad9dcff1ff7b02795d1d110db8"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/decode-original-client-eye.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/decoder-static-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff7f91280dffaf38ecdec213e84ea3e7591d5c4f"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71a18e73d258649c0d9ec6ab0da2a4e19ba6dd1d"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/gzip32-decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/native-decoder-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1289f5597c099fc181f9af532df2993fb867db83"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/native-decoder-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3d534bd06729a5c7171b92b3ca22cd793565830"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/original-artifact-list-api.saved.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "687c8ed61a6ecc08057a8cd3a5d7b3a461262aa3"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/original-attempt-jobs-api.saved.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2eb006f2bdb1cfa185e36c45ff749ac5ff191325"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/original-client-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5597853b11712ffc4cccdc71862ef8c178314608"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/original-job-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3bbd44b13d7f5091515e1ca66530c8a6d825b6b"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/original-run-api.saved.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b81af36f86c23c6c14ab29f9958216aa06d77629"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/original-spec.ready-false.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a5d00b99d1ac04ff422ca3ccbe6312e04ddc460"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/pako-pinned.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "535e09dc3d1a12121b04c55f4a176da52512f377"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/source-closure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe509d47cb6f8e16ca38eaa580492ab92ab02f9a"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/strict-transport-utilities.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7852e040beff662ebf95dbcabb83d4003375c934"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-client-eye-inspection/workflow.ready-false.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e005cf8a1150b66237621c0684d0b9e4cb175da"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45b06484fe623de129bdb822dd865159c3bae10b"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c8b5b2fb929adb39ed3ecdbccc8017312d31b16"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/client-reader-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "125acec179bf639b17c00124fbcb0ef95c81bd18"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/client-reader-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e426a31aec416971dc7d21ad324093a349b7cfea"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/decode-original-ferry-frames.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25f87189bcedcedf9a296b382df525cc876de4d4"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/decoder-static-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d07fd1c72129109d903f43f4201f287cadcecf0f"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6d15db400e3bb6496c95947199f69e26b09ddc4"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/native-decoder-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5762e594ae16fbd53884fa0f9282257e5f74a697"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/native-decoder-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e1f873af6cbe64952f97b9d1a145a80eebbefca"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/original-artifact-list-api.saved.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3afbbd0dfe376c0c54ca95499157ba39adcd030e"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/original-attempt-jobs-api.saved.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be362bc5fa97fd95bc02400e508ae1b9696d58ca"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/original-job-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec307aee76adc2179276ecfe86a87226cad9b6b9"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/original-run-api.saved.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b81af36f86c23c6c14ab29f9958216aa06d77629"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/original-spec.ready-false.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f88bbc823b9049bd9266dc0bac0c33373d7b74f4"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d1d36a0711d5244f954888486101a5fad174cc6"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/strict-transport-utilities.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7852e040beff662ebf95dbcabb83d4003375c934"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-ferry-frame-inspection/workflow.ready-false.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b44be9d0c19df4b2afbf38813fdd63df7f6f675"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-prerequisite-0dba-static/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ab8ac38bb0b09075b237d71f6b78d03416d10e1"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-prerequisite-0dba-static/literal-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4039a31bedf49e6ba1a017276144f79b1a435e7d"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-case-inventory/case-inventory-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b3d78cfde90b1a86ed019aca764aa0d6bb53e60"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-case-inventory/case-inventory-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7521ca40637a712a39c445e92af42ebcb1deec5"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-case-inventory/selected-literal-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff91ffefdd69995d15292f0f5e1a7229e1adb4a6"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/full-tree-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4264b8407ad21cc275db5eb2fc22e07c04167357"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/launch-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcb878d8bd17f80c98fc67b9c532073a44f5dbb1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/launch-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16832c41b94b87e6e62e0291406cc9b65020b5d8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/ready-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c44ee890df7f37e66666043185a0930474e6f09"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/ready-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d694bf83428f37c00bfcedebf3f8af7a54ca85e"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/root-fill-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f74069b8eee398ca701aafb4f7134040dac1f299"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/root-tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d50369767a37c01ac55aec612682a8eeba0e1b54"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/run-registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ebf7ad2abdfa06b259379165f026bfdf7772115"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/tree-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52e4f63ad9eb3028b42a77b5a8531bd2d6810262"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/client-reader/tree-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc691ddafe056b48a32cf6704a4cff3d19811a5a"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/closeout/action-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49e23a4b862201289f82f0c70be5370472d18dad"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/core/consumed-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a3bdac92a7ff57da18dfb752b8921f682c14bd3"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/core/retrieval-failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c701e3d00536096d456f8b2730f755914e32ebeb"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/core/retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2a4b54ada9172c68353e1a0477c74a2c0b99679"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/core/single-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1f4ca107a47ddc909dc5701810639c91609bb02"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/core/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68036ae7507ece7d3f6d82d0df02e17418adb9cf"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/custody/ci-owner-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1f87a472515caa4c2767e664c74c40b9e2d3794"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/custody/client-owner-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90112292f84482e5cfff07a5de45b92d9f5542fe"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/custody/current-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30ad6ffb19ad5809509a38a1652da7f08efa2737"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/custody/native-lane-outcomes.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "745048657f8b59c1d7b78ba6f58f20b24444c12c"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/custody/native-owner-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3aae83c1dcaf132ea890b02580a4f5d756ee5ebe"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-originals/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22764d7efb7ca0801cbba10d6f5f3d01dbc43427"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-originals/original-coastal_ferry_leg1_boarded.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "059876df338670d962acf25984e5bd6ce4a88060"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-originals/original-coastal_ferry_ticket.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c761364fc7d0a8a8f9711e290d33407d70461228"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-originals/original-creation.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e16876d2ff07197a4cb33babb586cac791516d5f"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-originals/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42ac003118ce9f115fddff3c4e94696fe86488ef"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/custody-artifact-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed5e33fc15e75066630e60f76c92b4becf4f5cd"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/full-tree-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "793bd892433a9e19a0be18da20f57d6c03fc76a7"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/launch-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5977ced944a5f861cb5078a85d8a01afe0b16e65"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/launch-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b07dc430fa899ac1dca03218fcb3aec12ccbf3dd"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02aad46a6bd8daea45181a075fceb68caefaf2c2"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/original-log-consumed-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "480eec51226dd17bae8101772424d429ef2b44db"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0250488bdccecb55662640f95f1199428dd276eb"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/original-log-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75d395ad39f84ce53d0f91b45eb28936ecf8ae5f"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/original-visual-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40c8082a40c6b0d968ffa74e7c38ca17154d75c1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/ready-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97bf0ec71ed93fefa403112c44594f5191148a2e"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/ready-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01c5fb3b0ad2d1b079fbcbe083056ba9f4d6571d"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/recovery-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e8f85b70483f6cbcb82f35b5832d3d285e5683f"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/root-tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3051c8b287d114c2ec3a6b98f546366eb24f0895"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/run-registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7bef3f1311b17f26b090978eca47abf16f1ebf7"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37afa98bc8e051197a754b51f3f7403f51ab961e"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/tree-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e9c68a9e5d4521b43661a922d24901a3ebb456f"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/ferry-reader/tree-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc4e6b30ae00409dc50759ee1384a380c746659d"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/input-maps/checkpoint-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e77f8daceaa02f404d9cbacf3874c1b0bff70073"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/input-maps/disabled-history-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "924747e17ed062750db515946d3b5e30a39f7288"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/input-maps/preflight-linux-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1aa2ddf9b2bcbbd3b93d60dcec36791e5f79bf1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/input-maps/preflight-windows-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77ba158956608b85cb9b51f20cf7a0245a49f89b"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/input-maps/restart-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81a28b8b984cf113413fc40416dd1920b00a742a"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/pr206/body.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a0c5d24d80ae941b0f8c275dc912756ee713732"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/pr206/update-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f69f2b92f3d59c7a9513d10716311f2dca27b87"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/pr206/update-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3884c1247ccde00bc29e7e9177ce41d350021d93"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/cas-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fb4457c7e630920c0914b9294eb233ff8b3eab4"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/cas-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75fc6b005c34d009a0a26189f1aa2852d03f66fb"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46c1589a7b03ba3fdf2e898967c001e05acf3d04"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f357c86331d191af506ff59e464ef814b695e48"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0af107b3d6fe117ed2b96011bafb4571c9018fb3"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/previous-checkpoint/root.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa3cd7e69a8582e815ec54423d8a8431f61a304b"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/city-order-originals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0153e0277f522b2d11e7c50bcbdce86b73cbace1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/client-original-log.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4170a4bb8ceaeaa9d06fa848e7bc85de6d30335"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/compatibility.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee290db76b24fb90a3895eb828f4faa8d49c4adb"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/ferry-original-log.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adb0e59f334b8b65512aee407ea91371690d5b43"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/initial-three-logs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b5fb4aa1057e6125926bdcf2b02648a96739e35"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/six-later-originals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0441ddd655443341013e63c4a315edfb43a174a"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/root-reviews/staff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa6c476b5be0d629ffc5280cac077b17b0503ddf"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/status/current21-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81a17eccb5b573de64799aaf17c29b453b8a7533"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/windows/existing-evidence-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5761c102e00fa2e1e57ce9eb44bc1dd5cf816662"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/windows/existing-evidence-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdd05988fd21e7a9c32f9d842587adc66fb56d32"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-failure-checkpoint/windows/target-identity-gap.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "587aad6b1fc6930cbe953bd1b85721c0c71a6624"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/literal-outcome-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b10cb3700ae820a793268933d21fb0862bc501c9"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd1debb162230c2e6dac6284f9b591ce603d02c1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/original-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "303dcff201a886636796143641531255019f0df0"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/original-retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be7531c89653274c5c66d905eed480dc36c733ef"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9789ec13cf3820c7ac56c8db305670dc8bbaec8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-order-23/literal-outcome-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80292edeb2169e673d278bb92603cfd803199c63"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-order-23/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac19d78005bfa79160ea6647d5baaa839c8635ca"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-order-23/original-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5a5efed148cb9c2da99979163233afeed2cfe6b"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-order-23/original-retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d01a0d774d4ff4d82cd141716dd33732dc7576ab"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-order-23/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf1d56d56af671785ede6d31d8034a7d203422b7"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-order-3/literal-outcome-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e16a53a395712214df75c9b9630b9ead7bf35234"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-order-3/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0fbe95e79621e59b5cc99cf8f7f59c167b3121c"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-order-3/original-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93038aca812a56aa4e61b3479650ab116f4df066"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-order-3/original-retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "002c8feb6e42d048254e6088306bb55bdd73e0cc"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-order-3/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e520ebcaef5aa37c3188a06e4231635113c3a823"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/literal-outcome-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8b2ac819faf65372f9ddbfbca40896e26be83d8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbb823df1e3fcf47f083a87aba678c0b9a6b8da8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/original-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0965f6afb2130b61196cf7f26d83f3bacee1821b"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/original-retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09a40352cdcb104479e48ec2f108245fd75fc272"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "912f457ddb7f9bb09b9176c2bbe099b6c3bb45ee"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/ledger-after-disabled-history.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1f87a472515caa4c2767e664c74c40b9e2d3794"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/ten-lane-ledger-after-city23.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8f10c6384e577a3236c4d94b1885c2a9eeb308c"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/ten-lane-ledger-after-city3.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53f515afc82e8ac7c2415afdb052558080acf6af"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/native/ownership.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "386e3e3571fb2f044744c4b8aed7b0f536b57f08"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/native/staff/consumed-owner-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a56500e16ff923dd929760362f8fa05ec60e4bee"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/native/staff/literal-evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfe929b5a1e1941df3d2a500d9f7cebaa8b730f3"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/native/staff/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d596c3d51b40b84991f34c5f49ebb074bdcc5fb1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/native/staff/retrieval-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed201c1d91f1d396e6db3bd2c3e6a941d9ea13c6"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/native/staff/retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67db4c4495da201cfd474fc58c5b8eb9a3948aed"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/native/staff/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c98fb6d7a5e83f90a36e8b2c962b41a536045d5"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-frame-0dba-static/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33f7f47f9965203815cdffa29abf093fba8832d4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-frame-0dba-static/literal-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e599da66607503fc11af253be959f124b160a118"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/compatibility/literal-outcome-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b2a9b9c9ba29096e0c8a5f3f59ac0a2971ccc11"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/compatibility/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6473823bbb21a883dcbb838f01c301b686162bd2"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/compatibility/retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8c573956f9d2f5f345cb7ab233aa9e674d09507"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/compatibility/single-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e443d06619d8c8109d0c4ccf2fe8727938c369ca"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/compatibility/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a953775be63f97ceaf0852c031915c1f2851ba4a"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/curios/literal-outcome-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b8336ea1aee88010e78b075ff95d042386aba90"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/curios/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9167e4d1236d2161ff7b39e2a0da21aab6c96304"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/curios/retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d910b800d096578151ffb60573f738483cf99dde"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/curios/single-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35d2eed74ee20a07d9b79ecb23cbdf4c11490cda"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/curios/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ce089c89de968b92dfbc41bf82f3a89c9b69589"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/currency/literal-outcome-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f9f16e5e4fe86db84e2e865dd96fc9dfd7303d8"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/currency/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9a87117774d2cccf88ee6e19d6d4b6e3fd248c6"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/currency/retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46ad1fa074b5cf4215beac93b93dec60b18e1a26"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/currency/single-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f870e528a5d4d26ae04dacb07c0dab120b0c2357"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/currency/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23120def6391a68a26d078b5bb923a98cb76fff2"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/delivery/literal-outcome-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eaa255f22770422cc8d9a5a21f27518bc8bf1c0b"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/delivery/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c18b9df7490c41d1b48238d36a38032dda08e08b"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/delivery/retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b76c5de774511ca2e275e56087483e44ea5a1d2"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/delivery/single-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc649a6f71ff5204f30691894b464113417fd366"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/delivery/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a72a73f0982785bba663f34d0f584248eb1de6a5"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/ten-lane-outcomes-after-compatibility.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be42433a0a75b2c466c6d0b4e502d0d1d189fcad"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/ci/ten-lane-outcomes.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f24693323544d36477264e2ade8397c62f2a81a"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/ferry/failure-source-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "721dd54b2747b9ee8ab8b8b8174f17917db14497"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/ferry/original-failure-excerpts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94c61331b53abc2431a6e3752c31300b034b4c6e"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/ferry/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d9bedd24093fc413d4a55292dfaa487b557c3d7"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/ferry/original-log-consumed-before-call.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00a0f31eee0b0f2e42e28a20b883f6d4de332c97"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/ferry/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec307aee76adc2179276ecfe86a87226cad9b6b9"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/ferry/original-log-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae18a78ff8ef969b0923fce0cf95303a79877ddf"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/ferry/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7ed395625fa249ce18247ca0be967c1fe2610b1"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/ferry/terminal-jobs-tool-response.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c23cc8575e7ff8e731334226f11910df7ddd708e"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/ferry/terminal-run-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b81af36f86c23c6c14ab29f9958216aa06d77629"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/partial-four-lane-log-ledger-after-client.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90112292f84482e5cfff07a5de45b92d9f5542fe"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/partial-four-lane-log-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "719df711a7f05159b056dc1162784d8e97798fb8"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/rendered-client/failure-source-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5597853b11712ffc4cccdc71862ef8c178314608"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/rendered-client/original-failure-excerpts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1225616f0f4dabdeb11feb0cbe97031e97a3e1a"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/rendered-client/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47a6bb66575887023466ba1d1e9a22ecb55636da"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/rendered-client/original-log-consumed-before-call.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "336cbbfbbe7c66bfae2034f677b36485d5be0b11"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/rendered-client/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3bbd44b13d7f5091515e1ca66530c8a6d825b6b"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/rendered-client/original-log-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1486b33e835348318cb94e506cbeec97b4c261e3"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/rendered-client/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5886c8f63ff4b765599c287f61def28037f99bcd"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/client/rendered-client/terminal-jobs-tool-response.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f3bb50b8eec7fdc196f573d6ed0f1979cec369b"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/owner-ledger-after-restarts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f71fcf241eadcd55d8d0ecca3f8c461a581dfd7"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/literal-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb46e9b9e751cf672dacf8def757cb3289ec351d"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44d533ddd9aaae6235cc4b6e247368c1ec5d3db1"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "500b49638c1094a7b74f480d2145d98d0d0f6af2"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/original-log-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57eabf3d831a485e9d863c7ed5d3dbfbd0590cf5"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/owner-consumed-before-request.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "331f9e5e6ad84794d4baafadb979ef47fb8283f6"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/owner-ledger-after-retrieval.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3aae83c1dcaf132ea890b02580a4f5d756ee5ebe"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/seven-lane-map-after-retrieval.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "745048657f8b59c1d7b78ba6f58f20b24444c12c"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "322edcdcc5087e270cee7cf7503e8013e4ba888d"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/literal-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afab052985f2deaa85682171bc046c8eb7bb28bf"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/observed-failure-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5ba0b23c70d19521024da61bf498d080682c55c"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c7da619aef8fa890acda33df12fc10732ef3b92"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/original-log-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b45cf4ef86a79c3687ef6211c4ad372af689a2e"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/owner-consumed-before-request.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "943eeebc6070a918c51d63330bf586d53b9de8bf"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/owner-ledger-after-retrieval.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b240e0c4841aec03cc6744557b0236a1662acc5"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/seven-lane-map-after-retrieval.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cccac075a525d237eb6404b99cce90a5b8b5633"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e506162196c097823effdb50e2f74fffb156342a"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-linux/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12d484aa7e73eff18d3110baeebd0cd83cd2d4a2"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-linux/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08c1cbfb576e959abdc5fb978db74d5d027ca3ac"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-linux/original-log-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d30bcbee465395500c589be6b8b5931bc5baed99"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-linux/original-log-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52b60bfd39168a858882657f40ddcb07f41ac650"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-linux/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45fe02999c56cb8f8dd381c1caca187fd7bb59c4"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-windows/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59c432c3364138b4d981162600a30540ff84e814"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-windows/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b79774f8f6ab24e7041033f1972b59ca00241d9e"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-windows/original-log-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97701880997284c0042827257ae03f33dd165902"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-windows/original-log-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9d2e951f348e4aa985c77e40a5ad9f43699ca86"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-windows/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b05cac463116498f193dcb601a95eb1519008e8"
+    },
+    {
+      "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/seven-lane-original-logs-after-restarts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fb16d5a57c54019afe8647b52a897555a85d64a"
+    }
+  ]
+}

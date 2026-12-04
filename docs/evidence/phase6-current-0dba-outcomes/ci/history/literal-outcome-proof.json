@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "literal_terminal_original_outcome_proof",
+  "lane": "history",
+  "source": {
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "actual_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "run_id": 47420134186,
+    "attempt": 1,
+    "job_id": 145346174982
+  },
+  "original_log": {
+    "size_bytes": 24498,
+    "sha256": "df6ab54f515c49e05fa3649802676178a121172b4d01be433ce3691f264e5350",
+    "git_blob": "fbb823df1e3fcf47f083a87aba678c0b9a6b8da8"
+  },
+  "retrieval_receipt_blob": "09a40352cdcb104479e48ec2f108245fd75fc272",
+  "ranges": [
+    {
+      "label": "Actual test-merge checkout",
+      "first_line": 144,
+      "last_line": 150,
+      "byte_start": 11021,
+      "byte_end_exclusive": 11536,
+      "identity": {
+        "size_bytes": 515,
+        "sha256": "30e645f3962f154446295fdb10a26b1da25aa5049198137583fc96b008118488",
+        "git_blob": "3d4fcb1fb87fcb9a1ace71ae272fdf857a4f5aa5"
+      },
+      "text": "2026-12-04T21:48:59.6521023Z Turn off this advice by setting config variable advice.detachedHead to false\n2026-12-04T21:48:59.6521406Z \n2026-12-04T21:48:59.6521793Z HEAD is now at d285f20 Merge 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\n2026-12-04T21:48:59.6640383Z ##[endgroup]\n2026-12-04T21:48:59.6644152Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T21:48:59.6672344Z d285f20293a1d60d08a8604749ab5467f4c59d6c\n2026-12-04T21:48:59.6683333Z ##[group]Removing auth\n"
+    },
+    {
+      "label": "Original independent-model compile and execution commands",
+      "first_line": 209,
+      "last_line": 245,
+      "byte_start": 17124,
+      "byte_end_exclusive": 20856,
+      "identity": {
+        "size_bytes": 3732,
+        "sha256": "047473ddc59c17808b65798f5023da1da39fd24f47b2e0e3a70f04137e04c063",
+        "git_blob": "ac872f85aa5a10e9cf71d1895ac280e26e4af671"
+      },
+      "text": "2026-12-04T21:49:00.0584596Z ##[group]Run set -euo pipefail\n2026-12-04T21:49:00.0585201Z \u001b[36;1mset -euo pipefail\u001b[0m\n2026-12-04T21:49:00.0585759Z \u001b[36;1msrc=addon/src/main/java/com/huntersandgates/history\u001b[0m\n2026-12-04T21:49:00.0586353Z \u001b[36;1mout=\"$(mktemp -d)\"\u001b[0m\n2026-12-04T21:49:00.0586784Z \u001b[36;1mjavac --release 21 -d \"$out\" \\\u001b[0m\n2026-12-04T21:49:00.0587633Z \u001b[36;1m  \"$src/WorldChronicle.java\" \"$src/ChronicleCodec.java\" \"$src/ChronicleBlockCodec.java\" \\\u001b[0m\n2026-12-04T21:49:00.0588833Z \u001b[36;1m  \"$src/HistoricalLegacy.java\" \"$src/HistoricalRelations.java\" \"$src/HistoricalArcs.java\" \\\u001b[0m\n2026-12-04T21:49:00.0589775Z \u001b[36;1m  tools/history-smoke/HistoryRulesSmoke.java\u001b[0m\n2026-12-04T21:49:00.0590357Z \u001b[36;1mjava -cp \"$out\" HistoryRulesSmoke\u001b[0m\n2026-12-04T21:49:00.0591341Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" \"$src/HistoryArchiveView.java\" tools/history-smoke/HistoryArchiveSmoke.java\u001b[0m\n2026-12-04T21:49:00.0592359Z \u001b[36;1mjava -cp \"$out\" HistoryArchiveSmoke\u001b[0m\n2026-12-04T21:49:00.0593180Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" tools/history-smoke/ChronicleBlockSmoke.java\u001b[0m\n2026-12-04T21:49:00.0594156Z \u001b[36;1mjava -cp \"$out\" ChronicleBlockSmoke\u001b[0m\n2026-12-04T21:49:00.0595787Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" tools/history-smoke/ChronicleCapacitySmoke.java\u001b[0m\n2026-12-04T21:49:00.0596693Z \u001b[36;1mjava -Xmx512m -cp \"$out\" ChronicleCapacitySmoke\u001b[0m\n2026-12-04T21:49:00.0597545Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" tools/history-smoke/ChronicleMigrationSmoke.java\u001b[0m\n2026-12-04T21:49:00.0598390Z \u001b[36;1mjava -cp \"$out\" ChronicleMigrationSmoke\u001b[0m\n2026-12-04T21:49:00.0599371Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" \"$src/StoryDefense.java\" tools/history-smoke/StoryDefenseSmoke.java\u001b[0m\n2026-12-04T21:49:00.0600308Z \u001b[36;1mjava -cp \"$out\" StoryDefenseSmoke\u001b[0m\n2026-12-04T21:49:00.0601560Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" \"$src/AwakeningHistorySource.java\" \"$src/GuildHistorySource.java\" tools/history-smoke/HistoryIntegrationSmoke.java\u001b[0m\n2026-12-04T21:49:00.0602877Z \u001b[36;1mjava -cp \"$out\" HistoryIntegrationSmoke\u001b[0m\n2026-12-04T21:49:00.0603647Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" tools/history-smoke/RegionalEraSmoke.java\u001b[0m\n2026-12-04T21:49:00.0604556Z \u001b[36;1mjava -cp \"$out\" RegionalEraSmoke\u001b[0m\n2026-12-04T21:49:00.0605595Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" \"$src/GuildPolitics.java\" \"$src/StoryObjectives.java\" tools/history-smoke/LastTwoSmoke.java\u001b[0m\n2026-12-04T21:49:00.0606675Z \u001b[36;1mjava -cp \"$out\" LastTwoSmoke\u001b[0m\n2026-12-04T21:49:00.0607607Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" \"$src/CityChronicleSource.java\" tools/history-smoke/CityChronicleSmoke.java\u001b[0m\n2026-12-04T21:49:00.0608612Z \u001b[36;1mjava -cp \"$out\" CityChronicleSmoke\u001b[0m\n2026-12-04T21:49:00.0609603Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" \"$src/HunterMemorialSource.java\" tools/history-smoke/HunterMemorialSmoke.java\u001b[0m\n2026-12-04T21:49:00.0610630Z \u001b[36;1mjava -cp \"$out\" HunterMemorialSmoke\u001b[0m\n2026-12-04T21:49:00.0611372Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" tools/history-smoke/CityWorkSmoke.java\u001b[0m\n2026-12-04T21:49:00.0612112Z \u001b[36;1mjava -cp \"$out\" CityWorkSmoke\u001b[0m\n2026-12-04T21:49:00.0612814Z \u001b[36;1mjavac --release 21 -cp \"$out\" -d \"$out\" tools/history-smoke/CityRescueSmoke.java\u001b[0m\n2026-12-04T21:49:00.0613564Z \u001b[36;1mjava -cp \"$out\" CityRescueSmoke\u001b[0m\n2026-12-04T21:49:00.0667651Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\n2026-12-04T21:49:00.0668215Z env:\n2026-12-04T21:49:00.0668712Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:49:00.0669570Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n"
+    },
+    {
+      "label": "All thirteen original passing smoke outputs",
+      "first_line": 248,
+      "last_line": 260,
+      "byte_start": 20946,
+      "byte_end_exclusive": 22635,
+      "identity": {
+        "size_bytes": 1689,
+        "sha256": "a30f9c41309c6f59f2e8c2a1cf62a74f2ab8306e716c7a3f8fbd5889c8abb9df",
+        "git_blob": "3c89509c85c52fe5fdf82e819e2f17d53c7996b4"
+      },
+      "text": "2026-12-04T21:49:04.3114628Z Phase 3.17 standalone chronology smoke passed\n2026-12-04T21:49:05.3504321Z History archive Java 21 smoke passed: paging, filters, refresh, bounds, provenance and stable order\n2026-12-04T21:49:06.2526174Z Chronicle block smoke passed: lossless bounded framing, deterministic compression and malformed-input rejection\n2026-12-04T21:49:07.9274781Z Expanded history smoke passed: 32768 archived, 1024 pending, 5166097 encoded bytes\n2026-12-04T21:49:08.8475568Z History migration smoke passed: flat schemas 1-4 to block schema 5\n2026-12-04T21:49:10.0282474Z Story defense smoke passed: eligibility boundary, private participation, replay, abandonment, reload and episode isolation\n2026-12-04T21:49:11.0751765Z History integration smoke passed: witnessed awakenings, private disclosure, committed succession, founding seed isolation\n2026-12-04T21:49:11.9472837Z Regional era smoke passed: institutional evidence, causal recovery, independent regions and reload\n2026-12-04T21:49:13.3447029Z Guild politics and contextual objective smoke passed: causal relations, replay, private field/investigation participation and save/reload\n2026-12-04T21:49:14.4654763Z City chronology smoke passed: native stage evidence, partial/full repairs, causal memorials and replay\n2026-12-04T21:49:15.5566933Z Hunter memorial smoke passed: archived death, regional/slot identity, private exclusions, replay and bounded scanning\n2026-12-04T21:49:16.5371269Z City work smoke passed: actual source kinds, explicit acceptance, no early credit, private replay and reload\n2026-12-04T21:49:17.5564973Z City rescue smoke passed: acceptance, exact ticket binding, arrival, abandonment and replay\n"
+    }
+  ],
+  "observed": {
+    "terminal_job": "success",
+    "source_identity": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "passing_output_lines": 13,
+    "expanded_history": {
+      "archived": 32768,
+      "pending": 1024,
+      "encoded_bytes": 5166097
+    },
+    "scope": "Independent JDK 21 history-model smoke programs. The literal Phase 3.17 label is historical program output, not a new Phase 6 native runtime claim."
+  },
+  "scope": [
+    "Literal source slices retain exact original UTF-8/BOM/newlines and original byte offsets; slice Git hashes are computed identities, not separate uploaded blobs.",
+    "Hosted compilation/model smoke results are separate from Minecraft/native gameplay and rendered evidence.",
+    "No artifact download, additional execution or overall source qualification."
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "kind": "read_only_post_qualification_release_activation_and_docs_action_map",
+  "state": "DEFERRED_UNEXECUTED",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "planned_qualification": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "binding": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+    "qualification_result": null
+  },
+  "source_inputs": {
+    "addon/gradle.properties": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+    ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+    "tools/publish_power_release.py": "593ef578c0d444dbd994600b6351d3a2efffde76",
+    ".github/workflows/compatibility.yml": "d60ee61124a1914326b87b836acc55a21f88d374",
+    ".github/workflows/delivery-smoke.yml": "124576414498e24cf13942f2387e35ca65e62f61",
+    "manifest.json": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+    "pack.lock.json": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+  },
+  "reuse": {
+    "activation_readiness": "391fe43ace0a16e964752b95665ca05de96c354b",
+    "readiness_source_binding": "8ef1714b8a436f2be2be3262792580d326862c40",
+    "current_tree_composition_peer": "976d9484fbc3cb05b7f41c273105476cd9fd6fd0",
+    "static_current_identity_comparison": "All ten source inputs and six overrides from the existing readiness review retain exact Git identities and byte sizes in current 0dba. All five renderer baseline files also remain exact. No helper/test was executed."
+  },
+  "exact_names": {
+    "source_mod_version_line": "mod_version=0.6.0-alpha.2",
+    "current_manifest_version": "0.6.0-alpha.1",
+    "current_lock_schema": 2,
+    "current_active_first_party_version": "0.6.0-alpha.1",
+    "release_branch": "release/huntersgates-v0.6.0-alpha.2",
+    "release_ref": "refs/heads/release/huntersgates-v0.6.0-alpha.2",
+    "release_tag": "huntersgates-v0.6.0-alpha.2",
+    "jar": "huntersgates-0.6.0-alpha.2.jar",
+    "checksums": "SHA256SUMS",
+    "build_receipt": "release.json",
+    "future_release_source": null,
+    "future_release_run": null,
+    "future_public_asset_hash": null,
+    "future_activation_head": null
+  },
+  "sequence": [
+    {
+      "step": 1,
+      "action": "After the exact current qualification succeeds, preserve its complete 21-leaf source ledger and merge the reviewed source through PR206 with a fresh final source/tree comparison.",
+      "required_existing_contract": "All 21 unique source leaves must be genuine terminal successes on their actual fixed source roles; original evidence, actual merge parents, head/base and merged-main tree equality must be retained. No old-source result replaces a current gate.",
+      "output_fact": "Actual accepted source/main identity and tree; pending now."
+    },
+    {
+      "step": 2,
+      "action": "Root fresh-checks the exact release branch/tag/release state and advances the canonical release branch to the reviewed published-source candidate.",
+      "exact_trigger": "A push to release/huntersgates-v0.6.0-alpha.2 runs unchanged powers.yml. validate-ref requires exact branch equality with addon mod_version; publication additionally requires this repository's actual push and GITHUB_SHA.",
+      "identity_choice": "Using the actual qualified merged-main commit itself as the release branch target satisfies both publisher tree equality and the stricter existing hosted-finalizer same-SHA guard. An equal-tree child is permitted by the publisher but will not satisfy that wrapper.",
+      "root_observation_only": "Root reported at 21:05 UTC that the branch was still 6dbf81451f1718f97d61b16cbbeba03a386e5f7d, an ancestor of 0dba, and the public alpha.2 lookup was 404; these are not a substitute for root's action-time checks."
+    },
+    {
+      "step": 3,
+      "action": "Let the unchanged release push complete its 12 prerequisite leaves and separate publish-prerelease job; retain the actual exact-source results and public-byte provenance.",
+      "required_existing_contract": "Publisher needs build-and-test plus all four reusable workflow groups. All 12 release leaves and publisher must bind the same actual release run/attempt/source. Source21 success alone does not publish.",
+      "build_artifact": "huntersgates-<actual_release_source_sha> contains exactly the JAR, SHA256SUMS and release.json. Build-job size/SHA256 outputs independently bind the downloaded package.",
+      "public_output": "Exactly the JAR and SHA256SUMS are public assets. Preserve direct tag=release.source_sha=target_commitish, draft=false, prerelease=true, published_at, asset IDs/states/sizes/API digests/URLs; independently downloaded public bytes must equal build receipt/output and exact checksum line.",
+      "unchanged_policy": "Publisher allows source/main SHA differences only when actual trees match. It never overwrites a published version or repoints an annotated/differently targeted tag."
+    },
+    {
+      "step": 4,
+      "action": "After actual publication is verified, use the unchanged offline finalizer or its already reviewed hosted wrapper to produce the actual definition.",
+      "details_ref": "finalization below",
+      "output_fact": "READY_FOR_ACTIVATION_CI_NOT_ACTIVATED, with actual public alpha.2 pin. This is not activation acceptance."
+    },
+    {
+      "step": 5,
+      "action": "Open a separate activation PR against the freshly compared main with the two actual finalized definition edits and their evidence; preserve qualified production source.",
+      "changed_canonical_paths": [
+        "manifest.json",
+        "pack.lock.json"
+      ],
+      "required_operational_evidence": "Actual released-pack compatibility and Windows five-operation delivery receipts must bind this new definition and the independently verified published JAR.",
+      "automatic_checks": "Only-definition edits also trigger unchanged powers.yml and its 12 prerequisite leaves. Honor all ordinary triggered/required checks; the two operational receipts do not authorize skipping other checks. Do not manufacture extra triggers."
+    },
+    {
+      "step": 6,
+      "action": "After the activation candidate's required checks and actual operational receipts pass, root merges and reads back the exact schema3/16-archive definition and first-party pin.",
+      "output_fact": "Actual activation PR/head/merge/main trees, manifest/lock identities, 13 CF +2 external +1 first-party, original10 CF and6 overrides preserved. Prior source21 compatibility/delivery used the alpha.1 pin and cannot stand in for these alpha.2 operations."
+    },
+    {
+      "step": 7,
+      "action": "Only after the real source, release and activation receipts are complete, render the reviewed five-file documentation draft with the existing pure-V8 renderer, then review the exact diff before canonical edits.",
+      "details_ref": "documentation below",
+      "output_fact": "UNPUBLISHED_RENDERED_DRAFT until root applies the reviewed changes; no completion claim is created by this map."
+    }
+  ],
+  "finalization": {
+    "preparation_commit": "800057b123c03a28e0cff820d4c59fc52da4acdc",
+    "preparation_tree": "566f4a02879e13060ec515b4386d8f937527d673",
+    "preparation_directory": "diagnostics/phase6-alpha2-activation-prep",
+    "finalizer_path": "diagnostics/phase6-alpha2-activation-prep/finalize_activation.py",
+    "finalizer_blob": "7ad915d9e384c59e12f93d8024312af5f74a9272",
+    "hosted_workflow_path": ".github/workflows/phase6-alpha2-finalize-diagnostic.yml",
+    "hosted_workflow_blob": "d0d47282c911442bea07245c8424c11d07202688",
+    "hosted_branch": "diagnostic/phase6-alpha2-finalize-20261204",
+    "hosted_job": "finalize-published-definition",
+    "count_precision": "20 is the reviewed preparation INPUT inventory pinned by PREP_FILES in d0. The finalizer produces 11 files; only 2 canonical definition paths change.",
+    "preparation_inputs_count": 20,
+    "output_count": 11,
+    "outputs": [
+      "manifest.json",
+      "pack.lock.json",
+      "overrides/config/fml.toml",
+      "overrides/config/neoforge-client.toml",
+      "overrides/config/neoforge-common.toml",
+      "overrides/config/neoforge-server.toml",
+      "overrides/config/slrdungeons-common.toml",
+      "overrides/config/hunter_society/skin_library.json",
+      "activation.patch",
+      "verified-release-pin.json",
+      "preparation.json"
+    ],
+    "CLI_arguments": [
+      "--base-root <fresh reviewed main checkout>",
+      "--released-jar <independently verified actual public JAR>",
+      "--published-sha256 <actual SHA256>",
+      "--published-size <actual JAR bytes>",
+      "--output <new isolated directory outside checkout>"
+    ],
+    "required_input_checks": "Exact prepared baseline manifest/lock, delivery helpers and six override bytes must still match reviewed main; target mod_version must be alpha.2. Preserve original10 CF records and6 override records; replace the retained alpha.1 first-party placeholder only from the actual public JAR.",
+    "output_definition": "Manifest alpha.2, lock schema3, 13 CurseForge +2 approved external +1 first-party=16 top-level archives. Automobility sourceArtifact is a transformation input, not a seventeenth installed archive.",
+    "hosted_identity": "The wrapper must be a sole-parent addition of only its workflow. That parent, current main, direct tag and release.target_commitish must be exactly the same commit, before and after preparation. Keep this guard unchanged.",
+    "hosted_evidence": "Retains original API responses, public JAR/checksum bytes, source-boundary.json, finalizer stdout/stderr, all finalized files and finalization-receipt.json in phase6-alpha2-finalization-<helper_sha>, 7 days. Portable output is manifest, lock and finalization receipt with explicit framing.",
+    "offline_limit": "7ad validates local supplied bytes/metadata but delegates publication provenance to the caller. Neither path installs, publishes, dispatches activation CI or grants activation.",
+    "actual_finalization_result": null
+  },
+  "activation_triggers": {
+    "scope": "Exactly manifest.json and pack.lock.json changes against main, with no extra path edits. All 19 current canonical workflow trigger headers were read; no YAML/runtime test or trigger action was performed.",
+    "direct_PR_workflows": [
+      {
+        "path": ".github/workflows/powers.yml",
+        "match": [
+          "manifest.json",
+          "pack.lock.json"
+        ],
+        "result": "12 prerequisite leaves through core, native-staff, client-smoke, city-smoke and modern-smoke. publish-prerelease is excluded on PR."
+      },
+      {
+        "path": ".github/workflows/compatibility.yml",
+        "match": "unfiltered pull_request",
+        "result": "compatibility released-pack server operation"
+      },
+      {
+        "path": ".github/workflows/delivery-smoke.yml",
+        "match": [
+          "manifest.json",
+          "pack.lock.json"
+        ],
+        "result": "upgrade on Windows, exact PR head candidate and separate base previous"
+      }
+    ],
+    "called_workflows": [
+      ".github/workflows/wukong-staff-port.yml",
+      ".github/workflows/client.yml",
+      ".github/workflows/city-client.yml",
+      ".github/workflows/modern-world.yml"
+    ],
+    "ordinary_PR_job_count": 14,
+    "not_matched_by_only_two_definition_paths": "Preflight, restart, currency, history, Curios and visual-only PR path filters do not match these two paths. Dispatch-only or other-branch workflows do not acquire a new PR trigger. Additional real path edits can change this set.",
+    "main_push_after_merge": "Existing main-push powers and compatibility workflows also run; delivery is PR-only. Preserve normal repository checks and root's fresh branch-protection review rather than treating this map as a waiver.",
+    "exact_delivery_PR_paths": [
+      "docs/evidence/phase6-native-closeout-source-review/**",
+      "manifest.json",
+      "pack.lock.json",
+      "overrides/**",
+      "tools/packlib.py",
+      "tools/patch_automobility.py",
+      "tests/test_pack_runtime.py",
+      ".github/workflows/delivery-smoke.yml"
+    ]
+  },
+  "operational_receipts": {
+    "server": {
+      "workflow": ".github/workflows/compatibility.yml",
+      "job": "compatibility",
+      "artifact": "neoforge-1.21.1-results-<run_id>",
+      "original_members": [
+        "result.json",
+        "junit.xml",
+        "server-console.log",
+        "installer.log"
+      ],
+      "facts": "Actual executed activation source/tree, released alpha.2 JAR SHA256,16 exact installed archives, manifest/download/loader/startup/tick-save-shutdown passing stages and actual successful boot/tick/save/stop. Preserve explicit client_gameplay=not_tested."
+    },
+    "windows": {
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "job": "upgrade",
+      "artifact": null,
+      "evidence": "Original full job log plus terminal API/run/job/attempt/runner and exact head/base checkout facts. This canonical job produces no artifact or JSON transaction receipt.",
+      "exact_PASS_labels": [
+        "Install exact previous published pack",
+        "Update to exact candidate; preserve world, controls, runtime settings and other instance",
+        "Rollback restores previous published JARs and ownership",
+        "Resync candidate after rollback",
+        "Missing addon blocks launch verification and is repaired"
+      ],
+      "limits": "Real Windows delivery-library/public-download operations with disposable byte markers for save/options/runtime-config/other-profile preservation; not an EXE UI test, player-world load or Minecraft gameplay."
+    }
+  },
+  "documentation": {
+    "renderer_blob": "8b6ba04b56196c80efa011bec79ba6610bdefd99",
+    "factory": "createPhase6DocumentationRenderer({identity, utf8})",
+    "call": "renderer.renderDraft({receipt, contractText, planText, baselines})",
+    "contract_blob": "2a52ab23de20d19d5cc95c095ac969268115b186",
+    "plan_blob": "62e5390e4e9d0b05129db3bde3d522495b01e622",
+    "fixed_scope": "5 files /15 exact spans /19 placeholders /9 byte-preserved historical regions. All five baselines are still exact in 0dba; root must compare again before applying.",
+    "baseline_files": {
+      "README.md": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "WORK_CONTINUATION.md": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372",
+      "docs/PHASE6_NATIVE_COMPLETION_STATUS.md": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7",
+      "docs/ROADMAP.md": "6e7d643ee068408c946b20851e72026d25ee1adb",
+      "docs/RELEASING.md": "58bece9764390f16fbf90263f717adcb541d5299"
+    },
+    "required_fact_groups": {
+      "source": "Accepted exact head/base/merge/merged-main SHAs and trees, ordered merge parents, PR/time/identity proof;21 unique successful original leaves with event-head and fixed role-specific checkout proof. Delivery also proves its actual base tree; Curios leaves checkout/workflow-execution SHA null and binds reviewed workflow/event evidence.",
+      "release": "Published alpha.2 state, exact branch/tag/direct target/source/main tree identity, actual push run/attempt and12 same-source prerequisite successes plus publisher; release ID/time/URL; both public assets' IDs/URLs/sizes/SHA256/API digests and independent byte evidence; exact checksum line and build-receipt equality.",
+      "activation": "Accepted actual definition PR/head/tree/executed merge/merged main, manifest/lock blobs, schema3/16 counts, preservation proofs and finalizer receipt; actual server run/source/hash/16-archive/boot-tick-save-stop evidence; Windows distinct old/new definition, released hash, terminal API/full log and five exact PASS lines.",
+      "scope": "Actual delivered features, verified-scope summary and unexercised conditional branches. Keep225 artifact/runestone target entries distinct from manual playtesting; automated native keys=true, human playtest=false, all225 manually played=false; ranked fixture controlled damage=true and actual portal entry=false with original evidence.",
+      "evidence": "Actual source ledger, release receipt and activation receipt, each with repo path/URL, scope and SHA256 (Git identity where retained); final receipt path intended by root is docs/verification/phase6-0.6.0-alpha.2.json.",
+      "finalization": "document_state=READY_FOR_FINALIZATION only after these real facts; completed_date_toronto must use the actual completion date. Renderer is mechanical consistency validation, not an acceptance engine."
+    },
+    "preservation": "Historical Sans alpha.1 paragraphs/receipt label, Phase3.16/3.17 future scope and unrelated Phase4/7 remain protected. Root's separate two historical intro-pointer edits are outside this five-file renderer.",
+    "user_delivery": "Preserve existing Studio0.5.2 Get latest build instructions. Schema3 pack definition is distinct from installed ownership schema1; existing readiness review found no required protocol/EXE rebuild, but did not execute a fresh EXE/UI test.",
+    "actual_receipt": null,
+    "rendered_patch": null
+  },
+  "boundaries": {
+    "new_tests": 0,
+    "original_endpoint_requests": 0,
+    "artifact_downloads": 0,
+    "refs_changed": false,
+    "publication_or_activation": false,
+    "reader_or_source_edits": false,
+    "acceptance_granted": false
+  }
+}

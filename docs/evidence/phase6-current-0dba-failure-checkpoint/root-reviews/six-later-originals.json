@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "kind": "root_six_current_original_log_literal_review",
+  "source_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "rows": [
+    {
+      "lane": "restart-linux",
+      "original_log": {
+        "size_bytes": 81446,
+        "sha256": "dadb156cb6626fd79dd3eebe916953a9ec4d2a62688bf1f0cca81c396247bef8",
+        "git_blob": "12d484aa7e73eff18d3110baeebd0cd83cd2d4a2"
+      },
+      "literal_proof": "52b60bfd39168a858882657f40ddcb07f41ac650",
+      "verified_ranges": 6
+    },
+    {
+      "lane": "restart-windows",
+      "original_log": {
+        "size_bytes": 85940,
+        "sha256": "1368ce93a712355e94b1d3afaa82eeea643fecef49610806f1fe47862c8a1715",
+        "git_blob": "59c432c3364138b4d981162600a30540ff84e814"
+      },
+      "literal_proof": "a9d2e951f348e4aa985c77e40a5ad9f43699ca86",
+      "verified_ranges": 6
+    },
+    {
+      "lane": "city-disabled",
+      "original_log": {
+        "size_bytes": 267018,
+        "sha256": "0163defeb1c9bd4bea48c5cb6012f3c0e6a4f08faf5540f3f4d54c0251c719ef",
+        "git_blob": "cd1debb162230c2e6dac6284f9b591ce603d02c1"
+      },
+      "literal_proof": "b10cb3700ae820a793268933d21fb0862bc501c9",
+      "verified_ranges": 7
+    },
+    {
+      "lane": "history",
+      "original_log": {
+        "size_bytes": 24498,
+        "sha256": "df6ab54f515c49e05fa3649802676178a121172b4d01be433ce3691f264e5350",
+        "git_blob": "fbb823df1e3fcf47f083a87aba678c0b9a6b8da8"
+      },
+      "literal_proof": "a8b2ac819faf65372f9ddbfbca40896e26be83d8",
+      "verified_ranges": 3
+    },
+    {
+      "lane": "preflight-linux",
+      "original_log": {
+        "size_bytes": 671977,
+        "sha256": "0ecad09add1436afc36c5002b6e0d963f2c7d3377b114f868f491b6e1805b7c1",
+        "git_blob": "44d533ddd9aaae6235cc4b6e247368c1ec5d3db1"
+      },
+      "literal_proof": "bb46e9b9e751cf672dacf8def757cb3289ec351d",
+      "verified_ranges": 13
+    },
+    {
+      "lane": "preflight-windows",
+      "original_log": {
+        "size_bytes": 593687,
+        "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+        "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+      },
+      "literal_proof": "afab052985f2deaa85682171bc046c8eb7bb28bf",
+      "verified_ranges": 11
+    }
+  ],
+  "windows_current_source_ranges": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "first_line": 80,
+      "last_line": 109,
+      "size_bytes": 2120,
+      "sha256": "c53b30a0916b3cf864c74f0bb95b9a915312fbe48fce797649d5a6b9c79b2cc9",
+      "git_blob": "2031145e9c8408860844ba20aa60412bbeccd6ad"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "first_line": 664,
+      "last_line": 714,
+      "size_bytes": 4470,
+      "sha256": "452ac7e90d998409d661fe899f07fc3852b9132b4b871032376ef612324465a1",
+      "git_blob": "9abbab2744878a1a84476eb1879e77dd86c70ce7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "first_line": 21,
+      "last_line": 40,
+      "size_bytes": 1042,
+      "sha256": "e9402c1982485f0cd28c3c2d7d29a5d7f709f9be29f0dbf9054fd41ec260e3c7",
+      "git_blob": "e19da01af016759ff5aae2c4fdb2bfd421f24c68"
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "identity": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "identity": {
+        "size_bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "identity": {
+        "size_bytes": 11691,
+        "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+        "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+      }
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "sha": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "identity": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      }
+    }
+  ],
+  "windows_precision": "200 native escrow tick invocations; zero observed collection-method returns. Only first and last target operands retained; both alive and no lot, their types/relationships/assignment lifecycle unobserved. No 200 successful collection attempts are claimed.",
+  "scope": "Saved original log/source byte and line checks only; no original endpoint, artifact acquisition, native execution or independent verifier replay."
+}

@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "kind": "current_source_client_original_timeout_analysis",
+  "source": {
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "run_id": 47420134157,
+    "attempt": 1,
+    "job_id": 145346175787,
+    "actual_checkout_original_lines": [
+      134,
+      137
+    ]
+  },
+  "original_log": {
+    "state": "present",
+    "git_blob": "47a6bb66575887023466ba1d1e9a22ecb55636da",
+    "bytes": 1354470,
+    "sha256": "b7f15f09486f674dfac425259405f4b748319480bb9c7c7a1d995992874f44bd",
+    "retrieval_receipt_blob": "b3bbd44b13d7f5091515e1ca66530c8a6d825b6b"
+  },
+  "exact_excerpt_blob": "d1225616f0f4dabdeb11feb0cbe97031e97a3e1a",
+  "source_binding_blob": "5886c8f63ff4b765599c287f61def28037f99bcd",
+  "conclusion": {
+    "job": "failure",
+    "runtime": "HUNTERS_GATES_CLIENT_SMOKE_FAILED",
+    "step": "family prerequisite frame saved probe_sans_twin_blasters_eye_combat_only_on",
+    "original_lines": [
+      9031,
+      9034
+    ],
+    "error": "java.lang.IllegalStateException: Timed out: family prerequisite frame saved probe_sans_twin_blasters_eye_combat_only_on; screen=none",
+    "wait_start_log_utc": "2026-12-04T21:25:01.7579666Z",
+    "failure_log_utc": "2026-12-04T21:27:01.7583232Z",
+    "original_step_limit_ns": 120000000000,
+    "exact_failed_predicate_unknown": true,
+    "underlying_cause": null,
+    "repair": null
+  },
+  "workflow": {
+    "native_command_step_10": "success",
+    "first_strict_step_11": "failure",
+    "weighted_body_strict_step_18": "skipped",
+    "history_strict_step_19": "skipped",
+    "collector_step_20": "success",
+    "artifact_step_21": "success",
+    "strict_error": "Rendered client did not pass for the current source commit.",
+    "strict_error_line": 9214,
+    "scope": "The actual fixture failed despite Gradle success. No full-client or three-strict acceptance is granted."
+  },
+  "compiled_runtime": {
+    "compileJava_line": 1776,
+    "compileClientTestJava_line": 1962,
+    "gradle_success_line": 9188,
+    "literal_fatal_mixin_patterns": [
+      "MixinApplyError",
+      "InvalidMixinException",
+      "InjectionError",
+      "InvalidInjectionException"
+    ],
+    "literal_matches": 0,
+    "scope": "Observed compile/runtime progression only; no independent blanket proof of all optional injections."
+  },
+  "preceding_actual_progress": {
+    "original_lines": [
+      8977,
+      9031
+    ],
+    "ordered_steps": [
+      "prepared disposable Eye cosmetic fixtures and synchronized slot/renderer",
+      "switched to the native front view",
+      "progressive learning capture advanced",
+      "restored explicit Transcendent Eye fixture; progressive Transcendent capture advanced",
+      "cast-only idle capture advanced",
+      "prepared and pressed original native hotbar input; native payment commitment completed",
+      "cast-only active capture advanced; original source expired; expired capture advanced",
+      "original native Eye source retired and cast observer closed",
+      "set native combat=true, issued ordinary owner combat_only/left commands, and observed saved settings and decoded wire synchronization",
+      "began combat_only_on render window and armed its visible=true/hasCast=false capture",
+      "waited for that exact screenshot map entry until the original120s step timeout"
+    ],
+    "limits": "Progression to later steps proves earlier wait/action completion, but does not expose every scalar at the eventual timeout. No prior-source completion is substituted."
+  },
+  "original_capture_path": {
+    "smoke_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391",
+    "eye_blob": "27ee88c359c17b696304139044d57633a568b1cd",
+    "wait_source_lines": [
+      1981,
+      1984
+    ],
+    "wait_predicate": "screenshots.containsKey(exact capture name)",
+    "family_capture_source_lines": [
+      5446,
+      5463
+    ],
+    "outer_gate": "not finished, client level/player present, mc.screen==null, mc.getOverlay()==null",
+    "arm_source_lines": [
+      316,
+      334
+    ],
+    "expected_visible": true,
+    "expected_cast": false,
+    "readiness_groups": [
+      "view/wire/window/draw presence and current frame alignment",
+      "at least two samples, layer on every window sample, current layer call",
+      "no active cast and visible submitted quads",
+      "positive core alpha/center/head transform/opacity",
+      "decoded side and steady state matching the actual draw",
+      "current and entire-window minimum steady opacity >=.749999 when steady"
+    ],
+    "readiness_checked_before_image_capture": true,
+    "if_ready_image_guard": "width>=640, height>=360, sampled colors>32",
+    "literal_image_guard_failure_observed": false,
+    "distinction_from_ferry": "This is a screenshot-readiness wait timeout. The saved log does not contain the family frame color assertion; the other ferry job directly failed its observed29-color assertion. No common cause is established.",
+    "exact_outer_or_inner_refusal": "unknown until original diagnostic values are recovered"
+  },
+  "existing_retained_diagnostics": {
+    "report_path": "client-evidence/result.json",
+    "report_field": "eye_acceptance_diagnostic",
+    "report_source_lines": [
+      5589,
+      5600
+    ],
+    "producer_source_lines": [
+      337,
+      382
+    ],
+    "fields": [
+      "frame",
+      "view",
+      "world_epoch",
+      "client_tick",
+      "screen",
+      "settings",
+      "wire",
+      "last_draw",
+      "readiness",
+      "window_reason",
+      "window",
+      "first_window_gaps",
+      "live_cue"
+    ],
+    "per_case_readiness": "readiness.combat_only_on retains the latest call's individual predicates when the ready method was evaluated; absence/staleness must remain explicit.",
+    "window_details": "Original window counters/minimum and first layer/geometry/steady-opacity gaps are already bounded and retained.",
+    "observation_time_limit": "The readiness sample belongs to its recorded frame. diagnostic() is called for the terminal report after generic cleanup; its live cue is a later observation. Do not merge those times or promote absent fields to facts.",
+    "failure_frame": {
+      "path": "failure-frame.png",
+      "source_lines": [
+        5538,
+        5552
+      ],
+      "scope": "The original fail method attempts this framebuffer before generic cleanup. It is not a successful screenshots entry and has no source-assigned report hash; archive CRC/hash custody and explicit role are required."
+    },
+    "expected_failed_named_png": "probe_sans_twin_blasters_eye_combat_only_on.png",
+    "named_png_presence": "Not established; a readiness timeout does not imply that the named PNG was written.",
+    "no_new_observer_needed_before_reading_existing_report": true
+  },
+  "artifact_from_original_upload": {
+    "id": 15890779731,
+    "name": "huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "bytes": 95000148,
+    "sha256": "a3ed2d1b7a955a78aa355e4c9742e5fb1f1d01ff7e20951c03420f15f1934be9",
+    "reported_file_count": 511,
+    "original_lines": [
+      9254,
+      9275
+    ],
+    "metadata_freshly_queried_by_this_analysis": false,
+    "original_zip_acquired_by_this_agent": false
+  },
+  "next_evidence": "A root-owned once-only fixed artifact inspection should retain the exact full report, existing Eye diagnostic and raw failure frame/earlier Eye comparisons. Missing or stale diagnostic state must remain unknown. No new native invocation, deadline relaxation or image guard change is justified by the saved log alone.",
+  "current_source_qualified": false,
+  "scope": "No original endpoint repeat, ZIP acquisition, local execution, source/ref mutation, native retry or claim of manual visual acceptance."
+}

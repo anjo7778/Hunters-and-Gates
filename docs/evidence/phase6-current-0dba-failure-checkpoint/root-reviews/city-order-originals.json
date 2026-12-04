@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "root_original_city_orders_literal_verification",
+  "source_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "rows": [
+    {
+      "lane": "city-order-3",
+      "original_log": {
+        "size_bytes": 748135,
+        "sha256": "57aa2876320b0a1c1fbc1c3a8fc5668328a61f14b1b168de6c4f871adcbe1a5e",
+        "git_blob": "a0fbe95e79621e59b5cc99cf8f7f59c167b3121c"
+      },
+      "receipt": "002c8feb6e42d048254e6088306bb55bdd73e0cc",
+      "literal_proof": "e16a53a395712214df75c9b9630b9ead7bf35234",
+      "verified_exact_byte_ranges": 4,
+      "observed": {
+        "job_conclusion": "success",
+        "actual_checkout_literal_lines": [
+          149,
+          152
+        ],
+        "runtime": {
+          "marker_line": 4365,
+          "seed": 3,
+          "checks": 467,
+          "screenshots": 6,
+          "explicit_FULL_requests": 196
+        },
+        "strict": {
+          "line": 4394,
+          "independent_fresh_normal_worlds": 2,
+          "matching_full_height_chunks": 98,
+          "explicit_FULL_requests": 196,
+          "screenshots": 6
+        },
+        "artifact_upload": {
+          "logged_id": 15893552030,
+          "logged_bytes": 2583795,
+          "name": "huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+        }
+      },
+      "scope": [
+        "These are actual original hosted log observations; no ZIP download, independent byte comparison, strict replay or manual screenshot review was performed.",
+        "The unrelated source checkout at log884 is within preparation of a dependency; the actual root checkout is explicitly retained at149/152.",
+        "This single passing gate does not qualify current0dba, whose separate ferry/client failures remain failures."
+      ]
+    },
+    {
+      "lane": "city-order-23",
+      "original_log": {
+        "size_bytes": 748734,
+        "sha256": "d48669608b2e6cba1a6d23300ba59b5ac464b3813d26bba8abaf571427fefc6f",
+        "git_blob": "ac19d78005bfa79160ea6647d5baaa839c8635ca"
+      },
+      "receipt": "d01a0d774d4ff4d82cd141716dd33732dc7576ab",
+      "literal_proof": "80292edeb2169e673d278bb92603cfd803199c63",
+      "verified_exact_byte_ranges": 4,
+      "observed": {
+        "job_conclusion": "success",
+        "actual_checkout_literal_lines": [
+          146,
+          149
+        ],
+        "runtime": {
+          "marker_line": 4367,
+          "seed": 23,
+          "checks": 467,
+          "screenshots": 6,
+          "explicit_FULL_requests": 196
+        },
+        "strict": {
+          "line": 4396,
+          "independent_fresh_normal_worlds": 2,
+          "matching_full_height_chunks": 98,
+          "explicit_FULL_requests": 196,
+          "screenshots": 6
+        },
+        "artifact_upload": {
+          "logged_id": 15893113544,
+          "logged_bytes": 2655233,
+          "logged_sha256": "428362366eeec0ef59d4c79b48eb470e9608da89b658c38edcaa5709233833c2",
+          "name": "huntersgates-city-order-23-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+        }
+      },
+      "scope": [
+        "Actual original hosted log facts only. No ZIP download, independent comparison replay or manual screenshot review occurred.",
+        "This passing gate does not qualify the current source; separate client and ferry failures remain failures."
+      ]
+    }
+  ],
+  "original_requests_by_root": 0,
+  "artifacts_acquired": 0,
+  "qualification_granted": false
+}

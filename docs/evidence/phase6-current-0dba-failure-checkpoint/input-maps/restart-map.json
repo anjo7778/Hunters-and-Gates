@@ -1,0 +1,74 @@
+[
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-linux/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "45fe02999c56cb8f8dd381c1caca187fd7bb59c4"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-linux/original-log-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d30bcbee465395500c589be6b8b5931bc5baed99"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-linux/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "12d484aa7e73eff18d3110baeebd0cd83cd2d4a2"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-linux/original-log-custody.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "08c1cbfb576e959abdc5fb978db74d5d027ca3ac"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-linux/original-log-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "52b60bfd39168a858882657f40ddcb07f41ac650"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-windows/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4b05cac463116498f193dcb601a95eb1519008e8"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-windows/original-log-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "97701880997284c0042827257ae03f33dd165902"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-windows/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "59c432c3364138b4d981162600a30540ff84e814"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-windows/original-log-custody.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b79774f8f6ab24e7041033f1972b59ca00241d9e"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/restart-windows/original-log-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a9d2e951f348e4aa985c77e40a5ad9f43699ca86"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/owner-ledger-after-restarts.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2f71fcf241eadcd55d8d0ecca3f8c461a581dfd7"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/seven-lane-original-logs-after-restarts.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3fb16d5a57c54019afe8647b52a897555a85d64a"
+  }
+]

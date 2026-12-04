@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "ferry_reader_static_source_and_embedding_proof",
+  "final_script": {
+    "size_bytes": 24366,
+    "sha256": "24201504007c2882490143cd817a657ce25ca6e54a4bc1f82fad4433f446a110",
+    "git_blob": "5d1d36a0711d5244f954888486101a5fad174cc6"
+  },
+  "final_workflow": {
+    "size_bytes": 32016,
+    "sha256": "29d6895c0cd8fdb9d8ef4a8800a9d16ccec7650503ac6b29ee116e41dd868db4",
+    "git_blob": "9b44be9d0c19df4b2afbf38813fdd63df7f6f675"
+  },
+  "final_spec": {
+    "size_bytes": 1547,
+    "sha256": "1960193815c71e73b8d73debc03443cb12697e259a765849e27b6c85c8b1f2c1",
+    "git_blob": "f88bbc823b9049bd9266dc0bac0c33373d7b74f4"
+  },
+  "corrected_provenance_only": [
+    {
+      "final": "scriptFinal",
+      "changes": 2,
+      "reverse_exact": true,
+      "reversed_git": "7d8840c3935bdf98f53066889613bb25a758e1b4"
+    },
+    {
+      "final": "workflowFinal",
+      "changes": 4,
+      "reverse_exact": true,
+      "reversed_git": "4dbe02a4a1d445e9d103c85ed7700de7a7313f40"
+    },
+    {
+      "final": "specFinal",
+      "changes": 2,
+      "reverse_exact": true,
+      "reversed_git": "d0b8ae0d66dc14c33415f2d8d9c47566a21d047a"
+    }
+  ],
+  "exact_embedding": {
+    "script": {
+      "size_bytes": 24366,
+      "sha256": "24201504007c2882490143cd817a657ce25ca6e54a4bc1f82fad4433f446a110",
+      "git_blob": "5d1d36a0711d5244f954888486101a5fad174cc6"
+    },
+    "embedded_identity": {
+      "size_bytes": 24366,
+      "sha256": "24201504007c2882490143cd817a657ce25ca6e54a4bc1f82fad4433f446a110",
+      "git_blob": "5d1d36a0711d5244f954888486101a5fad174cc6"
+    },
+    "exact": true,
+    "spec_exact_object": true
+  },
+  "whole_named_functions_identical_to_air_c790": [
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "api",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "export_frames"
+  ],
+  "canonical_source_leaf_count": 8,
+  "all_canonical_source_leaves_match_current_0dba_tree": true,
+  "spec_ready": false,
+  "execution": "Pure V8 text/hash/object comparisons only; no Python/YAML parser, hosted execution, artifact download, native command, or original log call."
+}

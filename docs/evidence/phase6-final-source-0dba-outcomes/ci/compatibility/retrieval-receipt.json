@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "once_only_original_job_log_retrieval_receipt",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "compatibility",
+  "owner": "/root/phase6_ci_audit",
+  "run_id": 47420134127,
+  "job_id": 145346174888,
+  "attempt": 1,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_role": "merge",
+  "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "terminal_conclusion": "success",
+  "terminal_metadata_blob": "a953775be63f97ceaf0852c031915c1f2851ba4a",
+  "intent_blob": "e443d06619d8c8109d0c4ccf2fe8727938c369ca",
+  "consumed": true,
+  "original_request_count": 1,
+  "state": "present",
+  "log": {
+    "size_bytes": 206287,
+    "sha256": "28d5d5aa818d13ee0cf3ff01da2ee3c1ce206f5ee81e3cf135e39645c2035fe1",
+    "git_blob": "6473823bbb21a883dcbb838f01c301b686162bd2"
+  },
+  "exact_saved_git_readback": true,
+  "raw_utf8_scope": "Tool structuredContent.content saved byte-for-byte after UTF-8 encoding, with no trimming, newline conversion or BOM removal.",
+  "leading_bom": true,
+  "bom_count": 1,
+  "original_saved_before_analysis": true,
+  "original_endpoint_retry": false,
+  "archive_requests": 0,
+  "independent_native_or_artifact_replay": false
+}

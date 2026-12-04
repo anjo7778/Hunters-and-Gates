@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "original_actions_job_log_retrieval_receipt",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "client",
+  "run_id": 47420134157,
+  "run_attempt": 1,
+  "job_id": 145346175787,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "intent_blob": "1486b33e835348318cb94e506cbeec97b4c261e3",
+  "consumed_before_call_blob": "336cbbfbbe7c66bfae2034f677b36485d5be0b11",
+  "terminal_metadata_blob": "6f3bb50b8eec7fdc196f573d6ed0f1979cec369b",
+  "original_request_count": 1,
+  "retrieval_state": "present",
+  "tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "decoded_string_field": "structuredContent.content",
+  "original_log": {
+    "git_blob": "47a6bb66575887023466ba1d1e9a22ecb55636da",
+    "bytes": 1354470,
+    "sha256": "b7f15f09486f674dfac425259405f4b748319480bb9c7c7a1d995992874f44bd"
+  },
+  "utf8_custody": {
+    "leading_bom_codepoint": 65279,
+    "trimmed": false,
+    "newline_normalized": false,
+    "interior_boms_removed": false,
+    "encoded_as": "UTF-8",
+    "complete_string_saved_before_analysis": true
+  },
+  "verification": {
+    "independent_local_v8_git_hash": true,
+    "upload_returned_matching_sha": true,
+    "exact_full_saved_git_text_readback": true,
+    "readback_sha256_matches": true
+  },
+  "limits": "Preserves the complete decoded UTF-8 tool string; does not assert access to any underlying compressed server-side log bytes. Actual checkout and native outcomes are analyzed only after this custody receipt.",
+  "no_retry": true,
+  "original_zip_requests": 0
+}

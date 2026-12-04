@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "once_only_original_job_log_request_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "owner": "/root/phase6_ci_audit",
+  "lane": "compatibility",
+  "run_id": 47420134127,
+  "job_id": 145346174888,
+  "attempt": 1,
+  "terminal_conclusion": "success",
+  "terminal_metadata_blob": "a953775be63f97ceaf0852c031915c1f2851ba4a",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_role": "merge",
+  "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "created_at_utc": "2026-12-04 21:09:21 UTC",
+  "tool": "github_fetch_workflow_job_logs",
+  "request_reservation": {
+    "consumed": true,
+    "request_count": 1,
+    "state": "reserved_before_single_tool_invocation"
+  },
+  "rules": [
+    "One original full-job-log call only; no retry or alternate endpoint even if transport fails.",
+    "Save complete decoded UTF-8 including all BOMs before analysis.",
+    "No ZIP, rerun, cancellation, ref change or local runtime."
+  ]
+}

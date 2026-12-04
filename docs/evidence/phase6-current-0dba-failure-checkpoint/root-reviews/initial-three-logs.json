@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "root_current_source_three_log_only_lane_review",
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "ci_handoff": "334e6b72676994094260e95228221c483cfcdf03",
+  "owner_ledger": "3f24693323544d36477264e2ade8397c62f2a81a",
+  "full_saved_log_bytes_rehashed": true,
+  "literal_ranges_recovered_from_exact_original_bytes": true,
+  "rows": [
+    {
+      "lane": "delivery",
+      "full_original_log": {
+        "size_bytes": 48698,
+        "sha256": "9035ef460149ceef5feae099910539ebef8299c0e16af112973b2217d7594e58",
+        "git_blob": "c18b9df7490c41d1b48238d36a38032dda08e08b"
+      },
+      "retrieval_receipt": "1b76c5de774511ca2e275e56087483e44ea5a1d2",
+      "literal_proof": "eaa255f22770422cc8d9a5a21f27518bc8bf1c0b",
+      "literal_ranges_checked": 5,
+      "observed": {
+        "terminal": "success",
+        "hosted_delivery_checkpoints": 5,
+        "checkpoints": [
+          "Install exact previous published pack",
+          "Update to exact candidate; preserve world, controls, runtime settings and other instance",
+          "Rollback restores previous published JARs and ownership",
+          "Resync candidate after rollback",
+          "Missing addon blocks launch verification and is repaired"
+        ],
+        "packlib_git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c",
+        "patch_automobility_git_blob": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44"
+      },
+      "limits": [
+        "These are the authored hosted Windows pack-library file-management checks; they do not establish newly launched native gameplay.",
+        "The exact current head lock still selects public 0.6.0-alpha.1 JAR bytes. This successful delivery smoke is not future alpha.2 publication, public-asset equality or release activation.",
+        "No original ZIP, local replay, native execution or public release action was performed by this analysis."
+      ]
+    },
+    {
+      "lane": "currency",
+      "full_original_log": {
+        "size_bytes": 220495,
+        "sha256": "401f4d98d5c0855b09b6ab963ecff21298f3e12642f8fa97214503f88b45cb73",
+        "git_blob": "c9a87117774d2cccf88ee6e19d6d4b6e3fd248c6"
+      },
+      "retrieval_receipt": "46ad1fa074b5cf4215beac93b93dec60b18e1a26",
+      "literal_proof": "0f9f16e5e4fe86db84e2e865dd96fc9dfd7303d8",
+      "literal_ranges_checked": 6,
+      "observed": {
+        "terminal": "success",
+        "native_selector": "currencyCandidateReadOnlyNeverChangesNativeWallet",
+        "selected_native_tests": 1,
+        "available_native_tests_logged": 1011,
+        "required_tests_passed": 1,
+        "game_test_elapsed_seconds": 1.129,
+        "gradle_build_success": true
+      },
+      "limits": [
+        "The original explicitly labels this a diagnostic selection of one test, not a full native acceptance run.",
+        "This log-only lane is bound to its actual PR merge checkout. No original XML/artifact replay or broader wallet behavior is inferred.",
+        "The hosted original command is preserved; this analysis did not execute it or acquire any archive."
+      ]
+    },
+    {
+      "lane": "curios",
+      "full_original_log": {
+        "size_bytes": 9056,
+        "sha256": "0c23f7bffd4ea4f86077f7b2d7de374a90604d2efefe57be530fc610ee47e3d8",
+        "git_blob": "9167e4d1236d2161ff7b39e2a0da21aab6c96304"
+      },
+      "retrieval_receipt": "d910b800d096578151ffb60573f738483cf99dde",
+      "literal_proof": "1b8336ea1aee88010e78b075ff95d042386aba90",
+      "literal_ranges_checked": 2,
+      "observed": {
+        "terminal": "success",
+        "actual_hosted_audit": {
+          "dependencies": [
+            {
+              "modId": "neoforge",
+              "ordering": "NONE",
+              "side": "BOTH",
+              "type": "required",
+              "versionRange": "[21.1.60,)"
+            },
+            {
+              "modId": "minecraft",
+              "ordering": "NONE",
+              "side": "BOTH",
+              "type": "required",
+              "versionRange": "[1.21, 1.22)"
+            }
+          ],
+          "fileID": 6529130,
+          "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+          "mod": {
+            "authors": "C4",
+            "description": "A flexible and expandable accessory/equipment API for users and developers.",
+            "displayName": "Curios API",
+            "displayURL": "https://github.com/TheIllusiveC4/Curios",
+            "modId": "curios",
+            "version": "9.5.1+1.21.1"
+          },
+          "projectID": 309927,
+          "sha256": "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde",
+          "sha512": "5981a267686b744e7e3c227f78cbcd5267c14ac6979a28e814695f4589273998563147207fef4a5cdb7cdbdc39797cd95d9e4abadb55869f18e02a38d0654ae5",
+          "size": 410690
+        },
+        "public_api_signatures_recorded": [
+          "getCuriosInventory(LivingEntity)",
+          "getStacksHandler(String)",
+          "isSlotActive(String,int)",
+          "getStacks()",
+          "getSlots()",
+          "setStackInSlot(int,ItemStack)",
+          "getStackInSlot(int)"
+        ]
+      },
+      "limits": [
+        "The lane has event and workflow source binding but performs no repository checkout; no synthetic checkout SHA is assigned.",
+        "The original hosted job fetched and audited its fixed published Curios JAR. This analysis only read the preserved full original log and did not download that JAR or run javap.",
+        "This is dependency identity/API evidence, not native gameplay or release activation acceptance."
+      ]
+    }
+  ],
+  "root_original_actions_log_requests": 0,
+  "original_zip_requests": 0,
+  "reader_ready": false,
+  "qualified_all21": false
+}

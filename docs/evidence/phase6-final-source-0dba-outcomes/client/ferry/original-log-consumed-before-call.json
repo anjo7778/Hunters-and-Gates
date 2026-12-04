@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "original_job_log_endpoint_consumed_before_invocation",
+  "owner": "/root/merge_client_acceptance",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "ferry",
+  "run_id": 47420134157,
+  "run_attempt": 1,
+  "job_id": 145346175476,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "intent_blob": "ae18a78ff8ef969b0923fce0cf95303a79877ddf",
+  "marked_at_utc": "2026-12-04 21:16:18 UTC",
+  "endpoint_budget_consumed": true,
+  "permitted_invocations": 1,
+  "invocations_at_marker_creation": 0,
+  "retry_allowed": false,
+  "alternate_original_endpoint_allowed": false,
+  "scope": "This durable marker reserves and spends the endpoint before the single pending original call. A reset or transport failure must not cause another request."
+}

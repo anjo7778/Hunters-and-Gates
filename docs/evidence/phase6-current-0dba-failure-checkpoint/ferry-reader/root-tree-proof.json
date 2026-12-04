@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "root_fixed_ferry_reader_tree_and_fill_verification",
+  "candidate": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+  "tree": "6d7e53f77ba13c7bd2b0a8fdb4f50ac0665ef095",
+  "ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "full_tree_plan": "793bd892433a9e19a0be18da20f57d6c03fc76a7",
+  "all_7504_base_leaves_preserved": true,
+  "only_one_new_workflow": true,
+  "all_7505_leaf_tuples_exact": true,
+  "all_941_directory_and_root_hashes_reencoded": true,
+  "canonical_source_blobs_preserved": 19,
+  "full_script_embedding_exact": true,
+  "one_ready_scalar_reverses_exactly": true,
+  "reader_peer": "125acec179bf639b17c00124fbcb0ef95c81bd18",
+  "decoder_peer": "5762e594ae16fbd53884fa0f9282257e5f74a697",
+  "branch_absent_at_review": true,
+  "branch_created": false,
+  "archive_requested": false,
+  "native_acceptance_granted": false
+}

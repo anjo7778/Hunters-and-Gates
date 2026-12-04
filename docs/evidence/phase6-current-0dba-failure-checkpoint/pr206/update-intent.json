@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "pr206_three_failure_status_body_update_intent",
+  "expected_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "expected_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "previous_body": {
+    "size_bytes": 15809,
+    "sha256": "b483e4479477ab24c68c6a7d2e52a26da0e35df9f0610da730092b2a633b4a49",
+    "git_blob": "219b90daa6cd385efc08ae90878a82771c131ddf"
+  },
+  "proposed_body": {
+    "size_bytes": 18570,
+    "sha256": "c1fcc89fbe7ac978f03e5d33011822465a25d1bac5233bda8099488d191270ae",
+    "git_blob": "7a0c5d24d80ae941b0f8c275dc912756ee713732"
+  },
+  "history_tail_characters": 6179,
+  "history_tail_exact": true,
+  "source_failure_state": "threefailed, no merge/release; newcorrectedsource required",
+  "original_calls": 0
+}

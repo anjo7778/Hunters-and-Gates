@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "independent_additive_evidence_checkpoint_peer",
+  "disposition": "CLEAR_EVIDENCE_ONLY_CHECKPOINT",
+  "reviewer": "/root/phase6_ci_audit",
+  "candidate": "f79bddc9c071cef0e8860cbe19a0aafc13293b10",
+  "tree": "4c1faba80e3b4c42e010e9c94f9c94d5be63a705",
+  "sole_parent": "89acdbc430532634ba3bef57a48fc03f8f6aed72",
+  "plan": "0af107b3d6fe117ed2b96011bafb4571c9018fb3",
+  "proof": {
+    "size_bytes": 34059,
+    "sha256": "100ed1259e696f587235d3a427db69cf45b646de14a6a554c8e980b76fd9c85f",
+    "git_blob": "46c1589a7b03ba3fdf2e898967c001e05acf3d04"
+  },
+  "index": "e24c0f5c736bd009fa4b2fc1a345d6d75aa1d2f3",
+  "readme": "f4bab53e93ccdbdc4075c654f9be83228cabf83e",
+  "findings": [
+    "Fresh candidate and parent commit and complete recursive-tree reads match the exact requested identities and sole ordered parent.",
+    "All 8,008 parent leaves are preserved with zero replacement or deletion; the 77 additions are exclusively under docs/evidence. All 8,085 candidate tuples equal the full plan.",
+    "All 1,037 parent and 1,043 candidate directory/root hashes re-encode exactly, including the requested 4c1f root.",
+    "All 19 parent workflows, 2,653 parent production files and 411 parent client/game-test files are unchanged. The 76 index entries plus the index itself bind all 77 added leaves.",
+    "All 47 declared non-evidence differences versus current 0dba were independently reproduced and already exist in the parent. Two are production presence leaves. This evidence branch is not the current integration source; transfer only reviewed documentation.",
+    "Reporting preserves the older 17/4 outcome, the separate CORE/Linux observer passes and their unresolved prior-cause limits, the explicitly dated queued new-source snapshot, and the ready=false reader. No full qualification, public alpha2, activation or final delivery acceptance is claimed."
+  ],
+  "actions": {
+    "fresh_git_metadata_reads": true,
+    "original_endpoint_requests": 0,
+    "archive_requests": 0,
+    "source_or_ref_changes": false,
+    "native_or_replay_execution": false
+  },
+  "native_acceptance_granted": false
+}

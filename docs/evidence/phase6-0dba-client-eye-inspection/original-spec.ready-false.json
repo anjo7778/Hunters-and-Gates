@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "pull_request": 206,
+  "source_event": "pull_request",
+  "source_branch": "integration/phase6-native-closeout-20261204",
+  "source_workflow": ".github/workflows/powers.yml",
+  "run_id": 47420134157,
+  "run_attempt": 1,
+  "run_terminal_required": false,
+  "job_id": 145346175787,
+  "job_name": "client-smoke / rendered-client",
+  "job_conclusion": "failure",
+  "artifact_id": 15890779731,
+  "artifact_name": "huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "artifact_bytes": 95000148,
+  "artifact_sha256": "a3ed2d1b7a955a78aa355e4c9742e5fb1f1d01ff7e20951c03420f15f1934be9",
+  "helper_branch": "diagnostic/phase6-0dba-client-eye-inspection-20261204",
+  "helper_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "original_full_job_log": {
+    "git_blob": "47a6bb66575887023466ba1d1e9a22ecb55636da",
+    "bytes": 1354470,
+    "sha256": "b7f15f09486f674dfac425259405f4b748319480bb9c7c7a1d995992874f44bd",
+    "scope": "Already retrieved exactly once by the client evidence owner; declared provenance only. This inspector never requests that log.",
+    "retrieval_receipt_blob": "b3bbd44b13d7f5091515e1ca66530c8a6d825b6b"
+  }
+}

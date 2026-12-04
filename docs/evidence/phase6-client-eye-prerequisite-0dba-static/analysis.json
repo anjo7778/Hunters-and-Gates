@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "kind": "independent_current_sans_prerequisite_timeout_source_analysis",
+  "status": "source_boundary_established_actual_failed_operand_pending_report",
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "executed_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "original_log": {
+    "size_bytes": 1354470,
+    "sha256": "b7f15f09486f674dfac425259405f4b748319480bb9c7c7a1d995992874f44bd",
+    "git_blob": "47a6bb66575887023466ba1d1e9a22ecb55636da"
+  },
+  "source_selection_blob": "4039a31bedf49e6ba1a017276144f79b1a435e7d",
+  "sources": [
+    {
+      "key": "smoke",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "size_bytes": 447762,
+      "sha256": "431ac3f653ce0fa0cf4ee2cdfec95c0f4068ac53eb13a6ee7cfefef6170216c1",
+      "git_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391"
+    },
+    {
+      "key": "eye",
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "size_bytes": 37136,
+      "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+    },
+    {
+      "key": "settings",
+      "path": "addon/src/main/java/com/huntersandgates/appearance/SansEyeSettings.java",
+      "size_bytes": 2381,
+      "sha256": "ab3e5c2118c3edfa90c05b8dc7b3d98411daa1cc0bfb504f3b9da24a56cc23a9",
+      "git_blob": "0d2f67e7b8779932f2d17a884a7b26e9fc12e738"
+    },
+    {
+      "key": "draw_mixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/mixin/SansEyeDrawObservationMixin.java",
+      "size_bytes": 2203,
+      "sha256": "031b8c8c30ba25404298bd69e1042cf5838ee8b8c5bb2f181e21015f794c386a",
+      "git_blob": "5fa51fbd90008a6ea6f0ec73f20b339086a1be64"
+    },
+    {
+      "key": "billboard_mixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/mixin/SansEyeBillboardObservationMixin.java",
+      "size_bytes": 1255,
+      "sha256": "3fb42c88734c6711c905d78040224ae5d2c70bdf73f5724c337ecfe1c5a5901e",
+      "git_blob": "d44c2ac4174413cbf22872e7774242c8c502c5de"
+    },
+    {
+      "key": "wire_mixin",
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/mixin/SansEyeWireObservationMixin.java",
+      "size_bytes": 842,
+      "sha256": "f57d6048dbe5b60001fa79c7cae19c0143d4c808b31f10b7cca29d8afd077579",
+      "git_blob": "b9b7a0d0a3a3e6f0ef63d767978092b7351619ae"
+    }
+  ],
+  "observed_failure": {
+    "step": "family prerequisite frame saved probe_sans_twin_blasters_eye_combat_only_on",
+    "screen": "none",
+    "error": "Timed out",
+    "wait_started_log_line": 9031,
+    "wait_started_at": "2026-12-04T21:25:01.7579666Z",
+    "failure_log_line": 9032,
+    "failure_at": "2026-12-04T21:27:01.7583232Z",
+    "exception_log_line": 9033,
+    "original_timeout_ns": "120000000000",
+    "framebuffer_detail_rejection_observed": false,
+    "original_report_observed": false,
+    "original_png_observed": false
+  },
+  "findings": [
+    {
+      "id": "ordered_prerequisites",
+      "source": "eye:292-308; smoke:4339-4364; log:9023-9031",
+      "fact": "The original driver completed native-combat fixture setup, owner commands, saved settings and fresh decoded-state synchronization before it began a new combat_only_on window and armed the frame. The expected selection was COMBAT_ONLY, LEFT, combat=true. The saved mode's steady() and allowsPulse() both return true for that selection.",
+      "limit": "Those preceding completed predicates are not evidence that all later render/capture state stayed unchanged during the wait."
+    },
+    {
+      "id": "exact_wait",
+      "source": "smoke:1981-1984,1999-2007,4353-4364",
+      "fact": "The wait completes only when screenshots contains the exact family-scoped capture name. Its original clock is System.nanoTime with a120-second bound. The hosted timestamps span approximately120 seconds; no modified timeout, general native deadline or final21 acceptance is involved."
+    },
+    {
+      "id": "outer_capture_gate",
+      "source": "smoke:4689-4692,5446-5453",
+      "fact": "RenderFrameEvent.Post attempts armed captures only when not finished, client level/player exist, screen is absent and overlay is absent. It then calls the stored ready supplier. Only a true supplier reaches Screenshot.takeScreenshot and the original640x360/>32-color assertion.",
+      "limit": "screen=none at timeout rules out only that logged field. It does not prove player/level/overlay availability, repeated readiness evaluation or a specific inner false operand. This failure is not ferry's observed29-color assertion."
+    },
+    {
+      "id": "exact_case",
+      "source": "eye:252-253,310-334",
+      "fact": "combat_only_on arms visible=true, hasCast=false and an extra condition that returns true. Readiness needs active view, wire/window/draw, current draw frame and window frame, at least2 window samples, a layer on every sample, at least1 current layer call, an empty current cast map and submitted eye quads. Visible geometry also needs nonzero core alpha,3-component core center,16-component head matrix, positive opacity, and side/steady matching the then-current decoded wire. If the then-current wire is steady, both current and whole-window minimum opacity must be at least.749999.",
+      "limit": "The exact failed predicate is absent from the saved full log. Native payment and cast identity/kind restrictions are conditional on hasCast=true and do not decide this case."
+    },
+    {
+      "id": "real_held_visual_observations",
+      "source": "eye:160-207; draw_mixin; billboard_mixin; wire_mixin",
+      "fact": "Decoded-state observation is a non-canceling RETURN hook and retains only the matching current player entity ID/UUID in the current session. Layer capture is scoped to the exact local player object. Eye pose comes from the real shared renderer; submitted quads/core facts come from the real billboard return. AFTER_ENTITIES adopts the current draw, records the actual cast map and updates the window.",
+      "limit": "This is exact source provenance, not a new assertion that a specific callback fired at timeout. A retained last_draw is an earlier observed draw unless its frame agrees with the report/frame/readiness fields."
+    },
+    {
+      "id": "window_semantics",
+      "source": "eye:99-122,191-207,310-311,324-331",
+      "fact": "The window is created once for the named case and accumulates unique observed frames. Missing current layer reduces minimum to0; otherwise minimum is the minimum of all sampled opacities. layerFrames and samples accumulate rather than form a sliding recent window.",
+      "limit": "If a real earlier layer/opacity gap appears in the recovered report, it may remain decisive under this unchanged whole-window requirement. No such gap is inferred from timeout alone, and no reset or guard relaxation is proposed."
+    },
+    {
+      "id": "existing_failure_receipt",
+      "source": "eye:337-382; smoke:5587-5599",
+      "fact": "The existing original report includes eye_acceptance_diagnostic with view/frame/epoch/settings/wire, last_draw, readiness[combat_only_on], window and first layer/geometry/steady-opacity gaps, plus the separately produced live_cue. Readiness entries hold their own observed frame and expected visible/cast values.",
+      "limit": "The readiness entry can be stale if the outer capture gate prevents later calls. The diagnostic's live_cue is a report-time read, not necessarily the draw-time cue. Compare those times/frames rather than merging them into one simultaneous sample."
+    }
+  ],
+  "next_evidence": {
+    "required": "Read the already-retained original result.json through the root-owned artifact reader, especially eye_acceptance_diagnostic and the existing eye_render_diagnostic. Correlate named readiness.frame, diagnostic.frame, last_draw.frame and window.first/last with first gaps and wire epoch.",
+    "new_observer_needed_before_report": false,
+    "supported_code_fix": null
+  },
+  "scope_limits": [
+    "No source edit, new Sans feature, production mutation, timer change, acceptance relaxation or Phase4/7 work.",
+    "No original endpoint, artifact/ZIP/PNG request, runtime or image inference. Only supplied immutable log and current source blobs were read.",
+    "This source analysis does not establish a broken renderer, absent native state, poisoned window, or a relationship to the separate ferry failure."
+  ]
+}

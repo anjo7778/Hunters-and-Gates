@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "kind": "original_actions_job_log_single_request_intent",
+  "created_at_utc": "2026-12-04 21:29:47 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "client",
+  "run_id": 47420134157,
+  "run_attempt": 1,
+  "job_id": 145346175787,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "expected_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "owner_registry_blob": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "terminal_metadata_blob": "6f3bb50b8eec7fdc196f573d6ed0f1979cec369b",
+  "terminal_job": {
+    "id": 145346175787,
+    "name": "client-smoke / rendered-client",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47420134157,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install virtual display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare verified complete client pack",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Assemble source-only family PR contributions",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7
+      },
+      {
+        "name": "Require current family sources and provider indexes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Inspect exact pinned SLS artwork resolver",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Exercise rendered client and real native skill connection",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Require current successful client evidence",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 11
+      },
+      {
+        "name": "Assemble indexed optional visual ZIP collection",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12
+      },
+      {
+        "name": "Upload indexed optional visual ZIP collection",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 13
+      },
+      {
+        "name": "Upload verified optional SLR compatibility artwork",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 14
+      },
+      {
+        "name": "Upload verified optional Forgeworks materials",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 15
+      },
+      {
+        "name": "Upload verified optional combat skill artwork",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 16
+      },
+      {
+        "name": "Upload verified optional Hunter Society materials",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 17
+      },
+      {
+        "name": "Require current weighted body geometry and appearance evidence",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 18
+      },
+      {
+        "name": "Require current Phase 3.17 history gameplay and archive evidence",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 19
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Upload bounded client evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 40
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 41
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 42
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 43
+      }
+    ]
+  },
+  "method": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "owner": "/root/merge_client_acceptance",
+  "prior_original_requests": 0,
+  "request_budget": 1,
+  "plan": "Persist this intent and a consumed-before-call marker. Make exactly one original job-log call; store complete tool result immediately, upload structuredContent.content unchanged as UTF-8 including all BOMs, verify independent hash and exact saved Git readback before analysis.",
+  "failure_policy": "Any transport/API failure consumes the request budget; no retry or alternate original endpoint.",
+  "artifact_zip_requests": 0
+}

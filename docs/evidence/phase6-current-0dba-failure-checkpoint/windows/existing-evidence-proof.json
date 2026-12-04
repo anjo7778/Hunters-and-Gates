@@ -1,0 +1,609 @@
+{
+  "schema": 1,
+  "kind": "windows_current_source_existing_target_evidence_coverage",
+  "source_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "original_log": {
+    "size_bytes": 593687,
+    "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+    "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+  },
+  "source_bindings": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "size_bytes": 75821,
+      "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+      "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "size_bytes": 85575,
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+      "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "size_bytes": 11691,
+      "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+      "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "size_bytes": 8330,
+      "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+      "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "size_bytes": 19653,
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "size_bytes": 17435,
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "size_bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    },
+    {
+      "path": "tools/verify_phase6_workshop_windows.py",
+      "size_bytes": 7392,
+      "sha256": "1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52",
+      "git_blob": "ff071835fe65d190c18e6490257e317d37f07ed7"
+    }
+  ],
+  "primary_independent_analysis": "f5ba0b23c70d19521024da61bf498d080682c55c",
+  "primary_literal_proof": "afab052985f2deaa85682171bc046c8eb7bb28bf",
+  "actual_collection": {
+    "marker": "HG_NPC_CORE_COLLECTION",
+    "first_line": 2091,
+    "last_line": 2250,
+    "native_tick_calls": 200,
+    "observed_collection_returns": 0,
+    "observed_collection_true_returns": 0,
+    "capture_limit": 256,
+    "uncaptured_calls": 0,
+    "observation_errors": 0,
+    "first": {
+      "body_tick": 2600,
+      "body_position": [
+        3962.797121770145,
+        97.75823663108704,
+        4127.926192253896
+      ],
+      "body_removed": false,
+      "body_no_ai": false,
+      "drop_tick": 3,
+      "drop_position": [
+        3962.786185966455,
+        97.988764,
+        4127.926192253896
+      ],
+      "drop_removed": false,
+      "drop_alive": true,
+      "tick.eligible": true,
+      "last_recorded_native_call": "tick.target_alive",
+      "tick.discovery_present": true,
+      "tick.discovery_matches_expected": true,
+      "tick.issued": false,
+      "tick.services_present": true,
+      "tick.profile_present": true,
+      "tick.profile": {
+        "operation": "RAIDING",
+        "retirement_requested": false,
+        "finder_matches": true,
+        "status": "ACTIVE"
+      },
+      "tick.identity": true,
+      "tick.commerce_same_as_fixture": true,
+      "tick.actual_lot_at_commerce_return": false,
+      "tick.fixture_lot_at_commerce_return": false,
+      "tick.existing_authentic_cores": 0,
+      "tick.loaded_body_same_object": true,
+      "tick.loaded_body_present": true,
+      "tick.session_party_present": true,
+      "tick.session_party_matches_expected": true,
+      "tick.party_present": true,
+      "tick.party_matches_expected": true,
+      "tick.owner.entered": true,
+      "tick.owner.loaded_drop_same_object": true,
+      "tick.owner.loaded_drop_present": true,
+      "tick.owner.loaded_body_same_object": true,
+      "tick.owner.loaded_body_present": true,
+      "tick.owner.session_party_present": true,
+      "tick.owner.session_party_matches_expected": true,
+      "tick.owner.party_present": true,
+      "tick.owner.party_matches_expected": true,
+      "tick.owner.owner": "1818040a-39fb-4989-9fae-091683ac017f",
+      "tick.query_bounds": [
+        3950.4971217582242,
+        85.75823663108704,
+        4115.626192241975,
+        3975.097121782066,
+        111.55823658340333,
+        4140.226192265817
+      ],
+      "tick.filtered_drop_count": 1,
+      "tick.selected_drop_same_object": true,
+      "tick.selected_drop_uuid": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+      "tick.target": "db172487-ed0a-42ba-8d5f-155ff8190e80",
+      "tick.target_alive": true,
+      "native_tick_returned_normally": true,
+      "actual_lot_after": false,
+      "fixture_lot_after": false
+    },
+    "last": {
+      "body_tick": 6580,
+      "body_position": [
+        3963.190136851075,
+        97,
+        4128.094549026831
+      ],
+      "body_removed": false,
+      "body_no_ai": false,
+      "drop_tick": 3983,
+      "drop_position": [
+        3963.301158450986,
+        97,
+        4128.190187045715
+      ],
+      "drop_removed": false,
+      "drop_alive": true,
+      "tick.eligible": true,
+      "last_recorded_native_call": "tick.target_alive",
+      "tick.discovery_present": true,
+      "tick.discovery_matches_expected": true,
+      "tick.issued": false,
+      "tick.services_present": true,
+      "tick.profile_present": true,
+      "tick.profile": {
+        "operation": "RAIDING",
+        "retirement_requested": false,
+        "finder_matches": true,
+        "status": "ACTIVE"
+      },
+      "tick.identity": true,
+      "tick.commerce_same_as_fixture": true,
+      "tick.actual_lot_at_commerce_return": false,
+      "tick.fixture_lot_at_commerce_return": false,
+      "tick.existing_authentic_cores": 0,
+      "tick.loaded_body_same_object": true,
+      "tick.loaded_body_present": true,
+      "tick.session_party_present": true,
+      "tick.session_party_matches_expected": true,
+      "tick.party_present": true,
+      "tick.party_matches_expected": true,
+      "tick.owner.entered": true,
+      "tick.owner.loaded_drop_same_object": true,
+      "tick.owner.loaded_drop_present": true,
+      "tick.owner.loaded_body_same_object": true,
+      "tick.owner.loaded_body_present": true,
+      "tick.owner.session_party_present": true,
+      "tick.owner.session_party_matches_expected": true,
+      "tick.owner.party_present": true,
+      "tick.owner.party_matches_expected": true,
+      "tick.owner.owner": "1818040a-39fb-4989-9fae-091683ac017f",
+      "tick.query_bounds": [
+        3950.890136839154,
+        85,
+        4115.79454901491,
+        3975.4901368629958,
+        110.79999995231628,
+        4140.394549038752
+      ],
+      "tick.filtered_drop_count": 1,
+      "tick.selected_drop_same_object": true,
+      "tick.selected_drop_uuid": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+      "tick.target": "37853d59-e324-4d42-91aa-bcd849c11a29",
+      "tick.target_alive": true,
+      "native_tick_returned_normally": true,
+      "actual_lot_after": false,
+      "fixture_lot_after": false
+    }
+  },
+  "actual_phase": {
+    "schema": 1,
+    "status": "diagnostic_only_original_guard_failed",
+    "scope": "First/last existing phase-0 wait returns; no current authority recheck",
+    "trigger": "post_discovery_deadline",
+    "frozen_guard_pass": false,
+    "original_bound_native_ticks": 4000,
+    "post_discovery_bound_evaluated_this_call": true,
+    "stage_tick": 2683,
+    "npc_phase": 0,
+    "home_game_time_at_failed_bound": 6683,
+    "elapsed_native_ticks": 4000,
+    "original_body": "af08e132-f57a-4df4-a90f-da90c2846578",
+    "original_drop": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+    "core_pickup_tick": 0,
+    "last_scoped_portal_count": -1,
+    "last_navigation_tick": 2682,
+    "navigation_steps": 232,
+    "waits": [
+      {
+        "last": {
+          "homeGameTime": 6682,
+          "raidBodyTick": 6596,
+          "bodyX": 3963.301158450986,
+          "bodyY": 97,
+          "bodyZ": 4128.190187045715,
+          "playerX": 3959.707130168445,
+          "playerY": 97.4375,
+          "playerZ": 4127.129527720272,
+          "originalDropX": 3963.301158450986,
+          "originalDropY": 97,
+          "originalDropZ": 4128.190187045715,
+          "scopedPortalCount": -1,
+          "corePickupTick": 0,
+          "portalQueryEvaluated": false
+        },
+        "observations": 3999,
+        "first": {
+          "homeGameTime": 2684,
+          "raidBodyTick": 2598,
+          "bodyX": 3962.730968583918,
+          "bodyY": 97.9143,
+          "bodyZ": 4127.897885690254,
+          "playerX": 3959.707130168445,
+          "playerY": 97.4375,
+          "playerZ": 4127.129527720272,
+          "originalDropX": 3962.730968583918,
+          "originalDropY": 97.9143,
+          "originalDropZ": 4127.897885690254,
+          "scopedPortalCount": -1,
+          "corePickupTick": 0,
+          "portalQueryEvaluated": false
+        },
+        "branch": "missing_core_lot"
+      },
+      {
+        "last": {},
+        "observations": 0,
+        "first": {},
+        "branch": "empty_scoped_portal_query"
+      },
+      {
+        "last": {},
+        "observations": 0,
+        "first": {},
+        "branch": "bounded_party_movement_pending"
+      }
+    ]
+  },
+  "actual_lair_ticket_count": 9,
+  "target_uuid_occurrences": [
+    {
+      "uuid": "db172487-ed0a-42ba-8d5f-155ff8190e80",
+      "lines": [
+        2176
+      ]
+    },
+    {
+      "uuid": "37853d59-e324-4d42-91aa-bcd849c11a29",
+      "lines": [
+        2244
+      ]
+    }
+  ],
+  "new_target_marker_count": 0,
+  "excerpts": [
+    {
+      "label": "Actual source checkout",
+      "original": {
+        "size_bytes": 593687,
+        "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+        "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+      },
+      "first_line": 171,
+      "last_line": 178,
+      "byte_start": 13502,
+      "byte_end_exclusive": 14068,
+      "range_identity": {
+        "size_bytes": 566,
+        "sha256": "37d3e503d3eccbbbe96bcf85f7497ce18a2387ffc5532f3449c071a1629892ee",
+        "git_blob": "fb7fad9ad60e1148dca56d5408daa2bae6d4fd06"
+      },
+      "text": "2026-12-04T21:47:03.5888999Z \r\n2026-12-04T21:47:03.5889350Z Turn off this advice by setting config variable advice.detachedHead to false\r\n2026-12-04T21:47:03.5889705Z \r\n2026-12-04T21:47:03.5890208Z HEAD is now at 0dba9ac fix(phase6): retain original lair actors and defer unavailable ambient spawn probes\r\n2026-12-04T21:47:03.6177097Z ##[endgroup]\r\n2026-12-04T21:47:03.6607632Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H\r\n2026-12-04T21:47:03.6900057Z 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n2026-12-04T21:47:03.6940490Z ##[group]Removing auth\r\n"
+    },
+    {
+      "label": "Original boss death and stage transition",
+      "original": {
+        "size_bytes": 593687,
+        "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+        "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+      },
+      "first_line": 1850,
+      "last_line": 1851,
+      "byte_start": 247957,
+      "byte_end_exclusive": 248914,
+      "range_identity": {
+        "size_bytes": 957,
+        "sha256": "02ec551e12d7a8ca3f57cb10740ebb05f1fba2bc485d70ba9bc687e2139ef780",
+        "git_blob": "1f6b6646155091e7c5b8983dcba383f2879cc903"
+      },
+      "text": "2026-12-04T21:52:13.5154715Z [21:52:13] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_NATIVE_DEATH instance=da6acc22-bca9-4ff5-a18e-e08cbe9ea14b boss=829840ed-d0fc-4c84-8e70-03f7aa2729dc originalHealth=5672.7998046875 hits=100 damage=5672.7996826171875 core=eb84077a-d81e-44f5-ab0f-188606521560 crystal=NONE treasure=NONE\r\n2026-12-04T21:52:13.5161226Z [21:52:13] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=da6acc22-bca9-4ff5-a18e-e08cbe9ea14b boss=0.0/5672.8 attacks=109 hits=100 damage=5672.7996826171875 attackEvents=0 canceledAttacks=0 incomingEvents=100 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=af08e132-f57a-4df4-a90f-da90c2846578 health=615.3761 removed=null nativeBodyLoaded=true\r\n"
+    },
+    {
+      "label": "Actual native and strict failure",
+      "original": {
+        "size_bytes": 593687,
+        "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+        "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+      },
+      "first_line": 2395,
+      "last_line": 2408,
+      "byte_start": 316280,
+      "byte_end_exclusive": 317508,
+      "range_identity": {
+        "size_bytes": 1228,
+        "sha256": "18d3a05d73fe14d66856f43ca19e15782fd7f0d69105207846861d507673f22d",
+        "git_blob": "b3e00cfb74824cb430d67513d80f33d6a6800faa"
+      },
+      "text": "2026-12-04T21:52:25.3566703Z   MAVEN_ARGS: -ntp\r\n2026-12-04T21:52:25.3566944Z ##[endgroup]\r\n2026-12-04T21:52:25.8173212Z Traceback (most recent call last):\r\n2026-12-04T21:52:25.8178234Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 336, in <module>\r\n2026-12-04T21:52:25.8179016Z     main()\r\n2026-12-04T21:52:25.8179470Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 325, in main\r\n2026-12-04T21:52:25.8180756Z     result, files = verify_run(args.run_dir, ROOT)\r\n2026-12-04T21:52:25.8228094Z                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n2026-12-04T21:52:25.8228872Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 261, in verify_run\r\n2026-12-04T21:52:25.8229726Z     require(cases[0].get(\"status\", \"run\") in {\"run\", \"pass\", \"passed\"}\r\n2026-12-04T21:52:25.8230416Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_god_acquisition.py\", line 44, in require\r\n2026-12-04T21:52:25.8231072Z     raise ValueError(message)\r\n2026-12-04T21:52:25.8231374Z ValueError: Native NPC acquisition did not pass\r\n2026-12-04T21:52:25.9301065Z ##[error]Process completed with exit code 1.\r\n"
+    },
+    {
+      "label": "Actual artifact upload count and identities",
+      "original": {
+        "size_bytes": 593687,
+        "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+        "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+      },
+      "first_line": 3732,
+      "last_line": 3763,
+      "byte_start": 587514,
+      "byte_end_exclusive": 590266,
+      "range_identity": {
+        "size_bytes": 2752,
+        "sha256": "c31d7b4ff3e364927ceb3c59aaa585d473df1d4482beaf38982a733b80ece359",
+        "git_blob": "f66680b78f9d04f82abbd55d5371d865d3600eb5"
+      },
+      "text": "2026-12-04T21:53:46.8286175Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f\r\n2026-12-04T21:53:46.8286549Z with:\r\n2026-12-04T21:53:46.8286818Z   name: phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n2026-12-04T21:53:46.8287149Z   path: test-results/phase6-windows/\r\n2026-12-04T21:53:46.8287967Z   if-no-files-found: error\r\n2026-12-04T21:53:46.8288163Z   retention-days: 7\r\n2026-12-04T21:53:46.8288324Z   compression-level: 6\r\n2026-12-04T21:53:46.8288487Z   overwrite: false\r\n2026-12-04T21:53:46.8288655Z   include-hidden-files: false\r\n2026-12-04T21:53:46.8288831Z env:\r\n2026-12-04T21:53:46.8289019Z   EXACT_SOURCE: 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n2026-12-04T21:53:46.8289369Z   JAVA_TOOL_OPTIONS: -Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m\r\n2026-12-04T21:53:46.8289731Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T21:53:46.8290074Z   PKG_CONFIG_PATH: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64/lib/pkgconfig\r\n2026-12-04T21:53:46.8290481Z   Python_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T21:53:46.8290795Z   Python2_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T21:53:46.8291104Z   Python3_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T21:53:46.8291459Z   JAVA_HOME: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-04T21:53:46.8291882Z   JAVA_HOME_21_X64: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-04T21:53:46.8292207Z   MAVEN_ARGS: -ntp\r\n2026-12-04T21:53:46.8292363Z ##[endgroup]\r\n2026-12-04T21:53:46.9976926Z With the provided path, there will be 11 files uploaded\r\n2026-12-04T21:53:46.9981153Z Artifact name is valid!\r\n2026-12-04T21:53:46.9982783Z Root directory input is valid!\r\n2026-12-04T21:53:47.2958817Z Beginning upload of artifact content to blob storage\r\n2026-12-04T21:53:47.6730992Z Uploaded bytes 306713\r\n2026-12-04T21:53:47.7202163Z Finished uploading artifact content to blob storage!\r\n2026-12-04T21:53:47.7203127Z SHA256 digest of uploaded artifact zip is 093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c\r\n2026-12-04T21:53:47.7205301Z Finalizing artifact upload\r\n2026-12-04T21:53:48.2205772Z Artifact phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b.zip successfully finalized. Artifact ID 15893564932\r\n2026-12-04T21:53:48.2207656Z Artifact phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b has been successfully uploaded! Final size is 306713 bytes. Artifact ID is 15893564932\r\n2026-12-04T21:53:48.2215166Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134195/artifacts/15893564932\r\n"
+    },
+    {
+      "label": "Exact current target field and capture retention",
+      "original": {
+        "size_bytes": 11691,
+        "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+        "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+      },
+      "first_line": 81,
+      "last_line": 110,
+      "byte_start": 3777,
+      "byte_end_exclusive": 5435,
+      "range_identity": {
+        "size_bytes": 1658,
+        "sha256": "c35a8f21bfc1d8c1aad97704edb0a40af767d05d6651cfbbb484b534ddf20670",
+        "git_blob": "50189fd134a85e5850d908e535828de2bf2e3227"
+      },
+      "text": "    public static void end(Call call,boolean returnedNormally){\n        if(call==null)return;\n        try{\n            call.facts.put(\"native_tick_returned_normally\",returnedNormally);\n            if(call.actualCommerce!=null){\n                // Pure map reads, explicitly after the original call; no service/authority lookup.\n                call.facts.put(\"actual_lot_after\",call.actualCommerce.lot(call.watch.drop.getUUID())!=null);\n                call.facts.put(\"fixture_lot_after\",call.watch.fixtureCommerce.lot(call.watch.drop.getUUID())!=null);\n            }\n            if(call.watch.first==null)call.watch.first=new LinkedHashMap<>(call.facts);\n            call.watch.last=new LinkedHashMap<>(call.facts);\n        }catch(Throwable unavailable){call.watch.errors++;}\n        finally{if(current.get()==call)current.remove();}\n    }\n    private static void observe(Consumer<Call> observation){\n        Call call=null;\n        try{call=current.get();if(call!=null)observation.accept(call);}\n        catch(Throwable unavailable){if(call!=null)call.watch.errors++;}\n    }\n    private static void fact(Call call,String key,Object value){\n        String prefix=call.phase+(call.ownerDepth>0?\".owner.\":\".\");\n        if(call.ownerDepth>0&&!call.watchedOwner)return;\n        call.facts.put(prefix+key,value);\n        call.facts.put(\"last_recorded_native_call\",prefix+key);\n    }\n    public static void result(String key,Object value){observe(call->{\n        fact(call,key,value);\n        if(key.equals(\"returned\")&&call.phase.equals(\"collect\")){\n            call.watch.collectionReturns++;if(Boolean.TRUE.equals(value))call.watch.collectionTrue++;\n        }\n"
+    },
+    {
+      "label": "Target records UUID only",
+      "original": {
+        "size_bytes": 11691,
+        "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+        "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+      },
+      "first_line": 129,
+      "last_line": 131,
+      "byte_start": 6592,
+      "byte_end_exclusive": 6742,
+      "range_identity": {
+        "size_bytes": 150,
+        "sha256": "5beabe8864d549d682b7f037b3fc6c6b406c68b4fe639bbd90f9bce2732f2ba0",
+        "git_blob": "3f7eb9894555195cb6e62b4103ad43b49d6a7490"
+      },
+      "text": "    public static void target(LivingEntity value){observe(call->{\n        fact(call,\"target\",value==null?\"none\":value.getUUID().toString());\n    });}\n"
+    },
+    {
+      "label": "First/last output and capture semantics",
+      "original": {
+        "size_bytes": 11691,
+        "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+        "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+      },
+      "first_line": 176,
+      "last_line": 199,
+      "byte_start": 9253,
+      "byte_end_exclusive": 11287,
+      "range_identity": {
+        "size_bytes": 2034,
+        "sha256": "d2cb525a475dbc351374d38db3bee1e2b877128ee0eacdbda15495c755e77c48",
+        "git_blob": "d4115fad9a389b50d7398bc939ca2e4de14bbd29"
+      },
+      "text": "    public static void finish(Watch watch,String trigger){\n        if(watch==null)return;\n        try{\n            if(watch.reported)return;watch.reported=true;\n            var row=new LinkedHashMap<String,Object>();row.put(\"schema\",1);row.put(\"status\",\"diagnostic_only\");\n            row.put(\"trigger\",trigger);row.put(\"original_body\",watch.body.getUUID().toString());\n            row.put(\"original_drop\",watch.drop.getUUID().toString());row.put(\"expected_party\",watch.party);\n            row.put(\"armed_at_existing_fixture_tick\",watch.armedAtExistingFixtureTick);\n            row.put(\"native_tick_calls\",watch.calls);row.put(\"same_uuid_other_body_calls\",watch.otherObjectCalls);\n            row.put(\"observed_collection_returns\",watch.collectionReturns);\n            row.put(\"observed_collection_true_returns\",watch.collectionTrue);\n            row.put(\"capture_limit\",MAX_CALLS);row.put(\"uncaptured_calls\",watch.droppedCalls);\n            row.put(\"observation_errors\",watch.errors);\n            row.put(\"semantics\",\"First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.\");\n            row.put(\"first\",watch.first==null?Map.of():watch.first);row.put(\"last\",watch.last==null?Map.of():watch.last);\n            String json=new GsonBuilder().setPrettyPrinting().create().toJson(row);\n            if(json.getBytes(StandardCharsets.UTF_8).length>8192||json.lines().anyMatch(line->line.length()>512)){\n                LogUtils.getLogger().warn(\"HG_NPC_CORE_COLLECTION_UNAVAILABLE payload_bound\");return;\n            }\n            LogUtils.getLogger().info(\"HG_NPC_CORE_COLLECTION {}\",json);\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_NPC_CORE_COLLECTION_UNAVAILABLE observation_failed\");}catch(Throwable ignored){}\n        }finally{close(watch);}\n    }\n"
+    },
+    {
+      "label": "Original active-target gate before distance/navigation/collectCore",
+      "original": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      },
+      "first_line": 80,
+      "last_line": 107,
+      "byte_start": 5127,
+      "byte_end_exclusive": 7091,
+      "range_identity": {
+        "size_bytes": 1964,
+        "sha256": "e9109519b1213a4d49c5d24f985c8b076fe034749ec8e2ea1efbb05330843c49",
+        "git_blob": "5836fad3dc7408666fbce82a1c5a969bd4078e4d"
+      },
+      "text": "    /** The actual NPC entity tick observes at most one sole world discovery. */\n    public static void tick(HunterEntity hunter){\n        if(!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||!NpcArtifactUse.eligible(hunter))return;\n        var server=level.getServer();var ledger=UniqueAegisLedger.get(server);\n        var discovery=ledger.discovery().orElse(null);\n        if(discovery==null||ledger.issued())return;\n        var services=SocietyServices.state(server);if(services==null)return;\n        var data=HunterSocietySavedData.get(server.overworld());\n        var profile=HunterPresenceManager.profileFor(data,hunter);\n        if(profile==null||!profile.hunterId.equals(discovery.finder())||!identity(server,data,Owner.hunter(profile.hunterId)))return;\n        var state=services.commerce();var owner=Owner.hunter(profile.hunterId);\n        var cores=state.lots.values().stream().filter(l->originalStored(l,owner)\n            &&NativeAegisDiscovery.authentic(discovery,owner.id(),read(server,l))).toList();\n        if(cores.size()>1)return; // Unknown duplicate custody is retained for recovery.\n        if(cores.isEmpty()){\n            // A native raid body may collect only its own original witnessed\n            // ground entity. It never fabricates loot or loads a remote chunk.\n            if(NativeAegisDiscovery.npcParty(hunter,discovery.instance())==null)return;\n            var drops=level.getEntitiesOfClass(ItemEntity.class,hunter.getBoundingBox().inflate(12),\n                drop->owner.id().equals(NativeAegisDiscovery.npcCoreOwner(hunter,drop)));\n            if(drops.size()!=1||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;\n            var drop=drops.getFirst();\n            if(hunter.distanceToSqr(drop)>4){\n                if(hunter.hasLineOfSight(drop))hunter.getNavigation().moveTo(drop,.9);\n                return;\n            }\n            collectCore(hunter,drop);return;\n        }\n"
+    },
+    {
+      "label": "Original phase0 guard, negative controls, watch arm and wait",
+      "original": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      },
+      "first_line": 665,
+      "last_line": 698,
+      "byte_start": 49485,
+      "byte_end_exclusive": 52470,
+      "range_identity": {
+        "size_bytes": 2985,
+        "sha256": "39b9f376247d65367bfb07c1d5952d0b790ad6c3177c4d4df005c95ea689c2ed",
+        "git_blob": "590884c534365ced1ca61afad71c42592630b224"
+      },
+      "text": "        @Override boolean afterDrops(long now)throws Exception{\n            boolean withinPostDiscoveryBound=now-stageTick<4000;\n            String originalBoundMessage=\"Native post-discovery custody completes within its bounded journey: \"+status();\n            if(!withinPostDiscoveryBound&&afterPhase==0)reportPhase0Terminal(\"post_discovery_deadline\",now);\n            helper.assertTrue(withinPostDiscoveryBound,originalBoundMessage);\n            if(afterPhase==0){\n                helper.assertTrue(originalGateUnloaded&&gateAbsent(),\"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded\");\n                var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)\n                    ||value.getItem().is(ArtifactContent.AEGIS_CORE.get())).findFirst().orElseThrow();\n                if(originalDrop==null){\n                    originalDrop=drop.getUUID();\n                    helper.assertTrue(dungeon.getEntity(originalDrop)==drop,\"The witnessed original core joined the native level\");\n                    nativeDropJoined=true;\n                    var copied=new ItemEntity(dungeon,drop.getX(),drop.getY(),drop.getZ(),drop.getItem().copy());\n                    copied.getPersistentData().merge(drop.getPersistentData().copy());copied.setNoPickUpDelay();\n                    helper.assertTrue(dungeon.addFreshEntity(copied),\"Negative duplicate has its own physical entity identity\");\n                    copiedDropDenied=NativeAegisDiscovery.npcCoreOwner(raidBody,copied)==null&&!NpcAegisEscrow.collectCore(raidBody,copied);\n                    copied.discard();\n                    var active=hunter.player.getPersistentData();var exact=active.getList(\"hs_active_gate_npcs\",Tag.TAG_COMPOUND).copy();\n                    active.remove(\"hs_active_gate_npcs\");\n                    missingRosterDenied=NativeAegisDiscovery.npcParty(raidBody,instance.id())==null\n                        &&!NpcAegisEscrow.collectCore(raidBody,drop);\n                    active.put(\"hs_active_gate_npcs\",exact);\n                    helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,\n                        \"Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority\");\n                    coreCollectionWatch=NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now);\n                }\n                raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());\n                core=commerce.lot(originalDrop);\n                if(core==null){\n                    observePhase0Wait(Phase0Wait.MISSING_CORE_LOT,now,drop,-1);\n                    return false; // The production native entity tick performs collection.\n                }\n                NativeCoreCollectionObservation.finish(coreCollectionWatch,\"fixture_core_lot_present\");\n"
+    },
+    {
+      "label": "Later funded checkpoint",
+      "original": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      },
+      "first_line": 765,
+      "last_line": 773,
+      "byte_start": 58290,
+      "byte_end_exclusive": 59115,
+      "range_identity": {
+        "size_bytes": 825,
+        "sha256": "701d6f55f137516cc643a6f9823f806205b85bad69d8e5b2dcd4653bf9f8847a",
+        "git_blob": "44f9054b08590b66071103c98afc45b0d92373d8"
+      },
+      "text": "                var fundedCore=read(core).copy();\n                var purchase=fundedCore.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag()\n                    .getCompound(\"huntersgates:aegis_frame_purchase\");\n                helper.assertTrue(purchase.hasUUID(\"lot\")&&purchase.getUUID(\"lot\").equals(frame.id)\n                        &&purchase.getLong(\"funded\")==framePaid&&purchase.getLong(\"cycle\")<=civic.data.getSimulationCycle(),\n                    \"The original NPC core records its exact funded frame lot and actual native wallet debit before save\");\n                restoreNativeServices(Path.of(\"npc-aegis-funded-escrow.nbt\"));\n                long fundedWallet=finderProfile.marketGold;NpcAegisEscrow.tick(homeBody);\n                fundedEscrowReloaded=ItemStack.matches(fundedCore,read(core))\n"
+    },
+    {
+      "label": "Later restored checkpoint and ledger",
+      "original": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      },
+      "first_line": 792,
+      "last_line": 805,
+      "byte_start": 60907,
+      "byte_end_exclusive": 62307,
+      "range_identity": {
+        "size_bytes": 1400,
+        "sha256": "eff62cfee9e68a994d1b7e706268369f09c208c2e4042a0227085b8d3997153d",
+        "git_blob": "f8d8e04a7aabb14efb2123d44104c03a10e7a224"
+      },
+      "text": "            if(afterPhase==2){\n                if(!UniqueAegisLedger.get(server).issued())return false;\n                var claim=UniqueAegisLedger.get(server).current().orElseThrow();\n                helper.assertTrue(claim.owner().equals(finder())&&claim.revision()==0&&claim.identity().equals(UniqueAegisLedger.get(server).discovery().orElseThrow().identity())\n                    &&frame.uniqueAegis&&frame.owner.equals(Owner.hunter(finder()))&&frame.reserve==framePaid\n                    &&core.status==LotStatus.CLAIMED&&core.stack.isEmpty()&&alternative.owner.equals(Owner.hunter(finder()))\n                    &&UniqueAegisService.authorized(claim,finder(),read(frame))&&soleUnique()==1,\n                    \"One original core plus the funded original frame becomes the same globally unique NPC-owned relic; the actual input cost is retained\");\n                restoreNativeServices(Path.of(\"npc-aegis-restored-escrow.nbt\"));\n                var storage=home.getDataStorage();storage.save();IOUtilities.waitUntilIOWorkerComplete();\n                Path ledgerFile=server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)\n                    .resolve(\"data\").resolve(UniqueAegisLedger.NAME+\".dat\");\n                Files.copy(ledgerFile,Path.of(\"npc-aegis-restored-ledger.dat\"));\n                int version=SharedConstants.getCurrentVersion().getDataVersion().getVersion();\n"
+    },
+    {
+      "label": "Success evidence reached only after completed custody",
+      "original": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      },
+      "first_line": 840,
+      "last_line": 850,
+      "byte_start": 65898,
+      "byte_end_exclusive": 66913,
+      "range_identity": {
+        "size_bytes": 1015,
+        "sha256": "76e4c499379e8508e839e80327ce3131949b4bce9aa6dc8f8387f7654be4090e",
+        "git_blob": "a598ef56d8ea7cf7d209371f2ced14cd9ac518b7"
+      },
+      "text": "                staleBearerDenied=!UniqueAegisService.authorized(listed,finder(),usedBearer);\n                helper.assertTrue(staleBearerDenied&&CommerceService.bid(hunter.player,civic.data,commerce,frame.id,frame.reserve).ok(),\n                    \"An actual funded buyer can bid on the NPC's first-discovered original while the stale held token is rejected\");\n                while(civic.data.getSimulationCycle()<frame.endsCycle)civic.data.nextSimulationCycle();\n                drain();\n                helper.assertTrue(frame.owner.equals(Owner.player(hunter.player.getUUID()))\n                    &&CommerceService.claimLot(hunter.player,civic.data,commerce,frame.id).ok(),\n                    \"Normal native settlement and inventory claim transfers the same original to the player after NPC discovery, use and sale\");\n                tradeObserved=true;reloadAndVerify();writeNpcEvidence();return true;\n            }\n            throw new IllegalStateException(\"Unexpected NPC custody phase \"+afterPhase);\n"
+    },
+    {
+      "label": "Failed native XML refuses before all success receipts/copy",
+      "original": {
+        "size_bytes": 24023,
+        "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+        "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+      },
+      "first_line": 251,
+      "last_line": 273,
+      "byte_start": 18111,
+      "byte_end_exclusive": 19881,
+      "range_identity": {
+        "size_bytes": 1770,
+        "sha256": "26e688e391aaea3aeecf68a30c02fb86a4f75a3ea9652a5e624527dcbc13fb02",
+        "git_blob": "d1b062bb918422680ef7fa5621a6ca8d3e0d552b"
+      },
+      "text": "def verify_run(directory: Path, source_root: Path | None = None) -> tuple[dict, dict[str, Path]]:\n    require = shared.require\n    require(directory.name == WORLD and directory.is_dir() and not directory.is_symlink(),\n            \"Use the dedicated fresh native NPC acquisition world\")\n    raw = shared.bounded_bytes(directory / \"gametest-results.xml\")\n    require(b\"<!DOCTYPE\" not in raw.upper() and b\"<!ENTITY\" not in raw.upper(), \"Unexpected native XML declaration\")\n    document = ET.fromstring(raw)\n    cases = list(document.iter(\"testcase\"))\n    require(len(cases) == 1 and cases[0].get(\"name\") == TEST and cases[0].get(\"classname\") == \"huntersgates:empty\",\n            \"Exactly one native NPC acquisition case must run\")\n    require(cases[0].get(\"status\", \"run\") in {\"run\", \"pass\", \"passed\"}\n            and not any(list(document.iter(tag)) for tag in (\"failure\", \"error\", \"skipped\")),\n            \"Native NPC acquisition did not pass\")\n    for suite in document.iter(\"testsuite\"):\n        require(all(suite.get(key, \"0\") == \"0\" for key in (\"errors\", \"failures\", \"skipped\", \"disabled\")),\n                \"Native NPC acquisition suite contains a rejected case\")\n    evidence_raw = shared.bounded_bytes(directory / \"npc-aegis-acquisition-evidence.json\")\n    row = verify_evidence(json.loads(evidence_raw))\n    marker = shared.bounded_bytes(directory / \"fresh-world.marker\", 128).decode().strip()\n    require(marker == row[\"fresh_world_run\"], \"NPC evidence belongs to another fresh world\")\n    manifest_path = directory / \"npc-aegis-acquisition-source.json\"\n    source = shared.verify_source_manifest(manifest_path, marker, source_root, additional_sources=(\"addon/gradle.properties\",))\n    manifest = json.loads(shared.bounded_bytes(manifest_path, 8 * 1024 * 1024))\n"
+    },
+    {
+      "label": "Verifier copying occurs only after successful verify_run",
+      "original": {
+        "size_bytes": 24023,
+        "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+        "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+      },
+      "first_line": 318,
+      "last_line": 333,
+      "byte_start": 23191,
+      "byte_end_exclusive": 23984,
+      "range_identity": {
+        "size_bytes": 793,
+        "sha256": "0dd7158bf48ee6a29001ef7f1de0542a0ceb8746ae02bcdb8e714f1a75f5a9cc",
+        "git_blob": "3f2331729129e59d631a1e3f047ab5b4d5e6031e"
+      },
+      "text": "def main() -> None:\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--run-dir\", type=Path, default=ROOT / \"addon/build\" / WORLD)\n    parser.add_argument(\"--source\", required=True)\n    parser.add_argument(\"--output\", type=Path, required=True)\n    args = parser.parse_args()\n    commit = shared.assert_clean_source(ROOT, args.source)\n    result, files = verify_run(args.run_dir, ROOT)\n    result.update(source_commit=commit, committed_source_clean=True)\n    for name, path in files.items():\n        destination = args.output / name\n        destination.parent.mkdir(parents=True, exist_ok=True)\n        shutil.copyfile(path, destination)\n    (args.output / \"result.json\").write_text(json.dumps(result, indent=2) + \"\\n\")\n    print(json.dumps(result, indent=2))\n\n"
+    },
+    {
+      "label": "Exact Windows retained-file map, log bounds and diagnostic metadata",
+      "original": {
+        "size_bytes": 17435,
+        "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+        "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+      },
+      "first_line": 229,
+      "last_line": 296,
+      "byte_start": 12038,
+      "byte_end_exclusive": 15820,
+      "range_identity": {
+        "size_bytes": 3782,
+        "sha256": "c730473904701bbf55887f8194fc775fe3e95c67c8dbe02df204c04d6302f250",
+        "git_blob": "1769c5fc209f029358e82bde18d6629ece09e116"
+      },
+      "text": "      - name: Retain bounded original NPC acquisition receipts and scrubbed failure log\n        if: always()\n        shell: python {0}\n        env:\n          NPC_EVIDENCE_OUTPUT: test-results/phase6-windows/npc-aegis-acquisition\n        run: |\n          import hashlib\n          import json\n          import os\n          from pathlib import Path\n          import sys\n          sys.path.insert(0, 'tools')\n          from compatibility import scrub\n\n          run = Path('addon/build/gametest-npc-aegis-acquisition')\n          output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])\n          output.mkdir(parents=True, exist_ok=True)\n          files = {\n              'native.xml': 'gametest-results.xml',\n              'evidence.json': 'npc-aegis-acquisition-evidence.json',\n              'fresh-world.marker': 'fresh-world.marker',\n              'source-manifest.json': 'npc-aegis-acquisition-source.json',\n              'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',\n              'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',\n              'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',\n              'native-data/npc-aegis-restored-ledger.dat': 'npc-aegis-restored-ledger.dat',\n              'native-data/huntersgates_unique_aegis.dat': 'world/data/huntersgates_unique_aegis.dat',\n          }\n          retained, unavailable = {}, {}\n          for name, relative in files.items():\n              path = run / relative\n              if not path.is_file() or path.is_symlink():\n                  unavailable[name] = 'missing_or_linked'\n                  continue\n              with path.open('rb') as stream:\n                  data = stream.read(8 * 1024 * 1024 + 1)\n              if len(data) > 8 * 1024 * 1024:\n                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'\n                  continue\n              target = output / name\n              target.parent.mkdir(parents=True, exist_ok=True)\n              target.write_bytes(data)\n              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}\n          log = run / 'logs/latest.log'\n          log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}\n          if log.is_file() and not log.is_symlink():\n              size = log.stat().st_size\n              with log.open('rb') as stream:\n                  stream.seek(max(0, size - 2 * 1024 * 1024))\n                  tail = stream.read(2 * 1024 * 1024)\n              lines, omitted_overlong_lines = [], 0\n              for line in tail.decode('utf-8', errors='replace').splitlines(keepends=True):\n                  length = len(line.rstrip('\\r\\n'))\n                  if length > 1024:\n                      lines.append(f'[omitted diagnostic log line: {length} retained characters; limit 1024]\\n')\n                      omitted_overlong_lines += 1\n                  else:\n                      lines.append(line)\n              clean = scrub(''.join(lines)).encode('utf-8')[-2 * 1024 * 1024:].decode('utf-8', errors='ignore')\n              (output / 'latest.scrubbed.log').write_text(clean, encoding='utf-8')\n              log_info = {'status': 'scrubbed_diagnostic', 'original_bytes': size,\n                          'retained_tail_bytes': len(tail), 'scrubbed_bytes': len(clean.encode('utf-8')),\n                          'omitted_overlong_lines': omitted_overlong_lines}\n          (output / 'diagnostics.json').write_text(json.dumps({\n              'schema': 1, 'status': 'diagnostic_only',\n              'source_commit': os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA'],\n              'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,\n          }, indent=2) + '\\n', encoding='utf-8')\n"
+    },
+    {
+      "label": "Only test-results directory is uploaded",
+      "original": {
+        "size_bytes": 17435,
+        "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+        "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+      },
+      "first_line": 309,
+      "last_line": 322,
+      "byte_start": 16745,
+      "byte_end_exclusive": 17435,
+      "range_identity": {
+        "size_bytes": 690,
+        "sha256": "cd8a6f895123e77c983340281e7c5557aa0aa24c7e1f7d71280308093532f829",
+        "git_blob": "e6317566a37ffd996980f9729f4e9246c118bb7a"
+      },
+      "text": "      - name: Require complete exact-source Windows and native evidence without skips\n        if: always()\n        run: >-\n          python tools/verify_phase6_workshop_windows.py --source \"$env:EXACT_SOURCE\"\n          --native-report addon/build/gametest-world/gametest-results.xml\n          --unit-reports addon/build/test-results/test\n          --output test-results/phase6-windows/qualification.json\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f\n        if: always()\n        with:\n          name: phase6-workshop-windows-${{ env.EXACT_SOURCE }}\n          path: test-results/phase6-windows/\n          if-no-files-found: error\n          retention-days: 7\n"
+    },
+    {
+      "label": "Other uploaded reports are workshop/unit results",
+      "original": {
+        "size_bytes": 7392,
+        "sha256": "1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52",
+        "git_blob": "ff071835fe65d190c18e6490257e317d37f07ed7"
+      },
+      "first_line": 109,
+      "last_line": 125,
+      "byte_start": 6065,
+      "byte_end_exclusive": 7249,
+      "range_identity": {
+        "size_bytes": 1184,
+        "sha256": "64d23e45b275d01a2a0beb5edcab253919b1dd8e460d67f78b981e00892feff4",
+        "git_blob": "ea891af32fd74817a1f31f2fce5489a861510558"
+      },
+      "text": "        result[\"units\"] = verify_units(args.unit_reports)\n        expected = methods(ROOT)\n        if \"autonomouscityworkshopcompletespaidstockthroughrealnativeticks\" not in expected:\n            raise ValueError(\"The real autonomous scheduler case is not mandatory\")\n        result[\"native\"] = verify_report(args.native_report, expected)\n        result[\"native\"][\"methods\"] = expected\n        result[\"native\"][\"report_sha256\"] = hashlib.sha256(args.native_report.read_bytes()).hexdigest()\n        if result[\"native\"][\"status\"] != \"pass\":\n            raise ValueError(\"Mandatory native workshop cases did not all pass exactly once\")\n        result[\"status\"] = \"pass\"\n    except (OSError, ValueError, ET.ParseError, subprocess.CalledProcessError) as error:\n        result[\"error\"] = str(error)[:2048]\n    args.output.parent.mkdir(parents=True, exist_ok=True)\n    for path in [args.native_report, *(args.unit_reports / (\"TEST-\" + suite + \".xml\") for suite in UNIT_REQUIRED)]:\n        if path.is_file() and path.stat().st_size <= MAX_XML:\n            shutil.copyfile(path, args.output.parent / path.name)\n    args.output.write_text(json.dumps(result, indent=2) + \"\\n\", encoding=\"utf-8\")\n"
+    }
+  ],
+  "limitations": [
+    "The original ZIP has not been requested or inspected by this reviewer. Upload count is not treated as an exact archive member list.",
+    "The artifact's separately written latest.scrubbed.log may include incidental file-appender output absent from the console. Its exact bytes and diagnostic omission counts remain uninspected.",
+    "Source coverage proves no dedicated target entity-state/relationship/setter history or raw world/entity-region files are intentionally retained. It does not manufacture absent dynamic observations.",
+    "The source's first/last retained maps do not expose every intermediate call's target. Zero observed collection returns is not relabeled as 200 false collection returns."
+  ]
+}

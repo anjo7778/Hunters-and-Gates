@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "kind": "literal_original_compatibility_outcome_proof",
+  "lane": "compatibility",
+  "original_log": {
+    "size_bytes": 206287,
+    "sha256": "28d5d5aa818d13ee0cf3ff01da2ee3c1ce206f5ee81e3cf135e39645c2035fe1",
+    "git_blob": "6473823bbb21a883dcbb838f01c301b686162bd2"
+  },
+  "terminal_metadata": "a953775be63f97ceaf0852c031915c1f2851ba4a",
+  "retrieval_receipt": "c8c573956f9d2f5f345cb7ab233aa9e674d09507",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_role": "merge",
+  "actual_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "ranges": [
+    {
+      "first_line": 100,
+      "last_line": 106,
+      "start_byte": 8112,
+      "end_byte_exclusive": 8858,
+      "size_bytes": 746,
+      "sha256": "0258cc1233f1eedb3e9a3c3b514f389d08116c2cde04c18c4aff3df0b17e5846",
+      "git_blob": "c3a2fbdc0b48e4d36850693d3467d649420e8eca",
+      "literal_text": "2026-12-04T21:03:34.3474024Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-51b12f0f-9622-4c53-900c-094d22db5daf.config\n2026-12-04T21:03:34.3497803Z ##[endgroup]\n2026-12-04T21:03:34.3498385Z ##[group]Fetching the repository\n2026-12-04T21:03:34.3504308Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d285f20293a1d60d08a8604749ab5467f4c59d6c:refs/remotes/pull/206/merge\n2026-12-04T21:03:41.2127849Z From https://github.com/anjo7778/Hunters-and-Gates\n2026-12-04T21:03:41.2128721Z  * [new ref]         d285f20293a1d60d08a8604749ab5467f4c59d6c -> pull/206/merge\n2026-12-04T21:03:41.2133656Z ##[endgroup]\n"
+    },
+    {
+      "first_line": 126,
+      "last_line": 134,
+      "start_byte": 10163,
+      "end_byte_exclusive": 10752,
+      "size_bytes": 589,
+      "sha256": "ad62aa81a700d868f2d4e742f8ac898ae23455720b4b246627875a84d71dc5ec",
+      "git_blob": "743043f4026341f3465753f0649b87265db4673b",
+      "literal_text": "2026-12-04T21:03:42.1110283Z   git switch -\n2026-12-04T21:03:42.1110496Z \n2026-12-04T21:03:42.1110835Z Turn off this advice by setting config variable advice.detachedHead to false\n2026-12-04T21:03:42.1111291Z \n2026-12-04T21:03:42.1111785Z HEAD is now at d285f20 Merge 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\n2026-12-04T21:03:42.1166670Z ##[endgroup]\n2026-12-04T21:03:42.1209349Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T21:03:42.1230795Z d285f20293a1d60d08a8604749ab5467f4c59d6c\n2026-12-04T21:03:42.1238549Z ##[group]Removing auth\n"
+    },
+    {
+      "first_line": 212,
+      "last_line": 245,
+      "start_byte": 17576,
+      "end_byte_exclusive": 20237,
+      "size_bytes": 2661,
+      "sha256": "6e17aa9a716144336e796f56a8e87772e9db81fc195935db48a02dbf0e124a11",
+      "git_blob": "1d15ca2adca05ed6e22248ea919ff1db5253308b",
+      "literal_text": "2026-12-04T21:03:42.5461856Z ##[group]Run python tools/family_content.py generate --check\n2026-12-04T21:03:42.5462557Z \u001b[36;1mpython tools/family_content.py generate --check\u001b[0m\n2026-12-04T21:03:42.5514167Z shell: /usr/bin/bash -e {0}\n2026-12-04T21:03:42.5514514Z env:\n2026-12-04T21:03:42.5514894Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:03:42.5515475Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T21:03:42.5516037Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:03:42.5516604Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:03:42.5516971Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:03:42.5517310Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T21:03:42.5517682Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:03:42.5518189Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:03:42.5518555Z   MAVEN_ARGS: -ntp\n2026-12-04T21:03:42.5518768Z ##[endgroup]\n2026-12-04T21:03:42.8037564Z {\n2026-12-04T21:03:42.8038453Z   \"status\": \"passed\",\n2026-12-04T21:03:42.8038691Z   \"families\": 74,\n2026-12-04T21:03:42.8038885Z   \"abilities\": 322,\n2026-12-04T21:03:42.8039098Z   \"selected_family\": null,\n2026-12-04T21:03:42.8039305Z   \"outputs\": [\n2026-12-04T21:03:42.8039579Z     \"addon/src/main/resources/data/huntersgates/powers/catalog.json\",\n2026-12-04T21:03:42.8040277Z     \"addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json\",\n2026-12-04T21:03:42.8040689Z     \"addon/src/main/resources/data/huntersgates/powers/visuals.json\",\n2026-12-04T21:03:42.8041017Z     \"docs/power-designs/catalogue.json\",\n2026-12-04T21:03:42.8041265Z     \"asset-library/manifest.json\",\n2026-12-04T21:03:42.8041641Z     \"addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java\",\n2026-12-04T21:03:42.8042255Z     \"addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java\",\n2026-12-04T21:03:42.8042834Z     \"addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java\",\n2026-12-04T21:03:42.8043430Z     \"addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java\",\n2026-12-04T21:03:42.8043888Z     \"asset-library/research.json\"\n2026-12-04T21:03:42.8044109Z   ],\n2026-12-04T21:03:42.8044272Z   \"changed\": [],\n2026-12-04T21:03:42.8044615Z   \"commit_policy\": \"Derived aggregates/provider indexes are lead-owned; workers do not stage them.\"\n2026-12-04T21:03:42.8044978Z }\n"
+    },
+    {
+      "first_line": 1102,
+      "last_line": 1105,
+      "start_byte": 192575,
+      "end_byte_exclusive": 192792,
+      "size_bytes": 217,
+      "sha256": "5c4f9ece5506cad6ebbfae1cc82a00319d07959822005766aa9b896af4a256f6",
+      "git_blob": "7d38660283e13cf087b1c70bbdb114100d684b78",
+      "literal_text": "2026-12-04T21:06:24.1324045Z ----------------------------------------------------------------------\n2026-12-04T21:06:24.1324463Z Ran 841 tests in 160.638s\n2026-12-04T21:06:24.1324659Z \n2026-12-04T21:06:24.1324750Z OK\n"
+    },
+    {
+      "first_line": 1109,
+      "last_line": 1229,
+      "start_byte": 193152,
+      "end_byte_exclusive": 200159,
+      "size_bytes": 7007,
+      "sha256": "25cf469544cec8930729c3698a7b181065df9b5adbdf14d79691740a6d361730",
+      "git_blob": "79b18a7fe2f4d4959174a699175ea6bc9175ae6f",
+      "literal_text": "2026-12-04T21:06:24.1734515Z ##[group]Run python tools/compatibility.py --output test-results --accept-eula\n2026-12-04T21:06:24.1734990Z \u001b[36;1mpython tools/compatibility.py --output test-results --accept-eula\u001b[0m\n2026-12-04T21:06:24.1766562Z shell: /usr/bin/bash -e {0}\n2026-12-04T21:06:24.1766783Z env:\n2026-12-04T21:06:24.1767006Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:06:24.1767370Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T21:06:24.1767712Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:06:24.1768015Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:06:24.1768304Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:06:24.1768603Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T21:06:24.1768943Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:06:24.1769349Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:06:24.1769654Z   MAVEN_ARGS: -ntp\n2026-12-04T21:06:24.1770033Z ##[endgroup]\n2026-12-04T21:07:38.2901723Z {\n2026-12-04T21:07:38.2902097Z   \"schema\": 1,\n2026-12-04T21:07:38.2902355Z   \"minecraft\": \"1.21.1\",\n2026-12-04T21:07:38.2902641Z   \"neoforge\": \"21.1.259\",\n2026-12-04T21:07:38.2902934Z   \"status\": \"pass\",\n2026-12-04T21:07:38.2903185Z   \"stages\": {\n2026-12-04T21:07:38.2903467Z     \"manifest\": \"pass\",\n2026-12-04T21:07:38.2903745Z     \"mod_downloads\": \"pass\",\n2026-12-04T21:07:38.2904039Z     \"loader_install\": \"pass\",\n2026-12-04T21:07:38.2904327Z     \"startup\": \"pass\",\n2026-12-04T21:07:38.2904558Z     \"tick_save_shutdown\": \"pass\"\n2026-12-04T21:07:38.2904863Z   },\n2026-12-04T21:07:38.2905108Z   \"client_gameplay\": \"not_tested\",\n2026-12-04T21:07:38.2905833Z   \"note\": \"Dedicated-server startup, ticking, save and clean shutdown; client rendering and mod gameplay need a separate client test.\",\n2026-12-04T21:07:38.2906676Z   \"commit\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n2026-12-04T21:07:38.2907047Z   \"mods\": [\n2026-12-04T21:07:38.2907270Z     {\n2026-12-04T21:07:38.2907513Z       \"name\": \"GeckoLib\",\n2026-12-04T21:07:38.2907975Z       \"sha256\": \"a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca\",\n2026-12-04T21:07:38.2908469Z       \"mod_ids\": [\n2026-12-04T21:07:38.2908720Z         \"geckolib\"\n2026-12-04T21:07:38.2908948Z       ],\n2026-12-04T21:07:38.2909180Z       \"side\": \"both\"\n2026-12-04T21:07:38.2909417Z     },\n2026-12-04T21:07:38.2909628Z     {\n2026-12-04T21:07:38.2910097Z       \"name\": \"Solo Leveling: Reawakening [SLR]\",\n2026-12-04T21:07:38.2910633Z       \"sha256\": \"06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb\",\n2026-12-04T21:07:38.2911137Z       \"mod_ids\": [\n2026-12-04T21:07:38.2911381Z         \"sololeveling\"\n2026-12-04T21:07:38.2911629Z       ],\n2026-12-04T21:07:38.2911851Z       \"side\": \"both\"\n2026-12-04T21:07:38.2912086Z     },\n2026-12-04T21:07:38.2912296Z     {\n2026-12-04T21:07:38.2912556Z       \"name\": \"SLR | Solo Leveling: System\",\n2026-12-04T21:07:38.2913073Z       \"sha256\": \"04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b\",\n2026-12-04T21:07:38.2913479Z       \"mod_ids\": [\n2026-12-04T21:07:38.2913637Z         \"sls\"\n2026-12-04T21:07:38.2913802Z       ],\n2026-12-04T21:07:38.2913947Z       \"side\": \"both\"\n2026-12-04T21:07:38.2914108Z     },\n2026-12-04T21:07:38.2914260Z     {\n2026-12-04T21:07:38.2914425Z       \"name\": \"SLR: Forgeworks\",\n2026-12-04T21:07:38.2914990Z       \"sha256\": \"2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79\",\n2026-12-04T21:07:38.2915317Z       \"mod_ids\": [\n2026-12-04T21:07:38.2915482Z         \"slrforge\"\n2026-12-04T21:07:38.2915645Z       ],\n2026-12-04T21:07:38.2915805Z       \"side\": \"both\"\n2026-12-04T21:07:38.2915983Z     },\n2026-12-04T21:07:38.2916124Z     {\n2026-12-04T21:07:38.2916298Z       \"name\": \"[SLR] Dungeon Expansion\",\n2026-12-04T21:07:38.2916625Z       \"sha256\": \"e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197\",\n2026-12-04T21:07:38.2917092Z       \"mod_ids\": [\n2026-12-04T21:07:38.2917266Z         \"slrdungeons\"\n2026-12-04T21:07:38.2917438Z       ],\n2026-12-04T21:07:38.2917593Z       \"side\": \"both\"\n2026-12-04T21:07:38.2917753Z     },\n2026-12-04T21:07:38.2917903Z     {\n2026-12-04T21:07:38.2918081Z       \"name\": \"SLR | Solo Leveling: Hunter Society\",\n2026-12-04T21:07:38.2918418Z       \"sha256\": \"f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd\",\n2026-12-04T21:07:38.2918731Z       \"mod_ids\": [\n2026-12-04T21:07:38.2918897Z         \"hunter_society\"\n2026-12-04T21:07:38.2919073Z       ],\n2026-12-04T21:07:38.2919216Z       \"side\": \"both\"\n2026-12-04T21:07:38.2919369Z     },\n2026-12-04T21:07:38.2919509Z     {\n2026-12-04T21:07:38.2919665Z       \"name\": \"Epic Fight\",\n2026-12-04T21:07:38.2920144Z       \"sha256\": \"8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526\",\n2026-12-04T21:07:38.2920451Z       \"mod_ids\": [\n2026-12-04T21:07:38.2920616Z         \"epicfight\"\n2026-12-04T21:07:38.2920777Z       ],\n2026-12-04T21:07:38.2920932Z       \"side\": \"both\"\n2026-12-04T21:07:38.2921085Z     },\n2026-12-04T21:07:38.2921230Z     {\n2026-12-04T21:07:38.2921396Z       \"name\": \"Weapons of Miracles\",\n2026-12-04T21:07:38.2921705Z       \"sha256\": \"0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc\",\n2026-12-04T21:07:38.2922008Z       \"mod_ids\": [\n2026-12-04T21:07:38.2922174Z         \"wom\"\n2026-12-04T21:07:38.2922328Z       ],\n2026-12-04T21:07:38.2922480Z       \"side\": \"both\"\n2026-12-04T21:07:38.2922635Z     },\n2026-12-04T21:07:38.2922780Z     {\n2026-12-04T21:07:38.2922940Z       \"name\": \"ParCool\",\n2026-12-04T21:07:38.2923247Z       \"sha256\": \"023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db\",\n2026-12-04T21:07:38.2923567Z       \"mod_ids\": [\n2026-12-04T21:07:38.2923740Z         \"parcool\"\n2026-12-04T21:07:38.2923899Z       ],\n2026-12-04T21:07:38.2924057Z       \"side\": \"both\"\n2026-12-04T21:07:38.2924221Z     },\n2026-12-04T21:07:38.2924368Z     {\n2026-12-04T21:07:38.2924531Z       \"name\": \"Epic ParCool\",\n2026-12-04T21:07:38.2924846Z       \"sha256\": \"cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d\",\n2026-12-04T21:07:38.2925162Z       \"mod_ids\": [\n2026-12-04T21:07:38.2925329Z         \"epicparcool\"\n2026-12-04T21:07:38.2925499Z       ],\n2026-12-04T21:07:38.2925653Z       \"side\": \"both\"\n2026-12-04T21:07:38.2925854Z     },\n2026-12-04T21:07:38.2925998Z     {\n2026-12-04T21:07:38.2926161Z       \"name\": \"Hunters & Gates powers\",\n2026-12-04T21:07:38.2926489Z       \"sha256\": \"1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02\",\n2026-12-04T21:07:38.2926799Z       \"mod_ids\": [\n2026-12-04T21:07:38.2926963Z         \"huntersgates\"\n2026-12-04T21:07:38.2927133Z       ],\n2026-12-04T21:07:38.2927284Z       \"side\": \"both\"\n2026-12-04T21:07:38.2927443Z     }\n2026-12-04T21:07:38.2927591Z   ],\n2026-12-04T21:07:38.2927760Z   \"elapsed_seconds\": 74.05\n2026-12-04T21:07:38.2927946Z }\n"
+    },
+    {
+      "first_line": 1275,
+      "last_line": 1288,
+      "start_byte": 203341,
+      "end_byte_exclusive": 204518,
+      "size_bytes": 1177,
+      "sha256": "e00550d30ce2fe9305439f62b898d4c30680b88de32265bac1fb66b0c9b2d3fd",
+      "git_blob": "a4a781a9e9db12fa8984ce4e93faae334f02b82c",
+      "literal_text": "2026-12-04T21:07:38.4873409Z With the provided path, there will be 6 files uploaded\n2026-12-04T21:07:38.4877916Z Artifact name is valid!\n2026-12-04T21:07:38.4878417Z Root directory input is valid!\n2026-12-04T21:07:38.7504743Z Beginning upload of artifact content to blob storage\n2026-12-04T21:07:39.0357440Z Uploaded bytes 122047\n2026-12-04T21:07:39.0772048Z Finished uploading artifact content to blob storage!\n2026-12-04T21:07:39.0773055Z SHA256 digest of uploaded artifact zip is 9e1f4b2f7a884c3a1be079dd201af79e849657bf284df7ef3f58c5ef7ce5b175\n2026-12-04T21:07:39.0773828Z Finalizing artifact upload\n2026-12-04T21:07:39.5416251Z Artifact neoforge-1.21.1-results-47420134127.zip successfully finalized. Artifact ID 15888584216\n2026-12-04T21:07:39.5417275Z Artifact neoforge-1.21.1-results-47420134127 has been successfully uploaded! Final size is 122047 bytes. Artifact ID is 15888584216\n2026-12-04T21:07:39.5420426Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134127/artifacts/15888584216\n2026-12-04T21:07:39.5605051Z Post job cleanup.\n2026-12-04T21:07:39.6758394Z Post job cleanup.\n2026-12-04T21:07:39.7949272Z Post job cleanup.\n"
+    }
+  ],
+  "observed": {
+    "terminal": "success",
+    "python_regression_tests": 841,
+    "python_regression_seconds": 160.638,
+    "python_regression_result": "OK",
+    "hosted_server_report": {
+      "schema": 1,
+      "minecraft": "1.21.1",
+      "neoforge": "21.1.259",
+      "status": "pass",
+      "stages": {
+        "manifest": "pass",
+        "mod_downloads": "pass",
+        "loader_install": "pass",
+        "startup": "pass",
+        "tick_save_shutdown": "pass"
+      },
+      "client_gameplay": "not_tested",
+      "note": "Dedicated-server startup, ticking, save and clean shutdown; client rendering and mod gameplay need a separate client test.",
+      "commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "mods": [
+        {
+          "name": "GeckoLib",
+          "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+          "mod_ids": [
+            "geckolib"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "Solo Leveling: Reawakening [SLR]",
+          "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+          "mod_ids": [
+            "sololeveling"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "SLR | Solo Leveling: System",
+          "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b",
+          "mod_ids": [
+            "sls"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "SLR: Forgeworks",
+          "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+          "mod_ids": [
+            "slrforge"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "[SLR] Dungeon Expansion",
+          "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+          "mod_ids": [
+            "slrdungeons"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "SLR | Solo Leveling: Hunter Society",
+          "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+          "mod_ids": [
+            "hunter_society"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "Epic Fight",
+          "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+          "mod_ids": [
+            "epicfight"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "Weapons of Miracles",
+          "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc",
+          "mod_ids": [
+            "wom"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "ParCool",
+          "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db",
+          "mod_ids": [
+            "parcool"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "Epic ParCool",
+          "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d",
+          "mod_ids": [
+            "epicparcool"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "Hunters & Gates powers",
+          "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+          "mod_ids": [
+            "huntersgates"
+          ],
+          "side": "both"
+        }
+      ],
+      "elapsed_seconds": 74.05
+    },
+    "hosted_server_report_text_identity": {
+      "size_bytes": 2751,
+      "sha256": "166d834e4641c083ec2a0008d6beda67c96797e47041cc6f3dcbbb740314a878",
+      "git_blob": "ec568f5973fdd0cc928b7b48cd478a130de71e5a"
+    }
+  },
+  "published_first_party_binding": {
+    "current_source_pack_lock": {
+      "size_bytes": 5864,
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+    },
+    "selected_first_party": {
+      "name": "Hunters & Gates powers",
+      "repository": "anjo7778/Hunters-and-Gates",
+      "modId": "huntersgates",
+      "version": "0.6.0-alpha.1",
+      "tag": "huntersgates-v0.6.0-alpha.1",
+      "filename": "huntersgates-0.6.0-alpha.1.jar",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.6.0-alpha.1/huntersgates-0.6.0-alpha.1.jar",
+      "size": 16887087,
+      "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+      "side": "both"
+    },
+    "report_jar_sha_matches_lock": true
+  },
+  "limits": [
+    "The 841 regression tests ran against the actual PR merge checkout. The separate dedicated-server smoke used the exact locked published JARs and reported manifest/download/loader/startup/tick-save-shutdown pass.",
+    "The locked first-party JAR is 0.6.0-alpha.1. This is not native execution of newly compiled 0dba addon changes or future public alpha.2 asset validation.",
+    "The original report explicitly states client_gameplay=not_tested; historical or dedicated-server smokes do not replace the current complete native/rendered qualification.",
+    "Artifact upload success is retained literally, but no original ZIP, original XML/JUnit replay or independent all-member custody check was performed by this analysis."
+  ]
+}

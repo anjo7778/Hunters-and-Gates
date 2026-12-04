@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "kind": "current_source_case_inventory_static_proof",
+  "source": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "binding": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9"
+  },
+  "reference": {
+    "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "scope": "Historical inventory reference only; no outcome reuse."
+  },
+  "exact_tree_proof": {
+    "current_leaves": 7504,
+    "current_directories_including_root": 941,
+    "reference_leaves": 5812,
+    "reference_directories_including_root": 679,
+    "complete_recursive_responses": true,
+    "all_directory_and_root_hashes_reencoded": true,
+    "current_leaves_match_reviewed_source_plan": true,
+    "plan": "082a90b1e8593341f6a75d280fa0bd527e130404"
+  },
+  "baseline_to_current": {
+    "baseline": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "baseline_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "changed_paths": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+      },
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+      }
+    ],
+    "replacements": 3,
+    "additions": 4,
+    "deletions": 0
+  },
+  "source_inventory_groups": [
+    {
+      "name": "addon_unit_sources",
+      "current_count": 253,
+      "preserved_count": 253,
+      "preserved_tuples_identity": {
+        "size_bytes": 42909,
+        "sha256": "085c4ac4ebb1584ab996d0d3c6f76e0d022cb626750be404a39b2eb5269a3001",
+        "git_blob": "c52adb207138df1411ab50ef0fecf1a500d85249"
+      },
+      "changed_or_added": []
+    },
+    {
+      "name": "test_support",
+      "current_count": 3,
+      "preserved_count": 3,
+      "preserved_tuples_identity": {
+        "size_bytes": 518,
+        "sha256": "279da2b649e5cc93266801908f4d9f98e604b236f1ae7b99f5fc295ed7c15d4c",
+        "git_blob": "7adcbb67738b346eda3c45f505ae8302e854ae91"
+      },
+      "changed_or_added": []
+    },
+    {
+      "name": "native_test_support",
+      "current_count": 3,
+      "preserved_count": 3,
+      "preserved_tuples_identity": {
+        "size_bytes": 522,
+        "sha256": "a1793fdd45cc99ff8ae9a1f0539c147c97c735950deb81a795ee282de42cc7d1",
+        "git_blob": "16c1d873aa07408bd79a5178026a73edd2c1ae14"
+      },
+      "changed_or_added": []
+    },
+    {
+      "name": "game_test_java",
+      "current_count": 293,
+      "preserved_count": 290,
+      "preserved_tuples_identity": {
+        "size_bytes": 51112,
+        "sha256": "2817ac4532204658e057403952f168a37d22bb880d51262d9b31a22e8476514d",
+        "git_blob": "ded606ea3474d4629ec8ed769c2a2a91dd405a48"
+      },
+      "changed_or_added": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+          "reference": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+          "current": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+          "reference": null,
+          "current": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+          "reference": null,
+          "current": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+        }
+      ]
+    },
+    {
+      "name": "game_test_resources",
+      "current_count": 15,
+      "preserved_count": 13,
+      "preserved_tuples_identity": {
+        "size_bytes": 2184,
+        "sha256": "92e5462b1fa390dd1eb93ed561f42b42ce18e880a64c7dd0acbde0bb63c20e7e",
+        "git_blob": "f7c6d221474404098f831ed0de112532ecd7cb35"
+      },
+      "changed_or_added": [
+        {
+          "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+          "reference": "7493280884e7f75bbb4be304d01a7f8795372673",
+          "current": "d77935f0d686ff0f1598fc3884906e591ee06212"
+        },
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+          "reference": null,
+          "current": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+        }
+      ]
+    },
+    {
+      "name": "main_resources",
+      "current_count": 1545,
+      "preserved_count": 1545,
+      "preserved_tuples_identity": {
+        "size_bytes": 269939,
+        "sha256": "37fac2e171421cae387b4665fc5d19cc4fed9d44fbee6ba1b0a0e03ba69b9c82",
+        "git_blob": "b0f303d3092e8c8d87100f0c919a3507316b91fe"
+      },
+      "changed_or_added": []
+    },
+    {
+      "name": "staff_module",
+      "current_count": 17,
+      "preserved_count": 17,
+      "preserved_tuples_identity": {
+        "size_bytes": 2664,
+        "sha256": "63a6dfdab7548046ddec0b3421a3a8542cdc6e1565de54820418baf936b7695e",
+        "git_blob": "afcaaff0d01f13d941affadc909843b4dc0f4db5"
+      },
+      "changed_or_added": []
+    },
+    {
+      "name": "workflows",
+      "current_count": 19,
+      "preserved_count": 19,
+      "preserved_tuples_identity": {
+        "size_bytes": 2456,
+        "sha256": "5d978175d24e5c38e68e605b51a72b3d2ffb50d4b2ec24c110f7af89d46c9059",
+        "git_blob": "56804c9bc19100e572384562567cec363194ed66"
+      },
+      "changed_or_added": []
+    },
+    {
+      "name": "tools",
+      "current_count": 139,
+      "preserved_count": 139,
+      "preserved_tuples_identity": {
+        "size_bytes": 19469,
+        "sha256": "801f01d99ab617aa02137df25924f32c0df6ed10e826c19ce51d7ea13c77a2a4",
+        "git_blob": "8782d5279c8b85674c5bb1529fff5fccc2536fb0"
+      },
+      "changed_or_added": []
+    }
+  ],
+  "canonical50": {
+    "all50_match_reference_and_current": true,
+    "identity": {
+      "size_bytes": 3959,
+      "sha256": "dcc31f50d354b7e80de7367517b4eff44d3f5bc814c83c41dae3bc188c1215ed",
+      "git_blob": "440727f43a435a2c4e15c8d1ee3416354b327d5c"
+    },
+    "entries": {
+      "addon/src/main/resources/data/huntersgates/powers/catalog.json": "cd7df4fbc2b4b39a62b7309a6f7aa0e497811990",
+      "asset-library/modern-infrastructure.json": "75c643b7df40b615f3bde767f6e37416012a708c",
+      "tools/city_physical_evidence.py": "f51b52aa8844fe98021234ae5847cd07f6daae34",
+      "tools/city_terrain_evidence.py": "d64307545e026ccadd3f8447386feb908b08dc5f",
+      "tools/compatibility.py": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+      "tools/family_evidence.py": "66226773f280865247c120dda8bdcb38a4597a50",
+      "tools/osteoforge_evidence.py": "20ba2196b6931670e65df645adf9232bb70dd273",
+      "tools/packlib.py": "30975695503c6c91a8e39ff98be6fd88c225478c",
+      "tools/road_topology_evidence.py": "2f3cc1d0162e079346355be223f3875e120194d2",
+      "tools/sans_eye_evidence.py": "0b9aab9d68e4367d657715aa98258a7c897e14fc",
+      "tools/sans_menu_evidence.py": "45bb3744269127f0517af377707b243361112851",
+      "tools/sans_remote_evidence.py": "7ab6fa7310ebcc5f14c842a8d7d654b3fb87316d",
+      "tools/verify_air_timetable.py": "40fb6021ba433f97c29dd382cd51f7abc89f46cd",
+      "tools/verify_city_smoke.py": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+      "tools/verify_city_terrain_audit.py": "92dce9695a6922b485e1f6c3bf85564d82776fcf",
+      "tools/verify_client_smoke.py": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "tools/verify_history_client.py": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+      "tools/verify_interface_journeys.py": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed",
+      "tools/verify_modern_costs.py": "6b253f5566f5430c1e420af0ce7f981704d30422",
+      "tools/verify_modern_ferry.py": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "tools/verify_modern_journeys.py": "1f477cf9b994b527462edb7785f4c31883420d8d",
+      "tools/verify_modern_smoke.py": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "tools/verify_native_clock_pause.py": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696",
+      "tools/verify_native_gui_text.py": "3e85d86a8438e99fbe24b75762243267533d0aa6",
+      "tools/verify_native_timetable.py": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e",
+      "tools/verify_phase2_appearance.py": "824b3582ca784a42cccb338f97566e90632f6764",
+      "tools/verify_phase2_controls.py": "16989c92a47464b8a6b01f94e5165014bfe17f46",
+      "tools/verify_phase2_render_budget.py": "b94e01141befd499fc5af465eb5d3e657381cdaf",
+      "tools/verify_tournament_enrollment.py": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631",
+      ".github/workflows/currency-candidate.yml": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      ".github/workflows/history-rules.yml": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      ".github/workflows/delivery-smoke.yml": "124576414498e24cf13942f2387e35ca65e62f61",
+      ".github/workflows/compatibility.yml": "d60ee61124a1914326b87b836acc55a21f88d374",
+      ".github/workflows/curios-dependency-audit.yml": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      ".github/workflows/city-client.yml": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      ".github/workflows/modern-world.yml": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      ".github/workflows/phase6-workshop-preflight.yml": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      ".github/workflows/phase6-workshop-restart.yml": "25074473744e00f55d64fafc54136238db8408f6",
+      "tools/compare_city_order_control.py": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9",
+      "tools/compare_modern_generation_order.py": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419",
+      ".github/workflows/client.yml": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      ".github/workflows/wukong-staff-port.yml": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      "addon/shader-test.lock.json": "d84e38a310878e372e0ea4a1b5555ab507baf0b6",
+      "tools/verify_god_acquisition.py": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "tools/verify_npc_aegis_acquisition.py": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "tools/verify_phase6_workshop_preflight.py": "fa833cdff410db72f37397105ffa53f116e2cdb9",
+      "tools/verify_phase6_workshop_windows.py": "ff071835fe65d190c18e6490257e317d37f07ed7",
+      "tools/verify_workshop_restart.py": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+      "tools/verify_wukong_staff_client.py": "97dcd7033cb3a204ab54d03a7cf81399a55648a1"
+    }
+  },
+  "god_registration": {
+    "reference": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+    "current": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+    "full_generator_and_before_after_batch_block_identical": true,
+    "block_identity": {
+      "size_bytes": 680,
+      "sha256": "bdf3685c6b586e8b273f1f6a3e3bfafe9ed689b09471fba33a4d2e78e2e8fb41",
+      "git_blob": "e0cf387bb3c2f162a928365c85445bd0aef55635"
+    },
+    "test_constant_block_identical": true,
+    "constant_identity": {
+      "size_bytes": 815,
+      "sha256": "e99ea1654e3a7562b9288facfff40c9eafb7cc73325dd66cf359dffa564a1714",
+      "git_blob": "d8a64f21ba7336b4083e409ee9e6575979352389"
+    },
+    "adds_actual_tests": 0,
+    "original_generator_result": "empty when property false, exactly the original one TestFunction when property true"
+  },
+  "new_retention_classes": {
+    "mixin": "a344e73f26b99f8367581d9a7eb521d31655a6ab",
+    "plugin": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd",
+    "reviewed_full_sources": true,
+    "game_test_or_junit_annotations": false,
+    "test_function_construction": false,
+    "registration_event": false,
+    "absence_exclusion": "Existing **/NativeSociety*GameTests.java excludes the new Society mixin from withoutSociety; literal plugin property check does not load fixture classes.",
+    "toml_exact_removal_reconstructs_reference": "7493280884e7f75bbb4be304d01a7f8795372673"
+  },
+  "source_sets": {
+    "build_gradle": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+    "game_test_source_set_lines": [
+      132,
+      159
+    ],
+    "client_test_source_set_lines": [
+      161,
+      166
+    ],
+    "native_task_lines": [
+      237,
+      263
+    ],
+    "client_only_changes_from_reference": 16,
+    "scope": "The changed clientTest sources are not added to the gameTest or unit source sets. Shared test/native support files are unchanged."
+  },
+  "fixed_reader": {
+    "blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+    "inventory_gate_lines": [
+      134,
+      139
+    ],
+    "xml_semantics_lines": [
+      729,
+      740
+    ],
+    "fixed_xml_groups": [
+      {
+        "call": "native-city",
+        "patterns": [
+          "native-city-tests.xml"
+        ],
+        "expected_records": 1052,
+        "derived_receipt": "native-city-xml-facts.json",
+        "actual_records": null
+      },
+      {
+        "call": "staff-native",
+        "patterns": [
+          "gametest-results.xml"
+        ],
+        "expected_records": 5,
+        "derived_receipt": "staff-native-xml-facts.json",
+        "actual_records": null
+      },
+      {
+        "call": "units",
+        "patterns": [
+          "test-results/test/TEST-*.xml"
+        ],
+        "expected_records": 951,
+        "derived_receipt": "unit-xml-facts.json",
+        "actual_records": null
+      },
+      {
+        "call": "full-native",
+        "patterns": [
+          "gametest-world/gametest-results.xml"
+        ],
+        "expected_records": 1011,
+        "derived_receipt": "full-native-xml-facts.json",
+        "actual_records": null
+      },
+      {
+        "call": "society-absence",
+        "patterns": [
+          "gametest-without-society/gametest-results.xml"
+        ],
+        "expected_records": 595,
+        "derived_receipt": "absence-xml-facts.json",
+        "actual_records": null
+      },
+      {
+        "call": "full-native",
+        "patterns": [
+          "full-native.xml"
+        ],
+        "expected_records": 1111,
+        "derived_receipt": "full-native-xml-facts.json",
+        "actual_records": null
+      },
+      {
+        "call": "society-absence",
+        "patterns": [
+          "without-society.xml"
+        ],
+        "expected_records": 681,
+        "derived_receipt": "absence-xml-facts.json",
+        "actual_records": null
+      },
+      {
+        "call": "compatibility-original-xml",
+        "patterns": [
+          "junit.xml"
+        ],
+        "expected_records": 1,
+        "derived_receipt": "compatibility-xml-facts.json",
+        "actual_records": null
+      }
+    ],
+    "record_vs_unique_identity": "Exact XML records, not deduplicated classname/name pairs.",
+    "runtime_fields_pending": true,
+    "logic_or_caps_changed": false
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "current_restart_original_log_custody_receipt",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "owner": "/root/merge_native_systems",
+  "lane": "restart-windows",
+  "run_id": 47420134137,
+  "job_id": 145346175217,
+  "attempt_from_registration": 1,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_checkout_source_observed": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "registration_blob": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "terminal_metadata_blob": "4b05cac463116498f193dcb601a95eb1519008e8",
+  "intent_blob": "97701880997284c0042827257ae03f33dd165902",
+  "consumed_ledger_before_request_blob": "61d7819a128366a8b74b456f33f2770c981fd531",
+  "original_requests": 1,
+  "original_log": {
+    "state": "present",
+    "git_blob": "59c432c3364138b4d981162600a30540ff84e814",
+    "bytes": 85940,
+    "sha256": "1368ce93a712355e94b1d3afaa82eeea643fecef49610806f1fe47862c8a1715"
+  },
+  "preservation": {
+    "exact_decoded_structured_content_saved_before_analysis": true,
+    "leading_bom_code_unit": 65279,
+    "leading_bom_preserved": true,
+    "all_original_line_endings_preserved": true,
+    "exact_git_readback_verified_before_analysis": true,
+    "original_cr_characters": 870
+  },
+  "literal_proof_blob": "a9d2e951f348e4aa985c77e40a5ad9f43699ca86",
+  "actual_hosted_strict_summary": {
+    "schema": 1,
+    "status": "passed",
+    "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "source_mode": "exact_committed",
+    "cases": [
+      {
+        "cut": "furnishing_intent",
+        "run": "b4707ace-55ec-4abc-95b0-0da942d7a896",
+        "outcome": "protected_incomplete_furnishing",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 0,
+        "native_resume_ticks": 400,
+        "no_replay_ticks": 400
+      },
+      {
+        "cut": "fuel_witness",
+        "run": "7b32e8a5-1d51-4311-8f22-5988194e75cb",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1717,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "staged_witness",
+        "run": "dc335b96-cc3d-4899-af2a-0f504c335008",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1715,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "collecting_intent",
+        "run": "e0a82ddf-bac7-46d3-a634-86d87debe266",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1513,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "capture_witness",
+        "run": "db4d3767-14c1-4a1d-b230-c0e24bf46987",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "released_markers",
+        "run": "84b877c1-33aa-402a-9851-6d5665de85ef",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1579,
+        "no_replay_ticks": 300
+      }
+    ],
+    "expected": 6,
+    "passed": 6,
+    "manifest": {
+      "sha256": "75a0dfe9f583c53a38e262fdc71dc3c11cf9be43774438cb0bd32a4a27da1044",
+      "source_files": 2974,
+      "compiled_files": 4815,
+      "native_jars": 15
+    },
+    "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+  },
+  "uploaded_artifact_metadata_from_original_log": {
+    "id": 15893374099,
+    "bytes": 6100215,
+    "sha256": "117c3f9851b91359ba044db20473cef2ae971a21676ca90251413555ced5fee2",
+    "name": "phase6-workshop-restart-Windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "provenance": "literal original Actions upload output; no new artifact API or ZIP request"
+  },
+  "original_artifact_requests": 0,
+  "independent_archive_replay_performed": false,
+  "independent_source_file_or_compiled_byte_replay_performed": false,
+  "limits": [
+    "Actual original log binds checkout and successful hosted six-cut strict output. Every selected literal and timestamp-stripped summary is derived from those preserved bytes.",
+    "The count2974 source files,4815 compiled files and15 native JARs is the hosted manifest summary. Their individual entries and complete world bytes have not been acquired or independently verified here.",
+    "Complete raw restart worlds remain solely in the original artifact. Root owns all ZIP acquisition; no world/native.dat/.mca/level/player byte substitution or replay was performed.",
+    "Recorded filesystem abrupt-process recovery does not prove hardware power-loss atomicity, previous failure causes, or complete Phase6/source acceptance.",
+    "Fresh connector summaries omit full attempt/head fields; those expected identities remain bound by current immutable registration, source proof, root notice and actual checkout literals. The hosted artifact reader independently checks full metadata."
+  ]
+}

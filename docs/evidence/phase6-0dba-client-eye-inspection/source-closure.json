@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "fixed_client_report_source_closure",
+  "tested_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "canonical_sources": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "size_bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "size_bytes": 447762,
+      "sha256": "431ac3f653ce0fa0cf4ee2cdfec95c0f4068ac53eb13a6ee7cfefef6170216c1",
+      "git_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "size_bytes": 37136,
+      "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+    }
+  ],
+  "all_hashes_and_sizes_independently_recomputed": true,
+  "current_tree_leaf_tuples_match": true,
+  "original_report_and_frame_bytes_not_yet_acquired": true,
+  "source_qualification": false
+}

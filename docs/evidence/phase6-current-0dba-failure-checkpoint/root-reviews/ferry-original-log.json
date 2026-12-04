@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "root_current_source_ferry_failure_review",
+  "source": {
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "run_id": 47420134157,
+    "run_attempt": 1,
+    "job_id": 145346175476
+  },
+  "original_log": {
+    "state": "present",
+    "git_blob": "8d9bedd24093fc413d4a55292dfaa487b557c3d7",
+    "bytes": 548367,
+    "sha256": "cd6bbd7790b7949ec63b4fd2d35f1accd0a848d4f005460a06e92374d35d51d7",
+    "retrieval_receipt_blob": "ec307aee76adc2179276ecfe86a87226cad9b6b9"
+  },
+  "original_full_log_hashes_verified": true,
+  "literal_slices_verified": 9,
+  "source_binding": "c7ed395625fa249ce18247ca0be967c1fe2610b1",
+  "source_tree_tuples_verified": true,
+  "client_analysis": "721dd54b2747b9ee8ab8b8b8174f17917db14497",
+  "failure": {
+    "job": "failure",
+    "runtime_report": "failed marker in original log; original report not acquired by this reviewer",
+    "observed_failure": "Framebuffer lacks the expected real rendered detail: coastal_ferry_leg1_boarded, 1280x720, sampled colors=29",
+    "failure_lines": [
+      2918,
+      2922
+    ],
+    "first_failing_source": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "blob": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "lines": [
+        503,
+        528
+      ]
+    },
+    "strict_result": "The exact coastal-ferry run did not pass.",
+    "strict_lines": [
+      3095,
+      3109
+    ],
+    "underlying_visual_cause": null,
+    "repair": null
+  },
+  "observed_ticket": {
+    "line": 2864,
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "ticket": "cba5e323-4950-4567-abb3-458ef84264ab",
+    "origin": "f/5/1/island_estate/0",
+    "destination": "f/5/1/port/0",
+    "mode": "FERRY",
+    "gold_before": 1000000,
+    "gold_after": 999998,
+    "paid": 2,
+    "other_actor_ticket_count": 0
+  },
+  "coverage": {
+    "established_before_failure": [
+      "actual country creation frame",
+      "original paid ticket debit",
+      "original terminal capture",
+      "native open-door approach",
+      "exact selected-vehicle authenticated boarding",
+      "attempted original boarded PNG"
+    ],
+    "not_reached": [
+      "continuous outbound movement step",
+      "outbound moving capture",
+      "outbound arrival/alighting",
+      "return ticket and return journey",
+      "required 24-second return-ferry pause",
+      "same-world reopen and final ticket/wallet custody",
+      "full ferry strict acceptance"
+    ],
+    "current_whole_source_qualified": false
+  },
+  "remaining_image_cause_unproven": true,
+  "original_actions_log_requests_by_root": 0,
+  "original_zip_requests": 0,
+  "corrected_source": null,
+  "qualification_success": false,
+  "reader_pending_plan": "Inspect exact failed original images/report once. After original ferry ZIP acquisition, do not run any final21 reader on0dba that would reacquire it; future final21 will bind the later corrected final source."
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "verdict": "CLEAR_STATIC_REVIEW_OF_CORRECTED_UNLAUNCHED_READY_FALSE_TEMPLATE",
+  "source": {
+    "script": "5d1d36a0711d5244f954888486101a5fad174cc6",
+    "workflow": "9b44be9d0c19df4b2afbf38813fdd63df7f6f675",
+    "spec": "f88bbc823b9049bd9266dc0bac0c33373d7b74f4",
+    "baseline_air_reader": "c79061effdd3ae34aa8d8bfec74bc8789cda593a"
+  },
+  "proof_blob": "e426a31aec416971dc7d21ad324093a349b7cfea",
+  "corrected_finding": "Initial reader retained seed24/size1024. The final two provenance scalars are70/4096, matching the exact canonical ferry native command and original strict CLI. Script/spec reversal has2 substitutions; workflow reversal has4 including both embeddings; every other byte is unchanged.",
+  "original_binding": {
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "run": 47420134157,
+    "attempt": 1,
+    "job": 145346175476,
+    "artifact": 15891426291,
+    "original_log": "8d9bedd24093fc413d4a55292dfaa487b557c3d7",
+    "custody": "ec307aee76adc2179276ecfe86a87226cad9b6b9"
+  },
+  "findings": [
+    "Exact failed job/source/attempt/conclusion and artifact name/size/digest/owner are checked before the one archive acquisition. Run-level status is recorded rather than required terminal because the same powers run has other active jobs.",
+    "Original merge ordered parents, exact head/merge tree equality, clean checkout, eight canonical source hashes and single-parent helper identity are checked. Source/member/archive checks repeat after inspection.",
+    "Download uses one artifact redirect attempt, with token restricted to the fixed GitHub API origin and no credentials forwarded to the allowed storage redirect; no retry or original-job-log endpoint exists.",
+    "The prior bounded ZIP name/CRC/size/hash/custody routines and framed portable transport are byte-identical. Limits remain128MiB archive,16MiB member,512MiB expanded,512members,4MiB portable payload; PNGs have2MiB individual bounds and raw report2,000,000bytes.",
+    "The exact three fixed PNG paths match the executed source. Failed coastal_ferry_leg1_boarded.png binds only to capture_diagnostic; creation.png and coastal_ferry_ticket.png bind to their exact screenshots entries. There is no fabricated platform capture.",
+    "Signature/IHDR dimensions, exact filename/SHA and original record fields are recorded. Missing/inconsistent report binding remains explicit while raw-member custody stays independent. This does not grant PNG pixel, visual, replay, native or gameplay acceptance.",
+    "Raw full report preserves runtime/capture metadata. Selected members are individually and aggregately bounded, and omissions are explicit; a matching END frame is required for portable recovery. Full original ZIP remains in always-upload90day custody even when a later inspection stage fails.",
+    "Workflow embeds the entire final Python source byte-for-byte and the exact spec object; only contents/actions read permissions, pinned checkout/setup/upload actions,15minute bound and noncancelling concurrency. No JVM/Gradle/verifier/collector/release/ref operation.",
+    "ready=false prevents use until root reviews the concrete filled candidate and owns the sole archive acquisition. This source remains failed and cannot be promoted by successful custody."
+  ],
+  "limitations": [
+    "Static source/identity review only; no Python or workflow execution claimed.",
+    "Actual PNGs and report have not been fetched by this reviewer.",
+    "The current-source full21 acquisition plan must exclude this original ferry ZIP once the separate helper consumes it."
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "kind": "exact_current_restart_original_log_proof",
+  "lane": "restart-windows",
+  "os": "Windows",
+  "original_log": {
+    "size_bytes": 85940,
+    "sha256": "1368ce93a712355e94b1d3afaa82eeea643fecef49610806f1fe47862c8a1715",
+    "git_blob": "59c432c3364138b4d981162600a30540ff84e814"
+  },
+  "leading_bom_code_unit": 65279,
+  "original_cr_characters": 870,
+  "original_log_readback_verified": true,
+  "actual_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "checkout_binding": "Original checkout and git log lines listed below; head role, distinct from PR merge default.",
+  "excerpts": [
+    {
+      "name": "checkout",
+      "first_line": 184,
+      "last_line": 187,
+      "byte_start": 14265,
+      "byte_end_exclusive": 14609,
+      "literal": "2026-12-04T21:32:10.1390359Z HEAD is now at 0dba9ac fix(phase6): retain original lair actors and defer unavailable ambient spawn probes\r\n2026-12-04T21:32:10.1740226Z ##[endgroup]\r\n2026-12-04T21:32:10.2177177Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H\r\n2026-12-04T21:32:10.2553210Z 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n",
+      "size_bytes": 344,
+      "sha256": "4c94be53623113b757bc3f1acc01cb01b7d85786ab1e58000eaa3792b734f099",
+      "git_blob": "0989ed8fa2165f46fccf9fe3ca096f133aa2c762"
+    },
+    {
+      "name": "run_command",
+      "first_line": 689,
+      "last_line": 693,
+      "byte_start": 70012,
+      "byte_end_exclusive": 70569,
+      "literal": "2026-12-04T21:36:05.3599325Z ##[group]Run python tools/run_workshop_restart.py --source \"$env:EXACT_SOURCE\" --heap-mib 2048 --output test-results/phase6-workshop-restart\r\n2026-12-04T21:36:05.3600837Z \u001b[36;1mpython tools/run_workshop_restart.py --source \"$env:EXACT_SOURCE\" --heap-mib 2048 --output test-results/phase6-workshop-restart\u001b[0m\r\n2026-12-04T21:36:05.3690141Z shell: C:\\Program Files\\PowerShell\\7\\pwsh.EXE -command \". '{0}'\"\r\n2026-12-04T21:36:05.3691024Z env:\r\n2026-12-04T21:36:05.3691422Z   EXACT_SOURCE: 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n",
+      "size_bytes": 557,
+      "sha256": "f8d7bee121397db6e7865bd296af53f2b8410d2d75343fa93728d651883e67a0",
+      "git_blob": "68c247c1de513b912455c622f838aa09e76ce06d"
+    },
+    {
+      "name": "native_process_cuts",
+      "first_line": 703,
+      "last_line": 721,
+      "byte_start": 71396,
+      "byte_end_exclusive": 73504,
+      "literal": "2026-12-04T21:36:20.2252930Z furnishing_intent: launching original native fixture and abrupt barrier\r\n2026-12-04T21:37:08.7285205Z furnishing_intent: reopening the same saved native world in a new JVM\r\n2026-12-04T21:38:04.4279580Z furnishing_intent: protected_incomplete_furnishing; original files, custody and replay guard verified\r\n2026-12-04T21:38:11.7931831Z fuel_witness: launching original native fixture and abrupt barrier\r\n2026-12-04T21:39:02.1276595Z fuel_witness: reopening the same saved native world in a new JVM\r\n2026-12-04T21:40:09.5597371Z fuel_witness: completed_exactly_once; original files, custody and replay guard verified\r\n2026-12-04T21:40:16.2377351Z staged_witness: launching original native fixture and abrupt barrier\r\n2026-12-04T21:41:09.3513842Z staged_witness: reopening the same saved native world in a new JVM\r\n2026-12-04T21:42:32.1897274Z staged_witness: completed_exactly_once; original files, custody and replay guard verified\r\n2026-12-04T21:42:39.0475470Z collecting_intent: launching original native fixture and abrupt barrier\r\n2026-12-04T21:43:31.4427725Z collecting_intent: reopening the same saved native world in a new JVM\r\n2026-12-04T21:44:32.4916367Z collecting_intent: completed_exactly_once; original files, custody and replay guard verified\r\n2026-12-04T21:44:39.2333807Z capture_witness: launching original native fixture and abrupt barrier\r\n2026-12-04T21:45:30.0123702Z capture_witness: reopening the same saved native world in a new JVM\r\n2026-12-04T21:46:33.2906639Z capture_witness: completed_exactly_once; original files, custody and replay guard verified\r\n2026-12-04T21:46:40.0999964Z released_markers: launching original native fixture and abrupt barrier\r\n2026-12-04T21:47:36.0833942Z released_markers: reopening the same saved native world in a new JVM\r\n2026-12-04T21:48:39.5470202Z released_markers: completed_exactly_once; original files, custody and replay guard verified\r\n2026-12-04T21:48:39.7795657Z Native restart report: D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\build\\workshop-restart\\runs\\ea639af4-a312-42d5-9f4d-8cdd7896b1ae\\host-result.json\r\n",
+      "size_bytes": 2108,
+      "sha256": "2a4d0cf574b8780cacbf0637b69795f67982da71cbddfea67554eecd4c35f155",
+      "git_blob": "1593da4dbac3db0ba09bf89e9a94c4aa931a6732"
+    },
+    {
+      "name": "strict_command",
+      "first_line": 722,
+      "last_line": 726,
+      "byte_start": 73504,
+      "byte_end_exclusive": 74253,
+      "literal": "2026-12-04T21:48:39.9271225Z ##[group]Run python tools/verify_workshop_restart.py --source \"$env:EXACT_SOURCE\" --require-os 'Windows' --report test-results/phase6-workshop-restart/host-result.json --output test-results/phase6-workshop-restart/verified-provider.json\r\n2026-12-04T21:48:39.9274274Z \u001b[36;1mpython tools/verify_workshop_restart.py --source \"$env:EXACT_SOURCE\" --require-os 'Windows' --report test-results/phase6-workshop-restart/host-result.json --output test-results/phase6-workshop-restart/verified-provider.json\u001b[0m\r\n2026-12-04T21:48:39.9363026Z shell: C:\\Program Files\\PowerShell\\7\\pwsh.EXE -command \". '{0}'\"\r\n2026-12-04T21:48:39.9363576Z env:\r\n2026-12-04T21:48:39.9363957Z   EXACT_SOURCE: 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n",
+      "size_bytes": 749,
+      "sha256": "19e51e6cf27896e7e3e07683353831f30f125fcfb72d4d3fe0370a204a48fc46",
+      "git_blob": "2081e279fd57b6d9c5707b0dddf61cd377d31c6f"
+    },
+    {
+      "name": "artifact_identity",
+      "first_line": 839,
+      "last_line": 843,
+      "byte_start": 81767,
+      "byte_end_exclusive": 82471,
+      "literal": "2026-12-04T21:48:42.0575863Z SHA256 digest of uploaded artifact zip is 117c3f9851b91359ba044db20473cef2ae971a21676ca90251413555ced5fee2\r\n2026-12-04T21:48:42.0578391Z Finalizing artifact upload\r\n2026-12-04T21:48:42.4435970Z Artifact phase6-workshop-restart-Windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b.zip successfully finalized. Artifact ID 15893374099\r\n2026-12-04T21:48:42.4440913Z Artifact phase6-workshop-restart-Windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b has been successfully uploaded! Final size is 6100215 bytes. Artifact ID is 15893374099\r\n2026-12-04T21:48:42.4449063Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134137/artifacts/15893374099\r\n",
+      "size_bytes": 704,
+      "sha256": "244127f412ded582b955ca3aa2af3eba667a346dcfe39747873e317f5a9486e2",
+      "git_blob": "27a81dde06a4b897c622040bba0191f8a16ee6f3"
+    }
+  ],
+  "strict_summary_original_span": {
+    "name": "strict_summary",
+    "first_line": 736,
+    "last_line": 812,
+    "byte_start": 75080,
+    "byte_end_exclusive": 79797,
+    "literal": "2026-12-04T21:48:40.5092032Z {\r\n2026-12-04T21:48:40.5092617Z   \"schema\": 1,\r\n2026-12-04T21:48:40.5093115Z   \"status\": \"passed\",\r\n2026-12-04T21:48:40.5093805Z   \"source\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\r\n2026-12-04T21:48:40.5094579Z   \"source_mode\": \"exact_committed\",\r\n2026-12-04T21:48:40.5095192Z   \"cases\": [\r\n2026-12-04T21:48:40.5095856Z     {\r\n2026-12-04T21:48:40.5096480Z       \"cut\": \"furnishing_intent\",\r\n2026-12-04T21:48:40.5097447Z       \"run\": \"b4707ace-55ec-4abc-95b0-0da942d7a896\",\r\n2026-12-04T21:48:40.5098511Z       \"outcome\": \"protected_incomplete_furnishing\",\r\n2026-12-04T21:48:40.5099727Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-04T21:48:40.5100799Z       \"file_store\": \"NTFS\",\r\n2026-12-04T21:48:40.5101401Z       \"production_count\": 0,\r\n2026-12-04T21:48:40.5101957Z       \"native_resume_ticks\": 400,\r\n2026-12-04T21:48:40.5102527Z       \"no_replay_ticks\": 400\r\n2026-12-04T21:48:40.5103025Z     },\r\n2026-12-04T21:48:40.5103405Z     {\r\n2026-12-04T21:48:40.5103745Z       \"cut\": \"fuel_witness\",\r\n2026-12-04T21:48:40.5104289Z       \"run\": \"7b32e8a5-1d51-4311-8f22-5988194e75cb\",\r\n2026-12-04T21:48:40.5104822Z       \"outcome\": \"completed_exactly_once\",\r\n2026-12-04T21:48:40.5105409Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-04T21:48:40.5106006Z       \"file_store\": \"NTFS\",\r\n2026-12-04T21:48:40.5106424Z       \"production_count\": 1,\r\n2026-12-04T21:48:40.5106853Z       \"native_resume_ticks\": 1717,\r\n2026-12-04T21:48:40.5107300Z       \"no_replay_ticks\": 300\r\n2026-12-04T21:48:40.5107679Z     },\r\n2026-12-04T21:48:40.5107988Z     {\r\n2026-12-04T21:48:40.5108308Z       \"cut\": \"staged_witness\",\r\n2026-12-04T21:48:40.5108748Z       \"run\": \"dc335b96-cc3d-4899-af2a-0f504c335008\",\r\n2026-12-04T21:48:40.5109277Z       \"outcome\": \"completed_exactly_once\",\r\n2026-12-04T21:48:40.5109827Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-04T21:48:40.5110402Z       \"file_store\": \"NTFS\",\r\n2026-12-04T21:48:40.5110813Z       \"production_count\": 1,\r\n2026-12-04T21:48:40.5111237Z       \"native_resume_ticks\": 1715,\r\n2026-12-04T21:48:40.5111679Z       \"no_replay_ticks\": 300\r\n2026-12-04T21:48:40.5112067Z     },\r\n2026-12-04T21:48:40.5112366Z     {\r\n2026-12-04T21:48:40.5112703Z       \"cut\": \"collecting_intent\",\r\n2026-12-04T21:48:40.5113193Z       \"run\": \"e0a82ddf-bac7-46d3-a634-86d87debe266\",\r\n2026-12-04T21:48:40.5113727Z       \"outcome\": \"completed_exactly_once\",\r\n2026-12-04T21:48:40.5117039Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-04T21:48:40.5117665Z       \"file_store\": \"NTFS\",\r\n2026-12-04T21:48:40.5118072Z       \"production_count\": 1,\r\n2026-12-04T21:48:40.5118479Z       \"native_resume_ticks\": 1513,\r\n2026-12-04T21:48:40.5118887Z       \"no_replay_ticks\": 300\r\n2026-12-04T21:48:40.5119488Z     },\r\n2026-12-04T21:48:40.5119997Z     {\r\n2026-12-04T21:48:40.5120317Z       \"cut\": \"capture_witness\",\r\n2026-12-04T21:48:40.5120976Z       \"run\": \"db4d3767-14c1-4a1d-b230-c0e24bf46987\",\r\n2026-12-04T21:48:40.5121458Z       \"outcome\": \"completed_exactly_once\",\r\n2026-12-04T21:48:40.5122042Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-04T21:48:40.5122536Z       \"file_store\": \"NTFS\",\r\n2026-12-04T21:48:40.5122910Z       \"production_count\": 1,\r\n2026-12-04T21:48:40.5123314Z       \"native_resume_ticks\": 1701,\r\n2026-12-04T21:48:40.5123727Z       \"no_replay_ticks\": 300\r\n2026-12-04T21:48:40.5124094Z     },\r\n2026-12-04T21:48:40.5124373Z     {\r\n2026-12-04T21:48:40.5124657Z       \"cut\": \"released_markers\",\r\n2026-12-04T21:48:40.5125053Z       \"run\": \"84b877c1-33aa-402a-9851-6d5665de85ef\",\r\n2026-12-04T21:48:40.5125491Z       \"outcome\": \"completed_exactly_once\",\r\n2026-12-04T21:48:40.5125954Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-04T21:48:40.5126407Z       \"file_store\": \"NTFS\",\r\n2026-12-04T21:48:40.5126760Z       \"production_count\": 1,\r\n2026-12-04T21:48:40.5127150Z       \"native_resume_ticks\": 1579,\r\n2026-12-04T21:48:40.5127501Z       \"no_replay_ticks\": 300\r\n2026-12-04T21:48:40.5127783Z     }\r\n2026-12-04T21:48:40.5128056Z   ],\r\n2026-12-04T21:48:40.5128327Z   \"expected\": 6,\r\n2026-12-04T21:48:40.5128623Z   \"passed\": 6,\r\n2026-12-04T21:48:40.5128905Z   \"manifest\": {\r\n2026-12-04T21:48:40.5129417Z     \"sha256\": \"75a0dfe9f583c53a38e262fdc71dc3c11cf9be43774438cb0bd32a4a27da1044\",\r\n2026-12-04T21:48:40.5130002Z     \"source_files\": 2974,\r\n2026-12-04T21:48:40.5130349Z     \"compiled_files\": 4815,\r\n2026-12-04T21:48:40.5130698Z     \"native_jars\": 15\r\n2026-12-04T21:48:40.5130967Z   },\r\n2026-12-04T21:48:40.5131597Z   \"scope\": \"Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity\"\r\n2026-12-04T21:48:40.5132779Z }\r\n",
+    "size_bytes": 4717,
+    "sha256": "0f8d7ef19ea22f45450cfd7a423ba2403836afcce5756718b890fee7aa80d058",
+    "git_blob": "7804127828db13bd912fad756bde286a8fe6679c"
+  },
+  "strict_summary_timestamp_stripped": {
+    "size_bytes": 2484,
+    "sha256": "4025578b226bf70c3a11ebb1a80f13b66bfc0e6a8cfad2dc34f5291644292f4f",
+    "git_blob": "292c9ed6851db3860d9d1cf5d8d7de76acc13971",
+    "literal": "{\r\n  \"schema\": 1,\r\n  \"status\": \"passed\",\r\n  \"source\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\r\n  \"source_mode\": \"exact_committed\",\r\n  \"cases\": [\r\n    {\r\n      \"cut\": \"furnishing_intent\",\r\n      \"run\": \"b4707ace-55ec-4abc-95b0-0da942d7a896\",\r\n      \"outcome\": \"protected_incomplete_furnishing\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 0,\r\n      \"native_resume_ticks\": 400,\r\n      \"no_replay_ticks\": 400\r\n    },\r\n    {\r\n      \"cut\": \"fuel_witness\",\r\n      \"run\": \"7b32e8a5-1d51-4311-8f22-5988194e75cb\",\r\n      \"outcome\": \"completed_exactly_once\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 1,\r\n      \"native_resume_ticks\": 1717,\r\n      \"no_replay_ticks\": 300\r\n    },\r\n    {\r\n      \"cut\": \"staged_witness\",\r\n      \"run\": \"dc335b96-cc3d-4899-af2a-0f504c335008\",\r\n      \"outcome\": \"completed_exactly_once\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 1,\r\n      \"native_resume_ticks\": 1715,\r\n      \"no_replay_ticks\": 300\r\n    },\r\n    {\r\n      \"cut\": \"collecting_intent\",\r\n      \"run\": \"e0a82ddf-bac7-46d3-a634-86d87debe266\",\r\n      \"outcome\": \"completed_exactly_once\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 1,\r\n      \"native_resume_ticks\": 1513,\r\n      \"no_replay_ticks\": 300\r\n    },\r\n    {\r\n      \"cut\": \"capture_witness\",\r\n      \"run\": \"db4d3767-14c1-4a1d-b230-c0e24bf46987\",\r\n      \"outcome\": \"completed_exactly_once\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 1,\r\n      \"native_resume_ticks\": 1701,\r\n      \"no_replay_ticks\": 300\r\n    },\r\n    {\r\n      \"cut\": \"released_markers\",\r\n      \"run\": \"84b877c1-33aa-402a-9851-6d5665de85ef\",\r\n      \"outcome\": \"completed_exactly_once\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store\": \"NTFS\",\r\n      \"production_count\": 1,\r\n      \"native_resume_ticks\": 1579,\r\n      \"no_replay_ticks\": 300\r\n    }\r\n  ],\r\n  \"expected\": 6,\r\n  \"passed\": 6,\r\n  \"manifest\": {\r\n    \"sha256\": \"75a0dfe9f583c53a38e262fdc71dc3c11cf9be43774438cb0bd32a4a27da1044\",\r\n    \"source_files\": 2974,\r\n    \"compiled_files\": 4815,\r\n    \"native_jars\": 15\r\n  },\r\n  \"scope\": \"Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity\"\r\n}\r\n",
+    "parsed": {
+      "schema": 1,
+      "status": "passed",
+      "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "source_mode": "exact_committed",
+      "cases": [
+        {
+          "cut": "furnishing_intent",
+          "run": "b4707ace-55ec-4abc-95b0-0da942d7a896",
+          "outcome": "protected_incomplete_furnishing",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 0,
+          "native_resume_ticks": 400,
+          "no_replay_ticks": 400
+        },
+        {
+          "cut": "fuel_witness",
+          "run": "7b32e8a5-1d51-4311-8f22-5988194e75cb",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1717,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "staged_witness",
+          "run": "dc335b96-cc3d-4899-af2a-0f504c335008",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1715,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "collecting_intent",
+          "run": "e0a82ddf-bac7-46d3-a634-86d87debe266",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1513,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "capture_witness",
+          "run": "db4d3767-14c1-4a1d-b230-c0e24bf46987",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "released_markers",
+          "run": "84b877c1-33aa-402a-9851-6d5665de85ef",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store": "NTFS",
+          "production_count": 1,
+          "native_resume_ticks": 1579,
+          "no_replay_ticks": 300
+        }
+      ],
+      "expected": 6,
+      "passed": 6,
+      "manifest": {
+        "sha256": "75a0dfe9f583c53a38e262fdc71dc3c11cf9be43774438cb0bd32a4a27da1044",
+        "source_files": 2974,
+        "compiled_files": 4815,
+        "native_jars": 15
+      },
+      "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+    },
+    "scope": "Derived solely by removing anchored Actions timestamp prefixes from the preserved original stdout span. This is not an independently downloaded verified-provider.json."
+  },
+  "uploaded_artifact": {
+    "id": 15893374099,
+    "bytes": 6100215,
+    "sha256": "117c3f9851b91359ba044db20473cef2ae971a21676ca90251413555ced5fee2",
+    "name": "phase6-workshop-restart-Windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "provenance": "literal original Actions upload output; no new artifact API or ZIP request"
+  },
+  "limits": [
+    "Hosted original script/strict verifier report six-cut recovery on the named provider. This peer has not downloaded or independently parsed/replayed any native.dat, region, level.dat, playerdata, source manifest or compiled archive bytes.",
+    "Manifest counts/hash are original hosted strict output, not new independent source/compiled-byte verification.",
+    "Scope is abrupt-process recovery and native replay protection on the recorded filesystem; not hardware power-loss atomicity or full Phase6 qualification."
+  ]
+}

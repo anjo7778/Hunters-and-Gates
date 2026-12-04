@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "kind": "selected_literal_case_inventory_bindings",
+  "selections": [
+    {
+      "source_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "source_identity": {
+        "size_bytes": 78372,
+        "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+        "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+      },
+      "one_based_lines": [
+        134,
+        145
+      ],
+      "literal_identity": {
+        "size_bytes": 977,
+        "sha256": "b2ac1b6a2fbbc7005a0b9158053bf58c49dd8c596e0c319fab448c99befd2330",
+        "git_blob": "ec979728b4e6cedde977ed3c07246ec21f101b3b"
+      },
+      "literal": "def validate_spec(spec):\n    require(type(spec.get(\"schema\")) is int and spec[\"schema\"] == 1 and spec.get(\"ready\") is True,\n            \"UNFILLED_TEMPLATE_NOT_RUNNABLE\")\n    require(spec.get(\"repository\") == REPO and spec.get(\"pull_request\") == 206, \"Wrong fixed repository or PR\")\n    require(spec.get(\"require_merge_tree_equals_head\") is True and is_sha(spec.get(\"case_inventory_review_blob\")),\n            \"Missing reviewed final-source inventory boundary\")\n    require(spec.get(\"head_branch\") == \"integration/phase6-native-closeout-20261204\"\n            and spec.get(\"base_branch\") == \"main\", \"Wrong PR branch contract\")\n    for role in (\"head\", \"merge\", \"base\"):\n        require(type(spec.get(\"source\", {}).get(role)) is dict, \"Missing actual source role\")\n        require(all(is_sha(spec[\"source\"][role].get(k)) for k in (\"commit\", \"tree\")), \"Missing actual source identity\")\n    require(spec.get(\"helper_branch\") == \"diagnostic/phase6-final21-evidence-reader-20261204\",\n"
+    },
+    {
+      "source_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "source_identity": {
+        "size_bytes": 78372,
+        "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+        "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+      },
+      "one_based_lines": [
+        729,
+        740
+      ],
+      "literal_identity": {
+        "size_bytes": 849,
+        "sha256": "ca5455d8db718431b8aae87da915cd400e7e1eb61d902acacb099067950ea44c",
+        "git_blob": "4b1a6e13cbad08534a16018107fcdc2b49644637"
+      },
+      "literal": "def xml_group(directory, patterns, expected, output):\n    paths = sorted({p for pattern in patterns for p in directory.glob(pattern) if p.is_file()})\n    facts = [{\"name\": str(p.relative_to(directory)), **xml_facts(p)} for p in paths]\n    records = sum(x[\"records\"] for x in facts)\n    receipt = {\"records\": records, \"expected_records\": expected, \"files\": facts,\n               \"count_semantics\": \"Original records; duplicate classname/name pairs are not rejected.\"}\n    save_json(output, receipt)\n    require(paths, \"Missing required original XML group\")\n    require(records == expected, \"Original XML record count differs from reviewed source inventory\")\n    require(all(x[\"bad_records\"] == 0 and x[\"nonzero_suite_counter_count\"] == 0 for x in facts),\n            \"Original XML contains failed/error/skipped/disabled evidence\")\n    return receipt\n"
+    },
+    {
+      "source_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "source_identity": {
+        "size_bytes": 78372,
+        "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+        "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+      },
+      "one_based_lines": [
+        809,
+        819
+      ],
+      "literal_identity": {
+        "size_bytes": 851,
+        "sha256": "2db3076383c191fca003c8767f64c9afc2d7ebebd2b498eb9f9d652396f58c9b",
+        "git_blob": "c164e23721d3b0f2e84420c0ae13d5033eb8d857"
+      },
+      "literal": "    def verify(module, function=\"verify\", *args, **kwargs):\n        return getattr(importlib.import_module(module), function)(*args, **kwargs)\n    if key == \"client\":\n        call(\"client\", lambda: verify(\"verify_client_smoke\", \"verify\", directory, source, \"baseline\", False))\n        call(\"appearance\", lambda: verify(\"verify_phase2_appearance\", \"verify\", directory, source, None))\n        call(\"history\", lambda: verify(\"verify_history_client\", \"verify\", directory, source))\n    elif key == \"city\":\n        call(\"city\", lambda: verify(\"verify_city_smoke\", \"verify\", directory, source))\n        call(\"native-city\", lambda: xml_group(directory, [\"native-city-tests.xml\"], 1052, derived / \"native-city-xml-facts.json\"))\n    elif key == \"journey\":\n        call(\"journey\", lambda: verify(\"verify_modern_journeys\", \"verify\", directory, source, 24, 1024))\n"
+    },
+    {
+      "source_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "source_identity": {
+        "size_bytes": 78372,
+        "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+        "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+      },
+      "one_based_lines": [
+        852,
+        880
+      ],
+      "literal_identity": {
+        "size_bytes": 2416,
+        "sha256": "282b1b82fbe817fcc83bd26fd98ee7bc49de33e8222c81c9e7d394b44bba4fff",
+        "git_blob": "4d59499d29e8d5b497b6de44a693b5e916274020"
+      },
+      "literal": "    elif key == \"staff\":\n        call(\"staff\", lambda: verify(\"verify_wukong_staff_client\", \"verify\", directory / \"client-evidence\", source))\n        call(\"staff-native\", lambda: xml_group(directory, [\"gametest-results.xml\"], 5, derived / \"staff-native-xml-facts.json\"))\n    elif key == \"core\":\n        call(\"units\", lambda: xml_group(directory, [\"test-results/test/TEST-*.xml\"], 951, derived / \"unit-xml-facts.json\"))\n        call(\"full-native\", lambda: xml_group(directory, [\"gametest-world/gametest-results.xml\"], 1011, derived / \"full-native-xml-facts.json\"))\n        call(\"society-absence\", lambda: xml_group(directory, [\"gametest-without-society/gametest-results.xml\"], 595, derived / \"absence-xml-facts.json\"))\n        call(\"god\", lambda: acquisition(root, directory, derived, \"god\", source))\n        call(\"npc\", lambda: acquisition(root, directory, derived, \"npc\", source))\n    elif key == \"native-modern\":\n        call(\"full-native\", lambda: xml_group(directory, [\"full-native.xml\"], 1111, derived / \"full-native-xml-facts.json\"))\n        call(\"society-absence\", lambda: xml_group(directory, [\"without-society.xml\"], 681, derived / \"absence-xml-facts.json\"))\n        def modern_source():\n            report = decode(read_bounded(directory / \"source.json\", 1 << 20))\n            require(report.get(\"source_commit\") == source, \"Original modern source declaration differs\")\n            return report\n        call(\"native-modern-source\", modern_source)\n    elif key == \"preflight-linux\":\n        output = derived / \"linux-preflight\" / \"result.json\"\n        call(\"linux-preflight\", lambda: invoke_cli(root, \"tools/verify_phase6_workshop_preflight.py\",\n             [\"--source\", source, \"--report\", str(directory / \"native.xml\"), \"--output\", str(output)], output, \"pass\"))\n        call(\"god\", lambda: acquisition(root, directory, derived, \"god\", source))\n        call(\"npc\", lambda: acquisition(root, directory, derived, \"npc\", source))\n    elif key == \"preflight-windows\":\n        output = derived / \"windows-preflight\" / \"qualification.json\"\n        call(\"windows-preflight\", lambda: invoke_cli(root, \"tools/verify_phase6_workshop_windows.py\",\n             [\"--source\", source, \"--native-report\", str(directory / \"gametest-results.xml\"),\n              \"--unit-reports\", str(directory), \"--output\", str(output)], output, \"pass\"))\n        call(\"npc\", lambda: acquisition(root, directory, derived, \"npc\", source))\n"
+    },
+    {
+      "source_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "source_identity": {
+        "size_bytes": 78372,
+        "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+        "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+      },
+      "one_based_lines": [
+        899,
+        907
+      ],
+      "literal_identity": {
+        "size_bytes": 854,
+        "sha256": "9b0ff90967db50b3cc421e3fc6e857d1ec67d81fb6c072894f8f67811a0a28d8",
+        "git_blob": "d92d7c7519a7962289872ff004f30653f8c68574"
+      },
+      "literal": "            require(result.get(\"status\") == \"pass\" and result.get(\"minecraft\") == \"1.21.1\", \"Original compatibility result is not pass\")\n            require(all(result.get(\"stages\", {}).get(s) == \"pass\" for s in\n                        (\"manifest\", \"mod_downloads\", \"loader_install\", \"startup\", \"tick_save_shutdown\")),\n                    \"Original compatibility stage evidence is incomplete\")\n            return {\"original_report\": result, \"scope\": \"Read original report and XML only. No compatibility main(), EULA acceptance, loader install or server boot was performed.\"}\n        call(\"compatibility-original-report\", compatibility)\n        call(\"compatibility-original-xml\", lambda: xml_group(directory, [\"junit.xml\"], 1, derived / \"compatibility-xml-facts.json\"))\n    else:\n        raise InspectionError(\"No artifact replay adapter for fixed lane\")\n"
+    },
+    {
+      "source_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "source_identity": {
+        "size_bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      },
+      "one_based_lines": [
+        121,
+        132
+      ],
+      "literal_identity": {
+        "size_bytes": 936,
+        "sha256": "ab5d622ac71a60ebcf5ffeaa2672a8e473fdbf1d5c3fbc4b294451a276b2d286",
+        "git_blob": "31bd92b09ab68aba0c4036aa388f82a4a7c63a40"
+      },
+      "literal": "@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class NativeSocietyGodAcquisitionGameTests {\n    public static final String PROPERTY = \"huntersgates.godAcquisition\";\n    public static final String TEST = \"huntersgates:god_native_acquisition\";\n    private static final String BATCH = \"huntersgates_god_native_acquisition\";\n    private static final ResourceLocation DUNGEON = ResourceLocation.parse(\"slrdungeons:the_absolute_being\");\n    private static final ResourceLocation LAIR = ResourceLocation.parse(\"slrdungeons:the_absolute_being_lair\");\n    private static final ResourceLocation BOSS = ResourceLocation.parse(\"slrdungeons:that_which_made_them\");\n    private static final ResourceKey<Level> DESTINATION = ResourceKey.create(Registries.DIMENSION,\n            ResourceLocation.parse(\"sololeveling:dungeon_dimension_s\"));\n    private static final Path EVIDENCE = Path.of(\"god-acquisition-evidence.json\");\n"
+    },
+    {
+      "source_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "source_identity": {
+        "size_bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      },
+      "one_based_lines": [
+        151,
+        166
+      ],
+      "literal_identity": {
+        "size_bytes": 679,
+        "sha256": "053b2dd301278cc89eedc92082df968639000ae171a5012335569b532d5383d7",
+        "git_blob": "2db1becb6387854b94d347f761c88306110ea198"
+      },
+      "literal": "    @GameTestGenerator\n    public static Collection<TestFunction> actualGodAcquisition() {\n        if (!Boolean.getBoolean(PROPERTY)) return List.of();\n        return List.of(new TestFunction(BATCH, TEST, \"huntersgates:empty\", 12_000, 0, true,\n                NativeSocietyGodAcquisitionGameTests::run));\n    }\n\n    @BeforeBatch(batch = BATCH)\n    public static void prepareActualCapital(ServerLevel level) {\n        NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);\n    }\n\n    @AfterBatch(batch = BATCH)\n    public static void restoreActualCapital(ServerLevel level) {\n        NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);\n    }\n"
+    },
+    {
+      "source_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "source_identity": {
+        "size_bytes": 65742,
+        "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+        "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+      },
+      "one_based_lines": [
+        131,
+        146
+      ],
+      "literal_identity": {
+        "size_bytes": 679,
+        "sha256": "053b2dd301278cc89eedc92082df968639000ae171a5012335569b532d5383d7",
+        "git_blob": "2db1becb6387854b94d347f761c88306110ea198"
+      },
+      "literal": "    @GameTestGenerator\n    public static Collection<TestFunction> actualGodAcquisition() {\n        if (!Boolean.getBoolean(PROPERTY)) return List.of();\n        return List.of(new TestFunction(BATCH, TEST, \"huntersgates:empty\", 12_000, 0, true,\n                NativeSocietyGodAcquisitionGameTests::run));\n    }\n\n    @BeforeBatch(batch = BATCH)\n    public static void prepareActualCapital(ServerLevel level) {\n        NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);\n    }\n\n    @AfterBatch(batch = BATCH)\n    public static void restoreActualCapital(ServerLevel level) {\n        NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);\n    }\n"
+    },
+    {
+      "source_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "source_identity": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      },
+      "one_based_lines": [
+        88,
+        105
+      ],
+      "literal_identity": {
+        "size_bytes": 1074,
+        "sha256": "69647a642ff15a72cc361b1c07be5dbd2703083e5fd45336fc04167ef3f1ea8b",
+        "git_blob": "2655fe1c9a176e729e30fe4ed35bb79acde0643c"
+      },
+      "literal": "@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class NativeSocietyNpcAegisAcquisitionGameTests {\n    public static final String PROPERTY=\"huntersgates.npcAegisAcquisition\";\n    public static final String TEST=\"huntersgates:npc_aegis_native_acquisition\";\n    private static final String BATCH=\"huntersgates_npc_aegis_native_acquisition\";\n    private static final Path EVIDENCE=Path.of(\"npc-aegis-acquisition-evidence.json\");\n\n    @GameTestGenerator public static Collection<TestFunction> actualNpcAcquisition(){\n        return Boolean.getBoolean(PROPERTY)?List.of(new TestFunction(BATCH,TEST,\"huntersgates:empty\",16_000,0,true,\n            NativeSocietyNpcAegisAcquisitionGameTests::run)):List.of();\n    }\n    @BeforeBatch(batch=BATCH) public static void prepareCapital(ServerLevel level){\n        NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level);\n    }\n    @AfterBatch(batch=BATCH) public static void restoreCapital(ServerLevel level){\n        NativeSocietyGateRightsGameTests.restoreTheFixtureRegionTickets(level);\n    }\n"
+    },
+    {
+      "source_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "source_identity": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "one_based_lines": [
+        132,
+        166
+      ],
+      "literal_identity": {
+        "size_bytes": 1953,
+        "sha256": "2c5991b7f30e0b91ed666022518dc2fbe8894e8df1bd57293255638d05294d5b",
+        "git_blob": "9d44e13dbc9e55c8f35120388e6fd0968a3b9d3f"
+      },
+      "literal": "sourceSets {\n    test { java.srcDir 'src/testSupport/java' }\n    gameTest {\n        java.srcDir 'src/testSupport/java'\n        java.srcDir 'src/nativeTestSupport/java'\n        java.destinationDirectory = layout.buildDirectory.dir('classes/java/gameTest-' + gameTestProfile)\n        // This separate smoke exercises the real optional-dependency contract.\n        if (withoutSociety) {\n            java.exclude '**/NativeSociety*GameTests.java'\n            java.exclude '**/NativeWeaponFundsObservation.java'\n            java.exclude '**/NativeTransportCityLifeGameTests.java'\n            java.exclude '**/NativeTransportNpcMtrGameTests.java'\n            java.exclude '**/NativeTransportDispatchGameTests.java'\n            java.exclude '**/NativeTransportWorldEventGameTests.java'\n            java.exclude '**/NativeTransportHunterCityTravelGameTests.java'\n            java.exclude '**/NativeTransportRecoveryGameTests.java'\n            java.exclude '**/NativeTransportAircraftGameTests.java'\n            java.exclude '**/NativeTransportOwnershipGameTests.java'\n        }\n        if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'\n        // The mandatory combined workshop-city fixture directly imports the\n        // genuine Phase 4 city types. Gear-only drafts do not own those\n        // sources yet; combined trees must compile and execute the fixture.\n        if (!file('src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java').isFile())\n            java.exclude '**/NativeSocietyWorkshopCityGameTests.java'\n        if (!transportRuntime) java.exclude '**/NativeTransport*GameTests.java'\n        compileClasspath += sourceSets.main.output\n        runtimeClasspath += sourceSets.main.output\n    }\n    clientTest {\n        java.srcDir 'src/testSupport/java'\n        java.srcDir 'src/nativeTestSupport/java'\n        compileClasspath += sourceSets.main.output\n        runtimeClasspath += sourceSets.main.output\n    }\n"
+    },
+    {
+      "source_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "source_identity": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "one_based_lines": [
+        237,
+        263
+      ],
+      "literal_identity": {
+        "size_bytes": 1762,
+        "sha256": "f8fa84542ff48b8b156e11bdb93d3c23e8d958b80ad25d1dddd991a001361aab",
+        "git_blob": "c2eb9c0f185dc28cca1de3f40ab1a5f2091d0496"
+      },
+      "literal": "        gameTestServer {\n            type = 'gameTestServer'\n            sourceSet = sourceSets.gameTest\n            loadedMods = [mods.huntersgates, mods.huntersgates_test]\n            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'\n            systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')\n            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')\n            systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)\n            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile\n        }\n        godAcquisitionGameTest {\n            type = 'gameTestServer'\n            sourceSet = sourceSets.gameTest\n            loadedMods = [mods.huntersgates, mods.huntersgates_test]\n            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'\n            systemProperty 'huntersgates.godAcquisition', 'true'\n            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:god_native_acquisition$'\n            gameDirectory = layout.buildDirectory.dir('gametest-god-acquisition').get().asFile\n        }\n        npcAegisAcquisitionGameTest {\n            type = 'gameTestServer'\n            sourceSet = sourceSets.gameTest\n            loadedMods = [mods.huntersgates, mods.huntersgates_test]\n            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'\n            systemProperty 'huntersgates.npcAegisAcquisition', 'true'\n            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_aegis_native_acquisition$'\n            gameDirectory = layout.buildDirectory.dir('gametest-npc-aegis-acquisition').get().asFile\n"
+    },
+    {
+      "source_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+      "source_identity": {
+        "size_bytes": 7475,
+        "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+        "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+      },
+      "one_based_lines": [
+        108,
+        117
+      ],
+      "literal_identity": {
+        "size_bytes": 594,
+        "sha256": "71d8b317e0af22311c2517052d4d2fa1f9c5655759f73fb4a153977976a22770",
+        "git_blob": "5cf6c6e0fa370ec889a374d4ae4cf63a69f9130b"
+      },
+      "literal": "def junit(result):\n    from xml.etree.ElementTree import Element,SubElement\n    suite=Element('testsuite',name='NeoForge dedicated server',tests='1',failures='0' if result['status']=='pass' else '1')\n    case=SubElement(suite,'testcase',name='startup_tick_save_shutdown',time=str(result['elapsed_seconds']))\n    if result['status']!='pass':SubElement(case,'failure',message=result.get('error','Compatibility failed'))\n    return suite\n\n\nif __name__=='__main__':\n    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,default=Path(__file__).resolve().parents[1])\n"
+    }
+  ],
+  "full_small_sources": [
+    {
+      "name": "retention_mixin",
+      "identity": {
+        "size_bytes": 2015,
+        "sha256": "c7dd9993475c2af7ad9ffbf00b285cf55fd5cfe609a65e2b86e3763581b2b490",
+        "git_blob": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+      },
+      "literal": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.equipment.NativeExpansionDepositContext;\nimport com.huntersandgates.equipment.NativeExpansionOutcrops;\nimport com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests;\nimport java.util.Collection;\nimport net.minecraft.resources.ResourceLocation;\nimport net.minecraft.server.level.ServerLevel;\nimport net.minecraft.server.level.ServerPlayer;\nimport net.solocraft.dungeon.runtime.DungeonRuntimeGenerator;\nimport net.solocraft.entity.DatapackGateEntity;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.injection.At;\nimport org.spongepowered.asm.mixin.injection.Inject;\nimport org.spongepowered.asm.mixin.injection.callback.CallbackInfo;\n\n/**\n * Test-only hook. The NativeSociety*GameTests name deliberately follows the\n * existing withoutSociety source exclusion; this class registers no test.\n */\n@Mixin(value = NativeExpansionOutcrops.class, remap = false)\npublic abstract class NativeSocietyOriginalLairRetentionGameTests {\n    // TAIL leaves the complete original outcrop callback untouched, then\n    // retains the native generated room before the native entry task resumes.\n    @Inject(method = \"generated(Lnet/solocraft/entity/DatapackGateEntity;Lcom/huntersandgates/equipment/NativeExpansionDepositContext$Binding;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Ljava/util/Collection;Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;)V\",\n            at = @At(\"TAIL\"), remap = false, require = 1)\n    private static void huntersgates$retainOriginalLair(DatapackGateEntity gate,\n            NativeExpansionDepositContext.Binding before, ServerLevel level, ResourceLocation dungeon,\n            Collection<ServerPlayer> entrants, DungeonRuntimeGenerator.GenerationResult generation,\n            CallbackInfo callback) {\n        NativeSocietyGodAcquisitionGameTests.retainOriginalGeneratedLair(gate, before, level, dungeon, entrants, generation);\n    }\n}\n"
+    },
+    {
+      "name": "retention_plugin",
+      "identity": {
+        "size_bytes": 1038,
+        "sha256": "503f9ce46a06b9290c1463f943f8d539869e6453393e348029a5652b9fc43ba0",
+        "git_blob": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+      },
+      "literal": "package com.huntersandgates.test.mixin;\n\nimport java.util.List;\nimport java.util.Set;\nimport org.objectweb.asm.tree.ClassNode;\nimport org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;\nimport org.spongepowered.asm.mixin.extensibility.IMixinInfo;\n\n/** Literal properties avoid loading Society-dependent fixture classes here. */\npublic final class NativeOriginalLairRetentionPlugin implements IMixinConfigPlugin {\n    public void onLoad(String name) {}\n    public boolean shouldApplyMixin(String target, String mixin) {\n        return Boolean.getBoolean(\"huntersgates.godAcquisition\")\n                || Boolean.getBoolean(\"huntersgates.npcAegisAcquisition\");\n    }\n    public String getRefMapperConfig() { return null; }\n    public void acceptTargets(Set<String> mine, Set<String> others) {}\n    public List<String> getMixins() { return null; }\n    public void preApply(String target, ClassNode node, String mixin, IMixinInfo info) {}\n    public void postApply(String target, ClassNode node, String mixin, IMixinInfo info) {}\n}\n"
+    },
+    {
+      "name": "retention_config",
+      "identity": {
+        "size_bytes": 323,
+        "sha256": "85f701bb0841356d82ac49aef82253e7a9cbd7483caff0f3a93691adfe0dded2",
+        "git_blob": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+      },
+      "literal": "{\n  \"required\": true,\n  \"minVersion\": \"0.8\",\n  \"package\": \"com.huntersandgates.test.mixin\",\n  \"plugin\": \"com.huntersandgates.test.mixin.NativeOriginalLairRetentionPlugin\",\n  \"compatibilityLevel\": \"JAVA_21\",\n  \"mixins\": [\n    \"NativeSocietyOriginalLairRetentionGameTests\"\n  ],\n  \"injectors\": {\n    \"defaultRequire\": 1\n  }\n}\n"
+    },
+    {
+      "name": "retention_toml",
+      "identity": {
+        "size_bytes": 1035,
+        "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+        "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      },
+      "literal": "modLoader=\"javafml\"\nloaderVersion=\"[4,)\"\nlicense=\"All Rights Reserved\"\n\n[[mods]]\nmodId=\"huntersgates_test\"\nversion=\"${version}\"\ndisplayName=\"Hunters and Gates Game Tests\"\ndescription='''Development-only tests. This mod is excluded from the production addon JAR.'''\n\n[[mixins]]\nconfig=\"huntersgates.game_test.city.mixins.json\"\n\n[[mixins]]\nconfig=\"huntersgates.game_test.diagnostic.mixins.json\"\n\n[[dependencies.huntersgates_test]]\nmodId=\"huntersgates\"\ntype=\"required\"\nversionRange=\"[0.2.0-alpha.1,)\"\nordering=\"AFTER\"\nside=\"BOTH\"\n\n[[mixins]]\nconfig=\"huntersgates.game_test.landmark.mixins.json\"\nrequiredMods=[\"slrdungeons\"]\n\n[[mixins]]\nconfig=\"huntersgates.game_test.workshop_restart.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrforge\"]\n\n[[mixins]]\nconfig=\"huntersgates.judgment-tests.mixins.json\"\n\n[[mixins]]\nconfig=\"huntersgates.game_test.npc_core_observation.mixins.json\"\nrequiredMods=[\"hunter_society\"]\n\n[[mixins]]\nconfig=\"huntersgates.game_test.original_lair_retention.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrdungeons\"]\n"
+    }
+  ],
+  "historical_inventory_references": {
+    "native_summary": {
+      "blob": "9f6aa292bc1481260f661c1ee5d2152db272927c",
+      "core": {
+        "gametest-without-society/gametest-results.xml": {
+          "records": 595,
+          "unique_class_name_pairs": 586
+        },
+        "gametest-world/gametest-results.xml": {
+          "records": 1011,
+          "unique_class_name_pairs": 1002
+        },
+        "god-acquisition/native.xml": {
+          "records": 1,
+          "unique_class_name_pairs": 1
+        },
+        "npc-aegis-acquisition/native.xml": {
+          "records": 1,
+          "unique_class_name_pairs": 1
+        }
+      },
+      "core_unit_records": 951
+    },
+    "city_review": {
+      "blob": "357f2b8b52a601ba3adb94eb5f31b33e38012039",
+      "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+      "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "native_xml_records": 1052
+    },
+    "modern_review": {
+      "blob": "d053e0090a8304afc7797dea4471f2c109a7d736",
+      "full_records": 1111,
+      "absence_records": 681
+    },
+    "native_contract": {
+      "blob": "73532bc66a70f4fbd5cfe078176443f3be0f5970",
+      "role": "Preserved source/receipt contract; original outcomes are not current outcomes."
+    }
+  },
+  "staff_source": {
+    "identity": {
+      "size_bytes": 19558,
+      "sha256": "ee52aab7cddbdf825caff82cd47d764c90bd561d85f8c111e5f4d033da54ccaf",
+      "git_blob": "4435ec93692b37ea9b9e9e957f774ef40d0dbac2"
+    },
+    "actual_game_test_declarations": [
+      {
+        "annotation_line": 44,
+        "annotation": "    @GameTest(template=\"empty\",batch=\"wukong_registry\",timeoutTicks=80)",
+        "next_declaration": "    public static void exactStaffRegistryHasNoPlayableSpells(GameTestHelper h) {"
+      },
+      {
+        "annotation_line": 57,
+        "annotation": "    @GameTest(template=\"empty\",batch=\"wukong_registry\",timeoutTicks=80)",
+        "next_declaration": "    public static void originalStaffAnimationClipsLoadOnDedicatedServer(GameTestHelper h) throws ReflectiveOperationException {"
+      },
+      {
+        "annotation_line": 82,
+        "annotation": "    @GameTest(template=\"empty\",batch=\"wukong_player\",timeoutTicks=100)",
+        "next_declaration": "    public static void nativeStanceRequestsPreserveFocusAndRejectInvalidInput(GameTestHelper h) {"
+      },
+      {
+        "annotation_line": 121,
+        "annotation": "    @GameTest(template=\"empty\",batch=\"wukong_packet\",timeoutTicks=100)",
+        "next_declaration": "    public static void originalNativePacketGuardAllowsOnlyMatchingPhysicalInput(GameTestHelper h) {"
+      },
+      {
+        "annotation_line": 197,
+        "annotation": "    @GameTest(template=\"empty\",batch=\"wukong_decay\",timeoutTicks=100)",
+        "next_declaration": "    public static void stanceHandoffUsesTheActuallyTickedNativeDecayKey(GameTestHelper h) {"
+      }
+    ]
+  },
+  "commands": {
+    "powers_workflow": {
+      "identity": {
+        "size_bytes": 12714,
+        "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      },
+      "selected": [
+        {
+          "line": 135,
+          "literal": "        run: ./gradlew --no-daemon -PfullPackRuntime=true :runGameTestServer"
+        },
+        {
+          "line": 219,
+          "literal": "        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer"
+        }
+      ]
+    },
+    "modern_workflow": {
+      "identity": {
+        "size_bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      "selected": [
+        {
+          "line": 29,
+          "literal": "        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer"
+        },
+        {
+          "line": 35,
+          "literal": "        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer"
+        }
+      ]
+    },
+    "city_workflow": {
+      "identity": {
+        "size_bytes": 7185,
+        "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9",
+        "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+      },
+      "selected": [
+        {
+          "line": 34,
+          "literal": "        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :runGameTestServer"
+        }
+      ]
+    },
+    "staff_workflow": {
+      "identity": {
+        "size_bytes": 7715,
+        "sha256": "461937b66b1dac0780e3efd754816191bc8d9625cdb5837ee1791565d18b12e8",
+        "git_blob": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+      },
+      "selected": [
+        {
+          "line": 59,
+          "literal": "          addon/gradlew -p wukong-port-compile --no-daemon --console=plain runGameTestServer assemble 2>&1 | tee \"$RUNNER_TEMP/wukong-compile.log\""
+        }
+      ]
+    }
+  }
+}

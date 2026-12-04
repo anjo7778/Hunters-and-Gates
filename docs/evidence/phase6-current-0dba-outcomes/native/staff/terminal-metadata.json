@@ -1,0 +1,585 @@
+{
+  "schema": 1,
+  "kind": "current_0dba_staff_terminal_metadata",
+  "observed_at": "2026-12-04 21:09:27 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "ownership_ledger_blob": "284fc18544a6b14ba83e21bd6f76b4769c37ed7f",
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_actual_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "run_id": "47420134157",
+  "job_id": "145346176022",
+  "attempt_from_registration": 1,
+  "job": {
+    "id": 145346176022,
+    "name": "native-staff / native-staff-candidate",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47420134157,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-java@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Verify Wukong custody codec and dormant timer projection",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Prepare exact upstream source, native assets and license notices",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Fetch existing hash-pinned dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Verify actual native registries, animations, stance custody and input guard",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Require all original native staff tests and inspected archives",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Install virtual display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Exercise actual staff controls, native combat and held renderer",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Require exact-source original native staff framebuffer evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Archive bounded build diagnostics only",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 27
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 28
+      },
+      {
+        "name": "Post Run actions/setup-java@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 29
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 30
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 31
+      }
+    ]
+  },
+  "run_summary": {
+    "id": 47420134157,
+    "name": "Hunter powers addon",
+    "status": "queued",
+    "conclusion": null,
+    "run_number": 1761,
+    "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134157/jobs",
+    "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134157/logs",
+    "workflow_id": 436284763
+  },
+  "queries": {
+    "jobs": {
+      "tool": "github_fetch_workflow_run_jobs",
+      "arguments": {
+        "repo_full_name": "anjo7778/Hunters-and-Gates",
+        "run_id": 47420134157
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "jobs": [
+            {
+              "id": 145346174984,
+              "name": "build-and-test",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 145346175476,
+              "name": "modern-smoke / rendered-coastal-ferry",
+              "status": "in_progress",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Install native display and software OpenGL",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Prepare verified complete runtime",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+                  "status": "in_progress",
+                  "conclusion": null,
+                  "number": 7
+                },
+                {
+                  "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 8
+                },
+                {
+                  "name": "Collect bounded scrubbed client diagnostics",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 9
+                },
+                {
+                  "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 10
+                },
+                {
+                  "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 18
+                },
+                {
+                  "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 19
+                },
+                {
+                  "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 20
+                }
+              ]
+            },
+            {
+              "id": 145346175787,
+              "name": "client-smoke / rendered-client",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 145346175797,
+              "name": "modern-smoke / native-modern",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 145346175875,
+              "name": "city-smoke / independent-city-orders (3)",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 145346175998,
+              "name": "modern-smoke / independent-modern-orders (29)",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 145346176022,
+              "name": "native-staff / native-staff-candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Run actions/setup-java@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Run actions/setup-node@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Verify Wukong custody codec and dormant timer projection",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Prepare exact upstream source, native assets and license notices",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7
+                },
+                {
+                  "name": "Fetch existing hash-pinned dependencies",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8
+                },
+                {
+                  "name": "Verify actual native registries, animations, stance custody and input guard",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9
+                },
+                {
+                  "name": "Require all original native staff tests and inspected archives",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 10
+                },
+                {
+                  "name": "Install virtual display and software OpenGL",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 11
+                },
+                {
+                  "name": "Exercise actual staff controls, native combat and held renderer",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 12
+                },
+                {
+                  "name": "Require exact-source original native staff framebuffer evidence",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 13
+                },
+                {
+                  "name": "Archive bounded build diagnostics only",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 14
+                },
+                {
+                  "name": "Run actions/upload-artifact@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 15
+                },
+                {
+                  "name": "Post Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 27
+                },
+                {
+                  "name": "Post Run actions/setup-node@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 28
+                },
+                {
+                  "name": "Post Run actions/setup-java@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 29
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 30
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 31
+                }
+              ]
+            },
+            {
+              "id": 145346176074,
+              "name": "city-smoke / rendered-cities",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 145346176085,
+              "name": "modern-smoke / rendered-journeys",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 145346176091,
+              "name": "modern-smoke / independent-modern-orders (24)",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 145346176099,
+              "name": "city-smoke / city-disabled-order-control",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": null
+            },
+            {
+              "id": 145346176172,
+              "name": "city-smoke / independent-city-orders (23)",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 47420134157,
+              "logs_url": null,
+              "steps": null
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    "runs": {
+      "tool": "github_fetch_commit_workflow_runs",
+      "arguments": {
+        "repo_full_name": "anjo7778/Hunters-and-Gates",
+        "commit_sha": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+        "event": "pull_request"
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "workflow_runs": [
+            {
+              "id": 47420134157,
+              "name": "Hunter powers addon",
+              "status": "queued",
+              "conclusion": null,
+              "run_number": 1761,
+              "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134157/jobs",
+              "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134157/logs",
+              "workflow_id": 436284763
+            },
+            {
+              "id": 47420134195,
+              "name": "Phase 6 workshop diagnostic preflight",
+              "status": "queued",
+              "conclusion": null,
+              "run_number": 105,
+              "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134195/jobs",
+              "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134195/logs",
+              "workflow_id": 439070416
+            },
+            {
+              "id": 47420134137,
+              "name": "Phase 6 native workshop process restart",
+              "status": "queued",
+              "conclusion": null,
+              "run_number": 60,
+              "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134137/jobs",
+              "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134137/logs",
+              "workflow_id": 439723108
+            },
+            {
+              "id": 47420134186,
+              "name": "Phase 3.17 history rules",
+              "status": "queued",
+              "conclusion": null,
+              "run_number": 185,
+              "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134186/jobs",
+              "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134186/logs",
+              "workflow_id": 438570080
+            },
+            {
+              "id": 47420134106,
+              "name": "Optional currency candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "run_number": 26,
+              "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134106/jobs",
+              "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134106/logs",
+              "workflow_id": 438831284
+            },
+            {
+              "id": 47420134180,
+              "name": "Published pack delivery smoke",
+              "status": "completed",
+              "conclusion": "success",
+              "run_number": 115,
+              "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134180/jobs",
+              "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134180/logs",
+              "workflow_id": 436391207
+            },
+            {
+              "id": 47420134134,
+              "name": "Curios dependency audit",
+              "status": "completed",
+              "conclusion": "success",
+              "run_number": 13,
+              "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134134/jobs",
+              "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134134/logs",
+              "workflow_id": 437888317
+            },
+            {
+              "id": 47420134127,
+              "name": "Minecraft 1.21.1 NeoForge compatibility",
+              "status": "completed",
+              "conclusion": "success",
+              "run_number": 1009,
+              "jobs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134127/jobs",
+              "logs_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47420134127/logs",
+              "workflow_id": 436199408
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  },
+  "limits": "Current connectors return compact job/run summaries, not full API payloads. Attempt/source/merge binding comes from the already verified immutable registration; actual checkout is pending the single original log. Direct generic-fetch metadata URLs were refused before any original request; no original-log request has yet occurred."
+}

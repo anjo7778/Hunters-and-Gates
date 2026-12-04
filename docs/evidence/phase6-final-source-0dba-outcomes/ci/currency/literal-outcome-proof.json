@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "literal_original_currency_outcome_proof",
+  "lane": "currency",
+  "original_log": {
+    "size_bytes": 220495,
+    "sha256": "401f4d98d5c0855b09b6ab963ecff21298f3e12642f8fa97214503f88b45cb73",
+    "git_blob": "c9a87117774d2cccf88ee6e19d6d4b6e3fd248c6"
+  },
+  "terminal_metadata": "23120def6391a68a26d078b5bb923a98cb76fff2",
+  "retrieval_receipt": "46ad1fa074b5cf4215beac93b93dec60b18e1a26",
+  "source_role": "merge",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "ranges": [
+    {
+      "first_line": 98,
+      "last_line": 105,
+      "start_byte": 7749,
+      "end_byte_exclusive": 8686,
+      "size_bytes": 937,
+      "sha256": "7c3463268b0064335a928c4d5019e4eb0fbeb5f119c0e950bafa56e87986c01b",
+      "git_blob": "4122a15ee08a0a99816fa93702fbd5d7bb127785",
+      "literal_text": "2026-12-04T20:58:48.6924018Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-da3bde42-da89-4dfd-9d5e-86074bc9e2d1.config\n2026-12-04T20:58:48.6954797Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-da3bde42-da89-4dfd-9d5e-86074bc9e2d1.config\n2026-12-04T20:58:48.6983265Z ##[endgroup]\n2026-12-04T20:58:48.6984038Z ##[group]Fetching the repository\n2026-12-04T20:58:48.6991276Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d285f20293a1d60d08a8604749ab5467f4c59d6c:refs/remotes/pull/206/merge\n2026-12-04T20:58:54.1328992Z From https://github.com/anjo7778/Hunters-and-Gates\n2026-12-04T20:58:54.1330715Z  * [new ref]         d285f20293a1d60d08a8604749ab5467f4c59d6c -> pull/206/merge\n2026-12-04T20:58:54.1335208Z ##[endgroup]\n"
+    },
+    {
+      "first_line": 136,
+      "last_line": 144,
+      "start_byte": 10680,
+      "end_byte_exclusive": 11269,
+      "size_bytes": 589,
+      "sha256": "852c6b01fbec4e8ab96cbe32caacfaf537a266b31b3529f0ad1f5c3e152f3143",
+      "git_blob": "4ffd0b1470aed8edee217add811b741f9ef2d209",
+      "literal_text": "2026-12-04T20:58:55.2008623Z   git switch -\n2026-12-04T20:58:55.2008801Z \n2026-12-04T20:58:55.2009077Z Turn off this advice by setting config variable advice.detachedHead to false\n2026-12-04T20:58:55.2009495Z \n2026-12-04T20:58:55.2009939Z HEAD is now at d285f20 Merge 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\n2026-12-04T20:58:55.2075631Z ##[endgroup]\n2026-12-04T20:58:55.2127506Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T20:58:55.2152583Z d285f20293a1d60d08a8604749ab5467f4c59d6c\n2026-12-04T20:58:55.2162920Z ##[group]Removing auth\n"
+    },
+    {
+      "first_line": 240,
+      "last_line": 279,
+      "start_byte": 19721,
+      "end_byte_exclusive": 23919,
+      "size_bytes": 4198,
+      "sha256": "1771bfdd4fadde9ee00475dabca1b5e7dcda6f4657593b789ac400a7e427e8cb",
+      "git_blob": "eae65cfda2796a37c45373aaedccdcdb195b5823",
+      "literal_text": "2026-12-04T20:58:59.6136566Z Verified slrdungeons-0.34.1-beta.jar (e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197)\n2026-12-04T20:58:59.6137585Z Verified SLHS-1.0.11.jar (f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd)\n2026-12-04T20:58:59.6138991Z Verified epic-fight-21.17.3.1-mc1.21.1-neoforge.jar (8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526)\n2026-12-04T20:58:59.6140684Z Verified WeaponsOfMiracles-2.0.178.jar (0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc)\n2026-12-04T20:58:59.6142178Z Verified ParCool-1.21.1-3.4.3.3-NF.jar (023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db)\n2026-12-04T20:58:59.6143782Z Verified epic x parcool-neoforge-21.0.0-1.21.1.jar (cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d)\n2026-12-04T20:58:59.6146155Z Verified lostcities-1.21-8.4.8.jar (b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b)\n2026-12-04T20:58:59.6147781Z Verified automobility-0.5.0.b+1.21.1-neoforge-hg1.jar (ae7a75534e968067307d3dd8398a0c102777ae967b8c8be5b2b9d418a631404e)\n2026-12-04T20:58:59.6149090Z Verified MTR-neoforge-4.1.0-beta.2+1.21.1.jar (ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa)\n2026-12-04T20:58:59.6149867Z Verified simpleplanes-1.21.1-5.3.9.jar (7ca65668773f3d3f0a2954691f1ed859cb346c3e1ecad7cd85c6c9244500a8b1)\n2026-12-04T20:58:59.6150646Z Verified curios-neoforge-9.5.1+1.21.1.jar (a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde)\n2026-12-04T20:58:59.6370497Z ##[group]Run digest=$(python tools/prepare_currency_candidate.py)\n2026-12-04T20:58:59.6371041Z \u001b[36;1mdigest=$(python tools/prepare_currency_candidate.py)\u001b[0m\n2026-12-04T20:58:59.6371410Z \u001b[36;1m[[ \"$digest\" =~ ^[a-f0-9]{64}$ ]]\u001b[0m\n2026-12-04T20:58:59.6371725Z \u001b[36;1mecho \"sha256=$digest\" >> \"$GITHUB_OUTPUT\"\u001b[0m\n2026-12-04T20:58:59.6409565Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\n2026-12-04T20:58:59.6409918Z env:\n2026-12-04T20:58:59.6410189Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T20:58:59.6410631Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T20:58:59.6411073Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T20:58:59.6411452Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T20:58:59.6411834Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T20:58:59.6412228Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T20:58:59.6412683Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T20:58:59.6413185Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T20:58:59.6413587Z   MAVEN_ARGS: -ntp\n2026-12-04T20:58:59.6413827Z ##[endgroup]\n2026-12-04T20:59:00.1981848Z ##[group]Run ./gradlew --no-daemon -PfullPackRuntime=true -PcurrencyCandidate=true \"-PcurrencyCandidateSha256=$LC_SHA256\" -PgameTestFilter=currencyCandidateReadOnlyNeverChangesNativeWallet :runGameTestServer\n2026-12-04T20:59:00.1983471Z \u001b[36;1m./gradlew --no-daemon -PfullPackRuntime=true -PcurrencyCandidate=true \"-PcurrencyCandidateSha256=$LC_SHA256\" -PgameTestFilter=currencyCandidateReadOnlyNeverChangesNativeWallet :runGameTestServer\u001b[0m\n2026-12-04T20:59:00.2017529Z shell: /usr/bin/bash -e {0}\n2026-12-04T20:59:00.2017772Z env:\n2026-12-04T20:59:00.2018031Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T20:59:00.2018465Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T20:59:00.2018887Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T20:59:00.2019295Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T20:59:00.2019692Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T20:59:00.2020123Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T20:59:00.2020545Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T20:59:00.2021022Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T20:59:00.2021395Z   MAVEN_ARGS: -ntp\n"
+    },
+    {
+      "first_line": 1204,
+      "last_line": 1206,
+      "start_byte": 162546,
+      "end_byte_exclusive": 163318,
+      "size_bytes": 772,
+      "sha256": "7e33ae91f16b3e6361ea56879c2c126cee976734bf17248e356576797f5193a4",
+      "git_blob": "52624d3a2dc380d42ca142298ca7ca8e0f7dcadf",
+      "literal_text": "2026-12-04T21:01:45.3092477Z [21:01:45] [main/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [huntersgates]\n2026-12-04T21:01:45.7981849Z [21:01:45] [main/WARN] [minecraft/GameTestRegistry]: HG_DIAGNOSTIC_ONLY: 1 of 1011 native tests selected by currencyCandidateReadOnlyNeverChangesNativeWallet; this is not a full acceptance run\n2026-12-04T21:01:46.8987678Z [21:01:46] [Worker-Main-1/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:parcool:grant_parcool_guide - No component with type: 'patchouli:book'; No component with type: 'patchouli:book' missed input: {\"patchouli:book\":\"parcool:parcool_guide\"}; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: patchouli:guide_book\n"
+    },
+    {
+      "first_line": 1485,
+      "last_line": 1492,
+      "start_byte": 214954,
+      "end_byte_exclusive": 215950,
+      "size_bytes": 996,
+      "sha256": "698316dbbdaba825657466a0f16f24768a7478c78511eb4fdd6c21bec999312a",
+      "git_blob": "f1f182432a3a5a2c5ed1ce3fb4c508340d43eb16",
+      "literal_text": "2026-12-04T21:01:54.0990864Z [21:01:54] [Server thread/INFO] [minecraft/GameTestServer]: 1 tests are now running at position 8262755, -59, 3582418!\n2026-12-04T21:01:54.3985838Z [21:01:54] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'society_phone:0' (1 tests)...\n2026-12-04T21:01:54.5979942Z [21:01:54] [Server thread/INFO] [minecraft/GameTestServer]: [ ]\n2026-12-04T21:01:54.8979861Z [21:01:54] [Server thread/INFO] [minecraft/GameTestServer]: [+]\n2026-12-04T21:01:55.2005745Z [21:01:55] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE IN 1.129 s ======================\n2026-12-04T21:01:55.2075227Z [21:01:55] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)\n2026-12-04T21:01:55.2095364Z [21:01:55] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================\n2026-12-04T21:01:55.2126243Z [21:01:55] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server\n"
+    },
+    {
+      "first_line": 1512,
+      "last_line": 1515,
+      "start_byte": 218251,
+      "end_byte_exclusive": 218585,
+      "size_bytes": 334,
+      "sha256": "6c8aef4b5c328f3d32d38abda60f20f49a62f299a53a1c3922e4cb396c4d6041",
+      "git_blob": "8f315e1d40fc9129e0b899d446fe057d625f6fd3",
+      "literal_text": "2026-12-04T21:01:57.1989459Z For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n2026-12-04T21:01:57.1990824Z \n2026-12-04T21:01:57.1991239Z BUILD SUCCESSFUL in 2m 56s\n2026-12-04T21:01:57.1991978Z 19 actionable tasks: 19 executed\n"
+    }
+  ],
+  "observed": {
+    "terminal": "success",
+    "native_selector": "currencyCandidateReadOnlyNeverChangesNativeWallet",
+    "selected_native_tests": 1,
+    "available_native_tests_logged": 1011,
+    "required_tests_passed": 1,
+    "game_test_elapsed_seconds": 1.129,
+    "gradle_build_success": true
+  },
+  "limits": [
+    "The original explicitly labels this a diagnostic selection of one test, not a full native acceptance run.",
+    "This log-only lane is bound to its actual PR merge checkout. No original XML/artifact replay or broader wallet behavior is inferred.",
+    "The hosted original command is preserved; this analysis did not execute it or acquire any archive."
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "322edcdcc5087e270cee7cf7503e8013e4ba888d"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/original-log-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "57eabf3d831a485e9d863c7ed5d3dbfbd0590cf5"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/owner-consumed-before-request.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "331f9e5e6ad84794d4baafadb979ef47fb8283f6"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "44d533ddd9aaae6235cc4b6e247368c1ec5d3db1"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/original-log-custody.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "500b49638c1094a7b74f480d2145d98d0d0f6af2"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/literal-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bb46e9b9e751cf672dacf8def757cb3289ec351d"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/owner-ledger-after-retrieval.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3aae83c1dcaf132ea890b02580a4f5d756ee5ebe"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-linux/seven-lane-map-after-retrieval.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "745048657f8b59c1d7b78ba6f58f20b24444c12c"
+  }
+]

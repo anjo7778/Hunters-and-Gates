@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_ferry_frame_reader_launch_and_once_only_custody_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-0dba-ferry-frame-inspection-20261204",
+  "expected_branch_state": "absent; atomic create only",
+  "commit": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+  "tree": "6d7e53f77ba13c7bd2b0a8fdb4f50ac0665ef095",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "original_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "complete_plan": "793bd892433a9e19a0be18da20f57d6c03fc76a7",
+  "root_proof": "3051c8b287d114c2ec3a6b98f546366eb24f0895",
+  "independent_peer": "fc4e6b30ae00409dc50759ee1384a380c746659d",
+  "independent_peer_proof": "6e9c68a9e5d4521b43661a922d24901a3ebb456f",
+  "reader_peer": "125acec179bf639b17c00124fbcb0ef95c81bd18",
+  "decoder_peer": "5762e594ae16fbd53884fa0f9282257e5f74a697",
+  "decoder": "25f87189bcedcedf9a296b382df525cc876de4d4",
+  "ready_spec": "97bf0ec71ed93fefa403112c44594f5191148a2e",
+  "ready_workflow": "01c5fb3b0ad2d1b079fbcbe083056ba9f4d6571d",
+  "original_artifact": {
+    "id": 15891426291,
+    "bytes": 191173,
+    "sha256": "371c0ce4604fdd6c5f4c2355922d30473e6df8e74a8ebc93743d0d4d4a6b1431",
+    "single_acquisition_budget": "committed exclusively to this helper launch; no second original acquisition or helper rerun"
+  },
+  "helper_original_log_owner": "/root; one terminal original request only",
+  "current_source_qualification": "failed; diagnostic custody cannot qualify it",
+  "final21_current_source_policy": "Retire the0dba final21 archive reader; its ferry original must never be acquired again.",
+  "ref_action_scope": "New isolated diagnostic branch only; integration/main/release untouched",
+  "native_acceptance_granted": false
+}

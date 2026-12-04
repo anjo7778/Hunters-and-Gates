@@ -1,0 +1,56 @@
+[
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e506162196c097823effdb50e2f74fffb156342a"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/original-log-intent.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8b45cf4ef86a79c3687ef6211c4ad372af689a2e"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/owner-consumed-before-request.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "943eeebc6070a918c51d63330bf586d53b9de8bf"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/original-log-custody.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1c7da619aef8fa890acda33df12fc10732ef3b92"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/literal-source-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "afab052985f2deaa85682171bc046c8eb7bb28bf"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/observed-failure-analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f5ba0b23c70d19521024da61bf498d080682c55c"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/owner-ledger-after-retrieval.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9b240e0c4841aec03cc6744557b0236a1662acc5"
+  },
+  {
+    "path": "docs/evidence/phase6-final-source-0dba-outcomes/native/preflight-windows/seven-lane-map-after-retrieval.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9cccac075a525d237eb6404b99cce90a5b8b5633"
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "root_current_source_staff_original_review",
+  "head": {
+    "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+  },
+  "merge": {
+    "commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+  },
+  "run_id": 47420134157,
+  "job_id": 145346176022,
+  "original_log": {
+    "state": "present",
+    "git_blob": "d596c3d51b40b84991f34c5f49ebb074bdcc5fb1",
+    "bytes": 248931,
+    "sha256": "f38716c73962ce1ae808fb364cbc85e3e4715ecbb3a8cca327fa5d291f77939c",
+    "retrieval_receipt_blob": "67db4c4495da201cfd474fc58c5b8eb9a3948aed"
+  },
+  "terminal_metadata": "5c98fb6d7a5e83f90a36e8b2c962b41a536045d5",
+  "metadata_limit": "Fresh available connector summaries confirm completed success and run membership. They omit full attempt/head fields; initial exact registration plus actual original checkout literals bind those facts. Root/final21 reader independently checks full exact metadata. Refused generic Actions metadata capability was not worked around.",
+  "exact_full_log_hashes_verified": true,
+  "literal_ranges_verified": 7,
+  "hosted_native_result": {
+    "schema": 1,
+    "status": "pass",
+    "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tests": [
+      "exactstaffregistryhasnoplayablespells",
+      "nativestancerequestspreservefocusandrejectinvalidinput",
+      "originalnativepacketguardallowsonlymatchingphysicalinput",
+      "originalstaffanimationclipsloadondedicatedserver",
+      "stancehandoffusestheactuallytickednativedecaykey"
+    ],
+    "passed": 5,
+    "report_sha256": "5db44ca807fe42559abd7c689474f007554ee425676c005bb5474846683d1c72",
+    "runtime": {
+      "path": "META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+      "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+      "mod_id": "wukong",
+      "group": "com.p1nero.wukong",
+      "artifact": "wukong-native-staff",
+      "version": "1.0.0-neoforge-staff-port.1",
+      "source_repository": "https://github.com/genkiproject/WukongCompact",
+      "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+      "sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+      "size": 5685075,
+      "classes": 77,
+      "assets": 284,
+      "repaired_assets": 1,
+      "license": "LGPL-2.1-only",
+      "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+      "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+    },
+    "sources": {
+      "path": "META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+      "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+      "version": "1.0.0-neoforge-staff-port.1",
+      "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+      "sha256": "46ffe0678d88361230b7cbcd531573cab7d10e51dc9e984f89440a85ae42f84a",
+      "size": 5651042,
+      "java_sources": 61,
+      "rebuild_files": 11,
+      "provider_sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+      "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+      "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+    }
+  },
+  "hosted_client_verifier": {
+    "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "stances": 4,
+    "original_combos": 21,
+    "screenshots": 29,
+    "native_focus_earned": 4,
+    "scope": "original native staff client/server acceptance; no Sans provider admission"
+  },
+  "original_artifact_metadata_and_log_match": {
+    "id": "15890363000",
+    "name": "wukong-native-staff-diagnostics",
+    "bytes": 6878455,
+    "sha256": "de506e2b2b5cff9527c7667bc773bbbc682e179984311512cc078a1dcda49ce7",
+    "archive_downloaded": false
+  },
+  "limits": [
+    "Original current five-case native result and hosted client verifier are source-specific component facts, not whole21 acceptance.",
+    "Native client verifier summary has no status key; successful step completion is separately evidenced by terminal metadata.",
+    "29 screenshots were required by the hosted verifier; no local decoding or manual image review was performed.",
+    "Full archive/CRC/source closure/image verification remains with root's fixed final21 reader."
+  ],
+  "original_log_requests_by_root": 0,
+  "original_archive_requests": 0,
+  "reader_ready": false,
+  "all21_qualified": false
+}

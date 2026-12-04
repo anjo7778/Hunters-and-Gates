@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_fixed_ferry_reader_author_review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "script": {
+    "size_bytes": 24366,
+    "sha256": "24201504007c2882490143cd817a657ce25ca6e54a4bc1f82fad4433f446a110",
+    "git_blob": "5d1d36a0711d5244f954888486101a5fad174cc6"
+  },
+  "workflow": {
+    "size_bytes": 32016,
+    "sha256": "29d6895c0cd8fdb9d8ef4a8800a9d16ccec7650503ac6b29ee116e41dd868db4",
+    "git_blob": "9b44be9d0c19df4b2afbf38813fdd63df7f6f675"
+  },
+  "spec": {
+    "size_bytes": 1547,
+    "sha256": "1960193815c71e73b8d73debc03443cb12697e259a765849e27b6c85c8b1f2c1",
+    "git_blob": "f88bbc823b9049bd9266dc0bac0c33373d7b74f4"
+  },
+  "decoder": {
+    "size_bytes": 21546,
+    "sha256": "cdb22a30a8cb18a49fcf934d958cafd695497aa0cf88be987033d66c10a3e7c2",
+    "git_blob": "25f87189bcedcedf9a296b382df525cc876de4d4"
+  },
+  "baseline": {
+    "size_bytes": 25052,
+    "sha256": "e3aac930c4fcc9044daaed4e48a6738d65254d260ace3fec67133f06bf235962",
+    "git_blob": "c79061effdd3ae34aa8d8bfec74bc8789cda593a"
+  },
+  "proposed_workflow_path": ".github/workflows/phase6-0dba-ferry-frame-inspection.yml",
+  "proposed_branch": "diagnostic/phase6-0dba-ferry-frame-inspection-20261204",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "tested_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "tested_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "exact_original": {
+    "run": 47420134157,
+    "attempt": 1,
+    "job": 145346175476,
+    "conclusion": "failure",
+    "artifact": 15891426291,
+    "bytes": 191173,
+    "sha256": "371c0ce4604fdd6c5f4c2355922d30473e6df8e74a8ebc93743d0d4d4a6b1431"
+  },
+  "unchanged_functions": [
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "api",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "export_frames"
+  ],
+  "unchanged_credentials_redirect_and_single_request": true,
+  "unchanged_zip_crc_member_and_posthash_custody": true,
+  "canonical_source_rows": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "size_bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "size_bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 124586,
+      "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+      "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "size_bytes": 1556,
+      "sha256": "7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154",
+      "git_blob": "146cb14e51966dfe467262ddb5ec0d3722a20c76"
+    }
+  ],
+  "original_fixture": {
+    "seed": 70,
+    "countries": 8,
+    "country_size": 4096,
+    "regionals": 3,
+    "source": ".github/workflows/modern-world.yml",
+    "claim": "Original configuration only; not executed or replayed by reader."
+  },
+  "capture_contract": {
+    "report": "result.json",
+    "failed": {
+      "member": "coastal_ferry_leg1_boarded.png",
+      "pointer": "/capture_diagnostic",
+      "normal_screenshots_entry_expected": false
+    },
+    "earlier": [
+      {
+        "member": "creation.png",
+        "pointer": "/screenshots/creation"
+      },
+      {
+        "member": "coastal_ferry_ticket.png",
+        "pointer": "/screenshots/coastal_ferry_ticket"
+      }
+    ],
+    "platform_capture": "No such capture is scheduled in this original source sequence.",
+    "mismatch_scope": "The selected raw file is preserved/exported independently of report membership; missing/inconsistent binding is explicit, never fabricated or treated as a passed capture."
+  },
+  "caps": {
+    "zip": 134217728,
+    "member": 16777216,
+    "expanded": 536870912,
+    "members": 512,
+    "report": 2000000,
+    "png": 2097152,
+    "receipt": 1048576,
+    "portable_total": 4194304,
+    "reader_log": 16777216,
+    "reader_log_lines": 150000,
+    "base64_line_chars": 1024,
+    "retention_days": 90
+  },
+  "decoder_contract": {
+    "utility_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "old_parseHostedLog_never_called": true,
+    "raw_png_bytes_never_utf8_decoded": true,
+    "expected_actual_reader_log_identity_required": true,
+    "future_helper_commit_run_job_required": true,
+    "optional_BOM_scope": "Only immediately before an anchored Actions timestamp; payload characters unchanged.",
+    "native_acceptance_granted": false,
+    "zip_custody_claims": "Cross-bound hosted receipt, not a second archive inspection.",
+    "raw_report_parse_failure": "Strict parser refusal is explicit; raw bytes still retained, no permissive replacement."
+  },
+  "checks": {
+    "source_hashes_match_current_tree": true,
+    "workflow_embedded_python_byte_exact": true,
+    "workflow_spec_exact": true,
+    "script_and_workflow_exact_forward_reverse": true,
+    "utility_source_hash_verified": true,
+    "decoder_factory_syntax_initialization_only": true,
+    "actual_or_synthetic_log_parsed": false,
+    "original_endpoint_requests": 0,
+    "native_or_jvm_or_python_execution": false,
+    "original_artifact_download_requests": 0,
+    "metadata_only_API_reads": true
+  },
+  "lifecycle": {
+    "ready": false,
+    "branch_created": false,
+    "run_launched": false,
+    "root_only_fills_ready_after_review": true,
+    "root_only_owns_refs_launch_zip_and_reader_log": true,
+    "never_launch_full21_on_this_source_after_ferry_consumed": true
+  },
+  "known_limits": [
+    "Shared root run metadata may be stale queued or still in progress; only exact ferry job terminal failure is required.",
+    "No PNG pixel or chunk-CRC test or visual acceptance is claimed.",
+    "Full original ZIP remains authoritative and is always uploaded even on later inspection/export failures.",
+    "Missing or oversized original outputs are explicit; aggregate portable omissions are authenticated, not silently repaired.",
+    "Final qualification requires a later corrected source."
+  ],
+  "independent_peers": {
+    "reader": "125acec179bf639b17c00124fbcb0ef95c81bd18",
+    "reader_proof": "e426a31aec416971dc7d21ad324093a349b7cfea",
+    "decoder": "5762e594ae16fbd53884fa0f9282257e5f74a697",
+    "decoder_proof": "4e1f873af6cbe64952f97b9d1a145a80eebbefca",
+    "scope": "Static content/transport clearance only; root actual filled-spec/full-tree and future runtime recovery remain separate."
+  }
+}

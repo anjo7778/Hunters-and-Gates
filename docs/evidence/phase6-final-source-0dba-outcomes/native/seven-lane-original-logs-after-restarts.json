@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "kind": "partial_seven_native_original_logs",
+  "source_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "expected_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "owner_ledger_blob": "2f71fcf241eadcd55d8d0ecca3f8c461a581dfd7",
+  "rows": [
+    {
+      "lane": "core",
+      "run_id": "47420134157",
+      "job_id": "145346174984",
+      "attempt": 1,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "actual_checkout_source_observed": null,
+      "terminal_status": "completed",
+      "terminal_conclusion": "success",
+      "original_log": {
+        "state": "retrieval_failed",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": "a2a4b54ada9172c68353e1a0477c74a2c0b99679"
+      },
+      "request_consumed": true,
+      "requests": 1,
+      "intent_blob": "c1f4ca107a47ddc909dc5701810639c91609bb02",
+      "terminal_metadata_blob": "68036ae7507ece7d3f6d82d0df02e17418adb9cf",
+      "failure_response_blob": "c701e3d00536096d456f8b2730f755914e32ebeb"
+    },
+    {
+      "lane": "staff",
+      "run_id": "47420134157",
+      "job_id": "145346176022",
+      "attempt": 1,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "actual_checkout_source_observed": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "terminal_status": "completed",
+      "terminal_conclusion": "success",
+      "original_log": {
+        "state": "present",
+        "git_blob": "d596c3d51b40b84991f34c5f49ebb074bdcc5fb1",
+        "bytes": 248931,
+        "sha256": "f38716c73962ce1ae808fb364cbc85e3e4715ecbb3a8cca327fa5d291f77939c",
+        "retrieval_receipt_blob": "67db4c4495da201cfd474fc58c5b8eb9a3948aed"
+      },
+      "request_consumed": true,
+      "requests": 1,
+      "intent_blob": "ed201c1d91f1d396e6db3bd2c3e6a941d9ea13c6",
+      "terminal_metadata_blob": "5c98fb6d7a5e83f90a36e8b2c962b41a536045d5"
+    },
+    {
+      "lane": "native-modern",
+      "run_id": "47420134157",
+      "job_id": "145346175797",
+      "attempt": 1,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "actual_checkout_source_observed": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "original_log": {
+        "state": "pending",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "request_consumed": false,
+      "requests": 0,
+      "intent_blob": null,
+      "terminal_metadata_blob": null
+    },
+    {
+      "lane": "preflight-linux",
+      "run_id": "47420134195",
+      "job_id": "145346175180",
+      "attempt": 1,
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "actual_checkout_source_observed": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "original_log": {
+        "state": "pending",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "request_consumed": false,
+      "requests": 0,
+      "intent_blob": null,
+      "terminal_metadata_blob": null
+    },
+    {
+      "lane": "preflight-windows",
+      "run_id": "47420134195",
+      "job_id": "145346175975",
+      "attempt": 1,
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "actual_checkout_source_observed": null,
+      "terminal_status": null,
+      "terminal_conclusion": null,
+      "original_log": {
+        "state": "pending",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "request_consumed": false,
+      "requests": 0,
+      "intent_blob": null,
+      "terminal_metadata_blob": null
+    },
+    {
+      "lane": "restart-linux",
+      "run_id": "47420134137",
+      "job_id": "145346174685",
+      "attempt": 1,
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "actual_checkout_source_observed": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "terminal_status": "completed",
+      "terminal_conclusion": "success",
+      "original_log": {
+        "state": "present",
+        "git_blob": "12d484aa7e73eff18d3110baeebd0cd83cd2d4a2",
+        "bytes": 81446,
+        "sha256": "dadb156cb6626fd79dd3eebe916953a9ec4d2a62688bf1f0cca81c396247bef8",
+        "retrieval_receipt_blob": "08c1cbfb576e959abdc5fb978db74d5d027ca3ac"
+      },
+      "request_consumed": true,
+      "requests": 1,
+      "intent_blob": "d30bcbee465395500c589be6b8b5931bc5baed99",
+      "terminal_metadata_blob": "45fe02999c56cb8f8dd381c1caca187fd7bb59c4"
+    },
+    {
+      "lane": "restart-windows",
+      "run_id": "47420134137",
+      "job_id": "145346175217",
+      "attempt": 1,
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "actual_checkout_source_observed": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "terminal_status": "completed",
+      "terminal_conclusion": "success",
+      "original_log": {
+        "state": "present",
+        "git_blob": "59c432c3364138b4d981162600a30540ff84e814",
+        "bytes": 85940,
+        "sha256": "1368ce93a712355e94b1d3afaa82eeea643fecef49610806f1fe47862c8a1715",
+        "retrieval_receipt_blob": "b79774f8f6ab24e7041033f1972b59ca00241d9e"
+      },
+      "request_consumed": true,
+      "requests": 1,
+      "intent_blob": "97701880997284c0042827257ae03f33dd165902",
+      "terminal_metadata_blob": "4b05cac463116498f193dcb601a95eb1519008e8"
+    }
+  ],
+  "original_requests_consumed": 4,
+  "original_artifact_requests": 0,
+  "pending_lanes": [
+    "native-modern",
+    "preflight-linux",
+    "preflight-windows"
+  ],
+  "qualification_granted": false,
+  "scope": "Three original logs present (staff/Linux restart/Windows restart); CORE terminal success has an explicit consumed retrieval failure; modern and both preflight originals remain pending. Hosted native/strict facts are confined to their exact original source and lane."
+}

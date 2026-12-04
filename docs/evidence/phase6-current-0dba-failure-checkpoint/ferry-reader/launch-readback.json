@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_ferry_reader_launch_readback",
+  "intent": "5977ced944a5f861cb5078a85d8a01afe0b16e65",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-0dba-ferry-frame-inspection-20261204",
+    "node_id": "REF_kwDOWB8r6NoAQXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtMGRiYS1mZXJyeS1mcmFtZS1pbnNwZWN0aW9uLTIwMjYxMjA0",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-0dba-ferry-frame-inspection-20261204",
+    "object": {
+      "sha": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/bd5703145ac7c626f18e6e29ec640fcb55da6fae"
+    }
+  },
+  "expected_commit": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+  "actual_tree": "6d7e53f77ba13c7bd2b0a8fdb4f50ac0665ef095",
+  "single_original_archive_budget_reserved": 15891426291,
+  "success": true,
+  "native_acceptance_granted": false
+}

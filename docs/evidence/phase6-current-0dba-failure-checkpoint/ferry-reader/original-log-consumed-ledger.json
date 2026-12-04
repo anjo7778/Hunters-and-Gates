@@ -1,0 +1,270 @@
+{
+  "root_original_job_logs_consumed": [
+    145154767211,
+    145218502961,
+    145230029245,
+    145259458288,
+    145281471086,
+    145323835593,
+    145295798475,
+    145262329976,
+    145381558117
+  ],
+  "root_original_artifact_ZIPs_consumed": [
+    15863950227,
+    15856377223,
+    15872616582,
+    15891426291,
+    15890779731
+  ],
+  "pending_root_logs": [
+    {
+      "job_id": 145381558117,
+      "run_id": 47430315403,
+      "attempt": 1,
+      "helper_commit": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+      "registration": "f7bef3f1311b17f26b090978eca47abf16f1ebf7",
+      "original_request_state": "consumed before call; outcome pending",
+      "intent": "75d395ad39f84ce53d0f91b45eb28936ecf8ae5f"
+    },
+    {
+      "job_id": 145392029623,
+      "run_id": 47433333659,
+      "attempt": 1,
+      "helper_commit": "9fd5933062b6faa8c12f2b84ccf99db7a485b082",
+      "registration": "9ebf7ad2abdfa06b259379165f026bfdf7772115",
+      "original_request_state": "unconsumed; root only after terminal"
+    }
+  ],
+  "air_log": {
+    "blob": "a3b7a885f47122b03fd3b7ec87fdf8026fad39f1",
+    "receipt": "7532aeac343f3089b21c6a710bd8acecfa59f8fc",
+    "original_artifact": 15872616582,
+    "original_zip_acquisition": "spent once by fixed completed helper; no repeated acquisition"
+  },
+  "evidence_head": "f79bddc9c071cef0e8860cbe19a0aafc13293b10",
+  "evidence_cas_receipt": "75fc6b005c34d009a0a26189f1aa2852d03f66fb",
+  "scope": "Compact recent custody is nonexhaustive. All original21single log requests are already consumed or retrieval-failed by prior agent ledgers; do not infer permission from absence.",
+  "presence_log": {
+    "state": "single request consumed, complete original decoded log preserved and readback exact",
+    "blob": "e4dcfd3a768b7c16c5862beb457e790e8df1d844",
+    "receipt": "a835cc80831f49b57c6b0c1910392ac43b22e38a"
+  },
+  "linux_log": {
+    "state": "single request consumed, complete saved/readback",
+    "blob": "b315cafd5fc080053572093460d0f8746bc9d754",
+    "receipt": "8eaa03f754705764d23374e0995a17a6b069a888"
+  },
+  "core_log": {
+    "state": "single request consumed; complete saved and exact readback",
+    "blob": "4e496b913e255de4a81e10a21309cb692872f67f",
+    "receipt": "dab4d0c062f2531bb03be1785fc44cf83c72ec4c"
+  },
+  "current_integration_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "current_pr_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "current_source_launch_receipt": "82c3800e5b8d72816b9d7d78bbb4f3d582b3410b",
+  "current_required21_registration": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "current_required21_source_binding": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "current_required21_owner_ledgers_initial": {
+    "native": "284fc18544a6b14ba83e21bd6f76b4769c37ed7f",
+    "client": "52dd06d7fefbfad52063e83af1a89e8e154b5484",
+    "ci": "9bf526743cf6a3e6bbcb1e4242fd5e4ccd7ef215"
+  },
+  "current_required21_log_ownership": "Exclusive7native/4client/10CI; root must not fetch their originals. Initial owner receipts report0consumed. Subsequent owner custody receipts are authoritative.",
+  "current_required21_owner_ledgers_latest": {
+    "ci": "f8f10c6384e577a3236c4d94b1885c2a9eeb308c",
+    "native": "c8c763960b8b41c234bbc00f6f63f7a20bf15f1b",
+    "client": "90112292f84482e5cfff07a5de45b92d9f5542fe"
+  },
+  "current_required21_consumed_by_owner": {
+    "ci": [
+      145346175042,
+      145346173527,
+      145346173443,
+      145346174888,
+      145346175875,
+      145346176172
+    ],
+    "native": [
+      145346176022,
+      145346174984,
+      145346174685,
+      145346175217
+    ],
+    "client": [
+      145346175476,
+      145346175787
+    ]
+  },
+  "current_required21_log_outcomes": [
+    {
+      "lane": "delivery",
+      "run_id": 47420134180,
+      "job_id": 145346175042,
+      "original_log": {
+        "state": "present",
+        "git_blob": "c18b9df7490c41d1b48238d36a38032dda08e08b",
+        "bytes": 48698,
+        "sha256": "9035ef460149ceef5feae099910539ebef8299c0e16af112973b2217d7594e58",
+        "retrieval_receipt_blob": "1b76c5de774511ca2e275e56087483e44ea5a1d2"
+      },
+      "root_saved_blob_identity_exact": true
+    },
+    {
+      "lane": "currency",
+      "run_id": 47420134106,
+      "job_id": 145346173527,
+      "original_log": {
+        "state": "present",
+        "git_blob": "c9a87117774d2cccf88ee6e19d6d4b6e3fd248c6",
+        "bytes": 220495,
+        "sha256": "401f4d98d5c0855b09b6ab963ecff21298f3e12642f8fa97214503f88b45cb73",
+        "retrieval_receipt_blob": "46ad1fa074b5cf4215beac93b93dec60b18e1a26"
+      },
+      "root_saved_blob_identity_exact": true
+    },
+    {
+      "lane": "curios",
+      "run_id": 47420134134,
+      "job_id": 145346173443,
+      "original_log": {
+        "state": "present",
+        "git_blob": "9167e4d1236d2161ff7b39e2a0da21aab6c96304",
+        "bytes": 9056,
+        "sha256": "0c23f7bffd4ea4f86077f7b2d7de374a90604d2efefe57be530fc610ee47e3d8",
+        "retrieval_receipt_blob": "d910b800d096578151ffb60573f738483cf99dde"
+      },
+      "root_saved_blob_identity_exact": true
+    },
+    {
+      "lane": "compatibility",
+      "run_id": 47420134127,
+      "job_id": 145346174888,
+      "original_log": {
+        "state": "present",
+        "git_blob": "6473823bbb21a883dcbb838f01c301b686162bd2",
+        "bytes": 206287,
+        "sha256": "28d5d5aa818d13ee0cf3ff01da2ee3c1ce206f5ee81e3cf135e39645c2035fe1",
+        "retrieval_receipt_blob": "c8c573956f9d2f5f345cb7ab233aa9e674d09507"
+      },
+      "root_saved_blob_identity_exact": true
+    },
+    {
+      "lane": "staff",
+      "run_id": 47420134157,
+      "job_id": 145346176022,
+      "original_log": {
+        "state": "present",
+        "git_blob": "d596c3d51b40b84991f34c5f49ebb074bdcc5fb1",
+        "bytes": 248931,
+        "sha256": "f38716c73962ce1ae808fb364cbc85e3e4715ecbb3a8cca327fa5d291f77939c",
+        "retrieval_receipt_blob": "67db4c4495da201cfd474fc58c5b8eb9a3948aed"
+      },
+      "root_saved_blob_identity_exact": true
+    },
+    {
+      "lane": "ferry",
+      "run_id": 47420134157,
+      "job_id": 145346175476,
+      "original_log": {
+        "git_blob": "8d9bedd24093fc413d4a55292dfaa487b557c3d7",
+        "bytes": 548367,
+        "sha256": "cd6bbd7790b7949ec63b4fd2d35f1accd0a848d4f005460a06e92374d35d51d7",
+        "state": "present",
+        "retrieval_receipt_blob": "ec307aee76adc2179276ecfe86a87226cad9b6b9"
+      },
+      "root_saved_blob_identity_exact": true
+    },
+    {
+      "lane": "client",
+      "run_id": 47420134157,
+      "job_id": 145346175787,
+      "original_log": {
+        "state": "present",
+        "git_blob": "47a6bb66575887023466ba1d1e9a22ecb55636da",
+        "bytes": 1354470,
+        "sha256": "b7f15f09486f674dfac425259405f4b748319480bb9c7c7a1d995992874f44bd",
+        "retrieval_receipt_blob": "b3bbd44b13d7f5091515e1ca66530c8a6d825b6b"
+      },
+      "root_saved_blob_identity_exact": true
+    },
+    {
+      "lane": "city-order-3",
+      "run_id": 47420134157,
+      "job_id": 145346175875,
+      "original_log": {
+        "state": "present",
+        "git_blob": "a0fbe95e79621e59b5cc99cf8f7f59c167b3121c",
+        "bytes": 748135,
+        "sha256": "57aa2876320b0a1c1fbc1c3a8fc5668328a61f14b1b168de6c4f871adcbe1a5e",
+        "retrieval_receipt_blob": "002c8feb6e42d048254e6088306bb55bdd73e0cc"
+      },
+      "root_saved_blob_identity_exact": true
+    },
+    {
+      "lane": "city-order-23",
+      "run_id": 47420134157,
+      "job_id": 145346176172,
+      "original_log": {
+        "state": "present",
+        "git_blob": "ac19d78005bfa79160ea6647d5baaa839c8635ca",
+        "bytes": 748734,
+        "sha256": "d48669608b2e6cba1a6d23300ba59b5ac464b3813d26bba8abaf571427fefc6f",
+        "retrieval_receipt_blob": "d01a0d774d4ff4d82cd141716dd33732dc7576ab"
+      },
+      "root_saved_blob_identity_exact": true
+    },
+    {
+      "lane": "core",
+      "run_id": 47420134157,
+      "job_id": 145346174984,
+      "original_log": {
+        "state": "retrieval_failed",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": "a2a4b54ada9172c68353e1a0477c74a2c0b99679"
+      },
+      "failure_response_identity_exact": true,
+      "terminal_summary_only": true
+    }
+  ],
+  "current_source_qualification_state": "FAILED: ferry framebuffer detail guard, client Eye prerequisite-frame timeout, and Windows preflight (original failure boundary pending native owner). No merge/release.",
+  "current_final21_reader_state": "PERMANENTLY RETIRED for0dba: original ferry ZIP budget assigned exclusively tobd570. Never launch final21 on0dba; bind a future corrected final source.",
+  "current_required21_pending_consumed_logs": [
+    {
+      "lane": "restart-linux",
+      "job_id": 145346174685,
+      "owner": "native",
+      "state": "original saved by owner; receipt/root readback pending",
+      "git_blob": "12d484aa7e73eff18d3110baeebd0cd83cd2d4a2"
+    },
+    {
+      "lane": "restart-windows",
+      "job_id": 145346175217,
+      "owner": "native",
+      "state": "original saved by owner; receipt/root readback pending",
+      "git_blob": "59c432c3364138b4d981162600a30540ff84e814"
+    }
+  ],
+  "current_ferry_original_archive": {
+    "id": 15891426291,
+    "state": "single acquisition budget consumed/reserved before helper branch creation; actual download outcome pending",
+    "helper_commit": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+    "launch_intent": "5977ced944a5f861cb5078a85d8a01afe0b16e65",
+    "no_second_original_request": true,
+    "registration": "f7bef3f1311b17f26b090978eca47abf16f1ebf7",
+    "helper_run_id": 47430315403,
+    "helper_job_id": 145381558117
+  },
+  "current_client_original_archive": {
+    "id": 15890779731,
+    "state": "single acquisition budget consumed/reserved before helper branch creation; actual download outcome pending",
+    "helper_commit": "9fd5933062b6faa8c12f2b84ccf99db7a485b082",
+    "launch_intent": "dcb878d8bd17f80c98fc67b9c532073a44f5dbb1",
+    "no_second_original_request": true,
+    "registration": "9ebf7ad2abdfa06b259379165f026bfdf7772115",
+    "helper_run_id": 47433333659,
+    "helper_job_id": 145392029623
+  }
+}

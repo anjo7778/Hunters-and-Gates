@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "independent_fixed_ferry_binary_decoder_peer",
+  "reviewer": "merge_native_systems",
+  "status": "clear_for_static_transport_scope",
+  "decoder": {
+    "size_bytes": 21546,
+    "sha256": "cdb22a30a8cb18a49fcf934d958cafd695497aa0cf88be987033d66c10a3e7c2",
+    "git_blob": "25f87189bcedcedf9a296b382df525cc876de4d4"
+  },
+  "producer": {
+    "size_bytes": 24366,
+    "sha256": "24201504007c2882490143cd817a657ce25ca6e54a4bc1f82fad4433f446a110",
+    "git_blob": "5d1d36a0711d5244f954888486101a5fad174cc6"
+  },
+  "workflow": {
+    "size_bytes": 32016,
+    "sha256": "29d6895c0cd8fdb9d8ef4a8800a9d16ccec7650503ac6b29ee116e41dd868db4",
+    "git_blob": "9b44be9d0c19df4b2afbf38813fdd63df7f6f675"
+  },
+  "unfilled_spec": {
+    "size_bytes": 1547,
+    "sha256": "1960193815c71e73b8d73debc03443cb12697e259a765849e27b6c85c8b1f2c1",
+    "git_blob": "f88bbc823b9049bd9266dc0bac0c33373d7b74f4"
+  },
+  "strict_utility": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "source_proof_git_blob": "4e1f873af6cbe64952f97b9d1a145a80eebbefca",
+  "findings": [
+    {
+      "topic": "exact source and producer",
+      "source": "decoder:8-16,29-45,68-106; producer:24-34,118-140,269-301; workflow:48-443",
+      "finding": "The complete 175-line decoder and producer framing/selection/receipt paths were read. Fixed spec equals the separately saved unfilled spec; the workflow embeds the exact complete producer bytes. The decoder accepts only the same spec with ready=true. All eight canonical path/blob/length pairs match the actual current86a2 source tree and the producer's Git blob literals. Actual helper commit is required in the receipt; original merge/head/run/job/artifact identities remain fixed."
+    },
+    {
+      "topic": "five fixed raw outputs",
+      "source": "decoder:11-16,37-45,94-106,124-163; producer:218-267,326-382",
+      "finding": "Exactly inspection.json, original-result.json, failed boarded PNG, creation PNG and ticket PNG are allowed in producer order. Header/end payload identities and original raw identities must agree. Unknown markers/names, repeated/reordered frames, incomplete frames, wrong end identities, short interior chunks, invalid canonical base64, byte-count/hash mismatch and aggregate overflow are rejected. The scope and inspection frame are mandatory."
+    },
+    {
+      "topic": "binary fidelity",
+      "source": "decoder:27-28,53-56,143-150,165-171; utility:34-75",
+      "finding": "PNG payloads are decoded only as Uint8Array and hashed as bytes; no PNG passes through UTF-8 decoding. Raw base64 retained in the result supplies the data URL only after byte-identity and PNG-signature checks. This performs PNG signature/IHDR observation only, not image decompression, PNG chunk-CRC verification or visual acceptance."
+    },
+    {
+      "topic": "omission accounting",
+      "source": "decoder:94-106,129-134,160-163; producer:326-348,251-259",
+      "finding": "Each fixed selected member must be explicitly missing, individually oversized, or retained. Individual-bound omissions have no transport frame; aggregate omissions require the exact producer omission marker/reason and the overflow condition. Export order includes every eligible retained row even if its portable payload is omitted. Omitted raw PNGs remain raw_png_bytes_verified=false; the original ZIP/member identities remain hosted receipts."
+    },
+    {
+      "topic": "capture membership",
+      "source": "decoder:46-66,107-122; producer:225-249",
+      "finding": "The failed PNG remains bound to /capture_diagnostic separately from /screenshots. Filename, SHA-256, IHDR dimensions and normal screenshot membership are replayed against the transported original report when strict parsing is available. Inconsistent or unavailable record binding remains a reported fact; it never promotes the failed image into accepted screenshots. No pixel-color/quality or gameplay test is added."
+    },
+    {
+      "topic": "strict utilities and numbers",
+      "source": "decoder:26-28,109-111,125-130,154; utility:30-110",
+      "finding": "Only the reviewed strict UTF-8 encoder/decoder, canonical base64 decoder, byte identity and strict JSON functions are invoked; the old rail parser is never called. Unsafe integer or invalid original report JSON yields explicit strict_parse_unavailable with original report bytes retained, not permissive conversion or rounded-value interpretation."
+    },
+    {
+      "topic": "BOM and timestamps",
+      "source": "decoder:125-151",
+      "finding": "The complete saved reader log is strict-UTF-8 hashed before parsing. Transport markers/payload lines require an anchored Actions timestamp. One optional BOM is accepted only immediately before that timestamp; it is not stripped from the saved-log identity or accepted inside payload bytes. Line-ending CR removal does not rewrite decoded original bytes."
+    },
+    {
+      "topic": "bounded scope",
+      "source": "decoder:8,25,42-44,78-89,125-150",
+      "finding": "Limits are explicit:16MiB/150000-line saved log;4MiB total transported bytes;1MiB inspection;2000000-byte report;2MiB per PNG;512 manifest entries,16MiB per manifest member and512MiB expanded manifest total. The 128MiB ZIP ceiling is receipt validation, not a second download."
+    }
+  ],
+  "limitations": [
+    "Static review and exact source/string/hash comparisons only. No decoder/producer/native execution, synthetic accepted-log test, image decode or original endpoint request was performed.",
+    "Helper run/job IDs and terminal/custody metadata are caller-bound; they are not embedded by the original producer in transport payloads. The decoder explicitly records this boundary.",
+    "ZIP CRCs, original member preservation, source cleanliness and API source/attempt/artifact checks are hosted reader receipts. This decoder does not independently reopen the ZIP.",
+    "The unfilled reviewed spec remains ready=false. Future launch/fill and actual output interpretation remain separately owned by root.",
+    "No native, strict-verifier, visual, release or whole-Phase6 acceptance is granted."
+  ],
+  "material_issues": [],
+  "source_changes_requested": false
+}

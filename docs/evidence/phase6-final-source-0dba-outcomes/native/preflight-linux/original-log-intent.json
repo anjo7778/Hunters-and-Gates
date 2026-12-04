@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "exclusive_once_only_preflight_original_log_intent",
+  "owner": "/root/merge_native_systems",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "preflight-linux",
+  "run_id": 47420134195,
+  "job_id": 145346175180,
+  "attempt": 1,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "terminal_metadata_blob": "322edcdcc5087e270cee7cf7503e8013e4ba888d",
+  "previous_owner_ledger_blob": "9b240e0c4841aec03cc6744557b0236a1662acc5",
+  "request_consumed": true,
+  "authorized_requests": 1,
+  "operation": "github_fetch_workflow_job_logs",
+  "request_arguments": {
+    "repo_full_name": "anjo7778/Hunters-and-Gates",
+    "job_id": 145346175180
+  },
+  "preservation": "Preserve complete decoded UTF-8 including BOM immediately in Git; verify exact readback before analysis. Any failed original request is consumed with no retries or alternate original endpoints.",
+  "original_artifact_requests": 0,
+  "native_acceptance_granted": false
+}

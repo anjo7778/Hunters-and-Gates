@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "kind": "literal_terminal_original_outcome_proof",
+  "lane": "city-disabled",
+  "source": {
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "actual_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "run_id": 47420134157,
+    "attempt": 1,
+    "job_id": 145346176099
+  },
+  "original_log": {
+    "size_bytes": 267018,
+    "sha256": "0163defeb1c9bd4bea48c5cb6012f3c0e6a4f08faf5540f3f4d54c0251c719ef",
+    "git_blob": "cd1debb162230c2e6dac6284f9b591ce603d02c1"
+  },
+  "retrieval_receipt_blob": "be7531c89653274c5c66d905eed480dc36c733ef",
+  "ranges": [
+    {
+      "label": "Actual test-merge checkout",
+      "first_line": 129,
+      "last_line": 135,
+      "byte_start": 10421,
+      "byte_end_exclusive": 10936,
+      "identity": {
+        "size_bytes": 515,
+        "sha256": "6c2dbef1b381284ad6b532964c28f5125dda2f9ab106b37a224c4c3f0c50fa22",
+        "git_blob": "91e835c18974c8312fce702d26b2b6e3fd630403"
+      },
+      "text": "2026-12-04T21:50:23.9302492Z Turn off this advice by setting config variable advice.detachedHead to false\n2026-12-04T21:50:23.9302785Z \n2026-12-04T21:50:23.9303212Z HEAD is now at d285f20 Merge 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\n2026-12-04T21:50:23.9396506Z ##[endgroup]\n2026-12-04T21:50:23.9444311Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T21:50:23.9474073Z d285f20293a1d60d08a8604749ab5467f4c59d6c\n2026-12-04T21:50:23.9477086Z ##[group]Removing auth\n"
+    },
+    {
+      "label": "Original forward command",
+      "first_line": 242,
+      "last_line": 246,
+      "byte_start": 20903,
+      "byte_end_exclusive": 21431,
+      "identity": {
+        "size_bytes": 528,
+        "sha256": "4b98dc59c20980f809e25b5549c4d4736d7bb7196d1da60dbce641348ee1ef4b",
+        "git_blob": "feca7a4c0cdc3090054d6f9e80293b9675b67fee"
+      },
+      "text": "2026-12-04T21:50:33.5247366Z ##[group]Run timeout --signal=TERM --kill-after=30s 15m ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityOrderControlForward\n2026-12-04T21:50:33.5247983Z \u001b[36;1mtimeout --signal=TERM --kill-after=30s 15m ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityOrderControlForward\u001b[0m\n2026-12-04T21:50:33.5277343Z shell: /usr/bin/bash -e {0}\n2026-12-04T21:50:33.5277495Z env:\n2026-12-04T21:50:33.5277657Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n"
+    },
+    {
+      "label": "Original forward completion",
+      "first_line": 1302,
+      "last_line": 1312,
+      "byte_start": 181525,
+      "byte_end_exclusive": 182586,
+      "identity": {
+        "size_bytes": 1061,
+        "sha256": "b661e2f7ff8070673c2c1e7551b2b697c1c5048c53d89f7049d8fa66bc0eb7b5",
+        "git_blob": "cf0a2816691b954a7a236d7ac2581d5d0c87e791"
+      },
+      "text": "2026-12-04T21:53:16.4260809Z [21:53:16] [Server thread/INFO] [co.hu.te.CityGenerationOrderControl/]: City generation-order control forward: completed, 98 requests, 98 scans, 12 saved region files\n2026-12-04T21:53:16.9240729Z \n2026-12-04T21:53:16.9242185Z [Incubating] Problems report is available at: file:///home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/reports/problems/problems-report.html\n2026-12-04T21:53:16.9242987Z \n2026-12-04T21:53:16.9243369Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.\n2026-12-04T21:53:16.9244065Z \n2026-12-04T21:53:16.9244561Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\n2026-12-04T21:53:16.9245134Z \n2026-12-04T21:53:16.9245687Z For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n2026-12-04T21:53:16.9246320Z \n2026-12-04T21:53:16.9246531Z BUILD SUCCESSFUL in 2m 42s\n"
+    },
+    {
+      "label": "Original reverse command",
+      "first_line": 1314,
+      "last_line": 1318,
+      "byte_start": 182648,
+      "byte_end_exclusive": 183176,
+      "identity": {
+        "size_bytes": 528,
+        "sha256": "7b134ddaeacfe59ce4890d7e2411c093697afc42fa020052a346a7fbc578e567",
+        "git_blob": "4e42f68577a0ead521b305222bd07cfe555de586"
+      },
+      "text": "2026-12-04T21:53:17.1761198Z ##[group]Run timeout --signal=TERM --kill-after=30s 15m ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityOrderControlReverse\n2026-12-04T21:53:17.1761786Z \u001b[36;1mtimeout --signal=TERM --kill-after=30s 15m ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityOrderControlReverse\u001b[0m\n2026-12-04T21:53:17.1789976Z shell: /usr/bin/bash -e {0}\n2026-12-04T21:53:17.1790124Z env:\n2026-12-04T21:53:17.1790312Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n"
+    },
+    {
+      "label": "Original reverse completion",
+      "first_line": 1778,
+      "last_line": 1781,
+      "byte_start": 259873,
+      "byte_end_exclusive": 260228,
+      "identity": {
+        "size_bytes": 355,
+        "sha256": "9316caaeeb34474efa5c9c8d2af1b8245953971d839df59504ae9916858ddc6e",
+        "git_blob": "72591570d5a0c8b9a96451650534606372d25d20"
+      },
+      "text": "2026-12-04T21:54:04.0155380Z [21:54:03] [Server thread/INFO] [co.hu.te.CityGenerationOrderControl/]: City generation-order control reverse: completed, 98 requests, 98 scans, 12 saved region files\n2026-12-04T21:54:04.4147601Z \n2026-12-04T21:54:04.4153227Z BUILD SUCCESSFUL in 47s\n2026-12-04T21:54:04.4157031Z 17 actionable tasks: 6 executed, 11 up-to-date\n"
+    },
+    {
+      "label": "Actual disabled-control comparison, preserving diagnostic-only status",
+      "first_line": 1783,
+      "last_line": 1797,
+      "byte_start": 260393,
+      "byte_end_exclusive": 262048,
+      "identity": {
+        "size_bytes": 1655,
+        "sha256": "45bafbab6dacae3157498d4f5493ff95f0e1f1643722150989c7522ba386082b",
+        "git_blob": "cbfdc0d7793c7f72ed8eb846b42aaa96c0f830d2"
+      },
+      "text": "2026-12-04T21:54:04.5219804Z ##[group]Run python tools/compare_city_order_control.py --expected-source \"$GITHUB_SHA\" --output addon/build/city-order-control-comparison.json\n2026-12-04T21:54:04.5220376Z \u001b[36;1mpython tools/compare_city_order_control.py --expected-source \"$GITHUB_SHA\" --output addon/build/city-order-control-comparison.json\u001b[0m\n2026-12-04T21:54:04.5249548Z shell: /usr/bin/bash -e {0}\n2026-12-04T21:54:04.5249699Z env:\n2026-12-04T21:54:04.5249857Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:54:04.5250106Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T21:54:04.5250349Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:54:04.5250576Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:54:04.5250797Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:54:04.5251040Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T21:54:04.5251318Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:54:04.5251587Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:54:04.5251805Z   MAVEN_ARGS: -ntp\n2026-12-04T21:54:04.5251931Z ##[endgroup]\n2026-12-04T21:54:04.6460729Z {\"base_height_samples_equal\": true, \"city_audit_acceptance\": false, \"different_block_ids\": 61, \"differing_count_chunks\": 97, \"differing_hash_chunks\": 97, \"feature_pipeline_equal\": true, \"output\": \"addon/build/city-order-control-comparison.json\", \"source_identity\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\", \"status\": \"diagnostic_completed\"}\n"
+    },
+    {
+      "label": "Original artifact upload identity only",
+      "first_line": 1827,
+      "last_line": 1832,
+      "byte_start": 264261,
+      "byte_end_exclusive": 264963,
+      "identity": {
+        "size_bytes": 702,
+        "sha256": "97a84dbcee05a4fa1754a9d9f83ec2e00c3698a21bdc9a619c4061f5849702b0",
+        "git_blob": "26506fd3a39e99fb56216c5afabb6d5c65086032"
+      },
+      "text": "2026-12-04T21:54:05.6484275Z Uploaded bytes 59598\n2026-12-04T21:54:05.7212233Z Finished uploading artifact content to blob storage!\n2026-12-04T21:54:05.7212809Z SHA256 digest of uploaded artifact zip is 139fc7721f55e79615a6c4e2ed22a9f0e594713d99ef234872bc0266ddbfe74e\n2026-12-04T21:54:05.7214313Z Finalizing artifact upload\n2026-12-04T21:54:06.2509947Z Artifact huntersgates-city-disabled-order-control-d285f20293a1d60d08a8604749ab5467f4c59d6c.zip successfully finalized. Artifact ID 15892674724\n2026-12-04T21:54:06.2511144Z Artifact huntersgates-city-disabled-order-control-d285f20293a1d60d08a8604749ab5467f4c59d6c has been successfully uploaded! Final size is 59598 bytes. Artifact ID is 15892674724\n"
+    }
+  ],
+  "observed": {
+    "terminal_job": "success",
+    "source_identity": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "forward": {
+      "requests": 98,
+      "scans": 98,
+      "saved_region_files": 12
+    },
+    "reverse": {
+      "requests": 98,
+      "scans": 98,
+      "saved_region_files": 12
+    },
+    "comparison": {
+      "base_height_samples_equal": true,
+      "city_audit_acceptance": false,
+      "different_block_ids": 61,
+      "differing_count_chunks": 97,
+      "differing_hash_chunks": 97,
+      "feature_pipeline_equal": true,
+      "status": "diagnostic_completed"
+    },
+    "artifact_upload_reported": {
+      "id": 15892674724,
+      "size_bytes": 59598,
+      "sha256": "139fc7721f55e79615a6c4e2ed22a9f0e594713d99ef234872bc0266ddbfe74e",
+      "downloaded": false
+    }
+  },
+  "scope": [
+    "Literal source slices retain exact original UTF-8/BOM/newlines and original byte offsets; slice Git hashes are computed identities, not separate uploaded blobs.",
+    "The diagnostic comparison permits actual differences and explicitly grants no city-audit acceptance.",
+    "Artifact identity is original upload output only; no original ZIP download, strict replay, image review or source-wide qualification."
+  ]
+}

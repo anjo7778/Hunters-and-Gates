@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "independent_client_eye_reader_concrete_tree_check",
+  "candidate_commit": "9fd5933062b6faa8c12f2b84ccf99db7a485b082",
+  "candidate_tree": "d92ee40cf56b4de410df81067d445fff45b892fa",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "parent_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "tested_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "checks": [
+    {
+      "name": "fresh trees untruncated",
+      "passed": true
+    },
+    {
+      "name": "all 7505 candidate leaf tuples equal full plan",
+      "passed": true
+    },
+    {
+      "name": "all 7504 parent leaves preserved byte/mode/type/path exact",
+      "passed": true
+    },
+    {
+      "name": "exact sole workflow addition, no removal",
+      "passed": true
+    },
+    {
+      "name": "all candidate 941 directory hashes independently reproduced",
+      "passed": true
+    },
+    {
+      "name": "candidate directory hashes equal plan",
+      "passed": true
+    },
+    {
+      "name": "all parent 941 directory hashes independently reproduced",
+      "passed": true
+    },
+    {
+      "name": "candidate and parent root hashes exact",
+      "passed": true
+    },
+    {
+      "name": "actual candidate commit and sole ordered parent",
+      "passed": true
+    },
+    {
+      "name": "actual parent tree identity",
+      "passed": true
+    },
+    {
+      "name": "actual tested merge order and equal source tree",
+      "passed": true
+    },
+    {
+      "name": "filled spec exactly ready false to true",
+      "passed": true
+    },
+    {
+      "name": "filled workflow exactly embedded ready false to true",
+      "passed": true
+    },
+    {
+      "name": "embedded filled spec semantic equality",
+      "passed": true
+    },
+    {
+      "name": "embedded Python literal located",
+      "passed": true
+    },
+    {
+      "name": "complete 27035-byte reviewed Python unchanged",
+      "passed": true
+    },
+    {
+      "name": "all 50 canonical verifier/import/workflow/assets preserved",
+      "passed": true
+    },
+    {
+      "name": "all 19 parent canonical workflows preserved",
+      "passed": true
+    },
+    {
+      "name": "all 2654 current production leaves preserved",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "candidate_leaves": 7505,
+    "parent_leaves": 7504,
+    "preserved": 7504,
+    "additions": 1,
+    "replacements": 0,
+    "removals": 0,
+    "candidate_directories": 941,
+    "parent_directories": 941,
+    "canonical_prior_workflows": 19,
+    "current_production_leaves": 2654,
+    "canonical_files": 50
+  },
+  "added": [
+    {
+      "path": ".github/workflows/phase6-0dba-client-eye-inspection.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d694bf83428f37c00bfcedebf3f8af7a54ca85e"
+    }
+  ],
+  "filled_spec": {
+    "size_bytes": 1480,
+    "sha256": "04395f7602416b33412cf11da26b09ecc47e7b11b5a7e7fff5c4f23747bb0fb0",
+    "git_blob": "7c44ee890df7f37e66666043185a0930474e6f09"
+  },
+  "filled_workflow": {
+    "size_bytes": 34961,
+    "sha256": "461eb662628d328e5c26e0540a3e7cd20774e536213257266454bdc5b0444a69",
+    "git_blob": "4d694bf83428f37c00bfcedebf3f8af7a54ca85e"
+  },
+  "unchanged_script": {
+    "size_bytes": 27035,
+    "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+    "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+  },
+  "plan": {
+    "size_bytes": 1639701,
+    "sha256": "2d18212e3d7dd87269a902c0fc5c3f855cca55ce9157d112575aec26de414a62",
+    "git_blob": "4264b8407ad21cc275db5eb2fc22e07c04167357"
+  },
+  "metadata_observations": {
+    "candidate-commit": {
+      "size_bytes": 1227,
+      "sha256": "ac99b091a719c6c280457a4fa7d2788199fc2f0162ce0cc416453b06054fcef3",
+      "git_blob": "8bfb431677799ce42c0a8f7eb5c1a869a60bbf6e"
+    },
+    "parent-commit": {
+      "size_bytes": 1242,
+      "sha256": "8e77a3ed08bdaee897e3a2b383782da14402f4cc4dcc0af2015060ea80af388b",
+      "git_blob": "d0df0b4f34a8474d3bfc7acfd53ff9675bb1f352"
+    },
+    "tested-merge": {
+      "size_bytes": 2703,
+      "sha256": "2d7fa5fe71b6f4520577153f81cd0c1dc361ee899cd9ec0e3d526cb3350bcd48",
+      "git_blob": "3f4f184e7a48388f69dc724d9ff208c42cfe9a7c"
+    },
+    "candidate-tree": {
+      "size_bytes": 2421143,
+      "sha256": "98c967d4f5b0071a5f69da2ebcd6a3497dcb49b7e1b1d2767ffd4f97c2dbfbf6",
+      "git_blob": "70916d434df1733e70ce86cbd1310220e5a2813f"
+    },
+    "parent-tree": {
+      "size_bytes": 2420869,
+      "sha256": "d498cf33906f365dddd93fee26e6d70a58dcabe6fa6459c5aa8db95d16612260",
+      "git_blob": "3367debe8cc025687e0a00c3f1241e9a69648178"
+    }
+  },
+  "scope": {
+    "native_acceptance": false,
+    "original_endpoint_calls": 0,
+    "refs_changed": false,
+    "launch": false,
+    "only_ready_fill": true,
+    "current_source_failed_and_full21_reader_retired": true
+  },
+  "reviewed_at_utc": "2026-12-04 21:55:12 UTC",
+  "metadata_digest_scope": "Hashes identify exact fresh API text used for this review; raw API text is retained in the review session and is not claimed separately uploaded by this proof."
+}

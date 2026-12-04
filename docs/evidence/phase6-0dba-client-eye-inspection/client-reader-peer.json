@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "verdict": "CLEAR_STATIC_SOURCE_AND_CUSTODY_REVIEW_READY_FALSE",
+  "candidate": {
+    "script": "535e09dc3d1a12121b04c55f4a176da52512f377",
+    "workflow": "7e005cf8a1150b66237621c0684d0b9e4cb175da",
+    "spec": "7a5d00b99d1ac04ff422ca3ccbe6312e04ddc460"
+  },
+  "proof_blob": "5f103293c1e725ad9dcff1ff7b02795d1d110db8",
+  "original_binding": {
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "run": 47420134157,
+    "attempt": 1,
+    "job": 145346175787,
+    "artifact": 15890779731,
+    "original_log": "47a6bb66575887023466ba1d1e9a22ecb55636da",
+    "custody": "b3bbd44b13d7f5091515e1ca66530c8a6d825b6b"
+  },
+  "findings": [
+    "Spec and fixed runtime table bind the actual failed client job/artifact, exact PR head versus tested merge and ordered base/head parents. Shared run status remains an observation because other lanes may be active. Template ready=false fails before acquisition.",
+    "The full workflow embeds the exact27,035-byte script and exact spec object. Five canonical workflow/verifier/producer leaves match the complete current0dba tree. Parent, checkout tree, clean source and original members/archive are checked again around inspection.",
+    "Fourteen whole helper definitions equal the reviewed ferry reader, including restricted API credentials, single redirect acquisition, strict bounded ZIP traversal/CRC/hash checks and framed output. No original job-log endpoint, retry, verifier replay, collector or native command is present.",
+    "Archive bounds256MiB/32MiB/1GiB/2048 match the previously reviewed client profile exactly. Original report has a32MiB bound, PNGs2MiB each, portable aggregate4MiB and inspection receipt1MiB; omissions and full-ZIP90day custody remain explicit.",
+    "Original result bytes are gzip-compressed without JSON reserialization or field sampling. Host lossless equality is checked. Compressed payload and complete original identities remain separate; independent decoding must also verify exact original length/SHA/Git before report interpretation.",
+    "failure-frame.png is correctly unbound to successful screenshot metadata: producerfail() attempts it before cleanup without a source-assigned SHA or map insertion. The reader records only original archive/member identity, signature/IHDR and this provenance limitation; it invents neither a timestamp nor the failed named-probe binding.",
+    "The two exact earlier comparison stems, progressive_transcendent and cast_only_active, are source-defined and precede the observed timeout. Their report bindings use exact screenshots entry, filename, SHA and dimensions. Missing or inconsistent data stays explicit.",
+    "The requested combat_only_on named-member and screenshot-map presence are recorded without fabricating a PNG. Full raw report preserves eye_acceptance_diagnostic, latest readiness frame, original window counters/first gaps and later terminal live-cue state without conflating their observation times.",
+    "Raw original report parsing failures and source/status/scope mismatches are explicit custody observations, not a pass. Original failed fixture and failed strict step remain failed regardless of reader completion.",
+    "Pinned actions, contents/actions read permissions,15minute job, noncancelling concurrency, source checkout without persistent credentials and always-upload90day path are coherent. Root still owns exact filled-tree verification, launch and sole ZIP acquisition."
+  ],
+  "source_failure_analysis": "5597853b11712ffc4cccdc71862ef8c178314608",
+  "limitations": [
+    "No actual original archive/report/image has been acquired or accepted by this review.",
+    "No Python/YAML runtime or image decoder execution is claimed.",
+    "Actual transport/parser verification and independent bounded gzip decoding remain separate steps.",
+    "No source repair or timing/geometry/render acceptance relaxation is implied."
+  ]
+}

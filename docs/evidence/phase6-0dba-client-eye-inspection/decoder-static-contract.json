@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "fixed_client_eye_decoder_static_contract",
+  "decoder": {
+    "size_bytes": 25271,
+    "sha256": "fd3ddafbf6211389979ea56fbbe998e63de5bb4609ba294105c6d5e9117090e1",
+    "git_blob": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+  },
+  "baseline_decoder": {
+    "size_bytes": 21546,
+    "sha256": "cdb22a30a8cb18a49fcf934d958cafd695497aa0cf88be987033d66c10a3e7c2",
+    "git_blob": "25f87189bcedcedf9a296b382df525cc876de4d4"
+  },
+  "producer": {
+    "size_bytes": 27035,
+    "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+    "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+  },
+  "spec": {
+    "size_bytes": 1481,
+    "sha256": "49f2b10ef679dc981586b596d9594d30094e03eca8bbd80b3b44ba3592be5d93",
+    "git_blob": "7a5d00b99d1ac04ff422ca3ccbe6312e04ddc460"
+  },
+  "utility": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "unchanged_gzip_wrapper": {
+    "size_bytes": 4394,
+    "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+    "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+  },
+  "unchanged_pako": {
+    "size_bytes": 111926,
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "allowed_export_order": [
+    "inspection.json",
+    "original-result.json.gz",
+    "original-failure-frame.png",
+    "original-eye-progressive-transcendent.png",
+    "original-eye-cast-only-active.png"
+  ],
+  "complete_accounting": "Exact producer-selected rows determine frames. Missing/individual-bound/compressed-bound rows have no frame; retained rows must have full BEGIN/END or an authenticated aggregate omission, in fixed order.",
+  "full_report_scope": "Gzip full-stream consumption/CRC/ISIZE/SHA/Git verification occurs before optional strict UTF-8/JSON parsing. Raw decompressed original bytes remain authoritative and are returned by originalReportBytes. No JSON reserialization is called an original.",
+  "failure_frame_scope": "No source report hash or screenshot association is invented. Source producer/path/method and original ZIP member identity are distinct from a missing exact frame timestamp.",
+  "binary_PNG_path": "Raw base64 to Uint8Array to full SHA/Git; only signature/IHDR scalar reads. pngDataUrl uses original base64 without text normalization.",
+  "caps": {
+    "reader_log": 16777216,
+    "reader_lines": 150000,
+    "portable_total": 4194304,
+    "report_original": 33554432,
+    "report_compressed_portable": 4194304,
+    "png_each": 2097152,
+    "summary": 1048576,
+    "archive": 268435456,
+    "member": 33554432,
+    "expanded": 1073741824,
+    "members": 2048
+  },
+  "all_five_canonical_source_hashes_bound": true,
+  "ready_false_and_future_helper_metadata_required": true,
+  "actual_or_synthetic_log_parsed": false,
+  "source_syntax_initialization_only": true,
+  "no_original_or_native_requests": true,
+  "independent_peer": "1289f5597c099fc181f9af532df2993fb867db83",
+  "proof": "b3d534bd06729a5c7171b92b3ca22cd793565830"
+}

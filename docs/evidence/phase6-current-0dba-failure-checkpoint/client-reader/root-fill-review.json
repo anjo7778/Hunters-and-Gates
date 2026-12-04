@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "kind": "root_failed_client_eye_inspector_source_fill_review",
+  "state": "clear_ready_only_fill_no_original_acquisition",
+  "source_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "tested_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "original_job": {
+    "id": 145346175787,
+    "name": "client-smoke / rendered-client",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47420134157,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install virtual display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare verified complete client pack",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Assemble source-only family PR contributions",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7
+      },
+      {
+        "name": "Require current family sources and provider indexes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Inspect exact pinned SLS artwork resolver",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Exercise rendered client and real native skill connection",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Require current successful client evidence",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 11
+      },
+      {
+        "name": "Assemble indexed optional visual ZIP collection",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12
+      },
+      {
+        "name": "Upload indexed optional visual ZIP collection",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 13
+      },
+      {
+        "name": "Upload verified optional SLR compatibility artwork",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 14
+      },
+      {
+        "name": "Upload verified optional Forgeworks materials",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 15
+      },
+      {
+        "name": "Upload verified optional combat skill artwork",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 16
+      },
+      {
+        "name": "Upload verified optional Hunter Society materials",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 17
+      },
+      {
+        "name": "Require current weighted body geometry and appearance evidence",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 18
+      },
+      {
+        "name": "Require current Phase 3.17 history gameplay and archive evidence",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 19
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Upload bounded client evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 40
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 41
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 42
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 43
+      }
+    ]
+  },
+  "original_artifact": {
+    "id": 15890779731,
+    "name": "huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "size_in_bytes": 95000148,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15890779731",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15890779731/zip",
+    "expired": false,
+    "created_at": "2026-12-04T21:27:07Z",
+    "expires_at": "2026-12-11T21:27:04Z",
+    "updated_at": "2026-12-04T21:27:07Z",
+    "digest": "sha256:a3ed2d1b7a955a78aa355e4c9742e5fb1f1d01ff7e20951c03420f15f1934be9",
+    "workflow_run": {
+      "id": 47420134157,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    }
+  },
+  "shared_run_status_recorded_only": {
+    "status": "queued",
+    "conclusion": null
+  },
+  "producer": {
+    "size_bytes": 27035,
+    "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+    "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+  },
+  "decoder": {
+    "size_bytes": 25271,
+    "sha256": "fd3ddafbf6211389979ea56fbbe998e63de5bb4609ba294105c6d5e9117090e1",
+    "git_blob": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+  },
+  "unfilled_workflow": {
+    "size_bytes": 34962,
+    "sha256": "b7a96d3b1f2473991c5b63e6a7451ceb0801622428ab1112efd635634d17ad21",
+    "git_blob": "7e005cf8a1150b66237621c0684d0b9e4cb175da"
+  },
+  "filled_workflow": {
+    "size_bytes": 34961,
+    "sha256": "461eb662628d328e5c26e0540a3e7cd20774e536213257266454bdc5b0444a69",
+    "git_blob": "4d694bf83428f37c00bfcedebf3f8af7a54ca85e"
+  },
+  "filled_spec": {
+    "size_bytes": 1480,
+    "sha256": "04395f7602416b33412cf11da26b09ecc47e7b11b5a7e7fff5c4f23747bb0fb0",
+    "git_blob": "7c44ee890df7f37e66666043185a0930474e6f09"
+  },
+  "only_fill": "ready false to true in exact embedded environment JSON",
+  "python_embedded_byte_exact": true,
+  "shared_custody_functions": [
+    {
+      "name": "require",
+      "exact_equal": true
+    },
+    {
+      "name": "unique",
+      "exact_equal": true
+    },
+    {
+      "name": "invalid_constant",
+      "exact_equal": true
+    },
+    {
+      "name": "decode",
+      "exact_equal": true
+    },
+    {
+      "name": "identity",
+      "exact_equal": true
+    },
+    {
+      "name": "write_json",
+      "exact_equal": true
+    },
+    {
+      "name": "read_bounded",
+      "exact_equal": true
+    },
+    {
+      "name": "api",
+      "exact_equal": true
+    },
+    {
+      "name": "git",
+      "exact_equal": true
+    },
+    {
+      "name": "source_proof",
+      "exact_equal": true
+    },
+    {
+      "name": "download_original",
+      "exact_equal": true
+    },
+    {
+      "name": "inspect_zip",
+      "exact_equal": true
+    },
+    {
+      "name": "check_originals",
+      "exact_equal": true
+    },
+    {
+      "name": "export_frames",
+      "exact_equal": true
+    }
+  ],
+  "canonical_sources": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "size_bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "sha": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391",
+      "size_bytes": 447762,
+      "sha256": "431ac3f653ce0fa0cf4ee2cdfec95c0f4068ac53eb13a6ee7cfefef6170216c1",
+      "git_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "sha": "27ee88c359c17b696304139044d57633a568b1cd",
+      "size_bytes": 37136,
+      "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+    }
+  ],
+  "reader_peer": "1f21169e3aff3fcbb6cdfb0db9d5e791513da2a6",
+  "decoder_peer": "1289f5597c099fc181f9af532df2993fb867db83",
+  "reviewed_behavior": [
+    "One fixed original archive acquisition; no original log endpoint/native/collector/verifier; safe redirect without credentials; original CRC/hash and post-check source/member invariants.",
+    "Complete report compression retains exact bytes and separate compressed/original identities; unchanged bounded gzip/pako prerequisites.",
+    "Failure frame has no source-assigned report SHA or named-probe/frame timestamp. Existing two comparison captures require original report membership.",
+    "No acceptance/timing/image threshold changes. Whole failed source cannot qualify; final21 for0dba retired."
+  ],
+  "remaining": "Full concrete tree/sole-parent and independent tree peer before isolated branch creation."
+}

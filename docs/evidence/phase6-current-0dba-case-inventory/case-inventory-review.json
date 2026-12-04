@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "phase6_exact_current_source_case_inventory_review",
+  "author": "/root/merge_native_systems",
+  "status": "clear_source_inventory_boundary",
+  "scope": "The fixed reader's expected XML record inventory remains appropriate for exact0dba/d285 source. This is a static source/previous-inventory binding, not current runtime enumeration or acceptance.",
+  "current_source": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tested_pr_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "ordered_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ],
+    "binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+    "registry_blob": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+  },
+  "reader": {
+    "script": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+    "old_preparation_map": "970b5acc07025f956e78f2deed153128b21f974e",
+    "pending_spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+    "fill_contract": "c30f0b58ff930b7712cea81c9cd7c7ca0fd7976d",
+    "permitted_fill": "Use this immutable review blob for case_inventory_review_blob only. It does not fill any conclusion, artifact, log or current XML field, or authorize ready=true/launch.",
+    "code_and_caps_changed": false
+  },
+  "exact_proof": {
+    "size_bytes": 16042,
+    "sha256": "07a8917c7cd96392c0d92bdbfb03ccaea784347bf9afe836e7872f092904f2d2",
+    "git_blob": "3b3d78cfde90b1a86ed019aca764aa0d6bb53e60"
+  },
+  "selected_literal_bindings": {
+    "size_bytes": 32131,
+    "sha256": "86362390e235f23e6425321b9b8f14115e8abb7add7e6daa3f10fb9b812cff2d",
+    "git_blob": "ff91ffefdd69995d15292f0f5e1a7229e1adb4a6"
+  },
+  "source_conclusions": [
+    "Fresh complete recursive Git trees for historical60b c9b and current0dba86a2 were reencoded:5,812/679 and7,504/941 leaves/directories including roots. All returned directory/root hashes match.",
+    "Current actual7,504 leaf tuples match the independently reviewed source plan082a90. The exact7bffa→0dba delta is only seven paths: three replacements and four additions.",
+    "From the historical60b inventory source, all253 addon unit source/resource entries, six shared test/native-support entries,1,545 main resources,17 staff-module entries,19 canonical workflows and139 tools entries are unchanged.",
+    "Of293 current GameTest Java entries,290 are byte-identical to60b. The only modified fixture is God; its complete GameTestGenerator and BeforeBatch/AfterBatch registration block and test/property constants are byte-identical. The two added Java files are a mixin and a plugin with no GameTest/JUnit annotation, TestFunction construction or registration event.",
+    "The only GameTest resource delta is the new optional retention mixin config plus its appended TOML stanza. Removing exactly that stanza reproduces original749328 TOML. The original required-mod and property gates retain the existing dedicated God/NPC profiles; the Society mixin filename follows the unchanged withoutSociety exclusion.",
+    "Addon build.gradle, locked dependencies and manifest are identical. Changed clientTest-only files since60b are in a separate source set; shared support remains unchanged.",
+    "Both production presence files add no test registration. Their runtime behavior correction is not treated as evidence of any passing current test.",
+    "All50 canonical verifier/import/workflow blobs embedded in the fixed reader match both historical reference and current source."
+  ],
+  "expected_xml_records": [
+    {
+      "lane": "core",
+      "group": "units",
+      "records": 951,
+      "reference": "9f6aa292bc1481260f661c1ee5d2152db272927c",
+      "actual_current_records": null
+    },
+    {
+      "lane": "core",
+      "group": "full-native",
+      "records": 1011,
+      "historical_unique_pairs": 1002,
+      "reference": "9f6aa292bc1481260f661c1ee5d2152db272927c",
+      "actual_current_records": null
+    },
+    {
+      "lane": "core",
+      "group": "society-absence",
+      "records": 595,
+      "historical_unique_pairs": 586,
+      "reference": "9f6aa292bc1481260f661c1ee5d2152db272927c",
+      "actual_current_records": null
+    },
+    {
+      "lane": "native-modern",
+      "group": "full-native",
+      "records": 1111,
+      "historical_unique_pairs": 1102,
+      "reference": "d053e0090a8304afc7797dea4471f2c109a7d736",
+      "actual_current_records": null
+    },
+    {
+      "lane": "native-modern",
+      "group": "society-absence",
+      "records": 681,
+      "historical_unique_pairs": 672,
+      "reference": "d053e0090a8304afc7797dea4471f2c109a7d736",
+      "actual_current_records": null
+    },
+    {
+      "lane": "city",
+      "group": "native-city",
+      "records": 1052,
+      "reference": "357f2b8b52a601ba3adb94eb5f31b33e38012039",
+      "actual_current_records": null
+    },
+    {
+      "lane": "staff",
+      "group": "staff-native",
+      "records": 5,
+      "reference": "9f6aa292bc1481260f661c1ee5d2152db272927c",
+      "exact_test_source": "4435ec93692b37ea9b9e9e957f774ef40d0dbac2",
+      "actual_current_records": null
+    },
+    {
+      "lane": "compatibility",
+      "group": "compatibility-original-xml",
+      "records": 1,
+      "exact_writer_source": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+      "actual_current_records": null
+    }
+  ],
+  "unchanged_original_verifier_inventories": [
+    {
+      "scope": "Dedicated God/NPC acquisition",
+      "expected": 1,
+      "actual_current": null,
+      "bindings": [
+        "c548a97404511d5f1ecc28c6c00846fc81d63260",
+        "72762d42e0120b09d013023c5249879dd668b4c2",
+        "405dbc355ed605e84317968eeff733f3a09c7e4b",
+        "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+      ],
+      "note": "Original generator/result and strict APIs; the God source behavior changes do not add or remove a TestFunction."
+    },
+    {
+      "scope": "Workshop native",
+      "expected": 55,
+      "actual_current": null,
+      "bindings": [
+        "fa833cdff410db72f37397105ffa53f116e2cdb9"
+      ],
+      "note": "Unchanged methods(ROOT) derives mandatory names from exact current source; no replacement count-only verifier."
+    },
+    {
+      "scope": "Windows workshop unit cases",
+      "expected": 9,
+      "actual_current": null,
+      "bindings": [
+        "ff071835fe65d190c18e6490257e317d37f07ed7"
+      ],
+      "note": "Exact provider/unit source and required names unchanged."
+    },
+    {
+      "scope": "Restart original fault/resume cuts",
+      "expected": 6,
+      "native_xml_records_per_cut": 1,
+      "actual_current": null,
+      "bindings": [
+        "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+        "cc474a042a2b372bd096b0c0894e69a3674989ff"
+      ],
+      "note": "All six actual raw-world cuts and original provider receipts remain required."
+    }
+  ],
+  "limits": [
+    "This preserves expected original XML record counts, not unique classname/name pairs. Historical duplicate records are not deduplicated or excused.",
+    "The current jobs must still compile, apply Mixins, enumerate actual tests and produce the exact required passing XML. Any missing/extra record, failed/skipped/disabled evidence or nonpassing carrier remains a real failure.",
+    "No current original log, XML, ZIP, artifact, JVM output or native process was requested or executed for this review; current runtime and compiled-byte facts remain pending.",
+    "The whole-reader ready=false state and all terminal/source/artifact/custody requirements remain in force. This receipt cannot promote prior60b/7bffa/diagnostic outcomes.",
+    "The seven exclusive original-log requests remain unconsumed in pending ownership ledger284fc18544a6b14ba83e21bd6f76b4769c37ed7f; root owns all original ZIPs."
+  ],
+  "current_native_acceptance_granted": false,
+  "current_runtime_inventory_verified": false,
+  "remaining_source_inventory_gap": null
+}

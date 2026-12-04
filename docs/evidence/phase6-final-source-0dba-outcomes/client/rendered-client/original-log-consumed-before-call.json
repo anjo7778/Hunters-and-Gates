@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "original_actions_job_log_consumed_before_call",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "client",
+  "run_id": 47420134157,
+  "run_attempt": 1,
+  "job_id": 145346175787,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "intent_blob": "1486b33e835348318cb94e506cbeec97b4c261e3",
+  "terminal_metadata_blob": "6f3bb50b8eec7fdc196f573d6ed0f1979cec369b",
+  "owner": "/root/merge_client_acceptance",
+  "request_budget": 1,
+  "budget_consumed": true,
+  "endpoint_response_pending": true,
+  "no_retry_even_if_transport_fails": true,
+  "scope": "This immutable marker precedes the sole original-log invocation. It is not a claim of successful retrieval."
+}

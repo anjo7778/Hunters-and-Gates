@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "independent_fixed_client_eye_binary_decoder_peer",
+  "reviewer": "merge_native_systems",
+  "status": "clear_for_static_transport_scope",
+  "decoder": {
+    "size_bytes": 25271,
+    "sha256": "fd3ddafbf6211389979ea56fbbe998e63de5bb4609ba294105c6d5e9117090e1",
+    "git_blob": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+  },
+  "producer": {
+    "size_bytes": 27035,
+    "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+    "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+  },
+  "workflow": {
+    "size_bytes": 34962,
+    "sha256": "b7a96d3b1f2473991c5b63e6a7451ceb0801622428ab1112efd635634d17ad21",
+    "git_blob": "7e005cf8a1150b66237621c0684d0b9e4cb175da"
+  },
+  "unfilled_spec": {
+    "size_bytes": 1481,
+    "sha256": "49f2b10ef679dc981586b596d9594d30094e03eca8bbd80b3b44ba3592be5d93",
+    "git_blob": "7a5d00b99d1ac04ff422ca3ccbe6312e04ddc460"
+  },
+  "baseline_ferry_decoder": "25f87189bcedcedf9a296b382df525cc876de4d4",
+  "baseline_peer": "5762e594ae16fbd53884fa0f9282257e5f74a697",
+  "utility_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+  "gzip_wrapper": {
+    "size_bytes": 4394,
+    "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+    "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+  },
+  "pinned_pako": {
+    "size_bytes": 111926,
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "source_proof_blob": "b3d534bd06729a5c7171b92b3ca22cd793565830",
+  "findings": [
+    {
+      "topic": "fixed original binding",
+      "source": "decoder:10-20,33-50,88-129; producer:280-316",
+      "finding": "The fixed source/head/tree/PR attempt/job/artifact identities equal the saved unfilled specification. Decoder expects exactly ready=true and no other spec change. Its five canonical source path/blob/length records match the actual current86a2 tree and producer literals. The complete producer is byte-identically embedded in the workflow. Twelve shared custody/framing routines equal the already reviewed ferry reader."
+    },
+    {
+      "topic": "full report gzip integrity",
+      "source": "decoder:41-56,132-149,206-211; producer:346-377",
+      "finding": "Only result.json uses gzip. Compressed payload identity is checked by complete transport framing/base64/hash; the separately supplied unchangedf4d735 wrapper verifies exact original size, CRC32, ISIZE, complete single raw stream consumption, no trailing members, original SHA-256 and Git identity. The decoder verifies the returned Uint8Array length/original identity again. Decompression/integrity errors are outside the JSON-unavailable catch and cannot be relabeled as a harmless parse refusal."
+    },
+    {
+      "topic": "pinned wrapper and upstream",
+      "source": "gzip32:complete4394-byte source; decoder:5-6,30,52-56",
+      "finding": "The exact32MiB wrapper and full111926-byte ASCII pako source were rehashed against their immutable pins. The wrapper enforces4MiB compressed input,32MiB expected output, exact-sized allocation and32KiB inflate chunks. It hash-checks upstream bytes before selecting the reviewed local CommonJS branch. This review reuses the existing upstream/algorithm review; it does not claim a new DEFLATE audit or32MiB runtime benchmark."
+    },
+    {
+      "topic": "raw report availability",
+      "source": "decoder:132-149,194,206-209",
+      "finding": "Lossless decompression success is reported independently from strict UTF-8/JSON parsing. Invalid/unsafe JSON leaves raw original bytes available through originalReportBytes with no permissive decoding or integer rounding. That accessor returns a freshly verified exact byte array rather than reconstructing JSON fields. No Eye diagnostic field is sampled or rewritten in the transported original."
+    },
+    {
+      "topic": "failure frame has no invented report binding",
+      "source": "decoder:80-86; producer:253-260; current RenderedClientSmoke:5538-5553",
+      "finding": "failure-frame.png is explicitly an original failure-frame attempt whose member identity binds it to the original archive. Exact current fail(Throwable) attempts that file before generic cleanup, without adding a successful screenshot entry or source-assigned report hash. The decoder requires those limitations and does not assign an exact named-probe/readiness-frame timestamp."
+    },
+    {
+      "topic": "comparison captures",
+      "source": "decoder:16-17,58-78,150-154",
+      "finding": "Only the two fixed earlier progressive-transcendent and cast-only-active originals use normal screenshots bindings. Their filename/hash/IHDR/membership records are replayed against the recovered report when parsing is available. They are not substitutes for combat_only_on and grant no new visual/gameplay acceptance."
+    },
+    {
+      "topic": "omissions and bounds",
+      "source": "decoder:10,41-50,99-131,157-196; producer:21-22,346-377",
+      "finding": "The client archive receipt requires256MiB ZIP,32MiB per member,1GiB expanded bytes and2048 members. Portable output remains4MiB aggregate, with1MiB inspection and2MiB per PNG. Missing members, individual-bound omissions, compressed report payloads exceeding4MiB and aggregate-budget omissions have distinct explicit accounting; no missing bytes are silently reconstructed."
+    },
+    {
+      "topic": "unchanged strict framing and binary path",
+      "source": "decoder:157-211; producer:262-278",
+      "finding": "The five fixed exports must follow producer order with complete matching headers/end markers and exact canonical base64 byte/hash identity. Timestamp/BOM handling stays anchored and original-log bytes are hashed before parsing. PNGs are never UTF-8 decoded; data URLs retain the verified original base64. PNG signature/IHDR checks are metadata observations, not PNG chunk-CRC, decompression or pixel acceptance."
+    }
+  ],
+  "limitations": [
+    "No original job-log, artifact, ZIP, JAR or native request. No source/ref/run change.",
+    "Only static source/hash/embedding comparisons executed. The decoder, producer, gzip factory and synthetic accepted logs were not executed in this peer.",
+    "The supplied utility and gzip factory must be instantiated from their exact independently verified source pins; caller remains responsible for actual helper terminal metadata and saved reader-log custody.",
+    "ZIP member CRC/preservation/source-cleanliness checks remain hosted-reader receipts, not a second ZIP read by this decoder.",
+    "Finite caps are not a measured worst-case memory/runtime guarantee. The existing utility's hashing implementation is unchanged.",
+    "The original client fixture and strict outcome remain failed. No new verifier, native, manual visual, release or Phase6 acceptance is granted."
+  ],
+  "material_issues": [],
+  "source_changes_requested": false
+}

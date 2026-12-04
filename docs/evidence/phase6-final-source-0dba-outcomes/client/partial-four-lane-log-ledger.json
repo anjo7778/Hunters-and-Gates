@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "partial_current_source_four_lane_log_ownership",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "run_id": 47420134157,
+  "attempt": 1,
+  "registry_blob": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "initial_owner_receipt_blob": "52dd06d7fefbfad52063e83af1a89e8e154b5484",
+  "status_scope": "Only ferry has a terminal outcome and consumed original log in this update. Other states are root's 2026-12-04T21:14:24Z central metadata snapshot, not a later claim.",
+  "lanes": [
+    {
+      "key": "client",
+      "job_id": 145346175787,
+      "status_at_root_snapshot": "in_progress",
+      "original_log": {
+        "state": "pending",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "original_log_requests": 0
+    },
+    {
+      "key": "city",
+      "job_id": 145346176074,
+      "status_at_root_snapshot": "queued",
+      "original_log": {
+        "state": "pending",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "original_log_requests": 0
+    },
+    {
+      "key": "journey",
+      "job_id": 145346176085,
+      "status_at_root_snapshot": "queued",
+      "original_log": {
+        "state": "pending",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "original_log_requests": 0
+    },
+    {
+      "key": "ferry",
+      "job_id": 145346175476,
+      "status": "completed",
+      "conclusion": "failure",
+      "original_log": {
+        "state": "present",
+        "git_blob": "8d9bedd24093fc413d4a55292dfaa487b557c3d7",
+        "bytes": 548367,
+        "sha256": "cd6bbd7790b7949ec63b4fd2d35f1accd0a848d4f005460a06e92374d35d51d7",
+        "retrieval_receipt_blob": "ec307aee76adc2179276ecfe86a87226cad9b6b9"
+      },
+      "original_log_requests": 1,
+      "consumed_marker_blob": "00a0f31eee0b0f2e42e28a20b883f6d4de332c97",
+      "analysis_blob": "721dd54b2747b9ee8ab8b8b8174f17917db14497"
+    }
+  ],
+  "zip_acquisition_owner": "root",
+  "zip_requests_by_this_agent": 0,
+  "current_source_qualified": false,
+  "constraints": "No original retries, alternate original endpoints, reruns, cancellation, source/ref change or native execution. Original 0dba failures remain authoritative; later evidence must not promote prior sources."
+}

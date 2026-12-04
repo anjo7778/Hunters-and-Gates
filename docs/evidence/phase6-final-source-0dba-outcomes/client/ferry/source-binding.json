@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 124586,
+      "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+      "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "size_bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    }
+  ],
+  "verified_by": "Exact current complete tree tuple and independent fetched text Git-blob/SHA256 hashes.",
+  "scope": "Source/read-only analysis, no compilation or verifier execution performed by this reviewer."
+}

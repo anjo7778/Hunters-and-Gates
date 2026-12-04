@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "root_full_tree_evidence_checkpoint_proof",
+  "plan": "0af107b3d6fe117ed2b96011bafb4571c9018fb3",
+  "candidate": {
+    "commit": "f79bddc9c071cef0e8860cbe19a0aafc13293b10",
+    "tree": "4c1faba80e3b4c42e010e9c94f9c94d5be63a705",
+    "ordered_parents": [
+      "89acdbc430532634ba3bef57a48fc03f8f6aed72"
+    ],
+    "branch": "diagnostic/phase6-source-evidence-20261204"
+  },
+  "checks": {
+    "all8008parent_leaves_preserved": true,
+    "additions": 77,
+    "replacements": 0,
+    "deletions": 0,
+    "every_change_under_docs_evidence": true,
+    "all_parent_production_workflows_tests_and_existing_evidence_unchanged": true,
+    "all8085actual_leaf_tuples_checked": true,
+    "all1043actual_directory_and_root_hashes_checked": true,
+    "ordered_parent_checked": true,
+    "recursive_response_truncated": false
+  },
+  "counts": {
+    "preserved": 8008,
+    "added": 77,
+    "leaves": 8085,
+    "directories": 1043
+  },
+  "inherited_source_differences": 47,
+  "transfer_rule": "These source differences all preexist in parent89ac; the evidence branch is not the current integration/native source. Transfer only reviewed docs/evidence additions, never its older source overlay.",
+  "method": "Fresh actual candidate commit and untruncated recursive tree; independent Git tree reconstruction and exact all-leaf/directory comparison; parent unchanged.",
+  "native_acceptance_granted": false
+}

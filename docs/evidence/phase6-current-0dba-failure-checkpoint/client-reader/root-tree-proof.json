@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "root_actual_client_eye_inspector_full_tree_verification",
+  "plan": "4264b8407ad21cc275db5eb2fc22e07c04167357",
+  "actual_commit": "9fd5933062b6faa8c12f2b84ccf99db7a485b082",
+  "actual_tree": "d92ee40cf56b4de410df81067d445fff45b892fa",
+  "actual_ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "truncated": false,
+  "every_leaf_tuple_compared": true,
+  "leaf_count": 7505,
+  "every_directory_and_root_reencoded_and_compared": true,
+  "directory_count": 941,
+  "preserved_leaf_count": 7504,
+  "added_paths": [
+    ".github/workflows/phase6-0dba-client-eye-inspection.yml"
+  ],
+  "preserved_workflows": 19,
+  "preserved_main_leaves": 2654,
+  "ready_only_fill": "f74069b8eee398ca701aafb4f7134040dac1f299",
+  "independent_tree_peer_required": true,
+  "original_acquisitions": 0
+}

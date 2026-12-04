@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "original_ferry_reader_log_custody",
+  "owner": "/root",
+  "run_id": 47430315403,
+  "job_id": 145381558117,
+  "attempt": 1,
+  "head": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+  "terminal_metadata": "37afa98bc8e051197a754b51f3f7403f51ab961e",
+  "intent": "75d395ad39f84ce53d0f91b45eb28936ecf8ae5f",
+  "consumed_ledger": "480eec51226dd17bae8101772424d429ef2b44db",
+  "original_log": {
+    "state": "present",
+    "git_blob": "02aad46a6bd8daea45181a075fceb68caefaf2c2",
+    "bytes": 528070,
+    "sha256": "8a8177b0c47c5065c8d76e31b2d643fc14d6d0a8c43bc0a8665f64695e6399ad"
+  },
+  "exact_readback_before_analysis": true,
+  "leading_bom_preserved": true,
+  "line_endings_preserved": true,
+  "original_requests": 1,
+  "retry_allowed": false,
+  "artifact_original_request_by_root": 0
+}

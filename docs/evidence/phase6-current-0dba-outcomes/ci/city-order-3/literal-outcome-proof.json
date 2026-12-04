@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "bounded_literal_original_hosted_city_order_outcome",
+  "lane": "city-order-3",
+  "source": {
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "actual_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "run": 47420134157,
+    "attempt": 1,
+    "job": 145346175875
+  },
+  "original_log": {
+    "git_blob": "a0fbe95e79621e59b5cc99cf8f7f59c167b3121c",
+    "bytes": 748135,
+    "sha256": "57aa2876320b0a1c1fbc1c3a8fc5668328a61f14b1b168de6c4f871adcbe1a5e"
+  },
+  "retrieval_receipt_blob": "002c8feb6e42d048254e6088306bb55bdd73e0cc",
+  "ranges": [
+    {
+      "label": "Actual checked-out test-merge source",
+      "first_line": 142,
+      "last_line": 154,
+      "byte_start": 11310,
+      "byte_end_exclusive": 12081,
+      "identity": {
+        "size_bytes": 771,
+        "sha256": "9e25f7108265a67f182a1f177041fde0d72369d9a16916e47ec8095768ac8e05",
+        "git_blob": "2541eb029176fd3900d6370ad1cbd6c92cf2078a"
+      },
+      "text": "2026-12-04T21:28:00.4995358Z \n2026-12-04T21:28:00.4995471Z Or undo this operation with:\n2026-12-04T21:28:00.4995633Z \n2026-12-04T21:28:00.4995724Z   git switch -\n2026-12-04T21:28:00.4995849Z \n2026-12-04T21:28:00.4996115Z Turn off this advice by setting config variable advice.detachedHead to false\n2026-12-04T21:28:00.4996436Z \n2026-12-04T21:28:00.4996797Z HEAD is now at d285f20 Merge 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\n2026-12-04T21:28:00.5065023Z ##[endgroup]\n2026-12-04T21:28:00.5116243Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T21:28:00.5143874Z d285f20293a1d60d08a8604749ab5467f4c59d6c\n2026-12-04T21:28:00.5154731Z ##[group]Removing auth\n2026-12-04T21:28:00.5155315Z Removing SSH command configuration\n"
+    },
+    {
+      "label": "Original native city audit and process outcome",
+      "first_line": 4362,
+      "last_line": 4379,
+      "byte_start": 737448,
+      "byte_end_exclusive": 739354,
+      "identity": {
+        "size_bytes": 1906,
+        "sha256": "c534817e8cb1afe4e522e60407b1475b64003b8a289f1d94cc0cd695ca0c351f",
+        "git_blob": "328a75ddba35431ad88d51de999dce229c7e1a81"
+      },
+      "text": "2026-12-04T21:39:49.7063068Z [21:39:49] [Render thread/INFO] [co.hu.te.cl.RenderedCityTerrainAudit/]: City terrain audit: reverse integrated server completely stopped\n2026-12-04T21:39:49.8968424Z [21:39:49] [Render thread/INFO] [co.hu.te.cl.RenderedCityTerrainAudit/]: City terrain audit: reverse verify old production plan removed\n2026-12-04T21:39:49.9969002Z [21:39:49] [Render thread/INFO] [co.hu.te.cl.RenderedCityTerrainAudit/]: City terrain audit: terrain order evidence complete\n2026-12-04T21:39:50.1985907Z [21:39:50] [Render thread/INFO] [co.hu.te.cl.RenderedCityTerrainAudit/]: HUNTERS_GATES_CITY_AUDIT_PASSED: seed 3, 467 checks, 6 screenshots, 196 ordered FULL requests\n2026-12-04T21:39:50.1987081Z [21:39:50] [Render thread/INFO] [minecraft/Minecraft]: Stopping!\n2026-12-04T21:39:51.1967600Z \n2026-12-04T21:39:51.1969170Z [Incubating] Problems report is available at: file:///home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/reports/problems/problems-report.html\n2026-12-04T21:39:51.1969870Z \n2026-12-04T21:39:51.1970594Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.\n2026-12-04T21:39:51.1970997Z \n2026-12-04T21:39:51.1971445Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\n2026-12-04T21:39:51.1971952Z \n2026-12-04T21:39:51.1972445Z For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n2026-12-04T21:39:51.1973014Z \n2026-12-04T21:39:51.1973125Z BUILD SUCCESSFUL in 11m 33s\n2026-12-04T21:39:51.1973382Z 17 actionable tasks: 17 executed\n2026-12-04T21:39:51.2930997Z ##[group]Run python tools/verify_city_terrain_audit.py --expected-seed 3\n2026-12-04T21:39:51.2931881Z \u001b[36;1mpython tools/verify_city_terrain_audit.py --expected-seed 3\u001b[0m\n"
+    },
+    {
+      "label": "Unchanged hosted strict verifier command and output",
+      "first_line": 4383,
+      "last_line": 4396,
+      "byte_start": 739504,
+      "byte_end_exclusive": 740823,
+      "identity": {
+        "size_bytes": 1319,
+        "sha256": "749a6cce4dc13422430ad334ca0a2d2ddeff07dea1ef564990436bda3ba24eb7",
+        "git_blob": "421c0646c234337b8acfb7dace0e63438ab298a9"
+      },
+      "text": "2026-12-04T21:39:51.2976247Z   ALSOFT_DRIVERS: null\n2026-12-04T21:39:51.2976711Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:39:51.2977420Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T21:39:51.2978102Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:39:51.2978734Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:39:51.2979380Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:39:51.2980020Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T21:39:51.2980775Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:39:51.2981583Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:39:51.2982221Z   MAVEN_ARGS: -ntp\n2026-12-04T21:39:51.2982551Z ##[endgroup]\n2026-12-04T21:39:55.3633648Z Verified seed 3: two fresh normal worlds, reversed regional discovery, 98 matching full-height chunks, 196 explicit FULL requests and six actual screenshots.\n2026-12-04T21:39:55.3814993Z ##[group]Run python tools/verify_city_terrain_audit.py --expected-seed 3 --collect-only\n2026-12-04T21:39:55.3815657Z \u001b[36;1mpython tools/verify_city_terrain_audit.py --expected-seed 3 --collect-only\u001b[0m\n"
+    },
+    {
+      "label": "Original artifact upload receipt",
+      "first_line": 4430,
+      "last_line": 4464,
+      "byte_start": 743494,
+      "byte_end_exclusive": 746272,
+      "identity": {
+        "size_bytes": 2778,
+        "sha256": "946f4c4ca6681fb46e57e3e309cc53a3bc98d7a4625af0f739a99bba0af13a65",
+        "git_blob": "c63d776f097e2e6d0849b50258f7ef639eafff1f"
+      },
+      "text": "2026-12-04T21:39:55.5736884Z ##[endgroup]\n2026-12-04T21:39:55.7156399Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f\n2026-12-04T21:39:55.7157129Z with:\n2026-12-04T21:39:55.7157718Z   name: huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c\n2026-12-04T21:39:55.7158623Z   path: addon/build/city-audit-world/city-audit-evidence/\n2026-12-04T21:39:55.7159241Z   if-no-files-found: warn\n2026-12-04T21:39:55.7159658Z   retention-days: 7\n2026-12-04T21:39:55.7160053Z   compression-level: 6\n2026-12-04T21:39:55.7160455Z   overwrite: false\n2026-12-04T21:39:55.7160874Z   include-hidden-files: false\n2026-12-04T21:39:55.7161293Z env:\n2026-12-04T21:39:55.7161624Z   LIBGL_ALWAYS_SOFTWARE: true\n2026-12-04T21:39:55.7162057Z   ALSOFT_DRIVERS: null\n2026-12-04T21:39:55.7162565Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:39:55.7163342Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T21:39:55.7164359Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:39:55.7165139Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:39:55.7165847Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:39:55.7166551Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T21:39:55.7167349Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:39:55.7168259Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:39:55.7168972Z   MAVEN_ARGS: -ntp\n2026-12-04T21:39:55.7169347Z ##[endgroup]\n2026-12-04T21:39:55.8912784Z With the provided path, there will be 9 files uploaded\n2026-12-04T21:39:55.8943287Z Artifact name is valid!\n2026-12-04T21:39:55.8944247Z Root directory input is valid!\n2026-12-04T21:39:56.2658160Z Beginning upload of artifact content to blob storage\n2026-12-04T21:39:57.2757100Z Uploaded bytes 2583795\n2026-12-04T21:39:57.3528506Z Finished uploading artifact content to blob storage!\n2026-12-04T21:39:57.3529733Z SHA256 digest of uploaded artifact zip is 178ab4f5fe5f91a97957802032151b230e8fbddb61cce5d7ae0a9a8c8c194ea4\n2026-12-04T21:39:57.3531247Z Finalizing artifact upload\n2026-12-04T21:39:58.1583848Z Artifact huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c.zip successfully finalized. Artifact ID 15893552030\n2026-12-04T21:39:58.1585993Z Artifact huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c has been successfully uploaded! Final size is 2583795 bytes. Artifact ID is 15893552030\n2026-12-04T21:39:58.1588962Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134157/artifacts/15893552030\n2026-12-04T21:39:58.1810712Z Post job cleanup.\n"
+    }
+  ],
+  "observed": {
+    "job_conclusion": "success",
+    "actual_checkout_literal_lines": [
+      149,
+      152
+    ],
+    "runtime": {
+      "marker_line": 4365,
+      "seed": 3,
+      "checks": 467,
+      "screenshots": 6,
+      "explicit_FULL_requests": 196
+    },
+    "strict": {
+      "line": 4394,
+      "independent_fresh_normal_worlds": 2,
+      "matching_full_height_chunks": 98,
+      "explicit_FULL_requests": 196,
+      "screenshots": 6
+    },
+    "artifact_upload": {
+      "logged_id": 15893552030,
+      "logged_bytes": 2583795,
+      "name": "huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    }
+  },
+  "scope": [
+    "These are actual original hosted log observations; no ZIP download, independent byte comparison, strict replay or manual screenshot review was performed.",
+    "The unrelated source checkout at log884 is within preparation of a dependency; the actual root checkout is explicitly retained at149/152.",
+    "This single passing gate does not qualify current0dba, whose separate ferry/client failures remain failures."
+  ]
+}

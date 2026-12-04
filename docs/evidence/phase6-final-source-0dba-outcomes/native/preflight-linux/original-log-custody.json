@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "kind": "current_preflight_original_log_custody_receipt",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "owner": "/root/merge_native_systems",
+  "lane": "preflight-linux",
+  "run_id": 47420134195,
+  "job_id": 145346175180,
+  "attempt_from_registration": 1,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_checkout_source_observed": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "registration_blob": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "terminal_metadata_blob": "322edcdcc5087e270cee7cf7503e8013e4ba888d",
+  "intent_blob": "57eabf3d831a485e9d863c7ed5d3dbfbd0590cf5",
+  "consumed_ledger_before_request_blob": "331f9e5e6ad84794d4baafadb979ef47fb8283f6",
+  "original_requests": 1,
+  "original_log": {
+    "state": "present",
+    "git_blob": "44d533ddd9aaae6235cc4b6e247368c1ec5d3db1",
+    "bytes": 671977,
+    "sha256": "0ecad09add1436afc36c5002b6e0d963f2c7d3377b114f868f491b6e1805b7c1"
+  },
+  "preservation": {
+    "exact_decoded_structured_content_saved_before_analysis": true,
+    "leading_bom_code_unit": 65279,
+    "leading_bom_preserved": true,
+    "all_original_line_endings_preserved": true,
+    "exact_git_readback_verified_before_analysis": true,
+    "original_cr_characters": 0
+  },
+  "literal_proof_blob": "bb46e9b9e751cf672dacf8def757cb3289ec351d",
+  "observed_terminal_status": "success",
+  "actual_hosted_strict": {
+    "god": {
+      "test": "huntersgates:god_native_acquisition",
+      "expected": 1,
+      "passed": 1,
+      "xml_sha256": "fb4aa5357c3d04aa3dfe2ccc6a5da1ec241a2a786798117333506ae10cca0999",
+      "source_manifest_sha256": "92a9dbcfd8e10ee3463ee31e2a40363e7ab44c8766194083afe05eb24cd45115",
+      "runtime_profile": "pack-cities-transport-society-no-tacz",
+      "source_files": 2971,
+      "compiled_files": 3256,
+      "workspace_bytes_verified": true,
+      "schema": 1,
+      "scope": "native_god_acquisition",
+      "status": "pass",
+      "live_discovery": true,
+      "fresh_world_run": "ee18a21b-c343-462a-bb2f-0a84930b001d",
+      "crystal_outcome": "NONE",
+      "treasure_outcome": "NONE",
+      "evidence_sha256": "d4866887d58d73bab0c18f5e184a536c17cdc9841ff78d4279fe7271690eac2b",
+      "source_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "committed_source_clean": true
+    },
+    "npc": {
+      "schema": 1,
+      "scope": "native_npc_first_aegis_acquisition",
+      "status": "pass",
+      "test": "huntersgates:npc_aegis_native_acquisition",
+      "expected": 1,
+      "passed": 1,
+      "fresh_world_run": "5503fc9d-e58b-40cd-8153-d1d0c1cc2adc",
+      "npc_first_owner": true,
+      "original_use_and_resale": true,
+      "artifact_sha256": {
+        "native.xml": "1f6adf88e48027d52c2340b6ec4901835f7e13b3187cd62de7a832d46c63c930",
+        "evidence.json": "6e5e5cd428a2eef420dbc14575f98feacdae22110bd3567f9417d7d25c7354f3",
+        "fresh-world.marker": "8bc2125ef9dd2dfa41837b9e6f5f8b27362c01184cee36dd49e082a11ac6e211",
+        "source-manifest.json": "5c3d22b30b70f3f80a6085df25b7d1709c14d5e575014e29c3fefc60e250d4c1",
+        "native-data/npc-aegis-acquired-inventory.nbt": "97404719a3f015ecb05d5601ad9a4cf954bd2dfd368495b4dcc827b24bf3fdb2",
+        "native-data/huntersgates_unique_aegis.dat": "358852b9d730dec555e9d6d2ff548d2a8c89bf97d2a9310a8cce79279ac9af72",
+        "native-data/npc-aegis-funded-escrow.nbt": "4e51e4b183da1361a11008c697d09b24c4993334db5ba26a6e4087cdc54d3ebd",
+        "native-data/npc-aegis-restored-escrow.nbt": "52d670f17098a28352409eef9d2c57fe65097fa89e4d2b15063d130da287216b",
+        "native-data/npc-aegis-restored-ledger.dat": "47c339ee0e1d3430a7c4a2d94fb8c48b8c2449f39013d2d5fbd85e57c906d9db"
+      },
+      "source_manifest_sha256": "5c3d22b30b70f3f80a6085df25b7d1709c14d5e575014e29c3fefc60e250d4c1",
+      "runtime_profile": "pack-cities-transport-society-no-tacz",
+      "source_files": 2972,
+      "compiled_files": 3256,
+      "workspace_bytes_verified": true,
+      "source_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "committed_source_clean": true
+    },
+    "workshop": {
+      "scope": "diagnostic_workshop_only",
+      "release_acceptance": false,
+      "status": "pass",
+      "expected": 55,
+      "passed": 55,
+      "missing": [],
+      "unexpected": [],
+      "failed_or_duplicate": [],
+      "source_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    }
+  },
+  "actual_collection": {
+    "trigger": "fixture_core_lot_present",
+    "native_tick_calls": 2,
+    "collection_returns": 2,
+    "collection_true_returns": 1,
+    "uncaptured_calls": 0,
+    "errors": 0,
+    "first": {
+      "body_tick": 2760,
+      "target": "none",
+      "pickup_delay": true,
+      "collection_returned": false,
+      "lot_after": false
+    },
+    "last": {
+      "body_tick": 2780,
+      "target": "none",
+      "pickup_delay": false,
+      "distance_squared": 0.06772051618665707,
+      "line_of_sight": true,
+      "collection_returned": true,
+      "lot_after": true
+    }
+  },
+  "uploaded_artifact_metadata_from_original_log": {
+    "id": 15894005676,
+    "bytes": 2518290,
+    "sha256": "6bc89166987dfe4ccd39ed3d3c5b07a8a2661098c73a83547cf6cbb87ec61dc3",
+    "name": "phase6-workshop-diagnostic-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "provenance": "Literal original Actions upload output; no artifact or ZIP request."
+  },
+  "original_artifact_requests": 0,
+  "independent_archive_replay_performed": false,
+  "independent_source_file_or_compiled_byte_replay_performed": false,
+  "limits": [
+    "The original log supports this exact Linux native/strict success only. It does not override Windows failure or complete current21 qualification.",
+    "God2971/NPC2972 source files and3256 compiled files, workspace_bytes_verified=true, committed_source_clean=true are actual hosted strict facts. Individual artifact bytes/compiled manifests have not been independently acquired or replayed by this agent.",
+    "Both retained native collection calls report target none; the first returned false for pickup delay and second returned true. This run does not identify the two live targets in the separate Windows failure.",
+    "The NPC original PASS row explicitly records controlled native simulation cycles, seven_elapsed_gameplay_days=false, and no injury recovery cycles. Do not describe these as seven elapsed real days or tested injured-return recovery.",
+    "Root owns all artifact acquisition; no native world/NBT/archive bytes or original endpoints beyond this single full-log request were accessed.",
+    "Purpose-built metadata lacks full attempt/head fields; immutable registration/source proof and actual checkout literals provide separate binding. Overall preflight workflow failure belongs to the Windows sibling."
+  ]
+}

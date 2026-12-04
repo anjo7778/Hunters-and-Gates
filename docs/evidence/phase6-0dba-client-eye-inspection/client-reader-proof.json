@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "fixed_client_eye_reader_static_identity_proof",
+  "script": {
+    "size_bytes": 27035,
+    "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+    "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+  },
+  "workflow": {
+    "size_bytes": 34962,
+    "sha256": "b7a96d3b1f2473991c5b63e6a7451ceb0801622428ab1112efd635634d17ad21",
+    "git_blob": "7e005cf8a1150b66237621c0684d0b9e4cb175da"
+  },
+  "spec": {
+    "size_bytes": 1481,
+    "sha256": "49f2b10ef679dc981586b596d9594d30094e03eca8bbd80b3b44ba3592be5d93",
+    "git_blob": "7a5d00b99d1ac04ff422ca3ccbe6312e04ddc460"
+  },
+  "baseline_ferry_script": "5d1d36a0711d5244f954888486101a5fad174cc6",
+  "shared_functions": [
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "api",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "export_frames"
+  ],
+  "all_fourteen_whole_definitions_identical": true,
+  "embedding": {
+    "embedded_script": {
+      "size_bytes": 27035,
+      "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+      "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+    },
+    "exact_script": true,
+    "exact_spec_object": true,
+    "canonical_source_files": [
+      {
+        "path": ".github/workflows/powers.yml",
+        "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      },
+      {
+        "path": ".github/workflows/client.yml",
+        "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+      },
+      {
+        "path": "tools/verify_client_smoke.py",
+        "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+        "sha": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+        "sha": "27ee88c359c17b696304139044d57633a568b1cd"
+      }
+    ],
+    "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+  },
+  "reviewed_final21_client_cap_source": "3bdfbdcd399e3b264ca42b366390713df4040270",
+  "exact_client_archive_caps": {
+    "zip_bytes_max": 268435456,
+    "member_bytes_max": 33554432,
+    "expanded_bytes_max": 1073741824,
+    "members_max": 2048
+  },
+  "report_limit": 33554432,
+  "portable_payload_limit": 4194304,
+  "png_individual_limit": 2097152,
+  "template_ready": false,
+  "verification_scope": "Pure V8 exact text/hash/object comparisons only; no Python/YAML execution, archive acquisition, log call, native runtime or ref mutation."
+}

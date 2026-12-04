@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "root_current_source_compatibility_original_review",
+  "head": {
+    "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+  },
+  "merge": {
+    "commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+  },
+  "job_id": 145346174888,
+  "run_id": 47420134127,
+  "original_log": {
+    "state": "present",
+    "git_blob": "6473823bbb21a883dcbb838f01c301b686162bd2",
+    "bytes": 206287,
+    "sha256": "28d5d5aa818d13ee0cf3ff01da2ee3c1ce206f5ee81e3cf135e39645c2035fe1",
+    "retrieval_receipt_blob": "c8c573956f9d2f5f345cb7ab233aa9e674d09507"
+  },
+  "terminal_metadata": "a953775be63f97ceaf0852c031915c1f2851ba4a",
+  "exact_saved_log_hashes_verified": true,
+  "exact_literal_ranges_verified": 6,
+  "observed": {
+    "terminal": "success",
+    "python_regression_tests": 841,
+    "python_regression_seconds": 160.638,
+    "python_regression_result": "OK",
+    "hosted_server_report": {
+      "schema": 1,
+      "minecraft": "1.21.1",
+      "neoforge": "21.1.259",
+      "status": "pass",
+      "stages": {
+        "manifest": "pass",
+        "mod_downloads": "pass",
+        "loader_install": "pass",
+        "startup": "pass",
+        "tick_save_shutdown": "pass"
+      },
+      "client_gameplay": "not_tested",
+      "note": "Dedicated-server startup, ticking, save and clean shutdown; client rendering and mod gameplay need a separate client test.",
+      "commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "mods": [
+        {
+          "name": "GeckoLib",
+          "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+          "mod_ids": [
+            "geckolib"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "Solo Leveling: Reawakening [SLR]",
+          "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+          "mod_ids": [
+            "sololeveling"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "SLR | Solo Leveling: System",
+          "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b",
+          "mod_ids": [
+            "sls"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "SLR: Forgeworks",
+          "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+          "mod_ids": [
+            "slrforge"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "[SLR] Dungeon Expansion",
+          "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+          "mod_ids": [
+            "slrdungeons"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "SLR | Solo Leveling: Hunter Society",
+          "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+          "mod_ids": [
+            "hunter_society"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "Epic Fight",
+          "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+          "mod_ids": [
+            "epicfight"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "Weapons of Miracles",
+          "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc",
+          "mod_ids": [
+            "wom"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "ParCool",
+          "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db",
+          "mod_ids": [
+            "parcool"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "Epic ParCool",
+          "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d",
+          "mod_ids": [
+            "epicparcool"
+          ],
+          "side": "both"
+        },
+        {
+          "name": "Hunters & Gates powers",
+          "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+          "mod_ids": [
+            "huntersgates"
+          ],
+          "side": "both"
+        }
+      ],
+      "elapsed_seconds": 74.05
+    },
+    "hosted_server_report_text_identity": {
+      "size_bytes": 2751,
+      "sha256": "166d834e4641c083ec2a0008d6beda67c96797e47041cc6f3dcbbb740314a878",
+      "git_blob": "ec568f5973fdd0cc928b7b48cd478a130de71e5a"
+    }
+  },
+  "limits": [
+    "The 841 regression tests ran against the actual PR merge checkout. The separate dedicated-server smoke used the exact locked published JARs and reported manifest/download/loader/startup/tick-save-shutdown pass.",
+    "The locked first-party JAR is 0.6.0-alpha.1. This is not native execution of newly compiled 0dba addon changes or future public alpha.2 asset validation.",
+    "The original report explicitly states client_gameplay=not_tested; historical or dedicated-server smokes do not replace the current complete native/rendered qualification.",
+    "Artifact upload success is retained literally, but no original ZIP, original XML/JUnit replay or independent all-member custody check was performed by this analysis."
+  ],
+  "original_actions_requests_by_root": 0,
+  "original_zip_requests": 0,
+  "reader_ready": false,
+  "all21_qualified": false
+}

@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "completed_disabled_and_history_originals_additive_map",
+  "lanes": [
+    "city-disabled",
+    "history"
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/original-job.log.txt",
+      "size_bytes": 267018,
+      "sha256": "0163defeb1c9bd4bea48c5cb6012f3c0e6a4f08faf5540f3f4d54c0251c719ef",
+      "git_blob": "cd1debb162230c2e6dac6284f9b591ce603d02c1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/terminal-metadata.json",
+      "size_bytes": 5370,
+      "sha256": "5546ebd5e0cb01c5e172c1ccc3c314cbf81f4f78d88fda84f824120782210b70",
+      "git_blob": "a9789ec13cf3820c7ac56c8db305670dc8bbaec8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/original-request-intent.json",
+      "size_bytes": 1014,
+      "sha256": "b589aa93772728191a73abad5e346070915a66b19541c6db491a96e52da59472",
+      "git_blob": "303dcff201a886636796143641531255019f0df0"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/original-retrieval-receipt.json",
+      "size_bytes": 1598,
+      "sha256": "0eb3738d565ce3b9498dfeb6baa6f8c27d89b6d505af4942e58014d112308012",
+      "git_blob": "be7531c89653274c5c66d905eed480dc36c733ef"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/literal-outcome-proof.json",
+      "size_bytes": 10159,
+      "sha256": "dbbaa77590b6f72b74b41e65db8e51a7a65d24482cc86272ae3c5f4ac2f19ca3",
+      "git_blob": "b10cb3700ae820a793268933d21fb0862bc501c9"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/original-job.log.txt",
+      "size_bytes": 24498,
+      "sha256": "df6ab54f515c49e05fa3649802676178a121172b4d01be433ce3691f264e5350",
+      "git_blob": "fbb823df1e3fcf47f083a87aba678c0b9a6b8da8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/terminal-metadata.json",
+      "size_bytes": 3673,
+      "sha256": "5b8764ac6e40600c74cf14cdca081dd2f6ce5cb1b469f14ac559bb97cf1799cf",
+      "git_blob": "912f457ddb7f9bb09b9176c2bbe099b6c3bb45ee"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/original-request-intent.json",
+      "size_bytes": 1008,
+      "sha256": "fc544f1b311344fddca0937d0182266e0f976ac06c300d0e362c07231516cfc9",
+      "git_blob": "0965f6afb2130b61196cf7f26d83f3bacee1821b"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/original-retrieval-receipt.json",
+      "size_bytes": 1584,
+      "sha256": "21a8eb77166e4fc064763ed3872baf1adc920dc8a1a7518b26745852e541cc04",
+      "git_blob": "09a40352cdcb104479e48ec2f108245fd75fc272"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/literal-outcome-proof.json",
+      "size_bytes": 9103,
+      "sha256": "0a3cdee9ccef30d71146792a55c13453187bafee8c68a58e0c8e3f96b482282e",
+      "git_blob": "a8b2ac819faf65372f9ddbfbca40896e26be83d8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/ledger-after-disabled-history.json",
+      "size_bytes": 12881,
+      "sha256": "13508012a5af3e7c1bf21831cdd98164a3ad2230446f722fd592cff0e7b2c117",
+      "git_blob": "f1f87a472515caa4c2767e664c74c40b9e2d3794"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd1debb162230c2e6dac6284f9b591ce603d02c1"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9789ec13cf3820c7ac56c8db305670dc8bbaec8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/original-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "303dcff201a886636796143641531255019f0df0"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/original-retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be7531c89653274c5c66d905eed480dc36c733ef"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/city-disabled/literal-outcome-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b10cb3700ae820a793268933d21fb0862bc501c9"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbb823df1e3fcf47f083a87aba678c0b9a6b8da8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "912f457ddb7f9bb09b9176c2bbe099b6c3bb45ee"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/original-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0965f6afb2130b61196cf7f26d83f3bacee1821b"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/original-retrieval-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09a40352cdcb104479e48ec2f108245fd75fc272"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/history/literal-outcome-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8b2ac819faf65372f9ddbfbca40896e26be83d8"
+    },
+    {
+      "path": "docs/evidence/phase6-current-0dba-outcomes/ci/ledger-after-disabled-history.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1f87a472515caa4c2767e664c74c40b9e2d3794"
+    }
+  ],
+  "bytes": 337906,
+  "previous_outcome_map": "57ae85562b2dc26d2fd9ec090437278dc5db9669",
+  "original_artifact_requests": 0,
+  "ledger": "f1f87a472515caa4c2767e664c74c40b9e2d3794",
+  "counts": {
+    "owned_lanes": 10,
+    "terminal_preserved_logs": 8,
+    "retrieval_failed": 0,
+    "pending_original_logs": 2,
+    "original_endpoint_requests": 8,
+    "archive_requests": 0
+  },
+  "scope": "All source-bound originals are saved exactly once. This map is additive docs/evidence only and grants no source qualification."
+}

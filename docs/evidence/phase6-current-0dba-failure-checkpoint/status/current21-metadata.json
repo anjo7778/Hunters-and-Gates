@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "kind": "current_exact21_metadata_snapshot_for_frozen_evidence_checkpoint",
+  "observed_at_utc": "2026-12-04 22:06:24 UTC",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "counts": {
+    "success": 14,
+    "failure": 3,
+    "in_progress": 4
+  },
+  "rows": [
+    {
+      "lane": "core",
+      "run_id": 47420134157,
+      "job_id": 145346174984,
+      "owner": "native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "staff",
+      "run_id": 47420134157,
+      "job_id": 145346176022,
+      "owner": "native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "client",
+      "run_id": 47420134157,
+      "job_id": 145346175787,
+      "owner": "client",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "lane": "city",
+      "run_id": 47420134157,
+      "job_id": 145346176074,
+      "owner": "client",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "lane": "journey",
+      "run_id": 47420134157,
+      "job_id": 145346176085,
+      "owner": "client",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "lane": "ferry",
+      "run_id": 47420134157,
+      "job_id": 145346175476,
+      "owner": "client",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "lane": "city-order-3",
+      "run_id": 47420134157,
+      "job_id": 145346175875,
+      "owner": "ci",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "city-order-23",
+      "run_id": 47420134157,
+      "job_id": 145346176172,
+      "owner": "ci",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "modern-order-24",
+      "run_id": 47420134157,
+      "job_id": 145346176091,
+      "owner": "ci",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "lane": "modern-order-29",
+      "run_id": 47420134157,
+      "job_id": 145346175998,
+      "owner": "ci",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "city-disabled",
+      "run_id": 47420134157,
+      "job_id": 145346176099,
+      "owner": "ci",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "native-modern",
+      "run_id": 47420134157,
+      "job_id": 145346175797,
+      "owner": "native",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "lane": "preflight-linux",
+      "run_id": 47420134195,
+      "job_id": 145346175180,
+      "owner": "native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "preflight-windows",
+      "run_id": 47420134195,
+      "job_id": 145346175975,
+      "owner": "native",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "lane": "restart-linux",
+      "run_id": 47420134137,
+      "job_id": 145346174685,
+      "owner": "native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "restart-windows",
+      "run_id": 47420134137,
+      "job_id": 145346175217,
+      "owner": "native",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "compatibility",
+      "run_id": 47420134127,
+      "job_id": 145346174888,
+      "owner": "ci",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "currency",
+      "run_id": 47420134106,
+      "job_id": 145346173527,
+      "owner": "ci",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "history",
+      "run_id": 47420134186,
+      "job_id": 145346174982,
+      "owner": "ci",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "delivery",
+      "run_id": 47420134180,
+      "job_id": 145346175042,
+      "owner": "ci",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "lane": "curios",
+      "run_id": 47420134134,
+      "job_id": 145346173443,
+      "owner": "ci",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Dated job metadata only. Frozen checkpoint contains16 current-lane original requests:15saved/1COREretrievalfailed. Later original logs remain outside this snapshot's frozen maps. Source failed; no merge/release."
+}

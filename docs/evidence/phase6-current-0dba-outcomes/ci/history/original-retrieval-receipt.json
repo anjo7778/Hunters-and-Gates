@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "once_only_terminal_original_log_custody",
+  "owner": "/root/phase6_ci_audit",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "history",
+  "run_id": 47420134186,
+  "run_attempt": 1,
+  "job_id": 145346174982,
+  "job_conclusion": "success",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "expected_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "terminal_metadata_blob": "912f457ddb7f9bb09b9176c2bbe099b6c3bb45ee",
+  "intent_blob": "0965f6afb2130b61196cf7f26d83f3bacee1821b",
+  "state": "present",
+  "original_request_count": 1,
+  "endpoint_consumed": true,
+  "retry_allowed": false,
+  "alternate_endpoint_used": false,
+  "original_artifact_downloads": 0,
+  "raw_string_field": "structuredContent.content",
+  "original_log": {
+    "git_blob": "fbb823df1e3fcf47f083a87aba678c0b9a6b8da8",
+    "bytes": 24498,
+    "sha256": "df6ab54f515c49e05fa3649802676178a121172b4d01be433ce3691f264e5350"
+  },
+  "complete_decoded_text_saved_before_analysis": true,
+  "string_transformations_before_upload": "none",
+  "leading_BOM_present": true,
+  "all_BOMs_and_line_endings_preserved": true,
+  "Git_upload_SHA_matches_independent_hash": true,
+  "exact_decoded_Git_readback_equal": true,
+  "recorded_at": {
+    "current_time": "2026-12-04 21:56:32 UTC"
+  },
+  "scope": "Hosted terminal independent-history-model result and original-log custody only; no native gameplay or artifact replay acceptance."
+}

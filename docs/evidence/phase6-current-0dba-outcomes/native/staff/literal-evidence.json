@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "kind": "current_0dba_staff_original_log_literal_evidence",
+  "original_log": {
+    "size_bytes": 248931,
+    "sha256": "f38716c73962ce1ae808fb364cbc85e3e4715ecbb3a8cca327fa5d291f77939c",
+    "git_blob": "d596c3d51b40b84991f34c5f49ebb074bdcc5fb1"
+  },
+  "scope": "Derived only from complete saved original log after byte-exact Git readback; no archive or original-image read.",
+  "selections": [
+    {
+      "name": "executed_reusable_workflow",
+      "one_based_lines": [
+        36,
+        36
+      ],
+      "byte_offset": 2352,
+      "byte_length": 165,
+      "identity": {
+        "size_bytes": 165,
+        "sha256": "08d4084ad67692c9eac0eba64e2041d34b52ec203fc526f25b09cdd99507fdb8",
+        "git_blob": "98b2ce9d23daa2a947b55592875fc1ba49d14a41"
+      },
+      "literal": "2026-12-04T21:03:40.0670978Z Uses: anjo7778/Hunters-and-Gates/.github/workflows/wukong-staff-port.yml@refs/pull/206/merge (d285f20293a1d60d08a8604749ab5467f4c59d6c)\n"
+    },
+    {
+      "name": "actual_checkout",
+      "one_based_lines": [
+        124,
+        129
+      ],
+      "byte_offset": 9226,
+      "byte_length": 463,
+      "identity": {
+        "size_bytes": 463,
+        "sha256": "3aebafbe6e93279cc7fa8c1ea260d33d450975c4fa5ff0e3caf34e12036e20db",
+        "git_blob": "e448fc6989784cfa113e7643664688a6b85067d3"
+      },
+      "literal": "2026-12-04T21:03:47.2672744Z Turn off this advice by setting config variable advice.detachedHead to false\n2026-12-04T21:03:47.2673070Z \n2026-12-04T21:03:47.2673434Z HEAD is now at d285f20 Merge 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\n2026-12-04T21:03:47.2729389Z ##[endgroup]\n2026-12-04T21:03:47.2782338Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T21:03:47.2809897Z d285f20293a1d60d08a8604749ab5467f4c59d6c\n"
+    },
+    {
+      "name": "native_five_completion",
+      "one_based_lines": [
+        809,
+        810
+      ],
+      "byte_offset": 95354,
+      "byte_length": 275,
+      "identity": {
+        "size_bytes": 275,
+        "sha256": "0be1f52ee7fa54cd93670ba195de39b0f1c12dc07f227a9559331338205ada7c",
+        "git_blob": "aeeb73fc8d79bfe8b79c7b40bc35e182b54994e9"
+      },
+      "literal": "2026-12-04T21:05:29.6385745Z [21:05:29] [Server thread/INFO] [minecraft/GameTestServer]: ========= 5 GAME TESTS COMPLETE IN 1.841 s ======================\n2026-12-04T21:05:29.6387006Z [21:05:29] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)\n"
+    },
+    {
+      "name": "native_result_complete",
+      "one_based_lines": [
+        882,
+        926
+      ],
+      "byte_offset": 102460,
+      "byte_length": 3378,
+      "identity": {
+        "size_bytes": 3378,
+        "sha256": "785b4e5776a70b0b8e0250f7a11658b6d0b4747fec7a6c5ec009b1bc36da7005",
+        "git_blob": "71d1a8e7b157dd3a166086ad9b2a60e8fec1fc6a"
+      },
+      "literal": "2026-12-04T21:05:32.3850449Z {\n2026-12-04T21:05:32.3850961Z   \"schema\": 1,\n2026-12-04T21:05:32.3851149Z   \"status\": \"pass\",\n2026-12-04T21:05:32.3851387Z   \"source_commit\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n2026-12-04T21:05:32.3851598Z   \"tests\": [\n2026-12-04T21:05:32.3851765Z     \"exactstaffregistryhasnoplayablespells\",\n2026-12-04T21:05:32.3852032Z     \"nativestancerequestspreservefocusandrejectinvalidinput\",\n2026-12-04T21:05:32.3852338Z     \"originalnativepacketguardallowsonlymatchingphysicalinput\",\n2026-12-04T21:05:32.3852617Z     \"originalstaffanimationclipsloadondedicatedserver\",\n2026-12-04T21:05:32.3852869Z     \"stancehandoffusestheactuallytickednativedecaykey\"\n2026-12-04T21:05:32.3853070Z   ],\n2026-12-04T21:05:32.3853186Z   \"passed\": 5,\n2026-12-04T21:05:32.3853423Z   \"report_sha256\": \"5db44ca807fe42559abd7c689474f007554ee425676c005bb5474846683d1c72\",\n2026-12-04T21:05:32.3853665Z   \"runtime\": {\n2026-12-04T21:05:32.3853899Z     \"path\": \"META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar\",\n2026-12-04T21:05:32.3854222Z     \"filename\": \"wukong-native-staff-1.0.0-neoforge-staff-port.1.jar\",\n2026-12-04T21:05:32.3854451Z     \"mod_id\": \"wukong\",\n2026-12-04T21:05:32.3854610Z     \"group\": \"com.p1nero.wukong\",\n2026-12-04T21:05:32.3854785Z     \"artifact\": \"wukong-native-staff\",\n2026-12-04T21:05:32.3854974Z     \"version\": \"1.0.0-neoforge-staff-port.1\",\n2026-12-04T21:05:32.3855228Z     \"source_repository\": \"https://github.com/genkiproject/WukongCompact\",\n2026-12-04T21:05:32.3855506Z     \"source_sha\": \"8fabccd3e2753907cbb102a8c0d6e84aa150f65c\",\n2026-12-04T21:05:32.3855800Z     \"sha256\": \"194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84\",\n2026-12-04T21:05:32.3856031Z     \"size\": 5685075,\n2026-12-04T21:05:32.3856161Z     \"classes\": 77,\n2026-12-04T21:05:32.3856281Z     \"assets\": 284,\n2026-12-04T21:05:32.3856412Z     \"repaired_assets\": 1,\n2026-12-04T21:05:32.3856586Z     \"license\": \"LGPL-2.1-only\",\n2026-12-04T21:05:32.3857075Z     \"license_sha256\": \"20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331\",\n2026-12-04T21:05:32.3857450Z     \"asset_provenance_sha256\": \"f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c\"\n2026-12-04T21:05:32.3857706Z   },\n2026-12-04T21:05:32.3857817Z   \"sources\": {\n2026-12-04T21:05:32.3858078Z     \"path\": \"META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar\",\n2026-12-04T21:05:32.3858442Z     \"filename\": \"wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar\",\n2026-12-04T21:05:32.3858720Z     \"version\": \"1.0.0-neoforge-staff-port.1\",\n2026-12-04T21:05:32.3858941Z     \"source_sha\": \"8fabccd3e2753907cbb102a8c0d6e84aa150f65c\",\n2026-12-04T21:05:32.3859231Z     \"sha256\": \"46ffe0678d88361230b7cbcd531573cab7d10e51dc9e984f89440a85ae42f84a\",\n2026-12-04T21:05:32.3859466Z     \"size\": 5651042,\n2026-12-04T21:05:32.3859600Z     \"java_sources\": 61,\n2026-12-04T21:05:32.3859738Z     \"rebuild_files\": 11,\n2026-12-04T21:05:32.3859990Z     \"provider_sha256\": \"194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84\",\n2026-12-04T21:05:32.3860344Z     \"license_sha256\": \"20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331\",\n2026-12-04T21:05:32.3860724Z     \"asset_provenance_sha256\": \"f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c\"\n2026-12-04T21:05:32.3860973Z   }\n2026-12-04T21:05:32.3861078Z }\n"
+    },
+    {
+      "name": "client_original_controls_end",
+      "one_based_lines": [
+        1636,
+        1659
+      ],
+      "byte_offset": 227562,
+      "byte_length": 2063,
+      "identity": {
+        "size_bytes": 2063,
+        "sha256": "644cc4cb791881127e6b2c8f225bd7e0cc16567cbe71cda698a69b794e8b5c30",
+        "git_blob": "568880f3df8a078d308598d49e71467c5201320b"
+      },
+      "literal": "2026-12-04T21:06:42.7816122Z WUKONG_CLIENT_STEP observe native Focus earned by actual damage\n2026-12-04T21:06:42.8815563Z WUKONG_CLIENT_STEP original heavy action ready\n2026-12-04T21:06:48.0815505Z WUKONG_CLIENT_STEP client original heavy action ready\n2026-12-04T21:06:48.1817658Z WUKONG_CLIENT_STEP record actual Focus before native heavy request\n2026-12-04T21:06:48.2815998Z WUKONG_CLIENT_STEP hold original heavy key\n2026-12-04T21:06:48.2816532Z WUKONG_CLIENT_STEP server receives original heavy key hold\n2026-12-04T21:06:48.3815515Z WUKONG_CLIENT_STEP request original native charged attack\n2026-12-04T21:06:48.4828551Z WUKONG_CLIENT_STEP original native charge reaches four Focus\n2026-12-04T21:06:55.9815886Z WUKONG_CLIENT_STEP release original heavy key\n2026-12-04T21:06:55.9816799Z WUKONG_CLIENT_STEP actual original staff frame staff_heavy_scaled\n2026-12-04T21:06:57.2815641Z WUKONG_CLIENT_STEP original heavy action finishes\n2026-12-04T21:06:59.2838087Z WUKONG_CLIENT_STEP verify original heavy Focus consumption\n2026-12-04T21:06:59.3815927Z WUKONG_CLIENT_STEP frame original staff after heavy animation\n2026-12-04T21:06:59.4816224Z WUKONG_CLIENT_STEP actual original staff frame staff_after_heavy\n2026-12-04T21:06:59.4837324Z WUKONG_CLIENT_STEP dodge native state ready\n2026-12-04T21:06:59.5837972Z WUKONG_CLIENT_STEP record native dodge stamina\n2026-12-04T21:06:59.6828232Z WUKONG_CLIENT_STEP request original native Wukong dodge\n2026-12-04T21:06:59.6857299Z WUKONG_CLIENT_STEP actual original staff frame staff_dodge\n2026-12-04T21:06:59.7818478Z WUKONG_CLIENT_STEP verify native dodge movement and stamina\n2026-12-04T21:06:59.8824968Z WUKONG_CLIENT_STEP native action safely finishes\n2026-12-04T21:07:00.2848974Z WUKONG_CLIENT_STEP leave staff through ordinary equipment\n2026-12-04T21:07:00.3817029Z [21:07:00] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 4 advancements\n2026-12-04T21:07:00.3837653Z WUKONG_CLIENT_STEP native original dodge restored\n2026-12-04T21:07:00.4831304Z WUKONG_CLIENT_STEP verify captured original stance coverage\n"
+    },
+    {
+      "name": "hosted_client_verifier_complete",
+      "one_based_lines": [
+        1702,
+        1724
+      ],
+      "byte_offset": 238156,
+      "byte_length": 1649,
+      "identity": {
+        "size_bytes": 1649,
+        "sha256": "83676b9abecbb29e5573930eb01b35e4086d3ab9189ceecf80e6c004fe095d4d",
+        "git_blob": "52fdfed29d0859794c8aec1c62e861f129dea736"
+      },
+      "literal": "2026-12-04T21:07:01.7400428Z ##[group]Run python tools/verify_wukong_staff_client.py\n2026-12-04T21:07:01.7400693Z \u001b[36;1mpython tools/verify_wukong_staff_client.py\u001b[0m\n2026-12-04T21:07:01.7429726Z shell: /usr/bin/bash -e {0}\n2026-12-04T21:07:01.7429874Z env:\n2026-12-04T21:07:01.7430000Z   LIBGL_ALWAYS_SOFTWARE: true\n2026-12-04T21:07:01.7430148Z   ALSOFT_DRIVERS: null\n2026-12-04T21:07:01.7430346Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:07:01.7430639Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T21:07:01.7430915Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:07:01.7431164Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T21:07:01.7431411Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:07:01.7431636Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:07:01.7431894Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T21:07:01.7432125Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T21:07:01.7432321Z ##[endgroup]\n2026-12-04T21:07:14.8441690Z {\n2026-12-04T21:07:14.8442293Z   \"source_commit\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n2026-12-04T21:07:14.8442695Z   \"stances\": 4,\n2026-12-04T21:07:14.8442915Z   \"original_combos\": 21,\n2026-12-04T21:07:14.8443191Z   \"screenshots\": 29,\n2026-12-04T21:07:14.8443472Z   \"native_focus_earned\": 4.0,\n2026-12-04T21:07:14.8443965Z   \"scope\": \"original native staff client/server acceptance; no Sans provider admission\"\n2026-12-04T21:07:14.8444465Z }\n"
+    },
+    {
+      "name": "artifact_original_upload_identity",
+      "one_based_lines": [
+        1788,
+        1794
+      ],
+      "byte_offset": 245104,
+      "byte_length": 751,
+      "identity": {
+        "size_bytes": 751,
+        "sha256": "243191e5468fb23e512209d6b06e60446418e7a4253683fd4f6ecc1c9942674b",
+        "git_blob": "10d1627af1d8d836a075d0fa0b3b182e2bda8fd9"
+      },
+      "literal": "2026-12-04T21:07:16.1004239Z Uploaded bytes 6878455\n2026-12-04T21:07:16.1487439Z Finished uploading artifact content to blob storage!\n2026-12-04T21:07:16.1488179Z SHA256 digest of uploaded artifact zip is de506e2b2b5cff9527c7667bc773bbbc682e179984311512cc078a1dcda49ce7\n2026-12-04T21:07:16.1489111Z Finalizing artifact upload\n2026-12-04T21:07:16.4937409Z Artifact wukong-native-staff-diagnostics.zip successfully finalized. Artifact ID 15890363000\n2026-12-04T21:07:16.4938365Z Artifact wukong-native-staff-diagnostics has been successfully uploaded! Final size is 6878455 bytes. Artifact ID is 15890363000\n2026-12-04T21:07:16.4943162Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134157/artifacts/15890363000\n"
+    }
+  ],
+  "parsed_native_result": {
+    "schema": 1,
+    "status": "pass",
+    "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tests": [
+      "exactstaffregistryhasnoplayablespells",
+      "nativestancerequestspreservefocusandrejectinvalidinput",
+      "originalnativepacketguardallowsonlymatchingphysicalinput",
+      "originalstaffanimationclipsloadondedicatedserver",
+      "stancehandoffusestheactuallytickednativedecaykey"
+    ],
+    "passed": 5,
+    "report_sha256": "5db44ca807fe42559abd7c689474f007554ee425676c005bb5474846683d1c72",
+    "runtime": {
+      "path": "META-INF/jarjar/wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+      "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1.jar",
+      "mod_id": "wukong",
+      "group": "com.p1nero.wukong",
+      "artifact": "wukong-native-staff",
+      "version": "1.0.0-neoforge-staff-port.1",
+      "source_repository": "https://github.com/genkiproject/WukongCompact",
+      "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+      "sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+      "size": 5685075,
+      "classes": 77,
+      "assets": 284,
+      "repaired_assets": 1,
+      "license": "LGPL-2.1-only",
+      "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+      "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+    },
+    "sources": {
+      "path": "META-INF/sources/wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+      "filename": "wukong-native-staff-1.0.0-neoforge-staff-port.1-sources.jar",
+      "version": "1.0.0-neoforge-staff-port.1",
+      "source_sha": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+      "sha256": "46ffe0678d88361230b7cbcd531573cab7d10e51dc9e984f89440a85ae42f84a",
+      "size": 5651042,
+      "java_sources": 61,
+      "rebuild_files": 11,
+      "provider_sha256": "194d1a39a85d2bed2764ffbc03fd114746bb674a80de2b2dabc3a1b26df35d84",
+      "license_sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+      "asset_provenance_sha256": "f859b6feef3bb8a51527c866406c12b8b1a7484bf6e47bb885197f5106e0c33c"
+    }
+  },
+  "parsed_client_verifier_result": {
+    "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "stances": 4,
+    "original_combos": 21,
+    "screenshots": 29,
+    "native_focus_earned": 4,
+    "scope": "original native staff client/server acceptance; no Sans provider admission"
+  },
+  "artifact_logged_upload": {
+    "id": "15890363000",
+    "name": "wukong-native-staff-diagnostics",
+    "bytes": 6878455,
+    "sha256": "de506e2b2b5cff9527c7667bc773bbbc682e179984311512cc078a1dcda49ce7",
+    "archive_downloaded": false
+  },
+  "limits": [
+    "Original current five-case native result and hosted client verifier are source-specific component facts, not whole21 acceptance.",
+    "Native client verifier summary has no status key; successful step completion is separately evidenced by terminal metadata.",
+    "29 screenshots were required by the hosted verifier; no local decoding or manual image review was performed.",
+    "Full archive/CRC/source closure/image verification remains with root's fixed final21 reader."
+  ]
+}

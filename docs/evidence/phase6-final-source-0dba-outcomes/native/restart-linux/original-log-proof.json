@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "kind": "exact_current_restart_original_log_proof",
+  "lane": "restart-linux",
+  "os": "Linux",
+  "original_log": {
+    "size_bytes": 81446,
+    "sha256": "dadb156cb6626fd79dd3eebe916953a9ec4d2a62688bf1f0cca81c396247bef8",
+    "git_blob": "12d484aa7e73eff18d3110baeebd0cd83cd2d4a2"
+  },
+  "leading_bom_code_unit": 65279,
+  "original_cr_characters": 0,
+  "original_log_readback_verified": true,
+  "actual_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "checkout_binding": "Original checkout and git log lines listed below; head role, distinct from PR merge default.",
+  "excerpts": [
+    {
+      "name": "checkout",
+      "first_line": 135,
+      "last_line": 138,
+      "byte_start": 10791,
+      "byte_end_exclusive": 11109,
+      "literal": "2026-12-04T21:31:12.1749153Z HEAD is now at 0dba9ac fix(phase6): retain original lair actors and defer unavailable ambient spawn probes\n2026-12-04T21:31:12.1806737Z ##[endgroup]\n2026-12-04T21:31:12.1856723Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T21:31:12.1884625Z 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\n",
+      "size_bytes": 318,
+      "sha256": "04c7da22345d6d1d9bfca4c6b26245a38210cc0d10b9e9bd3b009c2f2dd2b2ae",
+      "git_blob": "f9fc84f6eca263750da5c9d17441f80f4ffe17c5"
+    },
+    {
+      "name": "run_command",
+      "first_line": 643,
+      "last_line": 647,
+      "byte_start": 67201,
+      "byte_end_exclusive": 67728,
+      "literal": "2026-12-04T21:34:08.1021478Z ##[group]Run python tools/run_workshop_restart.py --source \"$env:EXACT_SOURCE\" --heap-mib 2048 --output test-results/phase6-workshop-restart\n2026-12-04T21:34:08.1022264Z \u001b[36;1mpython tools/run_workshop_restart.py --source \"$env:EXACT_SOURCE\" --heap-mib 2048 --output test-results/phase6-workshop-restart\u001b[0m\n2026-12-04T21:34:08.1055520Z shell: /usr/bin/pwsh -command \". '{0}'\"\n2026-12-04T21:34:08.1055761Z env:\n2026-12-04T21:34:08.1055995Z   EXACT_SOURCE: 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\n",
+      "size_bytes": 527,
+      "sha256": "dfa1180711d0dc8d0a650765a57843cedc55e31d6b856049f7d1fff257774557",
+      "git_blob": "0922aecf78c1ba4defa7857744d0a0b75c9bc3cc"
+    },
+    {
+      "name": "native_process_cuts",
+      "first_line": 658,
+      "last_line": 676,
+      "byte_start": 68576,
+      "byte_end_exclusive": 70678,
+      "literal": "2026-12-04T21:34:10.7135549Z furnishing_intent: launching original native fixture and abrupt barrier\n2026-12-04T21:34:40.5249120Z furnishing_intent: reopening the same saved native world in a new JVM\n2026-12-04T21:35:15.9946967Z furnishing_intent: protected_incomplete_furnishing; original files, custody and replay guard verified\n2026-12-04T21:35:17.1472433Z fuel_witness: launching original native fixture and abrupt barrier\n2026-12-04T21:35:45.4047242Z fuel_witness: reopening the same saved native world in a new JVM\n2026-12-04T21:36:32.1362095Z fuel_witness: completed_exactly_once; original files, custody and replay guard verified\n2026-12-04T21:36:33.2745793Z staged_witness: launching original native fixture and abrupt barrier\n2026-12-04T21:37:08.4592247Z staged_witness: reopening the same saved native world in a new JVM\n2026-12-04T21:37:58.1842120Z staged_witness: completed_exactly_once; original files, custody and replay guard verified\n2026-12-04T21:37:59.3254205Z collecting_intent: launching original native fixture and abrupt barrier\n2026-12-04T21:38:35.1586310Z collecting_intent: reopening the same saved native world in a new JVM\n2026-12-04T21:39:19.8356376Z collecting_intent: completed_exactly_once; original files, custody and replay guard verified\n2026-12-04T21:39:20.9732107Z capture_witness: launching original native fixture and abrupt barrier\n2026-12-04T21:39:57.6054256Z capture_witness: reopening the same saved native world in a new JVM\n2026-12-04T21:40:42.8116762Z capture_witness: completed_exactly_once; original files, custody and replay guard verified\n2026-12-04T21:40:43.9514350Z released_markers: launching original native fixture and abrupt barrier\n2026-12-04T21:41:23.5913680Z released_markers: reopening the same saved native world in a new JVM\n2026-12-04T21:42:07.5667466Z released_markers: completed_exactly_once; original files, custody and replay guard verified\n2026-12-04T21:42:07.6463448Z Native restart report: /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/workshop-restart/runs/3029920c-0539-43c3-9dcf-b40b12080d82/host-result.json\n",
+      "size_bytes": 2102,
+      "sha256": "ff53735ee29a4c8a8ce2debf8b26d40aa89ef203f26f6844197e7f1781dcca78",
+      "git_blob": "23a378c132f82c2ae193fbace42727bf530bcc9f"
+    },
+    {
+      "name": "strict_command",
+      "first_line": 677,
+      "last_line": 681,
+      "byte_start": 70678,
+      "byte_end_exclusive": 71393,
+      "literal": "2026-12-04T21:42:07.7507377Z ##[group]Run python tools/verify_workshop_restart.py --source \"$env:EXACT_SOURCE\" --require-os 'Linux' --report test-results/phase6-workshop-restart/host-result.json --output test-results/phase6-workshop-restart/verified-provider.json\n2026-12-04T21:42:07.7508686Z \u001b[36;1mpython tools/verify_workshop_restart.py --source \"$env:EXACT_SOURCE\" --require-os 'Linux' --report test-results/phase6-workshop-restart/host-result.json --output test-results/phase6-workshop-restart/verified-provider.json\u001b[0m\n2026-12-04T21:42:07.7541964Z shell: /usr/bin/pwsh -command \". '{0}'\"\n2026-12-04T21:42:07.7542206Z env:\n2026-12-04T21:42:07.7542423Z   EXACT_SOURCE: 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\n",
+      "size_bytes": 715,
+      "sha256": "af093faec81f22c36c84eb7b3f52f4e82785e17b32034434cde3a66d26795f71",
+      "git_blob": "9b805b78ea96e0f9837358e3691d9a6dbb415505"
+    },
+    {
+      "name": "artifact_identity",
+      "first_line": 796,
+      "last_line": 800,
+      "byte_start": 78841,
+      "byte_end_exclusive": 79536,
+      "literal": "2026-12-04T21:42:10.2664372Z SHA256 digest of uploaded artifact zip is e2ae2b3a8e725c80af98822a593f5a2b8f9aa2bd0c9bd964fc9b746fd229b5b2\n2026-12-04T21:42:10.2665329Z Finalizing artifact upload\n2026-12-04T21:42:10.7835263Z Artifact phase6-workshop-restart-Linux-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b.zip successfully finalized. Artifact ID 15893537509\n2026-12-04T21:42:10.7836757Z Artifact phase6-workshop-restart-Linux-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b has been successfully uploaded! Final size is 6104587 bytes. Artifact ID is 15893537509\n2026-12-04T21:42:10.7838762Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134137/artifacts/15893537509\n",
+      "size_bytes": 695,
+      "sha256": "b2a6b6b7960b70dae7c89d9891ac8038468c94398ff17a95837dd31d8924c586",
+      "git_blob": "5cc65f2b1a81bd29baf96936a23ee7e0ba084128"
+    }
+  ],
+  "strict_summary_original_span": {
+    "name": "strict_summary",
+    "first_line": 692,
+    "last_line": 768,
+    "byte_start": 72241,
+    "byte_end_exclusive": 76869,
+    "literal": "2026-12-04T21:42:07.9959105Z {\n2026-12-04T21:42:07.9960739Z   \"schema\": 1,\n2026-12-04T21:42:07.9961190Z   \"status\": \"passed\",\n2026-12-04T21:42:07.9961594Z   \"source\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\n2026-12-04T21:42:07.9962008Z   \"source_mode\": \"exact_committed\",\n2026-12-04T21:42:07.9962321Z   \"cases\": [\n2026-12-04T21:42:07.9962588Z     {\n2026-12-04T21:42:07.9962833Z       \"cut\": \"furnishing_intent\",\n2026-12-04T21:42:07.9963241Z       \"run\": \"c5468ed7-5f7f-4e3d-8981-bfeaf6b60948\",\n2026-12-04T21:42:07.9963657Z       \"outcome\": \"protected_incomplete_furnishing\",\n2026-12-04T21:42:07.9964114Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-04T21:42:07.9964529Z       \"file_store\": \"ext4\",\n2026-12-04T21:42:07.9964835Z       \"production_count\": 0,\n2026-12-04T21:42:07.9965142Z       \"native_resume_ticks\": 400,\n2026-12-04T21:42:07.9965451Z       \"no_replay_ticks\": 400\n2026-12-04T21:42:07.9965721Z     },\n2026-12-04T21:42:07.9965929Z     {\n2026-12-04T21:42:07.9966159Z       \"cut\": \"fuel_witness\",\n2026-12-04T21:42:07.9966477Z       \"run\": \"545a8a62-64f2-4a4c-94e9-d21c5f56c412\",\n2026-12-04T21:42:07.9966859Z       \"outcome\": \"completed_exactly_once\",\n2026-12-04T21:42:07.9967213Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-04T21:42:07.9967475Z       \"file_store\": \"ext4\",\n2026-12-04T21:42:07.9967669Z       \"production_count\": 1,\n2026-12-04T21:42:07.9967870Z       \"native_resume_ticks\": 1726,\n2026-12-04T21:42:07.9968073Z       \"no_replay_ticks\": 300\n2026-12-04T21:42:07.9968253Z     },\n2026-12-04T21:42:07.9968404Z     {\n2026-12-04T21:42:07.9968816Z       \"cut\": \"staged_witness\",\n2026-12-04T21:42:07.9969036Z       \"run\": \"360d0548-64ac-47db-9e9f-4eb4f0f58492\",\n2026-12-04T21:42:07.9969292Z       \"outcome\": \"completed_exactly_once\",\n2026-12-04T21:42:07.9969565Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-04T21:42:07.9969814Z       \"file_store\": \"ext4\",\n2026-12-04T21:42:07.9970018Z       \"production_count\": 1,\n2026-12-04T21:42:07.9970225Z       \"native_resume_ticks\": 1701,\n2026-12-04T21:42:07.9970430Z       \"no_replay_ticks\": 300\n2026-12-04T21:42:07.9970610Z     },\n2026-12-04T21:42:07.9970753Z     {\n2026-12-04T21:42:07.9971155Z       \"cut\": \"collecting_intent\",\n2026-12-04T21:42:07.9971384Z       \"run\": \"2424f888-0547-4022-aaca-c93fcf8832a5\",\n2026-12-04T21:42:07.9971636Z       \"outcome\": \"completed_exactly_once\",\n2026-12-04T21:42:07.9971896Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-04T21:42:07.9972317Z       \"file_store\": \"ext4\",\n2026-12-04T21:42:07.9972513Z       \"production_count\": 1,\n2026-12-04T21:42:07.9972713Z       \"native_resume_ticks\": 1501,\n2026-12-04T21:42:07.9972911Z       \"no_replay_ticks\": 300\n2026-12-04T21:42:07.9973090Z     },\n2026-12-04T21:42:07.9973230Z     {\n2026-12-04T21:42:07.9973450Z       \"cut\": \"capture_witness\",\n2026-12-04T21:42:07.9973668Z       \"run\": \"184164bc-ce07-488d-b444-e39bbe2d5596\",\n2026-12-04T21:42:07.9973918Z       \"outcome\": \"completed_exactly_once\",\n2026-12-04T21:42:07.9974166Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-04T21:42:07.9974418Z       \"file_store\": \"ext4\",\n2026-12-04T21:42:07.9974609Z       \"production_count\": 1,\n2026-12-04T21:42:07.9974818Z       \"native_resume_ticks\": 1701,\n2026-12-04T21:42:07.9975023Z       \"no_replay_ticks\": 300\n2026-12-04T21:42:07.9975200Z     },\n2026-12-04T21:42:07.9975341Z     {\n2026-12-04T21:42:07.9975503Z       \"cut\": \"released_markers\",\n2026-12-04T21:42:07.9975730Z       \"run\": \"9ab96b83-d5ae-4f72-8bb8-0cc73156df74\",\n2026-12-04T21:42:07.9975971Z       \"outcome\": \"completed_exactly_once\",\n2026-12-04T21:42:07.9976229Z       \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n2026-12-04T21:42:07.9976468Z       \"file_store\": \"ext4\",\n2026-12-04T21:42:07.9976652Z       \"production_count\": 1,\n2026-12-04T21:42:07.9976840Z       \"native_resume_ticks\": 1579,\n2026-12-04T21:42:07.9977036Z       \"no_replay_ticks\": 300\n2026-12-04T21:42:07.9977297Z     }\n2026-12-04T21:42:07.9977475Z   ],\n2026-12-04T21:42:07.9977627Z   \"expected\": 6,\n2026-12-04T21:42:07.9977796Z   \"passed\": 6,\n2026-12-04T21:42:07.9977961Z   \"manifest\": {\n2026-12-04T21:42:07.9978253Z     \"sha256\": \"1c660de8c5a88675ea159e5f8200e3e76ccaedd0b31df7b50b3bed87a36013d3\",\n2026-12-04T21:42:07.9978591Z     \"source_files\": 2974,\n2026-12-04T21:42:07.9978793Z     \"compiled_files\": 4815,\n2026-12-04T21:42:07.9978986Z     \"native_jars\": 15\n2026-12-04T21:42:07.9979169Z   },\n2026-12-04T21:42:07.9979530Z   \"scope\": \"Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity\"\n2026-12-04T21:42:07.9979920Z }\n",
+    "size_bytes": 4628,
+    "sha256": "f65406631e84a2500bace786e379286efde1046bc9a517628b2442e94ca0378c",
+    "git_blob": "3b8f27d7abf7cf17d763cd3d5b74ecb0658d49fb"
+  },
+  "strict_summary_timestamp_stripped": {
+    "size_bytes": 2395,
+    "sha256": "8b578c4826fd320db23d104b7aa2912c2c8bfcdb91c3965a2069fbb8102c4d3a",
+    "git_blob": "390af63891eba39d8ea2a0f0f88b84db95505ad1",
+    "literal": "{\n  \"schema\": 1,\n  \"status\": \"passed\",\n  \"source\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\n  \"source_mode\": \"exact_committed\",\n  \"cases\": [\n    {\n      \"cut\": \"furnishing_intent\",\n      \"run\": \"c5468ed7-5f7f-4e3d-8981-bfeaf6b60948\",\n      \"outcome\": \"protected_incomplete_furnishing\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 0,\n      \"native_resume_ticks\": 400,\n      \"no_replay_ticks\": 400\n    },\n    {\n      \"cut\": \"fuel_witness\",\n      \"run\": \"545a8a62-64f2-4a4c-94e9-d21c5f56c412\",\n      \"outcome\": \"completed_exactly_once\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 1,\n      \"native_resume_ticks\": 1726,\n      \"no_replay_ticks\": 300\n    },\n    {\n      \"cut\": \"staged_witness\",\n      \"run\": \"360d0548-64ac-47db-9e9f-4eb4f0f58492\",\n      \"outcome\": \"completed_exactly_once\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 1,\n      \"native_resume_ticks\": 1701,\n      \"no_replay_ticks\": 300\n    },\n    {\n      \"cut\": \"collecting_intent\",\n      \"run\": \"2424f888-0547-4022-aaca-c93fcf8832a5\",\n      \"outcome\": \"completed_exactly_once\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 1,\n      \"native_resume_ticks\": 1501,\n      \"no_replay_ticks\": 300\n    },\n    {\n      \"cut\": \"capture_witness\",\n      \"run\": \"184164bc-ce07-488d-b444-e39bbe2d5596\",\n      \"outcome\": \"completed_exactly_once\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 1,\n      \"native_resume_ticks\": 1701,\n      \"no_replay_ticks\": 300\n    },\n    {\n      \"cut\": \"released_markers\",\n      \"run\": \"9ab96b83-d5ae-4f72-8bb8-0cc73156df74\",\n      \"outcome\": \"completed_exactly_once\",\n      \"provider\": \"sun.nio.fs.LinuxFileSystemProvider\",\n      \"file_store\": \"ext4\",\n      \"production_count\": 1,\n      \"native_resume_ticks\": 1579,\n      \"no_replay_ticks\": 300\n    }\n  ],\n  \"expected\": 6,\n  \"passed\": 6,\n  \"manifest\": {\n    \"sha256\": \"1c660de8c5a88675ea159e5f8200e3e76ccaedd0b31df7b50b3bed87a36013d3\",\n    \"source_files\": 2974,\n    \"compiled_files\": 4815,\n    \"native_jars\": 15\n  },\n  \"scope\": \"Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity\"\n}\n",
+    "parsed": {
+      "schema": 1,
+      "status": "passed",
+      "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "source_mode": "exact_committed",
+      "cases": [
+        {
+          "cut": "furnishing_intent",
+          "run": "c5468ed7-5f7f-4e3d-8981-bfeaf6b60948",
+          "outcome": "protected_incomplete_furnishing",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 0,
+          "native_resume_ticks": 400,
+          "no_replay_ticks": 400
+        },
+        {
+          "cut": "fuel_witness",
+          "run": "545a8a62-64f2-4a4c-94e9-d21c5f56c412",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1726,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "staged_witness",
+          "run": "360d0548-64ac-47db-9e9f-4eb4f0f58492",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "collecting_intent",
+          "run": "2424f888-0547-4022-aaca-c93fcf8832a5",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1501,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "capture_witness",
+          "run": "184164bc-ce07-488d-b444-e39bbe2d5596",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1701,
+          "no_replay_ticks": 300
+        },
+        {
+          "cut": "released_markers",
+          "run": "9ab96b83-d5ae-4f72-8bb8-0cc73156df74",
+          "outcome": "completed_exactly_once",
+          "provider": "sun.nio.fs.LinuxFileSystemProvider",
+          "file_store": "ext4",
+          "production_count": 1,
+          "native_resume_ticks": 1579,
+          "no_replay_ticks": 300
+        }
+      ],
+      "expected": 6,
+      "passed": 6,
+      "manifest": {
+        "sha256": "1c660de8c5a88675ea159e5f8200e3e76ccaedd0b31df7b50b3bed87a36013d3",
+        "source_files": 2974,
+        "compiled_files": 4815,
+        "native_jars": 15
+      },
+      "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+    },
+    "scope": "Derived solely by removing anchored Actions timestamp prefixes from the preserved original stdout span. This is not an independently downloaded verified-provider.json."
+  },
+  "uploaded_artifact": {
+    "id": 15893537509,
+    "bytes": 6104587,
+    "sha256": "e2ae2b3a8e725c80af98822a593f5a2b8f9aa2bd0c9bd964fc9b746fd229b5b2",
+    "name": "phase6-workshop-restart-Linux-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "provenance": "literal original Actions upload output; no new artifact API or ZIP request"
+  },
+  "limits": [
+    "Hosted original script/strict verifier report six-cut recovery on the named provider. This peer has not downloaded or independently parsed/replayed any native.dat, region, level.dat, playerdata, source manifest or compiled archive bytes.",
+    "Manifest counts/hash are original hosted strict output, not new independent source/compiled-byte verification.",
+    "Scope is abrupt-process recovery and native replay protection on the recorded filesystem; not hardware power-loss atomicity or full Phase6 qualification."
+  ]
+}

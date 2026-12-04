@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_client_eye_reader_exact_run_registration",
+  "observed_at_utc": "2026-12-04 21:56:34 UTC",
+  "commit": "9fd5933062b6faa8c12f2b84ccf99db7a485b082",
+  "tree": "d92ee40cf56b4de410df81067d445fff45b892fa",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "launch_intent": "dcb878d8bd17f80c98fc67b9c532073a44f5dbb1",
+  "branch_readback": "16832c41b94b87e6e62e0291406cc9b65020b5d8",
+  "run": {
+    "id": 47433333659,
+    "head_sha": "9fd5933062b6faa8c12f2b84ccf99db7a485b082",
+    "head_branch": "diagnostic/phase6-0dba-client-eye-inspection-20261204",
+    "path": ".github/workflows/phase6-0dba-client-eye-inspection.yml",
+    "event": "push",
+    "run_attempt": 1,
+    "status": "queued",
+    "conclusion": null,
+    "pull_requests": [],
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433333659"
+  },
+  "jobs": [
+    {
+      "id": 145392029623,
+      "name": "inspect-original-failed-client-eye",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47433333659,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "original_artifact": 15890779731,
+  "helper_log_owner": "/root",
+  "helper_original_log_state": "unconsumed until exact terminal observed",
+  "artifact_budget": "single reserved acquisition; no rerun or repeated original request",
+  "native_acceptance_granted": false
+}

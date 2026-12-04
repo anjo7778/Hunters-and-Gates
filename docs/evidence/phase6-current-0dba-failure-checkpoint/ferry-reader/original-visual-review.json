@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "root_visual_inspection_of_recovered_original_failed_ferry_image",
+  "original_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "original_job": 145346175476,
+  "original_artifact": 15891426291,
+  "original_report": "42ac003118ce9f115fddff3c4e94696fe86488ef",
+  "recovery_proof": "8e8f85b70483f6cbcb82f35b5832d3d285e5683f",
+  "failed_png": {
+    "bytes": 43050,
+    "sha256": "e4522e132b93b788da9ae62fea62a2bead9b0272217490c1e27bce5518602150",
+    "git_blob": "059876df338670d962acf25984e5bd6ce4a88060"
+  },
+  "original_capture_diagnostic": {
+    "view": "native gameplay",
+    "filename": "coastal_ferry_leg1_boarded.png",
+    "sha256": "e4522e132b93b788da9ae62fea62a2bead9b0272217490c1e27bce5518602150",
+    "sampled_colors": 29,
+    "world_frame": 2818,
+    "width": 1280,
+    "height": 720
+  },
+  "display_method": "Exact verified PNG data URLs from original base64 frames; no conversion/editing/generated imagery",
+  "visual_observations": [
+    "The failed 1280x720 image is filled almost entirely by close-up blue, navy, brown and gray polygon surfaces. No usable boat, dock or surrounding landscape view is discernible.",
+    "The recovered creation and ticket images display their respective menus legibly; they are separate earlier frames and do not establish world-view readiness at the failed capture."
+  ],
+  "interpretation": "Observed symptom supports an occluded camera/model view. The exact mesh, camera position and collision/transform cause are not identifiable from these pixels alone.",
+  "source_scope": "Original native boarding state and selected model are report/log/source facts, not a boat visually identified in this failed image. The image remains capture_diagnostic and never entered screenshots.",
+  "acceptance_changed": false,
+  "native_acceptance_granted": false,
+  "next": "Trace the exact camera/control path against original report before proposing the smallest correction."
+}

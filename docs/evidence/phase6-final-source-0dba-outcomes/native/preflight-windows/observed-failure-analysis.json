@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "kind": "current_windows_preflight_observed_failure_boundary",
+  "source_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "run_id": 47420134195,
+  "job_id": 145346175975,
+  "attempt_from_registration": 1,
+  "original_log": {
+    "size_bytes": 593687,
+    "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+    "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+  },
+  "literal_source_proof_blob": "afab052985f2deaa85682171bc046c8eb7bb28bf",
+  "terminal": {
+    "status": "completed",
+    "conclusion": "failure",
+    "native_case": "huntersgates:npc_aegis_native_acquisition",
+    "original_message": "Native post-discovery custody completes within its bounded journey",
+    "stage": 5,
+    "npc_phase": 0,
+    "bound_native_ticks": 4000,
+    "elapsed_native_ticks": 4000,
+    "strict_error": "ValueError: Native NPC acquisition did not pass"
+  },
+  "retention_observed": {
+    "event": "original_successful_generation_callback_tail",
+    "held_context": {
+      "same_gate": true,
+      "same_server": true,
+      "same_dungeon": true,
+      "matching_generation_record": true,
+      "same_entrant": true
+    },
+    "original_lair_min": [
+      3944,
+      96,
+      4106
+    ],
+    "original_lair_max": [
+      3974,
+      109,
+      4136
+    ],
+    "selected_chunks": 9,
+    "all_fixture_ticket_count": 9,
+    "original_spawn_observer_count_at_callback": 0,
+    "scope": "Callback receipt precedes native combat. Zero spawn-observer entries at that callback are not a claim that no later original spawn occurred."
+  },
+  "combat_observed": {
+    "native_death_line": 1850,
+    "boss_uuid": "829840ed-d0fc-4c84-8e70-03f7aa2729dc",
+    "boss_health_at_failure": 0,
+    "original_boss_health": 5672.7998046875,
+    "attacks": 109,
+    "hits": 100,
+    "damage": 5672.7996826171875,
+    "altar_strikes": 120,
+    "altar_geometry_unavailable": 0,
+    "original_body": "af08e132-f57a-4df4-a90f-da90c2846578",
+    "original_drop": "45e84e5c-9460-4dfd-bb36-def8c6319545"
+  },
+  "collection_observed": {
+    "native_tick_calls": 200,
+    "uncaptured_calls": 0,
+    "observation_errors": 0,
+    "collection_returns": 0,
+    "collection_true_returns": 0,
+    "first": {
+      "body_tick": 2600,
+      "target_uuid": "db172487-ed0a-42ba-8d5f-155ff8190e80",
+      "target_alive": true,
+      "last_recorded_native_call": "tick.target_alive",
+      "actual_lot_after": false,
+      "fixture_lot_after": false,
+      "body_same_loaded": true,
+      "drop_same_loaded": true
+    },
+    "last": {
+      "body_tick": 6580,
+      "target_uuid": "37853d59-e324-4d42-91aa-bcd849c11a29",
+      "target_alive": true,
+      "last_recorded_native_call": "tick.target_alive",
+      "actual_lot_after": false,
+      "fixture_lot_after": false,
+      "body_same_loaded": true,
+      "drop_same_loaded": true
+    },
+    "scope": "Only the first and last captured maps are retained. Both target UUID values differ from the recorded dead boss and from each other; that arithmetic identifies neither their entity types nor relationships or assignment history. The intervening 198 operand maps are not retained."
+  },
+  "phase0_observed": {
+    "core_pickup_tick": 0,
+    "waits": [
+      {
+        "last": {
+          "homeGameTime": 6682,
+          "raidBodyTick": 6596,
+          "bodyX": 3963.301158450986,
+          "bodyY": 97,
+          "bodyZ": 4128.190187045715,
+          "playerX": 3959.707130168445,
+          "playerY": 97.4375,
+          "playerZ": 4127.129527720272,
+          "originalDropX": 3963.301158450986,
+          "originalDropY": 97,
+          "originalDropZ": 4128.190187045715,
+          "scopedPortalCount": -1,
+          "corePickupTick": 0,
+          "portalQueryEvaluated": false
+        },
+        "observations": 3999,
+        "first": {
+          "homeGameTime": 2684,
+          "raidBodyTick": 2598,
+          "bodyX": 3962.730968583918,
+          "bodyY": 97.9143,
+          "bodyZ": 4127.897885690254,
+          "playerX": 3959.707130168445,
+          "playerY": 97.4375,
+          "playerZ": 4127.129527720272,
+          "originalDropX": 3962.730968583918,
+          "originalDropY": 97.9143,
+          "originalDropZ": 4127.897885690254,
+          "scopedPortalCount": -1,
+          "corePickupTick": 0,
+          "portalQueryEvaluated": false
+        },
+        "branch": "missing_core_lot"
+      },
+      {
+        "last": {},
+        "observations": 0,
+        "first": {},
+        "branch": "empty_scoped_portal_query"
+      },
+      {
+        "last": {},
+        "observations": 0,
+        "first": {},
+        "branch": "bounded_party_movement_pending"
+      }
+    ],
+    "portal_query_scope": "No portal query or post-pickup movement wait was evaluated in these phase0 records."
+  },
+  "later_independent_workshop_checks": {
+    "status": "pass",
+    "release_acceptance": false,
+    "unit_expected": 9,
+    "unit_passed": 9,
+    "native_expected": 55,
+    "native_passed": 55,
+    "missing": [],
+    "unexpected": [],
+    "failed_or_duplicate": [],
+    "provider": {
+      "os_name": "Windows Server 2025",
+      "java_specification": "21",
+      "java_version": "21.0.13.1",
+      "provider": "sun.nio.fs.WindowsFileSystemProvider",
+      "file_store_type": "NTFS",
+      "windows_lock_outcome": "denied_then_recovered",
+      "original_bytes_preserved": true
+    },
+    "scope": "Later 9/9 Windows unit and 55/55 workshop results do not override the separate failed authentic NPC acquisition or its strict failure."
+  },
+  "source_interpretation": [
+    "The exact production NpcAegisEscrow.tick line100 returns before collection when the existing target is alive. First/last captured actual operands reach this refusal with the sole original drop found and existing party/body/owner checks true.",
+    "The exact fixture afterDrops retains the original 4000 comparison and assertion at664–669. Existing lines691–695 clear its target and place the original body at the held drop before waiting for a future production entity tick. This source ordering does not reveal which later native assignment produced the observed targets.",
+    "The failure occurs after original boss combat/death and the early lair-retention callback, so this original does not show recurrence of the prior initial boss identity failure."
+  ],
+  "unobserved": [
+    "Actual target entity type, native role, relationship, pose, and source assignment call are not in the retained baseline collection maps.",
+    "No attribution to a particular helper/minion/other native actor or to the new presence correction is made.",
+    "No artifact report, entity snapshot, world byte, compiled-byte manifest or independent strict replay was acquired here."
+  ],
+  "artifact_metadata_from_original": {
+    "id": 15893564932,
+    "bytes": 306713,
+    "sha256": "093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c",
+    "name": "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "uploaded_files_reported": 11,
+    "provenance": "Original Actions upload log lines3753–3763; no ZIP/API acquisition."
+  },
+  "original_requests": 1,
+  "original_artifact_requests": 0,
+  "source_or_ref_mutations": 0,
+  "qualification_granted": false,
+  "proposed_behavior_fix": null
+}

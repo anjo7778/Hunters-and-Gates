@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "independent_static_ferry_inspector_launch_tree_peer",
+  "status": "clear",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "candidate": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+  "tree": "6d7e53f77ba13c7bd2b0a8fdb4f50ac0665ef095",
+  "ordered_parents": [
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "plan": "793bd892433a9e19a0be18da20f57d6c03fc76a7",
+  "proof_blob": "6e9c68a9e5d4521b43661a922d24901a3ebb456f",
+  "checks": {
+    "fresh_all_API_leaf_tuples": true,
+    "all_parent_and_candidate_directory_hashes": true,
+    "all_planned_tuples_and_directory_hashes": true,
+    "exact_single_parent": true,
+    "zero_prior_file_changes": true,
+    "exact_ready_only_fill": true,
+    "exact_embedded_script": true,
+    "exact_canonical50_preserved": true
+  },
+  "counts": {
+    "candidate_leaves": 7505,
+    "parent_leaves": 7504,
+    "candidate_directories": 941,
+    "parent_directories": 941,
+    "preserved": 7504,
+    "added": 1,
+    "modified": 0,
+    "removed": 0,
+    "parent_workflows": 19,
+    "candidate_workflows": 20,
+    "production_main_leaves": 2654,
+    "canonical_frozen_files": 50
+  },
+  "sole_addition": {
+    "path": ".github/workflows/phase6-0dba-ferry-frame-inspection.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "01c5fb3b0ad2d1b079fbcbe083056ba9f4d6571d"
+  },
+  "ready_spec": "97bf0ec71ed93fefa403112c44594f5191148a2e",
+  "ready_workflow": "01c5fb3b0ad2d1b079fbcbe083056ba9f4d6571d",
+  "unchanged_python": "5d1d36a0711d5244f954888486101a5fad174cc6",
+  "limits": [
+    "Static full-tree/source/fill review only; no original ZIP, job log or runtime was requested.",
+    "Original ferry failure remains failure. This reader grants custody and transport facts only.",
+    "Root owns fresh absent-branch check, launch and one-time original/helper-log custody.",
+    "Current parent has2654 addon/src/main leaves because the reviewed presence helper is already present; every one is preserved."
+  ],
+  "source_qualification": false,
+  "ref_or_launch_action": false
+}

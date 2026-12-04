@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "literal_original_delivery_outcome_proof",
+  "lane": "delivery",
+  "original_log": {
+    "size_bytes": 48698,
+    "sha256": "9035ef460149ceef5feae099910539ebef8299c0e16af112973b2217d7594e58",
+    "git_blob": "c18b9df7490c41d1b48238d36a38032dda08e08b"
+  },
+  "terminal_metadata": "a72a73f0982785bba663f34d0f584248eb1de6a5",
+  "retrieval_receipt": "1b76c5de774511ca2e275e56087483e44ea5a1d2",
+  "source_role": "head_and_base",
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "ranges": [
+    {
+      "first_line": 34,
+      "last_line": 38,
+      "start_byte": 2191,
+      "end_byte_exclusive": 2513,
+      "size_bytes": 322,
+      "sha256": "91fd4538bd196b3272ba224cc92486b2054e7b9bc4e430f3a187699e52811a62",
+      "git_blob": "b6e3d62d80adb9ecdbb7b8be042e2742075b046e",
+      "literal_text": "2026-12-04T20:58:09.2485523Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\r\n2026-12-04T20:58:09.2487010Z with:\r\n2026-12-04T20:58:09.2487484Z   ref: 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n2026-12-04T20:58:09.2488153Z   path: candidate\r\n2026-12-04T20:58:09.2488606Z   persist-credentials: false\r\n"
+    },
+    {
+      "first_line": 160,
+      "last_line": 169,
+      "start_byte": 12608,
+      "end_byte_exclusive": 13250,
+      "size_bytes": 642,
+      "sha256": "b6367f4b3a72252c246f64183aed122faaec7161b6a476e4dd26709301cba465",
+      "git_blob": "9ee55957d34221b2e723c492dced0a9f6ee87067",
+      "literal_text": "2026-12-04T20:58:23.1100236Z \r\n2026-12-04T20:58:23.1100338Z   git switch -\r\n2026-12-04T20:58:23.1100510Z \r\n2026-12-04T20:58:23.1100793Z Turn off this advice by setting config variable advice.detachedHead to false\r\n2026-12-04T20:58:23.1101084Z \r\n2026-12-04T20:58:23.1101429Z HEAD is now at 0dba9ac fix(phase6): retain original lair actors and defer unavailable ambient spawn probes\r\n2026-12-04T20:58:23.1436541Z ##[endgroup]\r\n2026-12-04T20:58:23.1938722Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H\r\n2026-12-04T20:58:23.2317827Z 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n2026-12-04T20:58:23.2369349Z ##[group]Removing auth\r\n"
+    },
+    {
+      "first_line": 300,
+      "last_line": 310,
+      "start_byte": 26226,
+      "end_byte_exclusive": 26888,
+      "size_bytes": 662,
+      "sha256": "a6215a234adb304a45a175ad370e091867669fa94d481e89c9de8616f8dfd063",
+      "git_blob": "fa127afd1287f9ea6fa7ce16a855262962279898",
+      "literal_text": "2026-12-04T20:58:33.1481074Z Or undo this operation with:\r\n2026-12-04T20:58:33.1481280Z \r\n2026-12-04T20:58:33.1481401Z   git switch -\r\n2026-12-04T20:58:33.1481564Z \r\n2026-12-04T20:58:33.1481777Z Turn off this advice by setting config variable advice.detachedHead to false\r\n2026-12-04T20:58:33.1482098Z \r\n2026-12-04T20:58:33.1482281Z HEAD is now at 86bfb68 Merge Phase 6 final source acceptance (#190)\r\n2026-12-04T20:58:33.1649285Z ##[endgroup]\r\n2026-12-04T20:58:33.2064435Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H\r\n2026-12-04T20:58:33.2426925Z 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\r\n2026-12-04T20:58:33.2475333Z ##[group]Removing auth\r\n"
+    },
+    {
+      "first_line": 351,
+      "last_line": 443,
+      "start_byte": 31615,
+      "end_byte_exclusive": 40101,
+      "size_bytes": 8486,
+      "sha256": "4da4e689622f96e0b4646ff688e2991e5691c9785305b5cec77df5340df3f35a",
+      "git_blob": "ed4429003ac9c9b2adeadf3dd3f47d26b7a0cad4",
+      "literal_text": "2026-12-04T20:58:35.6721145Z \u001b[36;1mpython - <<'PY'\u001b[0m\r\n2026-12-04T20:58:35.6721618Z \u001b[36;1mimport os\u001b[0m\r\n2026-12-04T20:58:35.6722038Z \u001b[36;1mimport sys\u001b[0m\r\n2026-12-04T20:58:35.6722529Z \u001b[36;1mimport tempfile\u001b[0m\r\n2026-12-04T20:58:35.6722974Z \u001b[36;1mfrom pathlib import Path\u001b[0m\r\n2026-12-04T20:58:35.6723498Z \u001b[36;1mfrom hashlib import sha256\u001b[0m\r\n2026-12-04T20:58:35.6724020Z \u001b[36;1mold = Path('previous').resolve()\u001b[0m\r\n2026-12-04T20:58:35.6724581Z \u001b[36;1mnew = Path('candidate').resolve()\u001b[0m\r\n2026-12-04T20:58:35.6725143Z \u001b[36;1msys.path.insert(0, str(new / 'tools'))\u001b[0m\r\n2026-12-04T20:58:35.6725665Z \u001b[36;1mimport packlib\u001b[0m\r\n2026-12-04T20:58:35.6726330Z \u001b[36;1mold_commit, new_commit = os.environ['OLD_SHA'], os.environ['NEW_SHA']\u001b[0m\r\n2026-12-04T20:58:35.6727020Z \u001b[36;1mif old_commit == new_commit:\u001b[0m\r\n2026-12-04T20:58:35.6727764Z \u001b[36;1m    raise RuntimeError('Expected distinct base and candidate commits')\u001b[0m\r\n2026-12-04T20:58:35.6728717Z \u001b[36;1mdef require(condition, message):\u001b[0m\r\n2026-12-04T20:58:35.6729240Z \u001b[36;1m    if not condition:\u001b[0m\r\n2026-12-04T20:58:35.6729731Z \u001b[36;1m        raise RuntimeError(message)\u001b[0m\r\n2026-12-04T20:58:35.6730236Z \u001b[36;1mdef checkpoint(name):\u001b[0m\r\n2026-12-04T20:58:35.6731027Z \u001b[36;1m    print('PASS: ' + name, flush=True)\u001b[0m\r\n2026-12-04T20:58:35.6731631Z \u001b[36;1mdef check(definition, commit, root, instance):\u001b[0m\r\n2026-12-04T20:58:35.6732273Z \u001b[36;1m    manifest, lock = packlib.validate(definition)\u001b[0m\r\n2026-12-04T20:58:35.6733152Z \u001b[36;1m    record = packlib.verify_installed(root, instance=instance)\u001b[0m\r\n2026-12-04T20:58:35.6734045Z \u001b[36;1m    mods = {m['filename']: m for m in packlib.all_mods(lock) if m['side'] != 'server'}\u001b[0m\r\n2026-12-04T20:58:35.6734933Z \u001b[36;1m    require(record['commit'] == commit, 'Wrong installed commit')\u001b[0m\r\n2026-12-04T20:58:35.6735741Z \u001b[36;1m    require(record['version'] == manifest['version'], 'Wrong installed pack version')\u001b[0m\r\n2026-12-04T20:58:35.6736738Z \u001b[36;1m    require(record.get('first_party', []) == [m for m in lock.get('first_party', []) if m['side'] != 'server'],\u001b[0m\r\n2026-12-04T20:58:35.6737473Z \u001b[36;1m            'Wrong installed first-party pin')\u001b[0m\r\n2026-12-04T20:58:35.6738482Z \u001b[36;1m    require(record.get('external_runtime', []) == [m for m in lock.get('external_runtime', []) if m['side'] != 'server'],\u001b[0m\r\n2026-12-04T20:58:35.6739208Z \u001b[36;1m            'Wrong installed external runtime pins or transformation provenance')\u001b[0m\r\n2026-12-04T20:58:35.6739789Z \u001b[36;1m    folder = instance / '.minecraft' / 'mods'\u001b[0m\r\n2026-12-04T20:58:35.6740476Z \u001b[36;1m    require({p.name for p in folder.glob('*.jar')} == set(mods), 'Wrong installed JAR set')\u001b[0m\r\n2026-12-04T20:58:35.6741004Z \u001b[36;1m    for name, mod in mods.items():\u001b[0m\r\n2026-12-04T20:58:35.6741366Z \u001b[36;1m        p = folder / name\u001b[0m\r\n2026-12-04T20:58:35.6741889Z \u001b[36;1m        require(p.stat().st_size == mod['size'] and packlib.file_hash(p) == mod['sha256'],\u001b[0m\r\n2026-12-04T20:58:35.6742407Z \u001b[36;1m                'Wrong installed JAR bytes: ' + name)\u001b[0m\r\n2026-12-04T20:58:35.6742873Z \u001b[36;1m    require(not (root / 'pending.json').exists(), 'Unfinished transaction')\u001b[0m\r\n2026-12-04T20:58:35.6743357Z \u001b[36;1m    return record\u001b[0m\r\n2026-12-04T20:58:35.6743808Z \u001b[36;1m# A real Windows runner, fresh cache, and published artifacts; no mocks\u001b[0m\r\n2026-12-04T20:58:35.6744351Z \u001b[36;1m# and no existing Minecraft installations or launcher accounts.\u001b[0m\r\n2026-12-04T20:58:35.6744893Z \u001b[36;1mwith tempfile.TemporaryDirectory(prefix='hg-delivery-') as temp:\u001b[0m\r\n2026-12-04T20:58:35.6745465Z \u001b[36;1m    # Windows may return an 8.3 temp alias. Match Studio's canonical\u001b[0m\r\n2026-12-04T20:58:35.6746009Z \u001b[36;1m    # approved-root contract instead of weakening its redirect guard.\u001b[0m\r\n2026-12-04T20:58:35.6746464Z \u001b[36;1m    work = Path(temp).resolve()\u001b[0m\r\n2026-12-04T20:58:35.6746893Z \u001b[36;1m    root = work / 'studio' / 'modpacks' / 'hunters-and-gates'\u001b[0m\r\n2026-12-04T20:58:35.6748837Z \u001b[36;1m    instance = work / 'prism' / 'instances' / 'MTS-Hunters-and-Gates'\u001b[0m\r\n2026-12-04T20:58:35.6749357Z \u001b[36;1m    packlib.sync(root, old, old_commit, instance=instance)\u001b[0m\r\n2026-12-04T20:58:35.6749868Z \u001b[36;1m    check(old, old_commit, root, instance)\u001b[0m\r\n2026-12-04T20:58:35.6750314Z \u001b[36;1m    checkpoint('Install exact previous published pack')\u001b[0m\r\n2026-12-04T20:58:35.6750741Z \u001b[36;1m    game = instance / '.minecraft'\u001b[0m\r\n2026-12-04T20:58:35.6751098Z \u001b[36;1m    preserved = {\u001b[0m\r\n2026-12-04T20:58:35.6751519Z \u001b[36;1m        game / 'saves' / 'DeliverySmoke' / 'level.dat': b'disposable world marker',\u001b[0m\r\n2026-12-04T20:58:35.6752081Z \u001b[36;1m        game / 'options.txt': b'key_key.attack:key.mouse.left\\n',\u001b[0m\r\n2026-12-04T20:58:35.6752612Z \u001b[36;1m        game / 'config' / 'neoforge-client.toml': b'# simulated runtime rewrite\\n',\u001b[0m\r\n2026-12-04T20:58:35.6753231Z \u001b[36;1m        instance.parent / 'MTS-SAO' / 'instance.cfg': b'other instance marker',\u001b[0m\r\n2026-12-04T20:58:35.6753668Z \u001b[36;1m    }\u001b[0m\r\n2026-12-04T20:58:35.6753964Z \u001b[36;1m    for path, data in preserved.items():\u001b[0m\r\n2026-12-04T20:58:35.6754410Z \u001b[36;1m        path.parent.mkdir(parents=True, exist_ok=True)\u001b[0m\r\n2026-12-04T20:58:35.6754809Z \u001b[36;1m        path.write_bytes(data)\u001b[0m\r\n2026-12-04T20:58:35.6755145Z \u001b[36;1m    def check_preserved():\u001b[0m\r\n2026-12-04T20:58:35.6755977Z \u001b[36;1m        for path, data in preserved.items():\u001b[0m\r\n2026-12-04T20:58:35.6756470Z \u001b[36;1m            require(path.read_bytes() == data, 'Unmanaged data changed: ' + path.name)\u001b[0m\r\n2026-12-04T20:58:35.6757055Z \u001b[36;1m    packlib.sync(root, new, new_commit, instance=instance)\u001b[0m\r\n2026-12-04T20:58:35.6757506Z \u001b[36;1m    record = check(new, new_commit, root, instance)\u001b[0m\r\n2026-12-04T20:58:35.6758216Z \u001b[36;1m    check_preserved()\u001b[0m\r\n2026-12-04T20:58:35.6758832Z \u001b[36;1m    checkpoint('Update to exact candidate; preserve world, controls, runtime settings and other instance')\u001b[0m\r\n2026-12-04T20:58:35.6759427Z \u001b[36;1m    packlib.rollback(root, instance=instance)\u001b[0m\r\n2026-12-04T20:58:35.6759856Z \u001b[36;1m    check(old, old_commit, root, instance)\u001b[0m\r\n2026-12-04T20:58:35.6760234Z \u001b[36;1m    check_preserved()\u001b[0m\r\n2026-12-04T20:58:35.6760698Z \u001b[36;1m    checkpoint('Rollback restores previous published JARs and ownership')\u001b[0m\r\n2026-12-04T20:58:35.6761270Z \u001b[36;1m    packlib.sync(root, new, new_commit, instance=instance)\u001b[0m\r\n2026-12-04T20:58:35.6761718Z \u001b[36;1m    record = check(new, new_commit, root, instance)\u001b[0m\r\n2026-12-04T20:58:35.6762098Z \u001b[36;1m    check_preserved()\u001b[0m\r\n2026-12-04T20:58:35.6762454Z \u001b[36;1m    checkpoint('Resync candidate after rollback')\u001b[0m\r\n2026-12-04T20:58:35.6762827Z \u001b[36;1m    pins = record.get('first_party', [])\u001b[0m\r\n2026-12-04T20:58:35.6763321Z \u001b[36;1m    require(len(pins) == 1, 'Expected exactly one installed Hunters & Gates addon')\u001b[0m\r\n2026-12-04T20:58:35.6763849Z \u001b[36;1m    addon = game / 'mods' / pins[0]['filename']\u001b[0m\r\n2026-12-04T20:58:35.6764261Z \u001b[36;1m    addon.unlink()\u001b[0m\r\n2026-12-04T20:58:35.6764560Z \u001b[36;1m    try:\u001b[0m\r\n2026-12-04T20:58:35.6764895Z \u001b[36;1m        packlib.verify_installed(root, instance=instance)\u001b[0m\r\n2026-12-04T20:58:35.6765334Z \u001b[36;1m    except packlib.PackError as error:\u001b[0m\r\n2026-12-04T20:58:35.6765855Z \u001b[36;1m        require('missing or changed' in str(error), 'Unexpected verification failure: ' + str(error))\u001b[0m\r\n2026-12-04T20:58:35.6766338Z \u001b[36;1m    else:\u001b[0m\r\n2026-12-04T20:58:35.6766780Z \u001b[36;1m        raise RuntimeError('Missing addon did not block verification')\u001b[0m\r\n2026-12-04T20:58:35.6767251Z \u001b[36;1m    packlib.sync(root, new, new_commit, instance=instance)\u001b[0m\r\n2026-12-04T20:58:35.6767691Z \u001b[36;1m    check(new, new_commit, root, instance)\u001b[0m\r\n2026-12-04T20:58:35.6768107Z \u001b[36;1m    check_preserved()\u001b[0m\r\n2026-12-04T20:58:35.6768525Z \u001b[36;1m    checkpoint('Missing addon blocks launch verification and is repaired')\u001b[0m\r\n2026-12-04T20:58:35.6769046Z \u001b[36;1mfrom hashlib import sha1\u001b[0m\r\n2026-12-04T20:58:35.6769424Z \u001b[36;1mfor name in ('packlib.py', 'patch_automobility.py'):\u001b[0m\r\n2026-12-04T20:58:35.6770389Z \u001b[36;1m    library = (new / 'tools' / name).read_bytes()\u001b[0m\r\n2026-12-04T20:58:35.6770852Z \u001b[36;1m    blob = b'blob ' + str(len(library)).encode() + b'\\0' + library\u001b[0m\r\n2026-12-04T20:58:35.6771318Z \u001b[36;1m    print(name + ' git blob: ' + sha1(blob).hexdigest())\u001b[0m\r\n2026-12-04T20:58:35.6771803Z \u001b[36;1m    print(name + ' SHA-256: ' + sha256(library).hexdigest())\u001b[0m\r\n2026-12-04T20:58:35.6772197Z \u001b[36;1mPY\u001b[0m\r\n"
+    },
+    {
+      "first_line": 451,
+      "last_line": 462,
+      "start_byte": 40735,
+      "end_byte_exclusive": 41830,
+      "size_bytes": 1095,
+      "sha256": "e976755c1ed6b0d837315df46f836cd69740e9940f86213a1556f9d5f7c24d45",
+      "git_blob": "96bc7ef2c872c70afe82a1107e37ce77b7a03b34",
+      "literal_text": "2026-12-04T20:58:35.6797142Z   OLD_SHA: 86bfb6838065cc5703cf5fb989d1bc70b76e7c15\r\n2026-12-04T20:58:35.6797557Z   NEW_SHA: 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n2026-12-04T20:58:35.6797924Z ##[endgroup]\r\n2026-12-04T20:58:47.7940697Z PASS: Install exact previous published pack\r\n2026-12-04T20:58:53.4635724Z PASS: Update to exact candidate; preserve world, controls, runtime settings and other instance\r\n2026-12-04T20:58:58.9455516Z PASS: Rollback restores previous published JARs and ownership\r\n2026-12-04T20:59:04.3501390Z PASS: Resync candidate after rollback\r\n2026-12-04T20:59:09.8312351Z PASS: Missing addon blocks launch verification and is repaired\r\n2026-12-04T20:59:09.9667135Z packlib.py git blob: 30975695503c6c91a8e39ff98be6fd88c225478c\r\n2026-12-04T20:59:09.9667963Z packlib.py SHA-256: d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56\r\n2026-12-04T20:59:09.9668552Z patch_automobility.py git blob: f27c0d6c30d84d1767613b17f83eeb331c5e3f44\r\n2026-12-04T20:59:09.9669221Z patch_automobility.py SHA-256: 0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b\r\n"
+    }
+  ],
+  "observed": {
+    "terminal": "success",
+    "hosted_delivery_checkpoints": 5,
+    "checkpoints": [
+      "Install exact previous published pack",
+      "Update to exact candidate; preserve world, controls, runtime settings and other instance",
+      "Rollback restores previous published JARs and ownership",
+      "Resync candidate after rollback",
+      "Missing addon blocks launch verification and is repaired"
+    ],
+    "packlib_git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c",
+    "patch_automobility_git_blob": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44"
+  },
+  "head_locked_first_party": {
+    "source_path": "pack.lock.json",
+    "identity": {
+      "size_bytes": 5864,
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+    },
+    "exact_current_head_tree_leaf_verified": true,
+    "entries": [
+      {
+        "name": "Hunters & Gates powers",
+        "repository": "anjo7778/Hunters-and-Gates",
+        "modId": "huntersgates",
+        "version": "0.6.0-alpha.1",
+        "tag": "huntersgates-v0.6.0-alpha.1",
+        "filename": "huntersgates-0.6.0-alpha.1.jar",
+        "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.6.0-alpha.1/huntersgates-0.6.0-alpha.1.jar",
+        "size": 16887087,
+        "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+        "side": "both"
+      }
+    ]
+  },
+  "limits": [
+    "These are the authored hosted Windows pack-library file-management checks; they do not establish newly launched native gameplay.",
+    "The exact current head lock still selects public 0.6.0-alpha.1 JAR bytes. This successful delivery smoke is not future alpha.2 publication, public-asset equality or release activation.",
+    "No original ZIP, local replay, native execution or public release action was performed by this analysis."
+  ]
+}

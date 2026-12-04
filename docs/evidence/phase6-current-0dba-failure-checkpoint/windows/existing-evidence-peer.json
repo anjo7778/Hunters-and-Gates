@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "independent_existing_windows_target_evidence_review",
+  "reviewer": "phase6_ci_audit",
+  "status": "structured_target_identity_insufficient_remaining_original_file_log_uninspected",
+  "source_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "original_log": {
+    "size_bytes": 593687,
+    "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+    "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+  },
+  "coverage_proof": {
+    "size_bytes": 48049,
+    "sha256": "ac8a30378da39485e3287cda2d6cf72de44d4095a48429e5989326773c373ae5",
+    "git_blob": "cdd05988fd21e7a9c32f9d842587adc66fb56d32"
+  },
+  "reviewed_at": {
+    "current_time": "2026-12-04 22:03:01 UTC"
+  },
+  "findings": [
+    "The saved original log hashes exactly to baa2db980b2b9b0f0b515776d1e152215b8b3b7c. Nine original lair chunks were retained, original boss 829840ed-d0fc-4c84-8e70-03f7aa2729dc died, and the original phase0 post-discovery guard failed at 4,000 native ticks.",
+    "The collection payload records 200 native escrow tick invocations, zero observed collectCore returns and zero true collection returns, with no uncaptured calls or observation errors. It does not record 200 collectCore calls returning false. The first and last saved tick rows reached actual target_alive=true and returned normally without a commerce lot.",
+    "First target db172487-ed0a-42ba-8d5f-155ff8190e80 and last target 37853d59-e324-4d42-91aa-bcd849c11a29 each occur exactly once in the full saved console log. Neither is the recorded dead boss UUID; no entity type or relationship follows from that difference.",
+    "Current helper3930 records only the returned target UUID. It preserves first/last maps among captured calls, not a complete intermediate target history. No target registry type, Java class, pose, held-party/helper relationship, target setter caller or assignment ordering is emitted.",
+    "The Windows collector deliberately retains nine bounded receipt paths plus diagnostics.json and a scrubbed latest.log tail. The upload path excludes raw entity/region worlds. No structured target entity snapshot or target UUID-to-type mapping is included.",
+    "Actual afterPhase0 never reaches later funded/restored escrow, acquired-inventory or success-evidence writes. The strict NPC verifier refuses failed native XML before copying its success receipts. Other root artifact reports describe workshop/provider tests, not the failed NPC target.",
+    "The original upload reports 11 files, 306,713 bytes and artifact15893564932 with SHA256093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c. This is upload evidence, not an independently inspected member manifest."
+  ],
+  "remaining_existing_evidence": {
+    "artifact_id": 15893564932,
+    "artifact_downloaded_by_this_review": false,
+    "most_relevant_paths": [
+      "npc-aegis-acquisition/latest.scrubbed.log",
+      "npc-aegis-acquisition/diagnostics.json",
+      "npc-aegis-acquisition/native.xml",
+      "npc-aegis-acquisition/source-manifest.json"
+    ],
+    "why_not_declared_irrelevant": "The file-appender log can in principle contain incidental records not present in the saved console. The existing source does not prove its remaining content irrelevant, so one fixed read-only archive inspection can close that gap without native execution.",
+    "bounded_log_semantics": "At most the last 2 MiB, lines longer than1,024 characters replaced by explicit omissions, compatibility scrub applied; exact retained/omitted counts come from diagnostics.json and are not yet known."
+  },
+  "missing_if_archive_has_no_additional_identity": [
+    "Registry entity type or concrete target class bound to each actual getTarget/isAlive observation.",
+    "Whether the held target is a recorded entrant/helper/other raid actor, native dungeon mob, summoned object or unrelated body; UUID differences alone establish none of these roles.",
+    "Target pose/dimension/lifecycle and actual relationship or caller facts sufficient to distinguish legitimate active combat from an erroneous assignment.",
+    "The actual setTarget caller/arguments/order between the existing fixture's phase0 clear and the native collection gate; no assignment origin is currently observed."
+  ],
+  "scope": {
+    "new_original_endpoint_calls": 0,
+    "zip_requests": 0,
+    "native_or_JVM_execution": false,
+    "source_changes": false,
+    "refs_changed": false,
+    "new_observer_drafted": false,
+    "deadline_or_authority_changes": false,
+    "source_qualified": false
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "current_0dba_staff_original_log_retrieval_receipt",
+  "owner": "/root/merge_native_systems",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "staff",
+  "run_id": "47420134157",
+  "job_id": "145346176022",
+  "attempt": 1,
+  "job_conclusion": "success",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "terminal_metadata_blob": "5c98fb6d7a5e83f90a36e8b2c962b41a536045d5",
+  "metadata_limit": "Fresh available connector summaries confirm completed success and run membership. They omit full attempt/head fields; initial exact registration plus actual original checkout literals bind those facts. Root/final21 reader independently checks full exact metadata. Refused generic Actions metadata capability was not worked around.",
+  "intent_blob": "ed201c1d91f1d396e6db3bd2c3e6a941d9ea13c6",
+  "consumed_before_fetch_ledger": "a56500e16ff923dd929760362f8fa05ec60e4bee",
+  "original_log_requests": 1,
+  "request_consumed": true,
+  "retrieval_state": "present",
+  "response_field": "structuredContent.content",
+  "original_log": {
+    "size_bytes": 248931,
+    "sha256": "f38716c73962ce1ae808fb364cbc85e3e4715ecbb3a8cca327fa5d291f77939c",
+    "git_blob": "d596c3d51b40b84991f34c5f49ebb074bdcc5fb1"
+  },
+  "leading_bom_codepoint": 65279,
+  "full_original_saved_before_analysis": true,
+  "exact_git_readback_verified": true,
+  "readback_identity": {
+    "size_bytes": 248931,
+    "sha256": "f38716c73962ce1ae808fb364cbc85e3e4715ecbb3a8cca327fa5d291f77939c",
+    "git_blob": "d596c3d51b40b84991f34c5f49ebb074bdcc5fb1"
+  },
+  "receipt_prepared_at": "2026-12-04 21:12:07 UTC",
+  "literal_evidence_blob": "cfe929b5a1e1941df3d2a500d9f7cebaa8b730f3",
+  "observed_native_cases_passed": 5,
+  "hosted_client_verifier": {
+    "completed_successfully": true,
+    "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "stances": 4,
+    "original_combos": 21,
+    "screenshots": 29,
+    "native_focus_earned": 4,
+    "scope": "original native staff client/server acceptance; no Sans provider admission"
+  },
+  "artifact_requests": 0,
+  "local_runtime_execution": false,
+  "manual_visual_acceptance": false,
+  "full21_acceptance": false
+}

@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_ferry_inspector_tree_and_fill_proof",
+  "result": {
+    "counts": {
+      "candidate_leaves": 7505,
+      "parent_leaves": 7504,
+      "candidate_directories": 941,
+      "parent_directories": 941,
+      "preserved": 7504,
+      "added": 1,
+      "modified": 0,
+      "removed": 0,
+      "parent_workflows": 19,
+      "candidate_workflows": 20,
+      "production_main_leaves": 2654,
+      "canonical_frozen_files": 50
+    },
+    "added": [
+      {
+        "path": ".github/workflows/phase6-0dba-ferry-frame-inspection.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01c5fb3b0ad2d1b079fbcbe083056ba9f4d6571d"
+      }
+    ],
+    "commit": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+    "tree": "6d7e53f77ba13c7bd2b0a8fdb4f50ac0665ef095",
+    "parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "parent_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "tested_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "checks": {
+      "fresh_all_API_leaf_tuples": true,
+      "all_parent_and_candidate_directory_hashes": true,
+      "all_planned_tuples_and_directory_hashes": true,
+      "exact_single_parent": true,
+      "zero_prior_file_changes": true,
+      "exact_ready_only_fill": true,
+      "exact_embedded_script": true,
+      "exact_canonical50_preserved": true
+    },
+    "roots": {
+      "candidate": "6d7e53f77ba13c7bd2b0a8fdb4f50ac0665ef095",
+      "parent": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+    }
+  },
+  "inputs": {
+    "plan": {
+      "size_bytes": 1408172,
+      "sha256": "9809910df186e43c695626dafea371fa5d856b3344c4ea036023c2769cf41ac5",
+      "git_blob": "793bd892433a9e19a0be18da20f57d6c03fc76a7"
+    },
+    "candidate_commit": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+    "parent_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tested_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "fresh_API_response_text_identities": {
+      "candidate-commit": {
+        "size_bytes": 1223,
+        "sha256": "96c75c5ce7a7d7f6e089b38253e8ff2fa4ef7340f522dd92ec2ddb72015e47dc",
+        "git_blob": "82214898a09df1d0a921e560cedbd73143888b24"
+      },
+      "parent-commit": {
+        "size_bytes": 1242,
+        "sha256": "8e77a3ed08bdaee897e3a2b383782da14402f4cc4dcc0af2015060ea80af388b",
+        "git_blob": "d0df0b4f34a8474d3bfc7acfd53ff9675bb1f352"
+      },
+      "tested-merge": {
+        "size_bytes": 2703,
+        "sha256": "2d7fa5fe71b6f4520577153f81cd0c1dc361ee899cd9ec0e3d526cb3350bcd48",
+        "git_blob": "3f4f184e7a48388f69dc724d9ff208c42cfe9a7c"
+      },
+      "candidate-tree": {
+        "size_bytes": 2421144,
+        "sha256": "847edea2521841acf21fe3d19cbc5853285717811e9fbad0e9594943429856e4",
+        "git_blob": "2d5e2196da63b755410c315ff566d57752f90047"
+      },
+      "parent-tree": {
+        "size_bytes": 2420869,
+        "sha256": "d498cf33906f365dddd93fee26e6d70a58dcabe6fa6459c5aa8db95d16612260",
+        "git_blob": "3367debe8cc025687e0a00c3f1241e9a69648178"
+      }
+    },
+    "ready_spec": {
+      "size_bytes": 1546,
+      "sha256": "a50b280828a950776dd9160aff456b90f917f1a81e870a59b07967a6ea0cc024",
+      "git_blob": "97bf0ec71ed93fefa403112c44594f5191148a2e"
+    },
+    "ready_workflow": {
+      "size_bytes": 32015,
+      "sha256": "82680ca534beb95e53d6203a0e49d2fb57ccbf06efad779fd508db0a1965c2d8",
+      "git_blob": "01c5fb3b0ad2d1b079fbcbe083056ba9f4d6571d"
+    },
+    "reviewed_unfilled_spec": {
+      "size_bytes": 1547,
+      "sha256": "1960193815c71e73b8d73debc03443cb12697e259a765849e27b6c85c8b1f2c1",
+      "git_blob": "f88bbc823b9049bd9266dc0bac0c33373d7b74f4"
+    },
+    "reviewed_unfilled_workflow": {
+      "size_bytes": 32016,
+      "sha256": "29d6895c0cd8fdb9d8ef4a8800a9d16ccec7650503ac6b29ee116e41dd868db4",
+      "git_blob": "9b44be9d0c19df4b2afbf38813fdd63df7f6f675"
+    },
+    "unchanged_python": {
+      "size_bytes": 24366,
+      "sha256": "24201504007c2882490143cd817a657ce25ca6e54a4bc1f82fad4433f446a110",
+      "git_blob": "5d1d36a0711d5244f954888486101a5fad174cc6"
+    }
+  },
+  "method": "Fresh complete nontruncated recursive parent/candidate tree reads; exact sorted all-leaf tuple equality to plan; reconstruction of every Git subtree and root with pinned28038 helper; every actual API directory SHA compared; ordered candidate/test-merge parents checked; exact single ready substitution forward/reverse in workflow/spec and complete embedded Python compared.",
+  "API_response_identity_scope": "Computed identities of exactly read JSON responses; underlying commits/trees are immutable Git sources. This proof does not claim the response identities were separately uploaded.",
+  "no_original_endpoints": true,
+  "no_tests_native_or_JVM": true,
+  "no_refs_launch_or_source_mutation": true
+}

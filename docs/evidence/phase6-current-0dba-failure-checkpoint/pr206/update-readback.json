@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "pr206_three_failure_status_exact_readback",
+  "intent": "1f69f2b92f3d59c7a9513d10716311f2dca27b87",
+  "body": {
+    "size_bytes": 18570,
+    "sha256": "c1fcc89fbe7ac978f03e5d33011822465a25d1bac5233bda8099488d191270ae",
+    "git_blob": "7a0c5d24d80ae941b0f8c275dc912756ee713732"
+  },
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "readback_exact": true,
+  "original_history_tail_preserved": true,
+  "observed_at_utc": "2026-12-04 21:57:24 UTC"
+}

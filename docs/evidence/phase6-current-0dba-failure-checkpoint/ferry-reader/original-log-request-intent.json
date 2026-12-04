@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "single_original_ferry_reader_log_request_intent",
+  "owner": "/root",
+  "run_id": 47430315403,
+  "job_id": 145381558117,
+  "attempt": 1,
+  "head": "bd5703145ac7c626f18e6e29ec640fcb55da6fae",
+  "terminal_metadata": "37afa98bc8e051197a754b51f3f7403f51ab961e",
+  "registration": "f7bef3f1311b17f26b090978eca47abf16f1ebf7",
+  "request_budget": 1,
+  "consumed_before_call": true,
+  "no_retry_or_alternate_original_endpoint": true,
+  "save_exact_decoded_text_and_bom_before_analysis": true
+}

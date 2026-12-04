@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "once_only_terminal_original_log_custody",
+  "owner": "/root/phase6_ci_audit",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "city-order-3",
+  "run_id": 47420134157,
+  "run_attempt": 1,
+  "job_id": 145346175875,
+  "job_conclusion": "success",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "expected_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "terminal_metadata_blob": "e520ebcaef5aa37c3188a06e4231635113c3a823",
+  "intent_blob": "93038aca812a56aa4e61b3479650ab116f4df066",
+  "state": "present",
+  "original_request_count": 1,
+  "endpoint_consumed": true,
+  "retry_allowed": false,
+  "alternate_endpoint_used": false,
+  "original_artifact_downloads": 0,
+  "raw_string_field": "structuredContent.content",
+  "original_log": {
+    "git_blob": "a0fbe95e79621e59b5cc99cf8f7f59c167b3121c",
+    "bytes": 748135,
+    "sha256": "57aa2876320b0a1c1fbc1c3a8fc5668328a61f14b1b168de6c4f871adcbe1a5e"
+  },
+  "complete_decoded_text_saved_before_analysis": true,
+  "string_transformations_before_upload": "none",
+  "leading_BOM_present": true,
+  "all_BOMs_and_line_endings_preserved": true,
+  "Git_upload_SHA_matches_independent_hash": true,
+  "exact_decoded_Git_readback_equal": true,
+  "recorded_at": {
+    "current_time": "2026-12-04 21:43:16 UTC"
+  },
+  "scope": "Hosted terminal outcome and original-log custody only; actual checkout/output interpretation follows from saved bytes. No ZIP or independent strict replay."
+}

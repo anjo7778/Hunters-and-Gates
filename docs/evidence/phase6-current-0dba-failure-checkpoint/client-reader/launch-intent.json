@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_client_eye_reader_launch_and_once_only_custody_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-0dba-client-eye-inspection-20261204",
+  "branch_absence_observed_at_utc": "2026-12-04 21:55:52 UTC",
+  "expected_branch_state": "absent; atomic create only",
+  "commit": "9fd5933062b6faa8c12f2b84ccf99db7a485b082",
+  "tree": "d92ee40cf56b4de410df81067d445fff45b892fa",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "original_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "complete_plan": "4264b8407ad21cc275db5eb2fc22e07c04167357",
+  "root_tree_proof": "d50369767a37c01ac55aec612682a8eeba0e1b54",
+  "root_fill_review": "f74069b8eee398ca701aafb4f7134040dac1f299",
+  "independent_peer": "cc691ddafe056b48a32cf6704a4cff3d19811a5a",
+  "independent_peer_proof": "52e4f63ad9eb3028b42a77b5a8531bd2d6810262",
+  "reader_peer": "1f21169e3aff3fcbb6cdfb0db9d5e791513da2a6",
+  "decoder_peer": "1289f5597c099fc181f9af532df2993fb867db83",
+  "decoder": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd",
+  "ready_spec": "7c44ee890df7f37e66666043185a0930474e6f09",
+  "ready_workflow": "4d694bf83428f37c00bfcedebf3f8af7a54ca85e",
+  "original_artifact": {
+    "id": 15890779731,
+    "bytes": 95000148,
+    "sha256": "a3ed2d1b7a955a78aa355e4c9742e5fb1f1d01ff7e20951c03420f15f1934be9",
+    "single_acquisition_budget": "committed exclusively to this helper launch; no second original acquisition or helper rerun"
+  },
+  "helper_original_log_owner": "/root; one terminal original request only",
+  "current_source_qualification": "failed; diagnostic custody cannot qualify it",
+  "final21_policy": "Full21 on0dba is permanently retired; future final21 must bind a later corrected source",
+  "ref_scope": "New isolated diagnostic branch; integration/main/release untouched",
+  "native_acceptance_granted": false
+}

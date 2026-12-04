@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_client_eye_inspector_author_review",
+  "state": "unlaunched_ready_false",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "script": {
+    "size_bytes": 27035,
+    "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+    "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+  },
+  "workflow": {
+    "size_bytes": 34962,
+    "sha256": "b7a96d3b1f2473991c5b63e6a7451ceb0801622428ab1112efd635634d17ad21",
+    "git_blob": "7e005cf8a1150b66237621c0684d0b9e4cb175da"
+  },
+  "spec": {
+    "size_bytes": 1481,
+    "sha256": "49f2b10ef679dc981586b596d9594d30094e03eca8bbd80b3b44ba3592be5d93",
+    "git_blob": "7a5d00b99d1ac04ff422ca3ccbe6312e04ddc460"
+  },
+  "decoder": {
+    "size_bytes": 25271,
+    "sha256": "fd3ddafbf6211389979ea56fbbe998e63de5bb4609ba294105c6d5e9117090e1",
+    "git_blob": "0c8f33b4c38537c0c904e3811b7e9b237ed9f0dd"
+  },
+  "proposed_workflow_path": ".github/workflows/phase6-0dba-client-eye-inspection.yml",
+  "proposed_branch": "diagnostic/phase6-0dba-client-eye-inspection-20261204",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "tested_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "tested_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "fixed_original": {
+    "run": 47420134157,
+    "attempt": 1,
+    "job": 145346175787,
+    "conclusion": "failure",
+    "artifact": 15890779731,
+    "bytes": 95000148,
+    "sha256": "a3ed2d1b7a955a78aa355e4c9742e5fb1f1d01ff7e20951c03420f15f1934be9"
+  },
+  "original_log": {
+    "git_blob": "47a6bb66575887023466ba1d1e9a22ecb55636da",
+    "bytes": 1354470,
+    "sha256": "b7f15f09486f674dfac425259405f4b748319480bb9c7c7a1d995992874f44bd",
+    "scope": "Already retrieved exactly once by the client evidence owner; declared provenance only. This inspector never requests that log.",
+    "retrieval_receipt_blob": "b3bbd44b13d7f5091515e1ca66530c8a6d825b6b"
+  },
+  "source_analysis_blob": "5597853b11712ffc4cccdc71862ef8c178314608",
+  "canonical_sources": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "size_bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "size_bytes": 447762,
+      "sha256": "431ac3f653ce0fa0cf4ee2cdfec95c0f4068ac53eb13a6ee7cfefef6170216c1",
+      "git_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "size_bytes": 37136,
+      "sha256": "e0f97eee681be74eb72008540eea72a4c9da47e7de4910edaa5fab3abeba7a1c",
+      "git_blob": "27ee88c359c17b696304139044d57633a568b1cd"
+    }
+  ],
+  "unchanged_complete_custody_functions": [
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "api",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "export_frames"
+  ],
+  "exact_archive_profile": {
+    "source": "3bdfbdcd399e3b264ca42b366390713df4040270",
+    "lane": "client",
+    "role": "evidence",
+    "zip_bytes_max": 268435456,
+    "member_bytes_max": 33554432,
+    "expanded_bytes_max": 1073741824,
+    "members_max": 2048
+  },
+  "transport_limits": {
+    "full_original_report": 33554432,
+    "compressed_report_portable": 4194304,
+    "png_each": 2097152,
+    "receipt": 1048576,
+    "portable_total": 4194304,
+    "base64_line_chars": 1024,
+    "reader_log": 16777216,
+    "reader_lines": 150000,
+    "retention_days": 90
+  },
+  "originals": [
+    {
+      "member": "result.json",
+      "output": "original-result.json.gz",
+      "format": "lossless_gzip",
+      "scope": "All original bytes, without JSON sampling or reserialization."
+    },
+    {
+      "member": "failure-frame.png",
+      "output": "original-failure-frame.png",
+      "format": "raw_png",
+      "report_hash_assigned_by_source": false,
+      "successful_screenshot_binding": false,
+      "scope": "fail(Throwable) attempts this before generic cleanup. Actual exact frame time or named-probe association is not recorded."
+    },
+    {
+      "member": "probe_sans_twin_blasters_eye_progressive_transcendent.png",
+      "output": "original-eye-progressive-transcendent.png",
+      "format": "raw_png",
+      "report_pointer": "/screenshots/probe_sans_twin_blasters_eye_progressive_transcendent"
+    },
+    {
+      "member": "probe_sans_twin_blasters_eye_cast_only_active.png",
+      "output": "original-eye-cast-only-active.png",
+      "format": "raw_png",
+      "report_pointer": "/screenshots/probe_sans_twin_blasters_eye_cast_only_active"
+    }
+  ],
+  "requested_capture": "probe_sans_twin_blasters_eye_combat_only_on",
+  "requested_membership": "Original regular file presence and original screenshots entry presence are recorded independently; neither is assumed from the timeout.",
+  "diagnostics": "Full eye_acceptance_diagnostic and eye_render_diagnostic remain in the untouched original result. Readiness/window timestamps are not merged with later terminal live_cue/cleanup observations.",
+  "decoder_dependencies": {
+    "utility": {
+      "size_bytes": 27400,
+      "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+      "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+    },
+    "gzip_wrapper": {
+      "size_bytes": 4394,
+      "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+      "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+    },
+    "pako": {
+      "size_bytes": 111926,
+      "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+      "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+    }
+  },
+  "decoder_contract": {
+    "originals_only_raw_or_gzip": true,
+    "png_never_utf8_decoded": true,
+    "unchanged_gzip_wrapper_fullstream_crc_size_sha_git_checks": true,
+    "all_original_source_member_frame_identities_crossbound": true,
+    "individual_compressed_and_aggregate_omissions_explicit": true,
+    "strict_report_JSON_refusal_preserves_original_bytes": true,
+    "native_acceptance_granted": false
+  },
+  "checks": {
+    "fourteen_full_shared_functions_byte_identical": true,
+    "workflow_embedded_Python_exact": true,
+    "workflow_spec_exact": true,
+    "canonical_five_hashes_match_current_tree": true,
+    "exact_forward_and_reverse_derivation": true,
+    "decoder_syntax_initialization_only": true,
+    "actual_or_synthetic_log_parsed": false,
+    "original_log_requests": 0,
+    "original_ZIP_requests": 0,
+    "no_local_or_hosted_execution": true,
+    "no_ref_or_branch_action": true
+  },
+  "reader_peer": "1f21169e3aff3fcbb6cdfb0db9d5e791513da2a6",
+  "reader_peer_proof": "5f103293c1e725ad9dcff1ff7b02795d1d110db8",
+  "decoder_peer_pending": false,
+  "next_root_actions": [
+    "Review source and matching decoder",
+    "Fresh fixed job/artifact/source check",
+    "Fill only ready scalar",
+    "Exact one-workflow tree/parent review",
+    "Root-only absent branch creation and launch",
+    "Root-only single helper terminal log and exact recovery"
+  ],
+  "source_qualification": false,
+  "full21_reader_for_0dba": "Permanently retired; future qualification requires a corrected source and fresh originals.",
+  "decoder_peer": "1289f5597c099fc181f9af532df2993fb867db83",
+  "decoder_peer_proof": "b3d534bd06729a5c7171b92b3ca22cd793565830"
+}

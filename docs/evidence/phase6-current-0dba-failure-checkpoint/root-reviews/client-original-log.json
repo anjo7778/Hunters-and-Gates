@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "root_current_source_client_timeout_review",
+  "source": {
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "run_id": 47420134157,
+    "attempt": 1,
+    "job_id": 145346175787,
+    "actual_checkout_original_lines": [
+      134,
+      137
+    ]
+  },
+  "original_log": {
+    "state": "present",
+    "git_blob": "47a6bb66575887023466ba1d1e9a22ecb55636da",
+    "bytes": 1354470,
+    "sha256": "b7f15f09486f674dfac425259405f4b748319480bb9c7c7a1d995992874f44bd",
+    "retrieval_receipt_blob": "b3bbd44b13d7f5091515e1ca66530c8a6d825b6b"
+  },
+  "complete_original_log_hashes_verified": true,
+  "literal_slices_verified": 9,
+  "source_tree_binding": "5886c8f63ff4b765599c287f61def28037f99bcd",
+  "client_analysis": "5597853b11712ffc4cccdc71862ef8c178314608",
+  "independent_static_peer": "9ab8ac38bb0b09075b237d71f6b78d03416d10e1",
+  "observed_failure": {
+    "job": "failure",
+    "runtime": "HUNTERS_GATES_CLIENT_SMOKE_FAILED",
+    "step": "family prerequisite frame saved probe_sans_twin_blasters_eye_combat_only_on",
+    "original_lines": [
+      9031,
+      9034
+    ],
+    "error": "java.lang.IllegalStateException: Timed out: family prerequisite frame saved probe_sans_twin_blasters_eye_combat_only_on; screen=none",
+    "wait_start_log_utc": "2026-12-04T21:25:01.7579666Z",
+    "failure_log_utc": "2026-12-04T21:27:01.7583232Z",
+    "original_step_limit_ns": 120000000000,
+    "exact_failed_predicate_unknown": true,
+    "underlying_cause": null,
+    "repair": null
+  },
+  "existing_diagnostics": {
+    "report_path": "client-evidence/result.json",
+    "report_field": "eye_acceptance_diagnostic",
+    "report_source_lines": [
+      5589,
+      5600
+    ],
+    "producer_source_lines": [
+      337,
+      382
+    ],
+    "fields": [
+      "frame",
+      "view",
+      "world_epoch",
+      "client_tick",
+      "screen",
+      "settings",
+      "wire",
+      "last_draw",
+      "readiness",
+      "window_reason",
+      "window",
+      "first_window_gaps",
+      "live_cue"
+    ],
+    "per_case_readiness": "readiness.combat_only_on retains the latest call's individual predicates when the ready method was evaluated; absence/staleness must remain explicit.",
+    "window_details": "Original window counters/minimum and first layer/geometry/steady-opacity gaps are already bounded and retained.",
+    "observation_time_limit": "The readiness sample belongs to its recorded frame. diagnostic() is called for the terminal report after generic cleanup; its live cue is a later observation. Do not merge those times or promote absent fields to facts.",
+    "failure_frame": {
+      "path": "failure-frame.png",
+      "source_lines": [
+        5538,
+        5552
+      ],
+      "scope": "The original fail method attempts this framebuffer before generic cleanup. It is not a successful screenshots entry and has no source-assigned report hash; archive CRC/hash custody and explicit role are required."
+    },
+    "expected_failed_named_png": "probe_sans_twin_blasters_eye_combat_only_on.png",
+    "named_png_presence": "Not established; a readiness timeout does not imply that the named PNG was written.",
+    "no_new_observer_needed_before_reading_existing_report": true
+  },
+  "scope": "No original endpoint repeat, ZIP acquisition, local execution, source/ref mutation, native retry or claim of manual visual acceptance.",
+  "source_qualified": false,
+  "exact_failed_operand_still_unknown": true,
+  "original_actions_log_requests_by_root": 0,
+  "original_zip_requests": 0
+}

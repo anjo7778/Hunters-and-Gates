@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "kind": "fixed_ferry_binary_decoder_static_contract",
+  "decoder": {
+    "size_bytes": 21546,
+    "sha256": "cdb22a30a8cb18a49fcf934d958cafd695497aa0cf88be987033d66c10a3e7c2",
+    "git_blob": "25f87189bcedcedf9a296b382df525cc876de4d4"
+  },
+  "producer": {
+    "size_bytes": 24366,
+    "sha256": "24201504007c2882490143cd817a657ce25ca6e54a4bc1f82fad4433f446a110",
+    "git_blob": "5d1d36a0711d5244f954888486101a5fad174cc6"
+  },
+  "workflow": {
+    "size_bytes": 32016,
+    "sha256": "29d6895c0cd8fdb9d8ef4a8800a9d16ccec7650503ac6b29ee116e41dd868db4",
+    "git_blob": "9b44be9d0c19df4b2afbf38813fdd63df7f6f675"
+  },
+  "spec": {
+    "size_bytes": 1547,
+    "sha256": "1960193815c71e73b8d73debc03443cb12697e259a765849e27b6c85c8b1f2c1",
+    "git_blob": "f88bbc823b9049bd9266dc0bac0c33373d7b74f4"
+  },
+  "dependency": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "utility_calls": [
+    "encodeUtf8Strict",
+    "decodeUtf8Strict",
+    "decodeBase64Strict",
+    "identityBytes",
+    "strictJson"
+  ],
+  "incompatible_old_parser_called": false,
+  "writer_export_function_preserved_from": "c79061effdd3ae34aa8d8bfec74bc8789cda593a",
+  "markers": [
+    {
+      "prefix": "HG_RAIL_INSPECTION_SCOPE ",
+      "characters": 25,
+      "producer_contains": true
+    },
+    {
+      "prefix": "HG_RAIL_ORIGINAL_BASE64_BEGIN ",
+      "characters": 30,
+      "producer_contains": true
+    },
+    {
+      "prefix": "HG_RAIL_ORIGINAL_PORTABLE_OMITTED ",
+      "characters": 34,
+      "producer_contains": true
+    },
+    {
+      "prefix": "HG_RAIL_ORIGINAL_BASE64_END ",
+      "characters": 28,
+      "producer_contains": true
+    },
+    {
+      "prefix": "HG_RAIL_INSPECTION_FAILED ",
+      "characters": 26,
+      "producer_contains": true
+    }
+  ],
+  "allowed_exports": [
+    {
+      "name": "inspection.json",
+      "bytes": 1048576
+    },
+    {
+      "name": "original-result.json",
+      "bytes": 2000000
+    },
+    {
+      "name": "original-coastal_ferry_leg1_boarded.png",
+      "bytes": 2097152
+    },
+    {
+      "name": "original-creation.png",
+      "bytes": 2097152
+    },
+    {
+      "name": "original-coastal_ferry_ticket.png",
+      "bytes": 2097152
+    }
+  ],
+  "raw_format_only": true,
+  "PNG_decode_call_path": "rawFrame -> strict canonical base64 -> Uint8Array -> full byte hash; pngFacts reads only signature/IHDR. pngDataUrl uses unchanged original base64.",
+  "report_parse": "Strict UTF-8 and strict duplicate-rejecting JSON. Refusal is explicit and keeps raw bytes; no permissive parser is substituted.",
+  "original_membership": "Raw report replay when strict parse succeeds, otherwise exact hosted binding remains labeled and independent raw-report replay is unavailable.",
+  "conditional_outputs": "Four fixed selected rows must each match member existence/bound status. Expected framed order is inspection plus retained selected rows; aggregate omissions consume their exact positions and identities.",
+  "caps": {
+    "log": 16777216,
+    "log_lines": 150000,
+    "header_chars": 16384,
+    "payload": 4194304,
+    "receipt": 1048576,
+    "report": 2000000,
+    "png": 2097152,
+    "member": 16777216,
+    "archive": 134217728,
+    "expanded": 536870912,
+    "members": 512,
+    "base64_line_chars": 1024
+  },
+  "expected_binding": "Caller provides independently saved exact readerLog bytes/SHA256/Git identity, terminal helper run/job and helper commit, and root-filled ready-true spec. Payload validates the latter commit/spec; numeric helper job metadata is explicitly external.",
+  "timestamp": "Optional single U+FEFF only before anchored Actions timestamp; no payload normalization.",
+  "source_checks": {
+    "fixed_spec_literal_matches": true,
+    "canonical_rows_match_current_source_tree": true,
+    "framing_prefix_lengths_checked": true,
+    "syntax_and_factory_initialization_only": true
+  },
+  "actual_or_synthetic_log_parsed": false,
+  "no_image_decoding_or_visual_acceptance": true,
+  "no_original_requests": true,
+  "no_native_or_JVM_or_Python_execution": true,
+  "independent_peer_pending": false,
+  "independent_peer_blob": "5762e594ae16fbd53884fa0f9282257e5f74a697",
+  "independent_peer_proof_blob": "4e1f873af6cbe64952f97b9d1a145a80eebbefca"
+}

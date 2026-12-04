@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_frame_source_analysis",
+  "prepared_at_utc": "2026-12-04T21:22:53Z",
+  "source_binding": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "executed_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "source_plan_blob": "082a90b1e8593341f6a75d280fa0bd527e130404",
+    "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+    "files": [
+      {
+        "key": "world",
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      {
+        "key": "transit",
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "size_bytes": 124586,
+        "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+        "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+      }
+    ],
+    "unchanged_from_immediate_7bffa_baseline": true,
+    "reason": "Neither client source path is among the seven exact 7bffa-to-0dba replacements/additions in the already-reviewed current source plan; both leaf SHAs independently matched the actual current recursive tree."
+  },
+  "original": {
+    "size_bytes": 548367,
+    "sha256": "cd6bbd7790b7949ec63b4fd2d35f1accd0a848d4f005460a06e92374d35d51d7",
+    "git_blob": "8d9bedd24093fc413d4a55292dfaa487b557c3d7",
+    "endpoint_requested_by_this_review": false,
+    "original_png_received_or_inspected": false,
+    "original_report_received_or_parsed": false,
+    "source_of_log": "Saved immutable Git blob provided by root; original acquisition belongs to client."
+  },
+  "outcome": {
+    "observed": "Original framebuffer detail assertion failure during coastal_ferry_leg1_boarded",
+    "width": 1280,
+    "height": 720,
+    "sampled_rgba_colors": 29,
+    "guard": "width >= 960 && height >= 540 && sampled_colors > 32 for this non-creation native scene",
+    "failed_operand": "sampled_colors > 32",
+    "dimensions_pass": true,
+    "assertion_line": 524,
+    "exception": "java.lang.IllegalStateException",
+    "native_arrival_proved": false,
+    "whole_ferry_acceptance": false
+  },
+  "findings": [
+    {
+      "id": "sample_scope",
+      "source": "world:507,524-526",
+      "fact": "Distinct exact getPixelRGBA integers are sampled every eleven pixels in X and Y from the original main render target. At the observed resolution the grid has 117 * 66 = 7,722 samples. Twenty-nine is the number of distinct values on that grid, not the number of colors in every pixel and not a description of the image.",
+      "limit": "No blank-screen, water, hull, texture, terrain, lighting, camera-occlusion or chunk-readiness cause is inferred."
+    },
+    {
+      "id": "failed_image_custody",
+      "source": "world:506-528,572-603",
+      "fact": "The original image is written to coastal_ferry_leg1_boarded.png and its SHA-256/dimensions/world-frame/view metadata are placed in captureDiagnostic before the detail guard. Only a passing guard inserts it in screenshots and clears captureDiagnostic. The failure report emits the held record at top-level capture_diagnostic.",
+      "limit": "This is a source guarantee for this reached code path; actual archive membership, PNG identity, record and decoded pixels remain for the once-only reader."
+    },
+    {
+      "id": "step_names",
+      "source": "world:478-487,491-493,550-565; log:2914-2922",
+      "fact": "armNextStep logs the next step name when armed. Therefore the line ending 'screenshot captured' means the containsKey wait was armed, not that the capture passed. Advancement to that wait establishes that the preceding authenticated boarding step, camera action and capture request had completed under the original sequential driver.",
+      "limit": "A step label alone is not success; this inference uses the next step plus the exact sequential source."
+    },
+    {
+      "id": "authentic_boarding",
+      "source": "transit:316-330,481-500,1265-1284",
+      "fact": "Before the camera action, the original server predicate requires a materialized purchased trip and simulator.isRiding(exact player UUID, selected vehicle), then checks the ticket vehicle against the actual native record ID and takes the original player sample. The boarding controller also requires local VehicleRidingMovement identity and the actual authoritative native reading for this bounded ferry wait, and releases forward/jump via stopWalking.",
+      "limit": "These successful step-boundary predicates precede the capture. They do not by themselves establish an unchanged server state at the later framebuffer timestamp."
+    },
+    {
+      "id": "camera_and_frames",
+      "source": "transit:329-330,637-639,1290-1314; world:491-505",
+      "fact": "The capture action sets hideGui=true and THIRD_PERSON_BACK. It does not set a new camera target, yaw, pitch or player position. The earlier ordinary doorway input faces the native target and sets pitch zero; no exact capture-time yaw/pitch is retained in the log. The non-GUI capture waits at least twenty AFTER_ENTITIES world-frame increments after the request, then calls nativeScene at RenderFrameEvent.Post.",
+      "limit": "Twenty world frames are not twenty server ticks and do not guarantee loaded meshes, unobstructed camera rays, a complete vehicle render or a richly detailed view."
+    },
+    {
+      "id": "boat_readiness",
+      "source": "transit:1291-1313",
+      "fact": "For the observed BOAT mode, nativeScene requires player and level present, screen absent, nonzero selected ID, actual local riding of that ID, and that ID present in the client vehicle collection. The additional native renderer/pure-pose comparisons are AIRPLANE-only.",
+      "limit": "No BOAT terrain, mesh-completion, camera-clearance or visible-pixel predicate is evaluated here. A visible vehicle entry is not a successful render assertion."
+    },
+    {
+      "id": "input_scope",
+      "source": "transit:481-551,584-641,1027",
+      "fact": "FERRY has rail=false and airMode=false. The latest rail fresh-opening/guide correction is not executed for this ferry. Selection still requires the original origin/destination/route/open/stopped/door/platform/64-block/vertical predicates; final entry requests the existing ordinary forward and conditional jump input.",
+      "limit": "The last selected-door sample is earlier than the failing frame and is not a camera/body-pose record at capture."
+    },
+    {
+      "id": "unreached_work",
+      "source": "transit:330-355,303-313; world:337-364",
+      "fact": "Continuous movement observation, the moving screenshot, checkpoints, destination alighting, transfer verification, completed itinerary, return ferry and same-world save/reopen validation follow the failed boarded capture.",
+      "limit": "No arrival, return trip or save/reopen acceptance is granted by this failure."
+    },
+    {
+      "id": "clocks_and_no_retry",
+      "source": "world:75,491-493,502-528,572; transit:1286-1289",
+      "fact": "The original ferry fixture keeps its 45-minute total and 240-second ordinary step bounds; native boarding uses the existing frozen scheduled deadline/progress contract. This failure is the immediate framebuffer assertion, not a shown deadline. fail finishes the fixture and stops Minecraft, so this capture path does not retry until colors improve.",
+      "limit": "No change to guard, sampling grid, camera, render-frame threshold, physical actors, input, native clock, deadline or acceptance is proposed."
+    }
+  ],
+  "original_last_preboarding_sample": {
+    "line": 2911,
+    "client_tick": 1352,
+    "vehicle": "2761520815947057152",
+    "model": "oak_boat_medium_two_level",
+    "player": [
+      2948.179609628428,
+      64,
+      -1673.3961283972171
+    ],
+    "selected_door_target": [
+      2950.125,
+      64.05,
+      -1672.8125
+    ],
+    "client_open": true,
+    "client_moving": false,
+    "server_sample_tick": 1312,
+    "limit": "The cached server fleet sample is older and separate from the current client sample; neither is the screenshot-time camera/mesh state."
+  },
+  "correction_status": {
+    "supported_behavior_correction": null,
+    "reason": "The current evidence identifies a truthful detail refusal and a limited BOAT readiness predicate, but does not identify the pixels or physical/rendering mechanism that caused the low sampled detail.",
+    "next_existing_evidence": "Verify the saved failing PNG against capture_diagnostic SHA-256 and inspect the original pixels/report through the root-owned reader. Preserve the original guard and geometry. If that evidence still lacks decisive camera/render/physical facts, propose only a bounded observation of actual existing values, not a camera/timer/threshold workaround.",
+    "presence_regression_proved": false
+  },
+  "review_limits": [
+    "No original API/ZIP/JAR retrieval, native execution, source mutation, ref action, image decode or rerun.",
+    "This independent peer is scoped to the two current client sources, their current tree/source plan binding, and the saved original log. Client owns full failure and eventual image interpretation.",
+    "No absent screenshot, render mesh, camera pose, server pose, loaded-region, fluid or scene content was reconstructed from sampled_colors."
+  ]
+}

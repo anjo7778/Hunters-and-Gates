@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "current_preflight_original_log_custody_receipt",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "owner": "/root/merge_native_systems",
+  "lane": "preflight-windows",
+  "run_id": 47420134195,
+  "job_id": 145346175975,
+  "attempt_from_registration": 1,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_checkout_source_observed": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "registration_blob": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "terminal_metadata_blob": "e506162196c097823effdb50e2f74fffb156342a",
+  "intent_blob": "8b45cf4ef86a79c3687ef6211c4ad372af689a2e",
+  "consumed_ledger_before_request_blob": "943eeebc6070a918c51d63330bf586d53b9de8bf",
+  "original_requests": 1,
+  "original_log": {
+    "state": "present",
+    "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c",
+    "bytes": 593687,
+    "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04"
+  },
+  "preservation": {
+    "exact_decoded_structured_content_saved_before_analysis": true,
+    "leading_bom_code_unit": 65279,
+    "leading_bom_preserved": true,
+    "all_original_line_endings_preserved": true,
+    "exact_git_readback_verified_before_analysis": true,
+    "original_cr_characters": 3789
+  },
+  "literal_proof_blob": "afab052985f2deaa85682171bc046c8eb7bb28bf",
+  "analysis_blob": "f5ba0b23c70d19521024da61bf498d080682c55c",
+  "observed_terminal_status": "failure",
+  "original_artifact_requests": 0,
+  "uploaded_artifact_metadata_from_original_log": {
+    "id": 15893564932,
+    "bytes": 306713,
+    "sha256": "093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c",
+    "name": "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "uploaded_files_reported": 11,
+    "provenance": "Original Actions upload log lines3753–3763; no ZIP/API acquisition."
+  },
+  "independent_archive_replay_performed": false,
+  "independent_source_file_or_compiled_byte_replay_performed": false,
+  "root_notice_time_correction": "Root later clarified central terminal poll was21:54:16 UTC; the immutable fresh purpose-built metadata remains21:55:53 UTC.",
+  "limits": [
+    "Current actual checkout is0dba; failure is authentic NPC stage5 custody, while later unit/workshop subsets pass.",
+    "Full terminal metadata capability is limited to purpose-built summaries; exact attempt/head registration remains separately source-bound and will be rechecked by any authorized hosted reader.",
+    "No original log retry, alternate endpoint, ZIP/native world download, local execution, ref or source mutation occurred.",
+    "Observed collection target-alive values apply only to retained first/last maps; no target identity/type or cause is inferred beyond recorded UUID equality."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_tree_and_ready_fill_peer",
+  "verdict": "clear",
+  "reviewer": "phase6_ci_audit",
+  "reviewed_at_utc": "2026-12-04 21:55:12 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "candidate_commit": "9fd5933062b6faa8c12f2b84ccf99db7a485b082",
+  "candidate_tree": "d92ee40cf56b4de410df81067d445fff45b892fa",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "tested_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "proof": {
+    "size_bytes": 5029,
+    "sha256": "5f3b8c9daaef7dce9fa7d4cbc1f06cd80cb4f400ac1ca70d26f8c5397d457c35",
+    "git_blob": "52e4f63ad9eb3028b42a77b5a8531bd2d6810262"
+  },
+  "plan": {
+    "size_bytes": 1639701,
+    "sha256": "2d18212e3d7dd87269a902c0fc5c3f855cca55ce9157d112575aec26de414a62",
+    "git_blob": "4264b8407ad21cc275db5eb2fc22e07c04167357"
+  },
+  "source_bindings": {
+    "reviewed_script": {
+      "size_bytes": 27035,
+      "sha256": "261f4b3ca7d8a284eda627dace1674ceec9cd86a846e3d28918eaa2614fa7bbf",
+      "git_blob": "535e09dc3d1a12121b04c55f4a176da52512f377"
+    },
+    "reviewed_pending_workflow": {
+      "size_bytes": 34962,
+      "sha256": "b7a96d3b1f2473991c5b63e6a7451ceb0801622428ab1112efd635634d17ad21",
+      "git_blob": "7e005cf8a1150b66237621c0684d0b9e4cb175da"
+    },
+    "reviewed_pending_spec": {
+      "size_bytes": 1481,
+      "sha256": "49f2b10ef679dc981586b596d9594d30094e03eca8bbd80b3b44ba3592be5d93",
+      "git_blob": "7a5d00b99d1ac04ff422ca3ccbe6312e04ddc460"
+    },
+    "ready_workflow": {
+      "size_bytes": 34961,
+      "sha256": "461eb662628d328e5c26e0540a3e7cd20774e536213257266454bdc5b0444a69",
+      "git_blob": "4d694bf83428f37c00bfcedebf3f8af7a54ca85e"
+    },
+    "ready_spec": {
+      "size_bytes": 1480,
+      "sha256": "04395f7602416b33412cf11da26b09ecc47e7b11b5a7e7fff5c4f23747bb0fb0",
+      "git_blob": "7c44ee890df7f37e66666043185a0930474e6f09"
+    },
+    "reader_peer": "1f21169e3aff3fcbb6cdfb0db9d5e791513da2a6",
+    "decoder_peer": "1289f5597c099fc181f9af532df2993fb867db83"
+  },
+  "findings": [
+    "Fresh complete candidate and parent recursive trees match every expected path/mode/type/Git identity, with no truncated response.",
+    "Independently reconstructed all 941 candidate and all 941 parent directory hashes, including their roots. The candidate has exactly one ordered parent, current head 0dba; the independently fetched executed merge d285 has ordered base/head parents and the identical source tree.",
+    "All 7,504 parent leaves remain exact. The only addition is the fixed client Eye inspection workflow. All 19 prior workflows, all 50 canonical verifier/import/asset bindings and all 2,654 current addon/src/main leaves remain exact.",
+    "The ready spec is exactly the reviewed pending spec with one ready false→true substitution. The workflow is exactly the reviewed pending workflow with the same one embedded substitution. Its complete 27,035-byte Python block remains Git 535e09dc3d1a12121b04c55f4a176da52512f377."
+  ],
+  "counts": {
+    "candidate_leaves": 7505,
+    "parent_leaves": 7504,
+    "preserved": 7504,
+    "additions": 1,
+    "replacements": 0,
+    "removals": 0,
+    "candidate_directories": 941,
+    "parent_directories": 941,
+    "canonical_prior_workflows": 19,
+    "current_production_leaves": 2654,
+    "canonical_files": 50
+  },
+  "scope": [
+    "Static source/tree/fill peer only; no Python, JVM, native execution or acceptance claim.",
+    "No original log/artifact endpoint calls, ZIP downloads, refs, workflow launches, reruns or cancellations occurred.",
+    "The shared powers run may still be active. This fixed inspector binds the actual terminal failed client job; its failed source cannot qualify, and the current 0dba full21 reader remains retired.",
+    "Root retains sole launch and original ZIP/helper-log custody. Original failed report and failure-frame membership limits remain those in the reviewed reader and decoder."
+  ]
+}

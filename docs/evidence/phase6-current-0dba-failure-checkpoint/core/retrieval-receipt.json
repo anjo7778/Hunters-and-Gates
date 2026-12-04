@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "kind": "phase6_current_core_original_log_retrieval_receipt",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "lane": "core",
+  "owner": "/root/merge_native_systems",
+  "run_id": 47420134157,
+  "job_id": 145346174984,
+  "attempt_from_registration": 1,
+  "event_head_from_bound_registration": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "actual_checkout_source_observed": null,
+  "expected_source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "registration_blob": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "terminal_metadata_blob": "68036ae7507ece7d3f6d82d0df02e17418adb9cf",
+  "terminal_job_status": "completed",
+  "terminal_job_conclusion": "success",
+  "intent_blob": "c1f4ca107a47ddc909dc5701810639c91609bb02",
+  "consumed_ledger_before_request_blob": "5a3bdac92a7ff57da18dfb752b8921f682c14bd3",
+  "original_requests": 1,
+  "original_log": {
+    "state": "retrieval_failed",
+    "git_blob": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "failure_response": {
+    "size_bytes": 210,
+    "sha256": "94706eab5bc599a6309f59bd5b1923c166c13dc39ca3a08038dbaf0b15c51b01",
+    "git_blob": "c701e3d00536096d456f8b2730f755914e32ebeb",
+    "exact_text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed",
+    "git_readback_verified": true
+  },
+  "original_bom_observed": null,
+  "original_bytes_saved": false,
+  "original_artifact_requests": 0,
+  "retry_allowed": false,
+  "alternate_original_endpoint_allowed": false,
+  "terminal_summary_facts": {
+    "steps_success": [
+      {
+        "number": 1,
+        "name": "Set up job"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1"
+      },
+      {
+        "number": 5,
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961"
+      },
+      {
+        "number": 8,
+        "name": "Require deterministic family source and generated catalogues"
+      },
+      {
+        "number": 9,
+        "name": "Validate pack definition"
+      },
+      {
+        "number": 10,
+        "name": "Verify NPC acquisition evidence negative controls"
+      },
+      {
+        "number": 11,
+        "name": "Prepare verified native dependencies"
+      },
+      {
+        "number": 12,
+        "name": "Audit exact native gate and Forgeworks resource contracts"
+      },
+      {
+        "number": 13,
+        "name": "Verify asset permissions, source hashes and required notices"
+      },
+      {
+        "number": 14,
+        "name": "Build addon and run unit tests"
+      },
+      {
+        "number": 15,
+        "name": "Test native System integration in a disposable game world"
+      },
+      {
+        "number": 16,
+        "name": "Earn the authentic God discovery in a separate always-fresh native world"
+      },
+      {
+        "number": 17,
+        "name": "Require exactly one genuine God acquisition and original saved receipts"
+      },
+      {
+        "number": 18,
+        "name": "Acquire the NPC-first Aegis through its separate always-fresh native world"
+      },
+      {
+        "number": 19,
+        "name": "Require exactly one genuine NPC acquisition and original custody receipts"
+      },
+      {
+        "number": 20,
+        "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log"
+      },
+      {
+        "number": 21,
+        "name": "Verify player powers with optional Hunter Society absent"
+      },
+      {
+        "number": 22,
+        "name": "Collect scrubbed test evidence"
+      },
+      {
+        "number": 23,
+        "name": "Package verified first-party addon and checksums"
+      },
+      {
+        "number": 24,
+        "name": "Upload addon"
+      },
+      {
+        "number": 25,
+        "name": "Upload test results"
+      },
+      {
+        "number": 48,
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961"
+      },
+      {
+        "number": 49,
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1"
+      },
+      {
+        "number": 50,
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803"
+      },
+      {
+        "number": 51,
+        "name": "Complete job"
+      }
+    ],
+    "unit_xml_count": null,
+    "full_native_xml_count": null,
+    "society_absent_xml_count": null,
+    "god_native_case_count": null,
+    "npc_native_case_count": null,
+    "hosted_original_receipt_scalars": null
+  },
+  "limits": [
+    "The connector terminal summary reports successful build/unit, native integration, authentic God plus strict, NPC plus strict, optional-Society absence, packaging and uploads. It supplies no independently inspected original XML/case/receipt fields.",
+    "The sole original log request failed. No original log checkout literals, counts, compiled-byte or custody payloads are inferred from the terminal status or older runs.",
+    "Full attempt/head metadata remain bound by the immutable current registration/source proof and root notice; the purpose-built fresh summary omits those fields. Generic refused metadata capability was not retried or worked around.",
+    "Root's fixed reader alone owns original artifact acquisition and future exact-source/replay verification. No ZIP, rerun, source or ref action occurred."
+  ],
+  "qualification_granted": false
+}

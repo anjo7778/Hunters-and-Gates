@@ -1,0 +1,635 @@
+{
+  "schema": 1,
+  "kind": "current_windows_preflight_literal_source_proof",
+  "original_log": {
+    "size_bytes": 593687,
+    "sha256": "936fcf6cfe6041dc72a77103da43ac2b815d12c08f3fb7ab7472d5fde41c6d04",
+    "git_blob": "baa2db980b2b9b0f0b515776d1e152215b8b3b7c"
+  },
+  "line_numbering": "One-based split on original LF; original CR characters retained. Exact byte offsets and raw text bind each selection.",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_bindings": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "identity": {
+        "size_bytes": 85575,
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "identity": {
+        "size_bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "identity": {
+        "size_bytes": 11691,
+        "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+        "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+      }
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "sha": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "identity": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      }
+    }
+  ],
+  "original_ranges": [
+    {
+      "name": "actual_checkout",
+      "first_line": 174,
+      "last_line": 178,
+      "byte_offset": 13671,
+      "identity": {
+        "size_bytes": 397,
+        "sha256": "99551468b8a609bfae2bcd345b627b87540b32591c7d57e3a6a31cb80f06d771",
+        "git_blob": "e07b13f19a21c2a53a188207449e144184be0e13"
+      },
+      "text": "2026-12-04T21:47:03.5890208Z HEAD is now at 0dba9ac fix(phase6): retain original lair actors and defer unavailable ambient spawn probes\r\n2026-12-04T21:47:03.6177097Z ##[endgroup]\r\n2026-12-04T21:47:03.6607632Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H\r\n2026-12-04T21:47:03.6900057Z 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n2026-12-04T21:47:03.6940490Z ##[group]Removing auth\r\n"
+    },
+    {
+      "name": "retention",
+      "first_line": 1553,
+      "last_line": 1637,
+      "byte_offset": 203733,
+      "identity": {
+        "size_bytes": 4576,
+        "sha256": "e2bc65d9fe7c60bb29c5ce816ef87300515d66fd7f1eeba5af4b22cb042c0a02",
+        "git_blob": "ea1a55b6b64f0d674f476e577a8a4a2e5ab06c64"
+      },
+      "text": "2026-12-04T21:52:02.4753765Z [21:52:02] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ORIGINAL_LAIR_RETAINED {\r\n2026-12-04T21:52:02.4755583Z   \"schema\": 1,\r\n2026-12-04T21:52:02.4755973Z   \"event\": \"original_successful_generation_callback_tail\",\r\n2026-12-04T21:52:02.4756771Z   \"scope\": \"Same authored lair pinned through original force(); held references only; no boss lookup or substitute acceptance\",\r\n2026-12-04T21:52:02.4757561Z   \"fresh_world_run\": \"279a5e69-6bc9-4ae8-9e9d-01fd153d52e5\",\r\n2026-12-04T21:52:02.4758052Z   \"fixture_property\": \"huntersgates.npcAegisAcquisition\",\r\n2026-12-04T21:52:02.4758539Z   \"gate_uuid\": \"8dd6796c-b095-4a98-b3a3-5bbafb1037ea\",\r\n2026-12-04T21:52:02.4759010Z   \"binding_gate_uuid\": \"8dd6796c-b095-4a98-b3a3-5bbafb1037ea\",\r\n2026-12-04T21:52:02.4759499Z   \"entrant_uuid\": \"aadcd81c-e448-4292-9fea-987b8a173338\",\r\n2026-12-04T21:52:02.4759977Z   \"instance_uuid\": \"da6acc22-bca9-4ff5-a18e-e08cbe9ea14b\",\r\n2026-12-04T21:52:02.4760514Z   \"generation_instance_uuid\": \"da6acc22-bca9-4ff5-a18e-e08cbe9ea14b\",\r\n2026-12-04T21:52:02.4761037Z   \"dimension\": \"sololeveling:dungeon_dimension_s\",\r\n2026-12-04T21:52:02.4761650Z   \"dungeon\": \"slrdungeons:the_absolute_being\",\r\n2026-12-04T21:52:02.4762657Z   \"held_context\": {\r\n2026-12-04T21:52:02.4762887Z     \"same_gate\": true,\r\n2026-12-04T21:52:02.4763334Z     \"same_server\": true,\r\n2026-12-04T21:52:02.4763617Z     \"same_dungeon\": true,\r\n2026-12-04T21:52:02.4763915Z     \"matching_generation_record\": true,\r\n2026-12-04T21:52:02.4764242Z     \"same_entrant\": true\r\n2026-12-04T21:52:02.4764490Z   },\r\n2026-12-04T21:52:02.4764719Z   \"fixture_stage\": 2,\r\n2026-12-04T21:52:02.4764983Z   \"cached_started_tick\": 24,\r\n2026-12-04T21:52:02.4765255Z   \"cached_stage_tick\": 39,\r\n2026-12-04T21:52:02.4765544Z   \"original_lair_min\": [\r\n2026-12-04T21:52:02.4765802Z     3944,\r\n2026-12-04T21:52:02.4766024Z     96,\r\n2026-12-04T21:52:02.4766226Z     4106\r\n2026-12-04T21:52:02.4766417Z   ],\r\n2026-12-04T21:52:02.4766647Z   \"original_lair_max\": [\r\n2026-12-04T21:52:02.4766889Z     3974,\r\n2026-12-04T21:52:02.4767088Z     109,\r\n2026-12-04T21:52:02.4767318Z     4136\r\n2026-12-04T21:52:02.4767523Z   ],\r\n2026-12-04T21:52:02.4767754Z   \"selected_chunks\": [\r\n2026-12-04T21:52:02.4767987Z     {\r\n2026-12-04T21:52:02.4768219Z       \"x\": 246,\r\n2026-12-04T21:52:02.4768451Z       \"z\": 256,\r\n2026-12-04T21:52:02.4768698Z       \"prior_forced\": false\r\n2026-12-04T21:52:02.4769035Z     },\r\n2026-12-04T21:52:02.4769256Z     {\r\n2026-12-04T21:52:02.4769466Z       \"x\": 246,\r\n2026-12-04T21:52:02.4769683Z       \"z\": 257,\r\n2026-12-04T21:52:02.4769915Z       \"prior_forced\": false\r\n2026-12-04T21:52:02.4770174Z     },\r\n2026-12-04T21:52:02.4770373Z     {\r\n2026-12-04T21:52:02.4770561Z       \"x\": 246,\r\n2026-12-04T21:52:02.4770792Z       \"z\": 258,\r\n2026-12-04T21:52:02.4771039Z       \"prior_forced\": false\r\n2026-12-04T21:52:02.4771312Z     },\r\n2026-12-04T21:52:02.4771519Z     {\r\n2026-12-04T21:52:02.4771721Z       \"x\": 247,\r\n2026-12-04T21:52:02.4771949Z       \"z\": 256,\r\n2026-12-04T21:52:02.4772185Z       \"prior_forced\": false\r\n2026-12-04T21:52:02.4772491Z     },\r\n2026-12-04T21:52:02.4772700Z     {\r\n2026-12-04T21:52:02.4772984Z       \"x\": 247,\r\n2026-12-04T21:52:02.4773190Z       \"z\": 257,\r\n2026-12-04T21:52:02.4773706Z       \"prior_forced\": false\r\n2026-12-04T21:52:02.4773993Z     },\r\n2026-12-04T21:52:02.4774186Z     {\r\n2026-12-04T21:52:02.4774411Z       \"x\": 247,\r\n2026-12-04T21:52:02.4774632Z       \"z\": 258,\r\n2026-12-04T21:52:02.4774873Z       \"prior_forced\": false\r\n2026-12-04T21:52:02.4775149Z     },\r\n2026-12-04T21:52:02.4775357Z     {\r\n2026-12-04T21:52:02.4775580Z       \"x\": 248,\r\n2026-12-04T21:52:02.4775791Z       \"z\": 256,\r\n2026-12-04T21:52:02.4776047Z       \"prior_forced\": false\r\n2026-12-04T21:52:02.4776307Z     },\r\n2026-12-04T21:52:02.4776507Z     {\r\n2026-12-04T21:52:02.4776703Z       \"x\": 248,\r\n2026-12-04T21:52:02.4776926Z       \"z\": 257,\r\n2026-12-04T21:52:02.4777188Z       \"prior_forced\": false\r\n2026-12-04T21:52:02.4777520Z     },\r\n2026-12-04T21:52:02.4777718Z     {\r\n2026-12-04T21:52:02.4777915Z       \"x\": 248,\r\n2026-12-04T21:52:02.4778124Z       \"z\": 258,\r\n2026-12-04T21:52:02.4778363Z       \"prior_forced\": false\r\n2026-12-04T21:52:02.4778637Z     }\r\n2026-12-04T21:52:02.4779161Z   ],\r\n2026-12-04T21:52:02.4779426Z   \"all_fixture_ticket_count\": 9,\r\n2026-12-04T21:52:02.4779770Z   \"original_spawn_observer_count\": 0,\r\n2026-12-04T21:52:02.4780119Z   \"held_original_spawns\": [],\r\n2026-12-04T21:52:02.4780444Z   \"held_original_spawns_omitted\": 0\r\n2026-12-04T21:52:02.4780758Z }\r\n"
+    },
+    {
+      "name": "unload_control_then_combat",
+      "first_line": 1652,
+      "last_line": 1660,
+      "byte_offset": 210978,
+      "identity": {
+        "size_bytes": 2201,
+        "sha256": "54bb2c868782dca14d29aa385e1a3cbfad61ecd9db12eb9ce70bc21cf2e1f72c",
+        "git_blob": "4e20cf70c30f3cc4ffa6ae07e8cfb072fb6235cf"
+      },
+      "text": "2026-12-04T21:52:03.5755037Z [21:52:03] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=2 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=da6acc22-bca9-4ff5-a18e-e08cbe9ea14b boss=none attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=0 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=af08e132-f57a-4df4-a90f-da90c2846578 health=615.3761 removed=null nativeBodyLoaded=true\r\n2026-12-04T21:52:03.5791804Z [21:52:03] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T21:52:03.7759944Z [21:52:03] [Server thread/WARN] [ne.so.SololevelingMod/]: Dungeon encounter r5:hall_pack:hall_pack_wave could not spawn marker hall_2_2: The finalized mob does not fit at 4040, 97, 4125.\r\n2026-12-04T21:52:03.9744607Z [21:52:03] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T21:52:04.0744709Z [21:52:04] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T21:52:04.5756098Z [21:52:04] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED gate=8dd6796c-b095-4a98-b3a3-5bbafb1037ea body=af08e132-f57a-4df4-a90f-da90c2846578 instance=da6acc22-bca9-4ff5-a18e-e08cbe9ea14b loaded=false forced=false removal=UNLOADED_TO_CHUNK negative_controls=passed\r\n2026-12-04T21:52:04.7764805Z [21:52:04] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T21:52:04.9747295Z [21:52:04] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T21:52:05.0747891Z [21:52:04] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=da6acc22-bca9-4ff5-a18e-e08cbe9ea14b boss=5672.8/5672.8 attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=18 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=af08e132-f57a-4df4-a90f-da90c2846578 health=615.3761 removed=null nativeBodyLoaded=true\r\n"
+    },
+    {
+      "name": "native_death_then_custody",
+      "first_line": 1848,
+      "last_line": 1857,
+      "byte_offset": 247488,
+      "identity": {
+        "size_bytes": 2490,
+        "sha256": "dc1301ea9b3f67771366c41bb593381abee939871503126f7b98f340275eb28b",
+        "git_blob": "a84ca9bd8e008505c1fc193fcf06952c54d3a504"
+      },
+      "text": "2026-12-04T21:52:13.3749487Z [21:52:13] [Server thread/INFO] [minecraft/MinecraftServer]: NEW #1 - HG_Test now leads the first kills (1 first kill(s)).\r\n2026-12-04T21:52:13.5108454Z [21:52:13] [Server thread/INFO] [minecraft/LivingEntity]: Named entity DungeonBossEntity['That Which Made Them [Lv. 349]'/17, l='ServerLevel[Test Level]', x=3962.62, y=97.44, z=4127.84] died: That Which Made Them [Lv. 349] was slain by [Slayer of Gods] [S • #10] Native Aegis party 0\r\n2026-12-04T21:52:13.5154715Z [21:52:13] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_NATIVE_DEATH instance=da6acc22-bca9-4ff5-a18e-e08cbe9ea14b boss=829840ed-d0fc-4c84-8e70-03f7aa2729dc originalHealth=5672.7998046875 hits=100 damage=5672.7996826171875 core=eb84077a-d81e-44f5-ab0f-188606521560 crystal=NONE treasure=NONE\r\n2026-12-04T21:52:13.5161226Z [21:52:13] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=da6acc22-bca9-4ff5-a18e-e08cbe9ea14b boss=0.0/5672.8 attacks=109 hits=100 damage=5672.7996826171875 attackEvents=0 canceledAttacks=0 incomingEvents=100 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=af08e132-f57a-4df4-a90f-da90c2846578 health=615.3761 removed=null nativeBodyLoaded=true\r\n2026-12-04T21:52:13.5164780Z [21:52:13] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T21:52:13.5744116Z [21:52:13] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T21:52:13.6734238Z [21:52:13] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T21:52:13.6734964Z [21:52:13] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T21:52:13.7744817Z [21:52:13] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T21:52:13.7747663Z [21:52:13] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=da6acc22-bca9-4ff5-a18e-e08cbe9ea14b boss=0.0/5672.8 attacks=109 hits=100 damage=5672.7996826171875 attackEvents=0 canceledAttacks=0 incomingEvents=100 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=af08e132-f57a-4df4-a90f-da90c2846578 health=615.3761 removed=null nativeBodyLoaded=true\r\n"
+    },
+    {
+      "name": "collection_actual_calls",
+      "first_line": 2091,
+      "last_line": 2250,
+      "byte_offset": 290880,
+      "identity": {
+        "size_bytes": 10436,
+        "sha256": "65a6c59e3b4fde286c90b3768d47e56d918abf46f7a31f0ebf03ac9febe7b5b4",
+        "git_blob": "413f244a038cec480b864681714577d4da45418e"
+      },
+      "text": "2026-12-04T21:52:22.5744902Z [21:52:22] [Server thread/INFO] [co.hu.te.NativeCoreCollectionObservation/]: HG_NPC_CORE_COLLECTION {\r\n2026-12-04T21:52:22.5753561Z   \"schema\": 1,\r\n2026-12-04T21:52:22.5754045Z   \"status\": \"diagnostic_only\",\r\n2026-12-04T21:52:22.5754498Z   \"trigger\": \"post_discovery_deadline\",\r\n2026-12-04T21:52:22.5755004Z   \"original_body\": \"af08e132-f57a-4df4-a90f-da90c2846578\",\r\n2026-12-04T21:52:22.5755980Z   \"original_drop\": \"45e84e5c-9460-4dfd-bb36-def8c6319545\",\r\n2026-12-04T21:52:22.5756502Z   \"expected_party\": {\r\n2026-12-04T21:52:22.5756914Z     \"finder\": \"1818040a-39fb-4989-9fae-091683ac017f\",\r\n2026-12-04T21:52:22.5757397Z     \"player\": \"aadcd81c-e448-4292-9fea-987b8a173338\",\r\n2026-12-04T21:52:22.5757871Z     \"gate\": \"8dd6796c-b095-4a98-b3a3-5bbafb1037ea\",\r\n2026-12-04T21:52:22.5758370Z     \"party\": \"955ca7a3-7359-4d94-9eb7-b0dbfe78f59a\",\r\n2026-12-04T21:52:22.5758865Z     \"instance\": \"da6acc22-bca9-4ff5-a18e-e08cbe9ea14b\",\r\n2026-12-04T21:52:22.5759388Z     \"body\": \"af08e132-f57a-4df4-a90f-da90c2846578\"\r\n2026-12-04T21:52:22.5759828Z   },\r\n2026-12-04T21:52:22.5760206Z   \"armed_at_existing_fixture_tick\": 2684,\r\n2026-12-04T21:52:22.5760638Z   \"native_tick_calls\": 200,\r\n2026-12-04T21:52:22.5839425Z   \"same_uuid_other_body_calls\": 0,\r\n2026-12-04T21:52:22.5840481Z   \"observed_collection_returns\": 0,\r\n2026-12-04T21:52:22.5841080Z   \"observed_collection_true_returns\": 0,\r\n2026-12-04T21:52:22.5841664Z   \"capture_limit\": 256,\r\n2026-12-04T21:52:22.5843765Z   \"uncaptured_calls\": 0,\r\n2026-12-04T21:52:22.5844118Z   \"observation_errors\": 0,\r\n2026-12-04T21:52:22.5845758Z   \"semantics\": \"First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.\",\r\n2026-12-04T21:52:22.5848382Z   \"first\": {\r\n2026-12-04T21:52:22.5848818Z     \"body_tick\": 2600,\r\n2026-12-04T21:52:22.5849262Z     \"body_position\": [\r\n2026-12-04T21:52:22.5849636Z       3962.797121770145,\r\n2026-12-04T21:52:22.5850008Z       97.75823663108704,\r\n2026-12-04T21:52:22.5850383Z       4127.926192253896\r\n2026-12-04T21:52:22.5851333Z     ],\r\n2026-12-04T21:52:22.5851695Z     \"body_removed\": false,\r\n2026-12-04T21:52:22.5852058Z     \"body_no_ai\": false,\r\n2026-12-04T21:52:22.5852857Z     \"drop_tick\": 3,\r\n2026-12-04T21:52:22.5853264Z     \"drop_position\": [\r\n2026-12-04T21:52:22.5854257Z       3962.786185966455,\r\n2026-12-04T21:52:22.5858285Z       97.988764,\r\n2026-12-04T21:52:22.5858650Z       4127.926192253896\r\n2026-12-04T21:52:22.5858987Z     ],\r\n2026-12-04T21:52:22.5859349Z     \"drop_removed\": false,\r\n2026-12-04T21:52:22.5859720Z     \"drop_alive\": true,\r\n2026-12-04T21:52:22.5860078Z     \"tick.eligible\": true,\r\n2026-12-04T21:52:22.5860500Z     \"last_recorded_native_call\": \"tick.target_alive\",\r\n2026-12-04T21:52:22.5860989Z     \"tick.discovery_present\": true,\r\n2026-12-04T21:52:22.5861427Z     \"tick.discovery_matches_expected\": true,\r\n2026-12-04T21:52:22.5861896Z     \"tick.issued\": false,\r\n2026-12-04T21:52:22.5862614Z     \"tick.services_present\": true,\r\n2026-12-04T21:52:22.5863033Z     \"tick.profile_present\": true,\r\n2026-12-04T21:52:22.5863461Z     \"tick.profile\": {\r\n2026-12-04T21:52:22.5864309Z       \"operation\": \"RAIDING\",\r\n2026-12-04T21:52:22.5865488Z       \"retirement_requested\": false,\r\n2026-12-04T21:52:22.5865923Z       \"finder_matches\": true,\r\n2026-12-04T21:52:22.5866514Z       \"status\": \"ACTIVE\"\r\n2026-12-04T21:52:22.5866840Z     },\r\n2026-12-04T21:52:22.5867153Z     \"tick.identity\": true,\r\n2026-12-04T21:52:22.5867525Z     \"tick.commerce_same_as_fixture\": true,\r\n2026-12-04T21:52:22.5867968Z     \"tick.actual_lot_at_commerce_return\": false,\r\n2026-12-04T21:52:22.5868478Z     \"tick.fixture_lot_at_commerce_return\": false,\r\n2026-12-04T21:52:22.5868910Z     \"tick.existing_authentic_cores\": 0,\r\n2026-12-04T21:52:22.5869305Z     \"tick.loaded_body_same_object\": true,\r\n2026-12-04T21:52:22.5869701Z     \"tick.loaded_body_present\": true,\r\n2026-12-04T21:52:22.5870401Z     \"tick.session_party_present\": true,\r\n2026-12-04T21:52:22.5875708Z     \"tick.session_party_matches_expected\": true,\r\n2026-12-04T21:52:22.5876265Z     \"tick.party_present\": true,\r\n2026-12-04T21:52:22.5876686Z     \"tick.party_matches_expected\": true,\r\n2026-12-04T21:52:22.5878346Z     \"tick.owner.entered\": true,\r\n2026-12-04T21:52:22.5879247Z     \"tick.owner.loaded_drop_same_object\": true,\r\n2026-12-04T21:52:22.5892281Z     \"tick.owner.loaded_drop_present\": true,\r\n2026-12-04T21:52:22.5893350Z     \"tick.owner.loaded_body_same_object\": true,\r\n2026-12-04T21:52:22.5894784Z     \"tick.owner.loaded_body_present\": true,\r\n2026-12-04T21:52:22.5895340Z     \"tick.owner.session_party_present\": true,\r\n2026-12-04T21:52:22.5896441Z     \"tick.owner.session_party_matches_expected\": true,\r\n2026-12-04T21:52:22.5896996Z     \"tick.owner.party_present\": true,\r\n2026-12-04T21:52:22.5897474Z     \"tick.owner.party_matches_expected\": true,\r\n2026-12-04T21:52:22.5898033Z     \"tick.owner.owner\": \"1818040a-39fb-4989-9fae-091683ac017f\",\r\n2026-12-04T21:52:22.5898575Z     \"tick.query_bounds\": [\r\n2026-12-04T21:52:22.5898926Z       3950.4971217582242,\r\n2026-12-04T21:52:22.5899270Z       85.75823663108704,\r\n2026-12-04T21:52:22.5899616Z       4115.626192241975,\r\n2026-12-04T21:52:22.5899944Z       3975.097121782066,\r\n2026-12-04T21:52:22.5900268Z       111.55823658340333,\r\n2026-12-04T21:52:22.5900592Z       4140.226192265817\r\n2026-12-04T21:52:22.5900913Z     ],\r\n2026-12-04T21:52:22.5901230Z     \"tick.filtered_drop_count\": 1,\r\n2026-12-04T21:52:22.5902379Z     \"tick.selected_drop_same_object\": true,\r\n2026-12-04T21:52:22.5902931Z     \"tick.selected_drop_uuid\": \"45e84e5c-9460-4dfd-bb36-def8c6319545\",\r\n2026-12-04T21:52:22.5903880Z     \"tick.target\": \"db172487-ed0a-42ba-8d5f-155ff8190e80\",\r\n2026-12-04T21:52:22.5905261Z     \"tick.target_alive\": true,\r\n2026-12-04T21:52:22.5906468Z     \"native_tick_returned_normally\": true,\r\n2026-12-04T21:52:22.5914109Z     \"actual_lot_after\": false,\r\n2026-12-04T21:52:22.5914843Z     \"fixture_lot_after\": false\r\n2026-12-04T21:52:22.5916674Z   },\r\n2026-12-04T21:52:22.5921711Z   \"last\": {\r\n2026-12-04T21:52:22.5922281Z     \"body_tick\": 6580,\r\n2026-12-04T21:52:22.5922702Z     \"body_position\": [\r\n2026-12-04T21:52:22.5923104Z       3963.190136851075,\r\n2026-12-04T21:52:22.5936090Z       97.0,\r\n2026-12-04T21:52:22.5936508Z       4128.094549026831\r\n2026-12-04T21:52:22.5936860Z     ],\r\n2026-12-04T21:52:22.5937182Z     \"body_removed\": false,\r\n2026-12-04T21:52:22.5937549Z     \"body_no_ai\": false,\r\n2026-12-04T21:52:22.5937907Z     \"drop_tick\": 3983,\r\n2026-12-04T21:52:22.5939278Z     \"drop_position\": [\r\n2026-12-04T21:52:22.5939660Z       3963.301158450986,\r\n2026-12-04T21:52:22.5939981Z       97.0,\r\n2026-12-04T21:52:22.5940210Z       4128.190187045715\r\n2026-12-04T21:52:22.5940494Z     ],\r\n2026-12-04T21:52:22.5940805Z     \"drop_removed\": false,\r\n2026-12-04T21:52:22.5941569Z     \"drop_alive\": true,\r\n2026-12-04T21:52:22.5943068Z     \"tick.eligible\": true,\r\n2026-12-04T21:52:22.5955982Z     \"last_recorded_native_call\": \"tick.target_alive\",\r\n2026-12-04T21:52:22.5956655Z     \"tick.discovery_present\": true,\r\n2026-12-04T21:52:22.5958025Z     \"tick.discovery_matches_expected\": true,\r\n2026-12-04T21:52:22.5958450Z     \"tick.issued\": false,\r\n2026-12-04T21:52:22.5958741Z     \"tick.services_present\": true,\r\n2026-12-04T21:52:22.5959164Z     \"tick.profile_present\": true,\r\n2026-12-04T21:52:22.5959554Z     \"tick.profile\": {\r\n2026-12-04T21:52:22.5959921Z       \"operation\": \"RAIDING\",\r\n2026-12-04T21:52:22.5960312Z       \"retirement_requested\": false,\r\n2026-12-04T21:52:22.5960753Z       \"finder_matches\": true,\r\n2026-12-04T21:52:22.5961123Z       \"status\": \"ACTIVE\"\r\n2026-12-04T21:52:22.5961442Z     },\r\n2026-12-04T21:52:22.5961736Z     \"tick.identity\": true,\r\n2026-12-04T21:52:22.5962144Z     \"tick.commerce_same_as_fixture\": true,\r\n2026-12-04T21:52:22.5962567Z     \"tick.actual_lot_at_commerce_return\": false,\r\n2026-12-04T21:52:22.5963819Z     \"tick.fixture_lot_at_commerce_return\": false,\r\n2026-12-04T21:52:22.5964275Z     \"tick.existing_authentic_cores\": 0,\r\n2026-12-04T21:52:22.5998920Z     \"tick.loaded_body_same_object\": true,\r\n2026-12-04T21:52:22.5999497Z     \"tick.loaded_body_present\": true,\r\n2026-12-04T21:52:22.5999999Z     \"tick.session_party_present\": true,\r\n2026-12-04T21:52:22.6000526Z     \"tick.session_party_matches_expected\": true,\r\n2026-12-04T21:52:22.6001701Z     \"tick.party_present\": true,\r\n2026-12-04T21:52:22.6002213Z     \"tick.party_matches_expected\": true,\r\n2026-12-04T21:52:22.6002690Z     \"tick.owner.entered\": true,\r\n2026-12-04T21:52:22.6003151Z     \"tick.owner.loaded_drop_same_object\": true,\r\n2026-12-04T21:52:22.6003641Z     \"tick.owner.loaded_drop_present\": true,\r\n2026-12-04T21:52:22.6004125Z     \"tick.owner.loaded_body_same_object\": true,\r\n2026-12-04T21:52:22.6005258Z     \"tick.owner.loaded_body_present\": true,\r\n2026-12-04T21:52:22.6006629Z     \"tick.owner.session_party_present\": true,\r\n2026-12-04T21:52:22.6007749Z     \"tick.owner.session_party_matches_expected\": true,\r\n2026-12-04T21:52:22.6020856Z     \"tick.owner.party_present\": true,\r\n2026-12-04T21:52:22.6022389Z     \"tick.owner.party_matches_expected\": true,\r\n2026-12-04T21:52:22.6042261Z     \"tick.owner.owner\": \"1818040a-39fb-4989-9fae-091683ac017f\",\r\n2026-12-04T21:52:22.6042903Z     \"tick.query_bounds\": [\r\n2026-12-04T21:52:22.6043279Z       3950.890136839154,\r\n2026-12-04T21:52:22.6043893Z       85.0,\r\n2026-12-04T21:52:22.6044208Z       4115.79454901491,\r\n2026-12-04T21:52:22.6044507Z       3975.4901368629958,\r\n2026-12-04T21:52:22.6044967Z       110.79999995231628,\r\n2026-12-04T21:52:22.6045341Z       4140.394549038752\r\n2026-12-04T21:52:22.6046104Z     ],\r\n2026-12-04T21:52:22.6046452Z     \"tick.filtered_drop_count\": 1,\r\n2026-12-04T21:52:22.6046882Z     \"tick.selected_drop_same_object\": true,\r\n2026-12-04T21:52:22.6047430Z     \"tick.selected_drop_uuid\": \"45e84e5c-9460-4dfd-bb36-def8c6319545\",\r\n2026-12-04T21:52:22.6048025Z     \"tick.target\": \"37853d59-e324-4d42-91aa-bcd849c11a29\",\r\n2026-12-04T21:52:22.6048509Z     \"tick.target_alive\": true,\r\n2026-12-04T21:52:22.6048914Z     \"native_tick_returned_normally\": true,\r\n2026-12-04T21:52:22.6049358Z     \"actual_lot_after\": false,\r\n2026-12-04T21:52:22.6049782Z     \"fixture_lot_after\": false\r\n2026-12-04T21:52:22.6050574Z   }\r\n2026-12-04T21:52:22.6050856Z }\r\n"
+    },
+    {
+      "name": "phase0_original_bound",
+      "first_line": 2251,
+      "last_line": 2319,
+      "byte_offset": 301316,
+      "identity": {
+        "size_bytes": 4204,
+        "sha256": "b5f740d532b9aa7f9f15307374c575194a78b65da3164aff25e5a509d617720a",
+        "git_blob": "2101a39d081f1fe9c154ef12c852c762d45c7aee"
+      },
+      "text": "2026-12-04T21:52:22.6051521Z [21:52:22] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_PHASE0_TERMINAL {\r\n2026-12-04T21:52:22.6052260Z   \"schema\": 1,\r\n2026-12-04T21:52:22.6052635Z   \"status\": \"diagnostic_only_original_guard_failed\",\r\n2026-12-04T21:52:22.6053254Z   \"scope\": \"First/last existing phase-0 wait returns; no current authority recheck\",\r\n2026-12-04T21:52:22.6053842Z   \"trigger\": \"post_discovery_deadline\",\r\n2026-12-04T21:52:22.6054759Z   \"frozen_guard_pass\": false,\r\n2026-12-04T21:52:22.6055202Z   \"original_bound_native_ticks\": 4000,\r\n2026-12-04T21:52:22.6055652Z   \"post_discovery_bound_evaluated_this_call\": true,\r\n2026-12-04T21:52:22.6056090Z   \"stage_tick\": 2683,\r\n2026-12-04T21:52:22.6056420Z   \"npc_phase\": 0,\r\n2026-12-04T21:52:22.6056769Z   \"home_game_time_at_failed_bound\": 6683,\r\n2026-12-04T21:52:22.6057511Z   \"elapsed_native_ticks\": 4000,\r\n2026-12-04T21:52:22.6058398Z   \"original_body\": \"af08e132-f57a-4df4-a90f-da90c2846578\",\r\n2026-12-04T21:52:22.6058960Z   \"original_drop\": \"45e84e5c-9460-4dfd-bb36-def8c6319545\",\r\n2026-12-04T21:52:22.6059429Z   \"core_pickup_tick\": 0,\r\n2026-12-04T21:52:22.6059844Z   \"last_scoped_portal_count\": -1,\r\n2026-12-04T21:52:22.6060232Z   \"last_navigation_tick\": 2682,\r\n2026-12-04T21:52:22.6060630Z   \"navigation_steps\": 232,\r\n2026-12-04T21:52:22.6060976Z   \"waits\": [\r\n2026-12-04T21:52:22.6061262Z     {\r\n2026-12-04T21:52:22.6061534Z       \"last\": {\r\n2026-12-04T21:52:22.6063141Z         \"homeGameTime\": 6682,\r\n2026-12-04T21:52:22.6064695Z         \"raidBodyTick\": 6596,\r\n2026-12-04T21:52:22.6065106Z         \"bodyX\": 3963.301158450986,\r\n2026-12-04T21:52:22.6065738Z         \"bodyY\": 97.0,\r\n2026-12-04T21:52:22.6066110Z         \"bodyZ\": 4128.190187045715,\r\n2026-12-04T21:52:22.6066530Z         \"playerX\": 3959.707130168445,\r\n2026-12-04T21:52:22.6067535Z         \"playerY\": 97.4375,\r\n2026-12-04T21:52:22.6067981Z         \"playerZ\": 4127.129527720272,\r\n2026-12-04T21:52:22.6068414Z         \"originalDropX\": 3963.301158450986,\r\n2026-12-04T21:52:22.6080584Z         \"originalDropY\": 97.0,\r\n2026-12-04T21:52:22.6115601Z         \"originalDropZ\": 4128.190187045715,\r\n2026-12-04T21:52:22.6116154Z         \"scopedPortalCount\": -1,\r\n2026-12-04T21:52:22.6116716Z         \"corePickupTick\": 0,\r\n2026-12-04T21:52:22.6117168Z         \"portalQueryEvaluated\": false\r\n2026-12-04T21:52:22.6117615Z       },\r\n2026-12-04T21:52:22.6117975Z       \"observations\": 3999,\r\n2026-12-04T21:52:22.6118373Z       \"first\": {\r\n2026-12-04T21:52:22.6118735Z         \"homeGameTime\": 2684,\r\n2026-12-04T21:52:22.6119128Z         \"raidBodyTick\": 2598,\r\n2026-12-04T21:52:22.6133939Z         \"bodyX\": 3962.730968583918,\r\n2026-12-04T21:52:22.6134588Z         \"bodyY\": 97.9143,\r\n2026-12-04T21:52:22.6134989Z         \"bodyZ\": 4127.897885690254,\r\n2026-12-04T21:52:22.6163075Z         \"playerX\": 3959.707130168445,\r\n2026-12-04T21:52:22.6167357Z         \"playerY\": 97.4375,\r\n2026-12-04T21:52:22.6169195Z         \"playerZ\": 4127.129527720272,\r\n2026-12-04T21:52:22.6169649Z         \"originalDropX\": 3962.730968583918,\r\n2026-12-04T21:52:22.6170532Z         \"originalDropY\": 97.9143,\r\n2026-12-04T21:52:22.6170998Z         \"originalDropZ\": 4127.897885690254,\r\n2026-12-04T21:52:22.6171467Z         \"scopedPortalCount\": -1,\r\n2026-12-04T21:52:22.6171874Z         \"corePickupTick\": 0,\r\n2026-12-04T21:52:22.6172295Z         \"portalQueryEvaluated\": false\r\n2026-12-04T21:52:22.6172745Z       },\r\n2026-12-04T21:52:22.6173104Z       \"branch\": \"missing_core_lot\"\r\n2026-12-04T21:52:22.6173526Z     },\r\n2026-12-04T21:52:22.6173803Z     {\r\n2026-12-04T21:52:22.6174125Z       \"last\": {},\r\n2026-12-04T21:52:22.6174479Z       \"observations\": 0,\r\n2026-12-04T21:52:22.6175946Z       \"first\": {},\r\n2026-12-04T21:52:22.6176365Z       \"branch\": \"empty_scoped_portal_query\"\r\n2026-12-04T21:52:22.6176792Z     },\r\n2026-12-04T21:52:22.6177096Z     {\r\n2026-12-04T21:52:22.6177454Z       \"last\": {},\r\n2026-12-04T21:52:22.6177791Z       \"observations\": 0,\r\n2026-12-04T21:52:22.6178056Z       \"first\": {},\r\n2026-12-04T21:52:22.6178361Z       \"branch\": \"bounded_party_movement_pending\"\r\n2026-12-04T21:52:22.6178791Z     }\r\n2026-12-04T21:52:22.6179083Z   ]\r\n2026-12-04T21:52:22.6179367Z }\r\n"
+    },
+    {
+      "name": "native_failure_stack_and_case",
+      "first_line": 2320,
+      "last_line": 2342,
+      "byte_offset": 305520,
+      "identity": {
+        "size_bytes": 5535,
+        "sha256": "b478e90a797da065c250cf95e07eedf7807a7e518b6297e526580092b2fe2720",
+        "git_blob": "e866653b57e5d7a3a568669a49a46f9b11573290"
+      },
+      "text": "2026-12-04T21:52:22.6180121Z [21:52:22] [Server thread/INFO] [co.hu.te.TestHunters/]: HG_TEST_NATIVE_KEEPALIVE_REPLIES handled=1 source=actual_successful_outbound_packets\r\n2026-12-04T21:52:22.7744212Z [21:52:22] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition\r\n2026-12-04T21:52:22.7750901Z net.minecraft.gametest.framework.GameTestAssertException: Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=da6acc22-bca9-4ff5-a18e-e08cbe9ea14b boss=0.0/5672.8 attacks=109 hits=100 damage=5672.7996826171875 attackEvents=0 canceledAttacks=0 incomingEvents=100 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=af08e132-f57a-4df4-a90f-da90c2846578 health=615.3761 removed=null nativeBodyLoaded=true\r\n2026-12-04T21:52:22.7754733Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}\r\n2026-12-04T21:52:22.7758621Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests$Fixture.afterDrops(NativeSocietyNpcAegisAcquisitionGameTests.java:669) ~[%23129!/:?] {re:classloading}\r\n2026-12-04T21:52:22.7761128Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.tick(NativeSocietyGodAcquisitionGameTests.java:603) ~[%23129!/:?] {re:classloading}\r\n2026-12-04T21:52:22.7763301Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests.lambda$run$1(NativeSocietyNpcAegisAcquisitionGameTests.java:123) ~[%23129!/:?] {re:classloading}\r\n2026-12-04T21:52:22.7766285Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:133) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}\r\n2026-12-04T21:52:22.7769251Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}\r\n2026-12-04T21:52:22.7771858Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}\r\n2026-12-04T21:52:22.7773224Z \tat java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891) ~[?:?] {}\r\n2026-12-04T21:52:22.7774523Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}\r\n2026-12-04T21:52:22.7776666Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}\r\n2026-12-04T21:52:22.7780250Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}\r\n2026-12-04T21:52:22.7782202Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}\r\n2026-12-04T21:52:22.7783591Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}\r\n2026-12-04T21:52:22.7785398Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}\r\n2026-12-04T21:52:22.7786759Z \tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}\r\n2026-12-04T21:52:23.0850527Z [21:52:22] [Server thread/INFO] [minecraft/GameTestServer]: [X]\r\n2026-12-04T21:52:23.0851739Z [21:52:22] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE IN 24.34 s ======================\r\n2026-12-04T21:52:23.0854603Z [21:52:22] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(\r\n2026-12-04T21:52:23.0856040Z [21:52:22] [Server thread/INFO] [minecraft/GameTestServer]:    - huntersgates:npc_aegis_native_acquisition\r\n2026-12-04T21:52:23.0903211Z [21:52:22] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================\r\n"
+    },
+    {
+      "name": "strict_original_failure",
+      "first_line": 2382,
+      "last_line": 2408,
+      "byte_offset": 314864,
+      "identity": {
+        "size_bytes": 2644,
+        "sha256": "f49a9a0341f28ebfe3c84254301bed4c3547849d2ee159fd119585d2bd1d5983",
+        "git_blob": "585edd211402c2a556c0f13154082f33c933c4ab"
+      },
+      "text": "2026-12-04T21:52:25.3498514Z ##[group]Run python tools/verify_npc_aegis_acquisition.py --source \"$env:EXACT_SOURCE\" --output test-results/phase6-windows/npc-aegis-acquisition\r\n2026-12-04T21:52:25.3499406Z \u001b[36;1mpython tools/verify_npc_aegis_acquisition.py --source \"$env:EXACT_SOURCE\" --output test-results/phase6-windows/npc-aegis-acquisition\u001b[0m\r\n2026-12-04T21:52:25.3561041Z shell: C:\\Program Files\\PowerShell\\7\\pwsh.EXE -command \". '{0}'\"\r\n2026-12-04T21:52:25.3561437Z env:\r\n2026-12-04T21:52:25.3561774Z   EXACT_SOURCE: 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\r\n2026-12-04T21:52:25.3562825Z   JAVA_TOOL_OPTIONS: -Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m\r\n2026-12-04T21:52:25.3563376Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T21:52:25.3563897Z   PKG_CONFIG_PATH: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64/lib/pkgconfig\r\n2026-12-04T21:52:25.3564332Z   Python_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T21:52:25.3564870Z   Python2_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T21:52:25.3565284Z   Python3_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T21:52:25.3565728Z   JAVA_HOME: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-04T21:52:25.3566279Z   JAVA_HOME_21_X64: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-04T21:52:25.3566703Z   MAVEN_ARGS: -ntp\r\n2026-12-04T21:52:25.3566944Z ##[endgroup]\r\n2026-12-04T21:52:25.8173212Z Traceback (most recent call last):\r\n2026-12-04T21:52:25.8178234Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 336, in <module>\r\n2026-12-04T21:52:25.8179016Z     main()\r\n2026-12-04T21:52:25.8179470Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 325, in main\r\n2026-12-04T21:52:25.8180756Z     result, files = verify_run(args.run_dir, ROOT)\r\n2026-12-04T21:52:25.8228094Z                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n2026-12-04T21:52:25.8228872Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 261, in verify_run\r\n2026-12-04T21:52:25.8229726Z     require(cases[0].get(\"status\", \"run\") in {\"run\", \"pass\", \"passed\"}\r\n2026-12-04T21:52:25.8230416Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_god_acquisition.py\", line 44, in require\r\n2026-12-04T21:52:25.8231072Z     raise ValueError(message)\r\n2026-12-04T21:52:25.8231374Z ValueError: Native NPC acquisition did not pass\r\n2026-12-04T21:52:25.9301065Z ##[error]Process completed with exit code 1.\r\n"
+    },
+    {
+      "name": "later_workshop_success",
+      "first_line": 3601,
+      "last_line": 3604,
+      "byte_offset": 575259,
+      "identity": {
+        "size_bytes": 570,
+        "sha256": "9ffe5a769d2ae11ecfc406819edd3b730fb35c678c9567530f3276a66d248e60",
+        "git_blob": "cf86c4f98f2366985d5c68dd7ae4df13089f2129"
+      },
+      "text": "2026-12-04T21:53:44.6953239Z [21:53:44] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++]\r\n2026-12-04T21:53:44.6957529Z [21:53:44] [Server thread/INFO] [minecraft/GameTestServer]: ========= 55 GAME TESTS COMPLETE IN 35.08 s ======================\r\n2026-12-04T21:53:44.6964656Z [21:53:44] [Server thread/INFO] [minecraft/GameTestServer]: All 55 required tests passed :)\r\n2026-12-04T21:53:44.6970996Z [21:53:44] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================\r\n"
+    },
+    {
+      "name": "separate_windows_qualification_json",
+      "first_line": 3637,
+      "last_line": 3731,
+      "byte_offset": 579711,
+      "identity": {
+        "size_bytes": 7803,
+        "sha256": "a56a65b77d520947f248c3a0cc99c7be10ce98983b12c148f821c842070ae835",
+        "git_blob": "566616195588794c834c7d0ac5fc1c6fba780cfa"
+      },
+      "text": "2026-12-04T21:53:46.7181316Z {\r\n2026-12-04T21:53:46.7182015Z   \"scope\": \"windows_workshop_qualification\",\r\n2026-12-04T21:53:46.7182655Z   \"release_acceptance\": false,\r\n2026-12-04T21:53:46.7183167Z   \"status\": \"pass\",\r\n2026-12-04T21:53:46.7184133Z   \"requested_source\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\r\n2026-12-04T21:53:46.7184811Z   \"source_commit\": \"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\r\n2026-12-04T21:53:46.7185374Z   \"source_tree\": \"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\r\n2026-12-04T21:53:46.7185769Z   \"units\": {\r\n2026-12-04T21:53:46.7186036Z     \"status\": \"pass\",\r\n2026-12-04T21:53:46.7186377Z     \"expected\": 9,\r\n2026-12-04T21:53:46.7186657Z     \"passed\": 9,\r\n2026-12-04T21:53:46.7186928Z     \"provider\": {\r\n2026-12-04T21:53:46.7187231Z       \"os_name\": \"Windows Server 2025\",\r\n2026-12-04T21:53:46.7187593Z       \"java_specification\": \"21\",\r\n2026-12-04T21:53:46.7187958Z       \"java_version\": \"21.0.13.1\",\r\n2026-12-04T21:53:46.7188401Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-04T21:53:46.7188834Z       \"file_store_type\": \"NTFS\",\r\n2026-12-04T21:53:46.7189248Z       \"windows_lock_outcome\": \"denied_then_recovered\",\r\n2026-12-04T21:53:46.7189682Z       \"original_bytes_preserved\": true\r\n2026-12-04T21:53:46.7190048Z     },\r\n2026-12-04T21:53:46.7190302Z     \"report_sha256\": {\r\n2026-12-04T21:53:46.7191007Z       \"TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml\": \"94eb1d9c1e7ad37c67018181a862b592343ac0f1290975be6fcb7c14a69658b9\",\r\n2026-12-04T21:53:46.7192146Z       \"TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml\": \"817604e7fa222d0b3f60a4df3e1e9de8946d775245618574d097a4f6594a1bf3\",\r\n2026-12-04T21:53:46.7193452Z       \"TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml\": \"2e8bdc7860facc1cc85a2c782bd855aa2560a6340786edaba1066191d7d71c22\"\r\n2026-12-04T21:53:46.7194270Z     }\r\n2026-12-04T21:53:46.7194494Z   },\r\n2026-12-04T21:53:46.7194713Z   \"native\": {\r\n2026-12-04T21:53:46.7195398Z     \"scope\": \"diagnostic_workshop_only\",\r\n2026-12-04T21:53:46.7195758Z     \"release_acceptance\": false,\r\n2026-12-04T21:53:46.7196062Z     \"status\": \"pass\",\r\n2026-12-04T21:53:46.7196325Z     \"expected\": 55,\r\n2026-12-04T21:53:46.7196573Z     \"passed\": 55,\r\n2026-12-04T21:53:46.7196821Z     \"missing\": [],\r\n2026-12-04T21:53:46.7197106Z     \"unexpected\": [],\r\n2026-12-04T21:53:46.7199809Z     \"failed_or_duplicate\": [],\r\n2026-12-04T21:53:46.7200387Z     \"methods\": [\r\n2026-12-04T21:53:46.7200821Z       \"assignedpubliccityworkshopfurnishesrealnativepaironlyonce\",\r\n2026-12-04T21:53:46.7201552Z       \"autonomouscityworkshopcompletespaidstockthroughrealnativeticks\",\r\n2026-12-04T21:53:46.7202317Z       \"autonomousrefiningconsumesoneunitfrommultistackownedlots\",\r\n2026-12-04T21:53:46.7203012Z       \"autonomousrefininglocksactualmaterialandfueluntilcompletednativework\",\r\n2026-12-04T21:53:46.7204064Z       \"cachednativeworkshophandlersobeysavedstockreservation\",\r\n2026-12-04T21:53:46.7204703Z       \"depositreceiptssurvivecompressedsaveanddenyduplicateclaims\",\r\n2026-12-04T21:53:46.7205356Z       \"exactconfirmedorecellspersistwithoutgrantinglegacyorreplay\",\r\n2026-12-04T21:53:46.7206105Z       \"exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload\",\r\n2026-12-04T21:53:46.7206827Z       \"expandedbattleaxeskeepnativedivisioncapsandresources\",\r\n2026-12-04T21:53:46.7207459Z       \"expandedbluntweaponskeepnativedivisioncapsandresources\",\r\n2026-12-04T21:53:46.7208120Z       \"expandedkatanaskeepnativedivisioncapsandresources\",\r\n2026-12-04T21:53:46.7208822Z       \"expandedmeleerejectsunreviewedenhancementsandspecialfamilies\",\r\n2026-12-04T21:53:46.7209429Z       \"expandedpolearmskeepnativedivisioncapsandresources\",\r\n2026-12-04T21:53:46.7210012Z       \"explicitnativelevelcapssurvivecompressedsaveandreload\",\r\n2026-12-04T21:53:46.7210664Z       \"invalidatednativeentrytokencannotretainprepareddungeonstate\",\r\n2026-12-04T21:53:46.7211211Z       \"nativeanvilmanufacturesprimordiumgreatblade\",\r\n2026-12-04T21:53:46.7211672Z       \"nativeanvilmanufacturesregenerationring\",\r\n2026-12-04T21:53:46.7212102Z       \"nativeanvilmanufacturesuniqueaegisprecursor\",\r\n2026-12-04T21:53:46.7212522Z       \"nativeanvilmanufacturesvoidsteelsaber\",\r\n2026-12-04T21:53:46.7212988Z       \"nativedonoranvilassemblescrystalalloysword\",\r\n2026-12-04T21:53:46.7213516Z       \"nativedonoranvilassemblespackedcrystalalloybow\",\r\n2026-12-04T21:53:46.7214058Z       \"nativefighterusespaidwornbattleaxewithoutreplacingitscustody\",\r\n2026-12-04T21:53:46.7214675Z       \"nativefighterusespaidwornhighkatanawithoutrankgrant\",\r\n2026-12-04T21:53:46.7215237Z       \"nativefighterusespaidwornhighpolearmwithoutrankgrant\",\r\n2026-12-04T21:53:46.7215778Z       \"nativefighterusespaidwornkatanathroughnativemelee\",\r\n2026-12-04T21:53:46.7216308Z       \"nativefighterusespaidwornmacethroughnativemelee\",\r\n2026-12-04T21:53:46.7216825Z       \"nativefighterusespaidwornpolearmthroughnativemelee\",\r\n2026-12-04T21:53:46.7217365Z       \"nativefighterusespaidwornwarhammerwithoutrankgrant\",\r\n2026-12-04T21:53:46.7217936Z       \"nativefighterusespaidwornxgradebattleaxewithoutrankgrant\",\r\n2026-12-04T21:53:46.7218562Z       \"nativepreparedgateentrysurvivesactualoverworldbiomepoll\",\r\n2026-12-04T21:53:46.7219084Z       \"nativepylonpowersrealtimedforgealloying\",\r\n2026-12-04T21:53:46.7219630Z       \"nativetankerusespaidwornbattleaxewithoutreplacingitscustody\",\r\n2026-12-04T21:53:46.7220219Z       \"nativetankerusespaidwornhighkatanawithoutrankgrant\",\r\n2026-12-04T21:53:46.7220766Z       \"nativetankerusespaidwornhighpolearmwithoutrankgrant\",\r\n2026-12-04T21:53:46.7221299Z       \"nativetankerusespaidwornkatanathroughnativemelee\",\r\n2026-12-04T21:53:46.7221803Z       \"nativetankerusespaidwornmacethroughnativemelee\",\r\n2026-12-04T21:53:46.7222331Z       \"nativetankerusespaidwornpolearmthroughnativemelee\",\r\n2026-12-04T21:53:46.7222858Z       \"nativetankerusespaidwornwarhammerwithoutrankgrant\",\r\n2026-12-04T21:53:46.7223423Z       \"nativetankerusespaidwornxgradebattleaxewithoutrankgrant\",\r\n2026-12-04T21:53:46.7224710Z       \"nativetwoslotanvilproducesswordandinfusedarmor\",\r\n2026-12-04T21:53:46.7225220Z       \"nativeworkshopactivationhonorsdefaultsandoptout\",\r\n2026-12-04T21:53:46.7225762Z       \"nativeworkshopcheckpointcollectsandreopensrealstation\",\r\n2026-12-04T21:53:46.7226366Z       \"nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness\",\r\n2026-12-04T21:53:46.7227844Z       \"nativeworkshopisolationrejectssharedpylonnetwork\",\r\n2026-12-04T21:53:46.7228392Z       \"newnativeworldrulesdefaulttounlimitedplayerlevels\",\r\n2026-12-04T21:53:46.7228972Z       \"npcnavigationjumpusesoriginalaccessoryandnativevelocity\",\r\n2026-12-04T21:53:46.7229616Z       \"npcnightvisionpaysonlyforactualdarkapproachingnativethreat\",\r\n2026-12-04T21:53:46.7230417Z       \"npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline\",\r\n2026-12-04T21:53:46.7231277Z       \"npcsoulanchorpaysforonenativefatalhitward\",\r\n2026-12-04T21:53:46.7231889Z       \"paidexpandedmeleeownershippreservesunsupportednativeloadouts\",\r\n2026-12-04T21:53:46.7232504Z       \"paidexpandedmeleereinforcementretainscapsandexactcosts\",\r\n2026-12-04T21:53:46.7233210Z       \"paidmaterialassayconsumesoriginalsandarchivesonceafternativework\",\r\n2026-12-04T21:53:46.7233984Z       \"privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts\",\r\n2026-12-04T21:53:46.7234857Z       \"unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody\",\r\n2026-12-04T21:53:46.7235524Z       \"worlduniqueaegishasoneidentityandguardedpaidtokentransitions\"\r\n2026-12-04T21:53:46.7235992Z     ],\r\n2026-12-04T21:53:46.7236387Z     \"report_sha256\": \"4649948a98aefe1f3bab08501b99b6d967745c3b10c66281d543712dc782b6e0\"\r\n2026-12-04T21:53:46.7236886Z   }\r\n2026-12-04T21:53:46.7237125Z }\r\n"
+    },
+    {
+      "name": "artifact_upload",
+      "first_line": 3753,
+      "last_line": 3763,
+      "byte_offset": 589160,
+      "identity": {
+        "size_bytes": 1106,
+        "sha256": "78e3b73bfcf58a26ca9bee11d983ad8864cc6c57629e33f4d039145428a40358",
+        "git_blob": "691dbc42bffe886f79682c4cb1ef681b19cf6cd0"
+      },
+      "text": "2026-12-04T21:53:46.9976926Z With the provided path, there will be 11 files uploaded\r\n2026-12-04T21:53:46.9981153Z Artifact name is valid!\r\n2026-12-04T21:53:46.9982783Z Root directory input is valid!\r\n2026-12-04T21:53:47.2958817Z Beginning upload of artifact content to blob storage\r\n2026-12-04T21:53:47.6730992Z Uploaded bytes 306713\r\n2026-12-04T21:53:47.7202163Z Finished uploading artifact content to blob storage!\r\n2026-12-04T21:53:47.7203127Z SHA256 digest of uploaded artifact zip is 093771f7727a2626a44d331f008ad69b5394979ca75f4c222e67d828f12fb33c\r\n2026-12-04T21:53:47.7205301Z Finalizing artifact upload\r\n2026-12-04T21:53:48.2205772Z Artifact phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b.zip successfully finalized. Artifact ID 15893564932\r\n2026-12-04T21:53:48.2207656Z Artifact phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b has been successfully uploaded! Final size is 306713 bytes. Artifact ID is 15893564932\r\n2026-12-04T21:53:48.2215166Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47420134195/artifacts/15893564932\r\n"
+    }
+  ],
+  "source_ranges": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "source_git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "first_line": 80,
+      "last_line": 109,
+      "identity": {
+        "size_bytes": 2120,
+        "sha256": "c53b30a0916b3cf864c74f0bb95b9a915312fbe48fce797649d5a6b9c79b2cc9",
+        "git_blob": "2031145e9c8408860844ba20aa60412bbeccd6ad"
+      },
+      "text": "    /** The actual NPC entity tick observes at most one sole world discovery. */\n    public static void tick(HunterEntity hunter){\n        if(!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||!NpcArtifactUse.eligible(hunter))return;\n        var server=level.getServer();var ledger=UniqueAegisLedger.get(server);\n        var discovery=ledger.discovery().orElse(null);\n        if(discovery==null||ledger.issued())return;\n        var services=SocietyServices.state(server);if(services==null)return;\n        var data=HunterSocietySavedData.get(server.overworld());\n        var profile=HunterPresenceManager.profileFor(data,hunter);\n        if(profile==null||!profile.hunterId.equals(discovery.finder())||!identity(server,data,Owner.hunter(profile.hunterId)))return;\n        var state=services.commerce();var owner=Owner.hunter(profile.hunterId);\n        var cores=state.lots.values().stream().filter(l->originalStored(l,owner)\n            &&NativeAegisDiscovery.authentic(discovery,owner.id(),read(server,l))).toList();\n        if(cores.size()>1)return; // Unknown duplicate custody is retained for recovery.\n        if(cores.isEmpty()){\n            // A native raid body may collect only its own original witnessed\n            // ground entity. It never fabricates loot or loads a remote chunk.\n            if(NativeAegisDiscovery.npcParty(hunter,discovery.instance())==null)return;\n            var drops=level.getEntitiesOfClass(ItemEntity.class,hunter.getBoundingBox().inflate(12),\n                drop->owner.id().equals(NativeAegisDiscovery.npcCoreOwner(hunter,drop)));\n            if(drops.size()!=1||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;\n            var drop=drops.getFirst();\n            if(hunter.distanceToSqr(drop)>4){\n                if(hunter.hasLineOfSight(drop))hunter.getNavigation().moveTo(drop,.9);\n                return;\n            }\n            collectCore(hunter,drop);return;\n        }\n        // Native temporary raid bodies do not claim the canonical home-body\n        // lease. Procurement/awakening waits for the real returning presence.\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "source_git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "first_line": 664,
+      "last_line": 714,
+      "identity": {
+        "size_bytes": 4470,
+        "sha256": "452ac7e90d998409d661fe899f07fc3852b9132b4b871032376ef612324465a1",
+        "git_blob": "9abbab2744878a1a84476eb1879e77dd86c70ce7"
+      },
+      "text": "        }\n        @Override boolean afterDrops(long now)throws Exception{\n            boolean withinPostDiscoveryBound=now-stageTick<4000;\n            String originalBoundMessage=\"Native post-discovery custody completes within its bounded journey: \"+status();\n            if(!withinPostDiscoveryBound&&afterPhase==0)reportPhase0Terminal(\"post_discovery_deadline\",now);\n            helper.assertTrue(withinPostDiscoveryBound,originalBoundMessage);\n            if(afterPhase==0){\n                helper.assertTrue(originalGateUnloaded&&gateAbsent(),\"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded\");\n                var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)\n                    ||value.getItem().is(ArtifactContent.AEGIS_CORE.get())).findFirst().orElseThrow();\n                if(originalDrop==null){\n                    originalDrop=drop.getUUID();\n                    helper.assertTrue(dungeon.getEntity(originalDrop)==drop,\"The witnessed original core joined the native level\");\n                    nativeDropJoined=true;\n                    var copied=new ItemEntity(dungeon,drop.getX(),drop.getY(),drop.getZ(),drop.getItem().copy());\n                    copied.getPersistentData().merge(drop.getPersistentData().copy());copied.setNoPickUpDelay();\n                    helper.assertTrue(dungeon.addFreshEntity(copied),\"Negative duplicate has its own physical entity identity\");\n                    copiedDropDenied=NativeAegisDiscovery.npcCoreOwner(raidBody,copied)==null&&!NpcAegisEscrow.collectCore(raidBody,copied);\n                    copied.discard();\n                    var active=hunter.player.getPersistentData();var exact=active.getList(\"hs_active_gate_npcs\",Tag.TAG_COMPOUND).copy();\n                    active.remove(\"hs_active_gate_npcs\");\n                    missingRosterDenied=NativeAegisDiscovery.npcParty(raidBody,instance.id())==null\n                        &&!NpcAegisEscrow.collectCore(raidBody,drop);\n                    active.put(\"hs_active_gate_npcs\",exact);\n                    helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,\n                        \"Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority\");\n                    coreCollectionWatch=NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now);\n                }\n                raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());\n                core=commerce.lot(originalDrop);\n                if(core==null){\n                    observePhase0Wait(Phase0Wait.MISSING_CORE_LOT,now,drop,-1);\n                    return false; // The production native entity tick performs collection.\n                }\n                NativeCoreCollectionObservation.finish(coreCollectionWatch,\"fixture_core_lot_present\");\n                helper.assertTrue(drop.isRemoved()&&drop.getItem().isEmpty()&&core.owner.equals(Owner.hunter(finder()))\n                    &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0\n                    &&!UniqueAegisLedger.get(server).issued(),\n                    \"The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease\");\n                if(corePickupTick==0)corePickupTick=home.getGameTime();\n                // Native completion owns the stored return exit, while the\n                // participant can still be in the distant original boss room.\n                // Translate the same query box; never expand its extent or load it.\n                var portalBounds=hunter.player.getBoundingBox();\n                var nativeExit=instance.dimension().equals(dungeon.dimension())?instance.exit().orElse(null):null;\n                if(nativeExit!=null)\n                    portalBounds=portalBounds.move(Vec3.atBottomCenterOf(nativeExit).subtract(hunter.player.position()));\n                var queryBounds=portalBounds.inflate(192);\n                var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,queryBounds,\n                    value->value.getPersistentData().getString(\"slr_dungeon_instance\").equals(instance.id().toString()));\n                phase0LastPortalQuery=new Phase0PortalQuery(nativeExit!=null,\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "source_git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "first_line": 21,
+      "last_line": 40,
+      "identity": {
+        "size_bytes": 1042,
+        "sha256": "e9402c1982485f0cd28c3c2d7d29a5d7f709f9be29f0dbf9054fd41ec260e3c7",
+        "git_blob": "e19da01af016759ff5aae2c4fdb2bfd421f24c68"
+      },
+      "text": "/** Development-only actual-call observation; never a source of collection authority. */\npublic final class NativeCoreCollectionObservation {\n    private static final int MAX_CALLS=256;\n    private static volatile Watch armed;\n    private static final ThreadLocal<Call> current=new ThreadLocal<>();\n\n    public static final class Watch {\n        final Thread thread=Thread.currentThread();\n        final HunterEntity body;\n        final ItemEntity drop;\n        final NativeAegisDiscovery.NpcParty party;\n        final CommerceState fixtureCommerce;\n        final long armedAtExistingFixtureTick;\n        long calls,otherObjectCalls,droppedCalls,errors,collectionReturns,collectionTrue;\n        Map<String,Object> first,last;\n        boolean closed,reported;\n        Watch(HunterEntity body,ItemEntity drop,NativeAegisDiscovery.NpcParty party,\n                CommerceState fixtureCommerce,long now){\n            this.body=body;this.drop=drop;this.party=party;\n            this.fixtureCommerce=fixtureCommerce;armedAtExistingFixtureTick=now;\n"
+    }
+  ],
+  "derived_json": {
+    "retention": {
+      "schema": 1,
+      "event": "original_successful_generation_callback_tail",
+      "scope": "Same authored lair pinned through original force(); held references only; no boss lookup or substitute acceptance",
+      "fresh_world_run": "279a5e69-6bc9-4ae8-9e9d-01fd153d52e5",
+      "fixture_property": "huntersgates.npcAegisAcquisition",
+      "gate_uuid": "8dd6796c-b095-4a98-b3a3-5bbafb1037ea",
+      "binding_gate_uuid": "8dd6796c-b095-4a98-b3a3-5bbafb1037ea",
+      "entrant_uuid": "aadcd81c-e448-4292-9fea-987b8a173338",
+      "instance_uuid": "da6acc22-bca9-4ff5-a18e-e08cbe9ea14b",
+      "generation_instance_uuid": "da6acc22-bca9-4ff5-a18e-e08cbe9ea14b",
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "dungeon": "slrdungeons:the_absolute_being",
+      "held_context": {
+        "same_gate": true,
+        "same_server": true,
+        "same_dungeon": true,
+        "matching_generation_record": true,
+        "same_entrant": true
+      },
+      "fixture_stage": 2,
+      "cached_started_tick": 24,
+      "cached_stage_tick": 39,
+      "original_lair_min": [
+        3944,
+        96,
+        4106
+      ],
+      "original_lair_max": [
+        3974,
+        109,
+        4136
+      ],
+      "selected_chunks": [
+        {
+          "x": 246,
+          "z": 256,
+          "prior_forced": false
+        },
+        {
+          "x": 246,
+          "z": 257,
+          "prior_forced": false
+        },
+        {
+          "x": 246,
+          "z": 258,
+          "prior_forced": false
+        },
+        {
+          "x": 247,
+          "z": 256,
+          "prior_forced": false
+        },
+        {
+          "x": 247,
+          "z": 257,
+          "prior_forced": false
+        },
+        {
+          "x": 247,
+          "z": 258,
+          "prior_forced": false
+        },
+        {
+          "x": 248,
+          "z": 256,
+          "prior_forced": false
+        },
+        {
+          "x": 248,
+          "z": 257,
+          "prior_forced": false
+        },
+        {
+          "x": 248,
+          "z": 258,
+          "prior_forced": false
+        }
+      ],
+      "all_fixture_ticket_count": 9,
+      "original_spawn_observer_count": 0,
+      "held_original_spawns": [],
+      "held_original_spawns_omitted": 0
+    },
+    "collection": {
+      "schema": 1,
+      "status": "diagnostic_only",
+      "trigger": "post_discovery_deadline",
+      "original_body": "af08e132-f57a-4df4-a90f-da90c2846578",
+      "original_drop": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+      "expected_party": {
+        "finder": "1818040a-39fb-4989-9fae-091683ac017f",
+        "player": "aadcd81c-e448-4292-9fea-987b8a173338",
+        "gate": "8dd6796c-b095-4a98-b3a3-5bbafb1037ea",
+        "party": "955ca7a3-7359-4d94-9eb7-b0dbfe78f59a",
+        "instance": "da6acc22-bca9-4ff5-a18e-e08cbe9ea14b",
+        "body": "af08e132-f57a-4df4-a90f-da90c2846578"
+      },
+      "armed_at_existing_fixture_tick": 2684,
+      "native_tick_calls": 200,
+      "same_uuid_other_body_calls": 0,
+      "observed_collection_returns": 0,
+      "observed_collection_true_returns": 0,
+      "capture_limit": 256,
+      "uncaptured_calls": 0,
+      "observation_errors": 0,
+      "semantics": "First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.",
+      "first": {
+        "body_tick": 2600,
+        "body_position": [
+          3962.797121770145,
+          97.75823663108704,
+          4127.926192253896
+        ],
+        "body_removed": false,
+        "body_no_ai": false,
+        "drop_tick": 3,
+        "drop_position": [
+          3962.786185966455,
+          97.988764,
+          4127.926192253896
+        ],
+        "drop_removed": false,
+        "drop_alive": true,
+        "tick.eligible": true,
+        "last_recorded_native_call": "tick.target_alive",
+        "tick.discovery_present": true,
+        "tick.discovery_matches_expected": true,
+        "tick.issued": false,
+        "tick.services_present": true,
+        "tick.profile_present": true,
+        "tick.profile": {
+          "operation": "RAIDING",
+          "retirement_requested": false,
+          "finder_matches": true,
+          "status": "ACTIVE"
+        },
+        "tick.identity": true,
+        "tick.commerce_same_as_fixture": true,
+        "tick.actual_lot_at_commerce_return": false,
+        "tick.fixture_lot_at_commerce_return": false,
+        "tick.existing_authentic_cores": 0,
+        "tick.loaded_body_same_object": true,
+        "tick.loaded_body_present": true,
+        "tick.session_party_present": true,
+        "tick.session_party_matches_expected": true,
+        "tick.party_present": true,
+        "tick.party_matches_expected": true,
+        "tick.owner.entered": true,
+        "tick.owner.loaded_drop_same_object": true,
+        "tick.owner.loaded_drop_present": true,
+        "tick.owner.loaded_body_same_object": true,
+        "tick.owner.loaded_body_present": true,
+        "tick.owner.session_party_present": true,
+        "tick.owner.session_party_matches_expected": true,
+        "tick.owner.party_present": true,
+        "tick.owner.party_matches_expected": true,
+        "tick.owner.owner": "1818040a-39fb-4989-9fae-091683ac017f",
+        "tick.query_bounds": [
+          3950.4971217582242,
+          85.75823663108704,
+          4115.626192241975,
+          3975.097121782066,
+          111.55823658340333,
+          4140.226192265817
+        ],
+        "tick.filtered_drop_count": 1,
+        "tick.selected_drop_same_object": true,
+        "tick.selected_drop_uuid": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+        "tick.target": "db172487-ed0a-42ba-8d5f-155ff8190e80",
+        "tick.target_alive": true,
+        "native_tick_returned_normally": true,
+        "actual_lot_after": false,
+        "fixture_lot_after": false
+      },
+      "last": {
+        "body_tick": 6580,
+        "body_position": [
+          3963.190136851075,
+          97,
+          4128.094549026831
+        ],
+        "body_removed": false,
+        "body_no_ai": false,
+        "drop_tick": 3983,
+        "drop_position": [
+          3963.301158450986,
+          97,
+          4128.190187045715
+        ],
+        "drop_removed": false,
+        "drop_alive": true,
+        "tick.eligible": true,
+        "last_recorded_native_call": "tick.target_alive",
+        "tick.discovery_present": true,
+        "tick.discovery_matches_expected": true,
+        "tick.issued": false,
+        "tick.services_present": true,
+        "tick.profile_present": true,
+        "tick.profile": {
+          "operation": "RAIDING",
+          "retirement_requested": false,
+          "finder_matches": true,
+          "status": "ACTIVE"
+        },
+        "tick.identity": true,
+        "tick.commerce_same_as_fixture": true,
+        "tick.actual_lot_at_commerce_return": false,
+        "tick.fixture_lot_at_commerce_return": false,
+        "tick.existing_authentic_cores": 0,
+        "tick.loaded_body_same_object": true,
+        "tick.loaded_body_present": true,
+        "tick.session_party_present": true,
+        "tick.session_party_matches_expected": true,
+        "tick.party_present": true,
+        "tick.party_matches_expected": true,
+        "tick.owner.entered": true,
+        "tick.owner.loaded_drop_same_object": true,
+        "tick.owner.loaded_drop_present": true,
+        "tick.owner.loaded_body_same_object": true,
+        "tick.owner.loaded_body_present": true,
+        "tick.owner.session_party_present": true,
+        "tick.owner.session_party_matches_expected": true,
+        "tick.owner.party_present": true,
+        "tick.owner.party_matches_expected": true,
+        "tick.owner.owner": "1818040a-39fb-4989-9fae-091683ac017f",
+        "tick.query_bounds": [
+          3950.890136839154,
+          85,
+          4115.79454901491,
+          3975.4901368629958,
+          110.79999995231628,
+          4140.394549038752
+        ],
+        "tick.filtered_drop_count": 1,
+        "tick.selected_drop_same_object": true,
+        "tick.selected_drop_uuid": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+        "tick.target": "37853d59-e324-4d42-91aa-bcd849c11a29",
+        "tick.target_alive": true,
+        "native_tick_returned_normally": true,
+        "actual_lot_after": false,
+        "fixture_lot_after": false
+      }
+    },
+    "phase0": {
+      "schema": 1,
+      "status": "diagnostic_only_original_guard_failed",
+      "scope": "First/last existing phase-0 wait returns; no current authority recheck",
+      "trigger": "post_discovery_deadline",
+      "frozen_guard_pass": false,
+      "original_bound_native_ticks": 4000,
+      "post_discovery_bound_evaluated_this_call": true,
+      "stage_tick": 2683,
+      "npc_phase": 0,
+      "home_game_time_at_failed_bound": 6683,
+      "elapsed_native_ticks": 4000,
+      "original_body": "af08e132-f57a-4df4-a90f-da90c2846578",
+      "original_drop": "45e84e5c-9460-4dfd-bb36-def8c6319545",
+      "core_pickup_tick": 0,
+      "last_scoped_portal_count": -1,
+      "last_navigation_tick": 2682,
+      "navigation_steps": 232,
+      "waits": [
+        {
+          "last": {
+            "homeGameTime": 6682,
+            "raidBodyTick": 6596,
+            "bodyX": 3963.301158450986,
+            "bodyY": 97,
+            "bodyZ": 4128.190187045715,
+            "playerX": 3959.707130168445,
+            "playerY": 97.4375,
+            "playerZ": 4127.129527720272,
+            "originalDropX": 3963.301158450986,
+            "originalDropY": 97,
+            "originalDropZ": 4128.190187045715,
+            "scopedPortalCount": -1,
+            "corePickupTick": 0,
+            "portalQueryEvaluated": false
+          },
+          "observations": 3999,
+          "first": {
+            "homeGameTime": 2684,
+            "raidBodyTick": 2598,
+            "bodyX": 3962.730968583918,
+            "bodyY": 97.9143,
+            "bodyZ": 4127.897885690254,
+            "playerX": 3959.707130168445,
+            "playerY": 97.4375,
+            "playerZ": 4127.129527720272,
+            "originalDropX": 3962.730968583918,
+            "originalDropY": 97.9143,
+            "originalDropZ": 4127.897885690254,
+            "scopedPortalCount": -1,
+            "corePickupTick": 0,
+            "portalQueryEvaluated": false
+          },
+          "branch": "missing_core_lot"
+        },
+        {
+          "last": {},
+          "observations": 0,
+          "first": {},
+          "branch": "empty_scoped_portal_query"
+        },
+        {
+          "last": {},
+          "observations": 0,
+          "first": {},
+          "branch": "bounded_party_movement_pending"
+        }
+      ]
+    },
+    "windows_workshop": {
+      "scope": "windows_workshop_qualification",
+      "release_acceptance": false,
+      "status": "pass",
+      "requested_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "source_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+      "units": {
+        "status": "pass",
+        "expected": 9,
+        "passed": 9,
+        "provider": {
+          "os_name": "Windows Server 2025",
+          "java_specification": "21",
+          "java_version": "21.0.13.1",
+          "provider": "sun.nio.fs.WindowsFileSystemProvider",
+          "file_store_type": "NTFS",
+          "windows_lock_outcome": "denied_then_recovered",
+          "original_bytes_preserved": true
+        },
+        "report_sha256": {
+          "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": "94eb1d9c1e7ad37c67018181a862b592343ac0f1290975be6fcb7c14a69658b9",
+          "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": "817604e7fa222d0b3f60a4df3e1e9de8946d775245618574d097a4f6594a1bf3",
+          "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": "2e8bdc7860facc1cc85a2c782bd855aa2560a6340786edaba1066191d7d71c22"
+        }
+      },
+      "native": {
+        "scope": "diagnostic_workshop_only",
+        "release_acceptance": false,
+        "status": "pass",
+        "expected": 55,
+        "passed": 55,
+        "missing": [],
+        "unexpected": [],
+        "failed_or_duplicate": [],
+        "methods": [
+          "assignedpubliccityworkshopfurnishesrealnativepaironlyonce",
+          "autonomouscityworkshopcompletespaidstockthroughrealnativeticks",
+          "autonomousrefiningconsumesoneunitfrommultistackownedlots",
+          "autonomousrefininglocksactualmaterialandfueluntilcompletednativework",
+          "cachednativeworkshophandlersobeysavedstockreservation",
+          "depositreceiptssurvivecompressedsaveanddenyduplicateclaims",
+          "exactconfirmedorecellspersistwithoutgrantinglegacyorreplay",
+          "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+          "expandedbattleaxeskeepnativedivisioncapsandresources",
+          "expandedbluntweaponskeepnativedivisioncapsandresources",
+          "expandedkatanaskeepnativedivisioncapsandresources",
+          "expandedmeleerejectsunreviewedenhancementsandspecialfamilies",
+          "expandedpolearmskeepnativedivisioncapsandresources",
+          "explicitnativelevelcapssurvivecompressedsaveandreload",
+          "invalidatednativeentrytokencannotretainprepareddungeonstate",
+          "nativeanvilmanufacturesprimordiumgreatblade",
+          "nativeanvilmanufacturesregenerationring",
+          "nativeanvilmanufacturesuniqueaegisprecursor",
+          "nativeanvilmanufacturesvoidsteelsaber",
+          "nativedonoranvilassemblescrystalalloysword",
+          "nativedonoranvilassemblespackedcrystalalloybow",
+          "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+          "nativefighterusespaidwornhighkatanawithoutrankgrant",
+          "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+          "nativefighterusespaidwornkatanathroughnativemelee",
+          "nativefighterusespaidwornmacethroughnativemelee",
+          "nativefighterusespaidwornpolearmthroughnativemelee",
+          "nativefighterusespaidwornwarhammerwithoutrankgrant",
+          "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+          "nativepreparedgateentrysurvivesactualoverworldbiomepoll",
+          "nativepylonpowersrealtimedforgealloying",
+          "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+          "nativetankerusespaidwornhighkatanawithoutrankgrant",
+          "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+          "nativetankerusespaidwornkatanathroughnativemelee",
+          "nativetankerusespaidwornmacethroughnativemelee",
+          "nativetankerusespaidwornpolearmthroughnativemelee",
+          "nativetankerusespaidwornwarhammerwithoutrankgrant",
+          "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+          "nativetwoslotanvilproducesswordandinfusedarmor",
+          "nativeworkshopactivationhonorsdefaultsandoptout",
+          "nativeworkshopcheckpointcollectsandreopensrealstation",
+          "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+          "nativeworkshopisolationrejectssharedpylonnetwork",
+          "newnativeworldrulesdefaulttounlimitedplayerlevels",
+          "npcnavigationjumpusesoriginalaccessoryandnativevelocity",
+          "npcnightvisionpaysonlyforactualdarkapproachingnativethreat",
+          "npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline",
+          "npcsoulanchorpaysforonenativefatalhitward",
+          "paidexpandedmeleeownershippreservesunsupportednativeloadouts",
+          "paidexpandedmeleereinforcementretainscapsandexactcosts",
+          "paidmaterialassayconsumesoriginalsandarchivesonceafternativework",
+          "privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts",
+          "unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody",
+          "worlduniqueaegishasoneidentityandguardedpaidtokentransitions"
+        ],
+        "report_sha256": "4649948a98aefe1f3bab08501b99b6d967745c3b10c66281d543712dc782b6e0"
+      }
+    }
+  },
+  "derivation": "Only exact timestamp prefixes and trailing CR are removed to parse the pretty JSON; complete literal originals and their identities are retained separately above. Source blobs were re-fetched/rehashed against actual current source tree.",
+  "native_or_verifier_execution": false,
+  "original_artifact_requests": 0
+}

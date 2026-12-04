@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "client_eye_reader_branch_creation_readback",
+  "intent": "dcb878d8bd17f80c98fc67b9c532073a44f5dbb1",
+  "consumed_custody": "ffb116df1d44dd7c6a152b9aab61a9373a2e3245",
+  "observed_at_utc": "2026-12-04 21:55:55 UTC",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-0dba-client-eye-inspection-20261204",
+    "node_id": "REF_kwDOWB8r6NoAQHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtMGRiYS1jbGllbnQtZXllLWluc3BlY3Rpb24tMjAyNjEyMDQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-0dba-client-eye-inspection-20261204",
+    "object": {
+      "sha": "9fd5933062b6faa8c12f2b84ccf99db7a485b082",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/9fd5933062b6faa8c12f2b84ccf99db7a485b082"
+    }
+  },
+  "expected_commit": "9fd5933062b6faa8c12f2b84ccf99db7a485b082",
+  "exact_readback": true,
+  "run_registration": "pending",
+  "original_helper_log_requested": false
+}

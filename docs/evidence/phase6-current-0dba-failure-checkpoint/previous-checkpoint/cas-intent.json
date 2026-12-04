@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "phase6_evidence_checkpoint_compare_and_swap_intent",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_sha": "89acdbc430532634ba3bef57a48fc03f8f6aed72",
+  "target_sha": "f79bddc9c071cef0e8860cbe19a0aafc13293b10",
+  "target_tree": "4c1faba80e3b4c42e010e9c94f9c94d5be63a705",
+  "sole_ordered_parent": "89acdbc430532634ba3bef57a48fc03f8f6aed72",
+  "plan": "0af107b3d6fe117ed2b96011bafb4571c9018fb3",
+  "root_proof": "fa3cd7e69a8582e815ec54423d8a8431f61a304b",
+  "peer": "8f357c86331d191af506ff59e464ef814b695e48",
+  "peer_proof": "46c1589a7b03ba3fdf2e898967c001e05acf3d04",
+  "invariant": "All 8,008 previous leaves preserved plus 77 docs/evidence additions. Evidence-only branch; not the integration source. Only reviewed docs/evidence additions may transfer to integration.",
+  "original_endpoint_requests": 0,
+  "native_acceptance_granted": false
+}

@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "current_restart_original_log_custody_receipt",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "owner": "/root/merge_native_systems",
+  "lane": "restart-linux",
+  "run_id": 47420134137,
+  "job_id": 145346174685,
+  "attempt_from_registration": 1,
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_checkout_source_observed": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "registration_blob": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "terminal_metadata_blob": "45fe02999c56cb8f8dd381c1caca187fd7bb59c4",
+  "intent_blob": "d30bcbee465395500c589be6b8b5931bc5baed99",
+  "consumed_ledger_before_request_blob": "2b83f44819eb632f50b2460d82c0e83894321b89",
+  "original_requests": 1,
+  "original_log": {
+    "state": "present",
+    "git_blob": "12d484aa7e73eff18d3110baeebd0cd83cd2d4a2",
+    "bytes": 81446,
+    "sha256": "dadb156cb6626fd79dd3eebe916953a9ec4d2a62688bf1f0cca81c396247bef8"
+  },
+  "preservation": {
+    "exact_decoded_structured_content_saved_before_analysis": true,
+    "leading_bom_code_unit": 65279,
+    "leading_bom_preserved": true,
+    "all_original_line_endings_preserved": true,
+    "exact_git_readback_verified_before_analysis": true,
+    "original_cr_characters": 0
+  },
+  "literal_proof_blob": "52b60bfd39168a858882657f40ddcb07f41ac650",
+  "actual_hosted_strict_summary": {
+    "schema": 1,
+    "status": "passed",
+    "source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "source_mode": "exact_committed",
+    "cases": [
+      {
+        "cut": "furnishing_intent",
+        "run": "c5468ed7-5f7f-4e3d-8981-bfeaf6b60948",
+        "outcome": "protected_incomplete_furnishing",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 0,
+        "native_resume_ticks": 400,
+        "no_replay_ticks": 400
+      },
+      {
+        "cut": "fuel_witness",
+        "run": "545a8a62-64f2-4a4c-94e9-d21c5f56c412",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1726,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "staged_witness",
+        "run": "360d0548-64ac-47db-9e9f-4eb4f0f58492",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "collecting_intent",
+        "run": "2424f888-0547-4022-aaca-c93fcf8832a5",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1501,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "capture_witness",
+        "run": "184164bc-ce07-488d-b444-e39bbe2d5596",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "released_markers",
+        "run": "9ab96b83-d5ae-4f72-8bb8-0cc73156df74",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1579,
+        "no_replay_ticks": 300
+      }
+    ],
+    "expected": 6,
+    "passed": 6,
+    "manifest": {
+      "sha256": "1c660de8c5a88675ea159e5f8200e3e76ccaedd0b31df7b50b3bed87a36013d3",
+      "source_files": 2974,
+      "compiled_files": 4815,
+      "native_jars": 15
+    },
+    "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+  },
+  "uploaded_artifact_metadata_from_original_log": {
+    "id": 15893537509,
+    "bytes": 6104587,
+    "sha256": "e2ae2b3a8e725c80af98822a593f5a2b8f9aa2bd0c9bd964fc9b746fd229b5b2",
+    "name": "phase6-workshop-restart-Linux-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "provenance": "literal original Actions upload output; no new artifact API or ZIP request"
+  },
+  "original_artifact_requests": 0,
+  "independent_archive_replay_performed": false,
+  "independent_source_file_or_compiled_byte_replay_performed": false,
+  "limits": [
+    "Actual original log binds checkout and successful hosted six-cut strict output. Every selected literal and timestamp-stripped summary is derived from those preserved bytes.",
+    "The count2974 source files,4815 compiled files and15 native JARs is the hosted manifest summary. Their individual entries and complete world bytes have not been acquired or independently verified here.",
+    "Complete raw restart worlds remain solely in the original artifact. Root owns all ZIP acquisition; no world/native.dat/.mca/level/player byte substitution or replay was performed.",
+    "Recorded filesystem abrupt-process recovery does not prove hardware power-loss atomicity, previous failure causes, or complete Phase6/source acceptance.",
+    "Fresh connector summaries omit full attempt/head fields; those expected identities remain bound by current immutable registration, source proof, root notice and actual checkout literals. The hosted artifact reader independently checks full metadata."
+  ]
+}

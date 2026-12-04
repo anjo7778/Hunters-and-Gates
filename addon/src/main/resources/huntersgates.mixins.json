@@ -4,6 +4,7 @@
   "package": "com.huntersandgates.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "DestructionBlockMutationMixin",
     "SansSoulCleanseMixin",
     "SansNativeStaggerMixin",
     "SansNativeManaMixin",

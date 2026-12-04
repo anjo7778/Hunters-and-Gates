@@ -1,0 +1,63 @@
+2026-12-04T03:08:31.9888611Z [03:08:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: final native shutdown completed
+2026-12-04T03:08:32.0866508Z [03:08:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_PASSED: 1376 checks, 58 screenshots
+2026-12-04T03:08:32.0867410Z [03:08:32] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+2026-12-04T03:08:33.3661017Z 
+2026-12-04T03:08:33.3686687Z [Incubating] Problems report is available at: file:///home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/reports/problems/problems-report.html
+2026-12-04T03:08:33.3687539Z 
+2026-12-04T03:08:33.3688020Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-04T03:08:33.3688624Z 
+2026-12-04T03:08:33.3689616Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-04T03:08:33.3696756Z 
+2026-12-04T03:08:33.3697625Z For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-04T03:08:33.3698639Z 
+2026-12-04T03:08:33.3698914Z BUILD SUCCESSFUL in 1h 8m 42s
+2026-12-04T03:08:33.3702659Z 17 actionable tasks: 17 executed
+2026-12-04T03:08:33.5540170Z ##[group]Run python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
+2026-12-04T03:08:33.5542057Z [36;1mpython tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24[0m
+2026-12-04T03:08:33.5630342Z shell: /usr/bin/bash -e {0}
+2026-12-04T03:08:33.5630501Z env:
+2026-12-04T03:08:33.5630627Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-04T03:08:33.5630775Z   ALSOFT_DRIVERS: null
+2026-12-04T03:08:33.5630946Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T03:08:33.5631199Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-04T03:08:33.5631535Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T03:08:33.5631759Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T03:08:33.5631988Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T03:08:33.5632209Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-04T03:08:33.5632499Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T03:08:33.5632778Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T03:08:33.5632996Z   MAVEN_ARGS: -ntp
+2026-12-04T03:08:33.5633120Z ##[endgroup]
+2026-12-04T03:09:24.0868717Z {
+2026-12-04T03:09:24.0869177Z   "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+2026-12-04T03:09:24.0869524Z   "seed": 24,
+2026-12-04T03:09:24.0869718Z   "facilities": 8,
+2026-12-04T03:09:24.0869910Z   "identities": {
+2026-12-04T03:09:24.0870222Z     "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+2026-12-04T03:09:24.0870757Z     "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882",
+2026-12-04T03:09:24.0871291Z     "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+2026-12-04T03:09:24.0871826Z     "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+2026-12-04T03:09:24.0872332Z     "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0"
+2026-12-04T03:09:24.0872704Z   },
+2026-12-04T03:09:24.0872888Z   "native_vehicles": 5,
+2026-12-04T03:09:24.0873089Z   "checks": 1376,
+2026-12-04T03:09:24.0873282Z   "runtime_cost": {
+2026-12-04T03:09:24.0873482Z     "server_ticks": 59898,
+2026-12-04T03:09:24.0873710Z     "transport_passes": 59801,
+2026-12-04T03:09:24.0873955Z     "returned_work_items": 175849,
+2026-12-04T03:09:24.0874202Z     "resource_samples": 2996,
+2026-12-04T03:09:24.0874446Z     "sampled_chunk_holders_max": 7214,
+2026-12-04T03:09:24.0874981Z     "sampled_visible_entities_max": 83,
+2026-12-04T03:09:24.0875258Z     "sampled_jvm_heap_used_max_bytes": 8243443768,
+2026-12-04T03:09:24.0875570Z     "sampled_jvm_heap_committed_max_bytes": 8589934592,
+2026-12-04T03:09:24.0875883Z     "server_tick_mean_nanos": 11731373.090303516,
+2026-12-04T03:09:24.0876157Z     "server_tick_max_nanos": 26421155954
+2026-12-04T03:09:24.0876400Z   },
+2026-12-04T03:09:24.0876589Z   "screenshots": 58,
+2026-12-04T03:09:24.0876799Z   "passenger_journeys": 7,
+2026-12-04T03:09:24.0877016Z   "native_legs": 6,
+2026-12-04T03:09:24.0877218Z   "owned_original_frames": 6,
+2026-12-04T03:09:24.0877439Z   "owned_private_aircraft": 3,
+2026-12-04T03:09:24.0877668Z   "piloted_private_flights": 2,
+2026-12-04T03:09:24.0877909Z   "road_navigation_verified": true
+2026-12-04T03:09:24.0878138Z }

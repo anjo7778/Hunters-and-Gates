@@ -1,0 +1,18 @@
+{
+  "type": "sololeveling:dungeon_dimension_s",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "sololeveling:dungeon_biome_s",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

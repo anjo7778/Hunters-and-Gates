@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "base_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "source_bindings": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+      "base": {
+        "bytes": 22176,
+        "sha256": "aca8f3877a1503378c0e2b51a611005dd5b40d749c3a67cabca1a3cc869f8a47",
+        "git_blob": "c691188913ee1886b67626a5e4284c365c93e4d1"
+      },
+      "candidate": {
+        "bytes": 25410,
+        "sha256": "dbd670462afdf969015af31d88179b4645ad093f57c5897091b2b3492a626f9b",
+        "git_blob": "6acf8c9fcae664b90078bcd3ff3923443964ae63"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "base": {
+        "bytes": 22092,
+        "sha256": "8a72cf8d1612a4b292c365b85bc06d5724cc9af9adbaf0352f3456308c65c1bd",
+        "git_blob": "944440972b00657c7397815847ce51a516b1f6c0"
+      },
+      "candidate": {
+        "bytes": 28019,
+        "sha256": "8050d5b0aa0643f877ed4b7e98268c1a06982cee72e2d3abc3170cf055b49aae",
+        "git_blob": "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+      }
+    }
+  ],
+  "patch_checks": [
+    {
+      "path": "candidate.patch",
+      "hunks": 11,
+      "full_forward_and_reverse": true,
+      "bytes": 15725,
+      "sha256": "342468913bab23991ff1915b231ef03fc8e36d1d0cbf0119d8475449778d586b",
+      "git_blob": "c3099097f05b2f182efe5babfbc91d1554f2abc1"
+    },
+    {
+      "path": "authored-after-observer.patch",
+      "hunks": 10,
+      "full_forward_and_reverse": true,
+      "bytes": 11693,
+      "sha256": "3a666a4de1d1cd06b016e538f2c1b6ea39e2becdef6de7f3a415f5f5c5290522",
+      "git_blob": "29fdfd63d7fbb30c3c599fab43d9f08b4c3dea37"
+    }
+  ],
+  "controls": [
+    {
+      "name": "Actual c278 S envelope rejects the same-run native SS shrine",
+      "passed": true
+    },
+    {
+      "name": "Inclusive cleanup-shell-only overlap is rejected",
+      "passed": true
+    },
+    {
+      "name": "Touching inclusive maximum boundary is rejected",
+      "passed": true
+    },
+    {
+      "name": "One block beyond original envelope is disjoint",
+      "passed": true
+    },
+    {
+      "name": "A disjoint Y interval is not conflated with horizontal overlap",
+      "passed": true
+    },
+    {
+      "name": "Same coordinates in a different dimension are filtered before geometry",
+      "passed": true
+    },
+    {
+      "name": "Retained footprint still rejects after a current-registry omission",
+      "passed": true
+    },
+    {
+      "name": "Rejected leases advance lowest-free and only selected site is warmed",
+      "passed": true
+    },
+    {
+      "name": "Successful cleanup releases exactly own candidate leases",
+      "passed": true
+    },
+    {
+      "name": "Sixteen rejected claims terminate without warmup/restoration ownership",
+      "passed": true
+    },
+    {
+      "name": "Claim-time exception releases every already recorded own UUID only",
+      "passed": true
+    },
+    {
+      "name": "Value world identity survives two server-reference replacements",
+      "passed": true
+    },
+    {
+      "name": "Different saved root/name/seed does not match retained world",
+      "passed": true
+    }
+  ],
+  "controls_passed": 13,
+  "exact_preserved_blocks": {
+    "selected_warmup_generation_authority_deadline": {
+      "bytes": 3499,
+      "sha256": "f109625c0bcd09ab1e41c852f71bc3b4848189ba4105d4c2dc1da8303f9279be",
+      "git_blob": "691bdb426b25cccfed81d6d67c54b46bc4300dca"
+    },
+    "complete_9e_failure_observer": {
+      "bytes": 3031,
+      "sha256": "45d781fa569efbd374d241de9062a0c51fc90f5d021722388a64480b6eca3c6c",
+      "git_blob": "b2ed7f2c55d4b34a19ec8a306ca9564888d3b226"
+    }
+  },
+  "limits": [
+    "Controls execute only Python models and byte checks; no Java compilation or native run.",
+    "Representative allocator slots are a model, not observed post-rejoin state.",
+    "The bounded same-world static cache is scoped to the existing disposable client-smoke run and does not claim native SavedData persistence."
+  ]
+}

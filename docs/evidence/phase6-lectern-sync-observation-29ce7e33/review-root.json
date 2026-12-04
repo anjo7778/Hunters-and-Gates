@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "root_passive_terminal_observer_source_review",
+  "source_baseline_commit": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "source_baseline_tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+  "base_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+  "candidate_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+  "patch_blob": "9230192913b5c5e724f45d781478de7a64ba3882",
+  "forward_hunks": 3,
+  "reverse_hunks": 3,
+  "forward_exact": true,
+  "reverse_exact": true,
+  "predicate_identity_wrappers_remove_to_exact_original_expression": true,
+  "preserved": [
+    {
+      "name": "relocation",
+      "bytes": 972,
+      "git_blob": "9214413bab243287dbe59cfc9c8f9bc266a2c6e4",
+      "unchanged": true
+    },
+    {
+      "name": "ack_client_ray_click",
+      "bytes": 1360,
+      "git_blob": "6e0cde139a90f01ddb1e9e4b306316e031277b7f",
+      "unchanged": true
+    },
+    {
+      "name": "approach_and_counter_guards",
+      "bytes": 3119,
+      "git_blob": "85f8c3c8f033f8dac47bfe2338ac3410d281f022",
+      "unchanged": true
+    },
+    {
+      "name": "terminal_state",
+      "bytes": 1003,
+      "git_blob": "93bf972d636053b7455f8165152c8d7c000c0cd8",
+      "unchanged": true
+    },
+    {
+      "name": "all_following_native_actions",
+      "bytes": 6010,
+      "git_blob": "6137e039aa939a01f2e917009d9035dbbf3e2b59",
+      "unchanged": true
+    }
+  ],
+  "runtime_execution": false,
+  "method": "Remote immutable bytes and V8 structural comparisons; no local executor or Java process.",
+  "observations": {
+    "one_fixed_capture_record_per_attempt": true,
+    "mask_bits": 6,
+    "original_two_facility_terminal_getter_sites_preserved": true,
+    "already_read_client_state_only": true,
+    "skipped_operands_label": "unknown_not_evaluated",
+    "client_timestamp_scope": "existing diagnostic nano timestamp after original predicate; not an atomic client/server sample",
+    "server_state_scope": "already completed visible FULL holder result via nonblocking getNow; no chunk request/wait or recent-cache path",
+    "server_read_failures": "explicitly unavailable; original terminalState exception behavior remains outside the observational catch",
+    "maximum_added_observation_characters": 4096,
+    "existing_cadences": "Each original diagnostic lane retains25 samples and10000000000ns interval.",
+    "no_new_acceptance_predicate": true
+  },
+  "limits": [
+    "Static source and exact bytes only; native compilation/API linkage and actual runtime remain unproved until hosted execution.",
+    "This is a new observation for the concrete missing terminal-state operands in29ce. It does not repair or explain the earlier Metro refusal.",
+    "No changed teleport/click behavior, chunk preload, gameplay authority, wait limit, timer, canonical workflow, production source or release/activation claim.",
+    "Local executor is unavailable; this review used immutable remote blobs and V8 only."
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-04 10:28:13 UTC",
+  "source": "7b06c002d5c58b86a392e5690a9ce023ad25b698",
+  "tree": "75febf197d7a810dff502ba044a172e13a7b6c37",
+  "parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "branch": "diagnostic/phase6-ranked-live-separation-20261204",
+  "run_id": 47316082727,
+  "attempt": 1,
+  "event": "push",
+  "workflow": ".github/workflows/phase6-ranked-live-separation-diagnostic.yml",
+  "run_created_at": "2026-12-04T10:27:21Z",
+  "run_started_at": "2026-12-04T10:27:21Z",
+  "run_status": "in_progress",
+  "run_conclusion": null,
+  "job": {
+    "id": 144983370533,
+    "name": "rendered-client",
+    "status": "in_progress",
+    "conclusion": null,
+    "run_id": 47316082727,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install virtual display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare verified complete client pack",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Assemble source-only family PR contributions",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7
+      },
+      {
+        "name": "Require current family sources and provider indexes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Inspect exact pinned SLS artwork resolver",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Exercise rendered client and real native skill connection",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 10
+      },
+      {
+        "name": "Require current successful client evidence",
+        "status": "pending",
+        "conclusion": null,
+        "number": 11
+      },
+      {
+        "name": "Assemble indexed optional visual ZIP collection",
+        "status": "pending",
+        "conclusion": null,
+        "number": 12
+      },
+      {
+        "name": "Upload indexed optional visual ZIP collection",
+        "status": "pending",
+        "conclusion": null,
+        "number": 13
+      },
+      {
+        "name": "Upload verified optional SLR compatibility artwork",
+        "status": "pending",
+        "conclusion": null,
+        "number": 14
+      },
+      {
+        "name": "Upload verified optional Forgeworks materials",
+        "status": "pending",
+        "conclusion": null,
+        "number": 15
+      },
+      {
+        "name": "Upload verified optional combat skill artwork",
+        "status": "pending",
+        "conclusion": null,
+        "number": 16
+      },
+      {
+        "name": "Upload verified optional Hunter Society materials",
+        "status": "pending",
+        "conclusion": null,
+        "number": 17
+      },
+      {
+        "name": "Require current weighted body geometry and appearance evidence",
+        "status": "pending",
+        "conclusion": null,
+        "number": 18
+      },
+      {
+        "name": "Require current Phase 3.17 history gameplay and archive evidence",
+        "status": "pending",
+        "conclusion": null,
+        "number": 19
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "pending",
+        "conclusion": null,
+        "number": 20
+      },
+      {
+        "name": "Upload bounded client evidence",
+        "status": "pending",
+        "conclusion": null,
+        "number": 21
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "pending",
+        "conclusion": null,
+        "number": 40
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "pending",
+        "conclusion": null,
+        "number": 41
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "pending",
+        "conclusion": null,
+        "number": 42
+      }
+    ]
+  },
+  "wrapper_blob": "63e14384291034d31c32ae93919d8c47ebe9bdd6",
+  "full_tree_peer": "52a46f0268a6501e66cba82d91e1c7e55582920b",
+  "originals_owner": "/root/merge_client_acceptance",
+  "terminal_log_fetched": false,
+  "artifact_fetched": false,
+  "source_execution_limit": "Run API head and job membership are bound. Original checkout/runtime/source receipts remain pending until terminal originals.",
+  "unsupported_optional_metadata_read": {
+    "endpoint": "GET /actions/jobs/144983370533 via generic fetch",
+    "result": "INVALID_ARGUMENT: URL not an allowed endpoint. No direct-job metadata obtained; supported run and run-job wrappers above are primary."
+  }
+}

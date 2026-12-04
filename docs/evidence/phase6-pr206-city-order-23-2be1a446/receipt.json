@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "independent_current_source_city_generation_order",
+  "reviewed_at_utc": "2026-12-04 06:25:08 UTC",
+  "source": {
+    "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "actual_test_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "ordered_test_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+    ]
+  },
+  "run_id": 47274969211,
+  "job_id": 144846976873,
+  "artifact_id": 15813857860,
+  "job_conclusion": "success",
+  "original_archive": {
+    "bytes": 2626415,
+    "sha256": "10cd31b44a5b3fda5e3d98f983df37e9f72d9656af0a3da5a3bb98d53cc77e6c",
+    "git_blob": "dfff1d5bf25c66fd1c79d959bc5e78a14bff843c",
+    "members": 9,
+    "all_crcs_verified": true,
+    "original_bytes_uploaded": true
+  },
+  "original_log": {
+    "bytes": 748653,
+    "git_blob": "1f8246e237676c86972c6f9b0e65f120032d4864",
+    "sha256": "799198d99d6555d954a2c9180aeb45c8817849b53880a47a3778a7577a30be22",
+    "log_fetch_count": 1
+  },
+  "independent_verifier": {
+    "api": "verify_city_terrain_audit.verify",
+    "expected_seed": 23,
+    "expected_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "verdict": "PASS",
+    "verifier": "92dce9695a6922b485e1f6c3bf85564d82776fcf",
+    "source_files_verified": 21,
+    "first_setup_attempt": "Import stopped at missing exact catalog before evidence validation; exact catalog restored, complete unchanged API subsequently passed."
+  },
+  "actual_result": {
+    "checks": 467,
+    "screenshots": 6,
+    "fresh_worlds": 2,
+    "matched_full_height_chunks": 98,
+    "explicit_full_requests": 196,
+    "all_original_comparison_predicates": true
+  },
+  "assistant_image_review": {
+    "original_members": [
+      "forward_regional_1.png",
+      "reverse_regional_2.png"
+    ],
+    "observations": [
+      "Actual regional buildings, roads/courtyard and surrounding terrain are visibly rendered.",
+      "These views do not establish complete foundations, shoreline acceptance or outside-rim smoothing."
+    ]
+  },
+  "limits": [
+    "Original report limits generation comparison to opposite regional discovery and FULL requests, not every internal scheduler order.",
+    "Block hashes cover complete build-height block registry IDs, excluding mutable state properties.",
+    "Test-only native-screen input and post-scan spectator viewpoints; no human visual or physical-input acceptance claimed.",
+    "No transport acceptance or alpha.2 publication/activation proved by this leaf.",
+    "No local JVM/Gradle/Minecraft or compiled-class reconstruction occurred."
+  ]
+}

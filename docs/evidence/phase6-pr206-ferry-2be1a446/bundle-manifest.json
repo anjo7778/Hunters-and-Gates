@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run_id": 47274969211,
+  "attempt": 1,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/README.md",
+      "size_bytes": 1350,
+      "sha256": "16409db8f9863652013773e98cf5fb65abd86fc86cc937c87ce9627603f1a327",
+      "git_blob": "1a5ba52c2001242fe68bc8807ad928e0f126be8b"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/archive-member-manifest.json",
+      "size_bytes": 3909,
+      "sha256": "5518594e904c80a9b22ebc9d54b8fbd262005db6a503c55514ce85a5b0d5cb63",
+      "git_blob": "ecef07a237f378493728d95c37b15563da7fbc02"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/diagnostic-latest.log.txt.gz",
+      "size_bytes": 24960,
+      "sha256": "26f4c0460bd99c0e55c77919e208e2b4d0a34926342359aed721d4d549928aae",
+      "git_blob": "01dd0716a14ac03040d6752034c1bd1b73d74de4"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/frames/coastal_ferry_leg1_arrival.png",
+      "size_bytes": 454002,
+      "sha256": "72c047f05e09c761493a4012f134bb9456a3743fac63b87b9b06c501a7e4aae0",
+      "git_blob": "ce533f59925ad6dc26e619414189320afd7e31c4"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/frames/coastal_ferry_leg1_moving.png",
+      "size_bytes": 501730,
+      "sha256": "0e99bfbcdfab09d1161e4aa889b8ed318b2c9951ac634e95ac0877df88967c7a",
+      "git_blob": "975b3db3aa647a985b4bb7a5647599b5ef04a49e"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/frames/return_ferry_leg1_arrival.png",
+      "size_bytes": 407455,
+      "sha256": "2c1d0afde538bca1e6dbaf3847296224d8df5b24ee27d5909a22bb78f06f81b3",
+      "git_blob": "a6688e90a62d451fe9c27b224cf59a4c245a0d87"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/hosted-job.original.log.txt.gz",
+      "size_bytes": 134461,
+      "sha256": "93fc5fb27a9ba8bb664962d7e60603e88d7a2bbd4f0b8810367c69c3df49e4bf",
+      "git_blob": "a2ad396ba1a9f6ea582ccdc8ac41e4595516f8e1"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/independent-replay.json",
+      "size_bytes": 506,
+      "sha256": "a1aebc8055e752f2202173ef8f7ce98c0ee2e2fe72ccb4e9423bc4cefc6ac9cf",
+      "git_blob": "18be0db53a4160ecd36cf7107fd04170fb7799a3"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/independent-review.json",
+      "size_bytes": 8317,
+      "sha256": "9e3b7fb785bdeaaccb64c2cc7244dd5b32f5b3102b1f847419f487e8f1ae3534",
+      "git_blob": "97ea643dcff1594dde7b6e30153520289024a405"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/result.json.gz",
+      "size_bytes": 21866,
+      "sha256": "29cbebeb9ceddb2f3d5216b9adcc4c7039806185bec9cf51ddda555795f3ef0a",
+      "git_blob": "60920dcc4d3fe53e3d53dfadbf9946cd8aeb7985"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-ferry-2be1a446/source-binding.json",
+      "size_bytes": 7746,
+      "sha256": "36e757a42185f3795adc3a8c92697552b6ba109ee1e96175b4d7cb87123d2528",
+      "git_blob": "63154ba74d5db35864a97ccaa6a9ce9dc7bd13ea"
+    }
+  ],
+  "artifact_id": 15817775622,
+  "originals_unchanged": true,
+  "binary_receipts": "Git identities are computed here; separate final handoff explicitly records successful immutable uploads."
+}

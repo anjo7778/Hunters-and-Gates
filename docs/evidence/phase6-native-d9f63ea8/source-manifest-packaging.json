@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "original_artifact_id": 15784664148,
+  "files": [
+    {
+      "path": "core/god-acquisition/source-manifest.json.gz",
+      "kind": "lossless_gzip_of_original_source_manifest",
+      "original_zip_member": "god-acquisition/source-manifest.json",
+      "original_bytes": 1033249,
+      "original_sha256": "2a011471efd1d17f1299eeac9aceba54e2d24a30dd3cff009617596ee9e59752",
+      "packed_bytes": 280763,
+      "packed_sha256": "6fceff4fc8de8f8121cf30c03a0f6fde674f39b39159bf780435caa64b545c5b",
+      "lossless_roundtrip_verified": true
+    },
+    {
+      "path": "core/npc-aegis-acquisition/source-manifest.json.gz",
+      "kind": "lossless_gzip_of_original_source_manifest",
+      "original_zip_member": "npc-aegis-acquisition/source-manifest.json",
+      "original_bytes": 1033352,
+      "original_sha256": "a7246e2aca5930c50d528dc61c0f737ecff8b73e05e6f609a26fcb43f55e397e",
+      "packed_bytes": 280809,
+      "packed_sha256": "072fc34a67327341f826b22ea18260f5a912a1b782aa3a5b150a0b8292820bf1",
+      "lossless_roundtrip_verified": true
+    }
+  ],
+  "scope": "Exact original manifest bytes preserved by lossless packaging; original uncompressed members also remain inside original-core.zip."
+}

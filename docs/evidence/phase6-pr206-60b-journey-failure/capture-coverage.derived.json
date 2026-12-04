@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "original_log": {
+    "bytes": 2536048,
+    "sha256": "42b1cc6f0a60923d20878318a9329a2bed98d5ff58e679986b63dcdcbd18cca8",
+    "git_blob": "c2c5832907b49a6afc4cc10d64c2a8b55e575260"
+  },
+  "capture_rows": [
+    {
+      "line": 2028,
+      "text": "2026-12-04T08:54:29.7307480Z [08:54:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: creation screenshot captured"
+    },
+    {
+      "line": 2831,
+      "text": "2026-12-04T08:57:06.1307711Z [08:57:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: rail_station screenshot captured"
+    },
+    {
+      "line": 2840,
+      "text": "2026-12-04T08:57:46.9308175Z [08:57:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus_terminal screenshot captured"
+    },
+    {
+      "line": 2852,
+      "text": "2026-12-04T08:58:55.8307704Z [08:58:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: airport screenshot captured"
+    },
+    {
+      "line": 2861,
+      "text": "2026-12-04T08:59:04.1327851Z [08:59:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: penthouse screenshot captured"
+    },
+    {
+      "line": 2871,
+      "text": "2026-12-04T08:59:15.3371316Z [08:59:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: training_center screenshot captured"
+    },
+    {
+      "line": 2881,
+      "text": "2026-12-04T08:59:19.4331699Z [08:59:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: hospital screenshot captured"
+    },
+    {
+      "line": 2893,
+      "text": "2026-12-04T09:00:27.3307524Z [09:00:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: supermarket screenshot captured"
+    },
+    {
+      "line": 2902,
+      "text": "2026-12-04T09:00:31.3331852Z [09:00:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: parking screenshot captured"
+    },
+    {
+      "line": 2920,
+      "text": "2026-12-04T09:00:35.5307582Z [09:00:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: property_offer screenshot captured"
+    },
+    {
+      "line": 2930,
+      "text": "2026-12-04T09:00:38.3312185Z [09:00:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: property_owned screenshot captured"
+    },
+    {
+      "line": 2956,
+      "text": "2026-12-04T09:00:41.5349728Z [09:00:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: shop_purchase screenshot captured"
+    },
+    {
+      "line": 2981,
+      "text": "2026-12-04T09:00:45.3325532Z [09:00:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: hospital_treatment screenshot captured"
+    },
+    {
+      "line": 3003,
+      "text": "2026-12-04T09:00:47.5317928Z [09:00:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: training_systems screenshot captured"
+    },
+    {
+      "line": 3044,
+      "text": "2026-12-04T09:01:24.5321920Z [09:01:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: road_directions_active screenshot captured"
+    },
+    {
+      "line": 3058,
+      "text": "2026-12-04T09:01:29.6307484Z [09:01:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus_paid_ticket screenshot captured"
+    },
+    {
+      "line": 3071,
+      "text": "2026-12-04T09:01:34.2321540Z [09:01:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus_boarded screenshot captured"
+    },
+    {
+      "line": 3077,
+      "text": "2026-12-04T09:01:43.9321762Z [09:01:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus_moving screenshot captured"
+    },
+    {
+      "line": 3178,
+      "text": "2026-12-04T09:03:12.6341868Z [09:03:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi_paid_ticket screenshot captured"
+    },
+    {
+      "line": 3191,
+      "text": "2026-12-04T09:03:17.1441682Z [09:03:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi_boarded screenshot captured"
+    },
+    {
+      "line": 3196,
+      "text": "2026-12-04T09:03:22.3362130Z [09:03:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi_moving screenshot captured"
+    },
+    {
+      "line": 3391,
+      "text": "2026-12-04T09:09:47.8351306Z [09:09:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_city_car screenshot captured"
+    },
+    {
+      "line": 3459,
+      "text": "2026-12-04T09:09:59.1312671Z [09:09:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_city_taxi screenshot captured"
+    },
+    {
+      "line": 3527,
+      "text": "2026-12-04T09:10:12.0307446Z [09:10:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_delivery_van screenshot captured"
+    },
+    {
+      "line": 3596,
+      "text": "2026-12-04T09:10:23.8336989Z [09:10:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_freight_truck screenshot captured"
+    },
+    {
+      "line": 3666,
+      "text": "2026-12-04T09:10:36.7307306Z [09:10:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_city_bus screenshot captured"
+    },
+    {
+      "line": 3734,
+      "text": "2026-12-04T09:10:48.8352095Z [09:10:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_ambulance screenshot captured"
+    },
+    {
+      "line": 3797,
+      "text": "2026-12-04T09:10:57.8317400Z [09:10:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_ticket screenshot captured"
+    },
+    {
+      "line": 4585,
+      "text": "2026-12-04T09:14:48.0307002Z [09:14:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_boarded screenshot captured"
+    },
+    {
+      "line": 4590,
+      "text": "2026-12-04T09:14:55.6332086Z [09:14:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_moving screenshot captured"
+    },
+    {
+      "line": 4801,
+      "text": "2026-12-04T09:16:00.5308979Z [09:16:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_arrival screenshot captured"
+    },
+    {
+      "line": 4840,
+      "text": "2026-12-04T09:16:04.9312760Z [09:16:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_ticket screenshot captured"
+    },
+    {
+      "line": 5944,
+      "text": "2026-12-04T09:24:51.6336652Z [09:24:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_boarded screenshot captured"
+    },
+    {
+      "line": 5949,
+      "text": "2026-12-04T09:24:57.3317463Z [09:24:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_moving screenshot captured"
+    },
+    {
+      "line": 6162,
+      "text": "2026-12-04T09:26:02.5319710Z [09:26:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_arrival screenshot captured"
+    },
+    {
+      "line": 6205,
+      "text": "2026-12-04T09:26:08.7309696Z [09:26:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_ticket screenshot captured"
+    }
+  ],
+  "scope": "All original screenshot-captured log lines in original order; original names/timestamps retained.",
+  "last_capture": "metro_transfer_ticket",
+  "last_capture_utc": "2026-12-04T09:26:08.7309696Z",
+  "metro_walk_step_utc": "2026-12-04T09:26:10.2412380Z",
+  "metro_failure_utc": "2026-12-04T09:30:17.5332560Z",
+  "boundary_screenshot_available": false,
+  "limitation": "No Metro entry/motion/failure screenshot is present. This absence cannot establish whether a rejection overlay appeared."
+}

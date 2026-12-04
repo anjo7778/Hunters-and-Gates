@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "kind": "phase6_pr206_fresh_qualification_ledger",
+  "recorded_utc": "2026-12-04T05:22:54Z",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 206,
+  "head": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+  "head_tree": "c28bf670c95e95d4a49fcb0a458d08ce9ae9f750",
+  "head_parent": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "direct_main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "pr_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "test_merge": {
+    "sha": "b28398bd03933aaa7d4a57c46d25062d0f810a8a",
+    "tree": "c28bf670c95e95d4a49fcb0a458d08ce9ae9f750",
+    "parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0"
+    ],
+    "equal_head_tree": true,
+    "commit_object_verified": true,
+    "actual_executed_checkouts_verified": false
+  },
+  "changed_paths": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "status": "modified",
+      "sha": "06a1c43aa7100a55e47b015c2b4623e658e6b92c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "status": "modified",
+      "sha": "5c09bf57d660875c0d702573c232d19e635ede5b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "status": "modified",
+      "sha": "f49ce3525056753e2a7e252d0f39e367c33b96ee"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "status": "modified",
+      "sha": "6eee99cf19975263c312f864a4fc42140fe37fc0"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTrafficReadinessFailureObservation.java",
+      "status": "added",
+      "sha": "32e1a09370bae147ffa9b7c0d70869c988586c80"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java",
+      "status": "modified",
+      "sha": "6f134d752407cf59d7b82eead1095ccea99503a8"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "status": "modified",
+      "sha": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/README.md",
+      "status": "added",
+      "sha": "fedf8fb6083a2b7704dc26ffd3deae335c2319aa"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/source-review.json",
+      "status": "added",
+      "sha": "cbcd9ff1faf153f32965e5749da96b39da22eab2"
+    }
+  ],
+  "summary": {
+    "expected_leaves": 21,
+    "registered_leaves": 17,
+    "registered_workflows": 4,
+    "queued": 17,
+    "not_triggered": 4,
+    "passed": 0,
+    "failed": 0
+  },
+  "leaves": [
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840087752,
+      "name": "build-and-test",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "merge_native_systems"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840087993,
+      "name": "client-smoke / rendered-client",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "merge_client_acceptance"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840088016,
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840088027,
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840088047,
+      "name": "modern-smoke / rendered-journeys",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "merge_client_acceptance"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840088049,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "merge_client_acceptance"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840088060,
+      "name": "modern-smoke / native-modern",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "merge_native_systems"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840088068,
+      "name": "city-smoke / independent-city-orders (3)",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840088111,
+      "name": "city-smoke / rendered-cities",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "merge_client_acceptance"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840088130,
+      "name": "city-smoke / independent-city-orders (23)",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840088298,
+      "name": "native-staff / native-staff-candidate",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47273057696,
+      "job_id": 144840088373,
+      "name": "city-smoke / city-disabled-order-control",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "run_id": 47273057539,
+      "job_id": 144840086756,
+      "name": "windows-workshop-qualification",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "run_id": 47273057539,
+      "job_id": 144840087061,
+      "name": "exact-workshop-preflight",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "run_id": 47273057536,
+      "job_id": 144840087044,
+      "name": "native-process-restart (ubuntu-latest, Linux)",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "run_id": 47273057536,
+      "job_id": 144840087338,
+      "name": "native-process-restart (windows-latest, Windows)",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/compatibility.yml",
+      "run_id": 47273057542,
+      "job_id": 144840087025,
+      "name": "compatibility",
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+      "event": "pull_request",
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "workflow_blob": "8715c220c439d0c15a6533cbf9955f5d7ce89484",
+      "name": "Published pack delivery smoke",
+      "status": "not_triggered",
+      "conclusion": null,
+      "run_id": null,
+      "job_id": null,
+      "reason": "No PR206 changed path matches the unchanged pull_request path filters.",
+      "pull_request_paths": [
+        "manifest.json",
+        "pack.lock.json",
+        "overrides/**",
+        "tools/packlib.py",
+        "tools/patch_automobility.py",
+        "tests/test_pack_runtime.py",
+        ".github/workflows/delivery-smoke.yml"
+      ],
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/history-rules.yml",
+      "workflow_blob": "17cd57260d2b41c787c7b08f3b62055754a46549",
+      "name": "Phase 3.17 history rules",
+      "status": "not_triggered",
+      "conclusion": null,
+      "run_id": null,
+      "job_id": null,
+      "reason": "No PR206 changed path matches the unchanged pull_request path filters.",
+      "pull_request_paths": [
+        "addon/src/main/java/com/huntersandgates/history/**",
+        "tools/history-smoke/**",
+        ".github/workflows/history-rules.yml"
+      ],
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "workflow_blob": "50732b140a4454f4486a760c7544a43dc264f596",
+      "name": "Optional currency candidate",
+      "status": "not_triggered",
+      "conclusion": null,
+      "run_id": null,
+      "job_id": null,
+      "reason": "No PR206 changed path matches the unchanged pull_request path filters.",
+      "pull_request_paths": [
+        "addon/src/main/java/com/huntersandgates/phone/PhoneCurrency*.java",
+        "tools/prepare_currency_candidate.py",
+        ".github/workflows/currency-candidate.yml"
+      ],
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "workflow_blob": "728bdde891ecb7134dec5a4e8b0e50af63e705b8",
+      "name": "Curios dependency audit",
+      "status": "not_triggered",
+      "conclusion": null,
+      "run_id": null,
+      "job_id": null,
+      "reason": "No PR206 changed path matches the unchanged pull_request path filters.",
+      "pull_request_paths": [
+        ".github/workflows/curios-dependency-audit.yml"
+      ],
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit"
+    }
+  ],
+  "limits": [
+    "This checkpoint verifies immutable PR/merge objects and Actions registration only, not executed source or native acceptance.",
+    "Four auxiliary workflows do not trigger for this Java/docs-only diff. Earlier passes are not promoted into fresh results.",
+    "Every old source failure remains preserved separately. No rerun, ref change, cancellation, workflow edit or local JVM was performed."
+  ]
+}

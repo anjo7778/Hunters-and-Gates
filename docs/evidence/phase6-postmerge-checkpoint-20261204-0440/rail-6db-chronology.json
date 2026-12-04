@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "kind": "independent_release6db_rail_failure_chronology_v1",
+  "reviewed_at_utc": "2026-12-04 04:25:44 UTC",
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "original_run": 47242255457,
+  "original_job": 144786832317,
+  "original_log": {
+    "blob": "de334b0ad73b4f1835012d8018e6cc8a2dcbd285",
+    "bytes": 1713746,
+    "independent_git_hash_verified": true
+  },
+  "terminal_original": {
+    "blob": "ec44d403e5d029b37c20d20cd20c4d9346bea64b",
+    "bytes": 2432,
+    "independent_git_hash_verified": true
+  },
+  "boarding_observations": [
+    {
+      "original_line": 4493,
+      "log_timestamp": "2026-12-04T04:16:07.7835556Z",
+      "client_tick": 26139,
+      "position": [
+        -769.7635918749589,
+        85,
+        -432.5131100227992
+      ],
+      "selected": "none",
+      "below_player": "Block{minecraft:air}",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "actual_waiting_input": {
+        "crouching": true,
+        "position": [
+          -769.7635918749589,
+          85,
+          -432.5131100227992
+        ],
+        "jump_key": false,
+        "shift_down": true,
+        "forward_key": false,
+        "velocity": [
+          0,
+          -0.0784000015258789,
+          0
+        ],
+        "crouch_key": true,
+        "on_ground": true,
+        "client_tick": 26139
+      },
+      "matching_fleet": [
+        {
+          "native_doors_open": false,
+          "route": "1752635760023450680",
+          "vehicle": "531152914572614321",
+          "door_multiplier": -1,
+          "destination": "-4072915278988505173",
+          "origin": "-7816617496489525138",
+          "moving": false,
+          "head": [
+            -775.5,
+            84,
+            -444.5
+          ],
+          "next_route": "1752635760023450680"
+        }
+      ],
+      "doors": [],
+      "last_server_tick": 26098,
+      "last_native_millis": 1796357490977
+    },
+    {
+      "original_line": 4495,
+      "log_timestamp": "2026-12-04T04:16:09.8853081Z",
+      "client_tick": 26180,
+      "position": [
+        -770.1374999880791,
+        85,
+        -432.780824213475
+      ],
+      "selected": "531152914572614321",
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "on_ground": true,
+      "horizontal_collision": true,
+      "actual_waiting_input": {
+        "crouching": false,
+        "position": [
+          -770.1374999880791,
+          85,
+          -432.780824213475
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": true,
+        "velocity": [
+          0,
+          -0.0784000015258789,
+          -0.0041264227335018515
+        ],
+        "crouch_key": false,
+        "on_ground": true,
+        "client_tick": 26180
+      },
+      "matching_fleet": [
+        {
+          "native_doors_open": true,
+          "route": "1752635760023450680",
+          "vehicle": "531152914572614321",
+          "door_multiplier": 1,
+          "destination": "-4072915278988505173",
+          "origin": "-7816617496489525138",
+          "moving": false,
+          "head": [
+            -775.5,
+            84,
+            -444.5
+          ],
+          "next_route": "1752635760023450680"
+        }
+      ],
+      "doors": [
+        {
+          "model": "light_rail_3r_rht",
+          "vertical_difference": 0.04999999999999716,
+          "target": [
+            -776.875,
+            85.05,
+            -427
+          ],
+          "platform_valid": true,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 78.81433499773337,
+          "native_bounds": [
+            1.25,
+            1,
+            -6.875,
+            1.5,
+            1,
+            -5.125
+          ],
+          "vehicle": "531152914572614321"
+        },
+        {
+          "model": "light_rail_3r_rht",
+          "vertical_difference": 0.04999999999999716,
+          "target": [
+            -776.875,
+            85.05,
+            -433
+          ],
+          "platform_valid": true,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 45.444444436033365,
+          "native_bounds": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "vehicle": "531152914572614321"
+        },
+        {
+          "model": "light_rail_3r_rht",
+          "vertical_difference": 0.04999999999999716,
+          "target": [
+            -776.875,
+            85.05,
+            -439
+          ],
+          "platform_valid": true,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 84.07455387433336,
+          "native_bounds": [
+            1.25,
+            1,
+            5.125,
+            1.5,
+            1,
+            6.875
+          ],
+          "vehicle": "531152914572614321"
+        }
+      ],
+      "last_server_tick": 26139,
+      "last_native_millis": 1796357493027
+    },
+    {
+      "original_line": 4497,
+      "log_timestamp": "2026-12-04T04:16:11.8862836Z",
+      "client_tick": 26220,
+      "position": [
+        -774.4096400551165,
+        85,
+        -432.914173331473
+      ],
+      "selected": "531152914572614321",
+      "below_player": "Block{minecraft:air}",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "actual_waiting_input": {
+        "crouching": false,
+        "position": [
+          -774.4096400551165,
+          85,
+          -432.914173331473
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": true,
+        "velocity": [
+          -0.1177994372731489,
+          -0.0784000015258789,
+          -0.0017746600832317634
+        ],
+        "crouch_key": false,
+        "on_ground": true,
+        "client_tick": 26220
+      },
+      "matching_fleet": [
+        {
+          "native_doors_open": true,
+          "route": "1752635760023450680",
+          "vehicle": "531152914572614321",
+          "door_multiplier": 1,
+          "destination": "-4072915278988505173",
+          "origin": "-7816617496489525138",
+          "moving": false,
+          "head": [
+            -775.5,
+            84,
+            -444.5
+          ],
+          "next_route": "1752635760023450680"
+        }
+      ],
+      "doors": [
+        {
+          "model": "light_rail_3r_rht",
+          "vertical_difference": 0.04999999999999716,
+          "target": [
+            -776.875,
+            85.05,
+            -427
+          ],
+          "platform_valid": true,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 41.05794585254277,
+          "native_bounds": [
+            1.25,
+            1,
+            -6.875,
+            1.5,
+            1,
+            -5.125
+          ],
+          "vehicle": "531152914572614321"
+        },
+        {
+          "model": "light_rail_3r_rht",
+          "vertical_difference": 0.04999999999999716,
+          "target": [
+            -776.875,
+            85.05,
+            -433
+          ],
+          "platform_valid": true,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 6.087865874866495,
+          "native_bounds": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ],
+          "vehicle": "531152914572614321"
+        },
+        {
+          "model": "light_rail_3r_rht",
+          "vertical_difference": 0.04999999999999716,
+          "target": [
+            -776.875,
+            85.05,
+            -439
+          ],
+          "platform_valid": true,
+          "below_target": "Block{minecraft:air}",
+          "distance_squared": 43.11778589719022,
+          "native_bounds": [
+            1.25,
+            1,
+            5.125,
+            1.5,
+            1,
+            6.875
+          ],
+          "vehicle": "531152914572614321"
+        }
+      ],
+      "last_server_tick": 26180,
+      "last_native_millis": 1796357495077
+    }
+  ],
+  "terminal_observation": {
+    "native_client": {
+      "update_radius": 80,
+      "registered": true,
+      "position": [
+        -771,
+        86,
+        -433
+      ],
+      "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+      "component_vehicle_visibility": [
+        {
+          "vehicle": "4784680217656724509",
+          "pending_native_update": false,
+          "in_server_existing_view": false,
+          "kept_this_native_frame": false
+        },
+        {
+          "vehicle": "531152914572614321",
+          "pending_native_update": false,
+          "in_server_existing_view": true,
+          "kept_this_native_frame": false
+        }
+      ]
+    },
+    "native_millis": 1796357497327,
+    "client_vehicle_ids": [
+      "531152914572614321"
+    ],
+    "client_visible_vehicles": 1,
+    "client_posture": {
+      "crouching": true,
+      "position": [
+        -775.3793176903141,
+        84,
+        -432.9249570836964
+      ],
+      "jump_key": false,
+      "shift_down": true,
+      "forward_key": false,
+      "velocity": [
+        -0.05325342472689942,
+        -0.0784000015258789,
+        0
+      ],
+      "crouch_key": true,
+      "on_ground": true,
+      "client_tick": 26226
+    },
+    "sample": 66,
+    "client_tick": 26226,
+    "fleet": [
+      {
+        "on_route": false,
+        "vehicle": "4784680217656724509",
+        "door_multiplier": -1,
+        "current_platform": "-7816617496489525138",
+        "siding": "2204982356203673130",
+        "current_route": "0",
+        "next_platform": "-7816617496489525138",
+        "head": [
+          -653,
+          84,
+          -191.5
+        ],
+        "next_route": "1752635760023450680"
+      },
+      {
+        "on_route": true,
+        "vehicle": "531152914572614321",
+        "door_multiplier": -1,
+        "current_platform": "-7816617496489525138",
+        "siding": "-3093315096498595890",
+        "current_route": "1752635760023450680",
+        "next_platform": "-4072915278988505173",
+        "head": [
+          -775.5,
+          84,
+          -444.5
+        ],
+        "next_route": "1752635760023450680"
+      }
+    ],
+    "trigger_client": {
+      "shift_down": true,
+      "crouch_key": true,
+      "position": [
+        -775.1746040327863,
+        84.23152379758702,
+        -432.9249570836964
+      ],
+      "validated_platform": [
+        -772.5,
+        85,
+        -430.5
+      ],
+      "crouching": false,
+      "on_ground": false,
+      "velocity": [
+        -0.10717992393555505,
+        -0.37663049823865513,
+        0
+      ],
+      "forward_key": false,
+      "jump_key": false,
+      "client_tick": 26224
+    },
+    "server_player": {
+      "velocity": [
+        0,
+        -0.0784000015258789,
+        0
+      ],
+      "shift_down": true,
+      "no_gravity": false,
+      "flying": false,
+      "position": [
+        -775.2817839567218,
+        84,
+        -432.9249570836964
+      ],
+      "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "entity_invulnerable": false,
+      "no_physics": false,
+      "crouching": true,
+      "on_ground": true,
+      "server_tick": 26225,
+      "game_mode": "survival",
+      "nearby_original_bodies": [],
+      "pose": "CROUCHING"
+    },
+    "observation_reason": "platform_height_lost",
+    "client_player": [
+      -775.3793176903141,
+      84,
+      -432.9249570836964
+    ],
+    "server_tick": 26225
+  },
+  "candidate_mapping": {
+    "source_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+    "patch_blob": "867c1268aadad170993a56011c3c4c92c78a1f7b",
+    "static_review": "0bcd4192bdf17e7129b6fc9cd5cbcfbd5c97f34e",
+    "old_source_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+    "unchanged_no_door_guard": "mc.player.getY()<anchor.y-.65",
+    "new_behavior": "Actual overlapping collision-top recovery precedes ordinary input; same live selected body is retained before input, and normal movement follows the unchanged bounded planner with exact player/door/current-segment validation.",
+    "preserved_interruption_result": "If selection becomes unavailable while below the original platform-height threshold, the original forced diagnostic and rejection remain. The new route does not bypass this guard."
+  },
+  "interpretation": {
+    "observed": "A real selected opposite-flank native door and forward request are present; the player is later still atY85 with center-over-AIR, then drops below the unchanged waiting-height threshold. The same native body is recorded closed in the terminal server snapshot.",
+    "not_observed": [
+      "The exact first opening callback, first uncrouch/forward callback and exact remaining native door interval at new approach start.",
+      "The precise support shape and actual body AABB along the old direct movement.",
+      "The selected-null predicate breakdown at the height-trigger callback, beyond the source-established selected-null guard and subsequent closed native observation.",
+      "Any execution of the new06a controller or proof that its recovery/path fits the remaining stop interval."
+    ],
+    "source_supported_conclusion": "The candidate removes the independently identified unsafe direct approach and preserves all original admission/height/time constraints. The original observations do not guarantee successful boarding before a future door closure; the complete unchanged diagnostic journey must establish actual behavior.",
+    "no_new_gate_waiver": true,
+    "no_native_acceptance_granted": true
+  }
+}

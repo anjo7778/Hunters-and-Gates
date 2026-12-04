@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "root_slow_tick_observer_source_review",
+  "base": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "conclusion": "clear_for_composed_hosted_diagnostic_pending_independent_peer_and_full_tree_review",
+  "files": [
+    {
+      "file": "ModernRuntimeCostProbe.java",
+      "before": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b",
+      "after": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "bytes": 15231,
+      "hunks": 4,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "file": "ModernSlowTickObservation.java",
+      "before": null,
+      "after": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+      "bytes": 15639,
+      "creation_lines": 238,
+      "full_addition_exact": true
+    }
+  ],
+  "composition": {
+    "world_smoke": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+    "cleanup_public_accessor_resolves": true,
+    "terminal_only_cleanup": true,
+    "reported_before_cost_snapshot": true
+  },
+  "findings": [
+    "Exact four-hunk probe forward/reverse reconstruction preserves all original operations, cost histogram calculations, HEAD/RETURN timestamp expressions and native mixin source; the238-line new-file hunk reconstructs the whole helper.",
+    "The diagnostic helper requires both modernSmoke and modernSlowTickObservation, starts one daemon and has four atomic active-session slots; it observes only JOURNEYS tokens.",
+    "Each sampled token contains the actual server Thread and cached original scalar session/window/gameTick/start timestamp. The helper holds no world/server object or authority reference.",
+    "Original normal RETURN end timestamp precedes token clearing. Unbalanced/throwing exits do not silently establish active ownership: the returned stack must include MinecraftServer.tickServer and exclude observer return hooks.",
+    "No application lock spans the bounded ThreadMXBean.getThreadInfo(threadId,64) call. Exact token is rechecked before/after capture and before retention; races, missing info, deep/unproven stacks and return hooks are counted as omissions.",
+    "One request per1s daemon cadence, minimum2s tick age, at most2 requests per token separated8s, max64 requests total; first4/latest12 accepted samples retained.",
+    "Every frame string is capped192 UTF-16 code units and aggregate frame text4096 code units per sample. Scalar/string sample maps retain no Thread reference; active references clear at return, stop, budget exhaustion or daemon termination.",
+    "Terminal finish clears slots and interrupts only the optional daemon without waiting. Snapshot copies fixed retained maps outside original cost lock; existing histograms remain unchanged.",
+    "All sampler strings/numeric identities and latency fields are diagnostic; native clock, fixture limits, predicates, actors, input, geometry, cleanup and original verifier are untouched."
+  ],
+  "limits": [
+    "Thread-stack capture may perturb timing; query latency is measured, not proved zero overhead.",
+    "A retained stack is an instantaneous observation, not entire-stall ownership, a completed tick duration, or proof of root cause.",
+    "The sampler handles normal runtime/linkage failures; source review does not promise recovery from arbitrary fatal JVM errors.",
+    "Maximum stack depth and text limits can omit the producer; all omission/truncation flags must be checked before coverage claims.",
+    "No Java/JVM/native execution was performed locally; actual hosted compilation and original acceptance remain required.",
+    "The retained existing-file patch helper rejects zero-origin new-file hunks; root used an explicit zero-base/additions-only238-line reconstruction for that hunk."
+  ]
+}

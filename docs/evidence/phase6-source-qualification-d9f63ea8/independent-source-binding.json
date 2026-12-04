@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kind": "acceptance_source_binding_before_execution",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "candidate_commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "generated_merge_commit": "3726d7c709efcf73698f6be857a79bca257968d6",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "full_recursive_tree_truncated": false,
+  "full_recursive_tree_entries": 6185,
+  "verifier_and_producer_entries": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+      "bytes": 91052
+    },
+    {
+      "path": "tools/compare_city_order_control.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9",
+      "bytes": 17165
+    },
+    {
+      "path": "tools/compare_modern_generation_order.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419",
+      "bytes": 18892
+    },
+    {
+      "path": "tools/verify_air_timetable.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "40fb6021ba433f97c29dd382cd51f7abc89f46cd",
+      "bytes": 14299
+    },
+    {
+      "path": "tools/verify_city_smoke.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+      "bytes": 34130
+    },
+    {
+      "path": "tools/verify_city_terrain_audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf",
+      "bytes": 38694
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "bytes": 154563
+    },
+    {
+      "path": "tools/verify_history_client.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+      "bytes": 5336
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "bytes": 11589
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d",
+      "bytes": 42972
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "bytes": 15951
+    },
+    {
+      "path": "tools/verify_phase2_appearance.py",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "824b3582ca784a42cccb338f97566e90632f6764",
+      "bytes": 24705
+    }
+  ],
+  "workflows": [
+    {
+      "path": ".github/workflows/city-client.yml",
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    }
+  ],
+  "expected_runtime_source": "3726d7c709efcf73698f6be857a79bca257968d6",
+  "limitations": [
+    "Expected runtime source derives from the generated pull-request merge; each original report/log must still confirm the actual checkout.",
+    "This immutable source record makes no execution or acceptance claim."
+  ]
+}

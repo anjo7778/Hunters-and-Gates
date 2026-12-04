@@ -1,0 +1,546 @@
+{
+  "schema": 1,
+  "reviewer": "independent client acceptance peer",
+  "verdict": "No material launch blocker found in frozen candidate and exact original client job",
+  "candidate": {
+    "commit": "c2783825d644d3d75201b10a9beab3674e3159d4",
+    "tree": "a38a1554b9f3e16c577f70211ac0c53f1b4233a0",
+    "ordered_parents": [
+      "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+    ]
+  },
+  "base": {
+    "commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb"
+  },
+  "full_tree_comparison": {
+    "remote_candidate_recursive_tree_truncated": false,
+    "base_recursive_tree_truncated": false,
+    "base_leaf_count": 5812,
+    "candidate_leaf_count": 5858,
+    "preserved_mode_type_blob": 5811,
+    "replacements": 1,
+    "additions": 46,
+    "removals": 0,
+    "planned_elements_compared": 47,
+    "unplanned_deltas": 0,
+    "all_existing_workflow_leaves_unchanged": 19,
+    "all_production_source_leaves_unchanged": 2653,
+    "source_replacement": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "sha": "9e542ff174fd0bc09107f6556adf427d44ec3901"
+    },
+    "remaining_additions": "One isolated workflow and45docs/evidence files; exact provided47-element plan matched path/mode/type/blob."
+  },
+  "workflow": {
+    "path": ".github/workflows/phase6-ranked-live-site-diagnostic.yml",
+    "identity": {
+      "size_bytes": 4627,
+      "sha256": "c8304ee937a709ffe3ce43a8efb98524bb0574e7f76e477d667a838172cba111",
+      "git_blob": "677ebceae80385acde6c9f819f812fb78e8fcf39"
+    },
+    "canonical_client_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+    "wrapper_parse_passed": true,
+    "whole_prefix_reversal_exact": true,
+    "permissions_and_jobs_byte_identical": true,
+    "original_declared_step_count": 20,
+    "hosted_step_count_including_generated_setup_before_post_steps": 21,
+    "job_timeout_minutes": 35,
+    "command_timeout_minutes": 25,
+    "root_task": ":runClientSmoke",
+    "contents_permission": "read",
+    "new_push_branch": "diagnostic/phase6-ranked-live-site-20261204",
+    "inherited_workflow_dispatch_retained": true,
+    "canonical_workflow_call_removed": true,
+    "copied_suffix_bytes": 4488,
+    "copied_suffix_sha256": "354404d1ac299664a6dd474c40b0e6462255d4ab23892f1dbe6d4f986807fe75",
+    "unchanged_checks": "Complete original full-pack preparation,source/artwork checks,:runClientSmoke,all3strict verifiers,optional artifacts,always-run bounded collector andoriginal artifact upload;action pins andifconditions unchanged."
+  },
+  "observer_review": {
+    "git_blob": "8d53d7d6ee0c65113e81aa9a2ac68324875b78ad",
+    "source": "9e542ff174fd0bc09107f6556adf427d44ec3901",
+    "patch": "fb9ab33de73fa8ecd1a3c0cd0ede8f7a1174a300"
+  },
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "operation": "replace",
+      "old": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "944440972b00657c7397815847ce51a516b1f6c0"
+      },
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9e542ff174fd0bc09107f6556adf427d44ec3901"
+      }
+    },
+    {
+      "path": ".github/workflows/phase6-ranked-live-site-diagnostic.yml",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "677ebceae80385acde6c9f819f812fb78e8fcf39"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/NativeOreTrialLiveProbe.candidate.java",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9e542ff174fd0bc09107f6556adf427d44ec3901"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/README.md",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b0af0382810ca0d382f2778ab30560483bc4bccc"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/api-and-reversal-review.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f08090791ed1f69eeede7064d77ea60aa6c2dcf4"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/candidate.patch",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb9ab33de73fa8ecd1a3c0cd0ede8f7a1174a300"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/client-peer-review.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8d53d7d6ee0c65113e81aa9a2ac68324875b78ad"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/native-api-excerpt.txt",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a078fd65d1b7eff72c9ef3b21ad6540447fbc0f"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-live-site-observer-60b78010/source-manifest.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d890c662a631221e0f82e8de7ed313ce56050373"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/README.md",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d797f9ac198161a999bb56f20dd986591600ddc4"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/bundle-manifest.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e7c039601bbfbd278a1d6da8345c5eeaac1c719c"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/archive-member-manifest.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a6197d83f6e58611a3b2426c67802328a3d5677b"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/diagnostic-latest.original.log.txt.gz",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0cca800869a836744610e57f032eb12fbe887c8e"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/frames/cities_creation.png",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d1887e8fe6228b7734888da26eab5f18321adc3"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/frames/city_rejoined.png",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4cb35e92f2886cf0bfd0abdd12aa93998419ea97"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/frames/roads_status.png",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "56301e99d6b6a17dfcc5797724b10e7d4b4a01e4"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/independent-replay.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "61e7c0e58edc623469a36654518b23a7bc6b6087"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/independent-review.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "357f2b8b52a601ba3adb94eb5f31b33e38012039"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/native-city-tests.original.xml",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a8b49047e166a0e69fea093cc489136354154cd6"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/result.original.json.gz",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "73b936c1de7da22e9bb5b15bdf47ff214063e174"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/terrain-calibration.original.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6bda83e12f1b709e9865949f74f4a1055d0bc2a"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/NativeOreTrialLiveProbe.exact.java",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "944440972b00657c7397815847ce51a516b1f6c0"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/archive-member-manifest.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33a87427e408bbca0c91d9d84d9e8cf9f4d88140"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/diagnostic-latest.original.log.txt.gz",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "74a4750e446eeda243fb1a2c0fc3396d9ad0c196"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/frames/failure-frame.png",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "88e7f26c5be143b64c76d1bf44b5281757e14117"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/hosted-job.original.log.txt.gz",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "085d188b53080be339e80dd1dc345835a3405651"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/independent-replay.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6507c9c3511166ae58a6da801521b35792d7fbd3"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/independent-review.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a99de8f745c14b2bce73dfbc950f8d42970bee4"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/result.original.json.gz",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0215311b90c0c1093201950d98f75cc76a8717c5"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/runtime-failure.original-excerpt.log.txt",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a9199c0ddc8ab72ac5e5b3a22e45e753bd33e87a"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/archive-member-manifest.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5cc3799c4e179dfa77374722520e332b769a65a5"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/diagnostic-latest.original.log.txt.gz",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "529ec783eb0300e0e4b31c214c358bb090217a8e"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/frames/coastal_ferry_leg1_arrival.png",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48df28df5c92d0e4dde09ae91392ae300ea14318"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/frames/coastal_ferry_leg1_moving.png",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f80cccbf9e6bc4c6ae67c0ca14149cab95414348"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/frames/return_ferry_leg1_arrival.png",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "563644fc9c042711c501db2ae3cf1d8bb751bc00"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/independent-replay.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0e625de0eba973183d2ce7fcf2ea120c9a618f9b"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/independent-review.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "954d89539e8daa2b3ddab33f989b8406fd2552a7"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/result.original.json.gz",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9395c74f394a35e1f109777f3c5958d79c134ebe"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/lossless-originals.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "18dc50a437798a3a92a2d2db7ab369a1f8f06ad3"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/source-closure.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7ead179567484f286bf62b9a4f529c382043a85d"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/terminal-log-retrieval-limit.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48fed172b22b987d556309e231ff73cb2e992307"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/terminal-original-api.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "91c63b53996fc796aca0fd9fe5b68e3000b8d5af"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-live-site-diagnostic-launch/README.md",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ff75dcf9ebaa4de49884b48bbbcba32d04069603"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-live-site-diagnostic-launch/canonical-client-workflow.yml",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-live-site-diagnostic-launch/original60b-rendered-handoff.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b8d23b09caac2ba2e65e7df8b8c8b9a66fd1cc94"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-live-site-diagnostic-launch/root-review.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "25cd94c21a587c77785acb86c5dde73c6b066026"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-live-site-diagnostic-launch/source-handoff.json",
+      "operation": "add",
+      "old": null,
+      "new": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8e353e51ff78f467cb59040e7fa3804ec30b120e"
+      }
+    }
+  ],
+  "limits": [
+    "Static immutable-source/tree/workflow/API review only; no Java/native execution or diagnostic result.",
+    "Original60b client failure cause beyond its block-entity refusal is unobserved.",
+    "Workflow retains original manual workflow_dispatch entry, replacing workflow_call with exact diagnostic branch push.",
+    "No reference was created/moved and no run was launched by this peer; root owns those operations."
+  ]
+}

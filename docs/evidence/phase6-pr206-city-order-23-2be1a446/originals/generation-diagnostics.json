@@ -1,0 +1,1112 @@
+{
+  "city_audit_acceptance": false,
+  "comparison": {
+    "above_ground_counts": {
+      "block_differences": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "chunk_details": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "compared_chunks": 98,
+      "different_chunks": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "incompatible_height_ranges": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "observed_counts_equal": true,
+      "unavailable_chunks": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      }
+    },
+    "complete_manifest_comparison": true,
+    "forward_only_captured_chunks": {
+      "count": 0,
+      "items": [],
+      "omitted": 0
+    },
+    "full_height_counts": {
+      "block_differences": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "chunk_details": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "compared_chunks": 98,
+      "different_chunks": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "incompatible_height_ranges": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "observed_counts_equal": true,
+      "unavailable_chunks": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      }
+    },
+    "hashes": {
+      "compared_chunks": 98,
+      "different_chunks": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "identical_hashes_with_different_counts": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "observed_hashes_equal": true,
+      "unavailable_or_incompatible_chunks": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      }
+    },
+    "matched_captured_chunks": 98,
+    "native_snapshot_differences": {
+      "count": 0,
+      "items": [],
+      "omitted": 0
+    },
+    "reverse_only_captured_chunks": {
+      "count": 0,
+      "items": [],
+      "omitted": 0
+    },
+    "status": "complete_snapshot_comparison"
+  },
+  "current_step": null,
+  "error": null,
+  "missing_worlds": [],
+  "recorded_at": "2026-12-04T05:51:57.623459809Z",
+  "report_status": "passed",
+  "reported_explicit_full_requests": 196,
+  "schema": 1,
+  "scope": "Summarizes captured evidence, including failures and partial worlds; does not validate or accept the city audit.",
+  "seed": 23,
+  "seed_identity_issues": [],
+  "source_commit": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "status": "diagnostic_summary",
+  "worlds": [
+    {
+      "actual_level_seed": 23,
+      "captured_chunks": 98,
+      "completion": "complete",
+      "explicit_full_requests": 98,
+      "feature_write_trace": {
+        "error_count": 0,
+        "errors": [],
+        "observed_writes": 113,
+        "provenance_limit": "Manufactured-looking source IDs are observed; original city placement provenance is not inferred. Direct section writes are excluded.",
+        "samples": {
+          "count": 113,
+          "items": [
+            {
+              "after": "minecraft:stone",
+              "before": "minecraft:stone_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:lake_lava_underground]",
+              "generating_chunk": [
+                -173,
+                169
+              ],
+              "position": [
+                -2753,
+                62,
+                2712
+              ],
+              "sequence": 1,
+              "target_chunk": [
+                -173,
+                169
+              ]
+            },
+            {
+              "after": "minecraft:stone",
+              "before": "minecraft:stone_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:lake_lava_underground]",
+              "generating_chunk": [
+                -173,
+                169
+              ],
+              "position": [
+                -2753,
+                62,
+                2714
+              ],
+              "sequence": 2,
+              "target_chunk": [
+                -173,
+                169
+              ]
+            },
+            {
+              "after": "minecraft:stone",
+              "before": "minecraft:stone_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:lake_lava_underground]",
+              "generating_chunk": [
+                -173,
+                169
+              ],
+              "position": [
+                -2753,
+                62,
+                2715
+              ],
+              "sequence": 3,
+              "target_chunk": [
+                -173,
+                169
+              ]
+            },
+            {
+              "after": "minecraft:stone",
+              "before": "minecraft:stone_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:lake_lava_underground]",
+              "generating_chunk": [
+                -173,
+                169
+              ],
+              "position": [
+                -2753,
+                62,
+                2718
+              ],
+              "sequence": 4,
+              "target_chunk": [
+                -173,
+                169
+              ]
+            },
+            {
+              "after": "minecraft:mossy_cobblestone",
+              "before": "minecraft:stone_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:forest_rock]",
+              "generating_chunk": [
+                1,
+                -165
+              ],
+              "position": [
+                15,
+                68,
+                -2631
+              ],
+              "sequence": 5,
+              "target_chunk": [
+                0,
+                -165
+              ]
+            },
+            {
+              "after": "minecraft:mossy_cobblestone",
+              "before": "minecraft:stone_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:forest_rock]",
+              "generating_chunk": [
+                1,
+                -165
+              ],
+              "position": [
+                15,
+                68,
+                -2630
+              ],
+              "sequence": 6,
+              "target_chunk": [
+                0,
+                -165
+              ]
+            },
+            {
+              "after": "minecraft:mossy_cobblestone",
+              "before": "minecraft:stone_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:forest_rock]",
+              "generating_chunk": [
+                1,
+                -165
+              ],
+              "position": [
+                15,
+                68,
+                -2629
+              ],
+              "sequence": 7,
+              "target_chunk": [
+                0,
+                -165
+              ]
+            },
+            {
+              "after": "minecraft:waxed_copper_bulb",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                27,
+                -9,
+                -2612
+              ],
+              "sequence": 8,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                28,
+                -9,
+                -2611
+              ],
+              "sequence": 9,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                28,
+                -9,
+                -2613
+              ],
+              "sequence": 10,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:waxed_copper_bulb",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                27,
+                1,
+                -2612
+              ],
+              "sequence": 11,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                28,
+                1,
+                -2611
+              ],
+              "sequence": 12,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                28,
+                1,
+                -2613
+              ],
+              "sequence": 13,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:waxed_copper_bulb",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                2,
+                -164
+              ],
+              "position": [
+                45,
+                1,
+                -2612
+              ],
+              "sequence": 14,
+              "target_chunk": [
+                2,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                2,
+                -164
+              ],
+              "position": [
+                44,
+                1,
+                -2613
+              ],
+              "sequence": 15,
+              "target_chunk": [
+                2,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                2,
+                -164
+              ],
+              "position": [
+                44,
+                1,
+                -2611
+              ],
+              "sequence": 16,
+              "target_chunk": [
+                2,
+                -164
+              ]
+            }
+          ],
+          "omitted": 97
+        },
+        "scope": "Successful WorldGenRegion.setBlock calls whose returned previous block has a manufactured-looking registry ID, within the fixed manifest. Excludes direct section/chunk writes, including OreFeature; source block provenance is not inferred. Recorder order is not a complete scheduler trace.",
+        "status": "captured",
+        "stopped": true,
+        "trace_omitted_samples": 0,
+        "trace_omitted_transition_writes": 0,
+        "transitions": [
+          {
+            "after": "minecraft:mossy_cobblestone",
+            "before": "minecraft:stone_bricks",
+            "count": 3,
+            "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:forest_rock]"
+          },
+          {
+            "after": "minecraft:stone",
+            "before": "minecraft:stone_bricks",
+            "count": 4,
+            "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:lake_lava_underground]"
+          },
+          {
+            "after": "minecraft:air",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 9,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:chiseled_tuff",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 1,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:polished_tuff",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 1,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:red_glazed_terracotta",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 1,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:tuff_bricks",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 2,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_oxidized_copper_grate",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 3,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:air",
+            "before": "minecraft:tuff_bricks",
+            "count": 38,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:barrier",
+            "before": "minecraft:tuff_bricks",
+            "count": 2,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:chiseled_tuff",
+            "before": "minecraft:tuff_bricks",
+            "count": 3,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:polished_tuff",
+            "before": "minecraft:tuff_bricks",
+            "count": 14,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:polished_tuff_slab",
+            "before": "minecraft:tuff_bricks",
+            "count": 3,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:red_glazed_terracotta",
+            "before": "minecraft:tuff_bricks",
+            "count": 4,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_copper_block",
+            "before": "minecraft:tuff_bricks",
+            "count": 3,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_copper_bulb",
+            "before": "minecraft:tuff_bricks",
+            "count": 16,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_oxidized_copper",
+            "before": "minecraft:tuff_bricks",
+            "count": 1,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_oxidized_cut_copper",
+            "before": "minecraft:tuff_bricks",
+            "count": 4,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_oxidized_cut_copper_stairs",
+            "before": "minecraft:tuff_bricks",
+            "count": 1,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          }
+        ]
+      },
+      "label": "forward",
+      "manifest_chunks": 98,
+      "missing_snapshots": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "native_metadata": {
+        "captured_generation_events": 98,
+        "captured_readbacks": 98,
+        "event_kind_comparable_readbacks": 98,
+        "event_kind_mismatches": {
+          "count": 0,
+          "items": [],
+          "omitted": 0
+        },
+        "generation_calls": {
+          "captured_chunks": 98,
+          "duplicates": 0,
+          "error_count": 0,
+          "errors": [],
+          "incomplete_calls": {
+            "count": 0,
+            "items": [],
+            "omitted": 0
+          },
+          "scope": "exact original BuildingInfo returned to native generate; retained reference comparison and existing 3x3 structure references only; observation can change timing, interleavings and time-based cache expiry",
+          "status": "captured",
+          "stopped": true
+        },
+        "generation_reference_identity_counts": {
+          "different": 0,
+          "not_recorded": 0,
+          "same": 98
+        },
+        "generation_reference_or_metadata_changes": {
+          "count": 0,
+          "items": [],
+          "omitted": 0
+        },
+        "identity_scope": "Provider/information reacquisition is not generation BuildingInfo object identity.",
+        "incomplete_readbacks": {
+          "count": 0,
+          "items": [],
+          "omitted": 0
+        }
+      },
+      "reported_scanned_chunks": 98,
+      "reported_scans_complete": true,
+      "seed": 23,
+      "snapshot_manifest_complete": true,
+      "unexpected_snapshots": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      }
+    },
+    {
+      "actual_level_seed": 23,
+      "captured_chunks": 98,
+      "completion": "complete",
+      "explicit_full_requests": 98,
+      "feature_write_trace": {
+        "error_count": 0,
+        "errors": [],
+        "observed_writes": 113,
+        "provenance_limit": "Manufactured-looking source IDs are observed; original city placement provenance is not inferred. Direct section writes are excluded.",
+        "samples": {
+          "count": 113,
+          "items": [
+            {
+              "after": "minecraft:mossy_cobblestone",
+              "before": "minecraft:stone_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:forest_rock]",
+              "generating_chunk": [
+                1,
+                -165
+              ],
+              "position": [
+                15,
+                68,
+                -2631
+              ],
+              "sequence": 1,
+              "target_chunk": [
+                0,
+                -165
+              ]
+            },
+            {
+              "after": "minecraft:mossy_cobblestone",
+              "before": "minecraft:stone_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:forest_rock]",
+              "generating_chunk": [
+                1,
+                -165
+              ],
+              "position": [
+                15,
+                68,
+                -2630
+              ],
+              "sequence": 2,
+              "target_chunk": [
+                0,
+                -165
+              ]
+            },
+            {
+              "after": "minecraft:mossy_cobblestone",
+              "before": "minecraft:stone_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:forest_rock]",
+              "generating_chunk": [
+                1,
+                -165
+              ],
+              "position": [
+                15,
+                68,
+                -2629
+              ],
+              "sequence": 3,
+              "target_chunk": [
+                0,
+                -165
+              ]
+            },
+            {
+              "after": "minecraft:waxed_copper_bulb",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                27,
+                -9,
+                -2612
+              ],
+              "sequence": 4,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                28,
+                -9,
+                -2611
+              ],
+              "sequence": 5,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                28,
+                -9,
+                -2613
+              ],
+              "sequence": 6,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:waxed_copper_bulb",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                27,
+                1,
+                -2612
+              ],
+              "sequence": 7,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                28,
+                1,
+                -2611
+              ],
+              "sequence": 8,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                1,
+                -164
+              ],
+              "position": [
+                28,
+                1,
+                -2613
+              ],
+              "sequence": 9,
+              "target_chunk": [
+                1,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:waxed_copper_bulb",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                2,
+                -164
+              ],
+              "position": [
+                45,
+                1,
+                -2612
+              ],
+              "sequence": 10,
+              "target_chunk": [
+                2,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                2,
+                -164
+              ],
+              "position": [
+                44,
+                1,
+                -2613
+              ],
+              "sequence": 11,
+              "target_chunk": [
+                2,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                2,
+                -164
+              ],
+              "position": [
+                44,
+                1,
+                -2611
+              ],
+              "sequence": 12,
+              "target_chunk": [
+                2,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:waxed_copper_bulb",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                2,
+                -164
+              ],
+              "position": [
+                41,
+                -9,
+                -2616
+              ],
+              "sequence": 13,
+              "target_chunk": [
+                2,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                2,
+                -164
+              ],
+              "position": [
+                40,
+                -9,
+                -2615
+              ],
+              "sequence": 14,
+              "target_chunk": [
+                2,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:air",
+              "before": "minecraft:tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                2,
+                -164
+              ],
+              "position": [
+                42,
+                -9,
+                -2615
+              ],
+              "sequence": 15,
+              "target_chunk": [
+                2,
+                -164
+              ]
+            },
+            {
+              "after": "minecraft:waxed_oxidized_copper_grate",
+              "before": "minecraft:chiseled_tuff_bricks",
+              "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]",
+              "generating_chunk": [
+                2,
+                -164
+              ],
+              "position": [
+                44,
+                6,
+                -2611
+              ],
+              "sequence": 16,
+              "target_chunk": [
+                2,
+                -164
+              ]
+            }
+          ],
+          "omitted": 97
+        },
+        "scope": "Successful WorldGenRegion.setBlock calls whose returned previous block has a manufactured-looking registry ID, within the fixed manifest. Excludes direct section/chunk writes, including OreFeature; source block provenance is not inferred. Recorder order is not a complete scheduler trace.",
+        "status": "captured",
+        "stopped": true,
+        "trace_omitted_samples": 0,
+        "trace_omitted_transition_writes": 0,
+        "transitions": [
+          {
+            "after": "minecraft:mossy_cobblestone",
+            "before": "minecraft:stone_bricks",
+            "count": 3,
+            "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:forest_rock]"
+          },
+          {
+            "after": "minecraft:stone",
+            "before": "minecraft:stone_bricks",
+            "count": 4,
+            "feature": "ResourceKey[minecraft:worldgen/placed_feature / minecraft:lake_lava_underground]"
+          },
+          {
+            "after": "minecraft:air",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 9,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:chiseled_tuff",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 1,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:polished_tuff",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 1,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:red_glazed_terracotta",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 1,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:tuff_bricks",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 2,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_oxidized_copper_grate",
+            "before": "minecraft:chiseled_tuff_bricks",
+            "count": 3,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:air",
+            "before": "minecraft:tuff_bricks",
+            "count": 38,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:barrier",
+            "before": "minecraft:tuff_bricks",
+            "count": 2,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:chiseled_tuff",
+            "before": "minecraft:tuff_bricks",
+            "count": 3,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:polished_tuff",
+            "before": "minecraft:tuff_bricks",
+            "count": 14,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:polished_tuff_slab",
+            "before": "minecraft:tuff_bricks",
+            "count": 3,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:red_glazed_terracotta",
+            "before": "minecraft:tuff_bricks",
+            "count": 4,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_copper_block",
+            "before": "minecraft:tuff_bricks",
+            "count": 3,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_copper_bulb",
+            "before": "minecraft:tuff_bricks",
+            "count": 16,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_oxidized_copper",
+            "before": "minecraft:tuff_bricks",
+            "count": 1,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_oxidized_cut_copper",
+            "before": "minecraft:tuff_bricks",
+            "count": 4,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          },
+          {
+            "after": "minecraft:waxed_oxidized_cut_copper_stairs",
+            "before": "minecraft:tuff_bricks",
+            "count": 1,
+            "feature": "ResourceKey[minecraft:worldgen/structure / minecraft:trial_chambers]"
+          }
+        ]
+      },
+      "label": "reverse",
+      "manifest_chunks": 98,
+      "missing_snapshots": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      },
+      "native_metadata": {
+        "captured_generation_events": 98,
+        "captured_readbacks": 98,
+        "event_kind_comparable_readbacks": 98,
+        "event_kind_mismatches": {
+          "count": 0,
+          "items": [],
+          "omitted": 0
+        },
+        "generation_calls": {
+          "captured_chunks": 98,
+          "duplicates": 0,
+          "error_count": 0,
+          "errors": [],
+          "incomplete_calls": {
+            "count": 0,
+            "items": [],
+            "omitted": 0
+          },
+          "scope": "exact original BuildingInfo returned to native generate; retained reference comparison and existing 3x3 structure references only; observation can change timing, interleavings and time-based cache expiry",
+          "status": "captured",
+          "stopped": true
+        },
+        "generation_reference_identity_counts": {
+          "different": 0,
+          "not_recorded": 0,
+          "same": 98
+        },
+        "generation_reference_or_metadata_changes": {
+          "count": 0,
+          "items": [],
+          "omitted": 0
+        },
+        "identity_scope": "Provider/information reacquisition is not generation BuildingInfo object identity.",
+        "incomplete_readbacks": {
+          "count": 0,
+          "items": [],
+          "omitted": 0
+        }
+      },
+      "reported_scanned_chunks": 98,
+      "reported_scans_complete": true,
+      "seed": 23,
+      "snapshot_manifest_complete": true,
+      "unexpected_snapshots": {
+        "count": 0,
+        "items": [],
+        "omitted": 0
+      }
+    }
+  ]
+}

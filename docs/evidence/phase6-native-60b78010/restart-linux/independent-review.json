@@ -1,0 +1,126 @@
+{
+  "scope": "Independent unchanged verifier over original six process cuts and all original custody/owner bytes; no native replay or hardware power-loss claim. Compiled classes and runtime JAR bytes are not independently reopened from this artifact.",
+  "strict_replay": {
+    "schema": 1,
+    "status": "passed",
+    "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "source_mode": "exact_committed",
+    "cases": [
+      {
+        "cut": "furnishing_intent",
+        "run": "2827ef50-b5aa-4ea8-ad79-95be927fb5ac",
+        "outcome": "protected_incomplete_furnishing",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 0,
+        "native_resume_ticks": 400,
+        "no_replay_ticks": 400
+      },
+      {
+        "cut": "fuel_witness",
+        "run": "d3687b9c-d9da-4a97-974f-b81914962d30",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "staged_witness",
+        "run": "b9fd0b3d-2f58-49c4-b311-fa51a5078cac",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "collecting_intent",
+        "run": "824ec9fe-61e7-483b-818b-6e139a53d102",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1501,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "capture_witness",
+        "run": "9f22d212-63b3-43d3-a29c-2ebb2d92e284",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "released_markers",
+        "run": "76a69902-97f6-44c9-ae42-ec4cdde75ef4",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1579,
+        "no_replay_ticks": 300
+      }
+    ],
+    "expected": 6,
+    "passed": 6,
+    "manifest": {
+      "sha256": "cb1f49ac05daf4997f47f950e7b9ad607807ffaf5a584039aee7718034303052",
+      "source_files": 2970,
+      "compiled_files": 4810,
+      "native_jars": 15
+    },
+    "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+  },
+  "exact_source_binding": {
+    "commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "parents": [
+      "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+    ],
+    "commit_binding": {
+      "source_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "parents": [
+        "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+      ],
+      "commit_binding_method": "Original GitHub Git commit API; explicit verified tree traversal, no fabricated local commit",
+      "original_commit_api_sha256": "e20b8c58bbe9aa1dcc1e6e6d32284e515c6a86367e266c2dd768eb6af667b0f7",
+      "tree_leaf_count": 5812,
+      "full_tree_reencoded_git_sha_verified": true
+    },
+    "all_declared_source_files_independently_verified": true,
+    "source_files": 2970,
+    "source_bytes": 20981964,
+    "ordered_actual_source_binding_sha256": "3239828990019606d99e40d4a90d778cd29727861bdf61c49ed420b5d976a0f7",
+    "selected_sources": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+        "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+        "bytes": 65742
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+        "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+        "bytes": 85575
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+        "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+        "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+        "bytes": 8786
+      }
+    },
+    "compiled_class_bytes_independently_verified": false
+  },
+  "strict_verifier_git_blob": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+  "hosted_qualification_exactly_reproduced": true,
+  "native_world_snapshot_scope": "Original ZIP contains interrupted native owner/region snapshots; kept outside the proposed compact source evidence bundle."
+}

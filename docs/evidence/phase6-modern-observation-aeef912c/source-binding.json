@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "source": "aeef912c179447fe3463f0b4fd79538a823675fd",
+  "tree": "45da969344a77d592dc4aa7b24c1726e135a4b91",
+  "ordered_parents": [
+    "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+  ],
+  "artifact_source_commit_matches": true,
+  "selected_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "mode": "100644",
+      "git_blob": "5b352c64254a49ffde51794030844b29ea31002a",
+      "bytes": 7318,
+      "sha256": "8de078f119150e9472b39b4fe90ee0efdb6dff9f8a0613dec76525a8bde647d9",
+      "parent_blob": "5b352c64254a49ffde51794030844b29ea31002a",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "mode": "100644",
+      "git_blob": "9caa2177fbb9c47aaf89ad26f395a33473ee749b",
+      "bytes": 9738,
+      "sha256": "42081f123a501de8c3ade49419896e9f1257042f0f793e64b299543d7234e9f9",
+      "parent_blob": "9caa2177fbb9c47aaf89ad26f395a33473ee749b",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/SansRemoteCues.java",
+      "mode": "100644",
+      "git_blob": "52889e74a45e5c3668fc13516004b84abed1445c",
+      "bytes": 19162,
+      "sha256": "8a0b34fa28c4d2e227e2388bae2c3557389e72dd76d4cddcad13c8391a82de93",
+      "parent_blob": "52889e74a45e5c3668fc13516004b84abed1445c",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "mode": "100644",
+      "git_blob": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba",
+      "bytes": 21644,
+      "sha256": "60a9730db00a94d6fb323d5f57972469790f0b4e1a1448169dd4b4f6ea33c49c",
+      "parent_blob": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "git_blob": "1e7c7b8e40269278b94907bbd6a27a208c4de044",
+      "bytes": 121626,
+      "sha256": "5520c71477a7bf33c61f17a26a64c8705c640c10e39e737d03d1fba42986ba13",
+      "parent_blob": "1e7c7b8e40269278b94907bbd6a27a208c4de044",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "git_blob": "4be061794c037345f35c520408aed7abbe61ceac",
+      "bytes": 18450,
+      "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+      "parent_blob": "5604edc51cb8c88284a4fe013ff510f08da09fe7",
+      "unchanged_from_parent": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "mode": "100644",
+      "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10",
+      "bytes": 30661,
+      "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+      "parent_blob": "b813a43991c8d0c13581cf769e6fcd1c013baf17",
+      "unchanged_from_parent": false
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "git_blob": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "bytes": 10115,
+      "sha256": "01bba86f3b372d9d3f06e88220db6e35063dac1ffeadaf3966feea88d189a82c",
+      "parent_blob": "32787084b16e73a01f67352abb9498efe1f2cf2e",
+      "unchanged_from_parent": false
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "mode": "100644",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "parent_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "unchanged_from_parent": true
+    },
+    {
+      "path": ".github/workflows/phase6-modern-failure-observation.yml",
+      "mode": "100644",
+      "git_blob": "9eb1071bbdf16ae9daa331de6756179ec0ba4454",
+      "bytes": 7372,
+      "sha256": "4782eba175365269d2bfb391e7bad392fb813b73d50769470211393f15765767",
+      "parent_blob": null,
+      "unchanged_from_parent": false
+    }
+  ],
+  "scope": "Independently verified immutable Git source bytes for the four failed tests, remote-cue production predicate, three intentional observation sources and both workflows. This compact modern archive has no full source manifest or compiled bodies; no compiled-byte reinspection or clean-workspace claim."
+}

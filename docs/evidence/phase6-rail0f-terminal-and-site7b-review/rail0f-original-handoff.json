@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "kind": "original_failed_rail_protocol_diagnostic_handoff",
+  "prefix": "docs/evidence/phase6-rail-protocol-0f659e43-failure",
+  "source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "sole_parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "run": 47310854524,
+  "attempt": 1,
+  "job": 144965520608,
+  "artifact": {
+    "id": 15831965309,
+    "name": "huntersgates-modern-journeys-0f659e43d14039fa69ce98bfdcc2752faecd570e",
+    "size_in_bytes": 12963479,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15831965309",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15831965309/zip",
+    "expired": false,
+    "created_at": "2026-12-04T10:31:46Z",
+    "expires_at": "2026-12-18T10:31:44Z",
+    "updated_at": "2026-12-04T10:31:46Z",
+    "digest": "sha256:df88aa988991702ffd66c954f700e461f567bc3f1ec65de74e08d970720d4c0c",
+    "workflow_run": {
+      "id": 47310854524,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-rail-protocol-20261204",
+      "head_sha": "0f659e43d14039fa69ce98bfdcc2752faecd570e"
+    }
+  },
+  "local_bundle": "/dev/shm/phase6-ci-rail-protocol-0f659e43/bundle",
+  "local_original_zip": "/dev/shm/phase6-ci-rail-protocol-0f659e43/original.zip",
+  "original_zip_git_blob_computed_not_uploaded": "ad3b5ea6c07e3a155be1b297a52699366fcb8b19",
+  "files": 24,
+  "bytes": 524518,
+  "elements_blob": "fd897c1bdf76121d6fbdb9f18ea7655f9fc54913",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dce1c092bc3bc1b035385d14eefd298098f0763"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/allocation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a81278129fa62139a45c74669c7d58022428617a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0daeacc86989bb12989bf471c9ca9717e8c96383"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/checkout.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1214fd355b05feb5efbfeb568d4b97a91868801a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/controller-timing.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "271a857415ce31ed42cf10b1a59a9e130e66c191"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/diagnostic-latest.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fef22892c31417493f4efa8ebe112e278d86a17"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/hosted-job.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11409174337ce21cd8603216ffeb30179fe860fc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/independent-client-protocol-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74f881471cc980aabacd91c6a13e72ef252714fc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/independent-failure-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbe2474f5605e073739f38fc91e9a5057f15da84"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/independent-replay.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a18d27e43cadcfbbbebef8761d12c9747aa5eaeb"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/inspect_original_protocol.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "078def59a265475f166c8698fc95f292c64b8f4c"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/interpretation-boundaries.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c3d2c8b63fba46375d2c2aaf6caa6c5cb406f23"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/lossless-originals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a102034b20aaf1db92372aa3ec015d3934f4684"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/original-excerpt-index.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6cc1553c3d52e9c683913491737ea6a898f6509"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/protocol-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae743f52de5cabce2e6ddc3416b2de3e23b5477b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/protocol-trace.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbb87547a54ba290dbd2a1dd41300dec04ba07c6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/result.original.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edfaa1aa9b3f27c1dd09848afb8b98d844c58f73"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/runtime-failure.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a0e24f26101b3fa4dd9f0893f3a046cbe0da358"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa1adb08a7dd7dd1dadb4daa5716f3c34690e9e5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/strict-failure.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2b58d3966e4f71392232798e9b39c7fc80de517"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/terminal-artifact-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e0f505eee5955b361f441c9668ad9ea0d3e0a8e"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/terminal-jobs-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1212d10ee1a6ca2b3d2cc97c20f166b95e1d7a0"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/terminal-run-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63272b2a1209aac694b013c03ac91090c31a861f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef0bb8d6fcedbac3ad520f90e98cc4499613620b"
+    }
+  ],
+  "all_bundle_blobs_actually_uploaded_and_returned_git_hashes_matched": true,
+  "uploads": [
+    {
+      "path": "README.md",
+      "bytes": 4933,
+      "sha256": "2b5064170650f0dfb84e5dd8b56093300e09c74176bf05dba7f15bc673b811bd",
+      "git_blob": "3dce1c092bc3bc1b035385d14eefd298098f0763",
+      "sha": "3dce1c092bc3bc1b035385d14eefd298098f0763",
+      "uploaded": true
+    },
+    {
+      "path": "allocation.json",
+      "bytes": 1527,
+      "sha256": "514c2c44c476422796f978d642c050dca92d828f5410620b820957e46d569c93",
+      "git_blob": "a81278129fa62139a45c74669c7d58022428617a",
+      "sha": "a81278129fa62139a45c74669c7d58022428617a",
+      "uploaded": true
+    },
+    {
+      "path": "archive-member-manifest.json",
+      "bytes": 13545,
+      "sha256": "98c054b863e6863376525873103d0f11f7dd3e0bbc15004df195542ae58f8bcd",
+      "git_blob": "0daeacc86989bb12989bf471c9ca9717e8c96383",
+      "sha": "0daeacc86989bb12989bf471c9ca9717e8c96383",
+      "uploaded": true
+    },
+    {
+      "path": "checkout.original-excerpt.log.txt",
+      "bytes": 3471,
+      "sha256": "10470beb3d8e8be48a62c23171c74288e71c263caa4c33add0dd9dab88248b15",
+      "git_blob": "1214fd355b05feb5efbfeb568d4b97a91868801a",
+      "sha": "1214fd355b05feb5efbfeb568d4b97a91868801a",
+      "uploaded": true
+    },
+    {
+      "path": "controller-timing.derived.json",
+      "bytes": 16972,
+      "sha256": "14d1ae6f08cb4ff0e97586825896a53996cd6b0f85c8bbe895b4efc9378ab223",
+      "git_blob": "271a857415ce31ed42cf10b1a59a9e130e66c191",
+      "sha": "271a857415ce31ed42cf10b1a59a9e130e66c191",
+      "uploaded": true
+    },
+    {
+      "path": "diagnostic-latest.original.log.txt.gz",
+      "bytes": 14568,
+      "sha256": "050585ab7911f52879310d4ea60eb461df69bb81723f5a675714d690b4bf2429",
+      "git_blob": "9fef22892c31417493f4efa8ebe112e278d86a17",
+      "sha": "9fef22892c31417493f4efa8ebe112e278d86a17",
+      "uploaded": true
+    },
+    {
+      "path": "hosted-job.original.log.txt.gz",
+      "bytes": 192136,
+      "sha256": "8b705ddd3d9ef7f58251223cd00730459bc769644ac07edd6fe02ac526bcaafe",
+      "git_blob": "11409174337ce21cd8603216ffeb30179fe860fc",
+      "sha": "11409174337ce21cd8603216ffeb30179fe860fc",
+      "uploaded": true
+    },
+    {
+      "path": "independent-client-protocol-review.json",
+      "bytes": 21603,
+      "sha256": "dfcd3859a5f36ee866c29524d2a4d7c44710cefbbc150053990b818362eca367",
+      "git_blob": "74f881471cc980aabacd91c6a13e72ef252714fc",
+      "sha": "74f881471cc980aabacd91c6a13e72ef252714fc",
+      "uploaded": true
+    },
+    {
+      "path": "independent-failure-review.json",
+      "bytes": 8501,
+      "sha256": "d9a1be2e69e586bb95a2baf9f15b6d9245054385af8215e8ed0bf746e6e97a63",
+      "git_blob": "cbe2474f5605e073739f38fc91e9a5057f15da84",
+      "sha": "cbe2474f5605e073739f38fc91e9a5057f15da84",
+      "uploaded": true
+    },
+    {
+      "path": "independent-replay.json",
+      "bytes": 1608,
+      "sha256": "216a97cb80c5a8662f09dd780e5b983c2e53576984711210715301a1baa3c437",
+      "git_blob": "a18d27e43cadcfbbbebef8761d12c9747aa5eaeb",
+      "sha": "a18d27e43cadcfbbbebef8761d12c9747aa5eaeb",
+      "uploaded": true
+    },
+    {
+      "path": "inspect_original_protocol.py",
+      "bytes": 8127,
+      "sha256": "7d1f8335c0eb88b24e7455716d8c7bdf91b697b4962975a22bba098abf14b0f3",
+      "git_blob": "078def59a265475f166c8698fc95f292c64b8f4c",
+      "sha": "078def59a265475f166c8698fc95f292c64b8f4c",
+      "uploaded": true
+    },
+    {
+      "path": "interpretation-boundaries.json",
+      "bytes": 5449,
+      "sha256": "14518299c535ebfbb087f16e75b947b83f3226096c5c7c38e1aff44eda11236e",
+      "git_blob": "6c3d2c8b63fba46375d2c2aaf6caa6c5cb406f23",
+      "sha": "6c3d2c8b63fba46375d2c2aaf6caa6c5cb406f23",
+      "uploaded": true
+    },
+    {
+      "path": "lossless-originals.json",
+      "bytes": 1735,
+      "sha256": "c6cc824a8c2a0a2be8ecc1c9a5c41109efba4e863d2f93cd72c0e507383c8a6a",
+      "git_blob": "7a102034b20aaf1db92372aa3ec015d3934f4684",
+      "sha": "7a102034b20aaf1db92372aa3ec015d3934f4684",
+      "uploaded": true
+    },
+    {
+      "path": "original-excerpt-index.json",
+      "bytes": 1186,
+      "sha256": "76b4fa28796de56fc7fa54107cb59cf13726b6a2b744716b6b9c291bb9c39ddd",
+      "git_blob": "d6cc1553c3d52e9c683913491737ea6a898f6509",
+      "sha": "d6cc1553c3d52e9c683913491737ea6a898f6509",
+      "uploaded": true
+    },
+    {
+      "path": "protocol-analysis.json",
+      "bytes": 58505,
+      "sha256": "c00c8ef2432e9b9eb6e25d5c7f39052f2023d60ab4511f443ebd9f7a52c94bf9",
+      "git_blob": "ae743f52de5cabce2e6ddc3416b2de3e23b5477b",
+      "sha": "ae743f52de5cabce2e6ddc3416b2de3e23b5477b",
+      "uploaded": true
+    },
+    {
+      "path": "protocol-trace.derived.json",
+      "bytes": 42507,
+      "sha256": "b4b43d9a479e4106c6fb96954477c81abf69cbd13dad98ff8f48e6353d7cc682",
+      "git_blob": "fbb87547a54ba290dbd2a1dd41300dec04ba07c6",
+      "sha": "fbb87547a54ba290dbd2a1dd41300dec04ba07c6",
+      "uploaded": true
+    },
+    {
+      "path": "result.original.json.gz",
+      "bytes": 64791,
+      "sha256": "ce1464ae6653ac5b138b81dfc365543e2e30d2a5cbc94b35ec599f7b72536ddc",
+      "git_blob": "edfaa1aa9b3f27c1dd09848afb8b98d844c58f73",
+      "sha": "edfaa1aa9b3f27c1dd09848afb8b98d844c58f73",
+      "uploaded": true
+    },
+    {
+      "path": "runtime-failure.original-excerpt.log.txt",
+      "bytes": 16384,
+      "sha256": "28f571ab2207a7cbbbc3c30780e5d76a6279bb413338cf3e97a883bf4ad937fc",
+      "git_blob": "6a0e24f26101b3fa4dd9f0893f3a046cbe0da358",
+      "sha": "6a0e24f26101b3fa4dd9f0893f3a046cbe0da358",
+      "uploaded": true
+    },
+    {
+      "path": "source-binding.json",
+      "bytes": 18770,
+      "sha256": "f1481891feed3039b107224e10c0017cf93a7ee7e8630425894962e5db7affc1",
+      "git_blob": "fa1adb08a7dd7dd1dadb4daa5716f3c34690e9e5",
+      "sha": "fa1adb08a7dd7dd1dadb4daa5716f3c34690e9e5",
+      "uploaded": true
+    },
+    {
+      "path": "strict-failure.original-excerpt.log.txt",
+      "bytes": 2191,
+      "sha256": "fb19da9fcd98ade947a3e8f133875dcd3148eeb5598bad3de14e137eb43e1a1d",
+      "git_blob": "d2b58d3966e4f71392232798e9b39c7fc80de517",
+      "sha": "d2b58d3966e4f71392232798e9b39c7fc80de517",
+      "uploaded": true
+    },
+    {
+      "path": "terminal-artifact-api.json",
+      "bytes": 821,
+      "sha256": "5db55180013041cc988d31e91885ee354bd285cc106dd407c836201408c6d308",
+      "git_blob": "2e0f505eee5955b361f441c9668ad9ea0d3e0a8e",
+      "sha": "2e0f505eee5955b361f441c9668ad9ea0d3e0a8e",
+      "uploaded": true
+    },
+    {
+      "path": "terminal-jobs-api.json",
+      "bytes": 5234,
+      "sha256": "8cf6165cf7a47de8d3acb4e0658d6bec81bd512eded061e9ff5a3d39a52bb22c",
+      "git_blob": "a1212d10ee1a6ca2b3d2cc97c20f166b95e1d7a0",
+      "sha": "a1212d10ee1a6ca2b3d2cc97c20f166b95e1d7a0",
+      "uploaded": true
+    },
+    {
+      "path": "terminal-run-api.json",
+      "bytes": 14636,
+      "sha256": "557ef3ca672e76b0c71c49653f45cfc9b230641ab06ecb27b317ba60cdbee8cf",
+      "git_blob": "63272b2a1209aac694b013c03ac91090c31a861f",
+      "sha": "63272b2a1209aac694b013c03ac91090c31a861f",
+      "uploaded": true
+    },
+    {
+      "path": "bundle-manifest.json",
+      "bytes": 5318,
+      "sha256": "c6f77e5b183c0820fcd9cd2feb27bd10150527f36311f256fc39f133a5055355",
+      "git_blob": "ef0bb8d6fcedbac3ad520f90e98cc4499613620b",
+      "sha": "ef0bb8d6fcedbac3ad520f90e98cc4499613620b",
+      "uploaded": true
+    }
+  ],
+  "original_log": {
+    "blob": "d6b3b10f5d0ab09f472ae2ebf731ee63990c3a07",
+    "path": "/dev/shm/phase6-ci-rail-protocol-0f659e43/original-job.log.txt",
+    "bytes": 2273317,
+    "sha256": "2a02ffa7d1678a8611cd5d84b41648f170303724a320d5463c43ea4c0ca6077f",
+    "git_blob": "d6b3b10f5d0ab09f472ae2ebf731ee63990c3a07",
+    "one_terminal_request": true
+  },
+  "verdict": {
+    "command_process": "success",
+    "runtime": "failed",
+    "hosted_strict": "failure",
+    "unchanged_independent_strict": "failure",
+    "current_step": "walk through the actual native open doors for metro_transfer leg 1",
+    "error": "Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded",
+    "checks": 786,
+    "capture_keys": 36
+  },
+  "trace": {
+    "contexts": 3,
+    "calls": 34,
+    "events": 74,
+    "events_dropped": 0,
+    "contexts_dropped": 0,
+    "observer_errors": 0,
+    "already_zero_native_calls_omitted": 628,
+    "metro_events": "50-74",
+    "actual_sequence": "Original timer and send/segment dispatch; car0 grouped admission rejection; server disembark; actual client Exit with nested stop clearing native IDs to0; later car-1 dismount allowed.",
+    "individual_group_false_operand_observed": false
+  },
+  "source_files_rehashed": 51,
+  "independent_client_review": "74f881471cc980aabacd91c6a13e72ef252714fc",
+  "limits": [
+    "No new native acceptance: original failure and current60b19/2 qualification remain unchanged.",
+    "The exact original result, collector log and full hosted log are retained losslessly; complete PNGs remain in the verified local ZIP and original Actions artifact.",
+    "No source/ref/index/authority/clock/native packet mutation or rerun; no second original log/artifact request.",
+    "Native compiled classes were not reinspected; source verification is exact Git-object/byte binding.",
+    "Grouped rejection is observed; the precise false operand and older-run cause are not inferred."
+  ]
+}

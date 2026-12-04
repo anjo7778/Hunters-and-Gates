@@ -1,0 +1,115 @@
+2026-12-04T10:45:23.6418331Z [10:45:23] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:23.6419075Z [10:45:23] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:23.7440464Z [10:45:23] [ForkJoinPool.commonPool-worker-4/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T10:45:23.8416644Z [10:45:23] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: saved sanctuary return reaches connected client
+2026-12-04T10:45:24.1415958Z [10:45:24] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: restore native client combat mode after sanctuary rejoin
+2026-12-04T10:45:24.2418404Z [10:45:24] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T10:45:24.2419494Z [10:45:24] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:24.2420458Z [10:45:24] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:24.2421917Z [10:45:24] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: enter generated native ore-trial fixture in survival
+2026-12-04T10:45:24.6416300Z [10:45:24] [Server thread/INFO] [co.hu.eq.NativeOreTrial/]: HG_PHASE6_NATIVE_TRIAL instance=46a478a7-184b-4c77-8d96-cdd2e312ba1d status=PLACED placed=6 rank=D
+2026-12-04T10:45:24.9416321Z [10:45:24] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: native trigger independently spawns two slimes before boss
+2026-12-04T10:45:24.9417869Z [10:45:24] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Client_Test has made the advancement [D Rank Dungeon]
+2026-12-04T10:45:25.2419651Z [10:45:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] HG_Client_Test has made the advancement [D Rank Dungeon]
+2026-12-04T10:45:25.2424214Z [10:45:25] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 82 advancements
+2026-12-04T10:45:25.2449738Z [10:45:25] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: real survival-player ore break and native first-wave deaths
+2026-12-04T10:45:25.2451680Z [10:45:25] [Server thread/INFO] [minecraft/LivingEntity]: Named entity GreenSlimeEntity['Green Slime [Lv. 2]'/3958, l='ServerLevel[hunters-gates-client-smoke]', x=4101.50, y=97.00, z=4101.50] died: Green Slime [Lv. 2] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:25.2480505Z [10:45:25] [Server thread/INFO] [minecraft/LivingEntity]: Named entity GreenSlimeEntity['Green Slime [Lv. 2]'/3957, l='ServerLevel[hunters-gates-client-smoke]', x=4105.50, y=97.00, z=4101.50] died: Green Slime [Lv. 2] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:25.3432624Z [10:45:25] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T10:45:25.3465513Z [10:45:25] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:25.3466416Z [10:45:25] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:25.3467588Z [10:45:25] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: native delayed Orc wave and terminal completion
+2026-12-04T10:45:26.2418677Z [10:45:26] [Server thread/INFO] [ne.so.SololevelingMod/]: Completed dungeon instance 46a478a7-184b-4c77-8d96-cdd2e312ba1d (huntersgates:ore_gallery_trial)
+2026-12-04T10:45:26.2420023Z [10:45:26] [Server thread/INFO] [minecraft/LivingEntity]: Named entity OrcWarriorEntity['Orc Warrior [Lv. 2]'/3970, l='ServerLevel[hunters-gates-client-smoke]', x=4103.50, y=97.00, z=4105.50] died: Orc Warrior [Lv. 2] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:26.3444873Z [10:45:26] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: native return portal and finite mined deposit
+2026-12-04T10:45:26.3512281Z [10:45:26] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_TRIAL_BINDING_CLEANUP instance=46a478a7-184b-4c77-8d96-cdd2e312ba1d wasBound=true
+2026-12-04T10:45:26.5430295Z [10:45:26] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live C begin
+2026-12-04T10:45:26.8415995Z [10:45:26] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T10:45:26.8416818Z [10:45:26] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:26.8417405Z [10:45:26] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:26.9425253Z [10:45:26] [Server thread/INFO] [co.hu.eq.NativeOreTrial/]: HG_PHASE6_NATIVE_TRIAL instance=dda5cf69-27b9-440e-b479-afbb7a2b1e3e status=PLACED placed=10 rank=C
+2026-12-04T10:45:27.0432633Z [10:45:26] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Client_Test has made the advancement [C Rank Dungeon]
+2026-12-04T10:45:27.1417384Z [10:45:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] HG_Client_Test has made the advancement [C Rank Dungeon]
+2026-12-04T10:45:27.1418241Z [10:45:27] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 85 advancements
+2026-12-04T10:45:27.1422929Z [10:45:27] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live C native normal wave
+2026-12-04T10:45:27.3433880Z [10:45:27] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live C survival mining and normal deaths
+2026-12-04T10:45:27.3438431Z [10:45:27] [Server thread/INFO] [minecraft/LivingEntity]: Named entity SkeletonWarriorEntity['Skeleton Warrior [Lv. 12]'/3988, l='ServerLevel[hunters-gates-client-smoke]', x=4102.50, y=97.00, z=4105.50] died: Skeleton Warrior [Lv. 12] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:27.4431291Z [10:45:27] [Server thread/INFO] [minecraft/LivingEntity]: Named entity SkeletonWarriorEntity['Skeleton Warrior [Lv. 12]'/3987, l='ServerLevel[hunters-gates-client-smoke]', x=4108.50, y=97.00, z=4105.50] died: Skeleton Warrior [Lv. 12] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:27.5420150Z [10:45:27] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T10:45:27.5439811Z [10:45:27] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:27.5449570Z [10:45:27] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:27.6422004Z [10:45:27] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live C native terminal boss
+2026-12-04T10:45:28.7419637Z [10:45:28] [Server thread/INFO] [ne.so.SololevelingMod/]: Completed dungeon instance dda5cf69-27b9-440e-b479-afbb7a2b1e3e (huntersgates:mithril_crypt_trial)
+2026-12-04T10:45:28.7422144Z [10:45:28] [Server thread/INFO] [minecraft/LivingEntity]: Named entity SkeletonBruteEntity['Skeleton Brute [Lv. 12]'/4001, l='ServerLevel[hunters-gates-client-smoke]', x=4105.50, y=97.00, z=4110.50] died: Skeleton Brute [Lv. 12] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:28.8420570Z [10:45:28] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live C completion and return portal
+2026-12-04T10:45:28.8440279Z [10:45:28] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_TRIAL_BINDING_CLEANUP instance=dda5cf69-27b9-440e-b479-afbb7a2b1e3e wasBound=true
+2026-12-04T10:45:29.1419376Z [10:45:29] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live B begin
+2026-12-04T10:45:29.5470321Z [10:45:29] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T10:45:29.5520658Z [10:45:29] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:29.5522326Z [10:45:29] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:29.6460867Z [10:45:29] [Server thread/INFO] [co.hu.eq.NativeOreTrial/]: HG_PHASE6_NATIVE_TRIAL instance=113df8e6-6899-49c4-badd-517e4b31f42b status=PLACED placed=14 rank=B
+2026-12-04T10:45:29.9416575Z [10:45:29] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live B native normal wave
+2026-12-04T10:45:29.9418355Z [10:45:29] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Client_Test has made the advancement [B Rank Dungeon]
+2026-12-04T10:45:30.1416252Z [10:45:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] HG_Client_Test has made the advancement [B Rank Dungeon]
+2026-12-04T10:45:30.1441230Z [10:45:30] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 89 advancements
+2026-12-04T10:45:30.1442806Z [10:45:30] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live B survival mining and normal deaths
+2026-12-04T10:45:30.2417882Z [10:45:30] [Server thread/INFO] [minecraft/LivingEntity]: Named entity MiniGemGolemEntity['Manastone Golem [Lv. 25]'/4017, l='ServerLevel[hunters-gates-client-smoke]', x=4104.50, y=97.00, z=4106.50] died: Manastone Golem [Lv. 25] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:30.2441655Z [10:45:30] [Server thread/INFO] [minecraft/LivingEntity]: Named entity MiniGemGolemEntity['Manastone Golem [Lv. 25]'/4016, l='ServerLevel[hunters-gates-client-smoke]', x=4110.50, y=97.00, z=4106.50] died: Manastone Golem [Lv. 25] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:30.4430055Z [10:45:30] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T10:45:30.4430685Z [10:45:30] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:30.4431203Z [10:45:30] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:30.4431990Z [10:45:30] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live B native terminal boss
+2026-12-04T10:45:31.2461157Z [10:45:31] [Server thread/INFO] [ne.so.SololevelingMod/]: Completed dungeon instance 113df8e6-6899-49c4-badd-517e4b31f42b (huntersgates:adamantite_vault_trial)
+2026-12-04T10:45:31.2520344Z [10:45:31] [Server thread/INFO] [minecraft/LivingEntity]: Named entity GemGolemEntity['Gem Golem [Lv. 25]'/4039, l='ServerLevel[hunters-gates-client-smoke]', x=4107.50, y=97.00, z=4112.50] died: Gem Golem [Lv. 25] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:31.3450416Z [10:45:31] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live B completion and return portal
+2026-12-04T10:45:31.3477524Z [10:45:31] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_TRIAL_BINDING_CLEANUP instance=113df8e6-6899-49c4-badd-517e4b31f42b wasBound=true
+2026-12-04T10:45:31.6416579Z [10:45:31] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live A begin
+2026-12-04T10:45:31.9417670Z [10:45:31] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T10:45:31.9418266Z [10:45:31] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:31.9419965Z [10:45:31] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:32.0461045Z [10:45:32] [Server thread/INFO] [co.hu.eq.NativeOreTrial/]: HG_PHASE6_NATIVE_TRIAL instance=fda6c86c-8169-4ec6-8cb8-b42dec732329 status=PLACED placed=16 rank=A
+2026-12-04T10:45:32.2440800Z [10:45:32] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live A native normal wave
+2026-12-04T10:45:32.5476997Z [10:45:32] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live A survival mining and normal deaths
+2026-12-04T10:45:32.5478721Z [10:45:32] [Server thread/INFO] [minecraft/LivingEntity]: Named entity OrcWarriorEntity['Orc Warrior [Lv. 45]'/4060, l='ServerLevel[hunters-gates-client-smoke]', x=4105.50, y=97.00, z=4108.50] died: Orc Warrior [Lv. 45] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:32.5481037Z [10:45:32] [Server thread/INFO] [minecraft/LivingEntity]: Named entity OrcWarriorEntity['Orc Warrior [Lv. 45]'/4059, l='ServerLevel[hunters-gates-client-smoke]', x=4113.50, y=97.00, z=4108.50] died: Orc Warrior [Lv. 45] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:32.6420055Z [10:45:32] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T10:45:32.6437846Z [10:45:32] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:32.6438389Z [10:45:32] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:32.6439261Z [10:45:32] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live A native terminal boss
+2026-12-04T10:45:32.6440205Z [10:45:32] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Client_Test has made the advancement [A Rank Dungeon]
+2026-12-04T10:45:32.6441207Z [10:45:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] HG_Client_Test has made the advancement [A Rank Dungeon]
+2026-12-04T10:45:32.6441990Z [10:45:32] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 92 advancements
+2026-12-04T10:45:33.7416561Z [10:45:33] [Server thread/INFO] [ne.so.SololevelingMod/]: Completed dungeon instance fda6c86c-8169-4ec6-8cb8-b42dec732329 (huntersgates:orichalcum_den_trial)
+2026-12-04T10:45:33.7418213Z [10:45:33] [Server thread/INFO] [minecraft/LivingEntity]: Named entity YoungDragonEntity['Young Dragon [Lv. 45]'/4074, l='ServerLevel[hunters-gates-client-smoke]', x=4109.50, y=97.00, z=4116.50] died: Young Dragon [Lv. 45] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:33.8440297Z [10:45:33] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live A completion and return portal
+2026-12-04T10:45:33.9420902Z [10:45:33] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_TRIAL_BINDING_CLEANUP instance=fda6c86c-8169-4ec6-8cb8-b42dec732329 wasBound=true
+2026-12-04T10:45:34.1415948Z [10:45:34] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S begin
+2026-12-04T10:45:34.4416459Z [10:45:34] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T10:45:34.4439992Z [10:45:34] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:34.4469873Z [10:45:34] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:34.4470880Z [10:45:34] [Server thread/INFO] [co.hu.eq.NativeOreTrial/]: HG_PHASE6_NATIVE_TRIAL instance=802e052f-9889-480b-957a-3c20d5d7d30a status=PLACED placed=18 rank=S
+2026-12-04T10:45:34.6422846Z [10:45:34] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S native normal wave
+2026-12-04T10:45:34.7416627Z [10:45:34] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Client_Test has made the advancement [S Rank Dungeon]
+2026-12-04T10:45:34.8416380Z [10:45:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] HG_Client_Test has made the advancement [S Rank Dungeon]
+2026-12-04T10:45:34.8470139Z [10:45:34] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 92 advancements
+2026-12-04T10:45:34.8504969Z [10:45:34] [ForkJoinPool.commonPool-worker-4/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T10:45:34.8520998Z [10:45:34] [ForkJoinPool.commonPool-worker-4/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T10:45:34.8543499Z [10:45:34] [ForkJoinPool.commonPool-worker-4/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T10:45:34.8570704Z [10:45:34] [ForkJoinPool.commonPool-worker-6/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T10:45:34.8630579Z [10:45:34] [ForkJoinPool.commonPool-worker-6/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T10:45:34.8640140Z [10:45:34] [ForkJoinPool.commonPool-worker-6/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T10:45:34.8654050Z [10:45:34] [ForkJoinPool.commonPool-worker-6/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T10:45:34.8655566Z [10:45:34] [ForkJoinPool.commonPool-worker-6/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T10:45:34.8657155Z [10:45:34] [ForkJoinPool.commonPool-worker-4/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+2026-12-04T10:45:35.0415889Z [10:45:34] [Render thread/ERROR] [mojang/Window]: ########## GL ERROR ##########
+2026-12-04T10:45:35.0416512Z [10:45:34] [Render thread/ERROR] [mojang/Window]: @ Pre render
+2026-12-04T10:45:35.0417072Z [10:45:34] [Render thread/ERROR] [mojang/Window]: 65539: Invalid key 0
+2026-12-04T10:45:35.0417881Z [10:45:34] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S survival mining and normal deaths
+2026-12-04T10:45:35.0419442Z [10:45:35] [Server thread/INFO] [minecraft/LivingEntity]: Named entity DemonKnightEntity['entity.sololeveling.demon_knight [Lv. 70]'/4087, l='ServerLevel[hunters-gates-client-smoke]', x=16402.50, y=97.00, z=4109.50] died: entity.sololeveling.demon_knight [Lv. 70] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:35.0421040Z [10:45:35] [Server thread/INFO] [minecraft/LivingEntity]: Named entity DemonKnightEntity['entity.sololeveling.demon_knight [Lv. 70]'/4088, l='ServerLevel[hunters-gates-client-smoke]', x=16394.50, y=97.00, z=4109.50] died: entity.sololeveling.demon_knight [Lv. 70] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:35.0422133Z [10:45:35] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S native terminal boss
+2026-12-04T10:45:36.2425306Z [10:45:36] [Server thread/INFO] [ne.so.SololevelingMod/]: Completed dungeon instance 802e052f-9889-480b-957a-3c20d5d7d30a (huntersgates:aetherium_vault_trial)
+2026-12-04T10:45:36.2427151Z [10:45:36] [Server thread/INFO] [minecraft/LivingEntity]: Named entity CerberusEntity['Cerberus [Lv. 70]'/4099, l='ServerLevel[hunters-gates-client-smoke]', x=16398.50, y=97.00, z=4104.50] died: Cerberus [Lv. 70] was slain by HG_Client_Test using [Society escrow verification]
+2026-12-04T10:45:36.3420850Z [10:45:36] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: ranked live S completion and return portal
+2026-12-04T10:45:36.4416233Z [10:45:36] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_TRIAL_BINDING_CLEANUP instance=802e052f-9889-480b-957a-3c20d5d7d30a wasBound=true
+2026-12-04T10:45:36.5451406Z [10:45:36] [ForkJoinPool.commonPool-worker-4/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException

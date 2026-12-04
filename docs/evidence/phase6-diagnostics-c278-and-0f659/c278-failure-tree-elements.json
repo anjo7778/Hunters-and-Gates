@@ -1,0 +1,128 @@
+[
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cc5b1eb8e1ebffbb73a414474ceaad869981480d"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "28a0466aabc97b73f5868d7e754db8430479dab5"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/automatic-upper-sites.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "70e3650e4aa0e04b1aedeb40b38aba12db5fb3d0"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/automatic-upper-sites.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "600640cfcccb5dd42a1d5b2dba404efe17aeaf69"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/bundle-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1cfe2fa7d5ac3e554feed75d45728e9a16d0fc5b"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/checkout.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1a2a51598302276e908491268c7187ca5cfbb9cb"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/diagnostic-latest.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0441c582999a1e60ab546ab792afa5ab98239bd5"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/failure-frame.png",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "37b750db02af055e49ff1cc8821755463d243e52"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/hosted-job.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "99865c806671cb219e1abd6840c907c006aacd9e"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/independent-failure-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ae9b83ed7e18b0a6a1189f41b00317354b1a1554"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "12920d664a7ad836add0c84b8697b03a33288873"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/lossless-originals.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1c7671def1afac5e1137f1f05f0526bacf35ebe8"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/phase2-synthetic.original.appearance.json.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7d1e4de22be0e5c0aa4d0324094a9581feecbe8c"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/result.original.json.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "99bd340e18b6697f2934c4c346219c5e2755d0dd"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/runtime-failure.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1d694d6570d7814395bee5b2d32fe819d9ded0f8"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/site-refusal.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "be4ce058c113dcab4d237db02d1a9159acde3815"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/site-refusal.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "34fc66030237df4dc0a66d74e9d45ce879c51ae8"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/source-closure.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "06f4b190c9b1183affa4025d20426f637f3ebce3"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/terminal-job-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e62080870e6367aa8af90b3d60092d668b2ce9e9"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/upper-instance-rows.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "845707285da2c92f9019d796f4718b3094172c10"
+  },
+  {
+    "path": "docs/evidence/phase6-ranked-site-c2783825-failure/visual-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "984cf2b7d05871bd3e8ccd797cd4c6fee061a441"
+  }
+]

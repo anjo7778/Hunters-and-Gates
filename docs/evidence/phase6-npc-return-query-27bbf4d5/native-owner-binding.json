@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "scope": "pure_Python_class_byte_reader_no_JVM_no_native_execution",
+  "jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/SLR1.3.3.jar",
+    "size_bytes": 42573194,
+    "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+  },
+  "resource_jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/slrdungeons-0.34.1-beta.jar",
+    "size_bytes": 89310737,
+    "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+  },
+  "classes": {
+    "DungeonRuntimeGenerator": {
+      "member": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.class",
+      "size_bytes": 48149,
+      "sha256": "d06de8162039902b2d4f07af2547fd21500f6bdf25fa45c2ac19398cfdabe833"
+    },
+    "DungeonEncounterRuntime": {
+      "member": "net/solocraft/dungeon/runtime/DungeonEncounterRuntime.class",
+      "size_bytes": 37025,
+      "sha256": "ce56ed3d9a5f16eed64c96341873da849c98bf2281ffdc044c2999e29838e0bb"
+    },
+    "ProceduralDungeonCompletionHandler": {
+      "member": "net/solocraft/dungeon/ProceduralDungeonCompletionHandler.class",
+      "size_bytes": 21439,
+      "sha256": "aeafbab5b1174a8c687ecebe823c51f965977c17f64fb367a68eb0974c3a46d3"
+    },
+    "DungeonReturnPortalSpawner": {
+      "member": "net/solocraft/dungeon/runtime/DungeonReturnPortalSpawner.class",
+      "size_bytes": 3999,
+      "sha256": "b9efa2053e59b8a7ee3927abb668800c9eea452891be8a4f074040b904a92e26"
+    },
+    "DungeonInstanceSavedData$Instance": {
+      "member": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.class",
+      "size_bytes": 23255,
+      "sha256": "4518e117be96c8b38d6f8681fcd5858dfd0982aa9b272ab6ca7f78ea6663077b"
+    },
+    "Portal12Entity": {
+      "member": "net/solocraft/entity/Portal12Entity.class",
+      "size_bytes": 13620,
+      "sha256": "30ae380b6b971d17e5bdda2166b26c49ac6dde28579dc2237681f97191d842d1"
+    }
+  },
+  "critical_method_offsets_independently_bound_to_original_class_bytes": [
+    {
+      "class": "DungeonRuntimeGenerator",
+      "method": "persistAnchors",
+      "descriptor": "(Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan$PlannedRoom;Ljava/util/List;)V",
+      "bytecode_offset": 94,
+      "opcode": "0x13",
+      "constant_pool_index": 597,
+      "actual_symbol": "return_portal",
+      "code_sha256": "b38cac1e1497a5cfac9903a2dfa0a569370a381096fe2ade1a84272c21e2fc96"
+    },
+    {
+      "class": "DungeonRuntimeGenerator",
+      "method": "persistAnchors",
+      "descriptor": "(Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan$PlannedRoom;Ljava/util/List;)V",
+      "bytecode_offset": 104,
+      "opcode": "0xb6",
+      "constant_pool_index": 411,
+      "actual_symbol": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.exit:()Ljava/util/Optional;",
+      "code_sha256": "b38cac1e1497a5cfac9903a2dfa0a569370a381096fe2ade1a84272c21e2fc96"
+    },
+    {
+      "class": "DungeonRuntimeGenerator",
+      "method": "persistAnchors",
+      "descriptor": "(Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan$PlannedRoom;Ljava/util/List;)V",
+      "bytecode_offset": 116,
+      "opcode": "0xb6",
+      "constant_pool_index": 599,
+      "actual_symbol": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.setExit:(Lnet/minecraft/core/BlockPos;)Z",
+      "code_sha256": "b38cac1e1497a5cfac9903a2dfa0a569370a381096fe2ade1a84272c21e2fc96"
+    },
+    {
+      "class": "DungeonEncounterRuntime",
+      "method": "completeInstance",
+      "descriptor": "(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;)V",
+      "bytecode_offset": 60,
+      "opcode": "0xb6",
+      "constant_pool_index": 669,
+      "actual_symbol": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.exit:()Ljava/util/Optional;",
+      "code_sha256": "fefebf88d25e1b817c7305c67ddb3dc18bfa97452aba9459c62a9966d18e8db5"
+    },
+    {
+      "class": "DungeonEncounterRuntime",
+      "method": "completeInstance",
+      "descriptor": "(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;)V",
+      "bytecode_offset": 97,
+      "opcode": "0xb8",
+      "constant_pool_index": 679,
+      "actual_symbol": "net/solocraft/dungeon/ProceduralDungeonCompletionHandler.safeReturnPortalPosition:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;",
+      "code_sha256": "fefebf88d25e1b817c7305c67ddb3dc18bfa97452aba9459c62a9966d18e8db5"
+    },
+    {
+      "class": "DungeonEncounterRuntime",
+      "method": "completeInstance",
+      "descriptor": "(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;)V",
+      "bytecode_offset": 105,
+      "opcode": "0xb6",
+      "constant_pool_index": 683,
+      "actual_symbol": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.setExit:(Lnet/minecraft/core/BlockPos;)Z",
+      "code_sha256": "fefebf88d25e1b817c7305c67ddb3dc18bfa97452aba9459c62a9966d18e8db5"
+    },
+    {
+      "class": "DungeonEncounterRuntime",
+      "method": "completeInstance",
+      "descriptor": "(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;)V",
+      "bytecode_offset": 175,
+      "opcode": "0xb6",
+      "constant_pool_index": 708,
+      "actual_symbol": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.setReturnPortalSuppressed:(Z)Z",
+      "code_sha256": "fefebf88d25e1b817c7305c67ddb3dc18bfa97452aba9459c62a9966d18e8db5"
+    },
+    {
+      "class": "DungeonEncounterRuntime",
+      "method": "completeInstance",
+      "descriptor": "(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/Entity;)V",
+      "bytecode_offset": 253,
+      "opcode": "0xb8",
+      "constant_pool_index": 732,
+      "actual_symbol": "net/solocraft/dungeon/ProceduralDungeonCompletionHandler.spawnScopedReturnPortal:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Ljava/lang/String;)Z",
+      "code_sha256": "fefebf88d25e1b817c7305c67ddb3dc18bfa97452aba9459c62a9966d18e8db5"
+    },
+    {
+      "class": "DungeonEncounterRuntime",
+      "method": "lambda$completeInstance$15",
+      "descriptor": "(Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;)Ljava/util/Optional;",
+      "bytecode_offset": 1,
+      "opcode": "0xb6",
+      "constant_pool_index": 872,
+      "actual_symbol": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.playerStart:()Ljava/util/Optional;",
+      "code_sha256": "b4c37a85c1b05edddc5fde540a5eb8c2355ed0c9b2402fe7b5fb59bac5052356"
+    },
+    {
+      "class": "DungeonEncounterRuntime",
+      "method": "ensureDeferredReturnPortal",
+      "descriptor": "(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;)V",
+      "bytecode_offset": 8,
+      "opcode": "0xb6",
+      "constant_pool_index": 783,
+      "actual_symbol": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.returnPortalSuppressed:()Z",
+      "code_sha256": "c95d9bc46a97402fa6b07a21eccd18aabe27beb5e6684909a6695336737d7653"
+    },
+    {
+      "class": "DungeonEncounterRuntime",
+      "method": "ensureDeferredReturnPortal",
+      "descriptor": "(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;)V",
+      "bytecode_offset": 32,
+      "opcode": "0xb6",
+      "constant_pool_index": 669,
+      "actual_symbol": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.exit:()Ljava/util/Optional;",
+      "code_sha256": "c95d9bc46a97402fa6b07a21eccd18aabe27beb5e6684909a6695336737d7653"
+    },
+    {
+      "class": "DungeonEncounterRuntime",
+      "method": "ensureDeferredReturnPortal",
+      "descriptor": "(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;)V",
+      "bytecode_offset": 127,
+      "opcode": "0xb8",
+      "constant_pool_index": 732,
+      "actual_symbol": "net/solocraft/dungeon/ProceduralDungeonCompletionHandler.spawnScopedReturnPortal:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Ljava/lang/String;)Z",
+      "code_sha256": "c95d9bc46a97402fa6b07a21eccd18aabe27beb5e6684909a6695336737d7653"
+    },
+    {
+      "class": "ProceduralDungeonCompletionHandler",
+      "method": "spawnScopedReturnPortal",
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Ljava/lang/String;)Z",
+      "bytecode_offset": 41,
+      "opcode": "0xb6",
+      "constant_pool_index": 408,
+      "actual_symbol": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;",
+      "code_sha256": "9606ad4380e4e0ec0318926b65d72b2796562b2e8be63e946227fe6071850ef4"
+    },
+    {
+      "class": "ProceduralDungeonCompletionHandler",
+      "method": "spawnScopedReturnPortal",
+      "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Ljava/lang/String;)Z",
+      "bytecode_offset": 46,
+      "opcode": "0xb8",
+      "constant_pool_index": 413,
+      "actual_symbol": "net/solocraft/dungeon/runtime/DungeonReturnPortalSpawner.spawn:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Ljava/util/UUID;Ljava/lang/String;)Lnet/minecraft/world/entity/Entity;",
+      "code_sha256": "9606ad4380e4e0ec0318926b65d72b2796562b2e8be63e946227fe6071850ef4"
+    }
+  ],
+  "actual_getters": {
+    "dimension": {
+      "descriptor": "()Lnet/minecraft/resources/ResourceKey;",
+      "raw_code_hex": "2ab4002eb0",
+      "field": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.dimension:Lnet/minecraft/resources/ResourceKey;",
+      "only_additional_call": null,
+      "reads_world_or_saved_data": false,
+      "mutates_state_or_loads_chunks": false
+    },
+    "exit": {
+      "descriptor": "()Ljava/util/Optional;",
+      "raw_code_hex": "2ab40075b80065b0",
+      "field": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.exit:Lnet/minecraft/core/BlockPos;",
+      "only_additional_call": "java/util/Optional.ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;",
+      "reads_world_or_saved_data": false,
+      "mutates_state_or_loads_chunks": false
+    }
+  },
+  "entrance_resource": {
+    "member": "data/slrdungeons/slr/rooms/the_absolute_being_entrance.json",
+    "sha256": "a6c292c3b0183b616ea572780fdeef4db2aa770dae51f7f445925476fc86e4f3",
+    "markers": [
+      {
+        "id": "player_start",
+        "type": "player_start",
+        "group": "",
+        "position": [
+          8,
+          1,
+          13
+        ]
+      },
+      {
+        "id": "return_portal",
+        "type": "return_portal",
+        "group": "",
+        "position": [
+          8,
+          1,
+          14
+        ]
+      }
+    ]
+  },
+  "retained_disassembly_files": {
+    "/dev/shm/hg-npc-custody-readonly/DungeonRuntimeGenerator.javap.txt": {
+      "size_bytes": 162227,
+      "sha256": "61ca129343bd8539af6d73998ac34e289be11e044928002ff864abb5684e9e9b"
+    },
+    "/dev/shm/hg-npc-custody-readonly/DungeonEncounterRuntime.javap.txt": {
+      "size_bytes": 134436,
+      "sha256": "86afc0619f2cc9dc85c096f37f2827bd3ff34c3f99107308c360531f130b44c2"
+    },
+    "/dev/shm/hg-npc-custody-readonly/ProceduralDungeonCompletionHandler.javap.txt": {
+      "size_bytes": 70496,
+      "sha256": "d112bfcb6b0d8d9f00b48221bb64d1acfb8a1a46a1ac8007b6698b278aedb7b9"
+    },
+    "/dev/shm/hg-npc-custody-readonly/Portal12Entity.javap.txt": {
+      "size_bytes": 31454,
+      "sha256": "2ea5404008a800fdc58bd9598e21e82ec771246479472c17f1579ba967857457"
+    }
+  },
+  "limits": [
+    "Checks bind the listed exact opcodes/constant-pool references and complete getter bodies, not every instruction in the retained disassembly.",
+    "No actual27 exit coordinates, suppression state, portal existence or native chunk visibility are inferred."
+  ]
+}

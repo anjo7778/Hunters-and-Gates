@@ -1,0 +1,18 @@
+2026-12-04T10:31:44.6554465Z Traceback (most recent call last):
+2026-12-04T10:31:44.6555285Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py", line 546, in <module>
+2026-12-04T10:31:44.6555751Z     main()
+2026-12-04T10:31:44.6557799Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py", line 542, in main
+2026-12-04T10:31:44.6559039Z     print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))
+2026-12-04T10:31:44.6559812Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-04T10:31:44.6560617Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py", line 522, in verify
+2026-12-04T10:31:44.6561480Z     facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)
+2026-12-04T10:31:44.6562085Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-04T10:31:44.6562797Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_smoke.py", line 210, in verify
+2026-12-04T10:31:44.6563850Z     facts = validate(mapping(result, "Modern-world report"), expected_source or os.environ.get("GITHUB_SHA"), expected_seed, expected_country_size)
+2026-12-04T10:31:44.6564561Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-04T10:31:44.6565082Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_smoke.py", line 71, in validate
+2026-12-04T10:31:44.6565575Z     require(result.get("schema") == 1 and type(result.get("schema")) is int
+2026-12-04T10:31:44.6566079Z   File "/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_city_smoke.py", line 89, in require
+2026-12-04T10:31:44.6566496Z     raise ValueError(message)
+2026-12-04T10:31:44.6566771Z ValueError: The modern-world run did not finish successfully.
+2026-12-04T10:31:44.6696643Z ##[error]Process completed with exit code 1.

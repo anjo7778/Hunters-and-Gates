@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "kind": "static_exact_mtr_observer_hook_targets",
+  "native_jar": {
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "compiled_addon_reference": {
+    "bytes": 20762813,
+    "sha256": "f049da19957ae748704af93fbbf941eeb451b0788cadccefb28ca88c9a5b3087"
+  },
+  "classes": [
+    {
+      "member": "org/mtr/client/VehicleRidingMovement.class",
+      "bytes": 19746,
+      "sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73",
+      "methods": [
+        {
+          "class": "org/mtr/client/VehicleRidingMovement",
+          "method": "sendUpdate",
+          "descriptor": "(Z)V",
+          "code_bytes": 111,
+          "code_sha256": "efea96b8ffa7bcf0973fe31065b246487c9dc6d410940e47fde3c27839c58418"
+        },
+        {
+          "class": "org/mtr/client/VehicleRidingMovement",
+          "method": "stopRiding",
+          "descriptor": "()V",
+          "code_bytes": 17,
+          "code_sha256": "5250c15d3e0e2c2ee07d657bee1b3391287a98e2c01f975ab04f61eddf2766a3"
+        },
+        {
+          "class": "org/mtr/client/VehicleRidingMovement",
+          "method": "movePlayer",
+          "descriptor": "(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V",
+          "code_bytes": 1123,
+          "code_sha256": "65722038ea66f52d2bc9e54aaaf5f1e9d7be485a8713c14ec4a61e05e3ea5f26"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/registry/RegistryClient.class",
+      "bytes": 9759,
+      "sha256": "a4883ccbd25ee6d982a2124d0f6c5b6edce7fa7edf0480bf5ee1b185776b9e3e",
+      "methods": [
+        {
+          "class": "org/mtr/registry/RegistryClient",
+          "method": "sendPacketToServer",
+          "descriptor": "(Lorg/mtr/packet/PacketHandler;)V",
+          "code_bytes": 47,
+          "code_sha256": "e5bce1ea085f8377dd85b7ae85b16f5ecd4411d70b7c629a1eafa8c39eaae58b"
+        },
+        {
+          "class": "org/mtr/registry/RegistryClient",
+          "method": "lambda$sendPacketToServer$6",
+          "descriptor": "([B)V",
+          "code_bytes": 16,
+          "code_sha256": "0e2d49a4658ad47d39e6a0d093567dd63fd2551fc3148e84770562faf0e01004"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/packet/PacketBufferSender.class",
+      "bytes": 5009,
+      "sha256": "10da5ae7122298d69a3683f31932a8cbc4bb16412e353bd9d70bf8d96577cd28",
+      "methods": [
+        {
+          "class": "org/mtr/packet/PacketBufferSender",
+          "method": "send",
+          "descriptor": "(Ljava/util/function/Consumer;Ljava/util/function/Consumer;)V",
+          "code_bytes": 130,
+          "code_sha256": "45259e1f20ba6c1a632700fe00f8dbfe57a50f4c2b5017e4e24479d0afa58e31"
+        },
+        {
+          "class": "org/mtr/packet/PacketBufferSender",
+          "method": "lambda$send$0",
+          "descriptor": "(Ljava/util/function/Consumer;[B)V",
+          "code_bytes": 8,
+          "code_sha256": "bbb0f97245245cdbb0949df1394aa430eeefc5f90f6b129e3c9684846d44b21f"
+        }
+      ]
+    },
+    {
+      "member": "com/huntersandgates/transport/service/MtrTicketGuard.class",
+      "bytes": 18177,
+      "sha256": "697ae74f22b459f5ece65789c4a9192d022a14c36457743191c6298b24b08ff5",
+      "methods": [
+        {
+          "class": "com/huntersandgates/transport/service/MtrTicketGuard",
+          "method": "allowPacket",
+          "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z",
+          "code_bytes": 1223,
+          "code_sha256": "578064ef7cfe85c850abf1fb8997f03c5f59e630db93137ca23ced1cc82c4e7d"
+        },
+        {
+          "class": "com/huntersandgates/transport/service/MtrTicketGuard",
+          "method": "reject",
+          "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z",
+          "code_bytes": 209,
+          "code_sha256": "0b084256f53821557b88cd7684337a9560d08fa6e96706e0e69a595707f50067"
+        }
+      ]
+    },
+    {
+      "member": "com/huntersandgates/transport/service/TransportPassengerNetwork.class",
+      "bytes": 4149,
+      "sha256": "ece4c97609b181d5d8b485149387f5ae4e12e24281db6e7ada266f7afe9aa31e",
+      "methods": [
+        {
+          "class": "com/huntersandgates/transport/service/TransportPassengerNetwork",
+          "method": "disembark",
+          "descriptor": "(Lnet/minecraft/server/level/ServerPlayer;J)V",
+          "code_bytes": 24,
+          "code_sha256": "2514656abb059c883bc0ad0fffddbce0c3bf7394c483304374ab374eb1a9166d"
+        },
+        {
+          "class": "com/huntersandgates/transport/service/TransportPassengerNetwork",
+          "method": "lambda$register$1",
+          "descriptor": "(Lcom/huntersandgates/transport/service/TransportPassengerNetwork$Exit;Lnet/neoforged/neoforge/network/handling/IPayloadContext;)V",
+          "code_bytes": 13,
+          "code_sha256": "ce0a38267c64a6a84f930a2fe534e8f3bd9b9646c2108530f7e1055d36cadec5"
+        }
+      ]
+    }
+  ],
+  "native_shadow_fields": {
+    "ridingVehicleId": {
+      "descriptor": "J",
+      "flags": 10
+    },
+    "ridingSidingId": {
+      "descriptor": "J",
+      "flags": 10
+    },
+    "ridingVehicleCarNumber": {
+      "descriptor": "I",
+      "flags": 10
+    },
+    "sendPositionUpdateTime": {
+      "descriptor": "J",
+      "flags": 10
+    },
+    "ridingVehicleCooldown": {
+      "descriptor": "I",
+      "flags": 10
+    },
+    "shiftHoldingTicks": {
+      "descriptor": "F",
+      "flags": 10
+    },
+    "ridingVehicleX": {
+      "descriptor": "D",
+      "flags": 10
+    },
+    "ridingVehicleY": {
+      "descriptor": "D",
+      "flags": 10
+    },
+    "ridingVehicleZ": {
+      "descriptor": "D",
+      "flags": 10
+    }
+  },
+  "immutable_payload_field": {
+    "descriptor": "Ljava/lang/String;",
+    "flags": 18
+  },
+  "original_timer_write_sites": [
+    " 208 putstatic        0095         org/mtr/client/VehicleRidingMovement.sendPositionUpdateTime:J"
+  ],
+  "original_direct_clear_sites": [
+    " 240 putstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J",
+    " 845 putstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J"
+  ],
+  "original_send_operation_sites": [
+    "  43 invokevirtual    0059         org/mtr/packet/PacketBufferSender.send:(Ljava/util/function/Consumer;Ljava/util/function/Consumer;)V"
+  ],
+  "wrong_descriptors_rejected": [
+    "sendUpdate()V",
+    "stopRiding(Z)V",
+    "movePlayer(JJI)V"
+  ],
+  "scope": "Pure Python class decoding only. Compiled addon reference is the original cb7 artifact; six relevant production sources are byte-identical at60b. This does not compile or execute the new observer."
+}

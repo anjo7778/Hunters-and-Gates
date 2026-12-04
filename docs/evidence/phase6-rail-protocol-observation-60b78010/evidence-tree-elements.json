@@ -1,0 +1,62 @@
+[
+  {
+    "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/candidate.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a4a8fa5d262f9745875f96133fa37b05f7213c47"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "77b555a9814b5f1abfc9485df3b2231eeb621dd8"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/audit_targets.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d4bf19df91cc8953e483c53f7ed3f028de151d32"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/target-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "662f45c6f64b08af547e9f8a58ffef01afdb9e16"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/selected-target-bytecode.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "304786efddb7337dda91cfd908def906a79a66bc"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/author-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6d4fe105b287bce0aa3219eacff4afe34c606727"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/root-wrapper.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "32a84591206d379bc25be45e0dc71d1eda95470a"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/root-wrapper-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "be62cfb53fb73933d1953a66284f78ffdf9694bb"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/independent-client-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6e9087f508a809aba0eee1d41b2098a93dd22a65"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/independent-client-source-reversal.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "885034c73a2bafa02e27e2b6e8986684dc3a225d"
+  }
+]

@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "kind": "secondary_rendered_artifact_replay_plan",
+  "status": "PLAN_ONLY_NO_RETRIEVAL_OR_RUN",
+  "baseline_source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "baseline_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "source_binding": "For eventual qualification bind every fixed run/attempt/job/artifact to its actual executed GITHUB_SHA and tree, including generated PR merge SHA. Recheck these workflow/verifier blobs on the eventual source; do not use an old head or receipt as its qualification.",
+  "lanes": [
+    {
+      "lane": "client",
+      "workflow": {
+        "path": ".github/workflows/client.yml",
+        "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+        "size_bytes": 4561
+      },
+      "job": "rendered-client",
+      "artifact_name": "huntersgates-rendered-client-${github.sha}",
+      "upload_path": "addon/build/client-test-world/client-evidence/",
+      "retention_days": 7,
+      "canonical_strict_commands": [
+        "python tools/verify_client_smoke.py",
+        "python tools/verify_phase2_appearance.py",
+        "python tools/verify_history_client.py"
+      ],
+      "read_only_replay": [
+        "verify_client_smoke.verify(evidencePath, expected=executedSource, shader_mode='baseline', require_shader_toggle=False)",
+        "verify_phase2_appearance.verify(evidencePath, expected=executedSource, local_profile=None)",
+        "verify_history_client.verify(evidencePath, expected=executedSource)"
+      ],
+      "verifier_sources": [
+        {
+          "path": "tools/verify_client_smoke.py",
+          "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+          "size_bytes": 154563
+        },
+        {
+          "path": "tools/verify_phase2_appearance.py",
+          "git_blob": "824b3582ca784a42cccb338f97566e90632f6764",
+          "size_bytes": 24705
+        },
+        {
+          "path": "tools/verify_history_client.py",
+          "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+          "size_bytes": 5336
+        }
+      ],
+      "caveat": "The canonical client CLI always calls collect() before verify(). Use the unchanged verifier API on untouched extracted originals; do not recollect or alter them."
+    },
+    {
+      "lane": "city",
+      "workflow": {
+        "path": ".github/workflows/city-client.yml",
+        "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+        "size_bytes": 7185
+      },
+      "job": "rendered-cities",
+      "artifact_name": "huntersgates-rendered-cities-${github.sha}",
+      "upload_path": "addon/build/city-test-world/city-evidence/",
+      "retention_days": 7,
+      "canonical_strict_commands": [
+        "python tools/verify_city_smoke.py"
+      ],
+      "read_only_replay": [
+        "verify_city_smoke.verify(evidencePath, expected=executedSource)"
+      ],
+      "verifier_sources": [
+        {
+          "path": "tools/verify_city_smoke.py",
+          "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+          "size_bytes": 34130
+        }
+      ],
+      "caveat": "The canonical city CLI also always calls collect(). Use unchanged verify API for read-only replay. Retain native-city-tests.xml and terrain-calibration.json separately; rendered verifier success is not a substitute for checking the original native prerequisite."
+    },
+    {
+      "lane": "journey",
+      "workflow": {
+        "path": ".github/workflows/modern-world.yml",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+        "size_bytes": 14277
+      },
+      "job": "rendered-journeys",
+      "artifact_name": "huntersgates-modern-journeys-${github.sha}",
+      "upload_path": "addon/build/modern-test-world/modern-evidence/",
+      "retention_days": 14,
+      "canonical_strict_commands": [
+        "python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24"
+      ],
+      "read_only_replay": [
+        "python -B tools/verify_modern_journeys.py --evidence ORIGINAL_DIRECTORY --expected-source EXECUTED_SOURCE --expected-seed 24 --expected-country-size 1024"
+      ],
+      "verifier_sources": [
+        {
+          "path": "tools/verify_modern_journeys.py",
+          "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d",
+          "size_bytes": 42972
+        },
+        {
+          "path": "tools/verify_modern_smoke.py",
+          "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+          "size_bytes": 15951
+        },
+        {
+          "path": "tools/verify_native_timetable.py",
+          "git_blob": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e",
+          "size_bytes": 14618
+        },
+        {
+          "path": "tools/verify_air_timetable.py",
+          "git_blob": "40fb6021ba433f97c29dd382cd51f7abc89f46cd",
+          "size_bytes": 14299
+        }
+      ],
+      "caveat": "The journey CLI calls verify only. Preserve runtime step status, explicit runtime pass/fail marker, report status, hosted strict status and independent replay status separately. Original failed status may stop replay before image predicates."
+    },
+    {
+      "lane": "ferry",
+      "workflow": {
+        "path": ".github/workflows/modern-world.yml",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+        "size_bytes": 14277
+      },
+      "job": "rendered-coastal-ferry",
+      "artifact_name": "huntersgates-modern-coastal-ferry-${github.sha}",
+      "upload_path": "addon/build/modern-test-world/modern-evidence/",
+      "retention_days": 14,
+      "canonical_strict_commands": [
+        "python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source \"$GITHUB_SHA\" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause"
+      ],
+      "read_only_replay": [
+        "python -B tools/verify_modern_ferry.py --evidence ORIGINAL_DIRECTORY --expected-source EXECUTED_SOURCE --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause"
+      ],
+      "verifier_sources": [
+        {
+          "path": "tools/verify_modern_ferry.py",
+          "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+          "size_bytes": 11589
+        },
+        {
+          "path": "tools/verify_native_clock_pause.py",
+          "git_blob": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696",
+          "size_bytes": 3981
+        }
+      ],
+      "caveat": "The ferry CLI calls verify only. Keep its actual return ferry pause and same-world reload scope separate from the full journey."
+    }
+  ],
+  "dependency_plan": {
+    "interpreter": "Use original Python 3.12 and a clean exact original-source checkout; PYTHONDONTWRITEBYTECODE=1 / python -B. No JDK, native game, display or dependency JAR preparation is needed for replay.",
+    "imports": "Client imports compatibility, Sans menu/eye/remote, Osteoforge, family, interface and tournament-enrollment helpers; appearance imports phase2 controls/render-budget. City imports client plus terrain/audit/physical/road-topology helpers. Journey/ferry import foundation/city, native/AIR timetable and clock-pause helpers. Keep full tools/ and repository-relative assets rather than copying only the entry script.",
+    "import_time_assets": [
+      {
+        "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+        "git_blob": "cd7df4fbc2b4b39a62b7309a6f7aa0e497811990",
+        "size_bytes": 275960
+      },
+      {
+        "path": "asset-library/modern-infrastructure.json",
+        "git_blob": "75c643b7df40b615f3bde767f6e37416012a708c",
+        "size_bytes": 51737
+      }
+    ],
+    "conditional_asset": {
+      "path": "addon/shader-test.lock.json",
+      "git_blob": "d84e38a310878e372e0ea4a1b5555ab507baf0b6",
+      "size_bytes": 2932
+    },
+    "caution": "Even city/modern indirectly import verify_client_smoke, whose catalogue is read at import time. A Python-only partial closure without catalogue fails before verification. This is an exact checkout plan, not a newly executed dependency audit."
+  },
+  "archive_and_portable_limits": {
+    "required": "Fixed terminal metadata first; independently verify downloaded ZIP size/SHA256, all members/CRCs, safe unique paths, then retain originals and verify source/member identities unchanged after replay.",
+    "historical_client_capacity_reference": {
+      "receipt_git_blob": "eadd5ed815f349dbb5d2c21bb37ab945e1edde51",
+      "source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+      "artifact_id": 15777509744,
+      "zip_bytes": 113740468,
+      "members": 700,
+      "png_members": 697,
+      "scope": "Already retained historical sizing evidence only; not eventual-source qualification."
+    },
+    "client_limit": "Client archives have already reached 700 members / 113.7 MB, with later suites adding evidence. They cannot use the current modern-reader's 512-member cap. Any client reader needs separately reviewed fixed actual metadata and explicit appropriate member/expanded/output caps; do not silently widen or truncate the current reader.",
+    "current_journey_reader": {
+      "workflow": "6da24cc6f4c797a1bb6624317077a91f54900f9b",
+      "python": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2",
+      "spec_ready": false,
+      "zip_cap_bytes": 134217728,
+      "members_cap": 512,
+      "member_cap_bytes": 16777216,
+      "expanded_cap_bytes": 536870912,
+      "portable_payload_cap_bytes": 4194304
+    },
+    "portable_scope": "The existing reader is journey-only and must not be repurposed without review. It retains reports/watchdog/collector gzip/excerpts, not PNGs. Receipt/member manifest alone does not reproduce complete strict replay."
+  },
+  "visual_scope": "Full original PNGs are needed wherever unchanged verifiers require them. Automated byte/pixel predicates are not manual image review. Any manual sample must be explicitly named and be an unchanged original image with its own hash, with no claim that all images or all abilities were manually played. If portable limits omit PNGs, record manual visual inspection as pending or rely only on already authenticated earlier visual scope, never promote it to the new source.",
+  "actions_taken": "Read-only source/blob checks and one immutable planning receipt; no new original logs/artifacts retrieved, replay code/workflow created, source/ref mutated, or run launched."
+}

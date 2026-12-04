@@ -1,0 +1,577 @@
+{
+  "schema": 1,
+  "kind": "exact_original_return_train_and_metro_boarding_timing_review",
+  "source": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "run_id": 47331688003,
+  "job_id": 145036654707,
+  "original_log": {
+    "blob": "4d8a24a9fc47046920536afcd4a950e2e255c01d",
+    "bytes": 4575104,
+    "sha256": "7f7908d605c53ebef5fdb4281d765aedd9d942b381c25714c48ff373e0fecdf3",
+    "format": "Exact decoded tool text encoded as UTF-8; original leading/chunk BOMs preserved",
+    "job_id": 145036654707,
+    "request_count": 1
+  },
+  "original_report": {
+    "blob": "ff22eda561861e46d97062f4cc4788d52ce4aabc",
+    "bytes": 1246627,
+    "sha256": "2d638f33f7a5941d0faf0ed90a400d78af0de63be6f1bdc4dbe7fe271b0a4958"
+  },
+  "source_bindings": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "blob": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+      "bytes": 116878,
+      "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "blob": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "bytes": 56287,
+      "sha256": "885a8a2084f658e293506e59c028feb9a67d0574a1ffe0e04f026301730ec9df"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java",
+      "blob": "146847ae46ff09d739fa357ed28f76659174cc56",
+      "bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04"
+    },
+    {
+      "path": "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java",
+      "blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31",
+      "bytes": 4103,
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "blob": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917"
+    }
+  ],
+  "calculation_scope": "V8 read-only parsing of saved original UTF-8 log/report; no new original request or native execution. Log-wall deltas use millisecond Date parsing of the retained original timestamp strings; native milliseconds and tick deltas are exact integer arithmetic.",
+  "original_report_status": {
+    "status": "running",
+    "step": "passenger_flight leg 1 native movement checkpoint 2560m",
+    "checks": 927,
+    "screenshot_keys": 45,
+    "has_reload": false,
+    "terminal_protocol_present": false
+  },
+  "actual_native_waits": [
+    {
+      "journey": "return_train_journey",
+      "leg": 1,
+      "native_vehicle": "2145368658889476169",
+      "start_tick": 27921,
+      "arrival_tick": 29291,
+      "wait_fields": [
+        "boarded_native_vehicle",
+        "budget_ticks",
+        "policy",
+        "boarded_native_millis",
+        "final_client_visibility",
+        "final_fleet",
+        "destination_platform",
+        "quantum_millis",
+        "residual_millis",
+        "rotation_millis",
+        "deadline_native_millis",
+        "fixture_total_limit_millis",
+        "schema",
+        "stall_wall_limit_millis",
+        "schedule_revalidations",
+        "component_section_count",
+        "native_route",
+        "entry_native_millis",
+        "entry_server_tick",
+        "final_schedules",
+        "entry_fleet",
+        "boarded_server_tick",
+        "schedules",
+        "stop_grace_millis",
+        "native_transport_mode",
+        "budget_millis",
+        "progress",
+        "origin_platform"
+      ],
+      "bound": {
+        "entry_tick": 17451,
+        "entry_native": 1796387502157,
+        "limit": 1796389305457,
+        "budget": 1803300,
+        "rotation": 1603464,
+        "residual": 199830,
+        "boarded_vehicle": "2145368658889476169",
+        "boarded_tick": 27919,
+        "boarded_native": 1796388025557
+      },
+      "progress": {
+        "count": 258,
+        "first": {
+          "wall_elapsed_millis": 0,
+          "native_millis": 1796387502157,
+          "server_tick": 17451,
+          "riding_native_vehicle": ""
+        },
+        "last": {
+          "wall_elapsed_millis": 523418,
+          "native_millis": 1796388025557,
+          "server_tick": 27919,
+          "riding_native_vehicle": "2145368658889476169"
+        },
+        "riding_nonempty": 1,
+        "first_nonempty": {
+          "wall_elapsed_millis": 523418,
+          "native_millis": 1796388025557,
+          "server_tick": 27919,
+          "riding_native_vehicle": "2145368658889476169"
+        },
+        "max_wall_gap": 2108,
+        "max_native_gap": 2100,
+        "native_delta": 523400,
+        "wall_delta": 523418,
+        "clock_tick_all_equal": true
+      },
+      "travelled": 1558.8692376960562
+    },
+    {
+      "journey": "metro_transfer_journey",
+      "leg": 1,
+      "native_vehicle": "2145368658889476169",
+      "start_tick": 58441,
+      "arrival_tick": 59122,
+      "wait_fields": [
+        "boarded_native_vehicle",
+        "budget_ticks",
+        "policy",
+        "boarded_native_millis",
+        "final_client_visibility",
+        "final_fleet",
+        "destination_platform",
+        "quantum_millis",
+        "residual_millis",
+        "rotation_millis",
+        "deadline_native_millis",
+        "fixture_total_limit_millis",
+        "schema",
+        "stall_wall_limit_millis",
+        "schedule_revalidations",
+        "component_section_count",
+        "native_route",
+        "entry_native_millis",
+        "entry_server_tick",
+        "final_schedules",
+        "entry_fleet",
+        "boarded_server_tick",
+        "schedules",
+        "stop_grace_millis",
+        "native_transport_mode",
+        "budget_millis",
+        "progress",
+        "origin_platform"
+      ],
+      "bound": {
+        "entry_tick": 29546,
+        "entry_native": 1796388106907,
+        "limit": 1796390314007,
+        "budget": 2207100,
+        "rotation": 1603464,
+        "residual": 603634,
+        "boarded_vehicle": "2145368658889476169",
+        "boarded_tick": 58439,
+        "boarded_native": 1796389551557
+      },
+      "progress": {
+        "count": 712,
+        "first": {
+          "wall_elapsed_millis": 0,
+          "native_millis": 1796388106907,
+          "server_tick": 29546,
+          "riding_native_vehicle": ""
+        },
+        "last": {
+          "wall_elapsed_millis": 1461291,
+          "native_millis": 1796389551557,
+          "server_tick": 58439,
+          "riding_native_vehicle": "2145368658889476169"
+        },
+        "riding_nonempty": 1,
+        "first_nonempty": {
+          "wall_elapsed_millis": 1461291,
+          "native_millis": 1796389551557,
+          "server_tick": 58439,
+          "riding_native_vehicle": "2145368658889476169"
+        },
+        "max_wall_gap": 17287,
+        "max_native_gap": 2500,
+        "native_delta": 1444650,
+        "wall_delta": 1461291,
+        "clock_tick_all_equal": true
+      },
+      "travelled": 649.2759956059627
+    }
+  ],
+  "return_train": {
+    "log_wall_seconds": 523.503,
+    "door_decisions": 256,
+    "selected_decisions": 0,
+    "open_stopped_decisions": 0,
+    "first_selected_door": {
+      "line": 5250,
+      "time": "2026-12-04T12:48:38.6610728Z"
+    },
+    "server_ack": {
+      "line": 5717,
+      "time": "2026-12-04T12:48:42.7570595Z"
+    },
+    "selected_to_ack_seconds": 4.096,
+    "source_and_observation_interpretation": "Every retained sampled door decision before first actual selected-door event has no eligible open stopped body. Server native clock advances 523,400ms while the complete wait's own monotonic observations advance 523,418ms; the long interval is observed native availability waiting, with approximately four seconds of actual approach/input/acknowledgement at its end. The two-second door snapshots cannot exclude a shorter unrecorded door opportunity.",
+    "controller": [
+      {
+        "line": 5250,
+        "time": "2026-12-04T12:48:38.6610728Z",
+        "phase": "selected_door_observed",
+        "tick": 27839,
+        "position": [
+          426.5,
+          85,
+          -126.5
+        ]
+      },
+      {
+        "line": 5325,
+        "time": "2026-12-04T12:48:38.6768483Z",
+        "phase": "firm_support_before_path_release",
+        "tick": 27839,
+        "position": [
+          426.5,
+          85,
+          -126.5
+        ]
+      },
+      {
+        "line": 5400,
+        "time": "2026-12-04T12:48:38.7582847Z",
+        "phase": "ordinary_path_input_requested",
+        "tick": 27840,
+        "position": [
+          426.5,
+          85,
+          -126.5
+        ]
+      },
+      {
+        "line": 5475,
+        "time": "2026-12-04T12:48:39.2616841Z",
+        "phase": "standing_forward_requested",
+        "tick": 27851,
+        "position": [
+          425.3911715581206,
+          85,
+          -127.30747408912232
+        ]
+      },
+      {
+        "line": 5550,
+        "time": "2026-12-04T12:48:39.8570786Z",
+        "phase": "client_riding_unacknowledged",
+        "tick": 27862,
+        "position": [
+          424.69307561040097,
+          85,
+          -129.35030629649944
+        ],
+        "forward": 0,
+        "requests": 0,
+        "native_relative": [
+          1.1930756104009674,
+          1,
+          -0.5612488162168745
+        ],
+        "target": [],
+        "server_riding": ""
+      },
+      {
+        "line": 5604,
+        "time": "2026-12-04T12:48:39.8615924Z",
+        "phase": "ordinary_native_rider_input_requested",
+        "tick": 27862,
+        "position": [
+          424.69307561040097,
+          85,
+          -129.35030629649944
+        ],
+        "forward": 0,
+        "requests": 1,
+        "native_relative": [
+          1.1930756104009674,
+          1,
+          -0.5612488162168745
+        ],
+        "target": [
+          0.8248999880790711,
+          1,
+          -0.5612488162168745
+        ],
+        "server_riding": ""
+      },
+      {
+        "line": 5662,
+        "time": "2026-12-04T12:48:40.0571034Z",
+        "phase": "native_relative_motion_observed",
+        "tick": 27867,
+        "position": [
+          423.65807564377957,
+          85,
+          -129.35030629649944
+        ],
+        "forward": 0.98,
+        "requests": 5,
+        "native_relative": [
+          0.6680756342428253,
+          1,
+          -0.5612488162168745
+        ],
+        "target": [],
+        "server_riding": ""
+      },
+      {
+        "line": 5717,
+        "time": "2026-12-04T12:48:42.7570595Z",
+        "phase": "server_riding_acknowledged",
+        "tick": 27920,
+        "position": [
+          423.65807564377957,
+          85,
+          -129.35030629649944
+        ],
+        "forward": 0,
+        "requests": 5,
+        "native_relative": [],
+        "target": [],
+        "server_riding": "2145368658889476169"
+      }
+    ]
+  },
+  "metro_leg1": {
+    "log_wall_seconds": 1461.412,
+    "door_decisions": 716,
+    "selected_decisions": 2,
+    "first_selected_delay_seconds": 257.297,
+    "first_selected_door": {
+      "line": 6329,
+      "time": "2026-12-04T12:54:21.2586921Z"
+    },
+    "first_local_rider": {
+      "line": 6780,
+      "time": "2026-12-04T12:54:24.6572566Z",
+      "client_tick": 34425,
+      "relative": [
+        1.5622198444682098,
+        1,
+        -0.26588571716392534
+      ]
+    },
+    "first_after_local_rider": {
+      "line": 6835,
+      "time": "2026-12-04T12:54:25.6576907Z",
+      "client_tick": 34444,
+      "selected": "none",
+      "door_multiplier": -1
+    },
+    "next_selected_sample": {
+      "line": 8163,
+      "time": "2026-12-04T13:14:21.2580750Z"
+    },
+    "server_ack": {
+      "line": 8166,
+      "time": "2026-12-04T13:14:25.3615241Z",
+      "client_tick": 58440
+    },
+    "local_first_to_ack_log_seconds": 1200.704,
+    "post_local_entry_door_samples": {
+      "no_selection": 587,
+      "selection": 1
+    },
+    "complete_wait_observations": {
+      "records": 712,
+      "native_elapsed_ms": 1444650,
+      "wall_elapsed_ms": 1461291,
+      "wall_minus_native_ms": 16641,
+      "first_nonempty_rider_is_final_record": true,
+      "largest_actual_wall_gap_ms": 17287,
+      "corresponding_native_gap_ms": 600
+    },
+    "source_and_observation_interpretation": "The exact walkIntoVehicle early riding branch returns before every subsequent door-decision log. The selected vehicle has no reset assignment, and retained later selection remains the same signed native ID; therefore the resumed door log at line6835 is source-supported evidence that the prior native client-riding condition was no longer true at that callback. The intervening samples record continuing native fleet/schedule motion and no eligible doors until the later opening. This is not explained by a 20-minute authoritative polling interval: source requests rail reads every2s, and all712 actual server observations remain empty until the final one. It does not identify emission, delivery, server admission, disembark or direct-clear cause.",
+    "ordinary_rider_input_count": 0,
+    "ordinary_rider_input_count_scope": "The final server-ack event retains counter0; exact source has one increment site and no reset for this per-leg counter. Thus no continueRailRiderInput key request was counted in this leg. This does not exclude normal boarding-path keys, native movement or unrecorded native packets.",
+    "controller": [
+      {
+        "line": 6329,
+        "time": "2026-12-04T12:54:21.2586921Z",
+        "phase": "selected_door_observed",
+        "tick": 34359,
+        "position": [
+          290.5,
+          85,
+          -190.5
+        ]
+      },
+      {
+        "line": 6404,
+        "time": "2026-12-04T12:54:21.2676654Z",
+        "phase": "firm_support_before_path_release",
+        "tick": 34359,
+        "position": [
+          290.5,
+          85,
+          -190.5
+        ]
+      },
+      {
+        "line": 6479,
+        "time": "2026-12-04T12:54:21.3570815Z",
+        "phase": "ordinary_path_input_requested",
+        "tick": 34360,
+        "position": [
+          290.5,
+          85,
+          -190.5
+        ]
+      },
+      {
+        "line": 6554,
+        "time": "2026-12-04T12:54:21.9573589Z",
+        "phase": "airborne_path_input_requested",
+        "tick": 34373,
+        "position": [
+          288.45235014387345,
+          84.53584062504456,
+          -190.5
+        ]
+      },
+      {
+        "line": 6610,
+        "time": "2026-12-04T12:54:23.3595292Z",
+        "phase": "crouched_support_recovery_requested",
+        "tick": 34401,
+        "position": [
+          286.0030881988008,
+          85,
+          -191.91897882873957
+        ]
+      },
+      {
+        "line": 6705,
+        "time": "2026-12-04T12:54:24.0571219Z",
+        "phase": "standing_forward_requested",
+        "tick": 34413,
+        "position": [
+          285.5041505157624,
+          85,
+          -191.50745725698704
+        ]
+      },
+      {
+        "line": 6780,
+        "time": "2026-12-04T12:54:24.6572566Z",
+        "phase": "client_riding_unacknowledged",
+        "tick": 34425,
+        "position": [
+          285.9377801555318,
+          85,
+          -192.55334373597609
+        ],
+        "forward": 0,
+        "requests": 0,
+        "native_relative": [
+          1.5622198444682098,
+          1,
+          -0.26588571716392534
+        ],
+        "target": [],
+        "server_riding": ""
+      },
+      {
+        "line": 8166,
+        "time": "2026-12-04T13:14:25.3615241Z",
+        "phase": "server_riding_acknowledged",
+        "tick": 58440,
+        "position": [
+          285.94321528868966,
+          85,
+          -192.55896777147564
+        ],
+        "forward": 0,
+        "requests": 0,
+        "native_relative": [],
+        "target": [],
+        "server_riding": "2145368658889476169"
+      }
+    ]
+  },
+  "unchanged_source_rules": [
+    {
+      "source": "RenderedModernTransitJourneys.java",
+      "lines": [
+        302,
+        305,
+        307,
+        311
+      ],
+      "fact": "The paid departure wait precedes a native-clock-bound boarding step; the next server step separately requires materialized ticket plus exact simulator riding and paid vehicle identity."
+    },
+    {
+      "source": "RenderedModernTransitJourneys.java",
+      "lines": [
+        463,
+        480,
+        536,
+        599
+      ],
+      "fact": "Local-native riding is checked before door-selection diagnostics; eligible doors require original route/platform/open/motion/native-door predicates and original physical admission bounds."
+    },
+    {
+      "source": "RenderedModernTransitJourneys.java",
+      "lines": [
+        1117,
+        1178
+      ],
+      "fact": "The frozen native wait is read through existing server.submit, only completed futures are joined, TRAIN reads are requested at2s intervals, and original50ms-per-server-tick consistency,4096-record cap and frozen deadline remain."
+    },
+    {
+      "source": "NativeTimetableObservation.java",
+      "lines": [
+        75,
+        137
+      ],
+      "fact": "Read-only native schedules/fleet are captured and normalized identity is revalidated against the original frozen capture; this observer does not issue a native departure or clock advance."
+    },
+    {
+      "source": "NativeTimetableBound.java",
+      "lines": [
+        39,
+        62
+      ],
+      "fact": "The budget is residual active-circuit time plus a full finite component rotation and existing stop grace, rounded to50ms. It explicitly does not predict an unadmitted departure. Saved budgets are1,803,300ms return and2,207,100ms Metro1."
+    },
+    {
+      "source": "CityFixtureWatchdog.java",
+      "lines": [
+        263,
+        306
+      ],
+      "fact": "Only actual forward native-clock progress refreshes this exact native-wait step. Equal/stale observations cannot extend it; original total, native-deadline and240s clock-stall predicates remain."
+    }
+  ],
+  "limits": [
+    "The original report remains running and unchanged strict verification failed. These partial completed records are not full-source, gameplay, visual or release acceptance.",
+    "The terminal-only passive protocol/guide finish buffer was not saved; missing admission operands remain unknown.",
+    "The28 printed controller event objects are bounded first-event records per leg, not a complete movement/waypoint history.",
+    "Native emission and actual group rejection are not established in this6a run; no0f or older-run cause is transplanted.",
+    "The retained initial Metro relative point is known; exact native-floor eligibility and any correction are assigned to separate pinned-asset peer review.",
+    "No movement fix, artificial pacing, native clock change, wait widening, rerun or source/ref mutation is proposed by this reconstruction."
+  ]
+}

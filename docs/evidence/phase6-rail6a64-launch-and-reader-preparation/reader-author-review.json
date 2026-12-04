@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_original_rail_reader_author_review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "template_only": true,
+  "ready": false,
+  "artifacts": [
+    {
+      "name": "reader.py",
+      "sha": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2",
+      "bytes": 21957
+    },
+    {
+      "name": "phase6-rail-terminal-evidence-reader.yml",
+      "sha": "6da24cc6f4c797a1bb6624317077a91f54900f9b",
+      "bytes": 28450
+    },
+    {
+      "name": "terminal-spec.template.json",
+      "sha": "ac0be9131a0e3aae9d9fa31767d0f3d57c458846",
+      "bytes": 548
+    }
+  ],
+  "delta_review": "a9747a89f6d6fe24345518ca87c5942ee537f2f2",
+  "future_target": {
+    "source": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+    "run": 47331688003,
+    "job": 145036654707,
+    "scope": "Known active original source allocation only. Terminal job conclusion and original artifact metadata remain unbound; no launch specification is ready.",
+    "allocation_blob": "a682fd0c66f74a99c469f227a8eade137663cc4b",
+    "source_closure_blob": "d2c6302e9c87d92580d40773b20ba7b25c628bc4"
+  },
+  "expected_inspector": {
+    "branch": "diagnostic/phase6-rail-terminal-evidence-reader-20261204",
+    "workflow": ".github/workflows/phase6-rail-terminal-evidence-reader.yml",
+    "sole_parent": "Exact actual original source_commit after root reviews the fully bound spec and whole candidate tree.",
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "native_runs": false,
+    "local_executor_calls": false,
+    "full_original_job_log_requests": false
+  },
+  "configuration": {
+    "single_location": "jobs.inspect-original-modern-journey.env.TERMINAL_SPEC_JSON",
+    "standalone_template_blob": "ac0be9131a0e3aae9d9fa31767d0f3d57c458846",
+    "fields_to_fill_from_actual_terminal_api": [
+      "source_commit",
+      "source_tree",
+      "run_id",
+      "run_attempt",
+      "job_id",
+      "job_conclusion",
+      "artifact_id",
+      "artifact_name",
+      "artifact_bytes",
+      "artifact_sha256"
+    ],
+    "ready_transition": "Only root may change ready:false to true after actual terminal metadata and exact reader tree review.",
+    "fixed_values_preserved": [
+      "repository",
+      "source_branch",
+      "source_workflow",
+      "job_name",
+      "expected_seed",
+      "expected_country_size"
+    ],
+    "embedded_script_change_required": false
+  },
+  "original_custody": {
+    "api_download_attempts": 1,
+    "retries": 0,
+    "authenticated_host": "api.github.com",
+    "storage_request_has_authorization": false,
+    "onward_redirects": false,
+    "zip_max_bytes": 134217728,
+    "members_max": 512,
+    "member_max_bytes": 16777216,
+    "expanded_max_bytes": 536870912,
+    "all_file_and_directory_entries_read_for_crc": true,
+    "all_member_hashes_before_and_after_strict": true,
+    "full_zip_or_png_bodies_duplicated_in_portable_output": false,
+    "limits": "Full original ZIP and PNG bodies remain in the original native artifact. Computed original Git blob IDs do not mean those bodies were uploaded to Git. Selected raw report/watchdog and lossless collector gzip are retained in the reader output artifact for 90 days."
+  },
+  "strict": {
+    "source_checkout_exact": true,
+    "clean_before_after": true,
+    "canonical_verifier_blobs": {
+      "tools/verify_modern_journeys.py": "1f477cf9b994b527462edb7785f4c31883420d8d",
+      "tools/verify_modern_smoke.py": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    "command": [
+      "python",
+      "-B",
+      "tools/verify_modern_journeys.py",
+      "--evidence",
+      "<outside-checkout original-members>",
+      "--expected-source",
+      "<exact original source>",
+      "--expected-seed",
+      "24",
+      "--expected-country-size",
+      "1024"
+    ],
+    "collect_only": false,
+    "source_unmodified": true,
+    "native_acceptance_granted": false,
+    "failed_original_or_replay_preserved": true,
+    "manual_visual_acceptance": false
+  },
+  "portable": {
+    "aggregate_payload_max": 4194304,
+    "base64_line_characters": 1024,
+    "raw_result_max": 2000000,
+    "raw_watchdog_max": 131072,
+    "collector_raw_max": 8388608,
+    "derived_receipt_max": 1048576,
+    "collector_excerpts_max": 262144,
+    "selection_order": [
+      "inspection.json",
+      "original-result.json",
+      "original-watchdog.txt",
+      "collector-excerpts.derived.json",
+      "original-collector.log.txt.gz"
+    ],
+    "readback_requires": "Matching BEGIN/END name, artifact ID, byte count, SHA256 and Git blob identity; an eligible/exported header alone is not proof of complete recovered bytes.",
+    "omissions": "Missing, oversized and aggregate-budget omissions remain explicit. Collector excerpts retain exact original byte offsets and individual line identities; unselected context remains in lossless gzip."
+  },
+  "verification": {
+    "remote_blobs_independently_git_hashed": true,
+    "embedded_python_byte_equal": true,
+    "embedded_spec_equal": true,
+    "exact_nul_name_delta_reverse_equal": true,
+    "python_or_yaml_parser_executed": false,
+    "synthetic_or_original_replay_executed": false,
+    "compiler_or_native_execution": false
+  },
+  "status": "Static author review; independent final peer receipts are separate. No branch, run, source ref, release or acceptance state changed."
+}

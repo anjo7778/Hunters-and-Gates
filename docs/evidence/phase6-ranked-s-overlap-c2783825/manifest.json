@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "scope": "Original c278 overlap/native-owner review; no source correction frozen",
+  "files": [
+    {
+      "file": "GateOpener.claimSite.bytecode.txt",
+      "bytes": 6857,
+      "sha256": "427e6ae3ce64aae3460cf2752cc5a6f28fb814bb5ead5853d7ea378deaee6f14",
+      "sha": "2e30fe1c190ea3d5e0c726c4f50df07720cec1ab"
+    },
+    {
+      "file": "GateOpener.openAt-releaseSite.bytecode.txt",
+      "bytes": 9545,
+      "sha256": "0d2d71612589fced11752c66903d63acb71a2902d09808e238820d5fc961a039",
+      "sha": "72d559939e197d6f297683706603134a058914ed"
+    },
+    {
+      "file": "InstanceHousekeeping.class.selected.txt",
+      "bytes": 16908,
+      "sha256": "5e31444c34f67b1cda7215cf77e86151c3728317910f4add69f45df83586b9d3",
+      "sha": "0d9ab075a7f31bd11d0b5cbfeb904bee1627a38d"
+    },
+    {
+      "file": "README.md",
+      "bytes": 1970,
+      "sha256": "8d83056bd8872f63d84c2e0b307f46805fa5e19eeab3e71fc17b716784db9f97",
+      "sha": "0c4968745236d5310ecf1cbd804552b867175875"
+    },
+    {
+      "file": "SoloCraftCompat.class.selected.txt",
+      "bytes": 7372,
+      "sha256": "17a87c4b4e8886f3e3992219d6a5c335c2c910ed22c83e4c33af6cd4f0e1eb36",
+      "sha": "403d3a7723c7ec4604993a2312da8dfac0e12d7a"
+    },
+    {
+      "file": "demon_kingdom_shrine.original.nbt",
+      "bytes": 8093,
+      "sha256": "5e9e4016a68f7137f24bfcb2fc63a670be23892b2b3eaf175d6204e884cea9f5",
+      "sha": "91532b7bd76b3160a40dd4507e09ee2ea6fceb05"
+    },
+    {
+      "file": "diagnosis.json",
+      "bytes": 9508,
+      "sha256": "86ae15bbdb793a55679966395d3d04b9b5404a3398ae1ba52b786c28a5ddf70a",
+      "sha": "c90c8afe27778a5c67fdf464ad8c59c200000845"
+    },
+    {
+      "file": "native-input-identities.json",
+      "bytes": 1931,
+      "sha256": "992706593abd58750ac5bd09088cd4750c1602f776a48804134d1cef2d947a71",
+      "sha": "fdc85ac98e358210284b842cb91cc533de84f63e"
+    },
+    {
+      "file": "native-instance-prune.bytecode.txt",
+      "bytes": 2623,
+      "sha256": "68f95870c17a999e6032a44ccb9217197fcd6ef9b973b246ad29c275a6ea0f5c",
+      "sha": "fee3789549ab30b09b6bc231a6b3744499350335"
+    },
+    {
+      "file": "original-source-binding.json",
+      "bytes": 1805,
+      "sha256": "133e00103617e1a98950bf954b71c6d6e9bbb0a374a60c48489037f0ffe684b7",
+      "sha": "4127912bb4d342ff22748515253cdf9f205713c3"
+    },
+    {
+      "file": "read_structure.py",
+      "bytes": 2304,
+      "sha256": "fae9e7765f27528c417a5e4c636f3d5613f810836fa4a3b7cfe6103418ae8ae2",
+      "sha": "5d6f05a819e95a9934d13b0c44718d25fad16077"
+    },
+    {
+      "file": "same-run-original-lines.log",
+      "bytes": 6709,
+      "sha256": "a657e0129fa713589625e73b343742cb1aa2553a11482775502e7f2423a5ea62",
+      "sha": "ceebe1843ab925a60634ce3f7ac17f2dc315e0f0"
+    },
+    {
+      "file": "selected-result-fields.derived.json",
+      "bytes": 6450,
+      "sha256": "c99e2ec6dd617fbefbfb83ea8ae975ed1a9589728536b0c08b37a28294f67e5d",
+      "sha": "1655fe1ea98447256cf1c07527fb03accb420c4b"
+    },
+    {
+      "file": "shrine-resource-review.json",
+      "bytes": 1279,
+      "sha256": "8e26bb223fa388ed78de27232c9fa7cbc51415447b9b9725b1b47370f574de99",
+      "sha": "5687f793521eeed6e479a8b82fcb99f0990a821f"
+    }
+  ]
+}

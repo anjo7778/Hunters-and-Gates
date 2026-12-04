@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "ferry",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "expected_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "artifact_id": 15824393516,
+  "independently_verified_archive_sha256": "500cb7589e0d7a916a5ee6bbada27a47bbbc7b711412eaee946a9f445a557d53",
+  "all_original_members_crc_verified": true,
+  "source_files_rehashed": 32,
+  "mode": "Unchanged verify APIs against untouched extracted original bytes; no collect or native execution.",
+  "verdicts": [
+    {
+      "module": "verify_modern_ferry",
+      "phase": "verify",
+      "status": "passed",
+      "return_value": {
+        "ferry_journeys": 2,
+        "source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+        "seed": 70
+      },
+      "duration_seconds": 10.747009876999073
+    }
+  ],
+  "status": "passed"
+}

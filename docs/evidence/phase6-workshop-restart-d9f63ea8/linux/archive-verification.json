@@ -1,0 +1,984 @@
+{
+  "schema": 1,
+  "artifact_id": 15786033255,
+  "provider": "linux",
+  "archive_bytes": 6109708,
+  "archive_sha256": "01f51c633e825e3b0a3a51021159f235e5fd9f8b888487b71468f8000eee399e",
+  "archive_git_blob": "0194e9a00a3f11f27d8c7059774b0f74b11d2186",
+  "members": [
+    {
+      "path": "capture_witness/banned-ips.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "capture_witness/banned-players.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "capture_witness/fault-console.log",
+      "size": 60398,
+      "crc32": "f31273db",
+      "sha256": "3db87ccce14c9197dd0fde00a051571eff3c21c3fcf9e4a278ce0043cbce5192",
+      "git_blob": "039de792ac68c7ed7160ddbec857f958561d483a"
+    },
+    {
+      "path": "capture_witness/fault-result.json",
+      "size": 5061,
+      "crc32": "7fb64e9a",
+      "sha256": "1d9ce2b96f3d2450b5fd79ae59f465ce267cd508a719d364b543b1296f12649d",
+      "git_blob": "64476c56dd2d98861eb22179cf8fd14d500fce96"
+    },
+    {
+      "path": "capture_witness/fault.nbt",
+      "size": 63047,
+      "crc32": "d0fefee3",
+      "sha256": "3b2490054b605e66aa7970e50bd6c31c1eac5b91d2b31bd3d55e9b8ec0091f22",
+      "git_blob": "c48a06bf0b4cceb003fa6a63ccb1c134714e05eb"
+    },
+    {
+      "path": "capture_witness/fixture.nbt",
+      "size": 1491,
+      "crc32": "8c356559",
+      "sha256": "1a4dc9767c4f365fe5c5e1a7ca84a766327764a413e56116eb7ccd53b65a1016",
+      "git_blob": "a10839e54c78a5cbed0df6a6fea0fb3537fb5885"
+    },
+    {
+      "path": "capture_witness/gametest-results.xml",
+      "size": 257,
+      "crc32": "b83eb758",
+      "sha256": "13cabec5967ce6c26128c42c1632e678e2d6fbe5b4b51b999f2805510714efc2",
+      "git_blob": "18067c1d579290fc62a0718e49ef75cb26cb3992"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/data/hunter_society.dat",
+      "size": 745526,
+      "crc32": "efa0e532",
+      "sha256": "b2168e826ddecccd48ff140b9454f7812928553f9b1b2cfeb8fc0392a57b13a9",
+      "git_blob": "4bfd9fa7781159eb05439d3346a4e66bdce48253"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/data/huntersgates_countries.dat",
+      "size": 723,
+      "crc32": "221b2a69",
+      "sha256": "77aaf8cca0d9ced93e1f1331035297afb3e52056fc7fa8025dabe52c79e575f6",
+      "git_blob": "6dfb0552039791091da1eb73ce8b6a7232c1079a"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "size": 387,
+      "crc32": "5d899af0",
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/entities/r.1367.1367.mca",
+      "size": 9558,
+      "crc32": "5f2127f9",
+      "sha256": "2041ad4e7c8bc74fc00534c3f0ec7cca2fcc01f810bddab7df83fd1c1c9e5963",
+      "git_blob": "9c102e656d59acafb9a900f993a362d78c1215b7"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/level.dat",
+      "size": 6183,
+      "crc32": "34a51192",
+      "sha256": "1b9f09967751a60af7fafc60e3619382e3038af4a33fa148b0cf72ad865e6849",
+      "git_blob": "1a543d27ede4a607b4125b7d60c66b520e27eccc"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/playerdata/537a9df7-56c1-4a5a-a6c6-f633cbcbc7f4.dat",
+      "size": 3220,
+      "crc32": "b8ace166",
+      "sha256": "9dacb47879b7efba625826caae6c296ba5092e6940224201cf41ded5048a5eae",
+      "git_blob": "c62381302dbbc224f7258b26252310671a0cb7fc"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/region/r.1367.1367.mca",
+      "size": 341797,
+      "crc32": "f0a56bc9",
+      "sha256": "a79496b90d3d6615c27f87796d5da246ae5f9286100039cadf2661ff4a484c9f",
+      "git_blob": "84a1bf99b2eb520c6dc694186d8dd28b41ff2935"
+    },
+    {
+      "path": "capture_witness/ops.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "capture_witness/result.nbt",
+      "size": 62662,
+      "crc32": "f4633b6f",
+      "sha256": "de1e30aee30c0102ac60e172c06f02f43c6b87bccc9c27ccdcb351ca6eaf9a48",
+      "git_blob": "591233f60b8a0fd9c6df5bd6f4ee626859d4a40b"
+    },
+    {
+      "path": "capture_witness/resume-console.log",
+      "size": 65090,
+      "crc32": "1bc7e9f0",
+      "sha256": "71e9a85b7499a18f39985639d55a9c94a4f43ddafead3b3504aec7c48b29dacb",
+      "git_blob": "5c65a4e1edd8c9826db4a6fc3b7aa0325b0d57df"
+    },
+    {
+      "path": "capture_witness/resume-result.json",
+      "size": 4517,
+      "crc32": "af87b927",
+      "sha256": "3e2bb111005444b021b33216f9f74a459add271b9bff31a33c6edd88ec37482d",
+      "git_blob": "aede2628c5d204f8c34085c79f73c54dbc6eed8d"
+    },
+    {
+      "path": "capture_witness/startup-level.nbt",
+      "size": 6186,
+      "crc32": "1b49cdb8",
+      "sha256": "6414fd6f957015595586d19b3923d59912fda3079c8dd4413c615d73db9e8e13",
+      "git_blob": "65a141b57fa599dd5e0e76dfe179e98921e70b78"
+    },
+    {
+      "path": "capture_witness/usercache.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "capture_witness/whitelist.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "capture_witness/workshop-restart-run.marker",
+      "size": 37,
+      "crc32": "de570f42",
+      "sha256": "a4b7329d5a260c4236fa7e539c5de0805f61614d6c4cdaab02f4dfda3a8aaaba",
+      "git_blob": "8eaf2106f3d9171a07f21f90e6e1240ae1cd7ec1"
+    },
+    {
+      "path": "collecting_intent/banned-ips.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "collecting_intent/banned-players.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "collecting_intent/fault-console.log",
+      "size": 60810,
+      "crc32": "fd74dc98",
+      "sha256": "b61d282243421b4e7130cddcae428ec2a464dc5648898b8c9e76f5358d26df55",
+      "git_blob": "8961e6388ae574ab45d2be0a45ad90b948356a34"
+    },
+    {
+      "path": "collecting_intent/fault-result.json",
+      "size": 4959,
+      "crc32": "e3a9e184",
+      "sha256": "31250faa94adc742445d6dc0592b2d1ccb00f2b354ddd2c0663deac75a7caac5",
+      "git_blob": "89196e9f370cce486edde0c2d75bfea71d8b0e27"
+    },
+    {
+      "path": "collecting_intent/fault.nbt",
+      "size": 62968,
+      "crc32": "cc55eb92",
+      "sha256": "638af39803aef8c377403af122158600c026caead5310b512362b4f21a4f3bb9",
+      "git_blob": "a5e492ee94078ab00a5f62aba9e1e19bc8680fd8"
+    },
+    {
+      "path": "collecting_intent/fixture.nbt",
+      "size": 1495,
+      "crc32": "1212591c",
+      "sha256": "692dd8013520318c9297f3e6d3f7992764b4efe4962a494ea09cdc0465a2601f",
+      "git_blob": "5e749af8aee422c1f222ba67a42044ae847225f1"
+    },
+    {
+      "path": "collecting_intent/gametest-results.xml",
+      "size": 257,
+      "crc32": "48b88f9a",
+      "sha256": "62d02a24b60146d5bcbfbd4d5b34634ce3d16eb20c1b504a1589ed0a156d0080",
+      "git_blob": "2af20acedf4bf1afb3ee7879dfb24c9e6b3a2c41"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/data/hunter_society.dat",
+      "size": 745513,
+      "crc32": "977dcf45",
+      "sha256": "974d093e682d8d5f60a3d7f69903b09763a1bf215784f2a9c1c563f5c0012339",
+      "git_blob": "04a627ea6e5d54c66354976d96a762469f2b4119"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/data/huntersgates_countries.dat",
+      "size": 722,
+      "crc32": "a3f94c55",
+      "sha256": "0017d648a6154f87e52f2c81094374f9ce6a2e026e4da49df0d97f10c92e4bca",
+      "git_blob": "cef17805eb153aacb40faa604c8934b92e4f7760"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/entities/r.1367.1367.mca",
+      "size": 9549,
+      "crc32": "defe62be",
+      "sha256": "74219a17bbe8705753f24b9115a9be880df944725046bd5a4c182d72a4525e65",
+      "git_blob": "553723cc3c8d75f41cb43eccfe1bbb4070078a00"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "size": 387,
+      "crc32": "5d899af0",
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/level.dat",
+      "size": 6186,
+      "crc32": "20429923",
+      "sha256": "94bcd94559d6d5199844ee3b854f29ab5dce026f9fb664b05971951331cc88ff",
+      "git_blob": "461b485b25bbc8c2a6951e617ac9af8658678c68"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/playerdata/0c8b7e11-f690-4b79-b82b-aaeef22806a9.dat",
+      "size": 3223,
+      "crc32": "73169da3",
+      "sha256": "16a04e0f76001b6be618c8514092cc0b280738126ab10d29b2067cd59f68ed1b",
+      "git_blob": "39b1e32d4459d89128928c8033dcf3db380d1812"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/region/r.1367.1367.mca",
+      "size": 341800,
+      "crc32": "a15080ae",
+      "sha256": "c825dc7ef551740042dd8d8dbbef5b5c65b6b402cee71655299fc5d42852e28c",
+      "git_blob": "32472250c8269723f05a620dd70a95fe5515dc1a"
+    },
+    {
+      "path": "collecting_intent/ops.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "collecting_intent/result.nbt",
+      "size": 62610,
+      "crc32": "164cfb2e",
+      "sha256": "9a9efc44f03ce87b768754fbca355101f99ee96527a395f308bae536ecc92243",
+      "git_blob": "e926af489a331460a578ed7d38e91b1c835e4ce4"
+    },
+    {
+      "path": "collecting_intent/resume-console.log",
+      "size": 64861,
+      "crc32": "03865f59",
+      "sha256": "9e610d06e37c12f4641013f97b502c637c672efc5b7e7670456c6c63a13402a7",
+      "git_blob": "47bc1e85c1b1f2b0b56fed2bfff0b1c394ae2cae"
+    },
+    {
+      "path": "collecting_intent/resume-result.json",
+      "size": 4625,
+      "crc32": "6dc52e98",
+      "sha256": "4a75e2e281e607f6e23a24c65ebe07b49badf03e9d9ca0b3a85724346f0941be",
+      "git_blob": "4244f67f762e1813740ede88e32cac73523bbcce"
+    },
+    {
+      "path": "collecting_intent/startup-level.nbt",
+      "size": 6188,
+      "crc32": "01824929",
+      "sha256": "c8826dbaefcfada7c1f189b0c40959d8281c6eaba530ef5ecc0c5d0f47f677ee",
+      "git_blob": "60a0ae970080e4c18bc627c3366f33ee68a951f9"
+    },
+    {
+      "path": "collecting_intent/usercache.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "collecting_intent/whitelist.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "collecting_intent/workshop-restart-run.marker",
+      "size": 37,
+      "crc32": "ff50f965",
+      "sha256": "1e3280dd35eae4c99d6b061c189c87b182634089b22515b388058b3b7eee1b60",
+      "git_blob": "37794877fbb37e7607a5e46ecba176edc80e9852"
+    },
+    {
+      "path": "fuel_witness/banned-ips.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "fuel_witness/banned-players.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "fuel_witness/fault-console.log",
+      "size": 60395,
+      "crc32": "68ca3e1a",
+      "sha256": "98a0d6de952e308a9fc9a08ff84b27d2ba16edd7a26dc485c0387f093b0c8af9",
+      "git_blob": "b112e45b5f10aae76bf7bef994ceb160973842f5"
+    },
+    {
+      "path": "fuel_witness/fault.nbt",
+      "size": 62789,
+      "crc32": "7a54722b",
+      "sha256": "1426cdb4812865f0fd1785b4f3ea9e138cdc3da859e930674de16efb4e8df732",
+      "git_blob": "595d231786576e1281306fbe1212de1b9572b4c0"
+    },
+    {
+      "path": "fuel_witness/fault-result.json",
+      "size": 3517,
+      "crc32": "12acf5dd",
+      "sha256": "16dd0a66c91869811fa7208b39b44384f485530c1b37e975565e35256d611a89",
+      "git_blob": "096a16ba82fc9ae4fa817e03e8a107bd6ebaa58a"
+    },
+    {
+      "path": "fuel_witness/fixture.nbt",
+      "size": 1490,
+      "crc32": "d68de7a3",
+      "sha256": "c1202a3899dfa54ba4216b643ca092f50ec84c5801ec7dd4e66642107fd37f01",
+      "git_blob": "f1b4a8d3d497da85f1598ed9ae534be402965ab1"
+    },
+    {
+      "path": "fuel_witness/gametest-results.xml",
+      "size": 256,
+      "crc32": "5bdc3095",
+      "sha256": "4ea4f9e3e06987cfc463fd80c27279fc34190fc0e111ad0fd53b8598b3fc0863",
+      "git_blob": "b9b699b8a701244b4b5436ef6c80a4868ee99db9"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/data/hunter_society.dat",
+      "size": 789144,
+      "crc32": "c36a132b",
+      "sha256": "5049bc81d6bd7cdbed3e17ca2ccbe5b1a670b787289e8ba491f8178e9dedbbe4",
+      "git_blob": "975ffb5031c0dc83dfabc0557810c0f543ac53cf"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/data/huntersgates_countries.dat",
+      "size": 724,
+      "crc32": "b201d743",
+      "sha256": "34dc687ecdb2625323effd3cf4ed2845f02cec757a6cda9c42929ec678f1f4b8",
+      "git_blob": "2f1ed2c2f5ade8f117cbfeee71d55d7dc2e1e83a"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "size": 387,
+      "crc32": "5d899af0",
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/entities/r.1367.1367.mca",
+      "size": 9551,
+      "crc32": "a042117c",
+      "sha256": "d3e51ccce10526f5002d5ea658e04d3c143dcc04bba0fae5751fa1185201161a",
+      "git_blob": "4693e706a736833d27c6c28dab25007561380491"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/level.dat",
+      "size": 6187,
+      "crc32": "23e20032",
+      "sha256": "015910efc51d20fa2df4d15d786acc37bcb664186278fc5172a5118f1de3aebd",
+      "git_blob": "388aba0376409056db43b83976f719ae035a4fa0"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/playerdata/d9b0ea05-b0e5-499b-94bc-b4492d170fed.dat",
+      "size": 3220,
+      "crc32": "54181830",
+      "sha256": "657040f39c521d6682791f584a18a9e8f9e034fc8275a4ced863128890b09b7b",
+      "git_blob": "0617a16546889c61f51793eb7121bbe19d819e68"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/region/r.1367.1367.mca",
+      "size": 341726,
+      "crc32": "1c19eaa7",
+      "sha256": "cbba3a99f71c484b4e2aca4182392f0c9a8b168c154d457c71a7c60de8bca0af",
+      "git_blob": "80026d17e6ae2eec5925d1d51b891f7458272178"
+    },
+    {
+      "path": "fuel_witness/ops.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "fuel_witness/resume-console.log",
+      "size": 64820,
+      "crc32": "6bf91099",
+      "sha256": "22e3ae8a0a0e474c57ddb2d750c0f63dd7b547e9982e81bc38536afaa8c34ba1",
+      "git_blob": "7b4b69a90498f5bc171255da65dbdb1ffe2f5aea"
+    },
+    {
+      "path": "fuel_witness/resume-result.json",
+      "size": 5990,
+      "crc32": "d669750a",
+      "sha256": "621b7ef6606c2a5421d9bc2b884f3c14bf1989cded46e95fe1f3cf824fb06b61",
+      "git_blob": "0d1be4634c05732a466631a9c5814a22a51d46a5"
+    },
+    {
+      "path": "fuel_witness/result.nbt",
+      "size": 62668,
+      "crc32": "4fe4b2e5",
+      "sha256": "d5e9d7b8c7cbe784b3397d3a0bb6abdd920d721ff02cf0ec5ed30efe18bb5120",
+      "git_blob": "d912f26260cf86f239ce58f64dcf4f29d24013d4"
+    },
+    {
+      "path": "fuel_witness/startup-level.nbt",
+      "size": 6186,
+      "crc32": "55d93039",
+      "sha256": "e3f9e19efcb93eaf5b963aead53b39d801d24bd799deb2f84bad09b042117d7d",
+      "git_blob": "6656a7f329aecfc7d99020fa64ae1fd3d99a82fd"
+    },
+    {
+      "path": "fuel_witness/usercache.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "fuel_witness/workshop-restart-run.marker",
+      "size": 37,
+      "crc32": "4e3b242c",
+      "sha256": "dd0dc1c9cd704bc19b36ee592eba8c61463adc89d9e73aafbf8e3e9617163e2e",
+      "git_blob": "d3abd243375ea106efed13fc8ba8e1419d73ca76"
+    },
+    {
+      "path": "fuel_witness/whitelist.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/banned-ips.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/banned-players.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/fault-console.log",
+      "size": 60810,
+      "crc32": "a76e59f2",
+      "sha256": "ef88d247f00d1f05d67499e1984ebd3adf99e1a193710f84ac98295f353fbff5",
+      "git_blob": "c5ddd3c98223059f72345ab0175e598382cd200d"
+    },
+    {
+      "path": "furnishing_intent/fault-result.json",
+      "size": 2999,
+      "crc32": "193c073a",
+      "sha256": "04670b901b97ae85fca33c260b5b32a5947bb0be065dea25c97c90521e6039ca",
+      "git_blob": "990b83e3281f16c94d3da3c41c3c2d99c9cb5420"
+    },
+    {
+      "path": "furnishing_intent/fault.nbt",
+      "size": 62357,
+      "crc32": "8f70b3fd",
+      "sha256": "2ac920b1323b6a7508bbb9c4f39c22296e2be869856116a8e3883e7ca87d0e6f",
+      "git_blob": "e2d69a6d50e4a715dc4c7cf2c5876445dbe57e85"
+    },
+    {
+      "path": "furnishing_intent/fixture.nbt",
+      "size": 1493,
+      "crc32": "489583c1",
+      "sha256": "8d05cc614fdbd026e5e2b5f8c74249bc2dddf2258b4025a94ac78d3f6e30902e",
+      "git_blob": "d769589c129ea73328693facd6b703e754750f71"
+    },
+    {
+      "path": "furnishing_intent/gametest-results.xml",
+      "size": 256,
+      "crc32": "7fc197f6",
+      "sha256": "eb5d27aa5a7aa96f701ddc6fae251c13b208e6a363106e091718cd53da636005",
+      "git_blob": "afaaf51179adfd0cb7f43077739a4089ee9856d8"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/data/hunter_society.dat",
+      "size": 709491,
+      "crc32": "758ee225",
+      "sha256": "9efff27daf4f2ba0c916d110e0895339fe24406aaae032789bda89453af21402",
+      "git_blob": "64316771ee1b3bf86f3525ff3e2e0f45314d7f7b"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "size": 387,
+      "crc32": "5d899af0",
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/data/huntersgates_countries.dat",
+      "size": 722,
+      "crc32": "99e3ddc4",
+      "sha256": "7f0f12bd025074356cf1a7b8f578571410724066f9774df8a1318ae765039a59",
+      "git_blob": "bc2aacbcfdb4d7eb90a949909ab12ca8ebca329b"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/entities/r.1367.1367.mca",
+      "size": 9556,
+      "crc32": "0379bd19",
+      "sha256": "9d22b3b46bb430f472058c8ba8999063ff6779dfe5a061f6d08fb447d5c8990b",
+      "git_blob": "0b640b8701b44343de6079f0e7f36492345faf77"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/level.dat",
+      "size": 6186,
+      "crc32": "7df34e95",
+      "sha256": "f82fadcdbc03a4db20d2384c20107e2055aa9aae6c3e122cdb39803b8c1d13bd",
+      "git_blob": "c5a543a21d41c8d622e6bda9e8ed302174be765f"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/playerdata/fdc291e8-444b-468d-806d-cc5d507d7068.dat",
+      "size": 3218,
+      "crc32": "74c2c2e1",
+      "sha256": "a7dfc4d8e9d45407786b42f2810a87adaef4d88d2b6c6939e5e5882fd05861fa",
+      "git_blob": "2419bcc4b5c4cafae58dde4ee7f4dc3d7e840dcf"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/region/r.1367.1367.mca",
+      "size": 336466,
+      "crc32": "e268b7a7",
+      "sha256": "f9c7f15547eef548376da99fb4f37c57b2b08875432fc906f2536f5b12176c68",
+      "git_blob": "c02e1d73cc53b491747ce6b6eb4498994b7dd984"
+    },
+    {
+      "path": "furnishing_intent/ops.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/result.nbt",
+      "size": 62368,
+      "crc32": "2a5203f3",
+      "sha256": "b771171345179fba6694f9e2e1d90db21d9f77f63058af96394a25f38b6bb405",
+      "git_blob": "c1eb6f322e145f4d002b18ab5c5865da44557f8b"
+    },
+    {
+      "path": "furnishing_intent/resume-console.log",
+      "size": 64545,
+      "crc32": "0e6afe81",
+      "sha256": "f2901ea6c33e86176b26dd5a85dbf2df932b1caa5dd234a79f2bc498c9b79c98",
+      "git_blob": "533bc0ea4287b03c8ab290623e461031380d1c55"
+    },
+    {
+      "path": "furnishing_intent/resume-result.json",
+      "size": 3505,
+      "crc32": "f759e27e",
+      "sha256": "d38c7bd7d03aaed53583fba1285db4658bb270153c238d24bb6e1c2c3e02e927",
+      "git_blob": "9f46a30c7dbd1998d47a4598434f061c596c90e3"
+    },
+    {
+      "path": "furnishing_intent/usercache.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/whitelist.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/startup-level.nbt",
+      "size": 6184,
+      "crc32": "9ad96a76",
+      "sha256": "45260f24a8df408ca55f75a7256cba0094fa5a53712780f4ed925ab44b5e434d",
+      "git_blob": "1ad5557732b0bc31b9afce99f61fdbeb0c73f0d6"
+    },
+    {
+      "path": "furnishing_intent/workshop-restart-run.marker",
+      "size": 37,
+      "crc32": "25680ff9",
+      "sha256": "d2c5ec8aca72ba2c8583eb7b08f734eb0959422cac99201f2dc48d02b5c2f144",
+      "git_blob": "23d44d9ee711254a4e75e99be2bd17b9bd0e30dd"
+    },
+    {
+      "path": "host-result.json",
+      "size": 15104,
+      "crc32": "5bec5f9c",
+      "sha256": "0b3f0eca8662794960464f1db9a62666f6933c7335a0001ef99c19f793b488b4",
+      "git_blob": "ac9929e67f932f454907d015faa928e8afa99361"
+    },
+    {
+      "path": "launch-classpath-args.txt",
+      "size": 16239,
+      "crc32": "f0af7d2a",
+      "sha256": "5da7bff2c8bb92a0adc677aa6ee89b220bb2ca2d87854df194dba19a82eefc5a",
+      "git_blob": "a3616965b60f7685252fef6d587c5463652cda5f"
+    },
+    {
+      "path": "launch-program-args.txt",
+      "size": 296,
+      "crc32": "2ecdc74c",
+      "sha256": "8d6bcfe87a6cef224108d78cfa181aa649d224c2b1031804ab175a7d9ec8ac0d",
+      "git_blob": "0519b6438a7069ac842ddd8ba827f1114a79d23f"
+    },
+    {
+      "path": "launch-vm-args.txt",
+      "size": 1906,
+      "crc32": "fc235f45",
+      "sha256": "8c499eb0706e6b4cbe6fcd97ea3ac181848698062c7de4eb497ea1ade3f3a5f9",
+      "git_blob": "48f557cbbcbdf8e51995d0c71ea8e3bc0f0e8cca"
+    },
+    {
+      "path": "prepared-source.json",
+      "size": 1335072,
+      "crc32": "21bd1db4",
+      "sha256": "731ef6f3646ea73fa2aa6185f1571b84edab98e5520450c99347783c75201875",
+      "git_blob": "3e707c7e1feeb66844b814db0356d2f755156b98"
+    },
+    {
+      "path": "qualification.json",
+      "size": 2395,
+      "crc32": "c01c5f4e",
+      "sha256": "b342868ce3185b218c0a46cf8ca26966937f32468b36d18946df3a0abdca0d5c",
+      "git_blob": "9c2aafc77d440e6efdb29ea5aa9f278c0e9c4acc"
+    },
+    {
+      "path": "released_markers/banned-ips.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "released_markers/banned-players.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "released_markers/fault-console.log",
+      "size": 60687,
+      "crc32": "a5024f28",
+      "sha256": "425a99bcf3f62e82d466e11b41ee25d8ac66a83ff0fb5ee883c80b66bf12bf2f",
+      "git_blob": "f4296dca583ab17b46294d20e7d7bc00a965feb6"
+    },
+    {
+      "path": "released_markers/fault-result.json",
+      "size": 5809,
+      "crc32": "d61d7226",
+      "sha256": "d1a61078585fcd0c226cc4af2b3e5b8087c07557593836cb84279c7bcdf5a19e",
+      "git_blob": "f21639828e00f1a035756c9623d134ae169db845"
+    },
+    {
+      "path": "released_markers/fault.nbt",
+      "size": 62831,
+      "crc32": "80fef051",
+      "sha256": "3eb9673710a8758d98afb6ee70c7e55a9baa8b77b54bd188e5c6dd647013d704",
+      "git_blob": "8c4028869ab11abd91999cf3ef201bdd779f30bb"
+    },
+    {
+      "path": "released_markers/fixture.nbt",
+      "size": 1496,
+      "crc32": "b9771240",
+      "sha256": "e550df8c9055bea811c2494fc446c71e182f6e79ecacfe295c17fc1a6a56d9e0",
+      "git_blob": "2f174cf699d10598cc11d654d1add91aa0aa62ce"
+    },
+    {
+      "path": "released_markers/gametest-results.xml",
+      "size": 257,
+      "crc32": "898fe737",
+      "sha256": "07fad9a06d877ee9a57958061a963e18abca1a074db60bd8e6b0a1d88b64acc9",
+      "git_blob": "f1be2c63eb1c0198b3c92c7634aae0ba95722abb"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/data/hunter_society.dat",
+      "size": 861611,
+      "crc32": "db9d6d66",
+      "sha256": "987d4c24a8c2db78355c8bed6f628c3642bd3d5b8981c10901b75dcb4f84cb09",
+      "git_blob": "65c531c6c4419d96eec5fea0ba7d0e16812752f5"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/data/huntersgates_countries.dat",
+      "size": 720,
+      "crc32": "34d49ab3",
+      "sha256": "6a2256f7cd48acb5a221d9e136df640faf87a9b0f7e565d3ee94706f0c351b9a",
+      "git_blob": "799e539f6076a71ba55fb699debde9b9d4a9fec6"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "size": 387,
+      "crc32": "5d899af0",
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/entities/r.1367.1367.mca",
+      "size": 9551,
+      "crc32": "74f0235e",
+      "sha256": "830369ecd3b2f96f93825a2c51075df5839895ff21baefff0baf3109ab7ec0f2",
+      "git_blob": "8f83dd75e0e3a607bb067ac1861f2fbdd590589f"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/level.dat",
+      "size": 6182,
+      "crc32": "61972e1b",
+      "sha256": "894ddc78d1dbfb4f199a93852a596cca2fd49925a9f0b129483ab888ffed6e9f",
+      "git_blob": "d5f59ee908491f9fe3b794b3789d764884c19ac8"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/playerdata/4d85d409-5e81-4f95-9609-5be2cc112fd0.dat",
+      "size": 3222,
+      "crc32": "c6f275e8",
+      "sha256": "841f4d83e444e3f93aeb417250c555dee5573bd374220142ecc6d7bbbd5f3392",
+      "git_blob": "71536b1bad7bb8c6e36c080303b85634a71eb687"
+    },
+    {
+      "path": "released_markers/ops.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/region/r.1367.1367.mca",
+      "size": 341836,
+      "crc32": "3df761dc",
+      "sha256": "72147fb64b13f067d63f70546b4b2a296354b6c435acfb673c90e72e4e40ebcc",
+      "git_blob": "ff525955cb1c667d0e36fdf1a6ae2b8b094276dc"
+    },
+    {
+      "path": "released_markers/result.nbt",
+      "size": 62661,
+      "crc32": "36f21878",
+      "sha256": "111667003cd95af41cd224221c42da9e5ebe7bc75348da12e27e28996d4e6e4a",
+      "git_blob": "9c9e0159226dde290712c26e011b5bc7d29049a2"
+    },
+    {
+      "path": "released_markers/resume-console.log",
+      "size": 64803,
+      "crc32": "62f34c88",
+      "sha256": "1c7ea6faa42c96c1a1b299978b4ab71feb7ba4c1986de2611f862e5f09bbdba9",
+      "git_blob": "f5b4f4c79f1fa3248efdf4a7fa42809136dd6cbd"
+    },
+    {
+      "path": "released_markers/resume-result.json",
+      "size": 3980,
+      "crc32": "339ec5ae",
+      "sha256": "4528b1c446f2c9afb67eafe71afc744f4d2881acc649970050961686962413cb",
+      "git_blob": "b1b7d8702f447f86e035db5518c35576e46a916e"
+    },
+    {
+      "path": "released_markers/startup-level.nbt",
+      "size": 6182,
+      "crc32": "6ecde8c4",
+      "sha256": "4020c08b7f37959630f672c9d08667f45116c0ce6ad156348576e83d9bbbe808",
+      "git_blob": "2f9f51e473464104c3fa04ead0add02c6210bd52"
+    },
+    {
+      "path": "released_markers/usercache.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "released_markers/workshop-restart-run.marker",
+      "size": 37,
+      "crc32": "6f6ed23d",
+      "sha256": "0e183256ff4ea83ad5a7e79adb5c5c1702ed64cb890a22938bc89a8487e067ed",
+      "git_blob": "2b5d069ee3e85b80eff3b5b64faf012b385489ed"
+    },
+    {
+      "path": "released_markers/whitelist.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/banned-ips.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/banned-players.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/fault-console.log",
+      "size": 60807,
+      "crc32": "ccad4199",
+      "sha256": "fe36a49bd28300d603ca1724e7177ec5cec5c925146e4d304f4b20d06ce5bafc",
+      "git_blob": "de0e1aa736f22a686867e3fef47a89a411c6529b"
+    },
+    {
+      "path": "staged_witness/fault-result.json",
+      "size": 4742,
+      "crc32": "32d99f98",
+      "sha256": "c1e884e869f47f6a8b2b6e4ce964aa2a9b2528497c594fee04a7ed5350695e25",
+      "git_blob": "e23fb2d185232db0f4f518ec772fb60c8f85b625"
+    },
+    {
+      "path": "staged_witness/fault.nbt",
+      "size": 62974,
+      "crc32": "6d0e0e3c",
+      "sha256": "e981bf7200846440f25db9c83a832de9533305d38655103f154c4ced94f13557",
+      "git_blob": "d126cd9e13fa847e6870c4ea8f1b2b5e86cdacb2"
+    },
+    {
+      "path": "staged_witness/fixture.nbt",
+      "size": 1488,
+      "crc32": "dd1d49c6",
+      "sha256": "cc46e45aca9f70a98856dc3bf925333014793a10f2d9fc7ee2bf710c573c93e1",
+      "git_blob": "1ad28f9ba742b1bb3a8bd7f7ef1f8fef1194c9a7"
+    },
+    {
+      "path": "staged_witness/gametest-results.xml",
+      "size": 257,
+      "crc32": "4d65a41c",
+      "sha256": "0c9da81b39e7bd764e608fe2cf8d98e340713b814f813154c510a5aa808962a9",
+      "git_blob": "59d708006758542cbb9a54f4cfaa162c391b1a2c"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/data/hunter_society.dat",
+      "size": 744515,
+      "crc32": "ce62a2dd",
+      "sha256": "7fb86feaff9e90e90b84a4514e97a8df82af3aa69f1b16a4aa0cef4b90e95b3d",
+      "git_blob": "1c05b4133d1f68206569b8e06365ed2f2508a753"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/data/huntersgates_countries.dat",
+      "size": 721,
+      "crc32": "a00890a3",
+      "sha256": "8101b8a443a453197eeb35b340d61bb58a3aa51ab53d6690a777503a295d75ff",
+      "git_blob": "044e0f77f1bf4aa22f7534725ccbd4f41c3bfbb9"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "size": 387,
+      "crc32": "5d899af0",
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/entities/r.1367.1367.mca",
+      "size": 9547,
+      "crc32": "82975ed3",
+      "sha256": "b81444cf3932ed5c35ffaed74241673c0eb431fa9ccbd38ce92498c3acbe5db5",
+      "git_blob": "e3481451a5e4cd92a6282e3b35af0d7a2153305b"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/level.dat",
+      "size": 6185,
+      "crc32": "b80f66d0",
+      "sha256": "e6c0dbf6e3d8a423ef67ae2680af781247031806a45f9a02f3f81717d488b8f1",
+      "git_blob": "fd536308f05fde26ec45a841d5f5af2025d17cd6"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/playerdata/e71a6bf8-591e-45d9-9954-1145e09dc2ac.dat",
+      "size": 3217,
+      "crc32": "ad3fc2e8",
+      "sha256": "0d9d5901295890cee65d7d8ab8e14657ee8d398b761997e7c1b16acdd3d09404",
+      "git_blob": "bcc58dc6a7b5e50c5b55fd2559eb5576060cfc91"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/region/r.1367.1367.mca",
+      "size": 341795,
+      "crc32": "fc0034cc",
+      "sha256": "3af18fe60d26343716dc8fa36d2b4eed4958a199d5061e4c7ed8699f4617e050",
+      "git_blob": "55b145afc3712784daa056af33199ae566e9e9d5"
+    },
+    {
+      "path": "staged_witness/ops.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/result.nbt",
+      "size": 62620,
+      "crc32": "f9fd6527",
+      "sha256": "ee9f4b7a8778f88289df000c3eb27a73d260e509e94feb7ea747ace29e50e40a",
+      "git_blob": "e26731be6c0ab58227a072ac9e5808fea49dda48"
+    },
+    {
+      "path": "staged_witness/resume-console.log",
+      "size": 64952,
+      "crc32": "14bc78e3",
+      "sha256": "6cb20145d08ea6a65b777e7f5f69ec11cc61913a3059d6e1ee5a60b1803be144",
+      "git_blob": "9359c7cecdb52bf30bb4761b06e77fc34d226af4"
+    },
+    {
+      "path": "staged_witness/resume-result.json",
+      "size": 4833,
+      "crc32": "eac2c033",
+      "sha256": "e80f60dc913049b6d2e53d278941f47fab849e6d84067a54d59a37493893b386",
+      "git_blob": "089cc46353441afb4322f672af11ff1807052f21"
+    },
+    {
+      "path": "staged_witness/startup-level.nbt",
+      "size": 6187,
+      "crc32": "bba82e02",
+      "sha256": "6968397b29828da56855f0de9ddeb14dda2997daa1037c50b5930d80ff1f7695",
+      "git_blob": "fbb646ae64afc39ee7e26c0e821199ee207ce76e"
+    },
+    {
+      "path": "staged_witness/whitelist.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/usercache.json",
+      "size": 2,
+      "crc32": "0d4cbb29",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/workshop-restart-run.marker",
+      "size": 37,
+      "crc32": "4bc1b6af",
+      "sha256": "9f3c50dc546de5035ff4bb1624326cb977e01af63edb8c138f5a187bd1d2660e",
+      "git_blob": "9c6a8a64331940e79c87a6b79e422c4c04b0099f"
+    },
+    {
+      "path": "verified-provider.json",
+      "size": 2395,
+      "crc32": "c01c5f4e",
+      "sha256": "b342868ce3185b218c0a46cf8ca26966937f32468b36d18946df3a0abdca0d5c",
+      "git_blob": "9c2aafc77d440e6efdb29ea5aa9f278c0e9c4acc"
+    }
+  ],
+  "all_crcs_verified": true
+}

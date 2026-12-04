@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "single_client_test_observation_candidate",
+  "status": "UNPUBLISHED_REVIEWED_DRAFT_NO_REF",
+  "parent_commit": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "parent_tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "size_bytes": 52527,
+        "sha256": "ebd1b353dd60bbc8875430a846e56dffe5dd52aab83ba5cce28097fc8afe9ee8",
+        "git_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650"
+      },
+      "after": {
+        "size_bytes": 57072,
+        "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff",
+        "git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+      }
+    }
+  ],
+  "patch": {
+    "size_bytes": 9013,
+    "sha256": "2ad4db424a44b642e11f289967fd0cc770160d7a5ee6b6cb2d43dd44246eadd1",
+    "git_blob": "9230192913b5c5e724f45d781478de7a64ba3882"
+  },
+  "composition": "Replace this single original 90d clientTest leaf on 29ce; retain all three actual rail admission/guide observer leaves from29ce and every other source/workflow leaf. Root owns the separately reviewed complete original journey wrapper and branch.",
+  "limits": "No production, timer, authority, geometry, click, teleport, request/preload or workflow edit in this candidate. No local Java/native execution."
+}

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "original_terminal_api_binding",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run": {
+    "id": 47242255457,
+    "head_sha": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "head_branch": "release/huntersgates-v0.6.0-alpha.2",
+    "path": ".github/workflows/powers.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-04T01:18:09Z",
+    "updated_at": "2026-12-04T05:02:27Z",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47242255457"
+  },
+  "commit": {
+    "sha": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    ]
+  },
+  "job": {
+    "id": 144786832413,
+    "name": "modern-smoke / native-modern",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47242255457,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Verify pinned complete native city and transport dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 6
+      },
+      {
+        "name": "Reject stale transport test holders when switching to the city-only runtime",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7
+      },
+      {
+        "name": "Verify optional Society absence with city and transport engines installed",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8
+      },
+      {
+        "name": "Restore the full test profile without inheriting absence-run outputs",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9
+      },
+      {
+        "name": "Preserve exact-source native acceptance records",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 21
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15810916701,
+    "name": "huntersgates-modern-native-6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "size_in_bytes": 32012,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15810916701",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15810916701/zip",
+    "expired": false,
+    "created_at": "2026-12-04T05:02:23Z",
+    "expires_at": "2026-12-18T05:02:22Z",
+    "updated_at": "2026-12-04T05:02:23Z",
+    "digest": "sha256:bbd3e7488999b6b493cb424eb579def73cf3dd9d69b751fc7dbd5b301f7a4a7b",
+    "workflow_run": {
+      "id": 47242255457,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "release/huntersgates-v0.6.0-alpha.2",
+      "head_sha": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d"
+    }
+  },
+  "recorded_utc": "2026-12-04 05:10:21 UTC"
+}

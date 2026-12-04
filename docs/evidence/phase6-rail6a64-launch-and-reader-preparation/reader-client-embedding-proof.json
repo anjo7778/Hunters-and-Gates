@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "static_v8_embedding_comparison",
+  "workflow": {
+    "size_bytes": 28450,
+    "sha256": "d52077e1f920c8dde8727d59afa6f5d2f283868c117a0c4f96d214eadf01845a",
+    "git_blob": "6da24cc6f4c797a1bb6624317077a91f54900f9b"
+  },
+  "python": {
+    "size_bytes": 21957,
+    "sha256": "da826643b4622d0c25437d39df801c70290cc9b734a74afcf5360ae362f6d42a",
+    "git_blob": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2"
+  },
+  "spec": {
+    "size_bytes": 548,
+    "sha256": "c594df15b47af06f784c6d1a7f3d7d604ddf32c53c1b212b9e34542cdbe9255f",
+    "git_blob": "ac0be9131a0e3aae9d9fa31767d0f3d57c458846"
+  },
+  "embedded_python_identity": {
+    "size_bytes": 21957,
+    "sha256": "da826643b4622d0c25437d39df801c70290cc9b734a74afcf5360ae362f6d42a",
+    "git_blob": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2"
+  },
+  "embedded_python_byte_equal": true,
+  "embedded_spec_semantically_exact": true,
+  "ready_false": true,
+  "all_actual_terminal_fields_null": true,
+  "no_workflow_dispatch": true,
+  "contents_read": true,
+  "actions_read": true,
+  "no_write_permissions": true,
+  "source_checkout_ref": "${{ fromJSON(env.TERMINAL_SPEC_JSON).source_commit }}",
+  "checkout_persist_credentials_false": true,
+  "source_checkout_depth": 1,
+  "executed_parser_or_runtime": false,
+  "scope": "Structural V8 byte/spec inspection only. No Python/YAML parser, workflow execution or native test.",
+  "final_delta": {
+    "old_workflow": {
+      "size_bytes": 28419,
+      "sha256": "faa146d1963be7736c534ae43b3b988f9d1c7d9cd6456efef7b7b37b93341767",
+      "git_blob": "929e5e14e446ca0d87616183c314b9067242449c"
+    },
+    "old_python": {
+      "size_bytes": 21926,
+      "sha256": "05154ff4882599f52e451eda0e10e716a33e2bec1a2373f4f5bbfc4111703aa3",
+      "git_blob": "9ecf08b8b34ea876086190d0f391de976fd3c722"
+    },
+    "added_bytes": 31,
+    "before": "            require(name and not relative.is_absolute() and \"..\" not in relative.parts",
+    "after": "            require(name and item.orig_filename == name and not relative.is_absolute() and \"..\" not in relative.parts",
+    "reverse_recovers_old_python": true,
+    "reverse_recovers_old_workflow": true,
+    "only_original_filename_equality_added": true
+  },
+  "reviewed_subprocess_commands": [
+    "git read-only source identity/status commands",
+    "sys.executable -B tools/verify_modern_journeys.py --evidence <originals> --expected-source <fixed original> --expected-seed 24 --expected-country-size 1024"
+  ]
+}

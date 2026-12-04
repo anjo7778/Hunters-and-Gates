@@ -1,0 +1,90 @@
+{
+  "artifact": {
+    "id": 15816751124,
+    "name": "huntersgates-rendered-cities-cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "size_in_bytes": 2223620,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15816751124",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15816751124/zip",
+    "expired": false,
+    "created_at": "2026-12-04T06:42:32Z",
+    "expires_at": "2026-12-11T06:42:31Z",
+    "updated_at": "2026-12-04T06:42:32Z",
+    "digest": "sha256:b1952551935d0d403add36d0bca261554efcd3554811e21755c1a0e6c16707ad",
+    "workflow_run": {
+      "id": 47274969211,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+    }
+  },
+  "archive_bytes_independently_verified": 2223620,
+  "archive_sha256_independently_verified": "b1952551935d0d403add36d0bca261554efcd3554811e21755c1a0e6c16707ad",
+  "all_members_read_crc_verified": true,
+  "expanded_bytes": 8349944,
+  "members": [
+    {
+      "member": "capital_skyline.png",
+      "bytes": 539320,
+      "crc32": "17bb7987",
+      "sha256": "a5ae7ea901c1bc47fac7c840b65969bb033fa58bee5993b78f416163e615da86",
+      "git_blob": "0a3837c855c59aefdcf90dd896b900211b93ba0e"
+    },
+    {
+      "member": "city_rejoined.png",
+      "bytes": 564974,
+      "crc32": "da4a995b",
+      "sha256": "05728d4d3f2c16757db5cd887decb98ce2d3545dd23613658f3acff30f0d221f",
+      "git_blob": "87b1c7b43f1f9f5ed35f2e0d83264a86bdfaac98"
+    },
+    {
+      "member": "cities_creation.png",
+      "bytes": 72828,
+      "crc32": "0047e67e",
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa",
+      "git_blob": "6d1887e8fe6228b7734888da26eab5f18321adc3"
+    },
+    {
+      "member": "diagnostic-latest.log.txt",
+      "bytes": 262054,
+      "crc32": "af9044b7",
+      "sha256": "7f5be69413ba0edc3f05cba011d98fbc1886bfad1c9bf9fbb181e2e3fa2db9cb",
+      "git_blob": "f4a29f4ca236c668665ca38eed0d3143d71403a8"
+    },
+    {
+      "member": "regional_skyline.png",
+      "bytes": 454297,
+      "crc32": "97d95e27",
+      "sha256": "d83eb6dd86e0c9dd5d2f1bc5717cc803c06762d6a90e7a6543365afdb1f78957",
+      "git_blob": "4767ab94bf71e80026b999f00e027c8f7afeca41"
+    },
+    {
+      "member": "native-city-tests.xml",
+      "bytes": 125513,
+      "crc32": "9a3c292d",
+      "sha256": "f2b3a6da6af95cbce94b692a19d46f1767bb9a97447f55d866b35e31a41896bc",
+      "git_blob": "85b6c2eb407e2ec6606e5ab0f60cdef0ee5ba988"
+    },
+    {
+      "member": "result.json",
+      "bytes": 5680988,
+      "crc32": "7abccbf9",
+      "sha256": "ac3f4b5d710aecc0bf83d3410f38d0d84a05eb619976cc70b79cac68c4c75fb7",
+      "git_blob": "2b9935e7137e26299f92fa41fa063a53ae8a621d"
+    },
+    {
+      "member": "roads_status.png",
+      "bytes": 516827,
+      "crc32": "54782632",
+      "sha256": "7ec67d00f9e333d871f468e05506404d08a70e9f870597dd3d02a5d61d3075f1",
+      "git_blob": "f7a7162df6fabb418ea683c0a6051130bb745b89"
+    },
+    {
+      "member": "terrain-calibration.json",
+      "bytes": 133143,
+      "crc32": "e43bc390",
+      "sha256": "95bd6e964fc65d79424809c7d73f7fed3ea62d0dc8e838ac131a3434e12eef09",
+      "git_blob": "a9b27a76461749ee760c53c903a02fa8ebbd2b11"
+    }
+  ]
+}

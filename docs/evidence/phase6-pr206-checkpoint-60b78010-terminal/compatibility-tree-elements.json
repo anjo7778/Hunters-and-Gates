@@ -1,0 +1,86 @@
+[
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "368e6ebea8eb50a58fa4f15863d4a8ab3adffc97"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "46a0e038664f66edc0f0053551d885a923271b4d"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/artifact-list.tool.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2d7c5c06020b34c47c8f815ddb0c85ffe89f1ea4"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/job.original.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a058a9045d9697c4239df3339bcd7c447c7938b6"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "449bf119d2184f853ce3f7fff256133513208796"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/originals/installer.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "35bbb07d44b970aaa5b1b32d5c777c3a600bed6f"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/originals/junit.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8f613fd43d2e3c58f1d2c3253497c61550a434a9"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/originals/logs/debug.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "91ba5dced82cf27ede8eae27b4fbe68405f3f5e2"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/originals/logs/latest.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "36a38d12f249d3c199072b694886cea29c8a3c71"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/originals/result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "99e54531921a49f4e0a4ed91c17ac6ee14a4c5c4"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/originals/server-console.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "51486a7be3cc43ac86098618af4b90f8b3b20f3b"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/receipt.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e244a347bc7032b35f968f375caaa583d9bf132f"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/terminal-jobs.tool.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7796d38774bc7196f26017714508905a48d1b0cb"
+  },
+  {
+    "path": "docs/evidence/phase6-compatibility-60b78010/terminal-run.api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d0a47ca598362426cf203b05ee07956ed106fe0c"
+  }
+]

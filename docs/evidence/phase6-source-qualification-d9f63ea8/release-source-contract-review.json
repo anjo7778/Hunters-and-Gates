@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "kind": "Independent read-only source-contract review of a proposed ordinary release-branch empty commit",
+  "plan_status": "Proposed only; no commit/ref/workflow/event mutation or native execution performed by this reviewer",
+  "qualified_main": {
+    "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "node_id": "C_kwDOWB8r6NoAKDg2YmZiNjgzODA2NWNjNTcwM2NmNWZiOTg5ZDFiYzcwYjc2ZTdjMTU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-04T00:59:37Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-04T00:59:37Z"
+    },
+    "tree": {
+      "sha": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/6c37101c5bfc0e960ba60a69738298e091f5aa47"
+    },
+    "message": "Merge Phase 6 final source acceptance (#190)\n\nMerge the exact combined source after all 21 required execution leaves passed. Preserve the original failed Linux preflight and its one unchanged successful repeat. Publication of 0.6.0-alpha.2 and separate released-pack activation remain required.",
+    "parents": [
+      {
+        "sha": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee"
+      },
+      {
+        "sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEhB5CRC1aQ7uu5UhlAAA3S0QAGbzdKnRNEEd+3JVDiumWZ0V\nQ/gOhow3WNpB+pdqoFlNC8IEmBKAk/j6Bs0MNXcGWBjukAI2OZnZRCjV3VQ9C2cd\nyt+aPh7prnnu9Un4S5VF3c5WOrTnQ8ls+TbYo2MC7Jq1sUj1bAEMGkA0AAR0lr7x\nJMsHsPgEipfrisehbP9Vl6Go+VkTD1bi8Z7J2szaTVqKVgCh5O/tG/KeXd+GSiVc\nFaWgHXUR/6ITRUjYFbu+hV5NoHrhfXp4y2TnSIcg9nThwEN/1Z4VlZs+N9U0oyii\nxWFtciaAdmGE+ygq2qnud/y99G9VlaaJaoAtFX2MxvQ/LY2S4qOXQbL+HqZuXIRs\n51rqO1i96yrdS7jXlb/Dk1GicdLZIGYZWCyM9+a2bIwYHXoLtCjyiOAotNhSSgdC\nAI2RsTL7EY/6EBwwZXIyPXcdmwDWFpsF0AYpQPfD99TO8YTrccP8xbmN3xyBm6HU\nyqUng6Jm5+nOwLA3sfBxcyUSW8BWgKvhKnZjWNaths8KQ5QG4HF6MHzRRd/HpfLj\nOYoHlAqTA//xJPOvInDIe9wKTOi7M9tdrI7wHyTJnTRODUw1f6IsPgER07HdTCQt\nh7icMU/Vyhp5BIdLHhLKCd9uikCbD43U67oOZbaECoA6S/qQodlqXpEFFkqclYRi\nCrEqYJkFMGYwgxMNfl3S\n=1Ol0\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 6c37101c5bfc0e960ba60a69738298e091f5aa47\nparent d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee\nparent d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36\nauthor Jonatan <58578469+anjo7778@users.noreply.github.com> 1796345977 -0500\ncommitter GitHub <noreply@github.com> 1796345977 -0500\n\nMerge Phase 6 final source acceptance (#190)\n\nMerge the exact combined source after all 21 required execution leaves passed. Preserve the original failed Linux preflight and its one unchanged successful repeat. Publication of 0.6.0-alpha.2 and separate released-pack activation remain required.",
+      "verified_at": "2026-12-04T00:59:37Z"
+    }
+  },
+  "preparation": {
+    "sha": "800057b123c03a28e0cff820d4c59fc52da4acdc",
+    "node_id": "C_kwDOWB8r6NoAKDgwMDA1N2IxMjNjMDNhMjhlMGNmZjgyMGQ0YzU5ZmM1MmRhNGFjZGM",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/800057b123c03a28e0cff820d4c59fc52da4acdc",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/800057b123c03a28e0cff820d4c59fc52da4acdc",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-03T22:41:38Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-03T22:41:38Z"
+    },
+    "tree": {
+      "sha": "566f4a02879e13060ec515b4386d8f937527d673",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/566f4a02879e13060ec515b4386d8f937527d673"
+    },
+    "message": "Reconcile incomplete Phase 6 activation preparation with active alpha.1\n\nRetain the exact main c5a29912 definitions and published alpha.1 pin while preserving all ten CurseForge records, six overrides and reviewed delivery helper hashes. Keep the alpha.2 preparation deliberately incomplete until its actual published JAR is available; no live pack activation or release acceptance is claimed.",
+    "parents": [
+      {
+        "sha": "4809ae39e9b6a9d8835d8b7fbc6500a818ee91e4",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/4809ae39e9b6a9d8835d8b7fbc6500a818ee91e4",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/4809ae39e9b6a9d8835d8b7fbc6500a818ee91e4"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "reviewed_canonical_sources": {
+    "source": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "files": [
+      {
+        "path": "tools/publish_power_release.py",
+        "bytes": 36598,
+        "sha256": "9667efc609f9d7face54287c080cc3458a28b59c4c0b9fd148b2d91a7f57b49c",
+        "git_blob": "593ef578c0d444dbd994600b6351d3a2efffde76"
+      },
+      {
+        "path": ".github/workflows/powers.yml",
+        "bytes": 12714,
+        "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      },
+      {
+        "path": ".github/workflows/client.yml",
+        "bytes": 4561,
+        "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+        "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+      },
+      {
+        "path": ".github/workflows/city-client.yml",
+        "bytes": 7185,
+        "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9",
+        "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+      },
+      {
+        "path": ".github/workflows/modern-world.yml",
+        "bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      {
+        "path": ".github/workflows/wukong-staff-port.yml",
+        "bytes": 7715,
+        "sha256": "461937b66b1dac0780e3efd754816191bc8d9625cdb5837ee1791565d18b12e8",
+        "git_blob": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+      },
+      {
+        "path": "addon/gradle.properties",
+        "bytes": 252,
+        "sha256": "3ccbfd30aadf46abe15a4c15209085be647192982d04b99082aaaee23173d526",
+        "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397"
+      }
+    ]
+  },
+  "proposed_symbolic_commit": {
+    "label": "C (no SHA allocated or invented)",
+    "sole_parent": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "ref": "refs/heads/release/huntersgates-v0.6.0-alpha.2",
+    "requires_actual_ordinary_fast_forward_push": true
+  },
+  "publisher_contract": {
+    "main_source_identity": "publish_verified compares source.tree == current main.tree; exact main SHA == release source SHA is not required.",
+    "exact_source_requirements": [
+      "publish_context requires actual GITHUB_ACTIONS=true, push event, exact repository, exact versioned release ref, and GITHUB_SHA == source_sha.",
+      "verified_results requires test receipt commit == source_sha and complete zero-failure/zero-skip unit/native suites; native family evidence is also exact-source bound.",
+      "package refuses stale nonempty output; verify_bundle rechecks exact source, version, JAR bytes, expected same-build SHA256/size, checksums and native provider companion.",
+      "publish-prerelease downloads the same successful build's exact artifact ID, using its SHA256 and size outputs, and runs only after all reusable required jobs succeed.",
+      "Existing direct tag, matching draft target and newly created tag/release target must name source C exactly; published versions or foreign tags are never overwritten."
+    ],
+    "fresh_release_leaves": [
+      "build-and-test",
+      "client-smoke / rendered-client",
+      "city-smoke / rendered-cities",
+      "city-smoke / independent-city-orders (3)",
+      "city-smoke / independent-city-orders (23)",
+      "city-smoke / city-disabled-order-control",
+      "modern-smoke / native-modern",
+      "modern-smoke / rendered-journeys",
+      "modern-smoke / rendered-coastal-ferry",
+      "modern-smoke / independent-modern-orders (24)",
+      "modern-smoke / independent-modern-orders (29)",
+      "native-staff / native-staff-candidate"
+    ],
+    "trigger": "Push branch filters include release/huntersgates-v*. Push has no changed-path filter. Release concurrency keeps cancel-in-progress false. No workflow_dispatch publication is permitted.",
+    "consequence": "A genuine source C with exactly the qualified tree can be published after its own unchanged release graph passes while main remains at another commit with the same complete tree. Existing d9/3726 receipts cannot be relabeled or substituted for C."
+  },
+  "offline_finalizer": {
+    "path": "finalize_activation.py",
+    "git_blob": "7ad915d9e384c59e12f93d8024312af5f74a9272",
+    "bytes": 8251,
+    "sha256": "33197aa1ffb5ece8245f7a2ba5ddd9a67f6fa1981e9ae0368f9e1f8f8a9c0a1c",
+    "requirements": [
+      "Exact original active manifest/lock/override baseline bytes and delivery helper bytes must match preparation.",
+      "Reviewed base must contain mod_version=0.6.0-alpha.2; its actual HEAD must be a full commit SHA.",
+      "Actual published JAR bytes must match independently supplied release size/SHA256 and required first-party metadata.",
+      "All original ten CurseForge records and six override files remain intact; prepared dependencies and sixteen final archives are checked.",
+      "The caller must verify actual publication provenance before invocation; the helper has no network or source-main-vs-release-SHA comparison."
+    ],
+    "interpretation": "The helper's publication-provenance obligation is real, but it does not itself impose exact main SHA == release source SHA. It records the supplied reviewed base checkout's actual commit."
+  },
+  "prepared_unlaunched_hosted_caller": {
+    "path": ".github/workflows/phase6-alpha2-finalize-diagnostic.yml",
+    "git_blob": "d0d47282c911442bea07245c8424c11d07202688",
+    "bytes": 26353,
+    "sha256": "84428844746509c5867979ac9d53619b4a1a5836366fd77882574d09785ddf18",
+    "exact_boundary": "The diagnostic's sole parent must equal live main, the direct alpha.2 release tag commit and release.target_commitish. These identities and public assets are rechecked after finalization.",
+    "concrete_consequence": "If the release tag/target is C while main remains86b, this unchanged caller rejects before finalization. Tree equality is not accepted at this caller boundary.",
+    "scope": "This is the already reviewed but unlaunched hosted caller. It is distinct from the offline helper's own guards; no caller/guard change or alternative provenance route is executed or approved by this receipt."
+  },
+  "conclusion": "No publisher/source-tree contract blocker to the proposed genuine empty release-branch push with fresh source-C gates. The prepared activation caller requires an explicit later exact main/tag/target identity decision; it cannot silently treat equal trees as equal commits.",
+  "limitations": [
+    "Static review does not prove that a new push event will register; root/CI own the connector identity and registration investigation.",
+    "No test result, native receipt, event, workflow permission or publisher condition was altered or simulated.",
+    "No mutation of main/release refs or prepared activation workflow occurred."
+  ]
+}

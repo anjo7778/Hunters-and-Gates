@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "decoded_api_metadata",
+  "artifact": {
+    "id": 15791879354,
+    "name": "wukong-native-staff-diagnostics",
+    "size_in_bytes": 6828489,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15791879354",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15791879354/zip",
+    "expired": false,
+    "created_at": "2026-12-04T01:25:13Z",
+    "expires_at": "2026-12-11T01:25:11Z",
+    "updated_at": "2026-12-04T01:25:13Z",
+    "digest": "sha256:cfbcbb98cf060ca9b8fa82382868c8620d84afc65285d063b124c6980b351696",
+    "workflow_run": {
+      "id": 47241328903,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "release/huntersgates-v0.6.0-alpha.2",
+      "head_sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    }
+  },
+  "job": {
+    "id": 144733225300,
+    "name": "native-staff / native-staff-candidate",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47241328903,
+    "logs_url": null,
+    "steps": null
+  },
+  "scope": "native staff component of a release graph; full publication not established"
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3dce1c092bc3bc1b035385d14eefd298098f0763"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/allocation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a81278129fa62139a45c74669c7d58022428617a"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0daeacc86989bb12989bf471c9ca9717e8c96383"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/checkout.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1214fd355b05feb5efbfeb568d4b97a91868801a"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/controller-timing.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "271a857415ce31ed42cf10b1a59a9e130e66c191"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/diagnostic-latest.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9fef22892c31417493f4efa8ebe112e278d86a17"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/hosted-job.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "11409174337ce21cd8603216ffeb30179fe860fc"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/independent-client-protocol-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "74f881471cc980aabacd91c6a13e72ef252714fc"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/independent-failure-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cbe2474f5605e073739f38fc91e9a5057f15da84"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a18d27e43cadcfbbbebef8761d12c9747aa5eaeb"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/inspect_original_protocol.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "078def59a265475f166c8698fc95f292c64b8f4c"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/interpretation-boundaries.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6c3d2c8b63fba46375d2c2aaf6caa6c5cb406f23"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/lossless-originals.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7a102034b20aaf1db92372aa3ec015d3934f4684"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/original-excerpt-index.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d6cc1553c3d52e9c683913491737ea6a898f6509"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/protocol-analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ae743f52de5cabce2e6ddc3416b2de3e23b5477b"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/protocol-trace.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fbb87547a54ba290dbd2a1dd41300dec04ba07c6"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/result.original.json.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "edfaa1aa9b3f27c1dd09848afb8b98d844c58f73"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/runtime-failure.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6a0e24f26101b3fa4dd9f0893f3a046cbe0da358"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fa1adb08a7dd7dd1dadb4daa5716f3c34690e9e5"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/strict-failure.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d2b58d3966e4f71392232798e9b39c7fc80de517"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/terminal-artifact-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2e0f505eee5955b361f441c9668ad9ea0d3e0a8e"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/terminal-jobs-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a1212d10ee1a6ca2b3d2cc97c20f166b95e1d7a0"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/terminal-run-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "63272b2a1209aac694b013c03ac91090c31a861f"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-protocol-0f659e43-failure/bundle-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ef0bb8d6fcedbac3ad520f90e98cc4499613620b"
+  }
+]

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "final_rail_admission_and_guide_observation_handoff",
+  "status": "all listed source/evidence blobs actually uploaded; no refs or native run by author",
+  "base_source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "base_tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "source_mapping": {
+    "bytes": 964,
+    "sha256": "e17a3123e979a91967c51ece117535d285760e479c997b2d5bebb13f2f3a83d8",
+    "git_blob": "8f21ce3d6c5b6eb9575a95d22d06e89f79dd5703"
+  },
+  "source_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+      "bytes": 116878,
+      "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72436487192a08f1359043fcc698c80a9c5258bf",
+      "bytes": 11429,
+      "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9",
+      "bytes": 27139,
+      "sha256": "8b405f526e1db0d5b3a356f32a39dec75d0be26dd1dafa0902460c001fabbdeb"
+    }
+  ],
+  "patch": {
+    "bytes": 31275,
+    "sha256": "9e87777fa534c3fb61836eb1dd254e037991c5fdb65f81396f0d8ae32c7e0582",
+    "git_blob": "a5ba5eeca5e95495a9d4261b1871a970b4220478"
+  },
+  "source_manifest": {
+    "bytes": 2007,
+    "sha256": "af24888e7446430949dbc40190a6e2ff21a811e846b7cf7729725c774de9c24e",
+    "git_blob": "e9c6ca0e1fe9ba947d3eea4cfb1d5c5164a2f432"
+  },
+  "author_controls": {
+    "bytes": 10556,
+    "sha256": "cb1be3135609c87b1ddcdbe72237babef39e05b257e2fa32ab6b8bc9b0b3b8ca",
+    "git_blob": "d7f63f3538c019be2da6c8736f36a522623cc710"
+  },
+  "readme": {
+    "bytes": 6498,
+    "sha256": "a65a97ed66781c324fe2eca2c1e2322bad50f5e758d2eba5774493cc04d39aad",
+    "git_blob": "56ef09243ceab38612f93ec8ab85c6d4050f00aa"
+  },
+  "author_review": {
+    "bytes": 8599,
+    "sha256": "2c7ab5f0d3ff35002856423079a537b4a5fc10e200bec6dcac98d77d6aeedb45",
+    "git_blob": "cf1bef46ab4b61de65ac463af8b024da5e134e88"
+  },
+  "evidence_prefix": "docs/evidence/phase6-rail-admission-guide-observation-0f659e43",
+  "evidence_mapping": {
+    "bytes": 5562,
+    "sha256": "066d5e30730ff9edaf8a17c5f72ec5b20816b14fd03615f1fb2784631ad26b54",
+    "git_blob": "f0b3d143053da8494872271cf6457335531ba504"
+  },
+  "evidence_files": 18,
+  "evidence_bytes": 159973,
+  "final_peer_reviews": {
+    "client": "4a984e8ea0bf096cc47ce2c516421398191769e8",
+    "ci": "b55ba864103f13a992e3929bbfca9a3cc1df7d80",
+    "root": "4fcb619d53c122721c8a0c066ac024bffa7cb99a"
+  },
+  "source_delta": "3 clientTest files only: actual-return operand capture in existing allowPacket observer and finite held-value guide snapshots, including separately retained latest nonnull body. No production/controller decisions/timers/authority/native behavior changed.",
+  "actual_verification": "13-hunk exact forward/reverse; whole original controller reconstructed;18 exact compiled call targets/receivers/arguments; original protocol methods byte-identical; bounded Python controls111615 and114092 bytes under131072. No Java/Mixin/native execution.",
+  "retention_scope": "Original16/80 protocol ring unchanged. Guide latest3 contexts retain first2/last6 transitions, latest row, separately latest nonnull-body row with its own phase/time, first and most recent actual returned plan each first32 nodes, and16 fixed invalidation counters. Combined128KiB cap unchanged. Uncaptured operands and omitted path facts stay unknown.",
+  "root_owned_next_step": "Root may compose on soleparent0f with exact f797 full-job wrapper and preserved original failure evidence, verify complete tree/parents, then launch. No requested acceptance, authority, time or geometry waiver.",
+  "all_created_blob_hashes_returned_exact": true
+}

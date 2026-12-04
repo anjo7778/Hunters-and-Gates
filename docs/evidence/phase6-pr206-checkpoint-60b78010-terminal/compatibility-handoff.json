@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "kind": "compatibility_original_evidence_handoff",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/README.md",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/README.md",
+      "bytes": 299,
+      "git_blob": "368e6ebea8eb50a58fa4f15863d4a8ab3adffc97",
+      "sha256": "dfde63b13d0f718060e5009a47b93fb5a9bfecc02fafef2c7893f8dc5c239764",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/archive-member-manifest.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/archive-member-manifest.json",
+      "bytes": 1701,
+      "git_blob": "46a0e038664f66edc0f0053551d885a923271b4d",
+      "sha256": "7b4f03cf31be334ebb790dcd49885aa0ec5dcf901cd9404ffa4a824af988b7d7",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/artifact-list.tool.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/artifact-list.tool.json",
+      "bytes": 889,
+      "git_blob": "2d7c5c06020b34c47c8f815ddb0c85ffe89f1ea4",
+      "sha256": "570ac9cc31d05d7d3178fa91c9bebce99b43002a625e8908aff12bd7551cf699",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/job.original.log.txt",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/job.original.log.txt",
+      "bytes": 206292,
+      "git_blob": "a058a9045d9697c4239df3339bcd7c447c7938b6",
+      "sha256": "e13f6519e1e1a0fb88b86530140fd312cf3fd675cf7f30b0decf8a5c4ba22304",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/original.zip",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/original.zip",
+      "bytes": 122939,
+      "git_blob": "449bf119d2184f853ce3f7fff256133513208796",
+      "sha256": "a66d06d1fe2dc0eedbc553dc52629992be3a3cc70e8884c5078acdfb9eaa58bd",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/originals/installer.log",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/originals/installer.log",
+      "bytes": 481246,
+      "git_blob": "35bbb07d44b970aaa5b1b32d5c777c3a600bed6f",
+      "sha256": "f92555cc11ca080a8ab55959c908d85e3c66e4e71001b29454a9268f1603efee",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/originals/junit.xml",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/originals/junit.xml",
+      "bytes": 138,
+      "git_blob": "8f613fd43d2e3c58f1d2c3253497c61550a434a9",
+      "sha256": "4fd257b21ea2b42a5591d5efcc450fd0fc0161633d66954a90899329e35cd9c4",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/originals/logs/debug.log",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/originals/logs/debug.log",
+      "bytes": 598298,
+      "git_blob": "91ba5dced82cf27ede8eae27b4fbe68405f3f5e2",
+      "sha256": "d69d74da560ba94e310164595163d9f1ff75d655e9cccf8bb3ad5730a6524498",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/originals/logs/latest.log",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/originals/logs/latest.log",
+      "bytes": 72340,
+      "git_blob": "36a38d12f249d3c199072b694886cea29c8a3c71",
+      "sha256": "b17100123cd3e198baecafc2fda0bd977a8f4f56fcaedcd7b37c3fcc954a3d0f",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/originals/result.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/originals/result.json",
+      "bytes": 2751,
+      "git_blob": "99e54531921a49f4e0a4ed91c17ac6ee14a4c5c4",
+      "sha256": "f10a603207734da03e5d09311c4e9429af0bdae9a1be029c4cbe9a07e9946883",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/originals/server-console.log",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/originals/server-console.log",
+      "bytes": 64712,
+      "git_blob": "51486a7be3cc43ac86098618af4b90f8b3b20f3b",
+      "sha256": "e433f830130b0ebc76438d0c199fe4bbe9324a19da61bbbaaf397d3831419be2",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/receipt.derived.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/receipt.derived.json",
+      "bytes": 1371,
+      "git_blob": "e244a347bc7032b35f968f375caaa583d9bf132f",
+      "sha256": "b80a36361a7eba01bf269d65ef2e68ba954574d1dae324b886f21ebf567fe3ca",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/terminal-jobs.tool.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/terminal-jobs.tool.json",
+      "bytes": 2776,
+      "git_blob": "7796d38774bc7196f26017714508905a48d1b0cb",
+      "sha256": "f2ec8fa233baeeffab67a96d09d8e2b1599db0468f3805e96810425bdeca8a97",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-compatibility-60b78010/terminal-run.api.json",
+      "local_path": "/dev/shm/phase6-source60b-aux/compatibility/terminal-run.api.json",
+      "bytes": 13703,
+      "git_blob": "d0a47ca598362426cf203b05ee07956ed106fe0c",
+      "sha256": "61ba82d796c00bcab1a1383e9bbf21cb37cb77a21cf64ed3aa1a5357497c9e12",
+      "actually_uploaded": true
+    }
+  ],
+  "total_bytes": 1569455,
+  "tree_elements_blob": "1fc533f9a689eff297e13debb7e36bab72f189d0",
+  "scope": "Actual current workflow and server startup/tick/save/shutdown using the still-published alpha.1 pack. Not the future16-archive/schema3 alpha.2 pack or client gameplay acceptance."
+}

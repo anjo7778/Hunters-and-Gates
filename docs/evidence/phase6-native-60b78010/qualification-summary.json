@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "kind": "derived_source_specific_qualification",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "executed_merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "scope": "Six assigned current-source leaves only. No publication, activation or complete 21-leaf result is asserted.",
+  "lanes": {
+    "core": {
+      "artifact_id": 15823683933,
+      "artifact_run": 47300429954,
+      "artifact_name": "huntersgates-test-results-d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+      "zip": {
+        "bytes": 3017945,
+        "sha256": "80993264ed5e60b8c5108ebeb23a02f4589d3a30c4d386cd6ec0d9771f9fd55a",
+        "computed_git_blob": "964b8606f3c3b2a0614ffef2653e6778e06a4561"
+      },
+      "all_member_crcs_verified": true,
+      "member_count": 262,
+      "executed_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+      "source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "archive_in_bundle": true,
+      "unit_test_records": 951,
+      "native_xml": {
+        "gametest-without-society/gametest-results.xml": {
+          "records": 595,
+          "unique_class_name_pairs": 586
+        },
+        "gametest-world/gametest-results.xml": {
+          "records": 1011,
+          "unique_class_name_pairs": 1002
+        },
+        "god-acquisition/native.xml": {
+          "records": 1,
+          "unique_class_name_pairs": 1
+        },
+        "npc-aegis-acquisition/native.xml": {
+          "records": 1,
+          "unique_class_name_pairs": 1
+        }
+      },
+      "all_xml_failure_error_skip_nodes": 0,
+      "full_job_log_retrieval": {
+        "attempts": 1,
+        "status": "Transport closed",
+        "response": "original-log-tool-response.json",
+        "retried": false
+      },
+      "acquisition": {
+        "god": {
+          "strict_replay": "pass",
+          "all_declared_source_files_verified": 2933,
+          "local_workspace_compiled_bytes_verified": false,
+          "original_hosted_workspace_bytes_verified": true,
+          "original_source_manifest_zip_member": "god-acquisition/source-manifest.json"
+        },
+        "npc": {
+          "strict_replay": "pass",
+          "all_declared_source_files_verified": 2934,
+          "local_workspace_compiled_bytes_verified": false,
+          "original_hosted_workspace_bytes_verified": true,
+          "original_source_manifest_zip_member": "npc-aegis-acquisition/source-manifest.json"
+        }
+      },
+      "npc_actual_coverage": {
+        "native_elapsed_ticks": 2792,
+        "core_pickup_elapsed_ticks": 2467,
+        "native_npc_attacks": 98,
+        "native_npc_damage_hits": 91,
+        "npc_melee_geometry_unavailable_observations": 0,
+        "npc_melee_geometry_recoveries": 0,
+        "npc_altar_geometry_unavailable_observations": 0,
+        "npc_altar_geometry_recoveries": 0,
+        "native_return_injured": true,
+        "native_return_injury_days": 3,
+        "native_return_recovery_cycles": 3,
+        "native_recovery_cycle_before": 1,
+        "native_recovery_cycle_after": 4,
+        "original_frame_held_until_recovery": true
+      },
+      "collection_observation": {
+        "trigger": "fixture_core_lot_present",
+        "native_tick_calls": 1,
+        "observed_collection_returns": 1,
+        "observed_collection_true_returns": 1,
+        "same_uuid_other_body_calls": 0,
+        "uncaptured_calls": 0,
+        "observation_errors": 0,
+        "identifiers_scrubbed_by_original_collector": true,
+        "first256_scope": true,
+        "tick.loaded_body_same_object": true,
+        "tick.commerce_same_as_fixture": true,
+        "collect.drop_same_object": true,
+        "collect.returned": true,
+        "actual_lot_after": true,
+        "fixture_lot_after": true
+      }
+    },
+    "preflight-linux": {
+      "artifact_id": 15822704953,
+      "artifact_run": 47300429840,
+      "artifact_name": "phase6-workshop-diagnostic-60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "zip": {
+        "bytes": 2593587,
+        "sha256": "d5fb463d1a34a70b8326e41bde9a05c3d0f62eaa87572ad5095a54639c77af62",
+        "computed_git_blob": "05c8c1e4a3c46751a40aebc63513835c5d1aacbe"
+      },
+      "all_member_crcs_verified": true,
+      "member_count": 25,
+      "executed_source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "archive_in_bundle": true,
+      "full_job_log_retrieval": {
+        "attempts": 1,
+        "status": "retrieved",
+        "line_endings_preserved": true
+      },
+      "acquisition": {
+        "god": {
+          "strict_replay": "pass",
+          "all_declared_source_files_verified": 2967,
+          "local_workspace_compiled_bytes_verified": false,
+          "original_hosted_workspace_bytes_verified": true,
+          "original_source_manifest_zip_member": "god-acquisition/source-manifest.json"
+        },
+        "npc": {
+          "strict_replay": "pass",
+          "all_declared_source_files_verified": 2968,
+          "local_workspace_compiled_bytes_verified": false,
+          "original_hosted_workspace_bytes_verified": true,
+          "original_source_manifest_zip_member": "npc-aegis-acquisition/source-manifest.json"
+        }
+      },
+      "npc_actual_coverage": {
+        "native_elapsed_ticks": 3035,
+        "core_pickup_elapsed_ticks": 2723,
+        "native_npc_attacks": 113,
+        "native_npc_damage_hits": 95,
+        "npc_melee_geometry_unavailable_observations": 0,
+        "npc_melee_geometry_recoveries": 0,
+        "npc_altar_geometry_unavailable_observations": 0,
+        "npc_altar_geometry_recoveries": 0,
+        "native_return_injured": false,
+        "native_return_injury_days": 0,
+        "native_return_recovery_cycles": 0,
+        "native_recovery_cycle_before": 1,
+        "native_recovery_cycle_after": 1,
+        "original_frame_held_until_recovery": true
+      },
+      "collection_observation": {
+        "trigger": "fixture_core_lot_present",
+        "native_tick_calls": 1,
+        "observed_collection_returns": 1,
+        "observed_collection_true_returns": 1,
+        "same_uuid_other_body_calls": 0,
+        "uncaptured_calls": 0,
+        "observation_errors": 0,
+        "identifiers_scrubbed_by_original_collector": true,
+        "first256_scope": true,
+        "tick.loaded_body_same_object": true,
+        "tick.commerce_same_as_fixture": true,
+        "collect.drop_same_object": true,
+        "collect.returned": true,
+        "actual_lot_after": true,
+        "fixture_lot_after": true
+      }
+    },
+    "preflight-windows": {
+      "artifact_id": 15825020450,
+      "artifact_run": 47300429840,
+      "artifact_name": "phase6-workshop-windows-60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "zip": {
+        "bytes": 2307893,
+        "sha256": "2f2fe04e21680ac410a9e9ab6c0f5159664d5a1dfb616fc9715826457ffdadaf",
+        "computed_git_blob": "632ff190d5ca9519c300e4bf3a5a6b7dd4887f45"
+      },
+      "all_member_crcs_verified": true,
+      "member_count": 17,
+      "executed_source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "archive_in_bundle": true,
+      "full_job_log_retrieval": {
+        "attempts": 1,
+        "status": "retrieved",
+        "line_endings_preserved": true
+      },
+      "acquisition": {
+        "npc": {
+          "strict_replay": "pass",
+          "all_declared_source_files_verified": 2968,
+          "local_workspace_compiled_bytes_verified": false,
+          "original_hosted_workspace_bytes_verified": true,
+          "original_source_manifest_zip_member": "npc-aegis-acquisition/source-manifest.json"
+        }
+      },
+      "npc_actual_coverage": {
+        "native_elapsed_ticks": 3233,
+        "core_pickup_elapsed_ticks": 2923,
+        "native_npc_attacks": 121,
+        "native_npc_damage_hits": 100,
+        "npc_melee_geometry_unavailable_observations": 0,
+        "npc_melee_geometry_recoveries": 0,
+        "npc_altar_geometry_unavailable_observations": 0,
+        "npc_altar_geometry_recoveries": 0,
+        "native_return_injured": false,
+        "native_return_injury_days": 0,
+        "native_return_recovery_cycles": 0,
+        "native_recovery_cycle_before": 1,
+        "native_recovery_cycle_after": 1,
+        "original_frame_held_until_recovery": true
+      },
+      "collection_observation": {
+        "trigger": "fixture_core_lot_present",
+        "native_tick_calls": 1,
+        "observed_collection_returns": 1,
+        "observed_collection_true_returns": 1,
+        "same_uuid_other_body_calls": 0,
+        "uncaptured_calls": 0,
+        "observation_errors": 0,
+        "identifiers_scrubbed_by_original_collector": true,
+        "first256_scope": true,
+        "tick.loaded_body_same_object": true,
+        "tick.commerce_same_as_fixture": true,
+        "collect.drop_same_object": true,
+        "collect.returned": true,
+        "actual_lot_after": true,
+        "fixture_lot_after": true
+      }
+    },
+    "staff": {
+      "artifact_id": 15823712896,
+      "artifact_run": 47300429954,
+      "artifact_name": "wukong-native-staff-diagnostics",
+      "zip": {
+        "bytes": 6757269,
+        "sha256": "130644dd5a19ab49912b38484ce5d342f39d81e2fac87f3821c5531eb619b4ee",
+        "computed_git_blob": "8e21df8e134aa68cae5084bfbbaab146d0dfbe05"
+      },
+      "all_member_crcs_verified": true,
+      "member_count": 36,
+      "executed_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+      "source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "archive_in_bundle": true,
+      "full_job_log_retrieval": {
+        "attempts": 1,
+        "status": "retrieved",
+        "line_endings_preserved": true
+      },
+      "strict_rendered_replay": {
+        "source_commit": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+        "stances": 4,
+        "original_combos": 21,
+        "screenshots": 29,
+        "native_focus_earned": 4.0,
+        "scope": "original native staff client/server acceptance; no Sans provider admission"
+      },
+      "native_cases": 5,
+      "manual_original_frames_reviewed": 3
+    },
+    "restart-linux": {
+      "artifact_id": 15825505839,
+      "artifact_run": 47300429933,
+      "artifact_name": "phase6-workshop-restart-Linux-60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "zip": {
+        "bytes": 6099513,
+        "sha256": "7bc50c7e8c8ff5e669244e78c59e58ae4683ff5a87d1f42481e61dddc5e6cc45",
+        "computed_git_blob": "405f0964db696e0bf7928439e4b3ccb0dc0bf121"
+      },
+      "all_member_crcs_verified": true,
+      "member_count": 139,
+      "executed_source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "archive_in_bundle": false,
+      "full_job_log_retrieval": {
+        "attempts": 1,
+        "status": "retrieved",
+        "line_endings_preserved": true
+      },
+      "six_cut_replay": {
+        "schema": 1,
+        "status": "passed",
+        "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+        "source_mode": "exact_committed",
+        "cases": [
+          {
+            "cut": "furnishing_intent",
+            "run": "2827ef50-b5aa-4ea8-ad79-95be927fb5ac",
+            "outcome": "protected_incomplete_furnishing",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 0,
+            "native_resume_ticks": 400,
+            "no_replay_ticks": 400
+          },
+          {
+            "cut": "fuel_witness",
+            "run": "d3687b9c-d9da-4a97-974f-b81914962d30",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "staged_witness",
+            "run": "b9fd0b3d-2f58-49c4-b311-fa51a5078cac",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "collecting_intent",
+            "run": "824ec9fe-61e7-483b-818b-6e139a53d102",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 1,
+            "native_resume_ticks": 1501,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "capture_witness",
+            "run": "9f22d212-63b3-43d3-a29c-2ebb2d92e284",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "released_markers",
+            "run": "76a69902-97f6-44c9-ae42-ec4cdde75ef4",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.LinuxFileSystemProvider",
+            "file_store": "ext4",
+            "production_count": 1,
+            "native_resume_ticks": 1579,
+            "no_replay_ticks": 300
+          }
+        ],
+        "expected": 6,
+        "passed": 6,
+        "manifest": {
+          "sha256": "cb1f49ac05daf4997f47f950e7b9ad607807ffaf5a584039aee7718034303052",
+          "source_files": 2970,
+          "compiled_files": 4810,
+          "native_jars": 15
+        },
+        "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+      },
+      "all_declared_source_files_verified": 2970,
+      "native_world_bytes_in_git_bundle": false
+    },
+    "restart-windows": {
+      "artifact_id": 15824746040,
+      "artifact_run": 47300429933,
+      "artifact_name": "phase6-workshop-restart-Windows-60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "zip": {
+        "bytes": 6108364,
+        "sha256": "3bac3c53ece2300d12dbc6548fd3558fa733f4f1f1820ac5631d3a487e4248f9",
+        "computed_git_blob": "3cc6735d8419476d93466aafb740414a78a6947c"
+      },
+      "all_member_crcs_verified": true,
+      "member_count": 139,
+      "executed_source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+      "source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "archive_in_bundle": false,
+      "full_job_log_retrieval": {
+        "attempts": 1,
+        "status": "retrieved",
+        "line_endings_preserved": true
+      },
+      "six_cut_replay": {
+        "schema": 1,
+        "status": "passed",
+        "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+        "source_mode": "exact_committed",
+        "cases": [
+          {
+            "cut": "furnishing_intent",
+            "run": "ce43a536-0a84-463b-9b08-c7e32f6c7bcf",
+            "outcome": "protected_incomplete_furnishing",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 0,
+            "native_resume_ticks": 400,
+            "no_replay_ticks": 400
+          },
+          {
+            "cut": "fuel_witness",
+            "run": "2e767080-e877-40b5-ae94-41214a1e2db0",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "staged_witness",
+            "run": "457d3920-5c66-4b53-9bcc-5915f4a81f6c",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "collecting_intent",
+            "run": "3094ed15-0805-4717-a327-8bd155a2c01d",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 1,
+            "native_resume_ticks": 1501,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "capture_witness",
+            "run": "404fd76a-066c-4fce-82d8-8b04a9f5d045",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 1,
+            "native_resume_ticks": 1701,
+            "no_replay_ticks": 300
+          },
+          {
+            "cut": "released_markers",
+            "run": "aaa87620-0215-4785-a8e1-1812d6037ef8",
+            "outcome": "completed_exactly_once",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store": "NTFS",
+            "production_count": 1,
+            "native_resume_ticks": 1579,
+            "no_replay_ticks": 300
+          }
+        ],
+        "expected": 6,
+        "passed": 6,
+        "manifest": {
+          "sha256": "9ffb987cabacf372675f087cb52f21999ee91f4d09894bd41c381a67d80e464d",
+          "source_files": 2970,
+          "compiled_files": 4810,
+          "native_jars": 15
+        },
+        "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+      },
+      "all_declared_source_files_verified": 2970,
+      "native_world_bytes_in_git_bundle": false
+    }
+  },
+  "limits": [
+    "No local JVM, native run, rebuild, rerun, timeout or acceptance change.",
+    "All source hashes independently read from actual Git blob bytes; commit identity bound by original GitHub API and full tree reencoding.",
+    "Compiled classes/runtime JARs were verified in the original hosted runs; absent bytes were not rebuilt or independently reverified here.",
+    "Three NPC successes do not establish causes of earlier initial-identity or missing-core failures.",
+    "All three NPC melee/altar unavailable/recovery counts are zero; those retry branches are not exercised by these runs.",
+    "Only CORE exercised return-injury recovery: three existing native cycles. These are controlled simulation cycles, not elapsed gameplay days.",
+    "Restart interrupted native owner/region/world bytes were verified locally against originals, but remain outside this compact source evidence bundle.",
+    "Original full job logs preserve original line endings; the CORE transport error is retained without retry.",
+    "Collection JSON selections come from original scrubbed logs; UUID substitutions were not reversed or invented."
+  ]
+}

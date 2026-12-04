@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "kind": "root_pr206_synchronized_source_freeze",
+  "recorded_at_utc": "2026-12-04 05:39:41 UTC",
+  "pr": 206,
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "ordered_parents": [
+    "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0"
+  ],
+  "test_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "test_merge_ordered_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+  ],
+  "test_merge_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "leaf_count": 5538,
+  "preserved_from_parent": 5532,
+  "changed_paths": [
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "124576414498e24cf13942f2387e35ca65e62f61"
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b9f90d20fd444795828782eb96c1f1292b3c219"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8324a7670b6058e4c2cfbdd0224e8b5a8ddd09c8"
+    }
+  ],
+  "seven_java_sources": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+      "bytes": 8786,
+      "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+      "base_blob": "692e24c6c31941df1f17db5673ab87eb6055e8bd"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "bytes": 56894,
+      "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+      "base_blob": "3dca49491454d409bcc5b5dd5992ac4e38af3210"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "bytes": 85115,
+      "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+      "base_blob": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+      "diagnostic_base_blob": "6c7d01a89c89ab7be16187a519c2a74f92101517",
+      "final_patch": "d99e617aba70065a8647128312690b5fdc37619a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c09bf57d660875c0d702573c232d19e635ede5b",
+      "bytes": 237675,
+      "sha256": "b7b5dfce7b8bdcf6c37820959926d8f68532839c1c5672a4acd746c685cee849",
+      "base_blob": "7d41e1170466099cbd61232b3e5f6179ed38d3a1",
+      "previous_blob": "742265b20c6f4b854cda7e1b372ec8278ad0d656"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f134d752407cf59d7b82eead1095ccea99503a8",
+      "bytes": 11911,
+      "sha256": "74114d8b58454f037efdb4923eb7a958fc4e647e2f8a8c7771e901fce36893ad",
+      "base_blob": "d7478a80cc6688ab766c9a6635530174ac064049"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTrafficReadinessFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32e1a09370bae147ffa9b7c0d70869c988586c80",
+      "bytes": 6094,
+      "sha256": "85ea07d2ee742b6774499be9e7c06428f8d7346f9aa63a4e0a868e090a07e670",
+      "base_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+      "bytes": 104448,
+      "sha256": "26eb0ee24516445b760ce111bc53884511698507b4496109f56783cf89b5d724",
+      "base_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+      "final_patch": "867c1268aadad170993a56011c3c4c92c78a1f7b"
+    }
+  ],
+  "seven_java_blobs_unchanged_from_initial_candidate": true,
+  "workflow_diff": [
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "before": "8715c220c439d0c15a6533cbf9955f5d7ce89484",
+      "after": "124576414498e24cf13942f2387e35ca65e62f61",
+      "bytes_before": 6903,
+      "bytes_after": 6967,
+      "sha256_after": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+      "jobs_bytes_identical": true,
+      "exact_added_path": "- 'docs/evidence/phase6-native-closeout-source-review/**'"
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "before": "17cd57260d2b41c787c7b08f3b62055754a46549",
+      "after": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "bytes_before": 3229,
+      "bytes_after": 3293,
+      "sha256_after": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+      "jobs_bytes_identical": true,
+      "exact_added_path": "- 'docs/evidence/phase6-native-closeout-source-review/**'"
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "before": "50732b140a4454f4486a760c7544a43dc264f596",
+      "after": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "bytes_before": 1528,
+      "bytes_after": 1592,
+      "sha256_after": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+      "jobs_bytes_identical": true,
+      "exact_added_path": "- 'docs/evidence/phase6-native-closeout-source-review/**'"
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "before": "728bdde891ecb7134dec5a4e8b0e50af63e705b8",
+      "after": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "bytes_before": 2705,
+      "bytes_after": 2769,
+      "sha256_after": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+      "jobs_bytes_identical": true,
+      "exact_added_path": "- 'docs/evidence/phase6-native-closeout-source-review/**'"
+    }
+  ],
+  "full_tree_and_ordered_parent_checked_before_ref_mutation": true,
+  "expected_sha_fast_forward_cas": true,
+  "ref_readback_verified": true,
+  "source_registration": {
+    "record": "synchronized-registration.json",
+    "sha": "f469c36766a5278975db2a1c27046a82d02a4b2d",
+    "required_leaves": 21,
+    "workflows": 8,
+    "qualification_complete": false
+  },
+  "initial_candidate": {
+    "head": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+    "tree": "c28bf670c95e95d4a49fcb0a458d08ce9ae9f750",
+    "test_merge": "b28398bd03933aaa7d4a57c46d25062d0f810a8a",
+    "registered_leaves": 17,
+    "untriggered_leaves": 4,
+    "terminal_workflows": "cancelled after ordinary PR synchronization",
+    "cancelled_job_with_successful_nested_steps_is_not_job_success": true,
+    "outcomes_promoted": 0
+  },
+  "local_native_processes_started": [],
+  "publication_or_activation_granted": false
+}

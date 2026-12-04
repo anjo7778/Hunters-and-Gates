@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "root_original_rail0f_byte_review",
+  "source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "run": 47310854524,
+  "job": 144965520608,
+  "handoff_blob": "6589377297d68dad3882370e1ff222e249d6e08d",
+  "elements_blob": "fd897c1bdf76121d6fbdb9f18ea7655f9fc54913",
+  "files": 24,
+  "bytes": 524518,
+  "all_file_size_sha256_git_hashes_match": true,
+  "lossless_streams": [
+    {
+      "path": "result.original.json.gz",
+      "bytes": 760855,
+      "sha256": "c763bca6df9b1b263f702e08561d81e88753a9f93516e6bbfdf551e663e5f40c",
+      "git_blob": "7d541f478835966255691ab510a03e5133bdca40",
+      "exact_original_bytes_equal": true
+    },
+    {
+      "path": "diagnostic-latest.original.log.txt.gz",
+      "bytes": 261184,
+      "sha256": "bbe480d868aa2d02c498e5c41f0f0642fa8d9b06f55ccea9a695cf8e5197658d",
+      "git_blob": "66085d1d17f308435561606e379dc29df7791c1c",
+      "exact_original_bytes_equal": true
+    },
+    {
+      "path": "hosted-job.original.log.txt.gz",
+      "bytes": 2273317,
+      "sha256": "2a02ffa7d1678a8611cd5d84b41648f170303724a320d5463c43ea4c0ca6077f",
+      "git_blob": "d6b3b10f5d0ab09f472ae2ebf731ee63990c3a07",
+      "exact_original_bytes_equal": true
+    }
+  ],
+  "original_zip": {
+    "bytes": 12963479,
+    "sha256": "df88aa988991702ffd66c954f700e461f567bc3f1ec65de74e08d970720d4c0c",
+    "git_blob": "ad3b5ea6c07e3a155be1b297a52699366fcb8b19",
+    "all_38_member_crcs_valid": true,
+    "result_and_collector_member_bytes_equal": true
+  },
+  "runtime": {
+    "status": "failed",
+    "checks": 786,
+    "captures": 36,
+    "trace_events": 74,
+    "trace_dropped": 0,
+    "observer_errors": 0
+  },
+  "scope": "Independent root byte/CRC/original-decoding/retained-trace check. The unchanged strict failure was replayed by the assigned CI owner. No original retrieval repeated, native run, source mutation, guard relaxation or individual grouped-predicate inference."
+}

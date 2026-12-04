@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "independent_strict_data_replay_of_the_single_unchanged_linux_retry",
+  "source_commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "run_id": 47227833447,
+  "run_attempt": 2,
+  "job_id": 144720936795,
+  "artifact_id": 15789856473,
+  "archive_sha256": "65355fe916d9eb64cffe10fe00d949af556df83dad102678ad7891813d74cc5c",
+  "data_replay_helper_blob": "66edd777391de7c2e82b90845e2205ad4a7333d8",
+  "verifier_source_sha256": {
+    "verify_god_acquisition.py": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f",
+    "verify_npc_aegis_acquisition.py": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+    "verify_phase6_workshop_preflight.py": "2428c95abd7fabfaf8b219f95d6a236008a6c81f5ed5c2a4f9a27d701728303e"
+  },
+  "native": {
+    "scope": "diagnostic_workshop_only",
+    "release_acceptance": false,
+    "status": "pass",
+    "expected": 55,
+    "passed": 55,
+    "missing": [],
+    "unexpected": [],
+    "failed_or_duplicate": []
+  },
+  "native_report_sha256": "5a6866ae40014618470ea4510562cc062a771fd2365b4b4b6927e53a7072d494",
+  "native_unique_cases": 55,
+  "player": {
+    "status": "pass",
+    "expected": 1,
+    "passed": 1,
+    "source_commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "fresh_world_run": "021f31df-e87a-47a6-b6a1-ebc209b88725",
+    "all_original_input_hashes_reverified": true,
+    "original_input_files": 9,
+    "source_manifest_sha256": "a907df89a554412d5628604055c1a9299dcccf1dfb2bef72af16bc9a6a0351c0",
+    "all_source_file_bytes_match_exact_checkout": true,
+    "source_files": 2958,
+    "compiled_manifest_records": 3233,
+    "compiled_bytes_independently_available": false,
+    "runtime_profile": "pack-cities-transport-society-no-tacz"
+  },
+  "npc": {
+    "status": "pass",
+    "expected": 1,
+    "passed": 1,
+    "source_commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "fresh_world_run": "066460ad-6898-42ce-9fec-aeaa29791c59",
+    "all_original_input_hashes_reverified": true,
+    "original_input_files": 9,
+    "source_manifest_sha256": "ed880152ed8661a1de38ea590e43fef1464a9c93af6dc19551549ac69ff89e4a",
+    "all_source_file_bytes_match_exact_checkout": true,
+    "source_files": 2959,
+    "compiled_manifest_records": 3233,
+    "compiled_bytes_independently_available": false,
+    "runtime_profile": "pack-cities-transport-society-no-tacz"
+  },
+  "fresh_markers_differ_from_first_attempt": {
+    "god-acquisition": true,
+    "npc-aegis-acquisition": true
+  },
+  "whole_job_outcome": "success",
+  "scope": "Exact original retry data replay through unchanged d9 verifiers; no new native execution, source/timer change or additional rerun. Original attempt1 Linux failure remains preserved separately.",
+  "compiled_byte_limit": "Every declared source file was rehashed against clean d9. Original hosted verification covers its compiled workspace; those class bytes are not retained in this artifact and were not independently rehashed here."
+}

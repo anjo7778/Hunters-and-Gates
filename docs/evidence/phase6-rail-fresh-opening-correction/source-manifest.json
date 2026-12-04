@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CANDIDATE_NATIVE_QUALIFICATION_PENDING",
+  "base_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "base_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "baseline": {
+    "size_bytes": 116878,
+    "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+    "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b"
+  },
+  "final_source": {
+    "size_bytes": 124586,
+    "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+    "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+  },
+  "full_patch": {
+    "size_bytes": 13733,
+    "sha256": "f0e0fd1cdea4170719e0d084ab9796f804e7089431978af270d48dec92ff6ab0",
+    "git_blob": "ae13b5cc8bd0ff5c2bf9c9f0c5fc328d0fe85e2a"
+  },
+  "actual_original_report": {
+    "size_bytes": 992870,
+    "sha256": "23fd42b03602ed03388da7c1d94df1a6157f3cb7787a3309056ad466d7b7e47c",
+    "git_blob": "4c9239e6e81711e31002952c567da549c1bcbe37"
+  },
+  "author_final_delta": "615dd1966df463503c0d30c2640b38c0207afb7d",
+  "initial_author_review": "e271677cefaa740632c62717b487c238e13d0a36",
+  "initial_native_review": "625ec4c567441ba64cba7fd4c4d6394c41002264",
+  "native_final_review": "51ac7facd2e57a0a5fe96efa9077316311916e45",
+  "ci_final_review": null,
+  "actual_final_source_gate_results": null,
+  "mutations": {
+    "production": false,
+    "workflows": false,
+    "verifiers": false,
+    "native_timers": false,
+    "geometry": false,
+    "repo_refs": false
+  },
+  "receipt_scope": "The normal result report has bounded latest8 phase transitions; original frames/receipts and strict verifiers remain authoritative.",
+  "ci_review_status": "PENDING; root will append actual peer before source ref action."
+}

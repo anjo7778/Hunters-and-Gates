@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "kind": "independent unchanged strict ferry replay on release-source originals",
+  "status": "PASS",
+  "release_graph_status": "other required release jobs failed; this passing component is not publication acceptance",
+  "run_id": 47241328903,
+  "job_id": 144733224928,
+  "artifact_id": 15792269331,
+  "expected_source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "verifier_checkout": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "source_binding": "same complete qualified tree; named verifier and transitive static repository imports equal exact checkout blobs",
+  "command": [
+    "python",
+    "-B",
+    "tools/verify_modern_ferry.py",
+    "--evidence",
+    "/home/agent/phase6-release-86b-ferry/originals",
+    "--expected-source",
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "--expected-seed",
+    "70",
+    "--countries",
+    "8",
+    "--country-size",
+    "4096",
+    "--regionals",
+    "3",
+    "--require-clock-pause"
+  ],
+  "exit_code": 0,
+  "facts": {
+    "ferry_journeys": 2,
+    "seed": 70,
+    "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+  },
+  "checks": 179,
+  "capture_keys": 9,
+  "all_original_members_unchanged_after_replay": true,
+  "original_member_count": 11,
+  "original_png_count": 9,
+  "artifact_bytes": 2955737,
+  "artifact_sha256": "3738d06b7a4d5a580f3003b12815c541122848081826b3850f6601ccb5109b78",
+  "source_files": [
+    {
+      "path": "tools/city_physical_evidence.py",
+      "bytes": 22036,
+      "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+      "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+    },
+    {
+      "path": "tools/city_terrain_evidence.py",
+      "bytes": 16432,
+      "sha256": "605def07698979b6ab3db928bfdcdd1cff59ecbc3fd76c02cf1ecf50f24ed3b7",
+      "git_blob": "d64307545e026ccadd3f8447386feb908b08dc5f"
+    },
+    {
+      "path": "tools/compatibility.py",
+      "bytes": 7475,
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    },
+    {
+      "path": "tools/family_evidence.py",
+      "bytes": 4892,
+      "sha256": "e5fc3f20ac4336be4c6615ebf976b52819a262244b4b83b0e89f4b0c4320b266",
+      "git_blob": "66226773f280865247c120dda8bdcb38a4597a50"
+    },
+    {
+      "path": "tools/osteoforge_evidence.py",
+      "bytes": 15031,
+      "sha256": "d107bc071ed6d73daa13abd2a3ba3390c1d49908a69e7e169e553654e0774654",
+      "git_blob": "20ba2196b6931670e65df645adf9232bb70dd273"
+    },
+    {
+      "path": "tools/packlib.py",
+      "bytes": 36561,
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    {
+      "path": "tools/patch_automobility.py",
+      "bytes": 2059,
+      "sha256": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b",
+      "git_blob": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44"
+    },
+    {
+      "path": "tools/road_topology_evidence.py",
+      "bytes": 16692,
+      "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+      "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2"
+    },
+    {
+      "path": "tools/sans_eye_evidence.py",
+      "bytes": 19335,
+      "sha256": "389fbc3ddac37441ddda8d2fa89d79981309aac9df74799ec924b52b68b955cf",
+      "git_blob": "0b9aab9d68e4367d657715aa98258a7c897e14fc"
+    },
+    {
+      "path": "tools/sans_menu_evidence.py",
+      "bytes": 18135,
+      "sha256": "2e6fa6c4d5b7cc2b1fbbe92374c3fe90ea0eb4cd40cf53ce0195a9121425ad75",
+      "git_blob": "45bb3744269127f0517af377707b243361112851"
+    },
+    {
+      "path": "tools/sans_remote_evidence.py",
+      "bytes": 11810,
+      "sha256": "4f6ed43b7fb54c647ea3eedc98b1264736be5b2172e0769ed606ccf88abf27f6",
+      "git_blob": "7ab6fa7310ebcc5f14c842a8d7d654b3fb87316d"
+    },
+    {
+      "path": "tools/verify_air_timetable.py",
+      "bytes": 14299,
+      "sha256": "6b3b3295a9a5b2af20f47e186c1a62802265bb309f308c273b1b7fc35ffce7da",
+      "git_blob": "40fb6021ba433f97c29dd382cd51f7abc89f46cd"
+    },
+    {
+      "path": "tools/verify_city_smoke.py",
+      "bytes": 34130,
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    {
+      "path": "tools/verify_city_terrain_audit.py",
+      "bytes": 38694,
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "tools/verify_interface_journeys.py",
+      "bytes": 14631,
+      "sha256": "f259f42cd1e124f681684c4db5b0c28939779d1c93cd93e159c587670b05917d",
+      "git_blob": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed"
+    },
+    {
+      "path": "tools/verify_modern_costs.py",
+      "bytes": 11744,
+      "sha256": "20dc6fabc49234ae498f4f9370c1fc0ae5cc076c59a5e93058bc6f3a38f325c4",
+      "git_blob": "6b253f5566f5430c1e420af0ce7f981704d30422"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_native_clock_pause.py",
+      "bytes": 3981,
+      "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4",
+      "git_blob": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696"
+    },
+    {
+      "path": "tools/verify_native_timetable.py",
+      "bytes": 14618,
+      "sha256": "82e29cf021cab8ad285f0e3895300e433ffe4cd1f6cb133f8b1b8a12d7bc3ff0",
+      "git_blob": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e"
+    },
+    {
+      "path": "tools/verify_tournament_enrollment.py",
+      "bytes": 9656,
+      "sha256": "c0c27c35481537635bceb5765ea47998db9d8cab0acb7d8332fefcbd7f56f649",
+      "git_blob": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631"
+    }
+  ],
+  "journeys": [
+    {
+      "journey": "coastal_ferry",
+      "paid": 2,
+      "wallet_before": 1000000,
+      "wallet_after": 999998,
+      "vehicle": "2632089885591294147",
+      "travelled_metres": 131.81228266640844,
+      "start_tick": 5136,
+      "arrival_tick": 5593
+    },
+    {
+      "journey": "return_ferry",
+      "paid": 2,
+      "wallet_before": 999998,
+      "wallet_after": 999996,
+      "vehicle": "3192416130647838928",
+      "travelled_metres": 131.03778870410414,
+      "start_tick": 7757,
+      "arrival_tick": 8251
+    }
+  ],
+  "reopen": {
+    "identities": {
+      "roads": "245d475c42c5bed0eee61fac0d6451d90911f2d093a80dd0fafdf1917ecb36bf",
+      "facilities": "dbeb68a1fc0118464ded9518e6ffbf603c7021fc26fad3fd8e50f6e07b775c56",
+      "construction": "a12d9164c403d98439b4c827999180ea73ca33a1824bab0e90dae36958d3bca7",
+      "rail": "57166cc51102433fcdd17c4464448530a53b2480dc35f545ca92f0d864bd39f3",
+      "cities": "f458821092d3af2d00e9a2791e5d10c7cd3d5b2331ce316d80abd76801a7a3c7"
+    },
+    "wallet": 999996,
+    "city_terrain_resampled": false,
+    "native_fleet": [
+      "-1502245502307397069",
+      "2632089885591294147",
+      "3097956870742183876",
+      "3192416130647838928"
+    ],
+    "game_tick_delta": 70,
+    "native_millis_delta": 3500
+  },
+  "manual_visual_scope": {
+    "original_frames": [
+      "coastal_ferry_leg1_moving.png",
+      "return_ferry_leg1_arrival.png"
+    ],
+    "observations": [
+      "Outbound moving frame shows the real player aboard the two-level wooden native ferry beside the generated dock; foreground hull is partly cropped.",
+      "Return arrival frame shows the real player standing on the marked harbor platform, with only part of the native ferry visible at the right edge."
+    ],
+    "limits": [
+      "Still images do not themselves establish payment, continuous motion or entity identity; the strict original runtime receipts carry those checks.",
+      "No dedicated pause/reopen still; those facts remain runtime receipt evidence."
+    ]
+  },
+  "limitations": [
+    "This is exact86b release component evidence; no claim that a later source or release passed.",
+    "Original pause/reopen proof is in runtime receipts, not dedicated still images.",
+    "No universal performance claim; no native/JVM replay, source/index/ref mutation or CI retry."
+  ],
+  "pause": {
+    "observed_wall_millis": 24001,
+    "world_frames": 609,
+    "server_tick_before": 7920,
+    "server_tick_after": 7920,
+    "native_millis_before": 1796347911039,
+    "native_millis_after": 1796347911039,
+    "native_head_unchanged": true,
+    "server_position_unchanged": true,
+    "observations": 24
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "independent_rail_protocol_workflow_review",
+  "base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "wrapper": {
+    "size_bytes": 2180,
+    "sha256": "a7483bd97ffa84f544957f462083a1782bf43bf8dd98f545d09e2bf9ae3f6fba",
+    "git_blob": "32a84591206d379bc25be45e0dc71d1eda95470a"
+  },
+  "canonical": {
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "job": {
+    "size_bytes": 1936,
+    "sha256": "f4dda47d32d10f4ba20a77d46c4d5aa3ba0d5f1cce2d5658f203e8bdb3142ded",
+    "git_blob": "3e975d00ae16108c2b7aa7b76d79226f075a8766"
+  },
+  "sole_job_delta": "        env:\n          JAVA_TOOL_OPTIONS: '-Dhuntersgates.railProtocolObservation=true'\n",
+  "status": "Static review clear; no launch or native execution performed.",
+  "retrieval": "Both wrapper and canonical workflow fetched independently by immutable Git blob URL and Git/SHA256/byte identities recomputed.",
+  "exact_original_job_reversal": true,
+  "yaml_parse_and_all_run_commands_bash_syntax": true,
+  "declared_steps": 9,
+  "permissions": {
+    "contents": "read"
+  },
+  "trigger": {
+    "event": "push",
+    "branch": "diagnostic/phase6-rail-protocol-20261204"
+  },
+  "job_timeout_minutes": 90,
+  "command_timeout_minutes": 78,
+  "checks": [
+    "Removing only the two runtime-step env lines reproduces the complete original1936-byte rendered-journeys job, including trailing bytes.",
+    "All original action pins, dependency acquisition, runtime flags, default seed24, actual source expected by the verifier, strict verifier, always-run collector and artifact settings remain exact.",
+    "JAVA_TOOL_OPTIONS supplies only the dedicated observer property to the original runtime process tree; original Gradle modernSmoke setup and all existing job/command/fixture limits are unchanged.",
+    "One new isolated push-only workflow; no contents write permission, dispatch, source ref, native clock, deadline, assertion, packet or admission change."
+  ],
+  "source_observer_review": "6e9087f508a809aba0eee1d41b2098a93dd22a65",
+  "limits": [
+    "Static exact bytes plus Python YAML/bash syntax only. No JVM, hosted execution, Mixin application or native acceptance claimed.",
+    "Root owns final combined tree, parent, branch creation and launch."
+  ]
+}

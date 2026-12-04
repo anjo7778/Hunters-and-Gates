@@ -1,0 +1,93 @@
+{
+  "candidate": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "executed_source": "3726d7c709efcf73698f6be857a79bca257968d6",
+  "files": [
+    {
+      "bytes": 12714,
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "path": ".github/workflows/powers.yml",
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb"
+    },
+    {
+      "bytes": 4561,
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "path": ".github/workflows/client.yml",
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2"
+    },
+    {
+      "bytes": 7185,
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "path": ".github/workflows/city-client.yml",
+      "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9"
+    },
+    {
+      "bytes": 14277,
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "path": ".github/workflows/modern-world.yml",
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f"
+    },
+    {
+      "bytes": 154563,
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "path": "tools/verify_client_smoke.py",
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3"
+    },
+    {
+      "bytes": 24705,
+      "git_blob": "824b3582ca784a42cccb338f97566e90632f6764",
+      "path": "tools/verify_phase2_appearance.py",
+      "sha256": "e2bc1245c75c6cdd36f4f7be60414ece6f9db1f19568149d8e7d560e2d089c29"
+    },
+    {
+      "bytes": 5336,
+      "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+      "path": "tools/verify_history_client.py",
+      "sha256": "f302123afa8dcafacaef6a2a24ea6c633453ef7939d2c179e4e00ec1258ab580"
+    },
+    {
+      "bytes": 34130,
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+      "path": "tools/verify_city_smoke.py",
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f"
+    },
+    {
+      "bytes": 11589,
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "path": "tools/verify_modern_ferry.py",
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d"
+    },
+    {
+      "bytes": 42972,
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d",
+      "path": "tools/verify_modern_journeys.py",
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840"
+    },
+    {
+      "bytes": 15951,
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "path": "tools/verify_modern_smoke.py",
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04"
+    },
+    {
+      "bytes": 14299,
+      "git_blob": "40fb6021ba433f97c29dd382cd51f7abc89f46cd",
+      "path": "tools/verify_air_timetable.py",
+      "sha256": "6b3b3295a9a5b2af20f47e186c1a62802265bb309f308c273b1b7fc35ffce7da"
+    },
+    {
+      "bytes": 447762,
+      "git_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "sha256": "431ac3f653ce0fa0cf4ee2cdfec95c0f4068ac53eb13a6ee7cfefef6170216c1"
+    },
+    {
+      "bytes": 91052,
+      "git_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "sha256": "71425cbc5302041606b7aa157245f539f7cdbc2cf4a68bb7bb02326b96d568e5"
+    }
+  ],
+  "interpretation": "Each local source byte sequence equals its committed Git object; equal complete trees bind d9 to executed merge3726.",
+  "schema": 1,
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47"
+}

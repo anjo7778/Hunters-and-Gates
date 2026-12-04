@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "independent_frozen_city_and_portable_archive_delta_review",
+  "status": "no_material_issue_in_reviewed_delta",
+  "workflow": {
+    "size_bytes": 32688,
+    "sha256": "742c80a48736187be4c08468ce2eea9aad5f8f33320101a01482abd3d8608eb3",
+    "git_blob": "ad89dfe3ffdf9579dccaebefc25dc37c88eaacc9"
+  },
+  "embedded_python": {
+    "size_bytes": 25544,
+    "sha256": "b6bf5151c162857fab68a3eb8190814012825db87826f80c8778e14ae2059e36",
+    "git_blob": "41a9bdb6e8d02d4ffd7aad533f89f5fa59e29562"
+  },
+  "frozen_spec": {
+    "size_bytes": 1186,
+    "sha256": "a0eb989c414250eed9b561af5eb1929d9a93bc363aa1cf8ebd215a1b76b36aaa",
+    "git_blob": "bfb4d9e18107995f3cfb4c0f24221b8b04f012e5"
+  },
+  "prior_cleared_review": "08b67543b1882f991306e8a36bd5c78d24227c7d",
+  "checks": {
+    "embedded_python_byte_identical": true,
+    "embedded_spec_exactly_equal": true,
+    "city_metadata_matches_independently_fetched_terminal_api": true,
+    "city_source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "city_artifact_id": 15805081699,
+    "selected_zip_bytes": 964506,
+    "portable_zip_total_limit_bytes": 4194304,
+    "rereads_and_rehashes_verified_archive_before_export": true,
+    "distinct_kind_and_artifact_id_begin_end_markers": true,
+    "source_verifier_and_native_guards_unchanged": true
+  },
+  "scope": "Supplement to cleared CITY/XML/archive review: fixed CITY metadata and bounded exact original ZIP readback. CORE/MODERN artifact metadata and strict source verifier scope remain with their owners.",
+  "limits": [
+    "Static remote-byte review only; no executor, parser, download or native execution.",
+    "Complete marker sets, decoded byte lengths, SHA256 and Git blob identities must be independently checked before reconstructed originals are accepted.",
+    "Root owns final immutable workflow-only tree/parent review and launch."
+  ],
+  "mutations": {
+    "refs": false,
+    "source": false,
+    "workflow": false
+  }
+}

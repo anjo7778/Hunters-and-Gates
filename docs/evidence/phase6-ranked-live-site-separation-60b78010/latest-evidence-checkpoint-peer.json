@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "independent_evidence_only_checkpoint_tree_and_reporting_review",
+  "recorded_utc": "2026-12-04 10:18:37 UTC",
+  "reviewer": "/root/phase6_ci_audit",
+  "candidate": {
+    "commit": "b8540cfc1afca98a9dc59895cac1909f2acf8fbb",
+    "tree": "9620bb3466c4bb9409b8d37e3856a2495e9dd1e8",
+    "ordered_parents": [
+      "88c2bdcbd3c39043d12b1e5df2d528e3de101b31"
+    ]
+  },
+  "expected_parent": "88c2bdcbd3c39043d12b1e5df2d528e3de101b31",
+  "plan_path": "/dev/shm/phase6-diagnostic-evidence-checkpoint-prepared.json",
+  "verdict": "clear within the stated evidence-only tree and reporting scope",
+  "tree": {
+    "base": {
+      "root": "e83fc3383e080bd0848fd8c1459132d416531933",
+      "verified_tree_objects": 887,
+      "leaf_count": 6918
+    },
+    "candidate": {
+      "root": "9620bb3466c4bb9409b8d37e3856a2495e9dd1e8",
+      "verified_tree_objects": 890,
+      "leaf_count": 6980
+    },
+    "preserved": 6918,
+    "additions": 62,
+    "removed": 0,
+    "replaced": 0,
+    "all_additions_docs_evidence": true,
+    "all_62_plan_entries_match": true,
+    "workflow_count_preserved": 19,
+    "source_leaves_preserved": 3323
+  },
+  "verification_method": [
+    "Fetched fresh complete nontruncated base/candidate recursive Git trees and exact candidate commit API.",
+    "Independently re-encoded every base and candidate Git tree object using exact modes, UTF-8 names, Git ordering and raw child hashes; both root hashes and every child hash matched.",
+    "Compared every base leaf by path/mode/type/hash; no replacements or removals.",
+    "Compared all 62 actual additions to the frozen plan; all are under docs/evidence.",
+    "Matched all21 c278 owner-handoff entries to the actual candidate leaves."
+  ],
+  "reporting_blobs_independently_fetched_and_git_hash_verified": [
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/README.md",
+      "git_blob": "1720dbe8273b03e2e4687ddf4bfde0ef1d21a35b"
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/README.md",
+      "git_blob": "cc5b1eb8e1ebffbb73a414474ceaad869981480d"
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/independent-failure-review.json",
+      "git_blob": "ae9b83ed7e18b0a6a1189f41b00317354b1a1554"
+    },
+    {
+      "path": "docs/evidence/phase6-ranked-site-c2783825-failure/site-refusal.derived.json",
+      "git_blob": "be4ce058c113dcab4d237db02d1a9159acde3815"
+    },
+    {
+      "path": "docs/evidence/phase6-diagnostics-c278-and-0f659/site-namespace-independent-review.json",
+      "git_blob": "a764474b893f2f7a3f24c65b13bff6e7a4e3aad4"
+    },
+    {
+      "path": "docs/evidence/phase6-diagnostics-c278-and-0f659/README.md",
+      "git_blob": "e43e440e3bcf66213dfd5a5a88564804f282c585"
+    },
+    {
+      "path": "docs/evidence/phase6-diagnostics-c278-and-0f659/root-diagnostic-binding.json",
+      "git_blob": "b5742a70dcfb4c9a85899572c92dfce3827b15bb"
+    }
+  ],
+  "additional_handoffs_read": [
+    {
+      "role": "c278 original owner",
+      "blob": "3cdf203b3c45d9c8ffc990c00ff5b371b78a5fbe"
+    },
+    {
+      "role": "c278 root byte custody",
+      "blob": "e9f60a7fc97d624ba9c8973d0cf578e6ebb0f3e3"
+    },
+    {
+      "role": "rail frozen author",
+      "blob": "c31198e01f7ba7fd9312d0f877086f90b783681d"
+    }
+  ],
+  "reporting_findings": [
+    "Current60b remains19 successes/2 failures and explicitly unqualified; diagnostics are not promoted to acceptance.",
+    "C278 command process success remains separate from failed runtime and failed hosted strict verification. Appearance/history skip and local failed-status refusal remain explicit.",
+    "The corrected archive count is658 members=655 PNGs+3 non-PNG originals; compact bundle includes one original frame rather than claiming complete frame acceptance.",
+    "Held live chest and same-run shrine bounds are separated from missing placement/ownership/rotation history. Namespace allocation is source-backed; release/pruning are not described as physical geometry cleanup. Post-rejoin registry/allocator custody remains unobserved.",
+    "S-site correction is described only as preparation; no source correction or runtime result is implied.",
+    "Rail reporting is explicitly tied to the retained10:10 active snapshot. My fresh10:18:37 API poll still has exact0f659/run47310854524/job144965520608/attempt1 in original runtime step7; no terminal originals have been requested.",
+    "Rail observer limits, unchanged calls/scheduler, exact source/static peer boundaries and original90/78/75-minute limits are preserved. No packet/native cause or new native pass is claimed."
+  ],
+  "limits": [
+    "This peer verifies the complete evidence tree and bounded reporting consistency; it does not duplicate the c278 owner's archive download/CRC/replay or independently re-prove every cited native method.",
+    "The checkpoint preserves all prior source and workflow bytes; it is not a new source qualification.",
+    "No ref/index/source/world/clock changes, native execution, retry, cancellation, release or activation were performed. Root owns any subsequent expected-parent CAS."
+  ]
+}

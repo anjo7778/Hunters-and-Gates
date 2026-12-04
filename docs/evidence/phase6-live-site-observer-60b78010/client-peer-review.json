@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "reviewer": "independent client acceptance peer",
+  "verdict": "No material static launch blocker found",
+  "base_source_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+  "base": {
+    "bytes": 22092,
+    "sha256": "8a72cf8d1612a4b292c365b85bc06d5724cc9af9adbaf0352f3456308c65c1bd",
+    "git_blob": "944440972b00657c7397815847ce51a516b1f6c0"
+  },
+  "candidate": {
+    "bytes": 25390,
+    "sha256": "f98512aa64f245f604a4a8a008d3af21a33d0b71486411049b2a7022dca50b2a",
+    "git_blob": "9e542ff174fd0bc09107f6556adf427d44ec3901"
+  },
+  "patch": {
+    "bytes": 4544,
+    "sha256": "37de1d93c7d0b2abf37523e6ccfcf6bb61f87b87b6a0f39e1cd914d8b52534b0",
+    "git_blob": "fb9ab33de73fa8ecd1a3c0cd0ede8f7a1174a300"
+  },
+  "exact_forward_and_reverse_hunks": 2,
+  "original_full_file_reconstructed": true,
+  "native_source_zip": {
+    "path": "/workspace/scratch/f4c6675a8493/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "native_members_independently_read_and_hashed": {
+    "net/minecraft/world/level/block/entity/BlockEntity.java": {
+      "bytes": 14531,
+      "sha256": "913d46bfe34c525ab11bafe996f7569390b3b76a712b8290fb0b53bd526a087c",
+      "git_blob": "1399c8f898ed74211c319462f455fb52799ae708"
+    },
+    "net/minecraft/core/registries/BuiltInRegistries.java": {
+      "bytes": 24222,
+      "sha256": "13043ad048540ab4ac2d17c9e17d6f084ed77b6ea514132a54aa605a33b9d4fd",
+      "git_blob": "e77306dc6eef730e3ae361e65ec90ed0d1415e16"
+    },
+    "net/minecraft/world/level/block/state/BlockBehaviour.java": {
+      "bytes": 57256,
+      "sha256": "410ae028d36585b6c210e853720ea3fb973154a4d7800a082d541293cf355014",
+      "git_blob": "9ea26b38332198c34cbd96e0a8e50ad507e24282"
+    },
+    "net/minecraft/world/level/block/state/StateHolder.java": {
+      "bytes": 7177,
+      "sha256": "83de0e7ca4b2ca38abd235be84a888e1c74020c0d76b44f9fbbc3458b86c8b7f",
+      "git_blob": "c45de8fbb2d5aa9219956ed98a03634fa082525a"
+    }
+  },
+  "findings": [
+    "The original level.getBlockEntity(pos) executes exactly once. Its null predicate is frozen; the unchanged original assertion/message executes in finally. Failure cannot become success and observation failure cannot replace that refusal.",
+    "Successful scans perform no observer reads, allocation or logging. Original chunk preparation, site/layout bounds, generation, world movement, deadline400 and catch/cleanup are byte-identical outside the reviewed insertion.",
+    "Failure reporting uses the already-held BlockEntity, existing fixture/site/size/checked position and immutable scalar copies. Reviewed native base implementations of getBlockPos/getBlockState/getType/isRemoved return fields; registry identity and held BlockState formatting perform no additional level/chunk/allocator/NBT calls in this source.",
+    "The snapshot retains exact rank/dimension/dungeon/lease, checked and held positions, block-entity class/type/removal, held block/state and prior-scan count. It does not claim the native allocator state or origin of the block entity.",
+    "The8192UTF8-byte payload and512UTF8-byte-line bounds are checked before logging and map retention. Capture error/over-bound becomes a small explicit incomplete snapshot; original finally assertion remains mandatory.",
+    "The existing volatile evidence map preserves the prior D proof and adds site_block_entity_refusal. Unchanged cleanup does not clear it. Existing RenderedClientSmoke failure report writes that map under phase6_live_ore_trial in result.json, so retention does not depend on full hosted logs or tail completeness."
+  ],
+  "retention_source": {
+    "bytes": 447762,
+    "sha256": "431ac3f653ce0fa0cf4ee2cdfec95c0f4068ac53eb13a6ee7cfefef6170216c1",
+    "git_blob": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391"
+  },
+  "reported_snapshot_path": "phase6_live_ore_trial.site_block_entity_refusal",
+  "limitations": [
+    "Static source/API/byte review only: no Java compilation, JVM or native replay.",
+    "Pinned base getter implementations were inspected; no prior60b offending concrete block-entity type/position was recorded.",
+    "Failure-only evidence adds timing/allocation after the refusal predicate; it does not diagnose the original unobserved block entity or provide a behavioral correction.",
+    "Original client collector retains a bounded log tail; result.json is the primary complete snapshot retention path."
+  ],
+  "mutations": "Only this isolated derived review file; no candidate, index, source ref, workflow, or run changes."
+}

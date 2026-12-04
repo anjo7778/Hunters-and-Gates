@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "source_bound_original_rail_diagnostic_allocation",
+  "observed_at_utc": "2026-12-04 11:13:55 UTC",
+  "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "sole_parent": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "branch": "diagnostic/phase6-rail-approach-20261204",
+  "workflow": ".github/workflows/phase6-rail-approach-diagnostic.yml",
+  "workflow_blob": "f797d7071b68d6e9b8cb3f8aff03ac815eaac511",
+  "event": "push",
+  "run": 47323049240,
+  "attempt": 1,
+  "job": 145007136142,
+  "job_name": "rendered-journeys",
+  "status": "in_progress",
+  "conclusion": null,
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Install native display and software OpenGL",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Prepare verified complete runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+      "status": "in_progress",
+      "conclusion": null,
+      "number": 7
+    },
+    {
+      "name": "Independently verify original frames, every paid leg and native reload evidence",
+      "status": "pending",
+      "conclusion": null,
+      "number": 8
+    },
+    {
+      "name": "Collect bounded scrubbed client diagnostics",
+      "status": "pending",
+      "conclusion": null,
+      "number": 9
+    },
+    {
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "pending",
+      "conclusion": null,
+      "number": 10
+    },
+    {
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "pending",
+      "conclusion": null,
+      "number": 18
+    },
+    {
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "pending",
+      "conclusion": null,
+      "number": 19
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "pending",
+      "conclusion": null,
+      "number": 20
+    }
+  ],
+  "source_closure_blob": "ff462c2171d9572e543a1ac522d39a764dd9ecae",
+  "source_files": 52,
+  "source_bytes": 1215457,
+  "full_tree_peer": "c8ef2b98fe2d408ad75fe3d84406e5918c3bd066",
+  "source_peer": "b55ba864103f13a992e3929bbfca9a3cc1df7d80",
+  "sole_terminal_original_owner": "/root/phase6_ci_audit",
+  "terminal_log_requests": 0,
+  "artifact_download_requests": 0,
+  "evidence_policy": "No active-job log or artifact retrieval. One terminal log request and original artifact retrieval after terminal; retain any failed retrieval without an unapproved repeat. No source/ref/workflow/rerun mutation.",
+  "limits": "Metadata allocation only. Runtime step active is not a gameplay pass; original report and hosted/local strict verdicts remain pending. The jobs wrapper omits a job-level head_sha, so identity is bound by its exact run_id plus the actual run head/event/branch/attempt; terminal originals will independently bind executed source."
+}

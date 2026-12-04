@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-12-04 05:08:19 UTC",
+  "repo": "anjo7778/Hunters-and-Gates",
+  "run_id": 47242255457,
+  "job_id": 144786832413,
+  "attempt_count": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+      }
+    ],
+    "isError": true
+  },
+  "scope": "Original terminal log requested once because artifact omits native readiness snapshots and case timing; no retry."
+}

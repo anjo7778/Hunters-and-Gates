@@ -1,0 +1,23 @@
+{
+  "scope": "Manual review of three original unchanged PNGs. All 29 original PNGs separately passed the unchanged strict verifier; these stills do not establish every animation frame or human playtest coverage.",
+  "frames": [
+    {
+      "path": "client-evidence/staff_idle.png",
+      "sha256": "762d91170b609205a6b7ecc9e99f500af900c08ab7d6eb3a0f895a6f2b2f9565",
+      "bytes": 328407,
+      "review": "Original held staff, third-person character and actual target visible in the native flat-world fixture."
+    },
+    {
+      "path": "client-evidence/staff_heavy_scaled.png",
+      "sha256": "49aac08ca337a9fd7a2ea72f852019292d58d126ea427d05b2fab84a2c7b0115",
+      "bytes": 301157,
+      "review": "Original coloured staff and heavy-attack pose/particles visible; this still alone is not a timing or scale measurement."
+    },
+    {
+      "path": "client-evidence/staff_dodge.png",
+      "sha256": "a8daec5f26d2aecdd2fca6df7b75dcd1bb35eb1174b7b316edf634382cda0869",
+      "bytes": 311733,
+      "review": "Original character and held staff visible during the recorded dodge sequence with native particles."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "Final21 portable hosted-log readback parser",
+  "status": "IMPLEMENTED_SYNTHETIC_CONTROLS_PASS_PENDING_INDEPENDENT_ROOT_REVIEW",
+  "files": [
+    {
+      "path": "final21_readback.js",
+      "size_bytes": 39121,
+      "sha256": "b42f90a39fc99e607c41efd11a85d8b6a73965d1b78f9a263018260dd001bcb0",
+      "git_blob": "b317b62a70c0d363bbba8cfc7cac7ab7851c3bd9",
+      "actually_uploaded": true
+    },
+    {
+      "path": "final21_readback_controls.js",
+      "size_bytes": 12655,
+      "sha256": "c1f6ded43c402ecb67823e72b6a183ff6f172d3c387ddf503c4d25d2e6a265e0",
+      "git_blob": "d88848dfe59e0f6582dedbde3cab24ca04ed29e0",
+      "actually_uploaded": true
+    },
+    {
+      "path": "final21_readback_control_results.json",
+      "size_bytes": 3726,
+      "sha256": "f8bf24892560f7e5bbf5c1db2f8f50f5d60ca15348127c19a597b2a05b0192dd",
+      "git_blob": "bf0ebef1616c4e63ff1c599ff095831d2157f1f6",
+      "actually_uploaded": true
+    }
+  ],
+  "writer": {
+    "script_git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+    "unchanged_parent_export_contract": "1352beef53e44eabf2fe1a13be470748fa200cd6",
+    "unfilled_spec_git_blob": "3bdfbdcd399e3b264ca42b366390713df4040270"
+  },
+  "utility_provenance": {
+    "reviewed_parser": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "hash_primitive_prefix_byte_identical": true,
+    "strict_utf8_base64_json_helpers": "Copied byte-for-byte except the error namespace changes from RAIL_READER to FINAL21_READER."
+  },
+  "interface": {
+    "evaluate": "Evaluate the standalone source text in pure V8 to obtain parser.",
+    "parse": "parser.parseHostedLog(actualCompleteJobLog, {helper_commit:actualReviewedHelperCommit, spec:actualFilledSpec})",
+    "raw_bytes": "parser.frameBytes(frame) rechecks canonical base64, exact length/SHA256/Git blob.",
+    "gzip": "Use the separately reviewed32MiB decoder f4d735e47f3e25dec637b6d16be7045d6c1aac3a on frameBytes(frame), passing frame.header.original. Then call parser.verifyGzipOriginal(frame, decodedBytes). Decode sequentially; no aggregate decoded retention is promised.",
+    "png": "parser.pngDataUrl(frame) returns a data:image/png;base64 URL with the same authenticated original bytes; no resampling/cropping or visual acceptance.",
+    "future_actual_values": "No actual future helper/spec identities are filled in this parser. parseHostedLog rejects ready=false/null identities."
+  },
+  "guarantees": [
+    "Only a GitHub UTC timestamp prefix is removed; every protocol marker/chunk is anchored and requires that prefix.",
+    "Exact expected helper/source roles, fixed21 lane names/artifact slots/capture paths, header/end/size/SHA256/Git bindings, canonical metadata JSON/base64, duplicate-key/name and missing/truncated marker refusal.",
+    "Full log16MiB/150000lines, aggregate payload4MiB,512 visible candidate records, framing metadata1MiB, PNG aggregate2MiB and fixed original-category ceilings no greater than32MiB.",
+    "Exact original job conclusions and failed/partial inspection/replay statuses remain distinct from complete verified transport.",
+    "Every emitted frame and logged omission is counted against the terminal index; mandatory high-priority summary/source/lane receipts must be framed or explicitly omitted.",
+    "When no omission record is unlogged, reconstruct the entire original ordered portable index and independently verify its byte size/SHA256/Git blob.",
+    "If unlogged omissions exist, retain their explicit count and index identity while marking index_contents=null and index_body_independently_reconstructed=false; no omitted row is invented.",
+    "Gzip payload custody is verified before any original-content claim; native_acceptance_granted and manual_visual_acceptance always remain false."
+  ],
+  "controls": {
+    "count": 24,
+    "passed": 24,
+    "failed": 0,
+    "execution": "Pure V8 synthetic fixtures only.",
+    "covered": [
+      "Complete transport retaining failed replay and explicit omission",
+      "PNG exact bytes; compressed/original separation with wrong-original refusal",
+      "Unlogged-index limitation",
+      "Truncated/missing BEGIN-END/index/scope and duplicate frames/JSON keys",
+      "Wrong helper/source/artifact/name",
+      "Malformed canonical base64/payload/index hashes and counter mismatch",
+      "Unfilled identities and false native scope",
+      "4MiB payload/2MiB PNG/32MiB category/512 candidate/1MiB metadata bounds"
+    ]
+  },
+  "limitations": [
+    "No actual original log/ZIP, host parser, native runtime or user image was requested or executed.",
+    "The caller must independently bind the supplied complete log to the actual reader job and reviewed helper commit/spec.",
+    "The parser does not re-download ZIPs, replay verifiers, decode gzip or grant source/release/activation acceptance.",
+    "The full portable-index identity is retained but is not body-verified when the writer explicitly omitted unlogged rows.",
+    "Writer metadata-omission reasons remain hosted emission records where the omitted header is unavailable."
+  ]
+}

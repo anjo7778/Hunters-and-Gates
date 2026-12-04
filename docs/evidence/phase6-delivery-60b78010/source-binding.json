@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "actual_PR_test_merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "workflow": {
+    "path": ".github/workflows/delivery-smoke.yml",
+    "git_blob": "124576414498e24cf13942f2387e35ca65e62f61"
+  },
+  "run": 47300429836,
+  "job": 144930308367,
+  "attempt": 1,
+  "actual_original_checkout_hash_output": [
+    "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+  ],
+  "selected_source_inputs": [
+    {
+      "path": "tools/packlib.py",
+      "bytes": 36561,
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c",
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 1236,
+      "git_blob": "d94f8a243f0aac7908213597e0fe888dfcebd6e0",
+      "sha256": "b72e5055a81a4c087051ef33e2f1e1f44dd167e94b2e9c74fb0e5baac88baa2f"
+    },
+    {
+      "path": "pack.lock.json",
+      "bytes": 5864,
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e"
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "bytes": 6967,
+      "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+      "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b"
+    },
+    {
+      "path": "overrides/config/fml.toml",
+      "bytes": 1551,
+      "git_blob": "1bd1c3485399841618df5eab07b49790a140ebc6",
+      "sha256": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7"
+    },
+    {
+      "path": "overrides/config/hunter_society/skin_library.json",
+      "bytes": 603,
+      "git_blob": "75e7259fb24b142d73da9fc79eadfe9eeaf9c7fd",
+      "sha256": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+    },
+    {
+      "path": "overrides/config/neoforge-client.toml",
+      "bytes": 578,
+      "git_blob": "95f12b561a6f6013382c18ee07dc9a1bbc095a59",
+      "sha256": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0"
+    },
+    {
+      "path": "overrides/config/neoforge-common.toml",
+      "bytes": 772,
+      "git_blob": "78b8f5bd8393904c497cf393289f0a1d2e117733",
+      "sha256": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4"
+    },
+    {
+      "path": "overrides/config/neoforge-server.toml",
+      "bytes": 1177,
+      "git_blob": "a9e1b62d09077f0c7de410f6f9f144f0e3a49ec6",
+      "sha256": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
+    },
+    {
+      "path": "overrides/config/slrdungeons-common.toml",
+      "bytes": 7628,
+      "git_blob": "27e4cf8eebd58f19e7860df68be743887478ec50",
+      "sha256": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1"
+    }
+  ],
+  "scope": "Original terminal hosted execution plus exact workflow/checkout binding; no local Java/native execution or reconstructed test output.",
+  "source_scope": "Actual separate candidate60b and previous86b checkouts; current candidate pack remains alpha.1. Workflow inline verifier and selected pack inputs retained."
+}

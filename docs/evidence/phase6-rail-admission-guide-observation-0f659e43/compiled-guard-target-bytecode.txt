@@ -1,0 +1,514 @@
+com/huntersandgates/transport/service/MtrTicketGuard.allowPacket(Lnet/minecraft/server/level/ServerPlayer;Ljava/lang/String;)Z code_sha256=578064ef7cfe85c850abf1fb8997f03c5f59e630db93137ca23ced1cc82c4e7d bytes=1223
+   0 aload_0                       
+   1 invokevirtual    0007         net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+   4 invokestatic     000d         com/huntersandgates/transport/service/RailInfrastructureServer.planFor:(Lnet/minecraft/server/level/ServerLevel;)Ljava/util/Optional;
+   7 aconst_null                   
+   8 invokevirtual    0013         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+  11 checkcast        0019         com/huntersandgates/transport/service/RailInfrastructurePlan
+  14 0x4d                          
+  15 aload_2                       
+  16 ifnonnull        0005         target=21
+  19 iconst_1                      
+  20 ireturn                       
+  21 lconst_0                      
+  22 0x42                          
+  23 aload_1                       
+  24 ifnull           000d         target=37
+  27 aload_1                       
+  28 invokevirtual    001b         java/lang/String.length:()I
+  31 0x11             4000         
+  34 0xa4             0005         target=39
+  37 iconst_0                      
+  38 ireturn                       
+  39 aload_1                       
+  40 invokestatic     0021         org/mtr/core/tool/Utilities.parseJson:(Ljava/lang/String;)Lorg/mtr/libraries/com/google/gson/JsonObject;
+  43 0x3a             05           
+  45 0x19             05           
+  47 ldc              27           sidingId
+  49 invokevirtual    0029         org/mtr/libraries/com/google/gson/JsonObject.get:(Ljava/lang/String;)Lorg/mtr/libraries/com/google/gson/JsonElement;
+  52 invokevirtual    002f         org/mtr/libraries/com/google/gson/JsonElement.getAsLong:()J
+  55 0x37             06           
+  57 0x19             05           
+  59 ldc              35           vehicleId
+  61 invokevirtual    0029         org/mtr/libraries/com/google/gson/JsonObject.get:(Ljava/lang/String;)Lorg/mtr/libraries/com/google/gson/JsonElement;
+  64 invokevirtual    002f         org/mtr/libraries/com/google/gson/JsonElement.getAsLong:()J
+  67 0x42                          
+  68 aload_0                       
+  69 invokevirtual    0007         net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+  72 invokestatic     0037         com/huntersandgates/transport/service/MtrNativeAdapter.simulator:(Lnet/minecraft/server/level/ServerLevel;)Ljava/util/Optional;
+  75 aconst_null                   
+  76 invokevirtual    0013         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+  79 checkcast        003c         org/mtr/core/simulation/Simulator
+  82 0x3a             08           
+  84 0x19             08           
+  86 ifnonnull        0005         target=91
+  89 iconst_0                      
+  90 ireturn                       
+  91 iconst_0                      
+  92 0x36             09           
+  94 aload_2                       
+  95 invokevirtual    003e         com/huntersandgates/transport/service/RailInfrastructurePlan.stops:()Ljava/util/List;
+  98 invokeinterface  00420100     java/util/List.iterator:()Ljava/util/Iterator;
+ 103 0x3a             0a           
+ 105 0x19             0a           
+ 107 invokeinterface  00480100     java/util/Iterator.hasNext:()Z
+ 112 ifeq             0056         target=198
+ 115 0x19             0a           
+ 117 invokeinterface  004e0100     java/util/Iterator.next:()Ljava/lang/Object;
+ 122 checkcast        0052         com/huntersandgates/transport/service/RailInfrastructurePlan$Stop
+ 125 0x3a             0b           
+ 127 0x19             0b           
+ 129 invokevirtual    0054         com/huntersandgates/transport/service/RailInfrastructurePlan$Stop.depot:()Z
+ 132 ifeq             003f         target=195
+ 135 0x19             08           
+ 137 getfield         0057         org/mtr/core/simulation/Simulator.depotIdMap:Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+ 140 0x19             0b           
+ 142 invokevirtual    005b         com/huntersandgates/transport/service/RailInfrastructurePlan$Stop.id:()Ljava/lang/String;
+ 145 invokedynamic    005f0000     (18, 0, 96)
+ 150 invokestatic     0063         com/huntersandgates/transport/service/MtrNativeAdapter.stableId:(Ljava/lang/String;)J
+ 153 invokevirtual    0067         org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.get:(J)Ljava/lang/Object;
+ 156 checkcast        006c         org/mtr/core/data/Depot
+ 159 0x3a             0c           
+ 161 0x19             0c           
+ 163 ifnull           0020         target=195
+ 166 0x19             0c           
+ 168 getfield         006e         org/mtr/core/data/Depot.savedRails:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet;
+ 171 invokevirtual    0072         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet.stream:()Ljava/util/stream/Stream;
+ 174 0x16             06           
+ 176 invokedynamic    00780000     (18, 1, 121)
+ 181 invokeinterface  007c0200     java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+ 186 ifeq             0009         target=195
+ 189 iconst_1                      
+ 190 0x36             09           
+ 192 goto             0006         target=198
+ 195 goto             ffa6         target=105
+ 198 0x15             09           
+ 200 ifne             0005         target=205
+ 203 iconst_1                      
+ 204 ireturn                       
+ 205 0x19             05           
+ 207 ldc              82           ridingEntities
+ 209 invokevirtual    0084         org/mtr/libraries/com/google/gson/JsonObject.getAsJsonArray:(Ljava/lang/String;)Lorg/mtr/libraries/com/google/gson/JsonArray;
+ 212 0x3a             0a           
+ 214 0x19             0a           
+ 216 ifnull           000c         target=228
+ 219 0x19             0a           
+ 221 invokevirtual    0088         org/mtr/libraries/com/google/gson/JsonArray.size:()I
+ 224 iconst_1                      
+ 225 0x9f             000b         target=236
+ 228 aload_0                       
+ 229 0x21                          
+ 230 ldc              8d           One authenticated passenger is required.
+ 232 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+ 235 ireturn                       
+ 236 new              0095         org/mtr/core/data/VehicleRidingEntity
+ 239 dup                           
+ 240 new              0097         org/mtr/core/serializer/JsonReader
+ 243 dup                           
+ 244 0x19             0a           
+ 246 iconst_0                      
+ 247 invokevirtual    0099         org/mtr/libraries/com/google/gson/JsonArray.get:(I)Lorg/mtr/libraries/com/google/gson/JsonElement;
+ 250 invokevirtual    009c         org/mtr/libraries/com/google/gson/JsonElement.getAsJsonObject:()Lorg/mtr/libraries/com/google/gson/JsonObject;
+ 253 invokespecial    00a0         org/mtr/core/serializer/JsonReader.<init>:(Lorg/mtr/libraries/com/google/gson/JsonElement;)V
+ 256 invokespecial    00a3         org/mtr/core/data/VehicleRidingEntity.<init>:(Lorg/mtr/core/serializer/ReaderBase;)V
+ 259 0x3a             0b           
+ 261 0x19             0b           
+ 263 getfield         00a6         org/mtr/core/data/VehicleRidingEntity.uuid:Ljava/util/UUID;
+ 266 aload_0                       
+ 267 invokevirtual    00aa         net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+ 270 invokevirtual    00ae         java/util/UUID.equals:(Ljava/lang/Object;)Z
+ 273 ifne             000b         target=284
+ 276 aload_0                       
+ 277 0x21                          
+ 278 ldc              b4           A passenger cannot submit another traveler's identity.
+ 280 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+ 283 ireturn                       
+ 284 0x19             0b           
+ 286 invokevirtual    00b6         org/mtr/core/data/VehicleRidingEntity.isOnVehicle:()Z
+ 289 ifne             0005         target=294
+ 292 iconst_1                      
+ 293 ireturn                       
+ 294 0x19             08           
+ 296 getfield         00b9         org/mtr/core/simulation/Simulator.sidingIdMap:Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap;
+ 299 0x16             06           
+ 301 invokevirtual    0067         org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.get:(J)Ljava/lang/Object;
+ 304 checkcast        00bc         org/mtr/core/data/Siding
+ 307 0x3a             0c           
+ 309 iconst_1                      
+ 310 anewarray        00be         org/mtr/core/data/Vehicle
+ 313 dup                           
+ 314 iconst_0                      
+ 315 aconst_null                   
+ 316 0x53                          
+ 317 0x3a             0d           
+ 319 0x21                          
+ 320 0x37             0e           
+ 322 0x19             0c           
+ 324 0x16             0e           
+ 326 0x19             0d           
+ 328 invokedynamic    00c00000     (18, 2, 193)
+ 333 invokevirtual    00c4         org/mtr/core/data/Siding.iterateVehicles:(Ljava/util/function/Consumer;)V
+ 336 0x19             0d           
+ 338 iconst_0                      
+ 339 0x32                          
+ 340 0x3a             10           
+ 342 0x19             10           
+ 344 ifnull           0096         target=494
+ 347 0x19             0b           
+ 349 invokevirtual    00c8         org/mtr/core/data/VehicleRidingEntity.getRidingCar:()J
+ 352 0x19             10           
+ 354 getfield         00cb         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 357 getfield         00cf         org/mtr/core/data/VehicleExtraData.immutableVehicleCars:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+ 360 invokevirtual    00d5         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList.size:()I
+ 363 0x85                          
+ 364 lcmp                          
+ 365 ifge             0081         target=494
+ 368 0x19             0b           
+ 370 invokevirtual    00d8         org/mtr/core/data/VehicleRidingEntity.getX:()D
+ 373 invokestatic     00dc         java/lang/Double.isFinite:(D)Z
+ 376 ifeq             0076         target=494
+ 379 0x19             0b           
+ 381 invokevirtual    00e2         org/mtr/core/data/VehicleRidingEntity.getY:()D
+ 384 invokestatic     00dc         java/lang/Double.isFinite:(D)Z
+ 387 ifeq             006b         target=494
+ 390 0x19             0b           
+ 392 invokevirtual    00e5         org/mtr/core/data/VehicleRidingEntity.getZ:()D
+ 395 invokestatic     00dc         java/lang/Double.isFinite:(D)Z
+ 398 ifeq             0060         target=494
+ 401 0x19             0b           
+ 403 invokevirtual    00d8         org/mtr/core/data/VehicleRidingEntity.getX:()D
+ 406 invokestatic     00e8         java/lang/Math.abs:(D)D
+ 409 ldc2_w           00ee         (6, b'@0\x00\x00\x00\x00\x00\x00')
+ 412 0x97                          
+ 413 ifgt             0051         target=494
+ 416 0x19             0b           
+ 418 invokevirtual    00e2         org/mtr/core/data/VehicleRidingEntity.getY:()D
+ 421 invokestatic     00e8         java/lang/Math.abs:(D)D
+ 424 ldc2_w           00ee         (6, b'@0\x00\x00\x00\x00\x00\x00')
+ 427 0x97                          
+ 428 ifgt             0042         target=494
+ 431 0x19             0b           
+ 433 invokevirtual    00e5         org/mtr/core/data/VehicleRidingEntity.getZ:()D
+ 436 invokestatic     00e8         java/lang/Math.abs:(D)D
+ 439 ldc2_w           00f0         (6, b'@`\x00\x00\x00\x00\x00\x00')
+ 442 0x97                          
+ 443 ifgt             0033         target=494
+ 446 0x19             0b           
+ 448 invokevirtual    00f2         org/mtr/core/data/VehicleRidingEntity.isDriver:()Z
+ 451 ifne             002b         target=494
+ 454 0x19             0b           
+ 456 invokevirtual    00f5         org/mtr/core/data/VehicleRidingEntity.manualAccelerate:()Z
+ 459 ifne             0023         target=494
+ 462 0x19             0b           
+ 464 invokevirtual    00f8         org/mtr/core/data/VehicleRidingEntity.manualBrake:()Z
+ 467 ifne             001b         target=494
+ 470 0x19             0b           
+ 472 invokevirtual    00fb         org/mtr/core/data/VehicleRidingEntity.manualToggleDoors:()Z
+ 475 ifne             0013         target=494
+ 478 0x19             0b           
+ 480 invokevirtual    00fe         org/mtr/core/data/VehicleRidingEntity.manualToggleAto:()Z
+ 483 ifne             000b         target=494
+ 486 0x19             0b           
+ 488 invokevirtual    0101         org/mtr/core/data/VehicleRidingEntity.getDoorOverride:()Z
+ 491 ifeq             000c         target=503
+ 494 aload_0                       
+ 495 0x21                          
+ 496 ldc_w            0104         This public fleet accepts passenger controls only.
+ 499 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+ 502 ireturn                       
+ 503 aload_0                       
+ 504 getfield         0106         net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+ 507 invokestatic     010a         com/huntersandgates/transport/service/TransportService.state:(Lnet/minecraft/server/MinecraftServer;)Lcom/huntersandgates/transport/service/TransportState;
+ 510 0x3a             11           
+ 512 0x19             11           
+ 514 ifnonnull        000c         target=526
+ 517 aload_0                       
+ 518 0x21                          
+ 519 ldc_w            0110         Passenger service records are unavailable.
+ 522 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+ 525 ireturn                       
+ 526 0x19             11           
+ 528 invokevirtual    0112         com/huntersandgates/transport/service/TransportState.trips:()Ljava/util/Collection;
+ 531 invokeinterface  01180100     java/util/Collection.stream:()Ljava/util/stream/Stream;
+ 536 aload_0                       
+ 537 invokedynamic    011b0000     (18, 3, 284)
+ 542 invokeinterface  011e0200     java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+ 547 invokeinterface  01220100     java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+ 552 aconst_null                   
+ 553 invokevirtual    0013         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+ 556 checkcast        0126         com/huntersandgates/transport/service/TransportState$Trip
+ 559 0x3a             12           
+ 561 0x19             12           
+ 563 ifnonnull        0007         target=570
+ 566 aconst_null                   
+ 567 goto             000d         target=580
+ 570 0x19             11           
+ 572 0x19             12           
+ 574 invokevirtual    0128         com/huntersandgates/transport/service/TransportState$Trip.currentRoute:()Ljava/lang/String;
+ 577 invokevirtual    012b         com/huntersandgates/transport/service/TransportState.route:(Ljava/lang/String;)Lcom/huntersandgates/transport/service/TransportState$Route;
+ 580 0x3a             13           
+ 582 0x19             13           
+ 584 ifnull           000e         target=598
+ 587 0x19             13           
+ 589 invokevirtual    012f         com/huntersandgates/transport/service/TransportState$Route.mode:()Lcom/huntersandgates/transport/service/TransportState$Mode;
+ 592 invokestatic     0135         com/huntersandgates/transport/service/TransportService.nativeMode:(Lcom/huntersandgates/transport/service/TransportState$Mode;)Z
+ 595 ifne             000c         target=607
+ 598 aload_0                       
+ 599 0x21                          
+ 600 ldc_w            0139         Buy a valid ticket before entering this service.
+ 603 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+ 606 ireturn                       
+ 607 0x19             11           
+ 609 0x19             12           
+ 611 0x21                          
+ 612 aload_0                       
+ 613 invokevirtual    00aa         net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+ 616 invokestatic     013b         com/huntersandgates/transport/service/PrivateAirService.mayBoard:(Lcom/huntersandgates/transport/service/TransportState;Lcom/huntersandgates/transport/service/TransportState$Trip;JLjava/util/UUID;)Z
+ 619 ifne             000c         target=631
+ 622 aload_0                       
+ 623 0x21                          
+ 624 ldc_w            0141         This aircraft is reserved for its charter customer and named guests.
+ 627 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+ 630 ireturn                       
+ 631 aload_0                       
+ 632 invokevirtual    0007         net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+ 635 invokevirtual    0143         net/minecraft/server/level/ServerLevel.dimension:()Lnet/minecraft/resources/ResourceKey;
+ 638 invokevirtual    0149         net/minecraft/resources/ResourceKey.location:()Lnet/minecraft/resources/ResourceLocation;
+ 641 invokestatic     014f         java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+ 644 0x21                          
+ 645 invokedynamic    01530000     (18, 4, 340)
+ 650 getstatic        0156         java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+ 653 invokevirtual    015c         java/lang/String.getBytes:(Ljava/nio/charset/Charset;)[B
+ 656 invokestatic     0160         java/util/UUID.nameUUIDFromBytes:([B)Ljava/util/UUID;
+ 659 0x3a             14           
+ 661 0x19             12           
+ 663 invokevirtual    0164         com/huntersandgates/transport/service/TransportState$Trip.materialized:()Z
+ 666 ifeq             0021         target=699
+ 669 0x19             14           
+ 671 0x19             12           
+ 673 invokevirtual    0167         com/huntersandgates/transport/service/TransportState$Trip.vehicle:()Ljava/util/UUID;
+ 676 invokevirtual    00ae         java/util/UUID.equals:(Ljava/lang/Object;)Z
+ 679 ifne             000e         target=693
+ 682 aload_0                       
+ 683 0x21                          
+ 684 ldc_w            016a         This ticket is already aboard another vehicle.
+ 687 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+ 690 ifeq             0007         target=697
+ 693 iconst_1                      
+ 694 goto             0004         target=698
+ 697 iconst_0                      
+ 698 ireturn                       
+ 699 aload_0                       
+ 700 0x19             11           
+ 702 0x19             12           
+ 704 invokestatic     016c         com/huntersandgates/transport/service/TravelBorder.permitsNewBoarding:(Lnet/minecraft/server/level/ServerPlayer;Lcom/huntersandgates/transport/service/TransportState;Lcom/huntersandgates/transport/service/TransportState$Trip;)Z
+ 707 ifne             000c         target=719
+ 710 aload_0                       
+ 711 0x21                          
+ 712 invokestatic     0172         com/huntersandgates/transport/service/TravelBorder.denial:()Ljava/lang/String;
+ 715 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+ 718 ireturn                       
+ 719 aload_0                       
+ 720 getfield         0106         net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+ 723 invokestatic     0175         com/huntersandgates/transport/service/TransportService.clock:(Lnet/minecraft/server/MinecraftServer;)J
+ 726 0x37             15           
+ 728 aload_2                       
+ 729 0x19             13           
+ 731 invokevirtual    0179         com/huntersandgates/transport/service/TransportState$Route.origin:()Ljava/lang/String;
+ 734 invokevirtual    017c         com/huntersandgates/transport/service/RailInfrastructurePlan.stop:(Ljava/lang/String;)Ljava/util/Optional;
+ 737 aconst_null                   
+ 738 invokevirtual    0013         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+ 741 checkcast        0052         com/huntersandgates/transport/service/RailInfrastructurePlan$Stop
+ 744 0x3a             17           
+ 746 0x19             17           
+ 748 ifnonnull        0007         target=755
+ 751 aconst_null                   
+ 752 goto             0023         target=787
+ 755 0x19             08           
+ 757 getfield         0180         org/mtr/core/simulation/Simulator.platforms:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet;
+ 760 invokevirtual    0072         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet.stream:()Ljava/util/stream/Stream;
+ 763 0x19             17           
+ 765 invokedynamic    01830000     (18, 5, 388)
+ 770 invokeinterface  011e0200     java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+ 775 invokeinterface  01220100     java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+ 780 aconst_null                   
+ 781 invokevirtual    0013         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+ 784 checkcast        0186         org/mtr/core/data/Platform
+ 787 0x3a             18           
+ 789 aload_2                       
+ 790 0x19             13           
+ 792 invokevirtual    0188         com/huntersandgates/transport/service/TransportState$Route.destination:()Ljava/lang/String;
+ 795 invokevirtual    017c         com/huntersandgates/transport/service/RailInfrastructurePlan.stop:(Ljava/lang/String;)Ljava/util/Optional;
+ 798 aconst_null                   
+ 799 invokevirtual    0013         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+ 802 checkcast        0052         com/huntersandgates/transport/service/RailInfrastructurePlan$Stop
+ 805 0x3a             19           
+ 807 0x19             19           
+ 809 ifnonnull        0007         target=816
+ 812 aconst_null                   
+ 813 goto             0023         target=848
+ 816 0x19             08           
+ 818 getfield         0180         org/mtr/core/simulation/Simulator.platforms:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet;
+ 821 invokevirtual    0072         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArraySet.stream:()Ljava/util/stream/Stream;
+ 824 0x19             19           
+ 826 invokedynamic    018b0000     (18, 6, 388)
+ 831 invokeinterface  011e0200     java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+ 836 invokeinterface  01220100     java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+ 841 aconst_null                   
+ 842 invokevirtual    0013         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+ 845 checkcast        0186         org/mtr/core/data/Platform
+ 848 0x3a             1a           
+ 850 0x19             13           
+ 852 invokevirtual    018c         com/huntersandgates/transport/service/TransportState$Route.roadEdges:()Ljava/util/List;
+ 855 invokeinterface  018f0100     java/util/List.stream:()Ljava/util/stream/Stream;
+ 860 invokedynamic    01900000     (18, 7, 401)
+ 865 invokeinterface  011e0200     java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+ 870 invokeinterface  01220100     java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+ 875 ldc_w            0193         
+ 878 invokevirtual    0013         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+ 881 checkcast        001c         java/lang/String
+ 884 0x3a             1b           
+ 886 0x19             11           
+ 888 0x19             13           
+ 890 invokevirtual    0195         com/huntersandgates/transport/service/TransportState.available:(Lcom/huntersandgates/transport/service/TransportState$Route;)Z
+ 893 ifeq             0093         target=1040
+ 896 0x16             15           
+ 898 0x19             12           
+ 900 invokevirtual    0199         com/huntersandgates/transport/service/TransportState$Trip.departureCycle:()J
+ 903 lcmp                          
+ 904 iflt             0088         target=1040
+ 907 0x19             18           
+ 909 ifnull           0083         target=1040
+ 912 aload_0                       
+ 913 invokevirtual    0007         net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+ 916 0x19             17           
+ 918 invokevirtual    005b         com/huntersandgates/transport/service/RailInfrastructurePlan$Stop.id:()Ljava/lang/String;
+ 921 invokestatic     019c         com/huntersandgates/city/infrastructure/InfrastructureServer.isReady:(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;)Z
+ 924 ifeq             0074         target=1040
+ 927 aload_0                       
+ 928 0x19             17           
+ 930 invokevirtual    01a2         com/huntersandgates/transport/service/RailInfrastructurePlan$Stop.boarding:()Lnet/minecraft/core/BlockPos;
+ 933 invokestatic     01a6         net/minecraft/world/phys/Vec3.atCenterOf:(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/Vec3;
+ 936 invokevirtual    01ac         net/minecraft/server/level/ServerPlayer.distanceToSqr:(Lnet/minecraft/world/phys/Vec3;)D
+ 939 ldc2_w           01b0         (6, b'@\xb0\x00\x00\x00\x00\x00\x00')
+ 942 0x97                          
+ 943 ifgt             0061         target=1040
+ 946 0x19             10           
+ 948 getfield         00cb         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 951 invokevirtual    01b2         org/mtr/core/data/VehicleExtraData.getThisPlatformId:()J
+ 954 0x19             18           
+ 956 invokevirtual    01b5         org/mtr/core/data/Platform.getId:()J
+ 959 lcmp                          
+ 960 ifne             0050         target=1040
+ 963 0x19             10           
+ 965 getfield         00cb         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 968 invokevirtual    01b8         org/mtr/core/data/VehicleExtraData.getDoorMultiplier:()I
+ 971 ifle             0045         target=1040
+ 974 0x19             1a           
+ 976 ifnull           0040         target=1040
+ 979 0x19             10           
+ 981 getfield         00cb         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 984 invokevirtual    01bb         org/mtr/core/data/VehicleExtraData.getNextPlatformId:()J
+ 987 0x19             1a           
+ 989 invokevirtual    01b5         org/mtr/core/data/Platform.getId:()J
+ 992 lcmp                          
+ 993 ifne             002f         target=1040
+ 996 0x19             10           
+ 998 getfield         00cb         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+1001 invokevirtual    01be         org/mtr/core/data/VehicleExtraData.getThisRouteId:()J
+1004 0x19             1b           
+1006 invokedynamic    01c10000     (18, 8, 96)
+1011 invokestatic     0063         com/huntersandgates/transport/service/MtrNativeAdapter.stableId:(Ljava/lang/String;)J
+1014 lcmp                          
+1015 ifeq             0022         target=1049
+1018 0x19             10           
+1020 getfield         00cb         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+1023 invokevirtual    01c2         org/mtr/core/data/VehicleExtraData.getNextRouteId:()J
+1026 0x19             1b           
+1028 invokedynamic    01c10000     (18, 8, 96)
+1033 invokestatic     0063         com/huntersandgates/transport/service/MtrNativeAdapter.stableId:(Ljava/lang/String;)J
+1036 lcmp                          
+1037 ifeq             000c         target=1049
+1040 aload_0                       
+1041 0x21                          
+1042 ldc_w            01c5         Wait at your departure platform for the booked service's open doors.
+1045 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+1048 ireturn                       
+1049 0x19             11           
+1051 0x19             14           
+1053 invokevirtual    01c7         com/huntersandgates/transport/service/TransportState.vehicle:(Ljava/util/UUID;)Lcom/huntersandgates/transport/service/TransportState$Vehicle;
+1056 ifnonnull        0079         target=1177
+1059 0x19             11           
+1061 invokevirtual    01ca         com/huntersandgates/transport/service/TransportState.vehicles:()Ljava/util/Collection;
+1064 invokeinterface  01cd0100     java/util/Collection.size:()I
+1069 0x11             1000         
+1072 0xa1             000c         target=1084
+1075 aload_0                       
+1076 0x21                          
+1077 ldc_w            01ce         The bounded fleet registry is full.
+1080 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+1083 ireturn                       
+1084 0x19             11           
+1086 new              01d0         com/huntersandgates/transport/service/TransportState$Vehicle
+1089 dup                           
+1090 0x19             14           
+1092 new              01d2         com/huntersandgates/transport/service/TransportState$Actor
+1095 dup                           
+1096 getstatic        01d4         com/huntersandgates/transport/service/TransportState$ActorKind.PUBLIC:Lcom/huntersandgates/transport/service/TransportState$ActorKind;
+1099 new              00af         java/util/UUID
+1102 dup                           
+1103 lconst_0                      
+1104 0x19             13           
+1106 invokevirtual    01da         com/huntersandgates/transport/service/TransportState$Route.country:()I
+1109 iconst_1                      
+1110 0x60                          
+1111 0x85                          
+1112 invokespecial    01dd         java/util/UUID.<init>:(JJ)V
+1115 invokespecial    01e0         com/huntersandgates/transport/service/TransportState$Actor.<init>:(Lcom/huntersandgates/transport/service/TransportState$ActorKind;Ljava/util/UUID;)V
+1118 0x19             10           
+1120 getfield         00cb         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+1123 getfield         00cf         org/mtr/core/data/VehicleExtraData.immutableVehicleCars:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+1126 invokevirtual    01e3         org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList.getFirst:()Ljava/lang/Object;
+1129 checkcast        01e6         org/mtr/core/data/VehicleCar
+1132 invokevirtual    01e8         org/mtr/core/data/VehicleCar.getVehicleId:()Ljava/lang/String;
+1135 invokedynamic    01eb0000     (18, 9, 96)
+1140 0x19             17           
+1142 invokevirtual    005b         com/huntersandgates/transport/service/RailInfrastructurePlan$Stop.id:()Ljava/lang/String;
+1145 getstatic        01ec         com/huntersandgates/transport/service/TransportState$VehicleStatus.TRAVELLING:Lcom/huntersandgates/transport/service/TransportState$VehicleStatus;
+1148 0x19             14           
+1150 aconst_null                   
+1151 aconst_null                   
+1152 ldc2_w           01f2         (5, b'\xff\xff\xff\xff\xff\xff\xff\xff')
+1155 lconst_0                      
+1156 iconst_1                      
+1157 invokestatic     01f4         java/util/Set.of:()Ljava/util/Set;
+1160 lconst_0                      
+1161 0x10             64           
+1163 0x16             06           
+1165 0x21                          
+1166 invokedynamic    01fa0000     (18, 10, 507)
+1171 invokespecial    01fd         com/huntersandgates/transport/service/TransportState$Vehicle.<init>:(Ljava/util/UUID;Lcom/huntersandgates/transport/service/TransportState$Actor;Ljava/lang/String;Ljava/lang/String;Lcom/huntersandgates/transport/service/TransportState$VehicleStatus;Ljava/util/UUID;Ljava/util/UUID;Ljava/util/UUID;JJZLjava/util/Set;JILjava/lang/String;)V
+1174 invokevirtual    0200         com/huntersandgates/transport/service/TransportState.registerVehicle:(Lcom/huntersandgates/transport/service/TransportState$Vehicle;)V
+1177 0x19             11           
+1179 0x19             12           
+1181 invokevirtual    0204         com/huntersandgates/transport/service/TransportState$Trip.id:()Ljava/util/UUID;
+1184 0x19             14           
+1186 0x16             15           
+1188 invokevirtual    0206         com/huntersandgates/transport/service/TransportState.materialize:(Ljava/util/UUID;Ljava/util/UUID;J)Z
+1191 ifne             000c         target=1203
+1194 aload_0                       
+1195 0x21                          
+1196 ldc_w            020a         The ticket could not be reserved for this vehicle.
+1199 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+1202 ireturn                       
+1203 aload_0                       
+1204 getfield         0106         net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;
+1207 invokestatic     020c         com/huntersandgates/society/SocietyServices.changed:(Lnet/minecraft/server/MinecraftServer;)V
+1210 iconst_1                      
+1211 ireturn                       
+1212 0x3a             05           
+1214 aload_0                       
+1215 0x21                          
+1216 ldc_w            0214         Invalid native passenger request.
+1219 invokestatic     008f         com/huntersandgates/transport/service/MtrTicketGuard.reject:(Lnet/minecraft/server/level/ServerPlayer;JLjava/lang/String;)Z
+1222 ireturn                       

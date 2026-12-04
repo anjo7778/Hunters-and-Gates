@@ -1,0 +1,429 @@
+{
+  "schema": 1,
+  "kind": "deferred_phase6_source_composition_inventory",
+  "status": "DEFERRED_UNPUBLISHED_NOT_QUALIFIED",
+  "ready": false,
+  "base": {
+    "commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "leaves": 5812
+  },
+  "diagnostic_source": {
+    "commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "tree": "a63480f356db4746d90423724b29e82e8c55391c",
+    "actual_outcome": null,
+    "source_test_deltas": 14
+  },
+  "accepted_s_source": {
+    "origin_commit": "7b06c002d5c58b86a392e5690a9ce023ad25b698",
+    "files": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6acf8c9fcae664b90078bcd3ff3923443964ae63"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+      }
+    ],
+    "scope": "Earlier full-client diagnostic passed its three strict checks; this does not qualify this proposed combined source."
+  },
+  "evidence_source": {
+    "commit": "8ae98e6465026fe1d833d483264914bc3ba11687",
+    "tree": "66c2dee23ea6bcd310774027c9ec1d9627735dd7",
+    "evidence_leaves": 2724,
+    "additions_over_base": 1493,
+    "conflicts": [],
+    "non_evidence_files_used": 0,
+    "stale_non_evidence_replacements_excluded": [
+      {
+        "path": ".github/workflows/curios-dependency-audit.yml",
+        "before": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+        "after": "728bdde891ecb7134dec5a4e8b0e50af63e705b8",
+        "mode": "100644"
+      },
+      {
+        "path": ".github/workflows/currency-candidate.yml",
+        "before": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+        "after": "50732b140a4454f4486a760c7544a43dc264f596",
+        "mode": "100644"
+      },
+      {
+        "path": ".github/workflows/delivery-smoke.yml",
+        "before": "124576414498e24cf13942f2387e35ca65e62f61",
+        "after": "8715c220c439d0c15a6533cbf9955f5d7ce89484",
+        "mode": "100644"
+      },
+      {
+        "path": ".github/workflows/history-rules.yml",
+        "before": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+        "after": "17cd57260d2b41c787c7b08f3b62055754a46549",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "before": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+        "after": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "before": "d05eede9efab8818eb9575598444271dc5bc8de5",
+        "after": "5b352c64254a49ffde51794030844b29ea31002a",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "before": "4be061794c037345f35c520408aed7abbe61ceac",
+        "after": "5604edc51cb8c88284a4fe013ff510f08da09fe7",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "before": "76945f869378d096109fae6f1a0b21c89fe42b10",
+        "after": "b813a43991c8d0c13581cf769e6fcd1c013baf17",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "before": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+        "after": "1e7c7b8e40269278b94907bbd6a27a208c4de044",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+        "before": "5c09bf57d660875c0d702573c232d19e635ede5b",
+        "after": "7d41e1170466099cbd61232b3e5f6179ed38d3a1",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "before": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+        "after": "3dca49491454d409bcc5b5dd5992ac4e38af3210",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "before": "72762d42e0120b09d013023c5249879dd668b4c2",
+        "after": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "before": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+        "after": "32787084b16e73a01f67352abb9498efe1f2cf2e",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "before": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+        "after": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java",
+        "before": "6f134d752407cf59d7b82eead1095ccea99503a8",
+        "after": "d7478a80cc6688ab766c9a6635530174ac064049",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+        "before": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b",
+        "after": "9caa2177fbb9c47aaf89ad26f395a33473ee749b",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+        "before": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+        "after": "692e24c6c31941df1f17db5673ab87eb6055e8bd",
+        "mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "before": "7493280884e7f75bbb4be304d01a7f8795372673",
+        "after": "7534084bb8522e4c62baae45ae4e4ddaac99ca25",
+        "mode": "100644"
+      }
+    ],
+    "newer_base_files_missing_in_historical_tree_preserved": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTrafficReadinessFailureObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "32e1a09370bae147ffa9b7c0d70869c988586c80"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4"
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00"
+      }
+    ]
+  },
+  "new_source_evidence": {
+    "source_plan_blob": "6610346774e4e744f5ef19c59dfc93f164083ad1",
+    "count": 50,
+    "conflicts": []
+  },
+  "counts": {
+    "base_leaves": 5812,
+    "source_replacements": 7,
+    "source_additions": 9,
+    "evidence_additions": 1543,
+    "unchanged_base_leaves": 5805,
+    "provisional_leaves": 7364,
+    "delta_elements": 1559,
+    "production_preserved": 2653,
+    "canonical_workflows_preserved": 19,
+    "specialized_diagnostic_wrappers_included": 0,
+    "removed": 0
+  },
+  "excluded_diagnostic_wrappers": [
+    {
+      "path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f2034e707a38991158fd48447658462c61ba834"
+    },
+    {
+      "path": ".github/workflows/phase6-rail-approach-diagnostic.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f797d7071b68d6e9b8cb3f8aff03ac815eaac511"
+    },
+    {
+      "path": ".github/workflows/phase6-rail-protocol-diagnostic.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32a84591206d379bc25be45e0dc71d1eda95470a"
+    },
+    {
+      "path": ".github/workflows/phase6-rail-terminal-diagnostic.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27693e2f706d4dac03edb0ca23622b0a589d49da"
+    }
+  ],
+  "source_elements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92ed8dc275135acd6e50191d166c07599bd49efe"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6acf8c9fcae664b90078bcd3ff3923443964ae63"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64368730f1ec37761289e5f31a929b47c9d0b919"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69ee539cb66487dc453908b208e4a183b89d9d8b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "862c667595f2e89c161df91696290dd648de69e0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72436487192a08f1359043fcc698c80a9c5258bf"
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+    }
+  ],
+  "conflicts": [],
+  "dependencies": [
+    {
+      "group": "accepted S fixture separation",
+      "paths": [
+        "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java"
+      ],
+      "scope": "Carry both exact accepted files together. Immutable same-world native footprints and bounded owned-lease rejection depend on their paired interface; no shared path overlaps the14 current diagnostic changes."
+    },
+    {
+      "group": "rail protocol/guide observations",
+      "scope": "Carry helper, all six mixin/plugin/accessor files, JSON config, clientTest TOML and the current Transit/World callers together. Required MTR and exact4.1.0-beta.2 target allowlist remain. Every addition stays in clientTest."
+    },
+    {
+      "group": "Road terminal wait observations",
+      "scope": "Carry exact53eb RoadJourneys. It records original short-circuit operands/held state and cadence-bounded diagnostics; no click/timer/admission behavior change."
+    },
+    {
+      "group": "running rail snapshot and active-tick sampler",
+      "scope": "WorldSmoke5f88 depends on public probe78ad.finishSlowTickObservation(), which depends on new helper92ed. Protocol643 retains current snapshots at existing15s cadence; terminal closure stays unchanged."
+    },
+    {
+      "group": "activation properties",
+      "scope": "No specialized wrapper is imported. Canonical workflows/build remain exact. Without externally provided explicit diagnostic properties, railProtocolObservation and modernSlowTickObservation remain off; this plan does not enable them. Rail plugin also requires modernSmoke, exact MTR, and excludes ferry/order."
+    },
+    {
+      "group": "packaging",
+      "source": "addon/build.gradle",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "scope": "clientTest is a separate source set and metadata mod. Existing production jar inputs remain unchanged, including the staff provider; all2653 main leaves and the entire build file are exact."
+    },
+    {
+      "group": "required final gates",
+      "scope": "Preserve all19 canonical workflow leaves, including four existing closeout path triggers. A future concrete correction must be composed and all21 original source leaves must qualify its actual executed source; historical component passes do not fill this requirement."
+    }
+  ],
+  "future": {
+    "native_correction": null,
+    "diagnostic_result": null,
+    "additional_source_elements": null,
+    "final_source_commit": null,
+    "actual_merge_commit": null,
+    "complete_source_qualification": null,
+    "release_qualification": null,
+    "published_release": null,
+    "activation": null,
+    "operational_validation": null,
+    "final_documentation_values": null
+  },
+  "tree_hashes": {
+    "base": {
+      "sha": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "directories": 679,
+      "created_git_tree": false
+    },
+    "diagnostic": {
+      "sha": "a63480f356db4746d90423724b29e82e8c55391c",
+      "directories": 695,
+      "created_git_tree": false
+    },
+    "evidence": {
+      "sha": "66c2dee23ea6bcd310774027c9ec1d9627735dd7",
+      "directories": 916,
+      "created_git_tree": false
+    },
+    "provisional_composition": {
+      "sha": "8cd86cb11fd147c238a9df4369a43af02678a583",
+      "directories": 920,
+      "created_git_tree": false
+    }
+  },
+  "limits": [
+    "This is an exact carry-forward inventory of currently reviewed bytes, not a final source/ready/acceptance claim.",
+    "The computed provisional tree identifies this known selection only; no Git tree or commit was created.",
+    "Future correction/results and resulting required qualification remain null. No change to timers, geometry, actors, native clocks, custody or strict criteria is authorized by this plan.",
+    "No original log/ZIP, native runtime, canonical file/index, branch or ref was touched."
+  ]
+}

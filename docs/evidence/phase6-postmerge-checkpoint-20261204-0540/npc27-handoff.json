@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "reviewed_npc_return_query_source_and_evidence_handoff",
+  "status": "source_ready_for_root_integration_review_native_gates_pending",
+  "base_source": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "base_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "source_tree_elements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6eee99cf19975263c312f864a4fc42140fe37fc0"
+    }
+  ],
+  "evidence_tree_elements": [
+    {
+      "path": "docs/evidence/phase6-npc-return-query-27bbf4d5/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8086fa8a929160fa978f8dd7fe2f9b3d1693ca0e"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-return-query-27bbf4d5/original-observation-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c839bd0ae21f2a3610c7c6739187b720772c78d1"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-return-query-27bbf4d5/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d99e617aba70065a8647128312690b5fdc37619a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-return-query-27bbf4d5/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac6adf19ce170119300b8dd864599dc841b5cf0e"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-return-query-27bbf4d5/native-owner-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3401917956533722cd2cd961031464b63f56d6c9"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-return-query-27bbf4d5/native-owner-reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6267154b134fe13aba0cdf9b8b10fdf352f847d5"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-return-query-27bbf4d5/independent-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b0f745942a7d70862e812b1349c634624f2d0cb"
+    }
+  ],
+  "actual_uploaded_blobs": [
+    {
+      "role": "source",
+      "sha": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "bytes": 85115
+    },
+    {
+      "role": "README.md",
+      "sha": "8086fa8a929160fa978f8dd7fe2f9b3d1693ca0e",
+      "bytes": 5500
+    },
+    {
+      "role": "original-observation-review.json",
+      "sha": "c839bd0ae21f2a3610c7c6739187b720772c78d1",
+      "bytes": 7346
+    },
+    {
+      "role": "candidate.patch",
+      "sha": "d99e617aba70065a8647128312690b5fdc37619a",
+      "bytes": 4301
+    },
+    {
+      "role": "source-manifest.json",
+      "sha": "ac6adf19ce170119300b8dd864599dc841b5cf0e",
+      "bytes": 1345
+    },
+    {
+      "role": "native-owner-binding.json",
+      "sha": "3401917956533722cd2cd961031464b63f56d6c9",
+      "bytes": 12974
+    },
+    {
+      "role": "native-owner-reader.py",
+      "sha": "6267154b134fe13aba0cdf9b8b10fdf352f847d5",
+      "bytes": 9744
+    },
+    {
+      "role": "independent-client-review.json",
+      "sha": "7b0f745942a7d70862e812b1349c634624f2d0cb",
+      "bytes": 10072
+    }
+  ],
+  "evidence_file_count": 7,
+  "evidence_bytes": 51282,
+  "original_refs": {
+    "core_zip_blob": "1c5c7b5223f6371fcbc098a293fbf8d2760b2a9e",
+    "complete_inspection_report_blob": "8b3ec8ee16dc119255c94e0e6f5a22a9ba5bb39b",
+    "original_source_fixture_blob": "6c7d01a89c89ab7be16187a519c2a74f92101517"
+  },
+  "superseded_anchor_only_draft": {
+    "source": "d1d09763bd60ba84e8c0cce24426d7df1dff4639",
+    "patch": "6419c8b0c08315e2ed989b2b1ab75304cbed50e1",
+    "scope": "Immutable earlier draft; do not use as final source."
+  },
+  "validation": {
+    "original_artifact_sha_and_size_verified": true,
+    "original_source_manifest_matches": true,
+    "exact_final_patch_independently_applied_and_matched": true,
+    "native_getters_and_owner_bound_to_pinned_class_bytes": true,
+    "final_review": "7b0f745942a7d70862e812b1349c634624f2d0cb",
+    "source_compiled": false,
+    "native_candidate_executed": false,
+    "no_canonical_index_or_ref_change": true
+  },
+  "limits": [
+    "Original failure is preserved: 26 missing-core and 3973 empty scoped-portal waits, zero movement waits, exact4000 bound, actual keepalive handler reply1.",
+    "No original exit location, portal visibility or suppression was observed; out-of-range causation is not claimed.",
+    "Only the existing lookup anchor and cached bounds observation change; native authority, original actors/items, timers, query extent and actual movement/interaction checks remain intact.",
+    "The original inspector and its queued/completed runs were not altered or replaced. The proposed additional CORE-only fallback was abandoned without creating a workflow or ref."
+  ],
+  "local_directory": "/dev/shm/phase6-npc-portal-review"
+}

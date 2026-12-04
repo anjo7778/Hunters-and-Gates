@@ -1,0 +1,49 @@
+{
+  "member": "data/slrdungeons/structure/demon_kingdom_shrine.nbt",
+  "original_bytes": 8093,
+  "original_sha256": "5e9e4016a68f7137f24bfcb2fc63a670be23892b2b3eaf175d6204e884cea9f5",
+  "decoded_bytes": 94575,
+  "decoded_sha256": "d18bb1cf0cfa1543ff5eb189f31b64f97addef3e6e33e0cb396497a8c3734b98",
+  "size": [
+    17,
+    9,
+    17
+  ],
+  "chests": [
+    {
+      "position": [
+        8,
+        1,
+        8
+      ],
+      "state": {
+        "Name": "minecraft:chest",
+        "Properties": {
+          "facing": "south",
+          "type": "single",
+          "waterlogged": "false"
+        }
+      },
+      "nbt": {
+        "id": "minecraft:chest",
+        "LootTable": "slrdungeons:chests/demon_kingdom_shrine"
+      }
+    }
+  ],
+  "observed_room_min": [
+    6145,
+    96,
+    4114
+  ],
+  "observed_refusal_position": [
+    6153,
+    97,
+    4122
+  ],
+  "relative_refusal_position": [
+    8,
+    1,
+    8
+  ],
+  "limitation": "The exact template resource and recorded placed room match the chest center, type, single and non-waterlogged properties. The source facing is south and observed facing is east, compatible with native rotation but the actual room rotation was not recorded. No individual block-placement callback or current allocator SavedData dump was recorded."
+}

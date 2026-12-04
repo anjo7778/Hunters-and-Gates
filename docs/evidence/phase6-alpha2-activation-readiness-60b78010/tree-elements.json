@@ -1,0 +1,26 @@
+[
+  {
+    "path": "docs/evidence/phase6-alpha2-activation-readiness-60b78010/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7f16aef3ba60a703883f5ee649611ad9e86b9b5d"
+  },
+  {
+    "path": "docs/evidence/phase6-alpha2-activation-readiness-60b78010/activation-gate-map.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "391fe43ace0a16e964752b95665ca05de96c354b"
+  },
+  {
+    "path": "docs/evidence/phase6-alpha2-activation-readiness-60b78010/future-release-activation-receipt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "57389f32f54a8140155410e624f9dd5880d5250e"
+  },
+  {
+    "path": "docs/evidence/phase6-alpha2-activation-readiness-60b78010/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8ef1714b8a436f2be2be3262792580d326862c40"
+  }
+]

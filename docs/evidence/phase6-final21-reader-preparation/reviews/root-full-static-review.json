@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "root_static_review_of_unlaunched_final21_original_reader",
+  "state": "PREPARATION_ONLY_NOT_LAUNCHED_NOT_SOURCE_QUALIFICATION",
+  "reviewed_utc": "2026-12-04 15:08:41 UTC",
+  "source_contract_reference": {
+    "commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "tree": "a63480f356db4746d90423724b29e82e8c55391c",
+    "canonical_paths": 50,
+    "all_canonical_blob_identities_match": true
+  },
+  "complete_script": {
+    "size_bytes": 78372,
+    "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+    "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+  },
+  "workflow": {
+    "size_bytes": 105040,
+    "sha256": "416ddec2f015f54161b200893e6f87cecc8d534e69ee59971d49b4bb46e55e43",
+    "git_blob": "27ee32e001b31b0b00d448fe63e7cc632be7ce1c"
+  },
+  "unfilled_spec": {
+    "size_bytes": 16396,
+    "sha256": "82182a75741cab2940701deb5da37db1f959f09d511f9c0158519bc2ff8e5314",
+    "git_blob": "3bdfbdcd399e3b264ca42b366390713df4040270"
+  },
+  "component_peers": {
+    "native_worker": "bda5a593bc91ce2a160d69d4e85b31463b54706c",
+    "rendered_and_png": "7120110c15366f1802105d380f33c524b4b3f848"
+  },
+  "assembly": {
+    "python_source_matches_yaml_literal_content": true,
+    "shared_path_change_only": true,
+    "previous_script": "53ef32c7970935f61ba3c0b71697ea635f10a68d",
+    "path_change": "Reject repeated trailing slash by accepting exactly one optional directory slash instead of rstrip normalization.",
+    "reverse_patch_reproduces_previous_script": true,
+    "adapter_parent_unchanged": "1352beef53e44eabf2fe1a13be470748fa200cd6",
+    "adapter_worker_unchanged": "cb661aa8b6bb2f821f28b3819ffd02874aea45da"
+  },
+  "source_and_event_binding": [
+    "Unfilled ready=false is rejected before checkout. All actual source, case-review, run, attempt, job, artifact and saved-log identities remain null.",
+    "Filled helper must be a sole child of the frozen PR head; actual merge ordered parents must equal [base,head], and tested merge and head trees must match.",
+    "Both exact checkouts are clean before and after replay; all50 canonical verifier/import/workflow/asset files are byte-bound. Actual future differences require a new review.",
+    "Every lane binds the original completed pull_request attempt, caller workflow path, API head, actual executed-source role, full job name and frozen terminal conclusion."
+  ],
+  "custody_review": [
+    "21 required leaves;18 artifact slots across17 artifact-producing leaves;4 logs-only leaves.",
+    "Fixed artifact metadata binds ID, name, run, API-head source, exact ZIP size, SHA256 and unexpired state. Frozen original-attempt association must also be checked when actual IDs are filled.",
+    "Exactly one original ZIP request per present fixed slot. Auth is sent only to the fixed GitHub repository API; signed HTTPS443 storage redirect gets no authorization or cookies and no onward redirects/retries.",
+    "ZIP names are canonical and contained; original names, casefold duplicates, encrypted/special members, compression methods, declared bounds and every file CRC/read-to-EOF/size/SHA256/Git identity are checked.",
+    "Each original ZIP is downloaded before optional preserved-log readback/replay and remains in always-upload output on later adapter errors. Per-slot failure does not suppress custody of another slot.",
+    "Replays use separate derived directories and exact original read-only APIs/CLIs. Full original member bytes and ZIP identities are checked after inspection; incomplete post-checks remain explicit.",
+    "Logs are read only from previously saved exact Git blobs with frozen retrieval receipts; this helper has no original Actions log endpoint call.",
+    "Complete restart worlds and raw owner files remain in original ZIPs; portable JSON/report selection does not replace that custody."
+  ],
+  "export_and_scope_review": [
+    "4MiB aggregate portable payload,512 framed candidates,1MiB framing metadata and2MiB original PNG payload are separately bounded. Complete original ZIPs and receipts remain in a90-day helper custody artifact.",
+    "Every frame identifies helper/source/lane/artifact, compressed-or-raw payload and original byte identity; begin/end and independent hash verification are required at readback.",
+    "Full portable-index body is retained in the custody artifact; its compact log identity and counts are not themselves verification of an unavailable body. Unlogged omissions must remain explicit.",
+    "Replay success, original hosted conclusion, original compiled-workspace receipt, manual visual acceptance and native qualification are separate. native_acceptance_granted remains false.",
+    "Candidate package custody is not public alpha.2 publication. Release prerequisites, actual immutable public release,16-archive activation and released-pack operation checks remain later gates."
+  ],
+  "workflow_review": {
+    "contents_permission": "read",
+    "actions_permission": "read",
+    "pinned_action_references": [
+      "- uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "- uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "- uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f"
+    ],
+    "persist_credentials_false": true,
+    "native_or_publishing_commands_added": false,
+    "job_timeout_minutes": 120
+  },
+  "limitations": [
+    "Static source and byte-assembly review only; no Python parser/executor or native runtime was available or invoked.",
+    "Future filled spec, actual original metadata, exact full helper commit tree and fresh branch absence still require review before launch.",
+    "Original9e diagnostic uses its separately frozen reader and decoder, unchanged by this preparation."
+  ],
+  "original_log_requests": 0,
+  "original_zip_requests": 0,
+  "ref_changes": 0,
+  "native_acceptance_granted": false
+}

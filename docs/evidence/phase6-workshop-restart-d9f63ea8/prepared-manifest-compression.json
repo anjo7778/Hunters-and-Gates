@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "lossless_original_manifest_storage",
+  "records": [
+    {
+      "provider": "linux",
+      "path": "linux/prepared-source.json.gz",
+      "encoding": "gzip",
+      "mtime": 0,
+      "original_bytes": 1335072,
+      "original_sha256": "731ef6f3646ea73fa2aa6185f1571b84edab98e5520450c99347783c75201875",
+      "gzip_bytes": 351147,
+      "gzip_sha256": "84ea0afa1f4c0362df2a0c779a14517d2137a0ade42182db374035937c66e346",
+      "round_trip_byte_equality_verified": true
+    },
+    {
+      "provider": "windows",
+      "path": "windows/prepared-source.json.gz",
+      "encoding": "gzip",
+      "mtime": 0,
+      "original_bytes": 1339291,
+      "original_sha256": "0b98f790f9a9050fc2b1eeb1ffa05f22dbbd5ccdb67bc25cfd48165544aa64a9",
+      "gzip_bytes": 351695,
+      "gzip_sha256": "ab61295d64061eb4ca70ad5c4f1b280587c4bd8c6d73e2f5968d5e7a25611b0e",
+      "round_trip_byte_equality_verified": true
+    }
+  ]
+}

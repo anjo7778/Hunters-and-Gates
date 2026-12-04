@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "base_source_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_source_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+  "base": {
+    "bytes": 22092,
+    "git_blob": "944440972b00657c7397815847ce51a516b1f6c0",
+    "sha256": "8a72cf8d1612a4b292c365b85bc06d5724cc9af9adbaf0352f3456308c65c1bd"
+  },
+  "candidate": {
+    "bytes": 25390,
+    "git_blob": "9e542ff174fd0bc09107f6556adf427d44ec3901",
+    "sha256": "f98512aa64f245f604a4a8a008d3af21a33d0b71486411049b2a7022dca50b2a"
+  },
+  "patch": {
+    "bytes": 4544,
+    "git_blob": "fb9ab33de73fa8ecd1a3c0cd0ede8f7a1174a300",
+    "sha256": "37de1d93c7d0b2abf37523e6ccfcf6bb61f87b87b6a0f39e1cd914d8b52534b0"
+  },
+  "whole_original_caller_reversal_byte_exact": true,
+  "scope": "failure-only scalar observation after the single original getBlockEntity call; unchanged original assertion and cleanup",
+  "payload_caps": {
+    "utf8_bytes": 8192,
+    "line_utf8_bytes": 512
+  },
+  "persistence": "existing NativeOreTrialLiveProbe.evidence() retained as phase6_live_ore_trial.site_block_entity_refusal in original result.json; same bounded payload also logged",
+  "runtime_or_compile_execution": false
+}

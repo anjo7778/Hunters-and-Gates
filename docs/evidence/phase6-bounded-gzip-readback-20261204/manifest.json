@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "actually_uploaded_bounded_gzip_readback_bundle",
+  "prefix": "docs/evidence/phase6-bounded-gzip-readback-20261204",
+  "files": [
+    {
+      "name": "pako_inflate-2.1.0.js",
+      "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+      "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+      "bytes": 111926,
+      "actually_uploaded": true
+    },
+    {
+      "name": "PAKO-LICENSE",
+      "git_blob": "a934ef8db478453e38b2f29af67610916fa9fc99",
+      "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+      "bytes": 1104,
+      "actually_uploaded": true
+    },
+    {
+      "name": "bounded-gzip.js",
+      "git_blob": "efdcf9067d386f87d95fd6b7ca294607a036dcf8",
+      "sha256": "fe7f35662ee88f30aba89cae688bfe8dd74c46f055dca4d4d1be2c5905e69edd",
+      "bytes": 4393,
+      "actually_uploaded": true
+    },
+    {
+      "name": "controls.js",
+      "git_blob": "a4438a85f75f1d7920cb66fea0b74264b0cda47b",
+      "sha256": "c4b6b35084475f40c797fca791b8cfeeca43aa79da2942a96ba49ec4956473cc",
+      "bytes": 6240,
+      "actually_uploaded": true
+    },
+    {
+      "name": "controls.json",
+      "git_blob": "a3e2f8ea78e76ea4e16ef4a7158268163719e717",
+      "sha256": "366ead310eea08e109dc1114d87148df5bf5450cc0eef46f3a5012e3f478cda1",
+      "bytes": 8059,
+      "actually_uploaded": true
+    },
+    {
+      "name": "upstream-inflate-test-vectors.js",
+      "git_blob": "ef844af7dfc7a594e68d3de2203bffa3712871d9",
+      "sha256": "f7263a7184801e35f25343c3a6753864bef724577d79a0767c0951a54b7adbab",
+      "bytes": 7507,
+      "actually_uploaded": true
+    },
+    {
+      "name": "primary-source-and-review.json",
+      "git_blob": "c01e9c3cd030e5a25c676a0c0f6c9ddd98f8cc47",
+      "sha256": "da2dc569f7c061a4649e20a6807e012339c076a6837f683d4d0d8c46f7d1c4fc",
+      "bytes": 6860,
+      "actually_uploaded": true
+    },
+    {
+      "name": "README.md",
+      "git_blob": "c3e5d5a20b7a465edc4ba7d701ccba5c1e27316e",
+      "bytes": 4986,
+      "sha256": "98e9ea0a02283103b3fe039cfcbd4f97f7926a0997226ad51fd7ee4c05e5c108",
+      "actually_uploaded": true
+    },
+    {
+      "name": "client-peer-review.json",
+      "git_blob": "09d9dfd9b453cf957394b163b48dbd3d76806220",
+      "bytes": 3538,
+      "sha256": "d6eb5054191b1fcb3f5c45d811ef22839776b90ce5abc25ecbd6e6234f3b237a",
+      "actually_uploaded": true
+    }
+  ],
+  "files_count": 9,
+  "total_bytes": 154613,
+  "scope": "Immutable tooling-only files. No refs changed, no actual collector decoded, no native acceptance claim."
+}

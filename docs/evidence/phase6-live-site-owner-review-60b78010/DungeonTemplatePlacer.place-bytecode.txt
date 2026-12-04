@@ -1,0 +1,71 @@
+net/solocraft/dungeon/runtime/DungeonTemplatePlacer.place(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Rotation;)Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult; code_sha256=2c8a635d492e5f01606ad601eae8c14aeb0a34ecbd7ae874b2657e61e085e88a bytes=42
+   0 aload_0                       
+   1 aload_1                       
+   2 aload_2                       
+   3 aload_3                       
+   4 invokestatic     0095         net/solocraft/dungeon/runtime/DungeonTemplatePlacer.prepare:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Rotation;)Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparationResult;
+   7 0x3a             04           
+   9 0x19             04           
+  11 invokevirtual    0099         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparationResult.success:()Z
+  14 ifne             0012         target=32
+  17 0x19             04           
+  19 invokevirtual    009c         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparationResult.error:()Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode;
+  22 0x19             04           
+  24 invokevirtual    00a0         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparationResult.message:()Ljava/lang/String;
+  27 aconst_null                   
+  28 invokestatic     00a4         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode;Ljava/lang/String;Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;)Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult;
+  31 areturn                       
+  32 aload_0                       
+  33 0x19             04           
+  35 invokevirtual    00a9         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparationResult.template:()Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;
+  38 invokestatic     00ad         net/solocraft/dungeon/runtime/DungeonTemplatePlacer.place:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;)Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult;
+  41 areturn                       
+net/solocraft/dungeon/runtime/DungeonTemplatePlacer.place(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;)Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult; code_sha256=f1122e57d8f8a1571c76654d0bf1d48120089ce2275606df75609a2567e90507 bytes=101
+   0 aload_0                       
+   1 ifnull           0007         target=8
+   4 aload_1                       
+   5 ifnonnull        000d         target=18
+   8 getstatic        0007         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode.INVALID_ARGUMENT:Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode;
+  11 ldc              b1           A level and prepared template are required.
+  13 aload_1                       
+  14 invokestatic     00a4         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode;Ljava/lang/String;Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;)Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult;
+  17 areturn                       
+  18 aload_1                       
+  19 getfield         00b3         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate.template:Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate;
+  22 aload_0                       
+  23 aload_1                       
+  24 getfield         00b6         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate.placementOrigin:Lnet/minecraft/core/BlockPos;
+  27 aload_1                       
+  28 getfield         00b6         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate.placementOrigin:Lnet/minecraft/core/BlockPos;
+  31 aload_1                       
+  32 getfield         00ba         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate.rotation:Lnet/minecraft/world/level/block/Rotation;
+  35 invokestatic     004f         net/solocraft/dungeon/runtime/DungeonTemplatePlacer.settings:(Lnet/minecraft/world/level/block/Rotation;)Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructurePlaceSettings;
+  38 aload_0                       
+  39 getfield         00be         net/minecraft/server/level/ServerLevel.random:Lnet/minecraft/util/RandomSource;
+  42 0x5                           
+  43 invokevirtual    00c2         net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate.placeInWorld:(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructurePlaceSettings;Lnet/minecraft/util/RandomSource;I)Z
+  46 0x3d                          
+  47 0x1c                          
+  48 ifne             0017         target=71
+  51 getstatic        00c6         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode.PLACEMENT_REJECTED:Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode;
+  54 aload_1                       
+  55 getfield         00c9         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate.templateId:Lnet/minecraft/resources/ResourceLocation;
+  58 invokestatic     002c         java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+  61 invokedynamic    00cd0000     (18, 4, 51)
+  66 aload_1                       
+  67 invokestatic     00a4         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode;Ljava/lang/String;Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;)Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult;
+  70 areturn                       
+  71 aload_1                       
+  72 invokestatic     00ce         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult.success:(Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;)Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult;
+  75 areturn                       
+  76 0x4d                          
+  77 getstatic        00d1         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode.PLACEMENT_FAILED:Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode;
+  80 aload_1                       
+  81 getfield         00c9         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate.templateId:Lnet/minecraft/resources/ResourceLocation;
+  84 invokestatic     002c         java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+  87 aload_2                       
+  88 invokestatic     008e         net/solocraft/dungeon/runtime/DungeonTemplatePlacer.exceptionMessage:(Ljava/lang/RuntimeException;)Ljava/lang/String;
+  91 invokedynamic    00d40000     (18, 5, 147)
+  96 aload_1                       
+  97 invokestatic     00a4         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$ErrorCode;Ljava/lang/String;Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;)Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult;
+ 100 areturn                       

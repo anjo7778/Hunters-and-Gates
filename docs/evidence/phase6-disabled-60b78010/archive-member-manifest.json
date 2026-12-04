@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "archive": {
+    "bytes": 59883,
+    "git_blob": "999fd5ff837a1761f483620b49dff60cea00eaf2",
+    "sha256": "73c128b6eea11cb917a5899d839585c05b8291ca305ab800210607470fe3add0"
+  },
+  "all_CRCs_verified": true,
+  "members": [
+    {
+      "member": "city-order-control-forward/city-order-control-evidence/result.json",
+      "CRC32": "096c8302",
+      "bytes": 206560,
+      "git_blob": "59a67226410e300b7ea91f7b825386fa7720e34a",
+      "sha256": "93e839b6070c795f6802cbbc7203aef09e64b4c42f352955ac333146213130e8"
+    },
+    {
+      "member": "city-order-control-reverse/city-order-control-evidence/result.json",
+      "CRC32": "246407bc",
+      "bytes": 207405,
+      "git_blob": "aea64d3b7d13fec31b9ef5c25e16c921fafea6a4",
+      "sha256": "e24e6899e2921f1b7161a37d18622366a93b9375a210e4cdc358f9900b0dd80f"
+    },
+    {
+      "member": "city-order-control-comparison.json",
+      "CRC32": "352f2bb5",
+      "bytes": 74938,
+      "git_blob": "f581f107f91c8dbe850cdcbc0754f45d3d29bc46",
+      "sha256": "080ab24688ba41a80505a973b39d22c00533bcd53580f099baa6f23e6ece8328"
+    }
+  ]
+}

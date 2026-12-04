@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "kind": "future_final21_outage_retrieval_and_replay_plan",
+  "planning_only": true,
+  "no_reader_code_or_launch": true,
+  "baseline": {
+    "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "executed_merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+    "ledger_blob": "e41117b5627659e35675708152010db3525d0fc5",
+    "actual_status": "19 success / 2 failure; unqualified"
+  },
+  "future": {
+    "head": null,
+    "base": null,
+    "executed_merge": null,
+    "tree": null,
+    "runs": null,
+    "jobs": null,
+    "artifacts": null
+  },
+  "totals": {
+    "root_workflows": 8,
+    "mandatory_leaves": 21,
+    "artifact_producing_leaves": 17,
+    "log_only_leaves": 4,
+    "core_has_separate_candidate_package_output": true
+  },
+  "source_bindings": {
+    "workflow_sources": [
+      {
+        "path": ".github/workflows/currency-candidate.yml",
+        "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+        "bytes": 1592
+      },
+      {
+        "path": ".github/workflows/history-rules.yml",
+        "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+        "bytes": 3293
+      },
+      {
+        "path": ".github/workflows/delivery-smoke.yml",
+        "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+        "bytes": 6967
+      },
+      {
+        "path": ".github/workflows/compatibility.yml",
+        "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374",
+        "bytes": 2311
+      },
+      {
+        "path": ".github/workflows/curios-dependency-audit.yml",
+        "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+        "bytes": 2769
+      },
+      {
+        "path": ".github/workflows/city-client.yml",
+        "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+        "bytes": 7185
+      },
+      {
+        "path": ".github/workflows/modern-world.yml",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+        "bytes": 14277
+      },
+      {
+        "path": ".github/workflows/powers.yml",
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+        "bytes": 12714
+      },
+      {
+        "path": ".github/workflows/phase6-workshop-preflight.yml",
+        "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+        "bytes": 17435
+      },
+      {
+        "path": ".github/workflows/phase6-workshop-restart.yml",
+        "git_blob": "25074473744e00f55d64fafc54136238db8408f6",
+        "bytes": 3442
+      }
+    ],
+    "additional_read_only_entrypoints": [
+      {
+        "path": "tools/verify_city_terrain_audit.py",
+        "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf",
+        "bytes": 38694,
+        "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2"
+      },
+      {
+        "path": "tools/compare_city_order_control.py",
+        "git_blob": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9",
+        "bytes": 17165,
+        "sha256": "cb8970b23b8a6f1bef11076a80cf1b50260e37a26d5039c6c4d99f544e57a00c"
+      },
+      {
+        "path": "tools/compare_modern_generation_order.py",
+        "git_blob": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419",
+        "bytes": 18892,
+        "sha256": "3e9f64cb12fd9b81114f8bc643dff4452201de000bb24c3aafb4b663a9d607a5"
+      }
+    ],
+    "rendered_peer_map": "414c968513f3e32259213933e94734b8484e4387",
+    "native_original_summary": "9f6aa292bc1481260f661c1ee5d2152db272927c",
+    "native_reconstruction_example": "72781eae5638a2a0daef154f142ecd8541972bb1",
+    "native_helper_limit": "The example helper hardcodes 60b/d5e source contexts; use its exact reconstruction map as a reference, not an unmodified final-source harness."
+  },
+  "required_identity_model": [
+    "Freeze exact terminal run ID, attempt, API head, full API job name/conclusion, calling workflow path and artifact ID/name/API size/SHA256 before any original transfer.",
+    "For PR merge jobs, distinguish API head from actual checkout/GITHUB_SHA. Verify actual merge commit, ordered base/head parents and reviewed tested tree; use that original source in strict replay.",
+    "Preflight/restart use explicit PR head. Delivery uses both head and base. Curios has no checkout. Do not substitute a convenient common source SHA.",
+    "Current aadfd6 / 6da24 helper is push-only, one unqualified rendered-journeys job; a PR/multi-lane adaptation needs separate source/event/name/parent review. No metadata-only relabeling.",
+    "One owner per terminal full job-log request and per artifact download. Preserve retrieval failures; no silent retry, rerun or duplicate original download."
+  ],
+  "groups": [
+    {
+      "key": "core",
+      "names": [
+        "build-and-test"
+      ],
+      "tested_source": "PR generated merge",
+      "artifacts": [
+        "huntersgates-test-results-<executed SHA>",
+        "huntersgates-<executed SHA>"
+      ],
+      "inputs": [
+        "gametest-world/gametest-results.xml",
+        "gametest-without-society/gametest-results.xml",
+        "test-results/test/TEST-*.xml",
+        "god-acquisition/",
+        "npc-aegis-acquisition/",
+        "Separate candidate package: original JAR/checksums/package evidence"
+      ],
+      "replay": [
+        "Parse every original XML record and suite counters; retain failed/skipped records.",
+        "verify_god_acquisition.verify_run(reconstructed_god_world, None)",
+        "verify_npc_aegis_acquisition.verify_run(reconstructed_npc_world, None)"
+      ],
+      "limits": "Copy only the exact original acquisition names into a separate reconstructed layout per reviewed helper 72781. Check every declared source SHA256 against the actual tested Git tree. Artifact-only workspace_bytes_verified remains false; original hosted true remains separate. Candidate package is not a published release."
+    },
+    {
+      "key": "staff",
+      "names": [
+        "native-staff / native-staff-candidate"
+      ],
+      "tested_source": "PR generated merge",
+      "artifacts": [
+        "wukong-native-staff-diagnostics"
+      ],
+      "inputs": [
+        "client-evidence/result.json",
+        "client-evidence/*.png",
+        "gametest-results.xml",
+        "native-results.json",
+        "MIGRATION_STAGE.json",
+        "WUKONG-ASSET-PROVENANCE.json"
+      ],
+      "replay": [
+        "python -B tools/verify_wukong_staff_client.py --evidence <original client-evidence> --expected-source <executed SHA>",
+        "Independently parse original native XML and bind source/provenance metadata."
+      ],
+      "limits": "Constant artifact name requires fixed run/artifact ID; never select the newest matching name. Native and rendered records have separate scopes. Manual image inspection is not inferred from decoded PNG checks."
+    },
+    {
+      "key": "client",
+      "names": [
+        "client-smoke / rendered-client"
+      ],
+      "tested_source": "PR generated merge",
+      "artifacts": [
+        "huntersgates-rendered-client-<executed SHA>"
+      ],
+      "inputs": [
+        "result.json",
+        "appearance evidence and all original PNGs",
+        "original collector/watchdog if present"
+      ],
+      "replay": [
+        "verify_client_smoke.verify(evidencePath, expected=executedSource, shader_mode='baseline', require_shader_toggle=False)",
+        "verify_phase2_appearance.verify(evidencePath, expected=executedSource, local_profile=None)",
+        "verify_history_client.verify(evidencePath, expected=executedSource)"
+      ],
+      "limits": "Use unchanged APIs: client main() recollects. Historical archives contain700 members, so the current journey reader512-member cap is unsuitable. Bind future exact size/digest and separately review client-specific member/expanded/portable limits."
+    },
+    {
+      "key": "city",
+      "names": [
+        "city-smoke / rendered-cities"
+      ],
+      "tested_source": "PR generated merge",
+      "artifacts": [
+        "huntersgates-rendered-cities-<executed SHA>"
+      ],
+      "inputs": [
+        "result.json",
+        "original PNGs",
+        "native-city-tests.xml",
+        "terrain-calibration.json when retained",
+        "original collector/watchdog"
+      ],
+      "replay": [
+        "verify_city_smoke.verify(evidencePath, expected=executedSource)",
+        "Parse the independent original native-city-tests.xml prerequisite."
+      ],
+      "limits": "Use the unchanged verify API because main() always collects. Rendered evidence cannot substitute for native prerequisites. XML record count is not the count of unique classname/name pairs."
+    },
+    {
+      "key": "journey",
+      "names": [
+        "modern-smoke / rendered-journeys"
+      ],
+      "tested_source": "PR generated merge",
+      "artifacts": [
+        "huntersgates-modern-journeys-<executed SHA>"
+      ],
+      "inputs": [
+        "result.json",
+        "all original PNGs",
+        "diagnostic-latest.log.txt",
+        "diagnostic-watchdog-modern-smoke.txt if present"
+      ],
+      "replay": [
+        "python -B tools/verify_modern_journeys.py --evidence <original directory> --expected-source <executed SHA> --expected-seed 24 --expected-country-size 1024"
+      ],
+      "limits": "Current aadfd/6da reader is push-diagnostic-only, not a ready PR reader. Require separate API-head/tested-merge binding and full qualified API job name. Runtime process return, report status, hosted strict and replay remain separate."
+    },
+    {
+      "key": "ferry",
+      "names": [
+        "modern-smoke / rendered-coastal-ferry"
+      ],
+      "tested_source": "PR generated merge",
+      "artifacts": [
+        "huntersgates-modern-coastal-ferry-<executed SHA>"
+      ],
+      "inputs": [
+        "result.json",
+        "all original PNGs",
+        "collector/watchdog if present"
+      ],
+      "replay": [
+        "python -B tools/verify_modern_ferry.py --evidence <original directory> --expected-source <executed SHA> --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause"
+      ],
+      "limits": "Return ferry, native pause continuity and reload are distinct from the full journey. This CLI verifies without collection."
+    },
+    {
+      "key": "city-orders",
+      "names": [
+        "city-smoke / independent-city-orders (3)",
+        "city-smoke / independent-city-orders (23)"
+      ],
+      "tested_source": "PR generated merge",
+      "artifacts": [
+        "huntersgates-city-order-<3 or 23>-<executed SHA>"
+      ],
+      "inputs": [
+        "Each original single evidence directory: result.json, six required frame references, collector and retained generation diagnostics"
+      ],
+      "replay": [
+        "verify_city_terrain_audit.verify(evidencePath, expected_source=executedSource, expected_seed=selectedSeed)"
+      ],
+      "limits": "Use API because the CLI always calls collect. Keep seeds separate; source checks, opposite discovery order, original frames and all native scan records are required.",
+      "selected_seeds": [
+        3,
+        23
+      ]
+    },
+    {
+      "key": "modern-orders",
+      "names": [
+        "modern-smoke / independent-modern-orders (24)",
+        "modern-smoke / independent-modern-orders (29)"
+      ],
+      "tested_source": "PR generated merge",
+      "artifacts": [
+        "huntersgates-modern-order-<24 or 29>-<executed SHA>"
+      ],
+      "inputs": [
+        "modern-order-<seed>-forward/modern-evidence/",
+        "modern-order-<seed>-reverse/modern-evidence/",
+        "modern-order-<seed>-comparison.json"
+      ],
+      "replay": [
+        "python -B tools/compare_modern_generation_order.py --forward <original forward evidence> --reverse <original reverse evidence> --expected-source <executed SHA> --expected-seed <24 or 29> --output <new derived comparison file>"
+      ],
+      "limits": "Both fresh-world originals and creation PNGs are required. Compare the complete recomputed comparison bytes with the retained original; never overwrite it. Any actual difference remains failed."
+    },
+    {
+      "key": "city-disabled",
+      "names": [
+        "city-smoke / city-disabled-order-control"
+      ],
+      "tested_source": "PR generated merge",
+      "artifacts": [
+        "huntersgates-city-disabled-order-control-<executed SHA>"
+      ],
+      "inputs": [
+        "city-order-control-forward/city-order-control-evidence/result.json",
+        "city-order-control-reverse/city-order-control-evidence/result.json",
+        "city-order-control-comparison.json"
+      ],
+      "replay": [
+        "python -B tools/compare_city_order_control.py --forward <original forward result.json> --reverse <original reverse result.json> --expected-source <executed SHA> --output <new derived comparison file>"
+      ],
+      "limits": "Zero exit validates the diagnostic protocol, not cross-world equality or city acceptance. Retain actual differing hashes/counts and city_audit_acceptance=false."
+    },
+    {
+      "key": "native-modern",
+      "names": [
+        "modern-smoke / native-modern"
+      ],
+      "tested_source": "PR generated merge",
+      "artifacts": [
+        "huntersgates-modern-native-<executed SHA>"
+      ],
+      "inputs": [
+        "source.json",
+        "full-native.xml",
+        "without-society.xml",
+        "full/without-society terrain-cost and coarse-survey-cost JSON if present",
+        "weapon-funds-retention.json and retained weapon-funds logs"
+      ],
+      "replay": [
+        "Independently parse original full and Society-absence XML, original source declaration and cost/retention receipts."
+      ],
+      "limits": "There is no separate read-only native rerun command. Hosted unit and two runtime-isolation steps remain original-log/step proof; their class/runtime execution cannot be reproduced by XML inspection. Canonical collector does not retain all possible failure-only stdout; missing diagnostics are not proof of absent calls."
+    },
+    {
+      "key": "preflight-linux",
+      "names": [
+        "exact-workshop-preflight"
+      ],
+      "tested_source": "Explicit PR head checkout",
+      "artifacts": [
+        "phase6-workshop-diagnostic-<head SHA>"
+      ],
+      "inputs": [
+        "native.xml",
+        "result.json",
+        "god-acquisition/",
+        "npc-aegis-acquisition/"
+      ],
+      "replay": [
+        "python -B tools/verify_phase6_workshop_preflight.py --source <head SHA> --report <original native.xml> --output <new derived result>",
+        "Unchanged God/NPC verify_run APIs on separately reconstructed original native-data layouts."
+      ],
+      "limits": "methods(ROOT) must read the exact tested checkout. Source hashing and compiled-byte distinction are the same as CORE. Never replace the actual Linux run with an inspector result."
+    },
+    {
+      "key": "preflight-windows",
+      "names": [
+        "windows-workshop-qualification"
+      ],
+      "tested_source": "Explicit PR head checkout",
+      "artifacts": [
+        "phase6-workshop-windows-<head SHA>"
+      ],
+      "inputs": [
+        "gametest-results.xml",
+        "qualification.json",
+        "npc-aegis-acquisition/",
+        "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+        "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+        "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml"
+      ],
+      "replay": [
+        "python -B tools/verify_phase6_workshop_windows.py --source <head SHA> --native-report <original root/gametest-results.xml> --unit-reports <original root> --output <new derived qualification>",
+        "Unchanged NPC verify_run API on separately reconstructed original native-data layout."
+      ],
+      "limits": "Provider XML and original Windows runner provenance remain mandatory. A Python reader hosted on Linux cannot manufacture Windows execution."
+    },
+    {
+      "key": "restart",
+      "names": [
+        "native-process-restart (ubuntu-latest, Linux)",
+        "native-process-restart (windows-latest, Windows)"
+      ],
+      "tested_source": "Explicit PR head checkout",
+      "artifacts": [
+        "phase6-workshop-restart-Linux-<head SHA>",
+        "phase6-workshop-restart-Windows-<head SHA>"
+      ],
+      "inputs": [
+        "host-result.json",
+        "prepared-source.json",
+        "verified-provider.json",
+        "All six complete cut directories, including every interrupted-native-files entry"
+      ],
+      "replay": [
+        "python -B tools/verify_workshop_restart.py --source <head SHA> --require-os <Linux or Windows> --report <original host-result.json> --output <new derived provider result>"
+      ],
+      "limits": "Raw native .dat/.mca/level/player files are required, not just manifests. Preserve all six distinct native world/run identities. Do not recreate worlds, omit files or launch run_workshop_restart.py. Missing compiled/JAR bytes are not rebuilt.",
+      "cuts": [
+        "furnishing_intent",
+        "fuel_witness",
+        "staged_witness",
+        "collecting_intent",
+        "capture_witness",
+        "released_markers"
+      ],
+      "cut_required_members": [
+        "fault-result.json",
+        "resume-result.json",
+        "fault.nbt",
+        "result.nbt",
+        "startup-level.nbt",
+        "gametest-results.xml",
+        "Every exact fault_owner_sha256 entry under interrupted-native-files/"
+      ],
+      "canonical_verifier_blob": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+      "canonical_per_file_read_bound_bytes": 8388608
+    },
+    {
+      "key": "compatibility",
+      "names": [
+        "compatibility"
+      ],
+      "tested_source": "Default PR merge checkout",
+      "artifacts": [
+        "neoforge-1.21.1-results-<run ID>"
+      ],
+      "inputs": [
+        "result.json",
+        "junit.xml",
+        "retained *.log/logs/*.log/crash-reports/*.txt"
+      ],
+      "replay": [
+        "Inspect original exact-source result/JUnit/logs and the completed canonical job steps; no server re-execution."
+      ],
+      "limits": "tools/compatibility.py --accept-eula boots a new disposable server and is not a read-only replay. Keep boot/tick/save/stop proof at its actual original scope; separate client acceptance remains required."
+    },
+    {
+      "key": "currency",
+      "names": [
+        "currency-trial"
+      ],
+      "tested_source": "Default PR merge checkout",
+      "artifacts": [],
+      "inputs": [
+        "One terminal full original job log and exact run/job/source/workflow metadata"
+      ],
+      "replay": [],
+      "limits": "No artifact upload exists. Preserve installed optional currency projection/native-wallet outcome from the original job; do not rerun its Gradle command or invent XML custody."
+    },
+    {
+      "key": "history",
+      "names": [
+        "history-rules"
+      ],
+      "tested_source": "Default PR merge checkout",
+      "artifacts": [],
+      "inputs": [
+        "One terminal full original job log and exact run/job/source/workflow metadata"
+      ],
+      "replay": [],
+      "limits": "No artifact upload exists. Original javac/java model smoke results are log evidence only; no JVM execution in an evidence reader."
+    },
+    {
+      "key": "delivery",
+      "names": [
+        "upgrade"
+      ],
+      "tested_source": "Explicit separate PR head and base checkouts",
+      "artifacts": [],
+      "inputs": [
+        "One terminal full original Windows job log, exact base/head identities and shared-tool hashes"
+      ],
+      "replay": [],
+      "limits": "No artifact upload exists. Preserve five actual install/update/rollback/resync/missing-addon checkpoints. Do not repeat packlib.sync/rollback as evidence replay. Source qualification of then-current published pins does not qualify future alpha.2 activation or its later Windows delivery run."
+    },
+    {
+      "key": "curios",
+      "names": [
+        "audit"
+      ],
+      "tested_source": "No checkout; bind actual event/workflow source separately",
+      "artifacts": [],
+      "inputs": [
+        "One terminal full original job log with HG_CURIOS_AUDIT metadata/digest and actual public-signature output"
+      ],
+      "replay": [],
+      "limits": "No artifact upload exists. Do not claim original JAR-byte possession from printed hashes or redo curl/javap as the original execution."
+    }
+  ],
+  "dependencies": {
+    "python": "Python 3.12 with -B/PYTHONDONTWRITEBYTECODE; exact full tested-source checkout is preferred.",
+    "needed": "Full tools imports plus repository-relative assets, including powers/catalog.json, asset-library/modern-infrastructure.json and applicable shader-test.lock.json. No native runtime/JAR download is needed for the listed evidence-only APIs.",
+    "prohibited": "No JVM/Gradle/Minecraft/javap, display setup, collectors, fixture regeneration, source rewriting or publication/ref actions in a read-only reader."
+  },
+  "custody_and_caps": [
+    "Bind each actual future artifact and inspect every safe original member/CRC/hash; preserve the exact original ZIP separately. Use explicit per-lane download/member/expanded/output bounds reviewed against actual metadata.",
+    "Client archives already have a source-bound 700-member historical example; the512-member journey cap must not be silently reused or widened. All historical sizes/digests remain references only, never future fixed metadata.",
+    "Restart requires complete raw native world bytes for each of six cuts. Compact Git receipts/manifest-only bundles cannot replay those custody checks; no world regeneration.",
+    "Keep extracted originals unchanged before/after replay; reconstruct required layouts only in separate directories and write new derived outputs elsewhere.",
+    "Keep original hosted compiled-byte=true receipts separate from artifact-only workspace_bytes_verified=false replay, while independently hashing every declared source file against the actual tested tree.",
+    "Read XML record counts and all failure/error/skipped/disabled evidence; duplicate classname/name pairs may be authentic and must not be conflated with duplicate ZIP paths.",
+    "Bounded raw/gzip/base64 exports may omit over-budget payloads explicitly. A printed Git identity is not an uploaded blob; matching completed framing and recovered-byte hashes are required.",
+    "Retain original PNGs and, if manual visual review is required, obtain actual selected original frame bytes through a separately reviewed path. A text manifest, pixel verifier pass or historical image does not create new manual visual acceptance."
+  ],
+  "boundaries": [
+    "Inspection success is not native acceptance. Preserve runtime process result, actual report status, hosted strict result and independent replay separately.",
+    "Current60b remains19/2. The standalone 7b component pass is separate. No future21 outcome is filled by this plan.",
+    "Release12 native prerequisites plus publisher and actual published-package activation/Windows checks remain later distinct qualifications."
+  ]
+}

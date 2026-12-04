@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kind": "independent_actual_0f_protocol_and_pinned_nominal_door_window_review",
+  "source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "original_run": 47310854524,
+  "original_job": 144965520608,
+  "original_result": {
+    "bytes": 760855,
+    "sha256": "c763bca6df9b1b263f702e08561d81e88753a9f93516e6bbfdf551e663e5f40c",
+    "git_blob": "7d541f478835966255691ab510a03e5133bdca40"
+  },
+  "derived_metro_selection": {
+    "bytes": 13152,
+    "sha256": "cb6f6f0ff32a421c186490b9f2a09e723cd6e2292f347c381d3e430914ebeec1",
+    "git_blob": "f7481466997acfce85868eefc2547e9e2ca936f1"
+  },
+  "native_jar": {
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "selected_class_bindings": [
+    {
+      "member": "org/mtr/core/data/Vehicle.class",
+      "bytes": 33172,
+      "sha256": "73dfa3e7b6c12902d67c64def64187a27881cf941b6da4508a0e497f974254ea",
+      "git_blob": "75a40edf1d8919bbeb8ba90416f2f387036661a8",
+      "selected_bytecode": {
+        "path": "Vehicle.door-window.bytecode.txt",
+        "bytes": 21469,
+        "sha256": "0d27bff725af987937fa05b8fc9a5d7176221ac71f6ed31e55f8a247526563eb",
+        "git_blob": "0769b078420a5b8609bcb861d25b0c6ffa1a2f7a"
+      }
+    },
+    {
+      "member": "org/mtr/core/data/Vehicle.class",
+      "bytes": 33172,
+      "sha256": "73dfa3e7b6c12902d67c64def64187a27881cf941b6da4508a0e497f974254ea",
+      "git_blob": "75a40edf1d8919bbeb8ba90416f2f387036661a8",
+      "selected_bytecode": {
+        "path": "Vehicle.startUp.bytecode.txt",
+        "bytes": 7637,
+        "sha256": "61ac6488223f7b8fd0a51b0e93bdbd8d6d2c02922f24a4c35b330e57e06a9a73",
+        "git_blob": "4529e8ac090e1f4fe6ef06049adfa8cd32d99867"
+      }
+    },
+    {
+      "member": "org/mtr/core/data/VehicleExtraData.class",
+      "bytes": 24769,
+      "sha256": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+      "git_blob": "4ab16b3bf7270354a83d0c5dfc1b8feaa12f7546",
+      "selected_bytecode": {
+        "path": "VehicleExtraData.door-window.bytecode.txt",
+        "bytes": 1108,
+        "sha256": "15305c7ea9d697711d78696d3e6fb19cccce4346ff4a272e120690ca725a747a",
+        "git_blob": "7d7da592af8117de8e490af5cd80b6efe30b5fc6"
+      }
+    }
+  ],
+  "selected_method_code_bindings": [
+    {
+      "owner": "org/mtr/core/data/Vehicle",
+      "name": "simulateStopped",
+      "descriptor": "(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;I)V",
+      "bytes": 808,
+      "sha256": "c02ecefece100239fb040dd6391262acf0f912ae74d0177e76247c1ff725ae6e",
+      "git_blob": "3753ce33528c6b72bccbcb9751e7ab1092ae9480"
+    },
+    {
+      "owner": "org/mtr/core/data/Vehicle",
+      "name": "startUp",
+      "descriptor": "(JJ)V",
+      "bytes": 264,
+      "sha256": "a97b5c3f2c8637ac2114753e7878d99f7f4a778e56449685fc83bf2d572cee69",
+      "git_blob": "fe4ed279e53b0735a637d92d0b13a38647db7a66"
+    },
+    {
+      "owner": "org/mtr/core/data/VehicleExtraData",
+      "name": "getDoorMultiplier",
+      "descriptor": "()I",
+      "bytes": 13,
+      "sha256": "010f2e0daa2f7dcf09240b54bc072358742b4b9a53aa20eb09b1affb9d5df0ca",
+      "git_blob": "d31bd11049b50e03e20ecb68adabfa2873d19f62"
+    },
+    {
+      "owner": "org/mtr/core/data/VehicleExtraData",
+      "name": "openDoors",
+      "descriptor": "()V",
+      "bytes": 6,
+      "sha256": "9d84230477e90d72b8a17867932add5c4a439bc1984390b05fd476f8c87d663f",
+      "git_blob": "4b24eb4d6ea69049f030bcb3d02d34ca0330c8b2"
+    },
+    {
+      "owner": "org/mtr/core/data/VehicleExtraData",
+      "name": "closeDoors",
+      "descriptor": "()V",
+      "bytes": 6,
+      "sha256": "c92f928f75d39d494b019be6143fdd73ef5564c634f0cd6a5da69fc18489688b",
+      "git_blob": "f40d6ad16880e075c32c15413264e66480b4ec61"
+    }
+  ],
+  "unchanged_source_bindings": {
+    "base_source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "files": [
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+        "blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d",
+        "bytes": 18998,
+        "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36"
+      },
+      {
+        "path": "addon/src/nativeTestSupport/java/com/huntersandgates/test/BoardingApproachPath.java",
+        "blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603",
+        "bytes": 7103,
+        "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7"
+      }
+    ]
+  },
+  "measured_trace": {
+    "contexts": 3,
+    "calls": 34,
+    "events": 74,
+    "all_event_sequences_and_call_pairs_complete": true,
+    "all_recorded_calls_returned_normally": true,
+    "drops": 0,
+    "observer_errors": 0,
+    "already_zero_noops_omitted": 628,
+    "metro_context": 3,
+    "vehicle": "-6102504590837156401",
+    "car": 0,
+    "selection_to_native_timer_nanos": 6789050591,
+    "native_timer_to_send_nanos": 1020543239,
+    "send_to_admission_nanos": 4699951,
+    "reject_to_client_exit_nanos": 31719989,
+    "grouped_reject_reason": "Wait at your departure platform for the booked service's open doors.",
+    "original_admission_result": false,
+    "native_stop_return_vehicle": "0",
+    "native_stop_return_siding": "0",
+    "later_true_guard_scope": "Actual car=-1 dismount permission, not boarding.",
+    "direct_moveplayer_clear_events": 0
+  },
+  "source_semantics": {
+    "configured_dwell_millis": 10000,
+    "automatic_stop_threshold": "max(dwell/2,dwell-3200-1000)",
+    "threshold_for_configured_dwell_millis": 5800,
+    "normal_open_target_condition": "dwell>0 && elapsedDwellTime>=1000 && elapsedDwellTime<threshold",
+    "nominal_unblocked_target_open_interval_millis": [
+      1000,
+      5800
+    ],
+    "nominal_interval_width_millis": 4800,
+    "threshold_limits": "At/after threshold, railBlockedDistance and other native conditions govern startUp; this is not a universal actual closing deadline. Signals/blocking can extend the target state.",
+    "start_up_order": "Original closeDoors invocation at offset22 precedes the original nonzero doorCooldown return at offset42.",
+    "door_multiplier": "Original getDoorMultiplier reads doorTarget and returns+1 or-1; it is not a remaining-time getter."
+  },
+  "supported_conclusion": "The actual Metro packet reached the original guard, which returned the recorded grouped refusal. The resulting Exit was delivered and native stop cleared the local vehicle/siding. No lost-dispatch or direct movePlayer-clear cause is shown by this retained trace.",
+  "not_established": [
+    "The individual false guard operand was not captured. Nearby fleet doors=-1 are separate observations, not exact guard-time values.",
+    "The original controller waited134 client ticks from selected door to local native entry; complete planner waypoints/replan causes were not recorded. No exact path defect is established.",
+    "Passive nanos, client/server ticks and native dwell time are distinct clocks; the source-derived nominal4.8s interval is not an observed guard-time deadline or a claimed sole failure cause.",
+    "No original native removal, identity, authority or timer correction is justified by this review.",
+    "No local JVM/javap/Gradle/native execution or duplicate original retrieval was performed."
+  ],
+  "next_scope": "Only the reviewed actual-return/guide observation can resolve missing operands/path facts while preserving original behavior.",
+  "actual_0f_source_leaf_proof": {
+    "bytes": 1807,
+    "sha256": "010d4ccd91a7ab1c791833d0321eb0551308c642878d36413c4bd300b5fd06c3",
+    "git_blob": "232a75c47c9f73b182b1f16746f1dd6da4a3aaac"
+  }
+}

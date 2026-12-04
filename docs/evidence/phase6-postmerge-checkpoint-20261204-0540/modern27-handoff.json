@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "source_bound_original_modern_component_evidence_handoff",
+  "created_utc": "2026-12-04T05:00:45Z",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "source_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "run_id": 47253572949,
+  "job_id": 144775144027,
+  "job_conclusion": "success",
+  "artifact": {
+    "id": 15805802381,
+    "name": "phase6-diagnostic-modern-27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "bytes": 96635,
+    "sha256": "a9a31e93b6bdcbcc61f460a53c502c95227708ab94b0637559bad9dfaf9215dd",
+    "git_blob": "a4986210625610e63d7f45b098d25d4003973937",
+    "original_members": 14,
+    "all_member_crcs_verified": true
+  },
+  "bundle": {
+    "prefix": "docs/evidence/phase6-postmerge-modern-27bbf4d5",
+    "files": 19,
+    "bytes": 886872,
+    "local": "/dev/shm/phase6-ci-modern-27bb/bundle/docs/evidence/phase6-postmerge-modern-27bbf4d5",
+    "tree_elements": {
+      "sha": "cc2c28c507252337b0859e8c54881433813c3d62",
+      "sha256": "6ac27d445182be70b4d076485b9df4f33aafc893d047361e70189cece057af13",
+      "bytes": 3854,
+      "path": "/dev/shm/phase6-ci-modern-27bb/tree-elements.json"
+    },
+    "review": {
+      "sha": "39b73f4f2230da65494cd236035ef4721b31ea9f",
+      "sha256": "97be5ab34e867a3c2341f41be8e376a5ea98ba91255e25b373eec723ab2c33ea"
+    },
+    "all_file_blobs_uploaded_or_reused": true,
+    "duplicate_full_xml_reuses_same_blob": true,
+    "original_zip_reused_from_root_exact_byte_upload": true
+  },
+  "findings": {
+    "full_native": {
+      "xml_records": 1111,
+      "unique_case_pairs": 1102,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "without_society": {
+      "xml_records": 681,
+      "unique_case_pairs": 672,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "fuel": {
+      "phase": "INSERTED",
+      "held_count": 2,
+      "count_is_int": true,
+      "native_mana_observed": 320,
+      "test_tick": 25,
+      "already_settled_branch_observed": false
+    },
+    "funds": {
+      "original_records": 21,
+      "buyer_before_purchase": 1000,
+      "buyer_after_purchase": 980,
+      "successful_native_seller_claim": 20,
+      "live_payable_after_claim": 0
+    }
+  },
+  "limitations": [
+    "Source-specific diagnostic component proof; separate same-run CORE NPC acquisition failed.",
+    "Native isolation step success is bound to the actual terminal API and exact immutable workflow; this artifact has no separate isolation stdout or unit XML.",
+    "Original context retained 12 omitted long context lines and 1716 omitted long tail lines; the complete fuel JSON is retained, not all surrounding stdout.",
+    "The fuel marker executes INSERTED/manual advance only; no already-SETTLED native branch coverage.",
+    "The previous pre-restore fixture object retains stale payable20; the installed live services payable is0 after actual claim.",
+    "No prior failure cause, final combined acceptance, rendered acceptance, alpha.2 publication or pack activation is established by this bundle.",
+    "No source/ref/index changes or new local native/JVM execution were performed."
+  ]
+}

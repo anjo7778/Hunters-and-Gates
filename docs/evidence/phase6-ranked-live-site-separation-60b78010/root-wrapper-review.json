@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "isolated_ranked_site_separation_wrapper_review",
+  "canonical_workflow": ".github/workflows/client.yml",
+  "canonical_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+  "candidate_path": ".github/workflows/phase6-ranked-live-separation-diagnostic.yml",
+  "candidate_blob": "63e14384291034d31c32ae93919d8c47ebe9bdd6",
+  "trigger_branch": "diagnostic/phase6-ranked-live-separation-20261204",
+  "canonical_body_from_permissions_exact": true,
+  "job_minutes": 35,
+  "runtime_minutes": 25,
+  "existing_strict_client_appearance_history_verifiers_unchanged": true,
+  "always_collectors_unchanged": true,
+  "scope": "Prepared isolated full client diagnostic wrapper. Source and complete-tree review remain required before launch; no runtime outcome is claimed."
+}

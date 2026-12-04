@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "kind": "Derived read-only pinned bytecode audit; no native runtime or release qualification.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": {
+    "candidate_head": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "candidate_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "diagnostic_head": "f3185bd463b132e08b2cef97564291776ffb3287",
+    "diagnostic_tree": "67498abf410cc4778543c33e62b33186c74ea3ff",
+    "sole_parent": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "only_added_path": ".github/workflows/phase6-native-roll-audit.yml",
+    "workflow_blob": "c96b92e24f3b7df76115d62e9be8515b2d2eeab2",
+    "workflow_peer_review_blob": "3710094f4d5c39d9f57d04140690ebe0862ddc8b"
+  },
+  "execution": {
+    "run_id": 47231629593,
+    "job_id": 144699933203,
+    "event": "push",
+    "attempt": 1,
+    "conclusion": "success",
+    "hosted_operations": "Pinned dependency download/hash verification and javap only.",
+    "native_code_executed": false,
+    "local_jvm_executed": false
+  },
+  "pin": {
+    "filename": "SLHS-1.0.11.jar",
+    "size": 2664252,
+    "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar"
+  },
+  "archive": {
+    "id": 15788830384,
+    "size_in_bytes": 153604,
+    "github_digest": "sha256:a24c4b52d19722f813c324f680ae47b2f9fcf7548b4ae567dc3ceb34cf81a6ba",
+    "archive_bytes_independently_downloaded_and_verified": false
+  },
+  "original_log": {
+    "blob": "368d3ecbad8df92d0f052590d62f3d8dbf29b69c",
+    "utf8_size": 1322304,
+    "leading_bom_preserved": true,
+    "terminal_log_requests": 1
+  },
+  "original_bytes": {
+    "class_count": 6,
+    "disassembly_count": 6,
+    "retained_payload_bytes": 829078,
+    "all_classes_and_disassemblies_recovered_from_complete_original_log_records": true,
+    "git_blob_identities_independently_recomputed_in_v8": true,
+    "all_original_objects_uploaded_immutably": true,
+    "sha256_values": "Original hosted Python hashes; byte identity was independently verified using the matching Git blob hashes."
+  },
+  "original_linux_failure": {
+    "job_id": 144686736697,
+    "case": "nativetankerusespaidwornwarhammerwithoutrankgrant",
+    "unchanged_native_bound": 700,
+    "observed_native_ticks": 700,
+    "combat_skills_used": 11,
+    "last_skill": "Taunt",
+    "roll_attempts": 2,
+    "hit_results": [
+      false,
+      false
+    ],
+    "accuracy": [
+      0.8875,
+      0.8875
+    ],
+    "skill": [
+      "Tank Leap",
+      "Tank Leap"
+    ],
+    "distance": [
+      2,
+      2
+    ],
+    "native_roll_ticks": [
+      8346,
+      8576
+    ],
+    "original_decoded_log_blob": "158d03f52c8b2a4d3745e98a856d45270dd8d6e8",
+    "original_selected_line_blob": "e85bede2d68d2d314dab56db4ab590165eed05ca",
+    "status": "failed; this audit does not change its outcome"
+  },
+  "findings": [
+    {
+      "method": "HunterCombatAIManager.rollHit",
+      "full_javap_blob": "97d6733bb69f61d2c75b58269259cf5f9f05c878",
+      "method_selection_blob": "bd6143992016282693c56b20569da2e1045dcfdd",
+      "source_lines": [
+        1964,
+        1998
+      ],
+      "bytecode_offsets": [
+        0,
+        60
+      ],
+      "fact": "Straight-line seed construction and exactly one final return; there is no geometry or eligibility early-return branch.",
+      "expression": "seed = (gameTime * 31L) ^ hunterUUID.getLeastSignificantBits() ^ targetUUID.getMostSignificantBits() ^ (long) skill.name().hashCode(); return new java.util.Random(seed).nextDouble() <= accuracy;",
+      "implication": "At each observed finite accuracy 0.8875, false establishes that this native pseudorandom draw exceeded 0.8875.",
+      "limits": "The original full UUID seed inputs and actual random values are not recorded. The two draws are deterministic from native time/identities; independence or an exact two-miss probability is not established."
+    },
+    {
+      "method": "HunterCombatAIManager.resolveHit",
+      "source_lines": [
+        1743,
+        1793
+      ],
+      "bytecode_offsets": [
+        0,
+        87
+      ],
+      "fact": "Calls rollHit, applies dealDamage only for a true result, records native attack feedback/particles, and returns executed=true even after a miss."
+    },
+    {
+      "method": "HunterCombatAIManager.tickEntity",
+      "source_lines": [
+        140,
+        463
+      ],
+      "bytecode_offsets": [
+        309,
+        590
+      ],
+      "fact": "Applies the global-ready gate and a minimum 10-tick decision interval. After execute=true it records the skill, increments combatSkillsUsed, and applies fatigue, per-skill cooldown and global delay. combatSkillsUsed is not a damage-roll or damage-hit count."
+    },
+    {
+      "method": "HunterSkillLibrary static Tanker pool",
+      "full_javap_blob": "d702288efaca6e2d9c5202ea3837d3861651bd66",
+      "bytecode_offsets": [
+        747,
+        913
+      ],
+      "fact": "Six authored entries: Shield Bash/STRIKE, Taunt/TAUNT, Reinforcement/DEFENSE, Tank Leap/DASH_STRIKE, Willpower/DEFENSE, Protection Mark/BUFF. Tank Leap's authored base cooldown is 340 ticks and ideal range is 3..12.",
+      "source_lines": [
+        1265,
+        1346
+      ]
+    },
+    {
+      "method": "HunterCombatAIManager.chooseAction",
+      "source_lines": [
+        464,
+        1176
+      ],
+      "fact": "Checks each candidate's native cooldown and fatigue admission, computes native utility with range/role/strategy/threat context, weights accuracy and costs, adds seeded decision noise, and selects the greatest utility. This audit does not reconstruct every original decision context or the nine unlogged executed skills."
+    },
+    {
+      "method": "HunterCombatAIManager.finalCooldown / globalSkillDelay",
+      "source_lines": [
+        2620,
+        2766
+      ],
+      "fact": "Native delays depend on rank, level, national/injury state and authored cooldown; misses do not bypass the ordinary successful-execution accounting. No delay was changed by this audit."
+    },
+    {
+      "method": "HunterCombatAIManager.estimatedAccuracy",
+      "source_lines": [
+        2840,
+        2934
+      ],
+      "fact": "Native accuracy accounts for rank/level, ideal range, target motion, fatigue and injury, then clamps to 0.28..0.96. The recorded 0.8875 is the original supplied probability threshold, not a guaranteed hit."
+    }
+  ],
+  "interpretation": {
+    "supported": "The two recorded rollHit false results were native pseudorandom threshold misses. Eleven executed skills do not imply eleven damage rolls; the recorded final Taunt is a utility action. The original 700-tick damage requirement nevertheless failed.",
+    "not_supported": [
+      "A production or fixture regression causing the two false booleans.",
+      "Exact reconstruction of all original candidate rejections, loadout entries, utility choices or hit-roll seeds.",
+      "A claim that all nine other executions were a particular set of utilities.",
+      "Independent Bernoulli trials or a specific probability for two misses.",
+      "Reclassification of the failed Linux run as passed.",
+      "Qualification of a subsequent retry or release from this inspection."
+    ],
+    "recommendation": "No production, fixture, RNG, rank, accuracy, movement, native clock, cooldown, 700-tick deadline or acceptance change is supported. Any unchanged complete-job retry is a separate parent-authorized run with the original failure preserved."
+  },
+  "limitations": [
+    "The archive digest is GitHub metadata; original ZIP extraction remains unavailable locally. Complete class/disassembly records were recovered and independently Git-hash verified from the original successful hosted job log.",
+    "This is pinned binary inspection, not a native replay. Selection dependencies beyond the bounded captured classes were not executed.",
+    "The full fixture, observer and production mixin source comparison with prior 0ca is preserved separately in blob 60ee43108b77a1c3c096972c2cb1aae16ccadd79."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "base_blob": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b",
+  "probe_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+  "helper_blob": "92ed8dc275135acd6e50191d166c07599bd49efe",
+  "mixin_blob": "50a5694638ff477f6d85e8c94990f5dfc297a6c4",
+  "patch_blob": "658fc2e2d5c7da17b846f8dc8bce1593a42a427a",
+  "replacements": [
+    {
+      "before": "            armed = true;\n        }\n    }\n",
+      "after": "            armed = true;\n        }\n        ModernSlowTickObservation.arm();\n    }\n"
+    },
+    {
+      "before": "            activeTicks++;\n        }\n    }\n",
+      "after": "            activeTicks++;\n        }\n        Tick tick = TICK.get();\n        ModernSlowTickObservation.beginTick(tick.session.index,\n                tick.window == WINDOWS[0] ? \"setup\" : tick.window == WINDOWS[1] ? \"journeys\" : \"reopen\", tick.gameTick, tick.began);\n    }\n"
+    },
+    {
+      "before": "        long elapsed = Math.max(0, System.nanoTime() - tick.began);\n        TICK.remove();",
+      "after": "        long elapsed = Math.max(0, System.nanoTime() - tick.began);\n        ModernSlowTickObservation.endTick(tick.session.index, tick.began);\n        TICK.remove();"
+    },
+    {
+      "before": "    /** All world reads already happened on the native server thread. */\n    public static Map<String, Object> snapshot() {\n        synchronized (LOCK) {",
+      "after": "    /** Stops only the optional diagnostic daemon; preserves all original cost metrics. */\n    public static void finishSlowTickObservation() { ModernSlowTickObservation.finish(); }\n\n    /** All world reads already happened on the native server thread. */\n    public static Map<String, Object> snapshot() {\n        var slowTicks = ModernSlowTickObservation.snapshot();\n        synchronized (LOCK) {"
+    },
+    {
+      "before": "            result.put(\"totals\", TOTAL.snapshot());",
+      "after": "            if (!slowTicks.isEmpty()) result.put(\"slow_active_ticks\", slowTicks);\n            result.put(\"totals\", TOTAL.snapshot());"
+    }
+  ],
+  "usage": "Eval controls.js to a function; supply exact Git text inputs, replacements, and applyUnifiedExact from apply-unified.js. No original artifact or native runtime input is needed."
+}

@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "kind": "initial_pr206_actions_progress_snapshot",
+  "recorded_utc": "2026-12-04 05:32:09 UTC",
+  "head": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+  "test_merge": "b28398bd03933aaa7d4a57c46d25062d0f810a8a",
+  "tree": "c28bf670c95e95d4a49fcb0a458d08ce9ae9f750",
+  "scope": "Actions API step status only; actual source/compiled/native evidence is not yet verified",
+  "workflows": [
+    {
+      "run_id": 47273057696,
+      "jobs": [
+        {
+          "id": 144840087752,
+          "name": "build-and-test",
+          "status": "in_progress",
+          "conclusion": null,
+          "active_steps": [
+            {
+              "number": 9,
+              "name": "Validate pack definition"
+            }
+          ],
+          "failed_steps": []
+        },
+        {
+          "id": 144840087993,
+          "name": "client-smoke / rendered-client",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840088016,
+          "name": "modern-smoke / independent-modern-orders (24)",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840088027,
+          "name": "modern-smoke / independent-modern-orders (29)",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840088047,
+          "name": "modern-smoke / rendered-journeys",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840088049,
+          "name": "modern-smoke / rendered-coastal-ferry",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840088060,
+          "name": "modern-smoke / native-modern",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840088068,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840088111,
+          "name": "city-smoke / rendered-cities",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840088130,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840088298,
+          "name": "native-staff / native-staff-candidate",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840088373,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47273057539,
+      "jobs": [
+        {
+          "id": 144840086756,
+          "name": "windows-workshop-qualification",
+          "status": "in_progress",
+          "conclusion": null,
+          "active_steps": [
+            {
+              "number": 7,
+              "name": "Compile exact combined production and fixture classes"
+            }
+          ],
+          "failed_steps": []
+        },
+        {
+          "id": 144840087061,
+          "name": "exact-workshop-preflight",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47273057536,
+      "jobs": [
+        {
+          "id": 144840087044,
+          "name": "native-process-restart (ubuntu-latest, Linux)",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        },
+        {
+          "id": 144840087338,
+          "name": "native-process-restart (windows-latest, Windows)",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47273057542,
+      "jobs": [
+        {
+          "id": 144840087025,
+          "name": "compatibility",
+          "status": "queued",
+          "conclusion": null,
+          "active_steps": [],
+          "failed_steps": []
+        }
+      ]
+    }
+  ],
+  "untriggered_workflows": [
+    "delivery-smoke.yml",
+    "history-rules.yml",
+    "currency-candidate.yml",
+    "curios-dependency-audit.yml"
+  ],
+  "no_outcomes_promoted": true
+}

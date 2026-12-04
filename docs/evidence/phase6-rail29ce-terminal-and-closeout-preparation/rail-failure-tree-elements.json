@@ -1,0 +1,140 @@
+[
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fadc2cfc6521781b1dde9cd1fca2e204b456a207"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/admission-guide-analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ddfe8ee2c589e4520e3440eed8cc867722c31d40"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/allocation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2cef6f0c8030e7078ac89eba9ed47a05f2aed14d"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/archive-verification.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1aa086a8f593bd67629b7f851f084746f4e8d6ed"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/artifact-attempt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "44a3df50b78fb3336883ca7efb173e211d6d4cbf"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/check_reader.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cd8fe7f1fac81555b2b6746841f954779f0491c9"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/compressed-originals.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "89c601033640ae0b5c37d1b9d33fe5ddba5290de"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/independent-failure-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d22f19fc3b5ef7a35e4b286abc22b669537bb27d"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/independent-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "745dc7aad111e7689092ac489118b621c703b637"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/inspect_admission_guide.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4861ee4c78aab187c050c5cd5943949b4f3aa1e8"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/inspect_original_protocol.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "078def59a265475f166c8698fc95f292c64b8f4c"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/log-attempt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "71bd473c71251ff55d0800ae8d46dabd62f08fd0"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/original-collector.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "13248a683d319a061a249ba574c1c8f981060557"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/original-failure-excerpt.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a38eee9566d4c5b5ba6e9b9da808c0d0884d43bd"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/original-hosted-job.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cc50921ffa1e944afcfc2ad189a03676f3876846"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/original-result.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6eea19529aff009997f8a52fe0cd901fe653f401"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/original-watchdog.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ea0c3f62f96d78ca733cbbd5975caca27dbff9d5"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/reader-controls.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "801bc9e0de15c53e9a6495b3ddc512f2f7ee9388"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ff462c2171d9572e543a1ac522d39a764dd9ecae"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/terminal-artifact-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e437cc6bea50094b49a4f0492057e8e33ccda923"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/terminal-job-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c4f6a496c16fb12b732d5d5e0f53bf91a3626cdf"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/terminal-run-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "074376b004fe518ab9eacf56c2b379356a3c3f2b"
+  },
+  {
+    "path": "docs/evidence/phase6-rail-approach-29ce7e33-failure/terminal-steps-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f1c49ef5bf3efe04d4ffe3e720db33162d46118a"
+  }
+]

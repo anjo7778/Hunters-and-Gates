@@ -1,0 +1,99 @@
+{
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run_id": 47274969211,
+  "attempt": 1,
+  "kind": "independent_current_source_city_component_review",
+  "job_id": 144846977013,
+  "artifact_id": 15816751124,
+  "hosted_job_conclusion": "success",
+  "independent_strict_verdict": "PASS",
+  "original_checks": 58,
+  "original_screenshots": 5,
+  "full_original_archive": {
+    "size_bytes": 2223620,
+    "sha256": "b1952551935d0d403add36d0bca261554efcd3554811e21755c1a0e6c16707ad",
+    "git_blob": "ec9a8b47030f1d6d911420a7d61fdd7b2da4837c"
+  },
+  "all_zip_members_crc_verified": true,
+  "zip_member_count": 9,
+  "lossless_originals": {
+    "result.json": {
+      "original": {
+        "size_bytes": 5680988,
+        "sha256": "ac3f4b5d710aecc0bf83d3410f38d0d84a05eb619976cc70b79cac68c4c75fb7",
+        "git_blob": "2b9935e7137e26299f92fa41fa063a53ae8a621d"
+      },
+      "lossless_gzip": {
+        "size_bytes": 85102,
+        "sha256": "7e6a2b9415a0dd07721df7047e51a23221dd6ec34f34302a24e7cc2a9179791c",
+        "git_blob": "0bf59bc874b0020998acabffc683e8489253bbe3"
+      },
+      "decompressed_original_bytes_equal": true,
+      "original_zip_member": true
+    },
+    "diagnostic-latest.log.txt": {
+      "original": {
+        "size_bytes": 262054,
+        "sha256": "7f5be69413ba0edc3f05cba011d98fbc1886bfad1c9bf9fbb181e2e3fa2db9cb",
+        "git_blob": "f4a29f4ca236c668665ca38eed0d3143d71403a8"
+      },
+      "lossless_gzip": {
+        "size_bytes": 19773,
+        "sha256": "5646f01a582b29eeb29455417c4a0768ee4a0708818645e83a79abf2a0899e53",
+        "git_blob": "9b8abe7640874fbcaef80b68b7e01b40c10ccb65"
+      },
+      "decompressed_original_bytes_equal": true,
+      "original_zip_member": true
+    },
+    "terrain-calibration.json": {
+      "original": {
+        "size_bytes": 133143,
+        "sha256": "95bd6e964fc65d79424809c7d73f7fed3ea62d0dc8e838ac131a3434e12eef09",
+        "git_blob": "a9b27a76461749ee760c53c903a02fa8ebbd2b11"
+      },
+      "lossless_gzip": {
+        "size_bytes": 7359,
+        "sha256": "dc9efe00a7b056cff13df9e51fb7b162f4448ada7edcf15c8db9b382ab9b6d6e",
+        "git_blob": "5c959b196742ceae557a88887a28ca19c09d635a"
+      },
+      "decompressed_original_bytes_equal": true,
+      "original_zip_member": true
+    }
+  },
+  "retained_original_frames": [
+    "cities_creation.png",
+    "roads_status.png",
+    "city_rejoined.png"
+  ],
+  "scope": "Source-specific component only; does not qualify the failed or pending other source gates.",
+  "native_xml_records": 1052,
+  "native_bad_or_skipped": 0,
+  "hosted_log_retrieval": {
+    "attempts": 1,
+    "result": "Transport closed",
+    "full_hosted_log_retained": false,
+    "scope": "Original artifact diagnostic-latest.log.txt is preserved; no complete hosted-log claim."
+  },
+  "visual_review": {
+    "actually_viewed_original_pngs": [
+      "cities_creation.png",
+      "capital_skyline.png",
+      "regional_skyline.png",
+      "roads_status.png",
+      "city_rejoined.png"
+    ],
+    "observations": [
+      "Physical cities On in original creation UI.",
+      "Capital and regional building/street layouts are visible in original skyline frames.",
+      "Original roads status explicitly shows planned connections/road construction and vehicle travel pending.",
+      "Original same-world rejoin view retains the observed capital geometry."
+    ],
+    "limits": [
+      "No infinite-world performance or completed intercity transport claim.",
+      "Two manually viewed skyline frames are retained only in the full original Actions ZIP and bound member manifest; three originals are copied here.",
+      "City fixture viewpoints and time/weather controls remain the original acceptance setup."
+    ]
+  }
+}

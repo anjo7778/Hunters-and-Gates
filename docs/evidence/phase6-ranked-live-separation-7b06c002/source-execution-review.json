@@ -1,0 +1,23 @@
+{
+  "actual_head_and_checkout_bound": true,
+  "canonical_full_client_job_preserved": true,
+  "changed_source_blobs": {
+    "NativeExpansionOutcropClientProbe.java": "6acf8c9fcae664b90078bcd3ff3923443964ae63",
+    "NativeOreTrialLiveProbe.java": "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+  },
+  "command_timeout_minutes": 25,
+  "compiled_limit": "Artifact does not include compiled class bytes or a compiled-source manifest. Exact checkout, original compile/runtime workflow, report commit, immutable source tree and local verifier closure are bound; no independent class-byte comparison is claimed.",
+  "full_tree_scope": "5884 leaves:5810 original leaves preserved,2 exact clientTest replacements,72 additions; all19 original workflows and2653 production leaves unchanged.",
+  "job_timeout_minutes": 35,
+  "ordered_parents": [
+    "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+  ],
+  "original_report_source_bound": true,
+  "schema": 1,
+  "source_commit": "7b06c002d5c58b86a392e5690a9ce023ad25b698",
+  "source_peer": "d0413ef51bf27f7ceda3726c26d1a57e8f53eab0",
+  "strict_source_files_independently_rehashed": 32,
+  "tree": "75febf197d7a810dff502ba044a172e13a7b6c37",
+  "whole_tree_peer": "52a46f0268a6501e66cba82d91e1c7e55582920b",
+  "wrapper_peer": "80dbc565349bb10e3cbc4d84bbcbbf5867b41b71"
+}

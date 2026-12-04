@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-endpoint-3f5b92c6-failure",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3266,
+      "sha256": "f78ff6ac2deb756d157d88754f16b306a4f7c700561d0662fb396acfac2788ec",
+      "git_blob": "2bf31e92525cc4a25fe45629347a38a288fcbbd2"
+    },
+    {
+      "path": "archive-member-manifest.json",
+      "bytes": 10595,
+      "sha256": "093f577cf59b3d9a4960a492d66b2dbefbf6319b2e78cb2c4cd8835c66b86ab7",
+      "git_blob": "5d087a74f540c51f75e134af149959b1735c7493"
+    },
+    {
+      "path": "capture-coverage.derived.json",
+      "bytes": 8321,
+      "sha256": "f68c4b72baa743fae1f3d3298ed76c9726bd57f2a910cb28f76fe2f7db388f28",
+      "git_blob": "9289272748741682dd410753a1d3a06d2e1f74c1"
+    },
+    {
+      "path": "controller-events.derived.json",
+      "bytes": 14543,
+      "sha256": "4e4baab585258898b04a8e5598acd9cdbbe246a3f7942db9753c38337c1d0b24",
+      "git_blob": "73d7af735856a32600ebfa0766011b312230eb86"
+    },
+    {
+      "path": "diagnostic-latest.original.log.txt.gz",
+      "bytes": 14946,
+      "sha256": "e670586727f98f88c0e8eb8c25e3bab9621693ac3dd78ee27b5259d1ec66495a",
+      "git_blob": "86957553a5e0c0f0fb20d1d95149a75f301e0d4c"
+    },
+    {
+      "path": "hosted-job.original.log.txt.gz",
+      "bytes": 209217,
+      "sha256": "8407f380fdcd8088b8d5858675e982193b8887fc548c04c625c51de80d435412",
+      "git_blob": "41d03c522dfab1c314714af4384932ecfbce65dd"
+    },
+    {
+      "path": "independent-failure-review.json",
+      "bytes": 117530,
+      "sha256": "319d5862c3a48e3d7c29b5fd958f7a682ec05975574d23a2680e4764e32291c0",
+      "git_blob": "5589cccf792335a87eb53fde9415dc50f5e9f520"
+    },
+    {
+      "path": "independent-strict-replay.json",
+      "bytes": 1708,
+      "sha256": "702cc324c28d8e91a25b8bbf8dacbd03dec21fa1ebe12ee6a0b8348dd478e016",
+      "git_blob": "5f30183bfdad0e4a70b17715f749928251bf0797"
+    },
+    {
+      "path": "lossless-originals.json",
+      "bytes": 2947,
+      "sha256": "08c6dcee5fe620f29aee63538e43662265b2cf8f568679269a4b87c9c528833b",
+      "git_blob": "8ee5f59616bf742d3706dcac6d31cf40786ede03"
+    },
+    {
+      "path": "result.original.json.gz",
+      "bytes": 64047,
+      "sha256": "63be419881802c11bcbaa1aa186a71d47e7f9db50df4ac6b2f6054980b467ba9",
+      "git_blob": "29d8e65bc5cdec566992fd32216bcb27fbac27d9"
+    },
+    {
+      "path": "rider-events.original-excerpt.log.txt",
+      "bytes": 24962,
+      "sha256": "65fcb1751f1d56a7c13dede9c9ffd0b2f3fbc051ae6c677754ef6ac8d247523d",
+      "git_blob": "5d284ed269dde312917f2d8ae4e45df66e8cb913"
+    },
+    {
+      "path": "terminal-job-api.json",
+      "bytes": 3179,
+      "sha256": "83121e9acc160bca27f373f28dc42d868bcb15585c55039745928b7af3ce25bc",
+      "git_blob": "9bae797a193a73c07184adcb006fffee34d975e7"
+    },
+    {
+      "path": "terminal-posture.original-line.log.txt",
+      "bytes": 2421,
+      "sha256": "07afb96cd41d726d4e6e71f45106e4301f1a036fe5adcde14e4efa6327860aa0",
+      "git_blob": "597ac16566c2b6fed276418f6c38b213397d66bb"
+    },
+    {
+      "path": "verified-source-closure.json",
+      "bytes": 8795,
+      "sha256": "8e9f9b52578a496b1525f89b4fd8e558e0e88a1d1e159d3702bea50bdf337824",
+      "git_blob": "26989447ad3ed3137f2617f0d032707aa71cd6f8"
+    }
+  ],
+  "manifest_self_omitted": true
+}

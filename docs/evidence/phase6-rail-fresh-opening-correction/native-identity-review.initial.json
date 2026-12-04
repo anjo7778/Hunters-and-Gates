@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "review": "Independent narrow same-actor/current-native-door review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base": {
+    "size_bytes": 116878,
+    "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+    "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b"
+  },
+  "candidate": {
+    "size_bytes": 124482,
+    "sha256": "136c6955d3648f1b208236413469d2cb7b45a46e0548ade9ce01d7c540f7ee6c",
+    "git_blob": "c718cd2ddd148843574cf4533bfbf97d1835ca8d"
+  },
+  "patch": {
+    "size_bytes": 13629,
+    "sha256": "b5ff3718a8b7156b8a4ab6c6881790b9a0342784f6cfb696c1eaa031621468a1",
+    "git_blob": "d529b9f973558b1fff0f85309b72981d269267ac"
+  },
+  "status": "CLEAR within the stated static source scope",
+  "scope": "Read the complete authored diff and relevant original/candidate controller, support, native-input and timetable methods. Independently rehashed exact remote blobs. CI owns complete patch reversal and broader controller review; this receipt does not claim those controls or native/Java execution.",
+  "observed_basis": {
+    "original_report": "4c9239e6e81711e31002952c567da549c1bcbe37",
+    "original_source": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "original_journey_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+    "actual_record": "The original height-changing Metro plan reaches a supported opposite-side goal. Its later actual admission invocation reaches door_multiplier=-1 and returns false before subsequent route operands, delivers Exit and clears native client identity. This candidate addresses the preparation/opening sequence; it does not claim an observed native remount cause.",
+    "passive_post_exit_analysis": "03b4814b135427725f5b628fdbd9e040f1e50806"
+  },
+  "checks": [
+    {
+      "aspect": "Activation scope",
+      "finding": "The new requirement is armed from an original nonempty returned A* path containing a height difference over .02. It does not replace or fabricate a path. The flag persists across original replans until a prepared same-door opening is accepted; ordinary same-height legs keep their original entry path."
+    },
+    {
+      "aspect": "Preparation support",
+      "finding": "The hold is created only at the original native-pad predicate with a firm footprint, onGround, within .1m horizontally and .02m vertically of the returned goal, and the entire current body footprint inside one actual retained collision top. No invented support geometry is used."
+    },
+    {
+      "aspect": "Exact actor and continuing support",
+      "finding": "Every held callback checks the exact LocalPlayer reference, actual current position/ground state and the same currently loaded support block/top; current full body containment remains required. An invalid actor/support drops the prepared reference. The method uses the existing bounded railSupports implementation and makes no chunk request."
+    },
+    {
+      "aspect": "Actual hold posture",
+      "finding": "Only ordinary key changes are made: forward and jump false, crouch requested. held becomes true only after actual isShiftKeyDown and isCrouching are true with forward/jump keys false. The first held receipt is a measured posture condition, not merely the requested key."
+    },
+    {
+      "aspect": "Observed closure",
+      "finding": "Only while held, the current client-native vehicle object whose native ID equals the prepared ID is eligible. Under the original open=false branch, a direct getDoorMultiplier value<=0 is required to record closure. A merely moving vehicle with positive multiplier or an absent body cannot satisfy this new observation."
+    },
+    {
+      "aspect": "Fresh same door",
+      "finding": "The next entry still uses the unchanged original current origin/destination/route/open/stopped/canOpenDoors/native-platform/resource/candidate selection. It additionally requires held+closed and existing sameRailDoor equality: native vehicle ID, car, model, exact AABB and exact world target. A different candidate or absent candidate cannot authorize entry."
+    },
+    {
+      "aspect": "Authority preservation",
+      "finding": "No player position/velocity, vehicle identity, packet, private rider state, native timer, ticket, platform, schedule or clock is assigned. Original native admission and server riding acknowledgement remain mandatory."
+    },
+    {
+      "aspect": "Finite receipts and cleanup",
+      "finding": "Last8 scalar/controller phase maps are retained independently of passive-hook flags, with total/omitted counters and at most first8 log rows. Failure cleanup clears prepared LocalPlayer references. No delayed native callback or additional fixture deadline is introduced."
+    }
+  ],
+  "verified_unchanged_segments": [
+    {
+      "label": "native rider-input/floor protocol",
+      "bytes": 8680,
+      "sha256": "1d95fbd232325f2171da6fae90127bec5b5dcd410a3a7581e5524a2807a99921",
+      "byte_identical": true
+    },
+    {
+      "label": "exact identity/support/door-pad helper block",
+      "bytes": 5837,
+      "sha256": "9fc12449f1f70765732db41409d7a16bb5e54acb384b600494b6171be60f7610",
+      "byte_identical": true
+    },
+    {
+      "label": "native wait and unchanged deadline path",
+      "bytes": 6059,
+      "sha256": "01c3a79d0f97d825e7c8d4415d7693caddd55290ad3c1e3a25e4655b368fb905",
+      "byte_identical": true
+    }
+  ],
+  "original_selection_verification": {
+    "only_added_line": "if(rail&&!open)observePreparedRailClosure(ride,leg,vehicle);",
+    "reversing_that_line_reproduces_original_loop_and_selection_exactly": true,
+    "original_bytes": 3971,
+    "original_sha256": "cc970bced1c261fb5c9296e2904d07e89536dd52494bbfe2f3fdc0be6078e916"
+  },
+  "precise_limits": [
+    "Same native body means its native ID plus exact current car/model/box/world target; this does not require the same Java VehicleExtension object across ordinary native network refreshes.",
+    "The source still requires the original nearest freshly eligible candidate; this review does not claim it will select the prepared body on every future callback.",
+    "The new hold governs the supported-goal path after a height-changing approach. Any earlier physical native entry still follows the original isRiding branch before this new hold; the candidate does not forcibly prevent or reverse such entry.",
+    "The closure observation and fresh eligibility happen at separate controller callbacks. They do not widen native dwell, prove a remaining-time margin, or override the server's later guard.",
+    "No compile, native run, final journey pass, historical failure cure or general performance claim is made."
+  ],
+  "source_changed_by_reviewer": false,
+  "refs_changed": false
+}

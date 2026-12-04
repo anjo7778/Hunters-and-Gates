@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "linux-restart",
+  "pr_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tested_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "executed_source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "run_id": 47274969193,
+  "job_id": 144846447827,
+  "job_conclusion": "success",
+  "scope": "Source-specific original evidence review; not combined acceptance or release authorization",
+  "preserves_other_failed_jobs": true,
+  "artifact": {
+    "id": 15814432238,
+    "name": "phase6-workshop-restart-Linux-2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "size_in_bytes": 6102864,
+    "digest": "sha256:613861becf486d6b3a284b11bb9000f8e84c736ac10968c409dd979f55099acc",
+    "created_at": "2026-12-04T06:13:52Z",
+    "expires_at": "2026-12-11T06:13:50Z"
+  },
+  "original_zip": {
+    "bytes": 6102864,
+    "sha256": "613861becf486d6b3a284b11bb9000f8e84c736ac10968c409dd979f55099acc",
+    "git_blob": "413a5ef3bb2211cb1aeea8c723074f5cdd795432",
+    "member_count": 139
+  },
+  "all_original_member_crcs_verified": true,
+  "actual_provider": "sun.nio.fs.LinuxFileSystemProvider",
+  "actual_file_store": "ext4",
+  "native_cut_pairs": 6,
+  "independent_unchanged_verifier_passed": true,
+  "all_declared_source_files": 2962,
+  "source_bytes": 20885648,
+  "original_compiled_manifest_entries": 4795,
+  "runtime_jar_manifest_entries": 15,
+  "compiled_class_and_jar_bodies_reinspected": false,
+  "outcomes": [
+    {
+      "cut": "furnishing_intent",
+      "run": "2adc8595-fbe5-48e3-9a3e-dd6e594dc56a",
+      "outcome": "protected_incomplete_furnishing",
+      "provider": "sun.nio.fs.LinuxFileSystemProvider",
+      "file_store": "ext4",
+      "production_count": 0,
+      "native_resume_ticks": 400,
+      "no_replay_ticks": 400
+    },
+    {
+      "cut": "fuel_witness",
+      "run": "37468b07-3d20-456f-9d12-510a80e47bbd",
+      "outcome": "completed_exactly_once",
+      "provider": "sun.nio.fs.LinuxFileSystemProvider",
+      "file_store": "ext4",
+      "production_count": 1,
+      "native_resume_ticks": 1701,
+      "no_replay_ticks": 300
+    },
+    {
+      "cut": "staged_witness",
+      "run": "b06bf7f4-5d07-4433-97fb-7f6a89aefb15",
+      "outcome": "completed_exactly_once",
+      "provider": "sun.nio.fs.LinuxFileSystemProvider",
+      "file_store": "ext4",
+      "production_count": 1,
+      "native_resume_ticks": 1701,
+      "no_replay_ticks": 300
+    },
+    {
+      "cut": "collecting_intent",
+      "run": "6629bcc2-3e10-4a0c-973c-decc5cafa6c1",
+      "outcome": "completed_exactly_once",
+      "provider": "sun.nio.fs.LinuxFileSystemProvider",
+      "file_store": "ext4",
+      "production_count": 1,
+      "native_resume_ticks": 1508,
+      "no_replay_ticks": 300
+    },
+    {
+      "cut": "capture_witness",
+      "run": "de1d7864-1062-4903-81cf-c19f767be7b3",
+      "outcome": "completed_exactly_once",
+      "provider": "sun.nio.fs.LinuxFileSystemProvider",
+      "file_store": "ext4",
+      "production_count": 1,
+      "native_resume_ticks": 1701,
+      "no_replay_ticks": 300
+    },
+    {
+      "cut": "released_markers",
+      "run": "2cb794d9-ac38-4c68-b968-458cfb096ad9",
+      "outcome": "completed_exactly_once",
+      "provider": "sun.nio.fs.LinuxFileSystemProvider",
+      "file_store": "ext4",
+      "production_count": 1,
+      "native_resume_ticks": 1579,
+      "no_replay_ticks": 300
+    }
+  ],
+  "original_nbt_and_owner_region_hashes_verified_by_unchanged_verifier": true
+}

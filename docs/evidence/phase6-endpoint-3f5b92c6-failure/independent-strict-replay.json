@@ -1,0 +1,12 @@
+{
+  "status": "failed",
+  "exception": "ValueError",
+  "error": "The modern-world run did not finish successfully.",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_modern_journeys.py\", line 522, in verify\n    facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_modern_smoke.py\", line 210, in verify\n    facts = validate(mapping(result, \"Modern-world report\"), expected_source or os.environ.get(\"GITHUB_SHA\"), expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_modern_smoke.py\", line 71, in validate\n    require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_city_smoke.py\", line 89, in require\n    raise ValueError(message)\nValueError: The modern-world run did not finish successfully.\n",
+  "schema": 1,
+  "source_commit": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+  "tree": "09efa04e98a2ca7323dbf599c74a6789c7bf03f1",
+  "artifact_id": 15825380177,
+  "duration_seconds": 0.013896638993173838,
+  "scope": "One unchanged strict verify API replay on untouched originals; no collect or native execution. Early runtime-status refusal leaves later image/journey validators unexecuted."
+}

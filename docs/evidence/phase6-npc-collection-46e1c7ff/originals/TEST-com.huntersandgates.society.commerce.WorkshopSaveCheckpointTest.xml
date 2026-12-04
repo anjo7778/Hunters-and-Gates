@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-04T07:46:41.012Z" hostname="runnervmop6rv" time="1.087">
+  <properties/>
+  <testcase name="exactSocietyFileReadbackRejectsOlderOrMissingCommerce()" classname="com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest" time="0.024"/>
+  <testcase name="physicalReadbackRequiresExactControllerAndRejectsDuplicateOrStaleTags()" classname="com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest" time="1.062"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

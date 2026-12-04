@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "additional_exact_original_component_and_tooling_evidence",
+  "base_evidence_commit": "84c0e42c1489b86360b4fd58bfe1ea83be760abf",
+  "base_evidence_tree": "65372407eb76cb0d776e55ebad8fff00c3a23b24",
+  "diagnostic_source": "558a3998d492c184bb54294fd359381613b45ebf",
+  "diagnostic_run": 47250239310,
+  "bundles": [
+    {
+      "name": "client",
+      "actual_uploaded_mapping": "ea0d2a6815b3b7c36434c9bc92da836b7a609ba3",
+      "file_count": 11,
+      "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "status": "component_success_failed_overall_release_graph"
+    },
+    {
+      "name": "ferry",
+      "actual_uploaded_mapping": "fd5c436e13e6323ac7b4132016eb01fadb747985",
+      "file_count": 9,
+      "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "status": "component_success_failed_overall_release_graph"
+    },
+    {
+      "name": "staff",
+      "actual_uploaded_mapping": "9cc856a47519dfcd5fac68927bd6281d62bcfa27",
+      "file_count": 9,
+      "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "status": "component_success_failed_overall_release_graph"
+    }
+  ],
+  "collector_controls": [
+    {
+      "path": "docs/evidence/phase6-postmerge-review-558a3998/collector-controls-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c5a391e27d28d9cfcedec0e6259708aa327b4fb"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-review-558a3998/collector-controls-original.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c64287ff4c51f1575318f672125a969c0602de7f"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-review-558a3998/collector-controls.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "518903ef46bff755886e9cedb9338b2351673fcb"
+    }
+  ],
+  "verification": "Previously fetched base tree independently re-encoded in pure JavaScript while local executor was unavailable; all existing entries are retained. New mappings are exact returned uploaded Git blobs. A fresh complete recursive tree is required before ref movement.",
+  "source_changes": false,
+  "native_acceptance_granted": false,
+  "release_acceptance_granted": false,
+  "pack_activated": false
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "Narrow final21 timestamp-wrapper BOM compatibility revision",
+  "status": "FINAL_FROZEN_PENDING_CI_NARROW_PEER",
+  "supersedes": {
+    "parser": "b317b62a70c0d363bbba8cfc7cac7ab7851c3bd9",
+    "controls": "d88848dfe59e0f6582dedbde3cab24ca04ed29e0",
+    "results": "bf0ebef1616c4e63ff1c599ff095831d2157f1f6",
+    "prior_full_scope_receipt": "8d013969e87336e5126def76c37c838409f010a8"
+  },
+  "files": [
+    {
+      "path": "final21_readback.js",
+      "size_bytes": 39128,
+      "sha256": "99a76ff0d801d4017f6d3b493401b98b8fb47c184b0954b11a8681562a01086d",
+      "git_blob": "0597ed27137b00a82cbf9babba13a37749328d29",
+      "actually_uploaded": true
+    },
+    {
+      "path": "final21_readback_controls.js",
+      "size_bytes": 13529,
+      "sha256": "f1004830b58f317e80d31d3c24c2af8090948d42e37f7cf2d9c3a207d3904ec4",
+      "git_blob": "aac6376604246b7cfdec4e66336b2f17bf3e075d",
+      "actually_uploaded": true
+    },
+    {
+      "path": "final21_readback_control_results.json",
+      "size_bytes": 4026,
+      "sha256": "54bb82e07a66c2eb6dce394d12dba082a3c27ea3f7fb069d427f25b3fd0ba4f0",
+      "git_blob": "a9caf56a5f80733aebcf1d82a797fa5cf9e6701e",
+      "actually_uploaded": true
+    },
+    {
+      "path": "timestamp_bom_only.patch",
+      "size_bytes": 3497,
+      "sha256": "b80506500032f0aa47b40f1a681479f36e30ee763e3d4441e23fb00195da5273",
+      "git_blob": "a1473c2b083ed376b71e3d9dff62326cfafad75c",
+      "actually_uploaded": true
+    }
+  ],
+  "exact_source_delta": "The anchored timestamp regex changes from /^\\d{4}-.../ to /^\\uFEFF?\\d{4}-.../. Removing this sole7-byte insertion reproduces the full previous parser exactly.",
+  "reason": "Root and CI reported a concrete previously recovered hosted-log chunk boundary with U+FEFF immediately before a GitHub timestamp.",
+  "preserved": [
+    "All payload/base64 characters remain untouched",
+    "Exact source/lane/artifact/header/end/hash checks",
+    "All caps/index/omission/status semantics",
+    "Existing24 controls unchanged"
+  ],
+  "added_controls": [
+    "One U+FEFF immediately before an anchored timestamp on a payload line is accepted; exact recovered original identity and PNG data URL remain unchanged.",
+    "U+FEFF after the timestamp, inside the base64 payload, is refused as INVALID_BASE64_LINE."
+  ],
+  "results": {
+    "checks": 26,
+    "passed": 26,
+    "failed": 0,
+    "pure_V8_synthetic_only": true
+  },
+  "scope": "Only transport-prefix compatibility changed. No original logs/ZIPs retrieved, payload normalization, native execution, real image display, source/ref/index mutation or acceptance claim."
+}

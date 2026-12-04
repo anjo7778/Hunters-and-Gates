@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.solocraft.dungeon.DatapackDungeonGateHandler;
@@ -34,6 +35,45 @@ final class NativeExpansionOutcropClientProbe {
     private record Exit(Fixture fixture,Map<String,Object> row,long deadline){}
     private static volatile List<Map<String,Object>> evidence=List.of();
     static List<Map<String,Object>> evidence(){return evidence;}
+    private static final int MAX_RETAINED_ROOMS=256;
+    private record SavedWorld(String root,String name,long seed){}
+    private record FootprintRun(UUID id,SavedWorld world){}
+    record RoomFootprint(String dimension,UUID instance,BlockPos min,BlockPos max){}
+    private static volatile FootprintRun footprintRun;
+    private static volatile List<RoomFootprint> retainedRooms=List.of();
+    private static volatile Set<String> retainedRanks=Set.of();
+
+    private static SavedWorld savedWorld(ServerPlayer player){
+        var server=player.getServer();
+        check(server!=null&&server.isSameThread()&&Boolean.getBoolean("huntersgates.clientSmoke")
+            &&"hunters-gates-client-smoke".equals(server.getWorldData().getLevelName()),
+            "Native footprint custody is restricted to the original disposable smoke world");
+        return new SavedWorld(server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize().toString(),
+            server.getWorldData().getLevelName(),server.overworld().getSeed());
+    }
+    private static void beginFootprintRank(ServerPlayer player,String rank){
+        var world=savedWorld(player);
+        // SS is the first original automatic-entry fixture in this client run.
+        // Save/rejoin replaces the server objects, not this run's saved-world identity.
+        if("SS".equals(rank)){
+            retainedRooms=List.of();retainedRanks=Set.of();
+            footprintRun=new FootprintRun(UUID.randomUUID(),world);
+        }else check(footprintRun!=null&&footprintRun.world().equals(world),
+            "Upper native footprints remain in the original saved-world run");
+    }
+    private static void retainRooms(ServerPlayer player,String rank,List<RoomFootprint> rooms){
+        check(footprintRun!=null&&footprintRun.world().equals(savedWorld(player))&&!retainedRanks.contains(rank),
+            "Retain each actual native rank footprint once in its original world");
+        check(retainedRooms.size()+rooms.size()<=MAX_RETAINED_ROOMS,"Bounded original native room footprints");
+        var all=new ArrayList<>(retainedRooms);all.addAll(rooms);retainedRooms=List.copyOf(all);
+        var ranks=new HashSet<>(retainedRanks);ranks.add(rank);retainedRanks=Set.copyOf(ranks);
+    }
+    static List<RoomFootprint> retainedNativeRooms(ServerPlayer player){
+        check(footprintRun!=null&&footprintRun.world().equals(savedWorld(player))
+            &&retainedRanks.equals(Set.of("SS","NATIONAL","GOD")),
+            "Live trials retain all three original native footprints across saved-world rejoin");
+        return retainedRooms;
+    }
     private record Fixture(NativeExpansionDepositContext.Pilot pilot,ServerLevel home,Vec3 position,float yaw,float pitch,
                            ItemStack held,DatapackGateEntity gate,Method unbind,Method isBound,NativeUpperRaidFixture raid,int priorReceipts,Set<UUID> priorInstances,long deadline){}
     static void begin(ServerPlayer player,String rank){
@@ -43,6 +83,7 @@ final class NativeExpansionOutcropClientProbe {
         check(active==null&&pendingExit==null&&player.serverLevel()==server.overworld()&&player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Unbound survival entrant");
         var pilot=NativeExpansionDepositContext.pilots().stream().filter(p->p.rank().equals(rank)).findFirst().orElseThrow();
         check(evidence.stream().noneMatch(r->rank.equals(r.get("rank"))),"Rank tested once");
+        beginFootprintRank(player,rank);
         var home=player.serverLevel();var gatePos=Objects.requireNonNull(GATE_POSITIONS.get(rank));
         var area=new AABB(gatePos).inflate(4);
         var prior=new HashSet<UUID>();for(var gate:home.getEntitiesOfClass(DatapackGateEntity.class,area))prior.add(gate.getUUID());
@@ -173,9 +214,12 @@ final class NativeExpansionOutcropClientProbe {
             var ores=new EnumMap<GateDepositPlan.Metal,List<BlockPos>>(GateDepositPlan.Metal.class);
             var byBlock=new HashMap<Block,GateDepositPlan.Metal>();
             for(var m:GateDepositPlan.Metal.values()){ores.put(m,new ArrayList<>());byBlock.put(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(m.oreId())),m);}
+            var footprints=new ArrayList<RoomFootprint>();
             // After entry, test-only reads may load native room chunks; the production hook never requests chunks.
             for(var room:instance.rooms()){
                 var b=room.bounds();check(b.sizeX()*b.sizeY()*b.sizeZ()<=UpperOreFaceSurvey.MAX_VOLUME,"Bounded native test inspection");
+                check(footprints.size()<MAX_RETAINED_ROOMS,"Bounded actual native rank rooms");
+                footprints.add(new RoomFootprint(level.dimension().location().toString(),id,b.min().immutable(),b.max().immutable()));
                 for(var mutable:BlockPos.betweenClosed(b.min(),b.max())){
                     var p=mutable.immutable();var metal=byBlock.get(level.getBlockState(p).getBlock());
                     if(metal!=null){
@@ -184,6 +228,9 @@ final class NativeExpansionOutcropClientProbe {
                     }
                 }
             }
+            // Native instance metadata may later retire while its generated blocks remain.
+            // Retain only immutable values already observed in this actual entry fixture.
+            retainRooms(player,f.pilot().rank(),footprints);
             var expected=new EnumMap<GateDepositPlan.Metal,Integer>(GateDepositPlan.Metal.class);
             for(var q:GateDepositPlan.quotas(f.pilot().threat()))expected.put(q.metal(),q.count());
             var counts=new LinkedHashMap<String,Integer>();var mined=new LinkedHashMap<String,Integer>();var remaining=new LinkedHashMap<String,Integer>();

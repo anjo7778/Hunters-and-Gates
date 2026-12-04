@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "actual9e_terminal_native_log_handoff",
+  "source": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "run_id": 47351621447,
+  "job_id": 145105267837,
+  "conclusion": "failure",
+  "mapping": {
+    "git_blob": "05d719c4fb966e2e2ec6761cff94cc4e83628424",
+    "bytes": 3432,
+    "sha256": "ab106fa4338f2cb5bbda3c2a771c79019809624ac29567a35dbdd70bc797fbf6"
+  },
+  "files": 10,
+  "total_bytes": 4943268,
+  "full_original_log": {
+    "git_blob": "493f939b0b6258a527e96bce955233814e67e6d3",
+    "bytes": 4019468,
+    "sha256": "a1e6adc8d1a696eb4813df977a679053f6f6225bc78ba96c567e673ac35c17ad"
+  },
+  "terminal_receipt": "94fa4ef0861fac5f66ed115edd9190ae458c786d",
+  "scope": "Single native-job log and original API evidence; root hosted reader alone downloads original ZIP. Original Metro native-schedule failure retained, actual protocol/guide/slow-tick interpretation pending report. No acceptance or ref/run change.",
+  "original_native_log_requests": 1,
+  "original_zip_requests_by_owner": 0,
+  "native_acceptance_granted": false
+}

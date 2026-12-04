@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "scope": "Independent unchanged Python replay over exact hosted six-cut Linux originals; no new Java or game execution",
+  "source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "verifier": {
+    "path": "tools/verify_workshop_restart.py",
+    "git_blob": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+    "sha256": "237b7e6c5affd369d5b4782afc935b785b1d8270a639d0114c8654d4e0dcf6e9",
+    "bytes": 18342
+  },
+  "replay": {
+    "schema": 1,
+    "status": "passed",
+    "source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "source_mode": "exact_committed",
+    "cases": [
+      {
+        "cut": "furnishing_intent",
+        "run": "2adc8595-fbe5-48e3-9a3e-dd6e594dc56a",
+        "outcome": "protected_incomplete_furnishing",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 0,
+        "native_resume_ticks": 400,
+        "no_replay_ticks": 400
+      },
+      {
+        "cut": "fuel_witness",
+        "run": "37468b07-3d20-456f-9d12-510a80e47bbd",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "staged_witness",
+        "run": "b06bf7f4-5d07-4433-97fb-7f6a89aefb15",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "collecting_intent",
+        "run": "6629bcc2-3e10-4a0c-973c-decc5cafa6c1",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1508,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "capture_witness",
+        "run": "de1d7864-1062-4903-81cf-c19f767be7b3",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "cut": "released_markers",
+        "run": "2cb794d9-ac38-4c68-b968-458cfb096ad9",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.LinuxFileSystemProvider",
+        "file_store": "ext4",
+        "production_count": 1,
+        "native_resume_ticks": 1579,
+        "no_replay_ticks": 300
+      }
+    ],
+    "expected": 6,
+    "passed": 6,
+    "manifest": {
+      "sha256": "c24e35e1f624303ca386ab326394a7aa5039e6f90d00b85204d5add9dada68d5",
+      "source_files": 2962,
+      "compiled_files": 4795,
+      "native_jars": 15
+    },
+    "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+  },
+  "equals_both_hosted_verdicts": true,
+  "source_binding": {
+    "commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "parents": [
+      "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0"
+    ],
+    "all_declared_source_files_independently_verified": true,
+    "source_files": 2962,
+    "source_bytes": 20885648,
+    "ordered_actual_source_binding_sha256": "f749d9d36b96670afe97cd279209fdd87ee21f46ef4f5b2fef13df9a58566b3c",
+    "selected_sources": {
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+        "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+        "bytes": 56894
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+        "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+        "bytes": 85115
+      },
+      "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+        "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+        "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+        "bytes": 8786
+      }
+    },
+    "compiled_class_bytes_independently_verified": false
+  },
+  "compiled_bytes_reinspected": false,
+  "native_jar_bodies_reinspected": false,
+  "elapsed_seconds": 0.299652
+}

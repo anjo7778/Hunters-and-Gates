@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "independent_activation_portable_output_contract_review",
+  "workflow": {
+    "size_bytes": 26353,
+    "sha256": "84428844746509c5867979ac9d53619b4a1a5836366fd77882574d09785ddf18",
+    "git_blob": "d0d47282c911442bea07245c8424c11d07202688"
+  },
+  "question": "Can exact finalized manifest/lock bytes be recovered through the hosted log and immutable Git blobs while the local executor is unavailable?",
+  "answer": "Yes. No workflow output changes are needed for the two finalized definitions.",
+  "portable_files": [
+    "manifest.json",
+    "pack.lock.json",
+    "finalization-receipt.json"
+  ],
+  "bounds": {
+    "individual_bytes": 65536,
+    "total_bytes": 98304,
+    "base64_chunk_characters": 768
+  },
+  "existing_records": {
+    "file_header": "HG_PHASE6_ACTIVATION_FILE",
+    "file_header_fields": [
+      "path",
+      "bytes",
+      "sha256",
+      "git_blob",
+      "base64_bytes",
+      "chunk_count"
+    ],
+    "chunk_marker": "HG_PHASE6_ACTIVATION_BASE64",
+    "chunk_fields": [
+      "path",
+      "index",
+      "total",
+      "data"
+    ],
+    "completion_marker": "HG_PHASE6_ACTIVATION_COMPLETE",
+    "completion_fields": [
+      "status",
+      "base_commit",
+      "receipt",
+      "activation_acceptance"
+    ]
+  },
+  "receiver_requirements": [
+    "Bind the actual terminal job/source before reading output.",
+    "Require exactly one header per expected path and a complete, unique ordered index set matching all declared counts.",
+    "Decode the original base64 bytes without line-ending or text normalization; verify byte length, SHA256 and Git blob identities.",
+    "Require the final COMPLETE marker and matching receipt identity/base commit.",
+    "Create immutable blobs from the original base64 and compare actual returned Git SHAs with verified headers."
+  ],
+  "guards_unchanged": [
+    "Actual published public JAR/checksum identities are verified before finalization.",
+    "Direct release tag, release target and current main must equal the sole reviewed workflow parent, before and after.",
+    "The unchanged offline finalizer and pinned preparation/vendor files remain mandatory.",
+    "Output status remains READY_FOR_ACTIVATION_CI_NOT_ACTIVATED and activation_acceptance remains false."
+  ],
+  "scope_limits": [
+    "Read-only output-contract review of exact immutable d0d47282; no runtime success claim.",
+    "No release pins were prepared, publication metadata changed, provenance guard weakened or workflow launched.",
+    "If existing provenance guards do not hold, no valid finalized output is produced; portable readback does not alter that eligibility.",
+    "Full release asset/API evidence remains in the original output artifact; the requested finalized definitions already have bounded log readback."
+  ],
+  "local_executor_calls": false,
+  "ref_changes": false
+}

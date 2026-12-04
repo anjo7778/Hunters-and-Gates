@@ -1,0 +1,1097 @@
+{
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "expected_old_pr_head": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+  "ordered_parents": [
+    "5104bac256f1be819b15b711eafb3b8a7960bb83",
+    "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee"
+  ],
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "base_tree": "8ccaf905204f15e3170a15cd561d7cbd5c03f09f",
+  "total_nontree_entries": 5535,
+  "changed_paths": 180,
+  "new_paths": 159,
+  "deleted_paths": [],
+  "unchanged_inherited_evidence": 813,
+  "tree_elements": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6"
+    },
+    {
+      "path": "WORK_CONTINUATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45fbc7abfbed04e2d79d4cac16828573590352b5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b813a43991c8d0c13581cf769e6fcd1c013baf17"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32787084b16e73a01f67352abb9498efe1f2cf2e"
+    },
+    {
+      "path": "docs/PHASE6_COMPLETION_ACCEPTANCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a1c131c16df349e8dde447c8a12d14b80ec3ecd"
+    },
+    {
+      "path": "docs/PHASE6_FINAL_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fbc96197349f1f38dc7ee62e3c0fe5cb8467f7f"
+    },
+    {
+      "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e7d643ee068408c946b20851e72026d25ee1adb"
+    },
+    {
+      "path": "docs/SANS_FINAL_DESIGN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50d1e248ef16f0372b81953100351ad737908b52"
+    },
+    {
+      "path": "docs/SANS_PLAYABLE_GUIDE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f631ab37cb006b735b3c69e3d7e0b19ec9f11628"
+    },
+    {
+      "path": "docs/WUKONG_STAFF_PORT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cbe17d2c2a012264b30960c1c08a002f8094093"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa5d33947cd60ebd2ecb47c0e7cd5aad3a391474"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fea7ae5800cb361dc8a91fa4175e7df3fbf8635e"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "854be4ae827942ce77b1dd3a16416c8d9480ccca"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d5f3e7559d890b6a0c040a8895f80a18847f547"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-focused-tests.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "815aa2ac22a1efbc6fd46576066cc9484ea023ee"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-journey-tests.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6598bdca1867d890c7f5a79941ce9b51b8f94820"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-native-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28d5147d49c737f60e585a8bda7fc9c349afa080"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-original-reverification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e4cd36c603b2aa3cc51164b2780c253f4c2e750"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-root-focused-tests.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ed2f46676c39e94bce68eb23680a061a35bbe87"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ac48dc134e8e19d0ab61a49ed2fcb04f3bc4940"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b3afd305038c551a6974bde45198cd43e83453c"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/initial-final-stop-review-followup.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2399fada5abff2211e103035842eaecf715bd311"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/initial-independent-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0de6fe78d1a6a18c4709057c08d980f81fad00f"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/initial-root-data-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14969a3242b5dfd9215eeca89ead9f9cc63e1ccb"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/native-witness-accessors.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9a7256690fa65b8473da4aef4e90aa4a4186385"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/native-witness-source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c5375b0e2e5b364ba9557cbad71c5638f9d2a3e"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/native-witness.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43c5995fcfe517c90991f31c7f873700661e86ad"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/producer-accessors.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9a7256690fa65b8473da4aef4e90aa4a4186385"
+    },
+    {
+      "path": "docs/evidence/phase6-main-activation-c5a29912/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad0f25ff12551875d0a32e6fb49938c18055ed5c"
+    },
+    {
+      "path": "docs/evidence/phase6-main-activation-c5a29912/documentation-reconciliation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b99b8e2a36573e95e982ea4a4598ae8f62e58519"
+    },
+    {
+      "path": "docs/evidence/phase6-main-activation-c5a29912/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cb3195e8458cee5671478a128f735ba9393e3f0"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1788100de953218ddde137105cba10989d9e6f72"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/air-identity-observations.derived.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9ec1c31d002f096cb4ed9d69806f50c7c9795f8"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/archive-members.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9234e7bf590d5e45cea4fe384d7397df21b76d81"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/arrival-identity-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4661a0ea86ab1d82ffefd4bea673d1f6eec4a58d"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fa2db1e39b4801e8b2d2a465e80d8b60364af05"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/fleet-comparison.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e2dc5b017a8741fc25993c2fc362aab40097b4c"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/github-job-and-commit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9312fc34085317e8163c4173c80ddc3ffa6c4535"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/independent-validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ddb5077f022d76c998a0c95841f614dfaaf0d15"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/local-verifier-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7eb8f76708e50fce68b897bf42225f37469dd504"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/local-verifier.stderr.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f24b35a9a4ffac51f4bbeff09f62298493402f8"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/local-verifier.stdout.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/diagnostic-latest.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f311ca87519454e5cc7dbb7a6c837c15c40a9ed"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/hosted-job.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a8b7b32273548b90134a1bd88afe40ea9460b2f"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/passenger_flight_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ffc90e7ceaa631df6d82ced46c56b0cd408f17d"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/private_charter_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9378213e8513319829a5377d2645a764ce7f3414"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/private_charter_ticket.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed07353e62cb1416da76e274903ec62b88a2413"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/private_hangar_plane.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb5067042b20e6523032cd990edb32faf6df9a8a"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/private_helicopter_airborne.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9b450309a45d510cead6987c77f672bcef727a7"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/private_plane_airborne.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "249a9c0c24a35f757c16d6d33db1c85b9ddd706e"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/reopened_private_helicopter.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddd2c0c0c9425c4271fd12934f30a386cab63f9d"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/reopened_property.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3e7f82e1a0545b274520aad441f6ec553b5b01b"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/result.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae85119a4b322423a6dc49fc6539993c205a10f2"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/originals/strict-failure.original-excerpt.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd4e2a2cfe0a06e8f4d6196c0825eb65ac2e2b1b"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/private-component-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f9407b249b0abb5c765d9b3f53f84de4668acb6"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/root-port-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6e2f71e37e929c3d1da4a8d759d4cc1267e1ec3"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-journeys-0ecd167e/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8d4a452fc635a16d44a5493b92a43759525abdf"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89a9cc8487839d4410150a31b16930e70d1f5f63"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/archive-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fc9aa3b507dce32dd9af15738e72433811616c3"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/babylon-candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ad216d609fff3d249ed86efaa0425f3f8a8bd21"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/babylon-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7fb8b31bb01887530161fa9b22fa8d0287e529a"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/babylon-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f176f1fead66dfe81aaf547e15f1592b3510e6d"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/failure-observer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dde69400cffb8ec97fb86619ffc4800dcd1504f0"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/landmark-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d4a16a9ce486b2ff57c70e284b385b827317502"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ef667a816bc4e2f496a1f2ea512c482dd037d72"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11264a03001009f319aee3be14fef291f7061b02"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c64586e3a1d69dc702169a09577862891f1e14bf"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/originals/full-weapon-funds-observations.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d0473c9c36e393e3f7732646e92e658ea78f830a"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78d8bf0585bb9f38be8c041589c9159685b19724"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ec99104952b57b194592bd6c712cb019e9ae188"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df0a19015cb78a0895feadaf8d8c0d346e855d8e"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-native-failure-0ca29a8f/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "beddf7fdd302996b6741752bd6341804b5df05f1"
+    },
+    {
+      "path": "docs/evidence/phase6-next-source-review/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9cb88e27552a0501dff999597b0984c22aaad6b"
+    },
+    {
+      "path": "docs/evidence/phase6-next-source-review/completed-port-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c9f8e820921c1d217fa23015b090277856304b9"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1ffcaf05e13c47a267d9498a82a818abe4af696"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/archive-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b32459fbcbed3eba508df5757735eeacbf9e8b4"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/originals/general-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7cbb72be07f4a981ffb653a1818234fa2f9f900"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/originals/npc/diagnostics.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7362e38dd456ca627a9c1d5e74cf88d3043e8865"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/originals/npc/fresh-world.marker",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54b48366740986be40b915a27963dc10228e56bd"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/originals/npc/latest.scrubbed.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5438cec3b0149748e90c9ccb5ac4923330cd1535"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/originals/npc/native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed935aff090fdc86f6bf95d5216494dd8f55c71c"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/originals/npc/source-manifest.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09db77e44a3ebe6a95e011e6f9801f9ce6c2b453"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/originals/player-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74f732729c0a4002e4c32eccf3e0dc017f048d76"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/originals/player-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a362641882eaf1cc2d9789538fae3a9102b636f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/originals/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87c2a186d6c891efa75581ca476ac05c0a880a6d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "865e297cf94131f371e5694d68c1a26e273e2f3c"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-failure-0ca29a8f/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "635a9a4b70edc110f24db0e692ab922821217bfc"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-recheck-5104bac2/DivineAltars.selected-bytecode.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2b7b75dc2a80493d7ff526214d7a2975ef9a5a6"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-recheck-5104bac2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5482807b869d77251ee1a84db44f66db81b8e1f7"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-recheck-5104bac2/altar-availability.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6b5837b790a9ffb576eefc697c390cd97a87012"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-recheck-5104bac2/check_collector.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c76ab70f2c2d594f3a3991269cae486ecfb2162"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-recheck-5104bac2/collector-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8de3b60b8028121d70d0dab87c648bf4e893e30e"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-recheck-5104bac2/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ec2fdc797c16818be846d6583ad467a821829ab"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-recheck-5104bac2/source-blobs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d66624349f145d4d20e0b0d2e345b34087fffb68"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-recheck-5104bac2/source-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9258db9420274dc38cd11428e4e09a5f9c23181"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-altar-recheck-5104bac2/verifier-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b3399e27a02315e7aa4c5d9138e63419879d3fb"
+    },
+    {
+      "path": "docs/evidence/phase6-public-fleet-lifecycle-0ecd167e/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1c1bcb6a68bf9033a59fda5dbd420c32ed2f72d"
+    },
+    {
+      "path": "docs/evidence/phase6-public-fleet-lifecycle-0ecd167e/extract_native.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07da011aed81490f64b35750a818d7ab901279e3"
+    },
+    {
+      "path": "docs/evidence/phase6-public-fleet-lifecycle-0ecd167e/native-bytecode.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69d9fe5e5919d04cb3993d4c92bc38df44b8935f"
+    },
+    {
+      "path": "docs/evidence/phase6-public-fleet-lifecycle-0ecd167e/native-source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fc4d7e9d0f0cc52638f492df14e745664e533f7"
+    },
+    {
+      "path": "docs/evidence/phase6-public-fleet-lifecycle-0ecd167e/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63418f915dc845841d3e46bb867bbb5444a2a663"
+    },
+    {
+      "path": "docs/evidence/phase6-python-after-5104bac2/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6453067bd66b023c86803a6768b23ea0c7d43b46"
+    },
+    {
+      "path": "docs/evidence/phase6-python-after-5104bac2/original.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8193359c4185f5e9837d420254f60af4ff3fc61"
+    },
+    {
+      "path": "docs/evidence/phase6-python-after-5104bac2/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "570da01a653327f41f6492c0dadbe9ca2b262267"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8ef6a3e21a6ba9687a2ef6e2f6c89a99fd533df"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53de451c4e72fccfad2f3173b313bc3738c5ee69"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/derive_summary.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13015d4ba93e8daf98805e152bdcf06db9bc7cb6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/diagnostic-latest.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "734837ef22129e26be5554a90329689405cff8ef"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/diagnostic-native-flight-stalls.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "740b921b46e07b33efd0fae0a308e8c1025b23c8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/diagnostic-watchdog-modern-smoke.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43cf66fd94925bbdc1ba02e09d72b9df13fd2f6d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/disassemble_producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa81b0506661ca11f83016f886742f24215c22c6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/final-jobs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb1cdec80534e4cf165c2ac7d0600029cc00ab00"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8690a5614ac979db1543c88243d2849b1c208ef8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/inspect_stalls.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e5ca6e85d30c542de8cba7fd0797492930e34c6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/job-selection-provenance.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bd40cdab791a0719d6f4fdc6ea34c10ef6168a5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/original-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60e9e2e8585c5308df665c6949f818c9c2ac2322"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/pinned-producer-disassembly.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38fbaa30679914750627cd366f0e9dfece6a3490"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9aa021df2ef9106b42464761760e7a920dfc2f24"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1483b21bdff3e4a9445ad59ec34096fe78962d18"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/root-port-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "532c0f4b18f464e14a455303cf4a63a816e9c624"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/run-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15ef1e887be9fda40942adeda6922c130cb6afdd"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "314ca746e03200fb8ed9d644646702908b0fb348"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a54347a57235cafa67c7fde5b3fa75db33519e3"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39c38102ea75f151548c326354eb0922f7b2f46b"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/archive-members.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ab682ce69e5126f90da49ee73e6f84cfda9486f"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/hosted-job.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d568a955d786765837ac1124d5b591a464b8a4ab"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/independent-validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c4accf737b4af62672f0f10bd9a74becefdded5"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/local-verifier-output.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5324b3a60381c66178526960b3ba0836b36d3801"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/originals/capital_skyline.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9573ea4e064b88db1376e3a36f7a0b24700c798b"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/originals/city_rejoined.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "763d8f9503811dce0cf6b2eb9b88153528cbd8c6"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/originals/diagnostic-latest.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62ac99ddb3007bf9858cf1eca19c8fb803b282d1"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/originals/native-city-tests.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea44dacbb5cebff04686995006083c285cf9700c"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/originals/regional_skyline.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b90f426a0de0886f119dec3bfbfc6fbd0535a471"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/originals/result.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73c7ffcfd2f294c8add8099c5f6c7c81088db60c"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/city/originals/terrain-calibration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bf55eda208b5d11028de4addf211bc2d72558b9"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/archive-members.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efdc9d9f6cedaec207eeae8ed1be3dabf581ab63"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/hosted-job.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a864c97344eb139843c73bc5e9087859adb6786"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/independent-validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eadd5ed815f349dbb5d2c21bb37ab945e1edde51"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/local-verifier-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08e56caf8b9687d947823bbf4eacb60cd91f6b27"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/originals/diagnostic-latest.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc59599af68f5e881ab416f587d1a04e6eb4d462"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/originals/phase2_synthetic.appearance.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d6249a205936ee316aff07c7d16e3ea626038ef"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/originals/phone_identity.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ad77c8db33c35c90bd1a8bb05242036d3a30c61"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/originals/probe_sans_twin_blasters_eye_saved_before.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55b075e8d49adae6865426d8b09fb3562255d921"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/originals/probe_sans_twin_blasters_eye_saved_rejoined.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a07a274b3e4180368ecb1e73c5be12e60fd3d685"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/originals/result.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa70edec2f9ee3645474bd34ebb388805ecedb7f"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/originals/sanctuary_gallery.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa0b703e5ac8159b62609815463c96b9ac370654"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/originals/sanctuary_inside_rejoined.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e472b408f1dd248def0582ebefaff2cd403d638"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/originals/sanctuary_vault_rejoined.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19328a741a8de9eecbff711477c81082a5c302ef"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/client/originals/tournament_arena.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdd49f581246de06c1948792413d3546a8be90e9"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/ferry/archive-members.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "572b11bc46486af9e1f47eba4fd60ae1107c5887"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/ferry/hosted-job.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b25d527e87e59847f5a6a736add926a20bf7c89d"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/ferry/independent-validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1b5c765ee40c204f249e4120e1345b096268aa0"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/ferry/local-verifier-output.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07a6c64b56ad66494298d06cef9a7b321153c0b8"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/ferry/originals/coastal_ferry_leg1_moving.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3e7574fac9502692d63d865598162ba06d4b644"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/ferry/originals/coastal_ferry_ticket.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd19fbb494bf484bfe55eda276371ee3ba03fee2"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/ferry/originals/diagnostic-latest.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02dcca2f05d530837549503166b9854d32dfb665"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/ferry/originals/result.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d82d35b4ad6a9c2b9f0bdc5e038c6544b72ec0c"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/ferry/originals/return_ferry_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aec49521395723c129084e8a7ca0f73d9999fcf9"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/github-commit-record.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc3e34d94a6163c59da312f4e3affdfe638659fb"
+    },
+    {
+      "path": "docs/evidence/phase6-rendered-0ecd167e/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc409b764e54ce90a14ee736ee3b452f4649c097"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e023056d763d3365bd55ef45152405c6c4326d9"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-eclipse.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42535c7f14b10f01bca1cca2cda204e86f3514ef"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-spear.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34207344784e8fe54adfa98a526ee10e7a6721e0"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-staff-charged.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c13d74d5f2addb2678cf02f14a268fafa6cedfe"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-staff.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de95ff2d1375c2b5ee59698001297b0bab532f51"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/eye-rejoined.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41c1362581771f5c6fa617b918607cd38d14fd27"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/remote-firing.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6cb479f4ee2489c9382b1ef4c67b9b7a3252d94"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/remote-warning.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cd9e2851d0cd0b9bd863c9c59343539cfca5d97"
+    },
+    {
+      "path": "manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d94f8a243f0aac7908213597e0fe888dfcebd6e0"
+    },
+    {
+      "path": "pack.lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+    },
+    {
+      "path": "tests/test_air_timetable.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ef63ac239daa2c44f10196c8b5937ab6802e3b4"
+    },
+    {
+      "path": "tests/test_modern_journeys.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e635c65389b0cc0cde02c5ff8afbfda2a5482b3d"
+    },
+    {
+      "path": "tests/test_npc_aegis_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c0232a8905956b25eed782d81aeafde14b392a2"
+    },
+    {
+      "path": "tools/verify_air_timetable.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40fb6021ba433f97c29dd382cd51f7abc89f46cd"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "seed": 29,
+  "status": "passed",
+  "source_commit": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "independent_worlds": [
+    "hunters-gates-modern-smoke-order-29-forward",
+    "hunters-gates-modern-smoke-order-29-reverse"
+  ],
+  "compared_chunks": 238,
+  "full_height_blocks_per_world": 23396352,
+  "differences": 0,
+  "slowest_full_request_millis": {
+    "forward": 75120.281205,
+    "reverse": 45077.851095
+  },
+  "entire_original_comparison_reproduced_byte_for_byte": true,
+  "original_comparison_sha256": "8796ee5284f055bccf97ded8b5d761e9788e4d2b1013381352061afe4b33f6c7",
+  "verifier_git_blob": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419",
+  "new_native_execution": false
+}

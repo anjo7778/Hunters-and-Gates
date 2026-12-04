@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "deferred_composition_preservation",
+  "status": "PASS_FOR_KNOWN_SELECTION_ONLY",
+  "ready": false,
+  "source_count": 16,
+  "source_replacements": 7,
+  "source_additions": 9,
+  "production_preserved": 2653,
+  "workflows_preserved": 19,
+  "complete_leaf_count": 7364,
+  "delta_elements": 1559,
+  "evidence_conflicts": 0,
+  "evidence_missing_base": 0,
+  "source_selection_overlaps": 0,
+  "all_other_base_leaves_preserved": true,
+  "input_and_computed_tree_hashes": {
+    "base": {
+      "sha": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+      "directories": 679,
+      "created_git_tree": false
+    },
+    "diagnostic": {
+      "sha": "a63480f356db4746d90423724b29e82e8c55391c",
+      "directories": 695,
+      "created_git_tree": false
+    },
+    "evidence": {
+      "sha": "66c2dee23ea6bcd310774027c9ec1d9627735dd7",
+      "directories": 916,
+      "created_git_tree": false
+    },
+    "provisional_composition": {
+      "sha": "8cd86cb11fd147c238a9df4369a43af02678a583",
+      "directories": 920,
+      "created_git_tree": false
+    }
+  },
+  "future_correction": null,
+  "qualification_result": null,
+  "tree_created": false,
+  "commit_created": false,
+  "refs_changed": false
+}

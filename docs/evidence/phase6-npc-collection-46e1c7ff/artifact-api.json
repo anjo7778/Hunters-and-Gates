@@ -1,0 +1,32 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "artifacts": [
+      {
+        "id": 15819434956,
+        "name": "phase6-workshop-windows-46e1c7ffaa3bfdb93e5867f226d419efffd9f54e",
+        "size_in_bytes": 2236628,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15819434956",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15819434956/zip",
+        "expired": false,
+        "created_at": "2026-12-04T07:50:18Z",
+        "expires_at": "2026-12-11T07:50:16Z",
+        "updated_at": "2026-12-04T07:50:18Z",
+        "digest": "sha256:f7344f3c49d0bb0c30f869649c159e66364e7a11e3039280ead61633707caf77",
+        "workflow_run": {
+          "id": 47290761703,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-npc-collection-observation-20261204",
+          "head_sha": "46e1c7ffaa3bfdb93e5867f226d419efffd9f54e"
+        }
+      }
+    ]
+  },
+  "isError": false
+}

@@ -36,6 +36,9 @@ import net.minecraft.world.phys.Vec3;
 public final class RoadTrafficServer {
     // This class remains Automobility-only until the MTS native provider is qualified.
     private static final RoadVehicleBackend<AutomobileEntity> ROAD_BACKEND = AutomobilityRoadBackend.INSTANCE;
+    private static boolean ownsRegistration(Vehicle vehicle) {
+        return vehicle != null && RoadModelBinding.automobility(vehicle.model());
+    }
     private record Drive(UUID tripId, UUID vehicleId, RoadVehicleRoute.Path path) {}
     private static final Map<ServerLevel, Map<UUID, Drive>> ACTIVE = new WeakHashMap<>();
     private static final String PROGRESS = "huntersgates_progress";
@@ -66,7 +69,7 @@ public final class RoadTrafficServer {
             return fail("Leave other vehicles before boarding your ambulance.");
         if (trip.materialized()) {
             Vehicle registration = state.vehicle(trip.vehicle());
-            Entity existing = registration == null ? null : player.serverLevel().getEntity(registration.entityId());
+            Entity existing = !ownsRegistration(registration) ? null : player.serverLevel().getEntity(registration.entityId());
             if (existing instanceof AutomobileEntity automobile && player.distanceToSqr(automobile) < (trip.medicalDispatch()?36:12*12)
                     && (!trip.medicalDispatch()||player.hasLineOfSight(automobile))
                     && player.startRiding(automobile, true)) return ok("Boarded your reserved vehicle.", trip.id());
@@ -98,7 +101,7 @@ public final class RoadTrafficServer {
             Drive drive = entry.getValue(); Entity raw = level.getEntity(entry.getKey());
             if (!(raw instanceof AutomobileEntity auto)) { active.remove(entry.getKey()); continue; }
             Trip trip = state.trip(drive.tripId); Vehicle registration = state.vehicle(drive.vehicleId);
-            if (trip == null || registration == null || !trip.materialized() || !drive.vehicleId.equals(trip.vehicle())) {
+            if (trip == null || !ownsRegistration(registration) || !trip.materialized() || !drive.vehicleId.equals(trip.vehicle())) {
                 ROAD_BACKEND.halt(auto); active.remove(entry.getKey()); continue;
             }
             if (auto.getPersistentData().hasUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT)) {
@@ -387,7 +390,7 @@ public final class RoadTrafficServer {
         com.huntersandgates.country.CountryServer.requireThread(level.getServer());
         if(trip==null||!trip.dispatching()||!trip.materialized())return fail("No active outbound dispatch.");
         var vehicle=state.vehicle(trip.vehicle());
-        if(vehicle==null||!trip.id().equals(vehicle.trip())||!(level.getEntity(vehicle.entityId()) instanceof AutomobileEntity auto)
+        if(!ownsRegistration(vehicle)||!trip.id().equals(vehicle.trip())||!(level.getEntity(vehicle.entityId()) instanceof AutomobileEntity auto)
                 ||!auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
                 ||!vehicle.id().equals(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG)))
             return fail("The ambulance body is not loaded; cancellation requires native recovery or reload.");
@@ -407,6 +410,7 @@ public final class RoadTrafficServer {
         if(route.mode()==Mode.CAR&&reserved==null)return null;
         UUID vehicleId = reserved==null?UUID.nameUUIDFromBytes(("fleet:"+run).getBytes(StandardCharsets.UTF_8)):reserved.id();
         Vehicle registration = state.vehicle(vehicleId);
+        if (registration != null && !ownsRegistration(registration)) return null;
         if(trip.medicalDispatch()&&!trip.dispatching()&&(registration==null||registration.status()!=VehicleStatus.STORED
                 ||!registration.garage().equals(route.origin())||registration.nativeData().isEmpty()))return null;
         if(registration!=null&&TransportState.sharedRoad(registration)&&level.getEntity(registration.entityId()) instanceof AutomobileEntity existing){
@@ -540,7 +544,8 @@ public final class RoadTrafficServer {
 
     public static TransportService.TripResult collect(ServerPlayer player, UUID id) {
         var state = TransportService.state(player.server); Vehicle v = state == null ? null : state.vehicle(id);
-        if (v == null || !com.huntersandgates.transport.service.VehicleOwnershipService.mayUse(player, v)
+        if (!ownsRegistration(v)) return fail("This registration requires its original native vehicle provider.");
+        if (!com.huntersandgates.transport.service.VehicleOwnershipService.mayUse(player, v)
                 || v.owner().kind() == ActorKind.PUBLIC && !player.getUUID().equals(v.renter())) return fail("You do not have a current key or rental for that vehicle.");
         var garage = InfrastructureServer.facility(player.serverLevel(), v.garage()).orElse(null);
         if (garage == null || !CityLifeService.canUseGarage(player,garage.id()) || !InfrastructureServer.isReady(player.serverLevel(), garage.id()) || player.distanceToSqr(Vec3.atCenterOf(garage.entrance())) > 24 * 24
@@ -562,7 +567,8 @@ public final class RoadTrafficServer {
 
     public static TransportService.TripResult store(ServerPlayer player, UUID id) {
         var state = TransportService.state(player.server); Vehicle v = state == null ? null : state.vehicle(id);
-        if (v == null || !com.huntersandgates.transport.service.VehicleOwnershipService.mayManage(player, v) || v.trip() != null) return fail("Only an authorized owner or renter can store an idle vehicle.");
+        if (!ownsRegistration(v)) return fail("This registration requires its original native vehicle provider.");
+        if (!com.huntersandgates.transport.service.VehicleOwnershipService.mayManage(player, v) || v.trip() != null) return fail("Only an authorized owner or renter can store an idle vehicle.");
         Entity raw = player.serverLevel().getEntity(v.entityId()); var garage = InfrastructureServer.facility(player.serverLevel(), v.garage()).orElse(null);
         if (!(raw instanceof AutomobileEntity auto) || garage == null || !CityLifeService.canUseGarage(player,garage.id()) || player.distanceToSqr(auto) > 12 * 12
                 || auto.position().distanceToSqr(Vec3.atCenterOf(garage.entrance())) > 32 * 32 || !auto.getPassengers().isEmpty())
@@ -575,7 +581,7 @@ public final class RoadTrafficServer {
         AutomobileEntity auto = entity instanceof AutomobileEntity a ? a : entity instanceof HitboxEntity h ? h.automobile() : null;
         if (auto == null || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return true;
         var state = TransportService.state(player.server); Vehicle v = state == null ? null : state.vehicle(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG));
-        if (v == null || v.status() == VehicleStatus.RECOVERING) return false;
+        if (!ownsRegistration(v) || !v.entityId().equals(auto.getUUID()) || v.status() == VehicleStatus.RECOVERING) return false;
         if (v.owner().kind() == ActorKind.PUBLIC && v.renter() == null) {
             return state.passengers(v.id()).stream().anyMatch(t->t.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID()))
                     &&(player.getVehicle()==auto||com.huntersandgates.transport.service.TravelBorder.permitsNewBoarding(player,state,t)));
@@ -587,7 +593,7 @@ public final class RoadTrafficServer {
         if (!(entity instanceof AutomobileEntity auto) || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return true;
         var state = TransportService.state(level.getServer()); if (state == null) return false;
         UUID id = auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG); Vehicle v = state.vehicle(id);
-        if (v == null || !v.entityId().equals(auto.getUUID()) || v.status() == VehicleStatus.STORED
+        if (!ownsRegistration(v) || !v.entityId().equals(auto.getUUID()) || v.status() == VehicleStatus.STORED
                 || v.status() == VehicleStatus.WRECKED || v.status() == VehicleStatus.RECOVERING) return false;
         try {
             if (v.nativeData().isEmpty() || TagParser.parseTag(v.nativeData()).getCompound("NeoForgeData").getLong(GENERATION) != auto.getPersistentData().getLong(GENERATION)) return false;
@@ -605,7 +611,7 @@ public final class RoadTrafficServer {
         if (!(entity instanceof AutomobileEntity auto) || REMOVING.contains(auto.getUUID())
                 || !auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return;
         var state = TransportService.state(level.getServer()); Vehicle v = state == null ? null : state.vehicle(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG));
-        if (v == null) return;
+        if (!ownsRegistration(v) || !v.entityId().equals(auto.getUUID())) return;
         // Natural chunk unloading keeps the native entity authoritative. It is never respawned as a second view.
         boolean destroyed = entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy();
         if(destroyed)for(Trip trip:state.passengers(v.id())){
@@ -705,7 +711,7 @@ public final class RoadTrafficServer {
         com.huntersandgates.country.CountryServer.requireThread(level.getServer());
         var state = TransportService.state(level.getServer());
         Vehicle vehicle = state == null ? null : state.vehicle(vehicleId);
-        if (vehicle == null || vehicle.status() != VehicleStatus.RECOVERING || vehicle.trip() != null
+        if (!ownsRegistration(vehicle) || vehicle.status() != VehicleStatus.RECOVERING || vehicle.trip() != null
                 || !state.passengers(vehicleId).isEmpty()) return false;
         Entity entity = level.getEntity(vehicle.entityId());
         if (!(entity instanceof AutomobileEntity auto) || auto.isRemoved() || !auto.getPassengers().isEmpty()

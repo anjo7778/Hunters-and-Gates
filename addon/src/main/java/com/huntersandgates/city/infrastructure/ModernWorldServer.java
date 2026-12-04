@@ -1,12 +1,12 @@
 package com.huntersandgates.city.infrastructure;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.transport.RoadNetworkServer;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.huntersandgates.worldgen.provider.CityProviderServer;
-import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
@@ -53,7 +53,7 @@ public final class ModernWorldServer {
         ModernWorldSavedData saved=level.getDataStorage().get(factory,ModernWorldSavedData.NAME);
         boolean exists=SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"),ModernWorldSavedData.NAME);if(saved==null&&exists)saved=ModernWorldSavedData.unreadableFile();
         if(saved==null&&SaveCheckpointGuard.hasModernDependents(root.resolve("data")))
-            throw new IllegalStateException("Modern activation is missing but dependent physical checkpoints remain. Explicit recovery is required.");
+            throw new IllegalStateException("Modern activation is missing but dependent physical checkpoints remain. Preserve the world; explicit recovery is required.");
         if(saved!=null&&!saved.healthy())throw new IllegalStateException("Modern-world activation is unreadable. Its data is preserved; generation cannot fall back to a conflicting older policy.");
         boolean fresh=saved==null&&!exists&&request.orElse(false)&&!((ServerLevelData)level.getLevelData()).isInitialized()
                 &&WorldCityServer.terrainDiagnosticsFor(level).isPresent()&&RoadNetworkServer.diagnosticsFor(level).map(d->d.createdDuringLoad()&&d.newCityWorld()).orElse(false);

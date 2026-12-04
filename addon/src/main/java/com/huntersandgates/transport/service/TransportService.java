@@ -6,6 +6,8 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.integration.WorldInfrastructureRegistry;
+import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
@@ -74,19 +76,19 @@ public final class TransportService {
     /** Read-only verified public endpoint and route policy for exact phone
      * reservations. No remote chunk loads or route construction. */
     public static boolean publicPassengerStop(ServerPlayer player,InfrastructurePlan.Facility facility){
-        if(facility==null||!InfrastructureServer.isReady(player.server.overworld(),facility.id()))return false;
+        if(facility==null||!WorldInfrastructureRegistry.facility(player.server.overworld(),facility.id())
+                .map(view->view.matchesCommissioned(facility)).orElse(false))return false;
+        return publicPassengerAccess(player,facility);
+    }
+    private static boolean publicPassengerAccess(ServerPlayer player,InfrastructurePlan.Facility facility){
         var city=CityLifeService.state(player.server);var p=city==null?null:city.property(facility.id());
         return p!=null&&p.owner().kind()==com.huntersandgates.citylife.CityLifeState.OwnerKind.PUBLIC
                 &&p.mayEnter(player.getUUID(),CityLifeService.cycle(player.server));
     }
     public static boolean publicPassengerRoute(ServerPlayer player,TransportState state,InfrastructurePlan plan,Route r){
-        if(!TransportState.publicPassengerRoute(r)||!r.equals(state.route(r.id()))||!state.available(r))return false;
-        if(nativeMode(r.mode())){
-            if(!ModList.get().isLoaded("mtr")||!RailInfrastructureServer.nativeReady(player.server.overworld()))return false;
-        }else if(!ModList.get().isLoaded("automobility"))return false;
-        var from=plan.facility(r.origin()).orElse(null);var to=plan.facility(r.destination()).orElse(null);
-        return publicPassengerStop(player,from)&&publicPassengerStop(player,to)
-                &&(state.options().internationalTravel()||from.countryId()==to.countryId());
+        if(TransportReadiness.publicRoute(player.server.overworld(),state,plan,r)!=TransportReadiness.Reason.ELIGIBLE)return false;
+        var from=plan.facility(r.origin()).orElseThrow();var to=plan.facility(r.destination()).orElseThrow();
+        return publicPassengerAccess(player,from)&&publicPassengerAccess(player,to);
     }
     /** Validate the exact displayed legs rather than searching a new path
      * after consent. A public booking never consumes a charter or rescue route. */
@@ -116,11 +118,8 @@ public final class TransportService {
                 return unavailable("A route, transfer or access permission changed.");
             // Historical construction proof is checked without generating
             // or forcing chunks. Actual road movement still owns live safety.
-            if(!nativeMode(r.mode())){
-                var path=roadPath(player.serverLevel(),r);
-                if(path==null||!RoadConstructionServer.isReady(player.serverLevel(),path.points()))
-                    return unavailable("The exact road is not commissioned.");
-            }
+            if(!nativeMode(r.mode())&&!TransportReadiness.roadCommissioned(player.serverLevel(),r))
+                return unavailable("The exact road is not commissioned or its saved identity changed.");
             long next=TransportState.departure(arrival,r.interval());if(depart<0)depart=next;
             arrival=next+r.duration();fare+=r.fare();previous=r.destination();
         }
@@ -136,7 +135,7 @@ public final class TransportService {
         if(quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
         var actor=new Actor(ActorKind.PLAYER,player.getUUID());long now=clock(player.server);
         UUID id=UUID.randomUUID();
-        if(state.trip(id)!=null||!state.canBook(actor,quote.legs(),now)||!PlayerGuildFunds.spend(player,quote.fare()))
+        if(!state.canBook(id,actor,Purpose.PERSONAL,quote.legs(),now,"")||!PlayerGuildFunds.spend(player,quote.fare()))
             return fail("Finish your existing journey or fund the exact fare.");
         state.book(id,actor,Purpose.PERSONAL,quote.legs(),now,"");SocietyServices.changed(player.server);
         return new TripResult(true,"Ticket reserved for "+quote.fare()+" gold. "+quote.legs().size()+" leg(s); board each actual service in order. Unused fares are refundable.",id);
@@ -215,7 +214,7 @@ public final class TransportService {
         if(quote==null||!quote.equals(expected))return fail("Pickup, hospital, staff or physical road changed; no fare taken.");
         var state=state(player.server);var actor=new Actor(ActorKind.PLAYER,player.getUUID());
         var legs=List.of(quote.outbound(),quote.ride().route());
-        if(state==null||state.activeMedicalCrew(quote.ride().clinician())!=null
+        if(state==null||!state.hasRevisionRoom(3)||state.activeMedicalCrew(quote.ride().clinician())!=null
                 ||state.trips().size()>=TransportState.MAX_TRIPS||state.vehicles().size()>=TransportState.MAX_VEHICLES
                 ||state.routes().size()+legs.stream().filter(r->state.route(r.id())==null).count()>TransportState.MAX_ROUTES)
             return fail("Native dispatch capacity is full.");
@@ -224,9 +223,10 @@ public final class TransportService {
         for(var route:legs)state.register(route);
         SocietyServices.changed(player.server);
         UUID id=UUID.randomUUID();
-        if(state.trip(id)!=null||!state.canBook(actor,legs,now)||!PlayerGuildFunds.spend(player,quote.fare()))
+        String manifest=TransportState.medicalCrewManifest(quote.ride().clinician());
+        if(!state.canBook(id,actor,Purpose.EMERGENCY,legs,now,manifest)||!PlayerGuildFunds.spend(player,quote.fare()))
             return fail("The dispatch could not be funded; no additional fare taken.");
-        state.book(id,actor,Purpose.EMERGENCY,legs,now,TransportState.medicalCrewManifest(quote.ride().clinician()));
+        state.book(id,actor,Purpose.EMERGENCY,legs,now,manifest);
         SocietyServices.changed(player.server);
         return new TripResult(true,"Staffed ambulance reserved. Wait at pickup for the actual clinician; reopen Travel after assessment. Completed legs are paid; unused fare is refundable.",id);
     }
@@ -238,12 +238,12 @@ public final class TransportService {
         var current=CityMedicalResponse.ambulanceQuote(player);
         if(current==null||!current.equals(expected))return fail("The patient, route or staffed hospital changed. No fare taken.");
         var state=state(player.server);var route=current.route();var actor=new Actor(ActorKind.PLAYER,player.getUUID());
-        if(state==null||state.trips().size()>=TransportState.MAX_TRIPS
+        if(state==null||!state.hasRevisionRoom(2)||state.trips().size()>=TransportState.MAX_TRIPS
                 ||state.route(route.id())==null&&state.routes().size()>=TransportState.MAX_ROUTES)return fail("Native transport capacity is full.");
         long cycle=clock(player.server);
         state.register(route);SocietyServices.changed(player.server);
         UUID id=UUID.randomUUID();
-        if(state.trip(id)!=null||!state.canBook(actor,List.of(route),cycle)||!PlayerGuildFunds.spend(player,route.fare()))
+        if(!state.canBook(id,actor,Purpose.EMERGENCY,List.of(route),cycle,"")||!PlayerGuildFunds.spend(player,route.fare()))
             return fail("A medical ticket could not be funded. No additional fare taken.");
         state.book(id,actor,Purpose.EMERGENCY,List.of(route),cycle,"");
         SocietyServices.changed(player.server);
@@ -318,8 +318,10 @@ public final class TransportService {
                 return fail("Buy the ticket at the departure facility.");
             if(purpose==Purpose.PERSONAL&&quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
         }
+        UUID id = UUID.randomUUID();
+        if (!state.canBook(id, actor, purpose, quote.legs(), cycle, cargo)) return fail("The exact ticket or cargo manifest is no longer admissible; no fare taken.");
         if (!spend(server, actor, quote.fare())) return fail("The native gold account cannot pay that fare.");
-        UUID id = UUID.randomUUID(); state.book(id, actor, purpose, quote.legs(), cycle, cargo); data.setDirty();
+        state.book(id, actor, purpose, quote.legs(), cycle, cargo); data.setDirty();
         return new TripResult(true, "Ticket reserved for " + quote.fare() + " gold; boarding eligibility in " + Math.max(0,quote.departure()-cycle) + " game seconds.", id);
     }
 
@@ -377,7 +379,7 @@ public final class TransportService {
             state.advanceOffscreen(id, cycle);
         }
         // Revenue is transferred into the same public gold account as civilian/property services.
-        for (var entry : List.copyOf(state.revenue.entrySet())) if (entry.getValue() > 0
+        for (var entry : List.copyOf(state.revenue.entrySet())) if (entry.getValue() > 0 && state.hasRevisionRoom(1)
                 && CityLifeService.creditPublic(server, entry.getKey(), entry.getValue())) {
             state.revenue.put(entry.getKey(), 0L); state.changed();
         }
@@ -387,7 +389,7 @@ public final class TransportService {
 
     /** Called by a native walking owner only after the exact actor reaches the real destination. */
     /** Pauses with the saved Minecraft clock; rentals and daily salaries retain their Society-day clock. */
-    public static long clock(MinecraftServer server){CountryServer.requireThread(server);return Math.max(0,server.overworld().getGameTime()/20);}
+    public static long clock(MinecraftServer server){CountryServer.requireThread(server);return new WorldClockDomains.Elapsed(server.overworld().getGameTime()).transportSeconds();}
 
     public static boolean completeWalk(MinecraftServer server,Actor actor,UUID tripId){
         CountryServer.requireThread(server);var state=state(server);Trip trip=state==null?null:state.trip(tripId);
@@ -432,7 +434,7 @@ public final class TransportService {
                 || player.distanceToSqr(Vec3.atCenterOf(dealer.entrance())) > 24 * 24) return fail("Choose a completed dealership and nearby garage or parking facility.");
         if (state.vehicles.size() >= TransportState.MAX_VEHICLES || !ModList.get().isLoaded("automobility")) return fail("The native vehicle engine or registration capacity is unavailable.");
         if (!CityLifeService.canUseGarage(player,garage)) return fail("Choose public parking or a garage you own, rent, or have permission to use.");
-        if (state.revenue(dealer.countryId()) > TransportState.MAX_MONEY - offer.price || !PlayerGuildFunds.spend(player, offer.price)) return fail("This vehicle costs " + offer.price + " gold.");
+        if (!state.hasRevisionRoom(2) || state.revenue(dealer.countryId()) > TransportState.MAX_MONEY - offer.price || !PlayerGuildFunds.spend(player, offer.price)) return fail("This vehicle costs " + offer.price + " gold.");
         UUID id = UUID.randomUUID();
         state.registerVehicle(new Vehicle(id, new Actor(ActorKind.PLAYER, player.getUUID()), model, garage,
                 VehicleStatus.STORED, UUID.nameUUIDFromBytes(("vehicle:" + id).getBytes(StandardCharsets.UTF_8)), null, null, -1,
@@ -441,13 +443,17 @@ public final class TransportService {
         return new TripResult(true, "Vehicle purchased and registered. Collect it at the selected garage.", id);
     }
 
+    /** Retained entry point for existing consumers; the event projection owns the same saved ledger. */
     public static void setIncidentRoadClosure(MinecraftServer server,UUID source,net.minecraft.core.BlockPos center,int radius,boolean closed) {
+        applyIncidentRoadEvent(server, closed
+                ? new com.huntersandgates.integration.WorldIntegrationEvent.IncidentRoadClosure(source,center.getX(),center.getZ(),Math.clamp(radius,0,256))
+                : new com.huntersandgates.integration.WorldIntegrationEvent.IncidentRoadRelease(source));
+    }
+    public static void applyIncidentRoadEvent(MinecraftServer server,com.huntersandgates.integration.WorldIntegrationEvent.RoadEvent event) {
         var state=state(server);if(state==null)return;
-        if(!closed){state.clearIncidentClosures(source);SocietyServices.changed(server);return;}
-        int bounded=Math.clamp(radius,0,256);
-        for(int z=Math.floorDiv(center.getZ()-bounded,256);z<=Math.floorDiv(center.getZ()+bounded,256);z++)
-            for(int x=Math.floorDiv(center.getX()-bounded,256);x<=Math.floorDiv(center.getX()+bounded,256);x++)state.closeRoad("incident/"+source+"/cell/"+x+"/"+z,true);
-        SocietyServices.changed(server);
+        long before=state.changes();
+        IncidentRoadProjection.apply(state,event);
+        if(state.changes()!=before)SocietyServices.changed(server);
     }
     public static TripResult configure(ServerPlayer player,int trafficDensity,boolean internationalTravel) {
         if(!player.hasPermissions(2)&&!player.server.isSingleplayerOwner(player.getGameProfile()))return fail("Only the world owner or an operator may change transport policy.");
@@ -467,8 +473,10 @@ public final class TransportService {
 
     public static boolean claimRefund(MinecraftServer server, Actor actor) {
         var state = state(server); if (state == null) return false;
-        long amount = state.refund(actor); if (amount <= 0 || !credit(server, actor, amount)) return false;
-        state.claimRefund(actor, amount); SocietyServices.changed(server); return true;
+        long amount = state.refund(actor);
+        if (!state.canClaimRefund(actor, amount) || !credit(server, actor, amount)) return false;
+        if (!state.claimRefund(actor, amount)) throw new IllegalStateException("A paid native refund changed during server-thread settlement");
+        SocietyServices.changed(server); return true;
     }
 
     public static RoadVehicleRoute.Path roadPath(ServerLevel level, Route route) {

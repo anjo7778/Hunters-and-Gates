@@ -1,11 +1,12 @@
 package com.huntersandgates.country;
 
+import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.country.CountryModel.*;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.mojang.logging.LogUtils;
-import com.huntersandgates.integration.SaveCheckpointGuard;
 import com.huntersandgates.worldgen.provider.CityProviderServer;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -54,6 +55,14 @@ public final class CountryServer {
     private static final Map<MinecraftServer, CountrySavedData> ACTIVE = new WeakHashMap<>();
     private static final Set<MinecraftServer> NEW_GEOGRAPHY = Collections.newSetFromMap(new WeakHashMap<>());
     private CountryServer() {}
+
+    /** Query only the existing published owner; never load or initialize a save. */
+    public static java.util.Optional<List<Country>> publishedCountries(MinecraftServer server) {
+        requireThread(server);
+        var saved = ACTIVE.get(server);
+        return saved == null || !saved.healthy() ? java.util.Optional.empty()
+                : java.util.Optional.of(saved.state().countries());
+    }
 
     public static CountrySavedData data(MinecraftServer server) {
         requireThread(server);
@@ -213,7 +222,7 @@ public final class CountryServer {
         if (ModList.get().isLoaded("hunter_society")) NativeSocietyCountryBridge.tick(server);
         else {
             long before = saved.state().changes();
-            saved.state().advance(server.overworld().getGameTime() / 24000, 16, System.nanoTime() + 1_000_000);
+            saved.state().advance(new WorldClockDomains.Elapsed(server.overworld().getGameTime()).legacyCountryCycle(), 16, System.nanoTime() + 1_000_000);
             if (saved.state().changes() != before) saved.setDirty();
         }
     }

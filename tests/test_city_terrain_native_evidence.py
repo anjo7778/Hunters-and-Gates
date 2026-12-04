@@ -16,9 +16,9 @@ class CityTerrainEvidenceTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.path = Path(self.temporary.name) / 'result.json'
         self.result = {'schema': 1, 'status': 'passed', 'source': 'exact-source', 'checks': [
-            {'name': 'actual_native_delegate_spawn_and_country_origin', 'spawn': [471170, 67, -150613], 'provider_version': '7.3.1+hg.terrain.1/adapter-1', 'configuration_hash': 'a' * 64},
+            {'name': 'actual_native_delegate_spawn_and_country_origin', 'spawn': [471170, 67, -150613], 'provider_version': '7.3.1+hg.terrain.1/adapter-2-roads-2.0.0', 'configuration_hash': 'a' * 64},
             {'name': 'actual_geographic_column_variation', 'heights': [66, 67, 68] * 3},
-            {'name': 'physical_city_road_on_native_geographic_terrain', 'chunk': [29452, -9393], 'paved_columns': 220, 'clear_columns': 152, 'materials': {'minecraft:cyan_terracotta': 296}},
+            {'name': 'physical_city_road_on_native_geographic_terrain', 'chunk': [29452, -9393], 'paved_columns': 220, 'clear_columns': 152, 'materials': {'roads:asphalt': 296}},
             {'name': 'physical_native_rural_ground', 'chunk': [29448, -9410], 'supported_columns': 16, 'native_heights': [68, 69, 70, 71] * 4},
         ]}
 

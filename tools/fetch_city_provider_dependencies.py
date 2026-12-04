@@ -1,4 +1,4 @@
-"""Fetch only the two experimental generator pins; never alter the published pack."""
+"""Fetch experimental city-overhaul dependencies; never alter the published pack."""
 from __future__ import annotations
 import argparse
 import hashlib

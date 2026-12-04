@@ -87,13 +87,14 @@ public final class CityTerrainNativeProbe {
                     boolean p=false,c=false;
                     for(int y=lot.streetLevel()-3;y<=lot.streetLevel()+4;y++){
                         var pos=new BlockPos(x,y,z);String id=BuiltInRegistries.BLOCK.getKey(world.getBlockState(pos).getBlock()).toString();
-                        if(id.contains("concrete")||id.contains("terracotta")||id.contains("quartz")||id.equals("minecraft:white_wool")){
+                        if(id.equals("roads:asphalt")||id.contains("concrete")||id.contains("terracotta")||id.contains("quartz")||id.equals("minecraft:white_wool")){
                             p=true;materials.merge(id,1,Integer::sum);if(world.getBlockState(pos.above()).isAir()&&world.getBlockState(pos.above(2)).isAir())c=true;
                         }
                     }
                     if(p)paved++;if(c)clear++;
                 }
                 require(paved>=32&&clear>=32,"Actual FULL city road lacks physical paving or two-block clearance");
+                require(materials.getOrDefault("roads:asphalt",0)>=32,"The selected city palette must physically generate native Roads asphalt");
                 CHECKS.add(Map.of("name","physical_city_road_on_native_geographic_terrain","chunk",List.of(chunk.x,chunk.z),"paved_columns",paved,"clear_columns",clear,"materials",materials));
                 pending=CompletableFuture.supplyAsync(()->CityWorldAPI.findLots(world,world.getSharedSpawnPos(),entry->!entry.isRoad()&&entry.naturePercent()>.95,1024,1,30_000L));phase=2;report("running",null);
             }else{

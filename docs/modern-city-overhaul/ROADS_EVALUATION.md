@@ -1,4 +1,4 @@
-# Roads 2.0.0 evaluation — candidate only
+# Roads 2.0.0 — isolated city-overhaul integration
 
 User-supplied file: `A:/téléchargement/roads-neoforge-1.21.1-2.0.0.jar`.
 Inspected 2026-12-04 without executing, copying into a live instance or changing pack locks.
@@ -13,4 +13,12 @@ Recommended role: optional native surface/material dependency for existing HG-pl
 
 Required before adoption: hash-match the original distributor file, dedicated/client startup, real Automobility wheels over consecutive layer heights and joins, native NPC walking/boarding/traffic over slopes, road markings and guardrail clearance, protected-property construction checks, actual construction/save/reopen and existing Phase 4 transport regressions. CityWorld does not automatically place Roads blocks merely because both mods are loaded. An explicit provider-aware surface adapter is needed, with saved policy/version identity rather than changing already built roads silently.
 
-Status: promising for visual surfaces and smooth grades; NOT installed, integrated or runtime verified. The current combined Tellus/CityWorld trial remains separate.
+Status after explicit user authorization: added to the experimental dependency lock and independently downloaded from the original distributor with identical size/hash. No live pack or existing free-roam runtime was changed. CityWorld's native modern street palette now selects `roads:asphalt`; resolved palette membership participates in saved provider identity. Existing HG road calls retain their original materials/geometry; a new explicit material strategy lets the same construction kernel produce native eight/sixteen-layer asphalt without relaxing foundation, damage or clearance checks.
+
+Seven local native cases pass: all sixteen original collision heights and native block-state NBT; actual taxi and bus travel/braking across production-kernel grades; the same real NPC aboard the bus; actual taxi physics over all sixteen heights; ordinary villager AI/gravity navigation uphill/downhill; a real wall blocking navigation before exact restoration and resumed walking; and actual missing pavement/inventory obstacles denying drive clearance without repair. Physical travel is observed from the native bodies without relocation. Separate normal-world component proof confirms CityWorld actually generated original Roads asphalt (320 sampled blocks, 220 paved columns/130 clear columns).
+
+The whole local Society-absent suite passes 648 native cases, including all seven Roads cases exactly once, with 965 JVM tests passing. Five schema/source-bound motion reports are independently verified; CI now requires the same XML cases, actual body UUIDs, course completion, uphill/downhill motion, braking, retained bus passenger and ordinary AI/gravity obstruction observations. Negative verifier tests reject missing/duplicate/failed cases, stationary/unbraked bodies, nonfinite values and bypassed navigation.
+
+A separate normal combined Tellus+CityWorld+Roads server also passes four native checks and the independent verifier: real geographic spawn/country origin `[471170,67,-150613]`, actual varying terrain, a FULL road chunk with 296 native Roads asphalt blocks/220 paved columns/152 clear columns, and 16 supported rural columns. Its exact source-replayed GPL JAR is unchanged by the material integration. The raw suite and motion reports with canonical runtime-input hashes are retained under `work/evidence/roads-absent-seven-first-pass/`; earlier six-case proof remains a separate immutable receipt.
+
+These are bounded component/handling tests, not full generated-city autonomous transport, render/performance, all road furniture or save/rejoin certification. The Society-present full suite and source-specific CI/rendered gates are pending. All user dev free-roam worlds and live pack locks remain unchanged.

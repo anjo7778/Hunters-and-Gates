@@ -47,6 +47,12 @@ jobs:
           ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test :compileCityProviderJava :compileCityProviderTestJava :runCityProviderNative :runGameTestServer
       - name: Independently verify the native physical provider component
         run: python tools/verify_city_provider_native.py addon/build/city-provider-native/city-provider-native-result.json --source "$GITHUB_SHA"
+      - name: Independently require real native Roads movement and obstruction proof
+        shell: bash
+        run: |
+          WORLD=addon/build/gametest-world
+          if [ "${{ matrix.society }}" = absent ]; then WORLD=addon/build/gametest-without-society; fi
+          python tools/verify_roads_native.py "$WORLD" --source "$GITHUB_SHA"
       - name: Preserve exact native reports, including failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -58,8 +64,10 @@ jobs:
             addon/build/city-provider-native/logs/
             addon/build/gametest-world/logs/
             addon/build/gametest-world/*results*.xml
+            addon/build/gametest-world/road-evidence/
             addon/build/gametest-without-society/logs/
             addon/build/gametest-without-society/*results*.xml
+            addon/build/gametest-without-society/road-evidence/
           retention-days: 14
   rendered-preview:
     strategy:

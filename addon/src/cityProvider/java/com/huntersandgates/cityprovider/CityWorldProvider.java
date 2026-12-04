@@ -24,7 +24,7 @@ import net.neoforged.fml.common.Mod;
 public final class CityWorldProvider implements CityGenerationProvider {
     public CityWorldProvider(){CityGenerationProviders.register(this);}
     @Override public ResourceLocation id(){return ResourceLocation.fromNamespaceAndPath("huntersgates","cityworld");}
-    @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+"/adapter-1";}
+    @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+"/adapter-2-roads-2.0.0";}
     @Override public boolean supports(ServerLevel level){return level.getChunkSource().getGenerator() instanceof CityWorldChunkGenerator;}
     @Override public String configurationHash(ServerLevel level){
         if(!supports(level))throw new IllegalArgumentException("Not a CityWorld level");
@@ -32,6 +32,17 @@ public final class CityWorldProvider implements CityGenerationProvider {
         var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
         var encodedTree=ChunkGenerator.CODEC.encodeStart(ops,generator).getOrThrow().getAsJsonObject();
         String encoded=encodedTree.toString();
+        // These native palettes change actual generated blocks and must participate in saved-world identity.
+        for(String part:java.util.List.of("surface","lines","sidewalk")){
+            var key=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                    ResourceLocation.fromNamespaceAndPath("cityworld","palette/modern/street/"+part));
+            var ids=new java.util.ArrayList<String>();
+            for(var holder:net.minecraft.core.registries.BuiltInRegistries.BLOCK.getTagOrEmpty(key))
+                ids.add(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(holder.value()).toString());
+            java.util.Collections.sort(ids);encoded+="\nStreet "+part+"="+ids;
+        }
+        encoded+="\nRoads=2.0.0; surface="+com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY;
+
         if(earthSettings(encodedTree).isPresent())encoded+="\nTellus projection="+TellusOrigin.projectionMode();
         String resolved=CityWorldSettingsData.CODEC.encodeStart(JsonOps.INSTANCE,generator.resolvedSettings()).getOrThrow().toString();
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest((encoded+"\n"+resolved).getBytes(StandardCharsets.UTF_8)));}

@@ -83,13 +83,14 @@ public final class CityProviderNativeProbe {
                     boolean pavement=false,walkable=false;
                     for(int y=lot.streetLevel()-3;y<=lot.streetLevel()+4;y++){
                         var pos=new BlockPos(x,y,z);var state=city.getBlockState(pos);var id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
-                        boolean made=id.contains("concrete")||id.contains("terracotta")||id.contains("quartz")||id.equals("minecraft:white_wool");
+                        boolean made=id.equals("roads:asphalt")||id.contains("concrete")||id.contains("terracotta")||id.contains("quartz")||id.equals("minecraft:white_wool");
                         if(made){materials.merge(id,1,Integer::sum);pavement=true;}
                         if(made&&city.getBlockState(pos.above()).isAir()&&city.getBlockState(pos.above(2)).isAir())walkable=true;
                     }
                     if(pavement)paved++;if(walkable)clear++;
                 }
                 require(paved>=32&&clear>=32,"Native FULL road lacks physical paving/clearance: paved="+paved+", clear="+clear+", materials="+materials);
+                require(materials.getOrDefault("roads:asphalt",0)>=32,"The selected city palette must physically generate native Roads asphalt");
                 var snapshot=provider.peekLot(city,chunk).orElseThrow();require(snapshot.road()&&snapshot.nativeType().equals(lot.lotClass()),"Provider snapshot must describe the actual native road");
                 CHECKS.add(Map.of("name","native_full_road_blocks_and_clearance","chunk",List.of(chunk.x,chunk.z),"paved_columns",paved,"clear_columns",clear,"materials",materials,"generation_wall_ms",(System.nanoTime()-before)/1_000_000));
                 finish(null);

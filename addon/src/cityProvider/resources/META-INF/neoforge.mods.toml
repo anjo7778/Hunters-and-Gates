@@ -25,3 +25,10 @@ type="optional"
 versionRange="[0.8.4]"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.huntersgates_city_provider]]
+modId="roads"
+type="required"
+versionRange="[2.0.0]"
+ordering="AFTER"
+side="BOTH"

@@ -30,7 +30,7 @@ def verify(path, source):
     spawn = origin.get('spawn', [])
     if (len(spawn) != 3 or spawn[0] != 471170 or spawn[2] != -150613
             or not integer(spawn[1], -63, 318)
-            or origin.get('provider_version') != '7.3.1+hg.terrain.1/adapter-1'):
+            or origin.get('provider_version') != '7.3.1+hg.terrain.1/adapter-2-roads-2.0.0'):
         raise ValueError('Wrong native geographic spawn or source-built provider identity')
     config = origin.get('configuration_hash', '')
     if len(config) != 64 or any(char not in '0123456789abcdef' for char in config):
@@ -43,8 +43,10 @@ def verify(path, source):
     if not integer(paved, 32, 256) or not integer(clear, 32, paved):
         raise ValueError('Missing bounded physical pavement and two-block clearance')
     materials = road.get('materials', {})
-    if not materials or not all(isinstance(key, str) and key.startswith('minecraft:') and integer(count, 1, 2048) for key, count in materials.items()):
+    if not materials or not all(isinstance(key, str) and (key.startswith('minecraft:') or key == 'roads:asphalt') and integer(count, 1, 2048) for key, count in materials.items()):
         raise ValueError('Missing actual native road materials')
+    if not integer(materials.get('roads:asphalt'), 32, 2048):
+        raise ValueError('The selected Roads palette has no actual native asphalt proof')
     rural = checks['physical_native_rural_ground']
     if not integer(rural.get('supported_columns'), 8, 16):
         raise ValueError('Missing actual native rural support')

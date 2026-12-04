@@ -16,6 +16,8 @@ def verify(path,source=None):
     road=next(x for x in checks if x["name"]=="native_full_road_blocks_and_clearance")
     if not 32<=road.get("paved_columns",0)<=256 or not 32<=road.get("clear_columns",0)<=256 or not road.get("materials"):
         raise ValueError("Missing real native pavement and clearance evidence")
+    if road["materials"].get("roads:asphalt",0)<32:
+        raise ValueError("The selected Roads palette did not physically generate native asphalt")
     planned=next(x for x in checks if x["name"]=="native_planning_without_chunk_generation")
     if not planned.get("lot","").endswith("/lot/-131/227") or not planned.get("district","").endswith("/district/-14/22"):
         raise ValueError("Native negative-coordinate identity is incorrect")

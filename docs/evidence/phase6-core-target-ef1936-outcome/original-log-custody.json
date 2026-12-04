@@ -1,0 +1,50 @@
+{
+  "schema": "phase6-root-original-log-custody-v1",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "owner": "/root",
+  "run": 47396223775,
+  "job": 145262329976,
+  "attempt": 1,
+  "source_commit": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+  "source_tree": "24cee2b0fb63d25cf418a615b953276cc30f6423",
+  "base_source": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "terminal_metadata": "9221c2b537365047cd1cc002b0e0040e5a394499",
+  "single_request_intent": "51ef6f87adbae227c024bd7f6c5c0ba34fd3aa18",
+  "original_log": {
+    "size_bytes": 377267,
+    "sha256": "c6003ab79545ceff2d8a8c29b091bd620699622aae87069cc2107dbbc2891104",
+    "git_blob": "4e496b913e255de4a81e10a21309cb692872f67f",
+    "preservation": "Complete decoded UTF-8 including all BOM/line-ending characters unchanged",
+    "git_readback": "Exact full string and byte identities checked before analysis"
+  },
+  "original_log_calls": 1,
+  "retry_or_alternate_original_endpoint": false,
+  "artifact_metadata": {
+    "total_count": 1,
+    "artifacts": [
+      {
+        "id": 15885224891,
+        "node_id": "MDg6QXJ0aWZhY3QxNTg4NTIyNDg5MQ==",
+        "name": "phase6-npc-target-observation-ef1936e438d178fd8e7787fd3e21266b1796fedd",
+        "size_in_bytes": 2288611,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15885224891",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15885224891/zip",
+        "expired": false,
+        "digest": "sha256:fa379d973d50a216483ccf496bdcb94011d5995db7619120f8c9f91acb41427d",
+        "created_at": "2026-12-04T20:23:56Z",
+        "updated_at": "2026-12-04T20:23:56Z",
+        "expires_at": "2027-03-04T18:17:58Z",
+        "workflow_run": {
+          "id": 47396223775,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-npc-target-observation-20261204",
+          "head_sha": "ef1936e438d178fd8e7787fd3e21266b1796fedd"
+        }
+      }
+    ]
+  },
+  "artifact_downloaded": false,
+  "native_acceptance_scope": "Diagnostic native and strict success require actual receipt analysis and do not qualify final combined source.",
+  "native_acceptance_granted": false
+}

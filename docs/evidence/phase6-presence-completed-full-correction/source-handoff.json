@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "two_presence_guards_final_source_handoff",
+  "base_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "source_elements": "b3c6b7e53394b83a255ea9695286301d6de25053",
+  "evidence_elements": "dc461445ae5772de2eda1436fc571309f47b6faa",
+  "source_manifest": "52b7ae4fa9cb2081d672b784668e34902bb8380f",
+  "patch": {
+    "size_bytes": 4541,
+    "sha256": "b70127ae9de248a34ceeb51c6c5d7151619d0100c7a29f90ea91711220c494e1",
+    "git_blob": "39118cc28f85464ec8b8b992924ef0ac8fa399ac"
+  },
+  "source_blobs": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+      "baseline": "5a8229078b7d3b19777d480a48b9f443fed452b7",
+      "size_bytes": 4610,
+      "sha256": "12a681a91c7b8675eebc7bc66a99dcbfedec82508676147a45915d9e9365c61b",
+      "git_blob": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java",
+      "baseline": null,
+      "size_bytes": 1015,
+      "sha256": "645134658fa6269122730f4d744918d9a1a3012a1225a89861da5db064dac2bf",
+      "git_blob": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+    }
+  ],
+  "native_review": "afefcf89fb1a02c33beea3f90ce210f77f6ce626",
+  "literal_native_methods": "3e6b98e242816c6664e19fc718a54a5b55dfe0e5",
+  "preservation": "cf63d9dfe902dba18519b27ef2f1be14d96cbea5",
+  "client_peer": "240c343fbb931529577585319f194e492f2570ea",
+  "ci_peer": "2eb6d833dcc0fc8062c0c71008fb9f7edef948a3",
+  "readme": "ba6695402b71123a4699921a144cebd40c541ae4",
+  "status": "Frozen and independently source-reviewed; not launched or runtime-qualified.",
+  "actual_original_requests": 0,
+  "local_jvm": false,
+  "ref_changes": 0,
+  "limits": [
+    "First unavailable candidate defers this invocation; consumed RNG prefix only.",
+    "Existing FULL data is not entity-ticking or actor admission.",
+    "External collision/noCollision callbacks retain their native behavior and may query additional positions.",
+    "Exact Local index application and optional profiles require hosted compile/Mixin/native qualification.",
+    "Original full AIR deadline is not claimed repaired."
+  ]
+}

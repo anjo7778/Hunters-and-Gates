@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "root_independent_evidence_tree_proof",
+  "plan": "0ab1eb5dcf7f550be3e077f51f0e691437b190d4",
+  "candidate": {
+    "commit": "89acdbc430532634ba3bef57a48fc03f8f6aed72",
+    "tree": "bccd6f891792b25fce8777f03bfbfe7097c8e864",
+    "ordered_parents": [
+      "11a79420e61d3b83f962101ef7769696bb58e8cd"
+    ],
+    "branch": "diagnostic/phase6-source-evidence-20261204"
+  },
+  "counts": {
+    "prior_leaves": 7924,
+    "new_leaves": 8008,
+    "additions": 84,
+    "directories": 1037
+  },
+  "checks": {
+    "preserved_prior_leaves": 7924,
+    "additions": 84,
+    "replacements": 0,
+    "deletions": 0,
+    "all_prior_workflows_unchanged": true,
+    "production2653unchanged_and_exact7bffa": true,
+    "all_prior_client_and_game_tests_unchanged": true,
+    "all_actual_recursive_leaf_tuples_verified": true,
+    "all_actual_directory_and_root_hashes_verified": true,
+    "ordered_parent_verified": true
+  },
+  "inherited_source_difference_count": 42,
+  "source_scope": "All listed differences already existed in parent11a794; none is introduced here. Transfer only reviewed docs/evidence additions to source integration; do not merge the evidence branch's older fixtures/workflows as source.",
+  "actual_git_commit_and_recursive_tree_read": true,
+  "truncated": false,
+  "leaf_comparison": "Sorted exact [path,mode,type,sha] tuples for every leaf",
+  "directory_comparison": "Every complete recursive tree SHA plus root compared with independently computed Git tree objects",
+  "changes": "84 docs/evidence additions only",
+  "native_acceptance_granted": false
+}

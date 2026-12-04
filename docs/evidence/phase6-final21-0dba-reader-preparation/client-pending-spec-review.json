@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "independent_current_source_final21_ready_false_spec_peer",
+  "disposition": "CLEAR_PENDING_SPEC_ONLY",
+  "reviewer": "merge_client_acceptance",
+  "inputs": {
+    "draft": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+    "baseline_spec": "3bdfbdcd399e3b264ca42b366390713df4040270",
+    "author_derivation": "177465ef8552991f7b2d42f8527dd9370711a369",
+    "fill_contract": "c30f0b58ff930b7712cea81c9cd7c7ca0fd7976d",
+    "evidence_map": "25c0d73b9194acca25ac1d75ce318cf776de858f",
+    "source_binding": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+    "registration": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+  },
+  "independent_proof": {
+    "size_bytes": 10473,
+    "sha256": "075fb4c078d9af252fbf7aaf891b967934159b6190a470e6af6a5577889e363e",
+    "git_blob": "e78abb5029461c473a63d55aa94210fe01131f79"
+  },
+  "findings": [
+    "All fetched draft/template/proof/contract/map input bytes independently match their Git identities. The independent recursive scalar diff contains exactly the declared 88 changes: 6 source commit/tree fields, 63 run/attempt/job fields, 18 expected artifact names and one scope paragraph. Restoring those 88 values reproduces the exact original 3bdf template bytes and Git identity.",
+    "Every schema key and its order remains unchanged. All processing limits, per-artifact ZIP/member/expanded/member-count bounds, artifact roles and fixed portable PNG selectors remain identical to the baseline.",
+    "All 21 unique jobs, 8 original runs and attempt-1 values match add302 and the PR event-head metadata in 5a720. The expected artifact names match the registry exactly. Names are expected slots only; they do not establish that an artifact exists.",
+    "Fresh immutable merge/base commit reads bind actual d285 -> tree86a2 with ordered parents [86bfb,0dba], and actual base86bfb -> tree6c371. The head/tree is the independently reviewed 0dba/86a2 source.",
+    "Source roles remain the fixed 15 merge, 4 head, 1 head-and-base and 1 no-checkout mapping. Delivery retains its separate actual base identity; Curios acquires no invented checkout or workflow execution SHA.",
+    "Ready remains false. All 199 checked future terminal, original-log, artifact and case-inventory scalar fields remain null: 21 job conclusions, 105 original-log fields, 72 artifact state/ID/size/digest fields and the case-inventory review.",
+    "The source proof's 50 canonical file identities, modes, types and sizes match the previously independently reencoded complete current-source tree. This is an immutable leaf-identity check, not new execution or a fresh download of all 50 bodies.",
+    "The referenced reader b374 and workflow27ee remain the unchanged immutable inputs. The supplied additive map contains only the three evidence documents with exact sizes/hashes, and no source, workflow or parser edits. This scoped review does not repeat the earlier full reader/parser audit."
+  ],
+  "future_fill_boundary": [
+    "A current-source case-inventory receipt is still required. Its unknown value was not substituted with an old-source receipt.",
+    "Actual terminal run/job records, each exclusive original-log retrieval outcome, and actual fixed artifact identities or proven absence must be supplied before launch readiness.",
+    "A failed original endpoint remains consumed; the draft cannot justify retrying old or current logs/archives. Root retains all ZIP acquisition and helper/ref ownership.",
+    "Inspection completion, optional PNG export and expected artifact names do not grant native, visual, release or operational acceptance."
+  ],
+  "actions": {
+    "original_endpoint_requests": 0,
+    "ZIP_requests": 0,
+    "native_or_replay_execution": false,
+    "source_or_ref_changes": false,
+    "fresh_live_job_poll": false
+  },
+  "four_owned_original_logs": {
+    "run_id": 47420134157,
+    "pending_ownership_receipt": "52dd06d7fefbfad52063e83af1a89e8e154b5484",
+    "status": "No terminal wake or original request during this review; all four remain unconsumed by this owner."
+  },
+  "native_acceptance_granted": false
+}

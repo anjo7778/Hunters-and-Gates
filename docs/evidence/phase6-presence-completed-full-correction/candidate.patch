@@ -1,0 +1,88 @@
+diff --git a/addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java b/addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java
+--- a/addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java
++++ b/addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java
+@@ -1,9 +1,12 @@
+ package com.huntersandgates.society.mixin;
+ 
+ import com.huntersandgates.society.NativePowerStorage;
++import com.huntersandgates.society.NativePresenceChunks;
+ import com.huntersandgates.society.commerce.CommerceService;
+ import com.huntersandgates.society.commerce.OwnedArmor;
+ import com.nexshey.huntersociety.data.SocietyHunterProfile;
++import com.llamalad7.mixinextras.sugar.Local;
++import net.minecraft.core.BlockPos;
+ import net.minecraft.server.level.ServerLevel;
+ import net.solocraft.entity.HunterEntity;
+ import org.spongepowered.asm.mixin.Mixin;
+@@ -13,6 +16,8 @@
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+ 
++import java.util.Random;
++
+ /** Native startup may discard loaded presences before the deferred growth-enrollment pass. */
+ @Pseudo
+ @Mixin(targets = "com.nexshey.huntersociety.presence.HunterPresenceManager", remap = false)
+@@ -44,4 +49,32 @@
+         CommerceService.captureOwnedEquipment(hunter, false);
+         OwnedArmor.detach(hunter,false);
+     }
++
++    // Keep the original candidate math and consumed RNG prefix. If this actual
++    // candidate is unavailable, defer this finder invocation through its native
++    // null fallback; do not fabricate a height or scan/request other terrain.
++    @Inject(method = "findDryHunterSpawn(Lnet/minecraft/server/level/ServerLevel;II"
++            + "Ljava/util/Random;I)Lnet/minecraft/core/BlockPos;",
++            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;"
++                    + "getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I",
++                    remap = false),
++            cancellable = true, require = 1, allow = 1, remap = false)
++    private static void huntersgates$deferUnavailableCandidate(ServerLevel level,
++            int preferredX, int preferredZ, Random random, int searchRadius,
++            CallbackInfoReturnable<BlockPos> callback,
++            @Local(index = 7) int x, @Local(index = 8) int z) {
++        if (!NativePresenceChunks.available(level, x, z)) callback.setReturnValue(null);
++    }
++
++    @Inject(method = "isDryHunterSpawn(Lnet/minecraft/server/level/ServerLevel;"
++            + "Lnet/minecraft/core/BlockPos;)Z", at = @At("HEAD"),
++            cancellable = true, require = 1, allow = 1, remap = false)
++    private static void huntersgates$deferUnavailableDryCheck(ServerLevel level,
++            BlockPos feet, CallbackInfoReturnable<Boolean> callback) {
++        // Preserve the original null guard and every available-world dry/shape check.
++        if (level != null && feet != null
++                && !NativePresenceChunks.available(level, feet.getX(), feet.getZ())) {
++            callback.setReturnValue(false);
++        }
++    }
+ }
+diff --git a/addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java b/addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java
+new file mode 100644
+--- /dev/null
++++ b/addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java
+@@ -0,0 +1,25 @@
++package com.huntersandgates.society;
++
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.level.ChunkPos;
++
++import java.util.concurrent.CancellationException;
++import java.util.concurrent.CompletionException;
++
++/** Reads an existing completed FULL result without requesting terrain or waiting. */
++public final class NativePresenceChunks {
++    private NativePresenceChunks() {}
++
++    public static boolean available(ServerLevel level, int blockX, int blockZ) {
++        var holder = level.getChunkSource().chunkMap
++                .getVisibleChunkIfPresent(ChunkPos.asLong(blockX >> 4, blockZ >> 4));
++        if (holder == null) return false;
++        try {
++            var result = holder.getFullChunkFuture().getNow(null);
++            return result != null && result.orElse(null) != null;
++        } catch (CancellationException | CompletionException unavailable) {
++            // Only an unavailable future is deferred; unrelated errors still propagate.
++            return false;
++        }
++    }
++}

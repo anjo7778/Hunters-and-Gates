@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "phase6_exact_combined_source_qualification_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "integration/phase6-native-closeout-20261204",
+  "pr": 206,
+  "expected_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "new_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "new_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "ordered_parents": [
+    "7bffa218beb0731a061711d7f33fb78bca28f635"
+  ],
+  "fresh_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "force": false,
+  "source_plan": "082a90b1e8593341f6a75d280fa0bd527e130404",
+  "root_tree_proof": "bc70d2934ce540ea35a4c4616e6d7eb06ae6b481",
+  "independent_peer": "976d9484fbc3cb05b7f41c273105476cd9fd6fd0",
+  "independent_proof": "31b0fb9007aa64fcc6bc4c311144c177e327a3f5",
+  "source_review": "a31e9df2ac34925468926b4a257c3c1e6dd72727",
+  "actual_diagnostic_analyses": {
+    "windows": "5e2b990f3d2fce3f90655ea1df65d87aeb3d6c2c",
+    "core": "6574f925d7cb0e5b84708d0c528447831e03a834",
+    "linux": "92356b29b45bc75db16511a78837aad90326cfad",
+    "air": "d2e9bcdec53dae786d2590633b232b4e516e3c52"
+  },
+  "decision": "Submit the exact new7-path source combination for all21 canonical checks. Original7b failures remain preserved; successful passive CORE/Linux comparators did not identify a target/geometry correction, so those original guards are unchanged. The submitted changes address the observed Windows original-body unload and the source-bound ambient synchronous-probe entry. Combined runtime outcomes are not assumed.",
+  "required_canonical_checks": 21,
+  "canonical_workflows_unchanged": 19,
+  "client_tests_unchanged": 124,
+  "old_failure_waiver": false,
+  "rerun_or_cancel_existing_run": false,
+  "original_endpoints_requested_by_launch": 0,
+  "merge_release_activation_authorized_by_this_step": false,
+  "native_acceptance_granted": false
+}

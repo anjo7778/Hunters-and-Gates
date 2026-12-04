@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "kind": "phase6_combined_source_and_followup_evidence_index",
+  "evidence_parent": "89acdbc430532634ba3bef57a48fc03f8f6aed72",
+  "evidence_parent_tree": "bccd6f891792b25fce8777f03bfbfe7097c8e864",
+  "actual_integration_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/HunterPresenceManagerMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/NativePresenceChunks.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39118cc28f85464ec8b8b992924ef0ac8fa399ac"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52b7ae4fa9cb2081d672b784668e34902bb8380f"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/source-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3c6b7e53394b83a255ea9695286301d6de25053"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "389aa3658a5e0f15ed9c8eda68ccdcd421fee129"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/source-preservation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf63d9dfe902dba18519b27ef2f1be14d96cbea5"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/native-method-selection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6b98e242816c6664e19fc718a54a5b55dfe0e5"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/native-caller-and-api-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afefcf89fb1a02c33beea3f90ce210f77f6ce626"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/native-target-abi.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63cb4a7dfac3a4561c2d82deab9978801425e69f"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/client-readset-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "765a69b4b52ddf3da8b25e2b8072fbf4372dab7d"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/client-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "240c343fbb931529577585319f194e492f2570ea"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/client-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad584f5381e5d14d2cb23ae197ad5445576bec47"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/ci-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2eb6d833dcc0fc8062c0c71008fb9f7edef948a3"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/ci-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5bcf3b8ceec45c59b4ccea7db0eace06180ae92"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba6695402b71123a4699921a144cebd40c541ae4"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92356b29b45bc75db16511a78837aad90326cfad"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/literal-excerpts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ece022363041378f8710f0ddd5ba5475a45f3208"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/altar-observation.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79df180d4d5a9296925957f0dabd3e7e07cf0c11"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/hosted-strict.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6b5292bbcfafc5f15dd40c407d2c5dd4d78ca08"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/native-pass-fields.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc7434060dff0c0dc050613f848ce585c14037dd"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6407b43dc29d0337bf083c830ba268c9fbc239e5"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e496b913e255de4a81e10a21309cb692872f67f"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9221c2b537365047cd1cc002b0e0040e5a394499"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dab4d0c062f2531bb03be1785fc44cf83c72ec4c"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/literal-observer-and-strict-receipts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5635457f04c6ba9020e7186486dd452c5a908d7a"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/literal-command-and-outcome-context.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61d2a91d11abaab6166acc22617667b75f79a9c8"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/source-semantics-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f67503780bbe97e2542870238afaabcaca82b27"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6574f925d7cb0e5b84708d0c528447831e03a834"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d017a0b1f9403708d5379d843824d72f803578b9"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-loaded-data-source-review/selected-find-dry-methods.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91d05b809f617af1396ebef5cdf536a4153921bc"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-loaded-data-source-review/read-neighborhood-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "765a69b4b52ddf3da8b25e2b8072fbf4372dab7d"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b315cafd5fc080053572093460d0f8746bc9d754"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "070960aa6d76db8f504468dcc74f409d72247a8a"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/single-original-log-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a95401340a2f4f5d103f50e805f63b46fb63de85"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8eaa03f754705764d23374e0995a17a6b069a888"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/outcome-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ebed826ffae6cd906d038059f2982f1fb0eed2d"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/analysis-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "051bb06065dbb950af980b3a1d8ad146ac0a7012"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/single-original-log-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51ef6f87adbae227c024bd7f6c5c0ba34fd3aa18"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/outcome-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92a787fd414901c27933156f892f6ced9d3c4e18"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/analysis-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd927e13fd22d89a5049803bf71fff615f0ac9c7"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/root-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a31e9df2ac34925468926b4a257c3c1e6dd72727"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/source-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d0cf9a3fcd795870fc8cdfca09e8ba13a939937"
+    },
+    {
+      "path": "docs/evidence/phase6-presence-completed-full-correction/evidence-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc461445ae5772de2eda1436fc571309f47b6faa"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/source-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57b94a4e0d4b6ada75b2cf434391587cebe9a3bc"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/source-full-tree-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "082a90b1e8593341f6a75d280fa0bd527e130404"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/root-source-tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc70d2934ce540ea35a4c4616e6d7eb06ae6b481"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/independent-source-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "976d9484fbc3cb05b7f41c273105476cd9fd6fd0"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/independent-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31b0fb9007aa64fcc6bc4c311144c177e327a3f5"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/source-tree-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a78c04347c0f6cd3b7be9c463bc30393712867d7"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/launch-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b2e3902f515e3b36392af344f715cae6746c78c"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/launch-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82c3800e5b8d72816b9d7d78bbb4f3d582b3410b"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/source-and-event-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/source21-original-custody-registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/native-seven-owner-initial-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "284fc18544a6b14ba83e21bd6f76b4769c37ed7f"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/client-four-owner-initial-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52dd06d7fefbfad52063e83af1a89e8e154b5484"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/ci-ten-owner-initial-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bf526743cf6a3e6bbcb1e4242fd5e4ccd7ef215"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/pr206-body-at-launch.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b78e6d0a2e1ccae934e59fafcc33d9bb51753938"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/pr206-body-update-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d35da9fe735ba7b4e3267b03646984ce6d09edf"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/pr206-body-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e4d44655fb79ba64c2704bb0b0be4551fdee174"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/recent-root-custody-and-owner-boundary.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "368f765c03fd25c26c89b55a44dc4f0a8ef44936"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/source21-queued-snapshot.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7227c734a9d2d7b19e8275510ade9dc4741f03a"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/previous-evidence-full-tree-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ab1eb5dcf7f550be3e077f51f0e691437b190d4"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/previous-evidence-root-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d25d5130567156f91f2750946ee209a240fc636"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/previous-evidence-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7626677221e97280bbee146ee51a0fd495428cb"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/previous-evidence-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e889656a9407d05e616b7427c8f74568f0f81e4"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/previous-evidence-cas-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d442902f1d8973eacd03133e04e36b1a76befa2"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/previous-evidence-cas-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12f98599b0ecbb6ce562095acc2ed337bbb403fa"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-0dba-reader-preparation/ready-false-actual-source-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b714cbc19d98585f8da5529c114a0c9da3b493f8"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-0dba-reader-preparation/source-and-template-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "177465ef8552991f7b2d42f8527dd9370711a369"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-0dba-reader-preparation/root-fill-readiness-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c30f0b58ff930b7712cea81c9cd7c7ca0fd7976d"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-0dba-reader-preparation/elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25c0d73b9194acca25ac1d75ce318cf776de858f"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-0dba-reader-preparation/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "570e2a25594450a3c976c1fa518bada75507cfe6"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-source-0dba9ac0/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4bab53e93ccdbdc4075c654f9be83228cabf83e"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-0dba-reader-preparation/client-pending-spec-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ede4ccc3d093431b3e6acc32be45a8fef33c0323"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-0dba-reader-preparation/client-pending-spec-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e78abb5029461c473a63d55aa94210fe01131f79"
+    }
+  ],
+  "scope": "Additive evidence only; all source qualification, release and activation gates remain pending.",
+  "native_acceptance_granted": false
+}

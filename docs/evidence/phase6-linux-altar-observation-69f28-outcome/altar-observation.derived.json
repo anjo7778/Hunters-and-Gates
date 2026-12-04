@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only",
+  "run_id": "44164e9a-a7b3-49c1-af89-fcd089fcbf57",
+  "bound_body_same_as_fixture_boss_at_finish": true,
+  "body_scope": "First held body from the original passive spawn observer in the exact fixture dungeon; entry assignment relation is recorded, not accepted as new authority.",
+  "arm_scope": "After original passive observer registration; any prior placement is unobserved, not inferred absent.",
+  "placement_scope": "First64 actual original-body spawnSet calls; retain first1, latest1 captured and first selected outside known room. Missing branch fields were not captured/evaluated or observation failed.",
+  "attack_scope": "Latest completed original fixture melee pair preceding each captured set; maximum401 pairs includes one refused attack. Native AI attacks and intervening motion are not reconstructed.",
+  "time_scope": "Boss tickCount and existing fixture home/stage tick values are distinct observation points; no clock is advanced or newly queried.",
+  "native_set_calls": 6,
+  "uncaptured_sets": 0,
+  "other_original_body_calls": 0,
+  "uncaptured_spots": 0,
+  "fixture_attack_calls": 117,
+  "uncaptured_attacks": 0,
+  "observation_errors": 0,
+  "sets": [
+    {
+      "preceding_completed_fixture_attack": {},
+      "native_returned_normally": true,
+      "boss_position_after": [
+        3904.5,
+        99.0,
+        4104.5
+      ],
+      "boss_tick_after": 1,
+      "selected_anchor_outside_known_original_room": false,
+      "room_min": [
+        3896,
+        96,
+        4089
+      ],
+      "entry": {
+        "helper_position": [
+          4096.7795431059185,
+          97.0,
+          4104.241036215517
+        ],
+        "fixture_boss_assigned": false,
+        "boss_tick": 1,
+        "player_position": [
+          4097.5,
+          97.0,
+          4104.5
+        ],
+        "same_as_assigned_boss": "unavailable",
+        "boss_position": [
+          3904.5,
+          99.0,
+          4104.5
+        ],
+        "player_uuid": "2d64c581-fad7-44dd-8232-33a25546bd5e",
+        "boss_uuid": "a76cdf45-2bb7-49ec-9a0d-21257de0d6d3",
+        "boss_delta_movement": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "cached_stage_tick": 37,
+        "stage": 2,
+        "helper_uuid": "4f77545a-4e00-4d04-b28b-496f980bbecf",
+        "boss_health": 5672.7998046875
+      },
+      "room_max": [
+        3926,
+        109,
+        4119
+      ],
+      "native_return_count": 4,
+      "sequence": 1,
+      "find_spots": [
+        {
+          "actual_return": [
+            3911.5,
+            97.0,
+            4111.5
+          ],
+          "primary_return": [
+            3911,
+            97,
+            4111
+          ],
+          "primary_evaluated": true,
+          "dx": 7,
+          "outside_original_room_at_set_entry": false,
+          "dz": 7,
+          "actual_spawn_record_present": true,
+          "actual_native_feet": [
+            3904,
+            99,
+            4104
+          ],
+          "prior_chosen_count": 0,
+          "returned_normally": true
+        },
+        {
+          "actual_return": [
+            3897.5,
+            98.0,
+            4110.5
+          ],
+          "primary_return": [
+            3897,
+            98,
+            4110
+          ],
+          "primary_evaluated": true,
+          "dx": -7,
+          "outside_original_room_at_set_entry": false,
+          "dz": 7,
+          "actual_spawn_record_present": true,
+          "actual_native_feet": [
+            3904,
+            99,
+            4104
+          ],
+          "prior_chosen_count": 1,
+          "returned_normally": true
+        },
+        {
+          "actual_return": [
+            3910.5,
+            97.0,
+            4097.5
+          ],
+          "primary_return": [
+            3910,
+            97,
+            4097
+          ],
+          "primary_evaluated": true,
+          "dx": 7,
+          "outside_original_room_at_set_entry": false,
+          "dz": -7,
+          "actual_spawn_record_present": true,
+          "actual_native_feet": [
+            3904,
+            99,
+            4104
+          ],
+          "prior_chosen_count": 2,
+          "returned_normally": true
+        },
+        {
+          "actual_return": [
+            3897.5,
+            98.0,
+            4098.5
+          ],
+          "primary_return": [
+            3897,
+            98,
+            4098
+          ],
+          "primary_evaluated": true,
+          "dx": -7,
+          "outside_original_room_at_set_entry": false,
+          "dz": -7,
+          "actual_spawn_record_present": true,
+          "actual_native_feet": [
+            3904,
+            99,
+            4104
+          ],
+          "prior_chosen_count": 3,
+          "returned_normally": true
+        }
+      ]
+    },
+    {
+      "preceding_completed_fixture_attack": {
+        "returned_normally": true,
+        "same_original_fixture_references_at_entry": true,
+        "before": {
+          "boss_tick": 2362,
+          "boss_health": 964.37353515625,
+          "boss_position": [
+            3919.5445365295373,
+            97.0,
+            4112.264381928485
+          ],
+          "helper_position": [
+            3917.994536529537,
+            97.75,
+            4110.714381928485
+          ],
+          "player_position": [
+            3917.284536529537,
+            97.75,
+            4110.004381928485
+          ],
+          "boss_delta_movement": [
+            0.0,
+            -0.0784000015258789,
+            0.010385127391214012
+          ]
+        },
+        "actual_return": true,
+        "after": {
+          "boss_tick": 2362,
+          "boss_health": 907.6455078125,
+          "boss_position": [
+            3919.5445365295373,
+            97.0,
+            4112.264381928485
+          ],
+          "helper_position": [
+            3917.994536529537,
+            97.75,
+            4110.714381928485
+          ],
+          "player_position": [
+            3917.284536529537,
+            97.75,
+            4110.004381928485
+          ],
+          "boss_delta_movement": [
+            0.014142135834465207,
+            -0.01920000046491621,
+            0.019334699530072212
+          ]
+        },
+        "existing_home_tick": 2433,
+        "sequence": 101
+      },
+      "native_returned_normally": true,
+      "boss_position_after": [
+        3919.57061627038,
+        97.0,
+        4112.3031844957795
+      ],
+      "boss_tick_after": 2381,
+      "selected_anchor_outside_known_original_room": false,
+      "room_min": [
+        3896,
+        96,
+        4089
+      ],
+      "entry": {
+        "helper_position": [
+          3916.926787170084,
+          97.0,
+          4108.247571528848
+        ],
+        "fixture_boss_assigned": true,
+        "boss_tick": 2381,
+        "player_position": [
+          3917.284536529537,
+          97.75,
+          4110.004381928485
+        ],
+        "same_as_assigned_boss": true,
+        "boss_position": [
+          3919.57061627038,
+          97.0,
+          4112.3031844957795
+        ],
+        "player_uuid": "2d64c581-fad7-44dd-8232-33a25546bd5e",
+        "boss_uuid": "a76cdf45-2bb7-49ec-9a0d-21257de0d6d3",
+        "boss_delta_movement": [
+          0.0,
+          -0.0784000015258789,
+          0.0
+        ],
+        "cached_stage_tick": 151,
+        "stage": 4,
+        "helper_uuid": "4f77545a-4e00-4d04-b28b-496f980bbecf",
+        "boss_health": 907.6455078125
+      },
+      "room_max": [
+        3926,
+        109,
+        4119
+      ],
+      "native_return_count": 4,
+      "sequence": 6,
+      "find_spots": [
+        {
+          "primary_evaluated": true,
+          "fallback_evaluated": true,
+          "actual_spawn_record_present": true,
+          "dx": 7,
+          "actual_native_feet": [
+            3919,
+            97,
+            4112
+          ],
+          "dz": 7,
+          "prior_chosen_count": 0,
+          "primary_return": "none",
+          "returned_normally": true,
+          "actual_return": [
+            3921.5,
+            97.0,
+            4115.5
+          ],
+          "outside_original_room_at_set_entry": false,
+          "fallback_return": [
+            3921,
+            97,
+            4115
+          ]
+        },
+        {
+          "actual_return": [
+            3912.5,
+            97.0,
+            4118.5
+          ],
+          "primary_return": [
+            3912,
+            97,
+            4118
+          ],
+          "primary_evaluated": true,
+          "dx": -7,
+          "outside_original_room_at_set_entry": false,
+          "dz": 7,
+          "actual_spawn_record_present": true,
+          "actual_native_feet": [
+            3919,
+            97,
+            4112
+          ],
+          "prior_chosen_count": 1,
+          "returned_normally": true
+        },
+        {
+          "actual_return": [
+            3926.5,
+            97.0,
+            4105.5
+          ],
+          "primary_return": [
+            3926,
+            97,
+            4105
+          ],
+          "primary_evaluated": true,
+          "dx": 7,
+          "outside_original_room_at_set_entry": false,
+          "dz": -7,
+          "actual_spawn_record_present": true,
+          "actual_native_feet": [
+            3919,
+            97,
+            4112
+          ],
+          "prior_chosen_count": 2,
+          "returned_normally": true
+        },
+        {
+          "actual_return": [
+            3912.5,
+            97.0,
+            4105.5
+          ],
+          "primary_return": [
+            3912,
+            97,
+            4105
+          ],
+          "primary_evaluated": true,
+          "dx": -7,
+          "outside_original_room_at_set_entry": false,
+          "dz": -7,
+          "actual_spawn_record_present": true,
+          "actual_native_feet": [
+            3919,
+            97,
+            4112
+          ],
+          "prior_chosen_count": 3,
+          "returned_normally": true
+        }
+      ]
+    }
+  ],
+  "original_first_unavailable_altar_geometry": {}
+}

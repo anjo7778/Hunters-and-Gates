@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-linux-altar-observation-69f28-outcome",
+  "source_commit": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+  "original_log": "b315cafd5fc080053572093460d0f8746bc9d754",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92356b29b45bc75db16511a78837aad90326cfad"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/literal-excerpts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ece022363041378f8710f0ddd5ba5475a45f3208"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/altar-observation.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79df180d4d5a9296925957f0dabd3e7e07cf0c11"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/hosted-strict.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6b5292bbcfafc5f15dd40c407d2c5dd4d78ca08"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/native-pass-fields.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc7434060dff0c0dc050613f848ce585c14037dd"
+    },
+    {
+      "path": "docs/evidence/phase6-linux-altar-observation-69f28-outcome/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6407b43dc29d0337bf083c830ba268c9fbc239e5"
+    }
+  ],
+  "files": [
+    {
+      "name": "analysis.json",
+      "size_bytes": 11257,
+      "sha256": "5ec010f79ea5f34cd0bd2981b23211a599e68bcfef1aa025c2ea9d460d110274",
+      "git_blob": "92356b29b45bc75db16511a78837aad90326cfad"
+    },
+    {
+      "name": "literal-excerpts.json",
+      "size_bytes": 40276,
+      "sha256": "a45d4451579d8d2a34dec41cdac32c8af3757275ac3f3802a72f9c6db461f7cc",
+      "git_blob": "ece022363041378f8710f0ddd5ba5475a45f3208"
+    },
+    {
+      "name": "altar-observation.derived.json",
+      "size_bytes": 9930,
+      "sha256": "c269c154d2dee6d54128c3530b9c1cf75dc9400901f332a6759a69f90d3d99f4",
+      "git_blob": "79df180d4d5a9296925957f0dabd3e7e07cf0c11"
+    },
+    {
+      "name": "hosted-strict.derived.json",
+      "size_bytes": 1615,
+      "sha256": "79cc98c8ad1a8c8c1cdbbdebd1c453da5d9c96bde6fdd78a9c4158bda0da0d0b",
+      "git_blob": "e6b5292bbcfafc5f15dd40c407d2c5dd4d78ca08"
+    },
+    {
+      "name": "native-pass-fields.derived.json",
+      "size_bytes": 6496,
+      "sha256": "f2db5c8e58a6f631d56474c0da5834c86f85ab4f66fac669ac28e87c0cae8589",
+      "git_blob": "fc7434060dff0c0dc050613f848ce585c14037dd"
+    },
+    {
+      "name": "README.md",
+      "size_bytes": 4515,
+      "sha256": "70cd8a61734364e3e3414e39a7733287b08fa274116154a918da74d893687da0",
+      "git_blob": "6407b43dc29d0337bf083c830ba268c9fbc239e5"
+    }
+  ]
+}

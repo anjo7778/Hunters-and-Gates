@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "kind": "actual_ef1936_original_npc_target_observer_episode_review",
+  "status": "hosted_native_and_strict_pass_old_failure_unresolved",
+  "source": {
+    "commit": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+    "tree": "24cee2b0fb63d25cf418a615b953276cc30f6423",
+    "sole_parent": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "run": 47396223775,
+    "job": 145262329976,
+    "attempt": 1,
+    "branch": "diagnostic/phase6-npc-target-observation-20261204",
+    "workflow": ".github/workflows/phase6-npc-target-observation.yml",
+    "event": "push"
+  },
+  "evidence": {
+    "original_log": {
+      "size_bytes": 377267,
+      "sha256": "c6003ab79545ceff2d8a8c29b091bd620699622aae87069cc2107dbbc2891104",
+      "git_blob": "4e496b913e255de4a81e10a21309cb692872f67f"
+    },
+    "terminal": {
+      "size_bytes": 20015,
+      "sha256": "25f0be882ae9db11b6a498466f98e16fbe06fe245d01c5aa3cc526435dcdb2c3",
+      "git_blob": "9221c2b537365047cd1cc002b0e0040e5a394499"
+    },
+    "root_original_custody": {
+      "size_bytes": 2243,
+      "sha256": "62fac09b5cffcfa2ca799305120bf4d3a2c09fbbf4f5575d6245d3f4638cca25",
+      "git_blob": "dab4d0c062f2531bb03be1785fc44cf83c72ec4c"
+    },
+    "literal_receipts": {
+      "size_bytes": 45681,
+      "sha256": "cdd9d77de51cdc16288dcf18630e92ce5e803c2a03f6217b752902a9428e2a6d",
+      "git_blob": "5635457f04c6ba9020e7186486dd452c5a908d7a"
+    },
+    "literal_context": {
+      "size_bytes": 38062,
+      "sha256": "430affd0cbd5e2a5c80b7b632372698b10b272dcafb12fa485ce1f10ec703eb3",
+      "git_blob": "61d2a91d11abaab6166acc22617667b75f79a9c8"
+    },
+    "source_semantics_proof": {
+      "size_bytes": 27734,
+      "sha256": "81008358c16b86a6a1c47119b659d1bc2279d1accaa51d673f4d5318d2bf5a1f",
+      "git_blob": "6f67503780bbe97e2542870238afaabcaca82b27"
+    },
+    "old_original_failure_proof": {
+      "size_bytes": 4888,
+      "sha256": "ce4ca4a1888e2ce4e14b21ab3fda4e879f46cfc8e9aff9fff715262bfe343d2e",
+      "git_blob": "2b20360dbff5ad511a163ddb732955571f009ce3"
+    }
+  },
+  "hosted_outcome": {
+    "run_conclusion": "success",
+    "job_conclusion": "success",
+    "build_and_unit_step": "success",
+    "native_task": "./gradlew --no-daemon -PfullPackRuntime=true :runNpcAegisAcquisitionGameTest",
+    "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+    "native_test_expected": 1,
+    "native_test_passed": 1,
+    "selection_scope": "Diagnostic registry selected1 of1012 native tests; not full acceptance.",
+    "strict_command": "python tools/verify_npc_aegis_acquisition.py --source \"ef1936e438d178fd8e7787fd3e21266b1796fedd\" --output test-results/powers/npc-aegis-acquisition",
+    "strict_status": "pass",
+    "fresh_world_run": "c7f84239-8969-44a2-bb15-d73237d5ae5f",
+    "source_files": 2935,
+    "compiled_files": 3171,
+    "workspace_bytes_verified": true,
+    "committed_source_clean": true,
+    "artifact_sha256": {
+      "native.xml": "b6f7ff42e535824929af848a232ae9f261f38be6019098a3a25a338e0bc2b57c",
+      "evidence.json": "9cfb297040db0418b5ff8a31e27e5e1f5e9edc9ea9bfd161564b5f262dd3fb7e",
+      "fresh-world.marker": "8c41c3d17c900908569dbd5f75519af9d360590673c5c297893cd35d445ea20b",
+      "source-manifest.json": "817b283d463166cf24a0cbc3f34d2856877789155c7d266ec5cb00a1df9fd5a2",
+      "native-data/npc-aegis-acquired-inventory.nbt": "cbccf3b95bf18ce3ddc3692c526c71337319a4e1b1b724b06e93a9f9cd855bfd",
+      "native-data/huntersgates_unique_aegis.dat": "eed20b9bcee40a4d8435457d82c61ded7e3dc2b84000d5c1e770eff7fbb18874",
+      "native-data/npc-aegis-funded-escrow.nbt": "16ac1772bc4a3cc3e184c1452297ff45ada967d57842a034ce3379494a12e570",
+      "native-data/npc-aegis-restored-escrow.nbt": "a97730672f34a2a2ae9088418b28ad208b435aa510b837575faa57466fe0e763",
+      "native-data/npc-aegis-restored-ledger.dat": "43f0afc2461dd0e96a1ccbac057fb5daf6ed220f19d1fb0747e22149f6dac24c"
+    }
+  },
+  "properties": {
+    "direct_runtime_env_and_process_echo": "JAVA_TOOL_OPTIONS: -Dhuntersgates.npcCoreTargetAssignments=true",
+    "setter_observer_enabled": true,
+    "genuine_npc_gate": "Exact helper/plugin require huntersgates.npcAegisAcquisition; observed diagnostic emission and counts reached this source gate. The original task owns that genuine-NPC wiring.",
+    "actual_source_binding_before_native_line": 797,
+    "all_six_bound_source_hashes_match_reviewed_manifest": true
+  },
+  "actual_collection": {
+    "original_body": "8c9185c7-c7c2-49fb-9b07-a4f0d0ce5a34",
+    "original_drop": "321a4ca9-dc10-4d8e-804b-73f283108404",
+    "expected_party": {
+      "finder": "c242520e-d48e-4714-958c-6fa6cb5e5770",
+      "player": "404a0489-e61f-4b4c-8d36-22a9d1669c78",
+      "gate": "0454a280-325b-4dc6-b287-1a7ffb0c57fa",
+      "party": "e9ba849c-6365-4ded-8ccb-f94753999eee",
+      "instance": "bf94c63a-34b9-4db1-b7ee-322f1d81e7c4",
+      "body": "8c9185c7-c7c2-49fb-9b07-a4f0d0ce5a34"
+    },
+    "armed_at_existing_fixture_tick": 2770,
+    "native_tick_calls": 2,
+    "same_uuid_other_body_calls": 0,
+    "observed_collection_returns": 2,
+    "observed_collection_true_returns": 1,
+    "capture_limit": 256,
+    "uncaptured_calls": 0,
+    "observation_errors": 0,
+    "first": {
+      "body_tick": 2680,
+      "drop_tick": 3,
+      "tick_target": "none",
+      "pickup_delay": true,
+      "tick_distance_squared": 0.06127529811803419,
+      "collection_return": false,
+      "tick_returned_normally": true,
+      "actual_lot_after": false,
+      "fixture_lot_after": false,
+      "collect_target_evaluation": "not reached after original pickup-delay short-circuit"
+    },
+    "last": {
+      "body_tick": 2700,
+      "drop_tick": 23,
+      "tick_target": "none",
+      "collect_target": "none",
+      "pickup_delay": false,
+      "collection_distance_squared": 0.0169090739973686,
+      "line_of_sight": true,
+      "collection_return": true,
+      "tick_returned_normally": true,
+      "actual_lot_after": true,
+      "fixture_lot_after": true
+    },
+    "identity_scope": "Both captured original tick rows and reached owner checks match exact armed body/drop/party references; canonical commerce and fixture commerce are the same object. No replacement UUID body was followed.",
+    "time_scope": "Body and drop tick values are actual retained entry reads. Printed report timestamps are emission time; no wall-time duration is inferred from the20-tick difference."
+  },
+  "actual_target_assignment": {
+    "live_target_snapshot_captured": false,
+    "live_target_capture_attempted": false,
+    "snapshot": {},
+    "setter_calls": 34,
+    "null_setter_calls": 26,
+    "derived_nonnull_setter_calls": 8,
+    "setter_stack_requests": 8,
+    "uncaptured_setters": 0,
+    "target_observation_errors": 0,
+    "scope": "Calls are scoped to the armed original body and thread. Counts are setter attempts, not accepted target assignments. No reached live-target=true snapshot was triggered in the two captured escrow calls; actual setter argument identities, caller frames and normal-return flags were therefore not emitted.",
+    "unavailable_markers": {
+      "live_target": 0,
+      "collection": 0
+    },
+    "snapshot_branch_runtime_coverage": "No positive first-live snapshot payload branch was exercised; hook activation/counting and empty-snapshot serialization were exercised."
+  },
+  "later_hosted_custody": {
+    "fresh_world_run": "c7f84239-8969-44a2-bb15-d73237d5ae5f",
+    "npc_profile": "c242520e-d48e-4714-958c-6fa6cb5e5770",
+    "npc_raid_body": "8c9185c7-c7c2-49fb-9b07-a4f0d0ce5a34",
+    "native_elapsed_ticks": "3103",
+    "native_npc_attacks": "113",
+    "native_npc_damage_hits": "94",
+    "native_npc_damage": "5332.431701660156",
+    "native_npc_refusals": "1",
+    "actual_player_altar_strikes": "120",
+    "actual_death_events": "1",
+    "actual_drop_events": "1",
+    "original_core_drop": "321a4ca9-dc10-4d8e-804b-73f283108404",
+    "core_collected_before_player": "true",
+    "native_return": "true",
+    "native_return_recovery_cycles": "7",
+    "seven_elapsed_gameplay_days": "false",
+    "original_core_and_frame_consumed": "true",
+    "npc_melee_geometry_unavailable_observations": "0",
+    "npc_altar_geometry_unavailable_observations": "0",
+    "production_ledger_reloaded_from_disk": "true",
+    "inventory_reloaded_from_disk": "true",
+    "funded_npc_escrow_reloaded": "true",
+    "restored_npc_escrow_reloaded": "true",
+    "npc_ledger_reloaded_before_use": "true",
+    "sole_final_original": "true"
+  },
+  "comparison_to_failed_7b": {
+    "old_event_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "old_executed_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+    "old_run": 47375370702,
+    "old_job": 145188923181,
+    "old_observed_failure": "Stage5 phase0,missing_core_lot,original4000 tick bound; first and last of200 captured native calls ended at tick.target_alive=true; zero collectCore returns. Middle operands were not retained.",
+    "old_unknown": "Target type/reference relation and assignment origin remain unrecorded; original scrubbed UUID does not identify the target.",
+    "new_episode": "Two observed ticks reached collectCore with null tick targets, first waiting for actual pickup delay and second successfully collecting.",
+    "conclusion": "A successful passive-observer episode does not resolve or disprove the original live-target refusal and provides no target-specific production correction. No new hook-return or native-clear cause is inferred."
+  },
+  "archive_scope": {
+    "metadata": {
+      "id": 15885224891,
+      "node_id": "MDg6QXJ0aWZhY3QxNTg4NTIyNDg5MQ==",
+      "name": "phase6-npc-target-observation-ef1936e438d178fd8e7787fd3e21266b1796fedd",
+      "size_in_bytes": 2288611,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15885224891",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15885224891/zip",
+      "expired": false,
+      "digest": "sha256:fa379d973d50a216483ccf496bdcb94011d5995db7619120f8c9f91acb41427d",
+      "created_at": "2026-12-04T20:23:56Z",
+      "updated_at": "2026-12-04T20:23:56Z",
+      "expires_at": "2027-03-04T18:17:58Z",
+      "workflow_run": {
+        "id": 47396223775,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase6-npc-target-observation-20261204",
+        "head_sha": "ef1936e438d178fd8e7787fd3e21266b1796fedd"
+      }
+    },
+    "original_zip_downloaded_by_this_review": false,
+    "independent_zip_crc_xml_nbt_source_manifest_replay": false,
+    "hosted_strict_verification_is_the_observed_acceptance_scope": true
+  },
+  "qualification": {
+    "current_original_7b_required_matrix": "17 successful /4 failed, unchanged",
+    "final_combined_source_qualified": false,
+    "old_failure_waived": false,
+    "native_acceptance_granted": false
+  },
+  "actions": {
+    "original_endpoint_requests_by_this_agent": 0,
+    "original_log_retrieval_owner": "root, once only",
+    "saved_git_log_reads": 1,
+    "source_changes": 0,
+    "ref_changes": 0,
+    "local_python_or_jvm_execution": false
+  }
+}

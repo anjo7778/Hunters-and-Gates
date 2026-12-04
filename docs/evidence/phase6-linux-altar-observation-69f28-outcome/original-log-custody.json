@@ -1,0 +1,50 @@
+{
+  "schema": "phase6-root-original-log-custody-v1",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "owner": "/root",
+  "run": 47405774337,
+  "job": 145295798475,
+  "attempt": 1,
+  "source_commit": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+  "source_tree": "cf1b36a1319b57f14a556840b6c6991f10ab94c9",
+  "base_source": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "terminal_metadata": "070960aa6d76db8f504468dcc74f409d72247a8a",
+  "single_request_intent": "a95401340a2f4f5d103f50e805f63b46fb63de85",
+  "original_log": {
+    "size_bytes": 323911,
+    "sha256": "c6637b277e71f3e83d406d8f4f5aeb8ea98adace5e200668788d51873149a443",
+    "git_blob": "b315cafd5fc080053572093460d0f8746bc9d754",
+    "preservation": "Complete decoded UTF-8 including all BOM/line-ending characters unchanged",
+    "git_readback": "Exact full string and byte identities checked before analysis"
+  },
+  "original_log_calls": 1,
+  "retry_or_alternate_original_endpoint": false,
+  "artifact_metadata": {
+    "total_count": 1,
+    "artifacts": [
+      {
+        "id": 15884428033,
+        "node_id": "MDg6QXJ0aWZhY3QxNTg4NDQyODAzMw==",
+        "name": "phase6-linux-altar-observation-69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+        "size_in_bytes": 2229693,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15884428033",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15884428033/zip",
+        "expired": false,
+        "digest": "sha256:5c0b0b1b611f259b6776f8de4ecc37dc969e64ef89858c31424ea0ed38e59daa",
+        "created_at": "2026-12-04T20:20:58Z",
+        "updated_at": "2026-12-04T20:20:58Z",
+        "expires_at": "2027-03-04T19:12:01Z",
+        "workflow_run": {
+          "id": 47405774337,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-linux-altar-observation-20261204",
+          "head_sha": "69f28eadadcbcaa1a00efe3118b73f1858f7c572"
+        }
+      }
+    ]
+  },
+  "artifact_downloaded": false,
+  "native_acceptance_scope": "Terminal diagnostic success is not all21 combined-source acceptance; actual native receipts still require source-bound analysis.",
+  "native_acceptance_granted": false
+}

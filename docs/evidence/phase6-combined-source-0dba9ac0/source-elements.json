@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "exact_phase6_combined_source_elements",
+  "source_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "tree_elements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+    }
+  ],
+  "source_plan": "082a90b1e8593341f6a75d280fa0bd527e130404",
+  "scope": "Exactly seven source changes; this map is already applied to source0dba. No evidence-branch source overlay."
+}

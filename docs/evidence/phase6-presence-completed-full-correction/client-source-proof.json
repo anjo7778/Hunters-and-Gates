@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "independent_presence_two_guard_source_preservation",
+  "manifest": {
+    "size_bytes": 1753,
+    "sha256": "da318cdb267d1196f2394f5932a883ad98fe87163ecf3851c3bb78153a7bf23a",
+    "git_blob": "52b7ae4fa9cb2081d672b784668e34902bb8380f"
+  },
+  "patch": {
+    "size_bytes": 4541,
+    "sha256": "b70127ae9de248a34ceeb51c6c5d7151619d0100c7a29f90ea91711220c494e1",
+    "git_blob": "39118cc28f85464ec8b8b992924ef0ac8fa399ac"
+  },
+  "file_checks": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+      "before": {
+        "size_bytes": 2741,
+        "sha256": "c77b817972818c32592e6e6294d15a613a5aeea64c274c00bddd0105fc46e19b",
+        "git_blob": "5a8229078b7d3b19777d480a48b9f443fed452b7"
+      },
+      "after": {
+        "size_bytes": 4610,
+        "sha256": "12a681a91c7b8675eebc7bc66a99dcbfedec82508676147a45915d9e9365c61b",
+        "git_blob": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+      },
+      "hunks": 3,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java",
+      "before": null,
+      "after": {
+        "size_bytes": 1015,
+        "sha256": "645134658fa6269122730f4d744918d9a1a3012a1225a89861da5db064dac2bf",
+        "git_blob": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+      },
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "original_mixin_recovered_after_only_four_imports_and_new_guard_block_removed": true,
+  "existing_config": {
+    "size_bytes": 2426,
+    "sha256": "78b58bbc04e594c399ed3de18dacfd5ab628d2e57dfccbead5f9517b5405b948",
+    "git_blob": "cc1db6484d56261d12986aec0a2aea3ec8618dbd"
+  },
+  "existing_toml": {
+    "size_bytes": 2424,
+    "sha256": "33aaa6dd864ad9dad6eea81ec48f2eb5d80847d39839fbc237f2e4a228dbbb19",
+    "git_blob": "f1a9864cf016f5f993489650b264122f7000a594"
+  },
+  "exact_native_source": {
+    "class": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+    "view": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659",
+    "selected_methods": "91d05b809f617af1396ebef5cdf536a4153921bc"
+  },
+  "scope": "Exact in-memory two-file/four-hunk forward and reverse proof plus full original mixin preservation; no compile, Mixin application or native runtime claim."
+}

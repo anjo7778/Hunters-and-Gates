@@ -1,0 +1,98 @@
+[
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/HunterPresenceManagerMixin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/NativePresenceChunks.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/candidate.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "39118cc28f85464ec8b8b992924ef0ac8fa399ac"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "52b7ae4fa9cb2081d672b784668e34902bb8380f"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/source-elements.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b3c6b7e53394b83a255ea9695286301d6de25053"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/source-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "389aa3658a5e0f15ed9c8eda68ccdcd421fee129"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/source-preservation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cf63d9dfe902dba18519b27ef2f1be14d96cbea5"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/native-method-selection.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3e6b98e242816c6664e19fc718a54a5b55dfe0e5"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/native-caller-and-api-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "afefcf89fb1a02c33beea3f90ce210f77f6ce626"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/native-target-abi.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "63cb4a7dfac3a4561c2d82deab9978801425e69f"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/client-readset-analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "765a69b4b52ddf3da8b25e2b8072fbf4372dab7d"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/client-source-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "240c343fbb931529577585319f194e492f2570ea"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/client-source-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ad584f5381e5d14d2cb23ae197ad5445576bec47"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/ci-source-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2eb6d833dcc0fc8062c0c71008fb9f7edef948a3"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/ci-source-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b5bcf3b8ceec45c59b4ccea7db0eace06180ae92"
+  },
+  {
+    "path": "docs/evidence/phase6-presence-completed-full-correction/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ba6695402b71123a4699921a144cebd40c541ae4"
+  }
+]

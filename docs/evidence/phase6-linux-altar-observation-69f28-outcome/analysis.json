@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "scope": "Actual isolated Linux NPC acquisition and passive altar-placement observation; no source correction or final qualification.",
+  "source": {
+    "commit": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+    "tree": "cf1b36a1319b57f14a556840b6c6991f10ab94c9",
+    "run_id": "47405774337",
+    "job_id": "145295798475",
+    "attempt": 1,
+    "profile": "pack-cities-transport-society-no-tacz",
+    "original_command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest",
+    "diagnostic_property": "huntersgates.npcAltarPlacementObservations=true",
+    "source_checkpoint_line": 299
+  },
+  "custody": {
+    "original_log": {
+      "size_bytes": 323911,
+      "sha256": "c6637b277e71f3e83d406d8f4f5aeb8ea98adace5e200668788d51873149a443",
+      "git_blob": "b315cafd5fc080053572093460d0f8746bc9d754"
+    },
+    "leading_bom": true,
+    "intent_blob": "a95401340a2f4f5d103f50e805f63b46fb63de85",
+    "terminal_metadata_blob": "070960aa6d76db8f504468dcc74f409d72247a8a",
+    "custody_receipt_blob": "8eaa03f754705764d23374e0995a17a6b069a888",
+    "original_endpoint_requests_by_this_analysis": 0,
+    "artifact_downloaded_by_this_analysis": false,
+    "artifact_metadata_only": {
+      "id": "15884428033",
+      "bytes": 2229693,
+      "sha256": "5c0b0b1b611f259b6776f8de4ecc37dc969e64ef89858c31424ea0ed38e59daa"
+    }
+  },
+  "observed_outcome": {
+    "native": "PASS",
+    "native_pass_line": 2022,
+    "native_test_completion_lines": [
+      2406,
+      2407
+    ],
+    "native_game_test_server_seconds": 21.94,
+    "required_tests": 1,
+    "hosted_strict": "PASS",
+    "hosted_strict_lines": [
+      2448,
+      2476
+    ],
+    "strict_derived": {
+      "size_bytes": 1615,
+      "sha256": "79cc98c8ad1a8c8c1cdbbdebd1c453da5d9c96bde6fdd78a9c4158bda0da0d0b",
+      "git_blob": "e6b5292bbcfafc5f15dd40c407d2c5dd4d78ca08"
+    },
+    "hosted_source_files": 2972,
+    "hosted_compiled_files": 3261,
+    "hosted_workspace_bytes_verified": true,
+    "hosted_committed_source_clean": true,
+    "independent_artifact_replay_performed": false,
+    "independent_full_source_manifest_replay_performed": false
+  },
+  "observation": {
+    "derived_identity": {
+      "size_bytes": 9930,
+      "sha256": "c269c154d2dee6d54128c3530b9c1cf75dc9400901f332a6759a69f90d3d99f4",
+      "git_blob": "79df180d4d5a9296925957f0dabd3e7e07cf0c11"
+    },
+    "literal_lines": [
+      2023,
+      2403
+    ],
+    "status": "diagnostic_only",
+    "run_id": "44164e9a-a7b3-49c1-af89-fcd089fcbf57",
+    "bound_body_same_as_fixture_boss_at_finish": true,
+    "native_set_calls": 6,
+    "uncaptured_sets": 0,
+    "uncaptured_spots": 0,
+    "fixture_attack_calls": 117,
+    "uncaptured_attacks": 0,
+    "other_original_body_calls": 0,
+    "observation_errors": 0,
+    "retained_set_sequences": [
+      1,
+      6
+    ],
+    "first_outside_record_retained": false,
+    "original_first_unavailable_altar_geometry": {}
+  },
+  "native_custody_facts": {
+    "fresh_world_run": "44164e9a-a7b3-49c1-af89-fcd089fcbf57",
+    "native_player_participant": "2d64c581-fad7-44dd-8232-33a25546bd5e",
+    "npc_profile": "6d2c6570-ca69-4bf0-9900-6acd0ff35d53",
+    "npc_raid_body": "4f77545a-4e00-4d04-b28b-496f980bbecf",
+    "instance": "77376855-d181-42d1-b4d1-602505a973ff",
+    "boss": "a76cdf45-2bb7-49ec-9a0d-21257de0d6d3",
+    "original_source_gate": "54472d45-d410-4309-bd92-9ddfaf0f1c44",
+    "original_core_drop": "0421fd1a-994f-42dd-a969-86234b70666d",
+    "unique_identity": "7809d177-1f9b-4cda-a8bd-ad83f9baf674",
+    "core_collected_before_player": "true",
+    "npc_first_owner": "true",
+    "actual_npc_ward": "true",
+    "original_core_and_frame_consumed": "true",
+    "native_return": "true",
+    "production_ledger_reloaded_from_disk": "true",
+    "inventory_reloaded_from_disk": "true",
+    "funded_npc_escrow_reloaded": "true",
+    "restored_npc_escrow_reloaded": "true",
+    "original_event_replay_denied": "true",
+    "sole_final_original": "true",
+    "native_elapsed_ticks": "3130",
+    "core_pickup_elapsed_ticks": "2803"
+  },
+  "coverage_facts": {
+    "pass_marker_values_are_literal_strings": true,
+    "actual_player_altar_strikes": "120",
+    "native_npc_attacks": "116",
+    "native_npc_damage_hits": "94",
+    "native_npc_refusals": "1",
+    "actual_death_events": "1",
+    "actual_drop_events": "1",
+    "melee_unavailable": "0",
+    "melee_recoveries": "0",
+    "altar_unavailable": "0",
+    "altar_recoveries": "0",
+    "native_return_injured": "false",
+    "native_return_recovery_cycles": "0",
+    "seven_elapsed_gameplay_days": "false",
+    "controlled_native_cycle_before": "1",
+    "controlled_native_cycle_after": "18",
+    "fixture_loaded_chunks": "10",
+    "peak_fixture_loaded_chunks": "12",
+    "controlled_navigation_steps": "290",
+    "helper_survival_interventions": "542"
+  },
+  "measured_placement": {
+    "room_min": [
+      3896,
+      96,
+      4089
+    ],
+    "room_max": [
+      3926,
+      109,
+      4119
+    ],
+    "first": {
+      "sequence": 1,
+      "boss_tick": 1,
+      "stage": 2,
+      "fixture_boss_assigned": false,
+      "position": [
+        3904.5,
+        99,
+        4104.5
+      ],
+      "health": 5672.7998046875,
+      "preceding_completed_fixture_attack_recorded": false,
+      "native_return_count": 4,
+      "all_retained_spots_normal_and_spawn_record_present": true,
+      "anchors": [
+        [
+          3911.5,
+          97,
+          4111.5
+        ],
+        [
+          3897.5,
+          98,
+          4110.5
+        ],
+        [
+          3910.5,
+          97,
+          4097.5
+        ],
+        [
+          3897.5,
+          98,
+          4098.5
+        ]
+      ]
+    },
+    "latest": {
+      "sequence": 6,
+      "boss_tick": 2381,
+      "stage": 4,
+      "same_as_assigned_boss": true,
+      "position": [
+        3919.57061627038,
+        97,
+        4112.3031844957795
+      ],
+      "health": 907.6455078125,
+      "native_return_count": 4,
+      "all_retained_spots_normal_and_spawn_record_present": true,
+      "anchors": [
+        [
+          3921.5,
+          97,
+          4115.5
+        ],
+        [
+          3912.5,
+          97,
+          4118.5
+        ],
+        [
+          3926.5,
+          97,
+          4105.5
+        ],
+        [
+          3912.5,
+          97,
+          4105.5
+        ]
+      ],
+      "primary_null_fallback_success": {
+        "dx": 7,
+        "dz": 7,
+        "actual_native_feet": [
+          3919,
+          97,
+          4112
+        ],
+        "primary_return": "none",
+        "fallback_return": [
+          3921,
+          97,
+          4115
+        ],
+        "actual_return": [
+          3921.5,
+          97,
+          4115.5
+        ]
+      }
+    },
+    "room_comparison": "Inclusive BlockPos.containing(anchor) versus the held room's integer min/max at each set entry. The point x=3926.5 belongs to block x=3926 and is not outside this check.",
+    "initial_to_latest_endpoint_delta": [
+      15.070616270380015,
+      -2,
+      7.803184495779533
+    ],
+    "endpoint_delta_limit": "This is two observed endpoints, not a reconstructed motion trajectory or attribution to fixture attacks."
+  },
+  "measured_attack": {
+    "sequence": 101,
+    "existing_home_tick": 2433,
+    "boss_tick": 2362,
+    "same_original_fixture_references_at_entry": true,
+    "returned_normally": true,
+    "actual_return": true,
+    "health_before": 964.37353515625,
+    "health_after": 907.6455078125,
+    "health_change": -56.72802734375,
+    "position_before": [
+      3919.5445365295373,
+      97,
+      4112.264381928485
+    ],
+    "position_after": [
+      3919.5445365295373,
+      97,
+      4112.264381928485
+    ],
+    "velocity_before": [
+      0,
+      -0.0784000015258789,
+      0.010385127391214012
+    ],
+    "velocity_after": [
+      0.014142135834465207,
+      -0.01920000046491621,
+      0.019334699530072212
+    ],
+    "velocity_delta": [
+      0.014142135834465207,
+      0.059200001060962695,
+      0.0089495721388582
+    ],
+    "later_set_tick_gap": 19,
+    "later_set_position_delta": [
+      0.026079740842760657,
+      0,
+      0.03880256729462417
+    ],
+    "interpretation": "The actual original melee pair changed health and velocity while its immediate pre/post position was identical. Nineteen boss ticks later, the retained set used a slightly displaced position. Intervening AI, motion, collisions and other native work are not reconstructed; this does not attribute the endpoint displacement or earlier failure to that attack."
+  },
+  "source_binding": {
+    "observer_helper": {
+      "git_blob": "960566b89c7d38af5f1c28b83cd0b5a335deafb4",
+      "room_snapshot_lines": [
+        81,
+        85
+      ],
+      "spot_comparison_lines": [
+        142,
+        154
+      ],
+      "first_tail_outside_lines": [
+        103,
+        106
+      ],
+      "attack_lines": [
+        165,
+        184
+      ],
+      "finish_lines": [
+        205,
+        238
+      ]
+    },
+    "fixture": {
+      "git_blob": "245ec857099cd7a775326db4f449272413075fc6",
+      "original_room_check_line": 425
+    },
+    "source_manifest_blob": "0af337b687a8eee9dfb8d6649740f4d160f65f84",
+    "source_map_blob": "f4a736878a02330b7e68eb634320431ab7c4b20d",
+    "source_patch_blob": "4c511a2769e496e926eda1e25177e746d76e95bb",
+    "author_handoff_blob": "db9d9a80a4117c78908af91123c37070bcfeb273",
+    "full_tree_peer": "303c2f0e95dbdccb3bc0f5a8110c728104039c6c"
+  },
+  "comparison_to_prior_failure": {
+    "analysis_blob": "44e9ee3cc109eca28cecc7dc338beb382f866ab2",
+    "prior_source": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "prior_room_xz": {
+      "min_x": 4106,
+      "max_x": 4136,
+      "min_z": 3949,
+      "max_z": 3979
+    },
+    "prior_altar": [
+      4116.5,
+      97,
+      3983.5
+    ],
+    "same_generation_seed_established": false,
+    "current_numeric_generation_seed": "not captured in the retained observation",
+    "conclusion": "The fresh run has a different native instance and room and did not reproduce unavailable geometry. Its source added passive observations only. The earlier outside-room failure remains real and its actual creation/motion trajectory remains unobserved."
+  },
+  "limits": [
+    "Only first and latest set rows are retained here (sequences 1 and 6); middle rows are not reconstructed. No first-outside row was retained.",
+    "Six post-arm native sets were observed with zero set/spot omissions and errors; placements before arming remain unobserved.",
+    "Native return counts and nonnull spawn-record observations do not replace original gameplay authority or imply later actor persistence.",
+    "The observation's room check uses integer BlockPos containment, not an expanded or changed combat boundary.",
+    "Zero unavailable/recovery counters do not exercise those retry branches. Native return was uninjured with zero recovery cycles; no seven elapsed gameplay days claim.",
+    "Hosted strict PASS reports source/compiled workspace verification. This analysis read saved log/source blobs only and did not download XML/NBT/artifact bytes or perform a local strict replay.",
+    "No production correction, identity waiver, geometry widening, actor replacement, timer change, final21 qualification or prior-failure cure is claimed."
+  ]
+}

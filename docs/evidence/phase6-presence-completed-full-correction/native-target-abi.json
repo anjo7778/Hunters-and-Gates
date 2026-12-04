@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "actual_pinned_presence_target_abi_read",
+  "source": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "pinned_jar_sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+  "original_class": {
+    "git_blob": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+    "bytes": 45900,
+    "sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2"
+  },
+  "original_javap": "cd23de369dc6a604267d15bf6561efe67361cd55",
+  "reversible_ascii_view": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659",
+  "find_dry": {
+    "descriptor": "(Lnet/minecraft/server/level/ServerLevel;IILjava/util/Random;I)Lnet/minecraft/core/BlockPos;",
+    "flags": [
+      "private",
+      "static"
+    ],
+    "get_height": {
+      "instruction_offset": 110,
+      "opcode": "invokevirtual",
+      "constant_pool_index": 1266,
+      "owner": "net/minecraft/server/level/ServerLevel",
+      "descriptor": "(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I",
+      "exact_method_count": 1,
+      "arguments_loaded_at": {
+        "receiver": 102,
+        "heightmap_motion_blocking_no_leaves": 103,
+        "x": 106,
+        "z": 108
+      }
+    },
+    "local_bindings_at_call": [
+      {
+        "name": "x",
+        "slot": 7,
+        "descriptor": "I",
+        "lvt_start": 86,
+        "lvt_end_exclusive": 142
+      },
+      {
+        "name": "z",
+        "slot": 8,
+        "descriptor": "I",
+        "lvt_start": 102,
+        "lvt_end_exclusive": 142
+      }
+    ],
+    "other_arguments": {
+      "level": 0,
+      "preferredX": 1,
+      "preferredZ": 2,
+      "random": 3,
+      "searchRadius": 4
+    },
+    "scope": "These are actual bytecode/LVT bindings at110, not an executed Mixin injection claim. The getHeight call receives the exact selected candidate x/z operands."
+  },
+  "is_dry": {
+    "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z",
+    "flags": [
+      "private",
+      "static"
+    ],
+    "null_gate": "aload0; ifnull8; aload1; ifnonnull10; iconst0; ireturn. Null level or feet returns false before above/below and before world reads.",
+    "first_world_read": {
+      "offset": 22,
+      "owner": "net/minecraft/server/level/ServerLevel",
+      "method": "getFluidState",
+      "descriptor": "(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;"
+    },
+    "original_other_world_reads": "Fluid reads at22/33/44, block reads57/68/86/104, original collision shape calls73/91/109; no native-body change is authorized by this evidence."
+  },
+  "literal_spans": [
+    {
+      "start": 6765,
+      "end": 6892,
+      "lines": "6765:   private static net.minecraft.core.BlockPos findDryHunterSpawn(net.minecraft.server.level.ServerLevel, int, int, java.util.Random, int);\n6766:     descriptor: (Lnet/minecraft/server/level/ServerLevel;IILjava/util/Random;I)Lnet/minecraft/core/BlockPos;\n6767:     flags: (0x000a) ACC_PRIVATE, ACC_STATIC\n6768:     Code:\n6769:       stack=6, locals=13, args_size=5\n6770:          0: bipush        20\n6771:          2: bipush        72\n6772:          4: iload         4\n6773:          6: iconst_3\n6774:          7: imul\n6775:          8: invokestatic  #1179               // Method java/lang/Math.min:(II)I\n6776:         11: invokestatic  #923                // Method java/lang/Math.max:(II)I\n6777:         14: istore        5\n6778:         16: iconst_0\n6779:         17: istore        6\n6780:         19: iload         6\n6781:         21: iload         5\n6782:         23: if_icmpge     148\n6783:         26: iload         6\n6784:         28: ifne          40\n6785:         31: iload_1\n6786:         32: istore        7\n6787:         34: iload_2\n6788:         35: istore        8\n6789:         37: goto          102\n6790:         40: aload_3\n6791:         41: invokevirtual #1223               // Method java/util/Random.nextDouble:()D\n6792:         44: ldc2_w        #1226               // double 3.141592653589793d\n6793:         47: dmul\n6794:         48: ldc2_w        #1228               // double 2.0d\n6795:         51: dmul\n6796:         52: dstore        9\n6797:         54: dconst_1\n6798:         55: aload_3\n6799:         56: invokevirtual #1223               // Method java/util/Random.nextDouble:()D\n6800:         59: iconst_1\n6801:         60: iload         4\n6802:         62: invokestatic  #923                // Method java/lang/Math.max:(II)I\n6803:         65: i2d\n6804:         66: dmul\n6805:         67: dadd\n6806:         68: dstore        11\n6807:         70: iload_1\n6808:         71: dload         9\n6809:         73: invokestatic  #1234               // Method java/lang/Math.cos:(D)D\n6810:         76: dload         11\n6811:         78: dmul\n6812:         79: invokestatic  #1248               // Method java/lang/Math.round:(D)J\n6813:         82: l2i\n6814:         83: iadd\n6815:         84: istore        7\n6816:         86: iload_2\n6817:         87: dload         9\n6818:         89: invokestatic  #1240               // Method java/lang/Math.sin:(D)D\n6819:         92: dload         11\n6820:         94: dmul\n6821:         95: invokestatic  #1248               // Method java/lang/Math.round:(D)J\n6822:         98: l2i\n6823:         99: iadd\n6824:        100: istore        8\n6825:        102: aload_0\n6826:        103: getstatic     #1260               // Field net/minecraft/world/level/levelgen/Heightmap$Types.MOTION_BLOCKING_NO_LEAVES:Lnet/minecraft/world/level/levelgen/Heightmap$Types;\n6827:        106: iload         7\n6828:        108: iload         8\n6829:        110: invokevirtual #1266               // Method net/minecraft/server/level/ServerLevel.getHeight:(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I\n6830:        113: istore        9\n6831:        115: new           #121                // class net/minecraft/core/BlockPos\n6832:        118: dup\n6833:        119: iload         7\n6834:        121: iload         9\n6835:        123: iload         8\n6836:        125: invokespecial #1270               // Method net/minecraft/core/BlockPos.\"<init>\":(III)V\n6837:        128: astore        10\n6838:        130: aload_0\n6839:        131: aload         10\n6840:        133: invokestatic  #782                // Method isDryHunterSpawn:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z\n6841:        136: ifeq          142\n6842:        139: aload         10\n6843:        141: areturn\n6844:        142: iinc          6, 1\n6845:        145: goto          19\n6846:        148: aconst_null\n6847:        149: areturn\n6848:       LineNumberTable:\n6849:         line 901: 0\n6850:         line 902: 16\n6851:         line 905: 26\n6852:         line 906: 31\n6853:         line 907: 34\n6854:         line 909: 40\n6855:         line 910: 54\n6856:         line 911: 70\n6857:         line 912: 86\n6858:         line 915: 102\n6859:         line 916: 115\n6860:         line 917: 130\n6861:         line 902: 142\n6862:         line 919: 148\n6863:       LocalVariableTable:\n6864:         Start  Length  Slot  Name   Signature\n6865:            34       6     7     x   I\n6866:            37       3     8     z   I\n6867:            54      48     9 angle   D\n6868:            70      32    11 radius   D\n6869:            86      56     7     x   I\n6870:           102      40     8     z   I\n6871:           115      27     9     y   I\n6872:           130      12    10  feet   Lnet/minecraft/core/BlockPos;\n6873:            19     129     6 attempt   I\n6874:             0     150     0 level   Lnet/minecraft/server/level/ServerLevel;\n6875:             0     150     1 preferredX   I\n6876:             0     150     2 preferredZ   I\n6877:             0     150     3 random   Ljava/util/Random;\n6878:             0     150     4 searchRadius   I\n6879:            16     134     5 attempts   I\n6880:       StackMapTable: number_of_entries = 5\n6881:         frame_type = 253 /* append */\n6882:           offset_delta = 19\n6883:           locals = [ int, int ]\n6884:         frame_type = 20 /* same */\n6885:         frame_type = 253 /* append */\n6886:           offset_delta = 61\n6887:           locals = [ int, int ]\n6888:         frame_type = 249 /* chop */\n6889:           offset_delta = 39\n6890:         frame_type = 250 /* chop */\n6891:           offset_delta = 5\n6892: "
+    },
+    {
+      "start": 6893,
+      "end": 6987,
+      "lines": "6893:   private static boolean isDryHunterSpawn(net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos);\n6894:     descriptor: (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z\n6895:     flags: (0x000a) ACC_PRIVATE, ACC_STATIC\n6896:     Code:\n6897:       stack=3, locals=4, args_size=2\n6898:          0: aload_0\n6899:          1: ifnull        8\n6900:          4: aload_1\n6901:          5: ifnonnull     10\n6902:          8: iconst_0\n6903:          9: ireturn\n6904:         10: aload_1\n6905:         11: invokevirtual #1273               // Method net/minecraft/core/BlockPos.above:()Lnet/minecraft/core/BlockPos;\n6906:         14: astore_2\n6907:         15: aload_1\n6908:         16: invokevirtual #1277               // Method net/minecraft/core/BlockPos.below:()Lnet/minecraft/core/BlockPos;\n6909:         19: astore_3\n6910:         20: aload_0\n6911:         21: aload_1\n6912:         22: invokevirtual #1280               // Method net/minecraft/server/level/ServerLevel.getFluidState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;\n6913:         25: invokevirtual #1284               // Method net/minecraft/world/level/material/FluidState.isEmpty:()Z\n6914:         28: ifeq          53\n6915:         31: aload_0\n6916:         32: aload_2\n6917:         33: invokevirtual #1280               // Method net/minecraft/server/level/ServerLevel.getFluidState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;\n6918:         36: invokevirtual #1284               // Method net/minecraft/world/level/material/FluidState.isEmpty:()Z\n6919:         39: ifeq          53\n6920:         42: aload_0\n6921:         43: aload_3\n6922:         44: invokevirtual #1280               // Method net/minecraft/server/level/ServerLevel.getFluidState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;\n6923:         47: invokevirtual #1284               // Method net/minecraft/world/level/material/FluidState.isEmpty:()Z\n6924:         50: ifne          55\n6925:         53: iconst_0\n6926:         54: ireturn\n6927:         55: aload_0\n6928:         56: aload_3\n6929:         57: invokevirtual #1287               // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;\n6930:         60: invokevirtual #1291               // Method net/minecraft/world/level/block/state/BlockState.isAir:()Z\n6931:         63: ifne          82\n6932:         66: aload_0\n6933:         67: aload_3\n6934:         68: invokevirtual #1287               // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;\n6935:         71: aload_0\n6936:         72: aload_3\n6937:         73: invokevirtual #1296               // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;\n6938:         76: invokevirtual #1300               // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z\n6939:         79: ifeq          84\n6940:         82: iconst_0\n6941:         83: ireturn\n6942:         84: aload_0\n6943:         85: aload_1\n6944:         86: invokevirtual #1287               // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;\n6945:         89: aload_0\n6946:         90: aload_1\n6947:         91: invokevirtual #1296               // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;\n6948:         94: invokevirtual #1300               // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z\n6949:         97: ifne          102\n6950:        100: iconst_0\n6951:        101: ireturn\n6952:        102: aload_0\n6953:        103: aload_2\n6954:        104: invokevirtual #1287               // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;\n6955:        107: aload_0\n6956:        108: aload_2\n6957:        109: invokevirtual #1296               // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;\n6958:        112: invokevirtual #1300               // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z\n6959:        115: ireturn\n6960:       LineNumberTable:\n6961:         line 923: 0\n6962:         line 924: 10\n6963:         line 925: 15\n6964:         line 928: 20\n6965:         line 929: 33\n6966:         line 930: 44\n6967:         line 933: 55\n6968:         line 934: 68\n6969:         line 935: 84\n6970:         line 936: 102\n6971:       LocalVariableTable:\n6972:         Start  Length  Slot  Name   Signature\n6973:             0     116     0 level   Lnet/minecraft/server/level/ServerLevel;\n6974:             0     116     1  feet   Lnet/minecraft/core/BlockPos;\n6975:            15     101     2  head   Lnet/minecraft/core/BlockPos;\n6976:            20      96     3 ground   Lnet/minecraft/core/BlockPos;\n6977:       StackMapTable: number_of_entries = 7\n6978:         frame_type = 8 /* same */\n6979:         frame_type = 1 /* same */\n6980:         frame_type = 253 /* append */\n6981:           offset_delta = 42\n6982:           locals = [ class net/minecraft/core/BlockPos, class net/minecraft/core/BlockPos ]\n6983:         frame_type = 1 /* same */\n6984:         frame_type = 26 /* same */\n6985:         frame_type = 1 /* same */\n6986:         frame_type = 17 /* same */\n6987: "
+    }
+  ],
+  "local_annotation_boundary": {
+    "status": "not_independently_bound_in_this_receipt",
+    "retained_metadata_checked": [
+      "ef00225935b7b6393fa9346e409605cc9757e63f",
+      "d4b98ab766f750ce8d81a9b9b16c77a55fcaa590"
+    ],
+    "statement": "No Local annotation implementation/API proof found in these two saved receipts. Actual x/z names/slots do not by themselves establish a particular MixinExtras annotation version. No new JAR request made."
+  },
+  "native_execution": false,
+  "original_endpoint_requests": 0,
+  "source_changes": 0,
+  "scope": "Source-only primary-bytecode finding; candidate source/loaded-neighborhood correctness, compilation and actual native behavior remain separate peer/runtime obligations."
+}

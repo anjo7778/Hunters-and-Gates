@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "kind": "phase6_combined_0dba_rendered_original_log_pending_ownership",
+  "owner": "/root/merge_client_acceptance",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 206,
+  "source_binding": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "initial_21_registry": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "integration_ref_readback": "82c3800e5b8d72816b9d7d78bbb4f3d582b3410b",
+  "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "checkout_role": "merge",
+  "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "ordered_merge_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "run_id": 47420134157,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "root_workflow": ".github/workflows/powers.yml",
+  "state_scope": "Registration-only pending reservation, not a terminal retrieval intent or an observed checkout result. No new live status poll or original request was made for this receipt.",
+  "registration_created_at": "2026-12-04T20:35:30Z",
+  "rows": [
+    {
+      "lane": "client",
+      "job_id": 145346175787,
+      "job_name": "client-smoke / rendered-client",
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "actual_checkout_from_original_log": null,
+      "artifact_names": [
+        "huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "artifact_acquisition_owner": "root final fixed reader",
+      "artifact_requests_by_this_owner": 0,
+      "original_log": {
+        "state": "pending",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "original_log_request_count": 0,
+      "original_log_endpoint_consumed": false,
+      "retrieval_intent_blob": null
+    },
+    {
+      "lane": "city",
+      "job_id": 145346176074,
+      "job_name": "city-smoke / rendered-cities",
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "actual_checkout_from_original_log": null,
+      "artifact_names": [
+        "huntersgates-rendered-cities-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "artifact_acquisition_owner": "root final fixed reader",
+      "artifact_requests_by_this_owner": 0,
+      "original_log": {
+        "state": "pending",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "original_log_request_count": 0,
+      "original_log_endpoint_consumed": false,
+      "retrieval_intent_blob": null
+    },
+    {
+      "lane": "journey",
+      "job_id": 145346176085,
+      "job_name": "modern-smoke / rendered-journeys",
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "actual_checkout_from_original_log": null,
+      "artifact_names": [
+        "huntersgates-modern-journeys-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "artifact_acquisition_owner": "root final fixed reader",
+      "artifact_requests_by_this_owner": 0,
+      "original_log": {
+        "state": "pending",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "original_log_request_count": 0,
+      "original_log_endpoint_consumed": false,
+      "retrieval_intent_blob": null
+    },
+    {
+      "lane": "ferry",
+      "job_id": 145346175476,
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "actual_checkout_from_original_log": null,
+      "artifact_names": [
+        "huntersgates-modern-coastal-ferry-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "artifact_acquisition_owner": "root final fixed reader",
+      "artifact_requests_by_this_owner": 0,
+      "original_log": {
+        "state": "pending",
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "original_log_request_count": 0,
+      "original_log_endpoint_consumed": false,
+      "retrieval_intent_blob": null
+    }
+  ],
+  "custody_rule": "At terminal only, preserve job/run metadata and an immutable retrieval intent, mark the original endpoint consumed before the single request, and save the complete decoded structuredContent.content string without trim or normalization, including all U+FEFF bytes, as an independently rehashed Git blob before analysis. A transport or extraction failure spends that endpoint; no retry or alternate endpoint.",
+  "prior_originals": "All previously consumed 7bffa and diagnostic original endpoints remain consumed and are outside this reservation.",
+  "prohibitions": [
+    "No artifact ZIP acquisition by this owner.",
+    "No rerun, cancellation, source/ref mutation or local JVM/native execution.",
+    "No result inferred from earlier source trees."
+  ],
+  "future_review_scope": [
+    "Exact runtime checkout/source and terminal status versus original native pass markers and unchanged strict gates.",
+    "Actual S-site, original bodies and custody; automated-key scope stays explicit.",
+    "Journey actual supported preparation, positive closure and same-door fresh opening; AIR native progression, original deadlines and end-to-end result.",
+    "Actual city/ferry evidence within each original verifier's scope; root will retain and inspect original artifacts separately."
+  ],
+  "metadata_monitoring": "Root centrally monitors. This owner returns while pending and resumes only on follow-up or terminal notice; no long-running exec monitor.",
+  "native_acceptance_granted": false
+}

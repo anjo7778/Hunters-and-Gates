@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "saved_original_analysis_complete",
+  "source_commit": "69f28eadadcbcaa1a00efe3118b73f1858f7c572",
+  "source_tree": "cf1b36a1319b57f14a556840b6c6991f10ab94c9",
+  "run_id": "47405774337",
+  "job_id": "145295798475",
+  "attempt": 1,
+  "native_result": "PASS",
+  "hosted_strict_result": "PASS",
+  "analysis_blob": "92356b29b45bc75db16511a78837aad90326cfad",
+  "literal_excerpts_blob": "ece022363041378f8710f0ddd5ba5475a45f3208",
+  "observation_blob": "79df180d4d5a9296925957f0dabd3e7e07cf0c11",
+  "evidence_map": {
+    "size_bytes": 2880,
+    "sha256": "5a4af5e9fb891829c5a25710a9eff2f0ea23637a4dce0017097e2bbe6ef5fa4b",
+    "git_blob": "051bb06065dbb950af980b3a1d8ad146ac0a7012"
+  },
+  "original_log": "b315cafd5fc080053572093460d0f8746bc9d754",
+  "custody_receipt": "8eaa03f754705764d23374e0995a17a6b069a888",
+  "checks": "Saved original/source byte identities, complete literal ranges and JSON joins verified in V8. No original endpoint request, artifact download, JVM execution or independent strict replay.",
+  "findings": [
+    "Six post-arm native sets and 117 original fixture melee pairs; no observed omissions/errors; first/latest records retained.",
+    "Actual preceding native attack101 changed health/velocity without immediate position change; later set used native primary-null/fallback-success.",
+    "This native run did not reproduce unavailable geometry. The earlier source-specific failure remains unresolved; no correction or final qualification is claimed."
+  ],
+  "root_actions": "Root owns any evidence checkpoint, original artifact custody, refs and later qualification; no source change requested by this analysis."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_current_source_final21_reader_preparation",
+  "source_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "ready": false,
+  "summary": {
+    "fresh_source_api_and_complete_7504_leaf_941_directory_reencoding": true,
+    "canonical50_all_git_leaf_ids_match_unchanged_reviewed_reader": true,
+    "registered_runs": 8,
+    "registered_jobs": 21,
+    "artifact_name_slots": 18,
+    "spec_changes_only": 88,
+    "script_and_workflow_unchanged": true,
+    "terminal_artifact_log_inventory_fields_pending": true,
+    "original_requests": 0,
+    "no_native_or_replay_execution": true
+  },
+  "draft": {
+    "size_bytes": 18210,
+    "sha256": "6a51db1edfd1b534773ec224a7b241c09dcb44b73aa30235ec24d00cd83f5a9e",
+    "git_blob": "b714cbc19d98585f8da5529c114a0c9da3b493f8"
+  },
+  "proof": {
+    "size_bytes": 36441,
+    "sha256": "893867d5c3107243a33d6d372f1e7444c05c96e775d62155a4635a5068a40e95",
+    "git_blob": "177465ef8552991f7b2d42f8527dd9370711a369"
+  },
+  "contract": {
+    "size_bytes": 20188,
+    "sha256": "d7b001c8809c36c2a4dcf1d73d7705e9cee61f4e10058caed2eef44866caafd6",
+    "git_blob": "c30f0b58ff930b7712cea81c9cd7c7ca0fd7976d"
+  },
+  "evidence_map": {
+    "size_bytes": 1189,
+    "sha256": "c225491ebfc6f4680af2ee2992ac25d3ce812032c64dcb4b37ce0811a4c3d40e",
+    "git_blob": "25c0d73b9194acca25ac1d75ce318cf776de858f"
+  },
+  "next_step": "Root fills only after terminal metadata, owner log outcomes, exact new artifact identities and current-source inventory review; then independently reviews helper tree and source-bound spec. No helper exists or is launched by this preparation."
+}

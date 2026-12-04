@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "root_combined_source_full_tree_proof",
+  "plan": "082a90b1e8593341f6a75d280fa0bd527e130404",
+  "candidate": {
+    "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "ordered_parents": [
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ],
+    "branch": "integration/phase6-native-closeout-20261204",
+    "pr": 206
+  },
+  "checks": {
+    "preserved_baseline_leaves": 7497,
+    "replaced": 3,
+    "added": 4,
+    "deleted": 0,
+    "production_paths_changed": 2,
+    "game_test_paths_changed": 5,
+    "canonical_workflows19_unchanged": true,
+    "client_test124_unchanged": true,
+    "all_other_source_resources_validators_and_docs_unchanged": true,
+    "all_actual_recursive_leaf_tuples_verified": true,
+    "all_actual_directory_and_root_hashes_verified": true,
+    "ordered_parent_verified": true,
+    "evidence_branch_old_fixtures_not_transferred": true
+  },
+  "leaf_count": 7504,
+  "directory_count": 941,
+  "actual_commit_and_recursive_tree_read": true,
+  "truncated": false,
+  "method": "Independently reconstruct Git tree objects; compare all7504exact[path,mode,type,sha]leaf tuples,all941directory/root hashes and orderedsoleparent. Exact7-path delta only.",
+  "production_scope": "Existing source2653mainleaves becomes2654 with1replacedmixin+1newhelper; allotherproduction unchanged.",
+  "qualification_pending": true,
+  "native_acceptance_granted": false
+}

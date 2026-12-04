@@ -1,0 +1,1217 @@
+{
+  "schema": 1,
+  "kind": "current_source_final21_reader_pending_spec_derivation",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "input_script": {
+    "size_bytes": 78372,
+    "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+    "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+  },
+  "input_workflow": {
+    "size_bytes": 105040,
+    "sha256": "416ddec2f015f54161b200893e6f87cecc8d534e69ee59971d49b4bb46e55e43",
+    "git_blob": "27ee32e001b31b0b00d448fe63e7cc632be7ce1c"
+  },
+  "input_template_spec": {
+    "size_bytes": 16396,
+    "sha256": "82182a75741cab2940701deb5da37db1f959f09d511f9c0158519bc2ff8e5314",
+    "git_blob": "3bdfbdcd399e3b264ca42b366390713df4040270"
+  },
+  "binding": {
+    "size_bytes": 130304,
+    "sha256": "a73de5be314357457430ec3fe11c6702c3db07885e0f0fa16b39dd56493756ca",
+    "git_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9"
+  },
+  "registry": {
+    "size_bytes": 19842,
+    "sha256": "e45dcd6f92ec444078996f323009d7918d2a27fec2face961e01048f580ef606",
+    "git_blob": "add302ed1819ede5f85766d1ca69187e4eb357ed"
+  },
+  "actual_commit_fields": {
+    "head": {
+      "sha": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+      "parents": [
+        "7bffa218beb0731a061711d7f33fb78bca28f635"
+      ]
+    },
+    "merge": {
+      "sha": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+      "parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    "base": {
+      "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+      "parents": [
+        "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+        "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+      ]
+    }
+  },
+  "fresh_complete_tree": {
+    "root": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "leaf_count": 7504,
+    "directory_count": 941,
+    "truncated": false,
+    "all_directory_hashes_reencoded": true
+  },
+  "canonical50": {
+    "count": 50,
+    "all_expected_blob_ids_matched_actual_tree": true,
+    "fresh_body_downloads": false,
+    "scope": "Exact immutable Git leaf identities, sizes and modes are bound to the freshly read and re-encoded complete tree. This check does not re-download all 50 unchanged file bodies.",
+    "entries": [
+      {
+        "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "cd7df4fbc2b4b39a62b7309a6f7aa0e497811990",
+        "size_bytes": 275960
+      },
+      {
+        "path": "asset-library/modern-infrastructure.json",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "75c643b7df40b615f3bde767f6e37416012a708c",
+        "size_bytes": 51737
+      },
+      {
+        "path": "tools/city_physical_evidence.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34",
+        "size_bytes": 22036
+      },
+      {
+        "path": "tools/city_terrain_evidence.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "d64307545e026ccadd3f8447386feb908b08dc5f",
+        "size_bytes": 16432
+      },
+      {
+        "path": "tools/compatibility.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+        "size_bytes": 7475
+      },
+      {
+        "path": "tools/family_evidence.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "66226773f280865247c120dda8bdcb38a4597a50",
+        "size_bytes": 4892
+      },
+      {
+        "path": "tools/osteoforge_evidence.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "20ba2196b6931670e65df645adf9232bb70dd273",
+        "size_bytes": 15031
+      },
+      {
+        "path": "tools/packlib.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c",
+        "size_bytes": 36561
+      },
+      {
+        "path": "tools/road_topology_evidence.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2",
+        "size_bytes": 16692
+      },
+      {
+        "path": "tools/sans_eye_evidence.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "0b9aab9d68e4367d657715aa98258a7c897e14fc",
+        "size_bytes": 19335
+      },
+      {
+        "path": "tools/sans_menu_evidence.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "45bb3744269127f0517af377707b243361112851",
+        "size_bytes": 18135
+      },
+      {
+        "path": "tools/sans_remote_evidence.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "7ab6fa7310ebcc5f14c842a8d7d654b3fb87316d",
+        "size_bytes": 11810
+      },
+      {
+        "path": "tools/verify_air_timetable.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "40fb6021ba433f97c29dd382cd51f7abc89f46cd",
+        "size_bytes": 14299
+      },
+      {
+        "path": "tools/verify_city_smoke.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+        "size_bytes": 34130
+      },
+      {
+        "path": "tools/verify_city_terrain_audit.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf",
+        "size_bytes": 38694
+      },
+      {
+        "path": "tools/verify_client_smoke.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+        "size_bytes": 154563
+      },
+      {
+        "path": "tools/verify_history_client.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+        "size_bytes": 5336
+      },
+      {
+        "path": "tools/verify_interface_journeys.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed",
+        "size_bytes": 14631
+      },
+      {
+        "path": "tools/verify_modern_costs.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "6b253f5566f5430c1e420af0ce7f981704d30422",
+        "size_bytes": 11744
+      },
+      {
+        "path": "tools/verify_modern_ferry.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+        "size_bytes": 11589
+      },
+      {
+        "path": "tools/verify_modern_journeys.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d",
+        "size_bytes": 42972
+      },
+      {
+        "path": "tools/verify_modern_smoke.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+        "size_bytes": 15951
+      },
+      {
+        "path": "tools/verify_native_clock_pause.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696",
+        "size_bytes": 3981
+      },
+      {
+        "path": "tools/verify_native_gui_text.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "3e85d86a8438e99fbe24b75762243267533d0aa6",
+        "size_bytes": 10828
+      },
+      {
+        "path": "tools/verify_native_timetable.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e",
+        "size_bytes": 14618
+      },
+      {
+        "path": "tools/verify_phase2_appearance.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "824b3582ca784a42cccb338f97566e90632f6764",
+        "size_bytes": 24705
+      },
+      {
+        "path": "tools/verify_phase2_controls.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "16989c92a47464b8a6b01f94e5165014bfe17f46",
+        "size_bytes": 13574
+      },
+      {
+        "path": "tools/verify_phase2_render_budget.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "b94e01141befd499fc5af465eb5d3e657381cdaf",
+        "size_bytes": 7176
+      },
+      {
+        "path": "tools/verify_tournament_enrollment.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631",
+        "size_bytes": 9656
+      },
+      {
+        "path": ".github/workflows/currency-candidate.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+        "size_bytes": 1592
+      },
+      {
+        "path": ".github/workflows/history-rules.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+        "size_bytes": 3293
+      },
+      {
+        "path": ".github/workflows/delivery-smoke.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+        "size_bytes": 6967
+      },
+      {
+        "path": ".github/workflows/compatibility.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374",
+        "size_bytes": 2311
+      },
+      {
+        "path": ".github/workflows/curios-dependency-audit.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+        "size_bytes": 2769
+      },
+      {
+        "path": ".github/workflows/city-client.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+        "size_bytes": 7185
+      },
+      {
+        "path": ".github/workflows/modern-world.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+        "size_bytes": 14277
+      },
+      {
+        "path": ".github/workflows/powers.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+        "size_bytes": 12714
+      },
+      {
+        "path": ".github/workflows/phase6-workshop-preflight.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+        "size_bytes": 17435
+      },
+      {
+        "path": ".github/workflows/phase6-workshop-restart.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "25074473744e00f55d64fafc54136238db8408f6",
+        "size_bytes": 3442
+      },
+      {
+        "path": "tools/compare_city_order_control.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9",
+        "size_bytes": 17165
+      },
+      {
+        "path": "tools/compare_modern_generation_order.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419",
+        "size_bytes": 18892
+      },
+      {
+        "path": ".github/workflows/client.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+        "size_bytes": 4561
+      },
+      {
+        "path": ".github/workflows/wukong-staff-port.yml",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+        "size_bytes": 7715
+      },
+      {
+        "path": "addon/shader-test.lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "d84e38a310878e372e0ea4a1b5555ab507baf0b6",
+        "size_bytes": 2932
+      },
+      {
+        "path": "tools/verify_god_acquisition.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+        "size_bytes": 15558
+      },
+      {
+        "path": "tools/verify_npc_aegis_acquisition.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+        "size_bytes": 24023
+      },
+      {
+        "path": "tools/verify_phase6_workshop_preflight.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "fa833cdff410db72f37397105ffa53f116e2cdb9",
+        "size_bytes": 8088
+      },
+      {
+        "path": "tools/verify_phase6_workshop_windows.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "ff071835fe65d190c18e6490257e317d37f07ed7",
+        "size_bytes": 7392
+      },
+      {
+        "path": "tools/verify_workshop_restart.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+        "size_bytes": 18342
+      },
+      {
+        "path": "tools/verify_wukong_staff_client.py",
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "97dcd7033cb3a204ab54d03a7cf81399a55648a1",
+        "size_bytes": 9674
+      }
+    ]
+  },
+  "workflow_embedding": {
+    "python_byte_exact": true,
+    "template_spec_semantic_exact": true,
+    "workflow_unchanged": true,
+    "script_unchanged": true
+  },
+  "registered_lanes": [
+    {
+      "lane": "core",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134157,
+      "job_id": 145346174984,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "build-and-test",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-test-results-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+        "huntersgates-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "staff",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134157,
+      "job_id": 145346176022,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "native-staff / native-staff-candidate",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "wukong-native-staff-diagnostics"
+      ]
+    },
+    {
+      "lane": "client",
+      "owner": "/root/merge_client_acceptance",
+      "run_id": 47420134157,
+      "job_id": 145346175787,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "client-smoke / rendered-client",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "city",
+      "owner": "/root/merge_client_acceptance",
+      "run_id": 47420134157,
+      "job_id": 145346176074,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / rendered-cities",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-rendered-cities-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "journey",
+      "owner": "/root/merge_client_acceptance",
+      "run_id": 47420134157,
+      "job_id": 145346176085,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-journeys",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-modern-journeys-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "ferry",
+      "owner": "/root/merge_client_acceptance",
+      "run_id": 47420134157,
+      "job_id": 145346175476,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-modern-coastal-ferry-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "city-order-3",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134157,
+      "job_id": 145346175875,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (3)",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "city-order-23",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134157,
+      "job_id": 145346176172,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (23)",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-city-order-23-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "modern-order-24",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134157,
+      "job_id": 145346176091,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (24)",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-modern-order-24-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "modern-order-29",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134157,
+      "job_id": 145346175998,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (29)",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-modern-order-29-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "city-disabled",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134157,
+      "job_id": 145346176099,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / city-disabled-order-control",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-city-disabled-order-control-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "native-modern",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134157,
+      "job_id": 145346175797,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / native-modern",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "preflight-linux",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134195,
+      "job_id": 145346175180,
+      "attempt": 1,
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job_name": "exact-workshop-preflight",
+      "source_role": "head",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "phase6-workshop-diagnostic-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "lane": "preflight-windows",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134195,
+      "job_id": 145346175975,
+      "attempt": 1,
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job_name": "windows-workshop-qualification",
+      "source_role": "head",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "lane": "restart-linux",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134137,
+      "job_id": 145346174685,
+      "attempt": 1,
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job_name": "native-process-restart (ubuntu-latest, Linux)",
+      "source_role": "head",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "phase6-workshop-restart-Linux-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "lane": "restart-windows",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134137,
+      "job_id": 145346175217,
+      "attempt": 1,
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job_name": "native-process-restart (windows-latest, Windows)",
+      "source_role": "head",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "phase6-workshop-restart-Windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "lane": "compatibility",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134127,
+      "job_id": 145346174888,
+      "attempt": 1,
+      "workflow": ".github/workflows/compatibility.yml",
+      "job_name": "compatibility",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "neoforge-1.21.1-results-47420134127"
+      ]
+    },
+    {
+      "lane": "currency",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134106,
+      "job_id": 145346173527,
+      "attempt": 1,
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "job_name": "currency-trial",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": []
+    },
+    {
+      "lane": "history",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134186,
+      "job_id": 145346174982,
+      "attempt": 1,
+      "workflow": ".github/workflows/history-rules.yml",
+      "job_name": "history-rules",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": []
+    },
+    {
+      "lane": "delivery",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134180,
+      "job_id": 145346175042,
+      "attempt": 1,
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "job_name": "upgrade",
+      "source_role": "head_and_base",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "expected_artifact_names": []
+    },
+    {
+      "lane": "curios",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134134,
+      "job_id": 145346173443,
+      "attempt": 1,
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "job_name": "audit",
+      "source_role": "no_checkout",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": null,
+      "expected_base": null,
+      "expected_artifact_names": []
+    }
+  ],
+  "role_counts": {
+    "merge": 15,
+    "head": 4,
+    "head_and_base": 1,
+    "no_checkout": 1
+  },
+  "changes": [
+    {
+      "path": "/source/head/commit",
+      "before": null,
+      "after": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    },
+    {
+      "path": "/source/head/tree",
+      "before": null,
+      "after": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+    },
+    {
+      "path": "/source/merge/commit",
+      "before": null,
+      "after": "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/source/merge/tree",
+      "before": null,
+      "after": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+    },
+    {
+      "path": "/source/base/commit",
+      "before": null,
+      "after": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+    },
+    {
+      "path": "/source/base/tree",
+      "before": null,
+      "after": "6c37101c5bfc0e960ba60a69738298e091f5aa47"
+    },
+    {
+      "path": "/lanes/0/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/0/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/0/job_id",
+      "before": null,
+      "after": 145346174984
+    },
+    {
+      "path": "/lanes/0/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-test-results-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/0/artifacts/1/name",
+      "before": null,
+      "after": "huntersgates-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/1/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/1/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/1/job_id",
+      "before": null,
+      "after": 145346176022
+    },
+    {
+      "path": "/lanes/1/artifacts/0/name",
+      "before": null,
+      "after": "wukong-native-staff-diagnostics"
+    },
+    {
+      "path": "/lanes/2/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/2/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/2/job_id",
+      "before": null,
+      "after": 145346175787
+    },
+    {
+      "path": "/lanes/2/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/3/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/3/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/3/job_id",
+      "before": null,
+      "after": 145346176074
+    },
+    {
+      "path": "/lanes/3/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-rendered-cities-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/4/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/4/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/4/job_id",
+      "before": null,
+      "after": 145346176085
+    },
+    {
+      "path": "/lanes/4/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-modern-journeys-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/5/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/5/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/5/job_id",
+      "before": null,
+      "after": 145346175476
+    },
+    {
+      "path": "/lanes/5/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-modern-coastal-ferry-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/6/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/6/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/6/job_id",
+      "before": null,
+      "after": 145346175875
+    },
+    {
+      "path": "/lanes/6/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/7/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/7/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/7/job_id",
+      "before": null,
+      "after": 145346176172
+    },
+    {
+      "path": "/lanes/7/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-city-order-23-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/8/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/8/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/8/job_id",
+      "before": null,
+      "after": 145346176091
+    },
+    {
+      "path": "/lanes/8/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-modern-order-24-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/9/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/9/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/9/job_id",
+      "before": null,
+      "after": 145346175998
+    },
+    {
+      "path": "/lanes/9/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-modern-order-29-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/10/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/10/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/10/job_id",
+      "before": null,
+      "after": 145346176099
+    },
+    {
+      "path": "/lanes/10/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-city-disabled-order-control-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/11/run_id",
+      "before": null,
+      "after": 47420134157
+    },
+    {
+      "path": "/lanes/11/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/11/job_id",
+      "before": null,
+      "after": 145346175797
+    },
+    {
+      "path": "/lanes/11/artifacts/0/name",
+      "before": null,
+      "after": "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    },
+    {
+      "path": "/lanes/12/run_id",
+      "before": null,
+      "after": 47420134195
+    },
+    {
+      "path": "/lanes/12/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/12/job_id",
+      "before": null,
+      "after": 145346175180
+    },
+    {
+      "path": "/lanes/12/artifacts/0/name",
+      "before": null,
+      "after": "phase6-workshop-diagnostic-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    },
+    {
+      "path": "/lanes/13/run_id",
+      "before": null,
+      "after": 47420134195
+    },
+    {
+      "path": "/lanes/13/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/13/job_id",
+      "before": null,
+      "after": 145346175975
+    },
+    {
+      "path": "/lanes/13/artifacts/0/name",
+      "before": null,
+      "after": "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    },
+    {
+      "path": "/lanes/14/run_id",
+      "before": null,
+      "after": 47420134137
+    },
+    {
+      "path": "/lanes/14/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/14/job_id",
+      "before": null,
+      "after": 145346174685
+    },
+    {
+      "path": "/lanes/14/artifacts/0/name",
+      "before": null,
+      "after": "phase6-workshop-restart-Linux-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    },
+    {
+      "path": "/lanes/15/run_id",
+      "before": null,
+      "after": 47420134137
+    },
+    {
+      "path": "/lanes/15/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/15/job_id",
+      "before": null,
+      "after": 145346175217
+    },
+    {
+      "path": "/lanes/15/artifacts/0/name",
+      "before": null,
+      "after": "phase6-workshop-restart-Windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    },
+    {
+      "path": "/lanes/16/run_id",
+      "before": null,
+      "after": 47420134127
+    },
+    {
+      "path": "/lanes/16/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/16/job_id",
+      "before": null,
+      "after": 145346174888
+    },
+    {
+      "path": "/lanes/16/artifacts/0/name",
+      "before": null,
+      "after": "neoforge-1.21.1-results-47420134127"
+    },
+    {
+      "path": "/lanes/17/run_id",
+      "before": null,
+      "after": 47420134106
+    },
+    {
+      "path": "/lanes/17/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/17/job_id",
+      "before": null,
+      "after": 145346173527
+    },
+    {
+      "path": "/lanes/18/run_id",
+      "before": null,
+      "after": 47420134186
+    },
+    {
+      "path": "/lanes/18/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/18/job_id",
+      "before": null,
+      "after": 145346174982
+    },
+    {
+      "path": "/lanes/19/run_id",
+      "before": null,
+      "after": 47420134180
+    },
+    {
+      "path": "/lanes/19/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/19/job_id",
+      "before": null,
+      "after": 145346175042
+    },
+    {
+      "path": "/lanes/20/run_id",
+      "before": null,
+      "after": 47420134134
+    },
+    {
+      "path": "/lanes/20/run_attempt",
+      "before": null,
+      "after": 1
+    },
+    {
+      "path": "/lanes/20/job_id",
+      "before": null,
+      "after": 145346173443
+    },
+    {
+      "path": "/scope",
+      "before": "UNLAUNCHED future-original inspection only. All actual sources/run/job/artifact/log identities are unset. The frozen job and verifier definitions are baseline source contracts, not future acceptance. No original full Actions log download, native execution or recollection.",
+      "after": "UNLAUNCHED ready=false draft for the registered 0dba PR qualification. Exact head, merge, base, 8 run IDs, 21 job IDs and 18 expected artifact names are bound; all terminal conclusions, artifact existence/IDs/sizes/digests, original-log states/identities/receipts and case-inventory review remain null and pending. No original endpoint request, replay, native execution, collection or acceptance is implied. This draft must never be rebound to the previously consumed 7bffa originals."
+    }
+  ],
+  "changed_paths_only_source_ids_lane_ids_expected_names_and_scope": true,
+  "all_schema_keys_preserved": true,
+  "ready": false,
+  "unknown_terminal_artifact_log_inventory_fields_remain_null": true,
+  "all_archive_bounds_export_limits_png_selectors_unchanged": true,
+  "original_endpoint_requests": 0,
+  "replay_or_native_execution": false,
+  "output_pending_spec": {
+    "size_bytes": 18210,
+    "sha256": "6a51db1edfd1b534773ec224a7b241c09dcb44b73aa30235ec24d00cd83f5a9e",
+    "git_blob": "b714cbc19d98585f8da5529c114a0c9da3b493f8"
+  }
+}

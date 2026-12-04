@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "evidence_only_additive_map",
+  "prefix": "docs/evidence/phase6-final21-0dba-reader-preparation/",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-final21-0dba-reader-preparation/ready-false-actual-source-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+      "bytes": 18210,
+      "sha256": "6a51db1edfd1b534773ec224a7b241c09dcb44b73aa30235ec24d00cd83f5a9e"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-0dba-reader-preparation/source-and-template-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "177465ef8552991f7b2d42f8527dd9370711a369",
+      "bytes": 36441,
+      "sha256": "893867d5c3107243a33d6d372f1e7444c05c96e775d62155a4635a5068a40e95"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-0dba-reader-preparation/root-fill-readiness-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c30f0b58ff930b7712cea81c9cd7c7ca0fd7976d",
+      "bytes": 20188,
+      "sha256": "d7b001c8809c36c2a4dcf1d73d7705e9cee61f4e10058caed2eef44866caafd6"
+    }
+  ],
+  "total_bytes": 74839,
+  "no_source_or_workflow_elements": true
+}

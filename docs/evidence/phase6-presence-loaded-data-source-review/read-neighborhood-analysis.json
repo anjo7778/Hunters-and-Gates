@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "kind": "actual_pinned_ambient_spawn_world_read_neighborhood",
+  "status": "EXACT_SOURCE_GAP_ESTABLISHED; root authorized separate narrow guard candidate, not implemented by this analysis",
+  "inputs": {
+    "inspection": {
+      "size_bytes": 5987,
+      "sha256": "a2bd5e970d005b9a4a39c46ec75a777987cb51b710a6086b1f731dee7c3f7375",
+      "git_blob": "9fae4a4d8157aff8070e1b18eee4808990f07035"
+    },
+    "reversible_view": {
+      "size_bytes": 471432,
+      "sha256": "4e74c908e412f028488208d122542cdac8b40cb4b6771977d9bf0bdc4f1a3e84",
+      "git_blob": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659"
+    },
+    "original_class": {
+      "bytes": 45900,
+      "sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2",
+      "git_blob": "4b98896465f475c6f25bb98e9acf8e04666c3c87"
+    },
+    "raw_javap": {
+      "bytes": 471375,
+      "sha256": "a97225e0f01bf20c967228ee9be80b32d8d5565a3b88eaca660d90561dcc5d70",
+      "git_blob": "cd23de369dc6a604267d15bf6561efe67361cd55"
+    },
+    "selected_methods": {
+      "size_bytes": 10810,
+      "sha256": "2b60a5f253e0a8c349482eebc74646926385a14fa7da9888e1d9e8dd0c5370b7",
+      "git_blob": "91d05b809f617af1396ebef5cdf536a4153921bc"
+    },
+    "api_option_receipt": "d9f21dbc1636064bdcc331091bf08be1c1becc3f",
+    "actual_failure_analysis": "d2e9bcdec53dae786d2590633b232b4e516e3c52",
+    "actual_stack_excerpts": "e62f67ffae79cdf993251d76dfb666e8a1353cba"
+  },
+  "native_pin": {
+    "name": "SLR | Solo Leveling: Hunter Society",
+    "projectID": 1686831,
+    "fileID": 9083180,
+    "filename": "SLHS-1.0.11.jar",
+    "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar",
+    "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "size": 2664252,
+    "side": "both",
+    "source": "https://www.curseforge.com/minecraft/mc-mods/slr-solo-leveling-hunter-society",
+    "scope": "Complete exact original class and raw javap recovered by root's single static helper; this agent rehashed the complete reversible view and inspection. No target native execution."
+  },
+  "finder": {
+    "view_lines": [
+      6765,
+      6892
+    ],
+    "descriptor": "(Lnet/minecraft/server/level/ServerLevel;IILjava/util/Random;I)Lnet/minecraft/core/BlockPos;",
+    "visibility": "private static",
+    "attempts": "max(20,min(72,3*searchRadius))",
+    "candidate_order": "Attempt0 is preferredX/preferredZ with no candidate RNG. Every later attempt calls nextDouble twice: angle2πu then radius1+v*max(1,searchRadius), followed by rounded cos/sin offsets.",
+    "first_world_read": {
+      "offset": 110,
+      "owner": "net/minecraft/server/level/ServerLevel",
+      "method": "getHeight",
+      "descriptor": "(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I",
+      "heightmap": "MOTION_BLOCKING_NO_LEAVES",
+      "source_line": 915
+    },
+    "sequence": "Read native height; construct feet BlockPos(x,y,z); call original isDryHunterSpawn at133; return actualfeet only ontrue; otherwise increment attempt. Exhaustion returnsnull at148.",
+    "readiness": "There is no loaded/FULL/hasChunk check in the complete method before the height read or subsequent dry predicate.",
+    "local_capture": {
+      "at_invoke_offset": 110,
+      "candidate_x_slot": 7,
+      "candidate_z_slot": 8,
+      "evidence": "Both are int locals at the merge frame at bytecode102. LocalVariableTable identifies x slot7 and z slot8 covering the call; y slot9 is only assigned after the call at113. The actual receiver is ServerLevel and method occurs exactly once in this body."
+    },
+    "limited_correction_site": "A cancellable check at the sole actual getHeight invocation can inspect the selected candidate before world height/fluid access. Returning the original method's null result avoids fabricating any height and preserves all existing available-candidate native code.",
+    "semantic_limit": "If canceled there, no remaining candidates in that invocation are tried. Candidate RNG already consumed before this point is not undone; only that exact prefix is preserved. This is a conservative use of the existing nullable failure contract, not equivalence for all unloaded-candidate outcomes."
+  },
+  "dry_predicate": {
+    "view_lines": [
+      6893,
+      6987
+    ],
+    "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z",
+    "visibility": "private static",
+    "null_contract": "Original null level or null feet returnsfalse before any world read.",
+    "direct_positions": "feet(x,y,z), head=feet.above(), ground=feet.below(); all direct accesses share the same chunk X/Z.",
+    "ordered_reads": [
+      {
+        "offset": 22,
+        "source_line": 928,
+        "operation": "getFluidState(feet).isEmpty",
+        "failure": "false returnsfalse; later operands short-circuit"
+      },
+      {
+        "offset": 33,
+        "source_line": 929,
+        "operation": "getFluidState(head).isEmpty",
+        "failure": "false returnsfalse"
+      },
+      {
+        "offset": 44,
+        "source_line": 930,
+        "operation": "getFluidState(ground).isEmpty",
+        "failure": "false returnsfalse"
+      },
+      {
+        "offset": 57,
+        "source_line": 933,
+        "operation": "getBlockState(ground).isAir",
+        "failure": "true returnsfalse"
+      },
+      {
+        "offset": 68,
+        "source_line": 934,
+        "operation": "second getBlockState(ground), getCollisionShape(originalLevel,ground).isEmpty",
+        "failure": "true returnsfalse"
+      },
+      {
+        "offset": 86,
+        "source_line": 935,
+        "operation": "getBlockState(feet), getCollisionShape(originalLevel,feet).isEmpty",
+        "failure": "false returnsfalse"
+      },
+      {
+        "offset": 104,
+        "source_line": 936,
+        "operation": "getBlockState(head), getCollisionShape(originalLevel,head).isEmpty",
+        "failure": "original finalboolean returned"
+      }
+    ],
+    "readiness": "No loaded/FULL check appears after original null guards.",
+    "observed_join": "Actual AIR watchdog source line928 is precisely the first feet fluid call@22, reached from finder source line917, with a synchronous getChunk/managedBlock below it.",
+    "limited_correction_site": "An unavailable-data false result before these reads follows the original negative boolean contract. Available inputs must execute every original read and short-circuit/collision result unchanged."
+  },
+  "external_read_limit": "The original collision-shape calls receive the original ServerLevel. Block-specific implementations can inspect neighbors; their complete read footprint is not established by this manager class. A candidate-column FULL guard protects the exact direct world accesses, and must not be advertised as a universal nonloading guarantee for arbitrary third-party collision-shape behavior. No new halo size, collision getter substitute or synthetic air/fluid state is justified here.",
+  "caller_scope": "Native peer separately reviewed the complete assignAmbientGroup/maintainAmbientPresence/tick/spawnAtAnchor callsites and original null fallbacks. This receipt's independent detailed scope is the two exact methods, their locals/descriptors, direct read neighborhood and observed stack join; it does not duplicate or expand that custody/RNG review.",
+  "root_decision": "Root approved authoring two guards only by native agent: finder pre-height current-candidate unavailable→existingnull; direct isDry unavailable→false; one passive existing completed-FULL lookup. No loop copy, native clock, ticket, async request, fake height, actor write, new neighborhood or timeout change.",
+  "actions": {
+    "new_original_requests": 0,
+    "new_jar_requests": 0,
+    "native_execution": 0,
+    "source_changes_by_this_review": 0,
+    "ref_changes": 0
+  }
+}

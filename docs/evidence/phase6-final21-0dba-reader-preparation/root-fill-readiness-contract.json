@@ -1,0 +1,483 @@
+{
+  "schema": 1,
+  "kind": "current_0dba_final21_reader_fill_and_readiness_contract",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "prepared_only": true,
+  "ready": false,
+  "pending_spec": {
+    "size_bytes": 18210,
+    "sha256": "6a51db1edfd1b534773ec224a7b241c09dcb44b73aa30235ec24d00cd83f5a9e",
+    "git_blob": "b714cbc19d98585f8da5529c114a0c9da3b493f8"
+  },
+  "unchanged_reader_script": {
+    "size_bytes": 78372,
+    "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39",
+    "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123"
+  },
+  "unchanged_reader_workflow": {
+    "size_bytes": 105040,
+    "sha256": "416ddec2f015f54161b200893e6f87cecc8d534e69ee59971d49b4bb46e55e43",
+    "git_blob": "27ee32e001b31b0b00d448fe63e7cc632be7ce1c"
+  },
+  "original_unfilled_spec": {
+    "size_bytes": 16396,
+    "sha256": "82182a75741cab2940701deb5da37db1f959f09d511f9c0158519bc2ff8e5314",
+    "git_blob": "3bdfbdcd399e3b264ca42b366390713df4040270"
+  },
+  "source": {
+    "head": {
+      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+    },
+    "merge": {
+      "commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+    },
+    "base": {
+      "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47"
+    }
+  },
+  "ordered_merge_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "required_reader_sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "required_helper_branch": "diagnostic/phase6-final21-evidence-reader-20261204",
+  "source_binding_blob": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "registration_blob": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "current_status_scope": "Root reported all 21 lanes queued at 2026-12-04 20:41:33 UTC. The draft uses immutable registration identities and makes no later status claim.",
+  "filled_fields": {
+    "source_commit_and_tree_fields": 6,
+    "lane_run_attempt_and_job_fields": 63,
+    "expected_artifact_names": 18,
+    "scope_description": 1,
+    "expected_names_do_not_claim_presence": true
+  },
+  "pending_fields": {
+    "ready": "Must remain false until root has reviewed the final complete spec and helper tree.",
+    "case_inventory_review_blob": "null: a current-source review must bind the unchanged native XML record expectations; no earlier inventory is silently promoted.",
+    "lane_job_conclusion": "All 21 are null; fill only exact completed original job conclusions after authoritative metadata.",
+    "artifact_state": "All 18 slots are null; choose present or absent only from a complete exact original-run listing/metadata. A successful carrier cannot omit a required artifact.",
+    "artifact_identity": "Every original artifact id, bytes and sha256 remains null. Fill only the fixed original artifact, not the reader custody copy, and bind workflow_run.head_sha to event head0dba.",
+    "original_log": "All 21 states and identity/receipt fields remain null. Each exclusive owner must supply the once-only outcome. Four log-only lanes require present or retrieval_failed; never infer success from missing bytes.",
+    "future_helper": "No helper commit/tree, ref, run or launch exists for this draft; root must verify sole-parent0dba, unchanged embedded reader bytes, exact final spec and absent branch before any launch."
+  },
+  "source_roles": {
+    "merge": 15,
+    "head": 4,
+    "head_and_base": 1,
+    "no_checkout": 1
+  },
+  "registered_lanes": [
+    {
+      "lane": "core",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134157,
+      "job_id": 145346174984,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "build-and-test",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-test-results-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+        "huntersgates-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "staff",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134157,
+      "job_id": 145346176022,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "native-staff / native-staff-candidate",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "wukong-native-staff-diagnostics"
+      ]
+    },
+    {
+      "lane": "client",
+      "owner": "/root/merge_client_acceptance",
+      "run_id": 47420134157,
+      "job_id": 145346175787,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "client-smoke / rendered-client",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "city",
+      "owner": "/root/merge_client_acceptance",
+      "run_id": 47420134157,
+      "job_id": 145346176074,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / rendered-cities",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-rendered-cities-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "journey",
+      "owner": "/root/merge_client_acceptance",
+      "run_id": 47420134157,
+      "job_id": 145346176085,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-journeys",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-modern-journeys-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "ferry",
+      "owner": "/root/merge_client_acceptance",
+      "run_id": 47420134157,
+      "job_id": 145346175476,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-modern-coastal-ferry-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "city-order-3",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134157,
+      "job_id": 145346175875,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (3)",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "city-order-23",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134157,
+      "job_id": 145346176172,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / independent-city-orders (23)",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-city-order-23-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "modern-order-24",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134157,
+      "job_id": 145346176091,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (24)",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-modern-order-24-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "modern-order-29",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134157,
+      "job_id": 145346175998,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / independent-modern-orders (29)",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-modern-order-29-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "city-disabled",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134157,
+      "job_id": 145346176099,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / city-disabled-order-control",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-city-disabled-order-control-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "native-modern",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134157,
+      "job_id": 145346175797,
+      "attempt": 1,
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / native-modern",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "lane": "preflight-linux",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134195,
+      "job_id": 145346175180,
+      "attempt": 1,
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job_name": "exact-workshop-preflight",
+      "source_role": "head",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "phase6-workshop-diagnostic-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "lane": "preflight-windows",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134195,
+      "job_id": 145346175975,
+      "attempt": 1,
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job_name": "windows-workshop-qualification",
+      "source_role": "head",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "lane": "restart-linux",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134137,
+      "job_id": 145346174685,
+      "attempt": 1,
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job_name": "native-process-restart (ubuntu-latest, Linux)",
+      "source_role": "head",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "phase6-workshop-restart-Linux-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "lane": "restart-windows",
+      "owner": "/root/merge_native_systems",
+      "run_id": 47420134137,
+      "job_id": 145346175217,
+      "attempt": 1,
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "job_name": "native-process-restart (windows-latest, Windows)",
+      "source_role": "head",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "phase6-workshop-restart-Windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "lane": "compatibility",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134127,
+      "job_id": 145346174888,
+      "attempt": 1,
+      "workflow": ".github/workflows/compatibility.yml",
+      "job_name": "compatibility",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": [
+        "neoforge-1.21.1-results-47420134127"
+      ]
+    },
+    {
+      "lane": "currency",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134106,
+      "job_id": 145346173527,
+      "attempt": 1,
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "job_name": "currency-trial",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": []
+    },
+    {
+      "lane": "history",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134186,
+      "job_id": 145346174982,
+      "attempt": 1,
+      "workflow": ".github/workflows/history-rules.yml",
+      "job_name": "history-rules",
+      "source_role": "merge",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "expected_artifact_names": []
+    },
+    {
+      "lane": "delivery",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134180,
+      "job_id": 145346175042,
+      "attempt": 1,
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "job_name": "upgrade",
+      "source_role": "head_and_base",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "expected_artifact_names": []
+    },
+    {
+      "lane": "curios",
+      "owner": "/root/phase6_ci_audit",
+      "run_id": 47420134134,
+      "job_id": 145346173443,
+      "attempt": 1,
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "job_name": "audit",
+      "source_role": "no_checkout",
+      "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_checkout_source": null,
+      "expected_base": null,
+      "expected_artifact_names": []
+    }
+  ],
+  "original_log_contract": {
+    "present": {
+      "required": [
+        "state=present",
+        "git_blob",
+        "bytes>0 and <=16777216",
+        "sha256",
+        "retrieval_receipt_blob"
+      ],
+      "must_preserve": "Exact decoded UTF-8, including all leading/interior BOMs. A saved Git readback is not a new Actions endpoint request."
+    },
+    "retrieval_failed": {
+      "required": [
+        "state=retrieval_failed",
+        "retrieval_receipt_blob"
+      ],
+      "scope": "An already-consumed failed endpoint is final. No retry or alternate request. Missing bytes stay unknown."
+    },
+    "not_requested": {
+      "allowed_only": "Artifact-producing lanes when the original owner explicitly has not requested the full log; not a substitute for any already-consumed outcome.",
+      "forbidden_for": [
+        "currency",
+        "history",
+        "delivery",
+        "curios"
+      ]
+    }
+  },
+  "artifact_contract": {
+    "slots": 18,
+    "artifact_producing_lanes": 17,
+    "log_only_lanes": 4,
+    "original_zip_gets": "One fixed request per reviewed present original slot, owned by root's reader only. No agent ZIP request.",
+    "separate_core_slots": [
+      "evidence",
+      "candidate-package"
+    ],
+    "candidate_package_scope": "A source qualification package is not proof of public alpha2 bytes or release activation.",
+    "bounds_unchanged": true,
+    "actual_fixed_size_must_fit_existing_slot_bound": true,
+    "aggregate_zip_bytes_max": 2147483648,
+    "full_zip_custody": "Existing always-upload 90-day path retains complete originals, including restart world files, independently of portable omissions.",
+    "post_read_integrity": "All-member original CRC/size/SHA/Git identities and post-replay rehash remain the reviewed reader's responsibility.",
+    "excluded_consumed_originals": {
+      "source_head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+      "source_merge": "a4ddbb22b94804cec30a58550c6896834d661e34",
+      "known_consumed_artifact_ids": [
+        15863950227,
+        15872616582
+      ],
+      "additional_boundary": "Never fill this reader with any earlier diagnostic/archive source, including consumed9e journey originals. Exact new run/head bindings are mandatory."
+    }
+  },
+  "unchanged_processing_limits": {
+    "portable_payload_bytes": 4194304,
+    "portable_png_total_bytes": 2097152,
+    "portable_png_member_bytes": 4000000,
+    "original_logs_max_bytes": 16777216,
+    "selected_text_member_bytes": 33554432,
+    "replay_seconds_per_lane": 300
+  },
+  "unchanged_replay_boundaries": {
+    "exact_checkout": "Both head0dba and merged285 are clean and canonical50-matched before/after; base86b has immutable API identity only.",
+    "recollecting_clis": "Client and city use their unchanged verify APIs; do not substitute their recollecting main CLIs.",
+    "acquisition": "Preserve all native-data originals and compare exact-source manifests; artifact-only compiled-byte verification remains false, distinct from hosted true.",
+    "restart": "Retain all six original raw world cuts; JSON limits do not truncate native digest files.",
+    "modern_order": "Require returned comparison status=passed, preserve original comparison serialization.",
+    "city_disabled": "Expected diagnostic_completed and city_audit_acceptance=false remain diagnostic scope.",
+    "manual_png": "Exact fixed screenshots[stem]/filename/hash binding only; optional portable candidates and omissions never establish manual visual acceptance.",
+    "acceptance": "Inspection completion never grants native qualification, release or operation acceptance; actual original failures/skips remain separate."
+  },
+  "execution_gate_sequence": [
+    "Obtain all eight terminal original run/attempt records and all 21 exact terminal job records.",
+    "Obtain exclusive owners' complete once-only original-log outcome maps; preserve any retrieval_failed state.",
+    "Obtain exact original artifact metadata or complete verified absence for each of 18 canonical slots, without downloading.",
+    "Resolve the current-source case-inventory review and verify every fixed identity/bound; keep old-source originals excluded.",
+    "Root creates and independently reviews the helper's exact sole-parent0dba tree and filled spec; only then may root set ready=true and launch the reviewed reader."
+  ],
+  "no_changes_to_reader_or_parser": true,
+  "no_refs_or_original_endpoints_or_runtime_used": true
+}

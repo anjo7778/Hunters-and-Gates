@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "kind": "actual_core_target_observer_outcome_evidence_map",
+  "source_commit": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+  "source_tree": "24cee2b0fb63d25cf418a615b953276cc30f6423",
+  "run": 47396223775,
+  "job": 145262329976,
+  "attempt": 1,
+  "count": 8,
+  "total_bytes": 525675,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e496b913e255de4a81e10a21309cb692872f67f",
+      "bytes": 377267,
+      "sha256": "c6003ab79545ceff2d8a8c29b091bd620699622aae87069cc2107dbbc2891104"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9221c2b537365047cd1cc002b0e0040e5a394499",
+      "bytes": 20015,
+      "sha256": "25f0be882ae9db11b6a498466f98e16fbe06fe245d01c5aa3cc526435dcdb2c3"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dab4d0c062f2531bb03be1785fc44cf83c72ec4c",
+      "bytes": 2243,
+      "sha256": "62fac09b5cffcfa2ca799305120bf4d3a2c09fbbf4f5575d6245d3f4638cca25"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/literal-observer-and-strict-receipts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5635457f04c6ba9020e7186486dd452c5a908d7a",
+      "bytes": 45681,
+      "sha256": "cdd9d77de51cdc16288dcf18630e92ce5e803c2a03f6217b752902a9428e2a6d"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/literal-command-and-outcome-context.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61d2a91d11abaab6166acc22617667b75f79a9c8",
+      "bytes": 38062,
+      "sha256": "430affd0cbd5e2a5c80b7b632372698b10b272dcafb12fa485ce1f10ec703eb3"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/source-semantics-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f67503780bbe97e2542870238afaabcaca82b27",
+      "bytes": 27734,
+      "sha256": "81008358c16b86a6a1c47119b659d1bc2279d1accaa51d673f4d5318d2bf5a1f"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6574f925d7cb0e5b84708d0c528447831e03a834",
+      "bytes": 11083,
+      "sha256": "0fa35fbbcc6039a92dcc17dbd1434a703d9471e1f97308c58b5ac0ff9604a11a"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d017a0b1f9403708d5379d843824d72f803578b9",
+      "bytes": 3590,
+      "sha256": "789bbbf081acbe572a18c3c79b1f20d950a76f27de9c0a128afa120d9d4822e6"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/original-job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e496b913e255de4a81e10a21309cb692872f67f"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9221c2b537365047cd1cc002b0e0040e5a394499"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dab4d0c062f2531bb03be1785fc44cf83c72ec4c"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/literal-observer-and-strict-receipts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5635457f04c6ba9020e7186486dd452c5a908d7a"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/literal-command-and-outcome-context.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61d2a91d11abaab6166acc22617667b75f79a9c8"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/source-semantics-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f67503780bbe97e2542870238afaabcaca82b27"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6574f925d7cb0e5b84708d0c528447831e03a834"
+    },
+    {
+      "path": "docs/evidence/phase6-core-target-ef1936-outcome/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d017a0b1f9403708d5379d843824d72f803578b9"
+    }
+  ],
+  "scope": "Actual saved full-log analysis and literal receipt preservation. Original log was acquired once by root; this reviewer read only its immutable Git copy. Original artifact untouched; old7b failure unresolved; no final-source qualification granted."
+}

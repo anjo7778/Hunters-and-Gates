@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "candidate_local_completed_full_presence_guards",
+  "source_commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "source_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+      "baseline_git_blob": "5a8229078b7d3b19777d480a48b9f443fed452b7",
+      "size_bytes": 4610,
+      "sha256": "12a681a91c7b8675eebc7bc66a99dcbfedec82508676147a45915d9e9365c61b",
+      "git_blob": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java",
+      "baseline_git_blob": null,
+      "size_bytes": 1015,
+      "sha256": "645134658fa6269122730f4d744918d9a1a3012a1225a89861da5db064dac2bf",
+      "git_blob": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+    }
+  ],
+  "patch": {
+    "size_bytes": 4541,
+    "sha256": "b70127ae9de248a34ceeb51c6c5d7151619d0100c7a29f90ea91711220c494e1",
+    "git_blob": "39118cc28f85464ec8b8b992924ef0ac8fa399ac"
+  },
+  "native_manager": {
+    "original_class": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+    "raw_javap": "cd23de369dc6a604267d15bf6561efe67361cd55",
+    "reversible_ascii_view": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659",
+    "recovery_receipt": "9fae4a4d8157aff8070e1b18eee4808990f07035"
+  },
+  "unchanged_optional_registration": {
+    "config": "cc1db6484d56261d12986aec0a2aea3ec8618dbd",
+    "mods_toml": "f1a9864cf016f5f993489650b264122f7000a594"
+  },
+  "scope": "Two guards only; first unavailable evaluated candidate defers that finder invocation via native null. Consumed RNG prefix is preserved, not unvisited/future draws. No native acceptance or full-flight repair result."
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "phase6_pr206_combined_body_readback",
+  "intent": "3d35da9fe735ba7b4e3267b03646984ce6d09edf",
+  "body": {
+    "size_bytes": 14149,
+    "sha256": "439e0d5ca4b13f6b22ab500e4f874868bc3e9f85653eb298a1ea4d220132a479",
+    "git_blob": "b78e6d0a2e1ccae934e59fafcc33d9bb51753938"
+  },
+  "exact_full_body_readback": true,
+  "preserved_historical_suffix_characters": 6179,
+  "history_unchanged": true,
+  "actual_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "actual_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_ref_unchanged_by_body_update": true,
+  "native_acceptance_granted": false
+}

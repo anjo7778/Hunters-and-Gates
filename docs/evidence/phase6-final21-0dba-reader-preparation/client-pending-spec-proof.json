@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "kind": "independent_ready_false_final21_spec_delta_proof",
+  "baseline": "3bdfbdcd399e3b264ca42b366390713df4040270",
+  "draft": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+  "binding": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "registry": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "source": {
+    "head": {
+      "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+    },
+    "merge": {
+      "commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae"
+    },
+    "base": {
+      "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47"
+    }
+  },
+  "ordered_merge_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "counts": {
+    "changed_scalar_paths": 88,
+    "source": 6,
+    "lane_binding": 63,
+    "expected_artifact_name": 18,
+    "scope": 1,
+    "lanes": 21,
+    "runs": 8,
+    "artifact_name_slots": 18,
+    "fields_explicitly_null": 199,
+    "canonical_source_leaves_checked": 50
+  },
+  "source_roles": {
+    "merge": 15,
+    "head": 4,
+    "head_and_base": 1,
+    "no_checkout": 1
+  },
+  "checks": {
+    "all_declared_changes_exact": true,
+    "all_schema_keys_and_order_unchanged": true,
+    "full_byte_reverse_to_original_template": true,
+    "reversed_git_blob": "3bdfbdcd399e3b264ca42b366390713df4040270",
+    "all_run_job_attempts_match_exact_registry_and_event_head": true,
+    "expected_artifact_names_match_registry": true,
+    "names_do_not_establish_existence": true,
+    "ready_false": true,
+    "all_terminal_log_artifact_and_case_inventory_unknowns_null": true,
+    "all_limits_archive_bounds_roles_and_PNG_selectors_unchanged": true,
+    "all50_canonical_tuples_and_sizes_match_previously_reencoded_actual_combined_tree": true,
+    "unchanged_reader_script_and_workflow_refs": true,
+    "fill_contract_ready_false_and_roles_consistent": true
+  },
+  "registered_lanes": [
+    {
+      "key": "core",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346174984,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-test-results-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+        "huntersgates-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "staff",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346176022,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "wukong-native-staff-diagnostics"
+      ]
+    },
+    {
+      "key": "client",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346175787,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "city",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346176074,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-rendered-cities-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "journey",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346176085,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-journeys-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "ferry",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346175476,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-coastal-ferry-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "city-order-3",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346175875,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "city-order-23",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346176172,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-city-order-23-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "modern-order-24",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346176091,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-order-24-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "modern-order-29",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346175998,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-order-29-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "city-disabled",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346176099,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-city-disabled-order-control-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "native-modern",
+      "run_id": 47420134157,
+      "run_attempt": 1,
+      "job_id": 145346175797,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    },
+    {
+      "key": "preflight-linux",
+      "run_id": 47420134195,
+      "run_attempt": 1,
+      "job_id": 145346175180,
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-diagnostic-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "key": "preflight-windows",
+      "run_id": 47420134195,
+      "run_attempt": 1,
+      "job_id": 145346175975,
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "key": "restart-linux",
+      "run_id": 47420134137,
+      "run_attempt": 1,
+      "job_id": 145346174685,
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-restart-Linux-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "key": "restart-windows",
+      "run_id": 47420134137,
+      "run_attempt": 1,
+      "job_id": 145346175217,
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-restart-Windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    {
+      "key": "compatibility",
+      "run_id": 47420134127,
+      "run_attempt": 1,
+      "job_id": 145346174888,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "neoforge-1.21.1-results-47420134127"
+      ]
+    },
+    {
+      "key": "currency",
+      "run_id": 47420134106,
+      "run_attempt": 1,
+      "job_id": 145346173527,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": []
+    },
+    {
+      "key": "history",
+      "run_id": 47420134186,
+      "run_attempt": 1,
+      "job_id": 145346174982,
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": []
+    },
+    {
+      "key": "delivery",
+      "run_id": 47420134180,
+      "run_attempt": 1,
+      "job_id": 145346175042,
+      "checkout_role": "head_and_base",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "artifact_names": []
+    },
+    {
+      "key": "curios",
+      "run_id": 47420134134,
+      "run_attempt": 1,
+      "job_id": 145346173443,
+      "checkout_role": "no_checkout",
+      "expected_checkout_source": null,
+      "expected_base": null,
+      "artifact_names": []
+    }
+  ],
+  "scope": "UNLAUNCHED ready=false draft for the registered 0dba PR qualification. Exact head, merge, base, 8 run IDs, 21 job IDs and 18 expected artifact names are bound; all terminal conclusions, artifact existence/IDs/sizes/digests, original-log states/identities/receipts and case-inventory review remain null and pending. No original endpoint request, replay, native execution, collection or acceptance is implied. This draft must never be rebound to the previously consumed 7bffa originals.",
+  "not_performed": [
+    "No fresh terminal-status inference or original endpoint request.",
+    "No archive download, Python/YAML/runtime/replay/native execution, new source mutation or ref operation.",
+    "No new broad reader/parser audit; this proof covers the exact pending spec delta and fill contract only."
+  ],
+  "native_acceptance_granted": false
+}

@@ -1,0 +1,393 @@
+{
+  "schema": 1,
+  "kind": "phase6_final_combined_source21_initial_original_custody_registry",
+  "source_binding": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "required_checks": 21,
+  "workflow_runs": 8,
+  "rows": [
+    {
+      "lane": "core",
+      "owner": "native",
+      "run_id": 47420134157,
+      "job_id": 145346174984,
+      "job_name": "build-and-test",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-test-results-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+        "huntersgates-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "staff",
+      "owner": "native",
+      "run_id": 47420134157,
+      "job_id": 145346176022,
+      "job_name": "native-staff / native-staff-candidate",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "wukong-native-staff-diagnostics"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "client",
+      "owner": "client",
+      "run_id": 47420134157,
+      "job_id": 145346175787,
+      "job_name": "client-smoke / rendered-client",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-rendered-client-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "city",
+      "owner": "client",
+      "run_id": 47420134157,
+      "job_id": 145346176074,
+      "job_name": "city-smoke / rendered-cities",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-rendered-cities-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "journey",
+      "owner": "client",
+      "run_id": 47420134157,
+      "job_id": 145346176085,
+      "job_name": "modern-smoke / rendered-journeys",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-journeys-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "ferry",
+      "owner": "client",
+      "run_id": 47420134157,
+      "job_id": 145346175476,
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-coastal-ferry-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "city-order-3",
+      "owner": "ci",
+      "run_id": 47420134157,
+      "job_id": 145346175875,
+      "job_name": "city-smoke / independent-city-orders (3)",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-city-order-3-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "city-order-23",
+      "owner": "ci",
+      "run_id": 47420134157,
+      "job_id": 145346176172,
+      "job_name": "city-smoke / independent-city-orders (23)",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-city-order-23-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "modern-order-24",
+      "owner": "ci",
+      "run_id": 47420134157,
+      "job_id": 145346176091,
+      "job_name": "modern-smoke / independent-modern-orders (24)",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-order-24-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "modern-order-29",
+      "owner": "ci",
+      "run_id": 47420134157,
+      "job_id": 145346175998,
+      "job_name": "modern-smoke / independent-modern-orders (29)",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-order-29-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "city-disabled",
+      "owner": "ci",
+      "run_id": 47420134157,
+      "job_id": 145346176099,
+      "job_name": "city-smoke / city-disabled-order-control",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-city-disabled-order-control-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "native-modern",
+      "owner": "native",
+      "run_id": 47420134157,
+      "job_id": 145346175797,
+      "job_name": "modern-smoke / native-modern",
+      "workflow": ".github/workflows/powers.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-native-d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "preflight-linux",
+      "owner": "native",
+      "run_id": 47420134195,
+      "job_id": 145346175180,
+      "job_name": "exact-workshop-preflight",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-diagnostic-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "preflight-windows",
+      "owner": "native",
+      "run_id": 47420134195,
+      "job_id": 145346175975,
+      "job_name": "windows-workshop-qualification",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "restart-linux",
+      "owner": "native",
+      "run_id": 47420134137,
+      "job_id": 145346174685,
+      "job_name": "native-process-restart (ubuntu-latest, Linux)",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-restart-Linux-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "restart-windows",
+      "owner": "native",
+      "run_id": 47420134137,
+      "job_id": 145346175217,
+      "job_name": "native-process-restart (windows-latest, Windows)",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "checkout_role": "head",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": null,
+      "artifact_names": [
+        "phase6-workshop-restart-Windows-0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "compatibility",
+      "owner": "ci",
+      "run_id": 47420134127,
+      "job_id": 145346174888,
+      "job_name": "compatibility",
+      "workflow": ".github/workflows/compatibility.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [
+        "neoforge-1.21.1-results-47420134127"
+      ],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "currency",
+      "owner": "ci",
+      "run_id": 47420134106,
+      "job_id": 145346173527,
+      "job_name": "currency-trial",
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "history",
+      "owner": "ci",
+      "run_id": 47420134186,
+      "job_id": 145346174982,
+      "job_name": "history-rules",
+      "workflow": ".github/workflows/history-rules.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "expected_base": null,
+      "artifact_names": [],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "delivery",
+      "owner": "ci",
+      "run_id": 47420134180,
+      "job_id": 145346175042,
+      "job_name": "upgrade",
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "checkout_role": "head_and_base",
+      "expected_checkout_source": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "artifact_names": [],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    },
+    {
+      "lane": "curios",
+      "owner": "ci",
+      "run_id": 47420134134,
+      "job_id": 145346173443,
+      "job_name": "audit",
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "checkout_role": "no_checkout",
+      "expected_checkout_source": null,
+      "expected_base": null,
+      "artifact_names": [],
+      "status_at_registration": "queued",
+      "conclusion_at_registration": null,
+      "original_log_request": "not consumed at initial registration; owner must mark consumed before one terminal retrieval and preserve complete raw decoded text/BOM before analysis",
+      "original_artifact_request": "not consumed; root final21 fixed reader will own once-only ZIP acquisitions after exact-source terminal binding"
+    }
+  ],
+  "owners": {
+    "native": "/root/merge_native_systems",
+    "client": "/root/merge_client_acceptance",
+    "ci": "/root/phase6_ci_audit"
+  },
+  "original_log_rule": "Only named owner may request each original full terminal job log once. Persist terminal metadata and intent before request, mark consumed before invoking, preserve complete decoded UTF-8 including BOM unchanged as Git blob before analysis. Retrieval failure is final for that original endpoint; no retry or alternate original endpoint.",
+  "archive_rule": "No agent ZIP downloads. Root will fill and review the future final21 fixed reader for these distinct new run/artifact IDs. It must never acquire any of the already consumed original7b CORE or journey/9e journey archives.",
+  "no_rerun_or_cancel": true,
+  "no_local_jvm": true,
+  "native_acceptance_granted": false
+}

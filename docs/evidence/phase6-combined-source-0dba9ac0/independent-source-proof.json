@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "kind": "independent_combined_source_complete_tree_proof",
+  "candidate": {
+    "commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "ordered_parents": [
+      "7bffa218beb0731a061711d7f33fb78bca28f635"
+    ],
+    "branch": "integration/phase6-native-closeout-20261204",
+    "pr": 206
+  },
+  "parent": {
+    "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "leaf_count": 7500,
+    "directory_count": 941
+  },
+  "method": "Fresh immutable commit/recursive tree API reads; all leaf tuples, all root-inclusive directory Git objects reconstructed in V8; complete source map and seven fetched text blobs independently hashed.",
+  "counts": {
+    "candidate_leaves": 7504,
+    "candidate_directories": 941,
+    "parent_leaves": 7500,
+    "parent_directories": 941,
+    "preserved": 7497,
+    "replacements": 3,
+    "additions": 4,
+    "deletions": 0,
+    "production_before": 2653,
+    "production_after": 2654,
+    "canonical_workflows": 19,
+    "clientTest": 124
+  },
+  "checks": {
+    "ordered_sole_parent": true,
+    "all_three_recursive_trees_not_truncated": true,
+    "all_three_tree_roots_and_every_directory_reencoded": true,
+    "all_7504_planned_leaf_tuples_exact": true,
+    "all_941_planned_directory_hashes_exact": true,
+    "exact_seven_component_files": true,
+    "all_five_windows_files_match_actual_successful_windows_tree": true,
+    "seven_source_blob_hashes_and_sizes": true,
+    "all_other_parent_leaves_preserved": true,
+    "no_documentation_or_workflow_change": true,
+    "no_diagnostic_observer_or_wrapper_added": true,
+    "no_evidence_branch_source_overlay": true
+  },
+  "replacements": [
+    {
+      "before": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+      },
+      "after": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      }
+    },
+    {
+      "before": {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7493280884e7f75bbb4be304d01a7f8795372673"
+      },
+      "after": {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      }
+    },
+    {
+      "before": {
+        "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a8229078b7d3b19777d480a48b9f443fed452b7"
+      },
+      "after": {
+        "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+      }
+    }
+  ],
+  "additions": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+    }
+  ],
+  "successful_windows_source": {
+    "commit": "3b57cfdccd01494fa69d46bc200b4dfaf1a92c15",
+    "tree": "c66fa7b6f45fd2bd9ce85f01254e54f0087ec9e7",
+    "leaf_count": 7504,
+    "directory_count": 941,
+    "exact_files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+      },
+      {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      }
+    ]
+  },
+  "presence_source": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+    }
+  ],
+  "source_identities": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+      "size_bytes": 75821,
+      "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+      "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyOriginalLairRetentionGameTests.java": {
+      "size_bytes": 2015,
+      "sha256": "c7dd9993475c2af7ad9ffbf00b285cf55fd5cfe609a65e2b86e3763581b2b490",
+      "git_blob": "a344e73f26b99f8367581d9a7eb521d31655a6ab"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeOriginalLairRetentionPlugin.java": {
+      "size_bytes": 1038,
+      "sha256": "503f9ce46a06b9290c1463f943f8d539869e6453393e348029a5652b9fc43ba0",
+      "git_blob": "130ab77e03ce8ee01c3c63b49cba9c43ec54f1bd"
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.original_lair_retention.mixins.json": {
+      "size_bytes": 323,
+      "sha256": "85f701bb0841356d82ac49aef82253e7a9cbd7483caff0f3a93691adfe0dded2",
+      "git_blob": "f296cc31dd381707500a6f7abd2eaefb2ab124ca"
+    },
+    "addon/src/gameTest/resources/META-INF/neoforge.mods.toml": {
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    },
+    "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java": {
+      "size_bytes": 4610,
+      "sha256": "12a681a91c7b8675eebc7bc66a99dcbfedec82508676147a45915d9e9365c61b",
+      "git_blob": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+    },
+    "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java": {
+      "size_bytes": 1015,
+      "sha256": "645134658fa6269122730f4d744918d9a1a3012a1225a89861da5db064dac2bf",
+      "git_blob": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+    }
+  },
+  "unchanged_optional_linkage": [
+    {
+      "path": "addon/src/main/resources/huntersgates.society.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc1db6484d56261d12986aec0a2aea3ec8618dbd"
+    },
+    {
+      "path": "addon/src/main/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1a9864cf016f5f993489650b264122f7000a594"
+    }
+  ],
+  "native_acceptance_granted": false,
+  "limitations": [
+    "Static source/tree composition only; no compile, Mixin application, native execution or new qualified final-source result is inferred.",
+    "The five Windows source files match the independently fetched successful isolated source tree; that run did not contain the new AIR production guards and is not qualification of this combined candidate.",
+    "Historical CORE and Linux failures remain historical observations; separate diagnostic success does not establish a repair or waive any final-source gate.",
+    "No branch/ref, original Actions log endpoint, artifact acquisition, rerun or native command was invoked by this review."
+  ]
+}

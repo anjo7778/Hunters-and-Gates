@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "kind": "literal_original_core_observer_and_strict_receipts",
+  "original_log": {
+    "size_bytes": 377267,
+    "sha256": "c6003ab79545ceff2d8a8c29b091bd620699622aae87069cc2107dbbc2891104",
+    "git_blob": "4e496b913e255de4a81e10a21309cb692872f67f"
+  },
+  "source_receipt": {
+    "line": 797,
+    "literal": "2026-12-04T20:20:14.1565514Z {\"schema\":1,\"status\":\"source_binding_verified_before_native_execution\",\"source_commit\":\"ef1936e438d178fd8e7787fd3e21266b1796fedd\",\"source_tree\":\"24cee2b0fb63d25cf418a615b953276cc30f6423\",\"run_id\":\"47396223775\",\"run_attempt\":\"1\",\"workflow\":\"Phase 6 original NPC live-target observation diagnostic\",\"event\":\"push\",\"ref\":\"refs/heads/diagnostic/phase6-npc-target-observation-20261204\",\"canonical_sources\":{\".github/workflows/powers.yml\":{\"git_blob\":\"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\",\"bytes\":12714,\"sha256\":\"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb\"},\"addon/build.gradle\":{\"git_blob\":\"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3\",\"bytes\":71260,\"sha256\":\"17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29\"},\"tools/verify_npc_aegis_acquisition.py\":{\"git_blob\":\"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c\",\"bytes\":24023,\"sha256\":\"3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94\"},\"tools/verify_god_acquisition.py\":{\"git_blob\":\"405dbc355ed605e84317968eeff733f3a09c7e4b\",\"bytes\":15558,\"sha256\":\"cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f\"},\"tools/fetch_addon_dependencies.py\":{\"git_blob\":\"33684b91aefb377c85268b5c0960a96a8ef04549\",\"bytes\":3247,\"sha256\":\"32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf\"},\"tools/compatibility.py\":{\"git_blob\":\"a0b8837c2bd983e88f77b5c51f0abb7febec9206\",\"bytes\":7475,\"sha256\":\"b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d\"}},\"reviewed_observer_sources\":{\"addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java\":{\"git_blob\":\"5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f\",\"bytes\":21231,\"sha256\":\"7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588\"},\"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java\":{\"git_blob\":\"2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d\",\"bytes\":8327,\"sha256\":\"88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4\"},\"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\":{\"git_blob\":\"3be7c2e0cb1d043172108e4653b4a1449a0cce55\",\"bytes\":85608,\"sha256\":\"1bc1de45d55038e5af7741cbddbc3e34be1b813e3cc47eb54cf9d7c2c71a74cf\"},\"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java\":{\"git_blob\":\"2ce4ed9404d73434771c3d636532a3bb9f412934\",\"bytes\":1109,\"sha256\":\"82444fe8b4105698286e2f78b3d7793ccf85cea70e75fba033ccb223c8339d23\"},\"addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json\":{\"git_blob\":\"1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a\",\"bytes\":376,\"sha256\":\"b3daa536d747a14c86e405cd5c77dd14d131a34fbbbfa9718c7282c329088dfb\"},\"addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java\":{\"git_blob\":\"11f89db4f9526aaaffe936e50b771527a3ee7b2c\",\"bytes\":1017,\"sha256\":\"71a2ef793cff905e4170400875c60a24c9d602ef9abc10d95a7c44a3e5ba9103\"}},\"native_acceptance\":false,\"scope\":\"Binding only; original native and strict outcomes remain authoritative.\"}\n",
+    "parsed": {
+      "schema": 1,
+      "status": "source_binding_verified_before_native_execution",
+      "source_commit": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+      "source_tree": "24cee2b0fb63d25cf418a615b953276cc30f6423",
+      "run_id": "47396223775",
+      "run_attempt": "1",
+      "workflow": "Phase 6 original NPC live-target observation diagnostic",
+      "event": "push",
+      "ref": "refs/heads/diagnostic/phase6-npc-target-observation-20261204",
+      "canonical_sources": {
+        ".github/workflows/powers.yml": {
+          "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+          "bytes": 12714,
+          "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb"
+        },
+        "addon/build.gradle": {
+          "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+          "bytes": 71260,
+          "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29"
+        },
+        "tools/verify_npc_aegis_acquisition.py": {
+          "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+          "bytes": 24023,
+          "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94"
+        },
+        "tools/verify_god_acquisition.py": {
+          "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+          "bytes": 15558,
+          "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f"
+        },
+        "tools/fetch_addon_dependencies.py": {
+          "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549",
+          "bytes": 3247,
+          "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf"
+        },
+        "tools/compatibility.py": {
+          "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206",
+          "bytes": 7475,
+          "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d"
+        }
+      },
+      "reviewed_observer_sources": {
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java": {
+          "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f",
+          "bytes": 21231,
+          "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588"
+        },
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java": {
+          "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d",
+          "bytes": 8327,
+          "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4"
+        },
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+          "git_blob": "3be7c2e0cb1d043172108e4653b4a1449a0cce55",
+          "bytes": 85608,
+          "sha256": "1bc1de45d55038e5af7741cbddbc3e34be1b813e3cc47eb54cf9d7c2c71a74cf"
+        },
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java": {
+          "git_blob": "2ce4ed9404d73434771c3d636532a3bb9f412934",
+          "bytes": 1109,
+          "sha256": "82444fe8b4105698286e2f78b3d7793ccf85cea70e75fba033ccb223c8339d23"
+        },
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json": {
+          "git_blob": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a",
+          "bytes": 376,
+          "sha256": "b3daa536d747a14c86e405cd5c77dd14d131a34fbbbfa9718c7282c329088dfb"
+        },
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java": {
+          "git_blob": "11f89db4f9526aaaffe936e50b771527a3ee7b2c",
+          "bytes": 1017,
+          "sha256": "71a2ef793cff905e4170400875c60a24c9d602ef9abc10d95a7c44a3e5ba9103"
+        }
+      },
+      "native_acceptance": false,
+      "scope": "Binding only; original native and strict outcomes remain authoritative."
+    }
+  },
+  "live_target": {
+    "marker": "HG_NPC_CORE_LIVE_TARGET",
+    "start_line": 2375,
+    "end_line": 2391,
+    "original_utf8_byte_start": 333422,
+    "original_utf8_byte_end_exclusive": 334704,
+    "literal": "2026-12-04T20:23:46.0029296Z [20:23:45] [Server thread/INFO] [co.hu.te.NativeCoreCollectionObservation/]: HG_NPC_CORE_LIVE_TARGET {\n2026-12-04T20:23:46.0032842Z   \"schema\": 1,\n2026-12-04T20:23:46.0033229Z   \"status\": \"diagnostic_only\",\n2026-12-04T20:23:46.0033596Z   \"trigger\": \"fixture_core_lot_present\",\n2026-12-04T20:23:46.0034307Z   \"snapshot_scope\": \"First reached actual live-target predicate within first256 escrow calls; retained on success or failure\",\n2026-12-04T20:23:46.0035330Z   \"setter_scope\": \"Exact armed original body/thread only; argument/caller facts are not proof of accepted assignment\",\n2026-12-04T20:23:46.0035930Z   \"captured\": false,\n2026-12-04T20:23:46.0036251Z   \"capture_attempted\": false,\n2026-12-04T20:23:46.0036671Z   \"setter_observer_enabled\": true,\n2026-12-04T20:23:46.0037018Z   \"target_observation_errors\": 0,\n2026-12-04T20:23:46.0037352Z   \"setter_calls\": 34,\n2026-12-04T20:23:46.0037660Z   \"null_setter_calls\": 26,\n2026-12-04T20:23:46.0037995Z   \"setter_stack_requests\": 8,\n2026-12-04T20:23:46.0038331Z   \"uncaptured_setters\": 0,\n2026-12-04T20:23:46.0038856Z   \"stack_frame_scope\": \"First8 frames after observer, each at most128 characters; may omit deeper callers\",\n2026-12-04T20:23:46.0039419Z   \"snapshot\": {}\n2026-12-04T20:23:46.0039708Z }\n",
+    "literal_identity": {
+      "size_bytes": 1282,
+      "sha256": "6f9eec6955f095b0f2013e54f43871380d5b5e8f4635d3dfbaa60a4884fcfe97",
+      "git_blob": "27a9132a7c835d8b5e861f8057a05e6f736f7db6"
+    },
+    "derived_payload_json": "{\n  \"schema\": 1,\n  \"status\": \"diagnostic_only\",\n  \"trigger\": \"fixture_core_lot_present\",\n  \"snapshot_scope\": \"First reached actual live-target predicate within first256 escrow calls; retained on success or failure\",\n  \"setter_scope\": \"Exact armed original body/thread only; argument/caller facts are not proof of accepted assignment\",\n  \"captured\": false,\n  \"capture_attempted\": false,\n  \"setter_observer_enabled\": true,\n  \"target_observation_errors\": 0,\n  \"setter_calls\": 34,\n  \"null_setter_calls\": 26,\n  \"setter_stack_requests\": 8,\n  \"uncaptured_setters\": 0,\n  \"stack_frame_scope\": \"First8 frames after observer, each at most128 characters; may omit deeper callers\",\n  \"snapshot\": {}\n}\n",
+    "derived_payload_identity": {
+      "size_bytes": 688,
+      "sha256": "a73483540832a5fb4c73bc168f9d212879ad6f7f12ca522b07d1779a51adbc73",
+      "git_blob": "905a8702d2adad92ba9f535bcd4ef8be30bc12e9"
+    },
+    "parsed": {
+      "schema": 1,
+      "status": "diagnostic_only",
+      "trigger": "fixture_core_lot_present",
+      "snapshot_scope": "First reached actual live-target predicate within first256 escrow calls; retained on success or failure",
+      "setter_scope": "Exact armed original body/thread only; argument/caller facts are not proof of accepted assignment",
+      "captured": false,
+      "capture_attempted": false,
+      "setter_observer_enabled": true,
+      "target_observation_errors": 0,
+      "setter_calls": 34,
+      "null_setter_calls": 26,
+      "setter_stack_requests": 8,
+      "uncaptured_setters": 0,
+      "stack_frame_scope": "First8 frames after observer, each at most128 characters; may omit deeper callers",
+      "snapshot": {}
+    }
+  },
+  "collection": {
+    "marker": "HG_NPC_CORE_COLLECTION",
+    "start_line": 2392,
+    "end_line": 2580,
+    "original_utf8_byte_start": 334704,
+    "original_utf8_byte_end_exclusive": 346991,
+    "literal": "2026-12-04T20:23:46.0040171Z [20:23:45] [Server thread/INFO] [co.hu.te.NativeCoreCollectionObservation/]: HG_NPC_CORE_COLLECTION {\n2026-12-04T20:23:46.0040695Z   \"schema\": 1,\n2026-12-04T20:23:46.0041006Z   \"status\": \"diagnostic_only\",\n2026-12-04T20:23:46.0041355Z   \"trigger\": \"fixture_core_lot_present\",\n2026-12-04T20:23:46.0041920Z   \"original_body\": \"8c9185c7-c7c2-49fb-9b07-a4f0d0ce5a34\",\n2026-12-04T20:23:46.0042370Z   \"original_drop\": \"321a4ca9-dc10-4d8e-804b-73f283108404\",\n2026-12-04T20:23:46.0042765Z   \"expected_party\": {\n2026-12-04T20:23:46.0043107Z     \"finder\": \"c242520e-d48e-4714-958c-6fa6cb5e5770\",\n2026-12-04T20:23:46.0043555Z     \"player\": \"404a0489-e61f-4b4c-8d36-22a9d1669c78\",\n2026-12-04T20:23:46.0043982Z     \"gate\": \"0454a280-325b-4dc6-b287-1a7ffb0c57fa\",\n2026-12-04T20:23:46.0044385Z     \"party\": \"e9ba849c-6365-4ded-8ccb-f94753999eee\",\n2026-12-04T20:23:46.0044804Z     \"instance\": \"bf94c63a-34b9-4db1-b7ee-322f1d81e7c4\",\n2026-12-04T20:23:46.0045240Z     \"body\": \"8c9185c7-c7c2-49fb-9b07-a4f0d0ce5a34\"\n2026-12-04T20:23:46.0045605Z   },\n2026-12-04T20:23:46.0045907Z   \"armed_at_existing_fixture_tick\": 2770,\n2026-12-04T20:23:46.0046277Z   \"native_tick_calls\": 2,\n2026-12-04T20:23:46.0047053Z   \"same_uuid_other_body_calls\": 0,\n2026-12-04T20:23:46.0047432Z   \"observed_collection_returns\": 2,\n2026-12-04T20:23:46.0047955Z   \"observed_collection_true_returns\": 1,\n2026-12-04T20:23:46.0048332Z   \"capture_limit\": 256,\n2026-12-04T20:23:46.0048656Z   \"uncaptured_calls\": 0,\n2026-12-04T20:23:46.0048981Z   \"observation_errors\": 0,\n2026-12-04T20:23:46.0050126Z   \"semantics\": \"First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.\",\n2026-12-04T20:23:46.0051335Z   \"first\": {\n2026-12-04T20:23:46.0051727Z     \"body_tick\": 2680,\n2026-12-04T20:23:46.0052030Z     \"body_position\": [\n2026-12-04T20:23:46.0052412Z       3938.713841169535,\n2026-12-04T20:23:46.0053053Z       98.32073663108704,\n2026-12-04T20:23:46.0063522Z       4108.399282954539\n2026-12-04T20:23:46.0063845Z     ],\n2026-12-04T20:23:46.0064146Z     \"body_removed\": false,\n2026-12-04T20:23:46.0064472Z     \"body_no_ai\": false,\n2026-12-04T20:23:46.0064797Z     \"drop_tick\": 3,\n2026-12-04T20:23:46.0065098Z     \"drop_position\": [\n2026-12-04T20:23:46.0065398Z       3938.801531271798,\n2026-12-04T20:23:46.0065693Z       98.551264,\n2026-12-04T20:23:46.0065974Z       4108.378238328973\n2026-12-04T20:23:46.0066273Z     ],\n2026-12-04T20:23:46.0066557Z     \"drop_removed\": false,\n2026-12-04T20:23:46.0066885Z     \"drop_alive\": true,\n2026-12-04T20:23:46.0067205Z     \"tick.eligible\": true,\n2026-12-04T20:23:46.0067665Z     \"last_recorded_native_call\": \"collect.returned\",\n2026-12-04T20:23:46.0068258Z     \"tick.discovery_present\": true,\n2026-12-04T20:23:46.0068636Z     \"tick.discovery_matches_expected\": true,\n2026-12-04T20:23:46.0069009Z     \"tick.issued\": false,\n2026-12-04T20:23:46.0069332Z     \"tick.services_present\": true,\n2026-12-04T20:23:46.0069683Z     \"tick.profile_present\": true,\n2026-12-04T20:23:46.0070013Z     \"tick.profile\": {\n2026-12-04T20:23:46.0070320Z       \"status\": \"ACTIVE\",\n2026-12-04T20:23:46.0070635Z       \"finder_matches\": true,\n2026-12-04T20:23:46.0070974Z       \"retirement_requested\": false,\n2026-12-04T20:23:46.0071327Z       \"operation\": \"RAIDING\"\n2026-12-04T20:23:46.0071731Z     },\n2026-12-04T20:23:46.0072012Z     \"tick.identity\": true,\n2026-12-04T20:23:46.0072342Z     \"tick.commerce_same_as_fixture\": true,\n2026-12-04T20:23:46.0072718Z     \"tick.actual_lot_at_commerce_return\": false,\n2026-12-04T20:23:46.0073112Z     \"tick.fixture_lot_at_commerce_return\": false,\n2026-12-04T20:23:46.0073495Z     \"tick.existing_authentic_cores\": 0,\n2026-12-04T20:23:46.0073861Z     \"tick.loaded_body_same_object\": true,\n2026-12-04T20:23:46.0074222Z     \"tick.loaded_body_present\": true,\n2026-12-04T20:23:46.0074592Z     \"tick.session_party_present\": true,\n2026-12-04T20:23:46.0074971Z     \"tick.session_party_matches_expected\": true,\n2026-12-04T20:23:46.0075357Z     \"tick.party_present\": true,\n2026-12-04T20:23:46.0075705Z     \"tick.party_matches_expected\": true,\n2026-12-04T20:23:46.0076075Z     \"tick.owner.entered\": true,\n2026-12-04T20:23:46.0076442Z     \"tick.owner.loaded_drop_same_object\": true,\n2026-12-04T20:23:46.0076834Z     \"tick.owner.loaded_drop_present\": true,\n2026-12-04T20:23:46.0077221Z     \"tick.owner.loaded_body_same_object\": true,\n2026-12-04T20:23:46.0077606Z     \"tick.owner.loaded_body_present\": true,\n2026-12-04T20:23:46.0078051Z     \"tick.owner.session_party_present\": true,\n2026-12-04T20:23:46.0078477Z     \"tick.owner.session_party_matches_expected\": true,\n2026-12-04T20:23:46.0078896Z     \"tick.owner.party_present\": true,\n2026-12-04T20:23:46.0079276Z     \"tick.owner.party_matches_expected\": true,\n2026-12-04T20:23:46.0079713Z     \"tick.owner.owner\": \"c242520e-d48e-4714-958c-6fa6cb5e5770\",\n2026-12-04T20:23:46.0080134Z     \"tick.query_bounds\": [\n2026-12-04T20:23:46.0080457Z       3926.413841157614,\n2026-12-04T20:23:46.0080767Z       86.32073663108704,\n2026-12-04T20:23:46.0081074Z       4096.099282942618,\n2026-12-04T20:23:46.0081391Z       3951.013841181456,\n2026-12-04T20:23:46.0082096Z       112.12073658340333,\n2026-12-04T20:23:46.0082561Z       4120.69928296646\n2026-12-04T20:23:46.0082858Z     ],\n2026-12-04T20:23:46.0083152Z     \"tick.filtered_drop_count\": 1,\n2026-12-04T20:23:46.0083514Z     \"tick.selected_drop_same_object\": true,\n2026-12-04T20:23:46.0083954Z     \"tick.selected_drop_uuid\": \"321a4ca9-dc10-4d8e-804b-73f283108404\",\n2026-12-04T20:23:46.0084389Z     \"tick.target\": \"none\",\n2026-12-04T20:23:46.0084732Z     \"tick.distance_squared\": 0.06127529811803419,\n2026-12-04T20:23:46.0085106Z     \"collect.entered\": true,\n2026-12-04T20:23:46.0085445Z     \"collect.drop_same_object\": true,\n2026-12-04T20:23:46.0085801Z     \"collect.pickup_delay\": true,\n2026-12-04T20:23:46.0086141Z     \"collect.returned\": false,\n2026-12-04T20:23:46.0086492Z     \"native_tick_returned_normally\": true,\n2026-12-04T20:23:46.0086851Z     \"actual_lot_after\": false,\n2026-12-04T20:23:46.0087185Z     \"fixture_lot_after\": false\n2026-12-04T20:23:46.0087500Z   },\n2026-12-04T20:23:46.0087768Z   \"last\": {\n2026-12-04T20:23:46.0088057Z     \"body_tick\": 2700,\n2026-12-04T20:23:46.0088368Z     \"body_position\": [\n2026-12-04T20:23:46.0088678Z       3938.4507800283573,\n2026-12-04T20:23:46.0088984Z       97.0,\n2026-12-04T20:23:46.0089259Z       4107.701643110113\n2026-12-04T20:23:46.0089551Z     ],\n2026-12-04T20:23:46.0089831Z     \"body_removed\": false,\n2026-12-04T20:23:46.0090143Z     \"body_no_ai\": false,\n2026-12-04T20:23:46.0090456Z     \"drop_tick\": 23,\n2026-12-04T20:23:46.0090762Z     \"drop_position\": [\n2026-12-04T20:23:46.0091113Z       3938.518749315259,\n2026-12-04T20:23:46.0091501Z       97.0,\n2026-12-04T20:23:46.0091774Z       4107.8125\n2026-12-04T20:23:46.0092053Z     ],\n2026-12-04T20:23:46.0092333Z     \"drop_removed\": false,\n2026-12-04T20:23:46.0092653Z     \"drop_alive\": true,\n2026-12-04T20:23:46.0092968Z     \"tick.eligible\": true,\n2026-12-04T20:23:46.0093338Z     \"last_recorded_native_call\": \"collect.returned\",\n2026-12-04T20:23:46.0093739Z     \"tick.discovery_present\": true,\n2026-12-04T20:23:46.0094109Z     \"tick.discovery_matches_expected\": true,\n2026-12-04T20:23:46.0094479Z     \"tick.issued\": false,\n2026-12-04T20:23:46.0094808Z     \"tick.services_present\": true,\n2026-12-04T20:23:46.0095161Z     \"tick.profile_present\": true,\n2026-12-04T20:23:46.0095502Z     \"tick.profile\": {\n2026-12-04T20:23:46.0095818Z       \"status\": \"ACTIVE\",\n2026-12-04T20:23:46.0096142Z       \"finder_matches\": true,\n2026-12-04T20:23:46.0096478Z       \"retirement_requested\": false,\n2026-12-04T20:23:46.0096829Z       \"operation\": \"RAIDING\"\n2026-12-04T20:23:46.0097140Z     },\n2026-12-04T20:23:46.0097423Z     \"tick.identity\": true,\n2026-12-04T20:23:46.0097760Z     \"tick.commerce_same_as_fixture\": true,\n2026-12-04T20:23:46.0098149Z     \"tick.actual_lot_at_commerce_return\": false,\n2026-12-04T20:23:46.0098551Z     \"tick.fixture_lot_at_commerce_return\": false,\n2026-12-04T20:23:46.0098939Z     \"tick.existing_authentic_cores\": 0,\n2026-12-04T20:23:46.0099309Z     \"tick.loaded_body_same_object\": true,\n2026-12-04T20:23:46.0099684Z     \"tick.loaded_body_present\": true,\n2026-12-04T20:23:46.0100040Z     \"tick.session_party_present\": true,\n2026-12-04T20:23:46.0100432Z     \"tick.session_party_matches_expected\": true,\n2026-12-04T20:23:46.0100810Z     \"tick.party_present\": true,\n2026-12-04T20:23:46.0101156Z     \"tick.party_matches_expected\": true,\n2026-12-04T20:23:46.0101625Z     \"tick.owner.entered\": true,\n2026-12-04T20:23:46.0101997Z     \"tick.owner.loaded_drop_same_object\": true,\n2026-12-04T20:23:46.0102389Z     \"tick.owner.loaded_drop_present\": true,\n2026-12-04T20:23:46.0102771Z     \"tick.owner.loaded_body_same_object\": true,\n2026-12-04T20:23:46.0103159Z     \"tick.owner.loaded_body_present\": true,\n2026-12-04T20:23:46.0103536Z     \"tick.owner.session_party_present\": true,\n2026-12-04T20:23:46.0103945Z     \"tick.owner.session_party_matches_expected\": true,\n2026-12-04T20:23:46.0104342Z     \"tick.owner.party_present\": true,\n2026-12-04T20:23:46.0104706Z     \"tick.owner.party_matches_expected\": true,\n2026-12-04T20:23:46.0105271Z     \"tick.owner.owner\": \"c242520e-d48e-4714-958c-6fa6cb5e5770\",\n2026-12-04T20:23:46.0105692Z     \"tick.query_bounds\": [\n2026-12-04T20:23:46.0106117Z       3926.1507800164363,\n2026-12-04T20:23:46.0106416Z       85.0,\n2026-12-04T20:23:46.0106693Z       4095.401643098192,\n2026-12-04T20:23:46.0106990Z       3950.750780040278,\n2026-12-04T20:23:46.0107289Z       110.79999995231628,\n2026-12-04T20:23:46.0107590Z       4120.001643122034\n2026-12-04T20:23:46.0107878Z     ],\n2026-12-04T20:23:46.0108185Z     \"tick.filtered_drop_count\": 1,\n2026-12-04T20:23:46.0108549Z     \"tick.selected_drop_same_object\": true,\n2026-12-04T20:23:46.0108987Z     \"tick.selected_drop_uuid\": \"321a4ca9-dc10-4d8e-804b-73f283108404\",\n2026-12-04T20:23:46.0109422Z     \"tick.target\": \"none\",\n2026-12-04T20:23:46.0109764Z     \"tick.distance_squared\": 0.0169090739973686,\n2026-12-04T20:23:46.0110143Z     \"collect.entered\": true,\n2026-12-04T20:23:46.0110492Z     \"collect.drop_same_object\": true,\n2026-12-04T20:23:46.0110924Z     \"collect.pickup_delay\": false,\n2026-12-04T20:23:46.0111320Z     \"collect.distance_squared\": 0.0169090739973686,\n2026-12-04T20:23:46.0111816Z     \"collect.line_of_sight\": true,\n2026-12-04T20:23:46.0112168Z     \"collect.target\": \"none\",\n2026-12-04T20:23:46.0112508Z     \"collect.owner.entered\": true,\n2026-12-04T20:23:46.0112881Z     \"collect.owner.loaded_drop_same_object\": true,\n2026-12-04T20:23:46.0113288Z     \"collect.owner.loaded_drop_present\": true,\n2026-12-04T20:23:46.0113693Z     \"collect.owner.loaded_body_same_object\": true,\n2026-12-04T20:23:46.0114095Z     \"collect.owner.loaded_body_present\": true,\n2026-12-04T20:23:46.0114499Z     \"collect.owner.session_party_present\": true,\n2026-12-04T20:23:46.0114928Z     \"collect.owner.session_party_matches_expected\": true,\n2026-12-04T20:23:46.0115365Z     \"collect.owner.party_present\": true,\n2026-12-04T20:23:46.0115758Z     \"collect.owner.party_matches_expected\": true,\n2026-12-04T20:23:46.0116213Z     \"collect.owner.owner\": \"c242520e-d48e-4714-958c-6fa6cb5e5770\",\n2026-12-04T20:23:46.0116643Z     \"collect.services_present\": true,\n2026-12-04T20:23:46.0117016Z     \"collect.commerce_same_as_fixture\": true,\n2026-12-04T20:23:46.0117427Z     \"collect.actual_lot_at_commerce_return\": false,\n2026-12-04T20:23:46.0117838Z     \"collect.fixture_lot_at_commerce_return\": false,\n2026-12-04T20:23:46.0118231Z     \"collect.discovery_present\": true,\n2026-12-04T20:23:46.0118606Z     \"collect.discovery_matches_expected\": true,\n2026-12-04T20:23:46.0118983Z     \"collect.issued\": false,\n2026-12-04T20:23:46.0119309Z     \"collect.identity\": true,\n2026-12-04T20:23:46.0119640Z     \"collect.returned\": true,\n2026-12-04T20:23:46.0119979Z     \"native_tick_returned_normally\": true,\n2026-12-04T20:23:46.0120336Z     \"actual_lot_after\": true,\n2026-12-04T20:23:46.0120663Z     \"fixture_lot_after\": true\n2026-12-04T20:23:46.0120975Z   }\n2026-12-04T20:23:46.0121247Z }\n",
+    "literal_identity": {
+      "size_bytes": 12287,
+      "sha256": "51eebeb0a99b22de0899643717259b6b3abb98bbd0a479d22f31e2c1cfabc9bb",
+      "git_blob": "a263b0984b3b4d62599dd577b520753295f79dc2"
+    },
+    "derived_payload_json": "{\n  \"schema\": 1,\n  \"status\": \"diagnostic_only\",\n  \"trigger\": \"fixture_core_lot_present\",\n  \"original_body\": \"8c9185c7-c7c2-49fb-9b07-a4f0d0ce5a34\",\n  \"original_drop\": \"321a4ca9-dc10-4d8e-804b-73f283108404\",\n  \"expected_party\": {\n    \"finder\": \"c242520e-d48e-4714-958c-6fa6cb5e5770\",\n    \"player\": \"404a0489-e61f-4b4c-8d36-22a9d1669c78\",\n    \"gate\": \"0454a280-325b-4dc6-b287-1a7ffb0c57fa\",\n    \"party\": \"e9ba849c-6365-4ded-8ccb-f94753999eee\",\n    \"instance\": \"bf94c63a-34b9-4db1-b7ee-322f1d81e7c4\",\n    \"body\": \"8c9185c7-c7c2-49fb-9b07-a4f0d0ce5a34\"\n  },\n  \"armed_at_existing_fixture_tick\": 2770,\n  \"native_tick_calls\": 2,\n  \"same_uuid_other_body_calls\": 0,\n  \"observed_collection_returns\": 2,\n  \"observed_collection_true_returns\": 1,\n  \"capture_limit\": 256,\n  \"uncaptured_calls\": 0,\n  \"observation_errors\": 0,\n  \"semantics\": \"First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.\",\n  \"first\": {\n    \"body_tick\": 2680,\n    \"body_position\": [\n      3938.713841169535,\n      98.32073663108704,\n      4108.399282954539\n    ],\n    \"body_removed\": false,\n    \"body_no_ai\": false,\n    \"drop_tick\": 3,\n    \"drop_position\": [\n      3938.801531271798,\n      98.551264,\n      4108.378238328973\n    ],\n    \"drop_removed\": false,\n    \"drop_alive\": true,\n    \"tick.eligible\": true,\n    \"last_recorded_native_call\": \"collect.returned\",\n    \"tick.discovery_present\": true,\n    \"tick.discovery_matches_expected\": true,\n    \"tick.issued\": false,\n    \"tick.services_present\": true,\n    \"tick.profile_present\": true,\n    \"tick.profile\": {\n      \"status\": \"ACTIVE\",\n      \"finder_matches\": true,\n      \"retirement_requested\": false,\n      \"operation\": \"RAIDING\"\n    },\n    \"tick.identity\": true,\n    \"tick.commerce_same_as_fixture\": true,\n    \"tick.actual_lot_at_commerce_return\": false,\n    \"tick.fixture_lot_at_commerce_return\": false,\n    \"tick.existing_authentic_cores\": 0,\n    \"tick.loaded_body_same_object\": true,\n    \"tick.loaded_body_present\": true,\n    \"tick.session_party_present\": true,\n    \"tick.session_party_matches_expected\": true,\n    \"tick.party_present\": true,\n    \"tick.party_matches_expected\": true,\n    \"tick.owner.entered\": true,\n    \"tick.owner.loaded_drop_same_object\": true,\n    \"tick.owner.loaded_drop_present\": true,\n    \"tick.owner.loaded_body_same_object\": true,\n    \"tick.owner.loaded_body_present\": true,\n    \"tick.owner.session_party_present\": true,\n    \"tick.owner.session_party_matches_expected\": true,\n    \"tick.owner.party_present\": true,\n    \"tick.owner.party_matches_expected\": true,\n    \"tick.owner.owner\": \"c242520e-d48e-4714-958c-6fa6cb5e5770\",\n    \"tick.query_bounds\": [\n      3926.413841157614,\n      86.32073663108704,\n      4096.099282942618,\n      3951.013841181456,\n      112.12073658340333,\n      4120.69928296646\n    ],\n    \"tick.filtered_drop_count\": 1,\n    \"tick.selected_drop_same_object\": true,\n    \"tick.selected_drop_uuid\": \"321a4ca9-dc10-4d8e-804b-73f283108404\",\n    \"tick.target\": \"none\",\n    \"tick.distance_squared\": 0.06127529811803419,\n    \"collect.entered\": true,\n    \"collect.drop_same_object\": true,\n    \"collect.pickup_delay\": true,\n    \"collect.returned\": false,\n    \"native_tick_returned_normally\": true,\n    \"actual_lot_after\": false,\n    \"fixture_lot_after\": false\n  },\n  \"last\": {\n    \"body_tick\": 2700,\n    \"body_position\": [\n      3938.4507800283573,\n      97.0,\n      4107.701643110113\n    ],\n    \"body_removed\": false,\n    \"body_no_ai\": false,\n    \"drop_tick\": 23,\n    \"drop_position\": [\n      3938.518749315259,\n      97.0,\n      4107.8125\n    ],\n    \"drop_removed\": false,\n    \"drop_alive\": true,\n    \"tick.eligible\": true,\n    \"last_recorded_native_call\": \"collect.returned\",\n    \"tick.discovery_present\": true,\n    \"tick.discovery_matches_expected\": true,\n    \"tick.issued\": false,\n    \"tick.services_present\": true,\n    \"tick.profile_present\": true,\n    \"tick.profile\": {\n      \"status\": \"ACTIVE\",\n      \"finder_matches\": true,\n      \"retirement_requested\": false,\n      \"operation\": \"RAIDING\"\n    },\n    \"tick.identity\": true,\n    \"tick.commerce_same_as_fixture\": true,\n    \"tick.actual_lot_at_commerce_return\": false,\n    \"tick.fixture_lot_at_commerce_return\": false,\n    \"tick.existing_authentic_cores\": 0,\n    \"tick.loaded_body_same_object\": true,\n    \"tick.loaded_body_present\": true,\n    \"tick.session_party_present\": true,\n    \"tick.session_party_matches_expected\": true,\n    \"tick.party_present\": true,\n    \"tick.party_matches_expected\": true,\n    \"tick.owner.entered\": true,\n    \"tick.owner.loaded_drop_same_object\": true,\n    \"tick.owner.loaded_drop_present\": true,\n    \"tick.owner.loaded_body_same_object\": true,\n    \"tick.owner.loaded_body_present\": true,\n    \"tick.owner.session_party_present\": true,\n    \"tick.owner.session_party_matches_expected\": true,\n    \"tick.owner.party_present\": true,\n    \"tick.owner.party_matches_expected\": true,\n    \"tick.owner.owner\": \"c242520e-d48e-4714-958c-6fa6cb5e5770\",\n    \"tick.query_bounds\": [\n      3926.1507800164363,\n      85.0,\n      4095.401643098192,\n      3950.750780040278,\n      110.79999995231628,\n      4120.001643122034\n    ],\n    \"tick.filtered_drop_count\": 1,\n    \"tick.selected_drop_same_object\": true,\n    \"tick.selected_drop_uuid\": \"321a4ca9-dc10-4d8e-804b-73f283108404\",\n    \"tick.target\": \"none\",\n    \"tick.distance_squared\": 0.0169090739973686,\n    \"collect.entered\": true,\n    \"collect.drop_same_object\": true,\n    \"collect.pickup_delay\": false,\n    \"collect.distance_squared\": 0.0169090739973686,\n    \"collect.line_of_sight\": true,\n    \"collect.target\": \"none\",\n    \"collect.owner.entered\": true,\n    \"collect.owner.loaded_drop_same_object\": true,\n    \"collect.owner.loaded_drop_present\": true,\n    \"collect.owner.loaded_body_same_object\": true,\n    \"collect.owner.loaded_body_present\": true,\n    \"collect.owner.session_party_present\": true,\n    \"collect.owner.session_party_matches_expected\": true,\n    \"collect.owner.party_present\": true,\n    \"collect.owner.party_matches_expected\": true,\n    \"collect.owner.owner\": \"c242520e-d48e-4714-958c-6fa6cb5e5770\",\n    \"collect.services_present\": true,\n    \"collect.commerce_same_as_fixture\": true,\n    \"collect.actual_lot_at_commerce_return\": false,\n    \"collect.fixture_lot_at_commerce_return\": false,\n    \"collect.discovery_present\": true,\n    \"collect.discovery_matches_expected\": true,\n    \"collect.issued\": false,\n    \"collect.identity\": true,\n    \"collect.returned\": true,\n    \"native_tick_returned_normally\": true,\n    \"actual_lot_after\": true,\n    \"fixture_lot_after\": true\n  }\n}\n",
+    "derived_payload_identity": {
+      "size_bytes": 6706,
+      "sha256": "0ef50ae43618227758a4ab8932dcdeb24682ddc6471d7615e6f7c3d054586442",
+      "git_blob": "f1c01cdefcdae28f68463738df5ddee3e9d494b2"
+    },
+    "parsed": {
+      "schema": 1,
+      "status": "diagnostic_only",
+      "trigger": "fixture_core_lot_present",
+      "original_body": "8c9185c7-c7c2-49fb-9b07-a4f0d0ce5a34",
+      "original_drop": "321a4ca9-dc10-4d8e-804b-73f283108404",
+      "expected_party": {
+        "finder": "c242520e-d48e-4714-958c-6fa6cb5e5770",
+        "player": "404a0489-e61f-4b4c-8d36-22a9d1669c78",
+        "gate": "0454a280-325b-4dc6-b287-1a7ffb0c57fa",
+        "party": "e9ba849c-6365-4ded-8ccb-f94753999eee",
+        "instance": "bf94c63a-34b9-4db1-b7ee-322f1d81e7c4",
+        "body": "8c9185c7-c7c2-49fb-9b07-a4f0d0ce5a34"
+      },
+      "armed_at_existing_fixture_tick": 2770,
+      "native_tick_calls": 2,
+      "same_uuid_other_body_calls": 0,
+      "observed_collection_returns": 2,
+      "observed_collection_true_returns": 1,
+      "capture_limit": 256,
+      "uncaptured_calls": 0,
+      "observation_errors": 0,
+      "semantics": "First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.",
+      "first": {
+        "body_tick": 2680,
+        "body_position": [
+          3938.713841169535,
+          98.32073663108704,
+          4108.399282954539
+        ],
+        "body_removed": false,
+        "body_no_ai": false,
+        "drop_tick": 3,
+        "drop_position": [
+          3938.801531271798,
+          98.551264,
+          4108.378238328973
+        ],
+        "drop_removed": false,
+        "drop_alive": true,
+        "tick.eligible": true,
+        "last_recorded_native_call": "collect.returned",
+        "tick.discovery_present": true,
+        "tick.discovery_matches_expected": true,
+        "tick.issued": false,
+        "tick.services_present": true,
+        "tick.profile_present": true,
+        "tick.profile": {
+          "status": "ACTIVE",
+          "finder_matches": true,
+          "retirement_requested": false,
+          "operation": "RAIDING"
+        },
+        "tick.identity": true,
+        "tick.commerce_same_as_fixture": true,
+        "tick.actual_lot_at_commerce_return": false,
+        "tick.fixture_lot_at_commerce_return": false,
+        "tick.existing_authentic_cores": 0,
+        "tick.loaded_body_same_object": true,
+        "tick.loaded_body_present": true,
+        "tick.session_party_present": true,
+        "tick.session_party_matches_expected": true,
+        "tick.party_present": true,
+        "tick.party_matches_expected": true,
+        "tick.owner.entered": true,
+        "tick.owner.loaded_drop_same_object": true,
+        "tick.owner.loaded_drop_present": true,
+        "tick.owner.loaded_body_same_object": true,
+        "tick.owner.loaded_body_present": true,
+        "tick.owner.session_party_present": true,
+        "tick.owner.session_party_matches_expected": true,
+        "tick.owner.party_present": true,
+        "tick.owner.party_matches_expected": true,
+        "tick.owner.owner": "c242520e-d48e-4714-958c-6fa6cb5e5770",
+        "tick.query_bounds": [
+          3926.413841157614,
+          86.32073663108704,
+          4096.099282942618,
+          3951.013841181456,
+          112.12073658340333,
+          4120.69928296646
+        ],
+        "tick.filtered_drop_count": 1,
+        "tick.selected_drop_same_object": true,
+        "tick.selected_drop_uuid": "321a4ca9-dc10-4d8e-804b-73f283108404",
+        "tick.target": "none",
+        "tick.distance_squared": 0.06127529811803419,
+        "collect.entered": true,
+        "collect.drop_same_object": true,
+        "collect.pickup_delay": true,
+        "collect.returned": false,
+        "native_tick_returned_normally": true,
+        "actual_lot_after": false,
+        "fixture_lot_after": false
+      },
+      "last": {
+        "body_tick": 2700,
+        "body_position": [
+          3938.4507800283573,
+          97,
+          4107.701643110113
+        ],
+        "body_removed": false,
+        "body_no_ai": false,
+        "drop_tick": 23,
+        "drop_position": [
+          3938.518749315259,
+          97,
+          4107.8125
+        ],
+        "drop_removed": false,
+        "drop_alive": true,
+        "tick.eligible": true,
+        "last_recorded_native_call": "collect.returned",
+        "tick.discovery_present": true,
+        "tick.discovery_matches_expected": true,
+        "tick.issued": false,
+        "tick.services_present": true,
+        "tick.profile_present": true,
+        "tick.profile": {
+          "status": "ACTIVE",
+          "finder_matches": true,
+          "retirement_requested": false,
+          "operation": "RAIDING"
+        },
+        "tick.identity": true,
+        "tick.commerce_same_as_fixture": true,
+        "tick.actual_lot_at_commerce_return": false,
+        "tick.fixture_lot_at_commerce_return": false,
+        "tick.existing_authentic_cores": 0,
+        "tick.loaded_body_same_object": true,
+        "tick.loaded_body_present": true,
+        "tick.session_party_present": true,
+        "tick.session_party_matches_expected": true,
+        "tick.party_present": true,
+        "tick.party_matches_expected": true,
+        "tick.owner.entered": true,
+        "tick.owner.loaded_drop_same_object": true,
+        "tick.owner.loaded_drop_present": true,
+        "tick.owner.loaded_body_same_object": true,
+        "tick.owner.loaded_body_present": true,
+        "tick.owner.session_party_present": true,
+        "tick.owner.session_party_matches_expected": true,
+        "tick.owner.party_present": true,
+        "tick.owner.party_matches_expected": true,
+        "tick.owner.owner": "c242520e-d48e-4714-958c-6fa6cb5e5770",
+        "tick.query_bounds": [
+          3926.1507800164363,
+          85,
+          4095.401643098192,
+          3950.750780040278,
+          110.79999995231628,
+          4120.001643122034
+        ],
+        "tick.filtered_drop_count": 1,
+        "tick.selected_drop_same_object": true,
+        "tick.selected_drop_uuid": "321a4ca9-dc10-4d8e-804b-73f283108404",
+        "tick.target": "none",
+        "tick.distance_squared": 0.0169090739973686,
+        "collect.entered": true,
+        "collect.drop_same_object": true,
+        "collect.pickup_delay": false,
+        "collect.distance_squared": 0.0169090739973686,
+        "collect.line_of_sight": true,
+        "collect.target": "none",
+        "collect.owner.entered": true,
+        "collect.owner.loaded_drop_same_object": true,
+        "collect.owner.loaded_drop_present": true,
+        "collect.owner.loaded_body_same_object": true,
+        "collect.owner.loaded_body_present": true,
+        "collect.owner.session_party_present": true,
+        "collect.owner.session_party_matches_expected": true,
+        "collect.owner.party_present": true,
+        "collect.owner.party_matches_expected": true,
+        "collect.owner.owner": "c242520e-d48e-4714-958c-6fa6cb5e5770",
+        "collect.services_present": true,
+        "collect.commerce_same_as_fixture": true,
+        "collect.actual_lot_at_commerce_return": false,
+        "collect.fixture_lot_at_commerce_return": false,
+        "collect.discovery_present": true,
+        "collect.discovery_matches_expected": true,
+        "collect.issued": false,
+        "collect.identity": true,
+        "collect.returned": true,
+        "native_tick_returned_normally": true,
+        "actual_lot_after": true,
+        "fixture_lot_after": true
+      }
+    }
+  },
+  "strict": {
+    "start_line": 2641,
+    "end_line": 2669,
+    "original_utf8_byte_start": 363799,
+    "original_utf8_byte_end_exclusive": 366262,
+    "literal": "2026-12-04T20:23:54.6999747Z {\n2026-12-04T20:23:54.7000045Z   \"schema\": 1,\n2026-12-04T20:23:54.7000318Z   \"scope\": \"native_npc_first_aegis_acquisition\",\n2026-12-04T20:23:54.7000606Z   \"status\": \"pass\",\n2026-12-04T20:23:54.7000848Z   \"test\": \"huntersgates:npc_aegis_native_acquisition\",\n2026-12-04T20:23:54.7001125Z   \"expected\": 1,\n2026-12-04T20:23:54.7001317Z   \"passed\": 1,\n2026-12-04T20:23:54.7001671Z   \"fresh_world_run\": \"c7f84239-8969-44a2-bb15-d73237d5ae5f\",\n2026-12-04T20:23:54.7001961Z   \"npc_first_owner\": true,\n2026-12-04T20:23:54.7003817Z   \"original_use_and_resale\": true,\n2026-12-04T20:23:54.7004024Z   \"artifact_sha256\": {\n2026-12-04T20:23:54.7006214Z     \"native.xml\": \"b6f7ff42e535824929af848a232ae9f261f38be6019098a3a25a338e0bc2b57c\",\n2026-12-04T20:23:54.7006524Z     \"evidence.json\": \"9cfb297040db0418b5ff8a31e27e5e1f5e9edc9ea9bfd161564b5f262dd3fb7e\",\n2026-12-04T20:23:54.7008817Z     \"fresh-world.marker\": \"8c41c3d17c900908569dbd5f75519af9d360590673c5c297893cd35d445ea20b\",\n2026-12-04T20:23:54.7010538Z     \"source-manifest.json\": \"817b283d463166cf24a0cbc3f34d2856877789155c7d266ec5cb00a1df9fd5a2\",\n2026-12-04T20:23:54.7012362Z     \"native-data/npc-aegis-acquired-inventory.nbt\": \"cbccf3b95bf18ce3ddc3692c526c71337319a4e1b1b724b06e93a9f9cd855bfd\",\n2026-12-04T20:23:54.7014352Z     \"native-data/huntersgates_unique_aegis.dat\": \"eed20b9bcee40a4d8435457d82c61ded7e3dc2b84000d5c1e770eff7fbb18874\",\n2026-12-04T20:23:54.7014767Z     \"native-data/npc-aegis-funded-escrow.nbt\": \"16ac1772bc4a3cc3e184c1452297ff45ada967d57842a034ce3379494a12e570\",\n2026-12-04T20:23:54.7015168Z     \"native-data/npc-aegis-restored-escrow.nbt\": \"a97730672f34a2a2ae9088418b28ad208b435aa510b837575faa57466fe0e763\",\n2026-12-04T20:23:54.7016901Z     \"native-data/npc-aegis-restored-ledger.dat\": \"43f0afc2461dd0e96a1ccbac057fb5daf6ed220f19d1fb0747e22149f6dac24c\"\n2026-12-04T20:23:54.7017183Z   },\n2026-12-04T20:23:54.7018928Z   \"source_manifest_sha256\": \"817b283d463166cf24a0cbc3f34d2856877789155c7d266ec5cb00a1df9fd5a2\",\n2026-12-04T20:23:54.7019629Z   \"runtime_profile\": \"pack-no-cities-no-transport-society-no-tacz\",\n2026-12-04T20:23:54.7020449Z   \"source_files\": 2935,\n2026-12-04T20:23:54.7020582Z   \"compiled_files\": 3171,\n2026-12-04T20:23:54.7020722Z   \"workspace_bytes_verified\": true,\n2026-12-04T20:23:54.7020905Z   \"source_commit\": \"ef1936e438d178fd8e7787fd3e21266b1796fedd\",\n2026-12-04T20:23:54.7021094Z   \"committed_source_clean\": true\n2026-12-04T20:23:54.7021227Z }\n",
+    "derived_payload_json": "{\n  \"schema\": 1,\n  \"scope\": \"native_npc_first_aegis_acquisition\",\n  \"status\": \"pass\",\n  \"test\": \"huntersgates:npc_aegis_native_acquisition\",\n  \"expected\": 1,\n  \"passed\": 1,\n  \"fresh_world_run\": \"c7f84239-8969-44a2-bb15-d73237d5ae5f\",\n  \"npc_first_owner\": true,\n  \"original_use_and_resale\": true,\n  \"artifact_sha256\": {\n    \"native.xml\": \"b6f7ff42e535824929af848a232ae9f261f38be6019098a3a25a338e0bc2b57c\",\n    \"evidence.json\": \"9cfb297040db0418b5ff8a31e27e5e1f5e9edc9ea9bfd161564b5f262dd3fb7e\",\n    \"fresh-world.marker\": \"8c41c3d17c900908569dbd5f75519af9d360590673c5c297893cd35d445ea20b\",\n    \"source-manifest.json\": \"817b283d463166cf24a0cbc3f34d2856877789155c7d266ec5cb00a1df9fd5a2\",\n    \"native-data/npc-aegis-acquired-inventory.nbt\": \"cbccf3b95bf18ce3ddc3692c526c71337319a4e1b1b724b06e93a9f9cd855bfd\",\n    \"native-data/huntersgates_unique_aegis.dat\": \"eed20b9bcee40a4d8435457d82c61ded7e3dc2b84000d5c1e770eff7fbb18874\",\n    \"native-data/npc-aegis-funded-escrow.nbt\": \"16ac1772bc4a3cc3e184c1452297ff45ada967d57842a034ce3379494a12e570\",\n    \"native-data/npc-aegis-restored-escrow.nbt\": \"a97730672f34a2a2ae9088418b28ad208b435aa510b837575faa57466fe0e763\",\n    \"native-data/npc-aegis-restored-ledger.dat\": \"43f0afc2461dd0e96a1ccbac057fb5daf6ed220f19d1fb0747e22149f6dac24c\"\n  },\n  \"source_manifest_sha256\": \"817b283d463166cf24a0cbc3f34d2856877789155c7d266ec5cb00a1df9fd5a2\",\n  \"runtime_profile\": \"pack-no-cities-no-transport-society-no-tacz\",\n  \"source_files\": 2935,\n  \"compiled_files\": 3171,\n  \"workspace_bytes_verified\": true,\n  \"source_commit\": \"ef1936e438d178fd8e7787fd3e21266b1796fedd\",\n  \"committed_source_clean\": true\n}\n",
+    "parsed": {
+      "schema": 1,
+      "scope": "native_npc_first_aegis_acquisition",
+      "status": "pass",
+      "test": "huntersgates:npc_aegis_native_acquisition",
+      "expected": 1,
+      "passed": 1,
+      "fresh_world_run": "c7f84239-8969-44a2-bb15-d73237d5ae5f",
+      "npc_first_owner": true,
+      "original_use_and_resale": true,
+      "artifact_sha256": {
+        "native.xml": "b6f7ff42e535824929af848a232ae9f261f38be6019098a3a25a338e0bc2b57c",
+        "evidence.json": "9cfb297040db0418b5ff8a31e27e5e1f5e9edc9ea9bfd161564b5f262dd3fb7e",
+        "fresh-world.marker": "8c41c3d17c900908569dbd5f75519af9d360590673c5c297893cd35d445ea20b",
+        "source-manifest.json": "817b283d463166cf24a0cbc3f34d2856877789155c7d266ec5cb00a1df9fd5a2",
+        "native-data/npc-aegis-acquired-inventory.nbt": "cbccf3b95bf18ce3ddc3692c526c71337319a4e1b1b724b06e93a9f9cd855bfd",
+        "native-data/huntersgates_unique_aegis.dat": "eed20b9bcee40a4d8435457d82c61ded7e3dc2b84000d5c1e770eff7fbb18874",
+        "native-data/npc-aegis-funded-escrow.nbt": "16ac1772bc4a3cc3e184c1452297ff45ada967d57842a034ce3379494a12e570",
+        "native-data/npc-aegis-restored-escrow.nbt": "a97730672f34a2a2ae9088418b28ad208b435aa510b837575faa57466fe0e763",
+        "native-data/npc-aegis-restored-ledger.dat": "43f0afc2461dd0e96a1ccbac057fb5daf6ed220f19d1fb0747e22149f6dac24c"
+      },
+      "source_manifest_sha256": "817b283d463166cf24a0cbc3f34d2856877789155c7d266ec5cb00a1df9fd5a2",
+      "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+      "source_files": 2935,
+      "compiled_files": 3171,
+      "workspace_bytes_verified": true,
+      "source_commit": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+      "committed_source_clean": true
+    }
+  },
+  "unavailable_marker_counts": {
+    "live_target": 0,
+    "collection": 0
+  },
+  "scope": "Literal selections retain original timestamps/line endings/BOMs. Parsed JSON removes only logger/timestamp framing and is a derived readback, not original artifact bytes."
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "root_source_review_presence_completed_full_guards",
+  "verdict": "clear_for_hosted_compilation_and_original_native_acceptance",
+  "base_source": "7bffa218beb0731a061711d7f33fb78bca28f635",
+  "base_tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+  "manifest": "52b7ae4fa9cb2081d672b784668e34902bb8380f",
+  "patch": "39118cc28f85464ec8b8b992924ef0ac8fa399ac",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+      "baseline_git_blob": "5a8229078b7d3b19777d480a48b9f443fed452b7",
+      "size_bytes": 4610,
+      "sha256": "12a681a91c7b8675eebc7bc66a99dcbfedec82508676147a45915d9e9365c61b",
+      "git_blob": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java",
+      "baseline_git_blob": null,
+      "size_bytes": 1015,
+      "sha256": "645134658fa6269122730f4d744918d9a1a3012a1225a89861da5db064dac2bf",
+      "git_blob": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+    }
+  ],
+  "source_bindings": {
+    "original_manager_class": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+    "original_javap": "cd23de369dc6a604267d15bf6561efe67361cd55",
+    "reversible_view": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659",
+    "root_actual_recovery": "16c298ecacb56d59d26637ac252192b583a56deb",
+    "exact_target_abi": "63cb4a7dfac3a4561c2d82deab9978801425e69f",
+    "existing_nonblocking_api_finding": "d9f21dbc1636064bdcc331091bf08be1c1becc3f"
+  },
+  "checks": {
+    "exact_two_source_paths": true,
+    "whole_original_mixin_2741_bytes_reversed_exactly": true,
+    "preservation_method": "Remove four unique added imports and two appended guards with their introduced blank line; full result equals5a8229078b7d3b19777d480a48b9f443fed452b7",
+    "new_helper_manifest_identity_verified": true,
+    "baseline_helper_absent": true,
+    "existing_optional_registration_unchanged": true,
+    "exact_private_static_descriptors": true,
+    "sole_pre_height_call_offset110": true,
+    "actual_selected_candidate_local_slots7_8": true,
+    "preserve_original_null_gate": true,
+    "require1_allow1": true,
+    "no_chunk_ticket_async_request_wait_join_or_expanded_geometry": true,
+    "no_actor_profile_item_funds_damage_clock_or_acceptance_write": true
+  },
+  "behavior": {
+    "available": "Read existing visible holder and already-completed FULL result; continue original height/fluid/state/shape calls when available.",
+    "unavailable": "Missing holder, incomplete future, empty result, cancellation or exceptional completion defers via original finder null/direct dry false. No terrain value is invented.",
+    "rng": "Original consumed candidate/RNG prefix preserved. First unavailable candidate ends this finder invocation; its unvisited remainder and future draws are explicitly not preserved.",
+    "caller_semantics": "Center failure returns0 before profile writes; member failure skips that member; ambient anchor repair failure defers entity creation to normal reconciliation."
+  },
+  "limits": [
+    "Source and ABI review only; hosted compilation/native startup must prove actual MixinExtras local capture and optional-profile linkage.",
+    "FULL data availability is not entity-ticking admission.",
+    "Original external collision-shape and noCollision callbacks remain unchanged; no universal nonblocking guarantee for arbitrary neighboring reads.",
+    "The watchdog proves one actual native presence probe wait, not the complete flight delay. Full AIR and all21 exact combined-source checks remain required."
+  ],
+  "native_execution": false,
+  "native_acceptance_granted": false
+}

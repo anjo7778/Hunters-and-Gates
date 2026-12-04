@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "two_presence_guards_static_preservation",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+      "baseline": "5a8229078b7d3b19777d480a48b9f443fed452b7",
+      "candidate": {
+        "size_bytes": 4610,
+        "sha256": "12a681a91c7b8675eebc7bc66a99dcbfedec82508676147a45915d9e9365c61b",
+        "git_blob": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+      },
+      "hunks": 3
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java",
+      "baseline": null,
+      "candidate": {
+        "size_bytes": 1015,
+        "sha256": "645134658fa6269122730f4d744918d9a1a3012a1225a89861da5db064dac2bf",
+        "git_blob": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+      },
+      "hunks": 1
+    }
+  ],
+  "full_patch": {
+    "size_bytes": 4541,
+    "sha256": "b70127ae9de248a34ceeb51c6c5d7151619d0100c7a29f90ea91711220c494e1",
+    "git_blob": "39118cc28f85464ec8b8b992924ef0ac8fa399ac"
+  },
+  "whole_original_mixin_preserved": true,
+  "all_original_native_bytecode_unmodified": true,
+  "optional_registration_unchanged": true,
+  "exact_height_callsite": 110,
+  "local_slots": {
+    "x": 7,
+    "z": 8
+  },
+  "checks": "Strict V8 whole-file/patch/target-text checks; no Java compiler, Mixin execution, native runtime or acceptance test.",
+  "limits": [
+    "New @Local index application must be proved by the hosted compiler/Mixin runtime; native LVT is independently source-bound.",
+    "First unavailable candidate aborts this invocation; only the already-consumed RNG prefix is preserved.",
+    "Dynamic collision-shape callbacks are not proven to query only the directly checked column."
+  ]
+}

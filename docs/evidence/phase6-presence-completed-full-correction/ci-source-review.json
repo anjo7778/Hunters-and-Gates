@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "independent_presence_guard_target_injection_optional_linkage_peer",
+  "verdict": "clear_in_assigned_static_scope",
+  "sources": {
+    "mixin": "ccb25b301c3d18df771af18d961e42ff242ed5e7",
+    "helper": "1cff17ad922214bb05756e4d0d35aa2a000e8edb",
+    "patch": "39118cc28f85464ec8b8b992924ef0ac8fa399ac",
+    "manifest": "52b7ae4fa9cb2081d672b784668e34902bb8380f"
+  },
+  "proof": {
+    "size_bytes": 5226,
+    "sha256": "90eb796fe65ab514c37a01d686100c433727287785810ad9bba594ce5cc79632",
+    "git_blob": "b5bcf3b8ceec45c59b4ccea7db0eace06180ae92"
+  },
+  "primary_abi_receipt": "63cb4a7dfac3a4561c2d82deab9978801425e69f",
+  "findings": [
+    "All four strict patch hunks independently apply and reverse to exact5a822 baseline plus empty helper; no other source path is in the patch.",
+    "findDry descriptor, sole ServerLevel.getHeight owner/descriptor and bytecode110 match recovered exact native primary class. Candidate integer captures index7/index8 are live x/z locals at that point, not preferred method arguments.",
+    "Both injections use exact descriptors, static callbacks, require1/allow1 and remapfalse. Available paths continue original native calls; unavailable finder returns native null and unavailable dry predicate returns false. Original null level/feet gate is preserved by the callback condition.",
+    "The consumed native arithmetic/RNG prefix is preserved; unavailable invocation intentionally stops remaining candidates and later RNG draws. No geometry, synthetic height, forced-load, clock or deadline behavior is introduced by these injection sites.",
+    "Unchanged Society config registers the same pseudo target once, guarded by requiredMods hunter_society and the existing pinned optional versionRange. Existing same-target CityHunterPresenceMixin already uses Local argsOnly. New helper has no optional Society class references.",
+    "The primary MixinExtras Local documentation explicitly supports LVT index capture. This is documentation plus actual LVT binding, not a newly retrieved proof of the pinned Local.class implementation."
+  ],
+  "primary_documentation": {
+    "url": "https://github.com/LlamaLad7/MixinExtras/wiki/Local",
+    "retrieved": true,
+    "page_edit": "2024-01-14",
+    "scope": "Index selects an LVT slot; primitive value capture is distinct from mutable LocalIntRef."
+  },
+  "remaining_limits": [
+    "Client peer owns the completed-FULL helper API/readset and native caller-fallback proof.",
+    "Pinned Local.class implementation was not fetched; actual hosted compilation, Mixin selection/application and native qualification remain required.",
+    "The static correction addresses an observed synchronous chunk-read entry but does not prove that all AIR slowdown or the original total deadline is repaired."
+  ],
+  "actions": {
+    "new_original_endpoint_requests": 0,
+    "new_jar_requests": 0,
+    "local_python_jvm_or_native_execution": false,
+    "source_changes": false,
+    "ref_changes": false,
+    "native_acceptance_granted": false
+  }
+}

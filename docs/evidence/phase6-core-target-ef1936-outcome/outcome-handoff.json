@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "core_target_ef1936_actual_episode_handoff",
+  "analysis": {
+    "size_bytes": 11083,
+    "sha256": "0fa35fbbcc6039a92dcc17dbd1434a703d9471e1f97308c58b5ac0ff9604a11a",
+    "git_blob": "6574f925d7cb0e5b84708d0c528447831e03a834"
+  },
+  "evidence_map": {
+    "size_bytes": 4736,
+    "sha256": "b5c52ba1792fe3e44ffad087590e6cf9608355977a4aa1d3a546ea31d6aaef81",
+    "git_blob": "fd927e13fd22d89a5049803bf71fff615f0ac9c7"
+  },
+  "files": 8,
+  "total_bytes": 525675,
+  "source": "ef1936e438d178fd8e7787fd3e21266b1796fedd",
+  "run": 47396223775,
+  "job": 145262329976,
+  "attempt": 1,
+  "hosted_native": "1/1 pass",
+  "hosted_strict": "pass, original custody/use/resale, source2935/compiled3171/hostedworkspacebytestrue",
+  "observed_episode": {
+    "captured_escrow_ticks": 2,
+    "collection_returns": 2,
+    "collection_true_returns": 1,
+    "first_pickup_delay": true,
+    "last_pickup_delay": false,
+    "both_tick_targets": "none",
+    "last_collect_target": "none",
+    "live_target_snapshot_captured": false,
+    "setter_attempts": 34,
+    "null_setter_attempts": 26,
+    "nonnull_setter_attempts": 8,
+    "uncaptured_calls": 0,
+    "observation_errors": 0
+  },
+  "conclusion": "The first collect attempt stopped at native pickup delay; the second succeeded with original identity/authority and lot receipts. No live target identity/caller snapshot was triggered. The old7b alive-target refusal and its unknown identity remain unresolved; no target-specific behavioral fix is justified from this passing episode.",
+  "source_or_ref_changes": false,
+  "original_endpoint_requests": 0,
+  "original_artifact_downloaded": false,
+  "final_combined_source_qualified": false
+}

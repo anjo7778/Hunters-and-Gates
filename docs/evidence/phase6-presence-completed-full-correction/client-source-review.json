@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kind": "independent_two_guard_presence_correction_source_peer",
+  "status": "CLEAR_FOR_EXACT_HOSTED_QUALIFICATION; no runtime sufficiency claim",
+  "source_base": {
+    "commit": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6"
+  },
+  "candidate": {
+    "mixin": {
+      "size_bytes": 4610,
+      "sha256": "12a681a91c7b8675eebc7bc66a99dcbfedec82508676147a45915d9e9365c61b",
+      "git_blob": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+    },
+    "helper": {
+      "size_bytes": 1015,
+      "sha256": "645134658fa6269122730f4d744918d9a1a3012a1225a89861da5db064dac2bf",
+      "git_blob": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+    },
+    "patch": {
+      "size_bytes": 4541,
+      "sha256": "b70127ae9de248a34ceeb51c6c5d7151619d0100c7a29f90ea91711220c494e1",
+      "git_blob": "39118cc28f85464ec8b8b992924ef0ac8fa399ac"
+    },
+    "manifest": {
+      "size_bytes": 1753,
+      "sha256": "da318cdb267d1196f2394f5932a883ad98fe87163ecf3851c3bb78153a7bf23a",
+      "git_blob": "52b7ae4fa9cb2081d672b784668e34902bb8380f"
+    }
+  },
+  "independent_preservation": {
+    "size_bytes": 2329,
+    "sha256": "c986d0a10fc48aca3994d856b35839cd8a16cd158b72654be596028369d8e5f4",
+    "git_blob": "ad584f5381e5d14d2cb23ae197ad5445576bec47"
+  },
+  "primary_context": {
+    "manager_class": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+    "raw_javap": "cd23de369dc6a604267d15bf6561efe67361cd55",
+    "reversible_view": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659",
+    "read_neighborhood_analysis": "765a69b4b52ddf3da8b25e2b8072fbf4372dab7d",
+    "api_option": "d9f21dbc1636064bdcc331091bf08be1c1becc3f",
+    "actual_AIR_analysis": "d2e9bcdec53dae786d2590633b232b4e516e3c52"
+  },
+  "findings": [
+    {
+      "topic": "Exact first guard and local capture",
+      "detail": "The finder descriptor matches the recovered private-static(ServerLevel,int,int,Random,int)BlockPos method. Its sole ServerLevel.getHeight(Heightmap.Types,int,int)int invocation is@110. Actual selected int x/z occupy slots7/8 at the merge frame@102 before that call; y is not stored until@113. @Local(index=7/8) therefore targets the actual selected candidate rather than preferred arguments. require=1/allow=1 makes a mismatched or duplicate target a qualification failure. No native loop, RNG, height calculation or candidate coordinate is copied."
+    },
+    {
+      "topic": "Native failure return without fabricated data",
+      "detail": "Unavailable FULL data cancels the current finder invocation with its existing null return. It does not pass an invented height into the original predicate or request another candidate/chunk. All already-selected coordinate math and RNG draws occur before the hook; the remaining attempts are intentionally deferred, not claimed preserved. Actual native callers already handle center null as0, member null by skipping that member, and ambient anchor repair null as no spawn."
+    },
+    {
+      "topic": "Direct dry guard",
+      "detail": "The exact recovered boolean(ServerLevel,BlockPos) method is guarded at HEAD. Null level/feet deliberately bypass the helper so the original null-false branch remains authoritative. A nonnull unavailable candidate returnsfalse before native fluid/state reads. A positive helper result leaves all original null, fluid, air, ground/head/feet collision and short-circuit outcomes intact."
+    },
+    {
+      "topic": "Passive completed-FULL helper",
+      "detail": "NativePresenceChunks reads the existing visible holder map for blockX>>4/blockZ>>4, then only its existing full future through getNow(null) and orElse(null). Missing holder/result/chunk and canceled/exceptionally completed futures returnfalse. Only CancellationException/CompletionException are caught around that future read; unrelated failures propagate. No getChunk/getChunkNow, join/get wait, ticket, scheduling, forced chunk, actor lookup, world height/fluid read or fallback allocation is added."
+    },
+    {
+      "topic": "FULL availability is not entity admission",
+      "detail": "The helper establishes only an existing completed FULL LevelChunk result. It does not grant entity-loaded/entity-ticking status, native actor admission, custody or a materialization bypass. All original canMaterialize/isAmbientEligible/withdrawal/equipment hooks remain byte-identical."
+    },
+    {
+      "topic": "Exact optional-profile composition",
+      "detail": "Existing configcc1db already lists HunterPresenceManagerMixin with defaultRequire1. Existing mainTOMLf1a986 gates that config using requiredMods=[hunter_society] and pins the native optional version. Both files are unchanged. The new helper imports only Minecraft/JDK classes; the existing optional mixin adds only that helper, Local,BlockPos,Random. No plugin, config, artifact/pin or profile switch is introduced."
+    },
+    {
+      "topic": "Complete original source preservation",
+      "detail": "Both candidate files independently forward/reverse against exact5a822/newfile with all4hunks. Removing only four new imports and the new guard block reproduces the entire original mixin byte-for-byte, including all four prior handlers and their annotations. No unrelated file or original native body is replaced."
+    },
+    {
+      "topic": "Native ambient scope cross-check",
+      "detail": "I independently scanned all actual callsites in the complete manager view. Finder occurs only at assignAmbientGroup offsets468(radius24),578(radius7), and spawnAtAnchor104(radius14). Direct dry calls in spawnAtAnchor52 and441 are presenceAmbient-gated; the finder supplies the third dry call@133. Nonambient explicit anchor materialization bypasses these dry/finder branches."
+    }
+  ],
+  "limitations": [
+    "Static descriptor/local analysis does not prove hosted Java compilation or actual Mixin application. The exact source must pass the unchanged hosted required gates.",
+    "The first unavailable selected candidate aborts the rest of that finder invocation; only the consumed RNG prefix is preserved. It can conservatively defer candidates that a loading implementation would otherwise inspect.",
+    "Only the exact direct current-column height/fluid/state readiness boundary is addressed. Original block-specific collision-shape calls receive ServerLevel and may query neighbors; spawnAtAnchor also retains its earlier noCollision calls. No universal nonloading guarantee for all external/native geometry reads is claimed.",
+    "No native clock, retry cadence, deadline, candidate radius, actor field, identity, loaded-neighborhood size, ticket or authority condition changes.",
+    "The observed AIR blocking path supports this correction site, but this review does not claim that all AIR slowdown is eliminated or that the full flight completes."
+  ],
+  "material_findings": [],
+  "validation_scope": "Immutable source/primary-bytecode/static V8 byte comparisons only; no original endpoints, synthetic accepted run, local JVM, native execution, source mutation or refs."
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "independent_evidence_only_full_tree_peer",
+  "verdict": "clear",
+  "candidate": {
+    "commit": "89acdbc430532634ba3bef57a48fc03f8f6aed72",
+    "tree": "bccd6f891792b25fce8777f03bfbfe7097c8e864",
+    "ordered_parents": [
+      "11a79420e61d3b83f962101ef7769696bb58e8cd"
+    ]
+  },
+  "full_plan": {
+    "size_bytes": 3727754,
+    "sha256": "b7521da8f525777d7d566e3db8d8c32d068517b5cc69d33e0d9747c769136e9c",
+    "git_blob": "0ab1eb5dcf7f550be3e077f51f0e691437b190d4"
+  },
+  "independent_proof": {
+    "size_bytes": 32891,
+    "sha256": "92110ebed8ed1009c20d8e74a2a622d47b7d15da5331da14d6115f4f0a14b17a",
+    "git_blob": "5e889656a9407d05e616b7427c8f74568f0f81e4"
+  },
+  "checks": {
+    "fresh_actual_candidate_and_parent_commit_apis": true,
+    "fresh_nontruncated_recursive_candidate_and_parent_tree_apis": true,
+    "all_leaf_tuples_match_full_plan": true,
+    "all_git_directories_independently_reencoded": {
+      "parent": 1030,
+      "candidate": 1037,
+      "source7b_reference": 941
+    },
+    "exact_leaf_counts": {
+      "parent": 7924,
+      "candidate": 8008
+    },
+    "delta": {
+      "preserved": 7924,
+      "added_docs_evidence": 84,
+      "replacements": 0,
+      "removals": 0
+    },
+    "all_parent_workflows_and_tests_unchanged": true,
+    "production2653_exact7bffa": true,
+    "ordered_sole_parent": "11a79420e61d3b83f962101ef7769696bb58e8cd",
+    "reporting_index83_elements_match_plus_own_index_leaf": true,
+    "readme_reporting_boundary_clear": true
+  },
+  "scope": {
+    "inherited_nonproduction_differences_vs_7bffa": 42,
+    "inherited_difference_list_independently_matched_plan": true,
+    "evidence_branch_equals_7bffa_source": false,
+    "transfer_rule": "Only reviewed docs/evidence additions may later transfer to integration; inherited old fixtures/workflows are not source changes for this checkpoint.",
+    "original_qualification": "17 success / 4 failure",
+    "native_acceptance_granted": false,
+    "source_or_refs_modified": false,
+    "original_log_or_zip_endpoints_requested": false
+  },
+  "method": "Fresh saved Git APIs and pure-V8 Git object reconstruction with verified helper28038. No native, Python, JVM or behavior-model execution."
+}

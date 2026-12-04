@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "phase6_pr206_combined_qualification_body_update_intent",
+  "pr": 206,
+  "source_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "actual_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "previous_body": {
+    "size_bytes": 14637,
+    "sha256": "175cea70d3c7d9521be49782fa11a582cdcfad5ea4d0226d7d5264c6aeeadec1",
+    "git_blob": "30d17f833235ad78474b4c324a325f5246c1aa92"
+  },
+  "prepared_body": {
+    "size_bytes": 14149,
+    "sha256": "439e0d5ca4b13f6b22ab500e4f874868bc3e9f85653eb298a1ea4d220132a479",
+    "git_blob": "b78e6d0a2e1ccae934e59fafcc33d9bb51753938"
+  },
+  "preserved_historical_suffix_characters": 6179,
+  "preserved_entire_suffix_exact": true,
+  "source_binding": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+  "registration": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+  "scope": "Report launched exact-source21 and separate source-bound follow-ups; no merge/release/activation completion claim.",
+  "refs_changed_by_body_update": false,
+  "native_acceptance_granted": false
+}

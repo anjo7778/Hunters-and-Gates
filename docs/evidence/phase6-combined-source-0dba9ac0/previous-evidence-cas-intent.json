@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "root_expected_sha_evidence_checkpoint_cas_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_sha": "11a79420e61d3b83f962101ef7769696bb58e8cd",
+  "candidate_sha": "89acdbc430532634ba3bef57a48fc03f8f6aed72",
+  "candidate_tree": "bccd6f891792b25fce8777f03bfbfe7097c8e864",
+  "ordered_parents": [
+    "11a79420e61d3b83f962101ef7769696bb58e8cd"
+  ],
+  "force": false,
+  "full_plan": "0ab1eb5dcf7f550be3e077f51f0e691437b190d4",
+  "root_tree_proof": "1d25d5130567156f91f2750946ee209a240fc636",
+  "independent_peer": "c7626677221e97280bbee146ee51a0fd495428cb",
+  "independent_proof": "5e889656a9407d05e616b7427c8f74568f0f81e4",
+  "scope": "84 additive evidence docs only; preserve all7924parentleaves. Not native source qualification or production/release change.",
+  "fresh_ref_verified": true,
+  "native_acceptance_granted": false
+}

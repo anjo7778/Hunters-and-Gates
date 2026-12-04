@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "kind": "actual_presence_manager_caller_fallback_and_guard_scope",
+  "status": "SOURCE_SUPPORTED_TWO_GUARD_CORRECTION_PREPARED; HOSTED_COMPILE_AND_NATIVE_EFFECT_PENDING",
+  "source": {
+    "head": "7bffa218beb0731a061711d7f33fb78bca28f635",
+    "tree": "eb93802788290244bbd828dc177cac9c4586bbc6",
+    "manager_class": "4b98896465f475c6f25bb98e9acf8e04666c3c87",
+    "class_sha256": "f66d68df2bb342b24db431a50f8c4f7aaa6f1a3dbe6d137d1be818c706e366d2",
+    "raw_javap": "cd23de369dc6a604267d15bf6561efe67361cd55",
+    "reversible_view": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659",
+    "inspection": "9fae4a4d8157aff8070e1b18eee4808990f07035",
+    "literal_methods": "3e6b98e242816c6664e19fc718a54a5b55dfe0e5"
+  },
+  "actual_evidence": {
+    "air_watchdog": "c242a9178a103ab77d292ee5dd534d865667192f",
+    "analysis": "d2e9bcdec53dae786d2590633b232b4e516e3c52",
+    "observed": "At the actual deadline the server waits for chunk work from isDryHunterSpawn's feet fluid check at original Java line928, called through findDry/assign/maintain. This binds a concrete synchronous probe path, not its complete elapsed duration or the identity of a concurrent worker's chunk."
+  },
+  "native_order": [
+    {
+      "method": "tick",
+      "view_lines": [
+        1786,
+        1860
+      ],
+      "offsets": {
+        "ambient_clock_test": [
+          13,
+          40
+        ],
+        "ambient_clock_write": 44,
+        "maintain": 49,
+        "reconcile_clock_test": [
+          52,
+          82
+        ],
+        "reconcile_clock_write": 84,
+        "reconcile": 89
+      },
+      "finding": "Uses overworld game time. Native ambient maintenance every200 game ticks (also initial/clock rollback) precedes native40tick reconciliation; neither schedule is changed."
+    },
+    {
+      "method": "maintainAmbientPresence",
+      "view_lines": [
+        6096,
+        6301
+      ],
+      "offsets": {
+        "existing_cleanup": [
+          48,
+          119
+        ],
+        "global_cap": [
+          124,
+          148
+        ],
+        "player_selection": [
+          149,
+          218
+        ],
+        "wanted": [
+          221,
+          233
+        ],
+        "assign": 242,
+        "accounting": [
+          247,
+          279
+        ]
+      },
+      "finding": "Existing ambient ineligibility/expiry cleanup remains. Global cap28; each nonspectator overworld player wants up to4 nearby ambient profiles within110 blocks, bounded by remaining global capacity. Assignment return count updates native accounting/dirty state; the guards do not change these predicates."
+    },
+    {
+      "method": "assignAmbientGroup",
+      "view_lines": [
+        6302,
+        6764
+      ],
+      "offsets": {
+        "local_seed": [
+          6,
+          39
+        ],
+        "leader_and_group": [
+          50,
+          375
+        ],
+        "group_id": 379,
+        "preferred_center": [
+          384,
+          450
+        ],
+        "center_find": 468,
+        "center_null": [
+          473,
+          479
+        ],
+        "member_find": 578,
+        "member_null": [
+          583,
+          588
+        ],
+        "profile_writes": [
+          591,
+          688
+        ],
+        "made": 691,
+        "return": 702
+      },
+      "finding": "One local java.util.Random is seeded with now xor player UUID most-significant bits xor rotateLeft(least-significant bits,17). Original leader/group selection, group UUID,30-to-less-than64m preferred horizontal center and native candidate geometry remain. Center finder radius24 returnsnull before this method's direct presence-field writes. Each member's radius7 finder returningnull skips only that member; earlier successful members remain. Successful native writes alone set XYZ/yaw/anchored/ambient/group/expiry/lastSeen and increment made."
+    },
+    {
+      "method": "findDryHunterSpawn",
+      "view_lines": [
+        6765,
+        6892
+      ],
+      "offsets": {
+        "attempt_bound": [
+          0,
+          14
+        ],
+        "preferred_candidate": [
+          26,
+          37
+        ],
+        "random_candidate": [
+          40,
+          100
+        ],
+        "height": 110,
+        "dry": 133,
+        "successful_return": 141,
+        "next_attempt": 142,
+        "null_return": 149
+      },
+      "finding": "The original attempt count is max(20,min(72,3*radius)):72 at radius24,21 at7,42 at14. Candidate0 consumes no coordinate RNG; later candidates consume two nextDouble calls, compute original trigonometric offsets and round. The new gate is immediately before the one getHeight call after the actual x/z have been selected."
+    },
+    {
+      "method": "spawnAtAnchor",
+      "view_lines": [
+        4690,
+        5086
+      ],
+      "offsets": {
+        "original_entity_create": 10,
+        "ambient_gate": 29,
+        "direct_dry": 52,
+        "repair_find": 104,
+        "repair_null": [
+          109,
+          115
+        ],
+        "native_anchor_updates": [
+          116,
+          151
+        ],
+        "offset_noCollision": 425,
+        "offset_ambient_dry": 441,
+        "failed_offsets": [
+          459,
+          465
+        ],
+        "add_fresh_entity": 496,
+        "entity_uuid_binding": 510
+      },
+      "finding": "Only presenceAmbient=true enters dry/repair logic. A failed repair returnsnull before addFreshEntity and presenceEntityId binding. The native code already creates a provisional HunterEntity before dry validation; this correction adds no actor construction and leaves existing creation hooks unchanged. The second dry call is also ambient-gated and follows original noCollision for each existing offset. Nonambient spawn paths bypass both dry checks."
+    },
+    {
+      "method": "reconcile",
+      "view_lines": [
+        2160,
+        2255
+      ],
+      "offsets": {
+        "spawn": 935,
+        "nonnull_test": 942,
+        "success_accounting": [
+          945,
+          952
+        ]
+      },
+      "finding": "Only a nonnull spawn result increments loaded/spawned counts and dirty accounting. A null result leaves the existing native profile anchor for the original future reconciliation, without adding a retry clock."
+    }
+  ],
+  "scope": {
+    "find_callers": "Exactly three invokestatic findDry callsites in the complete class: assign center@468, assign member@578, ambient spawn repair@104. No additional ambient ThreadLocal is needed.",
+    "is_dry_callers": "Exactly three invokestatic isDry callsites: finder@133 and ambient-gated spawnAtAnchor@52/@441.",
+    "loaded_path": "Each guard permits the original invocation to continue unchanged when an existing completed FULL result is available. Original method bodies, native return calculation, collision checks, fluid/block calls, and available-path exceptions remain in place.",
+    "unavailable_path": "The first unavailable evaluated finder candidate aborts the remaining attempts for that invocation using the already-supported null result. A direct unavailable dry check returnsfalse, allowing the caller's original repair/next-offset path.",
+    "rng_limit": "The already-consumed RNG prefix and candidate values are retained. The unvisited candidate suffix is not consumed; later use of the same local Random, group/member results and future choices are not claimed identical to a blocking baseline.",
+    "reads": "The manager's direct height, feet/head/ground fluid and block positions share the candidate X/Z. External collision-shape implementations receive the original ServerLevel and may query other positions; this correction does not prove every external read nonblocking.",
+    "no_behavior_bypass": [
+      "No invented height, air, fluid or collision value.",
+      "No loop copy, random draw, actor/profile write, authority bypass, forced chunk, ticket, asynchronous request or completion.",
+      "No guard/deadline/native clock or test acceptance change.",
+      "No claim that the whole AIR deadline is repaired before authentic qualification."
+    ]
+  },
+  "static_api": {
+    "existing_public_proof": "b8d29cb3336f91743ea7b677bb4cc6bc945dc10f",
+    "external_result_api": "c54dc95f05908b91e7dd3787d70910bb9d780085",
+    "same_current_lookup": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+    "api_analysis": "d9f21dbc1636064bdcc331091bf08be1c1becc3f",
+    "chain": "ServerChunkCache.chunkMap → getVisibleChunkIfPresent(chunk key) → existing getFullChunkFuture().getNow(null) → ChunkResult.orElse(null). No missing data is materialized.",
+    "unavailable": "No holder, incomplete/null result, failed ChunkResult, cancelled future or exceptionally completed future yields false. The catch is limited to CancellationException and CompletionException; unrelated failures are not broadly caught.",
+    "java21_documentation": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html#getNow(T)",
+      "finding": "getNow returns its fallback while incomplete and exposes completed exceptions through CancellationException or CompletionException. It does not wait. This supports the two narrow unavailable-future catches."
+    },
+    "local_capture": {
+      "actual_target_proof": "63cb4a7dfac3a4561c2d82deab9978801425e69f",
+      "x": {
+        "index": 7,
+        "type": "int",
+        "live_interval": [
+          86,
+          142
+        ]
+      },
+      "z": {
+        "index": 8,
+        "type": "int",
+        "live_interval": [
+          102,
+          142
+        ]
+      },
+      "injection_offset": 110,
+      "existing_compiled_local_usage": "d50ea3edb7333bf4f97f75b385601a75dae8433b",
+      "official_documentation": "https://github.com/LlamaLad7/MixinExtras/wiki/Local",
+      "finding": "Official Local documentation explicitly supports immutable primitive capture by LVT index. The current same-target production mixin already uses Local(argsOnly=true). This review does not claim a newly recovered pinned Local.class implementation; exact index injection and optional profile behavior remain hosted compile/Mixin gates."
+    }
+  },
+  "actions": {
+    "immutable_git_reads": true,
+    "public_api_documentation_reads": true,
+    "local_jvm": false,
+    "native_execution": false,
+    "original_endpoint_requests": 0,
+    "ref_changes": 0
+  }
+}

@@ -1,0 +1,821 @@
+{
+  "schema": 1,
+  "kind": "independent_checkpoint_89ac_tree_reconstruction",
+  "candidate": {
+    "commit": "89acdbc430532634ba3bef57a48fc03f8f6aed72",
+    "tree": "bccd6f891792b25fce8777f03bfbfe7097c8e864",
+    "ordered_parents": [
+      "11a79420e61d3b83f962101ef7769696bb58e8cd"
+    ]
+  },
+  "plan": {
+    "size_bytes": 3727754,
+    "sha256": "b7521da8f525777d7d566e3db8d8c32d068517b5cc69d33e0d9747c769136e9c",
+    "git_blob": "0ab1eb5dcf7f550be3e077f51f0e691437b190d4"
+  },
+  "facts": {
+    "parent": {
+      "root": "edb97a68558f1c21ba1d7a4f59aebf3722118ddd",
+      "leaves": 7924,
+      "directories": 1030,
+      "all_directory_hashes_match": true,
+      "canonical_leaf_tuple_identity": {
+        "size_bytes": 1299703,
+        "sha256": "ec7c5a7fa8f09f18941c4c8b2b6eab1ac4946af446e39d4d5685e8da6d579cf5",
+        "git_blob": "09d5a884e3ae7383e6bf9a3ce2a65da2f5025541"
+      },
+      "all_plan_tuples_and_directory_hashes_match": true
+    },
+    "candidate": {
+      "root": "bccd6f891792b25fce8777f03bfbfe7097c8e864",
+      "leaves": 8008,
+      "directories": 1037,
+      "all_directory_hashes_match": true,
+      "canonical_leaf_tuple_identity": {
+        "size_bytes": 1314181,
+        "sha256": "562cb13fe440b0ca9867be0af5ff1b3cafc1689d6f8bd5402ca1f48cd40d15f2",
+        "git_blob": "d3a4355a4312f1806a61fc726411cf89730c0133"
+      },
+      "all_plan_tuples_and_directory_hashes_match": true
+    },
+    "source7b": {
+      "root": "eb93802788290244bbd828dc177cac9c4586bbc6",
+      "leaves": 7500,
+      "directories": 941,
+      "all_directory_hashes_match": true,
+      "canonical_leaf_tuple_identity": {
+        "size_bytes": 1224719,
+        "sha256": "cca4ed65ba8abbe96810c0d9fb85256b9b241bf4fbe578251d4d567cd97e3fe8",
+        "git_blob": "7657c87117a4adb233d932b380e3ce5b60e3f77f"
+      }
+    }
+  },
+  "deltas": {
+    "preserved": 7924,
+    "additions": 84,
+    "modifications": 0,
+    "deletions": 0,
+    "all_additions_docs_evidence": true,
+    "exact_changes": [
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/actual-analysis-handoff.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c974c31abb2ce3e2b0ab2f53048baf946f5e273e"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/actual-analysis-map.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "690cc3fff0b5db3b67eb08169c429df43986eb99"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/actual-transport-rejection-witness.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8d520dededde91f18ff35a4d0ca55ca36c6122fe"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/bom-prefix-client-peer.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "932b575c3c9ff848a8e700c0fdd5629cdeed764d"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/bom-prefix-client-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "10dbeaa15da32f38b209e316d41186110c91e34f"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/bom-prefix-root-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41bd3e0c3bf8eba179555f523c2902b78770aade"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/collector-excerpts.derived.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4baeb387338b676b2554f456b003d11c0f439191"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/collector-gzip-and-excerpts-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e967a03888e65529a66d7a4dc4359c659007dedc"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/collector.original.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5bdd9b1e33ba8b9c40b01a9a4a7b5d4281a804ee"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/collector.original.txt.gz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab2cf72ca54c99bbf79398196435742210d77d81"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/inspection.original.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab407a8d44c85dfac9cecc38d398b2dc6fd460f1"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/manager-source-lookup.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8bac7298733704706f1fde7c5ba974d7f0e35e45"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/original-reader-job.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a3b7a885f47122b03fd3b7ec87fdf8026fad39f1"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/original-request-custody-recovery.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1c7248992e8f22182fe80f15664a34bcdffdab03"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/parse-custody-log-bom-prefix.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b57d52013ec1b093131186fb05b4357ebe69bc29"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/pr206-publication-readback.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0fcb5aa9b83677fec9244ddf1eb85addbd9d2793"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/pr206-published-body.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "30d17f833235ad78474b4c324a325f5246c1aa92"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/pr206-update-intent.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f59e7bded4b16e6e296581540a68dffd3c5df300"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/prior-checkpoint/cas-intent.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "94304d644fd214dcb3ab8e44e8600fdc2509efda"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/prior-checkpoint/cas-readback.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "07ba493462449fd84cff10295a0ee10fe4a498c1"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/prior-checkpoint/client-peer.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8b4f9f3da5e2d13796c0ae48bfbb02116972dc2"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/prior-checkpoint/client-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2907e45e3179a5a100a6a2d471f122efce0a4a84"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/prior-checkpoint/complete-plan.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9e855c28b7fd82b5f2330e0babaaa9349634acf7"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/prior-checkpoint/root-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5048ba4dbe5f828b4e082d43dbc138212d1f9ba9"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/reader-log-custody.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7532aeac343f3089b21c6a710bd8acecfa59f8fc"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/reader-log-request-intent.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "17f9cb292cfc38b3834328cbaadcdd7bf79aa44b"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/reader-terminal-metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "00ee4060116ac8ae75c43652f6d5b3f02f53d944"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/report-sections.derived.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "32f14963c2e6c1f99c61e1d108a9940a6c7b76cf"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/result.original.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b1292936ad696277fb6b92c515b0b4511a9b27d4"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/root-complete-transport-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "66a31683d19148795b87bbde980a5302943a830d"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-originals/watchdog.original.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c242a9178a103ab77d292ee5dd534d865667192f"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-runtime-analysis/analysis.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2e9bcdec53dae786d2590633b232b4e516e3c52"
+      },
+      {
+        "path": "docs/evidence/phase6-final-source-7bffa-air-runtime-analysis/original-watchdog-thread-excerpts.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e62f67ffae79cdf993251d76dfb666e8a1353cba"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/author-handoff.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7085524dcf9aae9a45932929a5a6bb0cc0ebb1e1"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/ci-tree-peer.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c6ff516c7ad46fa87f283dd9819a5f24344f65bb"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/ci-tree-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1c400f2ec7ec95a82c9b9a780457671b64dd72a4"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/existing-loaded-chunk-api-finding.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d9f21dbc1636064bdcc331091bf08be1c1becc3f"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/full-tree-plan.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "25c058aa4828d9c203012cfba9af3effc5b973f8"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/initial-parser-strict-utf8.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9802f964c83965c07a3ded14b41733f2713afbd0"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/launch-intent.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "038fa01b8ff82b5eb017bee01026e6509393baf4"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/launch-readback.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a0ca42938e860cc3183880eddb0d1206f120e643"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/original-job.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e4dcfd3a768b7c16c5862beb457e790e8df1d844"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/original-log-custody.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a835cc80831f49b57c6b0c1910392ac43b22e38a"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/prepared-elements.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "da3e8fb30f2f7e91b30333bf9338a6eae5e6f7a1"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/recent-single-request-custody.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2dd67fffb4b9d1496331083b65df613cb00eb5e2"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/registered-handoff.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7f48f3b9862315b5219bab25f6b7a09351b9905d"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/registered-run.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa28af0f97e24cbf511f174c1e42f97bc9f8f0b4"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/root-initial-parser-refusal.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b54039140f2315c9668b101b6ab8f11c22965c67"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/root-source-review.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9875c4bf106d285651d246437a01c7f5fbcba139"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/root-tree-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d7e73e532dc6e2bf84aa091885133caa59d13b15"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/single-original-log-intent.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b6d499d3eac6b1898df647a5316b948c8a56277"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspection/terminal-metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e896b0b2c9bcdae0b35b904fdc7056a0c788b2ce"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "60e18d7f1e501b05d0815793b6c70bc9976a2587"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/client-content-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d947c236606afae71e39d72bfede1203854d84e"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/client-content-review.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "acd8ea6868ff695e79dd3dcaed203568bec40bd2"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/inspect-pinned-presence.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b82a894b7876aa4937941cd54e6092a64d29d07e"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/missing-input-receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8bac7298733704706f1fde7c5ba974d7f0e35e45"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/preservation-checker.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ae7a7a918fc105dbdb6223dd87a03069f0d375af"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/preservation-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "130490c49215367f69adabb3204492cddd435ee9"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/source-elements.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d56402a03b60a8a4cfc69228da7907512ce7e6d2"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/spec.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "14a8e6ba6f4251874680842cd7e094970bef2a2d"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/template-derivation.patch",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "00872612f26ad1aeb5c7407e7740640e720cebcf"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/windows-process-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "633b899f6447cb263f2624a19a3590ecd6f53637"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/windows-process-review.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a91f2c730df04a30a8108b10bff569a96986b638"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-inspector-preparation/workflow.unlaunched.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f54bd0c242005996da5150047ddff116b1eef7fd"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/HunterPresenceManager.class",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b98896465f475c6f25bb98e9acf8e04666c3c87"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/HunterPresenceManager.javap.byte-view.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9c0bb9bcbe14f2904dd7ce57db4a80cc8c539659"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/HunterPresenceManager.javap.original.bin",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cd23de369dc6a604267d15bf6561efe67361cd55"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "61147c973f1069ab1843a9e917e8a2a78ea02c8f"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/air-originals-elements.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd846e8bd53b0ab47783974a3e748ea952048f8b"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/checkpoint-elements.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "63333b7ebe93ff624d3b0f90db017272bfa2487c"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder-elements.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dbf0e9cad1bfd74677b38f1a8d8dc18743f68549"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder-handoff.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f476eeda15dac821ccf4de90b31b99aa587969e6"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0392064eff2ea273609c35241a4e223a9e02b8a6"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/actual-encoding-facts.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3b791c447e9ccf583c21896e1e7a5f85a4512440"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/author-and-actual-recovery.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "082751db0b124fd98dcb3e6a6e2f81e0100ebb5f"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/client-peer.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "22b8d01361d65c6f6dfad8204724683614dfff13"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/client-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4991ae80673acc11fe5b511c0a7c0a86ce848123"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/decoder.initial.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9802f964c83965c07a3ded14b41733f2713afbd0"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/decoder.js",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04a830b0a1da09eb16f9fc42c32f6b54882b9102"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/exact-revision.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "00c4ed68b5fea81810be9d3a9ee7478c66647937"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/decoder/initial-refusal.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3a5b5cc871d7b0e4f33189f119d959bb723a3963"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/inspection.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9fae4a4d8157aff8070e1b18eee4808990f07035"
+      },
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/root-complete-static-recovery-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "16c298ecacb56d59d26637ac252192b583a56deb"
+      }
+    ]
+  },
+  "preservation": {
+    "production": 2653,
+    "all_production_exact7b": true,
+    "parent_workflows": 19,
+    "parent_test_support_files": 411,
+    "all_parent_leaves_unchanged": true
+  },
+  "inherited_nonproduction_difference_count": 42,
+  "inherited_nonproduction_differences": [
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "source_7bffa_sha": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "evidence_branch_sha": "728bdde891ecb7134dec5a4e8b0e50af63e705b8"
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "source_7bffa_sha": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "evidence_branch_sha": "50732b140a4454f4486a760c7544a43dc264f596"
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "source_7bffa_sha": "124576414498e24cf13942f2387e35ca65e62f61",
+      "evidence_branch_sha": "8715c220c439d0c15a6533cbf9955f5d7ce89484"
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "source_7bffa_sha": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "evidence_branch_sha": "17cd57260d2b41c787c7b08f3b62055754a46549"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "source_7bffa_sha": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+      "evidence_branch_sha": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "source_7bffa_sha": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+      "source_7bffa_sha": "6acf8c9fcae664b90078bcd3ff3923443964ae63",
+      "evidence_branch_sha": "c691188913ee1886b67626a5e4284c365c93e4d1"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "source_7bffa_sha": "6ab5f854e035d941461ef1d13de0ca2071f497b2",
+      "evidence_branch_sha": "944440972b00657c7397815847ce51a516b1f6c0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "source_7bffa_sha": "64368730f1ec37761289e5f31a929b47c9d0b919",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "source_7bffa_sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+      "evidence_branch_sha": "90d1498b404e49a6fad77f355c0d9fd05d099650"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "source_7bffa_sha": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+      "evidence_branch_sha": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "source_7bffa_sha": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "evidence_branch_sha": "e91d25c24029fc5c7a2853e721e4ed93bdea73e8"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "source_7bffa_sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "source_7bffa_sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "source_7bffa_sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "source_7bffa_sha": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "source_7bffa_sha": "862c667595f2e89c161df91696290dd648de69e0",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "source_7bffa_sha": "72436487192a08f1359043fcc698c80a9c5258bf",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "source_7bffa_sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+      "evidence_branch_sha": "23f3fb950b737fb665c900f6e6dbb05aab091589"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "source_7bffa_sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "source_7bffa_sha": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "source_7bffa_sha": "d05eede9efab8818eb9575598444271dc5bc8de5",
+      "evidence_branch_sha": "5b352c64254a49ffde51794030844b29ea31002a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "source_7bffa_sha": "4be061794c037345f35c520408aed7abbe61ceac",
+      "evidence_branch_sha": "5604edc51cb8c88284a4fe013ff510f08da09fe7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "source_7bffa_sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "source_7bffa_sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "source_7bffa_sha": "76945f869378d096109fae6f1a0b21c89fe42b10",
+      "evidence_branch_sha": "b813a43991c8d0c13581cf769e6fcd1c013baf17"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source_7bffa_sha": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+      "evidence_branch_sha": "1e7c7b8e40269278b94907bbd6a27a208c4de044"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "source_7bffa_sha": "5c09bf57d660875c0d702573c232d19e635ede5b",
+      "evidence_branch_sha": "7d41e1170466099cbd61232b3e5f6179ed38d3a1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "source_7bffa_sha": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "evidence_branch_sha": "3dca49491454d409bcc5b5dd5992ac4e38af3210"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "source_7bffa_sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "evidence_branch_sha": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTrafficReadinessFailureObservation.java",
+      "source_7bffa_sha": "32e1a09370bae147ffa9b7c0d70869c988586c80",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "source_7bffa_sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "evidence_branch_sha": "32787084b16e73a01f67352abb9498efe1f2cf2e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "source_7bffa_sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+      "evidence_branch_sha": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java",
+      "source_7bffa_sha": "6f134d752407cf59d7b82eead1095ccea99503a8",
+      "evidence_branch_sha": "d7478a80cc6688ab766c9a6635530174ac064049"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "source_7bffa_sha": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "source_7bffa_sha": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b",
+      "evidence_branch_sha": "9caa2177fbb9c47aaf89ad26f395a33473ee749b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "source_7bffa_sha": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+      "evidence_branch_sha": "692e24c6c31941df1f17db5673ab87eb6055e8bd"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "source_7bffa_sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "source_7bffa_sha": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "source_7bffa_sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "evidence_branch_sha": null
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "source_7bffa_sha": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "evidence_branch_sha": "7534084bb8522e4c62baae45ae4e4ddaac99ca25"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "source_7bffa_sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "evidence_branch_sha": null
+    }
+  ],
+  "scope": "Evidence branch already differs from7b in42 nonproduction paths. This checkpoint introduces only84 documentation/evidence leaves. Only docs/evidence may be transferred to later integration.",
+  "native_acceptance_granted": false,
+  "refs_modified": false,
+  "original_endpoints_requested": false,
+  "reporting": {
+    "index": {
+      "size_bytes": 18199,
+      "sha256": "016ddf4231d0e042763b6e17f8efba7f0b51752c8e1440f0f92aa6d752fd6acb",
+      "git_blob": "63333b7ebe93ff624d3b0f90db017272bfa2487c"
+    },
+    "readme": {
+      "size_bytes": 2748,
+      "sha256": "40cc08390e282a1007ad33953086ef5b956ac410589e6fc2ed321e84465a002b",
+      "git_blob": "61147c973f1069ab1843a9e917e8a2a78ea02c8f"
+    },
+    "index_elements": 83,
+    "index_all_elements_match_candidate": true,
+    "plan_changes_not_in_index": [
+      {
+        "path": "docs/evidence/phase6-native-presence-class-recovery/checkpoint-elements.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "63333b7ebe93ff624d3b0f90db017272bfa2487c"
+      }
+    ],
+    "readme_review": {
+      "evidence_only_relative_parent": true,
+      "current_qualification_17_success_4_failure": true,
+      "no_native_or_release_acceptance": true,
+      "air_deadline_single_stack_causal_limit": true,
+      "raw_javap_binary_reversible_view_distinction": true,
+      "inherited_42_nonproduction_differences_disclosed_in_full_plan": true,
+      "not_claiming_evidence_branch_source_equals_7bffa": true
+    }
+  }
+}

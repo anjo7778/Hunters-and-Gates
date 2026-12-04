@@ -1,0 +1,14 @@
+[
+  {
+    "path": "addon/src/main/java/com/huntersandgates/society/mixin/HunterPresenceManagerMixin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ccb25b301c3d18df771af18d961e42ff242ed5e7"
+  },
+  {
+    "path": "addon/src/main/java/com/huntersandgates/society/NativePresenceChunks.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1cff17ad922214bb05756e4d0d35aa2a000e8edb"
+  }
+]

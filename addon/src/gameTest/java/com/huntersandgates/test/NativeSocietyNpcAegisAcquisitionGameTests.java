@@ -149,6 +149,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         int unavailableAltarObservations,altarGeometryRecoveries;
         long firstAltarGeometryRecovery=-1;
         boolean waitingForAltarGeometry;
+        long lastAltarStandOffTick=Long.MIN_VALUE;
+        int altarStandOffMoves;
+        double largestAltarStandOffPlayerStep,largestAltarStandOffFinderStep;
+        boolean altarNavigationLogged;
+        java.util.Map<String,Object> firstAltarStandOff=java.util.Map.of(),lastAltarStandOff=java.util.Map.of();
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         record OriginalHelper(SocietyHunterProfile profile,NativeAegisDiscovery.NpcParty party){}
         final java.util.Map<HunterEntity,OriginalHelper> originalHelpers=new java.util.IdentityHashMap<>();
@@ -188,6 +193,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         ItemEntity custodyObservedDrop;
         NpcCoreCollectionObservation coreCollectionObservation;
         NpcEntrantCombatObservation entrantCombatObservation;
+        NpcNativeSpawnProvenanceObservation.Scope spawnProvenance;
         long lastEntrantAttack=-1;
         List<Portal12Entity> custodyPortalSample=List.of();
         net.minecraft.world.phys.AABB custodyPortalQueryBounds;
@@ -205,6 +211,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             return frame.getClassName().equals(Mob.class.getName())&&frame.getMethodName().equals("doHurtTarget");
         }
         @Override void beforeEntry(){
+            spawnProvenance=NpcNativeSpawnProvenanceObservation.open(dungeon,runId);
             commerce=SocietyServices.state(server).commerce();openingCycle=civic.data.getSimulationCycle();
             for(int i=0;i<8;i++){
                 var p=new SocietyHunterProfile(UUID.randomUUID(),null,"Native Aegis party "+i,"S","Fighter");
@@ -252,6 +259,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "The admitted native party is a real public roster, never a fabricated NPC God entrant");
         }
         @Override boolean readyForBoss(){
+            spawnProvenance.bind(instance.id());
             var rows=hunter.player.getPersistentData().getList("hs_active_gate_npcs",Tag.TAG_COMPOUND);
             if(rows.size()<8)return false;
             if(raidBody!=null)return true;
@@ -443,68 +451,241 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
             }
         }
-        Vec3 altarApproach(Entity altar,int altarIndex){
-            var candidates=new ArrayList<Vec3>();
-            int[] counts=new int[5];
-            for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
-                    Vec3.ZERO,new Vec3(1.2,0,0),new Vec3(-1.2,0,0),new Vec3(0,0,1.2),new Vec3(0,0,-1.2),
-                    new Vec3(1.2,0,1.2),new Vec3(-1.2,0,1.2),new Vec3(1.2,0,-1.2),new Vec3(-1.2,0,-1.2))){
-                var position=altar.position().add(offset).add(0,height,0);
-                var eyes=position.add(0,hunter.player.getEyeHeight(),0);
-                if(!lair.bounds().contains(BlockPos.containing(position))){counts[0]++;continue;}
-                if(eyes.distanceToSqr(altar.getEyePosition())>9){counts[1]++;continue;}
-                if(!dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(position.subtract(hunter.player.position())))){counts[2]++;continue;}
-                var sight=dungeon.clip(new net.minecraft.world.level.ClipContext(eyes,altar.getEyePosition(),
-                    net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,hunter.player));
-                if(sight.getType()!=net.minecraft.world.phys.HitResult.Type.MISS){counts[3]++;continue;}
-                counts[4]++;candidates.add(position);
+        record AltarTarget(Entity body,int index){}
+        record AltarChoice(AltarTarget target,Vec3 position,boolean centerAim){}
+        record AltarRay(Vec3 eye,Vec3 end,net.minecraft.world.phys.BlockHitResult block,
+                net.minecraft.world.phys.EntityHitResult entity,double range,boolean selectable){}
+        double originalAltarReach(){return Math.min(3,hunter.player.entityInteractionRange());}
+        List<AltarTarget> originalLiveAltars(DungeonMobEntity god){
+            int count=DivineAltars.altarCount(god);
+            helper.assertTrue(count<=4,"The pinned native God altar inventory stays within its original four bodies");
+            var values=new ArrayList<AltarTarget>();
+            for(int i=0;i<count;i++){
+                var body=DivineAltars.interaction(god,i);
+                if(body!=null&&!body.isRemoved())values.add(new AltarTarget(body,i));
             }
-            var selected=candidates.stream().min(java.util.Comparator.comparingDouble(position->position.distanceToSqr(hunter.player.position())))
-                .orElse(null);
-            if(selected==null){
-                unavailableAltarObservations++;waitingForAltarGeometry=true;
-                if(firstUnavailableAltarGeometry.isEmpty()){
-                    var god=(DungeonMobEntity)boss;
-                    var facts=new LinkedHashMap<String,Object>();
-                    facts.put("elapsed_ticks",home.getGameTime()-startedTick);facts.put("combat_elapsed_ticks",home.getGameTime()-stageTick);
-                    facts.put("instance",instance.id().toString());facts.put("npc_body",raidBody.getStringUUID());
-                    facts.put("player",hunter.player.getStringUUID());facts.put("boss",boss.getStringUUID());facts.put("altar",altar.getStringUUID());
-                    facts.put("altar_index",altarIndex);facts.put("altar_count",DivineAltars.altarCount(god));
-                    facts.put("original_altar",DivineAltars.interaction(god,altarIndex)==altar);
-                    facts.put("altar_loaded",dungeon.getEntity(altar.getUUID())==altar);facts.put("altar_removed",altar.isRemoved());
-                    facts.put("npc_position",coordinates(raidBody.position()));facts.put("player_position",coordinates(hunter.player.position()));
-                    facts.put("boss_position",coordinates(boss.position()));facts.put("altar_position",coordinates(altar.position()));
-                    facts.put("npc_eye",coordinates(raidBody.getEyePosition()));facts.put("player_eye",coordinates(hunter.player.getEyePosition()));
-                    facts.put("boss_eye",coordinates(boss.getEyePosition()));facts.put("altar_eye",coordinates(altar.getEyePosition()));
-                    facts.put("npc_bounds",boxCoordinates(raidBody.getBoundingBox()));facts.put("player_bounds",boxCoordinates(hunter.player.getBoundingBox()));
-                    facts.put("boss_bounds",boxCoordinates(boss.getBoundingBox()));facts.put("altar_bounds",boxCoordinates(altar.getBoundingBox()));
-                    facts.put("player_pose",hunter.player.getPose().name());
-                    facts.put("npc_eye_height",raidBody.getEyeHeight());facts.put("player_eye_height",hunter.player.getEyeHeight());
-                    facts.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
-                    facts.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
-                    facts.put("boss_alive",boss.isAlive());facts.put("boss_no_ai",boss instanceof Mob mob&&mob.isNoAi());
-                    facts.put("npc_body_loaded",dungeon.getEntity(raidBody.getUUID())==raidBody);
-                    facts.put("altar_open",DivineAltars.isOpen(god));facts.put("native_window_ticks_left",DivineAltars.windowTicksLeft(god));
-                    facts.put("candidates",java.util.Map.of("positions",27,"outside_room",counts[0],"outside_eye_reach",counts[1],
-                        "player_collision",counts[2],"eye_ray_blocked",counts[3],"clear",counts[4]));
-                    firstUnavailableAltarGeometry=java.util.Map.copyOf(facts);
-                    LogUtils.getLogger().info("HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY {}",
-                        new GsonBuilder().setPrettyPrinting().create().toJson(firstUnavailableAltarGeometry));
+            return values;
+        }
+        boolean originalAltarReady(DungeonMobEntity god,AltarTarget target){
+            var altar=target.body();
+            return !altar.isRemoved()&&altar.level()==dungeon&&dungeon.getEntity(altar.getUUID())==altar
+                &&DivineAltars.interaction(god,target.index())==altar
+                &&dungeon.areEntitiesLoaded(altar.chunkPosition().toLong())&&dungeon.isPositionEntityTicking(altar.blockPosition());
+        }
+        boolean clearAltarVolume(Entity moving,net.minecraft.world.phys.AABB volume){
+            var min=BlockPos.containing(volume.minX,volume.minY,volume.minZ);
+            var max=BlockPos.containing(Math.nextDown(volume.maxX),Math.nextDown(volume.maxY),Math.nextDown(volume.maxZ));
+            if(!lair.bounds().contains(min)||!lair.bounds().contains(max))return false;
+            for(int x=min.getX()>>4;x<=max.getX()>>4;x++)for(int z=min.getZ()>>4;z<=max.getZ()>>4;z++)
+                if(!dungeon.areEntitiesLoaded(ChunkPos.asLong(x,z))
+                        ||!dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4)))return false;
+            return dungeon.noCollision(moving,volume);
+        }
+        boolean clearAltarPlayerPoint(net.minecraft.world.phys.AABB volume,Entity originalAltar){
+            if(!clearAltarVolume(hunter.player,volume))return false;
+            return dungeon.getEntities(hunter.player,volume,other->other!=originalAltar&&!other.isSpectator()
+                &&other.isPickable()&&other.getBoundingBox().intersects(volume)).isEmpty();
+        }
+        Vec3 altarAim(Entity altar,Vec3 eyes,boolean center){
+            var bounds=altar.getBoundingBox();
+            if(center)return new Vec3((bounds.minX+bounds.maxX)*.5,(bounds.minY+bounds.maxY)*.5,(bounds.minZ+bounds.maxZ)*.5);
+            double ix=Math.min(.01,bounds.getXsize()*.25),iy=Math.min(.01,bounds.getYsize()*.25),iz=Math.min(.01,bounds.getZsize()*.25);
+            return new Vec3(Math.max(bounds.minX+ix,Math.min(bounds.maxX-ix,eyes.x)),
+                Math.max(bounds.minY+iy,Math.min(bounds.maxY-iy,eyes.y)),Math.max(bounds.minZ+iz,Math.min(bounds.maxZ-iz,eyes.z)));
+        }
+        AltarRay originalAltarRay(Entity altar,Vec3 position,boolean center,boolean actualPlayerAim){
+            double range=originalAltarReach();var eyes=position.add(0,hunter.player.getEyeHeight(),0);
+            var aim=altarAim(altar,eyes,center);var direction=aim.subtract(eyes).normalize();
+            net.minecraft.world.phys.BlockHitResult block;Vec3 end;
+            if(actualPlayerAim){
+                hunter.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,aim);
+                eyes=hunter.player.getEyePosition();direction=hunter.player.getViewVector(1);
+                end=eyes.add(direction.scale(range));
+                block=(net.minecraft.world.phys.BlockHitResult)hunter.player.pick(range,1,false);
+            }else{
+                end=eyes.add(direction.scale(range));
+                block=dungeon.clip(new net.minecraft.world.level.ClipContext(eyes,end,
+                    net.minecraft.world.level.ClipContext.Block.OUTLINE,net.minecraft.world.level.ClipContext.Fluid.NONE,hunter.player));
+            }
+            double blockDistance=eyes.distanceToSqr(block.getLocation());
+            var playerBounds=hunter.player.getBoundingBox().move(position.subtract(hunter.player.position()));
+            var hit=net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(hunter.player,eyes,end,
+                playerBounds.expandTowards(direction.scale(range)).inflate(1),entity->!entity.isSpectator()&&entity.isPickable(),blockDistance);
+            boolean selected=hit!=null&&hit.getEntity()==altar&&eyes.distanceToSqr(hit.getLocation())<blockDistance
+                &&eyes.distanceToSqr(hit.getLocation())<range*range&&altar.getBoundingBox().distanceToSqr(eyes)<range*range;
+            return new AltarRay(eyes,end,block,hit,range,selected);
+        }
+        java.util.Map<String,Object> altarRayFacts(AltarTarget target,Vec3 position,boolean center,AltarRay ray){
+            var facts=new LinkedHashMap<String,Object>();facts.put("altar_index",target.index());facts.put("altar",target.body().getStringUUID());
+            facts.put("candidate",coordinates(position));facts.put("aim_mode",center?"body_center":"nearest_inset_body_point");
+            facts.put("eye",coordinates(ray.eye()));facts.put("end",coordinates(ray.end()));facts.put("range",ray.range());
+            facts.put("block_type",ray.block().getType().name());facts.put("block_hit",coordinates(ray.block().getLocation()));
+            var block=ray.block().getBlockPos();facts.put("block_position",List.of(block.getX(),block.getY(),block.getZ()));
+            facts.put("block_face",ray.block().getDirection().name());facts.put("block_inside",ray.block().isInside());
+            facts.put("native_entity_hit",ray.entity()!=null);facts.put("selected_original_altar",ray.selectable());
+            if(ray.entity()!=null){
+                var entity=ray.entity().getEntity();facts.put("hit_entity",entity.getStringUUID());facts.put("hit_entity_type",entity.getType().toString());
+                facts.put("entity_hit_position",coordinates(ray.entity().getLocation()));facts.put("hit_entity_bounds",boxCoordinates(entity.getBoundingBox()));
+            }
+            return facts;
+        }
+        AltarChoice altarApproach(DungeonMobEntity god,List<AltarTarget> altars){
+            if(altars.isEmpty())return null;
+            double range=originalAltarReach();var candidates=new ArrayList<AltarChoice>();
+            helper.assertTrue(Double.isFinite(range)&&range>.05,
+                "The original altar search uses a finite positive native player reach capped at the original three metres");
+            int[] counts=new int[7],retained=new int[4];int[][] perAltar=new int[4][7];boolean[] ready=new boolean[4];
+            var blocked=new ArrayList<java.util.Map<String,Object>>();
+            for(var target:altars){
+                ready[target.index()]=originalAltarReady(god,target);
+                if(!ready[target.index()]){counts[0]++;continue;}
+                var bounds=target.body().getBoundingBox();double cx=(bounds.minX+bounds.maxX)*.5,cz=(bounds.minZ+bounds.maxZ)*.5;
+                candidates.add(new AltarChoice(target,hunter.player.position(),false));perAltar[target.index()][0]++;
+                for(double height:new double[]{0,.75,1.5})for(double distance:new double[]{range*.5,range-.05})
+                    for(var offset:List.of(new Vec3(1,0,0),new Vec3(-1,0,0),new Vec3(0,0,1),new Vec3(0,0,-1),
+                            new Vec3(1,0,1),new Vec3(-1,0,1),new Vec3(1,0,-1),new Vec3(-1,0,-1))){
+                        var direction=offset.normalize();
+                        double edgeX=offset.x>0?bounds.maxX:offset.x<0?bounds.minX:cx;
+                        double edgeZ=offset.z>0?bounds.maxZ:offset.z<0?bounds.minZ:cz;
+                        candidates.add(new AltarChoice(target,new Vec3(edgeX+direction.x*distance,bounds.minY+height,edgeZ+direction.z*distance),false));
+                        perAltar[target.index()][0]++;
+                    }
+            }
+            candidates.sort(java.util.Comparator.comparingDouble((AltarChoice value)->value.position().distanceToSqr(hunter.player.position()))
+                .thenComparingInt(value->value.target().index()));
+            for(var candidate:candidates){
+                var position=candidate.position();var altar=candidate.target().body();var delta=position.subtract(hunter.player.position());
+                var local=perAltar[candidate.target().index()];
+                var eyes=position.add(0,hunter.player.getEyeHeight(),0);var moved=hunter.player.getBoundingBox().move(delta);
+                if(altar.getBoundingBox().distanceToSqr(eyes)>=range*range){counts[1]++;local[1]++;continue;}
+                if(!clearAltarPlayerPoint(moved,altar)){counts[2]++;local[2]++;continue;}
+                if(!clearAltarVolume(hunter.player,hunter.player.getBoundingBox().expandTowards(delta))){counts[3]++;local[3]++;continue;}
+                for(boolean center:new boolean[]{false,true}){
+                    var ray=originalAltarRay(altar,position,center,false);counts[4]++;local[4]++;
+                    if(ray.selectable()){
+                        counts[5]++;local[5]++;if(waitingForAltarGeometry){
+                            waitingForAltarGeometry=false;altarGeometryRecoveries++;
+                            if(firstAltarGeometryRecovery<0){
+                                firstAltarGeometryRecovery=home.getGameTime()-startedTick;
+                                LogUtils.getLogger().info("HG_NPC_ALTAR_GEOMETRY_AVAILABLE observations={} recoveries={} elapsed_ticks={}",
+                                    unavailableAltarObservations,altarGeometryRecoveries,firstAltarGeometryRecovery);
+                            }
+                        }
+                        return new AltarChoice(candidate.target(),position,center);
+                    }
+                    if(retained[candidate.target().index()]++<2)blocked.add(altarRayFacts(candidate.target(),position,center,ray));
                 }
-                // Recheck original native altar geometry on a later ordinary tick,
-                // without moving or striking until the original geometry
-                // predicates pass. The original fight budgets still apply.
-                return null;
+                counts[6]++;local[6]++;
             }
-            if(waitingForAltarGeometry){
-                waitingForAltarGeometry=false;altarGeometryRecoveries++;
-                if(firstAltarGeometryRecovery<0){
-                    firstAltarGeometryRecovery=home.getGameTime()-startedTick;
-                    LogUtils.getLogger().info("HG_NPC_ALTAR_GEOMETRY_AVAILABLE observations={} recoveries={} elapsed_ticks={}",
-                        unavailableAltarObservations,altarGeometryRecoveries,firstAltarGeometryRecovery);
+            // One unavailable observation describes the whole original-altar scan,
+            // never an individual rejection before a later altar is selectable.
+            unavailableAltarObservations++;waitingForAltarGeometry=true;
+            if(firstUnavailableAltarGeometry.isEmpty()&&!altars.isEmpty()){
+                var target=altars.getFirst();var altar=target.body();var facts=new LinkedHashMap<String,Object>();
+                facts.put("elapsed_ticks",home.getGameTime()-startedTick);facts.put("combat_elapsed_ticks",home.getGameTime()-stageTick);
+                facts.put("instance",instance.id().toString());facts.put("npc_body",raidBody.getStringUUID());
+                facts.put("player",hunter.player.getStringUUID());facts.put("boss",boss.getStringUUID());facts.put("altar",altar.getStringUUID());
+                facts.put("altar_index",target.index());facts.put("altar_count",DivineAltars.altarCount(god));
+                facts.put("original_altar",DivineAltars.interaction(god,target.index())==altar);
+                facts.put("altar_loaded",dungeon.getEntity(altar.getUUID())==altar);facts.put("altar_removed",altar.isRemoved());
+                facts.put("npc_position",coordinates(raidBody.position()));facts.put("player_position",coordinates(hunter.player.position()));
+                facts.put("boss_position",coordinates(boss.position()));facts.put("altar_position",coordinates(altar.position()));
+                facts.put("npc_eye",coordinates(raidBody.getEyePosition()));facts.put("player_eye",coordinates(hunter.player.getEyePosition()));
+                facts.put("boss_eye",coordinates(boss.getEyePosition()));facts.put("altar_eye",coordinates(altar.getEyePosition()));
+                facts.put("npc_bounds",boxCoordinates(raidBody.getBoundingBox()));facts.put("player_bounds",boxCoordinates(hunter.player.getBoundingBox()));
+                facts.put("boss_bounds",boxCoordinates(boss.getBoundingBox()));facts.put("altar_bounds",boxCoordinates(altar.getBoundingBox()));
+                facts.put("player_pose",hunter.player.getPose().name());facts.put("npc_eye_height",raidBody.getEyeHeight());
+                facts.put("player_eye_height",hunter.player.getEyeHeight());facts.put("native_player_range",hunter.player.entityInteractionRange());
+                facts.put("original_capped_range",range);facts.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
+                facts.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
+                facts.put("boss_alive",boss.isAlive());facts.put("boss_no_ai",boss instanceof Mob mob&&mob.isNoAi());
+                facts.put("npc_body_loaded",dungeon.getEntity(raidBody.getUUID())==raidBody);
+                facts.put("altar_open",DivineAltars.isOpen(god));facts.put("native_window_ticks_left",DivineAltars.windowTicksLeft(god));
+                facts.put("selection_policy","original_native_body_pick_and_bounded_ordinary_navigation");
+                facts.put("candidates",java.util.Map.of("positions_per_altar_max",49,"positions",candidates.size(),
+                    "unready_altars",counts[0],"outside_native_reach",counts[1],"unclear_candidate",counts[2],
+                    "unclear_swept_path",counts[3],"native_pick_blocked",counts[6],"ray_pairs",counts[4],"ray_pairs_max",392,"selectable",counts[5]));
+                facts.put("live_altar_count",altars.size());facts.put("ready_altar_count",altars.size()-counts[0]);
+                var scans=new ArrayList<java.util.Map<String,Object>>();
+                for(var scanned:altars){
+                    var local=perAltar[scanned.index()];
+                    scans.add(java.util.Map.of("altar",scanned.body().getStringUUID(),"altar_index",scanned.index(),"ready",ready[scanned.index()],
+                        "candidates",java.util.Map.of("positions",local[0],"outside_native_reach",local[1],"unclear_candidate",local[2],
+                            "unclear_swept_path",local[3],"native_pick_blocked",local[6],"ray_pairs",local[4],"selectable",local[5])));
+                }
+                facts.put("altar_scans",scans);facts.put("first_blocked_native_returns",blocked);firstUnavailableAltarGeometry=java.util.Map.copyOf(facts);
+                LogUtils.getLogger().info("HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY {}",new GsonBuilder().setPrettyPrinting().create().toJson(facts));
+            }
+            return null;
+        }
+        boolean moveToOriginalAltar(AltarChoice choice)throws Exception{
+            var before=hunter.player.position();var delta=choice.position().subtract(before);double distance=delta.length();
+            var next=distance<.001?before:before.add(delta.scale(Math.min(4,distance)/distance));var step=next.subtract(before);
+            if(!clearAltarPlayerPoint(hunter.player.getBoundingBox().move(step),choice.target().body())
+                    ||!clearAltarVolume(hunter.player,hunter.player.getBoundingBox().expandTowards(step)))return false;
+            var bodyBefore=raidBody.position();var targetBefore=raidBody.getTarget();boolean aiBefore=raidBody.isNoAi();
+            boolean arrived=moveWithinOriginalParty(choice.position(),false);
+            helper.assertTrue(raidBody.position().equals(bodyBefore)&&raidBody.getTarget()==targetBefore&&raidBody.isNoAi()==aiBefore,
+                "Ordinary altar aiming and player-only movement leave the original native finder position, target and AI unchanged");
+            return arrived;
+        }
+        double altarStandOffScore(Vec3 position,List<AltarTarget> altars){
+            return altars.stream().mapToDouble(value->value.body().getBoundingBox().distanceToSqr(position)).min().orElse(0);
+        }
+        void ordinaryAltarStandOff(DungeonMobEntity god,List<AltarTarget> altars,long now)throws Exception{
+            if(altars.isEmpty()||DivineAltars.isOpen(god)||(lastAltarStandOffTick!=Long.MIN_VALUE&&now-lastAltarStandOffTick<20)
+                    ||lastNavigationTick==now)return;
+            var playerBefore=hunter.player.position();var finderBefore=raidBody.position();
+            double currentScore=altarStandOffScore(playerBefore,altars),currentBossDistance=boss.getBoundingBox().distanceToSqr(playerBefore);
+            Vec3 selected=null;double bestScore=currentScore,bestBossDistance=currentBossDistance;
+            for(var offset:List.of(new Vec3(1,0,0),new Vec3(-1,0,0),new Vec3(0,0,1),new Vec3(0,0,-1),
+                    new Vec3(1,0,1),new Vec3(-1,0,1),new Vec3(1,0,-1),new Vec3(-1,0,-1))){
+                var desired=playerBefore.add(offset.normalize().scale(4));var delta=desired.subtract(playerBefore);double distance=delta.length();
+                var next=playerBefore.add(delta.scale(Math.min(4,distance)/distance));
+                var playerDelta=next.subtract(playerBefore);var finderDelta=next.subtract(finderBefore);
+                var playerBox=hunter.player.getBoundingBox().move(playerDelta);var finderBox=raidBody.getBoundingBox().move(finderDelta);
+                if(!clearAltarPlayerPoint(playerBox,null)||!clearAltarVolume(hunter.player,hunter.player.getBoundingBox().expandTowards(playerDelta))
+                        ||!clearAltarVolume(raidBody,finderBox)||!clearAltarVolume(raidBody,raidBody.getBoundingBox().expandTowards(finderDelta))
+                        ||finderBox.intersects(boss.getBoundingBox()))continue;
+                double score=altarStandOffScore(next,altars),bossDistance=boss.getBoundingBox().distanceToSqr(next);
+                if(score<=currentScore||bossDistance<=currentBossDistance)continue;
+                if(selected==null||score>bestScore||(score==bestScore&&bossDistance>bestBossDistance)){
+                    selected=desired;bestScore=score;bestBossDistance=bossDistance;
                 }
             }
-            return selected;
+            if(selected==null)return;
+            moveWithinOriginalParty(selected,true);
+            if(hunter.player.position().equals(playerBefore))return;
+            double playerStep=hunter.player.position().distanceTo(playerBefore),finderStep=raidBody.position().distanceTo(finderBefore);
+            lastAltarStandOffTick=now;altarStandOffMoves++;
+            largestAltarStandOffPlayerStep=Math.max(largestAltarStandOffPlayerStep,playerStep);
+            largestAltarStandOffFinderStep=Math.max(largestAltarStandOffFinderStep,finderStep);
+            var facts=new LinkedHashMap<String,Object>();facts.put("game_time",now);facts.put("move",altarStandOffMoves);
+            facts.put("elapsed_ticks",now-startedTick);facts.put("combat_elapsed_ticks",now-stageTick);
+            facts.put("instance",instance.id().toString());facts.put("player",hunter.player.getStringUUID());
+            facts.put("npc_body",raidBody.getStringUUID());facts.put("boss",boss.getStringUUID());
+            facts.put("player_before",coordinates(playerBefore));facts.put("player_after",coordinates(hunter.player.position()));
+            facts.put("finder_before",coordinates(finderBefore));facts.put("finder_after",coordinates(raidBody.position()));
+            facts.put("player_displacement",playerStep);facts.put("finder_displacement",finderStep);
+            facts.put("player_step_cap",4);facts.put("finder_step_claimed_to_obey_player_cap",false);
+            facts.put("altar_distance_score_before",currentScore);facts.put("altar_distance_score_after",altarStandOffScore(hunter.player.position(),altars));
+            facts.put("boss_position",coordinates(boss.position()));facts.put("boss_alive",boss.isAlive());
+            facts.put("native_window_open",DivineAltars.isOpen(god));facts.put("ticket_count",tickets.size());
+            lastAltarStandOff=java.util.Map.copyOf(facts);if(firstAltarStandOff.isEmpty())firstAltarStandOff=lastAltarStandOff;
+        }
+        void logAltarNavigation(){
+            if(altarNavigationLogged||stage<4)return;altarNavigationLogged=true;
+            try{
+                var facts=new LinkedHashMap<String,Object>();facts.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));
+                facts.put("fresh_world_run",runId==null?"":runId.toString());facts.put("scope","original_native_altar_navigation");
+                facts.put("unavailable_observations",unavailableAltarObservations);facts.put("recoveries",altarGeometryRecoveries);
+                facts.put("stand_off_moves",altarStandOffMoves);facts.put("maximum_player_stand_off_step",largestAltarStandOffPlayerStep);
+                facts.put("maximum_finder_stand_off_step",largestAltarStandOffFinderStep);
+                facts.put("first_unavailable",firstUnavailableAltarGeometry);facts.put("first_stand_off",firstAltarStandOff);facts.put("last_stand_off",lastAltarStandOff);
+                String text=new GsonBuilder().setPrettyPrinting().create().toJson(facts);
+                if(text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length<=32768)LogUtils.getLogger().info("HG_NPC_ALTAR_NAVIGATION_OBSERVATION {}",text);
+                else LogUtils.getLogger().warn("HG_NPC_ALTAR_NAVIGATION_UNAVAILABLE payload_exceeds_32768_bytes");
+            }catch(RuntimeException failure){LogUtils.getLogger().warn("HG_NPC_ALTAR_NAVIGATION_UNAVAILABLE {}",failure.toString());}
         }
         record MeleeApproach(Vec3 npc,Vec3 player){}
         MeleeApproach npcMeleeApproach(){
@@ -624,15 +805,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }
             if(!DivineAltars.isOpen(god)){
                 if(now%2!=0)return;
-                for(int i=0;i<DivineAltars.altarCount(god);i++){
-                    var altar=DivineAltars.interaction(god,i);if(altar==null||altar.isRemoved())continue;
-                    var approach=altarApproach(altar,i);
-                    if(approach==null||!moveWithinOriginalParty(approach))return;
-                    helper.assertTrue(hunter.player.canInteractWithEntity(altar,0)&&hunter.player.hasLineOfSight(altar),
-                        "Every native altar strike comes from a real player in reach of the original interaction body");
-                    hunter.player.attack(altar);altarStrikes++;return;
-                }
-                return;
+                var altars=originalLiveAltars(god);var choice=altarApproach(god,altars);
+                if(choice==null){ordinaryAltarStandOff(god,altars,now);return;}
+                if(!moveToOriginalAltar(choice)||!originalAltarReady(god,choice.target()))return;
+                var altar=choice.target().body();
+                if(!clearAltarPlayerPoint(hunter.player.getBoundingBox(),altar))return;
+                var selected=originalAltarRay(altar,hunter.player.position(),choice.centerAim(),true);
+                boolean reachable=hunter.player.canInteractWithEntity(altar,0);
+                if(!reachable||!selected.selectable())return;
+                helper.assertTrue(reachable&&selected.selectable()&&DivineAltars.interaction(god,choice.target().index())==altar,
+                    "Every native altar strike comes from a real player in unchanged reach and selects the exact original interaction body before any native block or entity obstruction");
+                hunter.player.attack(altar);altarStrikes++;return;
             }
             if(lastAttack!=Long.MIN_VALUE&&now-lastAttack<20)return;
             if(!approachForNpcMelee(false))return;
@@ -692,10 +875,29 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         EntrantTargetCheck entrantTarget(LivingEntity target){
             var tag=target.getPersistentData();String nativeInstance=tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG);
             String nativeEncounter=tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG);
+            String nativeMarker=tag.getString(DungeonMobLevelAdapter.MARKER_TAG);
             boolean runtimeSpawn=tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG);
-            var trackedEncounter=instance.encounter(nativeEncounter).orElse(null);
-            boolean tracked=trackedEncounter!=null&&trackedEncounter.trackedMobs().contains(target.getUUID());
-            boolean originalInstance=instance.id().toString().equals(nativeInstance);
+            boolean abilityAdd=tag.getBoolean("slrdungeons_ability_add");
+            var nativeRecord=instance.encounter(nativeEncounter).orElse(null);
+            boolean tracked=nativeRecord!=null&&nativeRecord.trackedMobs().contains(target.getUUID());
+            // Completion clears live tracking, while the pinned native KEEP_FLOOR
+            // policy can retain these original tagged bodies. Retain the actual
+            // instance/encounter/marker provenance; never recreate live tracking.
+            var witness=spawnProvenance.lookup(target);
+            boolean scopeHealthy=Boolean.TRUE.equals(witness.facts().get("scope_healthy"));
+            boolean untaggedAdd=abilityAdd&&!runtimeSpawn&&nativeInstance.isBlank()
+                &&nativeEncounter.isBlank()&&nativeMarker.isBlank();
+            var captured=witness.rootOrigin();
+            boolean witnessedAdd=untaggedAdd&&witness.observed()&&captured!=null&&captured.runtimeSpawn();
+            String originInstance=runtimeSpawn?nativeInstance:witnessedAdd?captured.instance():"";
+            String originEncounter=runtimeSpawn?nativeEncounter:witnessedAdd?captured.encounter():"";
+            String originMarker=runtimeSpawn?nativeMarker:witnessedAdd?captured.marker():"";
+            boolean originalInstance=instance.id().toString().equals(originInstance);
+            var originalRecord=instance.encounter(originEncounter).orElse(null);
+            var originalMarkers=originalRecord==null?List.<net.solocraft.dungeon.runtime.DungeonInstanceSavedData.EncounterMarker>of():
+                originalRecord.markers().stream().filter(value->value.id().equals(originMarker)).toList();
+            boolean markerPresent=originalMarkers.size()==1;
+            boolean markerInLair=markerPresent&&lair.bounds().contains(originalMarkers.getFirst().position());
             boolean postBoss=stage==5&&afterPhase==0&&realDeaths==1&&realDrops==1&&boss.isDeadOrDying()&&companionsResumed;
             boolean nonboss=target instanceof DungeonMobEntity nativeMob&&nativeMob.tier()!=MobTier.BOSS
                 &&target!=boss&&!originalNativeBosses.contains(target);
@@ -706,19 +908,39 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             boolean hostile=HunterThreatRules.isHostile(raidBody,target)&&!hunter.player.isAlliedTo(target)&&target.isAttackable();
             String reason=!postBoss?"not_original_post_boss_phase":!nonboss?"not_native_nonboss":!current?"not_current_finder_target":
                 !alive?"not_live_target":!loaded?"not_exact_loaded_target":!ready?"target_not_ticking":!sameLair?"outside_original_lair":
-                !hostile?"not_native_hostile":!runtimeSpawn?"no_native_runtime_spawn":!originalInstance?"wrong_or_absent_native_instance":
-                !tracked?"not_original_encounter_tracked_uuid":"eligible";
+                !hostile?"not_native_hostile":!scopeHealthy?"native_spawn_observer_unhealthy":
+                !runtimeSpawn&&!witnessedAdd?"no_original_native_spawn_provenance":
+                !originalInstance?"wrong_or_absent_native_instance":originalRecord==null?"no_original_native_encounter":
+                !markerPresent?"no_unique_original_native_marker":!markerInLair?"original_marker_outside_lair":"eligible";
             var facts=new LinkedHashMap<String,Object>();facts.put("eligible",reason.equals("eligible"));facts.put("reason",reason);
             facts.put("target",target.getStringUUID());facts.put("type",target.getType().toString());facts.put("position",coordinates(target.position()));
             facts.put("tier",target instanceof DungeonMobEntity mob?mob.tier().name():"not_dungeon_mob");
-            facts.put("native_instance",nativeInstance);facts.put("native_encounter",nativeEncounter);
-            facts.put("native_marker",tag.getString(DungeonMobLevelAdapter.MARKER_TAG));facts.put("native_runtime_spawn",runtimeSpawn);
-            facts.put("native_ability_add",tag.getBoolean("slrdungeons_ability_add"));facts.put("instance_matches",originalInstance);
-            facts.put("encounter_present",trackedEncounter!=null);facts.put("tracked_membership_evaluated",trackedEncounter!=null);
-            facts.put("tracked_original_uuid",tracked);facts.put("post_boss",postBoss);facts.put("nonboss",nonboss);
+            facts.put("native_instance",nativeInstance);facts.put("native_encounter",nativeEncounter);facts.put("native_marker",nativeMarker);
+            facts.put("native_runtime_spawn",runtimeSpawn);facts.put("native_ability_add",abilityAdd);
+            facts.put("origin_kind",runtimeSpawn?"native_runtime_spawn":witnessedAdd?"observed_original_native_add":"unproved");
+            facts.put("origin_instance",originInstance);facts.put("origin_encounter",originEncounter);facts.put("origin_marker",originMarker);
+            facts.put("instance_matches",originalInstance);facts.put("origin_encounter_present",originalRecord!=null);
+            facts.put("origin_marker_unique",markerPresent);facts.put("origin_marker_in_original_lair",markerInLair);
+            facts.put("instance_completed",instance.completed());facts.put("origin_encounter_completed",originalRecord!=null&&originalRecord.completed());
+            facts.put("native_keep_floor_after_boss",dungeon.getGameRules().getBoolean(SlrGameRules.KEEP_FLOOR));
+            facts.put("native_spawn_witness",compactSpawnWitness(witness));facts.put("encounter_present",nativeRecord!=null);
+            facts.put("tracked_membership_evaluated",nativeRecord!=null);facts.put("tracked_original_uuid",tracked);
+            facts.put("tracking_is_post_boss_origin_requirement",false);facts.put("post_boss",postBoss);facts.put("nonboss",nonboss);
             facts.put("current_finder_target",current);facts.put("alive",alive);facts.put("exact_loaded",loaded);
             facts.put("entity_ticking",ready);facts.put("same_lair",sameLair);facts.put("native_hostile",hostile);
             return new EntrantTargetCheck(reason.equals("eligible"),facts);
+        }
+        java.util.Map<String,Object> compactSpawnWitness(NpcNativeSpawnProvenanceObservation.Witness witness){
+            var facts=new LinkedHashMap<String,Object>();
+            for(var key:List.of("observed","reason","scope_healthy","overflowed","observer_errors","first_scope_failure",
+                    "successful_original_insertion_observed","original_insertion_outcome","exact_child_reference","attempt","chain_depth"))
+                if(witness.facts().containsKey(key))facts.put(key,witness.facts().get(key));
+            var chain=new ArrayList<java.util.Map<String,Object>>();
+            if(witness.facts().get("observed_parent_chain") instanceof List<?> rows)for(var value:rows)
+                if(value instanceof java.util.Map<?,?> edge)chain.add(java.util.Map.of(
+                    "attempt",edge.get("attempt"),"caster",edge.get("caster"),"child",edge.get("child"),"original_return",edge.get("original_return")));
+            facts.put("observed_parent_chain",chain);facts.put("raw_origin_details_omitted_from_summary",true);
+            facts.put("full_observer_receipt","npc-native-spawn-provenance-observation.json");return facts;
         }
         boolean clearEntrantVolume(net.minecraft.world.phys.AABB volume,ItemEntity drop){
             var min=BlockPos.containing(volume.minX,volume.minY,volume.minZ);
@@ -1207,7 +1429,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("npc_melee_geometry_policy","recheck_native_geometry_within_original_combat_budget");
             row.put("npc_melee_geometry_unavailable_observations",unavailableMeleeObservations);row.put("npc_melee_geometry_recoveries",meleeGeometryRecoveries);
             row.put("first_unavailable_melee_geometry",firstUnavailableMeleeGeometry);row.put("first_melee_geometry_recovery_elapsed_ticks",firstMeleeGeometryRecovery);
-            row.put("npc_altar_geometry_policy","recheck_native_geometry_within_original_combat_budget");
+            row.put("npc_altar_geometry_policy","original_native_body_pick_and_bounded_ordinary_navigation");
+            row.put("npc_altar_stand_off_moves",altarStandOffMoves);row.put("maximum_altar_player_stand_off_step",largestAltarStandOffPlayerStep);
+            row.put("maximum_altar_finder_stand_off_step",largestAltarStandOffFinderStep);
+            row.put("first_altar_stand_off",firstAltarStandOff);row.put("last_altar_stand_off",lastAltarStandOff);
             row.put("npc_altar_geometry_unavailable_observations",unavailableAltarObservations);row.put("npc_altar_geometry_recoveries",altarGeometryRecoveries);
             row.put("first_unavailable_altar_geometry",firstUnavailableAltarGeometry);row.put("first_altar_geometry_recovery_elapsed_ticks",firstAltarGeometryRecovery);
             row.put("native_combat_tick_limit",10_000);row.put("native_npc_attack_limit",400);
@@ -1347,6 +1572,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            logAltarNavigation();
+            if(spawnProvenance!=null)spawnProvenance.close();
             if(entrantCombatObservation!=null)entrantCombatObservation.close();
             if(coreCollectionObservation!=null)coreCollectionObservation.close();
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);

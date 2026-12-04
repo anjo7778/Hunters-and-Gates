@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.test.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["DiagnosticGameTestFilterMixin", "RetreatLanePreparationMixin", "NativeGateClearPublicationObservationMixin", "NativeGateClearConsumptionObservationMixin", "NativeWeaponRollObservationMixin"],
+  "mixins": ["DiagnosticGameTestFilterMixin", "RetreatLanePreparationMixin", "NativeGateClearPublicationObservationMixin", "NativeGateClearConsumptionObservationMixin", "NativeWeaponRollObservationMixin", "NpcNativeAbilitySpawnObservationMixin"],
   "injectors": {"defaultRequire": 1}
 }

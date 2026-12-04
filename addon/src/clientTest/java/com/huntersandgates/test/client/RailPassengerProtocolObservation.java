@@ -14,6 +14,8 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /** Bounded, test-only original-call observations. No authority, packet, movement or timer writes. */
 public final class RailPassengerProtocolObservation {
@@ -21,15 +23,19 @@ public final class RailPassengerProtocolObservation {
             &&Boolean.getBoolean("huntersgates.modernSmoke")&&!Boolean.getBoolean("huntersgates.modernFerrySmoke")
             &&System.getProperty("huntersgates.modernOrder","").isEmpty();
     private static final int CONTEXT_LIMIT=16,FIRST_LIMIT=16,LAST_LIMIT=80,OUTPUT_BYTES=128*1024;
+    private static final int OPERAND_LIMIT=24,GUIDE_CONTEXT_LIMIT=3,GUIDE_FIRST_LIMIT=2,GUIDE_LAST_LIMIT=6,GUIDE_PATH_LIMIT=32;
     private static final Object LOCK=new Object();
     private static final ArrayDeque<Context> CONTEXTS=new ArrayDeque<>();
     private static final List<Map<String,Object>> FIRST=new ArrayList<>();
     private static final ArrayDeque<Map<String,Object>> LAST=new ArrayDeque<>();
+    private static final ThreadLocal<Admission> ADMISSION=new ThreadLocal<>();
+    private static final LinkedHashMap<Long,Guide> GUIDES=new LinkedHashMap<>();
     private static volatile Context active;
     private static volatile Session session;
     private static volatile boolean closed;
     private static long sessionsCreated,contextsCreated,contextsDropped,callsCreated,eventsObserved,eventsDropped,observerErrors;
     private static long differentServerActors,zeroNativeNoops;
+    private static long guideContextsDropped;
     private RailPassengerProtocolObservation(){}
 
     private static final class Session {
@@ -41,6 +47,19 @@ public final class RailPassengerProtocolObservation {
     private record Context(long id,Session session,String player,String ticket,String journey,int leg,
                            long selectedVehicle,int selectedCar,String model){}
     public record Call(long id,long context,long session,String kind){}
+    public static final class Admission {
+        final Call call;final Admission previous;
+        final Map<String,Object> operands=new LinkedHashMap<>();int omitted;
+        Admission(Call call,Admission previous){this.call=call;this.previous=previous;}
+    }
+    private static final class Guide {
+        final long context,session;long observations,transitions,omitted;
+        final List<Map<String,Object>> first=new ArrayList<>();
+        final ArrayDeque<Map<String,Object>> last=new ArrayDeque<>();
+        final Map<String,Long> invalidations=new LinkedHashMap<>();
+        Map<String,Object> latest=Map.of(),latestBody=Map.of(),firstPlan=Map.of(),lastPlan=Map.of();String key="";
+        Guide(long context,long session){this.context=context;this.session=session;}
+    }
 
     public static boolean enabled(){return ENABLED;}
 
@@ -210,6 +229,95 @@ public final class RailPassengerProtocolObservation {
         catch(Throwable ignored){error();return null;}
     }
 
+    /** Scope only the original allowPacket invocation; nested/unarmed calls cannot borrow an outer capture. */
+    public static Admission openAdmission(Call call){
+        if(!ENABLED||closed)return null;
+        try{var capture=new Admission(call,ADMISSION.get());ADMISSION.set(capture);return capture;}
+        catch(Throwable ignored){error();return null;}
+    }
+    /** Called after a targeted original invocation returned, with no second native/authority query. */
+    public static void admissionOperand(String name,Object value){
+        if(!ENABLED||closed)return;
+        try{
+            Admission capture=ADMISSION.get();if(capture==null||capture.call==null)return;
+            if(capture.operands.containsKey(name)||capture.operands.size()>=OPERAND_LIMIT){capture.omitted++;return;}
+            capture.operands.put(shortText(name),value);
+        }catch(Throwable ignored){error();}
+    }
+    public static void endAdmission(Admission capture,Call call,boolean returned,boolean result){
+        try{
+            if(capture!=null){
+                if(ADMISSION.get()!=capture){error();ADMISSION.remove();}
+                else if(capture.previous==null)ADMISSION.remove();else ADMISSION.set(capture.previous);
+            }
+            if(call==null||closed)return;
+            Map<String,Object> row=new LinkedHashMap<>();row.put("returned_normally",returned);
+            if(returned)row.put("original_boolean_result",result);
+            row.put("evaluated_operands",capture==null?Map.of():Map.copyOf(capture.operands));
+            row.put("operand_order",capture==null?List.of():List.copyOf(capture.operands.keySet()));
+            row.put("operand_capture_available",capture!=null);row.put("operand_omissions",capture==null?-1:capture.omitted);
+            row.put("operand_scope","Original call returns in original order only. Absent operands were not captured; short-circuited operands remain unknown. No reconstructed re-evaluation.");
+            append(call.context,call.session,call.id,call.kind+"_return",row);
+        }catch(Throwable ignored){error();}
+    }
+
+    /** Separate finite guide buffer: never evicts protocol events or drives input/path decisions. */
+    public static void guide(LocalPlayer actor,UUID ticket,long vehicle,String phase,int index,List<Vec3> path,
+            Vec3 from,Vec3 waypoint,Vec3 target,AABB body,Boolean supported,Boolean firm){
+        if(!ENABLED||closed)return;
+        try{
+            synchronized(LOCK){
+                Context scope=active;
+                if(closed||scope==null||scope.session.clientActor!=actor||ticket==null
+                        ||!scope.ticket.equals(ticket.toString())||scope.selectedVehicle!=vehicle)return;
+                Guide guide=GUIDES.get(scope.id);
+                if(guide==null){
+                    if(GUIDES.size()==GUIDE_CONTEXT_LIMIT){GUIDES.remove(GUIDES.keySet().iterator().next());guideContextsDropped++;}
+                    guide=new Guide(scope.id,scope.session.id);GUIDES.put(scope.id,guide);
+                }
+                Map<String,Object> row=new LinkedHashMap<>();row.put("observation",++guide.observations);
+                row.put("observation_nanos",Long.toString(System.nanoTime()));row.put("phase",shortText(phase));
+                row.put("waypoint_index",index);row.put("path_size",path.size());
+                row.put("from",point(from));row.put("waypoint",point(waypoint));row.put("door_target",point(target));
+                row.put("body",body==null?List.of():List.of(finite(body.minX),finite(body.minY),finite(body.minZ),
+                        finite(body.maxX),finite(body.maxY),finite(body.maxZ)));
+                if(supported!=null)row.put("original_center_floor_supported",supported);
+                if(firm!=null)row.put("original_firm_footprint",firm);
+                Map<String,Object> snapshot=Map.copyOf(row);guide.latest=snapshot;
+                if(body!=null)guide.latestBody=snapshot;
+                String key=phase+"|"+index+"|"+path.size()+"|"+point(from)+"|"+point(waypoint)+"|"+point(target);
+                if(!key.equals(guide.key)){
+                    guide.key=key;guide.transitions++;
+                    if(guide.first.size()<GUIDE_FIRST_LIMIT)guide.first.add(snapshot);
+                    else{if(guide.last.size()==GUIDE_LAST_LIMIT){guide.last.removeFirst();guide.omitted++;}guide.last.addLast(snapshot);}
+                }
+                if(phase.startsWith("invalidate_")&&(guide.invalidations.containsKey(phase)||guide.invalidations.size()<16))
+                    guide.invalidations.merge(shortText(phase),1L,Long::sum);
+                if(phase.equals("plan_return")){
+                    List<List<Object>> nodes=new ArrayList<>();
+                    for(int i=0;i<Math.min(path.size(),GUIDE_PATH_LIMIT);i++)nodes.add(point(path.get(i)));
+                    Map<String,Object> plan=Map.of("observation",guide.observations,"path_size",path.size(),
+                            "nodes",List.copyOf(nodes),"nodes_truncated",path.size()>GUIDE_PATH_LIMIT,
+                            "from",point(from),"door_target",point(target));
+                    if(guide.firstPlan.isEmpty())guide.firstPlan=plan;guide.lastPlan=plan;
+                }
+            }
+        }catch(Throwable ignored){error();}
+    }
+    private static List<Object> point(Vec3 p){return p==null?List.of():List.of(finite(p.x),finite(p.y),finite(p.z));}
+
+    private static List<Map<String,Object>> guideSnapshots(){
+        List<Map<String,Object>> rows=new ArrayList<>();
+        for(Guide guide:GUIDES.values())rows.add(Map.ofEntries(Map.entry("context",guide.context),Map.entry("session",guide.session),
+                Map.entry("observations",guide.observations),Map.entry("state_transitions",guide.transitions),
+                Map.entry("states_omitted",guide.omitted),Map.entry("first_states",List.copyOf(guide.first)),
+                Map.entry("last_states",List.copyOf(guide.last)),Map.entry("latest_observation",guide.latest),
+                Map.entry("latest_nonnull_body_observation",guide.latestBody),
+                Map.entry("first_returned_plan",guide.firstPlan),Map.entry("last_returned_plan",guide.lastPlan),
+                Map.entry("invalidation_counts",Map.copyOf(guide.invalidations))));
+        return List.copyOf(rows);
+    }
+
     public static Call beginDisembark(ServerPlayer player,long vehicle){
         if(!ENABLED||closed)return null;
         try{return begin(server(player,0,true),"server_disembark",Map.of("actual_vehicle",Long.toString(vehicle),
@@ -291,11 +399,16 @@ public final class RailPassengerProtocolObservation {
                 out.put("events_total",eventsObserved);out.put("events_dropped",eventsDropped);
                 out.put("first_limit",FIRST_LIMIT);out.put("last_limit",LAST_LIMIT);out.put("observer_errors",observerErrors);
                 out.put("first_events",List.copyOf(FIRST));out.put("last_events",List.copyOf(LAST));
+                out.put("guide_context_limit",GUIDE_CONTEXT_LIMIT);out.put("guide_contexts_dropped",guideContextsDropped);
+                out.put("guide_first_limit",GUIDE_FIRST_LIMIT);out.put("guide_last_limit",GUIDE_LAST_LIMIT);
+                out.put("guide_plan_node_limit",GUIDE_PATH_LIMIT);out.put("guide_observations",guideSnapshots());
+                out.put("guide_scope","Original returned path and actual guide branches only; compound branch labels do not identify an unrecorded operand. Same-phase/waypoint inputs coalesce. Latest nonnull-body row is retained separately with its own observed time/phase; it is not a new sample at a later bodyless invalidation. No additional support/world/authority query.");
+                out.put("admission_operand_limit",OPERAND_LIMIT);
                 out.put("output_bytes_limit",OUTPUT_BYTES);
                 out.put("scope","Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.");
                 out.put("limits","Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.");
                 for(Context context:CONTEXTS){context.session.clientActor=null;context.session.serverActor=null;}
-                CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();
+                CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();GUIDES.clear();
                 byte[] encoded=new GsonBuilder().serializeNulls().setPrettyPrinting().create()
                         .toJson(Map.of("native_rail_protocol_observation",out)).getBytes(StandardCharsets.UTF_8);
                 if(encoded.length>OUTPUT_BYTES)return Map.of("schema",1,"kind","bounded_original_rail_protocol_observation_v1",

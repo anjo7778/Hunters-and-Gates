@@ -563,6 +563,7 @@ public final class RenderedModernTransitJourneys {
         }
         if(selected==null){
             if(rail){
+                observeRailGuide(ride,leg,null,"invalidate_no_current_eligible_door",null,null,null);
                 invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;
                 mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
                 Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());
@@ -747,21 +748,26 @@ public final class RenderedModernTransitJourneys {
         boolean firm=supports.stream().anyMatch(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5
                 &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);
         if(leg.railApproachPlayer!=mc.player||!sameRailDoor(leg.railApproachDoor,door)){
+            observeRailGuide(ride,leg,door,"invalidate_actor_or_door_changed",body,supported,firm);
             invalidateRailPath(leg);leg.railRecovery=null;leg.railApproachDoor=door;leg.railApproachPlayer=mc.player;
         }
         boolean standing=!mc.player.isShiftKeyDown()&&!mc.player.isCrouching()&&!mc.options.keyShift.isDown();
         if(leg.railEnteringDoor){
             if(railReleaseMatches(leg,door)&&standing&&Math.abs(mc.player.getY()-door.target.y)<.65
                     &&new Vec3(mc.player.getX(),door.target.y,mc.player.getZ()).distanceToSqr(door.target)<=1.8*1.8)return true;
+            observeRailGuide(ride,leg,door,"invalidate_native_pad_release_guard",body,supported,firm);
             invalidateRailPath(leg);
         }
         mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);
         if(!leg.railApproachPath.isEmpty()&&(leg.railApproachPoint>=leg.railApproachPath.size()
-                ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,leg.railApproachPath.get(leg.railApproachPoint))))
+                ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,leg.railApproachPath.get(leg.railApproachPoint)))){
+            observeRailGuide(ride,leg,door,"invalidate_path_exhausted_or_segment_drift",body,supported,firm);
             invalidateRailPath(leg);
+        }
         if((!railReleaseMatches(leg,door)||!standing)&&(leg.railRecovery!=null||!firm)){
             setRailWaitingCrouch(true);
             if(!mc.player.onGround()||!mc.player.isShiftKeyDown()||!mc.player.isCrouching())return false;
+            observeRailGuide(ride,leg,door,"invalidate_support_recovery",body,supported,firm);
             invalidateRailPath(leg);
             if(leg.railRecovery==null){
                 if(supports.isEmpty())return false;
@@ -790,6 +796,7 @@ public final class RenderedModernTransitJourneys {
                 leg.railApproachPath=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),door.target,
                         mc.player.getBbWidth(),mc.player.getBbHeight(),s->s.getBlock() instanceof org.mtr.block.PlatformHelper).orElse(List.of());
                 leg.railApproachPoint=0;leg.railApproachFrom=mc.player.position();
+                observeRailGuide(ride,leg,door,"plan_return",body,supported,firm);
             }
             if(leg.railApproachPath.isEmpty()){setRailWaitingCrouch(true);return false;}
         }
@@ -797,10 +804,14 @@ public final class RenderedModernTransitJourneys {
         var goal=leg.railApproachPath.getLast();
         if(!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())
                 ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())){
+            observeRailGuide(ride,leg,door,"invalidate_waypoint_or_goal_support",body,supported,firm);
             invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
         }
         if(!railReleaseMatches(leg,door)||!standing){
-            if(!firm||!mc.player.onGround()){invalidateRailPath(leg);setRailWaitingCrouch(true);return false;}
+            if(!firm||!mc.player.onGround()){
+                observeRailGuide(ride,leg,door,"invalidate_release_support_or_ground",body,supported,firm);
+                invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
+            }
             leg.railReleasedDoor=door;leg.railReleasedPlayer=mc.player;
             recordRailApproach(ride,leg,door,"firm_support_before_path_release",supports);
             setRailWaitingCrouch(false);
@@ -811,6 +822,7 @@ public final class RenderedModernTransitJourneys {
             point=leg.railApproachPath.get(leg.railApproachPoint);var delta=point.subtract(mc.player.position());
             boolean last=leg.railApproachPoint==leg.railApproachPath.size()-1;
             if(!last&&delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02){
+                observeRailGuide(ride,leg,door,"waypoint_consumed",body,supported,firm);
                 leg.railApproachFrom=point;leg.railApproachPoint++;continue;
             }
             // Do not consume the final point by a tolerance before the actual
@@ -818,15 +830,27 @@ public final class RenderedModernTransitJourneys {
             if(last&&delta.horizontalDistanceSqr()<1e-8&&Math.abs(delta.y)<.02
                     ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,point)
                     ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())){
+                observeRailGuide(ride,leg,door,"invalidate_final_point_or_segment_or_support",body,supported,firm);
                 invalidateRailPath(leg);setRailWaitingCrouch(true);return false;
             }
             mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
             mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
             recordRailApproach(ride,leg,door,"ordinary_path_input_requested",supports);
             if(!mc.player.onGround())recordRailApproach(ride,leg,door,"airborne_path_input_requested",supports);
+            observeRailGuide(ride,leg,door,"path_input",body,supported,firm);
             return false;
         }
         return false;
+    }
+    /** The observer consumes only this call's already-held path/body/support facts. */
+    private void observeRailGuide(Ride ride,Leg leg,Door door,String phase,AABB body,Boolean supported,Boolean firm){
+        if(!RailPassengerProtocolObservation.enabled())return;
+        try{
+            var path=leg.railApproachPath;int index=leg.railApproachPoint;
+            Vec3 waypoint=index>=0&&index<path.size()?path.get(index):null;
+            RailPassengerProtocolObservation.guide(mc.player,ride.ticket,leg.vehicle,phase,index,path,
+                    leg.railApproachFrom,waypoint,door==null?null:door.target,body,supported,firm);
+        }catch(Throwable ignored){RailPassengerProtocolObservation.unavailable();}
     }
     private boolean railReleaseMatches(Leg leg,Door door){
         return leg.railReleasedPlayer==mc.player&&sameRailDoor(leg.railReleasedDoor,door);

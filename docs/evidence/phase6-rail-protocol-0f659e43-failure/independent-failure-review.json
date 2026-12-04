@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "run_id": 47310854524,
+  "attempt": 1,
+  "job_id": 144965520608,
+  "artifact_id": 15831965309,
+  "job_conclusion": "failure",
+  "runtime_command_process": "success",
+  "actual_runtime": "failed",
+  "hosted_strict": "failure",
+  "unchanged_local_strict": "failed",
+  "current_step": "walk through the actual native open doors for metro_transfer leg 1",
+  "original_error": "java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded",
+  "checks": 786,
+  "capture_keys": 36,
+  "original_report": {
+    "bytes": 760855,
+    "sha256": "c763bca6df9b1b263f702e08561d81e88753a9f93516e6bbfdf551e663e5f40c",
+    "git_blob": "7d541f478835966255691ab510a03e5133bdca40"
+  },
+  "original_zip": {
+    "bytes": 12963479,
+    "sha256": "df88aa988991702ffd66c954f700e461f567bc3f1ec65de74e08d970720d4c0c",
+    "computed_git_blob": "ad3b5ea6c07e3a155be1b297a52699366fcb8b19"
+  },
+  "archive_members": 38,
+  "png_members": 36,
+  "all_member_crcs_independently_checked": true,
+  "source_files_rehashed_against_actual_diagnostic_tree": 51,
+  "compiled_runtime_bytes_reinspected": false,
+  "trace": {
+    "contexts": [
+      {
+        "id": 1,
+        "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "session": 1,
+        "actual_client_object_identity": "1672269970",
+        "first_actual_server_object_identity": "1312137973",
+        "ticket": "8b3d19b6-b1eb-46d6-ae01-01d776837a49",
+        "journey": "international_train",
+        "leg": 1,
+        "selected_vehicle": "-1808701471962456137",
+        "selected_car": 0,
+        "selected_model": "light_rail_3r_rht"
+      },
+      {
+        "id": 2,
+        "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "session": 1,
+        "actual_client_object_identity": "1672269970",
+        "first_actual_server_object_identity": "1312137973",
+        "ticket": "5bb01e24-6b69-4352-81df-13d87c76c432",
+        "journey": "return_train",
+        "leg": 1,
+        "selected_vehicle": "-6102504590837156401",
+        "selected_car": 0,
+        "selected_model": "light_rail_3r_rht"
+      },
+      {
+        "id": 3,
+        "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "session": 1,
+        "actual_client_object_identity": "1672269970",
+        "first_actual_server_object_identity": "1312137973",
+        "ticket": "851e9e41-5b7b-413a-9063-abb78ccba038",
+        "journey": "metro_transfer",
+        "leg": 1,
+        "selected_vehicle": "-6102504590837156401",
+        "selected_car": 0,
+        "selected_model": "light_rail_3r_rht"
+      }
+    ],
+    "contexts_total": 3,
+    "calls_total": 34,
+    "events_total": 74,
+    "events_dropped": 0,
+    "contexts_dropped": 0,
+    "observer_errors": 0,
+    "already_zero_native_calls_omitted": 628,
+    "different_server_object_calls_omitted": 0,
+    "derived_reader_integrity_findings": []
+  },
+  "guard_comparators": [
+    {
+      "context": 1,
+      "journey": "international_train",
+      "ticket": "8b3d19b6-b1eb-46d6-ae01-01d776837a49",
+      "native_vehicle": "-1808701471962456137",
+      "car": 0,
+      "call": 4,
+      "begin_event": 9,
+      "return_event": 10,
+      "original_boolean_result": true,
+      "scope": "on-vehicle admission guard result"
+    },
+    {
+      "context": 1,
+      "journey": "international_train",
+      "ticket": "8b3d19b6-b1eb-46d6-ae01-01d776837a49",
+      "native_vehicle": "-1808701471962456137",
+      "car": -1,
+      "call": 11,
+      "begin_event": 23,
+      "return_event": 24,
+      "original_boolean_result": true,
+      "scope": "dismount permission, not boarding acceptance"
+    },
+    {
+      "context": 2,
+      "journey": "return_train",
+      "ticket": "5bb01e24-6b69-4352-81df-13d87c76c432",
+      "native_vehicle": "-6102504590837156401",
+      "car": 0,
+      "call": 15,
+      "begin_event": 33,
+      "return_event": 34,
+      "original_boolean_result": true,
+      "scope": "on-vehicle admission guard result"
+    },
+    {
+      "context": 2,
+      "journey": "return_train",
+      "ticket": "5bb01e24-6b69-4352-81df-13d87c76c432",
+      "native_vehicle": "-6102504590837156401",
+      "car": -1,
+      "call": 22,
+      "begin_event": 47,
+      "return_event": 48,
+      "original_boolean_result": true,
+      "scope": "dismount permission, not boarding acceptance"
+    },
+    {
+      "context": 3,
+      "journey": "metro_transfer",
+      "ticket": "851e9e41-5b7b-413a-9063-abb78ccba038",
+      "native_vehicle": "-6102504590837156401",
+      "car": 0,
+      "call": 26,
+      "begin_event": 57,
+      "return_event": 62,
+      "original_boolean_result": false,
+      "scope": "on-vehicle admission guard result"
+    },
+    {
+      "context": 3,
+      "journey": "metro_transfer",
+      "ticket": "851e9e41-5b7b-413a-9063-abb78ccba038",
+      "native_vehicle": "-6102504590837156401",
+      "car": -1,
+      "call": 34,
+      "begin_event": 73,
+      "return_event": 74,
+      "original_boolean_result": true,
+      "scope": "dismount permission, not boarding acceptance"
+    }
+  ],
+  "metro_observed_sequence": [
+    {
+      "events": [
+        50
+      ],
+      "fact": "The original native timer write executed after ordinary input."
+    },
+    {
+      "events": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "fact": "Actual original non-exit sendUpdate, packet scheduling and its segment consumer executed and returned normally."
+    },
+    {
+      "events": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "fact": "The on-vehicle server guard invoked its original grouped rejection, sent disembark through the existing method and returned false."
+    },
+    {
+      "events": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "fact": "The actual client Exit handler nested native stopRiding; the original stop returned with native vehicle and siding zero."
+    },
+    {
+      "events": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "fact": "The original car-minus-one dismount segment consumer executed and the existing server guard allowed that dismount."
+    }
+  ],
+  "already_selected_rejection_reason": "Wait at your departure platform for the booked service's open doors.",
+  "observed_timer_to_send_nanos": 1020543239,
+  "grouped_guard_source": {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+    "git_blob": "2d7f455a567f906eb7713935c4848356e1dd1ef5",
+    "method": "allowPacket(ServerPlayer,String)",
+    "operands": [
+      "route availability",
+      "departure cycle",
+      "origin platform present",
+      "origin facility ready",
+      "player within64 blocks of boarding anchor",
+      "vehicle current platform matches origin",
+      "native doors open",
+      "destination platform present",
+      "next platform matches destination",
+      "current or next native route matches booked route"
+    ],
+    "individual_false_operand_recorded": false
+  },
+  "limits": [
+    "The74 rows cover the armed producer scope with zero reported retention drops/errors, not all native activity before arming or after terminal closure.",
+    "Original actual calls and results establish the refusal and local Exit/stop sequence in this diagnostic. There is no wire packet identifier, so no invented transport-message bijection.",
+    "The grouped rejection reason does not separately identify its false operand. Other periodic fleet/controller observations are separate snapshots, not guard re-evaluations.",
+    "No direct movePlayer-clear event appears in this retained trace; observed native clearing occurred inside stopRiding nested in the actual Exit handler.",
+    "Passive nanos describe this execution only and do not define a deadline or alternate success condition.",
+    "The36 original PNGs remain in the verified local ZIP and original Actions artifact; this compact bundle does not contain or claim full strict image acceptance.",
+    "The unchanged local strict verifier fails at the original unsuccessful-run guard. Later content/frame predicates do not execute.",
+    "This diagnostic does not qualify60b, identify the previous failed runs cause, repair a guard, or authorize a retry/source/ref change."
+  ]
+}

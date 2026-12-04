@@ -78,7 +78,7 @@ public final class DestructionCommands {
         if(owner(source)) {
             reply(source,"Protected zones: "+saved.zones().size()+"; registered sections: "+saved.sections().size()+".");
             for(var zone:saved.zones())reply(source,"Zone "+zone.id()+" at "+zone.dimension()+" "+zone.x()+", "+zone.z()+" radius "+zone.radius());
-            for(var section:saved.sections())reply(source,"Section "+section.id()+" at "+section.min.toShortString()+" to "+section.max.toShortString()+
+            for(var section:saved.sections())reply(source,"Section "+section.id+" at "+section.min.toShortString()+" to "+section.max.toShortString()+
                     (section.cancelled?" (interrupted; owner can resume)":section.triggered?" (collapse registered)":" (monitoring supports)"));
         }
         return 1;
@@ -137,7 +137,7 @@ public final class DestructionCommands {
         try {
             var section=new DestructionSavedData.Section(UUID.randomUUID(),level.dimension().location().toString(),min,max,supports);
             if(!saved.register(section))return fail(source,"Section overlaps an existing section or the section limit was reached.");
-            return reply(source,"Registered structural section "+section.id()+" ("+section.volume()+" blocks). Realistic/unrestricted mode monitors its supports.");
+            return reply(source,"Registered structural section "+section.id+" ("+section.volume()+" blocks). Realistic/unrestricted mode monitors its supports.");
         } catch(IllegalArgumentException e) {
             return fail(source,"A section needs at least two support corners, sides of at most 32 blocks and a volume of at most 4096 blocks.");
         }

@@ -9,10 +9,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayDeque;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
@@ -61,7 +59,7 @@ public final class DestructionService {
     private static final UUID PUBLIC_FUNDER=new UUID(0,0);
     private static final Map<MinecraftServer,DestructionSavedData> DATA=new WeakHashMap<>();
     private static final Map<MinecraftServer,Session> SESSIONS=new WeakHashMap<>();
-    private static final ThreadLocal<Set<DestructionLedger.Key>> WRITING=ThreadLocal.withInitial(HashSet::new);
+    private static final ThreadLocal<Map<DestructionLedger.Key,BlockState>> WRITING=ThreadLocal.withInitial(HashMap::new);
     public record Snapshot(long revision,boolean healthy,boolean canEdit,DestructionPolicy policy,int pending,int conflicts,String notice){}
     private static final class Pending {
         final UUID actor,incident;
@@ -184,14 +182,15 @@ public final class DestructionService {
     public static void externalMutation(ServerLevel level,BlockPos pos) {
         if(!level.getServer().isSameThread()||level.getServer().overworld()==null)return;
         var saved=DATA.get(level.getServer());if(saved==null||!saved.healthy(level.getServer().overworld().getSeed()))return;
-        var key=key(level,pos);if(WRITING.get().contains(key))return;
+        var key=key(level,pos);BlockState expected=WRITING.get().get(key);
+        if(expected!=null&&level.getBlockState(pos)==expected)return;
         if(saved.ledger().externalEdit(key,level.getServer().overworld().getGameTime())) {
             saved.setDirty();level.destroyBlockProgress(crackId(pos),pos,-1);
         }
         recheckSupports(saved,level,pos);
     }
     private static boolean ownedWrite(ServerLevel level,BlockPos pos,BlockState state,int flags) {
-        var key=key(level,pos);if(!WRITING.get().add(key))return false;
+        var key=key(level,pos);if(WRITING.get().putIfAbsent(key,state)!=null)return false;
         try{return level.setBlock(pos,state,flags);}finally{WRITING.get().remove(key);}
     }
     private static int crackId(BlockPos pos){return -1-Math.floorMod(Long.hashCode(pos.asLong()),Integer.MAX_VALUE-1);}
@@ -418,7 +417,8 @@ public final class DestructionService {
     }
     private static boolean safeToRefund(ServerLevel level,DestructionLedger.Entry entry) {
         BlockPos pos=BlockPos.of(entry.key().position());
-        return loaded(level,pos)&&!DestructionBlockStates.encode(level.getBlockState(pos)).equals(entry.original());
+        // An unexpected replacement may contain a partially completed repair; preserve it and hold the credit.
+        return loaded(level,pos)&&DestructionBlockStates.encode(level.getBlockState(pos)).equals(entry.damaged());
     }
     private static void repair(MinecraftServer server,DestructionSavedData saved,Session session) {
         if(session.repairing)return;

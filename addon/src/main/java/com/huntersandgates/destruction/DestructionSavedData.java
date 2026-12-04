@@ -179,9 +179,13 @@ public final class DestructionSavedData extends SavedData {
                     throw new IllegalArgumentException("Invalid or duplicate public refund origin");
             }
             // Schema 1 is safe to migrate only when no unresolved public debit needs a missing origin.
-            for(var job:result.ledger.jobs())if(PUBLIC_FUNDER.equals(job.funder())&&job.available()>0
-                    &&!result.publicRefundOrigins.containsKey(job.id()))
-                throw new IllegalArgumentException("Unresolved public repair has no refund origin");
+            for(var job:result.ledger.jobs())if(PUBLIC_FUNDER.equals(job.funder())&&job.available()>0) {
+                var origin=result.publicRefundOrigins.get(job.id());
+                var entry=result.ledger.entry(job.cursor()).orElse(null);
+                if(origin==null||!job.closed()||entry==null||!entry.incident().equals(job.incident())
+                        ||!entry.key().dimension().equals(origin.dimension())||entry.key().position()!=origin.position())
+                    throw new IllegalArgumentException("Unresolved public repair has no matching closed refund origin");
+            }
             result.setDirty(false);return result;
         }catch(RuntimeException invalid) {
             LogUtils.getLogger().error("Hunters & Gates preserved invalid destruction data: {}",invalid.getMessage());

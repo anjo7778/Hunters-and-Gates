@@ -263,7 +263,7 @@ public final class DestructionLedger {
         Objects.requireNonNull(incident); Objects.requireNonNull(funder);
         for (RepairJob job : jobs.values()) if (!job.closed() && job.incident().equals(incident) && job.funder().equals(funder))
             return Optional.of(job);
-        if (progress(incident).pending() == 0 || jobs.size() >= MAX_JOBS || estimatedBytes + 128 > MAX_BYTES)
+        if (progress(incident).damaged() == 0 || jobs.size() >= MAX_JOBS || estimatedBytes + 128 > MAX_BYTES)
             return Optional.empty();
         UUID id; int generation = 0;
         do { id = UUID.nameUUIDFromBytes(("hg-reconstruction-1/" + incident + "/" + funder + "/" + generation++)

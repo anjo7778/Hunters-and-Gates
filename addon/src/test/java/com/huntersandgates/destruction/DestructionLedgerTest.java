@@ -41,6 +41,15 @@ final class DestructionLedgerTest {
         assertEquals(1, reload(ledger).progress(INCIDENT).damaged());
     }
 
+    @Test void fundingRequestsCannotOutliveCanceledUncommittedDamage() {
+        var ledger = new DestructionLedger();
+        var staged = ledger.stageDamage(INCIDENT, ACTOR, key(1), WALL, AIR, 10).orElseThrow();
+        assertTrue(ledger.createRepairJob(INCIDENT, FUNDER).isEmpty(), "Only confirmed destruction may acquire a funded repair request");
+        assertTrue(ledger.cancelDamage(staged.id()));
+        assertTrue(reload(ledger).entries().isEmpty());
+        assertTrue(ledger.jobs().isEmpty());
+    }
+
     @Test void laterPlaceAndRemoveKeepsPermanentConflictEvenWhenTheWorldBecomesAirAgain() {
         var ledger = new DestructionLedger(); Entry original = damage(ledger, INCIDENT, 1);
         assertTrue(ledger.externalEdit(key(1), 20)); // Player places a new wall.

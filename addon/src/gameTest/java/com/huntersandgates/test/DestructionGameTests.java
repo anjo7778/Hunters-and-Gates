@@ -1,5 +1,7 @@
 package com.huntersandgates.test;
 
+import com.huntersandgates.destruction.DestructionBlockStates;
+import com.huntersandgates.destruction.DestructionFunding;
 import com.huntersandgates.destruction.DestructionGeometry;
 import com.huntersandgates.destruction.DestructionLedger;
 import com.huntersandgates.destruction.DestructionPolicy;
@@ -16,6 +18,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -207,6 +211,63 @@ public final class DestructionGameTests {
         h.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=40,batch=BATCH)
+    public static void publicRefundOriginSurvivesNativeNbtUntilItsReceiptIsSettled(GameTestHelper h){
+        var f=publicOriginFixture(h);var registries=h.getLevel().registryAccess();
+        long seed=h.getLevel().getServer().overworld().getSeed();
+        var reserved=DestructionSavedData.load(f.saved().save(new CompoundTag(),registries),registries);
+        h.assertTrue(reserved.healthy(seed)&&reserved.publicRefundOrigin(f.jobId()).orElseThrow().equals(f.quote()),
+                "An open zero-credit reservation preserves its exact public origin");
+        h.assertTrue(f.saved().ledger().recordCredit(f.jobId(),UUID.randomUUID(),1),"The isolated journal fixture records its pending unit");
+        var replacement=new DestructionFunding.PublicQuote(f.quote().journalId(),f.quote().dimension(),f.quote().position(),
+                f.quote().facilityId(),"different-workshop",f.quote().country()+1,f.quote().propertyVersion(),1,f.quote().quotedTick());
+        h.assertTrue(!f.saved().clearPublicRefundOrigin(f.jobId())&&!f.saved().putPublicRefundOrigin(f.jobId(),replacement)
+                &&f.saved().publicRefundOrigin(f.jobId()).orElseThrow().equals(f.quote()),
+                "Unreturned public credit cannot lose or replace its originating workshop and country");
+        h.assertTrue(f.saved().ledger().advanceRepairCursor(f.jobId(),f.entryId())&&f.saved().ledger().closeRepair(f.jobId()),
+                "The refundable journal points to the exact damaged entry and is closed");
+        var encoded=f.saved().save(new CompoundTag(),registries);
+        h.assertTrue(encoded.getInt("schema")==2,"Public origins use the current schema");
+        var decoded=DestructionSavedData.load(encoded,registries);
+        h.assertTrue(decoded.healthy(seed)&&decoded.publicRefundOrigin(f.jobId()).orElseThrow().equals(f.quote()),
+                "A valid pending public refund reloads with every immutable quote field intact");
+        var job=decoded.ledger().job(f.jobId()).orElseThrow();
+        h.assertTrue(job.closed()&&job.cursor()==f.entryId()&&job.available()==1,"Reload retains its exact closed job and unreturned balance");
+        h.assertTrue(decoded.ledger().recordRefund(f.jobId(),UUID.randomUUID(),1)&&decoded.clearPublicRefundOrigin(f.jobId()),
+                "A recorded refund permits clearing only its now-settled origin");
+        var settled=DestructionSavedData.load(decoded.save(new CompoundTag(),registries),registries);
+        h.assertTrue(settled.healthy(seed)&&settled.publicRefundOrigin(f.jobId()).isEmpty()
+                &&settled.ledger().job(f.jobId()).orElseThrow().available()==0,"Settled origin removal survives native NBT");
+        h.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=40,batch=BATCH)
+    public static void missingPublicRefundOriginQuarantinesBothCurrentAndLegacyNbt(GameTestHelper h){
+        var missing=closedPublicCreditNbt(h);missing.put("public_refunds",new ListTag());
+        missing.putString("preserve_extension","pending public refund");
+        assertPreservedReadOnly(h,missing,"Schema 2 refuses public credit with no saved refund origin");
+        var legacy=missing.copy();legacy.putInt("schema",1);legacy.remove("public_refunds");
+        assertPreservedReadOnly(h,legacy,"Schema 1 cannot fabricate an origin for unresolved public credit");
+        var safeLegacy=new DestructionSavedData(h.getLevel().getServer().overworld().getSeed())
+                .save(new CompoundTag(),h.getLevel().registryAccess());
+        safeLegacy.putInt("schema",1);safeLegacy.remove("public_refunds");
+        var migrated=DestructionSavedData.load(safeLegacy,h.getLevel().registryAccess());
+        h.assertTrue(migrated.healthy(h.getLevel().getServer().overworld().getSeed())
+                &&migrated.save(new CompoundTag(),h.getLevel().registryAccess()).getInt("schema")==2,
+                "Legacy data without unresolved public credit still migrates");
+        h.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=40,batch=BATCH)
+    public static void mismatchedPublicRefundPositionPreservesTheOriginalNbtReadOnly(GameTestHelper h){
+        var mismatched=closedPublicCreditNbt(h);
+        var origin=mismatched.getList("public_refunds",Tag.TAG_COMPOUND).getCompound(0);
+        origin.putLong("position",BlockPos.of(origin.getLong("position")).east().asLong());
+        mismatched.putByteArray("preserve_extension",new byte[]{1,9,7,3});
+        assertPreservedReadOnly(h,mismatched,"A public refund origin must match the journal entry selected by its closed job");
+        h.succeed();
+    }
+
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch=BATCH)
     public static void paidNativeBlasterDamagesTerrainOnlyAtItsFireTransition(GameTestHelper h){
         try(var f=new Fixture(h,DestructionPolicy.Mode.LIMITED);var hunter=FormationGameTests.prepare(h,PowerMastery.BEGINNER)){
@@ -244,6 +305,37 @@ public final class DestructionGameTests {
             }finally{PowerCombat.clear(player);}
         }
         h.succeed();
+    }
+
+    private record PublicOriginFixture(DestructionSavedData saved,long entryId,UUID jobId,DestructionFunding.PublicQuote quote) {}
+    /** Isolated serialization records only: no city service, world block, or native money is changed. */
+    private static PublicOriginFixture publicOriginFixture(GameTestHelper h){
+        var level=h.getLevel();var saved=new DestructionSavedData(level.getServer().overworld().getSeed());
+        UUID incident=UUID.randomUUID();BlockPos position=h.absolutePos(new BlockPos(4,3,4));
+        var entry=saved.ledger().stageDamage(incident,UUID.randomUUID(),key(level,position),
+                DestructionBlockStates.encode(Blocks.STONE.defaultBlockState()),DestructionBlockStates.encode(Blocks.AIR.defaultBlockState()),
+                level.getGameTime()).orElseThrow();
+        h.assertTrue(saved.ledger().confirmDamage(entry.id()),"The serialized origin belongs to a DAMAGED entry");
+        var job=saved.ledger().createRepairJob(incident,new UUID(0,0)).orElseThrow();
+        var quote=new DestructionFunding.PublicQuote(incident,level.dimension().location().toString(),position.asLong(),
+                "serialization-facility","serialization-workshop",17,8,1,level.getGameTime());
+        h.assertTrue(saved.putPublicRefundOrigin(job.id(),quote),"A zero-credit public job reserves its exact origin");
+        return new PublicOriginFixture(saved,entry.id(),job.id(),quote);
+    }
+    private static CompoundTag closedPublicCreditNbt(GameTestHelper h){
+        var f=publicOriginFixture(h);
+        h.assertTrue(f.saved().ledger().recordCredit(f.jobId(),UUID.randomUUID(),1)
+                &&f.saved().ledger().advanceRepairCursor(f.jobId(),f.entryId())&&f.saved().ledger().closeRepair(f.jobId()),
+                "The isolated pending refund fixture has a closed job with an exact journal cursor");
+        return f.saved().save(new CompoundTag(),h.getLevel().registryAccess());
+    }
+    private static void assertPreservedReadOnly(GameTestHelper h,CompoundTag original,String reason){
+        var decoded=DestructionSavedData.load(original,h.getLevel().registryAccess());
+        h.assertTrue(!decoded.healthy(h.getLevel().getServer().overworld().getSeed()),reason);
+        boolean refused=false;
+        try{decoded.ledger();}catch(IllegalStateException expected){refused=true;}
+        h.assertTrue(refused&&decoded.save(new CompoundTag(),h.getLevel().registryAccess()).equals(original),
+                "Quarantined public refund data keeps its original NBT and cannot expose a writable ledger");
     }
 
     private static DestructionLedger.Key key(ServerLevel level,BlockPos position){

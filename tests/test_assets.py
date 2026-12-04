@@ -16,6 +16,25 @@ class AssetTests(unittest.TestCase):
     def test_real_library_permissions_hashes_and_notices(self):
         self.assertGreaterEqual(assets.verify(),23)
 
+    def test_destruction_geometry_requires_exact_provenance_and_source_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for folder in ("asset-library", "addon/src/main/resources", "visuals/resourcepack"):
+                shutil.copytree(ROOT / folder, root / folder)
+            self.assertGreaterEqual(assets.verify(root), 36)
+            relative = "models/block/disaster_rubble.json"
+            source = root / "visuals/resourcepack/assets/huntersgates" / relative
+            original = source.read_bytes()
+            source.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "First-party asset integrity"):
+                assets.verify(root)
+            source.write_bytes(original)
+            # Adding an unrelated model remains a failure, even with valid JSON.
+            unrecorded = root / assets.PREFIX / "assets/huntersgates/models/block/unreviewed.json"
+            unrecorded.write_bytes(original)
+            with self.assertRaisesRegex(ValueError, "Unrecorded asset"):
+                assets.verify(root)
+
     def test_original_art_cannot_authorize_an_unrelated_donor_asset(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)

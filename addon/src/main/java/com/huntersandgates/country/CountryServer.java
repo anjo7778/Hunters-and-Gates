@@ -5,7 +5,8 @@ import com.huntersandgates.country.CountryModel.*;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.mojang.logging.LogUtils;
-import java.nio.file.Files;
+import com.huntersandgates.integration.SaveCheckpointGuard;
+import com.huntersandgates.worldgen.provider.CityProviderServer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -63,6 +64,8 @@ public final class CountryServer {
     private static CountrySavedData load(MinecraftServer server, boolean fresh) {
         CountrySavedData existing = ACTIVE.get(server);
         if (existing != null) return existing;
+        // Resolve the single native generation owner before any geography write or origin query.
+        var provider=CityProviderServer.admittedProvider(server.overworld());
         var root = server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
         CountryConfig initial = CountryConfig.defaults();
         var owner = server.getSingleplayerProfile();
@@ -71,8 +74,7 @@ public final class CountryServer {
             if (fresh && draft.isPresent()) initial = draft.get();
         }
         if(fresh){
-            var origin=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(server.overworld())
-                    .flatMap(provider->provider.countryOrigin(server.overworld()));
+            var origin=provider.flatMap(selected->selected.countryOrigin(server.overworld()));
             if(origin.isPresent())initial=initial.atOrigin(origin.orElseThrow().x(),origin.orElseThrow().z());
         }
         var storage = server.overworld().getDataStorage();
@@ -80,7 +82,7 @@ public final class CountryServer {
                 () -> new CountrySavedData(new CountryState(server.overworld().getSeed(), CountryConfig.defaults())), CountrySavedData::load, null);
         CountrySavedData data = storage.get(factory, CountrySavedData.NAME);
         if (data == null) {
-            if (Files.exists(root.resolve("data").resolve(CountrySavedData.NAME + ".dat"))) {
+            if (SaveCheckpointGuard.mayHaveCheckpoint(root.resolve("data"),CountrySavedData.NAME)) {
                 data = CountrySavedData.unreadableFile();
                 LogUtils.getLogger().error("Hunters & Gates left its unreadable country file untouched; regional changes are paused.");
             } else {

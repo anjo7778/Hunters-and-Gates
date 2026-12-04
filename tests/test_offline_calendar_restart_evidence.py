@@ -46,7 +46,8 @@ class VerifierFixture:
         folders = "huntersgates%%/tmp/main:huntersgates_test%%/tmp/test"
         manifest = {"schema": 1, "runtime_profile": verify.PROFILE, "source_files": sources,
                     "compiled_files": {"addon/build/classes/OfflineCalendarRestartServer.class": "0" * 64},
-                    "runtime_mods": [{"name": name, "sha256": "0" * 64} for name in ("hunter-society.jar", "slr.jar", "epic.jar", "curios.jar")],
+                    "runtime_mods": [{"name": name, "sha256": verify.NATIVE_PROVIDERS.get(name, "0" * 64)}
+                                     for name in ("SLHS-1.0.11.jar", "SLR1.3.3.jar", "epic.jar", "curios.jar")],
                     "launch": {"main_class": "net.neoforged.devlaunch.Main", "classpath": ["/test/" + str(i) for i in range(10)],
                                "jvm_provider_arguments": ["-Dfml.modFolders=" + folders], "mod_classes": folders,
                                "argument_files_sha256": {"addon/build/vm.txt": "0" * 64, "addon/build/program.txt": "0" * 64}}}
@@ -229,6 +230,19 @@ class OfflineCalendarRestartEvidenceTest(unittest.TestCase):
         value = json.loads(path.read_bytes()); value["compiled_files"] = {"addon/build/Other.class": "0" * 64}
         self.fixture.write_json(path, value); self.fixture.host["prepared_manifest_sha256"] = verify.digest(path)
         with self.assertRaises(ValueError): self.fixture.verify()
+
+    def test_real_pinned_provider_identity_and_bytes_are_required(self):
+        path = self.fixture.root / "prepared-source.json"
+        original = json.loads(path.read_bytes())
+        for index, field, changed in ((0, "name", "hunter-society.jar"),
+                                      (0, "sha256", "0" * 64),
+                                      (1, "name", "slrforge-1.0.0.jar")):
+            with self.subTest(provider=index, field=field):
+                value = copy.deepcopy(original)
+                value["runtime_mods"][index][field] = changed
+                self.fixture.write_json(path, value)
+                self.fixture.host["prepared_manifest_sha256"] = verify.digest(path)
+                with self.assertRaises(ValueError): self.fixture.verify()
 
 
 if __name__ == "__main__":

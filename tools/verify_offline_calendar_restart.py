@@ -18,6 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 STAGES = ("capture", "seal-crash", "resume", "disable", "blocked")
 PROFILE = "pack-no-cities-no-transport-society-no-tacz"
 CORRUPT = b"HuntersGates deliberate corrupt audit fixture v1\n"
+# The full profile's provider filenames are abbreviated. Qualify their pinned
+# identities and bytes, never a descriptive filename substring or companion mod.
+NATIVE_PROVIDERS = {
+    "SLHS-1.0.11.jar": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "SLR1.3.3.jar": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+}
 
 
 def require(condition: bool, message: str) -> None:
@@ -210,8 +216,10 @@ def verify_manifest(path: Path, repository: Path | None = None) -> dict:
     require(type(argument_files) is dict and len(argument_files) == 2, "Exact generated argument files required")
     mods = row.get("runtime_mods")
     require(type(mods) is list and len(mods) >= 4 and len({m.get("name") for m in mods}) == len(mods), "Missing unique pinned native providers")
-    require(any("hunter" in m["name"].lower() and "society" in m["name"].lower() for m in mods), "Native Hunter Society provider required")
-    require(any("slr" in m["name"].lower() for m in mods), "Native SLR provider required")
+    providers_by_name = {mod["name"]: mod for mod in mods}
+    for name, checksum in NATIVE_PROVIDERS.items():
+        require(providers_by_name.get(name, {}).get("sha256") == checksum,
+                "Exact pinned native provider required: " + name)
     for relative, checksum in {**sources, **compiled, **argument_files}.items():
         require(type(relative) is str and not Path(relative).is_absolute() and ".." not in Path(relative).parts, "Unsafe prepared manifest path")
         sha(checksum)

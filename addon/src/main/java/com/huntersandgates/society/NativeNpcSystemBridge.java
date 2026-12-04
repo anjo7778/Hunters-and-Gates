@@ -87,7 +87,7 @@ public final class NativeNpcSystemBridge {
     public static boolean reconcile(MinecraftServer server,HunterSocietySavedData owner,SocietyHunterProfile profile){
         if(server!=activeServer||owner!=activeOwner||!server.isSameThread()||owner.getHunterProfile(profile.hunterId)!=profile)return false;
         var c=carrier(profile);var old=c.hg$getNpcSystem();
-        if(old==null||c.hg$getQuarantinedNpcSystem()!=null)return false;
+        if(old==null||!old.state().hunter().equals(profile.hunterId)||c.hg$getQuarantinedNpcSystem()!=null)return false;
         boolean changed=false,rewarded=false;
         try{
             var view=NativeNpcSystemSettings.snapshot(server);

@@ -16,6 +16,8 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "nativeEvolutionChangesPhysicalDamageBeyondNativeAttributeClamps",
     "nativeEvolutionMalformedContinuationIsPreservedWithoutReroll",
     "nativeEvolutionDivineLedgerRebuildsOnlyDistinctOrderedProofs",
+    "nativeEvolutionNpcSystemRegistrationAndActualTrainingReward",
+    "nativeEvolutionNpcSystemSettingsPreserveUnknownRecords",
     "evolutionSettingsPersistExactFlagsAndPreserveUnknownRecords",
     "evolutionCommandsRequireAuthorityAndDoNotChangeOtherWorldSettings",
     "independentOptInAndExistingCrimePolicyAreBothRequired",
@@ -48,6 +50,7 @@ REQUIRED_UNIT = frozenset((
     "ManualWaitSavedDataTest", "ManualWaitStateTest", "NativeSprintLeaseTest",
     "SavedPlayerTimeProtectionTest", "StoryTimeProtectionTest",
     "DivineEvolutionTest", "NpcSystemEvolutionTest", "OfflineIntervalEvolutionTest",
+    "NativeNpcSystemEvolutionTest",
 ))
 
 

@@ -1,0 +1,17 @@
+# The original complete journey gate, including the real unpaid native re-entry control.
+# This qualifies the boarding changes on this exact source; it is not full-source acceptance.
+name: Food and Credits actual unpaid boarding qualification
+on:
+  push:
+    branches:
+      - diagnostic/food-credits-boarding-wire-20261204
+permissions:
+  contents: read
+concurrency:
+  group: food-credits-boarding-wire-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  original-complete-journeys:
+    uses: ./.github/workflows/modern-world.yml
+    with:
+      journeys_only: true

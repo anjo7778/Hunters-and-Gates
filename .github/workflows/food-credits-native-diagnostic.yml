@@ -1,9 +1,9 @@
-# Focused original NPC acquisition on both hosts; no complete-source acceptance is implied.
-name: Food and Credits original NPC combat diagnostic
+# Focused original NPC acquisition on Linux; no complete-source acceptance is implied.
+name: Food and Credits original NPC damage diagnostic
 'on':
   push:
     branches:
-    - diagnostic/food-credits-npc-combat-20261204
+    - diagnostic/food-credits-npc-damage-20261204
 permissions:
   contents: read
 concurrency:
@@ -59,6 +59,62 @@ jobs:
 
         '
       shell: python {0}
+    - name: Require bounded original target health and native damage observations
+      if: always()
+      shell: python {0}
+      run: |
+        import hashlib
+        import json
+        import math
+        import os
+        from pathlib import Path
+
+        path = Path('addon/build/gametest-npc-aegis-acquisition/npc-core-collection-observation.json')
+        assert path.is_file() and not path.is_symlink(), 'Original NPC collection observation is missing or linked'
+        with path.open('rb') as stream:
+            raw = stream.read(65537)
+        assert len(raw) <= 65536, 'NPC observation exceeds its unchanged 64 KiB bound'
+        data = json.loads(raw)
+        assert data['schema'] == 1 and data['source_commit'] == os.environ['EXACT_SOURCE']
+        assert data['scope'] == 'original-native-npc-aegis-phase0-collection'
+        assert data['byte_limit'] == 65536 and data['sample_limit'] == 16 and data['calls_per_sample_limit'] == 32
+        assert data['damage_event_limit'] == 32 and data['target_limit'] == 16
+        assert data['observation_errors'] == 0, 'Read-only observer recorded errors'
+        assert data['native_post_hook_calls'] > 0 and data['original_escrow_tick_calls'] > 0
+        samples, events, targets = data['samples'], data['damage_events'], data['target_aggregates']
+        assert isinstance(samples, list) and len(samples) <= 16
+        assert isinstance(events, list) and len(events) <= 32
+        assert isinstance(targets, list) and 0 < len(targets) <= 16, 'Actual native combat targets were not observed'
+        assert len({target['id'] for target in targets}) == len(targets)
+        assert any(target['target_reads'] > 0 for target in targets), 'No original target-guard health observation'
+        for target in targets:
+            assert isinstance(target['damage_counts'], dict) and isinstance(target['damage_amounts'], dict)
+            for key in ('first_health', 'first_maximum_health', 'last_health', 'minimum_health', 'last_maximum_health'):
+                assert type(target[key]) in (int, float) and math.isfinite(target[key]) and target[key] >= 0
+        for sample in samples:
+            assert len(sample['calls']) <= 32
+            for call in sample['calls']:
+                if call['call'] == 'getTarget' and call['result'] is not None:
+                    target = call['result']
+                    assert all(key in target for key in ('health', 'maximum_health', 'invulnerable_ticks', 'body_distance_squared'))
+        for event in events:
+            assert event['phase'] in ('incoming_lowest', 'pre_lowest', 'post')
+            assert type(event['original_body_outgoing']) is bool
+            for key in ('original_amount', 'amount', 'health', 'maximum_health', 'body_distance_squared'):
+                assert type(event[key]) in (int, float) and math.isfinite(event[key]) and event[key] >= 0
+        assert data['damage_event_count'] >= 0
+        assert len(events) + data['damage_events_omitted_by_row_cap'] + data['file_damage_events_dropped'] == data['damage_event_count']
+        assert data['untracked_target_observations'] >= 0
+        # Zero actual damage events is valid evidence of a failure to reach damage; never manufacture a positive witness.
+        result = {'scope': 'bounded_original_npc_damage_observation', 'status': 'complete', 'full_acceptance': False,
+                  'source_commit': data['source_commit'], 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+                  'targets': len(targets), 'actual_damage_events': data['damage_event_count'],
+                  'retained_damage_events': len(events), 'damage_counts': data['damage_counts'],
+                  'damage_amounts': data['damage_amounts'], 'observation_errors': data['observation_errors']}
+        output = Path(os.environ['DIAGNOSTIC_OUTPUT'])
+        output.mkdir(parents=True, exist_ok=True)
+        (output / 'damage-observation-validation.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+        print(json.dumps(result, indent=2))
     - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
       if: always()
       shell: python {0}
@@ -127,4 +183,3 @@ jobs:
       matrix:
         os:
         - ubuntu-latest
-        - windows-latest

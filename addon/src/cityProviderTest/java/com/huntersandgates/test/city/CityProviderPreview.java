@@ -69,6 +69,8 @@ public final class CityProviderPreview {
     private List<LotInfo> residentialRoads=List.of();
     private volatile Vec3 viewTarget;
     private volatile float viewYaw,viewPitch;
+    private volatile int viewVersion;
+    private int flightAcknowledgedVersion;
     private List<LotInfo> lots=List.of();
     private String folder;
     private CityProviderBinding initialBinding;
@@ -99,6 +101,14 @@ public final class CityProviderPreview {
             }
             String screenClass=mc.screen==null?"none":mc.screen.getClass().getName();
             if(!lastScreen.equals(screenClass)){lastScreen=screenClass;LogUtils.getLogger().info("HG CITY PREVIEW screen {}",screenClass);}
+            if(viewTarget!=null&&mc.player!=null&&flightAcknowledgedVersion!=viewVersion
+                    &&mc.player.position().distanceToSqr(viewTarget)<.25&&!mc.player.onGround()){
+                // A grounded LocalPlayer cancels Creative flight in its normal
+                // aiStep. Acknowledge once only AFTER its native aerial teleport
+                // has arrived and native collision reports it off the ground.
+                prepareClientFlight();flightAcknowledgedVersion=viewVersion;
+                checks.add(Map.of("step","acknowledged native airborne Creative view","view",viewVersion));
+            }
             if(asynchronousFailure!=null)throw new IllegalStateException("Native server observation failed",asynchronousFailure);
             if(System.nanoTime()-started>900_000_000_000L||System.nanoTime()-stepStart>240_000_000_000L)
                 throw new IllegalStateException("Preview deadline: "+phase);
@@ -320,7 +330,7 @@ public final class CityProviderPreview {
         var p=player();if(!p.gameMode.isCreative())throw new IllegalStateException("The native preview must retain its selected Creative mode");
         var delta=look.subtract(foot.add(0,p.getEyeHeight(),0));float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));float pitch=(float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance()));
         p.getAbilities().flying=true;p.onUpdateAbilities();p.connection.teleport(foot.x,foot.y,foot.z,yaw,pitch);
-        viewTarget=foot;viewYaw=yaw;viewPitch=pitch;
+        viewTarget=foot;viewYaw=yaw;viewPitch=pitch;viewVersion++;
     }
     private boolean atViewTarget(){return !(mc.player==null||viewTarget==null||mc.player.position().distanceToSqr(viewTarget)>.25||Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()-viewYaw))>2||Math.abs(mc.player.getXRot()-viewPitch)>2);}
     private void arm(String name){capture=name;captureAfter=worldFrames+60;}
@@ -350,7 +360,7 @@ public final class CityProviderPreview {
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
             data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
-            if(mc.player!=null){data.put("actual_yaw",mc.player.getYRot());data.put("actual_pitch",mc.player.getXRot());data.put("creative_flight",mc.player.getAbilities().flying);}
+            if(mc.player!=null){data.put("actual_yaw",mc.player.getYRot());data.put("actual_pitch",mc.player.getXRot());data.put("creative_flight",mc.player.getAbilities().flying);data.put("native_on_ground",mc.player.onGround());}
             if(viewTarget!=null){data.put("requested_yaw",viewYaw);data.put("requested_pitch",viewPitch);data.put("client_at_requested_view",atViewTarget());}
             data.put("screen_class",mc.screen==null?"none":mc.screen.getClass().getName());data.put("screen_title",mc.screen==null?"":mc.screen.getTitle().getString());if(mc.player!=null)data.put("actual_player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()));if(viewTarget!=null)data.put("requested_player_position",List.of(viewTarget.x,viewTarget.y,viewTarget.z));data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());
             Files.writeString(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));

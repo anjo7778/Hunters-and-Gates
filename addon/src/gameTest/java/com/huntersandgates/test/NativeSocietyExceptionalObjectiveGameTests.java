@@ -24,6 +24,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -59,9 +60,15 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                 var plan=f.plan();
                 h.assertTrue(f.guard.position().distanceToSqr(f.start)>4&&plan.closestDistanceSquared()<plan.initialDistanceSquared()-4,
                         "The actual native navigation moved the conserved individual toward its personally selected target");
+                String cancelledState="alive="+f.target.isAlive()+" hp="+f.target.getHealth()
+                        +" lastGuard="+(f.target.getLastHurtByMob()==f.guard)+" acceptedHits="+plan.acceptedHits()
+                        +" status="+plan.status()+" cancelled="+f.cancelledDeaths+" tick="+f.level.getGameTime()
+                        +" guardTicks="+f.guard.tickCount+" targetTicks="+f.target.tickCount
+                        +" maxHeap="+Runtime.getRuntime().maxMemory();
+                com.mojang.logging.LogUtils.getLogger().info("HG_OBJECTIVE_AFTER_CANCEL {}",cancelledState);
                 h.assertTrue(f.target.isAlive()&&f.target.getLastHurtByMob()==f.guard&&plan.acceptedHits()>0
                                 &&plan.status()==EliteObjectives.Status.ACTIVE,
-                        "Accepted native attacks are recorded, while the cancelled lethal event grants no objective completion");
+                        "Accepted native attacks are recorded, while the cancelled lethal event grants no objective completion; "+cancelledState);
                 h.assertTrue(f.state.disasters().incident(f.incident).orElseThrow().confirmedLosses()==0,
                         "The existing disaster owner also rejects the cancelled death");
                 h.assertTrue(f.campaign.equals(f.state.campaign(f.home).orElseThrow()),
@@ -130,9 +137,19 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
         final UUID individual,incident=UUID.randomUUID();final MonsterCampaigns.Plan campaign;final int population,stock;
         final List<Runnable> restores=new ArrayList<>();final Map<BlockPos,BlockState> blocks=new LinkedHashMap<>();
         TestHunters observer;MonsterGuardEntity guard;Mob target;Vec3 start;EliteObjectives.Plan completed;
-        int cancelledDeaths;boolean listening,closed;
+        int cancelledDeaths,observedHits;boolean listening,observing,closed;
+        final Consumer<LivingDamageEvent.Post> hitObservation=this::observeNativeHit;
+        private void observeNativeHit(LivingDamageEvent.Post event){
+            if(event.getEntity()==target&&++observedHits<=16)
+                com.mojang.logging.LogUtils.getLogger().info("HG_OBJECTIVE_DAMAGE_POST sourceGuard={} hp={} tick={} guardTicks={} plan={}",
+                        event.getSource().getEntity()==guard,target.getHealth(),target.level().getGameTime(),
+                        guard.tickCount,state.objectives().current(individual));
+        }
         final Consumer<LivingDeathEvent> cancel=event->{
-            if(event.getEntity()==target&&cancelledDeaths==0){cancelledDeaths++;event.setCanceled(true);target.setHealth(6);}
+            if(event.getEntity()==target&&cancelledDeaths==0){cancelledDeaths++;event.setCanceled(true);target.setHealth(6);
+                com.mojang.logging.LogUtils.getLogger().info("HG_OBJECTIVE_CANCEL_EVENT sourceGuard={} kind={} hp={} lastGuard={} tick={}",
+                        event.getSource().getEntity()==guard,event.getSource().getMsgId(),target.getHealth(),
+                        target.getLastHurtByMob()==guard,target.level().getGameTime());}
         };
         Fixture(GameTestHelper h,BlockPos center){
             this.h=h;this.center=center;level=h.getLevel();server=level.getServer();
@@ -181,6 +198,11 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
             h.assertTrue(state.disasters().incident(incident).orElseThrow().tracked()==1&&state.objectives().individuals()==0,
                     "One actual observed escape exists; the test has not selected, moved, struck or completed an individual objective");
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDeathEvent.class,cancel);listening=true;
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDamageEvent.Post.class,hitObservation);observing=true;
+            com.mojang.logging.LogUtils.getLogger().info("HG_OBJECTIVE_SETUP guard={} target={} distance={} damage={} speed={} difficulty={}",
+                    guard.position(),target.position(),guard.distanceTo(target),
+                    guard.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE),
+                    guard.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED),level.getDifficulty());
         }
         EliteObjectives.Plan plan(){return state.objectives().current(individual).orElseThrow();}
         String diagnostic(){
@@ -191,6 +213,7 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
         @Override public void close(){
             if(closed)return;closed=true;
             if(listening)NeoForge.EVENT_BUS.unregister(cancel);
+            if(observing)NeoForge.EVENT_BUS.unregister(hitObservation);
             if(target!=null)target.discard();
             if(guard!=null){MonsterGuardRuntime.finish(state,guard);guard.discard();}
             if(observer!=null)observer.close();

@@ -427,7 +427,41 @@ public final class NativeTransportWorldEventGameTests {
                         && incidentId.equals(f.original.getPersistentData().getUUID(CityDisasterService.ACCIDENT)))
                 + ", incident=" + (incident == null ? null : incident.status() + "/" + incident.nativeResolved() + "/source=" + incident.source().equals("native-vehicle:" + f.vehicle))
                 + ", parcel=" + (parcel == null ? null : parcel.status() + "/" + parcel.recovery())
-                + ", authenticatedCargo=" + CityFreightService.carriesParcel(f.level.getServer(), trip);
+                + ", authenticatedCargo=" + CityFreightService.carriesParcel(f.level.getServer(), trip)
+                + ", recoveryProof=" + freightRecoveryProof(f.level, transport, vehicle, incidentId);
+    }
+
+    /** Failure-only read of the existing recovery proof; no progression or repair. */
+    private static String freightRecoveryProof(ServerLevel level, TransportState transport, Vehicle vehicle, UUID incidentId) {
+        if (vehicle == null || vehicle.nativeData().isBlank()) return "absent";
+        try {
+            var root = TagParser.parseTag(vehicle.nativeData());
+            if (!root.contains("HuntersGatesRecovery", net.minecraft.nbt.Tag.TAG_COMPOUND)) return "no-recovery-job";
+            var job = root.getCompound("HuntersGatesRecovery");
+            var raw = job.getList("references", net.minecraft.nbt.Tag.TAG_STRING);
+            if (raw.size() > 512) return "oversized-recovery-references";
+            var refs = new ArrayList<String>();
+            for (var item : raw) refs.add(item.getAsString());
+            var plan = RoadConstructionServer.planFor(level).orElse(null);
+            boolean planMatches = plan != null && plan.fingerprint().equals(job.getString("road"));
+            var path = planMatches ? new RoadVehicleRoute(plan).restore(refs).orElse(null) : null;
+            var closed = transport.closedRoadEdges();
+            var blocked = refs.stream().filter(ref -> ref.startsWith("cell/") && closed.contains(ref)).distinct().sorted().toList();
+            return "elapsed=" + job.getLong("elapsed") + "/" + job.getLong("duration")
+                    + ", jobLast=" + job.getLong("last") + ", clock=" + TransportService.clock(level.getServer())
+                    + ", loadedOriginal=" + (level.getEntity(vehicle.entityId()) != null)
+                    + ", jobVehicleMatches=" + (job.hasUUID("vehicle") && vehicle.id().equals(job.getUUID("vehicle")))
+                    + ", jobIncidentMatches=" + (incidentId != null && job.hasUUID("incident") && incidentId.equals(job.getUUID("incident")))
+                    + ", generationMatches=" + (job.getLong("generation") == root.getCompound("NeoForgeData").getLong("huntersgates_generation"))
+                    + ", destinationMatches=" + vehicle.garage().equals(job.getString("destination"))
+                    + ", destinationReady=" + InfrastructureServer.isReady(level, job.getString("destination"))
+                    + ", planMatches=" + planMatches + ", pathRestored=" + (path != null)
+                    + ", pathDistance=" + (path == null ? -1 : path.distance())
+                    + ", pathReady=" + (path != null && RoadConstructionServer.isReady(level, path.points()))
+                    + ", blockedCount=" + blocked.size() + ", blockedCells=" + blocked.stream().limit(12).toList();
+        } catch (Exception malformed) {
+            return "diagnostic-unavailable:" + malformed.getClass().getSimpleName();
+        }
     }
 
     private static void completeRoadTo(NativeTransportRecoveryGameTests.Fixture f, InfrastructurePlan.Facility destination) throws Exception {

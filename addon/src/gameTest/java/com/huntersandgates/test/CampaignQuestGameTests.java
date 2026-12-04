@@ -404,6 +404,7 @@ public final class CampaignQuestGameTests {
         final java.util.Map<UUID, String> voices = new java.util.HashMap<>();
         int healingSlot = -1, initialHealingStock, healingUsed;
         boolean resumedIvo;
+        final java.util.Set<UUID> breachWaitingProof = new java.util.HashSet<>();
 
         Journey(GameTestHelper helper, QuestProgress.Route route, QuestProgress.Faction faction, QuestProgress.Ending ending) {
             this.helper = helper; this.fixture = new Fixture(helper);
@@ -513,7 +514,10 @@ public final class CampaignQuestGameTests {
                     "Native healing does not alter System, class, rank, power qualification or recorded campaign evidence");
         }
         void enterChosen() {
-            action("ENTER"); fixture.afterEncounterReady(this::entered);
+            action("ENTER");
+            if (fixture.state().chapter() == 4)
+                fixture.afterEncounterReady(this::observeBreachProtection, this::entered);
+            else fixture.afterEncounterReady(this::entered);
         }
         void entered() {
             var state = fixture.state();
@@ -550,11 +554,16 @@ public final class CampaignQuestGameTests {
                 helper.assertTrue(state.run().participants().size() == 3
                         && new java.util.HashSet<>(state.run().participants()).equals(new java.util.HashSet<>(actors.values())),
                         "The breach protects all three original living identities");
+                observeBreachProtection();
+                helper.assertTrue(breachWaitingProof.containsAll(state.run().enemies().subList(2, 6)),
+                        "Each original future attacker must have been observed protected against actual attributed damage before activation");
                 assertPartyTargetProtection();
-                assertWaiting(2, 6); defeatRange(0, 2);
+                defeatRange(0, 2);
                 awaitVulnerable(2, 4, 0, () -> {
-                    assertWaiting(4, 6); defeatRange(2, 4);
-                    awaitVulnerable(4, 6, 0, () -> { defeatRange(4, 6); awaitCompanionCombatRecovery(); });
+                    observeBreachProtection(); defeatRange(2, 4);
+                    awaitVulnerable(4, 6, 0, () -> {
+                        defeatRange(4, 6); observeBreachProtection(); awaitCompanionCombatRecovery();
+                    });
                 });
             } else if (state.chapter() == 6) {
                 int boss = state.run().enemies().size() - 1;
@@ -565,12 +574,63 @@ public final class CampaignQuestGameTests {
                 awaitVulnerable(boss, boss + 1, 0, () -> { defeatRange(boss, boss + 1); inspectRelays(); });
             } else { defeatRange(0, state.run().enemies().size()); inspectRelays(); }
         }
+        /**
+         * Observe the actual waiting bodies from entry onward, rather than
+         * assuming the initial wave survives the 90-tick readiness window.
+         * Only earlier-wave native death receipts permit a later wave to activate.
+         * No world, AI, health, clock, or progress setters are used here.
+         */
+        void observeBreachProtection() {
+            var state = fixture.state();
+            helper.assertTrue(state.chapter() == 4 && state.phase() == QuestProgress.Phase.ACTIVE
+                            && state.run().enemies().size() == 6,
+                    "The original six-attacker breach remains active during its ordered wave observations");
+            var enemies = state.run().enemies();
+            var deaths = state.run().defeated();
+            var prior = new java.util.HashSet<UUID>();
+            for (UUID id : deaths) {
+                int index = enemies.indexOf(id);
+                helper.assertTrue(index >= 0, "Each death belongs to the original registered breach opposition");
+                int waveStart = (index / 2) * 2;
+                helper.assertTrue(prior.containsAll(enemies.subList(0, waveStart)),
+                        "No later attacker can die before all preceding-wave native death receipts");
+                helper.assertTrue(waveStart == 0 || breachWaitingProof.contains(id),
+                        "A later-wave death must have its own earlier actual waiting-protection evidence");
+                prior.add(id);
+            }
+            for (int i = 2; i < enemies.size(); i++) {
+                UUID id = enemies.get(i);
+                if (prior.contains(id)) continue;
+                boolean waiting = !prior.containsAll(enemies.subList(0, (i / 2) * 2));
+                if (!waiting) {
+                    helper.assertTrue(breachWaitingProof.contains(id),
+                            "The released attacker must have its own earlier actual waiting-protection evidence");
+                    continue;
+                }
+                var entity = fixture.player().serverLevel().getEntity(id);
+                if (!(entity instanceof Mob mob) || !mob.isAlive()) continue; // entry readiness still requires every unrecorded body
+                helper.assertTrue(mob.isInvulnerable() && mob.isNoAi(),
+                        "An actual future-wave attacker remains protected until all earlier-wave death receipts");
+                if (!breachWaitingProof.contains(id)) {
+                    assertWaiting(i, i + 1);
+                    breachWaitingProof.add(id);
+                }
+            }
+        }
         void assertPartyTargetProtection() {
             // The real native taunt uses Mob.setTarget, including on Villagers.
-            // Exercise that event boundary without changing a companion's rank,
-            // class, goals, Brain or cooldowns. Future opposition is still alive
-            // under the existing wave protection during this synchronous check.
-            var enemy = hostile(2);
+            // Exercise that boundary with surviving real opposition, without
+            // changing a companion's rank, class, goals, Brain or cooldowns.
+            // Prefer the original second-wave witness if it has not already
+            // died; an earlier genuine kill cannot justify inventing a body.
+            var run = fixture.state().run();
+            int targetIndex = -1;
+            if (!run.defeated().contains(run.enemies().get(2))) targetIndex = 2;
+            else for (int i = 0; i < run.enemies().size(); i++) {
+                if (!run.defeated().contains(run.enemies().get(i))) { targetIndex = i; break; }
+            }
+            helper.assertTrue(targetIndex >= 0, "The friendly-target boundary still requires a real living opponent");
+            var enemy = hostile(targetIndex);
             var ivo = actualActor(actors.get(QuestProgress.Role.ARCHIVIST));
             for (UUID id : actors.values()) {
                 var actor = actualActor(id);
@@ -646,6 +706,7 @@ public final class CampaignQuestGameTests {
                                 + ",chapter=" + fixture.state().chapter() + ",alive=" + fixture.player().isAlive()
                                 + ",health=" + fixture.player().getHealth() + "/" + fixture.player().getMaxHealth()
                                 + ",playerAt=" + fixture.player().position() + ",nativePotionsUsed=" + healingUsed);
+                if (fixture.state().chapter() == 4) observeBreachProtection();
                 boolean active = true;
                 for (int i = first; i < last; i++) {
                     if (fixture.state().run().defeated().contains(fixture.state().run().enemies().get(i))) continue;
@@ -971,6 +1032,9 @@ public final class CampaignQuestGameTests {
             CampaignQuestService.progress(player()).ifPresent(state -> ownedSlot = state.slot());
         }
         void afterEncounterReady(Runnable work) {
+            afterEncounterReady(() -> {}, work);
+        }
+        void afterEncounterReady(Runnable observe, Runnable work) {
             var entered = state();
             var voices = new java.util.HashMap<UUID, String>();
             for (var actor : entered.actors()) {
@@ -987,9 +1051,10 @@ public final class CampaignQuestGameTests {
                 }
                 voices.put(actor.id(), expected);
             }
-            awaitEncounter(entered, java.util.Map.copyOf(voices), player().tickCount, 0, work);
+            observe.run();
+            awaitEncounter(entered, java.util.Map.copyOf(voices), player().tickCount, 0, observe, work);
         }
-        void awaitEncounter(QuestProgress entered, java.util.Map<UUID, String> voices, int enteredPlayerTick, int waited, Runnable work) {
+        void awaitEncounter(QuestProgress entered, java.util.Map<UUID, String> voices, int enteredPlayerTick, int waited, Runnable observe, Runnable work) {
             after(1, () -> {
                 int elapsed = waited + 1;
                 var observed = state();
@@ -1002,6 +1067,7 @@ public final class CampaignQuestGameTests {
                         || !observed.history().equals(entered.history()) || !observed.actors().equals(entered.actors()))
                     helper.assertTrue(false, "The entered attempt and fixed actor ledger must survive loading without hiding a loss: "
                             + encounterDiagnostics(entered, observed, elapsed, enteredPlayerTick));
+                observe.run();
                 var missing = entered.run().enemies().stream().filter(id -> !observed.run().defeated().contains(id))
                         .filter(id -> !(player().serverLevel().getEntity(id) instanceof Mob mob) || !mob.isAlive()).toList();
                 var missingActors = new java.util.ArrayList<UUID>();
@@ -1034,7 +1100,7 @@ public final class CampaignQuestGameTests {
                 if (elapsed >= 120) helper.assertTrue(false, "Actual encounter entities did not settle within 120 actual ticks: missing hostiles="
                         + missing + ", missing actors=" + missingActors + ", all deployed=" + deployed + "; "
                         + encounterDiagnostics(entered, observed, elapsed, enteredPlayerTick));
-                awaitEncounter(entered, voices, enteredPlayerTick, elapsed, work);
+                awaitEncounter(entered, voices, enteredPlayerTick, elapsed, observe, work);
             });
         }
         String encounterDiagnostics(QuestProgress entered, QuestProgress observed, int elapsed, int enteredPlayerTick) {

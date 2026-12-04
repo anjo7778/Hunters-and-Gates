@@ -255,6 +255,22 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                     or entry != REVIEWED_MIXIN_DECLARATIONS.get(entry["config"])
                     for entry in mixins) or len({entry["config"] for entry in mixins})!=len(mixins)):
                 raise ReleaseError("Unexpected or duplicate addon mixin declaration.")
+            # Every bundled native configuration must be unambiguous, including
+            # the common/server files that do not need a specialized whitelist.
+            for config_name in sorted(REVIEWED_MIXIN_DECLARATIONS):
+                if config_name.lower() not in seen:
+                    continue
+                config = mixin_configuration(jar, config_name)
+                if type(config) is not dict:
+                    raise ReleaseError("Invalid addon mixin configuration object.")
+                classes = []
+                for side in ("mixins", "client", "server"):
+                    names = config.get(side, [])
+                    if not isinstance(names, list) or any(type(item) is not str or not item for item in names):
+                        raise ReleaseError("Invalid addon mixin class declarations.")
+                    classes.extend(names)
+                if len(classes) != len(set(classes)):
+                    raise ReleaseError("Duplicate addon mixin class declaration.")
             sls_mixins=[entry for entry in mixins if entry["config"]==SLS_MIXIN_CONFIG]
             config_present = SLS_MIXIN_CONFIG.lower() in seen
             class_present = SLS_MIXIN_CLASS.lower() in seen

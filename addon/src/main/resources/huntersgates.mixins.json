@@ -39,8 +39,7 @@
     "TournamentSkillRegistryMixin",
     "CityFireObservationMixin",
     "TournamentProjectileOwnerAccess",
-    "NativeActionCastMixin",
-    "CityFireObservationMixin"
+    "NativeActionCastMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -49,8 +48,5 @@
     "client.HumanoidCastPoseMixin",
     "client.OsteoforgeHeldItemMixin",
     "client.OsteoforgeMoonlessHeldMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+  ]
 }

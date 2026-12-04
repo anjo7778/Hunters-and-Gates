@@ -392,6 +392,29 @@ public final class TransportState {
         if (closed ? closedRoadEdges.add(edge) : closedRoadEdges.remove(edge)) { effectiveClosures=null; changed(); }
     }
 
+    /** Atomically reconcile one incident's exact bounded closure footprint.
+     * Other incidents and manual closures keep their independent authority. */
+    void replaceIncidentClosures(UUID source, Set<String> cells) {
+        Objects.requireNonNull(source);
+        Objects.requireNonNull(cells);
+        if(cells.size()>9)throw new IllegalArgumentException("Incident closure footprint exceeds budget");
+        String prefix="incident/"+source+"/";
+        var next=new LinkedHashSet<String>();
+        for(String cell:cells){
+            if(cell==null||!cell.matches("cell/-?[0-9]{1,10}/-?[0-9]{1,10}"))
+                throw new IllegalArgumentException("Invalid incident closure cell");
+            next.add(identifier(prefix+cell));
+        }
+        var old=new LinkedHashSet<String>();
+        for(String id:closedRoadEdges)if(id.startsWith(prefix))old.add(id);
+        if(old.equals(next))return;
+        if(closedRoadEdges.size()-old.size()+next.size()>16_384)
+            throw new IllegalStateException("Closure budget exhausted");
+        if(changes==Long.MAX_VALUE)throw new IllegalStateException("Transport revision exhausted");
+        closedRoadEdges.removeAll(old);closedRoadEdges.addAll(next);
+        effectiveClosures=null;changed();
+    }
+
     public void clearIncidentClosures(UUID source) {
         String prefix="incident/"+source+"/";
         if(closedRoadEdges.removeIf(id->id.startsWith(prefix))){effectiveClosures=null;changed();}

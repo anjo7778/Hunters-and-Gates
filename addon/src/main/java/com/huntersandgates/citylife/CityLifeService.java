@@ -893,7 +893,7 @@ public final class CityLifeService {
     }
     public static void resolvedGateBreak(MinecraftServer server,UUID incident){
         CityLifeState state=state(server);if(state!=null){state.resolveNativeIncident(incident);
-            com.huntersandgates.transport.service.TransportService.setIncidentRoadClosure(server,incident,BlockPos.ZERO,0,false);SocietyServices.changed(server);}
+            IncidentIntegrationEvents.release(server,incident);SocietyServices.changed(server);}
     }
     private static void processIncidents(MinecraftServer server,CityLifeState state,long cycle,InfrastructurePlan plan,int budget) {
         List<Incident> incidents = new ArrayList<>(state.incidents.values());
@@ -902,8 +902,7 @@ public final class CityLifeService {
             Incident incident=incidents.get(state.incidentCursor++);
             CityHistoryRuntime.incident(server.overworld(),state,plan,incident,cycle);
             if (incident.status==IncidentStatus.CLOSED) continue;
-            com.huntersandgates.transport.service.TransportService.setIncidentRoadClosure(server,incident.id,
-                    new BlockPos(incident.position.x(),incident.position.y(),incident.position.z()),32,!incident.nativeResolved&&incident.status!=IncidentStatus.RECOVERY);
+            IncidentIntegrationEvents.reconcile(server,incident);
             if (incident.status==IncidentStatus.REPORTED) {
                 incident.shelter=nearest(state,incident.country,incident.city,Set.of("SCHOOL","GOVERNMENT","HOTEL"),"");
                 incident.hospital=nearest(state,incident.country,incident.city,Set.of("HOSPITAL","CLINIC"),"");

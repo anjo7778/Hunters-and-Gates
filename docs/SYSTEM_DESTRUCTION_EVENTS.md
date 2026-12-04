@@ -63,4 +63,9 @@ native GameTest source exercises an actual attack, original production-kernel
 road blocks, physical clearance, a real native wallet, independently retained
 closures and actual native owner NBT save/load. That bounded fixture is not a
 generated-world journey or a separate-server-process restart acceptance receipt.
+The component fixture temporarily uses an exact native NBT copy of the prior
+journal. Its cleanup restores the original SavedData instance, native storage
+cache entry, destruction session identity and primary/recovery checkpoint bytes,
+including after an intentional failure. It never retires preexisting records or
+leaves its temporary restored entries for later fixtures to project.
 Full native and rendered acceptance remain independent requirements.

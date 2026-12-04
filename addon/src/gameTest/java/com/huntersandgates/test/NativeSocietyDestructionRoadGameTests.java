@@ -40,7 +40,11 @@ public final class NativeSocietyDestructionRoadGameTests {
 
     @GameTest(template="empty",timeoutTicks=2400,batch="huntersgates_native_destruction_road")
     public static void recordedRoadDamageSurvivesOwnerReloadAndOnlyFundedPhysicalRepairReleasesItsSource(GameTestHelper helper) throws Exception {
-        var fixture = new NativeTransportRecoveryGameTests.Fixture(helper);
+        var journal = DestructionJournalFixtureScope.open(helper.getLevel());
+        final NativeTransportRecoveryGameTests.Fixture fixture;
+        try {fixture = new NativeTransportRecoveryGameTests.Fixture(helper);}
+        catch(Exception|Error failure){try{journal.close();}catch(Throwable cleanup){failure.addSuppressed(cleanup);}throw failure;}
+        Runnable cleanup=()->{try{fixture.close();}finally{journal.close();}};
         long started = System.nanoTime();
         NativeFixtureReadiness.run(helper,"native_destruction_road",fixture::entityChunksReady,2200,()->{
             var server = fixture.level.getServer();
@@ -48,12 +52,37 @@ public final class NativeSocietyDestructionRoadGameTests {
             try {
                 fixture.publish(helper);
                 exercise(helper,fixture);
-                helper.succeed();
             } finally {
-                var data = DestructionService.data(server); data.ledger().policy(originalPolicy); data.setDirty();
-                fixture.close();
+                try {var data = DestructionService.data(server); data.ledger().policy(originalPolicy); data.setDirty();}
+                finally {cleanup.run();}
             }
-        },fixture::close,()->NativeFixtureReadiness.describe(fixture.level,fixture.chunks,fixture.garage.groundY()+1,started));
+            helper.succeed();
+        },cleanup,()->NativeFixtureReadiness.describe(fixture.level,fixture.chunks,fixture.garage.groundY()+1,started));
+    }
+
+    @GameTest(template="empty",timeoutTicks=100,batch="huntersgates_native_destruction_scope")
+    public static void destructionFixtureRestoresOriginalNativeJournalAndSessionAfterFailure(GameTestHelper helper)throws Exception {
+        var server=helper.getLevel().getServer();
+        var original=DestructionService.data(server);var before=original.save(new CompoundTag(),helper.getLevel().registryAccess());
+        boolean interrupted=false;
+        try(var viewer=TestHunters.unawakened(helper)){
+            DestructionService.snapshot(viewer.player);
+            try(var scope=DestructionJournalFixtureScope.open(helper.getLevel())){
+                var copy=DestructionService.data(server);
+                helper.assertTrue(copy!=original&&scope.original()==original,"Only the test's isolated owner may receive temporary journal changes");
+                copy.ledger().policy(copy.ledger().policy().withRepairDelay(copy.ledger().policy().repairDelayTicks()==0?1:0));copy.setDirty();
+                DestructionService.snapshot(viewer.player);
+                helper.assertTrue(scope.independentSession(),"The fixture cannot advance the original destruction session");
+                throw new IllegalStateException("intentional fixture interruption");
+            }catch(IllegalStateException expected){
+                helper.assertTrue(expected.getMessage().equals("intentional fixture interruption"),"Only the deliberate component interruption is handled");
+                interrupted=true;
+            }
+        }
+        helper.assertTrue(interrupted&&DestructionService.data(server)==original
+                        &&before.equals(original.save(new CompoundTag(),helper.getLevel().registryAccess())),
+                "Failure cleanup restores the exact original owner and journal bytes without retiring any preexisting entry");
+        helper.succeed();
     }
 
     private static void exercise(GameTestHelper h,NativeTransportRecoveryGameTests.Fixture f) {

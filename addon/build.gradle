@@ -213,6 +213,10 @@ sourceSets {
         runtimeClasspath += sourceSets.main.output
     }
     cityProviderTest {
+        // Terrain-only registry JSON must never survive into a later vanilla
+        // launch in the same checkout, where its codec is deliberately absent.
+        output.resourcesDir = layout.buildDirectory.dir('resources/cityProviderTest-' +
+                (cityTerrainCandidate != null ? 'tellus-terrain' : 'vanilla-terrain')).get().asFile
         if (cityTerrainCandidate != null) resources.srcDir 'src/cityTerrainTest/resources'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output

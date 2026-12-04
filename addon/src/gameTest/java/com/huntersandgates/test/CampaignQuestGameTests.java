@@ -17,6 +17,11 @@ import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.damagesource.DamageSource;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.item.ItemStack;
@@ -558,6 +563,7 @@ public final class CampaignQuestGameTests {
                 helper.assertTrue(breachWaitingProof.containsAll(state.run().enemies().subList(2, 6)),
                         "Each original future attacker must have been observed protected against actual attributed damage before activation");
                 assertPartyTargetProtection();
+                assertCompanionDamageBoundary();
                 defeatRange(0, 2);
                 awaitVulnerable(2, 4, 0, () -> {
                     observeBreachProtection(); defeatRange(2, 4);
@@ -649,6 +655,45 @@ public final class CampaignQuestGameTests {
             enemy.setTarget(ivo);
             helper.assertTrue(enemy.getTarget() == ivo,
                     "Real hostile opposition remains free to threaten Ivo; the shared owner tag grants no protection");
+        }
+        void assertCompanionDamageBoundary() {
+            var player = fixture.player();
+            var warden = actualActor(actors.get(QuestProgress.Role.WARDEN));
+            var archivist = actualActor(actors.get(QuestProgress.Role.ARCHIVIST));
+            var run = fixture.state().run();
+            UUID enemyId = run.enemies().stream().filter(id -> !run.defeated().contains(id)).findFirst().orElseThrow();
+            var enemy = hostile(run.enemies().indexOf(enemyId));
+            var arrow = new Arrow(EntityType.ARROW, player.serverLevel());
+            arrow.setOwner(warden);
+            DamageSource ranged = player.damageSources().arrow(arrow, warden);
+            DamageSource melee = player.damageSources().mobAttack(warden);
+            helper.assertTrue(ranged.getEntity() == warden && ranged.getDirectEntity() == arrow,
+                    "The actual native arrow damage source identifies both its projectile and original companion");
+            // Observe the real incoming event and the native hurt pipeline; no
+            // actor is moved, resurrected, healed or granted invulnerability.
+            for (var victim : java.util.List.<net.minecraft.world.entity.LivingEntity>of(player, archivist)) {
+                float health = victim.getHealth();
+                float absorption = victim.getAbsorptionAmount();
+                for (DamageSource source : java.util.List.of(ranged, melee)) {
+                    var incoming = new LivingIncomingDamageEvent(victim, new DamageContainer(source, 100000));
+                    CampaignQuestService.preventCompanionFriendlyFire(incoming);
+                    helper.assertTrue(incoming.isCanceled(),
+                            "Authenticated same-expedition companion damage is rejected at the native incoming boundary");
+                    helper.assertTrue(!victim.hurt(source, 100000) && victim.isAlive()
+                                    && victim.getHealth() == health && victim.getAbsorptionAmount() == absorption,
+                            "Actual attributed allied arrow/melee damage cannot kill or consume the owner or original companion");
+                }
+            }
+            // Negative controls call only this handler, so other native mods'
+            // independent mitigation cannot falsely prove this authorization.
+            var hostileToPlayer = new LivingIncomingDamageEvent(player, new DamageContainer(player.damageSources().mobAttack(enemy), 10));
+            CampaignQuestService.preventCompanionFriendlyFire(hostileToPlayer);
+            var companionToEnemy = new LivingIncomingDamageEvent(enemy, new DamageContainer(ranged, 10));
+            CampaignQuestService.preventCompanionFriendlyFire(companionToEnemy);
+            var environmental = new LivingIncomingDamageEvent(player, new DamageContainer(player.damageSources().fall(), 10));
+            CampaignQuestService.preventCompanionFriendlyFire(environmental);
+            helper.assertTrue(!hostileToPlayer.isCanceled() && !companionToEnemy.isCanceled() && !environmental.isCanceled(),
+                    "Shared hostile ownership tags, friendly fire on opposition, and environmental damage do not confer immunity");
         }
         void awaitCompanionCombatRecovery() {
             int enteredTick = fixture.player().tickCount;

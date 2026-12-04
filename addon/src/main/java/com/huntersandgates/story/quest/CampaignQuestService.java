@@ -46,6 +46,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -508,6 +509,32 @@ public final class CampaignQuestService {
             var current = mob.getTarget();
             event.setNewAboutToBeSetTarget(invalidCompanionTarget(mob, current, owner, state) ? null : current);
         }
+    }
+
+    /**
+     * Target selection alone does not prevent an already-fired native arrow
+     * from striking a party member. Cancel damage only when its attributed
+     * attacker is an authenticated living campaign companion and the victim
+     * is the owning player or another authenticated companion in that room.
+     * Hostiles share OWNER, so that tag alone must never confer protection.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void preventCompanionFriendlyFire(LivingIncomingDamageEvent event) {
+        if (event.isCanceled() || !(event.getEntity().level() instanceof ServerLevel level)
+                || !level.dimension().equals(DIMENSION)
+                || !(event.getSource().getEntity() instanceof Mob attacker)
+                || attacker.level() != level) return;
+        var data = attacker.getPersistentData();
+        if (!data.hasUUID(OWNER) || !data.contains(ROLE)) return;
+        var owner = level.getServer().getPlayerList().getPlayer(data.getUUID(OWNER));
+        if (owner == null || owner.level() != level || !owner.isAlive()) return;
+        var decoded = progress(owner);
+        if (decoded.isEmpty()) return;
+        var state = decoded.get();
+        if (!state.started() || state.run() == null || !QuestWorldSlots.get(owner.server).owns(owner.getUUID(), state.slot())
+                || !QuestRoom.inside(owner, state.slot()) || !actualCompanion(attacker, state)) return;
+        var victim = event.getEntity();
+        if (victim == owner || actualCompanion(victim, state)) event.setCanceled(true);
     }
 
     private static boolean invalidCompanionTarget(Mob mob, LivingEntity target, ServerPlayer owner, QuestProgress state) {

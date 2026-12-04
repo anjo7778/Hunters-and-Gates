@@ -1,6 +1,5 @@
 package com.huntersandgates.worldgen;
 
-import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.LivingNationsPlan;
 import java.util.Objects;
 import net.minecraft.server.level.ServerLevel;
@@ -23,14 +22,10 @@ public final class LivingDistrictNativeSurvey {
      */
     public static Observation savedDistrict(ServerLevel level, LivingDistrictPlan.Key key) {
         requireOverworld(level);
-        var country = CountryServer.data(level.getServer());
-        if (!country.healthy()) throw new IllegalStateException("Saved country data unavailable");
-        var state = country.state();
-        if (state.seed() != level.getSeed()) throw new IllegalStateException("Saved country seed mismatch");
-        var plan = CitySitePlan.of(state.seed(), state.countries());
-        var active = WorldCityServer.planFor(level);
-        if (active.isPresent() && !active.get().fingerprint().equals(plan.fingerprint()))
-            throw new IllegalStateException("Active city geography mismatch");
+        // Do not initialize CountryServer data from a read-only survey call.
+        // The active plan is already validated against the saved country record.
+        var plan = WorldCityServer.planFor(level)
+                .orElseThrow(() -> new IllegalStateException("No active saved city geometry"));
         return observe(level, plan, key);
     }
 

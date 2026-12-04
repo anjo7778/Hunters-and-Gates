@@ -1,0 +1,361 @@
+{
+  "observed_utc": "2026-12-04T03:33:52.588533+00:00",
+  "root": "/tmp/phase7-combined-validation",
+  "audit": "Read-only parsing, uniqueness inspection and hashing only; no source edits, tests or build started.",
+  "findings": [],
+  "files": {
+    "addon/src/clientTest/resources/META-INF/neoforge.mods.toml": {
+      "sha256": "f2dfc7db2648a7e4c9ff095fc6184b687e66e1c7d852cbd3d12f4123144bc688",
+      "bytes": 752
+    },
+    "addon/src/clientTest/resources/huntersgates.client_test.society.mixins.json": {
+      "sha256": "90e3053c8f1432de361f6d17f42e2402af782bbb27ded8a645230a0985d21a72",
+      "bytes": 266
+    },
+    "addon/src/clientTest/resources/huntersgates.client_test.city.mixins.json": {
+      "sha256": "6177bade63987649da25a8d01f36b37d17d34fdbf78ecd927fd2546bd398f45d",
+      "bytes": 358
+    },
+    "addon/src/clientTest/resources/huntersgates.client_test.modern_cost.mixins.json": {
+      "sha256": "4e3ff82dbd161073d7a9f7be508a12d67d7d9b98b2865bb991e8cc29968ff444",
+      "bytes": 451
+    },
+    "addon/src/clientTest/resources/huntersgates.client_test.sls.mixins.json": {
+      "sha256": "8344144606cafc089dc6947690b50d8424fc6fd6d8cbce21a48196a5fd00727f",
+      "bytes": 316
+    },
+    "addon/src/clientTest/resources/huntersgates.client_test.sans.mixins.json": {
+      "sha256": "5ac9bab6c3db0ecd1b932d996f3f8bcfee1e4539164325930d3408f6309002a5",
+      "bytes": 522
+    },
+    "addon/src/gameTest/resources/META-INF/neoforge.mods.toml": {
+      "sha256": "840cb29ba03caf03cba9f5b022221fbb0c27c4e842338c4529d168125f2b46f6",
+      "bytes": 799
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.city.mixins.json": {
+      "sha256": "bfe42c430927dc76a4dd85de5d5a3db70001fc788e82d79d55ff1c8f6c8a1ce2",
+      "bytes": 333
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json": {
+      "sha256": "a9ce1b305e8311c2119ea3f20e4128584d4ba42926354cbb4bba5224f69731d0",
+      "bytes": 425
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.landmark.mixins.json": {
+      "sha256": "f60e3d4c6d9ef59e48f70c91db4f88846ce73dcad74589f338ff7c9a06716ddf",
+      "bytes": 235
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.workshop_restart.mixins.json": {
+      "sha256": "0f7f24ecb52f2067001ea9bea1d2db7b427c1bc7a362165841c2b25ca196a1cb",
+      "bytes": 214
+    },
+    "addon/src/gameTest/resources/huntersgates.judgment-tests.mixins.json": {
+      "sha256": "19d35460318e1ef7a4736166c3bb6b631e5dcea48a58d4726eb27dd583ba37da",
+      "bytes": 314
+    },
+    "addon/src/main/resources/META-INF/neoforge.mods.toml": {
+      "sha256": "33aaa6dd864ad9dad6eea81ec48f2eb5d80847d39839fbc237f2e4a228dbbb19",
+      "bytes": 2424
+    },
+    "addon/src/main/resources/huntersgates.mixins.json": {
+      "sha256": "8d9c83554b5d385492e734eee9a95a13e0666393a52169f6d51c3d782c574f17",
+      "bytes": 1667
+    },
+    "addon/src/main/resources/huntersgates.society.mixins.json": {
+      "sha256": "f5297704b6e68f785a0f7532bed1b3500940aa6e9b3b5f74d14a7399c4b5c204",
+      "bytes": 2456
+    },
+    "addon/src/main/resources/huntersgates.client.mixins.json": {
+      "sha256": "8a107ea5af10f2141969b1f1f6d60c533d9e1e918fd4f0bae9dd0a0ecb23f2b8",
+      "bytes": 929
+    },
+    "addon/src/main/resources/huntersgates.sls_icons.mixins.json": {
+      "sha256": "33c6bcf57a012acc8b5e4daaa7a5017e46b48925d729f8895d8e27c47890d16f",
+      "bytes": 221
+    },
+    "addon/src/main/resources/huntersgates.lostcities.mixins.json": {
+      "sha256": "85bd7e4bf3029a7d3d8e3c529211aa512768f325bb6d6beefc2322c611f56aa6",
+      "bytes": 786
+    },
+    "addon/src/main/resources/huntersgates.modern.mixins.json": {
+      "sha256": "cbf38320705714cab8cda7e60bfa0b001fc5025fc378a4693f9146c83c9f2ff2",
+      "bytes": 450
+    },
+    "addon/src/main/resources/huntersgates.transport.mixins.json": {
+      "sha256": "3949013c41524539d2942e51f5e98f0df87975d086d38d4e67f442a05c4b8fbe",
+      "bytes": 591
+    },
+    "addon/src/main/resources/huntersgates.aircraft.mixins.json": {
+      "sha256": "b438693ce0eae8ec701e030559fef00e609e002291c6ba0732f0856991a7f4b5",
+      "bytes": 431
+    },
+    "addon/src/main/resources/huntersgates.workshop.mixins.json": {
+      "sha256": "6ee3dcbbea2a108eef87c6e17a2ddc77bc5f51d677354be9f17a7a00470ec163",
+      "bytes": 233
+    },
+    "addon/src/main/resources/huntersgates.dungeons.mixins.json": {
+      "sha256": "af89abd1f66b7e6ff6df72f9a13de2cddf4bfdc421f689470498d2129454c714",
+      "bytes": 268
+    },
+    "wukong-port-compile/src/clientTest/resources/META-INF/neoforge.mods.toml": {
+      "sha256": "347e30897b9c8618e0031a87be69d00af4aa355bfcc660b1cfdac2b10691c536",
+      "bytes": 365
+    },
+    "wukong-port-compile/src/clientTest/resources/wukong.client_test.mixins.json": {
+      "sha256": "a8715b35ae4597ec7f801d659b2f09e9d94abb0bdb85f29e2899fafbb264bb4e",
+      "bytes": 243
+    },
+    "wukong-port-compile/src/gameTest/resources/META-INF/neoforge.mods.toml": {
+      "sha256": "b7fbf7ebcec1131096118eeea568004c68a3e4b8200f5377db6a0d15ef1d6f36",
+      "bytes": 295
+    },
+    "tools/prepare_wukong_staff_resources.mjs": {
+      "sha256": "5a8b4e0b18a22feb21db97aa48af2635905d43e69cd89904ba0952983d0454bc",
+      "bytes": 7775
+    },
+    "tests/test_pack.py": {
+      "sha256": "edd7ae7b69839cf56bbda418d6a0c25b647aa1c7a77210f7019de1c5e9e0e382",
+      "bytes": 29311
+    }
+  },
+  "static_descriptors": [
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "module": "addon",
+      "profile": "clientTest",
+      "mod_ids": [
+        "huntersgates_client_test"
+      ],
+      "config_count": 5,
+      "configs": [
+        "huntersgates.client_test.society.mixins.json",
+        "huntersgates.client_test.city.mixins.json",
+        "huntersgates.client_test.modern_cost.mixins.json",
+        "huntersgates.client_test.sls.mixins.json",
+        "huntersgates.client_test.sans.mixins.json"
+      ],
+      "dependencies": {
+        "huntersgates_client_test": [
+          "huntersgates"
+        ]
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "module": "addon",
+      "profile": "gameTest",
+      "mod_ids": [
+        "huntersgates_test"
+      ],
+      "config_count": 5,
+      "configs": [
+        "huntersgates.game_test.city.mixins.json",
+        "huntersgates.game_test.diagnostic.mixins.json",
+        "huntersgates.game_test.landmark.mixins.json",
+        "huntersgates.game_test.workshop_restart.mixins.json",
+        "huntersgates.judgment-tests.mixins.json"
+      ],
+      "dependencies": {
+        "huntersgates_test": [
+          "huntersgates"
+        ]
+      }
+    },
+    {
+      "path": "addon/src/main/resources/META-INF/neoforge.mods.toml",
+      "module": "addon",
+      "profile": "main",
+      "mod_ids": [
+        "huntersgates"
+      ],
+      "config_count": 10,
+      "configs": [
+        "huntersgates.mixins.json",
+        "huntersgates.society.mixins.json",
+        "huntersgates.client.mixins.json",
+        "huntersgates.sls_icons.mixins.json",
+        "huntersgates.lostcities.mixins.json",
+        "huntersgates.modern.mixins.json",
+        "huntersgates.transport.mixins.json",
+        "huntersgates.aircraft.mixins.json",
+        "huntersgates.workshop.mixins.json",
+        "huntersgates.dungeons.mixins.json"
+      ],
+      "dependencies": {
+        "huntersgates": [
+          "hunter_society",
+          "neoforge",
+          "epicfight",
+          "minecraft",
+          "geckolib",
+          "sololeveling",
+          "curios",
+          "automobility",
+          "mtr",
+          "lostcities",
+          "simpleplanes"
+        ]
+      }
+    },
+    {
+      "path": "wukong-port-compile/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "module": "wukong-port-compile",
+      "profile": "clientTest",
+      "mod_ids": [
+        "wukong_client_test"
+      ],
+      "config_count": 1,
+      "configs": [
+        "wukong.client_test.mixins.json"
+      ],
+      "dependencies": {
+        "wukong_client_test": [
+          "wukong"
+        ]
+      }
+    },
+    {
+      "path": "wukong-port-compile/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "module": "wukong-port-compile",
+      "profile": "gameTest",
+      "mod_ids": [
+        "wukong_test"
+      ],
+      "config_count": 0,
+      "configs": [],
+      "dependencies": {
+        "wukong_test": [
+          "wukong"
+        ]
+      }
+    }
+  ],
+  "static_profile_review": [
+    {
+      "module": "addon",
+      "profile": "clientTest",
+      "side": "client",
+      "static_configs": 15,
+      "qualified_mixin_count": 197,
+      "main_descriptor_present": true
+    },
+    {
+      "module": "addon",
+      "profile": "gameTest",
+      "side": "server",
+      "static_configs": 15,
+      "qualified_mixin_count": 162,
+      "main_descriptor_present": true
+    },
+    {
+      "module": "addon",
+      "profile": "main",
+      "side": "client",
+      "static_configs": 10,
+      "qualified_mixin_count": 175,
+      "main_descriptor_present": true
+    },
+    {
+      "module": "addon",
+      "profile": "main",
+      "side": "server",
+      "static_configs": 10,
+      "qualified_mixin_count": 145,
+      "main_descriptor_present": true
+    },
+    {
+      "module": "wukong-port-compile",
+      "profile": "clientTest",
+      "side": "client",
+      "static_configs": 1,
+      "qualified_mixin_count": 2,
+      "main_descriptor_present": false
+    },
+    {
+      "module": "wukong-port-compile",
+      "profile": "gameTest",
+      "side": "server",
+      "static_configs": 0,
+      "qualified_mixin_count": 0,
+      "main_descriptor_present": false
+    }
+  ],
+  "corrected_file_parent_provenance": {
+    "addon/src/gameTest/resources/META-INF/neoforge.mods.toml": {
+      "phase7": {
+        "commit": "35af009d01944e8cf35a177cbaf34eb6776fdd16",
+        "sha256": "76875842e295cede616e8c77e4e4ec33d1d80c3c642c40a9b4bd049166add60c"
+      },
+      "phase6": {
+        "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "sha256": "840cb29ba03caf03cba9f5b022221fbb0c27c4e842338c4529d168125f2b46f6"
+      },
+      "corrected": {
+        "sha256": "840cb29ba03caf03cba9f5b022221fbb0c27c4e842338c4529d168125f2b46f6",
+        "bytes": 799
+      }
+    },
+    "addon/src/main/resources/huntersgates.mixins.json": {
+      "phase7": {
+        "commit": "35af009d01944e8cf35a177cbaf34eb6776fdd16",
+        "sha256": "0fdb741610ec53b577adfff88b34889565253b13d19da5b01a7af05cb7b7e44d"
+      },
+      "phase6": {
+        "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "sha256": "fbf13fcc2d4e998fff257f44392231155d6474d2fed785a119cce50905cdecd2"
+      },
+      "corrected": {
+        "sha256": "8d9c83554b5d385492e734eee9a95a13e0666393a52169f6d51c3d782c574f17",
+        "bytes": 1667
+      }
+    },
+    "addon/src/clientTest/resources/huntersgates.client_test.sls.mixins.json": {
+      "phase7": {
+        "commit": "35af009d01944e8cf35a177cbaf34eb6776fdd16",
+        "sha256": "7e49b8b5063be1a616d3faa9d99ab42218d603a944c17c26f92078877e62b17c"
+      },
+      "phase6": {
+        "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "sha256": "7e49b8b5063be1a616d3faa9d99ab42218d603a944c17c26f92078877e62b17c"
+      },
+      "corrected": {
+        "sha256": "8344144606cafc089dc6947690b50d8424fc6fd6d8cbce21a48196a5fd00727f",
+        "bytes": 316
+      }
+    }
+  },
+  "preservation": {
+    "main_mixin_unique_lists_equal_exact_parent_union": true,
+    "main_injector_default_require": 1,
+    "game_test_config_records_equal_exact_parent_union": true,
+    "all_optional_requiredMods_preserved": true,
+    "sls_only_change_removes_inherited_duplicate_observer": true,
+    "society_observer_retained_once": true
+  },
+  "provider_template": {
+    "path": "tools/prepare_wukong_staff_resources.mjs",
+    "configs": [
+      "wukong.mixins.json",
+      "wukong.staff_input_guard.mixins.json"
+    ],
+    "dependencies": [
+      "neoforge",
+      "minecraft",
+      "epicfight",
+      "geckolib"
+    ],
+    "generated_main_present": false,
+    "client_guard_duplicate_deliberately_removed": true
+  },
+  "regression_test_review": {
+    "file": "tests/test_pack.py",
+    "covers": [
+      "Duplicate TOML config registration within each available static descriptor",
+      "Addon main+gameTest/clientTest config registration collision",
+      "Nested duplicate JSON keys in registered configurations",
+      "Qualified mixin uniqueness within each inspected side of each available static module profile, combining same-module main and test descriptors"
+    ],
+    "explicit_limitation": "The static descriptor glob does not prove generated Wukong main+test uniqueness. Generated main lives at .wukong-port-work; if present that path is a separate module key from wukong-port-compile. Its exact generator template was independently audited unique; no expansion is required for this addon merge fix.",
+    "no_remaining_present_source_issue_found": true
+  },
+  "runtime_acceptance": "Not established by this source audit; new hosted run remains necessary."
+}

@@ -40,14 +40,10 @@
     "CityFireObservationMixin",
     "TournamentProjectileOwnerAccess",
     "NativeActionCastMixin",
-    "NativeOreTrialGenerationMixin",
-    "NativeExpansionOutcropMixin",
     "NativePendingDungeonBindingMixin",
     "NativeDungeonBiomeBindingMixin",
     "NativeLandmarkReadinessMixin",
-    "GateOriginalOreMutationMixin",
-    "TimberOriginalMutationMixin",
-    "CityFireObservationMixin"
+    "TimberOriginalMutationMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -56,8 +52,5 @@
     "client.HumanoidCastPoseMixin",
     "client.OsteoforgeHeldItemMixin",
     "client.OsteoforgeMoonlessHeldMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+  ]
 }

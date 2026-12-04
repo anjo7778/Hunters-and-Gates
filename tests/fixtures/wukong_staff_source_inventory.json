@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "upstream": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+  "accepted_linux_source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "accepted_artifact": 15774829724,
+  "original_migration_manifest_sha256": "060b756414da27bb96a9555d65167c103a15dfdeb5bdf5d28f7343abdb1deb22",
+  "provenance": "Retained names are the existing reviewed provider SOURCE_FILES; excluded paths/hashes and changed paths are exact original Linux MIGRATION_STAGE.json entries. This fixture does not authorize new provider source or resources.",
+  "retained": [
+    "Config.java",
+    "WukongMoveset.java",
+    "capability/WKCapabilityProvider.java",
+    "capability/WKPlayer.java",
+    "client/AnimationJudge.java",
+    "client/WuKongSounds.java",
+    "client/event/CameraAnim.java",
+    "client/event/PillarFovController.java",
+    "client/keymapping/MyKeyMapping.java",
+    "client/keymapping/WukongKeyMappings.java",
+    "epicfight/WukongSkillCategories.java",
+    "epicfight/WukongSkillSlots.java",
+    "epicfight/WukongStyles.java",
+    "epicfight/animation/WukongAnimations.java",
+    "epicfight/animation/WukongGreatSageAnimations.java",
+    "epicfight/animation/custom/BasicMultipleAttackAnimation.java",
+    "epicfight/animation/custom/SpecialActionAnimation.java",
+    "epicfight/animation/custom/StaffSpinAttackAnimation.java",
+    "epicfight/animation/custom/WukongBasicMultipleAttackAnimation.java",
+    "epicfight/animation/custom/WukongChargedAttackAnimation.java",
+    "epicfight/animation/custom/WukongDodgeAnimation.java",
+    "epicfight/animation/custom/WukongJumpAttackAnimation.java",
+    "epicfight/animation/custom/WukongMoveCoordFunctions.java",
+    "epicfight/animation/custom/WukongScaleStaffAttackAnimation.java",
+    "epicfight/compat/EpicFightDamageType.java",
+    "epicfight/compat/StaticAnimationProvider.java",
+    "epicfight/skill/WukongSkillDataKeys.java",
+    "epicfight/skill/WukongSkills.java",
+    "epicfight/skill/custom/BattleUnit.java",
+    "epicfight/skill/custom/avatar/HeavyAttack.java",
+    "epicfight/skill/custom/wukong/GreatSageHeavyAttack.java",
+    "epicfight/skill/custom/wukong/PillarHeavyAttack.java",
+    "epicfight/skill/custom/wukong/SmashHeavyAttack.java",
+    "epicfight/skill/custom/wukong/StaffPassive.java",
+    "epicfight/skill/custom/wukong/StaffStance.java",
+    "epicfight/skill/custom/wukong/ThrustHeavyAttack.java",
+    "epicfight/skill/custom/wukong/UpdateWeaponInnatePacket.java",
+    "epicfight/skill/custom/wukong/WukongDodgeSkill.java",
+    "epicfight/weapon/WukongColliders.java",
+    "epicfight/weapon/WukongWeaponCapabilityPresets.java",
+    "epicfight/weapon/WukongWeaponCategories.java",
+    "item/JinGuBang.java",
+    "item/StaffItemState.java",
+    "item/WukongItems.java",
+    "item/client/JinGuBangRenderer.java",
+    "listener/CommonForgeEvent.java",
+    "mixin/BasicAttackMixin.java",
+    "mixin/CameraAccessor.java",
+    "mixin/EntityStateMixin.java",
+    "mixin/ItemRendererMixin.java",
+    "mixin/LocalPlayerAccessor.java",
+    "mixin/TechnicianSkillMixin.java",
+    "mixin/WukongNativeInputGateMixin.java",
+    "network/PacketHandler.java",
+    "network/PacketRelay.java",
+    "network/packet/BasePacket.java",
+    "network/packet/client/AddEntityAfterImageParticle.java",
+    "network/packet/client/ClientSyncPlayerCapabilityPacket.java",
+    "network/packet/client/PillarFovPacket.java",
+    "network/packet/server/PlayStaffFlowerPacket.java",
+    "network/packet/server/ServerSyncPlayerCapabilityPacket.java"
+  ],
+  "excluded": [
+    {
+      "path": "capability/entity/FakeWukongEntityPatch.java",
+      "sha256": "b2613136ea571098a561628779394262584d70cec87e3c1e0f3f9d37877b6373",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "client/event/DingEndEvent.java",
+      "sha256": "26ba1676007097543e822bef98a5da95d1d23f0fdb6663c729bc2d293b255046",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "client/particle/WuKongEffect.java",
+      "sha256": "3c08515e2393c92b81a13db41f747cf73503c79f9ced1b683ae9a9711da46628",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "client/particle/WuKongParticles.java",
+      "sha256": "891f58344354b46edf471bb6c5bc5a0db75c60862d8ab7827fc31c384122eda9",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "effects/DingEntityAfterImageParticle.java",
+      "sha256": "e51c2fb413cb21f807c266e554dd604fb781a8901448895a2474bfc0cba8875c",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "effects/DingParticle.java",
+      "sha256": "c5a5f726b1f457fb36c4017ca9d6d296fdf91ffd33cddea8a4d52da405bacbdd",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "entity/CloudStepLeftEntity.java",
+      "sha256": "1f5a4dd91988cab827f632821a1a6bb3d178dd6e6d04e21431eafdb8b374d54f",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "entity/FakeWukongEntity.java",
+      "sha256": "cb0e11770211c4a6f83cc63d52550f6de5528a5e7f1775b88a701197cf12ca90",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "entity/WukongEntities.java",
+      "sha256": "2a46f609f9f0903f32c4bed2909952caf3237f4afc7200e98d70f61d8e49dcaf",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "entity/client/Ding.java",
+      "sha256": "aef5cedb5559d7bc615d41c368a9eba96eadf8ede009e9df7b8a6d2e2a037730",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "entity/client/DingAfterImageParticle.java",
+      "sha256": "8353c9732aa206c4d41bee9dd1b4769b181979b1946978a3b051c65920320a18",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "entity/client/FakeWukongRenderer.java",
+      "sha256": "3711aa57265175542d298a4651b6978b39977fa302e12a2a0a3de62d9055ed02",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "epicfight/skill/EntitySpeedData.java",
+      "sha256": "f6a673f14dc006e1c592cda5c25c3e00daaf9675b8ef726b52c84349bd3b1503",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "epicfight/skill/custom/avatar/FakeWukongEntityRegistry.java",
+      "sha256": "17ff77ede8c6562a4fcacef39b644325c2e453260080979019bfabf60f3b6479",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "epicfight/skill/custom/fashu/FashuAnshenfaSkill.java",
+      "sha256": "fbc2c76fa267019de2819836969db5a1173e3435c9c6c2b69eedd0685c0b5cc0",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "epicfight/skill/custom/fashu/FashuDingshenfaSkill.java",
+      "sha256": "3c1179b75d80ee5dcbb44945aacc631b5078f3f7d0862fb99678e410b879eb9a",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "epicfight/skill/custom/fashu/ShenWaiShenFaSkill.java",
+      "sha256": "6fd3debb6d8318f534d9105eb9136b38a631184a1b24f89c165384671ca18f9d",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "epicfight/skill/custom/fashu/ShenfaJuxingsanqiSkill.java",
+      "sha256": "58370c41da51ffacb60701a4ae6625e398745f1bb3fdaedc1ac586d7795e85b4",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "epicfight/skill/custom/fashu/ShenfaTongtoutiebiSkill.java",
+      "sha256": "38426f4846a9e8e8df2a1580bbd212375905a054fc582cb59cb744abac389c48",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "epicfight/skill/custom/guangzhi/GuangZhiDodgeSkill.java",
+      "sha256": "a42a3c0be6d1b6638e24538780947b24167c16576161bcdf0e6cc884f7737efa",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "epicfight/skill/custom/guangzhi/GuangZhiHeavyAttack.java",
+      "sha256": "a4a6016678c1e57fc944fa0710893fe9a0e68f18dfb6f55a6e4938bdcf7523f2",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "epicfight/skill/lizi/ParticleRenderTypeN.java",
+      "sha256": "f1ea5a6f97e6ed2879dfca5dd0ba396bcdda52da0651665d7204173534aa74ed",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "item/DaShengArmorItem.java",
+      "sha256": "c7b198518361db75fdf11a8851bdd61d3b0860863e73f2105cf55cfc86b54b7a",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "item/RedTide.java",
+      "sha256": "02bc3823001d1d6e4b56250f7a614924e829df62044010d60202376a13e4e5d1",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "item/TestStaff.java",
+      "sha256": "a7ed4f4eea6cc078b2d17d656e35fb9e1c45e0a879b21beb568bd544ab959483",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "item/WukongArmorMaterials.java",
+      "sha256": "eaced2ddb824013671ddd6dd1c6aa1ff02ed1967149eab30814d35c98defabc7",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "item/client/DaShengArmorRenderer.java",
+      "sha256": "6addbc2cf4bfcc616f35587cbfe0b53a4351c225b0b831dbf11bfe556cb3193b",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "listener/ClientModBusEvent.java",
+      "sha256": "23196ba84c3af35ede722b89e724f2b70a5bbe37f7a51f1d759039ef32f7c9fd",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "mixin/BattleModeGuiMixin.java",
+      "sha256": "67dd98c4b672c4f6ab52c117cdd821f7db1dc00656f92700b841835a5196e5b5",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "mixin/PatchedLivingEntityRendererMixin.java",
+      "sha256": "646f180c268c2eecac981814979df2b83182bd72895ba1a51f4a7b5bf8456301",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "mixin/animation_types_mixin/AnimationPlayerMixin.java",
+      "sha256": "7995ddb7b6dd098c73171c7f4ba62185ebe75249e0b47323abf7e489e35ae3ce",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "mixin/animation_types_mixin/AttackAnimation.java",
+      "sha256": "c7293c13765829f7cdbeea746cfbe58a5d8286ff051d9fa385fa22ca7c655150",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "mixin/animation_types_mixin/ConcurrentLinkAnimationMixin.java",
+      "sha256": "96518536e26b9189fd1bb16f18a9c54ab66324dd696c22b902f9f93eb82126d6",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "mixin/animation_types_mixin/DynamicAnimationMixin.java",
+      "sha256": "9a3595f97bfafcc3749dce992b2bd3c2b3da50f435a8b8971ff1c5dd4c656779",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "mixin/animation_types_mixin/MovementAnimationMixin.java",
+      "sha256": "7672090c6d99b205c4d73d2075c742f694ce9098145b29eadf8bb798138f65ef",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    },
+    {
+      "path": "network/packet/client/AddEntityAfterImageWithTextureParticle.java",
+      "sha256": "b285c5d4c718547a9970b512f7f48f4c1d56849695d5ec91175b9fc2e4178cd9",
+      "reason": "Spell, clone, transformation or armor outside the approved staff moveset"
+    }
+  ],
+  "changed": [
+    "WukongMoveset.java",
+    "item/WukongItems.java",
+    "network/PacketHandler.java",
+    "epicfight/skill/custom/wukong/ThrustHeavyAttack.java",
+    "epicfight/skill/WukongSkills.java",
+    "epicfight/skill/WukongSkillDataKeys.java",
+    "epicfight/skill/custom/BattleUnit.java",
+    "epicfight/animation/WukongAnimations.java",
+    "epicfight/animation/WukongGreatSageAnimations.java",
+    "client/event/CameraAnim.java",
+    "client/keymapping/WukongKeyMappings.java",
+    "epicfight/animation/custom/BasicMultipleAttackAnimation.java",
+    "epicfight/animation/custom/SpecialActionAnimation.java",
+    "epicfight/animation/custom/WukongChargedAttackAnimation.java",
+    "epicfight/animation/custom/WukongDodgeAnimation.java",
+    "epicfight/animation/custom/WukongJumpAttackAnimation.java",
+    "epicfight/animation/custom/WukongScaleStaffAttackAnimation.java",
+    "epicfight/compat/EpicFightDamageType.java",
+    "epicfight/skill/custom/wukong/GreatSageHeavyAttack.java",
+    "epicfight/skill/custom/wukong/PillarHeavyAttack.java",
+    "epicfight/skill/custom/wukong/SmashHeavyAttack.java",
+    "epicfight/skill/custom/wukong/StaffPassive.java",
+    "epicfight/skill/custom/wukong/WukongDodgeSkill.java",
+    "epicfight/weapon/WukongWeaponCapabilityPresets.java",
+    "mixin/BasicAttackMixin.java",
+    "network/packet/client/AddEntityAfterImageParticle.java",
+    "client/event/PillarFovController.java",
+    "mixin/WukongNativeInputGateMixin.java",
+    "mixin/EntityStateMixin.java",
+    "mixin/TechnicianSkillMixin.java"
+  ]
+}

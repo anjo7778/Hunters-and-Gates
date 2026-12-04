@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "kind": "focused_native_evidence_hash_manifest",
+  "bundle": "docs/evidence/phase6-sanctuary-signature-10b5bd0c/native",
+  "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+  "source_tree": "7dc6e1f22b8a2721f1ed77666bf4b79f5f312d11",
+  "run_id": 47184678426,
+  "status": "PASS_FOCUSED_NATIVE_CONTROLS_BOTH_PROFILES",
+  "release_acceptance": false,
+  "files": [
+    {
+      "path": "society/native.xml",
+      "bytes": 423,
+      "sha256": "d930e79f1c89924dce1325a897d7b3cce2b15748e92598d6221b27bfa859c878",
+      "git_blob": "119289b5a1d9a0e0442f5329a50747e2b4b93f73",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "native.xml",
+      "artifact_id": 15764053228,
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "society/latest.scrubbed.log.txt",
+      "bytes": 57575,
+      "sha256": "f669fa16458d79cde0e7b350896cf489be75c2919723f67ff5f0bb2055e5e70a",
+      "git_blob": "a6a73c75eb1d702a5fe92b21779c8446091b4065",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "latest.scrubbed.log",
+      "artifact_id": 15764053228,
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "society/verification.json",
+      "bytes": 297,
+      "sha256": "9e7eff68699f5005fff0f4dd728c33a15e06c345382e8199e3cfadc8c84c5f5d",
+      "git_blob": "c98a2af26410969f16993600ad9923a07752e4a2",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "verification.json",
+      "artifact_id": 15764053228,
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "society/source-and-diagnostics.json",
+      "bytes": 3985,
+      "sha256": "6504069ed629888f0b1383debcc789a09963e57043871cf6f3d39e657b85f959",
+      "git_blob": "373693cf7c12d4a8e28edf033006a2df5967ee1d",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "source-and-diagnostics.json",
+      "artifact_id": 15764053228,
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "society/gallery-observation.original.log.txt",
+      "bytes": 244,
+      "sha256": "8388b03480abede457b8b5f2f667430e028b5b49a6769a3599fb0c8364a8d613",
+      "git_blob": "32ba4f6ab11d5f4264f812cb889cc03c04e222e7",
+      "kind": "exact_original_scrubbed_log_line_selection",
+      "archive_member": "latest.scrubbed.log",
+      "artifact_id": 15764053228,
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "society",
+      "original_line_count": 1,
+      "exact_original_bytes_verified": true,
+      "scope": "The original collector replaced each body UUID with [UUID]; original registration/identity checks are enforced by the passing native case."
+    },
+    {
+      "path": "society/independent-verification.json",
+      "bytes": 5428,
+      "sha256": "cac84929035e12763120ba92844697dbac7f0b644181016feb90d003e3ddaae5",
+      "git_blob": "acb60742ec614f1be30afb771427170dec7ebf96",
+      "kind": "derived_independent_native_verification",
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "society"
+    },
+    {
+      "path": "without-society/native.xml",
+      "bytes": 423,
+      "sha256": "6973cdc33d2e86a9d841c145867b17c3311a53d390cfbc5723cfbd112b4d0ebb",
+      "git_blob": "8a4c7f25fb7c4ffbb7cf63896379ef973d0a359f",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "native.xml",
+      "artifact_id": 15763958084,
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "without-society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "without-society/latest.scrubbed.log.txt",
+      "bytes": 56081,
+      "sha256": "7f988f915482e08d03aaf264200238bbd6f3ef00b9102a4115d571205350be2d",
+      "git_blob": "20ceac54d656128370064f92503a8f81898f06e3",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "latest.scrubbed.log",
+      "artifact_id": 15763958084,
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "without-society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "without-society/verification.json",
+      "bytes": 305,
+      "sha256": "f2bd2e2ec5edac70d655c32de047421240a3ff68be7f576e919131a0589c3acd",
+      "git_blob": "f8a3aad3066ee887c17368b777994f42f89667ef",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "verification.json",
+      "artifact_id": 15763958084,
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "without-society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "without-society/source-and-diagnostics.json",
+      "bytes": 4008,
+      "sha256": "a28dc5311a3dbc314008ef79f26fb8818e7c38aa42ae855d80b55538715333b9",
+      "git_blob": "4c04486e3987fdddeacdf8083ab95e457075287c",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "source-and-diagnostics.json",
+      "artifact_id": 15763958084,
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "without-society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "without-society/gallery-observation.original.log.txt",
+      "bytes": 244,
+      "sha256": "e7925c53b6ced4e3f8267c181fb5bf169ae0ac82db9dfef7e20b50d00482a3c2",
+      "git_blob": "585b45bc7e1ad8ac58ceae89a6ba78b97f2a7062",
+      "kind": "exact_original_scrubbed_log_line_selection",
+      "archive_member": "latest.scrubbed.log",
+      "artifact_id": 15763958084,
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "without-society",
+      "original_line_count": 1,
+      "exact_original_bytes_verified": true,
+      "scope": "The original collector replaced each body UUID with [UUID]; original registration/identity checks are enforced by the passing native case."
+    },
+    {
+      "path": "without-society/independent-verification.json",
+      "bytes": 5459,
+      "sha256": "ca9cca652c40c8b07cb202ba6fe193ff2b248e845aac1749844a9c834d7045b4",
+      "git_blob": "2dd8c222436ed9c5007fbe39081ec16cc59ef72f",
+      "kind": "derived_independent_native_verification",
+      "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+      "profile": "without-society"
+    },
+    {
+      "path": "prior-v2-failure/society/native.xml",
+      "bytes": 559,
+      "sha256": "0e301d3034b4625da6f9ef0358bbf7fb96f032688c4cf701c68e333062e07bac",
+      "git_blob": "19da5e172e7680e8ae03ba08b695fb5cc107398c",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "native.xml",
+      "artifact_id": 15762679862,
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "profile": "society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "prior-v2-failure/society/latest.scrubbed.log.txt",
+      "bytes": 60037,
+      "sha256": "9b16ef2b6401675485ac3d8936a434447d1c249abf0f33db6d6b0d4ca6c29b2c",
+      "git_blob": "2f8822078ce2be8f16377c36ea3ae1f8cbc44e74",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "latest.scrubbed.log",
+      "artifact_id": 15762679862,
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "profile": "society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "prior-v2-failure/society/verification.json",
+      "bytes": 378,
+      "sha256": "2f79588837bad5a0bdf2ecad451ddb2d65b1256a4fdc250771e5af73c579515d",
+      "git_blob": "0c24b5e4179c8fb3beb98bb7b5f3f1af9c5aa6a4",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "verification.json",
+      "artifact_id": 15762679862,
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "profile": "society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "prior-v2-failure/society/source-and-diagnostics.json",
+      "bytes": 3985,
+      "sha256": "61bfc5bd389e6d74ef88283df5b0354e249e7d6b5b36bdd5c6b394d2cfa46b92",
+      "git_blob": "e49b4f95bf63cd8bc6e3615eb4a33834a9ac9df5",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "source-and-diagnostics.json",
+      "artifact_id": 15762679862,
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "profile": "society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "prior-v2-failure/society/independent-verification.json",
+      "bytes": 745,
+      "sha256": "40f99ba1c31adac20fe12d1c01f6c86412abbed9bf6f737e618f2735fb2986d7",
+      "git_blob": "837005d112e763fd853c28ca501efbda27d47441",
+      "kind": "derived_independent_native_verification",
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "profile": "society"
+    },
+    {
+      "path": "prior-v2-failure/without-society/native.xml",
+      "bytes": 562,
+      "sha256": "e1ee9ffbaaa851525a45e7c32064a80336c61d70d567454a77b8851361292cf0",
+      "git_blob": "15f69c0607dd80f7fece495c8562a48d6b2786e7",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "native.xml",
+      "artifact_id": 15762194820,
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "profile": "without-society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "prior-v2-failure/without-society/latest.scrubbed.log.txt",
+      "bytes": 58605,
+      "sha256": "14a98ecbc65d0a54088da739e86bad4cbd5d7d6863d0c3063cff53f1d1792e91",
+      "git_blob": "34108fcc336f3f28653679d622104c459c7260ed",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "latest.scrubbed.log",
+      "artifact_id": 15762194820,
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "profile": "without-society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "prior-v2-failure/without-society/verification.json",
+      "bytes": 386,
+      "sha256": "66edc2a01df28e805aa60ed5aedc69a1b032e5c72bd9077bc6f214b0b0577198",
+      "git_blob": "4d727c8900947d2fc870dc4337c8e005be543b63",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "verification.json",
+      "artifact_id": 15762194820,
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "profile": "without-society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "prior-v2-failure/without-society/source-and-diagnostics.json",
+      "bytes": 4008,
+      "sha256": "f915bfaf45a9343611f7c10c7ead85a9db958a6eeb6106f160eeb047aaf83ff9",
+      "git_blob": "7429aa867804d2c99db499e98390c287dd24f30f",
+      "kind": "original_artifact_zip_member",
+      "archive_member": "source-and-diagnostics.json",
+      "artifact_id": 15762194820,
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "profile": "without-society",
+      "exact_original_bytes_verified": true
+    },
+    {
+      "path": "prior-v2-failure/without-society/independent-verification.json",
+      "bytes": 761,
+      "sha256": "9a32f44c98e2751172528974f3bf331eb855dbd3980b5cd8760a3424bec66295",
+      "git_blob": "c20060622071732bbb58e6e2417752e659b0bcfc",
+      "kind": "derived_independent_native_verification",
+      "source_commit": "8f5c572f203d55ceb8f030046310dc5db6b87b3a",
+      "profile": "without-society"
+    },
+    {
+      "path": "source-binding.json",
+      "bytes": 10225,
+      "sha256": "acf579da5ddc5b6adc8a9c57a19844bdc3ded3c1a1f825a0f4874dcb6acff0c4",
+      "git_blob": "964ff6537f9d00a0fc28546fe863ce8c8d23ca2e",
+      "kind": "derived_source_run_artifact_binding"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 2763,
+      "sha256": "035619b26a91cc41f8a6af0107272b95ad4eb6c5229988e29df355c5371f7b02",
+      "git_blob": "c93b331aaa33ae6dc22011db9c33fd1bf1c1ab11",
+      "kind": "derived_remote_git_source_byte_manifest"
+    },
+    {
+      "path": "peer-review-v3.json",
+      "bytes": 3749,
+      "sha256": "b592d33874e72a05d7042287a04a5884563738639a9c8e18050de8ef4dfd92f2",
+      "git_blob": "d34d4f599b24e71fc5ad6019abee8a6a05574bbf",
+      "kind": "derived_independent_read_only_source_review"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6249,
+      "sha256": "3a20ad499e1398e41c3f076e9ee45eb35f7933e44da2c5a0ada2cbe1515ed576",
+      "git_blob": "a182ccf0ac94b3632cff0ef473c21abb74e4e895",
+      "kind": "derived_native_evidence_readme"
+    }
+  ],
+  "self_hash_excluded": true,
+  "separately_owned_excluded_paths": [
+    "native/prior-v1-failure/",
+    "client/"
+  ]
+}

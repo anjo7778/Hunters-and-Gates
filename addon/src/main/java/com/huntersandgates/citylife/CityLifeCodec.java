@@ -1,0 +1,254 @@
+package com.huntersandgates.citylife;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.huntersandgates.citylife.CityLifeState.*;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/** Exact, bounded schema: unknown or malformed data is quarantined by the native save envelope. */
+public final class CityLifeCodec {
+    public static final int MAX_BYTES = 32 * 1024 * 1024;
+    private static final Gson JSON = new GsonBuilder().disableHtmlEscaping().create();
+    private CityLifeCodec() {}
+
+    public static String encode(CityLifeState s) {
+        JsonObject root = new JsonObject(); root.addProperty("schema", 1);
+        root.addProperty("infrastructure", s.infrastructureFingerprint);
+        root.addProperty("initialCapital", s.initialCapital); root.addProperty("externalInflow", s.externalInflow);
+        root.addProperty("externalOutflow", s.externalOutflow); root.addProperty("facilityCursor", s.facilityCursor);
+        root.addProperty("personCursor", s.personCursor); root.addProperty("incidentCursor", s.incidentCursor); root.addProperty("density", s.density);
+        root.addProperty("businessCursor",s.businessCursor);
+        root.addProperty("parcelCursor",s.parcelCursor);
+        root.addProperty("hunterCursor",s.hunterCursor);
+        root.add("properties", JSON.toJsonTree(s.properties.values())); root.add("civilians", JSON.toJsonTree(s.civilians.values()));
+        root.add("households", JSON.toJsonTree(s.households.values())); root.add("businesses", JSON.toJsonTree(s.businesses.values()));
+        root.add("incidents", JSON.toJsonTree(s.incidents.values())); root.add("reports", JSON.toJsonTree(s.reports.values()));
+        root.add("trainingSessions", JSON.toJsonTree(s.trainingSessions.values()));
+        root.add("repairs",JSON.toJsonTree(s.repairs.values()));
+        root.add("parcels",JSON.toJsonTree(s.parcels.values()));
+        root.add("hunterJourneys",JSON.toJsonTree(s.hunterJourneys.values()));
+        JsonArray funds = new JsonArray(); s.publicFunds.forEach((country, amount) -> {
+            JsonObject row = new JsonObject(); row.addProperty("country", country); row.addProperty("amount", amount); funds.add(row);
+        }); root.add("publicFunds", funds);
+        JsonArray recovery = new JsonArray(); s.recoveryUsedCycle.forEach((actor, cycle) -> {
+            JsonObject row = new JsonObject(); row.addProperty("actor", actor.toString()); row.addProperty("cycle", cycle); recovery.add(row);
+        }); root.add("recovery", recovery);
+        String value = JSON.toJson(root);
+        if (value.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) throw new IllegalStateException("Civilian save exceeds budget");
+        return value;
+    }
+
+    public static CityLifeState decode(String json) {
+        if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
+            throw new IllegalArgumentException("Invalid civilian save size");
+        JsonObject root = JsonParser.parseString(json).getAsJsonObject();
+        fields(root, "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
+        if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
+        CityLifeState s = new CityLifeState();
+        s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
+        if (!s.infrastructureFingerprint.isEmpty() && !s.infrastructureFingerprint.matches("[a-f0-9]{64}")) throw invalid();
+        s.initialCapital = number(root, "initialCapital", 0, 32_000_000);
+        s.externalInflow = number(root, "externalInflow", 0, CityLifeState.MAX_MONEY);
+        s.externalOutflow = number(root, "externalOutflow", 0, CityLifeState.MAX_MONEY);
+        s.facilityCursor = integer(root, "facilityCursor", 0, CityLifeState.MAX_PROPERTIES);
+        s.personCursor = integer(root, "personCursor", 0, CityLifeState.MAX_CIVILIANS);
+        s.incidentCursor = integer(root, "incidentCursor", 0, CityLifeState.MAX_INCIDENTS);
+        s.businessCursor=integer(root,"businessCursor",0,CityLifeState.MAX_BUSINESSES);
+        s.parcelCursor=integer(root,"parcelCursor",0,512);
+        s.hunterCursor=integer(root,"hunterCursor",0,512);
+        s.density = integer(root, "density", 0, 64);
+        for (JsonElement raw : array(root, "publicFunds", 32)) {
+            JsonObject row = object(raw); fields(row, "country", "amount");
+            put(s.publicFunds, integer(row, "country", 0, 31), number(row, "amount", 0, CityLifeState.MAX_MONEY));
+        }
+        for (JsonElement raw : array(root, "properties", CityLifeState.MAX_PROPERTIES)) {
+            JsonObject row = object(raw);
+            // Gson omits a null renter; all nonoptional properties must remain exact.
+            optionalFields(row, Set.of("renter"), "id", "kind", "address", "country", "city", "price", "nightlyRent", "owner", "listed", "locked", "rentalUntil", "guests", "grade", "equipment", "version");
+            Property p = new Property(text(row,"id",128,false), text(row,"kind",128,false), text(row,"address",160,false),
+                    integer(row,"country",0,31), integer(row,"city",0,8), number(row,"price",0,CityLifeState.MAX_MONEY), number(row,"nightlyRent",0,CityLifeState.MAX_MONEY));
+            JsonObject owner = object(row.get("owner")); fields(owner, "kind", "id");
+            p.owner = new Owner(enumeration(owner,"kind",OwnerKind.class), uuid(owner,"id"));
+            p.listed = flag(row,"listed"); p.locked = flag(row,"locked"); p.renter = optionalUuid(row,"renter");
+            p.rentalUntil = number(row,"rentalUntil",-1,Long.MAX_VALUE); p.guests.clear();
+            for (JsonElement id : array(row,"guests",32)) if (!p.guests.add(uuid(id))) throw invalid();
+            p.grade = enumeration(row,"grade",Grade.class); p.equipment.clear();
+            for (JsonElement item : array(row,"equipment",Equipment.values().length)) if (!p.equipment.add(Equipment.valueOf(primitiveString(item)))) throw invalid();
+            p.version = number(row,"version",0,Long.MAX_VALUE);
+            if (p.renter == null != (p.rentalUntil == -1) || p.listed && !CityLifeState.PURCHASABLE.contains(p.kind)
+                    || p.price != CityLifeState.price(p.kind) || p.nightlyRent != CityLifeState.rent(p.kind)
+                    || p.owner.kind() == OwnerKind.PUBLIC && !p.owner.equals(Owner.publicOwner(p.country))) throw invalid();
+            put(s.properties, p.id, p);
+        }
+        for (JsonElement raw : array(root,"households",CityLifeState.MAX_HOUSEHOLDS)) {
+            JsonObject row = object(raw); fields(row,"id","home","members");
+            List<UUID> members = new java.util.ArrayList<>(); for (JsonElement id : array(row,"members",4)) members.add(uuid(id));
+            Household h = new Household(uuid(row,"id"),text(row,"home",128,false),members); put(s.households,h.id(),h);
+        }
+        for (JsonElement raw : array(root,"civilians",CityLifeState.MAX_CIVILIANS)) {
+            JsonObject row = object(raw);
+            optionalFields(row,Set.of("trip","position"),"id","household","name","home","country","city","adultAge","job","workplace","location","destination","gold","lastPaidCycle","lastNeedsCycle","lastRoutineSlot","nextTravelTick","routine","health","recoveryUntil");
+            Civilian c = new Civilian(uuid(row,"id"),uuid(row,"household"),text(row,"name",80,false),text(row,"home",128,false),
+                    integer(row,"country",0,31),integer(row,"city",0,8),integer(row,"adultAge",18,100),enumeration(row,"job",Job.class),number(row,"gold",0,CityLifeState.MAX_MONEY));
+            c.workplace = text(row,"workplace",128,true); c.location = text(row,"location",128,false); c.destination = text(row,"destination",128,true);
+            c.lastPaidCycle = number(row,"lastPaidCycle",-1,Long.MAX_VALUE); c.lastNeedsCycle = number(row,"lastNeedsCycle",-1,Long.MAX_VALUE);
+            c.lastRoutineSlot = number(row,"lastRoutineSlot",-1,Long.MAX_VALUE); c.routine = enumeration(row,"routine",Routine.class);
+            c.nextTravelTick=number(row,"nextTravelTick",0,Long.MAX_VALUE);
+            c.health = integer(row,"health",0,20); c.recoveryUntil = number(row,"recoveryUntil",-1,Long.MAX_VALUE);
+            c.trip = optionalUuid(row,"trip"); c.position = row.has("position") ? position(object(row.get("position"))) : null;
+            put(s.civilians,c.id,c);
+        }
+        for (JsonElement raw : array(root,"businesses",CityLifeState.MAX_BUSINESSES)) {
+            JsonObject row = object(raw); fields(row,"facility","country","job","cash","employees","stock","lastRestockCycle","totalSales","totalWages");
+            Business b = new Business(text(row,"facility",128,false),integer(row,"country",0,31),enumeration(row,"job",Job.class),number(row,"cash",0,CityLifeState.MAX_MONEY));
+            for (JsonElement id : array(row,"employees",8)) if (!b.employees.add(uuid(id))) throw invalid();
+            JsonObject stock=object(row.get("stock"));if(stock.size()>Good.values().length)throw invalid();
+            for(String key:stock.keySet())b.stock.put(Good.valueOf(key),integer(stock,key,0,64));
+            b.lastRestockCycle=number(row,"lastRestockCycle",-1,Long.MAX_VALUE);
+            b.totalSales = number(row,"totalSales",0,Long.MAX_VALUE); b.totalWages = number(row,"totalWages",0,Long.MAX_VALUE); put(s.businesses,b.facility,b);
+        }
+        for (JsonElement raw : array(root,"incidents",CityLifeState.MAX_INCIDENTS)) {
+            JsonObject row = object(raw); fields(row,"id","kind","country","city","source","position","openedCycle","status","changedCycle","shelter","hospital","responder","affected","workers","nativeResolved");
+            Incident i = new Incident(uuid(row,"id"),enumeration(row,"kind",IncidentKind.class),integer(row,"country",0,31),integer(row,"city",0,8),text(row,"source",128,false),position(object(row.get("position"))),number(row,"openedCycle",0,Long.MAX_VALUE));
+            i.status = enumeration(row,"status",IncidentStatus.class); i.changedCycle = number(row,"changedCycle",i.openedCycle,Long.MAX_VALUE);
+            i.shelter = text(row,"shelter",128,true); i.hospital = text(row,"hospital",128,true); i.responder = text(row,"responder",128,true);
+            for (JsonElement id : array(row,"affected",CityLifeState.MAX_CIVILIANS)) if (!i.affected.add(uuid(id))) throw invalid();
+            for(JsonElement id:array(row,"workers",8))if(!i.workers.add(uuid(id)))throw invalid();
+            i.nativeResolved = flag(row,"nativeResolved"); put(s.incidents,i.id,i);
+        }
+        for (JsonElement raw : array(root,"reports",CityLifeState.MAX_REPORTS)) {
+            JsonObject row = object(raw); fields(row,"id","actor","facility","scenario","grade","startedTick","endedTick","hits","damage","successes","completed","reason");
+            TrainingReport report = new TrainingReport(uuid(row,"id"),uuid(row,"actor"),text(row,"facility",128,false),enumeration(row,"scenario",Equipment.class),enumeration(row,"grade",Grade.class),number(row,"startedTick",0,Long.MAX_VALUE),number(row,"endedTick",0,Long.MAX_VALUE),integer(row,"hits",0,10_000),decimal(row,"damage"),integer(row,"successes",0,10_000),flag(row,"completed"),text(row,"reason",160,false));
+            put(s.reports,report.id(),report);
+        }
+        for (JsonElement raw : array(root,"recovery",4_096)) {
+            JsonObject row = object(raw); fields(row,"actor","cycle"); put(s.recoveryUsedCycle,uuid(row,"actor"),number(row,"cycle",0,Long.MAX_VALUE));
+        }
+        for (JsonElement raw : array(root,"trainingSessions",16)) {
+            JsonObject row=object(raw); fields(row,"id","actor","facility","scenario","grade","startedTick");
+            TrainingReservation reservation=new TrainingReservation(uuid(row,"id"),uuid(row,"actor"),text(row,"facility",128,false),enumeration(row,"scenario",Equipment.class),enumeration(row,"grade",Grade.class),number(row,"startedTick",0,Long.MAX_VALUE));
+            put(s.trainingSessions,reservation.actor(),reservation);
+        }
+        for(JsonElement raw:array(root,"repairs",256)){
+            JsonObject row=object(raw);fields(row,"id","facility","blocks","observedCycle","cursor","restored");
+            java.util.ArrayList<RepairBlock> blocks=new java.util.ArrayList<>();
+            for(JsonElement value:array(row,"blocks",128)){
+                JsonObject block=object(value);fields(block,"position","block","properties");JsonObject properties=object(block.get("properties"));
+                if(properties.size()>16)throw invalid();Map<String,String> states=new java.util.TreeMap<>();properties.entrySet().forEach(e->states.put(e.getKey(),primitiveString(e.getValue())));
+                blocks.add(new RepairBlock(position(object(block.get("position"))),text(block,"block",128,false),states));
+            }
+            RepairJob job=new RepairJob(uuid(row,"id"),text(row,"facility",128,false),blocks,number(row,"observedCycle",0,Long.MAX_VALUE));
+            job.cursor=integer(row,"cursor",0,blocks.size());job.restored=integer(row,"restored",0,job.cursor);put(s.repairs,job.id,job);
+        }
+        int parcelBytes=0;
+        for(JsonElement raw:array(root,"parcels",512)){
+            JsonObject row=object(raw);optionalFields(row,Set.of("recovery","returnFacility","guildCrystalRank"),"id","sender","recipient","origin","destination","openedCycle","trip","item","status","completedCycle");
+            String item=primitiveString(row.get("item"));if(item.length()>65_536)throw invalid();parcelBytes=Math.addExact(parcelBytes,item.getBytes(StandardCharsets.UTF_8).length);
+            if(parcelBytes>8*1024*1024)throw invalid();
+            Parcel parcel=new Parcel(uuid(row,"id"),uuid(row,"sender"),uuid(row,"recipient"),text(row,"origin",128,false),text(row,"destination",128,false),item.isEmpty()?"{}":item,number(row,"openedCycle",0,Long.MAX_VALUE));
+            parcel.item=item;parcel.trip=uuid(row,"trip");parcel.status=enumeration(row,"status",ParcelStatus.class);parcel.completedCycle=number(row,"completedCycle",-1,Long.MAX_VALUE);
+            if(row.has("recovery")){
+                var recovery=object(row.get("recovery"));fields(recovery,"vehicle","incident","generation");
+                parcel.recovery=new ParcelRecovery(uuid(recovery,"vehicle"),uuid(recovery,"incident"),number(recovery,"generation",1,Long.MAX_VALUE));
+            }
+            parcel.returnFacility=row.has("returnFacility")?text(row,"returnFacility",128,false):null;
+            if(row.has("guildCrystalRank")){
+                parcel.guildCrystalRank=integer(row,"guildCrystalRank",1,9);
+                if(!parcel.sender.equals(parcel.recipient))throw invalid();
+            }
+            if(parcel.item.isEmpty()!=(parcel.status==ParcelStatus.CLAIMED)||parcel.completedCycle==-1!=(parcel.status==ParcelStatus.IN_TRANSIT)
+                    ||parcel.completedCycle>=0&&parcel.completedCycle<parcel.openedCycle
+                    ||parcel.returnFacility!=null&&(parcel.recovery==null||parcel.status!=ParcelStatus.RETURNED&&parcel.status!=ParcelStatus.CLAIMED)
+                    ||parcel.recovery!=null&&(parcel.status==ParcelStatus.READY
+                    ||(parcel.status==ParcelStatus.RETURNED||parcel.status==ParcelStatus.CLAIMED)&&parcel.returnFacility==null))throw invalid();
+            put(s.parcels,parcel.id,parcel);
+        }
+        for(JsonElement raw:array(root,"hunterJourneys",512)){
+            JsonObject row=object(raw);
+            optionalFields(row,Set.of("view","trip","previousGroup"),"hunter","operation","kind","origin","destination","target","createdCycle","stage","nextAttemptTick","walkDueCycle","changedCycle","previousNoAi");
+            HunterJourney journey=new HunterJourney(uuid(row,"hunter"),uuid(row,"operation"),enumeration(row,"kind",JourneyKind.class),
+                    text(row,"origin",128,false),text(row,"destination",128,false),position(object(row.get("target"))),number(row,"createdCycle",0,Long.MAX_VALUE));
+            journey.view=optionalUuid(row,"view");journey.trip=optionalUuid(row,"trip");journey.previousGroup=optionalUuid(row,"previousGroup");
+            journey.stage=enumeration(row,"stage",JourneyStage.class);journey.nextAttemptTick=number(row,"nextAttemptTick",0,Long.MAX_VALUE);
+            journey.walkDueCycle=number(row,"walkDueCycle",0,Long.MAX_VALUE);journey.changedCycle=number(row,"changedCycle",journey.createdCycle,Long.MAX_VALUE);
+            journey.previousNoAi=flag(row,"previousNoAi");
+            if(journey.stage==JourneyStage.TRAVELLING&&journey.trip==null)throw invalid();
+            put(s.hunterJourneys,journey.hunter,journey);
+        }
+        validate(s); return s;
+    }
+    static void validate(CityLifeState s) {
+        if (s.initialCapital != s.publicFunds.size() * 1_000_000L || s.totalGold() != s.initialCapital + s.externalInflow - s.externalOutflow
+                || s.properties.isEmpty() != s.publicFunds.isEmpty() || s.infrastructureFingerprint.isEmpty() && !s.properties.isEmpty()) throw invalid();
+        for (Property p : s.properties.values()) {
+            if (!s.publicFunds.containsKey(p.country) || p.owner.kind() == OwnerKind.CIVILIAN && !s.civilians.containsKey(p.owner.id())) throw invalid();
+        }
+        for (Civilian c : s.civilians.values()) {
+            Household h = s.households.get(c.household); Property home = s.properties.get(c.home);
+            if (h == null || home == null || !h.home().equals(c.home) || !h.members().contains(c.id) || home.country != c.country || home.city != c.city
+                    || !s.properties.containsKey(c.location) || !c.destination.isEmpty() && !s.properties.containsKey(c.destination)
+                    || !c.workplace.isEmpty() && (!s.businesses.containsKey(c.workplace) || !s.businesses.get(c.workplace).employees.contains(c.id))
+                    || c.routine == Routine.DECEASED != (c.health == 0)) throw invalid();
+        }
+        for (Household h : s.households.values()) for (UUID id : h.members()) {
+            Civilian c = s.civilians.get(id); if (c == null || !c.household.equals(h.id()) || !c.home.equals(h.home())) throw invalid();
+        }
+        for (Business b : s.businesses.values()) {
+            Property facility = s.properties.get(b.facility);
+            if (facility == null || !CityLifeState.BUSINESS.contains(facility.kind) || b.country != facility.country) throw invalid();
+            if(b.stock.keySet().stream().anyMatch(good->!good.admitted(facility.kind)))throw invalid();
+            if(Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(facility.kind)&&facility.owner.kind()==OwnerKind.CIVILIAN){
+                var owner=s.civilians.get(facility.owner.id());
+                if(owner==null||owner.country!=facility.country||owner.city!=facility.city||facility.locked||facility.listed||facility.renter!=null)throw invalid();
+            }
+            for (UUID id : b.employees) { Civilian c = s.civilians.get(id); if (c == null || !c.workplace.equals(b.facility) || c.job != b.job) throw invalid(); }
+        }
+        for (Incident incident : s.incidents.values()) {
+            for (UUID id : incident.affected) if (!s.civilians.containsKey(id)) throw invalid();
+            for(UUID id:incident.workers)if(!s.civilians.containsKey(id)||incident.affected.contains(id))throw invalid();
+            for (String id : List.of(incident.shelter,incident.hospital,incident.responder)) if (!id.isEmpty() && !s.properties.containsKey(id)) throw invalid();
+        }
+        for (TrainingReport report : s.reports.values()) if (!s.properties.containsKey(report.facility())) throw invalid();
+        for (TrainingReservation reservation:s.trainingSessions.values()) if(!s.properties.containsKey(reservation.facility())||s.reports.containsKey(reservation.id())) throw invalid();
+        for(RepairJob job:s.repairs.values())if(!s.properties.containsKey(job.facility))throw invalid();
+        for(Parcel parcel:s.parcels.values())if(!s.properties.containsKey(parcel.origin)||!s.properties.containsKey(parcel.destination)
+                ||parcel.returnFacility!=null&&!s.properties.containsKey(parcel.returnFacility)
+                ||parcel.guildOwned()&&(!s.properties.get(parcel.destination).kind.equals("RESOURCE_DEPOT")
+                ||s.properties.get(parcel.origin).country!=s.properties.get(parcel.destination).country))throw invalid();
+        Set<UUID> hunterViews=new HashSet<>(),hunterTrips=new HashSet<>();
+        for(HunterJourney journey:s.hunterJourneys.values()){
+            if(journey.view!=null&&!hunterViews.add(journey.view)||journey.trip!=null&&!hunterTrips.add(journey.trip))throw invalid();
+        }
+    }
+    private static Position position(JsonObject row) { fields(row,"x","y","z"); return new Position(integer(row,"x",-2_000_000,2_000_000),integer(row,"y",-64,4095),integer(row,"z",-2_000_000,2_000_000)); }
+    private static void fields(JsonObject row,String... names) { if (!row.keySet().equals(Set.of(names))) throw invalid(); }
+    private static void optionalFields(JsonObject row,Set<String> optional,String... names) { Set<String> actual = new HashSet<>(row.keySet()); actual.removeAll(optional); if (!actual.equals(Set.of(names))) throw invalid(); }
+    private static JsonObject object(JsonElement value) { if (value == null || !value.isJsonObject()) throw invalid(); return value.getAsJsonObject(); }
+    private static JsonArray array(JsonObject row,String name,int limit) { JsonElement value = row.get(name); if (value == null || !value.isJsonArray() || value.getAsJsonArray().size() > limit) throw invalid(); return value.getAsJsonArray(); }
+    private static String primitiveString(JsonElement raw) { if (raw == null || !raw.isJsonPrimitive() || !raw.getAsJsonPrimitive().isString()) throw invalid(); return raw.getAsString(); }
+    private static String text(JsonObject row,String name,int limit,boolean empty) { String value = primitiveString(row.get(name)); if (empty && value.isEmpty()) return value; return CityLifeState.text(value,limit); }
+    private static long number(JsonObject row,String name,long min,long max) {
+        JsonElement value = row.get(name); if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) throw invalid();
+        try { long result = new BigDecimal(value.getAsString()).longValueExact(); if (result < min || result > max) throw invalid(); return result; }
+        catch (ArithmeticException | NumberFormatException ex) { throw invalid(); }
+    }
+    private static int integer(JsonObject row,String name,int min,int max) { return Math.toIntExact(number(row,name,min,max)); }
+    private static boolean flag(JsonObject row,String name) { JsonElement value = row.get(name); if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isBoolean()) throw invalid(); return value.getAsBoolean(); }
+    private static double decimal(JsonObject row,String name) { JsonElement value = row.get(name); if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()) throw invalid(); double n = value.getAsDouble(); if (!Double.isFinite(n)) throw invalid(); return n; }
+    private static UUID uuid(JsonElement value) { String text = primitiveString(value); UUID id = UUID.fromString(text); if (!id.toString().equals(text)) throw invalid(); return id; }
+    private static UUID uuid(JsonObject row,String name) { return uuid(row.get(name)); }
+    private static UUID optionalUuid(JsonObject row,String name) { return row.has(name) ? uuid(row,name) : null; }
+    private static <E extends Enum<E>> E enumeration(JsonObject row,String name,Class<E> type) { return Enum.valueOf(type,primitiveString(row.get(name))); }
+    private static <K,V> void put(Map<K,V> values,K key,V value) { if (values.putIfAbsent(key,value) != null) throw invalid(); }
+    private static IllegalArgumentException invalid() { return new IllegalArgumentException("Invalid or inconsistent civilian save"); }
+}

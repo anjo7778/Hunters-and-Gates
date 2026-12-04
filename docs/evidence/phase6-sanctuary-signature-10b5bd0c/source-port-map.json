@@ -1,0 +1,46 @@
+{
+  "kind": "derived_reviewed_source_port_mapping",
+  "diagnostic_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+  "diagnostic_tree": "7dc6e1f22b8a2721f1ed77666bf4b79f5f312d11",
+  "original_base": "2978b98cfd25ae67502e6a6187fcdcc910671f3a",
+  "canonical_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/SanctuarySignatureControls.java": {
+      "sha256": "627756815ea4fdf75e713304deb6de8add24ccd7bb9b17f1bb36947d3729512b",
+      "bytes": 23797,
+      "git_blob": "a7c9ac72af3fba3ee7cdd38194fbaee8a1162331",
+      "base_git_blob": null
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/SystemSanctuaryGameTests.java": {
+      "sha256": "1db851e9146f8e5823b974e865519ee2ae4aeb8980bb6c77b0e1bfbd049cc456",
+      "bytes": 33563,
+      "git_blob": "7ebe6771964f394f99c3b887456eb4dea8a810fc",
+      "base_git_blob": "5f95a778024cbcefec6d36f8e083bcfe0a20e6e8"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+      "sha256": "494369cf585481da1b776d09ac669e923c627222247e908e5ff183427bfcc913",
+      "bytes": 4029,
+      "git_blob": "d265e8ba4542adaa34f4c5522bd5dd02ca040eb7",
+      "base_git_blob": "888aff72fd4ca09e31cad83de0a925898449e2bb"
+    },
+    "addon/src/main/java/com/huntersandgates/endgame/PrivateSanctuary.java": {
+      "sha256": "0714d4a5d9ce85875a93516703a5d40a2d1949460736012d54a2a4a0678b0ec7",
+      "bytes": 18429,
+      "git_blob": "3049bdce85a88f8d835eeb6178826a37b425ef36",
+      "base_git_blob": "67917f7b4bd277c5ac7a5e196ad704d626b650ca"
+    },
+    "addon/src/main/java/com/huntersandgates/endgame/SanctuaryLayout.java": {
+      "sha256": "42e951307b3d4cf7b42b133a2cb7b04e404049d4e53ff14d2cd9a925b6438cf2",
+      "bytes": 6150,
+      "git_blob": "6580ffd1822316db7ef1714ca6cc39967525c276",
+      "base_git_blob": "95e8b285b232e43c795872dbc9d62a75abae12c4"
+    }
+  },
+  "portable_patch_sha256": "2c8f71b6c6ac2e52a93d14f63ee8c9a0ed110ed068dc86c330478046fe2e312b",
+  "diagnostic_only_not_for_canonical_port": [
+    ".github/workflows/phase6-sanctuary-signature-diagnostic.yml",
+    ".github/workflows/phase6-sanctuary-rejoin-diagnostic.yml",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/SanctuaryRejoinObserver.java",
+    "read-only observer additions to SanctuaryClientProbe.java"
+  ],
+  "qualification_scope": "Only the two production files and three native-test files are the reviewed canonical source delta. Native component diagnostics and natural rendered reconnect are separate evidence scopes."
+}

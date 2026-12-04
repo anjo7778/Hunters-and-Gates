@@ -70,6 +70,7 @@ public final class PowerSettingsClient {
                 Minecraft.getInstance().getGameProfile().getId(), policy);
         CountryClient.stageCreation(screen, access);
         DestructionClient.stageCreation(screen, access);
+        SocietyCreationClient.stage(screen, access);
     }
 
     public static void cancelCreation(CreateWorldScreen screen) {
@@ -77,6 +78,7 @@ public final class PowerSettingsClient {
         NewWorldPolicyHandoff.cancel();
         CountryClient.cancelCreation(screen);
         DestructionClient.cancelCreation(screen);
+        SocietyCreationClient.cancel(screen);
     }
 
     static void read(PowerSettingsScreen screen) {

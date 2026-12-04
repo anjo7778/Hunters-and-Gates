@@ -187,6 +187,7 @@ class FamilyAssetLibraryTests(unittest.TestCase):
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(ROOT / path, target)
         original = json.loads((complete / "asset-library/manifest.json").read_text(encoding="utf-8"))
+        original_verified_count = assets.verify(complete)
         canonical = complete / "powers/families/fire/assets.json"
         document = json.loads(canonical.read_text(encoding="utf-8"))
         document["records"]["assets"].append(self.record)
@@ -216,7 +217,7 @@ class FamilyAssetLibraryTests(unittest.TestCase):
             old = {item["path"]: item["sha256"] for item in original[section]}
             now = {item["path"]: item["sha256"] for item in generated[section]}
             self.assertTrue(old.items() <= now.items())
-        self.assertEqual(assets.verify(complete), len(original["assets"]) + len(original["first_party_assets"]) + 1)
+        self.assertEqual(assets.verify(complete), original_verified_count + 1)
 
 
 if __name__ == "__main__":

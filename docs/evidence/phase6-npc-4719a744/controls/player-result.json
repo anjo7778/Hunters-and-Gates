@@ -1,0 +1,21 @@
+{
+  "test": "huntersgates:god_native_acquisition",
+  "expected": 1,
+  "passed": 1,
+  "xml_sha256": "e7dc872f920afee516704b3c4ce88568fd23d39d62bfd81e95b2d371546e9cd1",
+  "source_manifest_sha256": "c9401797196257a28380cfc8eba9f340cb4229f100d402380590218e715f1f42",
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "source_files": 2518,
+  "compiled_files": 2377,
+  "workspace_bytes_verified": true,
+  "schema": 1,
+  "scope": "native_god_acquisition",
+  "status": "pass",
+  "live_discovery": true,
+  "fresh_world_run": "67aed87b-58af-4e8a-affe-f5d52c312f0b",
+  "crystal_outcome": "OMEGA",
+  "treasure_outcome": "NONE",
+  "evidence_sha256": "854d6a5a1fc6e274ace93211b4ea17c4307a23707f238d88cbf681c18988c117",
+  "source_commit": "4719a744b66afc3e6dc47ad70250dc8eb86ab0a5",
+  "committed_source_clean": true
+}

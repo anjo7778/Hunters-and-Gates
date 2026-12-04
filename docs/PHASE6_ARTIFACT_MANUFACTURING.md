@@ -1,0 +1,7 @@
+# Native artifact manufacturing and rare crystal acquisition
+
+Guardian Pendant keeps its original three Orichalcum ingots, one resonance crystal and one native A-rank mana crystal. Corrupted Crystal now has a prototype acquisition recipe consuming a genuine Young Dragon Scale, Orichalcum ingot, resonance crystal and native A-rank mana crystal. This makes it a finite-trophy catalyst rather than a command-only item, with one scale consumed per crystal. Repeatable native gate generation supplies separate finite trophies; Divine Alloy still has no ordinary renewable recipe. Corrupted Crystal does not grant an active power.
+
+Both recipes use the audited slrforge:assembly serializer at tier 5, 640 network mana and 640 ticks. These are provisional values. Their ordinary crafting routes only load when optional Forgeworks is absent. Native recipe tests require exact input matches, single outputs, every ingredient and correct A-rank crystal. No new station, currency, rank override or magical effects.
+
+Correction to earlier terminology: the native Mana Anvil handles shaping and assembly; the native Forge handles alloying. Mana Pylons supply the connected stations. Source: https://www.curseforge.com/minecraft/mc-mods/slr-forgeworks (pinned release 1.0.0, file 9222309). The hash-verified native audit is expanded to identify actual pylon/anvil block entity, menu and mana network public API names for the physical processing fixture. Recipe matching alone does not establish native timing or mana debit. No pack pin or release changes.

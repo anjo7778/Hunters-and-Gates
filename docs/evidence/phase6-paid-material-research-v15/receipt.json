@@ -1,0 +1,169 @@
+{
+  "purpose": "Paid material assay and private discovery: actual native commission/work-processing and persistence evidence",
+  "context_head_only": "d2f3155f9788fe245b84a0679cbe8a2825f9f8dd",
+  "source_identity": "Exact pre-execution source and compiled hashes retained; this working-tree snapshot is not an exact committed-head hosted CI result.",
+  "profile": "gameTest-pack-cities-transport-society-no-tacz",
+  "fresh_world": true,
+  "native": {
+    "tests": 58,
+    "passed": 58,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "process_exit": 0,
+    "selected": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "recoveredguildmaterialescrowlistsandsettlesexactlyonce",
+        "time": "0.096"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "industrialmaterialusesonlyexactregisterednativerecipes",
+        "time": "0.002"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody",
+        "time": "0.318"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "paidmaterialassayconsumesoriginalsandarchivesonceafternativework",
+        "time": "1.313"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts",
+        "time": "0.003"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "actualnativesanctuaryentryprotectsresidenceandreturnstooriginallocation",
+        "time": "0.401"
+      }
+    ]
+  },
+  "unit": {
+    "name": "com.huntersandgates.equipment.MaterialAssayTest",
+    "tests": "4",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-03T09:10:11.984Z",
+    "time": "0.003"
+  },
+  "combined_junit": {
+    "tests": 754,
+    "passed": 753,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "skip": "Windows-only provider test on this Linux host"
+  },
+  "covered": [
+    "Exact held original raw unit versus an earlier same-metal control; actual coal and native gold escrow.",
+    "Native registered recipe and real commission work processing; incomplete/foreign/unfunded and duplicate reservation denial.",
+    "Partial cancellation returns original components and unused labor even with locked System and unreadable archive.",
+    "Current recipe removal before completion blocks final work; later removal after genuine completion cannot confiscate output.",
+    "Full inventory and actual host-file checkpoint failure preserve the existing completed output for retry.",
+    "Actual native Society READY checkpoint is reloaded before archive retry; native archive disk readback preserves one owner/recipe/order discovery.",
+    "Legacy ordinary refining produces no discovery; native schema1 clears migrate without invented research and malformed/duplicate/foreign receipts remain quarantined.",
+    "Actual owned physical sanctuary command opens the service and denies access away from its laboratory."
+  ],
+  "limits": [
+    "Commission fixtures invoke the existing CommerceService.advance owner with controlled day arguments. They prove actual transaction/work-processing behavior, not spontaneous passage of live server days.",
+    "The sanctuary native case checks physical access/command behavior; this receipt is not a rendered research UI acceptance.",
+    "The local run includes Society; the new research optional-absence behavior is not separately qualified by this receipt.",
+    "Ordered native Society/archive checkpoints do not establish a new atomic transaction across player inventory and independent saves or a physical power-loss guarantee."
+  ],
+  "source_sha256_at_launch": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateRightsGameTests.java": "58f99bca03291cc9ad1907d62f53d485c8816c4227023d8e5de076f36116abee",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyMaterialResearchGameTests.java": "6ddcfafd478f4b8496cd6fbec5c16f7101d197836d17e38460dd3e7c2b84cc3e",
+    "addon/src/gameTest/java/com/huntersandgates/test/SystemSanctuaryGameTests.java": "f19d9955f9ac4f6f83f8615ee3e7a299b59b338ad0c57a7c0c03b6464a94ef0d",
+    "addon/src/main/java/com/huntersandgates/endgame/PrivateMaterialResearch.java": "361e1584256cadf85285c24218fe402c0a43aa9f724818bee8fb334ab71ed6af",
+    "addon/src/main/java/com/huntersandgates/endgame/PrivateSystemArchive.java": "223ee724d47dd0ae46f4d15b59f5ac46a628cf2e864b98e52b2fd412dd81049e",
+    "addon/src/main/java/com/huntersandgates/endgame/SanctuaryFacilities.java": "a3fb4cd440244404984c69d7df116605b7171c5f205032c6d92e1ecadfffc256",
+    "addon/src/main/java/com/huntersandgates/endgame/SystemArchiveLedger.java": "dcb188d4ee97a8a1128c205d8f3c756eda41af97d7d480b4d04fd0f3e7447265",
+    "addon/src/main/java/com/huntersandgates/equipment/MaterialAssay.java": "6fd29172d2cda22d49ee2034bd958c206cb39aea367b49f6992b20ce78aa0554",
+    "addon/src/main/java/com/huntersandgates/equipment/NativeRefiningCommission.java": "6fbcbf65f3b510652cd96c725bf53d93a3367496ef6de2e0e458d923351ae3d5",
+    "addon/src/main/java/com/huntersandgates/immersion/IndustrialMaterialWork.java": "2c9bcf02e9837f46df1a6962430bd509ba8a2886178e3da6cf988e7206adbb40",
+    "addon/src/main/java/com/huntersandgates/society/AtomicSocietySave.java": "d21649bc8ee32f5f9468c89e6426727ebd9667bc45d78cb93b09f923f908316e",
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java": "4da20c82cc3446d96bcd74ce59d7a0ab934d5cadc11dcdc468952840cc1381d0",
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceState.java": "b037233e84cc4392ed45271f28177869fc33a14b40eda1376e9251640257616c",
+    "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpoint.java": "015e518ace707b49f9f052b4a84dce20a668b4f3abafb73f4e3219bc94a1183c",
+    "addon/src/test/java/com/huntersandgates/equipment/MaterialAssayTest.java": "f39b1e4e9e4fa94fc478aeb2c1f43b4d406843bcb6b389e3dad51e1d0a806165",
+    "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveProviderTest.java": "141d9cac2f12ff18f1c441a6735fded5bbbccf2f57ae24aa3df634d19f5e1fa3",
+    "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveTest.java": "437ee354013061791dbc7ba3a982347a025bfd47c0cbf61d3bba570167496b61",
+    "addon/src/test/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpointTest.java": "71c82053dc5acb0da776b175ddb0633835b9adac626c09fcf4d03066722c4663"
+  },
+  "compiled_sha256": {
+    "build/classes/java/main/com/huntersandgates/endgame/PrivateMaterialResearch$Offer.class": "d994470724c05696b2109670f3c92ee21f4403facff8dae2c9b83dc2cc601bcd",
+    "build/classes/java/main/com/huntersandgates/endgame/PrivateMaterialResearch.class": "bfd7de34703ca061f3d7ba80464508575768bf47ffc96ba426a18b4229a5f431",
+    "build/classes/java/main/com/huntersandgates/endgame/PrivateSystemArchive.class": "df66ba785c58f1c347ae6567e51bfbd18ec52be5701a7d19d50f7527c6940444",
+    "build/classes/java/main/com/huntersandgates/endgame/SanctuaryFacilities$Gallery.class": "9d55bf16be85ade8f5757ebf9e8dc8a7fa5c787c5b52fbc17f568e24f9a2e82e",
+    "build/classes/java/main/com/huntersandgates/endgame/SanctuaryFacilities.class": "a97e25cca82ff4591b30c211fcb0243a351c931405e1baaf8457a36c0795a8ce",
+    "build/classes/java/main/com/huntersandgates/endgame/SystemArchiveLedger$Entry.class": "57ba647d001aeb92a8437af1af442a16bea61ff3e3f9dc89dcf5265dcd8191de",
+    "build/classes/java/main/com/huntersandgates/endgame/SystemArchiveLedger.class": "e7d7606d522d8d667a88903466473c6292691cbb1d11ab292e253252d66adfab",
+    "build/classes/java/main/com/huntersandgates/equipment/MaterialAssay$Discovery.class": "439f7ade72cee2174ab22574ba115789570da3075676d2604ce25e3188d36a33",
+    "build/classes/java/main/com/huntersandgates/equipment/MaterialAssay.class": "a346786806131a3bd2c80b46ecdccc7771638afc8f86b8398c91e7519569bf4b",
+    "build/classes/java/main/com/huntersandgates/equipment/NativeRefiningCommission$1.class": "12df245db3bd51e5c9b49022027293a513eb881aa149a6b85652adaaafe7d763",
+    "build/classes/java/main/com/huntersandgates/equipment/NativeRefiningCommission$Plan.class": "029ba934cb6d745151a554642ea2ba43cea029e82af09b096803ea71ef02171e",
+    "build/classes/java/main/com/huntersandgates/equipment/NativeRefiningCommission.class": "9d61855674cc414b602c74ff435f390211c557fde7a57ac9113df887bcd2467a",
+    "build/classes/java/main/com/huntersandgates/immersion/IndustrialMaterialWork.class": "de1b9dc0860c7c1b48daa1b635888e12cda997d3f8f59953142ca8230335e1ec",
+    "build/classes/java/main/com/huntersandgates/society/AtomicSocietySave.class": "c907f355e01b6f675ddf3c11ebbdaaf938c2fd27553e6b02def991b4e1242dd6",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$1.class": "d33e333492093651643f9969625b56e66a8304de7db20559c5a582f1ae54f96c",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$2.class": "685b2912c0415974a30e762bfef292d03f5e48a4c2b133bbeefa46c59331107c",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$AuctionView.class": "17be262844bda1c7b71abb49cc7217ff4a9696a8db393bbcc3ca910e33619963",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$ContractView.class": "0e79da0f5475563feb757c2bc24010efd891286dba0785eed6927c9e4326c99e",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$LotView.class": "78a05ea8c15085d5094ff80c397c267144e9e2d6b919d915d476bc8f37a3fd64",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$OrderView.class": "9bb489dee41a549f36a8997acd28bb78b6fbe0b810d5740c3e40bd2b2e978cfa",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$PreparedCraft.class": "566f3d4cedfc79dea34b2158565b6b197949d9c394283ed4dc44bc92aecaf40b",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$PreparedHands.class": "04cf7da0290c5706e843315b06ca9664bb2c8d1b28e2035913ec93159d8c32b3",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$Quote.class": "00d660e8e81994b6680a5443118c45ff65be65e020a26456176c100f67d4b672",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$Result.class": "7cf4b617fd7fbfbbf92872b2fd351ce78226db307f636c8c2d09e9c033fea4f4",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$SmithProduct.class": "f7f3b30c0b76f47dc57234027cd97b8f6dcc8639ec07004e23d6d9b57d730834",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$SmithRecipe.class": "0e519b3000bc3e81aca003144b2cc7f7e173177933bf58f2f1f639b802d3f150",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$Snapshot.class": "59431c8d72559185a91dd37e9140ecec13c2d52a6b0a82853ef185787644619e",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$SpecialistView.class": "59e7aa15e4e24dd0f2cf4a5c0350eed56001aa857b88c68eabda14150b54c1a2",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService$SupplyUse.class": "0a5f8252ecf2ad9a185a919da29971fb4351e4ef666d4dcd1b164680a90d0e98",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceService.class": "c12404454349e32b1eec59331dcd7bf4ec9dca03412acb013a1f56c24942adec",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$ArtifactDeadline.class": "38a6b703e3886b0bb84b63c06cf3637cd8c7c023b53aa9e47e179db9fff6b991",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$Contract.class": "274a58ab7173be38f0007f04d5e14770e84a50679f711c48e0080bd0542a95c5",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$ContractKind.class": "d3fe72d0bbddd274285924babb70511fca5e96d3f2542c2aa25457e582be1601",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$ContractStatus.class": "ea33d3fcee3c2e52e1f8638704aa6ef325c5b7b257b6bfb80c8e6bfa18fab248",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$Kind.class": "e4d35465bbd4794b138f3c0de0a94d4ecd2e28ea08003f15f607d6b234328473",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$Lot.class": "0699438118279554fe663dd9e1a3ef54efb6311397246645ddcfb3e717782f47",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$LotStatus.class": "5f95ce77a7e693809a591378f9a73d49ed975759b62376dde72661e081b8cbe6",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$Order.class": "62fb9cb57e210ea86b66204e3e4d6f0669b3c7a868aeb3ab557911c4c53cc508",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$OrderStatus.class": "632b3d878fff5202e045d5688b7017393707b1a7f262e0951400180cdb3a9a7a",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$Owner.class": "be769a3d643c2cf0d6cc46a7614abb1aa79e1ff4370088edb62bc44abe640120",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$Payment.class": "7ace8fc227d692ff45b0b1d2bdd4d11111e3e5757ced2d0724c83b4f7e538bee",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$RefiningJob.class": "2f08637013f12824ee8fa454d23c587943e8e9a5b5fd6902806b3b2bab942554",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState$ScoutReport.class": "60506b31a92405792ae7b3ce149d9e2ba6aadc82ff610bc2012b798b35124f7b",
+    "build/classes/java/main/com/huntersandgates/society/commerce/CommerceState.class": "505229854300c403c017c58b0fcbfe085bba64a1f8129044e6fdec8f98d69eed",
+    "build/classes/java/main/com/huntersandgates/society/commerce/WorkshopSaveCheckpoint.class": "3eeaa51d3a7001308caf5a2dbcedda98b9e2d2a38451768e54fbd786a7e46bd1",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGateRightsGameTests$Fixture.class": "66f82150ac88fe04f65156f6898b9bf60c943be3e5b37433534995d613401a79",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGateRightsGameTests$PreparedTest.class": "ab60344fc2b65453a408340f49db8acbc04a6bb46f3aff409da4f878346a60fa",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGateRightsGameTests.class": "317d0aa2e0f9ac900bc36c3500a1e9072cdb3016dd607fe4750b8868a6b27030",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyMaterialResearchGameTests$ArchiveFixture.class": "70208a799310aea9b6de78949d2b744b634d88286ecac00164ae2c3eb6d32bb0",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyMaterialResearchGameTests.class": "aea3e02b119bed2e0e2aef85aef90767050d39f29769cf76b0290fc3985805d5",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/SystemSanctuaryGameTests.class": "91a640630c1297805b1a5dadd02f7aaba5690cc5a3089ebbc8be26b7dab5250c"
+  },
+  "original_sha256": {
+    "phase6-research-preflight-v15.xml": "748b6f8518f85bf2bf43198774468fc7293dce4cf122c37c824a38172a325df8",
+    "phase6-research-preflight-v15-expected.json": "5e0886d630f13b4a4889a75e060886505a1989a8167d884602ff1bf812be65da",
+    "TEST-com.huntersandgates.equipment.MaterialAssayTest.xml": "3208eb757a2eef9890429f65ca34d2cf092b1c7629be7dd8e1b954aeeaeeb292",
+    "phase6-research-preflight-v15-compiled.json": "21707d3ce33e314e2ef5857b6f6f3276ffd6491b32a7e0686146a5ec86534f14",
+    "phase6-research-preflight-v15.log": "0d3df368cf001639693080b409f36d38d1faa944486d694c2612312d51a95c46",
+    "phase6-combined-build-v15.log": "7a0fe0f23d59986e22bd7824183bdebeacf601600298c06a22c1fb272193c905"
+  },
+  "retained_sha256": {
+    "phase6-research-preflight-v15.log.gz": "72fc63f71e2e9e91dc1ef43222983aa1fe044887ddf138ccdfb3a9113330739f",
+    "phase6-research-preflight-v15-expected.json": "5e0886d630f13b4a4889a75e060886505a1989a8167d884602ff1bf812be65da",
+    "TEST-com.huntersandgates.equipment.MaterialAssayTest.xml": "3208eb757a2eef9890429f65ca34d2cf092b1c7629be7dd8e1b954aeeaeeb292",
+    "phase6-research-preflight-v15.xml": "748b6f8518f85bf2bf43198774468fc7293dce4cf122c37c824a38172a325df8",
+    "phase6-research-preflight-v15-compiled.json.gz": "502942c14441ff5af1e773853993e7dcfb98d9c228a427cc0aa52f1aaa9d2cab",
+    "phase6-combined-build-v15.log.gz": "2bba61fe56b845be17c49b42acb13adb3384a07a09b9ad8ded0357171429b8e8"
+  }
+}

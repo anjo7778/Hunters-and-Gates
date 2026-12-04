@@ -146,6 +146,7 @@ public final class PowerEngine {
     }
     public static boolean execute(LivingEntity caster,PowerCatalog.Ability ability) {
         if(caster==null||ability==null||!PowerCombat.canUseAbility(caster,ability.id())
+                ||!com.huntersandgates.citylife.TrainingService.permits(caster,ability)
                 ||!NativeCastCommits.allowsFundedExecution(caster,ability)
                 ||(com.huntersandgates.tournament.TournamentSuppression.limited(caster)&&PowerCatalog.get().abilities().get(ability.id())!=ability)
                 ||(caster instanceof net.solocraft.entity.HunterEntity&&PowerCatalog.get().abilities().get(ability.id())!=ability))return false;
@@ -168,6 +169,10 @@ public final class PowerEngine {
             boolean funded=com.huntersandgates.platform.extensions.FamilyModules.requiresFunding(ability);
             if(changed&&!funded&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
             if(changed&&!funded)com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);
+            // Funded/profile plans are inert until their native commit; that owner
+            // records their laboratory result only after the original payment succeeds.
+            if(changed&&!funded&&!NativeCastCommits.pendingProfile(caster,ability.id()).getAsBoolean())
+                com.huntersandgates.citylife.TrainingService.executed(caster,ability);
             return changed;
         }finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
     }
@@ -182,6 +187,7 @@ public final class PowerEngine {
     public static boolean replay(LivingEntity caster,PowerCatalog.Ability source){
         var parent=CURRENT.get();
         if(caster==null||source==null||parent==null||parent.actor!=caster
+                ||!com.huntersandgates.citylife.TrainingService.permits(caster,source)
                 ||!com.huntersandgates.tournament.TournamentSuppression.allowsAbility(caster,source)
                 ||parent.definition.steps().stream().noneMatch(step->step.type()==PowerCatalog.Operator.COPY&&step.text("mode","").equals("replay"))
                 ||PowerCatalog.get().abilities().get(source.id())!=source||!borrowAllowed(caster,source.id())

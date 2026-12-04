@@ -1,0 +1,117 @@
+{
+  "kind": "derived_original_modern_native_failure_review",
+  "reconstruction": "Derived after the executor reset from freshly downloaded, hash/size/CRC-verified original artifact bytes.",
+  "artifact_id": 15777519475,
+  "artifact_bytes": 31801,
+  "artifact_sha256": "33cb9f25fb98ad23a6d3f9a259a8014f7fbafa7b173135e39311fb0516fe37ba",
+  "archive_members_crc_verified": 6,
+  "retained_members": [
+    {
+      "archive_member": "full-coarse-survey-cost.json",
+      "bundle_path": "originals/full-coarse-survey-cost.json",
+      "original_bytes": 1069,
+      "original_sha256": "54dd685b7e7953af3091829915ab9c9e10b6a6662ed3471896cc5dbada51d86b"
+    },
+    {
+      "archive_member": "full-native.xml",
+      "bundle_path": "originals/full-native.xml",
+      "original_bytes": 133435,
+      "original_sha256": "867cbb1a9c25c6b679da939f96cdd7b1f5703950c24de562ce6ad472e83226f6"
+    },
+    {
+      "archive_member": "full-terrain-cost.json",
+      "bundle_path": "originals/full-terrain-cost.json",
+      "original_bytes": 301,
+      "original_sha256": "a3f9af82c43cf95198f74a08cde7ef5e26f3d5db8803b469fcff9ee8ae25d759"
+    },
+    {
+      "archive_member": "full-weapon-funds-observations.log",
+      "bundle_path": "originals/full-weapon-funds-observations.log.txt",
+      "original_bytes": 65112,
+      "original_sha256": "ef40ea3ecc57f4a7d0daf9caf4c6e274a546aff1f55c3da3ff374fcc04a419bf"
+    },
+    {
+      "archive_member": "source.json",
+      "bundle_path": "originals/source.json",
+      "original_bytes": 167,
+      "original_sha256": "157ec6417ca24d2ba60ebcc4e7041bb4d575bbfe27e3502267fd2dd26bd0ee61"
+    },
+    {
+      "archive_member": "weapon-funds-retention.json",
+      "bundle_path": "originals/weapon-funds-retention.json",
+      "original_bytes": 1305,
+      "original_sha256": "2e9612eeb3b20823a09b1ca742b001046e241dcdcba86993a16c232c2924a61f"
+    }
+  ],
+  "full_native": {
+    "cases": 1111,
+    "distinct_classname_name_pairs": 1102,
+    "unique_case_identities": false,
+    "repeated_classname_name_pairs": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "allsixstagesareearnedthroughauthorednativeoutcomes",
+        "rows": 8
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+        "rows": 3
+      }
+    ],
+    "failure": 2,
+    "error": 0,
+    "skipped": 0,
+    "passed": 1109,
+    "rejected_cases": [
+      {
+        "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+        "classname": "huntersgates:empty",
+        "time": "0.587",
+        "message": "(-13680985, -60, 5040074) Native landmark must eventually finish, rather than being deferred forever",
+        "kind": "failure"
+      },
+      {
+        "name": "huntersgates:family_npc_gate_of_babylon",
+        "classname": "huntersgates:formation_arena",
+        "time": "0.735",
+        "message": "(-13680935, -60, 5040196) The real projected trajectories cause confirmed native target damage",
+        "kind": "failure"
+      }
+    ]
+  },
+  "later_gates": "City-only isolation, Society-absence and full-runtime restoration did not run after the failed full native step.",
+  "funds_observations": {
+    "original_rows": 21,
+    "claim_ok": true,
+    "seller_native_gold": "20.0",
+    "canonical_hunter_gold": 980,
+    "scope": "Original native funds case and bounded read-only observations passed on this exact source; this does not qualify the failed full suite."
+  },
+  "landmark": {
+    "fixture_blob": "fdce6f44500ec32da8cfb68e22d3b3c7b3e549a6",
+    "test_ticks": 2400,
+    "observation_limit": 2300,
+    "sequence_ticks": 2301,
+    "failure": "No observed native build before the original observation limit.",
+    "scope": "Canonical run has no native pending/ticket/25-holder snapshot. The cause is unproved; the XML duration is not a tick-pacing measurement."
+  },
+  "babylon": {
+    "probe_blob": "8ad75345ce54c9c9ff9f104c939edaa324ba007b",
+    "controller_blob": "066efb7fea4bec3b2453092b32650df9a9014fff",
+    "family_fixture_blob": "f15d0baf2c1ece4ab4f1b32dd430d4a9d55f5629",
+    "managed_fixture_blob": "465f4c063799875fd1fed841fbfe9e1905b27ad6",
+    "same_as_main_afc": true,
+    "observation_ticks": 85,
+    "failure": "TreasuryNativeProbe requires both real controller hits and actual target health decrease; the original XML does not identify which predicate or ability failed.",
+    "scope": "The same source passes the NPC Babylon case in the core profile and the player Babylon case in the modern profile. No runtime cause is inferred."
+  },
+  "full_job_log": {
+    "available": false,
+    "reason": "The dedicated GitHub full-job-log tool returned Transport closed; no unchanged retry was made."
+  },
+  "limitations": [
+    "No production fix, deadline change or timing cause is established.",
+    "This artifact contains no native absence or runtime-isolation success proof."
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "type": "automobility:basic",
+  "material": "translucent",
+  "model_layer": "huntersgates:automobile/frame/city_taxi/main"
+}

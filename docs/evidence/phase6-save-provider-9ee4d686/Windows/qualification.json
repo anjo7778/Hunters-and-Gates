@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "scope": "real_host_save_provider_unit_diagnostic",
+  "release_acceptance": false,
+  "requested_source": "9ee4d68665de504f12877f465778bc0db249f129",
+  "required_provider": "Windows",
+  "python_platform": "win32",
+  "status": "pass",
+  "source_commit": "9ee4d68665de504f12877f465778bc0db249f129",
+  "source_tree": "ef4c16a07378df36521db1e971945d6a8df14f30",
+  "units": {
+    "status": "pass",
+    "expected": 9,
+    "passed": 9,
+    "provider": {
+      "os_name": "Windows Server 2025",
+      "java_specification": "21",
+      "java_version": "21.0.13.1",
+      "provider": "sun.nio.fs.WindowsFileSystemProvider",
+      "file_store_type": "NTFS",
+      "windows_lock_outcome": "denied_then_recovered",
+      "original_bytes_preserved": true
+    },
+    "report_sha256": {
+      "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": "6242af40b9e40fb348ee695a3724175539431cb14b36d857c92854664a2cfafd",
+      "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": "57c333fd4f94ded705af2c2fcbdf5f3cfb681ef0ab83112fbd03af2697d22660",
+      "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": "0663af4d376dce1701b8a36830cac725f732884ca721b7a33c4e80fff56846f9"
+    }
+  },
+  "source_sha256": {
+    "addon/src/main/java/com/huntersandgates/society/AtomicSocietySave.java": "d21649bc8ee32f5f9468c89e6426727ebd9667bc45d78cb93b09f923f908316e",
+    "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpoint.java": "015e518ace707b49f9f052b4a84dce20a668b4f3abafb73f4e3219bc94a1183c",
+    "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveTest.java": "437ee354013061791dbc7ba3a982347a025bfd47c0cbf61d3bba570167496b61",
+    "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveProviderTest.java": "cd48a828b8cdfc27faecd541ffcf27645443b755cef9c1ab9d0f6137f86f161a",
+    "addon/src/test/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpointTest.java": "71c82053dc5acb0da776b175ddb0633835b9adac626c09fcf4d03066722c4663",
+    "tools/verify_phase6_workshop_windows.py": "1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52",
+    "tools/verify_phase6_save_provider_diagnostic.py": "e1e5d265d764651306bbd9e8bbc68ec7a90c71b018aaf517e73b1d7e284f285d",
+    ".github/workflows/phase6-save-provider-diagnostic.yml": "1359ec105bcfbdb072b9ac9a1d6e1efa2b6dc2d6b22979b9257e546e2e3d39ff"
+  },
+  "compiled_sha256": {
+    "addon/build/classes/java/main/com/huntersandgates/society/AtomicSocietySave.class": "c907f355e01b6f675ddf3c11ebbdaaf938c2fd27553e6b02def991b4e1242dd6",
+    "addon/build/classes/java/main/com/huntersandgates/society/commerce/WorkshopSaveCheckpoint.class": "3eeaa51d3a7001308caf5a2dbcedda98b9e2d2a38451768e54fbd786a7e46bd1",
+    "addon/build/classes/java/test/com/huntersandgates/society/AtomicSocietySaveTest.class": "87564e7790450d1bfdc227c651ebbb9d3f510fe396037c754c1f5b43bc6add2e",
+    "addon/build/classes/java/test/com/huntersandgates/society/AtomicSocietySaveProviderTest.class": "3be161198ccdb6f40b896b79cbad077334051746a2a143b184e1555dfb9e77fb",
+    "addon/build/classes/java/test/com/huntersandgates/society/AtomicSocietySaveProviderTest$RestartWorker.class": "e84fafac5dd57f8703d027ebc960be8268aa2a2863414ddb798f55387d5ce092",
+    "addon/build/classes/java/test/com/huntersandgates/society/commerce/WorkshopSaveCheckpointTest.class": "841aa7dd6e81e281abd85ace58e01599d08d23c2af63a7dd69c26499a5310eb4"
+  }
+}

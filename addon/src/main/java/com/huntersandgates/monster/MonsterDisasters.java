@@ -88,6 +88,8 @@ public final class MonsterDisasters {
         public boolean nativeResolved() { return nativeResolved; }
         public boolean detected() { return detectedDay >= 0; }
         public int confirmedLosses() { return losses.size(); }
+        /** Exact committed casualty receipt; never inferred from disappearance. */
+        public boolean hasConfirmedLoss(UUID creature) { return losses.containsKey(creature); }
         public List<Member> members() { return List.copyOf(members.values()); }
         public List<UUID> responders() { return List.copyOf(responders); }
         public List<Event> events() { return List.copyOf(events); }

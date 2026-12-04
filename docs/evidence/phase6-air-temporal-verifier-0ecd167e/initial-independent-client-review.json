@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "independent_static_and_focused_python_review",
+  "reviewer": "merge_client_acceptance",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "outcome": "no_material_blocker_in_exact_reviewed_delta",
+  "patch_sha256": "e61b74a759e288373e1d959be08bedd5a9e2f413f80f0439a30daaa1decd7a4f",
+  "files": [
+    {
+      "path": "tools/verify_air_timetable.py",
+      "bytes": 14299,
+      "sha256": "6b3b3295a9a5b2af20f47e186c1a62802265bb309f308c273b1b7fc35ffce7da",
+      "git_blob": "40fb6021ba433f97c29dd382cd51f7abc89f46cd"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 39452,
+      "sha256": "c27c2a600db304f1426041811b3ee6109291be79567c698849ff5e0f22d34c72",
+      "git_blob": "b0c100119629294df998f1622b1f3f3e5fcba348"
+    },
+    {
+      "path": "tests/test_air_timetable.py",
+      "bytes": 10285,
+      "sha256": "97c35094c8486b86d428ed3f1d2c8f75e88aa72b15ed89e148485257fcd2d328",
+      "git_blob": "4ef63ac239daa2c44f10196c8b5937ab6802e3b4"
+    },
+    {
+      "path": "tests/test_modern_journeys.py",
+      "bytes": 37289,
+      "sha256": "b00c5d624976cc571823690bc84317fc1753454a0cf810e4f908c291e08d3374",
+      "git_blob": "5da49bcedd7bdb78397df3d8eba7ab7de469af87"
+    }
+  ],
+  "unchanged_foundation_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+  "independent_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3; unittest loads test_air_timetable and test_modern_journeys from tests/",
+    "tests": 45,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "elapsed_seconds": 0.248,
+    "exit_code": 0
+  },
+  "checks": [
+    "All four candidate files match the supplied source manifest and the final patch hash. Only two Python verifier files and two focused test files change; runtime/fixture/workflow files remain unchanged.",
+    "AIR boarding remains bound to the validated contemporaneous final native fleet, original siding, model, paid route/platform and final native riding observation. No fleet is synthesized solely from the leg identity.",
+    "Both public flight and charter now require the original bounded terminal observation: exact owner/ticket/journey/leg/native ID and arrival tick, actual ARRIVED ticket, independently present live body, complete unique sorted native fleet and matching selected state.",
+    "The live arrival body must use the boarding siding and paid destination/current route, remain on route, be stopped and have positive native door opening. This matches the native threshold rather than inventing exact full door opening.",
+    "Selected native head and door values are independently typed before equality with the fleet row, preventing Python boolean/numeric equality from satisfying numeric proof.",
+    "Native riding is required to be a boolean without an imposed value at the terminal server tick. Actual subsequent client exit and server alighting are retained, with the original platform distance <9 squared and source-grounded server timing.",
+    "Original AIR schedules, max-two pools, immutable route/model definitions, 45-minute boarding cap, 240-second unchanged-clock guard, 50ms native clock relation and original charter offer-before-purchase history remain.",
+    "Rail/metro historical saved-fleet membership remains. The complete save-time fleet and exact reopened-fleet equality remain byte-unchanged in the foundation verifier.",
+    "Original unique fares/tickets, reverse endpoints, 2..258 movement samples, native identity/no-jump/altitude/country checks, arrived tickets, private paid ownership/fuel/control and exact native reopen checks remain mandatory.",
+    "Positive tests cover a valid AIR body absent from a later checkpoint and a body joining after wait entry; refusal controls cover absent/borrowed live body, mismatched boarding model/siding, copied ticket/owner/time, incomplete fleet/tail, wrong alighting and changed saved-to-reopened fleet."
+  ],
+  "producer_bindings": {
+    "executed_original_commit": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+    "transit_fixture_blob": "e22f5efd36d3974829f0cb6324a3c961f40bff4d",
+    "world_fixture_blob": "e91d25c24029fc5c7a2853e721e4ed93bdea73e8",
+    "observation_retained_limit": 32,
+    "observation_interval_millis": 10000,
+    "arrival_fleet_snapshot_limit": 32,
+    "original_public_arrival_tick": 45720,
+    "original_public_client_exit_tick": 45721,
+    "original_public_server_alighting_tick": 45724,
+    "original_public_trip_finish_tick": 45750
+  },
+  "limitations": [
+    "The original hosted full gate and unchanged original CLI failed at line347; this review does not rewrite either verdict.",
+    "Any corrected-verifier replay of that original artifact is retrospective and distinct from acceptance of a new combined source.",
+    "No removal callback was recorded. The original public aircraft is observed live at arrival and absent in later pre-save fleet observations; this review does not claim to have observed native retirement directly.",
+    "The terminal evidence requires a complete fleet snapshot of at most32; truncated or missing native proof fails rather than being inferred.",
+    "This candidate review ran the focused Python controls only. The earlier unchanged-original full CLI replay is preserved separately; no corrected-candidate full replay, JVM, source/index/ref mutation, timing override or native state mutation was performed by this reviewer."
+  ]
+}

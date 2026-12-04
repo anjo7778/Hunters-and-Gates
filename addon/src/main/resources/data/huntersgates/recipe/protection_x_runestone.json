@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "huntersgates:resonance_crystal"
+    },
+    {
+      "item": "huntersgates:mana_crystal_x"
+    },
+    {
+      "item": "huntersgates:mithril_ingot"
+    }
+  ],
+  "result": {
+    "id": "huntersgates:protection_x_runestone",
+    "count": 1
+  }
+}

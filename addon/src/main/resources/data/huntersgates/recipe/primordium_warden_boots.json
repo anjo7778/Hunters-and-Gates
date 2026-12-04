@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "M M",
+    "MCM"
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:primordium_ingot"
+    },
+    "C": {
+      "item": "huntersgates:mana_crystal_x"
+    }
+  },
+  "result": {
+    "id": "huntersgates:primordium_warden_boots",
+    "count": 1
+  }
+}

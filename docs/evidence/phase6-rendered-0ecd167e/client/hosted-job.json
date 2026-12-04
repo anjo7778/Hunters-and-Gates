@@ -1,0 +1,232 @@
+{
+  "kind": "decoded_original_github_job_record",
+  "run_id": 47210930214,
+  "job": {
+    "id": 144627804574,
+    "run_id": 47210930214,
+    "workflow_name": "Hunter powers addon",
+    "head_branch": "integration/phase6-final-acceptance-20261203",
+    "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47210930214",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWB8r6M8AAAAhrH0png",
+    "head_sha": "0ca29a8f901945f7ba469fc7372ccdae5398b4ac",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/144627804574",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47210930214/job/144627804574",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-03T21:50:20Z",
+    "started_at": "2026-12-03T21:50:22Z",
+    "completed_at": "2026-12-03T22:09:32Z",
+    "name": "client-smoke / rendered-client",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-03T21:50:23Z",
+        "completed_at": "2026-12-03T21:50:25Z"
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-03T21:50:25Z",
+        "completed_at": "2026-12-03T21:50:31Z"
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-03T21:50:31Z",
+        "completed_at": "2026-12-03T21:50:31Z"
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-03T21:50:31Z",
+        "completed_at": "2026-12-03T21:50:31Z"
+      },
+      {
+        "name": "Install virtual display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-03T21:50:31Z",
+        "completed_at": "2026-12-03T21:50:42Z"
+      },
+      {
+        "name": "Prepare verified complete client pack",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-03T21:50:42Z",
+        "completed_at": "2026-12-03T21:50:51Z"
+      },
+      {
+        "name": "Assemble source-only family PR contributions",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7,
+        "started_at": "2026-12-03T21:50:51Z",
+        "completed_at": "2026-12-03T21:50:51Z"
+      },
+      {
+        "name": "Require current family sources and provider indexes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-03T21:50:51Z",
+        "completed_at": "2026-12-03T21:50:51Z"
+      },
+      {
+        "name": "Inspect exact pinned SLS artwork resolver",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-03T21:50:51Z",
+        "completed_at": "2026-12-03T21:50:54Z"
+      },
+      {
+        "name": "Exercise rendered client and real native skill connection",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-03T21:50:54Z",
+        "completed_at": "2026-12-03T22:09:11Z"
+      },
+      {
+        "name": "Require current successful client evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-03T22:09:11Z",
+        "completed_at": "2026-12-03T22:09:11Z"
+      },
+      {
+        "name": "Assemble indexed optional visual ZIP collection",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-03T22:09:11Z",
+        "completed_at": "2026-12-03T22:09:11Z"
+      },
+      {
+        "name": "Upload indexed optional visual ZIP collection",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-03T22:09:11Z",
+        "completed_at": "2026-12-03T22:09:13Z"
+      },
+      {
+        "name": "Upload verified optional SLR compatibility artwork",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-03T22:09:13Z",
+        "completed_at": "2026-12-03T22:09:14Z"
+      },
+      {
+        "name": "Upload verified optional Forgeworks materials",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-03T22:09:14Z",
+        "completed_at": "2026-12-03T22:09:16Z"
+      },
+      {
+        "name": "Upload verified optional combat skill artwork",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-03T22:09:16Z",
+        "completed_at": "2026-12-03T22:09:18Z"
+      },
+      {
+        "name": "Upload verified optional Hunter Society materials",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-03T22:09:18Z",
+        "completed_at": "2026-12-03T22:09:19Z"
+      },
+      {
+        "name": "Require current weighted body geometry and appearance evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-03T22:09:19Z",
+        "completed_at": "2026-12-03T22:09:23Z"
+      },
+      {
+        "name": "Require current Phase 3.17 history gameplay and archive evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-03T22:09:23Z",
+        "completed_at": "2026-12-03T22:09:23Z"
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-03T22:09:23Z",
+        "completed_at": "2026-12-03T22:09:24Z"
+      },
+      {
+        "name": "Upload bounded client evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-03T22:09:24Z",
+        "completed_at": "2026-12-03T22:09:29Z"
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 40,
+        "started_at": "2026-12-03T22:09:29Z",
+        "completed_at": "2026-12-03T22:09:29Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 41,
+        "started_at": "2026-12-03T22:09:29Z",
+        "completed_at": "2026-12-03T22:09:29Z"
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 42,
+        "started_at": "2026-12-03T22:09:29Z",
+        "completed_at": "2026-12-03T22:09:29Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 43,
+        "started_at": "2026-12-03T22:09:29Z",
+        "completed_at": "2026-12-03T22:09:29Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/144627804574",
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "runner_id": 1000007485,
+    "runner_name": "GitHub Actions 1000007485",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  }
+}

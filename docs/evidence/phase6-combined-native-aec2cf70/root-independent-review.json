@@ -1,0 +1,35 @@
+{
+  "scope": "Independent root check of original aec2 combined native failure; no acceptance promotion",
+  "source": "aec2cf708859576dfc4e46733d5f4bac5488fa8b",
+  "tree": "b8370ac1931451d74db3e4329c71359e284e382f",
+  "parent": "7d2602b8eb7800b7226f89d3e9e0d9c203000618",
+  "run": 47191698485,
+  "job": 144558654587,
+  "artifact": 15767579477,
+  "artifact_bytes": 23945,
+  "artifact_sha256": "22d4b891bc1a6f1c2bb06f5f2fc4f413be608f3ebcf7b1a6e5e2bde86dc0b041",
+  "archive_members": 6,
+  "all_crc_and_extracted_bytes_verified": true,
+  "native_cases": 846,
+  "unique_cases": 846,
+  "failed_cases": 1,
+  "errors": 0,
+  "skips": 0,
+  "sole_failure": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+  "failure_xml_seconds": "0.391",
+  "sanctuary_cases_passed": [
+    "sanctuarydimensiondefinitionplotidentityandreturncheckpointarebounded",
+    "actualnativesanctuaryentryprotectsresidenceandreturnstooriginallocation"
+  ],
+  "tanker_mace_case_passed": true,
+  "funds_original_line_count": 21,
+  "all_original_funds_json_payloads_present_in_original_hosted_log": true,
+  "final_claim_ok": true,
+  "seller_native_gold": 20,
+  "canonical_and_fixture_profile_gold": 980,
+  "later_isolation_and_absence_steps": "skipped after original required failure",
+  "limits": [
+    "No original intermediate native landmark readiness or held-future snapshot exists; cause is not determined by XML elapsed time.",
+    "A source-specific component result does not qualify final combined native or release gates."
+  ]
+}

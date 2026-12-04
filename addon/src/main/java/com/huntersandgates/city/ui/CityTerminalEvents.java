@@ -1,0 +1,22 @@
+package com.huntersandgates.city.ui;
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernWorldServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+@EventBusSubscriber(modid=HuntersGates.ID)
+public final class CityTerminalEvents {
+    private CityTerminalEvents(){}
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void interact(PlayerInteractEvent.RightClickBlock event){
+        if(!(event.getEntity() instanceof ServerPlayer player)||!ModernWorldServer.enabled(player.serverLevel())||!event.getLevel().getBlockState(event.getPos()).is(Blocks.LECTERN))return;
+        var facility=InfrastructureServer.planFor(player.serverLevel()).flatMap(p->p.at(event.getPos().getX(),event.getPos().getY(),event.getPos().getZ())).orElse(null);
+        if(facility==null||!facility.terminal().equals(event.getPos()))return;
+        event.setCanceled(true);event.setCancellationResult(InteractionResult.SUCCESS);CityTerminalNetwork.open(player,facility.id());
+    }
+}

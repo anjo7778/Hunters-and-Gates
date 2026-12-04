@@ -6,6 +6,8 @@
   "client": [
     "CreateWorldScreenMixin",
     "NativeHubThemeMixin",
+    "MedicalPatientRendererMixin",
+    "MedicalPatientModelMixin",
     "LocalAvatarSkinMixin",
     "EpicBodyContourMixin",
     "EpicAppearanceModelMixin",

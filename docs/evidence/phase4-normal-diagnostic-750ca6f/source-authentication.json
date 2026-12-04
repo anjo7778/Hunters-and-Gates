@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source_commit": "750ca6faee56216090312724d22fda3fa6667682",
+  "source_tree": "66db4e2d44a3a2f395879273e82070a7569ee4cf",
+  "source_parent": "4a43b13adf19fdc373059fe4ef432bd16c6e57f9",
+  "run_id": 46921282208,
+  "job_id": 143603119359,
+  "changed_paths_from_checkpoint": [
+    ".github/workflows/phase4-normal-diagnostic.yml"
+  ],
+  "canonical_rendered_journey_job_byte_identical": true,
+  "job_body_sha256": "2d3b881fbe2d59c3a8795559ec0786d8db1159e9a1563c73c6e1c44801853207",
+  "job_timeout_minutes": 60,
+  "client_timeout_minutes": 48,
+  "world_seed": 24,
+  "countries": 2,
+  "country_size": 1024,
+  "regionals": 1,
+  "scope": "Diagnostic only; source predates subsequent pure/native test additions and diagnostic no-load correction. Preserve original completion or failure; never grants final-source acceptance."
+}

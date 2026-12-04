@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "huntersgates:argentite_ore",
+    "huntersgates:mithril_ore",
+    "huntersgates:adamantite_ore",
+    "huntersgates:orichalcum_ore",
+    "huntersgates:aetherium_ore",
+    "huntersgates:abyssium_ore",
+    "huntersgates:astralite_ore",
+    "huntersgates:voidsteel_ore",
+    "huntersgates:primordium_ore"
+  ]
+}

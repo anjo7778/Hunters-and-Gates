@@ -188,6 +188,13 @@ public final class DestructionService {
     }
     private static boolean liveActor(ServerLevel level,LivingEntity actor){return authority(level,actor)&&actor.isAlive();}
     public static boolean loaded(ServerLevel level,BlockPos pos){return DestructionCityBridge.loaded(level,pos);}
+    /** Read-only exclusion for the older explosion journal; unknown ownership cannot be reassigned. */
+    public static boolean excludesLegacyRepair(ServerLevel level,BlockPos pos) {
+        if(!loaded(level,pos)||level.getServer().overworld()==null)return true;
+        var saved=DATA.get(level.getServer());
+        return saved==null||!saved.healthy(level.getServer().overworld().getSeed())
+                ||saved.ledger().activeEntry(key(level,pos)).isPresent();
+    }
     /** No data initialization during terrain generation; observe actual changes to already tracked cells. */
     public static void externalMutation(ServerLevel level,BlockPos pos) {
         if(!level.getServer().isSameThread()||level.getServer().overworld()==null)return;
@@ -205,18 +212,15 @@ public final class DestructionService {
     }
     private static int crackId(BlockPos pos){return -1-Math.floorMod(Long.hashCode(pos.asLong()),Integer.MAX_VALUE-1);}
     private static boolean protectedArea(DestructionSavedData saved,ServerLevel level,BlockPos pos) {
-        if(!loaded(level,pos)||TournamentService.protectedBlock(level,pos))return true;
+        if(!loaded(level,pos)||TournamentService.protectedBlock(level,pos)||DestructionCityBridge.trainingProtected(level,pos))return true;
         String dimension=level.dimension().location().toString();
         return saved.zones().stream().anyMatch(zone->zone.contains(dimension,pos));
     }
     private static boolean protectedPosition(DestructionSavedData saved,ServerLevel level,BlockPos pos) {
         if(protectedArea(saved,level,pos))return true;
-        if(!saved.ledger().policy().playerProperty()) {
-            var property=DestructionCityBridge.propertyAt(level,pos);
-            if(property.kind()==DestructionCityBridge.PropertyKind.PRIVATE)return true;
-            if(DestructionCityBridge.available()&&property.kind()==DestructionCityBridge.PropertyKind.UNAVAILABLE)return true;
-        }
-        return false;
+        var property=DestructionCityBridge.propertyAt(level,pos);
+        return property.kind()==DestructionCityBridge.PropertyKind.UNAVAILABLE
+                ||!saved.ledger().policy().playerProperty()&&property.kind()==DestructionCityBridge.PropertyKind.PRIVATE;
     }
     private static boolean eligibleBlock(ServerLevel level,BlockPos pos,BlockState state,DestructionProfile profile,DestructionPolicy policy) {
         if(state.isAir()||state.hasBlockEntity()||level.getBlockEntity(pos)!=null||!state.getFluidState().isEmpty()
@@ -371,14 +375,13 @@ public final class DestructionService {
         long before=saved.ledger().changes();repair(server,saved,session);if(saved.ledger().changes()!=before)saved.setDirty();
     }
     private static boolean legacyClear(ServerLevel level,BlockPos pos) {
-        return !DestructionCityBridge.available()
-                ||DestructionCityBridge.legacyRepairOwnership(level,pos)==DestructionCityBridge.LegacyOwnership.ABSENT;
+        return DestructionCityBridge.legacyRepairOwnership(level,pos)==DestructionCityBridge.LegacyOwnership.ABSENT;
     }
     private static boolean payerAllowed(ServerLevel level,BlockPos pos,ServerPlayer payer,DestructionCityBridge.PropertyInfo property) {
-        if(DestructionCityBridge.available()&&property.kind()==DestructionCityBridge.PropertyKind.UNAVAILABLE)return false;
+        if(property.kind()==DestructionCityBridge.PropertyKind.UNAVAILABLE)return false;
         if(property.kind()==DestructionCityBridge.PropertyKind.PRIVATE
                 &&(payer==null||!payer.getUUID().equals(property.ownerId())&&!canEdit(payer)))return false;
-        return payer==null||level.mayInteract(payer,pos);
+        return payer==null||level.mayInteract(payer,pos)&&DestructionCityBridge.mayAlter(payer,pos);
     }
     private static boolean restorationAllowed(DestructionSavedData saved,ServerLevel level,BlockPos pos,ServerPlayer payer) {
         return !protectedArea(saved,level,pos)&&legacyClear(level,pos)

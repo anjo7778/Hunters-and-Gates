@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "scope": "Completed exact-source hosted Windows native checkpoint/provider/restart qualification",
+  "status": "pass",
+  "release_acceptance": false,
+  "source_commit": "d2f3155f9788fe245b84a0679cbe8a2825f9f8dd",
+  "source_tree": "c42cc03ef0a42a38dd9ea24da56cec83dfa7caa2",
+  "pull_request": 183,
+  "run_id": 47072327778,
+  "job_id": 144134838902,
+  "artifact_id": 15702658098,
+  "artifact_sha256": "0fa9ebf97165dd2953d6c1d1ea80b540a3eee15e79971e82df989bfd793f67d6",
+  "units": {
+    "required": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "native": {
+    "required": 51,
+    "passed": 51,
+    "failed": 0,
+    "skipped": 0,
+    "required_methods": [
+      "assignedpubliccityworkshopfurnishesrealnativepaironlyonce",
+      "autonomouscityworkshopcompletespaidstockthroughrealnativeticks",
+      "autonomousrefiningconsumesoneunitfrommultistackownedlots",
+      "autonomousrefininglocksactualmaterialandfueluntilcompletednativework",
+      "cachednativeworkshophandlersobeysavedstockreservation",
+      "depositreceiptssurvivecompressedsaveanddenyduplicateclaims",
+      "exactconfirmedorecellspersistwithoutgrantinglegacyorreplay",
+      "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+      "expandedbattleaxeskeepnativedivisioncapsandresources",
+      "expandedbluntweaponskeepnativedivisioncapsandresources",
+      "expandedkatanaskeepnativedivisioncapsandresources",
+      "expandedmeleerejectsunreviewedenhancementsandspecialfamilies",
+      "expandedpolearmskeepnativedivisioncapsandresources",
+      "explicitnativelevelcapssurvivecompressedsaveandreload",
+      "invalidatednativeentrytokencannotretainprepareddungeonstate",
+      "nativeanvilmanufacturesprimordiumgreatblade",
+      "nativeanvilmanufacturesregenerationring",
+      "nativeanvilmanufacturesuniqueaegisprecursor",
+      "nativeanvilmanufacturesvoidsteelsaber",
+      "nativedonoranvilassemblescrystalalloysword",
+      "nativedonoranvilassemblespackedcrystalalloybow",
+      "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+      "nativefighterusespaidwornhighkatanawithoutrankgrant",
+      "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+      "nativefighterusespaidwornkatanathroughnativemelee",
+      "nativefighterusespaidwornmacethroughnativemelee",
+      "nativefighterusespaidwornpolearmthroughnativemelee",
+      "nativefighterusespaidwornwarhammerwithoutrankgrant",
+      "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+      "nativepreparedgateentrysurvivesactualoverworldbiomepoll",
+      "nativepylonpowersrealtimedforgealloying",
+      "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+      "nativetankerusespaidwornhighkatanawithoutrankgrant",
+      "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+      "nativetankerusespaidwornkatanathroughnativemelee",
+      "nativetankerusespaidwornmacethroughnativemelee",
+      "nativetankerusespaidwornpolearmthroughnativemelee",
+      "nativetankerusespaidwornwarhammerwithoutrankgrant",
+      "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+      "nativetwoslotanvilproducesswordandinfusedarmor",
+      "nativeworkshopcheckpointcollectsandreopensrealstation",
+      "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+      "nativeworkshopisolationrejectssharedpylonnetwork",
+      "newnativeworldrulesdefaulttounlimitedplayerlevels",
+      "npcnavigationjumpusesoriginalaccessoryandnativevelocity",
+      "npcnightvisionpaysonlyforactualdarkapproachingnativethreat",
+      "npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline",
+      "npcsoulanchorpaysforonenativefatalhitward",
+      "paidexpandedmeleeownershippreservesunsupportednativeloadouts",
+      "paidexpandedmeleereinforcementretainscapsandexactcosts",
+      "worlduniqueaegishasoneidentityandguardedpaidtokentransitions"
+    ]
+  },
+  "provider": {
+    "os_name": "Windows Server 2025",
+    "java_specification": "21",
+    "java_version": "21.0.13.1",
+    "provider": "sun.nio.fs.WindowsFileSystemProvider",
+    "file_store_type": "NTFS",
+    "windows_lock_outcome": "denied_then_recovered",
+    "original_bytes_preserved": true
+  },
+  "independent_validation": {
+    "strict_unit_xml": true,
+    "strict_native_xml": true,
+    "exact_commit_required_methods": true,
+    "report_hashes": true,
+    "artifact_hash": true
+  },
+  "restart": {
+    "child_modes": [
+      "fail_then_halt",
+      "read_then_retry"
+    ],
+    "canonical_path_utf8_base64": "QzpcVXNlcnNccnVubmVyYWRtaW5cQXBwRGF0YVxMb2NhbFxUZW1wXGp1bml0LTQyNTIyNjQ4MzcxNzA1NDU0MjRcd29ybGQtc2F2ZS3kuJbnlYwtw6Vcc29jaWV0eS5kYXQ=",
+    "same_original_path": true,
+    "real_unicode_parent": "world-save-\u4e16\u754c-\u00e5",
+    "native_file_name": "society.dat",
+    "required_failed_child_exit": 73,
+    "required_retry_child_exit": 0
+  },
+  "source_sha256": {
+    "addon/src/main/java/com/huntersandgates/society/AtomicSocietySave.java": "d21649bc8ee32f5f9468c89e6426727ebd9667bc45d78cb93b09f923f908316e",
+    "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveProviderTest.java": "141d9cac2f12ff18f1c441a6735fded5bbbccf2f57ae24aa3df634d19f5e1fa3",
+    "addon/src/test/java/com/huntersandgates/society/AtomicSocietySaveTest.java": "437ee354013061791dbc7ba3a982347a025bfd47c0cbf61d3bba570167496b61",
+    "addon/src/main/java/com/huntersandgates/society/mixin/AtomicSocietyFileSaveMixin.java": "43c5d17b7ce1771972e8d101f4ea7b12e71fac9f1b8786bdb85cda6ca8228e1d",
+    "tools/verify_phase6_workshop_windows.py": "99c3bec2b9ab2f0c0ae20184b1cdd698dacbdbe650a33842ff680abda4f6329c",
+    "tools/verify_phase6_workshop_preflight.py": "a9bdf9b2655f13403096ede1d0fc148875117d84b4c2f8a7018655e2f70539e7",
+    ".github/workflows/phase6-workshop-preflight.yml": "b4aef996d1d043ddd7dacb60c88b75accc64d54112404bb85c5434b754479897"
+  },
+  "log_sha256": "f9475ea6d1652a8216206b665f38949f12207d3436477929eb6fcf0f57bfc330",
+  "files": {
+    "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": {
+      "bytes": 1638,
+      "sha256": "1fb358b06f801b7cd0e3b9deb4a02095bc304cb3bcb4f33d16495e85cb297476"
+    },
+    "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": {
+      "bytes": 814,
+      "sha256": "240092db2df782e343cd0a1b22ce702c48dc762821f67d3e75c674eb1e6d8fe5"
+    },
+    "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": {
+      "bytes": 801,
+      "sha256": "a449812e4e5f6ecfe7b97f2e9f98b53c6b596ce5b8c3a586091838c267ad6efa"
+    },
+    "gametest-results.xml": {
+      "bytes": 6040,
+      "sha256": "785b3367fb47f7ef09341d47f399f81a5c22ed282783ecca762870705fad0df8"
+    },
+    "job.log.gz": {
+      "bytes": 35530,
+      "sha256": "86039999f8319ad41c9dea6693a09bf4813b84e98b8ee2960380a533b52795e1"
+    },
+    "original-artifact.zip": {
+      "bytes": 5558,
+      "sha256": "0fa9ebf97165dd2953d6c1d1ea80b540a3eee15e79971e82df989bfd793f67d6"
+    },
+    "qualification.json": {
+      "bytes": 4755,
+      "sha256": "3f3a80115e5704dad98f4e678d8c4ec3fb598650d083f1ccaac2959dbe853c66"
+    }
+  },
+  "limits": [
+    "This receipt binds d2f3155f source only; subsequent paid laboratory research changes require their own checkpoint and execution.",
+    "The restart test covers failed native Society file serialization, abrupt child JVM exit and fresh-process retry; it does not claim atomic cross-file world storage or universal physical power-loss ordering."
+  ]
+}

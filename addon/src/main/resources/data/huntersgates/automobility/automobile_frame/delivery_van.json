@@ -1,0 +1,91 @@
+{
+  "weight": 0.75,
+  "width": 2.25,
+  "hitboxes": [
+    {
+      "origin": [
+        0,
+        1.25,
+        -1.0938
+      ],
+      "width": 2.0,
+      "height": 2.5
+    },
+    {
+      "origin": [
+        0,
+        1.25,
+        0
+      ],
+      "width": 2.0,
+      "height": 2.5
+    },
+    {
+      "origin": [
+        0,
+        1.25,
+        1.0938
+      ],
+      "width": 2.0,
+      "height": 2.5
+    }
+  ],
+  "display": {
+    "texture": "huntersgates:textures/entity/automobile/city_palette.png",
+    "model": "huntersgates:frame/delivery_van",
+    "length_pixels": 67,
+    "driver_seat": [
+      -8,
+      10,
+      14
+    ],
+    "passenger_seats": [
+      [
+        8,
+        10,
+        14
+      ]
+    ],
+    "engine_position": [
+      0,
+      1,
+      -20
+    ],
+    "rear_attachment_offset": 34.5,
+    "front_attachment_offset": 34.5,
+    "wheels": [
+      {
+        "forward": 23,
+        "right": -14,
+        "scale": 1.0,
+        "yaw": 0,
+        "end": "front",
+        "side": "left"
+      },
+      {
+        "forward": 23,
+        "right": 14,
+        "scale": 1.0,
+        "yaw": 180,
+        "end": "front",
+        "side": "right"
+      },
+      {
+        "forward": -23,
+        "right": -14,
+        "scale": 1.0,
+        "yaw": 0,
+        "end": "back",
+        "side": "left"
+      },
+      {
+        "forward": -23,
+        "right": 14,
+        "scale": 1.0,
+        "yaw": 180,
+        "end": "back",
+        "side": "right"
+      }
+    ]
+  }
+}

@@ -92,9 +92,10 @@ and [`DestructionMonsters`](../addon/src/main/java/com/huntersandgates/destructi
 
 ## Protecting property
 
-The private-property switch uses the optional city's actual property records.
+The private-property switch uses the enabled city's actual property records.
 It does not infer ownership from a building's appearance or remember who placed
-every existing block. Main at `d720e76` does not contain that city ownership lane.
+every existing block. The feature branch includes the city services accepted
+into main at `86bfb683`; the initial core was built before that integration.
 
 Use `/hgdestruction protect <radius>` for a player build or another area that
 must be excluded independently of city ownership. This registers a saved square
@@ -105,9 +106,13 @@ restoration inside the zone.
 
 When city ownership services are present, registered private/rented property
 is excluded unless its damage switch is enabled. An unavailable property
-answer from an installed city bridge blocks that work. A city footprint alone
+answer from an installed city bridge blocks that work even when private-property
+damage is enabled. An unused city lane is recognized only from healthy disabled
+or absent generation checkpoints and empty native city records. A city footprint alone
 is not treated as proof of public ownership. Restoration of private property
 additionally requires an eligible owner or administrator as sponsor.
+Sponsorship retains the city's native alteration rules, including restrictions
+on shared public passages inside a purchased building.
 
 ## Damage records and later edits
 
@@ -198,7 +203,8 @@ The two funding paths use existing money:
 Public quotes bind the journal identity, position, facility, property version,
 workshop and fee and are revalidated before payment. Missing city classes,
 incompatible APIs, unavailable property data, no eligible workshop or no money
-leave work pending. Main alone cannot supply the automatic public pathway.
+leave work pending. The automatic public pathway requires enabled city services
+and actual eligible records in the running world.
 The bridge does not create a workshop, worker, wallet, reserve or replacement
 currency to make a repair succeed.
 
@@ -226,17 +232,16 @@ Minecraft's independent player, chunk and saved-data files.
 
 ### Coexistence with the existing city repair owner
 
-The separate city lane already has a reconstruction observer for explosion
+The existing city module has a reconstruction observer for explosion
 blocks. The new core's direct impact writes do not emit that explosion event.
 The bridge refuses automatic public quotes for a cell already owned by a
 legacy repair job, or when legacy ownership cannot be established.
 
-`legacyObservationCandidates` supplies an exclusion contract for a future
-combined city build: filter the old observer's input copy to omit positions
-owned by this journal. It does not alter an explosion's actual affected-block
-list. This helper is not evidence that every city branch has already installed
-that interception. A combined city build still needs to verify one repair
-owner per cell.
+The city explosion observer filters its observation copy through
+`legacyObservationCandidates` to omit positions owned by this journal.
+The exclusion does not alter the explosion's actual affected-block list.
+Existing city jobs retain their repair ownership; the destruction scheduler
+waits for those positions instead of paying a second repair owner.
 
 Funding and clearance contracts:
 [`DestructionFunding`](../addon/src/main/java/com/huntersandgates/destruction/DestructionFunding.java),
@@ -317,9 +322,23 @@ complete every disaster, city-life or recovery feature in Phase 4.17.
 | Insurance and building liability | Define covered property, policies, responsibility, claims and payouts using the existing economy's contracts. Existing death/injury insurance is not repurposed for building damage. |
 | Distant simulation | Integrate bounded offscreen incident and recovery summaries with city lifecycle records. The current core changes only loaded Overworld blocks and does not simulate unloaded structural collapse. |
 | Automatic structural registration | Register supported sections from real generated buildings and ownership records; ordinary buildings are not scanned into a global physics model. |
-| Combined city acceptance | Verify the optional bridge against the integrated city branch, including repair ownership exclusions, real budgets and property changes, without replacing existing service owners. |
+| Combined city acceptance | Verify the bridge on the integrated Phase 6 source, including repair ownership exclusions, real budgets and property changes, without replacing existing service owners. Current native and rendered results are tracked in PR #202. |
 
 ## Verification status
+
+The branch incorporates accepted Phase 6 main commit
+`86bfb6838065cc5703cf5fb989d1bc70b76e7c15`. That integration adds the real city
+services, preserves both world-creation settings handoffs and requires a new
+combined-source validation. Results below describe the earlier isolated core;
+current integration results are tracked in
+[PR #202](https://github.com/anjo7778/Hunters-and-Gates/pull/202).
+
+The merged source's 1,127 production Java files and all five destruction native
+test holders compile against the exact pinned dependencies. Seven new city
+cases cover native ownership, a missing plan, ordinary wilderness, explosion
+observation, real gate clearance, conserved public payment and veto/refund
+recovery. Their native execution requires the integrated CI run; compilation
+alone is not gameplay acceptance.
 
 The runtime and settings implementation was verified at commit
 `722e020c27e4beb580a8fc5ece553c52bc109646` in
@@ -347,11 +366,10 @@ tree matches `722e020c`. Its rendered gameplay suite passed 5,465 checks,
 including the Sans Eye probe that timed out in the push run. Its later optional
 ZIP assembly exposed the starter builder's stale file inventory. The builder
 now explicitly includes the four destruction blockstate/model files and retains
-the exact runtime-copy checks. This packaging correction changes no Java code
-or runtime resources. Consult [PR #202](https://github.com/anjo7778/Hunters-and-Gates/pull/202)
-for the final packaging revision and current workflow status.
+the exact runtime-copy checks. That packaging correction changed no Java code
+or runtime resources. The subsequent Phase 6 integration is a separate source
+change and does not inherit the earlier commit's runtime acceptance.
 
-These results establish the tested core, not combined acceptance of the
-separate city-services branch or a live release. Public workshop integration,
-physical rebuilding crews and the other city follow-ons still require the
-combined acceptance work listed above.
+These results establish the tested initial core. Public workshop integration
+requires the combined-source acceptance, and the other city follow-ons listed
+above remain separate development work. No live release is implied.

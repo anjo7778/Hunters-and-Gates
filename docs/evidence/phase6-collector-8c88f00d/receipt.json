@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "scope": "Original compact JSON payload extracted unchanged from hosted job log; not the artifact pretty-print and not native/provider acceptance.",
+  "source_commit": "8c88f00d04f9e88ea9cd5d9e1e32fcb79eb96120",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47153820244",
+  "job_id": 144422257024,
+  "cases": 18,
+  "passed": 18,
+  "platform": "Linux; all three embedded script bodies exercised here",
+  "artifact": {
+    "id": 15749399608,
+    "bytes": 11360,
+    "sha256": "660726e2cbb18049be2e2bf087bae3bdcd7e7027b08a1a241fbb1183fae8acf2"
+  },
+  "original_logged_payload": {
+    "file": "original-logged-result.json",
+    "bytes": 5185,
+    "sha256": "895251e06a2372105c9777de0b1a0dfa80e2a55c634926ca835fd1ef0c4341e7",
+    "newline_added": false
+  },
+  "native_acceptance": false
+}

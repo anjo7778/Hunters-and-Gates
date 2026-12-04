@@ -1,0 +1,117 @@
+{
+  "format_version": 3,
+  "generation": "preset",
+  "display_name": "Aetherium Infernal Vault",
+  "ranks": [
+    "S"
+  ],
+  "structure": "huntersgates:gates/aetherium_vault",
+  "size": [
+    29,
+    13,
+    27
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "level": 70,
+  "shell": {
+    "enabled": true,
+    "block": "minecraft:bedrock",
+    "thickness": 1,
+    "cover_floor": true,
+    "cover_ceiling": true
+  },
+  "regions": [
+    {
+      "id": "gallery",
+      "type": "room",
+      "min": [
+        1,
+        1,
+        1
+      ],
+      "max": [
+        27,
+        11,
+        25
+      ]
+    }
+  ],
+  "sockets": [],
+  "markers": [
+    {
+      "id": "arrival",
+      "type": "player_start",
+      "position": [
+        14,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "return",
+      "type": "return_portal",
+      "position": [
+        14,
+        1,
+        25
+      ]
+    },
+    {
+      "id": "guard_west",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        10,
+        1,
+        13
+      ]
+    },
+    {
+      "id": "guard_east",
+      "type": "mob_spawn",
+      "group": "guards",
+      "position": [
+        18,
+        1,
+        13
+      ]
+    },
+    {
+      "id": "terminal_guardian",
+      "type": "boss_spawn",
+      "group": "guardian",
+      "position": [
+        14,
+        1,
+        8
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "gallery_defense",
+      "trigger_region": "gallery",
+      "waves": [
+        {
+          "id": "guards",
+          "marker_group": "guards",
+          "pool": "huntersgates:aetherium_vault/knights",
+          "count": 2,
+          "boss": false
+        },
+        {
+          "id": "guardian",
+          "marker_group": "guardian",
+          "pool": "huntersgates:aetherium_vault/guardian",
+          "count": 1,
+          "boss": true,
+          "delay_ticks": 20
+        }
+      ]
+    }
+  ]
+}

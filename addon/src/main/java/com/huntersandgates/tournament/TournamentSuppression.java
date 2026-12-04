@@ -1,6 +1,8 @@
 package com.huntersandgates.tournament;
 
 import com.huntersandgates.platform.HumanPotential.Rank;
+import com.huntersandgates.equipment.GearProfiles;
+import com.huntersandgates.equipment.EquipmentReinforcement;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.tournament.network.TournamentNetwork;
@@ -50,6 +52,29 @@ public final class TournamentSuppression {
             "blast_protection", "fire_protection", "feather_falling", "respiration", "aqua_affinity",
             "depth_strider", "soul_speed", "swift_sneak", "power", "punch", "infinity", "quick_charge",
             "piercing", "multishot", "loyalty", "impaling", "binding_curse", "vanishing_curse");
+    // Exact reviewed ordinary melee and armor items only.
+    // New profiles and active artifacts are not automatically admitted.
+    private static final Set<String> REVIEWED_PHASE6_GEAR = Set.of(
+            "huntersgates:argentite_sword", "huntersgates:argentite_dagger", "huntersgates:mithril_sword",
+            "huntersgates:adamantite_greatsword", "huntersgates:orichalcum_runeblade", "huntersgates:aetherium_blade",
+            "huntersgates:abyssium_reaver", "huntersgates:astralite_edge", "huntersgates:voidsteel_saber",
+            "huntersgates:primordium_greatblade",
+            "huntersgates:argentite_battleaxe", "huntersgates:mithril_waraxe", "huntersgates:adamantite_cleaver",
+            "huntersgates:orichalcum_executioner", "huntersgates:aetherium_battleaxe", "huntersgates:abyssium_waraxe",
+            "huntersgates:astralite_cleaver", "huntersgates:voidsteel_executioner", "huntersgates:primordium_worldsplitter",
+            "huntersgates:argentite_spear", "huntersgates:mithril_lance", "huntersgates:adamantite_halberd",
+            "huntersgates:orichalcum_glaive", "huntersgates:aetherium_spear", "huntersgates:abyssium_lance",
+            "huntersgates:astralite_halberd", "huntersgates:voidsteel_glaive", "huntersgates:primordium_skyspike",
+            "huntersgates:argentite_katana", "huntersgates:mithril_moonblade", "huntersgates:adamantite_crimson_edge",
+            "huntersgates:orichalcum_sunblade", "huntersgates:aetherium_storm_katana", "huntersgates:abyssium_nightfang",
+            "huntersgates:astralite_starcleaver", "huntersgates:voidsteel_eclipse", "huntersgates:primordium_heavens_edge",
+            "huntersgates:argentite_mace", "huntersgates:mithril_warhammer", "huntersgates:adamantite_maul",
+            "huntersgates:orichalcum_sun_mace", "huntersgates:aetherium_thunderhammer", "huntersgates:abyssium_gravity_maul",
+            "huntersgates:astralite_comet_mace", "huntersgates:voidsteel_dreadhammer", "huntersgates:primordium_earthshaker",
+            "huntersgates:runefrost_helmet", "huntersgates:runefrost_chestplate", "huntersgates:runefrost_leggings", "huntersgates:runefrost_boots",
+            "huntersgates:runeblaze_helmet", "huntersgates:runeblaze_chestplate", "huntersgates:runeblaze_leggings", "huntersgates:runeblaze_boots",
+            "huntersgates:adamantite_guardian_helmet", "huntersgates:adamantite_guardian_chestplate", "huntersgates:adamantite_guardian_leggings", "huntersgates:adamantite_guardian_boots",
+            "huntersgates:orichalcum_arcanist_helmet", "huntersgates:orichalcum_arcanist_chestplate", "huntersgates:orichalcum_arcanist_leggings", "huntersgates:orichalcum_arcanist_boots");
     private static final Map<String, Rank> REVIEWED_EQUIPMENT = equipment();
     private static final List<Holder<Attribute>> ATTRIBUTES = List.of(Attributes.MAX_HEALTH, Attributes.ATTACK_DAMAGE,
             Attributes.MOVEMENT_SPEED, Attributes.ARMOR, Attributes.ARMOR_TOUGHNESS, Attributes.ATTACK_SPEED,
@@ -347,12 +372,33 @@ public final class TournamentSuppression {
         if (stack.isEmpty()) return "";
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         Rank needed = REVIEWED_EQUIPMENT.get(key.toString());
-        // A pack can explicitly review more equipment per division. Namespace alone
-        // is never accepted as proof that arbitrary modded gear obeys the rules.
-        for (Rank candidate : Rank.values()) {
-            TagKey<net.minecraft.world.item.Item> tag = TagKey.create(Registries.ITEM,
-                    ResourceLocation.fromNamespaceAndPath("huntersgates", "tournament/" + candidate.name().toLowerCase(Locale.ROOT)));
-            if (stack.is(tag) && (needed == null || candidate.ordinal() < needed.ordinal())) needed = candidate;
+        var profile = GearProfiles.find(stack).orElse(null);
+        if (profile != null || REVIEWED_PHASE6_GEAR.contains(key.toString())) {
+            // Phase 6 grade is a minimum division, not the actor's actual Hunter rank.
+            // Do not let an optional generic item tag lower this reviewed minimum or
+            // admit an active artifact. Native attribute/enchantment checks still apply.
+            if (profile == null || !REVIEWED_PHASE6_GEAR.contains(profile.id()) || !profile.reinforceable())
+                return stack.getHoverName().getString() + " is not reviewed for tournament use.";
+            int evolution = EquipmentReinforcement.evolution(stack);
+            if (EquipmentReinforcement.level(stack) < 0 || evolution < 0)
+                return stack.getHoverName().getString() + " has invalid enhancement data.";
+            if (evolution > 0)
+                return stack.getHoverName().getString() + " is evolved gear pending tournament balance review.";
+            var socket = com.huntersandgates.equipment.EquipmentRunestones.socket(stack);
+            if (!socket.valid() || socket.rune() != null)
+                return stack.getHoverName().getString() + " has unreviewed runestone enhancement.";
+            try { needed = Rank.valueOf(profile.grade()); }
+            catch (IllegalArgumentException invalid) {
+                return stack.getHoverName().getString() + " has no supported tournament division.";
+            }
+        } else {
+            // A pack can explicitly review other equipment per division. Namespace alone
+            // is never accepted as proof that arbitrary modded gear obeys the rules.
+            for (Rank candidate : Rank.values()) {
+                TagKey<net.minecraft.world.item.Item> tag = TagKey.create(Registries.ITEM,
+                        ResourceLocation.fromNamespaceAndPath("huntersgates", "tournament/" + candidate.name().toLowerCase(Locale.ROOT)));
+                if (stack.is(tag) && (needed == null || candidate.ordinal() < needed.ordinal())) needed = candidate;
+            }
         }
         if (needed == null) return stack.getHoverName().getString() + " is not reviewed for tournament use. Equip an approved weapon or armor piece.";
         if (needed.ordinal() > rank.ordinal()) return stack.getHoverName().getString() + " requires the " + needed + " division or higher.";

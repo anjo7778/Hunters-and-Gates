@@ -16,7 +16,9 @@ import java.util.function.BooleanSupplier;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -46,6 +48,8 @@ public final class SansEyeClientProbe {
     private static SansEyeClientProbe instance;
     private final Minecraft mc=Minecraft.getInstance();
     private ClientLevel observedWorld;
+    private ClientPacketListener observedConnection;
+    private IntegratedServer observedServer;
     private int epoch;
     private long wireSequence;
     private Wire wire;
@@ -70,6 +74,9 @@ public final class SansEyeClientProbe {
     private Window window;
     private ServerPlayer savedPlayer;
     private ClientLevel savedWorld;
+    private ClientPacketListener savedConnection;
+    private IntegratedServer savedServer;
+    private int savedEpoch;
     private volatile boolean serverRejoined,restored;
     private volatile String savedSettings="",rejoinedSettings="";
     private final Set<String> captured=new HashSet<>();
@@ -132,8 +139,22 @@ public final class SansEyeClientProbe {
     public static boolean legacyPulseOnlyReady(){return instance!=null&&instance.wire!=null
             &&instance.wire.state().pulses()&&!instance.wire.state().steady();}
     private void world(){
-        if(mc.level==null){if(observedWorld!=null)disconnected=true;return;}
-        if(mc.level!=observedWorld){observedWorld=mc.level;epoch++;wire=null;building=null;lastDraw=null;pass=null;}
+        var connection=mc.getConnection();var server=mc.getSingleplayerServer();
+        if(mc.level==null){
+            if(observedConnection!=null&&observedServer!=null&&connection==null&&server==null)disconnected=true;
+            return;
+        }
+        // Dimension travel creates a ClientLevel within the same actual session.
+        // Only observed non-null connection/server identity changes advance its epoch.
+        boolean sessionChanged=connection!=null&&server!=null
+                &&(connection!=observedConnection||server!=observedServer);
+        if(sessionChanged){observedConnection=connection;observedServer=server;epoch++;}
+        if(mc.level!=observedWorld||sessionChanged){observedWorld=mc.level;wire=null;building=null;lastDraw=null;pass=null;}
+    }
+    private boolean rejoinedSession(){
+        return savedConnection!=null&&savedServer!=null&&mc.getConnection()!=null&&mc.getSingleplayerServer()!=null
+                &&mc.getConnection()!=savedConnection&&mc.getSingleplayerServer()!=savedServer
+                &&mc.getConnection()==observedConnection&&mc.getSingleplayerServer()==observedServer;
     }
 
     /** Called only by a passive test mixin at the unchanged decoded-state receiver. */
@@ -370,7 +391,7 @@ public final class SansEyeClientProbe {
         out.put("captured_frame",SansCastClient.frame());out.put("native_cast",Set.of("cast_only_active","cast_only_expired",
                 "always_on_start","always_on_end","always_on_after","off_active").contains(name)?payment:Map.of());
         out.put("save",name.equals("saved_rejoined")?Map.of("saved_settings",savedSettings,"rejoined_settings",rejoinedSettings,
-                "disconnected",disconnected,"world_changed",savedWorld!=mc.level,"server_player_changed",serverRejoined,"old_epoch",1,"new_epoch",epoch):Map.of());return Map.copyOf(out);
+                "disconnected",disconnected,"world_changed",savedWorld!=mc.level,"server_player_changed",serverRejoined,"old_epoch",savedEpoch,"new_epoch",epoch):Map.of());return Map.copyOf(out);
     }
     private void prepareCast(Host host){
         host.serverAction("prepare paid native Eye source",player->{
@@ -420,7 +441,13 @@ public final class SansEyeClientProbe {
         var self=Objects.requireNonNull(instance,"Eye scenarios must be planned first");
         host.serverAction("observe original Eye save context",player->{self.mastery=PowerProgression.earned(player,"sans").name();});
         self.select(host,SAVED.mode(),SAVED.side(),true);
-        host.action("observe Eye before actual world save",()->{self.startView();self.payment=Map.of();self.savedWorld=self.mc.level;});
+        host.action("observe Eye before actual world save",()->{
+            self.world();self.savedWorld=self.mc.level;self.savedConnection=self.mc.getConnection();self.savedServer=self.mc.getSingleplayerServer();
+            self.savedEpoch=self.epoch;
+            require(self.savedWorld!=null&&self.savedConnection!=null&&self.savedServer!=null&&self.savedEpoch==1,
+                    "Eye save must retain the original actual connection and integrated server");
+            self.startView();self.payment=Map.of();
+        });
         self.capture(host,"saved_before",true,false,()->true);
         host.serverAction("retain actual saved Eye owner",player->{self.savedPlayer=player;self.savedSettings=player.getData(AppearanceProfiles.SANS_EYE);
             require(self.savedSettings.equals(SAVED.encode()),"Owner Eye settings were not stored before actual save");});
@@ -434,11 +461,11 @@ public final class SansEyeClientProbe {
                     "Actual new ServerPlayer did not retain the saved Eye attachment");
             self.appliedSettings=self.rejoinedSettings;self.combat=NativeHunterAccess.isCombatMode(player);self.mastery=PowerProgression.earned(player,"sans").name();
         });
-        host.await("saved Eye decoded in the new client world",()->self.disconnected&&self.epoch==2&&self.savedWorld!=self.mc.level
+        host.await("saved Eye decoded in the new client world",()->self.disconnected&&self.savedEpoch==1&&self.epoch==2&&self.rejoinedSession()&&self.savedWorld!=self.mc.level
                 &&self.wire!=null&&self.wire.epoch()==2&&self.wire.state().steady()&&self.wire.state().side()==SAVED.side());
         host.action("observe persisted Eye without reapplying commands",()->{self.startView();self.commands=List.of();});
         self.capture(host,"saved_rejoined",true,false,()->true);
-        host.action("Sans eye settings survive actual save and rejoin",()->host.check(self.serverRejoined&&self.disconnected&&self.epoch==2,
+        host.action("Sans eye settings survive actual save and rejoin",()->host.check(self.serverRejoined&&self.disconnected&&self.savedEpoch==1&&self.epoch==2&&self.rejoinedSession(),
                 "Sans eye settings survive actual save and rejoin"));
         self.restoreSettings(host);host.action("restore Eye reconnect viewport",self::stopView);
     }

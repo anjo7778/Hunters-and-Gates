@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "material_independent_review_followup",
+  "supersedes_unconditional_scope_of_review_blob": "b0de6fe78d1a6a18c4709057c08d980f81fad00f",
+  "reviewed_patch_sha256": "e61b74a759e288373e1d959be08bedd5a9e2f413f80f0439a30daaa1decd7a4f",
+  "affected_verifier_blob": "b0c100119629294df998f1622b1f3f3e5fcba348",
+  "outcome": "ordinary_stop_contract_reviewed_but_final_stop_lifecycle_gap_remains",
+  "native_source": {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+    "bytes": 2329,
+    "sha256": "6affe373778e69eec392f85958f582f39d08d296ffdb6f60ac37cc393668fda8",
+    "git_blob": "e181532bbf909b08ba305702571b2380f7ebc0ed"
+  },
+  "findings": [
+    "Both original 0ecd AIR terminal observations are ordinary nonzero current-platform/current-route stops; the reviewed new verifier can substantiate those arrivals.",
+    "NativePlatformArrival.matches also accepts a genuine finite final stop with zero current/next platform and route IDs when the previous platform and exact completed/outgoing path boundaries authenticate the destination.",
+    "No fixture invariant excluding that legitimate final-stop case was established. The current unconditional destination/current-route equality can reject a valid future fixture arrival.",
+    "Existing selected_native_state and fleet observations omit the previous-platform and completed/outgoing path facts needed to independently validate that branch.",
+    "The original artifact and original failed gate remain unchanged. The focused45 tests cover the reviewed ordinary-stop contract but do not close this newly identified lifecycle branch."
+  ],
+  "required_resolution": "Preserve mandatory live-body arrival proof and every existing boarding/movement/reload guard. Either prove an existing fixture invariant excluding the final branch or add narrowly observed native final-stop facts with strict refusal controls. Do not infer the missing facts from cached sample IDs or waive native arrival authority.",
+  "actions": "Reported promptly to root and CI/native peers; no source, test, fixture, ref or index edits by reviewer."
+}

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "derived_independent_focused_native_verification",
+  "status": "PASS_FOCUSED_NATIVE_CONTROLS",
+  "release_acceptance": false,
+  "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+  "source_tree": "7dc6e1f22b8a2721f1ed77666bf4b79f5f312d11",
+  "profile": "society",
+  "exact_source_sha256_matches": 9,
+  "source_bytes_bound_to_immutable_git_blobs": true,
+  "strict_verifier": {
+    "path": "tools/verify_phase6_workshop_preflight.py",
+    "bytes": 8088,
+    "sha256": "2428c95abd7fabfaf8b219f95d6a236008a6c81f5ed5c2a4f9a27d701728303e",
+    "git_blob": "fa833cdff410db72f37397105ffa53f116e2cdb9"
+  },
+  "strict_report": {
+    "scope": "focused_sanctuary_signature_components_only",
+    "release_acceptance": false,
+    "status": "pass",
+    "expected": 2,
+    "passed": 2,
+    "missing": [],
+    "unexpected": [],
+    "failed_or_duplicate": [],
+    "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+    "profile": "society"
+  },
+  "original_compiled_hash_count": 11,
+  "compiled_sha256": {
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/SanctuaryRecoveryControls.class": "27c20e386224c2ddc10cf567f99fd8ef0693cab4ffe354cb2f229a27ee81ce0f",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/SanctuarySignatureControls$Owner.class": "8484cdf57ba6d18928412c290472617a7fb1169de0fe00498559d9f0319bb9b7",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/SanctuarySignatureControls.class": "af8d7a9cfca6dd5234c6bc8892a906cd460ab126e940f49ef655fce371aab241",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/TestHunters.class": "b73c89d940fec94b12636a7dda77ac9176e000b61a3914f6ac323dc27f10f850",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/SystemSanctuaryGameTests.class": "46ebbc9d92cd5f99a8b2ac740a1955eb5c66afc24b48da460f3c338626853cca",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/PrivateSanctuary$ReturnPoint.class": "280994e3e50ddfe313b8fbf2d6595b7f93ea84dffa4b6d19690997f15c883428",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/SanctuaryFacilities$Gallery.class": "9d55bf16be85ade8f5757ebf9e8dc8a7fa5c787c5b52fbc17f568e24f9a2e82e",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/PrivateSanctuary.class": "27e66c1da7185785ffd30393b2774170c7aa85b240bd68f4d39b8b0481271777",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/SanctuaryLayout.class": "616cf3f1c2935cdd60b3da4ddee1f601dc3ae0b2ddd3b83e32c8be3309d4b0ef",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/SanctuaryLayout$Signature.class": "0883033ea8f94064187b0e7a090b262e60224aa0602a11c8a6b675d20f7f39f6",
+    "addon/build/classes/java/main/com/huntersandgates/endgame/SanctuaryFacilities.class": "77992a80f491fab2f83336f0c32dd11506dd3659757d286d8d5abef04a32197a"
+  },
+  "compiled_scope": "These are the original hosted compiler-output hashes retained by the workflow. Class bytes are not included in its compact artifact; this review does not claim a local rebuild.",
+  "gallery_observation": {
+    "original_bodies": 3,
+    "world_query_bodies": 0,
+    "actual_native_sections": [
+      {
+        "uuid": "[UUID]",
+        "visibility": "HIDDEN"
+      },
+      {
+        "uuid": "[UUID]",
+        "visibility": "HIDDEN"
+      },
+      {
+        "uuid": "[UUID]",
+        "visibility": "HIDDEN"
+      }
+    ],
+    "identity_scope": "The original workflow scrubber replaces UUID values with [UUID]. Distinct original identities and section membership were mandatory assertions in the passing native case; they cannot be independently reconstructed from the scrubbed line.",
+    "exact_original_log_line": "gallery-observation.original.log.txt",
+    "bytes": 244,
+    "sha256": "8388b03480abede457b8b5f2f667430e028b5b49a6769a3599fb0c8364a8d613",
+    "git_blob": "32ba4f6ab11d5f4264f812cb889cc03c04e222e7"
+  },
+  "original_inputs": [
+    {
+      "path": "native.xml",
+      "bytes": 423,
+      "sha256": "d930e79f1c89924dce1325a897d7b3cce2b15748e92598d6221b27bfa859c878",
+      "git_blob": "119289b5a1d9a0e0442f5329a50747e2b4b93f73"
+    },
+    {
+      "path": "latest.scrubbed.log.txt",
+      "bytes": 57575,
+      "sha256": "f669fa16458d79cde0e7b350896cf489be75c2919723f67ff5f0bb2055e5e70a",
+      "git_blob": "a6a73c75eb1d702a5fe92b21779c8446091b4065"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 297,
+      "sha256": "9e7eff68699f5005fff0f4dd728c33a15e06c345382e8199e3cfadc8c84c5f5d",
+      "git_blob": "c98a2af26410969f16993600ad9923a07752e4a2"
+    },
+    {
+      "path": "source-and-diagnostics.json",
+      "bytes": 3985,
+      "sha256": "6504069ed629888f0b1383debcc789a09963e57043871cf6f3d39e657b85f959",
+      "git_blob": "373693cf7c12d4a8e28edf033006a2df5967ee1d"
+    }
+  ],
+  "scope": "The original two native cases and their synchronous real-chunk signature controls only. Original placement, native entity registration and manual due/non-due Post calls are fixture controls. This is not natural reconnect timing, a full native suite, or release qualification.",
+  "prior_failure_limit": "The actual v3 visibility row explains this execution; it does not retroactively prove which v2 composite subpredicate failed."
+}

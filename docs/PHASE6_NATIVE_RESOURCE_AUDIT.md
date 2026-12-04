@@ -1,0 +1,10 @@
+# Native resource audit checkpoint
+
+Exact pinned build-and-test run 46729491981 passed 104 regression tests, 358 full-pack GameTests, 234 optional-society-absent GameTests and JAR validation. The artifact 15532322425 contains phase6-native-resource-audit.json, generated from verified SLR 1.3.3, Forgeworks 1.0.0, Dungeon Expansion 0.34.1-beta and Hunter Society 1.0.11 binaries. The first audit found:
+
+- Forgeworks provides 156 assembly, 6 alloying, 126 bonecutting, 12 gem cutting, 6 leatherworking and 48 shaping recipes. Its native D handle is slrforge:handle_d.
+- SLR's native runtime registry is net.solocraft.dungeon.runtime.DungeonInstanceSavedData, with get(ServerLevel), getInstance(UUID), views(), create and remove operations.
+- The first audit confirmed DungeonRuntimeGenerator, DungeonEncounterRuntime, DungeonSiteAllocator, DungeonTemplatePlacer, DungeonShellBuilder and the native DungeonMobLevelAdapter.spawnExact methods. Presence of these classes and methods is not proof of a safe fresh-generation injection point.
+- Hunter Society's GuildStorageManager exposes real ItemStack insertion and existing native crystal operations. Do not create a separate crystal currency or award duplicate raid income.
+
+The expanded audit includes the actual named lifecycle classes and nested records, public signatures/constants, native recipe codec shapes and bounded numeric examples, and an exhaustive bounded list of Forgeworks recipe resource IDs. It inspects class metadata and recipe JSON only; it does not run donor classes, copy their implementations or change their JARs. The report must be reviewed before activating new ore placement or monster material payout. In particular, native instance dimension/rank/lifecycle state, approved room cells and spawn provenance must be demonstrated rather than inferred. Automatic gate placement and custom monster drops remain disabled in this checkpoint. The Argentite native assembly pilot is separately implemented and requires its own recipe and workstation tests.

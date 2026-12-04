@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "scope": "Mandatory coastal CI clock-pause gate, not a claim that the future combined CI revision has run.",
+  "source_base": "cb737e6",
+  "source_inputs": {
+    ".github/workflows/modern-world.yml": {
+      "bytes": 10355,
+      "sha256": "d1bb28f356e3301fbf7befc9b7a51fec4838eb99bfe4fd729a762479d2503a51"
+    },
+    "tools/verify_modern_ferry.py": {
+      "bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d"
+    },
+    "tools/verify_native_clock_pause.py": {
+      "bytes": 3981,
+      "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4"
+    },
+    "tests/test_modern_ferry.py": {
+      "bytes": 17157,
+      "sha256": "97793b07e152bd093ed4890ded3eb4b01807f74e2638e17ee4602f6f467fe4b1"
+    },
+    "tests/test_native_clock_pause.py": {
+      "bytes": 3643,
+      "sha256": "206a6e48f9fe69670e8e6eb4a7a2e52632a9911582d66098064ffc91cabaecd5"
+    }
+  },
+  "ci_configuration": {
+    "job": "rendered-coastal-ferry",
+    "job_timeout_minutes": 45,
+    "wrapper_timeout_minutes": 35,
+    "termination_grace_seconds": 30,
+    "timeouts_unchanged": true,
+    "native_clock_pause_probe": true,
+    "require_clock_pause": true,
+    "yaml_parse": "passed",
+    "launch_command": "timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3 -PmodernFerrySmoke=true -PnativeClockPauseProbe=true runModernClientSmoke",
+    "verification_command": "python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source \"$GITHUB_SHA\" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause"
+  },
+  "validation": {
+    "ferry_timetable_contract_tests": 15,
+    "native_clock_pause_contract_tests": 6,
+    "failures": 0,
+    "negative_cli_test": "test_ci_cli_rejects_missing_clock_pause_before_inspecting_images",
+    "test_commands": [
+      "python -m unittest discover -s tests -p test_modern_ferry.py -v",
+      "python -m unittest discover -s tests -p test_native_clock_pause.py -v"
+    ],
+    "original_rendered_artifact_revalidation": {
+      "rendered_source": "ca196f195293eee8d4e4587a3aca496d7ebf81da",
+      "required_pause": true,
+      "verifier": "tools/verify_modern_ferry.py",
+      "verifier_sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "result": {
+        "ferry_journeys": 2,
+        "seed": 70,
+        "source": "ca196f195293eee8d4e4587a3aca496d7ebf81da"
+      },
+      "exit_code": 0,
+      "artifacts_unchanged": true
+    }
+  },
+  "original_artifacts": {
+    "receipt": "phase4-native-client-clock-rendered.json",
+    "archive": "phase4-native-client-clock-rendered-ca196f1.zip",
+    "archive_sha256": "b183f8ae1a6e48e2796ebc13a9f3c6009f748c9bd15e956bad2a034447eb0025"
+  },
+  "limits": "Original native identity, timing, movement, door, fare, position, alighting, save/reopen and image assertions are retained. Missing pause is a failure only when the explicit required flag is supplied; CI always supplies it."
+}

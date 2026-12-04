@@ -2,8 +2,11 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock pin the verified `0.5.0-alpha.5` release;
-[Phase 5 verification](PHASE5_VERIFICATION.md) records its publication and activation.
+The repository manifest/lock currently pin `0.6.0-alpha.1`; the
+[Sans release receipt](verification/sans-0.6.0-alpha.1.json) records its
+publication and activation. Version-specific milestone descriptions below
+retain their historical releases. The Phase 6 `0.6.0-alpha.2` candidate remains
+subject to [final source qualification, publication and separate activation](PHASE6_NATIVE_COMPLETION_STATUS.md).
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
 Phases 3.16 (Advanced Hunter Society Simulation) and 3.17 (Dynamic World History
 and Story) are accepted future work, not implemented;
@@ -1541,14 +1544,16 @@ dungeons and arbitrary unavoidable disasters in the player's property.
 **Phase 4.17 development update — dynamic destruction core.** The development
 branch adds opt-in supported attack damage, saved per-block ownership and edit
 conflicts, bounded registered-section collapse, actual gate-clearance checks
-and native-wallet repair sponsorship. An optional bridge uses existing city
-public funds and workshops when the city branch is present; main alone does
-not supply those services. See [the destruction guide](DYNAMIC_DESTRUCTION.md).
+and native-wallet repair sponsorship. The bridge uses existing city public
+funds and workshops when the world's city services are enabled and eligible.
+The feature branch integrates the accepted Phase 6 main source.
+See [the destruction guide](DYNAMIC_DESTRUCTION.md).
 Infrastructure downtime, civilian evacuation, physical rebuilding workers,
 property insurance/liability and distant city recovery remain follow-on
-integration; this does not mark Phase 4.17 complete. Pre-reset Java and GameTest
-source compilation and isolated unit tests passed; exact reconstructed-commit
-CI, native gameplay and combined-city acceptance remain pending.
+integration; this does not mark Phase 4.17 complete. The initial core passed
+native tests with and without Hunter Society and independent rendered gameplay.
+Current source-specific integration results are tracked in
+[PR #202](https://github.com/anjo7778/Hunters-and-Gates/pull/202).
 
 Add functional traffic lights/signals, road signs, street names and addresses,
 destination navigation, delivery services, freight trucks/trains/ships/air
@@ -1632,7 +1637,16 @@ city generation does not automatically place these venues. The owner can
 configure competition frequency. Simulated outcomes and repeatable training
 cannot mint rare items or bypass normal progression.
 
-## 6. Advanced gates, equipment, endgame and System services â€” planned
+## 6. Advanced gates, equipment, endgame and System services — source candidate; final qualification pending
+
+The integrated implementation and its source-specific evidence are tracked in
+[the current completion status](PHASE6_NATIVE_COMPLETION_STATUS.md) and
+[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190). The latest
+original combined trial failed four of its twenty-one required execution leaves.
+Reviewed corrections still require final-source native/rendered execution;
+component results and an earlier release do not establish Phase 6 completion.
+The scope below remains the accepted direction. Alpha.2 is not yet published
+or selected by the managed pack.
 
 This phase covers world-facing endgame content and the general item economy.
 Individual power-family expansion and related evolution policy remain owned by

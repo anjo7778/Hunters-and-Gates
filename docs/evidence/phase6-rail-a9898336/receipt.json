@@ -1,0 +1,1057 @@
+{
+  "schema": 1,
+  "scope": "Derived original diagnostic evidence, not full-journey or current-candidate acceptance",
+  "source": {
+    "branch": "diagnostic/phase6-rail-observation-20261203",
+    "parent": "701f13fb844b7a0dc68930edaa070f261a8297e0",
+    "commit": "a9898336b66466ac0babc02289826d8950665f2f",
+    "tree": "8d3086c6667e986dd7b00ca43aaaf50111f5b2f6",
+    "helper_blob": "56b56f3a73596fe3a78c49b4b33a8fa98ca20b73",
+    "workflow_blob": "6aa6d1c71632ae38d91ae4acfae2b650580edc67",
+    "only_changed_path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFlightStallObservation.java",
+    "workflow_run": 47196296582,
+    "journey_job": 144575239187,
+    "inherited_skipped_ferry_job": 144575241552,
+    "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47196296582",
+    "scope": "Observer-only corrected worker selection; existing full strict rendered journey; no performance/charter/production change",
+    "peer_review_blob": "282c2db7a38c16376e294b7cfda0868af09fc506",
+    "fixture_total_millis": 4500000,
+    "process_timeout_minutes": 78,
+    "job_timeout_minutes": 90,
+    "seed": 24,
+    "max_heap_gib": 8,
+    "view_chunks": 5,
+    "simulation_chunks": 5,
+    "fps": 30
+  },
+  "artifact": {
+    "id": 15777245982,
+    "archive": {
+      "size": 13371637,
+      "sha256": "d92484470420725409eb3604b141ea4781f75c769ba828fbc87006296fa412f0",
+      "blob": "9a2c89f7e0550f723088bb93cd6826b1a522102b"
+    },
+    "member_count": 50,
+    "crc_checked": true,
+    "hash_scope": "Member/ZIP Git hashes are calculated identities; only the bundle manifest identifies uploaded/preserved blobs."
+  },
+  "outcome": {
+    "job_conclusion": "failure",
+    "strict_verifier_conclusion": "skipped",
+    "status": "failed",
+    "error": "Disposable city fixture watchdog: total deadline exceeded",
+    "current_step": "wait for a real empty charter aircraft with open doors",
+    "checks": 993,
+    "screenshots": 46,
+    "reload": {},
+    "watchdog": {
+      "reason": "total",
+      "step_sequence": 993,
+      "step_elapsed_ms": 4469,
+      "total_elapsed_ms": 4500058,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 4500000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "no_charter_or_reopen_acceptance": true,
+    "known_source_limit": "This observer-only source predates the independently qualified PROVISIONED public-service/charter correction in the current integrated candidate."
+  },
+  "reported_journey_receipts": {
+    "return_train_journey": {
+      "start_tick": 20715,
+      "arrival_tick": 32653,
+      "paid": 2,
+      "gold_before": 908319,
+      "gold_after": 908317,
+      "route_preload_requests": 0,
+      "ticket": "574e36a9-d387-485e-8c75-d1d83627a86f",
+      "legs": [
+        {
+          "mode": "INTERNATIONAL_RAIL",
+          "start_tick": 31188,
+          "arrival_tick": 32570,
+          "native_vehicle": "-3189565514497511328",
+          "native_model": "light_rail_3r_rht",
+          "travelled_metres": 1561.6226439539157
+        }
+      ]
+    },
+    "metro_transfer_journey": {
+      "start_tick": 32777,
+      "arrival_tick": 40556,
+      "paid": 4,
+      "gold_before": 908317,
+      "gold_after": 908313,
+      "route_preload_requests": 0,
+      "ticket": "840dd7f8-bc26-421c-80bf-96ed70203b6f",
+      "legs": [
+        {
+          "mode": "METRO",
+          "start_tick": 37725,
+          "arrival_tick": 38400,
+          "native_vehicle": "-3189565514497511328",
+          "native_model": "light_rail_3r_rht",
+          "travelled_metres": 650.2606312470715
+        },
+        {
+          "mode": "METRO",
+          "start_tick": 39967,
+          "arrival_tick": 40450,
+          "native_vehicle": "-3189565514497511328",
+          "native_model": "light_rail_3r_rht",
+          "travelled_metres": 284.1779403329951
+        }
+      ]
+    },
+    "international_train_journey": {
+      "start_tick": 18726,
+      "arrival_tick": 20623,
+      "paid": 2,
+      "gold_before": 908321,
+      "gold_after": 908319,
+      "route_preload_requests": 0,
+      "ticket": "6c50670d-23f8-4d0e-ae97-07f2e82cc8a0",
+      "legs": [
+        {
+          "mode": "INTERNATIONAL_RAIL",
+          "start_tick": 19159,
+          "arrival_tick": 20531,
+          "native_vehicle": "3568409080467082201",
+          "native_model": "light_rail_3r_rht",
+          "travelled_metres": 1555.9293023295436
+        }
+      ]
+    },
+    "passenger_flight_journey": {
+      "start_tick": 41654,
+      "arrival_tick": 45663,
+      "paid": 5,
+      "gold_before": 908313,
+      "gold_after": 908308,
+      "route_preload_requests": 0,
+      "ticket": "f3129d40-452c-4b29-bee5-643df0dda746",
+      "legs": [
+        {
+          "mode": "FLIGHT",
+          "start_tick": 42908,
+          "arrival_tick": 45612,
+          "native_vehicle": "196930105839583300",
+          "native_model": "a320",
+          "travelled_metres": 9124.160574632295
+        }
+      ]
+    },
+    "bus_journey": {
+      "native_ticks": 2691,
+      "fare": 1,
+      "gold_before": 929936,
+      "gold_after": 929935,
+      "route_corridor_preload_requests": 0,
+      "ticket": "75864a4b-5ae8-40c9-ac52-01eeff1849b1",
+      "legs": []
+    },
+    "border_taxi_journey": {
+      "native_ticks": 10686,
+      "fare": 14,
+      "gold_before": 929935,
+      "gold_after": 929921,
+      "route_corridor_preload_requests": 0,
+      "ticket": "0008f9e1-af0a-4b48-abd5-95a862ecbe75",
+      "legs": []
+    }
+  },
+  "private_charter_wait": {
+    "boarding_wall_elapsed_millis": 436064,
+    "first_progress_server_tick": 46414,
+    "last_progress_server_tick": 55135,
+    "last_progress_wall_millis": 436063,
+    "observed_native_elapsed_millis": 436050,
+    "schedule_revalidations": 87,
+    "budget_millis": 2050250,
+    "rotation_millis": 1742527,
+    "residual_millis": 307712,
+    "stall_wall_limit_millis": 240000,
+    "boarding_wall_limit_millis": 2700000,
+    "terminal_snapshot": {
+      "facility": "f/1/0/airport/0",
+      "title": "Airport",
+      "address": "325 Airport Way, district 0",
+      "section": "TRAVEL",
+      "message": "Showing private charter departures.",
+      "gold": 908308,
+      "revision": 0,
+      "offset": 2,
+      "total": 4,
+      "rows": [
+        {
+          "title": "More transport choices",
+          "lines": [
+            "Services open when their routes and departure stops are ready."
+          ],
+          "actions": [
+            {
+              "label": "Flight",
+              "verb": "travel_mode",
+              "target": "",
+              "value": "FLIGHT"
+            },
+            {
+              "label": "Selected: Private charter",
+              "verb": "travel_mode",
+              "target": "",
+              "value": "CHARTER"
+            }
+          ]
+        },
+        {
+          "title": "Private flight \u00b7 country 0, city 1",
+          "lines": [
+            "A charter requires a direct operating public flight to this airport."
+          ],
+          "actions": []
+        }
+      ]
+    },
+    "limit_scope": "The report stopped on the whole-fixture 75-minute limit, before this wait's unchanged native or 45-minute boarding budget."
+  },
+  "flight_stacks": {
+    "original": {
+      "bytes": 243865,
+      "sha256": "8c095b965592e413c3fd02175d228ebb27d1e339ae23baad40d690b6eb1f539b",
+      "git_blob": "740b921b46e07b33efd0fae0a308e8c1025b23c8"
+    },
+    "session_begin": {
+      "line": 6,
+      "kind": "HG_NATIVE_FLIGHT_SESSION_BEGIN",
+      "session": 1,
+      "recorded_at": "2026-12-03T21:16:14.846349005Z",
+      "journey": "passenger_flight",
+      "ticket": "f3129d40-452c-4b29-bee5-643df0dda746",
+      "native_vehicle": 196930105839583300
+    },
+    "session_end": {
+      "line": 3246,
+      "kind": "HG_NATIVE_FLIGHT_SESSION_END",
+      "session": 1,
+      "recorded_at": "2026-12-03T21:38:10.861639325Z",
+      "reason": "native_arrived",
+      "wall_millis": 1316016,
+      "sampled": 25,
+      "retained": 25,
+      "dropped": 165,
+      "capture_errors": 0,
+      "global_captures": 25
+    },
+    "record_count": 25,
+    "complete_records": 25,
+    "active_unchanged_boundary_records": 25,
+    "phase_counts": {
+      "between_ticks": 23,
+      "inside_tick": 2
+    },
+    "consumer_counts": {
+      "ordinary player movement FULL wait": 23,
+      "Society ambient dry-spawn FULL wait": 2
+    },
+    "producer_observation_counts": {
+      "SLR utility placement native base-height query": 6,
+      "native density graph or spline work; caller beyond retained depth": 9,
+      "original Jigsaw assembly beneath SLR injection": 1,
+      "native surface generation": 4,
+      "native ore placement": 3,
+      "native noise filling": 5,
+      "LostCities native base-height query": 1,
+      "LostCities street planning during terrain feature": 1
+    },
+    "producer_count_scope": "Counts classify 30 selected producer-thread observations in 25 records, not time percentages or distinct generation tasks.",
+    "capture_first_at": "2026-12-03T21:16:44.455957426Z",
+    "capture_last_at": "2026-12-03T21:19:07.926478954Z",
+    "capture_span_nanos": 143470521528,
+    "max_selected_threads": 5,
+    "max_retained_frames": 32,
+    "metadata_ranges": {
+      "observed_thread_count": [
+        31,
+        37
+      ],
+      "candidate_count": [
+        31,
+        37
+      ],
+      "relevant_candidate_count": [
+        9,
+        13
+      ],
+      "stack_capture_elapsed_millis": [
+        0,
+        18
+      ],
+      "trigger_heartbeat_age_millis": [
+        5044,
+        55354
+      ]
+    },
+    "sample1_to8_worker57": {
+      "cpu_delta_nanos": 33973042098,
+      "capture_start_wall_delta_nanos": 35204260882,
+      "cpu_to_wall_ratio": 0.9650264271098637,
+      "same_server_heartbeat_tick": 43317,
+      "scope": "Difference of cumulative thread-lifetime CPU counters. The interval includes sampled utility height queries, original Jigsaw assembly and depth-limited density graph work; it is not all attributed to one method, invocation, awaited chunk or future."
+    },
+    "sample_classification": [
+      {
+        "sample": 1,
+        "original_first_line": 8,
+        "original_last_line": 135,
+        "capture_started_at": "2026-12-03T21:16:44.455957426Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 5099,
+        "capture_millis": 18,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "SLR utility placement native base-height query",
+            "thread_lifetime_cpu_nanos": 600975000553,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise:75"
+          }
+        ]
+      },
+      {
+        "sample": 2,
+        "original_first_line": 137,
+        "original_last_line": 263,
+        "capture_started_at": "2026-12-03T21:16:49.543605920Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 10187,
+        "capture_millis": 3,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "SLR utility placement native base-height query",
+            "thread_lifetime_cpu_nanos": 605721524997,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.NoiseChunk.computePreliminarySurfaceLevel:259"
+          }
+        ]
+      },
+      {
+        "sample": 3,
+        "original_first_line": 265,
+        "original_last_line": 392,
+        "capture_started_at": "2026-12-03T21:16:54.554506359Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 15198,
+        "capture_millis": 2,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native density graph or spline work; caller beyond retained depth",
+            "thread_lifetime_cpu_nanos": 610569711557,
+            "frame_count": 32,
+            "top_frame": "java.util.HashMap.hash:338"
+          }
+        ]
+      },
+      {
+        "sample": 4,
+        "original_first_line": 394,
+        "original_last_line": 521,
+        "capture_started_at": "2026-12-03T21:16:59.574809508Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 20218,
+        "capture_millis": 4,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native density graph or spline work; caller beyond retained depth",
+            "thread_lifetime_cpu_nanos": 615464416906,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.util.CubicSpline$Multipoint.create:86"
+          }
+        ]
+      },
+      {
+        "sample": 5,
+        "original_first_line": 523,
+        "original_last_line": 650,
+        "capture_started_at": "2026-12-03T21:17:04.625367621Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 25269,
+        "capture_millis": 4,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native density graph or spline work; caller beyond retained depth",
+            "thread_lifetime_cpu_nanos": 620293340638,
+            "frame_count": 32,
+            "top_frame": "java.util.HashMap.hash:338"
+          }
+        ]
+      },
+      {
+        "sample": 6,
+        "original_first_line": 652,
+        "original_last_line": 779,
+        "capture_started_at": "2026-12-03T21:17:09.637388917Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 30281,
+        "capture_millis": 5,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "SLR utility placement native base-height query",
+            "thread_lifetime_cpu_nanos": 625195366459,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.NoiseChunk$NoiseInterpolator.updateForX:611"
+          }
+        ]
+      },
+      {
+        "sample": 7,
+        "original_first_line": 781,
+        "original_last_line": 908,
+        "capture_started_at": "2026-12-03T21:17:14.651039785Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 35294,
+        "capture_millis": 2,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "original Jigsaw assembly beneath SLR injection",
+            "thread_lifetime_cpu_nanos": 630057816397,
+            "frame_count": 32,
+            "top_frame": "com.google.common.base.Equivalence$Equals.doEquivalent:366"
+          }
+        ]
+      },
+      {
+        "sample": 8,
+        "original_first_line": 910,
+        "original_last_line": 1036,
+        "capture_started_at": "2026-12-03T21:17:19.660218308Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 40303,
+        "capture_millis": 1,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "SLR utility placement native base-height query",
+            "thread_lifetime_cpu_nanos": 634948042651,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise:75"
+          }
+        ]
+      },
+      {
+        "sample": 9,
+        "original_first_line": 1038,
+        "original_last_line": 1159,
+        "capture_started_at": "2026-12-03T21:17:24.674386019Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 45318,
+        "capture_millis": 6,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native surface generation",
+            "thread_lifetime_cpu_nanos": 532206917331,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.SurfaceRules$LazyCondition.test:235"
+          }
+        ]
+      },
+      {
+        "sample": 10,
+        "original_first_line": 1161,
+        "original_last_line": 1301,
+        "capture_started_at": "2026-12-03T21:17:29.688718803Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 50332,
+        "capture_millis": 8,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native ore placement",
+            "thread_lifetime_cpu_nanos": 534666249125,
+            "frame_count": 32,
+            "top_frame": "java.util.ImmutableCollections$MapN.probe:1339"
+          },
+          {
+            "thread_id": 57,
+            "name": "wgen_fill_noise",
+            "state": "RUNNABLE",
+            "category": "native noise filling",
+            "thread_lifetime_cpu_nanos": 640987431519,
+            "frame_count": 16,
+            "top_frame": "net.minecraft.world.level.levelgen.NoiseChunk.lambda$new$0:193"
+          },
+          {
+            "thread_id": 2776,
+            "name": "wgen_fill_noise",
+            "state": "RUNNABLE",
+            "category": "native noise filling",
+            "thread_lifetime_cpu_nanos": 25561407351,
+            "frame_count": 16,
+            "top_frame": "net.minecraft.world.level.levelgen.NoiseChunk.lambda$new$0:193"
+          }
+        ]
+      },
+      {
+        "sample": 11,
+        "original_first_line": 1303,
+        "original_last_line": 1423,
+        "capture_started_at": "2026-12-03T21:17:34.710455122Z",
+        "server_tick": 43317,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 55354,
+        "capture_millis": 1,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 2776,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native surface generation",
+            "thread_lifetime_cpu_nanos": 28381234311,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.chunk.LevelChunkSection.setBlockState:61"
+          }
+        ]
+      },
+      {
+        "sample": 12,
+        "original_first_line": 1425,
+        "original_last_line": 1567,
+        "capture_started_at": "2026-12-03T21:17:41.521447052Z",
+        "server_tick": 43318,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 5111,
+        "capture_millis": 4,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "wgen_fill_noise",
+            "state": "RUNNABLE",
+            "category": "native noise filling",
+            "thread_lifetime_cpu_nanos": 541941729111,
+            "frame_count": 17,
+            "top_frame": "net.minecraft.world.level.levelgen.Beardifier.compute:120"
+          },
+          {
+            "thread_id": 57,
+            "name": "wgen_fill_noise",
+            "state": "RUNNABLE",
+            "category": "native noise filling",
+            "thread_lifetime_cpu_nanos": 648435020839,
+            "frame_count": 17,
+            "top_frame": "net.minecraft.world.level.levelgen.Beardifier.compute:124"
+          },
+          {
+            "thread_id": 2776,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native surface generation",
+            "thread_lifetime_cpu_nanos": 33039726493,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.SurfaceSystem$1.getBlock:91"
+          }
+        ]
+      },
+      {
+        "sample": 13,
+        "original_first_line": 1569,
+        "original_last_line": 1696,
+        "capture_started_at": "2026-12-03T21:17:46.539602655Z",
+        "server_tick": 43318,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 10130,
+        "capture_millis": 5,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native ore placement",
+            "thread_lifetime_cpu_nanos": 650306178328,
+            "frame_count": 32,
+            "top_frame": "java.util.ImmutableCollections$MapN.probe:1339"
+          }
+        ]
+      },
+      {
+        "sample": 14,
+        "original_first_line": 1698,
+        "original_last_line": 1823,
+        "capture_started_at": "2026-12-03T21:18:04.636307229Z",
+        "server_tick": 43400,
+        "phase": "inside_tick",
+        "heartbeat_age_millis": 5144,
+        "capture_millis": 4,
+        "active_unchanged_boundaries": true,
+        "consumer": "Society ambient dry-spawn FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "LostCities native base-height query",
+            "thread_lifetime_cpu_nanos": 659615444297,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute:270"
+          }
+        ]
+      },
+      {
+        "sample": 15,
+        "original_first_line": 1825,
+        "original_last_line": 1950,
+        "capture_started_at": "2026-12-03T21:18:09.649786282Z",
+        "server_tick": 43400,
+        "phase": "inside_tick",
+        "heartbeat_age_millis": 10158,
+        "capture_millis": 4,
+        "active_unchanged_boundaries": true,
+        "consumer": "Society ambient dry-spawn FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "LostCities street planning during terrain feature",
+            "thread_lifetime_cpu_nanos": 554946168016,
+            "frame_count": 32,
+            "top_frame": "java.util.TimSort.binarySort:296"
+          }
+        ]
+      },
+      {
+        "sample": 16,
+        "original_first_line": 1952,
+        "original_last_line": 2078,
+        "capture_started_at": "2026-12-03T21:18:22.713838430Z",
+        "server_tick": 43401,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 5044,
+        "capture_millis": 3,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 57,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native ore placement",
+            "thread_lifetime_cpu_nanos": 666775672679,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.is:808"
+          }
+        ]
+      },
+      {
+        "sample": 17,
+        "original_first_line": 2080,
+        "original_last_line": 2207,
+        "capture_started_at": "2026-12-03T21:18:27.815739873Z",
+        "server_tick": 43401,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 10146,
+        "capture_millis": 0,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native density graph or spline work; caller beyond retained depth",
+            "thread_lifetime_cpu_nanos": 563519639131,
+            "frame_count": 32,
+            "top_frame": "java.util.Objects.equals:64"
+          }
+        ]
+      },
+      {
+        "sample": 18,
+        "original_first_line": 2209,
+        "original_last_line": 2336,
+        "capture_started_at": "2026-12-03T21:18:32.827385406Z",
+        "server_tick": 43401,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 15157,
+        "capture_millis": 3,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "SLR utility placement native base-height query",
+            "thread_lifetime_cpu_nanos": 568399940331,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.NoiseChunk.wrap:868"
+          }
+        ]
+      },
+      {
+        "sample": 19,
+        "original_first_line": 2338,
+        "original_last_line": 2464,
+        "capture_started_at": "2026-12-03T21:18:37.839393684Z",
+        "server_tick": 43401,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 20169,
+        "capture_millis": 8,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native density graph or spline work; caller beyond retained depth",
+            "thread_lifetime_cpu_nanos": 573316040307,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.DensityFunctions$TwoArgumentSimpleFunction.create:970"
+          }
+        ]
+      },
+      {
+        "sample": 20,
+        "original_first_line": 2466,
+        "original_last_line": 2593,
+        "capture_started_at": "2026-12-03T21:18:42.856388452Z",
+        "server_tick": 43401,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 25186,
+        "capture_millis": 4,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native density graph or spline work; caller beyond retained depth",
+            "thread_lifetime_cpu_nanos": 578078030731,
+            "frame_count": 32,
+            "top_frame": "java.util.Objects.hashCode:103"
+          }
+        ]
+      },
+      {
+        "sample": 21,
+        "original_first_line": 2595,
+        "original_last_line": 2721,
+        "capture_started_at": "2026-12-03T21:18:47.873450531Z",
+        "server_tick": 43401,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 30203,
+        "capture_millis": 5,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native density graph or spline work; caller beyond retained depth",
+            "thread_lifetime_cpu_nanos": 582971885959,
+            "frame_count": 32,
+            "top_frame": "java.util.stream.ReferencePipeline$3$1.accept:197"
+          }
+        ]
+      },
+      {
+        "sample": 22,
+        "original_first_line": 2723,
+        "original_last_line": 2850,
+        "capture_started_at": "2026-12-03T21:18:52.890385974Z",
+        "server_tick": 43401,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 35220,
+        "capture_millis": 1,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "SLR utility placement native base-height query",
+            "thread_lifetime_cpu_nanos": 587876967679,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.DensityFunctions$PureTransformer.compute:270"
+          }
+        ]
+      },
+      {
+        "sample": 23,
+        "original_first_line": 2852,
+        "original_last_line": 2976,
+        "capture_started_at": "2026-12-03T21:18:57.900776061Z",
+        "server_tick": 43401,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 40231,
+        "capture_millis": 2,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native density graph or spline work; caller beyond retained depth",
+            "thread_lifetime_cpu_nanos": 592707223487,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.DensityFunctions$ShiftedNoise.mapAll:680"
+          }
+        ]
+      },
+      {
+        "sample": 24,
+        "original_first_line": 2978,
+        "original_last_line": 3105,
+        "capture_started_at": "2026-12-03T21:19:02.917371105Z",
+        "server_tick": 43401,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 45247,
+        "capture_millis": 1,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native density graph or spline work; caller beyond retained depth",
+            "thread_lifetime_cpu_nanos": 597563513493,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.util.CubicSpline$Multipoint.create:86"
+          }
+        ]
+      },
+      {
+        "sample": 25,
+        "original_first_line": 3107,
+        "original_last_line": 3245,
+        "capture_started_at": "2026-12-03T21:19:07.926478954Z",
+        "server_tick": 43401,
+        "phase": "between_ticks",
+        "heartbeat_age_millis": 50256,
+        "capture_millis": 3,
+        "active_unchanged_boundaries": true,
+        "consumer": "ordinary player movement FULL wait",
+        "producers": [
+          {
+            "thread_id": 56,
+            "name": "worldgen",
+            "state": "RUNNABLE",
+            "category": "native surface generation",
+            "thread_lifetime_cpu_nanos": 600943922720,
+            "frame_count": 32,
+            "top_frame": "net.minecraft.world.level.levelgen.SurfaceSystem$1.getBlock:91"
+          },
+          {
+            "thread_id": 57,
+            "name": "wgen_fill_noise",
+            "state": "RUNNABLE",
+            "category": "native noise filling",
+            "thread_lifetime_cpu_nanos": 669723978987,
+            "frame_count": 17,
+            "top_frame": "net.minecraft.world.level.levelgen.Beardifier.compute:94"
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "An aged RETURN heartbeat includes work outside tickServer and is not a tickServer duration.",
+      "Stacks are instantaneous observations; unchanged boundary heartbeats do not prove the entire preceding gap had the same stack.",
+      "Stopped, incomplete, truncated, or changed-heartbeat samples cannot be assigned to a continuous active stall.",
+      "Thread CPU values are cumulative lifetime counters, not time spent in the sampled stack.",
+      "The global32 budget and5s trigger select a bounded subset of long gaps, not a whole-run performance profile.",
+      "The selected producer and consumer are concurrent observations; exact awaited holder/status/future and generator task IDs were not recorded.",
+      "The payload bound stopped stack captures after 25 retained records; 165 later opportunities were dropped. The 143-second retained sample window cannot explain the entire 1,316-second AIR session.",
+      "A depth 32 stack can omit the outer caller. Native density/spline-only stacks are not assigned to SLR merely because adjacent samples show that caller.",
+      "The metadata inventory covered 31\u201337 threads, below 128; at most 4 additional threads were retained, so unselected worker activity is not excluded.",
+      "No retained producer frame substantiates an expensive ModernTerrainBaseline encode/recount correction; absence from this bounded trace does not prove absence during the run."
+    ]
+  },
+  "original_flight_movement_lines": {
+    "identity": {
+      "bytes": 230570,
+      "sha256": "b7b2edbae1158e7875d46afa4cf51e3774ec971450e12b2a874766c4210ac0e0",
+      "git_blob": "50fdb160b452437ef1955a7a9e043e764df734bf"
+    },
+    "count": 52,
+    "first_recorded_at": "2026-12-03T21:16:15.876833923Z",
+    "last_recorded_at": "2026-12-03T21:38:10.865085285Z",
+    "first_server_tick": 42929,
+    "last_server_tick": 45612,
+    "last_status": "ARRIVED",
+    "last_arrived_observed": true,
+    "all_consecutive_native_deltas_equal_50_millis_per_tick": true,
+    "largest_recorded_intervals": [
+      {
+        "from_observation": 36,
+        "to_observation": 37,
+        "from_recorded_at": "2026-12-03T21:30:16.088916616Z",
+        "to_recorded_at": "2026-12-03T21:31:32.455605650Z",
+        "wall_nanos": 76366689034,
+        "from_server_tick": 44722,
+        "to_server_tick": 44789,
+        "server_tick_delta": 67,
+        "native_millis_delta": 3350
+      },
+      {
+        "from_observation": 14,
+        "to_observation": 15,
+        "from_recorded_at": "2026-12-03T21:21:45.978325507Z",
+        "to_recorded_at": "2026-12-03T21:23:00.912393363Z",
+        "wall_nanos": 74934067856,
+        "from_server_tick": 43678,
+        "to_server_tick": 43680,
+        "server_tick_delta": 2,
+        "native_millis_delta": 100
+      },
+      {
+        "from_observation": 38,
+        "to_observation": 39,
+        "from_recorded_at": "2026-12-03T21:31:42.637178498Z",
+        "to_recorded_at": "2026-12-03T21:32:51.955835821Z",
+        "wall_nanos": 69318657323,
+        "from_server_tick": 44801,
+        "to_server_tick": 44906,
+        "server_tick_delta": 105,
+        "native_millis_delta": 5250
+      },
+      {
+        "from_observation": 3,
+        "to_observation": 4,
+        "from_recorded_at": "2026-12-03T21:16:38.937534968Z",
+        "to_recorded_at": "2026-12-03T21:17:46.995839937Z",
+        "wall_nanos": 68058304969,
+        "from_server_tick": 43218,
+        "to_server_tick": 43320,
+        "server_tick_delta": 102,
+        "native_millis_delta": 5100
+      },
+      {
+        "from_observation": 31,
+        "to_observation": 32,
+        "from_recorded_at": "2026-12-03T21:27:55.450950056Z",
+        "to_recorded_at": "2026-12-03T21:29:00.198948242Z",
+        "wall_nanos": 64747998186,
+        "from_server_tick": 44502,
+        "to_server_tick": 44628,
+        "server_tick_delta": 126,
+        "native_millis_delta": 6300
+      },
+      {
+        "from_observation": 40,
+        "to_observation": 41,
+        "from_recorded_at": "2026-12-03T21:33:05.237479527Z",
+        "to_recorded_at": "2026-12-03T21:34:01.074083517Z",
+        "wall_nanos": 55836603990,
+        "from_server_tick": 44907,
+        "to_server_tick": 44913,
+        "server_tick_delta": 6,
+        "native_millis_delta": 300
+      },
+      {
+        "from_observation": 6,
+        "to_observation": 7,
+        "from_recorded_at": "2026-12-03T21:18:17.669663976Z",
+        "to_recorded_at": "2026-12-03T21:19:11.032148700Z",
+        "wall_nanos": 53362484724,
+        "from_server_tick": 43402,
+        "to_server_tick": 43403,
+        "server_tick_delta": 1,
+        "native_millis_delta": 50
+      },
+      {
+        "from_observation": 21,
+        "to_observation": 22,
+        "from_recorded_at": "2026-12-03T21:25:11.183173923Z",
+        "to_recorded_at": "2026-12-03T21:26:01.719977914Z",
+        "wall_nanos": 50536803991,
+        "from_server_tick": 43914,
+        "to_server_tick": 43927,
+        "server_tick_delta": 13,
+        "native_millis_delta": 650
+      }
+    ],
+    "scope": "Intervals between retained observations, not continuous movement samples. Whole-line selection/provenance is preserved separately; no bound was relaxed."
+  },
+  "runtime_cost_observations": {
+    "tick_count": 55168,
+    "tick_call_sum_nanos": 1181317361410,
+    "tick_call_max_nanos": 49135649390,
+    "transport_pass_sum_nanos": 2822371460,
+    "transport_pass_max_nanos": 14110872,
+    "transport_max_work_items": 8,
+    "transport_budget_violations": 0,
+    "loaded_chunk_holders_high_water": 6035,
+    "last_gc_millis": 60156,
+    "scope": "Active MinecraftServer.tickServer calls, including native mods/save/network work; scheduler sleep and paused integrated-server loops are outside. Includes setup, actual journeys and reopen. Transport counts are returned work-list IDs, not asserted completed trips. Diagnostic timing on the recorded JVM, not a machine-independent FPS claim.",
+    "resource_scope": "Once per 20 active ticks (plus the first tick of each window), sum ServerChunkCache visible chunk-holder map sizes and PersistentEntitySectionManager visible entity-store counts across loaded levels, and sample MemoryMXBean heap use/commitment. These are not all FULL/ticking chunks, saved civilians, or offscreen native fleet records. Heap samples cover this complete client/server JVM, not the addon alone, and can miss between-sample peaks; they exclude nonheap/native memory and do not force garbage collection."
+  },
+  "interpretation": "The trace establishes productive native generation concurrent with real FULL admission waits, and identifies SLR base-height queries among that work. It does not measure repeated identical height-query keys, attempts per injection, exact awaited dependency ownership or whole-flight attribution. No production performance change or current-source acceptance follows from this evidence."
+}

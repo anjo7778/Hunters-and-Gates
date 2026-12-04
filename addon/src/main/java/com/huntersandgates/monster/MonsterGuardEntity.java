@@ -33,6 +33,9 @@ public final class MonsterGuardEntity extends Monster {
     private static final EntityDataAccessor<Boolean> RETREAT = SynchedEntityData.defineId(MonsterGuardEntity.class,EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Optional<UUID>> INDIVIDUAL = SynchedEntityData.defineId(MonsterGuardEntity.class,EntityDataSerializers.OPTIONAL_UUID);
     private MonsterPresences.Lease lease;
+    private BlockPos homeAnchor;
+    private EliteTactics.Posture elitePosture=EliteTactics.Posture.DEFEND;
+    private boolean personalRecovery;
     private boolean terrainSafe = true;
     private long lastAbility = Long.MIN_VALUE / 2;
     public MonsterGuardEntity(EntityType<? extends Monster> type, Level level) { super(type, level); }
@@ -81,7 +84,19 @@ public final class MonsterGuardEntity extends Monster {
     public boolean confirmedDead() { return dead || getRemovalReason()==Entity.RemovalReason.KILLED; }
     public MonsterSocietyState.Species species() { return MonsterSocietyState.Species.values()[Math.floorMod(entityData.get(SPECIES),MonsterSocietyState.Species.values().length)]; }
     public MonsterPresences.Role role() { return MonsterPresences.Role.values()[Math.floorMod(entityData.get(ROLE),MonsterPresences.Role.values().length)]; }
-    public void setHome(BlockPos pos) { restrictTo(pos,role() == MonsterPresences.Role.SCOUT ? 28 : 20); }
+    public void setHome(BlockPos pos) {
+        homeAnchor=pos.immutable();
+        restrictTo(homeAnchor,role()==MonsterPresences.Role.EXCEPTIONAL?elitePosture.radius:
+            role()==MonsterPresences.Role.SCOUT?28:20);
+    }
+    public EliteTactics.Posture elitePosture(){return elitePosture;}
+    void personalRecovery(boolean active){personalRecovery=active;}
+    void elitePosture(EliteTactics.Posture next){
+        if(role()!=MonsterPresences.Role.EXCEPTIONAL||next==null||elitePosture==next)return;
+        elitePosture=next;
+        if(homeAnchor!=null)restrictTo(homeAnchor,next.radius);
+        if(getTarget()!=null&&!withinHome(getTarget()))setTarget(null);
+    }
     @Override protected EntityDimensions getDefaultDimensions(Pose pose) {
         if (entityData == null) return super.getDefaultDimensions(pose);
         EntityDimensions dimensions=switch (species()) {
@@ -101,7 +116,8 @@ public final class MonsterGuardEntity extends Monster {
     }
     public boolean retreating() {
         if (level().isClientSide) return entityData.get(RETREAT);
-        double threshold = switch (role()) { case SCOUT -> .45; case DEFENDER -> .20; case STRIKER -> .30; case EXCEPTIONAL -> .15; };
+        if(role()==MonsterPresences.Role.EXCEPTIONAL&&personalRecovery)return true;
+        double threshold = switch (role()) { case SCOUT -> .45; case DEFENDER -> .20; case STRIKER -> .30; case EXCEPTIONAL -> elitePosture.retreatBelow; };
         return getHealth() < getMaxHealth()*threshold;
     }
     @Override public boolean isNoAi() { return super.isNoAi() || !level().isClientSide && !terrainSafe; }
@@ -135,6 +151,15 @@ public final class MonsterGuardEntity extends Monster {
         goalSelector.addGoal(5,new WaterAvoidingRandomStrollGoal(this,.8));
         goalSelector.addGoal(6,new LookAtPlayerGoal(this,Player.class,8));
         goalSelector.addGoal(7,new RandomLookAroundGoal(this));
+        targetSelector.addGoal(1,new Goal(){
+            private LivingEntity chosen;
+            {setFlags(java.util.EnumSet.of(Goal.Flag.TARGET));}
+            @Override public boolean canUse(){chosen=retreating()?null:EliteObjectiveRuntime.target(MonsterGuardEntity.this);return chosen!=null;}
+            @Override public boolean canContinueToUse(){return !retreating()&&chosen!=null&&chosen==EliteObjectiveRuntime.target(MonsterGuardEntity.this);}
+            @Override public void start(){setTarget(chosen);}
+            @Override public void tick(){if(getTarget()!=chosen)setTarget(chosen);}
+            @Override public void stop(){if(getTarget()==chosen)setTarget(null);chosen=null;}
+        });
         targetSelector.addGoal(2,new NearestAttackableTargetGoal<Player>(this,Player.class,true) {
             @Override public boolean canUse() { return !retreating() && super.canUse() && withinHome(target); }
             @Override public boolean canContinueToUse() { return !retreating() && withinHome(getTarget()) && super.canContinueToUse(); }
@@ -153,8 +178,10 @@ public final class MonsterGuardEntity extends Monster {
     private boolean withinHome(LivingEntity target) { return target != null && (!hasRestriction() || isWithinRestriction(target.blockPosition())); }
     @Override public boolean doHurtTarget(Entity target) {
         if (retreating()) return false;
+        double before=target instanceof LivingEntity living?living.getHealth()+living.getAbsorptionAmount():0;
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity living) {
+            EliteObjectiveRuntime.hit(this,living,before);
             if (species()==MonsterSocietyState.Species.FUNGAL) living.addEffect(new MobEffectInstance(MobEffects.POISON,60,0),this);
             if (species()==MonsterSocietyState.Species.UNDEAD) living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,50,0),this);
             if (role()==MonsterPresences.Role.EXCEPTIONAL) living.knockback(.5F,getX()-living.getX(),getZ()-living.getZ());
@@ -164,6 +191,11 @@ public final class MonsterGuardEntity extends Monster {
                     getAttributeValue(Attributes.ATTACK_DAMAGE));
         }
         return hit;
+    }
+    @Override public boolean killedEntity(ServerLevel level,LivingEntity victim){
+        boolean accepted=super.killedEntity(level,victim);
+        EliteObjectiveRuntime.killed(this,level,victim);
+        return accepted;
     }
     @Override public void tick() {
         if (!level().isClientSide && lease == null) { discard(); return; }
@@ -176,9 +208,11 @@ public final class MonsterGuardEntity extends Monster {
         super.tick();
         if (!(level() instanceof ServerLevel level) || isNoAi() || !isAlive()) return;
         LivingEntity target = getTarget();
-        if (target!=null && !retreating() && tickCount%20==0) MonsterGuardRuntime.rally(this,target);
-        if (target!=null && !retreating() && (species()==MonsterSocietyState.Species.DRAGON || species()==MonsterSocietyState.Species.DEMON)
-                && withinHome(target) && distanceToSqr(target)<=64 && level.getGameTime()-lastAbility>=(role()==MonsterPresences.Role.EXCEPTIONAL?40:80)
+        boolean recovering=role()==MonsterPresences.Role.EXCEPTIONAL&&elitePosture==EliteTactics.Posture.RECOVER;
+        if (target!=null && !retreating() && !recovering && tickCount%20==0) MonsterGuardRuntime.rally(this,target);
+        if (target!=null && !retreating() && !recovering && (species()==MonsterSocietyState.Species.DRAGON || species()==MonsterSocietyState.Species.DEMON)
+                && withinHome(target) && distanceToSqr(target)<=64
+                && level.getGameTime()-lastAbility>=(role()==MonsterPresences.Role.EXCEPTIONAL?elitePosture.abilityCooldown:80)
                 && com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(this,target)) {
             lastAbility=level.getGameTime();
             if (target.hurt(level.damageSources().mobAttack(this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE)*.6F)){

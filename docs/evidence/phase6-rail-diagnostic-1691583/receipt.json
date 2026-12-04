@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "scope": "Original failed full journey; separate from prior779return-train jump and the passing169ferry. No failed evidence is acceptance.",
+  "source_commit": "1691583ea46067f26e7b07bed8dfb25925b7da05",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47137993665",
+  "job_id": 144365300602,
+  "artifact": {
+    "id": 15749940469,
+    "bytes": 10132179,
+    "sha256": "02baf6ba98f34f3ba134606b72f5cb2033d33468279a132ba2b922422fec70a5"
+  },
+  "result": {
+    "status": "failed",
+    "step": "walk through the actual native open doors for international_train leg 1",
+    "error": "Disposable city fixture watchdog: native-schedule deadline exceeded",
+    "checks": 648
+  },
+  "observed_failure": "The original passenger starts on the actual platform, drifts off and falls13blocks before any valid doorway is selected. Valid paid-route trains subsequently arrive with open doors but correctly fail the existing vertical admission check.",
+  "cause_limit": "Ambient hostile attacks occurred during observation; the exact initial displacement force is not identified by these originals.",
+  "observer_protection": {
+    "last_cancelled_server_tick": 59480,
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "cancelled_mob_damage_events": 1090,
+    "entity_or_ability_state_modified": false,
+    "attackers": {
+      "slrdungeons:kobold_warrior": 78,
+      "slrdungeons:poison_moth": 2,
+      "slrdungeons:crypt_walker": 233,
+      "slrdungeons:serpent_cultist": 20,
+      "slrdungeons:grey_fang": 196,
+      "slrdungeons:rot_rat": 242,
+      "slrdungeons:harpy_hunter": 199,
+      "slrdungeons:kobold_spearman": 97,
+      "slrdungeons:venom_snake": 23
+    },
+    "entry_entity_invulnerable": false,
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative.",
+    "entry_game_mode": "survival",
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "entry_ability_invulnerable": false,
+    "active": true,
+    "entry_server_tick": 2025
+  },
+  "watchdog": "Native schedule reached its frozen finite bound while server ticks and the native clock advanced normally. The original thread snapshot shows ordinary render activity and server tick waiting, not a stalled native server.",
+  "original_files": [
+    {
+      "path": "diagnostic-watchdog-modern-smoke.txt",
+      "bytes": 18074,
+      "sha256": "968e7b016ba91916fece99ff572da670f01499fa4f13c5473d3b195741f2ed33"
+    },
+    {
+      "path": "international_train_ticket.png",
+      "bytes": 115029,
+      "sha256": "e454b53a6c88d80532a7d2a6df2c1d5ec3337e00503f33667a04b3ba84425c50"
+    },
+    {
+      "path": "result.json",
+      "bytes": 421239,
+      "sha256": "c5eb0f3d3f28acc3a1221ae961ba4cc99c590feabc0475c92b48e7798f7a9657"
+    }
+  ],
+  "candidate": "The subsequent9a4ad0c compile and pinned-bytecode review qualify only a disposable ordinary crouch-key posture candidate. Full native replay0b7851a remains pending.",
+  "visual_limit": "The only international-train image is its original post-payment menu. There is no waiting, fall or boarded image for this failed leg."
+}

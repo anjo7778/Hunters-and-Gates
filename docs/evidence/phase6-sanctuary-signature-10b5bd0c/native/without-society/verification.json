@@ -1,0 +1,12 @@
+{
+  "scope": "focused_sanctuary_signature_components_only",
+  "release_acceptance": false,
+  "status": "pass",
+  "expected": 2,
+  "passed": 2,
+  "missing": [],
+  "unexpected": [],
+  "failed_or_duplicate": [],
+  "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+  "profile": "without-society"
+}

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "release_acceptance": false,
+  "native_process_exit": 0,
+  "scope": "Actual original paired AIR fleet physics, strict native final-platform observation, read-only next-stop preview agreement with actual original bogies, and registry-only rider denial.",
+  "expected": [
+    "bothoriginalairsidingssustainnativeroundtripswithoutopposingdeadlock",
+    "nativeairarrivalpreviewmatchesactualbogiearrivalwithoutadvancingormutatingthevehicle",
+    "nativeriderregistrywithoutpassengerrecordscannotoverridevanillacollision"
+  ],
+  "cases": 3,
+  "passed": 3,
+  "failed_or_skipped": 0,
+  "runtime_profile": "gameTest-pack-cities-transport-society-no-tacz",
+  "source_head_for_context_only": "d2f3155f9788fe245b84a0679cbe8a2825f9f8dd",
+  "source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportAirDispatchGameTests.java": "5d4e015f7a5b1919333d807da55e13ada26ce97e550f15f2155f50fea5a3c8f2",
+    "addon/src/nativeTestSupport/java/com/huntersandgates/test/NativeAirArrivalPreview.java": "8527032bec99fb713358e047fb0596f28e55c6ee62c544b5e151839e1189112e",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "8ee30f95ee5bd12b83e257bc6b2300b083b7dfb901aef6948406ff961df597e6"
+  },
+  "bounds": {
+    "game_test_ticks": 65000,
+    "observation_failure_tick": 64000,
+    "original_max_vehicles_per_siding": 2,
+    "required_complete_cycles_per_siding": 2,
+    "max_simultaneously_on_route": 1,
+    "clock": "Actual original simulator milliseconds remain 50 per completed Minecraft quantum; no observer clock or simulate calls.",
+    "original_aircraft_sidings": 2
+  },
+  "scope_limits": [
+    "No generated-terrain, paid-passenger movement, framebuffer or save/reopen acceptance is granted by these remote unloaded-region native cases.",
+    "Fixture-owned exactIDs and original queued cleanup are required; unrelated native simulator data are preserved.",
+    "The observer correction reuses existing NativePlatformArrival and reads immutable path/depot route metadata; no dispatch, model, motion, native timetable or capacity changed."
+  ],
+  "original_runtime_proof_lines": [
+    "HG_NATIVE_AIR_PREVIEW vehicle=-3830348727034367936 siding=5968534621734103173 forecastTick=262 actualOpenStopTick=399 originalRemaining=34.999995999999996",
+    "HG_NATIVE_AIR_PREVIEW vehicle=-8187665547630703223 siding=2238879917765278620 forecastTick=17563 actualOpenStopTick=20187 originalRemaining=9123.132570354051",
+    "[04:16:14] [Server thread/INFO] [co.hu.te.NativeTransportAirDispatchGameTests/]: HG_NATIVE_AIR_ROUNDTRIP tick=9384 vehicle=8200712917375543690 siding=-53875623011075988 completed={-53875623011075988=1}",
+    "[04:16:25] [Server thread/INFO] [co.hu.te.NativeTransportAirDispatchGameTests/]: HG_NATIVE_AIR_ROUNDTRIP tick=18162 vehicle=-1518731526007806785 siding=-5235362931757867486 completed={-53875623011075988=1, -5235362931757867486=1}",
+    "[04:16:36] [Server thread/INFO] [co.hu.te.NativeTransportAirDispatchGameTests/]: HG_NATIVE_AIR_ROUNDTRIP tick=27384 vehicle=-251821909318640635 siding=-53875623011075988 completed={-53875623011075988=2, -5235362931757867486=1}",
+    "[04:16:49] [Server thread/INFO] [co.hu.te.NativeTransportAirDispatchGameTests/]: HG_NATIVE_AIR_ROUNDTRIP tick=41829 vehicle=-1518731526007806785 siding=-5235362931757867486 completed={-53875623011075988=2, -5235362931757867486=2}"
+  ],
+  "files": {
+    "phase6-native-air-v16.xml": {
+      "bytes": 571,
+      "sha256": "182430b8c4b1c7d72d33b09a301187ecb5dff3acdae5ffee26ee564ba7e7541a",
+      "original_bytes": 571,
+      "original_sha256": "182430b8c4b1c7d72d33b09a301187ecb5dff3acdae5ffee26ee564ba7e7541a"
+    },
+    "phase6-native-air-v16.log.gz": {
+      "bytes": 14842,
+      "sha256": "31b2f6070f71d90ea93f8ed87e278997d3fec84564344eab201ce6eca09b9284",
+      "original_bytes": 304198,
+      "original_sha256": "951bbfc418b30e9d8059ebc4243dd6401e378bb148c2955d33d42a98cae7382a"
+    },
+    "phase6-native-air-v16-compiled.json.gz": {
+      "bytes": 286037,
+      "sha256": "4cefe56fcd372cf741eac17f99ef1dc1270abc5f48e619511d22863fbdc05bf6",
+      "original_bytes": 1050520,
+      "original_sha256": "14ec39f780d6286b2a7dff05bd100200d35378dba83d9db84db0943b6ceac7c6"
+    },
+    "phase6-air-compile-v16.log.gz": {
+      "bytes": 917,
+      "sha256": "7f4a252303a3464fc3f8c8699f460c68db41e6172829794ceabe0a7869ece36f",
+      "original_bytes": 1711,
+      "original_sha256": "906ec04909587581cb1205dfc7f6cd8f319e3a5d7ed5af0adf73975533a88823"
+    }
+  }
+}

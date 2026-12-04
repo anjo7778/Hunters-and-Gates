@@ -1,0 +1,12 @@
+{
+  "hosted-job.original.log.txt": {
+    "bytes": 6921972,
+    "sha256": "f5ded38988d1d7259abba5722beede3ce627d545cd21d4ef6e2203f7b6040886",
+    "git_blob": "4f2ab9e910f40e9dcc00ff058cdbad3baaf92095"
+  },
+  "hosted-job.original.log.txt.gz": {
+    "bytes": 155308,
+    "sha256": "9a9cea36478430a41b6b48cb342203fb8b98673a83ae3a5484315f3b20a8d90f",
+    "git_blob": "89716591695b23aa07e02ce033c23f5f11f5d837"
+  }
+}

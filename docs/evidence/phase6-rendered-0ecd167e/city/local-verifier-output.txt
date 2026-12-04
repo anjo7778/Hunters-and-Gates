@@ -1,0 +1,1 @@
+Verified fixed-seed native capital/regional cities, frozen terrain decisions, screenshots, outside denial and save/rejoin (15/104 fixture FULL requests); generation-order comparison: not_run.

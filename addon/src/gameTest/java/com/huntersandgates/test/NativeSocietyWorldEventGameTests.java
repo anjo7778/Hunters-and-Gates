@@ -1,0 +1,281 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.city.infrastructure.*;
+import com.huntersandgates.citylife.*;
+import com.huntersandgates.citylife.CityLifeState.*;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.gate.GateAssessmentService;
+import com.huntersandgates.society.gate.HiddenDungeonService;
+import com.nexshey.huntersociety.compat.DungeonExpansionCompatibility;
+import com.nexshey.huntersociety.gate.GateEntryManager;
+import java.lang.reflect.Field;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.dungeon.DatapackDungeonGateHandler;
+import net.solocraft.dungeon.ProceduralDungeonRank;
+import net.solocraft.dungeon.data.DungeonDataManager;
+import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
+import net.solocraft.dungeon.runtime.DungeonRuntimeGenerator;
+import net.solocraft.entity.DatapackGateEntity;
+import net.solocraft.guild.GuildSavedData;
+import net.solocraft.init.SololevelingModEntities;
+
+/** Real native gate snapshots, death/progression events, fire blocks and civic employees. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyWorldEventGameTests {
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "huntersgates_native_ecology_assessment")
+    public static void publicMistakenAssessmentPersistsWhileNativeRankFeesAndEntryRemainAuthoritative(GameTestHelper helper) throws Exception {
+        try (var fixture = new NativeSocietyCityLifeGameTests.Fixture(helper, false); var hunter = TestHunters.awakened(helper)) {
+            var active = modern(); Boolean previous = active.put(fixture.level, true);
+            DatapackGateEntity gate = SololevelingModEntities.DATAPACK_GATE.get().create(fixture.level);
+            helper.assertTrue(gate != null, "Native datapack gate factory is loaded");
+            try {
+                UUID mistaken = null;
+                for (int candidate = 0; candidate < 10_000; candidate++) {
+                    UUID id = new UUID(0x504841534534L, candidate);
+                    if (GateAssessmentService.initialAssessment(id, fixture.level.getSeed(), 2) == 1) { mistaken = id; break; }
+                }
+                helper.assertTrue(mistaken != null, "The deterministic uncommon assessment has an eligible native gate identity");
+                gate.setUUID(mistaken); gate.setPos(hunter.player.position());
+                DatapackDungeonGateHandler.initializeSpawn(gate, MobSpawnType.SPAWN_EGG);
+                helper.assertTrue(DatapackDungeonGateHandler.bind(gate, HiddenDungeonService.DUNGEON, ProceduralDungeonRank.D),
+                        "The ordinary definition is validated and bound by the native gate owner");
+                int trueRank = DungeonExpansionCompatibility.gateRank(gate);
+                var projected = GateEntryManager.buildSnapshot(hunter.player, gate, "");
+                helper.assertTrue(trueRank == 2 && projected.getInt("gateRank") == 1 && projected.getString("assessmentState").equals("PROVISIONAL"),
+                        "The transformed native public snapshot underestimates this actual D-rank gate once");
+                long fee = projected.getLong("soloPermitCost"), power = projected.getLong("targetPower");
+                CompoundTag original = GateAssessmentService.read(gate).copy();
+                for (int n = 0; n < 8; n++) GateEntryManager.buildSnapshot(hunter.player, gate, "");
+                helper.assertTrue(original.equals(GateAssessmentService.read(gate)) && DungeonExpansionCompatibility.gateRank(gate) == trueRank,
+                        "Repeated inspection neither rerolls the public record nor changes actual rank");
+                CompoundTag entitySave = gate.saveWithoutId(new CompoundTag());
+                DatapackGateEntity restored = SololevelingModEntities.DATAPACK_GATE.get().create(fixture.level);
+                helper.assertTrue(restored != null, "Native entity restore factory exists"); restored.load(entitySave);
+                helper.assertTrue(original.equals(GateAssessmentService.read(restored)), "The assessment survives the native gate entity save/load");
+                GateAssessmentService.confirmedEntry(hunter.player, gate);
+                helper.assertTrue(!GateAssessmentService.read(gate).getBoolean("verified"), "An unconfirmed visit cannot verify an assessment");
+                hunter.player.getPersistentData().putUUID("hs_active_gate", gate.getUUID());
+                hunter.player.getPersistentData().putString("hs_active_gate_party_type", "SOLO");
+                var confirm = GateEntryManager.class.getDeclaredMethod("confirmActiveEntry", net.minecraft.server.level.ServerPlayer.class,
+                        Entity.class, GuildSavedData.class, long.class); confirm.setAccessible(true);
+                confirm.invoke(null, hunter.player, gate, GuildSavedData.get(fixture.level), fixture.level.getGameTime());
+                var verified = GateEntryManager.buildSnapshot(hunter.player, gate, "");
+                helper.assertTrue(verified.getInt("gateRank") == trueRank && verified.getString("assessmentState").equals("FIELD_VERIFIED")
+                                && verified.getLong("soloPermitCost") == fee && verified.getLong("targetPower") == power,
+                        "Native committed entry corrects the public record without altering the actual-rank fee or power requirement");
+                CompoundTag corrected = GateAssessmentService.read(gate).copy();
+                confirm.invoke(null, hunter.player, gate, GuildSavedData.get(fixture.level), fixture.level.getGameTime() + 100);
+                helper.assertTrue(corrected.equals(GateAssessmentService.read(gate)), "A replayed confirmation cannot rewrite discovery history");
+                CompoundTag future = new CompoundTag(); future.putInt("schema", 91); future.putString("unknown", "preserve-me");
+                restored.getPersistentData().put(GateAssessmentService.KEY, future.copy());
+                GateEntryManager.buildSnapshot(hunter.player, restored, "");
+                helper.assertTrue(future.equals(restored.getPersistentData().getCompound(GateAssessmentService.KEY)),
+                        "Future/malformed public observations remain intact and do not authorize rewritten ranks");
+                restored.discard(); helper.succeed();
+            } finally { gate.discard(); if (previous == null) active.remove(fixture.level); else active.put(fixture.level, previous); }
+        }
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 350, batch = "huntersgates_native_ecology_fire")
+    public static void actualFireDispatchRequiresPresentFundedFirefighterAndPreservesPrivateProperty(GameTestHelper helper) throws Exception {
+        var fixture = new NativeSocietyCityLifeGameTests.Fixture(helper, true, FacilityKind.FIRE_STATION);
+        var owner = TestHunters.unawakened(helper); var level = fixture.level;
+        boolean oldFire = level.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK);
+        level.getGameRules().getRule(GameRules.RULE_DOFIRETICK).set(false, level.getServer());
+        var station = InfrastructureServer.planFor(level).orElseThrow().facilities().stream().filter(f -> f.kind() == FacilityKind.FIRE_STATION).findFirst().orElseThrow();
+        BlockPos fire = fixture.shop.entrance().offset(0, 0, 4), privateFire = fixture.home.entrance().offset(0, 0, 4);
+        Set<Long> chunks = new HashSet<>();
+        for (int x = (fire.getX() - 6) >> 4; x <= (fire.getX() + 6) >> 4; x++) for (int z = (fire.getZ() - 6) >> 4; z <= (fire.getZ() + 6) >> 4; z++) {
+            chunks.add(ChunkPos.asLong(x, z)); level.setChunkForced(x, z, true);
+        }
+        fixture.registerPlayer(owner.player); owner.player.setPos(Vec3.atBottomCenterOf(fixture.home.entrance())); owner.state().golds = 100_000;
+        helper.assertTrue(CityLifeService.purchase(owner.player, fixture.home.id(), fixture.state.property(fixture.home.id()).version()).ok(),
+                "A private property is acquired through the actual native wallet and deed service");
+        var worker = fixture.state.civilians().stream().filter(c -> c.job() != Job.STUDENT).findFirst().orElseThrow();
+        helper.assertTrue(fixture.state.employ(worker.id(), station.id()), "An existing resident becomes a funded fire-station employee");
+        for (var civilian : fixture.state.civilians()) set(civilian, "routine", Routine.SHELTERED);
+        set(worker, "location", station.id()); set(worker, "routine", Routine.RESPONDING);
+        // Fixture starts the assigned employee at the station; physical attendance
+        // is tested separately below, never inferred from a routine label.
+        set(worker, "routine", Routine.WORKING);
+        owner.player.setPos(Vec3.atCenterOf(fire).add(0, 0, -3)); level.addNewPlayer(owner.player);
+        boolean[] done = {false}; int[] ticks = {0};
+        Runnable close = () -> {
+            if (done[0]) return; done[0] = true;
+            level.getGameRules().getRule(GameRules.RULE_DOFIRETICK).set(oldFire, level.getServer());
+            for (long key : chunks) level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false);
+            owner.close(); fixture.close();
+        };
+        helper.onEachTick(() -> {
+            if (done[0]) return;
+            try {
+                if (++ticks[0] > 300) helper.fail("Native fire fixture did not obtain ticking entity sections");
+                if (chunks.stream().anyMatch(key -> !level.areEntitiesLoaded(key)) || !level.isPositionEntityTicking(fire)) return;
+                level.setBlock(fire.below(), Blocks.OAK_PLANKS.defaultBlockState(), 3); level.setBlock(fire, Blocks.FIRE.defaultBlockState(), 3);
+                level.setBlock(privateFire.below(), Blocks.OAK_PLANKS.defaultBlockState(), 3); level.setBlock(privateFire, Blocks.FIRE.defaultBlockState(), 3);
+                BlockPos chest = privateFire.offset(2, 0, 0); level.setBlock(chest, Blocks.CHEST.defaultBlockState(), 3);
+                ((ChestBlockEntity) level.getBlockEntity(chest)).setItem(0, new ItemStack(Items.DIAMOND, 4));
+                level.getBlockState(fire).tick(level, fire, level.random); level.getBlockState(privateFire).tick(level, privateFire, level.random);
+                level.getBlockState(fire).tick(level, fire, level.random);
+                helper.assertTrue(fixture.state.incidents().size() == 1, "Real native fire ticks report one deduplicated public incident and exclude player property");
+                var incident = fixture.state.incidents().iterator().next();
+                var process = CityLifeService.class.getDeclaredMethod("processIncidents", net.minecraft.server.MinecraftServer.class,
+                        CityLifeState.class, long.class, InfrastructurePlan.class, int.class); process.setAccessible(true);
+                var plan = InfrastructureServer.planFor(level).orElseThrow(); long cycle = CityLifeService.cycle(level.getServer());
+                process.invoke(null, level.getServer(), fixture.state, cycle, plan, 1);
+                helper.assertTrue(incident.workers().contains(worker.id()) && incident.responder().equals(station.id()),
+                        "Existing dispatch selects the real firefighter and their commissioned station");
+                for (int n = 0; n < 5; n++) process.invoke(null, level.getServer(), fixture.state, cycle + n + 1, plan, 1);
+                helper.assertTrue(!incident.nativeResolved() && level.getBlockState(fire).is(Blocks.FIRE),
+                        "Elapsed incident cycles and an assigned but absent employee cannot extinguish visible fire");
+                Villager body = EntityType.VILLAGER.create(level); helper.assertTrue(body != null, "Native civilian entity factory exists");
+                body.setUUID(worker.id()); body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG, true);
+                body.setPos(Vec3.atBottomCenterOf(fire.offset(2, 0, 0))); body.setNoAi(true); body.setNoGravity(true);
+                helper.assertTrue(level.addFreshEntity(body) && level.getEntity(worker.id()) == body, "The same employee identity physically attends the incident");
+                long total = fixture.state.totalGold(), funds = fixture.state.publicBalance(incident.country()), cash = fixture.state.business(station.id()).cash();
+                CityDisasterService.advance(level, fixture.state, incident);
+                helper.assertTrue(level.getBlockState(fire).isAir() && fixture.state.publicBalance(incident.country()) == funds - 1
+                                && fixture.state.business(station.id()).cash() == cash + 1 && fixture.state.totalGold() == total,
+                        "One actual fire block is extinguished by the attending employee for one conserved public-to-station payment");
+                CityDisasterService.advance(level, fixture.state, incident);
+                helper.assertTrue(incident.nativeResolved() && level.getBlockState(privateFire).is(Blocks.FIRE)
+                                && ((ChestBlockEntity) level.getBlockEntity(chest)).getItem(0).getCount() == 4,
+                        "Only an observed clear fire area resolves; protected private flame and native chest inventory survive");
+                var restored = (SocietyServicesCarrier) (Object) NativeSocietyCityLifeGameTests.load(
+                        fixture.data.save(new CompoundTag(), level.registryAccess()), level.registryAccess());
+                helper.assertTrue(restored.hg$getServices().cityLife().incident(incident.id()).nativeResolved(),
+                        "Native Society save/load preserves the real incident outcome");
+                close.run(); helper.succeed();
+            } catch (Exception | Error failure) { close.run(); rethrow(failure); }
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 800, batch = "huntersgates_native_ecology_annex")
+    public static void nativeTwoBossDungeonRevealsOrdinaryHiddenRoomWithoutEarlyClearOrDuplicateInstance(GameTestHelper helper) throws Exception {
+        var fixture = new NativeSocietyCityLifeGameTests.Fixture(helper, false); var hunter = TestHunters.awakened(helper); var level = fixture.level;
+        BlockPos origin = new BlockPos(900_000 + Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(), 400) * 96, 100, 950_000);
+        Set<Long> chunks = new HashSet<>();
+        for (int x = (origin.getX() - 1) >> 4; x <= (origin.getX() + 30) >> 4; x++) for (int z = (origin.getZ() - 1) >> 4; z <= (origin.getZ() + 48) >> 4; z++) {
+            chunks.add(ChunkPos.asLong(x, z)); level.setChunkForced(x, z, true); level.getChunk(x, z);
+        }
+        UUID[] id = {null}; int[] ticks = {0}, stage = {0}; boolean[] done = {false};
+        Runnable close = () -> {
+            if (done[0]) return; done[0] = true;
+            if (id[0] != null) {
+                var registry = DungeonInstanceSavedData.get(level); var instance = registry.getInstance(id[0]).orElse(null);
+                if (instance != null) for (var encounter : instance.encounters()) for (UUID mob : encounter.trackedMobs()) {
+                    Entity body = level.getEntity(mob); if (body != null) body.discard();
+                }
+                registry.remove(id[0]);
+            }
+            hunter.close(); fixture.close();
+            for (long key : chunks) level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false);
+        };
+        helper.onEachTick(() -> {
+            if (done[0]) return;
+            try {
+                if (++ticks[0] > 750) helper.fail("Native hidden combat annex did not finish; stage=" + stage[0]);
+                if (chunks.stream().anyMatch(key -> !level.areEntitiesLoaded(key)) || !level.isPositionEntityTicking(origin)) return;
+                if (id[0] == null) {
+                    helper.assertTrue(DungeonDataManager.snapshot().dungeon(HiddenDungeonService.DUNGEON).isPresent(),
+                            "SLR's real reload listener validates the original dungeon definition, pools and structure");
+                    var generated = DungeonRuntimeGenerator.generate(level, HiddenDungeonService.DUNGEON, origin, 41L, List.of(hunter.player), null);
+                    helper.assertTrue(generated.success(), "Native planner/generator places the original complete dungeon: " + generated.message());
+                    id[0] = generated.instanceId(); fixture.registerPlayer(hunter.player);
+                    hunter.player.setPos(Vec3.atBottomCenterOf(generated.playerStart())); hunter.player.setNoGravity(true); hunter.player.getAbilities().invulnerable = true;
+                    hunter.player.getPersistentData().putString("slr_dungeon_instance", id[0].toString()); level.addNewPlayer(hunter.player);
+                    var active = modern(); Boolean previous = active.put(level, true);
+                    try {
+                        ResourceLocation ordinary = ResourceLocation.fromNamespaceAndPath("slrdungeons", "blood_catacombs"); int variations = 0;
+                        for (int n = 0; n < 1200; n++) {
+                            BlockPos spot = origin.offset(n, 0, 0); var selected = HiddenDungeonService.select(level, spot, ordinary, "D");
+                            if (selected.equals(HiddenDungeonService.DUNGEON)) variations++;
+                            helper.assertTrue(selected.equals(HiddenDungeonService.select(level, spot, ordinary, "D"))
+                                            && HiddenDungeonService.select(level, spot, ordinary, "E").equals(ordinary),
+                                    "Native ordinary D-rank variation is stable per admitted location and never substitutes another rank");
+                        }
+                        helper.assertTrue(variations > 20 && variations < 90, "The native-admission selection supplies a bounded uncommon variation");
+                    } finally { if (previous == null) active.remove(level); else active.put(level, previous); }
+                    return;
+                }
+                var instance = DungeonInstanceSavedData.get(level).getInstance(id[0]).orElseThrow();
+                var outerGuards = instance.encounter("r0:outer:guards").orElseThrow();
+                var outerBoss = instance.encounter(HiddenDungeonService.FIRST_BOSS).orElseThrow();
+                var innerGuards = instance.encounter("r0:inner:guards").orElseThrow();
+                var innerBoss = instance.encounter(HiddenDungeonService.SECOND_BOSS).orElseThrow();
+                if (stage[0] == 0 && !outerGuards.trackedMobs().isEmpty()) {
+                    helper.assertTrue(!innerGuards.activated() && level.getBlockState(origin.offset(14, 2, 19)).is(Blocks.POLISHED_DEEPSLATE),
+                            "The initial ordinary room has actual native guards while the concealed chamber remains sealed and unspawned");
+                    kill(helper, level, outerGuards); stage[0] = 1;
+                } else if (stage[0] == 1 && !outerBoss.trackedMobs().isEmpty()) {
+                    kill(helper, level, outerBoss);
+                    helper.assertTrue(outerBoss.completed() && !instance.completed() && !innerGuards.activated()
+                                    && level.getBlockState(origin.offset(14, 2, 19)).isAir(),
+                            "Actual first-boss death opens the seal through the observer but native all-boss rules prevent an early clear");
+                    var load = DungeonInstanceSavedData.class.getDeclaredMethod("load", CompoundTag.class, HolderLookup.Provider.class); load.setAccessible(true);
+                    var saved = (DungeonInstanceSavedData) load.invoke(null, DungeonInstanceSavedData.get(level).save(new CompoundTag(), level.registryAccess()), level.registryAccess());
+                    var recovered = saved.getInstance(id[0]).orElseThrow();
+                    helper.assertTrue(recovered.encounter(HiddenDungeonService.FIRST_BOSS).orElseThrow().completed() && !recovered.completed(),
+                            "The native checkpoint remembers the first boss while keeping the hidden-room clear outstanding");
+                    level.setBlock(origin.offset(13, 1, 19), Blocks.DIAMOND_BLOCK.defaultBlockState(), 3);
+                    hunter.player.setPos(Vec3.atBottomCenterOf(origin.offset(14, 1, 27))); stage[0] = 2;
+                } else if (stage[0] == 2 && !innerGuards.trackedMobs().isEmpty()) {
+                    helper.assertTrue(!innerBoss.activated() && !instance.completed(), "Entering the actual second chamber activates only its native first wave");
+                    kill(helper, level, innerGuards); stage[0] = 3;
+                } else if (stage[0] == 3 && !innerBoss.trackedMobs().isEmpty()) {
+                    kill(helper, level, innerBoss);
+                    helper.assertTrue(instance.completed() && instance.encounters().stream().allMatch(DungeonInstanceSavedData.EncounterState::completed)
+                                    && level.getBlockState(origin.offset(13, 1, 19)).is(Blocks.DIAMOND_BLOCK)
+                                    && DungeonInstanceSavedData.get(level).listInstances().stream().filter(i -> i.id().equals(id[0])).count() == 1,
+                            "The real second boss completes exactly one native instance and preserves replacement blocks; no addon reward or extra completion owner exists");
+                    close.run(); helper.succeed();
+                }
+            } catch (Exception | Error failure) { close.run(); rethrow(failure); }
+        });
+    }
+
+    private static void kill(GameTestHelper helper, ServerLevel level, DungeonInstanceSavedData.EncounterState encounter) {
+        for (UUID mobId : List.copyOf(encounter.trackedMobs())) {
+            Entity entity = level.getEntity(mobId);
+            helper.assertTrue(entity instanceof LivingEntity && entity.isAlive(), "Native runtime publishes each tracked living combatant before a real death");
+            if (entity instanceof Mob mob) mob.setNoAi(true);
+            ((LivingEntity) entity).hurt(level.damageSources().genericKill(), Float.MAX_VALUE);
+        }
+        helper.assertTrue(encounter.completed(), "Actual living-death events commit the native encounter's complete state");
+    }
+
+    @SuppressWarnings("unchecked") private static Map<ServerLevel, Boolean> modern() throws ReflectiveOperationException {
+        Field field = ModernWorldServer.class.getDeclaredField("ACTIVE"); field.setAccessible(true); return (Map<ServerLevel, Boolean>) field.get(null);
+    }
+    private static void set(Object owner, String name, Object value) throws ReflectiveOperationException {
+        Field field = owner.getClass().getDeclaredField(name); field.setAccessible(true); field.set(owner, value);
+    }
+    private static void rethrow(Throwable failure) {
+        if (failure instanceof RuntimeException runtime) throw runtime;
+        if (failure instanceof Error error) throw error;
+        throw new AssertionError(failure);
+    }
+}

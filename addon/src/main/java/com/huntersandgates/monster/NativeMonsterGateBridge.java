@@ -1,6 +1,7 @@
 package com.huntersandgates.monster;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.history.NativeStoryRuntime;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
@@ -25,6 +26,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
@@ -32,6 +34,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.guild.GuildData;
+import net.solocraft.guild.GuildGateHelper;
 import net.solocraft.guild.GuildSavedData;
 
 /** Connects verified native escapes and native response rosters to persistent ecology. */
@@ -44,7 +47,8 @@ public final class NativeMonsterGateBridge {
     private record Context(MinecraftServer server, NativeMonsterIncident incident) {}
     private static final ThreadLocal<Deque<Context>> CONTEXT = ThreadLocal.withInitial(ArrayDeque::new);
     private static final Map<MinecraftServer, LinkedHashMap<UUID, Mob>> WATCHED = new WeakHashMap<>();
-    private static final Map<MinecraftServer, LinkedHashMap<UUID, LivingDeathEvent>> DEATHS = new WeakHashMap<>();
+    private record PendingDeath(LivingDeathEvent event, NativeStoryRuntime.PendingDeath story) {}
+    private static final Map<MinecraftServer, LinkedHashMap<UUID, PendingDeath>> DEATHS = new WeakHashMap<>();
     private static final Map<MinecraftServer, Map<UUID, Long>> REINFORCEMENT = new WeakHashMap<>();
     private static final Map<MinecraftServer, EmergencyDispatchQueue> DISPATCHES = new WeakHashMap<>();
     private static final Map<MinecraftServer, Map<UUID, LinkedHashMap<UUID, Mob>>> LOADED_THREATS = new WeakHashMap<>();
@@ -52,6 +56,7 @@ public final class NativeMonsterGateBridge {
 
     private static boolean escaped(Entity entity) {
         return entity instanceof Mob && !(entity instanceof HunterEntity)
+                && !entity.getType().is(GuildGateHelper.PORTAL_TAG)
                 && entity.getPersistentData().hasUUID(INCIDENT)
                 && !entity.getPersistentData().getBoolean(RESPONDER);
     }
@@ -117,24 +122,39 @@ public final class NativeMonsterGateBridge {
         var watched = WATCHED.get(level.getServer());
         if (watched != null) watched.remove(entity.getUUID());
         unindexThreat(level.getServer(),(Mob)entity);
-        if (entity.getRemovalReason() == Entity.RemovalReason.KILLED)
-            confirmedDeath(level, (Mob) entity);
+        if (entity.getRemovalReason() == Entity.RemovalReason.KILLED) {
+            var deaths = DEATHS.get(level.getServer());
+            var pending = deaths == null ? null : deaths.get(entity.getUUID());
+            confirmedDeath(level, (Mob) entity, pending == null ? null : pending.event());
+        }
         // Chunk unload, travel, or discard is not evidence of a death.
     }
     public static void deathPending(LivingDeathEvent event) {
         if (!(event.getEntity().level() instanceof ServerLevel level) || !escaped(event.getEntity())) return;
         var deaths = DEATHS.computeIfAbsent(level.getServer(), ignored -> new LinkedHashMap<>());
-        if (deaths.size() < WATCH_LIMIT) deaths.put(event.getEntity().getUUID(), event);
+        if (deaths.size() < WATCH_LIMIT) {
+            NativeStoryRuntime.PendingDeath story = null;
+            if (level.dimension() == Level.OVERWORLD && level.getServer().isSameThread() &&
+                    event.getEntity() instanceof Mob mob && !firstParty(mob) &&
+                    event.getSource().getEntity() instanceof ServerPlayer actor && actor.level() == level &&
+                    net.neoforged.fml.ModList.get().isLoaded("hunter_society")) {
+                story = NativeStoryRuntime.prepare(actor, mob.getPersistentData().getUUID(INCIDENT), mob.getUUID());
+            }
+            deaths.put(event.getEntity().getUUID(), new PendingDeath(event, story));
+        }
     }
     public static void tick(MinecraftServer server) {
         if (server.overworld() == null || !server.isSameThread()) return;
         var deaths = DEATHS.get(server);
         if (deaths != null) for (int work = 0; work < WORK_PER_TICK && !deaths.isEmpty(); work++) {
-            var entry = deaths.pollFirstEntry(); var event = entry.getValue();
+            var entry = deaths.pollFirstEntry(); var pending = entry.getValue(); var event = pending.event();
             // Read the final cancellation state after all event subscribers have run.
             if (!event.isCanceled() && event.getEntity().isDeadOrDying()
-                    && event.getEntity().level() instanceof ServerLevel level)
-                confirmedDeath(level, (Mob) event.getEntity());
+                    && event.getEntity().level() instanceof ServerLevel level) {
+                confirmedDeath(level, (Mob) event.getEntity(),event);
+                // The native casualty ledger, not this event alone, proves completion.
+                if (pending.story() != null) NativeStoryRuntime.confirmed(server, pending.story());
+            }
         }
         var watched = WATCHED.get(server);
         if (watched == null || server.overworld().getGameTime() % 20 != 0) return;
@@ -155,10 +175,27 @@ public final class NativeMonsterGateBridge {
                 watched.put(entry.getKey(), mob);
         }
     }
-    private static void confirmedDeath(ServerLevel level, Mob mob) {
+    private static void confirmedDeath(ServerLevel level, Mob mob, LivingDeathEvent event) {
         UUID incident = mob.getPersistentData().getUUID(INCIDENT);
-        if (firstParty(mob)) MonsterSocietyServer.colonyThreatDied(level, incident, mob.getUUID());
-        else MonsterSocietyServer.escapeDied(level, incident, mob.getUUID());
+        if (firstParty(mob)) {
+            MonsterSocietyServer.colonyThreatDied(level,incident,mob.getUUID());
+            return;
+        }
+        // Only a genuine transition of an existing tracked native escape can
+        // contribute to an optional private objective. The ecology owner still
+        // handles every native death regardless of private eligibility.
+        var server=level.getServer();
+        var saved=MonsterSocietyServer.existingData(server);
+        var before=saved==null?null:saved.state().disasters().incident(incident).orElse(null);
+        int episode=before!=null&&before.detected()
+                &&before.members().stream().anyMatch(m->m.id().equals(mob.getUUID())
+                    &&m.status()==MonsterDisasters.MemberStatus.TRACKED)?before.civilEpisode():-1;
+        MonsterSocietyServer.escapeDied(level,incident,mob.getUUID());
+        if(episode>=0&&event!=null&&event.getEntity()==mob&&!event.isCanceled()&&mob.isDeadOrDying()
+                &&event.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer player
+                &&player.serverLevel()==level){
+            com.huntersandgates.endgame.PrivateSystemObjectives.confirmEscape(player,incident,episode,mob.getUUID());
+        }
     }
     /** Only a proven outbreak descendant may use this; its population is already reserved by its lease. */
     public static void attachColonyThreat(Mob mob, UUID incident, int rank, String name, BlockPos origin) {
@@ -225,7 +262,7 @@ public final class NativeMonsterGateBridge {
         long now=server.overworld().getGameTime();var queue=dispatches(server);var response=queue.view(incident.id(),now);
         if(!response.canRequest()||response.roster().size()>=COALITION_LIMIT)return List.of();
         var data=HunterSocietySavedData.get(server.overworld());
-        if(rosterPower(data,response.roster())>=HunterProgressionRules.gateTeamPower(incident.rank()))return List.of();
+        if(rosterPower(data,response.roster())>=HunterProgressionRules.gateTeamPower(WorldClassThreats.responseRank(saved.state(),incident.id(),incident.rank())))return List.of();
         var anchor=incident.anchor();
         var destination=responseOrigin(server.overworld(),new BlockPos(anchor.x(),anchor.y(),anchor.z()),incident.id());
         if(!policyAvailable(server,destination))return List.of();
@@ -341,6 +378,7 @@ public final class NativeMonsterGateBridge {
         observeDispatch(server,incident);
         MonsterSocietyServer.nativeResponse(server, incident.hg$monsterId(),
                 List.copyOf(incident.hg$monsterHistoricalResponders()), resolved && incident.hg$monsterResolved());
+        HunterRescueRequests.nativeObserved(server,incident);
         if (resolved && incident.hg$monsterResolved()) {
             var retry = REINFORCEMENT.get(server); if (retry != null) retry.remove(incident.hg$monsterId());
         }
@@ -386,7 +424,7 @@ public final class NativeMonsterGateBridge {
         observeDispatch(server,incident);
     }
     private static void reinforceEligible(MinecraftServer server,HunterSocietySavedData data,NativeMonsterIncident incident,UUID selected){
-        long required = HunterProgressionRules.gateTeamPower(incident.hg$monsterRank());
+        long required = HunterProgressionRules.gateTeamPower(responseRank(server,incident));
         long existing = rosterPower(data,incident.hg$monsterResponders());
         if (existing >= required || incident.hg$monsterResponders().size() >= COALITION_LIMIT) return;
         var candidates = new ArrayList<SocietyHunterProfile>();
@@ -427,6 +465,14 @@ public final class NativeMonsterGateBridge {
         }
         responseObserved(server, incident, false);
     }
+    /** A stronger response budget for a witnessed, actually active exceptional disaster.
+     * Native incident rank, human progression, current entities and rewards are unchanged. */
+    public static int responseRank(MinecraftServer server,NativeMonsterIncident incident){
+        int original=incident.hg$monsterRank();
+        var saved=MonsterSocietyServer.existingData(server);
+        return saved==null||incident.hg$monsterResolved()?original:
+            WorldClassThreats.responseRank(saved.state(),incident.hg$monsterId(),original);
+    }
     private static long plus(long a, long b) { return b > Long.MAX_VALUE - a ? Long.MAX_VALUE : a + b; }
     public static BlockPos responseAnchor(ServerLevel level, BlockPos origin, int index) {
         if (level == null || origin == null) return null;
@@ -437,8 +483,14 @@ public final class NativeMonsterGateBridge {
         return safeAnchor(level, origin, index);
     }
     private static BlockPos responseOrigin(ServerLevel level, BlockPos origin, UUID incident) {
-        Mob nearest = loadedThreats(level,incident,List.of()).stream()
-                .min(Comparator.comparingDouble(m -> m.blockPosition().distSqr(origin))).orElse(null);
+        var threats=loadedThreats(level,incident,List.of());
+        Mob nearest=threats.stream().min(Comparator.comparingDouble(m -> m.blockPosition().distSqr(origin))).orElse(null);
+        Context context=CONTEXT.get().peek();
+        if(context!=null&&context.server()==level.getServer()&&incident.equals(context.incident().hg$monsterId())
+                &&context.incident().hg$monsterResponders().isEmpty()){
+            var preferred=HunterRescueRequests.preferredOrigin(level,incident,nearest,threats);
+            if(preferred!=null)return preferred;
+        }
         return nearest == null ? origin : nearest.blockPosition();
     }
     private static BlockPos safeAnchor(ServerLevel level, BlockPos origin, int index) {
@@ -463,5 +515,6 @@ public final class NativeMonsterGateBridge {
     }
     public static void stopped(MinecraftServer server) {
         WATCHED.remove(server); DEATHS.remove(server); REINFORCEMENT.remove(server); DISPATCHES.remove(server); LOADED_THREATS.remove(server); CONTEXT.remove();
+        HunterRescueRequests.stopped(server);
     }
 }

@@ -1,0 +1,437 @@
+{
+  "schema": 1,
+  "scope": "Original unchanged coastal diagnostic on observer source 526235f. Strict rendered gate passed, but retained native observations reveal delayed terminal alighting; this is not final combined-source acceptance.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": {
+    "sha": "526235f76c6156cf0803050df36533cb706222e6",
+    "tree": "08f3bbd40b43a3805a033849044a878aab2c4b84",
+    "parent": "f28bf688a42b7d83d74a986a1ebbf77604eff7d5",
+    "sole_added_file": ".github/workflows/phase4-coastal-diagnostic.yml",
+    "coastal_job_equal_to_original": true
+  },
+  "run_id": 46917851087,
+  "job_id": 143590727839,
+  "job_snapshot": {
+    "id": 143590727839,
+    "name": "rendered-coastal-ferry",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 46917851087,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install native display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare verified complete runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15628351562,
+    "name": "huntersgates-modern-coastal-ferry-526235f76c6156cf0803050df36533cb706222e6",
+    "size_in_bytes": 3003082,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15628351562",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15628351562/zip",
+    "expired": false,
+    "created_at": "2026-12-02T16:05:10Z",
+    "expires_at": "2026-12-16T16:05:09Z",
+    "updated_at": "2026-12-02T16:05:10Z",
+    "digest": "sha256:e6b2499b81eee3838491ab4b67b6667fd1a9bdcd143c81c69c2e40034878caec",
+    "workflow_run": {
+      "id": 46917851087,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase4-coastal-20261202b",
+      "head_sha": "526235f76c6156cf0803050df36533cb706222e6"
+    }
+  },
+  "original_archive": {
+    "path": "docs/evidence/phase4-coastal-diagnostic-526235f.zip",
+    "size": 3003082,
+    "sha256": "e6b2499b81eee3838491ab4b67b6667fd1a9bdcd143c81c69c2e40034878caec"
+  },
+  "decoded_job_log": {
+    "path": "docs/evidence/phase4-coastal-diagnostic-526235f.log.gz",
+    "size": 102344,
+    "sha256": "736a379b35fad848ff4b6de513075e93e51446c152e0c3185d5a50d3bd170eed",
+    "uncompressed_size": 828877,
+    "uncompressed_sha256": "cbad78484975d59b8130745d3c368b8ba3c7198fcc9034f55d72ba4b7902c7be",
+    "normalization": "none; UTF-8 encoding of authenticated decoded tool content; deterministic gzip mtime=0"
+  },
+  "strict_validation": {
+    "exit_code": 0,
+    "command": [
+      "python",
+      "tools/verify_modern_ferry.py",
+      "--evidence",
+      "extracted-original",
+      "--expected-source",
+      "526235f76c6156cf0803050df36533cb706222e6",
+      "--expected-seed",
+      "70",
+      "--countries",
+      "8",
+      "--country-size",
+      "4096",
+      "--regionals",
+      "3",
+      "--require-clock-pause"
+    ],
+    "checks": 179,
+    "original_pngs": 9,
+    "all_required_pngs_decoded_and_sha256_verified": true,
+    "all_nine_unmodified_pngs_visually_inspected": true,
+    "parameters": {
+      "facilities": 77,
+      "countries": 8,
+      "seed": 70,
+      "rail_omissions": [],
+      "coastal_sites": 2,
+      "regional_sites_per_country": 3,
+      "road_vertices": 1551,
+      "native_rail_segments": 79,
+      "admitted_sites": [
+        {
+          "country": 1,
+          "city": 0,
+          "capital": true
+        },
+        {
+          "country": 5,
+          "city": 1,
+          "capital": false
+        }
+      ],
+      "country_size": 4096,
+      "showcase_country": 1,
+      "identities": {
+        "rail": "28e8d9187ffeeef4d2409baee9b2b66f41e03f559380e7f927938f1f083316c3",
+        "cities": "f458821092d3af2d00e9a2791e5d10c7cd3d5b2331ce316d80abd76801a7a3c7",
+        "facilities": "e81162ce179ca82a78b94887f7abb45feb3f62b60f5ff58938a0382c043ac801",
+        "roads": "245d475c42c5bed0eee61fac0d6451d90911f2d093a80dd0fafdf1917ecb36bf",
+        "construction": "112e71d3bde0b88596eb7e18a7e4f32790011eb00a2828dfc9fe12386a6682b6"
+      },
+      "coastal_exclusions": []
+    }
+  },
+  "observer_protection": {
+    "entry_game_mode": "spectator",
+    "active": false,
+    "removed_before_checkpoint": true,
+    "entity_or_ability_state_modified": false,
+    "entry_server_tick": 98,
+    "entry_ability_invulnerable": true,
+    "saved_entity_invulnerable": false,
+    "policy": "noncombat_customer_mob_damage_guard_v1",
+    "scope": "Only Mob-sourced incoming damage to this exact disposable customer during transport observation. Fall, drowning, vehicle and world damage remain authoritative.",
+    "exit_server_tick": 10419,
+    "saved_game_mode": "survival",
+    "saved_ability_invulnerable": false,
+    "entry_entity_invulnerable": false,
+    "cancelled_mob_damage_events": 0,
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "reopened_original_state_verified": true
+  },
+  "journeys": {
+    "native_passenger_reload": {
+      "route_preload_requests": 0,
+      "arrived_count": 2,
+      "tickets": [
+        "9946a5dd-f6dc-471b-9725-7f6673b5131b",
+        "bc6b1c4f-7698-45ff-baa4-ce4973d63ab6"
+      ],
+      "duplicate_ticket_count": 0
+    },
+    "coastal_ferry_journey": {
+      "ticket": "9946a5dd-f6dc-471b-9725-7f6673b5131b",
+      "chartered_native_aircraft": "0",
+      "movement": "MTR native fleet and passenger movement; no fixture teleport after boarding",
+      "route_preload_requests": 0,
+      "gold_after": 999998,
+      "origin": "f/5/1/island_estate/0",
+      "arrival_tick": 3184,
+      "start_tick": 249,
+      "endpoint_chunk_requests": 24,
+      "destination": "f/5/1/port/0",
+      "gold_before": 1000000,
+      "boarding": "Ordinary player movement through real rendered native doors; native platform predicate required",
+      "paid": 2
+    },
+    "return_ferry_journey": {
+      "ticket": "bc6b1c4f-7698-45ff-baa4-ce4973d63ab6",
+      "chartered_native_aircraft": "0",
+      "movement": "MTR native fleet and passenger movement; no fixture teleport after boarding",
+      "route_preload_requests": 0,
+      "gold_after": 999996,
+      "origin": "f/5/1/port/0",
+      "arrival_tick": 10416,
+      "start_tick": 3284,
+      "endpoint_chunk_requests": 24,
+      "destination": "f/5/1/island_estate/0",
+      "gold_before": 999998,
+      "boarding": "Ordinary player movement through real rendered native doors; native platform predicate required",
+      "paid": 2
+    }
+  },
+  "pause": {
+    "ticket": "bc6b1c4f-7698-45ff-baa4-ce4973d63ab6",
+    "server_tick_before": 6085,
+    "native_head_before": [
+      2960.2220589604412,
+      63.0,
+      -1576.972780506496
+    ],
+    "allowed_distance": 48.0,
+    "native_millis_before": 1796226877575,
+    "maximum_client_head_separation": 0.4166614339062812,
+    "world_frames": 686,
+    "server_position_after": [
+      2966.9926108817044,
+      63.5,
+      -1576.3964637082065
+    ],
+    "observed_wall_millis": 24001,
+    "server_tick_after": 6085,
+    "native_millis_after": 1796226877575,
+    "native_vehicle": "2935842444020796195",
+    "server_position_before": [
+      2966.9926108817044,
+      63.5,
+      -1576.3964637082065
+    ],
+    "requested_wall_millis": 24000,
+    "maximum_client_passenger_separation": 6.274745449317649,
+    "kind": "controlled_integrated_server_pause_v1",
+    "native_head_after": [
+      2960.2220589604412,
+      63.0,
+      -1576.972780506496
+    ]
+  },
+  "terminal_alighting_issue": {
+    "native_vehicle": "2935842444020796195",
+    "original_destination_platform": "5211660245127593922",
+    "terminal_open_door_sample": {
+      "selected_native_state": {
+        "path_sections": 12,
+        "native_serialized_state": {
+          "nextStoppingIndexAto": 9,
+          "nextStoppingIndexManual": 9,
+          "speed": 0.0,
+          "railProgress": 312.53095851521545,
+          "elapsedDwellTime": 5824,
+          "sidingDepartureTime": 833333
+        },
+        "on_route": true,
+        "stopping_point": 312.53095851521545,
+        "head": [
+          2936.5,
+          63.0,
+          -1671.5
+        ],
+        "current_route": "0",
+        "siding": "-6303300887545857590",
+        "current_platform": "0",
+        "speed_target": 0.0,
+        "stop_index": 3,
+        "reversed": true,
+        "vehicle": "2935842444020796195",
+        "next_route": "0",
+        "next_platform": "0",
+        "moving": false,
+        "manual": false,
+        "door_multiplier": 1,
+        "departure_index": 10
+      },
+      "ticket_vehicle": "8eddd4ba-6afc-3543-9b3c-e675a25bfeb5",
+      "server_tick": 6490,
+      "leg": 1,
+      "arrived_observed": false,
+      "ticket_present": true,
+      "destination_platform": "5211660245127593922",
+      "destination_platform_matches_stop": true,
+      "ticket_departure_cycle": 163,
+      "ticket_materialized": true,
+      "native_vehicle": "2935842444020796195",
+      "player_health": 20.0,
+      "ticket_status": "TRAVELLING",
+      "native_plan_present": true,
+      "travelled_metres": 134.54694720197162,
+      "player_alive": true,
+      "allowed_distance": 48.0,
+      "destination_exit": {
+        "below": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "feet": "Block{minecraft:air}",
+        "native_exit_no_collision": true,
+        "position": [
+          2944.5,
+          64.0,
+          -1674.5
+        ],
+        "collision_query_chunks_loaded": true,
+        "chunk_loaded": true,
+        "head": "Block{minecraft:air}",
+        "arrival_player_distance_squared": 32.77793031460179,
+        "nearby_entity_count": 0,
+        "arrival_facility_ready": true,
+        "nearby_entity_limit": 8,
+        "nearby_entities": [],
+        "exit_facility_ready": true
+      },
+      "ticket_route": "mtr/082fd793-5101-33af-a534-f6ceadff955e/1",
+      "native_millis": 1796226897825,
+      "observation": 4,
+      "native_fleet_size": 8,
+      "native_vehicle_present": true,
+      "native_riding": true,
+      "recorded_at": "2026-12-02T16:01:21.539841590Z",
+      "fleet_snapshot_limit": 32,
+      "previous_position": [
+        2939.227685018633,
+        64.0,
+        -1672.324999988079
+      ],
+      "ticket_completed_cycle": -1,
+      "server_position": [
+        2939.227685018633,
+        64.0,
+        -1672.324999988079
+      ],
+      "passenger_head_distance_squared": 9.120890541205979,
+      "native_admission_ready": true,
+      "ticket": "bc6b1c4f-7698-45ff-baa4-ce4973d63ab6",
+      "native_simulator_present": true,
+      "ticket_last_cycle": 295,
+      "destination_platform_present": true,
+      "previous_tick": 6488,
+      "transport_cycle": 324,
+      "ticket_leg": 0,
+      "native_passenger_records": [
+        {
+          "relative_position": [
+            -1.1995540506479756,
+            1.0,
+            -0.20100431504442895
+          ],
+          "car": 0,
+          "on_vehicle": true
+        }
+      ],
+      "journey": "return_ferry"
+    },
+    "idle_observations": 18,
+    "first_idle_tick": 6691,
+    "last_idle_tick": 10110,
+    "idle_ticks_observed": 3419,
+    "first_idle_position": [
+      2924.622817321202,
+      63.5,
+      -1672.324999988079
+    ],
+    "eventual_arrival_tick": 10331,
+    "eventual_arrival_on_next_departure": true,
+    "earlier_failed_push_causation": "Not conclusively proven: the old report did not retain the final-stop predicates. This new original directly demonstrates a delayed-alighting path that can exhaust the unchanged movement watchdog."
+  },
+  "reopen": {
+    "native_fleet": [
+      "-6120218389794754276",
+      "-6113163053607786735",
+      "-2153122700272314427",
+      "2156246440456025848",
+      "2558535348680793746",
+      "2935842444020796195",
+      "3672735003681415458",
+      "4011634183561255635"
+    ],
+    "game_tick_delta": 60,
+    "native_millis_delta": 3000,
+    "identities": {
+      "rail": "28e8d9187ffeeef4d2409baee9b2b66f41e03f559380e7f927938f1f083316c3",
+      "cities": "f458821092d3af2d00e9a2791e5d10c7cd3d5b2331ce316d80abd76801a7a3c7",
+      "roads": "245d475c42c5bed0eee61fac0d6451d90911f2d093a80dd0fafdf1917ecb36bf",
+      "facilities": "e81162ce179ca82a78b94887f7abb45feb3f62b60f5ff58938a0382c043ac801",
+      "construction": "112e71d3bde0b88596eb7e18a7e4f32790011eb00a2828dfc9fe12386a6682b6"
+    },
+    "wallet": 999996,
+    "city_terrain_resampled": false
+  }
+}

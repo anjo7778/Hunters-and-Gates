@@ -217,6 +217,10 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+    cityRoadTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
     clientTest {
         java.srcDir 'src/testSupport/java'
         java.srcDir 'src/nativeTestSupport/java'
@@ -233,6 +237,9 @@ configurations {
     cityProviderTestImplementation.extendsFrom implementation
     cityProviderTestCompileOnly.extendsFrom compileOnly
     cityProviderTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+    cityRoadTestImplementation.extendsFrom implementation
+    cityRoadTestCompileOnly.extendsFrom compileOnly
+    cityRoadTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
     runtimeClasspath.extendsFrom localRuntime
     gameTestImplementation.extendsFrom implementation
     gameTestCompileOnly.extendsFrom compileOnly
@@ -276,6 +283,7 @@ neoForge {
     addModdingDependenciesTo sourceSets.gameTest
     addModdingDependenciesTo sourceSets.cityProvider
     addModdingDependenciesTo sourceSets.cityProviderTest
+    addModdingDependenciesTo sourceSets.cityRoadTest
     addModdingDependenciesTo sourceSets.clientTest
     // Workshop persistence regressions use real Minecraft NBT and BlockPos.
     // Keep the ordinary JUnit runner; only add the pinned mapped dependencies.
@@ -293,6 +301,9 @@ neoForge {
         }
         huntersgates_city_preview {
             sourceSet sourceSets.cityProviderTest
+        }
+        huntersgates_city_road_test {
+            sourceSet sourceSets.cityRoadTest
         }
         huntersgates_client_test {
             sourceSet sourceSets.clientTest
@@ -333,6 +344,19 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             systemProperty 'huntersgates.cityProviderNative', 'true'
             systemProperty 'huntersgates.cityProviderNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+        }
+        ['fresh', 'reopen'].each { phase ->
+            register(phase == 'fresh' ? 'cityRoadNative' : 'cityRoadNativeReopen') {
+                server()
+                sourceSet = sourceSets.cityRoadTest
+                loadedMods = [mods.huntersgates, mods.huntersgates_city_road_test]
+                programArgument '--nogui'
+                jvmArgument '-Xms512m'
+                jvmArgument '-Xmx4096m'
+                gameDirectory = layout.buildDirectory.dir('city-road-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+                systemProperty 'huntersgates.cityRoadNativePhase', phase
+                systemProperty 'huntersgates.cityRoadNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            }
         }
         cityTerrainNative {
             server()
@@ -489,6 +513,7 @@ dependencies {
     if (cityProviderPreviewEnabled) gameTestCompileOnly files(providerFiles)
     cityProviderCompileOnly files(providerFiles)
     cityProviderTestCompileOnly files(providerFiles)
+    cityRoadTestCompileOnly files(providerFiles)
     if (cityProviderPreviewEnabled) localRuntime files(providerFiles)
     compileOnly files(".runtime-libs/${slr.filename}")
     compileOnly files(".runtime-libs/${epicFight.filename}")
@@ -1301,6 +1326,23 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
     }
 }
 tasks.named('runCityProviderNative').configure { dependsOn prepareCityProviderNative, verifyGameTestRuntimeIsolation }
+
+// Separate dedicated JVMs exercise a real bound Overworld and its actual save.
+// Existing native, rendered and provider probes keep their original profiles.
+['fresh', 'reopen'].each { phase ->
+    def prepare = tasks.register(phase == 'fresh' ? 'prepareCityRoadNative' : 'prepareCityRoadNativeReopen', Exec) {
+        dependsOn tasks.named('classes'), tasks.named('cityProviderClasses'), tasks.named('cityRoadTestClasses')
+        doFirst {
+            if (!fullPackRuntime || !transportRuntime || !cityProviderPreviewEnabled || cityTerrainCandidate != null)
+                throw new GradleException('Native street acceptance requires the pinned full pack, transport and ordinary CityWorld provider profile.')
+            commandLine 'python', file('../tools/verify_native_street_navigation.py').absolutePath,
+                    '--prepare', phase,
+                    '--directory', layout.buildDirectory.dir('city-road-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile.absolutePath,
+                    '--expected-source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+        }
+    }
+    tasks.named(phase == 'fresh' ? 'runCityRoadNative' : 'runCityRoadNativeReopen').configure { dependsOn prepare }
+}
 
 
 def prepareCityTerrainNative = tasks.register('prepareCityTerrainNative') {

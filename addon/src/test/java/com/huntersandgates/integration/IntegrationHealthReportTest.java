@@ -55,4 +55,17 @@ final class IntegrationHealthReportTest {
         assertThrows(IllegalArgumentException.class, () -> input(false, false, false,
                 NativeNetwork.PROVIDER_ABSENT, List.of(), false, 1, 2));
     }
+
+    @Test void nativeGeneratorAdmissionNeverMasqueradesAsCommissionedTransport() {
+        assertTrue(nativeCityServices(false, false, false).isEmpty());
+        assertEquals(Level.BLOCKED, nativeCityServices(false, true, true).orElseThrow().level());
+        assertEquals(Level.BLOCKED, nativeCityServices(true, false, true).orElseThrow().level());
+        var missing = nativeCityServices(true, true, false).orElseThrow();
+        assertEquals(Code.NATIVE_CITY_SERVICES, missing.code());
+        assertEquals(Level.BLOCKED, missing.level());
+        assertEquals(Overall.BLOCKED, new Report(List.of(missing)).overall());
+        var published = nativeCityServices(true, true, true).orElseThrow();
+        assertEquals(Level.UNOBSERVED, published.level());
+        assertEquals(Overall.LIMITED_OBSERVATION, new Report(List.of(published)).overall());
+    }
 }

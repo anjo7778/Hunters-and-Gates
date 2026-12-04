@@ -32,6 +32,7 @@ public final class IntegrationCommands {
                         .then(Commands.literal("issues").executes(ctx -> report(ctx.getSource(), true))))
                 .then(Commands.literal("mods").executes(ctx -> mods(ctx.getSource())))
                 .then(Commands.literal("transport").executes(ctx -> transport(ctx.getSource())))
+                .then(nativeStreetArguments())
                 .then(Commands.literal("clock").executes(ctx -> clock(ctx.getSource())))
                 .then(Commands.literal("performance").executes(ctx -> performance(ctx.getSource())))
                 .then(Commands.literal("city")
@@ -120,7 +121,49 @@ public final class IntegrationCommands {
         info(source, "Native rail/ferry/air provider=" + status.nativeProvider() + ", network ready=" + status.nativeReady());
         info(source, status.nativeStatus());
         info(source, "Provider status is not a route, seat, boarding or arrival guarantee.");
+        var binding = com.huntersandgates.worldgen.provider.CityProviderServer.bindingFor(source.getLevel());
+        binding.ifPresent(value -> info(source, "Admitted native city provider=" + value.provider()
+                + " " + value.version() + "; source="
+                + com.huntersandgates.transport.service.NativeRoadNavigation.providerFingerprint(value)));
         return 1;
+    }
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> nativeStreetArguments() {
+        return Commands.literal("street")
+                .then(Commands.argument("from_x", IntegerArgumentType.integer(-2_000_000, 2_000_000))
+                .then(Commands.argument("from_z", IntegerArgumentType.integer(-2_000_000, 2_000_000))
+                .then(Commands.argument("to_x", IntegerArgumentType.integer(-2_000_000, 2_000_000))
+                .then(Commands.argument("to_z", IntegerArgumentType.integer(-2_000_000, 2_000_000))
+                .then(Commands.argument("half_width", IntegerArgumentType.integer(1, 3))
+                .executes(ctx -> nativeStreet(ctx.getSource(),
+                        new com.huntersandgates.transport.RoadNetworkPlan.Point(
+                                IntegerArgumentType.getInteger(ctx, "from_x"), IntegerArgumentType.getInteger(ctx, "from_z")),
+                        new com.huntersandgates.transport.RoadNetworkPlan.Point(
+                                IntegerArgumentType.getInteger(ctx, "to_x"), IntegerArgumentType.getInteger(ctx, "to_z")),
+                        IntegerArgumentType.getInteger(ctx, "half_width"))))))));
+    }
+
+    private static int nativeStreet(CommandSourceStack source,
+                                    com.huntersandgates.transport.RoadNetworkPlan.Point from,
+                                    com.huntersandgates.transport.RoadNetworkPlan.Point to, int halfWidth) {
+        try {
+            var observation = com.huntersandgates.transport.roads.RoadConstructionServer
+                    .discoverNativeCorridor(source.getLevel(), from, to, halfWidth).orElse(null);
+            if (observation == null) return fail(source, "No admitted native city provider in this dimension.");
+            var result = observation.result();
+            info(source, "Native street query=" + result.status() + "; expanded=" + result.expanded()
+                    + "; observed columns=" + result.inspected());
+            if (!result.found()) return fail(source, "No complete route within the loaded pavement and bounded search. No service was registered.");
+            var path = com.huntersandgates.transport.service.RoadVehicleRoute.observed(
+                    com.huntersandgates.transport.service.NativeRoadNavigation.providerFingerprint(observation.provider()),
+                    result.evidence(), halfWidth).orElseThrow();
+            info(source, "Measured distance=" + path.distance() + "; width=" + (halfWidth * 2 + 1)
+                    + "; source=" + path.fingerprint() + "; corners=" + path.points());
+            info(source, "Physical observation only. Facility admission, access, commissioning and live vehicle clearance remain separate.");
+            return 1;
+        } catch (IllegalArgumentException | IllegalStateException invalid) {
+            return fail(source, "Native street query refused: " + invalid.getMessage());
+        }
     }
 
     private static int city(CommandSourceStack source, SiteKey id) {

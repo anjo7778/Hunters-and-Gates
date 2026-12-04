@@ -124,6 +124,13 @@ public final class RoadConstructionServer {
         return NativeProviderStreetObservation.observeCorridor(level, corners, halfWidth);
     }
 
+    /** Searches only already loaded physical pavement under the admitted provider.
+     * This query cannot commission facilities, register a service or charge a fare. */
+    public static Optional<NativeProviderStreetObservation.DiscoveryObservation> discoverNativeCorridor(
+            ServerLevel level, Point start, Point end, int halfWidth) {
+        return NativeProviderStreetObservation.discoverCorridor(level, start, end, halfWidth);
+    }
+
     public static boolean traversableLoaded(ServerLevel level, int x, int z) {
         CountryServer.requireThread(level.getServer()); var active = ACTIVE.get(level); if (active == null) return false;
         var column = active.plan.surface(x, z); if (column.isEmpty() || column.get().shoulder()) return false;

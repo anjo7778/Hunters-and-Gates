@@ -1,6 +1,7 @@
 package com.huntersandgates.transport.service;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -18,10 +19,10 @@ public final class RoadLaneGeometry {
 
     public RoadLaneGeometry(List<Point> points) {
         this.points=List.copyOf(points);
-        if(points.size()<2)throw new IllegalArgumentException("Road needs two distinct points");
-        distances=new long[points.size()];
-        for(int i=1;i<points.size();i++){
-            Point a=points.get(i-1),b=points.get(i);
+        if(this.points.size()<2)throw new IllegalArgumentException("Road needs two distinct points");
+        distances=new long[this.points.size()];
+        for(int i=1;i<this.points.size();i++){
+            Point a=this.points.get(i-1),b=this.points.get(i);
             long dx=(long)b.x()-a.x(),dz=(long)b.z()-a.z();
             if(dx!=0&&dz!=0||dx==0&&dz==0)throw new IllegalArgumentException("Invalid road segment");
             distances[i]=Math.addExact(distances[i-1],Math.abs(dx)+Math.abs(dz));
@@ -31,12 +32,14 @@ public final class RoadLaneGeometry {
     public long distance(){return distances[distances.length-1];}
     /** Raw block coordinates; caller selects its own height authority and adds block-center offsets. */
     public Horizontal sample(double along,double laneOffset){
+        if(!Double.isFinite(along)||!Double.isFinite(laneOffset))
+            throw new IllegalArgumentException("Road sampling requires finite progress and lane offset");
         along=Math.clamp(along,0,distance());int segment=1;
         while(segment<distances.length-1&&distances[segment]<along)segment++;
         Point a=points.get(segment-1),b=points.get(segment);
         double t=(along-distances[segment-1])/Math.max(1,distances[segment]-distances[segment-1]);
-        double x=a.x()+(b.x()-a.x())*t,z=a.z()+(b.z()-a.z())*t;
-        double dx=Math.signum(b.x()-a.x()),dz=Math.signum(b.z()-a.z());
+        double x=a.x()+((long)b.x()-a.x())*t,z=a.z()+((long)b.z()-a.z())*t;
+        double dx=direction(a.x(),b.x()),dz=direction(a.z(),b.z());
         double fromStart=along-distances[segment-1],toEnd=distances[segment]-along;
         boolean joinedStart=laneJoins[segment-1],joinedEnd=laneJoins[segment];
         double offset=laneOffset*Math.min(joinedStart?1:Math.clamp(fromStart/8,0,1),joinedEnd?1:Math.clamp(toEnd/8,0,1));
@@ -46,12 +49,13 @@ public final class RoadLaneGeometry {
         double weightTotal=Math.max(1,startWeight+endWeight);
         if(startWeight>0){
             Point previous=points.get(segment-2);double weight=startWeight/weightTotal;
-            x-=Math.signum(a.z()-previous.z())*offset*weight;z+=Math.signum(a.x()-previous.x())*offset*weight;
+            x-=direction(previous.z(),a.z())*offset*weight;z+=direction(previous.x(),a.x())*offset*weight;
         }
         if(endWeight>0){
             Point next=points.get(segment+1);double weight=endWeight/weightTotal;
-            x-=Math.signum(next.z()-b.z())*offset*weight;z+=Math.signum(next.x()-b.x())*offset*weight;
+            x-=direction(b.z(),next.z())*offset*weight;z+=direction(b.x(),next.x())*offset*weight;
         }
+        if(!Double.isFinite(x)||!Double.isFinite(z))throw new IllegalArgumentException("Lane offset exceeds coordinate range");
         return new Horizontal(x,z,along,segment);
     }
     private boolean[] laneJoins(){
@@ -61,14 +65,15 @@ public final class RoadLaneGeometry {
         for(int edge=0;edge<points.size()-1;edge++){
             if(distances[edge+1]-distances[edge]>=8)continue;
             boolean sameOuterDirection=edge>0&&edge+2<points.size()
-                    &&Math.signum(points.get(edge).x()-points.get(edge-1).x())==Math.signum(points.get(edge+2).x()-points.get(edge+1).x())
-                    &&Math.signum(points.get(edge).z()-points.get(edge-1).z())==Math.signum(points.get(edge+2).z()-points.get(edge+1).z());
+                    &&direction(points.get(edge-1).x(),points.get(edge).x())==direction(points.get(edge+1).x(),points.get(edge+2).x())
+                    &&direction(points.get(edge-1).z(),points.get(edge).z())==direction(points.get(edge+1).z(),points.get(edge+2).z());
             if(!sameOuterDirection)joined[edge]=joined[edge+1]=false;
         }
         for(int at=1;at<points.size();at++)if(distances[at]-distances[at-1]<8&&!joined[at-1])joined[at]=false;
         for(int at=points.size()-2;at>=0;at--)if(distances[at+1]-distances[at]<8&&!joined[at+1])joined[at]=false;
         return joined;
     }
+    private static int direction(int from,int to){return Long.signum((long)to-from);}
     /** One transient observed footprint. No saved proof, tickets, live revalidation or vehicle clearance. */
     public static final class ObservedPath {
         private final RoadLaneGeometry geometry;
@@ -93,9 +98,12 @@ public final class RoadLaneGeometry {
                 ||evidence.distance()<1||evidence.distance()>NativeStreetCorridor.MAX_DISTANCE
                 ||evidence.centerline().size()!=evidence.distance()+1||evidence.inspected()!=evidence.footprint().size()
                 ||evidence.inspected()>NativeStreetCorridor.MAX_COLUMNS)return Optional.empty();
-        var corners=new ArrayList<Point>();Point previous=null;int lastX=0,lastZ=0;
+        var corners=new ArrayList<Point>();var visited=new HashSet<NativeStreetStrip.Point>();
+        Point previous=null;int lastX=0,lastZ=0;
         for(var sample:evidence.centerline()){
-            var at=sample.point();var height=evidence.footprint().get(at);
+            var at=sample.point();
+            if(at==null||!visited.add(at))return Optional.empty();
+            var height=evidence.footprint().get(at);
             if(height==null||height!=sample.surface16()||height< -1024||height>5120)return Optional.empty();
             var point=new Point(at.x(),at.z());
             if(previous==null)corners.add(point);
@@ -109,7 +117,31 @@ public final class RoadLaneGeometry {
         }
         corners.add(previous);
         if(corners.size()>NativeStreetCorridor.MAX_SEGMENTS+1)return Optional.empty();
-        var geometry=new RoadLaneGeometry(corners);
-        return geometry.distance()==evidence.distance()?Optional.of(new ObservedPath(geometry,evidence,halfWidth)):Optional.empty();
+        // Result is a public value type, not an admission token. Re-run the
+        // bounded physical checks against its immutable heights so a caller
+        // cannot inflate the width, omit an apron or forge a clear grade.
+        // Long straight runs may have contained collinear source breakpoints;
+        // retain the inspector's segment bound without adding steering corners.
+        var inspectionCorners=new ArrayList<NativeStreetStrip.Point>();
+        Point first=corners.getFirst();inspectionCorners.add(new NativeStreetStrip.Point(first.x(),first.z()));
+        for(int i=1;i<corners.size();i++){
+            Point a=corners.get(i-1),b=corners.get(i);
+            int sx=direction(a.x(),b.x()),sz=direction(a.z(),b.z());
+            long length=Math.abs((long)b.x()-a.x())+Math.abs((long)b.z()-a.z());
+            for(int step=NativeStreetStrip.MAX_LENGTH;step<length;step+=NativeStreetStrip.MAX_LENGTH)
+                inspectionCorners.add(new NativeStreetStrip.Point(a.x()+sx*step,a.z()+sz*step));
+            inspectionCorners.add(new NativeStreetStrip.Point(b.x(),b.z()));
+        }
+        if(inspectionCorners.size()>NativeStreetCorridor.MAX_SEGMENTS+1)return Optional.empty();
+        try{
+            var verified=NativeStreetCorridor.inspect(inspectionCorners,halfWidth,(x,z)->{
+                Integer height=evidence.footprint().get(new NativeStreetStrip.Point(x,z));
+                return height==null?NativeStreetStrip.Column.unavailable(NativeStreetStrip.Reason.NO_PAVEMENT)
+                        :new NativeStreetStrip.Column(NativeStreetStrip.Reason.CLEAR,height);
+            });
+            if(!verified.clear()||verified.distance()!=evidence.distance()||!verified.centerline().equals(evidence.centerline()))
+                return Optional.empty();
+            return Optional.of(new ObservedPath(new RoadLaneGeometry(corners),verified,halfWidth));
+        }catch(IllegalArgumentException malformed){return Optional.empty();}
     }
 }

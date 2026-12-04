@@ -16,7 +16,7 @@ import sys
 from integration_preflight import checked, tree_errors
 
 SHA = re.compile(r"[a-f0-9]{40}")
-REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "city-smoke", "modern-smoke"}
+REQUIRED_GROUPS = {"build-and-test", "native-staff", "client-smoke", "city-smoke", "modern-smoke", "native-city-smoke"}
 REQUIRED = {
     "build-and-test": (
         "Require deterministic family source and generated catalogues",
@@ -81,6 +81,38 @@ REQUIRED = {
             "Compare all actual block IDs and independent physical plan identities",
         ) for seed in (24, 29)
     },
+    **{
+        f"native-city-smoke / native-regressions ({society})": (
+            "Verify original generator and pack bytes",
+            "Run JVM and real native regressions with replacement generators loaded",
+            "Independently verify the native physical provider component",
+            "Independently require real native Roads movement and obstruction proof",
+        ) for society in ("present", "absent")
+    },
+    **{
+        f"native-city-smoke / rendered-preview ({seed})": (
+            "Fetch verified experimental generator dependencies",
+            "Generate actual finite cities and capture native interiors",
+            "Independently reject missing, failed or stale preview evidence",
+        ) for seed in (9, 24)
+    },
+    "native-city-smoke / combined-terrain-native": (
+        "Verify original runtime dependencies",
+        "Rebuild the exact isolated terrain source",
+        "Generate actual combined geographic terrain and city blocks",
+        "Independently verify native geographic spawn, physical roads and rural terrain",
+    ),
+    "native-city-smoke / combined-terrain-rendered": (
+        "Rebuild the exact isolated terrain source",
+        "Capture actual combined cities, geographic terrain and native rejoin",
+        "Verify all four actual frames and saved-world geography",
+    ),
+    "native-city-smoke / native-street-navigation": (
+        "Fetch exact native city and transport runtime",
+        "Exercise discovered streets, original vehicle motion and live obstruction",
+        "Reopen the same stopped native world and restore exact route references",
+        "Independently verify exact-source native street navigation and restart",
+    ),
 }
 NON_TEST_JOBS = {"integration-acceptance", "publish-prerelease"}
 COMPATIBILITY_REQUIRED = {

@@ -7,6 +7,7 @@ import com.huntersandgates.worldgen.provider.CityGenerationProvider;
 import com.huntersandgates.worldgen.provider.CityProviderBinding;
 import com.huntersandgates.worldgen.provider.CityProviderServer;
 import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -22,6 +23,7 @@ import static com.huntersandgates.transport.roads.NativeStreetStrip.*;
 /** Loaded-only physical evidence, not persistent route identity, access or commissioning.
  * CityWorld retains generation ownership; the existing transport owner may inspect its streets. */
 public final class NativeProviderStreetObservation {
+    public static final int MAX_LIVE_COLUMNS = 256;
     private static final ResourceLocation ASPHALT = ResourceLocation.fromNamespaceAndPath("roads","asphalt");
     private NativeProviderStreetObservation() {}
     public record Observation(CityProviderBinding provider, Point start, Point end, int halfWidth, Result evidence) {}
@@ -33,6 +35,16 @@ public final class NativeProviderStreetObservation {
          * live clearance, endpoint admission, permission or a construction receipt. */
         public Optional<RoadLaneGeometry.ObservedPath> laneSampler(){
             return RoadLaneGeometry.observed(evidence,halfWidth);
+        }
+    }
+    public record DiscoveryObservation(CityProviderBinding provider, int halfWidth,
+                                       NativeStreetRouteFinder.Result result) {
+        /** A complete measured route is still not an endpoint or service admission. */
+        public Optional<CorridorObservation> corridor() {
+            if (!result.found()) return Optional.empty();
+            return Optional.of(new CorridorObservation(provider,
+                    result.corners().stream().map(p -> new Point(p.x(),p.z())).toList(),
+                    halfWidth,result.evidence()));
         }
     }
     private record BoundReader(CityProviderBinding binding, Reader reader) {}
@@ -50,6 +62,40 @@ public final class NativeProviderStreetObservation {
         return boundReader(level).map(bound -> new CorridorObservation(bound.binding(),frozen,halfWidth,
                 NativeStreetCorridor.inspect(frozen.stream().map(at->new NativeStreetStrip.Point(at.x(),at.z())).toList(),
                         halfWidth,bound.reader())));
+    }
+
+    /** Bounded route discovery over current loaded native road lots. The existing
+     * transport owner must separately admit both real endpoints and retain its
+     * own tickets, commissioning and live entity-collision checks. */
+    public static Optional<DiscoveryObservation> discoverCorridor(ServerLevel level, Point start, Point end, int halfWidth) {
+        return boundReader(level).map(bound -> new DiscoveryObservation(bound.binding(),halfWidth,
+                NativeStreetRouteFinder.find(new NativeStreetStrip.Point(start.x(),start.z()),
+                        new NativeStreetStrip.Point(end.x(),end.z()),halfWidth,bound.reader())));
+    }
+
+    /** One loaded-only live batch under the exact previously admitted provider.
+     * Repeated coordinates retain input order but are inspected only once. An
+     * empty batch checks provider identity only; it proves no road clearance. */
+    public static Optional<List<Column>> observeColumns(ServerLevel level,CityProviderBinding expected,
+                                                        List<NativeStreetStrip.Point> columns) {
+        CountryServer.requireThread(level.getServer());
+        if(expected==null||columns==null||columns.size()>MAX_LIVE_COLUMNS)return Optional.empty();
+        for(var at:columns)if(at==null||Math.abs((long)at.x())>29_999_984||Math.abs((long)at.z())>29_999_984)
+            return Optional.empty();
+        var frozen=List.copyOf(columns);
+        if(CityProviderServer.bindingFor(level).filter(expected::equals).isEmpty())return Optional.empty();
+        try {
+            var bound=boundReader(level).orElse(null);
+            if(bound==null||!expected.equals(bound.binding()))return Optional.empty();
+            Map<NativeStreetStrip.Point,Column> measured=new HashMap<>();
+            var result=new ArrayList<Column>(frozen.size());
+            for(var at:frozen)result.add(measured.computeIfAbsent(at,p->bound.reader().read(p.x(),p.z())));
+            return Optional.of(List.copyOf(result));
+        } catch(IllegalArgumentException|IllegalStateException unavailable) {
+            // Provider/settings drift invalidates live use. Admission retains
+            // its own strict save checks; this read-only query cannot adopt it.
+            return Optional.empty();
+        }
     }
 
     private static Optional<BoundReader> boundReader(ServerLevel level) {

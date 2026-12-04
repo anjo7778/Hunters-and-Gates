@@ -69,6 +69,19 @@ class AcceptanceTests(unittest.TestCase):
         needs["modern-smoke"]["result"] = "failure"
         self.assertTrue(self.check(pages, needs))
 
+    def test_original_green_matrix_cannot_omit_native_city_integration(self):
+        pages, needs = fixture()
+        pages[0]["jobs"] = [job for job in pages[0]["jobs"]
+                            if not job["name"].startswith("native-city-smoke / ")]
+        pages[0]["total_count"] = len(pages[0]["jobs"])
+        needs.pop("native-city-smoke")
+        self.assertTrue(self.check(pages, needs))
+        pages, needs = fixture()
+        native = next(job for job in pages[0]["jobs"]
+                      if job["name"] == "native-city-smoke / native-regressions (absent)")
+        native["steps"][-1]["conclusion"] = "skipped"
+        self.assertTrue(self.check(pages, needs))
+
     def test_compatibility_requires_its_own_successful_native_server_evidence(self):
         def check(pages, needs):
             return validate_jobs(pages, needs, HEAD, 42, 1, scope="compatibility")

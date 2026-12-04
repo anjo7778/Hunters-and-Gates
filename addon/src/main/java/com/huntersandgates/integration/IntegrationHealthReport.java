@@ -14,7 +14,7 @@ public final class IntegrationHealthReport {
 
     public enum Code {
         COUNTRY_RECORDS, CITY_PROVIDER, MODERN_PROVIDERS, PLAN_IDENTITIES,
-        ROAD_CONSTRUCTION, NATIVE_NETWORK, SAVE_RECOVERY, PERFORMANCE
+        ROAD_CONSTRUCTION, NATIVE_NETWORK, SAVE_RECOVERY, PERFORMANCE, NATIVE_CITY_SERVICES
     }
 
     public record Inputs(boolean countryPublished, boolean cityPublished, boolean cityProvider,
@@ -112,5 +112,20 @@ public final class IntegrationHealthReport {
                 : in.performanceOverruns() + "/" + in.performanceSamples()
                 + " observed ticks above the advisory integration-work target; not whole-server TPS."));
         return new Report(f);
+    }
+
+    /** Native generation admission and service commissioning are separate.
+     * A healthy generator must not hide missing transport/facility integration. */
+    public static java.util.Optional<Finding> nativeCityServices(boolean selected, boolean bound,
+                                                                boolean facilitiesPublished) {
+        if (!selected && !bound) return java.util.Optional.empty();
+        if (!selected) return java.util.Optional.of(new Finding(Code.NATIVE_CITY_SERVICES, Level.BLOCKED,
+                "The saved native city binding has no matching loaded generator."));
+        if (!bound) return java.util.Optional.of(new Finding(Code.NATIVE_CITY_SERVICES, Level.BLOCKED,
+                "Native generation is present without an admitted saved binding. Transport cannot adopt this world."));
+        if (!facilitiesPublished) return java.util.Optional.of(new Finding(Code.NATIVE_CITY_SERVICES, Level.BLOCKED,
+                "Native streets can be observed, but no commissioned facility plan is published. Public transport is not activated."));
+        return java.util.Optional.of(new Finding(Code.NATIVE_CITY_SERVICES, Level.UNOBSERVED,
+                "Native provider and facility owners are published. Exact endpoint access, route commissioning and live travel still require verification."));
     }
 }

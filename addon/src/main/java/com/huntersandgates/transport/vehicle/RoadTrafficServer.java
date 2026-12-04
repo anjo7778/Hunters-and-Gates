@@ -34,7 +34,9 @@ import net.minecraft.world.phys.Vec3;
 
 /** Loaded, bounded physical views of authoritative trips. Only the Automobility runtime calls this class. */
 public final class RoadTrafficServer {
-    private record Drive(UUID tripId, UUID vehicleId, RoadVehicleRoute.Path path) {}
+    private record Drive(UUID tripId, UUID vehicleId, RoadVehicleRoute.Path path, long retryAfter) {
+        Drive(UUID tripId, UUID vehicleId, RoadVehicleRoute.Path path) { this(tripId, vehicleId, path, 0); }
+    }
     private static final Map<ServerLevel, Map<UUID, Drive>> ACTIVE = new WeakHashMap<>();
     private static final String PROGRESS = "huntersgates_progress";
     private static final String STUCK = "huntersgates_stuck";
@@ -92,6 +94,12 @@ public final class RoadTrafficServer {
         var state = TransportService.state(level.getServer()); if (state == null) return;
         long cycle = TransportService.clock(level.getServer());
         Map<UUID, Drive> active = ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>());
+        // Oldest due view first: failed early entries cannot starve later
+        // loaded bodies merely because HashMap iteration is stable.
+        UUID nativeRestoreCandidate = active.entrySet().stream()
+                .filter(e -> e.getValue().path == null && e.getValue().retryAfter <= cycle)
+                .min(java.util.Comparator.<Map.Entry<UUID, Drive>>comparingLong(e -> e.getValue().retryAfter)
+                        .thenComparing(Map.Entry::getKey)).map(Map.Entry::getKey).orElse(null);
         for (var entry : List.copyOf(active.entrySet())) {
             Drive drive = entry.getValue(); Entity raw = level.getEntity(entry.getKey());
             if (!(raw instanceof AutomobileEntity auto)) { active.remove(entry.getKey()); continue; }
@@ -104,6 +112,22 @@ public final class RoadTrafficServer {
                 if (registration.owner().kind() == ActorKind.PUBLIC && registration.renter() == null)
                     preparePublicIncidentRecovery(level,registration.id(),auto.getPersistentData().getUUID(com.huntersandgates.citylife.CityDisasterService.ACCIDENT));
                 continue;
+            }
+            if (drive.path == null) {
+                // A saved authoritative body may join before its remote road
+                // chunks. Keep that same body halted in the existing view owner.
+                // At most one bounded restore is attempted per tick, and a
+                // failed view waits one game second so other views get a turn.
+                AutomobilityAdapter.halt(auto);
+                if (!entry.getKey().equals(nativeRestoreCandidate)) continue;
+                var restored = TransportService.roadPath(level, state.route(trip.currentRoute()));
+                if (restored == null) {
+                    active.put(entry.getKey(), new Drive(drive.tripId, drive.vehicleId, null,
+                            cycle == Long.MAX_VALUE ? cycle : cycle + 1));
+                    continue;
+                }
+                drive = new Drive(drive.tripId, drive.vehicleId, restored);
+                active.put(entry.getKey(), drive);
             }
             boolean dispatching=trip.dispatching();
             if(dispatching){
@@ -159,6 +183,10 @@ public final class RoadTrafficServer {
             if(!boarded||level.getGameTime()<auto.getPersistentData().getLong(BOARD_UNTIL)){AutomobilityAdapter.halt(auto);continue;}
             Route route = state.route(trip.currentRoute());
             if (!state.available(route)) { AutomobilityAdapter.halt(auto); continue; }
+            if (drive.path.nativeObserved() && (drive.path.nativeHalfWidth() < 3
+                    || !com.huntersandgates.transport.service.NativeRoadNavigation.matchesProvider(level, drive.path))) {
+                AutomobilityAdapter.halt(auto); continue;
+            }
             if(trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.EMERGENCY
                     &&registration.model().equals("huntersgates:ambulance"))
                 medicalWarning(level,auto);
@@ -176,13 +204,14 @@ public final class RoadTrafficServer {
             double remaining = drive.path.distance() - progress;
             if (remaining <= AutomobilityAdapter.parkingApproach(auto) && auto.position().distanceToSqr(new Vec3(destination.x(), destination.y(), destination.z())) < Math.pow(AutomobilityAdapter.parkingApproach(auto)+2,2)) {
                 AutomobilityAdapter.halt(auto);
+                if (drive.path.nativeObserved() && (!pavementAhead(level, drive.path, progress,
+                        Math.max(1.25, auto.getBbWidth()/2.0)) || !nativeSupportAtVehicle(level, drive.path, auto))) continue;
                 if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
                 continue;
             }
             var target = lookAhead(drive.path, progress, auto);
             BlockPos targetBlock = BlockPos.containing(target.x(), target.y(), target.z());
-            if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, auto.getBbWidth()/2.0)) || !AutomobilityAdapter.clearRoad(level,
-                    RoadConstructionServer.planFor(level).orElse(null),
+            if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, auto.getBbWidth()/2.0)) || !clearPath(level, drive.path,
                     new Vec3(target.x(), target.y(), target.z()), Math.max(2.5,auto.getBbWidth()), Math.max(3.0,auto.getBbHeight()))) {
                 AutomobilityAdapter.halt(auto);
                 if (!player && stuck >= 200) retire(level, state, auto, trip, cycle);
@@ -195,6 +224,19 @@ public final class RoadTrafficServer {
         }
         if (level.getGameTime() % 20 == 0 && state.options().trafficDensity() > 0) {
             int budget = Math.min(4, state.options().trafficDensity() - active.size());
+            // Full native re-observation is bounded but more expensive than a
+            // frozen legacy path lookup. Rotate at most two eligible native
+            // attempts per second, including failures, so a blocked departure
+            // cannot consume every route inspection or starve later tickets.
+            var nativeCandidates = state.trips().stream().filter(t -> !t.terminal() && !t.materialized()
+                    && t.departureCycle() <= cycle).filter(t -> {
+                        var r = state.route(t.currentRoute());
+                        return r != null && r.roadEdges().stream().anyMatch(ref -> ref.startsWith("native-road/"));
+                    }).map(Trip::id).toList();
+            Set<UUID> nativeAttempts = new java.util.HashSet<>();
+            for (int i = 0; i < Math.min(2, nativeCandidates.size()); i++)
+                nativeAttempts.add(nativeCandidates.get((int)((Math.floorMod(cycle, nativeCandidates.size()) + i)
+                        % nativeCandidates.size())));
             for (Trip trip : state.trips()) {
                 if (budget <= 0) break;
                 Route route = state.route(trip.currentRoute());
@@ -202,6 +244,8 @@ public final class RoadTrafficServer {
                 boolean dispatch=trip.dispatching();
                 if (trip.terminal() || trip.materialized() || !dispatch&&!freight&&trip.actor().kind() != ActorKind.CIVILIAN && trip.actor().kind() != ActorKind.HUNTER
                         || cycle < trip.departureCycle() || route == null || !roadMode(route.mode())) continue;
+                if (route.roadEdges().stream().anyMatch(ref -> ref.startsWith("native-road/"))
+                        && !nativeAttempts.contains(trip.id())) continue;
                 if(dispatch){
                     var patient=level.getServer().getPlayerList().getPlayer(trip.actor().id());
                     if(!com.huntersandgates.citylife.CityMedicalResponse.awaitingDispatch(patient,trip)){
@@ -397,8 +441,14 @@ public final class RoadTrafficServer {
     private static AutomobileEntity begin(ServerLevel level, TransportState state, Trip trip) {
         Route route = state.route(trip.currentRoute());
         RoadVehicleRoute.Path path = route == null ? null : TransportService.roadPath(level, route);
-        if (path == null || !state.available(route)) return null;
-        var start = path.sample(Math.min(path.distance() - 1, trip.elapsed() * (double) path.distance() / Math.max(1, route.duration())), 2);
+        if (path == null || !state.available(route) || path.nativeObserved()
+                && (path.nativeHalfWidth() < 3 || path.distance() < 8)) return null;
+        double startProgress = Math.min(path.distance() - 1,
+                trip.elapsed() * (double) path.distance() / Math.max(1, route.duration()));
+        // A snapshot ends at the measured entrance cross-section. Keep the
+        // unpublished body's entire initial footprint inside that evidence.
+        if (path.nativeObserved()) startProgress = Math.clamp(startProgress, 2, path.distance() - 2);
+        var start = path.sample(startProgress, 2);
         Vec3 position = new Vec3(start.x(), start.y(), start.z());
         String run=trip.medicalDispatch()?trip.id()+":medical":route.mode()==Mode.BUS?route.id()+":"+trip.departureCycle():trip.id()+":"+trip.leg();
         Vehicle reserved=route.mode()==Mode.CAR?NpcVehicleTrips.reservedVehicle(state,trip):null;
@@ -412,7 +462,8 @@ public final class RoadTrafficServer {
             long cycle=TransportService.clock(level.getServer());
             if(!state.materialize(trip.id(),vehicleId,cycle))return null;SocietyServices.changed(level.getServer());return existing;
         }
-        if (!level.hasChunkAt(BlockPos.containing(position)) || !AutomobilityAdapter.clear(level, position, 3, 3)) return null;
+        if (!level.hasChunkAt(BlockPos.containing(position)) || !AutomobilityAdapter.clear(level, position, 3, 3)
+                || path.nativeObserved() && !clearPath(level, path, position, 3, 3)) return null;
         if (!level.getEntitiesOfClass(AutomobileEntity.class, new net.minecraft.world.phys.AABB(position, position).inflate(5)).isEmpty()) return null;
         if (registration == null) {
             if (state.vehicles().size() >= TransportState.MAX_VEHICLES) return null;
@@ -594,7 +645,14 @@ public final class RoadTrafficServer {
         if (!passengers.isEmpty()) {
             Trip trip = v.trip()==null?passengers.getFirst():state.trip(v.trip()); Route route = trip == null ? null : state.route(trip.currentRoute());
             var path = route == null ? null : TransportService.roadPath(level, route);
-            if (trip == null || !trip.materialized() || !id.equals(trip.vehicle()) || path == null) return false;
+            if (trip == null || !trip.materialized() || !id.equals(trip.vehicle())) return false;
+            if (path == null) {
+                var saved = route == null ? null : RoadVehicleRoute.nativeReference(route.roadEdges()).orElse(null);
+                if (saved == null || !route.verification().equals(saved.fingerprint())) return false;
+                // Exact ledger/body generation checks above remain mandatory.
+                // Missing loaded evidence cannot destroy their original body.
+                AutomobilityAdapter.halt(auto);
+            }
             ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>()).put(auto.getUUID(), new Drive(trip.id(), id, path));
         }
         return true;
@@ -737,12 +795,27 @@ public final class RoadTrafficServer {
         return path.sample(Math.min(finalTarget, progress + 10), 2);
     }
     private static boolean loadedAhead(ServerLevel level, BlockPos from, BlockPos to) {
+        if (Math.abs((long)from.getX()-to.getX()) > 128 || Math.abs((long)from.getZ()-to.getZ()) > 128)
+            return false;
         for (int x = Math.floorDiv(Math.min(from.getX(), to.getX()) - 4, 16); x <= Math.floorDiv(Math.max(from.getX(), to.getX()) + 4, 16); x++)
             for (int z = Math.floorDiv(Math.min(from.getZ(), to.getZ()) - 4, 16); z <= Math.floorDiv(Math.max(from.getZ(), to.getZ()) + 4, 16); z++) if (!level.hasChunk(x, z)) return false;
         return true;
     }
     /** Loaded construction receipts and actual supporting collision are both required ahead of a native car. */
     private static boolean pavementAhead(ServerLevel level, RoadVehicleRoute.Path path, double progress, double halfWidth) {
+        if (path.nativeObserved()) {
+            var columns = new java.util.ArrayList<com.huntersandgates.transport.roads.NativeStreetStrip.Point>();
+            try {
+                for (double ahead = progress; ahead <= Math.min(path.distance(), progress + 10); ahead += 1)
+                    for (double lane : new double[]{2-halfWidth, 2, 2+halfWidth}) {
+                        var point = path.sample(ahead, lane);
+                        columns.add(new com.huntersandgates.transport.roads.NativeStreetStrip.Point(
+                                (int)Math.floor(point.x()), (int)Math.floor(point.z())));
+                    }
+            } catch (IllegalArgumentException | IllegalStateException outsideMeasuredRoad) { return false; }
+            return !columns.isEmpty() && com.huntersandgates.transport.service.NativeRoadNavigation
+                    .traversableLoaded(level, path, columns);
+        }
         for (double ahead = progress; ahead <= Math.min(path.distance(), progress + 10); ahead += 1) {
             for (double lane : new double[]{2-halfWidth, 2, 2+halfWidth}) {
                 var point = path.sample(ahead, lane);
@@ -751,9 +824,28 @@ public final class RoadTrafficServer {
         }
         return true;
     }
+    private static boolean clearPath(ServerLevel level, RoadVehicleRoute.Path path, Vec3 position,
+                                     double width, double height) {
+        return path.nativeObserved() ? AutomobilityAdapter.clearObservedRoad(level, path, position, width, height)
+                : AutomobilityAdapter.clearRoad(level, RoadConstructionServer.planFor(level).orElse(null),
+                        position, width, height);
+    }
+    private static boolean nativeSupportAtVehicle(ServerLevel level, RoadVehicleRoute.Path path, AutomobileEntity auto) {
+        double half = Math.max(2.5, auto.getBbWidth()) / 2;
+        if (!Double.isFinite(auto.getX() + auto.getZ() + half) || half > 6
+                || Math.abs(auto.getX()) > 2_000_000 || Math.abs(auto.getZ()) > 2_000_000) return false;
+        var columns = new java.util.ArrayList<com.huntersandgates.transport.roads.NativeStreetStrip.Point>();
+        for (int x = (int)Math.floor(auto.getX()-half); x <= (int)Math.floor(auto.getX()+half-1e-7); x++)
+            for (int z = (int)Math.floor(auto.getZ()-half); z <= (int)Math.floor(auto.getZ()+half-1e-7); z++)
+                columns.add(new com.huntersandgates.transport.roads.NativeStreetStrip.Point(x,z));
+        return com.huntersandgates.transport.service.NativeRoadNavigation.traversableLoaded(level,path,columns);
+    }
     /** At most four failed loaded columns; observes the same native support and
      * headroom checks without loading chunks, repairing blocks or granting travel. */
     private static String pavementFailureSamples(ServerLevel level,RoadVehicleRoute.Path path,double progress,double halfWidth){
+        if (path.nativeObserved()) return "native_provider_matches="
+                + com.huntersandgates.transport.service.NativeRoadNavigation.matchesProvider(level, path)
+                + ", source=" + path.sourceFingerprint() + ", width=" + path.nativeHalfWidth();
         var plan=RoadConstructionServer.planFor(level).orElse(null);
         if(plan==null)return "physical_plan_unavailable";
         var failures=new java.util.ArrayList<Map<String,Object>>();var seen=new java.util.HashSet<Long>();
@@ -831,6 +923,7 @@ public final class RoadTrafficServer {
         result.put("stuckTicks",Integer.toString(auto.getPersistentData().getInt(STUCK)));
         Drive drive=ACTIVE.getOrDefault(level,Map.of()).get(auto.getUUID());
         if(drive==null){result.put("state","not_in_active_driver_registry");return Map.copyOf(result);}
+        if(drive.path==null){result.put("state","waiting_for_native_road_evidence");return Map.copyOf(result);}
         Trip trip=state.trip(drive.tripId());Route route=trip==null?null:state.route(trip.currentRoute());
         double progress=drive.path.project(auto.getX(),auto.getZ(),Math.max(0,auto.getPersistentData().getDouble(PROGRESS)));
         var target=lookAhead(drive.path,progress,auto);Vec3 targetPos=new Vec3(target.x(),target.y(),target.z());
@@ -839,7 +932,7 @@ public final class RoadTrafficServer {
         result.put("loadedAhead",Boolean.toString(loadedAhead(level,auto.blockPosition(),BlockPos.containing(targetPos))));
         result.put("pavementAhead",Boolean.toString(pavementAhead(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0))));
         if("false".equals(result.get("pavementAhead")))result.put("pavementFailureSamples",pavementFailureSamples(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0)));
-        result.put("clear",Boolean.toString(AutomobilityAdapter.clearRoad(level,RoadConstructionServer.planFor(level).orElse(null),targetPos,Math.max(2.5,auto.getBbWidth()),Math.max(3,auto.getBbHeight()))));
+        result.put("clear",Boolean.toString(clearPath(level,drive.path,targetPos,Math.max(2.5,auto.getBbWidth()),Math.max(3,auto.getBbHeight()))));
         result.put("clearancePolicy","completed_per_column_grade");
         double width=Math.max(2.5,auto.getBbWidth()),height=Math.max(3,auto.getBbHeight());
         var clearance=new net.minecraft.world.phys.AABB(targetPos.x-width/2,targetPos.y+.1,targetPos.z-width/2,targetPos.x+width/2,targetPos.y+height,targetPos.z+width/2);

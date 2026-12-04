@@ -480,6 +480,23 @@ public final class TransportService {
     }
 
     public static RoadVehicleRoute.Path roadPath(ServerLevel level, Route route) {
+        CountryServer.requireThread(level.getServer());
+        if (route == null) return null;
+        // Native routes retain their exact measured source and corners in the
+        // existing ticket references. Reobserve those same loaded columns;
+        // never reroute a paid ticket or reuse a stale native height cache.
+        if (route.roadEdges().stream().anyMatch(ref -> ref.startsWith("native-road/")
+                || ref.startsWith("native-surface/"))) {
+            var from = InfrastructureServer.facility(level, route.origin()).orElse(null);
+            var to = InfrastructureServer.facility(level, route.destination()).orElse(null);
+            if (from == null || to == null || !InfrastructureServer.isReady(level, from.id())
+                    || !InfrastructureServer.isReady(level, to.id())) return null;
+            var path = NativeRoadNavigation.restore(level, route.roadEdges()).orElse(null);
+            return path != null && TransportReadiness.matchesRoadGeometry(route, path.fingerprint(),
+                    path.distance(), path.points(), point(from), point(to))
+                    && path.sample(0, 0).y() == from.entrance().getY()
+                    && path.sample(path.distance(), 0).y() == to.entrance().getY() ? path : null;
+        }
         var geometry = geometry(level); if (geometry == null) return null;
         var existing = geometry.paths.get(route.id()); if (existing != null) return existing;
         var from = InfrastructureServer.facility(level, route.origin()).orElse(null);
@@ -500,6 +517,14 @@ public final class TransportService {
         if (result == null || !route.verification().equals(result.fingerprint())||MedicalPickup.privateRoute(route.id())&&result.distance()!=route.distance()) return null;
         if (geometry.paths.size() < TransportState.MAX_ROUTES) geometry.paths.put(route.id(), result);
         return result;
+    }
+
+    /** A bounded geometry query through the same route type used by native
+     * vehicles. Facility admission, tickets and funds are separate authorities. */
+    public static java.util.Optional<RoadVehicleRoute.Path> previewNativeRoad(
+            ServerLevel level, Point from, Point to, int halfWidth) {
+        CountryServer.requireThread(level.getServer());
+        return NativeRoadNavigation.discover(level, from, to, halfWidth);
     }
 
     private static void ensureRoadServices(ServerLevel level, TransportState state, InfrastructurePlan.Facility from, InfrastructurePlan.Facility to) {

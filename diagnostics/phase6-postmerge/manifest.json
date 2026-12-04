@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "kind": "isolated_postmerge_native_diagnostic_candidate",
+  "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "base_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "original_failures_checkpoint": "84c0e42c1489b86360b4fd58bfe1ea83be760abf",
+  "branch": "diagnostic/phase6-postmerge-native-20261204",
+  "permissions": {
+    "contents": "read"
+  },
+  "changes_outside_test_diagnostics": false,
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+      "bytes": 8786,
+      "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+      "base_blob": "692e24c6c31941df1f17db5673ab87eb6055e8bd"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "bytes": 56894,
+      "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+      "base_blob": "3dca49491454d409bcc5b5dd5992ac4e38af3210"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c7d01a89c89ab7be16187a519c2a74f92101517",
+      "bytes": 83870,
+      "sha256": "9aeae0879eeef869ed3b87ee01640d3cacb22ab12ecab06e4735c5da705b581f",
+      "base_blob": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "742265b20c6f4b854cda7e1b372ec8278ad0d656",
+      "bytes": 237778,
+      "sha256": "7e755d3b99be0b3497deae56f3425ce6e415f0077b5f5ef4f14fceedbfbc6f86",
+      "base_blob": "7d41e1170466099cbd61232b3e5f6179ed38d3a1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f134d752407cf59d7b82eead1095ccea99503a8",
+      "bytes": 11911,
+      "sha256": "74114d8b58454f037efdb4923eb7a958fc4e647e2f8a8c7771e901fce36893ad",
+      "base_blob": "d7478a80cc6688ab766c9a6635530174ac064049"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTrafficReadinessFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32e1a09370bae147ffa9b7c0d70869c988586c80",
+      "bytes": 6094,
+      "sha256": "85ea07d2ee742b6774499be9e7c06428f8d7346f9aa63a4e0a868e090a07e670",
+      "base_blob": null
+    },
+    {
+      "path": ".github/workflows/phase6-postmerge-diagnostic.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8c16ca5055850b0411d1e6e28299dba3b2b8574",
+      "bytes": 17485,
+      "sha256": "915d2165762cfa1e5111a238187ac417905c3f935764143fab9b7ffe06d11e55",
+      "base_blob": null
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/collect_context.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4da99e5244f91a35768f3f256aef25b26c34dfda",
+      "bytes": 6267,
+      "sha256": "56cc40a756b1255d502d2679acb5b077dfebe9805a6cdcefd9446b374ba1530c",
+      "base_blob": null
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1c77fd7146d1c02f28685e4e7a0b3eae0bab867",
+      "bytes": 3713,
+      "sha256": "462cd110c3ad264b22841b9e06f1a04df44cfbe502998a5a0ca8d854a5e68e30",
+      "base_blob": null
+    }
+  ],
+  "independent_reviews": {
+    "keepalive": "e07ed1e8b9508210ea2036bfda6fcb32f1f24c00",
+    "npc_initial_phase0": "24af16a15cb1251992e79ed072f3e5bd811b40ea",
+    "npc_entrant_guard": "7165c301a7c3fb9add09def4132b9b204e11b3ba",
+    "fuel_observer": "3247c685bd72d0a729ed94ef179c781553f163b8",
+    "fuel_conditional": "c7faeb090c9865382ce050afe1824ef5180a9354",
+    "traffic_observer": "d65ce8cdf5b58175f610f5113c3774c6e3097761",
+    "workflow_and_collector": "8b8a04cd138753d2c8e3dfe62eb8af12ce306ae3",
+    "collector_final_capacity": "e3af6bfbef4a238328eba67803443a4c6da46538",
+    "npc_entrant_ci": "16b1e03c23eb05c09377a62400c3612f7766b906"
+  },
+  "static_root_checks": {
+    "yaml_parsed": true,
+    "bash_syntax_blocks": 26,
+    "python_shell_blocks": 2,
+    "collector_ast": true,
+    "local_jvm_execution": false
+  },
+  "native_acceptance": "not_yet_executed",
+  "release_acceptance": false,
+  "pack_activation": false,
+  "attached_review_files": [
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/keepalive.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e07ed1e8b9508210ea2036bfda6fcb32f1f24c00"
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/npc_initial_phase0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24af16a15cb1251992e79ed072f3e5bd811b40ea"
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/npc_entrant_guard.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7165c301a7c3fb9add09def4132b9b204e11b3ba"
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/fuel_observer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3247c685bd72d0a729ed94ef179c781553f163b8"
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/fuel_conditional.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7faeb090c9865382ce050afe1824ef5180a9354"
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/traffic_observer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d65ce8cdf5b58175f610f5113c3774c6e3097761"
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/workflow_and_collector.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b8a04cd138753d2c8e3dfe62eb8af12ce306ae3"
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/collector_final_capacity.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3af6bfbef4a238328eba67803443a4c6da46538"
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/npc_entrant_ci.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16b1e03c23eb05c09377a62400c3612f7766b906"
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/keepalive-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ff5304f3e66994ad58882cc468bbbe655935665"
+    },
+    {
+      "path": "diagnostics/phase6-postmerge/reviews/npc-observation-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83963e2614219fe579298630f483df77dc6b7a46"
+    }
+  ]
+}

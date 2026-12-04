@@ -1,0 +1,55 @@
+{
+  "kind": "read_only_postmerge_workflow_comparison_v1",
+  "baseline_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "workflow_sha256": "915d2165762cfa1e5111a238187ac417905c3f935764143fab9b7ffe06d11e55",
+  "workflow_bytes": 17485,
+  "collector_sha256": "56cc40a756b1255d502d2679acb5b077dfebe9805a6cdcefd9446b374ba1530c",
+  "core_exact_original_except": [
+    "omit package command",
+    "omit release JAR artifact",
+    "remove now-unused release output bindings",
+    "rename test evidence artifact"
+  ],
+  "modern_exact_original_except": [
+    "pipefail tee full-profile stdout",
+    "add always bounded context collector",
+    "rename native evidence artifact"
+  ],
+  "city_original_native_command_exact": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :runGameTestServer",
+  "timeouts_minutes": {
+    "diagnostic-core": 30,
+    "diagnostic-city": 35,
+    "diagnostic-modern": 35
+  },
+  "syntax": {
+    "yaml": "pass",
+    "bash_blocks": 26,
+    "python_shell_blocks": 2,
+    "python_heredocs": 1,
+    "collector_ast": "pass"
+  },
+  "flow": [
+    "Original default-success test dependencies retained",
+    "NPC run retains always && build success guard",
+    "Both strict acquisition verifiers and original NPC nine-input collector retain always",
+    "Modern isolation and absence steps remain default-success; failure is not converted into pass",
+    "Always diagnostic collectors and uploads preserve failures",
+    "No continue-on-error, manual workflow_dispatch, publisher, package, release-write permission or global runtime override added"
+  ],
+  "source_binding": "Checkout defaults to exact push github.sha; acquisition verifiers bind that source; city/modern retention records expected source_commit, actual checkout_head and tracked_status without granting acceptance.",
+  "limits": [
+    "City native-only replay omits rendered steps by explicit diagnostic scope",
+    "No native execution, acceptance, production fix or historical cause established by this review"
+  ],
+  "collector_git_blob": "4da99e5244f91a35768f3f256aef25b26c34dfda",
+  "collector_bytes": 6267,
+  "collector_validation": {
+    "initial_13_controls_sha256": "73384da970b264de35efca65b55cd5c8867936e7bc651668bea98822c0394022",
+    "initial_result": "13/13 pass, zero failures/errors/skips",
+    "final_delta": "Metadata label and capacity omission counter only; reversing them restores exact previously tested bytes",
+    "final_focused_result": "1/1 capacity test,191 dropped within-length context lines reported,4 admitted windows explicitly not a completeness claim",
+    "final_collector_ast": "pass"
+  },
+  "material_findings_remaining": [],
+  "scope": "Ready for isolated diagnostic workflow execution after root exact-tree review. No native acceptance or publication claim."
+}

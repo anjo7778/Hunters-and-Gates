@@ -2683,8 +2683,14 @@ public final class NativeSocietyCommerceGameTests {
                 try{
                     int charged=NativeForgePowerGameTests.integer(source,"storedMana");
                     helper.assertTrue(charged>0&&cached.getStackInSlot(0).isEmpty(),"Ordinary native ticks absorb the original crystal");
+                    observeWorkshopFuelCheckpoint(helper,restored,map.get(id),lot.id,charged);
                     assertWorkshopCue(helper,cue,map.get(id),restored,level.getBlockEntity(station),source,"CHARGED");
-                    helper.assertTrue((Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
+                    // The ordinary coordinator may have settled during the wait.
+                    // Keep the remainder held until the explicit reload/release check.
+                    var phase=chargeType.getDeclaredMethod("phase");phase.setAccessible(true);
+                    String currentPhase=((Enum<?>)phase.invoke(map.get(id))).name();
+                    helper.assertTrue(currentPhase.equals("SETTLED")||currentPhase.equals("INSERTED")
+                        &&(Boolean)advance.invoke(null,level,map.get(id)),"Observe real positive native charge and settle one unit");
                     var remaining=restored.lot(lot.id);
                     helper.assertTrue(remaining.status==CommerceState.LotStatus.WORKSHOP_FUEL&&remaining.stack.getInt("count")==1,
                         "Only one original fuel unit was consumed; surplus remains held");
@@ -2703,6 +2709,43 @@ public final class NativeSocietyCommerceGameTests {
                 finally{cleanup.run();}
             }).thenSucceed();
         }catch(Exception|AssertionError failure){cleanup.run();throw failure;}
+    }
+
+    /** Diagnostic-only snapshot before the original cue and manual advance.
+     * Read current objects once; never advance custody, tick, load or save. */
+    private static void observeWorkshopFuelCheckpoint(GameTestHelper helper,CommerceState state,
+            Object receipt,UUID lotId,int nativeMana){
+        try{
+            var row=new com.google.gson.JsonObject();
+            row.addProperty("schema",1);
+            row.addProperty("kind","pre_original_fuel_advance");
+            row.addProperty("game_tick",helper.getLevel().getGameTime());
+            row.addProperty("test_tick",helper.getTick());
+            row.addProperty("server_tick",helper.getLevel().getServer().getTickCount());
+            row.addProperty("native_mana_already_observed",nativeMana);
+            row.addProperty("receipt_present",receipt!=null);
+            if(receipt!=null){
+                var phase=receipt.getClass().getDeclaredMethod("phase");phase.setAccessible(true);
+                var started=receipt.getClass().getDeclaredMethod("started");started.setAccessible(true);
+                row.addProperty("phase",((Enum<?>)phase.invoke(receipt)).name());
+                row.addProperty("receipt_started_game_tick",((Number)started.invoke(receipt)).longValue());
+            }
+            var lot=state.lot(lotId);
+            row.addProperty("lot_id",lotId.toString());
+            row.addProperty("lot_present",lot!=null);
+            if(lot!=null){
+                row.addProperty("lot_status",lot.status.name());
+                row.addProperty("count_is_int",lot.stack.contains("count",Tag.TAG_INT));
+                row.addProperty("count",lot.stack.getInt("count"));
+                row.addProperty("workshop_for",lot.workshopFor==null?null:lot.workshopFor.toString());
+            }
+            String snapshot=new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row);
+            if(snapshot.length()<=4096)System.out.println("HG_NATIVE_FUEL_PRE_ADVANCE\n"+snapshot);
+            else System.out.println("HG_NATIVE_FUEL_PRE_ADVANCE_UNAVAILABLE bound");
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){
+            String name=unavailable.getClass().getName();
+            System.out.println("HG_NATIVE_FUEL_PRE_ADVANCE_UNAVAILABLE "+name.substring(0,Math.min(name.length(),160)));
+        }
     }
 
     /** Observe the real machine's cue without changing either serialized

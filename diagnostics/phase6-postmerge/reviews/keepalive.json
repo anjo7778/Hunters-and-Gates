@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "independent static review of actual native keepalive client response fixture",
+  "verdict": "no material blocker in final exact-owner candidate",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+  "base": {
+    "bytes": 6683,
+    "sha256": "2619af95affed28b0c8887b0558ff47b84b04cc502770a743db3c04dd051b769",
+    "git_blob": "692e24c6c31941df1f17db5673ab87eb6055e8bd"
+  },
+  "candidate": {
+    "bytes": 8786,
+    "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+    "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6"
+  },
+  "patch": {
+    "bytes": 3853,
+    "sha256": "49f756f3645e8276c8ea727a078dd3f29560730a9f2dc70845860127df97363a",
+    "git_blob": "46f042d8f4a2a7829bfda9ff432f5e57ea9be77c"
+  },
+  "review_supersedes": "Initial6f91 was read but not cleared as the final artifact; this review is exact61bd with TestHunters.this.player binding.",
+  "original_packet_and_order": [
+    "Every original outbound message is forwarded exactly once without replacement or draining; non-keepalive packets are untouched.",
+    "The response listener is attached to the actual write promise and proceeds only after successful write. Native Connection.doSendPacket uses channel.write/writeAndFlush futures.",
+    "The pinned server sets pending/time/challenge before sending ClientboundKeepAlivePacket; the pinned real client replies with ServerboundKeepAlivePacket(receivedId).",
+    "This fixture passes that actual issued ID through the normal native handle method. Native pending+exact-ID validation, timeout and disconnect behavior remain in the original handler."
+  ],
+  "identity_thread_lifecycle": [
+    "The response captures exactly TestHunters.this.player, not an arbitrary listener.player or same-UUID replacement.",
+    "At server-thread execution it rechecks closed, connected, same packet listener, listener connection, exact listener.player and exact player.connection.",
+    "No world or gameplay mutation happens in the Netty callback; off-thread completion schedules only the same client-protocol response on the original server.",
+    "One callback is registered for one successful original write. Existing outbound draining/teleport acknowledgement does not add a second keepalive response.",
+    "close sets a terminal flag before the existing player removal/discard/channel finish; any queued late response is refused.",
+    "The handled counter saturates and logs once on close only if an actual response handler call occurred; it is not itself proof of native acceptance."
+  ],
+  "preserved": [
+    "No fabricated challenge or reply without an actual successful outbound challenge.",
+    "No timeout, keepAlivePending/time/challenge field reset, clock change, readiness waiver, player replacement, native tick injection or gameplay authorization change.",
+    "No changes to existing outbound-packet observation or teleport acknowledgement timing."
+  ],
+  "pinned_source_manifest": {
+    "jar": "/home/agent/sans-judgment-c6f99d0ad9e9/addon/moddev/artifacts/neoforge-21.1.259-sources.jar",
+    "bytes": 9400903,
+    "sha256": "b17edd589987514ff6916a4cabb4b0eb4971e772f3dd883f9da5963175bdd6c8",
+    "members": {
+      "net/minecraft/server/network/ServerCommonPacketListenerImpl.java": {
+        "bytes": 10733,
+        "sha256": "eccb1d592fead6173134b7ef6e40b606f8edc7f08c353dd14aad5bb2985a341a"
+      },
+      "net/minecraft/server/network/ServerGamePacketListenerImpl.java": {
+        "bytes": 96669,
+        "sha256": "ec075b7115af7e755f209d1b459f80a61deb89f0069fdfffd8e31a2782064754"
+      },
+      "net/minecraft/network/Connection.java": {
+        "bytes": 30091,
+        "sha256": "81d8ee21f703602b46d10e1b0dda10d600af4052e60892a1bdc7a5038f098379"
+      },
+      "net/minecraft/network/protocol/common/ClientboundKeepAlivePacket.java": {
+        "bytes": 1157,
+        "sha256": "47944c8020b76fdcc0b980d3576e5d502339b2f3c9a4059d8617c2aedfe91036"
+      },
+      "net/minecraft/network/protocol/common/ServerboundKeepAlivePacket.java": {
+        "bytes": 1157,
+        "sha256": "1d41ec29073ac9946e41a4335e7652ab43f0b0b63a422a63d26dbe71a90a6a23"
+      },
+      "net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl.java": {
+        "bytes": 23490,
+        "sha256": "f01cda9b3c1d46372aa5ed247d8784ea052f4e132eb22f2fc5162fd02af7b7cf"
+      }
+    }
+  },
+  "independent_pin_check": "All6 extracted native source files byte-match the separate existing combined-source cache at /workspace/scratch/f4c6675a8493/gradle-cache/caches/neoformruntime/intermediate_results/sourcesAndCompiledWithNeoForge_d6d9e997f32eeb2067da1f58f56c71baf5a93631_output.jar",
+  "limits": [
+    "Static review only, no Java compile/native execution or future-run acceptance.",
+    "The counter records handler invocations, not a separate captured assertion that each response cleared pending.",
+    "This repair addresses fixture protocol participation; it does not prove the unobserved phase0 wait cause of the other original failure.",
+    "No source/index/ref changes or JVM run by the reviewer."
+  ]
+}

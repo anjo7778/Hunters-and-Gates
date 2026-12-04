@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "independent read-only review of failure-terminal traffic readiness observer",
+  "verdict": "no material blocker after per-field exceptional-future containment",
+  "source_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "equal_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportTrafficSpacingGameTests.java",
+      "baseline": {
+        "bytes": 11726,
+        "sha256": "0881b4561547848a9e87001ea8d3f08411be1b2c16fb42e9a4a6d41ff1dc3ee2",
+        "git_blob": "d7478a80cc6688ab766c9a6635530174ac064049"
+      },
+      "candidate": {
+        "bytes": 11911,
+        "sha256": "74114d8b58454f037efdb4923eb7a958fc4e647e2f8a8c7771e901fce36893ad",
+        "git_blob": "6f134d752407cf59d7b82eead1095ccea99503a8"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTrafficReadinessFailureObservation.java",
+      "candidate": {
+        "bytes": 6094,
+        "sha256": "85ea07d2ee742b6774499be9e7c06428f8d7346f9aa63a4e0a868e090a07e670",
+        "git_blob": "32e1a09370bae147ffa9b7c0d70869c988586c80"
+      }
+    }
+  ],
+  "exact_diff_check": "Replacing exactly the expanded original failure block with its original single line reproduces the complete fixture baseline bytes.",
+  "preserved": [
+    "The original short-circuit ++setupTicks>=4000 OR monotonic elapsed>=30seconds condition is evaluated once before any observer call.",
+    "The original failure message and cleanup/throw remain; the observer cannot make a passed readiness decision or advance to vehicle creation.",
+    "No observer construction/read/output occurs on any passing path.",
+    "The original49 cells and the4600 total/580 driving bounds, vehicles, paths, motion and collision checks are unchanged."
+  ],
+  "read_safety": [
+    "All holder APIs are public in the pinned mapped native source and already used by the existing NativeLandmarkFailureObservation.",
+    "getVisibleChunkIfPresent and readiness predicates read existing maps/status; getChunkNow never requests generation (its profiling/cache bookkeeping is observational overhead).",
+    "Future getters return existing references; isDone/getNow are nonblocking and never join, wait, request a status or schedule a task.",
+    "getLatestStatus/getPersistedStatus can encounter exceptional futures. The revised read(Supplier) wrapper retains a bounded class-only read_error per field and continues the snapshot.",
+    "No load/getChunkFuture/force-ticket/set-position/native tick/authority mutation is introduced."
+  ],
+  "output": [
+    "At most64 chunks; actual fixture region is49. UTF8 JSON is capped at128KiB before output.",
+    "Capture timing explicitly excludes serialization/output; fields are explicitly non-atomic.",
+    "Known full/absence cwd names map only into existing modern-native-evidence; original stdout is bracketed. Diagnostic I/O errors do not suppress the following original test failure."
+  ],
+  "limits": [
+    "Static source/API review only; no compile or native execution.",
+    "No actual failed future/readiness state or cause is claimed before a new retained snapshot.",
+    "Observation occurs only after the original failed boundary and may see later background-future completions.",
+    "No source/index/ref edits from the reviewer."
+  ]
+}

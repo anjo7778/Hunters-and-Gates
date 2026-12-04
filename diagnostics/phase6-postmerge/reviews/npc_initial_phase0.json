@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "independent static peer review of initial NPC phase0 diagnostics",
+  "patch_sha256": "89f7fcb731ac5dc32ebf5a3f17eb7ca8dd880bd2f403ea504b5c79a96f2ca3f5",
+  "candidate_java_blob": "b5f0e60e5db08ebb6f487498894cb8513566394b",
+  "verdict": "no material call/state interference found",
+  "facts": [
+    "Updates occur only after already-evaluated original false-return branches.",
+    "Only fixed counters and first/last scalar body/player/drop/tick observations are cached; no additional authority, native collection, loading, ticking or movement calls.",
+    "The original 4000-tick predicate and status message are evaluated once in the same order before bounded reporting, then asserted without changed values.",
+    "Three bounded branch entries and fixed fields are limited to 8192 characters total and512 per JSON line; no recorder I/O occurs per wait."
+  ],
+  "limits": [
+    "unexecuted static review, no compile/native acceptance claim",
+    "the earlier entrant guard from the separate release failure is outside this initial observer scope",
+    "additional logging has bounded diagnostic overhead",
+    "no source/index/ref mutation or local JVM from reviewer"
+  ]
+}

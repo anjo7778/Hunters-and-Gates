@@ -50,7 +50,10 @@ public final class NativeTransportTrafficSpacingGameTests {
                         ready&=level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(cx,cz))
                                 &&level.isPositionEntityTicking(new BlockPos(cx*16+8,y,cz*16+8));
                     if(!ready){
-                        if(++setupTicks[0]>=4000||System.nanoTime()-started>=java.util.concurrent.TimeUnit.SECONDS.toNanos(30))helper.fail("Diagonal native traffic entity IO did not become ready");
+                        if(++setupTicks[0]>=4000||System.nanoTime()-started>=java.util.concurrent.TimeUnit.SECONDS.toNanos(30)){
+                            NativeTrafficReadinessFailureObservation.failed(helper,minX,maxX,minZ,maxZ,y,setupTicks[0],started);
+                            helper.fail("Diagonal native traffic entity IO did not become ready");
+                        }
                         return;
                     }
                     cars[0]=AutomobilityAdapter.create(level,UUID.randomUUID(),"huntersgates:city_taxi",origin.add(direction.scale(4)).add(across.scale(-2)),-45,true);

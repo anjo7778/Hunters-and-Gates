@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "independent_static_fuel_conditional_review",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+  "observer_base_blob": "1a6e8409b135550d6753d120179327e041666630",
+  "candidate_blob": "742265b20c6f4b854cda7e1b372ec8278ad0d656",
+  "conditional_patch_sha256": "41f7ac8d1a5736ca1ab4fadf52d17579b98cd42a1f9c7b35eab89f61966de4a5",
+  "prior_observer_review_blob": "3247c685bd72d0a729ed94ef179c781553f163b8",
+  "exact_observer_baseline_recovered": true,
+  "result": "no material issue found",
+  "checks": [
+    "Only the existing manual settlement assertion is replaced by the phase-aware expression; restoring it recovers the previously reviewed observer-only file byte-for-byte.",
+    "The original CHARGED cue still proves the actual empty native input and positive native charge before this condition.",
+    "Java operator precedence implements SETTLED OR (INSERTED AND successful original advance). Only INSERTED invokes advance.",
+    "WorkshopFuelTransfer.advance on INSERTED performs witnessed native settlement; the same method on SETTLED releases the remainder. Skipping that second operation preserves the test's existing held-remainder checkpoint.",
+    "The next assertion still requires exact WORKSHOP_FUEL status and count 1. Existing serialized reload, original native charge, final release, idempotence and no-reburn assertions remain byte-identical.",
+    "INTENT and QUARANTINED are not newly accepted. Missing or invalid original receipt/physical state still fails the original cue or subsequent assertions.",
+    "The read-only current phase and all immediate assertions execute in the same synchronous GameTest callback; no tick, scheduler dispatch, clock write or event pump is added.",
+    "Production scheduler, native machine logic, stock/cost semantics, 25-tick wait and 160-tick test bound are unchanged."
+  ],
+  "qualification_requirements": [
+    "Compile and execute the actual native case on the combined candidate. Retain the existing bounded pre-advance observation in the diagnostic artifact.",
+    "Attribute only the actually observed INSERTED/SETTLED path in each run; static review does not claim both were executed."
+  ],
+  "limits": [
+    "The failed original did not record pre-advance phase/status/count, so the scheduler interleaving is a source-supported possible cause, not an observed historical cause.",
+    "No local Java or native execution, canonical edits, ref mutation or approval waiver occurred.",
+    "The diagnostic stdout-retention requirement from the prior review remains."
+  ]
+}

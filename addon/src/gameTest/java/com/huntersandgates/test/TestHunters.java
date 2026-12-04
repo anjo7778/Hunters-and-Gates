@@ -2,6 +2,10 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.mojang.authlib.GameProfile;
+import com.mojang.logging.LogUtils;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.ChannelOutboundHandlerAdapter;
+import io.netty.channel.ChannelPromise;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +15,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.common.ClientboundKeepAlivePacket;
+import net.minecraft.network.protocol.common.ServerboundKeepAlivePacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
@@ -33,6 +39,8 @@ public final class TestHunters implements AutoCloseable {
     private final CommonListenerCookie loginCookie;
     private final boolean opposingLogin;
     private boolean observing;
+    private boolean closed;
+    private int nativeKeepAliveReplies;
 
     private TestHunters(GameTestHelper helper) {
         this(helper, helper.getLevel(), false);
@@ -56,7 +64,28 @@ public final class TestHunters implements AutoCloseable {
         player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
         transport=connection;
-        channel = new EmbeddedChannel(connection);
+        channel = new EmbeddedChannel(new ChannelOutboundHandlerAdapter(){
+            @Override public void write(ChannelHandlerContext context,Object message,ChannelPromise promise){
+                if(message instanceof ClientboundKeepAlivePacket challenge
+                        &&connection.getPacketListener() instanceof ServerGamePacketListenerImpl listener){
+                    var originalPlayer=TestHunters.this.player;
+                    // Preserve the actual outbound packet for existing observers.
+                    // One successful write produces one exact-ID client response.
+                    context.write(message,promise).addListener(sent->{
+                        if(!sent.isSuccess())return;
+                        Runnable reply=()->{
+                            if(closed||!connection.isConnected()||connection.getPacketListener()!=listener
+                                    ||listener.getConnection()!=connection||listener.player!=originalPlayer
+                                    ||originalPlayer.connection!=listener)return;
+                            new ServerboundKeepAlivePacket(challenge.getId()).handle(listener);
+                            if(nativeKeepAliveReplies<Integer.MAX_VALUE)nativeKeepAliveReplies++;
+                        };
+                        if(originalPlayer.server.isSameThread())reply.run();
+                        else originalPlayer.server.execute(reply);
+                    });
+                }else context.write(message,promise);
+            }
+        },connection);
         // NeoForge's official GameTest transport negotiates every registered pinned
         // payload, including Epic Fight entity tracking when a fixture joins a level.
         NetworkRegistry.configureMockConnection(connection);
@@ -129,6 +158,9 @@ public final class TestHunters implements AutoCloseable {
 
     @Override
     public void close() {
+        if(!closed&&nativeKeepAliveReplies>0)
+            LogUtils.getLogger().info("HG_TEST_NATIVE_KEEPALIVE_REPLIES handled={} source=actual_successful_outbound_packets",nativeKeepAliveReplies);
+        closed=true;
         if(observing){player.server.getPlayerList().remove(player);observing=false;}
         player.discard();
         channel.finishAndReleaseAll();

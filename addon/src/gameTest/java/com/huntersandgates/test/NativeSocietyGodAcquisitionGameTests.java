@@ -355,10 +355,15 @@ public final class NativeSocietyGodAcquisitionGameTests {
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDropsEvent.class, dropsListener);
         }
 
+        void observeFailedEntrantGuard() {}
+
         boolean tick() throws Exception {
-            helper.assertTrue(hunter.player.isAlive() && !hunter.player.isRemoved()
+            boolean originalEntrantAccepted = hunter.player.isAlive() && !hunter.player.isRemoved()
                             && server.getPlayerList().getPlayer(hunter.player.getUUID()) == hunter.player
-                            && connection.isConnected(), "The exact registered survival entrant remains connected: " + status());
+                            && connection.isConnected();
+            String originalEntrantMessage = "The exact registered survival entrant remains connected: " + status();
+            if (!originalEntrantAccepted) observeFailedEntrantGuard();
+            helper.assertTrue(originalEntrantAccepted, originalEntrantMessage);
             long now = home.getGameTime();
             if (now % 100 == 0) LogUtils.getLogger().info("HG_GOD_ACQUISITION_PROGRESS {}", status());
             if (stage == 0) {

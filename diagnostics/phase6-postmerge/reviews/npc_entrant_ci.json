@@ -1,0 +1,38 @@
+{
+  "kind": "independent_npc_entrant_observer_review_v1",
+  "status": "static_review_clear_no_native_execution",
+  "scope": "Failure-only entrant extension and complete phase0 observation patch",
+  "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "files": {
+    "NativeSocietyGodAcquisitionGameTests.java": {
+      "bytes": 56894,
+      "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+      "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "reverse_combined_patch_restores_exact_86b_bytes": true
+    },
+    "NativeSocietyNpcAegisAcquisitionGameTests.java": {
+      "bytes": 83870,
+      "sha256": "9aeae0879eeef869ed3b87ee01640d3cacb22ab12ecab06e4735c5da705b581f",
+      "git_blob": "6c7d01a89c89ab7be16187a519c2a74f92101517",
+      "reverse_combined_patch_restores_exact_86b_bytes": true
+    }
+  },
+  "extension_patch_sha256": "289e7de82fc5e85787998c3647b1eb1fbbc773e07a5ad8e70040a1b743bae453",
+  "combined_patch_sha256": "f6566b90b46a82443ed9d391ec7ad313ed2a7c66c67d02e5a2dabc8de894e44d",
+  "findings": [
+    "Original entrant compound predicate evaluates in the original short-circuit order and is frozen before the original status message; failure hook runs only after that exact predicate has failed.",
+    "Default no-op hook leaves genuine player fixture behavior intact; NPC override emits only at existing stage5/phase0.",
+    "Entrant-trigger record explicitly says the post-discovery bound was not evaluated, omits current-time/elapsed values, and reads no new clock, native authority, chunk, entity query or connection state.",
+    "Existing phase0 wait branches are recorded only after their original null/empty/movement decision; original custody, portal uniqueness, original movement call and all original false returns remain.",
+    "The first/last cache is fixed to three branch kinds; only scalar positions, body tickCount and already known count/clock are read.",
+    "4000 native-tick predicate and exact original assertion messages are unchanged. Neither observation hook cancels, replaces, bypasses nor retries the original assertion.",
+    "Terminal JSON is emitted at most once, capped at8192 characters and512 characters per content line, with bounded failure markers; fixed scalar values cannot reach the canonical1024-character omission threshold.",
+    "All added bytes reverse cleanly to the exact two86b source files; no unrelated source delta is present in the combined patch."
+  ],
+  "limits": [
+    "Static/syntax/source review only; no Java compile or Minecraft execution performed.",
+    "Cached observations describe earlier original false-return branches, not terminal authority, original connection-timeout cause or a current live-body assertion.",
+    "Per-wait scalar cache allocation has observational runtime cost; this diagnostic is not a production fix.",
+    "Canonical scrub replaces UUIDs in logs, so log pixels/text are not independent recovery of original UUID bytes."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "independent_static_fuel_diagnostic_review",
+  "source": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "release_source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "equal_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+  "base_blob": "7d41e1170466099cbd61232b3e5f6179ed38d3a1",
+  "candidate_blob": "1a6e8409b135550d6753d120179327e041666630",
+  "patch_sha256": "2f2dd0e79c8016404ddcd6f22803ff70d3faaa1ec6ee1f02eccd9904ab45f207",
+  "exact_base_recovered_after_removing_one_call_and_helper": true,
+  "result": "no material source issue",
+  "checks": [
+    "The only original-flow change is one observer call after real positive native mana/inventory assertions and before the original cue/manual advance.",
+    "WorkshopFuel.Charge phase()/started() are generated scalar record accessors; the mutating phase(Phase,int) overload is not invoked.",
+    "CommerceState.lot(UUID) is a map.get; the selected lot, enum, UUID and CompoundTag contains/getInt reads do not change custody or state.",
+    "No scheduler, tick, save, chunk load, block lookup, inventory handler, transition or authority API is added.",
+    "The existing 25-tick wait, 160-tick test bound, manual transition calls, complete assertions and cleanup are byte-preserved.",
+    "The pretty JSON payload is bounded to 4096 characters; all selected values are fixed-type ASCII scalars. The exception fallback retains a bounded class name.",
+    "Reflection/runtime/linkage diagnostic failures fall back to a marker, then the unchanged original gate continues."
+  ],
+  "retention_followup": "The current original city artifact has only native-city-tests.xml and terrain-calibration.json. The isolated diagnostic workflow must retain a bounded original stdout segment/file to make HG_NATIVE_FUEL_PRE_ADVANCE available even when the full-job-log connector fails. No collector change is made by this review.",
+  "limits": [
+    "Unexecuted diagnostic candidate: no Java compile or native pass is claimed.",
+    "One synchronous stdout record adds diagnostic overhead; a subsequent instrumented pass would not itself prove a production correction.",
+    "The record is pre-cue/pre-manual-advance only; it does not claim observed admission or post-advance state.",
+    "The prior workshop failure remains a failure, and the scheduler-interleaving explanation remains unproved until original diagnostic output is observed."
+  ]
+}

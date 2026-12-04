@@ -1,0 +1,54 @@
+{
+  "kind": "final_collector_metadata_delta_review_v1",
+  "collector_bytes": 6267,
+  "collector_sha256": "56cc40a756b1255d502d2679acb5b077dfebe9805a6cdcefd9446b374ba1530c",
+  "collector_git_blob": "4da99e5244f91a35768f3f256aef25b26c34dfda",
+  "reverse_only_counter_and_label_additions_restores_previously_tested_73384da9": true,
+  "previous_actual_controls": 13,
+  "final_capacity_controls": 1,
+  "failures": 0,
+  "duration_seconds": 0.037962603993946686,
+  "actual_capacity_metadata": {
+    "status": "scrubbed_diagnostic_only",
+    "scan_bound_bytes": 134217728,
+    "tail_bound_bytes": 2097152,
+    "context_bound_bytes": 65536,
+    "context_bound_blocks": 4,
+    "context_lines_after_marker": 64,
+    "line_bound_bytes": 1024,
+    "matched_markers": 4,
+    "retained_blocks": 4,
+    "omitted_long_context_lines": 0,
+    "context_capacity_dropped_lines": 191,
+    "context_blocks_meaning": "admitted marker windows; not a completeness claim",
+    "scanned_bytes": 256460,
+    "source_bytes": 256460,
+    "original_tail": {
+      "bytes": 256460,
+      "sha256": "175632d1a3d52e63085f89131fa04bcb92aecd742b8af476d679f634f8ff8778"
+    },
+    "scrubbed_tail": {
+      "bytes": 768460,
+      "sha256": "5324db388cb1898ac0134ec0ea880ecdbe8fb21b8319f92cbb58a1128ca8c4c4"
+    },
+    "tail_scrub": {
+      "omitted_overlong_lines": 0,
+      "final_bound_applied": false
+    },
+    "original_context": {
+      "bytes": 65173,
+      "sha256": "dee7ae978ab8357de3b68ed7498249cbcb9377d4296854969683af1aab2eb9d5"
+    },
+    "scrubbed_context": {
+      "bytes": 65535,
+      "sha256": "8bf39026def705905ba21d85869d28efdf4eb9ccd2476e91b84799374f5a1cd8"
+    },
+    "context_scrub": {
+      "omitted_overlong_lines": 0,
+      "final_bound_applied": true
+    },
+    "scan_limit_reached": false
+  },
+  "synthetic": true,
+  "native_execution": false
+}

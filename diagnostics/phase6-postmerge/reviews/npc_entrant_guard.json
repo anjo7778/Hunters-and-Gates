@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "independent static review of failure-only entrant extension after initial phase0 observer",
+  "verdict": "no material blocker",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "baseline": {
+        "bytes": 56639,
+        "sha256": "6e5cd4a4e13ecd1472813b8b9dee54f2417813b7428f2f7aae1abbde5386111d",
+        "git_blob": "3dca49491454d409bcc5b5dd5992ac4e38af3210"
+      },
+      "candidate": {
+        "bytes": 56894,
+        "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+        "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "baseline": {
+        "bytes": 83376,
+        "sha256": "c709c1cfd5156a005c5cc25d688ca1d6d8f74a48b00e81c3a0a81a08c8f4b4bb",
+        "git_blob": "b5f0e60e5db08ebb6f487498894cb8513566394b"
+      },
+      "candidate": {
+        "bytes": 83870,
+        "sha256": "9aeae0879eeef869ed3b87ee01640d3cacb22ab12ecab06e4735c5da705b581f",
+        "git_blob": "6c7d01a89c89ab7be16187a519c2a74f92101517"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 4405,
+    "sha256": "289e7de82fc5e85787998c3647b1eb1fbbc773e07a5ad8e70040a1b743bae453",
+    "git_blob": "a8ff6efb414baf85bcc05a1ed79035fb510d6f05"
+  },
+  "prior_phase0_review_blob": "24af16a15cb1251992e79ed072f3e5bd811b40ea",
+  "behavior": [
+    "Original short-circuit alive/removed/player-list/connection predicate is evaluated once, then the original status message is evaluated once, preserving original ordering and text.",
+    "Only a false original predicate invokes the failure hook; the unchanged original assertion still receives the frozen predicate/message.",
+    "The base-player hook is a no-op. NPC logging is limited to cached stage5/phase0 state from the prior already-reviewed false-return observations.",
+    "No new current clock, native authority, entity query, collection, movement, tick or recovery call occurs.",
+    "The entrant-triggered record explicitly marks post_discovery_bound_evaluated_this_call=false and omits current/elapsed game time.",
+    "The deadline path reuses its existing now argument and still asserts the unchanged frozen4000-tick predicate/message.",
+    "Fixed trigger strings, one terminal-emission guard and existing8KiB/512-line bounds remain."
+  ],
+  "limits": [
+    "Static source review only; no compile/native execution or claim of future acceptance.",
+    "This records the cached pending path at an original failure, not a new causal determination.",
+    "The helper writes diagnostics after failure is decided and cannot convert that failure into success.",
+    "No source/index/ref edits or local JVM by reviewer."
+  ]
+}

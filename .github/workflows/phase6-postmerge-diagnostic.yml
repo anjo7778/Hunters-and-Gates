@@ -1,0 +1,318 @@
+name: Phase 6 post-merge native diagnosis
+
+# Isolated diagnostic branch only. It cannot publish or activate a release.
+on:
+  push:
+    branches: ['diagnostic/phase6-postmerge-native-20261204']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-postmerge-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  diagnostic-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Validate exact release branch and addon version
+        if: startsWith(github.ref, 'refs/heads/release/')
+        run: python tools/publish_power_release.py validate-ref
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Enforce family contribution ownership
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        shell: python
+        run: |
+          import json, os, re, subprocess, sys
+          event = json.load(open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8'))
+          pull = event['pull_request']
+          lane = pull['head']['ref'].removeprefix('power/')
+          base, head = pull['base']['sha'], pull['head']['sha']
+          if not all(isinstance(sha, str) and re.fullmatch(r'[0-9a-f]{40}', sha) for sha in (base, head)):
+              raise ValueError('Pull request ownership requires exact event base/head commit SHAs')
+          subprocess.run([sys.executable, 'tools/family_content.py', 'owners',
+                          '--lane', lane, '--base', base, '--head', head], check=True)
+      - name: Assemble family PR outputs without requiring workers to commit aggregates
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        run: python tools/family_content.py generate --write
+      - name: Require deterministic family source and generated catalogues
+        run: python tools/family_content.py generate --check
+      - name: Validate pack definition
+        run: python -m unittest discover -s tests -v
+      - name: Verify NPC acquisition evidence negative controls
+        run: python -m unittest discover -s tests -p test_npc_aegis_evidence.py -v
+      - name: Prepare verified native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Audit exact native gate and Forgeworks resource contracts
+        run: python tools/audit_phase6_native_resources.py
+      - name: Verify asset permissions, source hashes and required notices
+        run: python tools/verify_asset_library.py
+      - name: Build addon and run unit tests
+        id: build
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :build
+      - name: Test native System integration in a disposable game world
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :runGameTestServer
+      - name: Earn the authentic God discovery in a separate always-fresh native world
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :runGodAcquisitionGameTest
+      - name: Require exactly one genuine God acquisition and original saved receipts
+        if: always()
+        run: python tools/verify_god_acquisition.py --source "${{ github.sha }}" --output test-results/powers/god-acquisition
+      - name: Acquire the NPC-first Aegis through its separate always-fresh native world
+        if: always() && steps.build.outcome == 'success'
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true :runNpcAegisAcquisitionGameTest
+      - name: Require exactly one genuine NPC acquisition and original custody receipts
+        if: always()
+        run: python tools/verify_npc_aegis_acquisition.py --source "${{ github.sha }}" --output test-results/powers/npc-aegis-acquisition
+      - name: Retain bounded original NPC acquisition receipts and scrubbed failure log
+        if: always()
+        shell: python {0}
+        env:
+          NPC_EVIDENCE_OUTPUT: test-results/powers/npc-aegis-acquisition
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'tools')
+          from compatibility import scrub
+
+          run = Path('addon/build/gametest-npc-aegis-acquisition')
+          output = Path(os.environ['NPC_EVIDENCE_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          files = {
+              'native.xml': 'gametest-results.xml',
+              'evidence.json': 'npc-aegis-acquisition-evidence.json',
+              'fresh-world.marker': 'fresh-world.marker',
+              'source-manifest.json': 'npc-aegis-acquisition-source.json',
+              'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
+              'native-data/npc-aegis-funded-escrow.nbt': 'npc-aegis-funded-escrow.nbt',
+              'native-data/npc-aegis-restored-escrow.nbt': 'npc-aegis-restored-escrow.nbt',
+              'native-data/npc-aegis-restored-ledger.dat': 'npc-aegis-restored-ledger.dat',
+              'native-data/huntersgates_unique_aegis.dat': 'world/data/huntersgates_unique_aegis.dat',
+          }
+          retained, unavailable = {}, {}
+          for name, relative in files.items():
+              path = run / relative
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              with path.open('rb') as stream:
+                  data = stream.read(8 * 1024 * 1024 + 1)
+              if len(data) > 8 * 1024 * 1024:
+                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'
+                  continue
+              target = output / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          log = run / 'logs/latest.log'
+          log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
+          if log.is_file() and not log.is_symlink():
+              size = log.stat().st_size
+              with log.open('rb') as stream:
+                  stream.seek(max(0, size - 2 * 1024 * 1024))
+                  tail = stream.read(2 * 1024 * 1024)
+              lines, omitted_overlong_lines = [], 0
+              for line in tail.decode('utf-8', errors='replace').splitlines(keepends=True):
+                  length = len(line.rstrip('\r\n'))
+                  if length > 1024:
+                      lines.append(f'[omitted diagnostic log line: {length} retained characters; limit 1024]\n')
+                      omitted_overlong_lines += 1
+                  else:
+                      lines.append(line)
+              clean = scrub(''.join(lines)).encode('utf-8')[-2 * 1024 * 1024:].decode('utf-8', errors='ignore')
+              (output / 'latest.scrubbed.log').write_text(clean, encoding='utf-8')
+              log_info = {'status': 'scrubbed_diagnostic', 'original_bytes': size,
+                          'retained_tail_bytes': len(tail), 'scrubbed_bytes': len(clean.encode('utf-8')),
+                          'omitted_overlong_lines': omitted_overlong_lines}
+          (output / 'diagnostics.json').write_text(json.dumps({
+              'schema': 1, 'status': 'diagnostic_only',
+              'source_commit': os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA'],
+              'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,
+          }, indent=2) + '\n', encoding='utf-8')
+      - name: Verify player powers with optional Hunter Society absent
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true :runGameTestServer
+      - name: Collect scrubbed test evidence
+        if: always()
+        run: python tools/collect_addon_results.py
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: phase6-diagnostic-core-${{ github.sha }}
+          path: test-results/powers/
+          if-no-files-found: warn
+          retention-days: 7
+
+  diagnostic-city:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare the original verified native city profile
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Run the complete original city native prerequisite
+        working-directory: addon
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :runGameTestServer 2>&1 | tee "$RUNNER_TEMP/phase6-city-full.original.log"
+      - name: Retain original native XML and bounded stdout observations
+        if: always()
+        run: python diagnostics/phase6-postmerge/collect_context.py --profile city --stdout "$RUNNER_TEMP/phase6-city-full.original.log" --output test-results/phase6-diagnostic-city
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: phase6-diagnostic-city-${{ github.sha }}
+          path: test-results/phase6-diagnostic-city/
+          if-no-files-found: error
+          retention-days: 14
+
+  diagnostic-modern:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify pinned complete native city and transport dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Test physical roads, native engines, aircraft, ownership and civilian integration
+        working-directory: addon
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer 2>&1 | tee "$RUNNER_TEMP/phase6-modern-full.original.log"
+      - name: Reject stale transport test holders when switching to the city-only runtime
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation
+      - name: Verify optional Society absence with city and transport engines installed
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
+      - name: Restore the full test profile without inheriting absence-run outputs
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation
+      - name: Preserve exact-source native acceptance records
+        if: always()
+        run: |
+          mkdir -p addon/build/modern-native-evidence
+          python -c 'import json,os,pathlib; pathlib.Path("addon/build/modern-native-evidence/source.json").write_text(json.dumps({"source_commit":os.environ["GITHUB_SHA"],"scope":"Native tests only; rendered passenger and independent generation gates remain separate"},indent=2)+"\n")'
+          if test -f addon/build/gametest-world/gametest-results.xml; then
+            cp addon/build/gametest-world/gametest-results.xml addon/build/modern-native-evidence/full-native.xml
+          fi
+          if test -f addon/build/gametest-without-society/gametest-results.xml; then
+            cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          import json
+          def retain_weapon_funds(source, destination):
+              limits = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
+                        "retained_bytes": 256 * 1024, "retained_lines": 64}
+              report = {"source": str(source), "source_present": source.is_file(),
+                        "limits": limits, "source_bytes": 0, "scanned_bytes": 0,
+                        "matched_lines": 0, "retained_lines": 0, "retained_bytes": 0,
+                        "oversized_matches_dropped": 0, "capacity_matches_dropped": 0,
+                        "partial_line_dropped": False, "scan_limit_reached": False}
+              if not source.is_file():
+                  return report
+              report["source_bytes"] = source.stat().st_size
+              retained = []
+              with source.open("rb") as stream:
+                  while report["scanned_bytes"] < min(report["source_bytes"], limits["scan_bytes"]):
+                      size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                      line = stream.readline(size)
+                      if not line:
+                          break
+                      report["scanned_bytes"] += len(line)
+                      matched = b"HG_NATIVE_WEAPON_FUNDS " in line or b"HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE " in line
+                      oversized = len(line) > limits["line_bytes"]
+                      complete = line.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+                      while not complete and report["scanned_bytes"] < limits["scan_bytes"]:
+                          size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                          rest = stream.readline(size)
+                          if not rest:
+                              complete = True
+                              break
+                          oversized = True
+                          report["scanned_bytes"] += len(rest)
+                          complete = rest.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+                      if not complete:
+                          report["partial_line_dropped"] = True
+                          break
+                      if not matched:
+                          continue
+                      report["matched_lines"] += 1
+                      if oversized:
+                          report["oversized_matches_dropped"] += 1
+                      elif (report["retained_lines"] >= limits["retained_lines"]
+                            or report["retained_bytes"] + len(line) > limits["retained_bytes"]):
+                          report["capacity_matches_dropped"] += 1
+                      else:
+                          retained.append(line)
+                          report["retained_lines"] += 1
+                          report["retained_bytes"] += len(line)
+              report["scan_limit_reached"] = report["scanned_bytes"] < report["source_bytes"]
+              if retained:
+                  destination.write_bytes(b"".join(retained))
+              return report
+
+          destination = Path('addon/build/modern-native-evidence')
+          funds_retention = {}
+          for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):
+              for name in ('terrain-cost.json', 'coarse-survey-cost.json'):
+                  source = Path('addon/build') / folder / 'road-evidence' / name
+                  if source.is_file():
+                      shutil.copyfile(source, destination / (profile + '-' + name))
+              funds_retention[profile] = retain_weapon_funds(
+                  Path('addon/build') / folder / 'logs/latest.log',
+                  destination / (profile + '-weapon-funds-observations.log'))
+          (destination / 'weapon-funds-retention.json').write_text(json.dumps({
+              'kind': 'bounded_native_weapon_funds_log_retention_v1',
+              'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
+              'profiles': funds_retention}, indent=2) + '\n')
+          PY
+      - name: Retain bounded original full-profile failure context
+        if: always()
+        run: python diagnostics/phase6-postmerge/collect_context.py --profile modern --stdout "$RUNNER_TEMP/phase6-modern-full.original.log" --output addon/build/modern-native-evidence/diagnostic-context
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: phase6-diagnostic-modern-${{ github.sha }}
+          path: addon/build/modern-native-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+

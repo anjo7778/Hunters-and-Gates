@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "reviewed_unlaunched_fixture_protocol_repair_actual_immutable_uploads",
+  "base_source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "source_tree_elements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6"
+    }
+  ],
+  "evidence_tree_elements": [
+    {
+      "path": "docs/evidence/phase6-npc-keepalive-repair-86bfb683/keepalive-client.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46f042d8f4a2a7829bfda9ff432f5e57ea9be77c"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-keepalive-repair-86bfb683/pinned-source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0b58646df79f123a6c76d433428b68c060475e6"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-keepalive-repair-86bfb683/pinned-keepalive-excerpts.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93699d2ee75c51fa5a8b0ec29d69021177977325"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-keepalive-repair-86bfb683/source-safety-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a1bc2ed7b14404d856a6dc8ccfbd9e56d2e705d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-keepalive-repair-86bfb683/independent-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e07ed1e8b9508210ea2036bfda6fcb32f1f24c00"
+    }
+  ],
+  "files": [
+    {
+      "name": "TestHunters.java",
+      "bytes": 8786,
+      "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+      "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+      "uploaded": true
+    },
+    {
+      "name": "keepalive-client.patch",
+      "bytes": 3853,
+      "sha256": "49f756f3645e8276c8ea727a078dd3f29560730a9f2dc70845860127df97363a",
+      "git_blob": "46f042d8f4a2a7829bfda9ff432f5e57ea9be77c",
+      "uploaded": true
+    },
+    {
+      "name": "pinned-source-manifest.json",
+      "bytes": 1325,
+      "sha256": "e2e9f5c92e9ad843b52646c4f2465bbe2b192b3811798ac8a96ab3f112ede9e5",
+      "git_blob": "c0b58646df79f123a6c76d433428b68c060475e6",
+      "uploaded": true
+    },
+    {
+      "name": "pinned-keepalive-excerpts.txt",
+      "bytes": 9459,
+      "sha256": "09acdd51063569e5511276e9a135c03b682f141b3642a5c54150bd27798b589d",
+      "git_blob": "93699d2ee75c51fa5a8b0ec29d69021177977325",
+      "uploaded": true
+    },
+    {
+      "name": "source-safety-review.json",
+      "bytes": 5360,
+      "sha256": "52212fee14f421dcc86835583848850c3c4dc83161b5167405a2ac82a75623b5",
+      "git_blob": "6a1bc2ed7b14404d856a6dc8ccfbd9e56d2e705d",
+      "uploaded": true
+    },
+    {
+      "name": "independent-client-review.json",
+      "bytes": 5098,
+      "sha256": "1703a9bd13c8d0c312e323daf143ca7d691bfaf305af89ebb9ab01040a61f72f",
+      "git_blob": "e07ed1e8b9508210ea2036bfda6fcb32f1f24c00",
+      "uploaded": true
+    }
+  ]
+}

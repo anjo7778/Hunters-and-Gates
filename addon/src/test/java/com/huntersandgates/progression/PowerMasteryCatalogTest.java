@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PowerMasteryCatalogTest {
+    @Test void trainingEvidenceRequiresExplicitAuthoredPermission(){MasteryTrainingPolicyChecks.main(new String[0]);}
     @Test void everyFamilyHasAllFiveEarnableTransitionsWithoutAnAuthorityRequirement(){
         for(var family:PowerCatalog.get().families().keySet()){
             var challenges=PowerMasteryCatalog.challenges(family);assertTrue(challenges.size()>=5,family);

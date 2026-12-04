@@ -69,7 +69,13 @@ authored quest objective.
 | Vitality | `sans_soul_restoration`, with actual recent hostile-wound healing |
 
 The existing source checks continue to reject neutral damage, training/farm
-targets, temporary summons, rejected actions and useless outcomes. Healing comes
+targets, temporary summons, rejected actions and useless outcomes. Phase 6
+physical training sessions and their simulated enemies are explicitly classified
+as training in the shared outcome observer. The real-only God quest and branch
+certificates reject that evidence; ordinary challenges explicitly authored with
+`allows_training` still accept appropriate practice. The recent-wound observer
+retains simulation provenance after exiting the facility and does not mix it into
+a later real-wound credit. Healing comes
 through the shared observer of actual recent hostile wounds and cannot count
 overheal or self-harm. Osteoforge evidence retains the actual paid native weapon,
 form and source checks. Creative/free resource usage cannot advance the quest.

@@ -21,7 +21,7 @@ public record MasteryChallenge(String id,PowerMastery unlocks,Set<MasteryEvidenc
         abilities.forEach(MasteryEvidence::requireId);kinds=Set.copyOf(kinds);abilities=Set.copyOf(abilities);tactics=Set.copyOf(tactics);
     }
     boolean accepts(MasteryEvidence event){
-        return !event.temporary()&&event.tactics().containsAll(tactics)&&kinds.contains(event.kind())&&(abilities.isEmpty()||abilities.contains(event.abilityId()))
+        return !event.temporary()&&(!event.training()||allowsTraining)&&event.tactics().containsAll(tactics)&&kinds.contains(event.kind())&&(abilities.isEmpty()||abilities.contains(event.abilityId()))
                 &&event.magnitude()>=minimumMagnitude&&(event.hostile()||event.training()&&allowsTraining()
                     ||Set.of(MasteryEvidence.Kind.HEAL,MasteryEvidence.Kind.CLEANSE,MasteryEvidence.Kind.REPAIR,
                         MasteryEvidence.Kind.ALLY_PROTECTION,MasteryEvidence.Kind.GUARD,MasteryEvidence.Kind.INTERCEPT).contains(event.kind()));

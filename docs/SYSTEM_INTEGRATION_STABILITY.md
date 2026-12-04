@@ -486,3 +486,29 @@ The complete Food/Credits adapter and its durable provider-failure handling
 still need separate reconciliation. No freight timeout root cause is claimed.
 A regression fixture rejects invalid paid manifests and duplicate identities
 before any ledger writes. Hosted compilation and native acceptance are pending.
+
+## Recovery pause accounting — road readiness and saved time
+
+Follow-up to PR #215: a separate, directly visible source defect existed
+in the paid recovery loop. A valid saved tow returned early when its road
+plan, route construction proof, cache admission or original retirement was
+unavailable, leaving the last observation second stale. On a later ready
+sample that stale time could be credited as movement. The recovery loop now
+checkpoints the saved elapsed clock on blocked observations without granting
+travel. Identity/decoder failures remain preserved without repair. A stored
+outcome still requires current verified readiness and full quoted duration.
+No new clock, storage schema, scheduler, native payment, cargo owner, route
+construction, forced chunks, deadline or completion shortcut is introduced.
+This uses the existing bounded scheduler's sampling granularity; it is not
+continuous reconstruction of unobserved intervals.
+
+The new dependency-free RecoveryProgress class compiled on Java 21 and
+passed seven standalone controls covering blocked/resumed, repeated and
+regressed clocks, bounded completion and invalid input. Matching JUnit
+controls are included. The existing native roadside recovery fixture also
+withholds its road-plan view for the first half of its original 80-tick
+closure wait, requiring the saved observation clock to advance without
+travel; it restores the same view and retains all original closure, custody,
+charge, collection and deadline assertions. Hosted native compilation and
+execution are still required. The earlier freight timeout's actual cause
+is not established by this source defect or these isolated controls.

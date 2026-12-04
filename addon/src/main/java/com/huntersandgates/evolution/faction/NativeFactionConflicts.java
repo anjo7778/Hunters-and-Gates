@@ -34,6 +34,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.util.MageCombatHelper;
 
@@ -70,7 +71,8 @@ public final class NativeFactionConflicts {
             return first == initiator && second == victim || first == victim && second == initiator;
         }
     }
-    private record DeathObservation(Encounter encounter, HunterEntity deceased, List<UUID> witnesses, long tick) {}
+    private record DeathObservation(Encounter encounter, HunterEntity deceased, LivingDeathEvent event,
+                                    List<UUID> witnesses, long tick) {}
 
     private NativeFactionConflicts() {}
 
@@ -200,12 +202,13 @@ public final class NativeFactionConflicts {
     }
 
     /** A death event can still be cancelled. Retain an observation, then verify the native result. */
-    static void observeDeath(DamageSource source, LivingEntity target) {
-        HunterEntity actor = sourceOwner(source); Encounter encounter = raw(actor, target);
-        if (encounter == null || actor != encounter.initiator || target != encounter.victim) return;
+    static void observeDeath(LivingDeathEvent event) {
+        if (event == null || event.isCanceled()) return;
+        HunterEntity actor = sourceOwner(event.getSource()); Encounter encounter = raw(actor, event.getEntity());
+        if (encounter == null || actor != encounter.initiator || event.getEntity() != encounter.victim) return;
         var server = actor.getServer();
         DEATHS.computeIfAbsent(server, ignored -> new LinkedHashMap<>()).putIfAbsent(encounter.id,
-                new DeathObservation(encounter, encounter.victim, witnesses(encounter, true), actor.level().getGameTime()));
+                new DeathObservation(encounter, encounter.victim, event, witnesses(encounter, true), actor.level().getGameTime()));
     }
 
     static void tick(MinecraftServer server) {
@@ -214,9 +217,16 @@ public final class NativeFactionConflicts {
         if (pending != null) for (DeathObservation observation : pending.values()) {
             Encounter encounter = observation.encounter();
             var nativeVictim = encounter.nativeOwner.getHunterProfile(encounter.victimId);
-            if (encounter.nativeOwner != SocietyServices.nativeData(server) || encounter.services != SocietyServices.state(server)
+            // LOWEST does not prevent a later listener at that priority from
+            // cancelling. Preserve and inspect the original final event state.
+            if (observation.event().isCanceled() || observation.event().getEntity() != observation.deceased()
+                    || encounter.nativeOwner != SocietyServices.nativeData(server) || encounter.services != SocietyServices.state(server)
                     || nativeVictim == null || nativeVictim.status != HunterLifeStatus.DEAD
                     || observation.deceased().isAlive() || server.overworld().getGameTime() < observation.tick()) continue;
+            // A normal civic pass may already have seen this actor alive today.
+            // Confirm the original permanent death now without replaying that
+            // completed pass or inventing a later native simulation cycle.
+            CivicService.observeConfirmedNativeDeath(server, encounter.nativeOwner, nativeVictim);
             for (UUID witness : observation.witnesses())
                 CivicService.observedOffense(server, CivicState.derived(encounter.id, "killing", encounter.cycle),
                         encounter.initiatorId, witness, encounter.country, CivicState.Offense.KILLING, CivicState.Source.WITNESS);

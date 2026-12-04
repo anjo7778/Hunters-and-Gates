@@ -187,6 +187,18 @@ public final class NativeSocietyFactionEvolutionGameTests {
             var innocent = f.hunter("Actual uninvolved bystander", 100, false);
             var actor = f.body(villain, 2); var target = f.body(victim, 4); var bystander = f.body(innocent, 7);
             UUID cell = f.feud(villain, accomplice, victim);
+            String beforeDeathClaim = f.civic.toJson(); boolean wasDirty = f.data.isDirty();
+            f.data.setDirty(false);
+            try {
+                var detachedDeath = SocietyHunterProfile.load(victim.save()); detachedDeath.status = HunterLifeStatus.DEAD;
+                helper.assertTrue(!CivicService.observeConfirmedNativeDeath(f.server, f.data, victim)
+                                && !CivicService.observeConfirmedNativeDeath(f.server, f.data, victim)
+                                && !CivicService.observeConfirmedNativeDeath(f.server, f.data, detachedDeath)
+                                && !CivicService.observeConfirmedNativeDeath(f.server, new HunterSocietySavedData(), detachedDeath)
+                                && beforeDeathClaim.equals(f.civic.toJson()) && !f.data.isDirty()
+                                && victim.status == HunterLifeStatus.ACTIVE && target.isAlive(),
+                        "Active actors, repeated invalid confirmations and detached dead copies cannot create death records or dirty the original native owner");
+            } finally { f.data.setDirty(wasDirty); }
             f.civic.configure(f.civic.revision(), 3, f.civic.law(f.homeCountry));
             HunterCombatAIManager.tickEntity(actor);
             helper.assertTrue(actor.getTarget() == null && f.civic.underground().cell(cell).lastAttemptCycle() == -1,
@@ -273,6 +285,12 @@ public final class NativeSocietyFactionEvolutionGameTests {
             var actor = f.body(leader, 2); var target = f.body(victim, 3.5);
             f.body(witness, 7); f.body(otherWitness, 9);
             f.feud(leader, accomplice, victim);
+            // Exercise a casualty after the Association has already observed
+            // this native day. A confirmed native casualty must update the
+            // existing license without replaying or inventing an owner cycle.
+            f.completeCurrentCivicObservation();
+            helper.assertTrue(f.civic.registration(victim.hunterId).status() == CivicState.LicenseStatus.ACTIVE,
+                    "The original civic observer records the actual living rival before the encounter");
             f.enabled(true); f.civic.configure(f.civic.revision(), 3, f.civic.law(f.homeCountry));
             // A vulnerable existing combatant makes the observed native death
             // deterministic without injecting a hit, a kill, or a death event.
@@ -316,16 +334,43 @@ public final class NativeSocietyFactionEvolutionGameTests {
                                         && killings.getFirst().evidence().size() >= 2 && killings.getFirst().evidence().stream()
                                             .noneMatch(e -> e.witness().equals(victim.hunterId)),
                                 "One confirmed killing has its actual living witnesses; the dead victim is not invented as a witness");
-                        f.advance(f.cycle);
+                        var committedKilling = f.civic.investigation(killings.getFirst().id());
+                        helper.assertTrue(committedKilling != null
+                                        && committedKilling.subject().equals(killings.getFirst().subject())
+                                        && committedKilling.country() == killings.getFirst().country()
+                                        && committedKilling.offense() == killings.getFirst().offense()
+                                        && committedKilling.openedCycle() == killings.getFirst().openedCycle()
+                                        && committedKilling.evidence().equals(killings.getFirst().evidence())
+                                        && f.civic.registration(victim.hunterId).status() == CivicState.LicenseStatus.DECEASED,
+                                "The confirmed native death updates its existing license and preserves the original killing facts and witnesses without inventing a later civic cycle");
+                        helper.assertTrue(f.data.getSimulationCycle() == f.cycle && f.civic.completedCycle() == f.cycle,
+                                "Confirmed death does not advance or replay the original native owner cycle");
+                        String beforeDuplicate = f.civic.toJson(); boolean wasDirty = f.data.isDirty();
+                        f.data.setDirty(false);
+                        try {
+                            helper.assertTrue(!CivicService.observeConfirmedNativeDeath(f.server, f.data, victim)
+                                            && !CivicService.observeConfirmedNativeDeath(f.server, f.data, victim)
+                                            && beforeDuplicate.equals(f.civic.toJson()) && !f.data.isDirty(),
+                                    "Repeated actual permanent-death confirmation is idempotent and cannot create another native write");
+                        } finally { f.data.setDirty(wasDirty); }
                         HunterSocietySavedData restored = load(f.data.save(new CompoundTag(), f.level.registryAccess()), f.level.registryAccess());
                         var saved = ((SocietyServicesCarrier) (Object) restored).hg$getServices();
                         helper.assertTrue(restored.getHunterProfile(victim.hunterId).status == HunterLifeStatus.DEAD
                                         && restored.getHunterProfile(killer.hunterId).morality == 9
-                                        && saved.civic().investigation(killings.getFirst().id()).equals(killings.getFirst())
+                                        && saved.civic().investigation(committedKilling.id()).equals(committedKilling)
                                         && saved.civic().registration(victim.hunterId).status() == CivicState.LicenseStatus.DECEASED,
-                                "Actual native serialization preserves permanent death, the behavioral consequence and the committed civic evidence together");
+                                "Actual native serialization preserves permanent death, the behavioral consequence and the committed civic evidence together"
+                                        + "; savedDeath=" + restored.getHunterProfile(victim.hunterId).status
+                                        + ", savedMorality=" + restored.getHunterProfile(killer.hunterId).morality
+                                        + ", savedCase=" + saved.civic().investigation(committedKilling.id())
+                                        + ", expectedCase=" + committedKilling
+                                        + ", savedLicense=" + saved.civic().registration(victim.hunterId)
+                                        + ", liveLicense=" + f.civic.registration(victim.hunterId)
+                                        + ", completedCycle=" + f.civic.completedCycle() + ", workCycle=" + f.civic.workCycle()
+                                        + ", pending=" + f.civic.pendingCount());
                         f.close(); helper.succeed();
-                    } catch (Exception failure) { f.close(); throw new AssertionError(failure); }
+                    } catch (RuntimeException failure) { f.close(); throw failure; }
+                    catch (Exception failure) { f.close(); throw new AssertionError(failure); }
                     catch (Error failure) { f.close(); throw failure; }
                 });
             } catch (Throwable failure) { f.close(); throw failure; }
@@ -487,6 +532,27 @@ public final class NativeSocietyFactionEvolutionGameTests {
         void advance(long current) {
             civic.beginCycle(current, identities());
             CivicService.advance(server, data, civic, current, 64);
+        }
+        void completeCurrentCivicObservation() {
+            finishCivicPass();
+            long currentCycle = data.getSimulationCycle();
+            if (civic.completedCycle() < currentCycle) {
+                helper.assertTrue(civic.beginCycle(currentCycle, identities()),
+                        "The fixture starts the actual current native civic observation");
+                finishCivicPass();
+            }
+            helper.assertTrue(currentCycle == cycle && civic.completedCycle() == currentCycle && civic.pendingCount() == 0,
+                    "The original bounded civic observer completes only the actual native cycle before the encounter");
+        }
+        private void finishCivicPass() {
+            for (int windows = 0; civic.workCycle() >= 0 && windows <= CivicState.MAX_PEOPLE / 64; windows++) {
+                int pending = civic.pendingCount();
+                CivicService.advance(server, data, civic, civic.workCycle(), 64);
+                helper.assertTrue(civic.workCycle() < 0 || civic.pendingCount() < pending,
+                        "Every native civic observation window must make actual progress");
+            }
+            helper.assertTrue(civic.workCycle() < 0,
+                    "The existing bounded native civic pass finishes within its original population limit");
         }
         @Override public void close() {
             if (closed) return; closed = true;

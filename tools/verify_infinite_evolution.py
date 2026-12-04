@@ -46,6 +46,10 @@ REQUIRED_UNIT = frozenset((
     "AuthorityLedgerTest", "NpcAuthorityTrialsTest", "SupernaturalCombatRulesTest",
     "ManualWaitSavedDataTest", "ManualWaitStateTest", "NativeSprintLeaseTest",
     "SavedPlayerTimeProtectionTest", "StoryTimeProtectionTest",
+    "CivilCalendarTest", "OfflineCalendarAdmissionTest", "OfflineCalendarJournalTest",
+    "OfflineCalendarAuditStoreTest", "OfflineCalendarBatchTest", "OfflineCalendarBatchProcessTest",
+    "OfflineCalendarPlayerProtectionTest", "OfflineCalendarMonsterPlannerTest",
+    "OfflineCalendarMonsterBatchOwnerTest", "FactionNativeCompatibilityPluginTest",
 ))
 
 

@@ -72,7 +72,7 @@ jobs:
         run: >-
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
           '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
-          -PfullPackRuntime=true
+          -PfullPackRuntime=true -PfreshGameTestWorld=true
           '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects'
           :runGameTestServer
       - name: Require every named case at this exact commit

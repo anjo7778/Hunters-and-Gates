@@ -53,6 +53,33 @@ public final class CivicService {
                            List<CouncilView> councils, List<Memorial> memorials, long completedCycle, int pending) {}
     private CivicService() {}
 
+    /**
+     * Observe an already confirmed original permanent death in its current
+     * native cycle. This does not kill an actor, create a license, or advance a
+     * daily pass. Repeated confirmations leave the original owner unchanged.
+     */
+    public static boolean observeConfirmedNativeDeath(MinecraftServer server, HunterSocietySavedData nativeData,
+                                                       SocietyHunterProfile profile) {
+        requireThread(server);
+        if (nativeData == null || nativeData != SocietyServices.nativeData(server) || profile == null
+                || profile.hunterId == null || nativeData.getHunterProfile(profile.hunterId) != profile
+                || profile.status != HunterLifeStatus.DEAD || nativeData.getSimulationCycle() < 0) return false;
+        var services = SocietyServices.state(server);
+        var countries = countries(server);
+        if (services == null || countries == null) return false;
+        var citizen = countries.citizen(profile.hunterId);
+        if (citizen == null || citizen.player()) return false;
+        var state = services.civic(); var existing = state.registration(profile.hunterId);
+        if (existing == null || existing.player() || existing.status() == LicenseStatus.DECEASED) return false;
+        long currentCycle = nativeData.getSimulationCycle();
+        if (currentCycle < existing.lastObservedCycle()) return false;
+        long before = state.changes();
+        observeHunter(server, nativeData, state, countries, profile, currentCycle);
+        if (state.changes() == before) return false;
+        nativeData.setDirty();
+        return true;
+    }
+
     public static int advance(MinecraftServer server, HunterSocietySavedData nativeData, CivicState state,
                               long cycle, int budget) {
         requireThread(server);

@@ -8,9 +8,11 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.UUID;
 import net.minecraft.SharedConstants;
+import net.minecraft.commands.CommandSource;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -18,6 +20,7 @@ import net.minecraft.gametest.framework.GameTestInfo;
 import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -70,11 +73,24 @@ public final class LivingTimeGameTests {
         var previousOwner = server.getSingleplayerProfile();
         server.setSingleplayerProfile(player.player.getGameProfile());
         try {
-            var source = player.player.createCommandSourceStack();
+            var messages = new ArrayList<String>();
+            // Preserve the actual actor and permissions while retaining the
+            // original command feedback if a provider or save prerequisite fails.
+            var source = player.player.createCommandSourceStack().withSource(new CommandSource() {
+                @Override public void sendSystemMessage(Component message) {
+                    messages.add(message.getString()); player.player.sendSystemMessage(message);
+                }
+                @Override public boolean acceptsSuccess() { return player.player.acceptsSuccess(); }
+                @Override public boolean acceptsFailure() { return player.player.acceptsFailure(); }
+                @Override public boolean shouldInformAdmins() { return player.player.shouldInformAdmins(); }
+                @Override public boolean alwaysAccepts() { return player.player.alwaysAccepts(); }
+            });
             helper.assertTrue(server.getCommands().getDispatcher().execute("hunterclock durations 60 35 5 5", source) == 1,
                     "The actual owner timing command accepts the selected phase durations");
             helper.assertTrue(server.getCommands().getDispatcher().execute("hunterclock enable", source) == 1,
-                    "The actual owner enable command activates only this disposable test world");
+                    "The actual owner enable command activates only this disposable test world; feedback=" + messages
+                            + ", nativeGameTime=" + level.getGameTime() + ", nativeDayTime=" + level.getDayTime()
+                            + ", nativeRate=" + level.getDayTimePerTick() + ", nativeFraction=" + level.getDayTimeFraction());
         } catch (CommandSyntaxException failure) {
             throw new IllegalStateException("Native clock command registration or authorization failed", failure);
         } finally { server.setSingleplayerProfile(previousOwner); }

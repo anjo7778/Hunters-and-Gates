@@ -38,6 +38,18 @@ class EvolutionEvidenceTest(unittest.TestCase):
         path = self.report('<testsuite><testcase name="huntersgates:Holder.One"/><testcase name="other.two"/></testsuite>')
         self.assertEqual(2, evidence.verify_native(path, frozenset({"one", "two"})))
 
+    def test_missing_process_recovery_suite_cannot_pass_the_checkpoint(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for name in evidence.REQUIRED_UNIT - {"OfflineCalendarBatchProcessTest"}:
+                (directory / ("TEST-" + name + ".xml")).write_text(
+                    f'<testsuite><testcase classname="fixture.{name}" name="executed"/></testsuite>')
+            with self.assertRaisesRegex(ValueError, "OfflineCalendarBatchProcessTest"):
+                evidence.verify_unit(directory)
+            (directory / "TEST-OfflineCalendarBatchProcessTest.xml").write_text(
+                '<testsuite><testcase classname="fixture.OfflineCalendarBatchProcessTest" name="executed"/></testsuite>')
+            self.assertEqual(len(evidence.REQUIRED_UNIT), evidence.verify_unit(directory))
+
 
 if __name__ == "__main__":
     unittest.main()

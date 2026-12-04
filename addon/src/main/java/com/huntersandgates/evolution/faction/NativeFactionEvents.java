@@ -21,7 +21,7 @@ public final class NativeFactionEvents {
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void death(LivingDeathEvent event) {
-        if (ModList.get().isLoaded("hunter_society")) NativeFactionConflicts.observeDeath(event.getSource(), event.getEntity());
+        if (ModList.get().isLoaded("hunter_society")) NativeFactionConflicts.observeDeath(event);
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         if (ModList.get().isLoaded("hunter_society")) NativeFactionConflicts.tick(event.getServer());

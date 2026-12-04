@@ -76,6 +76,10 @@ def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : 
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+// A GameTestServer creates fresh PrimaryLevelData instead of reopening it.
+// Whole-world isolation keeps an old SavedData clock from being paired with
+// that newly reset primary clock. Real restart checks use dedicated launchers.
+def freshGameTestWorld = providers.gradleProperty('freshGameTestWorld').map { it.toBoolean() }.getOrElse(false)
 // Isolated optional-currency trial only. The active pack/dependency locks are unchanged.
 def currencyCandidate = providers.gradleProperty('currencyCandidate').map { it.toBoolean() }.getOrElse(false)
 def currencyFile = file('.runtime-libs/lightmanscurrency-1.21-2.3.0.6.jar')
@@ -487,6 +491,21 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     doLast {
         def directory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
         directory.mkdirs()
+        if (freshGameTestWorld) {
+            def world = new File(directory, 'world').toPath()
+            def retained = new File(directory, 'retained-worlds').toPath()
+            if (java.nio.file.Files.isSymbolicLink(directory.toPath()) || java.nio.file.Files.isSymbolicLink(world)
+                    || java.nio.file.Files.isSymbolicLink(retained))
+                throw new GradleException('Disposable GameTest world isolation refuses linked directories.')
+            if (java.nio.file.Files.exists(world, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                if (!java.nio.file.Files.isDirectory(world, java.nio.file.LinkOption.NOFOLLOW_LINKS))
+                    throw new GradleException('Disposable GameTest world must be a directory.')
+                java.nio.file.Files.createDirectories(retained)
+                def previous = retained.resolve('world-' + java.util.UUID.randomUUID().toString())
+                java.nio.file.Files.move(world, previous)
+                logger.lifecycle("Retained the previous disposable GameTest world at ${previous}")
+            }
+        }
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
         new File(directory, 'family-evidence.json').delete()

@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "status": "fail",
+  "release_acceptance": false,
+  "source_head": "05738461fe233bff07ff08f79282ada89981d8f3",
+  "checked_out_merge_commit": "280e6a6cf4e02ccf4e4781347c8f43ba9a8efaf6",
+  "identical_source_tree": "2c7114b90d50d95f7f1989ba6b6da3aa133cb1d9",
+  "run": 47067459752,
+  "artifacts": [
+    {
+      "name": "coastal-ferry",
+      "artifact": 15700448734,
+      "artifact_sha256": "4cfd158a2567f0f5a4093d87abbac3734d77691a44b3a9509cadba9cd79eb088",
+      "artifact_bytes": 47310,
+      "job": 144118015659,
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47067459752/job/144118015659",
+      "status": "failed",
+      "current_step": "explore only coastal_ferry endpoint footprints",
+      "error": "Disposable city fixture watchdog: step deadline exceeded"
+    },
+    {
+      "name": "modern-order-29",
+      "artifact": 15700722796,
+      "artifact_sha256": "dd4150a56c061212f525079e62205541714d75fa997bd9437456e8ada41f8b4c",
+      "artifact_bytes": 182045,
+      "job": 144118015127,
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47067459752/job/144118015127",
+      "status": "failed",
+      "current_step": "finish actual modern construction order evidence",
+      "error": "Disposable city fixture watchdog: step deadline exceeded"
+    }
+  ],
+  "findings": {
+    "coastal_ferry": "Existing 240-second endpoint-exploration watchdog. One native FULL request activates production city dependency closure (81 FEATURES writers / 625 CARVERS chunks in retained log). Active FEATURES work continued 15 seconds before the terminal POI read join; one snapshot does not prove a 240-second POI deadlock. No earlier ferry heap/executor failure found.",
+    "modern_order_29": "Forward succeeded; reverse completed 238 requests/scans, released its fixture tickets and immediately entered the full native save. It reported actual Java heap OOM during chunk saving, then the existing 240-second finish-order watchdog. This failure is distinct from ferry; no timeout increase is applied.",
+    "ferry_candidate": "One exact asynchronous native FULL endpoint request with a fixture-owned ticket preserves native ticks, original closure, endpoint set/order/budget and deadlines. Candidate still requires complete hosted rerun.",
+    "order_candidate": "Staged finish inside the same 240-second step lets native ticks process released fixture targets before the same native full save. Exact target partition uses actual unload events/non-loading absence or observed original native ticket ownership. Native owners are never changed. Complete hosted forward/reverse replay remains pending."
+  },
+  "files": {
+    "coastal-ferry/diagnostic-latest.log.txt.gz": {
+      "bytes": 24600,
+      "sha256": "fcdc9175128f22e5928300476958f3ab4027b354bb8c2b7122a00b8ab4096387"
+    },
+    "coastal-ferry/diagnostic-watchdog-modern-smoke.txt": {
+      "bytes": 26762,
+      "sha256": "7fbc05329372e43974a032665e62f083daa454f9aa66c5bf0f1daa9928929fd8"
+    },
+    "coastal-ferry/result.json": {
+      "bytes": 24168,
+      "sha256": "e985f537edd3dedd80813ca2093ada19d97f442be2a083ff70f8c23f0df5b8d2"
+    },
+    "coastal-ferry-artifact.zip.gz": {
+      "bytes": 47018,
+      "sha256": "4f07f1e6e54abec7e85f84a2618a8aece1ea6e14fc8264a128b0bf21d29d9802"
+    },
+    "modern-order-29/diagnostic-latest.log.txt.gz": {
+      "bytes": 16259,
+      "sha256": "fbcfb3f193645f927a0df14288ac0d19b8306f1581a7df75fa1e189d4e3b3153"
+    },
+    "modern-order-29/diagnostic-watchdog-modern-smoke.txt": {
+      "bytes": 18284,
+      "sha256": "290fc35c14c0819ce5eae107e3cf58eab638d96616d2c470ab5cb8032a4775b6"
+    },
+    "modern-order-29/result.json": {
+      "bytes": 491586,
+      "sha256": "88be7df63fea06adf94aed06761a5b2660291ed5ea978209f1d4c06c8b057fe5"
+    },
+    "modern-order-29-artifact.zip.gz": {
+      "bytes": 180873,
+      "sha256": "69544239070049aa22fe769b8b6265ef6a5cc502dab8912804be812f7be0faf8"
+    },
+    "phase6-optional-absence-compile-v17.log.gz": {
+      "bytes": 1181,
+      "sha256": "12071423d2040eab928e33da8beb60b2bc12584c3aee518cb6af0afee8782c30",
+      "original_bytes": 2713,
+      "original_sha256": "22e7327dd24d3a56d983f95ffc6c41994b1d4ccb1bd75d31f12d2a35824293db"
+    }
+  },
+  "candidate_source_sha256": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/ModernGenerationOrderProbe.java": "80455829701a993e6e78d637d5ba86fe56c75e173bd250e7677c1f33adb590db",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "50d617cf0a71a168f87752684a2da30d3882e53f6e6a2f866164dec020af6e91",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "8ee30f95ee5bd12b83e257bc6b2300b083b7dfb901aef6948406ff961df597e6",
+    "tools/compare_modern_generation_order.py": "d0315ba7483e4ca894f0b38f1438c45882e6a18daaecb3a9442eaf52eca21274",
+    "tests/test_modern_generation_order.py": "874e64949a2556bc89cf8c6e88501594f5f80bc31a6715f0b0a56c2ba325b67d"
+  },
+  "candidate_source_note": "Candidate hashes describe later repairs, not the failed hosted source or a passing runtime. They do not replace original artifact hashes.",
+  "candidate_python_controls": {
+    "module": "test_modern_generation_order",
+    "tests": 5,
+    "failures": 0,
+    "scope": "strict evidence/ownership controls; no runtime proof"
+  },
+  "candidate_compile": {
+    "status": "pass",
+    "scope": "v17 canonical main + optional-Society-absence GameTest + client compilation and 76-holder isolation; no rendered replay",
+    "log": "phase6-optional-absence-compile-v17.log.gz"
+  },
+  "later_replay": {
+    "source_head": "d2f3155f9788fe245b84a0679cbe8a2825f9f8dd",
+    "receipt": "docs/evidence/phase6-hosted-d2f3155f/receipt.json",
+    "seed_29_original_comparator": "pass before staged-save candidate;238chunks,23396352blocks per world,zero differences",
+    "ferry_runtime": "completed before asynchronous endpoint candidate;strict verifier rejects unrelated AIR calibration receipt",
+    "qualification": "Earlier OOM and endpoint stalls are workload-sensitive; neither source candidate has a complete hosted acceptance yet."
+  },
+  "candidate_source_scope": "Hashes below retain the v17 compiled candidate before the later AIR-calibration profile correction; that correction has separate current hashes in phase6-hosted-d2f3155f/receipt.json",
+  "candidate_ownership_revision": {
+    "scope": "UNKNOWN tickets cannot prove independent ownership and their current coverage blocks reuse of an earlier unload witness while a native request remains unresolved. Later actual native load invalidates that target unload witness. Observe only; leave all native tickets untouched.",
+    "source_sha256": {
+      "addon/src/clientTest/java/com/huntersandgates/test/client/ModernGenerationOrderProbe.java": "8e96feb7f4b8a5751590373154ecce9f373c38b0f614715bec60a0a3c017662e",
+      "tools/compare_modern_generation_order.py": "3e9f64cb12fd9b81114f8bc643dff4452201de000bb24c3aafb4b663a9d607a5",
+      "tests/test_modern_generation_order.py": "e5b1114806f1778d660516d938da91ca50cfee5af6b1c60e1eee619dcb0b83f0"
+    },
+    "python_tests": 6,
+    "python_failures": 0,
+    "java_validation": "Pending next root compilation after v18; original v17 compilation receipt predates this one-line correction",
+    "runtime_acceptance": false,
+    "source_review": "Independent pinned-native review found two evidence gaps; both are addressed. The getter, original tick/unload order, Chebyshev propagation and UUID omission were also reviewed."
+  }
+}

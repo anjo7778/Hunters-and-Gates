@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-modern-journeys-0ecd167e",
+  "source_commit": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "original_whole_gate_status": "FAILED",
+  "self_entry_excluded": true,
+  "files": [
+    {
+      "path": "source-binding.json",
+      "kind": "derived",
+      "bytes": 3041,
+      "sha256": "8fd5278555358f544dd34c267a7bd36e194d135de7b7668174aafbd195b72a4c",
+      "git_blob": "c8d4a452fc635a16d44a5493b92a43759525abdf"
+    },
+    {
+      "path": "github-job-and-commit.json",
+      "kind": "derived",
+      "bytes": 7974,
+      "sha256": "11c475a0685471e8fddb173f9fa204e4c176bafda35678d4f0498132b72e0b4d",
+      "git_blob": "9312fc34085317e8163c4173c80ddc3ffa6c4535"
+    },
+    {
+      "path": "archive-members.json",
+      "kind": "complete_original_archive_member_manifest",
+      "bytes": 13793,
+      "sha256": "fff577edbdb8001022b76d11cb1f16e0218e791fe9329ef5def1921e99c7c4bf",
+      "git_blob": "9234e7bf590d5e45cea4fe384d7397df21b76d81"
+    },
+    {
+      "path": "originals/result.json.gz",
+      "kind": "original_zip_member_lossless_gzip",
+      "bytes": 119063,
+      "sha256": "3b297b467892b438e37e0eca3cddc75f92c85165e017c3f9295e21bd30cf385d",
+      "git_blob": "ae85119a4b322423a6dc49fc6539993c205a10f2",
+      "uncompressed": {
+        "bytes": 1599450,
+        "sha256": "57582ad0ed3822bce511afac56033a0ceef17e950b5ac1d25958c03d152bb428",
+        "git_blob": "dea13582094e17503b2d7dab2a24acddf6e08360"
+      },
+      "compression": "deterministic gzip, mtime0, exact decompression verified",
+      "original_archive_member": "result.json"
+    },
+    {
+      "path": "originals/diagnostic-latest.log.txt.gz",
+      "kind": "original_zip_member_lossless_gzip",
+      "bytes": 22379,
+      "sha256": "38625b6c27fb438f669ab5439e0c3fb517ef99e8bedc33228e2b57e18c57fe23",
+      "git_blob": "6f311ca87519454e5cc7dbb7a6c837c15c40a9ed",
+      "uncompressed": {
+        "bytes": 261874,
+        "sha256": "a32d60399e241489051066ed0eda072565e9ca3d3b169cb2ac82ce9cdfd23248",
+        "git_blob": "08fafee53b8727bb5cc6018ffad8edc6c7495e86"
+      },
+      "compression": "deterministic gzip, mtime0, exact decompression verified",
+      "original_archive_member": "diagnostic-latest.log.txt"
+    },
+    {
+      "path": "originals/hosted-job.original.log.txt.gz",
+      "kind": "decoded_original_hosted_job_log_lossless_gzip",
+      "bytes": 326444,
+      "sha256": "63727e502dc58ffbc272169506bc30fcf06124e82b262ba507a5a4d5dc0c77d0",
+      "git_blob": "3a8b7b32273548b90134a1bd88afe40ea9460b2f",
+      "uncompressed": {
+        "bytes": 3724206,
+        "sha256": "dccd66c949569084ad09487717aaf859e38815a4d4dec86e60bdb180ee1e6d2e",
+        "git_blob": "a4f05613fdf01f511baad492925381907612bd09"
+      },
+      "compression": "deterministic gzip, mtime0, exact decompression verified",
+      "source_endpoint": "GitHub workflow-job decoded logs, job144627804838; this file is not a ZIP member"
+    },
+    {
+      "path": "originals/strict-failure.original-excerpt.txt",
+      "kind": "exact_original_hosted_log_lines",
+      "bytes": 1588,
+      "sha256": "924154ed461365af5075e00505c7267b75241d18c4f92f7728e2cefa289afbbf",
+      "git_blob": "fd4e2a2cfe0a06e8f4d6196c0825eb65ac2e2b1b",
+      "first_line_1based": 8721,
+      "last_line_1based": 8734,
+      "original_log_sha256": "dccd66c949569084ad09487717aaf859e38815a4d4dec86e60bdb180ee1e6d2e"
+    },
+    {
+      "path": "originals/passenger_flight_leg1_arrival.png",
+      "kind": "original_zip_member",
+      "bytes": 173489,
+      "sha256": "2885422b89b6b546f811e6f4e5f2c4d5143cca8814c4a93b9c0b6eb21cb79a4d",
+      "git_blob": "1ffc90e7ceaa631df6d82ced46c56b0cd408f17d",
+      "original_archive_member": "passenger_flight_leg1_arrival.png"
+    },
+    {
+      "path": "originals/private_charter_ticket.png",
+      "kind": "original_zip_member",
+      "bytes": 104038,
+      "sha256": "6a62ea205727d451ff65fcb3a368730b79323d7ee7f85fb322436c1a2f3e9513",
+      "git_blob": "6ed07353e62cb1416da76e274903ec62b88a2413",
+      "original_archive_member": "private_charter_ticket.png"
+    },
+    {
+      "path": "originals/private_charter_leg1_arrival.png",
+      "kind": "original_zip_member",
+      "bytes": 164370,
+      "sha256": "c63ba6085cf3b5fd9ff7164edd738a944b5a7f992ee6217b60697c63a3053f59",
+      "git_blob": "9378213e8513319829a5377d2645a764ce7f3414",
+      "original_archive_member": "private_charter_leg1_arrival.png"
+    },
+    {
+      "path": "originals/private_plane_airborne.png",
+      "kind": "original_zip_member",
+      "bytes": 185375,
+      "sha256": "68d67b19bfa32e85226a1c3f195af0bcfde1600ad73667aea416798ec9bd588c",
+      "git_blob": "249a9c0c24a35f757c16d6d33db1c85b9ddd706e",
+      "original_archive_member": "private_plane_airborne.png"
+    },
+    {
+      "path": "originals/private_helicopter_airborne.png",
+      "kind": "original_zip_member",
+      "bytes": 648635,
+      "sha256": "66d5e6197510779047e8f2b87acc413fecd07395450cd9d5310d9828e8d0d35d",
+      "git_blob": "c9b450309a45d510cead6987c77f672bcef727a7",
+      "original_archive_member": "private_helicopter_airborne.png"
+    },
+    {
+      "path": "originals/reopened_private_helicopter.png",
+      "kind": "original_zip_member",
+      "bytes": 608258,
+      "sha256": "9379dbff9dbe50f5c026aaf85154df1f34f7231cd2c2f975c768736a377ca14d",
+      "git_blob": "ddd2c0c0c9425c4271fd12934f30a386cab63f9d",
+      "original_archive_member": "reopened_private_helicopter.png"
+    },
+    {
+      "path": "originals/reopened_property.png",
+      "kind": "original_zip_member",
+      "bytes": 115117,
+      "sha256": "2e5f937fc09671ee2b3cbebbbe46502cbcc31955b54155f5ad3e2c0b73c10906",
+      "git_blob": "a3e7f82e1a0545b274520aad441f6ec553b5b01b",
+      "original_archive_member": "reopened_property.png"
+    },
+    {
+      "path": "originals/private_hangar_plane.png",
+      "kind": "original_zip_member",
+      "bytes": 757144,
+      "sha256": "e983c0590cae45191c44913de1d65e9b0b83134d7714f8254927ba519c91a46b",
+      "git_blob": "eb5067042b20e6523032cd990edb32faf6df9a8a",
+      "original_archive_member": "private_hangar_plane.png"
+    },
+    {
+      "path": "local-verifier-result.json",
+      "kind": "independent_local_review",
+      "bytes": 627,
+      "sha256": "aee602e75761f8fd7f874589ade13a10a4525ac27945c67ba9ef1f67e22ab959",
+      "git_blob": "7eb8f76708e50fce68b897bf42225f37469dd504"
+    },
+    {
+      "path": "local-verifier.stderr.txt",
+      "kind": "independent_local_review",
+      "bytes": 1062,
+      "sha256": "5e0e6448b0a00c5b61909551b5099b984ff691e6a621c8dffbc46f1652a03103",
+      "git_blob": "2f24b35a9a4ffac51f4bbeff09f62298493402f8"
+    },
+    {
+      "path": "local-verifier.stdout.txt",
+      "kind": "independent_local_review",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "private-component-review.json",
+      "kind": "independent_local_review",
+      "bytes": 667,
+      "sha256": "72b77450c4aba0d2254af4ae1dfbe8222327faa2fa28591e9d6768acd631bb27",
+      "git_blob": "8f9407b249b0abb5c765d9b3f53f84de4668acb6"
+    },
+    {
+      "path": "fleet-comparison.json",
+      "kind": "independent_local_review",
+      "bytes": 9668,
+      "sha256": "93ef248badd4c4ab3665b56b0478812de4f894bc4ca15b8594466e3a67ffd960",
+      "git_blob": "2e2dc5b017a8741fc25993c2fc362aab40097b4c"
+    },
+    {
+      "path": "air-identity-observations.derived.json.gz",
+      "kind": "derived_original_value_selection_lossless_gzip",
+      "bytes": 30191,
+      "sha256": "7c15e961b8615dcadf1665790ed465a9770974ab50f53db06fb8e68801ea34c2",
+      "git_blob": "b9ec1c31d002f096cb4ed9d69806f50c7c9795f8",
+      "uncompressed": {
+        "bytes": 548563,
+        "sha256": "97a398e78e19a6da3b4aca2401a089a82629dc2b132cfb2a3584144ce2423b13",
+        "git_blob": "b9009ff5a82a40c3062f188be9a328cd81083aad"
+      },
+      "compression": "deterministic gzip, mtime0, exact decompression verified"
+    },
+    {
+      "path": "arrival-identity-review.json",
+      "kind": "derived",
+      "bytes": 5611,
+      "sha256": "4f95434de52cfca888b1320e11ba3bea2691cc9f5c2d540db7bf21cd3e02e547",
+      "git_blob": "4661a0ea86ab1d82ffefd4bea673d1f6eec4a58d"
+    },
+    {
+      "path": "independent-validation.json",
+      "kind": "derived",
+      "bytes": 3133,
+      "sha256": "bd776133a49f70e771964e1c43f9fce7c6bfd89f84380c62fcd0709d652e1c2a",
+      "git_blob": "6ddb5077f022d76c998a0c95841f614dfaaf0d15"
+    },
+    {
+      "path": "README.md",
+      "kind": "derived",
+      "bytes": 4087,
+      "sha256": "931c843189612e7e25f6f754bcce232149fb847503e11e6e24d1054949380edb",
+      "git_blob": "1788100de953218ddde137105cba10989d9e6f72"
+    }
+  ]
+}

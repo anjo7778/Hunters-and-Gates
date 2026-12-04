@@ -97,6 +97,20 @@ class WorkshopPreflightTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             summarize(disassembly, ("absent",))
 
+    def test_callback_metadata_records_native_capability_writes(self):
+        disassembly = """public final class Example {
+  private static void update();
+    Code:
+       0: iconst_0
+       1: putfield      #7 // Field NativeState.dungeoning:Z
+       4: return
+}
+"""
+        self.assertEqual(summarize(disassembly, ("update",))["update"], [
+            {"offset": 1, "opcode": "putfield", "reference": "NativeState.dungeoning:Z"},
+            {"offset": 4, "opcode": "return"},
+        ])
+
 
 if __name__ == "__main__":
     unittest.main()

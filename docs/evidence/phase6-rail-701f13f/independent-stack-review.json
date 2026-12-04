@@ -1,0 +1,82 @@
+{
+  "kind": "independent_701_chunk_wait_ownership_review_v1",
+  "source_commit": "701f13fb844b7a0dc68930edaa070f261a8297e0",
+  "source_tree": "c979d5046906bf0e6d18a876ca99db4f510d5b5e",
+  "scope": "Exact original sample review and pinned native ownership tracing; no performance diagnosis or full-journey pass.",
+  "raw_sample_file": {
+    "bytes": 244947,
+    "sha256": "85f97481baa520c4809cf251e619724557f6c462f3da61ef0464874d95fa9db9"
+  },
+  "independent_verification": {
+    "parsed_complete_records": 32,
+    "every_exact_server_frame_list_matches_derived_index": true,
+    "active_unchanged_capture_boundaries": 32,
+    "all_thread_frame_file_caps_observed": true,
+    "sampled_server_ancestry_counts": {
+      "move_packet_FULL_wait": 31,
+      "native_presence_spawn_FULL_wait": 1
+    },
+    "selected_runnable_worker_records": [
+      {
+        "sample": 17,
+        "thread": "Worker-Main-5",
+        "frames": [
+          "jdk.internal.misc.Unsafe.unpark:-2",
+          "java.util.concurrent.locks.LockSupport.unpark:181",
+          "java.util.concurrent.ForkJoinPool.signalWork:1717",
+          "java.util.concurrent.ForkJoinPool$WorkQueue.push:1156",
+          "java.util.concurrent.ForkJoinPool.poolSubmit:2370",
+          "java.util.concurrent.ForkJoinPool.execute:2847",
+          "net.minecraft.util.thread.ProcessorMailbox.registerForExecution:131",
+          "net.minecraft.util.thread.ProcessorMailbox.run:105",
+          "java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec:1423",
+          "java.util.concurrent.ForkJoinTask.doExec:387",
+          "java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec:1312",
+          "java.util.concurrent.ForkJoinPool.scan:1843",
+          "java.util.concurrent.ForkJoinPool.runWorker:1808",
+          "java.util.concurrent.ForkJoinWorkerThread.run:188"
+        ]
+      }
+    ]
+  },
+  "source_trace": [
+    "ServerChunkCache.getChunk awaits the native requested status future through its own MainThreadExecutor.managedBlock. The recorded Level.getChunk and Entity.setPosRaw path requests FULL.",
+    "Each managedBlock iteration invokes that executor pollTask. runDistanceManagerUpdates runs distance updates, promotes holders and unconditionally dispatches pending generation tasks; when no distance update reports progress, pollTask attempts light scheduling and the chunk-main runnable queue.",
+    "ChunkMap binds its main sorter handle to the same chunk mainThreadExecutor. Worldgen and light ProcessorMailboxes use the background executor. All three handles use getProcessor(..., false), and their sorter capacity is Integer.MAX_VALUE; these queues do not add finite acquired-slot throttling.",
+    "ChunkGenerationTask yields its actual outstanding native status future and schedules a new worldgen task through its completion callback. The first-party feature coordinators likewise queue continuations on the supplied chunk-main executor.",
+    "ThreadedLevelLightEngine.initializeLight and lightChunk complete in native POST_UPDATE callbacks after runLightUpdates. tryScheduleUpdate schedules the light mailbox when pending tasks or native light work exist, even below its 1000-entry batch size.",
+    "The native FULL conversion future is submitted through ChunkMap.mainThreadMailbox. That handle delegates to the exact chunk-main executor pumped by the wait, including its native currentlyLoading safeguards.",
+    "ModernFeatureLighting only supplies an immutable uninitialized native light-read view within an active FEATURES scope. It does not own or replace the real INITIALIZE_LIGHT, LIGHT or FULL queues."
+  ],
+  "conclusion": "The samples locate repeated native FULL consumer waits. The reviewed ownership chain contains the ordinary progress pumps; no absent tick-only dispatch hook is established. The pending holder/status/future or active worker cost is not present in these original records.",
+  "observer_limit": {
+    "confirmed_development_name_blind_spot": "Pinned SharedConstants enables dev task naming outside production; ProcessorMailbox.pollTask uses Util.wrapThreadWithTaskName. ChunkMap supplies worldgen/light and the sorter names sorter; noise generation uses init_biomes/wgen_fill_noise. The original numbered-worker regex omits these active names.",
+    "effect": "Idle selected worker frames cannot establish that all generation or IO workers are idle. Source-supported alias correction is observational only.",
+    "other_limits": [
+      "Stack samples are sparse and bounded; they are not continuous profiling or percentages of total flight runtime.",
+      "Heartbeat constancy at capture boundaries does not prove one exact Java frame or awaited coordinate persisted throughout the entire older gap.",
+      "Original immutable position context is aged and not the local arguments of the blocked getChunk call.",
+      "No source fix, timing change, native replay or remote ref movement was performed by this reviewer."
+    ]
+  },
+  "additional_source_binding": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFeatureLighting.java",
+      "bytes": 11488,
+      "sha256": "eaaf7e1654aff373613debffb8110dbe1fdf36e0ca879455373950f832714a73",
+      "git_blob": "2694f55c8a28221051ad6fef24feb5c86934b9db"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/mixin/ModernFeatureLightingMixin.java",
+      "bytes": 879,
+      "sha256": "0e1e6492bf4e23c2cf76608b8bb4f4fa9bd46fb3272eca068c4da49d0dbb11bb",
+      "git_blob": "2fd149caed130cf5b822ab2a488275593a5f3116"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/mixin/ModernWorldgenMixin.java",
+      "bytes": 5039,
+      "sha256": "09cf0724a1b7967d9d230838026dbe1356cdb366c91fc32764eae40e5e6a9665",
+      "git_blob": "2c2c6046ba10a6b0119dcca20234cc71053ab66d"
+    }
+  ]
+}

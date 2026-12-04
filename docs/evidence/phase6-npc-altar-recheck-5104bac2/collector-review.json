@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "scope": "Synthetic execution of unchanged collectors; no native/JVM acceptance",
+  "controls_passed": 9,
+  "controls_expected": 9,
+  "snapshot_longest_line_characters": 53,
+  "collector_bounds_unchanged": {
+    "tail_bytes": 2097152,
+    "line_characters": 1024
+  },
+  "retention_limit": "All multiline JSON survives when inside the existing tail. Deliberately earlier data outside that tail is omitted. Failure counters remain in the terminal status; no global retention beyond the existing bound is claimed.",
+  "controls": [
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "build-and-test",
+      "workflow_sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+      "case": "multiline_failure",
+      "status": "pass",
+      "marker_retained": true,
+      "observed_log_bounds": {
+        "status": "scrubbed_diagnostic",
+        "original_bytes": 2892,
+        "retained_tail_bytes": 2892,
+        "scrubbed_bytes": 1784,
+        "omitted_overlong_lines": 1
+      }
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "build-and-test",
+      "workflow_sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+      "case": "marker_inside_2MiB_tail",
+      "status": "pass",
+      "marker_retained": true,
+      "observed_log_bounds": {
+        "status": "scrubbed_diagnostic",
+        "original_bytes": 2701886,
+        "retained_tail_bytes": 2097152,
+        "scrubbed_bytes": 2097002,
+        "omitted_overlong_lines": 0
+      }
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "job": "build-and-test",
+      "workflow_sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+      "case": "marker_outside_2MiB_tail",
+      "status": "pass",
+      "marker_retained": false,
+      "observed_log_bounds": {
+        "status": "scrubbed_diagnostic",
+        "original_bytes": 2701866,
+        "retained_tail_bytes": 2097152,
+        "scrubbed_bytes": 2097152,
+        "omitted_overlong_lines": 0
+      }
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "exact-workshop-preflight",
+      "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+      "case": "multiline_failure",
+      "status": "pass",
+      "marker_retained": true,
+      "observed_log_bounds": {
+        "status": "scrubbed_diagnostic",
+        "original_bytes": 2892,
+        "retained_tail_bytes": 2892,
+        "scrubbed_bytes": 1784,
+        "omitted_overlong_lines": 1
+      }
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "exact-workshop-preflight",
+      "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+      "case": "marker_inside_2MiB_tail",
+      "status": "pass",
+      "marker_retained": true,
+      "observed_log_bounds": {
+        "status": "scrubbed_diagnostic",
+        "original_bytes": 2701886,
+        "retained_tail_bytes": 2097152,
+        "scrubbed_bytes": 2097002,
+        "omitted_overlong_lines": 0
+      }
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "exact-workshop-preflight",
+      "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+      "case": "marker_outside_2MiB_tail",
+      "status": "pass",
+      "marker_retained": false,
+      "observed_log_bounds": {
+        "status": "scrubbed_diagnostic",
+        "original_bytes": 2701866,
+        "retained_tail_bytes": 2097152,
+        "scrubbed_bytes": 2097152,
+        "omitted_overlong_lines": 0
+      }
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "windows-workshop-qualification",
+      "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+      "case": "multiline_failure",
+      "status": "pass",
+      "marker_retained": true,
+      "observed_log_bounds": {
+        "status": "scrubbed_diagnostic",
+        "original_bytes": 2892,
+        "retained_tail_bytes": 2892,
+        "scrubbed_bytes": 1784,
+        "omitted_overlong_lines": 1
+      }
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "windows-workshop-qualification",
+      "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+      "case": "marker_inside_2MiB_tail",
+      "status": "pass",
+      "marker_retained": true,
+      "observed_log_bounds": {
+        "status": "scrubbed_diagnostic",
+        "original_bytes": 2701886,
+        "retained_tail_bytes": 2097152,
+        "scrubbed_bytes": 2097002,
+        "omitted_overlong_lines": 0
+      }
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "job": "windows-workshop-qualification",
+      "workflow_sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "collector_body_sha256": "d0ba3e3fcdad99bfcd7a9d2dcd0e252f8d820598019315b8f43ecb362ab07e44",
+      "case": "marker_outside_2MiB_tail",
+      "status": "pass",
+      "marker_retained": false,
+      "observed_log_bounds": {
+        "status": "scrubbed_diagnostic",
+        "original_bytes": 2701866,
+        "retained_tail_bytes": 2097152,
+        "scrubbed_bytes": 2097152,
+        "omitted_overlong_lines": 0
+      }
+    }
+  ]
+}

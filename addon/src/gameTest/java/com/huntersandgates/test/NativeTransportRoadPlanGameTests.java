@@ -2,6 +2,7 @@ package com.huntersandgates.test;
 
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.transport.RoadNetworkPlan;

@@ -26,16 +26,16 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Test physical roads, native engines, aircraft, ownership and civilian integration
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true test runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
       - name: Reject stale transport test holders when switching to the city-only runtime
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true verifyGameTestRuntimeIsolation
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation
       - name: Verify optional Society absence with city and transport engines installed
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
       - name: Restore the full test profile without inheriting absence-run outputs
         working-directory: addon
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true verifyGameTestRuntimeIsolation
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation
       - name: Preserve exact-source native acceptance records
         if: always()
         run: |
@@ -54,8 +54,61 @@ jobs:
           import json
           import os
           import shutil
+          import json
+          def retain_weapon_funds(source, destination):
+              limits = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
+                        "retained_bytes": 256 * 1024, "retained_lines": 64}
+              report = {"source": str(source), "source_present": source.is_file(),
+                        "limits": limits, "source_bytes": 0, "scanned_bytes": 0,
+                        "matched_lines": 0, "retained_lines": 0, "retained_bytes": 0,
+                        "oversized_matches_dropped": 0, "capacity_matches_dropped": 0,
+                        "partial_line_dropped": False, "scan_limit_reached": False}
+              if not source.is_file():
+                  return report
+              report["source_bytes"] = source.stat().st_size
+              retained = []
+              with source.open("rb") as stream:
+                  while report["scanned_bytes"] < min(report["source_bytes"], limits["scan_bytes"]):
+                      size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                      line = stream.readline(size)
+                      if not line:
+                          break
+                      report["scanned_bytes"] += len(line)
+                      matched = b"HG_NATIVE_WEAPON_FUNDS " in line or b"HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE " in line
+                      oversized = len(line) > limits["line_bytes"]
+                      complete = line.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+                      while not complete and report["scanned_bytes"] < limits["scan_bytes"]:
+                          size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                          rest = stream.readline(size)
+                          if not rest:
+                              complete = True
+                              break
+                          oversized = True
+                          report["scanned_bytes"] += len(rest)
+                          complete = rest.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+                      if not complete:
+                          report["partial_line_dropped"] = True
+                          break
+                      if not matched:
+                          continue
+                      report["matched_lines"] += 1
+                      if oversized:
+                          report["oversized_matches_dropped"] += 1
+                      elif (report["retained_lines"] >= limits["retained_lines"]
+                            or report["retained_bytes"] + len(line) > limits["retained_bytes"]):
+                          report["capacity_matches_dropped"] += 1
+                      else:
+                          retained.append(line)
+                          report["retained_lines"] += 1
+                          report["retained_bytes"] += len(line)
+              report["scan_limit_reached"] = report["scanned_bytes"] < report["source_bytes"]
+              if retained:
+                  destination.write_bytes(b"".join(retained))
+              return report
+
           destination = Path('addon/build/modern-native-evidence')
           logs = []
+          funds_retention = {}
           for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):
               for name in ('terrain-cost.json', 'coarse-survey-cost.json'):
                   source = Path('addon/build') / folder / 'road-evidence' / name
@@ -75,9 +128,16 @@ jobs:
                   logs.append({'profile': profile, 'source': source.as_posix(), 'archive': archive.name,
                                'original_bytes': size, 'original_sha256': digest.hexdigest(),
                                'compressed_bytes': archive.stat().st_size})
+              funds_retention[profile] = retain_weapon_funds(
+                  Path('addon/build') / folder / 'logs/latest.log',
+                  destination / (profile + '-weapon-funds-observations.log'))
           (destination / 'server-logs.json').write_text(json.dumps({
               'schema': 1, 'source_commit': os.environ['GITHUB_SHA'], 'logs': logs,
           }, indent=2) + '\n')
+          (destination / 'weapon-funds-retention.json').write_text(json.dumps({
+              'kind': 'bounded_native_weapon_funds_log_retention_v1',
+              'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
+              'profiles': funds_retention}, indent=2) + '\n')
           PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
@@ -110,7 +170,7 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Exercise actual modern creation, paid journeys and same-world save/reopen
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 123m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke
+        run: timeout --signal=TERM --kill-after=30s 123m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
       - name: Independently verify original frames, every paid leg and native reload evidence
         run: python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
       - name: Collect bounded scrubbed client diagnostics
@@ -149,7 +209,7 @@ jobs:
       # here. The client must independently generate and operate it.
       - name: Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3 -PmodernFerrySmoke=true -PnativeClockPauseProbe=true runModernClientSmoke
+        run: timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3 -PmodernFerrySmoke=true -PnativeClockPauseProbe=true :runModernClientSmoke
       - name: Require actual paid ferry motion, native pause continuity, original frames and same-world reload
         run: python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source "$GITHUB_SHA" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause
       - name: Collect bounded scrubbed client diagnostics
@@ -190,10 +250,10 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       - name: Generate the forward manifest in a fresh normal-noise modern world
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} runModernOrderForward
+        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} :runModernOrderForward
       - name: Generate the opposite order in a separate fresh process and world
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} runModernOrderReverse
+        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} :runModernOrderReverse
       - name: Compare all actual block IDs and independent physical plan identities
         run: python tools/compare_modern_generation_order.py --expected-source "$GITHUB_SHA" --expected-seed ${{ matrix.seed }} --output addon/build/modern-order-${{ matrix.seed }}-comparison.json
       - name: Collect bounded scrubbed generation diagnostics

@@ -1,0 +1,83 @@
+{
+  "kind": "compact_scoped_public_service_evidence_manifest",
+  "prefix": "docs/evidence/phase6-public-service-88275d79",
+  "source_commit": "88275d79c8d4fda3ed1c30e97b1f2c65145c74ea",
+  "source_tree": "0f71461397f8e43bf4df82dd0ecf21e17a2deb19",
+  "run_id": 47201007243,
+  "artifact_id": 15772418938,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4219,
+      "sha256": "c87297eb9e165b637c44dd5458e463d4741da5469f0719c513a7be4cc510ef84",
+      "git_blob": "c73232b367dab3449cdf2b211dd6788ce59ea568"
+    },
+    {
+      "path": "artifact-members.json",
+      "bytes": 53943,
+      "sha256": "a6bab9828696d0096ea7db6a2d6dc527d976089ae65b2160bc3119a4274b0ed2",
+      "git_blob": "c37d365bba0ca6fdb29ee2c000d52447b276b429"
+    },
+    {
+      "path": "execution-binding.json",
+      "bytes": 6516,
+      "sha256": "e6e6b0bfadea64904e50a217cdc03ee01deacbe317fde38b16f215cd988814f5",
+      "git_blob": "298e23147c2ae8ca37e1c56a955bc4e1488db676"
+    },
+    {
+      "path": "hosted-job.original-decoded.log.txt.gz",
+      "bytes": 26452,
+      "sha256": "c8e7925f8e1bbdc67bdd5f4a9fbdd87752960a0a344564a9d9838738ccce8336",
+      "git_blob": "c9765d21d946761c2b7eeac5548b7ee6b6ff951e"
+    },
+    {
+      "path": "independent-verification.json",
+      "bytes": 5984,
+      "sha256": "046e911e1624c292ca73eb5bb31d77e7390fb8c27be0c1ad5fe388042f56b5d5",
+      "git_blob": "0e0fcc3c6a3c67498b87f59bcf744b3c213dfd4b"
+    },
+    {
+      "path": "native.xml",
+      "bytes": 416,
+      "sha256": "9644d332cb5e2ca9de7081e3260012c62d2ae17ec55ecbfd3abe15a29a1857f4",
+      "git_blob": "79f92655f0111a2f2082669dbaa627d850f9f72c"
+    },
+    {
+      "path": "original-artifact.zip",
+      "bytes": 132771,
+      "sha256": "a49f193186e2941ae4d169b0ed015fb1ae0acf1dea541b7883193f7e9bbb7097",
+      "git_blob": "02ba9b83143bd71645d1ca5edcaa70c45c046bba"
+    },
+    {
+      "path": "receipt.original.json",
+      "bytes": 7033,
+      "sha256": "a3292aac060e7b8add48509e8829015eeed01b8704ea359f857d6378a07a0b7f",
+      "git_blob": "7e74666fa6012fc6727f6f4c9dddd9de98172dfd"
+    },
+    {
+      "path": "review-caller-workflow.json",
+      "bytes": 10081,
+      "sha256": "b48817be176b63cdb9e0e6a9b02977c5d3b4db0e01503d1fc75e70aa67c40d77",
+      "git_blob": "f0516aed8a4fd3ce7c77f3302843d13ca917755a"
+    },
+    {
+      "path": "review-native-source.json",
+      "bytes": 3021,
+      "sha256": "dbe4443f14754e6f154d32d3d727cd9b44662d841b50b214b1e2a231d82cd948",
+      "git_blob": "c8126bf27d78d61975371ec26e2a8f5219b9554b"
+    },
+    {
+      "path": "review-root.json",
+      "bytes": 5085,
+      "sha256": "f8b78cb67ee49907f2c906490fddb681e66a23eb16ff62383985a10d583c3ef4",
+      "git_blob": "2d77b564b33e4b1b03c8e57a2532e03936bb9307"
+    },
+    {
+      "path": "transport-state-unit.xml",
+      "bytes": 5660,
+      "sha256": "a7f71f934a698a7dada3310057850acf1cb2f744d2c5ef19d38316ab007e0b70",
+      "git_blob": "1f356b99a3db9a108021cfec586694791f35c45d"
+    }
+  ],
+  "excluded_self": "manifest.json is bound by its Git blob in the additive tree-elements handoff."
+}

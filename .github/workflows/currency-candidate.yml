@@ -36,4 +36,4 @@ jobs:
         working-directory: addon
         env:
           LC_SHA256: ${{ steps.lc.outputs.sha256 }}
-        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcurrencyCandidate=true "-PcurrencyCandidateSha256=$LC_SHA256" -PgameTestFilter=currencyCandidateReadOnlyNeverChangesNativeWallet runGameTestServer
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcurrencyCandidate=true "-PcurrencyCandidateSha256=$LC_SHA256" -PgameTestFilter=currencyCandidateReadOnlyNeverChangesNativeWallet :runGameTestServer

@@ -123,7 +123,7 @@ class SansEyeEvidenceTests(unittest.TestCase):
         for field, values in (("sequence", (0, -1, True, 1.5, 2**63)),
                               ("entity_id", (0, -1, True, 1.5, 2**31)),
                               ("received_tick", (-1, True, 1.5, 2**63)),
-                              ("world_epoch", (0, 2, True, 1.0)),
+                              ("world_epoch", (0, -1, 2, True, 1.0, float("nan"), 2**31)),
                               ("pulses", (False, 1, "true")),
                               ("steady", (False, 1, "true")),
                               ("side", ("right", "LEFT", [], None))):
@@ -305,14 +305,53 @@ class SansEyeEvidenceTests(unittest.TestCase):
                               ("disconnected", (False, 1, "true")),
                               ("world_changed", (False, 1, "true")),
                               ("server_player_changed", (False, 1, "true")),
-                              ("old_epoch", (0, True, 1.0, 2)),
-                              ("new_epoch", (1, True, 2.0, 3))):
+                              ("old_epoch", (0, -1, True, 1.0, 2, 2**31 - 1, 2**31)),
+                              ("new_epoch", (1, True, 2.0, 3, 2**31))):
             for value in values:
                 with self.subTest(field=field, value=value):
                     self.reject(lambda result: self.phase(result, "saved_rejoined")["save"].update({field: value}))
         self.reject(lambda result: self.phase(result, "saved_before").update(save=deepcopy(
             self.phase(result, "saved_rejoined")["save"])))
         self.reject(lambda result: self.phase(result, "saved_rejoined").update(save={}))
+
+    def test_save_rejoin_uses_the_saved_session_epoch_after_earlier_fixture_sessions(self):
+        for first_epoch, saved_epoch in ((1, 4), (4, 4), (6, 9), (2**31 - 2, 2**31 - 2)):
+            with self.subTest(first_epoch=first_epoch, saved_epoch=saved_epoch):
+                result = deepcopy(self.good)
+                for case in CASES:
+                    self.phase(result, case)["wire"]["world_epoch"] = first_epoch
+                self.phase(result, "saved_before")["wire"]["world_epoch"] = saved_epoch
+                self.phase(result, "saved_rejoined")["wire"]["world_epoch"] = saved_epoch + 1
+                self.phase(result, "saved_rejoined")["save"].update(old_epoch=saved_epoch, new_epoch=saved_epoch + 1)
+                verify_sans_eye(result)
+
+    def test_rejoin_requires_exact_saved_and_rejoined_wire_epochs_and_a_new_packet(self):
+        for old_epoch, new_epoch, before_epoch, rejoined_epoch in (
+                (4, 5, 1, 5), (4, 5, 4, 6), (4, 4, 4, 4), (4, 6, 4, 6),
+                (4, 3, 4, 3), (1, 2, 4, 5)):
+            with self.subTest(old_epoch=old_epoch, new_epoch=new_epoch,
+                              before_epoch=before_epoch, rejoined_epoch=rejoined_epoch):
+                def mutate(result):
+                    self.phase(result, "saved_before")["wire"]["world_epoch"] = before_epoch
+                    self.phase(result, "saved_rejoined")["wire"]["world_epoch"] = rejoined_epoch
+                    self.phase(result, "saved_rejoined")["save"].update(old_epoch=old_epoch, new_epoch=new_epoch)
+                self.reject(mutate)
+        for delta in (-1, 0):
+            with self.subTest(sequence_delta=delta):
+                self.reject(lambda result: self.phase(result, "saved_rejoined")["wire"].update(
+                    sequence=self.phase(result, "saved_before")["wire"]["sequence"] + delta))
+
+    def test_observed_epochs_cannot_regress_or_split_one_continuous_glow_window(self):
+        self.reject(lambda result: self.phase(result, "always_on_before")["wire"].update(world_epoch=2))
+        result = deepcopy(self.good)
+        advancing = False
+        for case in CASES:
+            advancing |= case == "always_on_end"
+            if advancing:
+                self.phase(result, case)["wire"]["world_epoch"] += 1
+        self.phase(result, "saved_rejoined")["save"].update(old_epoch=2, new_epoch=3)
+        with self.assertRaisesRegex(ValueError, "continuous glow window"):
+            verify_sans_eye(result)
 
     def test_disposable_fixture_restoration_and_rejoin_checks_are_required(self):
         for check in (RESTORED_CHECK, SAVED_CHECK):

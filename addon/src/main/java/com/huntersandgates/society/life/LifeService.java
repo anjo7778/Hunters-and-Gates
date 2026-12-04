@@ -31,7 +31,8 @@ import net.solocraft.entity.HunterEntity;
 
 /** Native-cycle life adapter. All tuition, XP, fatigue and training counters stay in native profiles. */
 public final class LifeService {
-    public record AcademyView(int country, String name, List<String> instructors, int students, int completedLessons) {}
+    public record AcademyView(int country, String name, List<String> instructors, int students, int completedLessons,
+                              long graduates, long advancedGraduates) {}
     public record OutcomeCounters(long training, long raids, long wins) {}
     private LifeService() {}
 
@@ -103,6 +104,7 @@ public final class LifeService {
         int country = residence(server, profile.hunterId);
         if (person.lastCycle() < cycle && active && rawIdle(profile)) {
             state.working(profile.hunterId, cycle);
+            placeAdvancedGraduate(server,data,state,profile,person,country,cycle);
             // A proven experienced Hunter can choose instruction after actual native training and raids.
             if (state.autonomousCareers() && !person.canonical() && person.career() == Career.HUNTER
                     && profile.trainingSessions >= 80 && profile.wins >= 10 && profile.discipline >= 70
@@ -132,6 +134,12 @@ public final class LifeService {
         if (rawIdle(profile))
             com.huntersandgates.immersion.ProfessionDutyService.observeDaily(server, data, profile.hunterId, cycle);
         state.registerInstructor(profile.hunterId);
+        if (country >= 0 && person.career() == Career.INSTRUCTOR &&
+                state.academies().stream().anyMatch(a -> a.country() == country && a.instructors().contains(profile.hunterId)))
+            com.huntersandgates.history.NativeChronicleRuntime.observeInstitution(server, data, country, cycle,
+                    com.huntersandgates.history.WorldChronicle.Kind.ACADEMY_STAFFED_OBSERVED);
+        if (person.mentor() != null && AcademyQualifications.next(person.credential()) == null)
+            state.releaseMentor(profile.hunterId,cycle);
         if (person.mentor() != null) {
             SocietyHunterProfile teacher = data.getHunterProfile(person.mentor());
             Person biography = state.person(person.mentor());
@@ -139,7 +147,8 @@ public final class LifeService {
             if (teacher == null || biography == null || !alive(teacher) || biography.career() != Career.INSTRUCTOR
                     || country >= 0 && teacherCountry >= 0 && teacherCountry != country) state.releaseMentor(profile.hunterId, cycle);
         }
-        if (person.mentor() == null && profile.discipline >= 55 && profile.level < 70 && rawIdle(profile)
+        if (person.mentor() == null && AcademyQualifications.next(person.credential()) != null
+                && profile.discipline >= 55 && profile.level < 70 && rawIdle(profile)
                 && profile.combatFatigue <= 75 && person.career() == Career.HUNTER) {
             for (UUID candidate : state.candidateMentors(country, person.specialty())) {
                 SocietyHunterProfile teacher = data.getHunterProfile(candidate);
@@ -154,9 +163,36 @@ public final class LifeService {
         if (rawIdle(profile) && state.relationshipsEnabled()) socialVisit(server, data, state, profile, cycle);
         if (person.predecessor() == null && !person.canonical()) {
             for (UUID previous : state.candidatePredecessors(country, person.specialty())) {
-                if (state.succession(previous, profile.hunterId, cycle)) break;
+                if (state.succession(previous, profile.hunterId, cycle)) {
+                    com.huntersandgates.history.NativeChronicleRuntime.professionalSuccession(
+                            server, data, previous, profile.hunterId, country, cycle);
+                    break;
+                }
             }
         }
+    }
+
+    /** Career placement uses an earned credential and actual vacancies, never force-moves a guild member. */
+    private static void placeAdvancedGraduate(MinecraftServer server,HunterSocietySavedData data,LifeState state,
+                                              SocietyHunterProfile profile,Person person,int country,long cycle) {
+        var credential=person.credential();
+        if (!state.autonomousCareers() || credential==null || credential.tier()!=AcademyQualifications.Tier.ADVANCED
+                || cycle<=credential.cycle() || country<0 || person.canonical() || person.career()!=Career.HUNTER
+                || profile.slrGuildId!=null || profile.operatorAffiliationOverride || profile.careerAffiliationOverride
+                || profile.hasIndependentWorldActivity() || profile.hasActivePublicContractReservation(server.overworld().getGameTime())
+                || profile.staffRole!=null&&!profile.staffRole.isBlank() || profile.reliability<70 || profile.bravery>=60) return;
+        Career choice=null;
+        if (profile.discipline>=75 && profile.level>=15) {
+            long instructors=state.candidateMentors(country,person.specialty()).stream()
+                    .map(data::getHunterProfile).filter(java.util.Objects::nonNull)
+                    .filter(teacher->alive(teacher)&&residence(server,teacher.hunterId)==country).count();
+            if(instructors<2)choice=Career.INSTRUCTOR;
+        }
+        if(choice==null && profile.morality>=80 && profile.careerSatisfaction<65)choice=Career.ASSOCIATION;
+        if(choice==null && profile.discipline>=75 && profile.bravery<40 && profile.careerSatisfaction<60)
+            choice=preferredCareer(profile,Math.floorMod(profile.hunterId.hashCode(),10_000));
+        if(choice!=null && state.changeCareer(profile.hunterId,choice,cycle))
+            profile.addCareerEvent("Accepted a compatible professional placement after advanced academy graduation.");
     }
 
     private static void supportPartner(HunterSocietySavedData data, LifeState state, SocietyHunterProfile donor, long cycle) {
@@ -195,7 +231,12 @@ public final class LifeService {
         pupil.combatFatigue = Math.min(100, pupil.combatFatigue + 8);
         teacher.combatFatigue = Math.min(100, teacher.combatFatigue + 2);
         pupil.releaseToIdleIfNotInjured();
-        state.completeLesson(pupil.hunterId, teacher.hunterId, cycle, pupil.trainingSessions);
+        if (state.completeLesson(pupil.hunterId, teacher.hunterId, cycle, pupil.trainingSessions)) {
+            var earned = state.assessPaidLesson(pupil.hunterId, teacher.hunterId, cycle,
+                    pupil.trainingSessions, pupil.raids, pupil.wins);
+            if (earned != null && earned.tier() == AcademyQualifications.Tier.ADVANCED)
+                state.releaseMentor(pupil.hunterId, cycle);
+        }
         data.setDirty(); return true;
     }
 
@@ -243,6 +284,8 @@ public final class LifeService {
                     activity == Activity.TRAINING ? "native_training" : "native_raid", sequence);
         }
         if (state.changes() != changes) data.setDirty();
+        if (activity == Activity.RAID_SUCCESS)
+            com.huntersandgates.history.NativeGuildPolitics.sharedSuccess(server,data,actual,before,cycle);
     }
     public static Map<UUID, OutcomeCounters> counters(HunterSocietySavedData data, Iterable<UUID> participants) {
         Map<UUID, OutcomeCounters> result = new java.util.LinkedHashMap<>();
@@ -313,7 +356,16 @@ public final class LifeService {
         return state.academies().stream().map(a -> new AcademyView(a.country(), a.name(), a.instructors().stream()
                 .filter(id -> publishedInstructor(server,state,a.country(),id))
                 .map(data::getHunterProfile).filter(java.util.Objects::nonNull).map(p -> boundedName(p.name)).limit(32).toList(),
-                (int) state.people().stream().filter(p -> p.active() && p.country() == a.country() && p.mentor() != null).count(), a.completedLessons())).toList();
+                (int) state.people().stream().filter(p -> p.active() && p.country() == a.country() && p.mentor() != null).count(), a.completedLessons(),
+                state.people().stream().filter(p -> disclosedCredential(services, p, a.country())).count(),
+                state.people().stream().filter(p -> disclosedCredential(services, p, a.country())
+                        && p.credential().tier() == AcademyQualifications.Tier.ADVANCED).count())).toList();
+    }
+
+    private static boolean disclosedCredential(com.huntersandgates.society.SocietyServicesState services, Person p, int country) {
+        var registration = services.civic().registration(p.id());
+        return p.credential() != null && p.credential().country() == country
+                && registration != null && !registration.concealed();
     }
     /** Only existing instructors are listed; registration concealment and current native residence are checked. */
     private static boolean publishedInstructor(MinecraftServer server,LifeState state,int country,UUID id){

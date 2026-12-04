@@ -1,6 +1,11 @@
 package com.huntersandgates.society;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.history.NativeStoryRuntime;
+import com.huntersandgates.history.NativeStoryObjectives;
+import com.huntersandgates.history.StoryObjectives;
+import com.huntersandgates.history.NativeGuildPolitics;
+import com.huntersandgates.history.StoryDefense;
 import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.commerce.CommerceService;
@@ -92,13 +97,15 @@ public final class SocietyPortal {
         var nativeData = SocietyServices.nativeData(viewer.getServer());
         var projection = rows(viewer,nativeData,services,request.page(),location);
         var selection=FILTERS.getOrDefault(viewer,Map.of()).getOrDefault(request.page(),SocietyDirectory.Selection.all());
-        boolean structuredMarket=request.page()==Page.MARKET
-                &&com.huntersandgates.society.commerce.MarketListingDetails.structured(selection.query());
-        List<Row> all=projection.matching(structuredMarket
-                ?new SocietyDirectory.Selection(selection.section(),""):selection);
-        if(structuredMarket)all=all.stream()
-                .filter(row->com.huntersandgates.society.commerce.MarketListingDetails.matches(row,selection.query())).toList();
+        List<Row> all=projection.matching(new SocietyDirectory.Selection(selection.section(),""));
         if(scope!=null)all=scope.project(request.page(),all);
+        String filter=selection.query();
+        if(!filter.isBlank()) {
+            if(request.page()==Page.MARKET&&com.huntersandgates.society.commerce.MarketListingDetails.structured(filter))
+                all=all.stream().filter(row->com.huntersandgates.society.commerce.MarketListingDetails.matches(row,filter)).toList();
+            else all=all.stream().filter(row->row.actions().stream().anyMatch(a->a.verb().equals("accept_offer"))
+                    ||(row.title()+" "+String.join(" ",row.lines())).toLowerCase(Locale.ROOT).contains(filter)).toList();
+        }
         if(status.equals("loaded")&&(!selection.query().isEmpty()||selection.section()!=Section.ALL))
             message=selection.section().label()+(selection.query().isEmpty()?"":" · search: "+selection.query())+" · "+all.size()+" matching records.";
         // A new quote is always surfaced on the first page, even if created from page 2+.
@@ -145,6 +152,51 @@ public final class SocietyPortal {
             case "fixed_price_open": return outcome(CommerceService.openFixedPrice(viewer,data,state.commerce(),amount(value),3));
             case "fixed_price_buy": return outcome(CommerceService.buyFixedPrice(viewer,data,state.commerce(),uuid(target),amount(value)));
             case "fixed_price_cancel": return outcome(CommerceService.cancelFixedPrice(viewer,data,state.commerce(),uuid(target),amount(value)));
+            case "history_open": {
+                if (request.page() != Page.NEWS) return new Outcome(false, "Open World History from News.");
+                boolean opened = com.huntersandgates.history.HistoryArchiveNetwork.open(viewer);
+                return new Outcome(opened, opened ? "Public archive opened." : "Archive is unavailable or busy.");
+            }
+            case "city_story_accept", "city_story_work", "city_story_abandon": {
+                if(request.page()!=Page.NEWS||scope!=null)return new Outcome(false,"Open the city objective in Society News.");
+                String[] key=target.split("/",-1);
+                if(key.length!=2)return new Outcome(false,"Refresh the city story offer.");
+                var answer=com.huntersandgates.citylife.CityStoryWork.act(viewer,
+                        StoryObjectives.Type.valueOf(key[1]),uuid(key[0]),verb.substring("city_story_".length()));
+                return new Outcome(answer.ok(),answer.message());
+            }
+            case "field_accept", "field_survey", "field_abandon": {
+                if (request.page() != Page.NEWS) return new Outcome(false, "Open the field story in News.");
+                String[] key = target.split("/", -1);
+                if (key.length != 3) return new Outcome(false, "Refresh the field objective.");
+                var type = StoryObjectives.Type.valueOf(key[2]);
+                var result = NativeStoryObjectives.field(viewer, uuid(key[0]), Integer.parseInt(key[1]), type, verb.substring(6));
+                return new Outcome(result.ok(),result.message());
+            }
+            case "context_abandon": {
+                if (request.page() != Page.NEWS) return new Outcome(false,"Open your own story journal in News.");
+                String[] key = target.split("/",-1);
+                if (key.length != 2) return new Outcome(false,"Refresh your private journal.");
+                var result = NativeStoryObjectives.abandonJournal(viewer,uuid(key[0]),StoryObjectives.Type.valueOf(key[1]));
+                return new Outcome(result.ok(),result.message());
+            }
+            case "story_case_accept", "story_case_abandon": {
+                if (request.page() != Page.ASSOCIATION) return new Outcome(false, "Open your authorized case in Association.");
+                var result = verb.equals("story_case_accept") ? NativeStoryObjectives.acceptCase(viewer,uuid(target))
+                        : NativeStoryObjectives.abandonCase(viewer,uuid(target));
+                return new Outcome(result.ok(),result.message());
+            }
+            case "story_accept", "story_abandon": {
+                if (request.page() != Page.NEWS) return new Outcome(false, "Read the current optional story offers in News.");
+                String[] key = target.split("/", -1);
+                if (key.length != 2) return new Outcome(false, "Refresh the public story offer.");
+                UUID incident = uuid(key[0]);
+                int episode = Integer.parseInt(key[1]);
+                if (episode < 0) return new Outcome(false, "Invalid story episode.");
+                var result = verb.equals("story_accept") ? NativeStoryRuntime.accept(viewer, incident, episode)
+                        : NativeStoryRuntime.abandon(viewer, incident, episode);
+                return new Outcome(result.ok(), result.message());
+            }
             case "academy_enroll", "academy_exam", "academy_withdraw": {
                 if(request.page()!=Page.ACADEMY)return new Outcome(false,"Use your personal academy course record.");
                 var result=PlayerAcademyService.act(viewer,state,verb,target,value);
@@ -267,6 +319,14 @@ public final class SocietyPortal {
         }
         if (!CountryServer.canEdit(viewer)) return new Outcome(false, "Only this world's owner may change society policies.");
         if (revision(viewer, state) == Long.MAX_VALUE) return new Outcome(false, "Society policy revision is exhausted; existing records are retained.");
+        if (verb.equals("tactics_toggle")) {
+            state.autonomousTactics(!state.autonomousTactics()); data.setDirty();
+            return new Outcome(true,"Autonomous tactical preparation and combat priorities updated. Existing deployments remain native.");
+        }
+        if (verb.equals("summits_toggle")) {
+            state.autonomousSummits(!state.autonomousSummits()); data.setDirty();
+            return new Outcome(true, "Autonomous Association summits updated. Existing agreements and explicit decisions remain.");
+        }
         if (verb.equals("competitions_toggle")) {
             state.civic().competitions(state.civic().revision(), !state.civic().competitions().enabled()); data.setDirty();
             return new Outcome(true, "Voluntary raid challenge policy updated.");
@@ -382,7 +442,7 @@ public final class SocietyPortal {
         OFFERS.put(viewer, new Offer(UUID.randomUUID(), verb, specialist, recipe, quoted.fee(), quoted.days(),
                 viewer.server.overworld().getGameTime() + 1200, subject + ": " + quoted.message(),
                 viewer.getMainHandItem().copy(), viewer.getOffhandItem().copy(),
-                viewer.getInventory().items.stream().map(ItemStack::copy).toList(),location,preview));
+                viewer.getInventory().items.stream().map(ItemStack::copy).toList(), location, preview));
         return new Outcome(true, "Review the " + quoted.fee() + " gold offer below. Payment starts only when you accept.");
     }
     private static Outcome acceptOffer(ServerPlayer viewer, SocietyServicesState state, UUID id, Scope scope) {
@@ -416,6 +476,64 @@ public final class SocietyPortal {
         });
     }
 
+    private static void storyRows(ServerPlayer viewer, SocietyDirectory.Projection result) {
+        for (var offer : NativeStoryRuntime.offers(viewer)) {
+            var actions = new ArrayList<Action>();
+            if (offer.available()) actions.add(action("story_accept", "Accept defense", "Optional: defeat one original escaped monster from this episode."));
+            if (offer.status() == StoryDefense.Status.ACCEPTED)
+                actions.add(action("story_abandon", "Abandon defense", "Stop tracking this personal objective. The crisis continues."));
+            result.add(row(offer.incident() + "/" + offer.episode(), "Optional story · " + offer.name(),
+                    List.of(offer.country() + " · public origin " + offer.x() + ", " + offer.z(),
+                            "Episode " + offer.episode() + " · " + display(offer.status()),
+                            offer.liveTarget() ? "Defeat one original escaped monster from this incident." : "No current eligible escaped monster target.",
+                            "Private participation only; no additional payment or progression."), actions));
+        }
+        for (var offer : NativeStoryObjectives.offers(viewer)) {
+            var actions = new ArrayList<Action>();
+            if (offer.available()) actions.add(action("field_accept", "Accept objective", "Track this optional field objective."));
+            if (offer.surveyable()) actions.add(action("field_survey", "Survey", "Verify the objective at your actual current location."));
+            if (offer.status() == StoryObjectives.Status.ACCEPTED)
+                actions.add(action("field_abandon", "Abandon objective", "Stop tracking this personal objective."));
+            String goal = offer.type() == StoryObjectives.Type.SCOUT
+                    ? "Observe a real living escapee within 32 blocks and line of sight."
+                    : "Return to the loaded breach origin after verified native clearance.";
+            result.add(row(offer.incident() + "/" + offer.episode() + "/" + offer.type().name(),
+                    (offer.type() == StoryObjectives.Type.SCOUT ? "Reconnaissance" : "Recovery survey") + " · " + offer.name(),
+                    List.of(offer.country() + " · public origin " + offer.x() + ", " + offer.z(),
+                            "Episode " + offer.episode() + " · " + display(offer.status()), goal,
+                            "Optional private objective. No additional rewards."), actions));
+        }
+        for(var offer:com.huntersandgates.citylife.CityStoryWork.offers(viewer)){
+            var actions=new ArrayList<Action>();
+            if(offer.available())actions.add(action("city_story_accept","Accept objective","Track the real native opportunity."));
+            if(offer.actionable()){
+                boolean rescue=offer.type()==StoryObjectives.Type.CIVILIAN_RESCUE;
+                String label=rescue?(offer.status()==StoryObjectives.Status.DISPATCHED?"Confirm arrival":"Dispatch evacuee")
+                        :"Sponsor ("+offer.fee()+" gold)";
+                actions.add(action("city_story_work",label,rescue?"Use the existing emergency journey and verify the living civilian."
+                        :"Pay the existing provider for one actual verified contribution."));
+            }
+            if(offer.status()==StoryObjectives.Status.ACCEPTED||offer.status()==StoryObjectives.Status.DISPATCHED)
+                actions.add(action("city_story_abandon","Abandon objective","Only stop personal tracking; native journeys continue."));
+            result.add(row(offer.source()+"/"+offer.type().name(),offer.name(),
+                    List.of(offer.address(),display(offer.status()),
+                            offer.type()==StoryObjectives.Type.CIVILIAN_RESCUE?"No new player fee. Confirm arrival at the actual safe facility."
+                                    :"Actual native work costs "+offer.fee()+" gold; no extra reward."),actions));
+        }
+        for (var entry : NativeStoryObjectives.journal(viewer))
+            result.add(row(entry.root() + "/" + entry.type().name(), "Your story · " + display(entry.type()) + " · " + entry.name(),
+                    List.of("Accepted cycle " + entry.cycle(), display(entry.status()), "Private participation record."),
+                    entry.status() == StoryObjectives.Status.ACCEPTED || entry.status() == StoryObjectives.Status.FUNDED ||
+                            entry.status() == StoryObjectives.Status.DISPATCHED
+                            ? List.of(action("context_abandon","Abandon story","Stop tracking your own objective without changing native activity or escrow."))
+                            : List.of()));
+        int index = 0;
+        for (var entry : NativeStoryRuntime.journal(viewer))
+            result.add(row("own-story-" + index++, "Your story journal · " + entry.name(),
+                    List.of("Accepted cycle " + entry.cycle(), display(entry.status()),
+                            "Private to this authenticated Hunter."), List.of()));
+    }
+
     private static void monsterCrisisRows(ServerPlayer viewer, SocietyDirectory.Projection result) {
         var countries = CountryServer.data(viewer.getServer());
         for (var report : com.huntersandgates.monster.MonsterSocietyServer.crisisReports(viewer)) {
@@ -431,7 +549,7 @@ public final class SocietyPortal {
         }
     }
 
-    private static SocietyDirectory.Projection rows(ServerPlayer viewer, HunterSocietySavedData data, SocietyServicesState state, Page page,String location) {
+    private static SocietyDirectory.Projection rows(ServerPlayer viewer, HunterSocietySavedData data, SocietyServicesState state, Page page, String location) {
         var result = new SocietyDirectory.Projection(page);
         boolean edit = CountryServer.canEdit(viewer);
         switch (page) {
@@ -457,6 +575,13 @@ public final class SocietyPortal {
                 if (state.civic().untrackedPopulation() > 0) result.add(row("registry-capacity", "Association registry capacity", List.of(
                         state.civic().untrackedPopulation() + " additional native identities await registry capacity.",
                         "Existing licenses, history and active services continue to be processed."), List.of()));
+                for(var debrief:com.huntersandgates.society.raid.NativeRaidDebriefs.views(viewer,data,state))
+                    result.add(row("debrief-"+debrief.hunter(),"Raid debrief · "+safe(debrief.name(),120),List.of(
+                            display(debrief.outcome())+" · native threat "+debrief.threat()+" · day "+debrief.cycle(),
+                            "Recorded condition: "+display(debrief.condition()),
+                            debrief.resting()?"Rest preferred through day "+(debrief.restUntil()-1)
+                                    :"No additional tactical rest restriction",
+                            "Current guild roster only; observed native result, not a second settlement."),List.of()));
                 for (var organization : GuildOrganizationService.views(viewer, data, state.commerce())) {
                     result.section(Section.GUILDS);
                     var nativeGuild = GuildSavedData.get(viewer.server.overworld()).getGuild(organization.guildId());
@@ -471,7 +596,7 @@ public final class SocietyPortal {
                             viewer,data,state,organization.guildId())!=null)
                         guildActions.add(action("guild_notice","Print guild notice","One empty map and ink sac. Meet a local reporter. Dated directory notice, not a recruitment contract."));
                     result.add(row(organization.guildId().toString(), "Guild · " + organization.name(),
-                            List.of("Leader: " + safe(organization.leader(), 160), organization.politics(),
+                            List.of("Leader: " + safe(organization.leader(), 160), organization.politics(),organization.financialStatus(),
                                     organization.branches().size() + " regional recruitment offices",crest.description()), guildActions));
                     result.section(Section.OFFICES);
                     for (var branch : organization.branches()) result.add(row(organization.guildId() + "/" + branch.country(),
@@ -510,6 +635,9 @@ public final class SocietyPortal {
                     String rank = NativeSocietyPresentationBridge.publicStatus(viewer.getServer(), profile.hunterId)
                             .map(status -> status.registeredRank().name()).orElse(safe(profile.rank, 16));
                     String career = publicLife == null ? "Career registration pending" : display(publicLife.career()) + " · " + display(publicLife.specialty());
+                    var biographyRecord = state.life().person(profile.hunterId);
+                    if (registration != null && biographyRecord != null && biographyRecord.credential() != null)
+                        career += " · " + biographyRecord.credential().tier().label;
                     var guild = profile.slrGuildId == null ? null : GuildSavedData.get(viewer.getServer().overworld()).getGuild(profile.slrGuildId);
                     String affiliation = guild == null
                             ? publicLife != null && publicLife.career().immersionProfession() ? "No guild affiliation" : "Independent Hunter"
@@ -526,20 +654,24 @@ public final class SocietyPortal {
                             details.add("Owner view · partner: " + (partner == null ? "Recorded in family history" : safe(partner.name, 160)));
                         }
                     }
+                    var national = state.civic().nationalAward(profile.hunterId);
+                    String distinction = national != null && registration != null && !registration.concealed()
+                            ? " • NATIONAL" : "";
                     result.section(guild==null?Section.INDEPENDENT:Section.MEMBERS);
                     var disclosed=state.civic().publicProfile(profile.hunterId).orElse(null);
                     var dossier=disclosed==null?new Dossier(rank,false,"","","",0,0,0)
                             :new Dossier(rank,true,safe(countryName(viewer,disclosed.country()),128),
                                     disclosed.license().name(),safe(disclosed.title(),80),
                                     disclosed.raids(),disclosed.rescues(),disclosed.discoveries(),visiblePresence(viewer,profile));
-                    result.add(row(profile.hunterId.toString(), "[" + rank + "] " + safe(profile.name, 160), details, actions).withCard(dossier));
+                    result.add(row(profile.hunterId.toString(), "[" + rank + distinction + "] " + safe(profile.name, 160), details, actions).withCard(dossier));
                 }
             }
             case ACADEMY -> {
                 result.section(Section.INSTITUTIONS);
                 for (var academy : LifeService.academyViews(viewer.getServer())) result.add(row(Integer.toString(academy.country()), academy.name(),
                         List.of(countryName(viewer, academy.country()), "Instructors: " + (academy.instructors().isEmpty() ? "No available instructors" : String.join(", ", academy.instructors())),
-                                academy.students() + " students · " + academy.completedLessons() + " completed lessons"), List.of()));
+                                academy.students() + " students · " + academy.completedLessons() + " completed lessons",
+                                academy.graduates() + " disclosed qualifications · " + academy.advancedGraduates() + " advanced graduates"), List.of()));
                 var course=PlayerAcademyService.view(viewer,state);
                 var courseActions=new ArrayList<Action>();
                 if(course.canEnroll())courseActions.add(action("academy_enroll","Enroll course","Begin this practical course. Only new disclosed verified native gate clears count; no tuition or XP grant."));
@@ -556,6 +688,11 @@ public final class SocietyPortal {
                         "Students need a compatible specialty and residence, and funds for tuition.",
                         "Lessons consume time, native fatigue and real payment.",
                         "World owners may select NPC mentors. Registered players can enroll in practical field courses from Your courses; certificates require newly recorded native gate clears."), List.of()));
+                result.add(row("academy-programs", "Earned academy qualifications", List.of(
+                        "Foundations: 8 paid lessons.",
+                        "Field qualification: 20 paid lessons, 5 raids and 2 victories.",
+                        "Advanced specialization: 40 paid lessons, 12 raids and 6 victories.",
+                        "Assessments follow actual paid training; graduation grants no extra rank, XP or gold."), List.of()));
             }
             case MARKET, SERVICES -> commerceRows(viewer, data, state, page, result);
             case ASSOCIATION -> {
@@ -587,6 +724,14 @@ public final class SocietyPortal {
                         edit ? List.of(action("case_resolve", "Resolve case", "Record that this case has been resolved."),
                                 action("case_dismiss", "Dismiss case", "Exonerate the subject and close the case.")) : List.of()));
                 result.section(Section.COUNCILS);
+                for (var award : state.civic().nationalAwards()) {
+                    var person = state.civic().registration(award.hunter());
+                    if (person == null || person.concealed()) continue;
+                    result.add(row("national-"+award.hunter(),"National-level recognition · "+safe(person.name(),120),
+                            List.of(countryName(viewer,award.country())+" · awarded on day "+award.cycle(),
+                                    award.clears()+" recorded clears · "+award.rescues()+" verified rescues",
+                                    "Civic distinction, separate from the registered Hunter rank."),List.of()));
+                }
                 for (var council : civic.councils()) result.add(row("council-" + council.country(), countryName(viewer, council.country()) + " elite council",
                         List.of(String.join(", ", council.members()), "Elected on society day " + council.electedCycle()), List.of()));
                 for (var decision : CivicService.councilDecisions(state.civic())) result.add(row("decision-" + decision.country(),
@@ -596,10 +741,16 @@ public final class SocietyPortal {
                 for (var investigation : CivicService.reviewableCases(viewer, state.civic())) {
                     var actions = new ArrayList<Action>();
                     if (investigation.canFund()) actions.add(action("case_fund", "Fund investigation", "Enter gold for independent case work. Payment never depends on conviction."));
+                    var story = NativeStoryObjectives.caseStatus(viewer,investigation.id());
+                    if (investigation.canFund() && story == StoryObjectives.Status.NOT_STARTED)
+                        actions.add(action("story_case_accept", "Track investigation", "Optional story: sponsor real independent case work using the native funding action."));
+                    if (story == StoryObjectives.Status.ACCEPTED || story == StoryObjectives.Status.FUNDED)
+                        actions.add(action("story_case_abandon", "Abandon story", "Stop tracking the story, not the existing native escrow."));
                     if (investigation.canBribe()) actions.add(action("case_bribe", "Offer bribe · 200", "Pay 200 gold to a nearby receptive official. Witnesses can expose corruption."));
                     result.add(row(investigation.id().toString(), "Case · " + investigation.subject(),
                             List.of(display(investigation.offense()) + " · " + display(investigation.status()),
-                                    countryName(viewer, investigation.country()), "Visible to the subject, actual witnesses and world owner."), actions));
+                                    countryName(viewer, investigation.country()), "Visible to the subject, actual witnesses and world owner.",
+                                    story == StoryObjectives.Status.INCONSISTENT ? "Story archive unavailable" : "Your investigation story: " + display(story)), actions));
                 }
                 for (var bounty : CivicService.bounties(viewer, state.civic())) result.add(row(bounty.id().toString(), "Investigation contract",
                         List.of(bounty.amount() + " gold · " + display(bounty.status()), "Assigned recipient: " + bounty.recipient()),
@@ -623,6 +774,18 @@ public final class SocietyPortal {
                 }
             }
             case NEWS -> {
+                result.section(Section.REPORTS);
+                result.add(row("world-history", "World History", List.of(
+                        "Browse public regional history, earlier eras, Hunter achievements and crisis records.",
+                        "Public chronology is read-only; private story records stay in your own journal."),
+                        List.of(action("history_open", "Open archive", "Read the public chronological archive."))));
+                storyRows(viewer, result);
+                int relationIndex = 0;
+                for (var relation : NativeGuildPolitics.publicRelations(viewer.getServer()))
+                    result.add(row("guild-politics-" + relationIndex++, relation.first() + " / " + relation.second(),
+                            List.of("Guild relations: " + display(relation.relation()), "Recorded cycle " + relation.cycle(),
+                                    relation.operational() ? "Existing guild relationship" : "Historical relationship; no longer actionable",
+                                    "Based on actual cooperation and economic/recruitment contests. No automatic armed conflict."), List.of()));
                 result.section(Section.OUTBREAKS);
                 monsterCrisisRows(viewer,result);
                 result.section(Section.REPORTS);
@@ -711,6 +874,27 @@ public final class SocietyPortal {
                                 "Subject must still qualify when printed; canceled orders return materials and labor."),
                         List.of(action("commission_magazine","Order magazine","One plain book + ink sac. Meet a reporter; 10 gold prepaid."),
                                 action("commission_card","Order collector card","One plain paper + ink sac. Meet a reporter; 10 gold prepaid."))));
+            var regional = com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(
+                    viewer.getServer(), state.commerce(), data.getSimulationCycle());
+            int marketCountry = regional.residence(com.huntersandgates.society.commerce.CommerceState.Owner.player(viewer.getUUID()));
+            if (marketCountry >= 0) for (var entry : regional.entries(marketCountry, 12)) {
+                var itemId = net.minecraft.resources.ResourceLocation.tryParse(entry.itemId());
+                var item = itemId == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(itemId).orElse(null);
+                String label = item == null ? entry.itemId() : item.getDescription().getString();
+                result.add(row("regional-" + entry.itemId(), "Regional market · " + safe(label, 120), List.of(
+                        entry.units() + " listed units · " + entry.pressure().listedLots() + " active lots",
+                        entry.pressure().fundedLots() + " lots with funded bids · NPC price signal " + entry.pressure().percent() + "%",
+                        "Observed local listings. Located NPC purchases use lawful regional freight."), List.of()));
+            }
+            if (marketCountry >= 0) {
+                long awaiting = state.commerce().lots().stream().filter(l -> l.status ==
+                        com.huntersandgates.society.commerce.CommerceState.LotStatus.IN_TRANSIT
+                        && l.stockCountry == marketCountry).count();
+                if (awaiting > 0) result.add(row("regional-freight","Regional freight",List.of(
+                        awaiting + " owned auction lots awaiting or undergoing regional transport.",
+                        "Cargo remains in the existing warehouse until lawful travel is completed.",
+                        "No goods or wallet balances are generated by delivery."),List.of()));
+            }
             for (var auction : commerce.auctions()) {
                 var actions = new ArrayList<Action>();
                 if(auction.status().equals("FIXED_PRICE")){
@@ -763,9 +947,19 @@ public final class SocietyPortal {
                 if (specialist.canManage()) actions.add(action("manager", "Manager quote", "Review the cost of seven society days of management."));
                 if (specialist.canSponsor()) actions.add(action("sponsor", "Request sponsor", "Ask for a funded sponsorship tied to a future recorded gate clear."));
                 if (specialist.canGuard()) actions.add(action("security", "Escort quote", "Meet this independent Hunter nearby and review seven society days of local escort duty."));
+                var biography = state.life().person(specialist.id());
+                var provider = data.getHunterProfile(specialist.id());
+                var work = new ArrayList<>(List.of(specialist.profession(),
+                        "Services use native gold, real materials and available working time."));
+                if (biography != null && provider != null && biography.career().specialist()) {
+                    int days = biography.workDays();
+                    String distinction = days >= 60 && provider.professionalReputation >= 85 ? "Master specialist"
+                            : days >= 20 && provider.professionalReputation >= 60 ? "Established specialist"
+                            : "Practicing specialist";
+                    work.add(distinction + " · " + days + " recorded professional work days");
+                }
                 String profession=safe(specialist.profession(),128);
-                var record=row(specialist.id().toString(),specialist.name(),List.of(profession,
-                        "Services use native gold, real materials and available working time."),actions);
+                var record=row(specialist.id().toString(),specialist.name(),work,actions);
                 result.add(profession.isBlank()?record:record.withCard(new Provider(profession)));
             }
             if (result.isEmpty()) result.add(row("services", "Specialist services", List.of("Available specialists appear here as their careers develop."), List.of()));
@@ -803,6 +997,16 @@ public final class SocietyPortal {
                 "No participation means cancellation; no XP or currency is generated."), edit ? List.of(
                 action("competitions_toggle", "Toggle challenges", "Enable or pause voluntary raid competitions."),
                 action("competition_start", "Propose challenge", "Enter two full Hunter names separated by /; both must meet native eligibility.")) : List.of()));
+        result.add(row("raid-tactics","Autonomous raid tactics",List.of(
+                "Contextual preparation and power priorities: "+on(state.autonomousTactics()),
+                "Existing squads assess readiness, may defer unsafe raids and choose safer threats.",
+                "Native admission, combat resources, active deployment and settlement rules are unchanged."),
+                edit?List.of(action("tactics_toggle","Toggle tactics","Enable or pause the new autonomous tactical choices.")):List.of()));
+        result.add(row("summits", "Association recognition summits", List.of(
+                "Autonomous agreements: " + on(state.autonomousSummits()),
+                "Available councils may approve reciprocal recognition after verified mutual aid.",
+                "Explicit recognition decisions, closed borders and native raid requirements are preserved."),
+                edit ? List.of(action("summits_toggle", "Toggle summits", "Enable or pause future autonomous agreements.")) : List.of()));
         var saved = CountryServer.data(viewer.getServer());
         if (!saved.healthy()) return;
         result.section(Section.NATIONAL_LAWS);

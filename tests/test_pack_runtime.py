@@ -293,7 +293,7 @@ class ReviewedRuntimePinTests(unittest.TestCase):
         # The original fixture plus the exact reviewed development pins, including
         # Phase 2's ParCool and Epic ParCool. The external pack pins overlap the
         # addon lock and must appear once, not be counted a second time.
-        expected = {1, 918614, 405076, 269024, 658286, 266707, 388908, 482378, 1259252}
+        expected = {1, 918614, 405076, 269024, 658286, 266707, 388908, 482378, 1259252, 309927}
         self.assertEqual({mod['projectID'] for mod in combined}, expected)
         self.assertEqual(len(combined), len(expected))
         actual = {mod['projectID']: mod for mod in combined}

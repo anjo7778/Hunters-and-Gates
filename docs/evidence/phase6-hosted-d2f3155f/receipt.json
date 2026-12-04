@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "release_acceptance": false,
+  "source_head": "d2f3155f9788fe245b84a0679cbe8a2825f9f8dd",
+  "checked_out_merge_commit": "c4e9c7fef21cc29093d070aad712fb7b1afc6efa",
+  "identical_source_tree": "c42cc03ef0a42a38dd9ea24da56cec83dfa7caa2",
+  "source_identity_verification": "Authenticated Git commit lookup confirmed the checkout merge has the exact tree of the PR head",
+  "run": 47072327477,
+  "artifacts": [
+    {
+      "name": "core",
+      "artifact": 15703173206,
+      "original_artifact_bytes": 276650,
+      "original_artifact_sha256": "92ea4a4bea0155f173216a2f631263d6b4c3e95bb7b93bcffa138b91c3317f53",
+      "job": 144134808448,
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47072327477/job/144134808448"
+    },
+    {
+      "name": "native-modern",
+      "artifact": 15702851827,
+      "original_artifact_bytes": 20593,
+      "original_artifact_sha256": "b85a77f205746dffefa3fcf2ce709512fe18c6e93a57efb62c42ba98ff341441",
+      "job": 144134808429,
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47072327477/job/144134808429"
+    },
+    {
+      "name": "ferry",
+      "artifact": 15704270661,
+      "original_artifact_bytes": 2994591,
+      "original_artifact_sha256": "638e3cc9abb77d51d46548c74ae1c3ebdf840c5126bc958f5f59e15b1629bb20",
+      "job": 144134808674,
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47072327477/job/144134808674"
+    },
+    {
+      "name": "modern-order-29",
+      "artifact": 15703408792,
+      "original_artifact_bytes": 183942,
+      "original_artifact_sha256": "9213e931099404166f2b9af4accb9507d1536610185fb1a5116c2eaabf180edd",
+      "job": 144134808002,
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47072327477/job/144134808002"
+    }
+  ],
+  "core_native": {
+    "cases": 729,
+    "passed": 727,
+    "failed": [
+      {
+        "name": "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+        "message": "(-9885659, -60, 12792529) Further real server ticks cannot replay either objective completion or disaster casualty"
+      },
+      {
+        "name": "nativesurpriseredgatepersistslockoutandreturnsonlyafteractualbossdeath",
+        "message": "(-9885594, -60, 12792557) The actual scoped native return restores the original world and clears the same native session once: dungeoning=false, instanceTag=, retainedParticipant=false, position=(603.5, 80.0, 344.5), fixture=BlockPos{x=600, y=80, z=344}, savedReturn=BlockPos{x=603, y=80, z=344}, standingBlocks=[Block{minecraft:stone}, Block{minecraft:air}, Block{minecraft:air}], clearedFirst=-1, clearedLast=-1, registeredInstance=false, occupied=false"
+      }
+    ],
+    "skipped": 0
+  },
+  "modern_native": {
+    "cases": 822,
+    "passed": 821,
+    "failed": [
+      {
+        "name": "bothoriginalairsidingssustainnativeroundtripswithoutopposingdeadlock",
+        "message": "(-3194544, -60, 7080759) Original paired native aircraft did not sustain A-B-A service from both unchanged max-two sidings"
+      }
+    ],
+    "skipped": 0
+  },
+  "modern_order_29": {
+    "status": "pass",
+    "original_comparator_git_blob": "cad6485e80da3e65b98440cac5dd50b0f7892f2b",
+    "compared_chunks": 238,
+    "full_height_blocks_per_world": 23396352,
+    "differences": [],
+    "scope": "Independent verification uses the exact old source comparator and original reports/frames. This run precedes the staged-save candidate and does not validate it.",
+    "original_verifier_blob_verified_from_saved_bytes": true
+  },
+  "ferry": {
+    "original_runtime_report": "passed",
+    "original_strict_verifier": "failed",
+    "cause": "Unconditional AIR geometry calibration adds a fourth journeys.air_pose_math entry to the exact three-receipt coastal ferry profile",
+    "diagnostic_projection_only": "An in-memory copy omitting only the unrelated calibration passes every unchanged actual-ferry, paid-fare, pause, native-reload and nine decoded-frame check. The original report is untouched and remains rejected.",
+    "world": {
+      "seed": 70,
+      "countries": 8,
+      "country_size": 4096,
+      "regional_sites_per_country": 3
+    },
+    "candidate": "Schedule original AIR geometry calibration only in the full AIR journey profile. Exact ferry verifier is unchanged; new-source hosted rerun remains required.",
+    "candidate_source_sha256": {
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "41694f99444ff96fb72a737f73ea0a4c12fc84fd5c3fc95b920b26553e365dd1",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "2740d73a93dad2ef97ef5dcf0f95bd52468bd7c8395527311ab7cfd9d1adc448",
+      "tools/verify_modern_ferry.py": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "tests/test_modern_ferry.py": "63c34e846a2ef2095145d72fff52d7ae2a151c5002320505fc609fd73962f712"
+    },
+    "candidate_python_controls": {
+      "tests": 16,
+      "passed": 16,
+      "failures": 0
+    }
+  },
+  "files": {
+    "core-native.xml": {
+      "bytes": 84250,
+      "sha256": "739a75a34b7b7ac617b68a377ea1d5fbb1ced8f7a3ba9671aac262bd04fa9d0b"
+    },
+    "core-original-artifact.zip.gz": {
+      "bytes": 239364,
+      "sha256": "12b7bd317e1a90bb96b74b1891cc0c788fc2708f14da1c08ff046d429f63df22"
+    },
+    "core-original-job.log.gz": {
+      "bytes": 86312,
+      "sha256": "4ca3a3e29e162aa23cf17abce448b4307a47c37f78b587094c4372b826c9f99e",
+      "original_decoded_bytes": 1350581,
+      "original_decoded_sha256": "f51684d89b174e5e01c4de2c2e9246025bc59fbd37a5111c13dbef9c8ed2864b"
+    },
+    "ferry-diagnostic-projection.json": {
+      "bytes": 544,
+      "sha256": "e9b227ce89d1ea7cdab7c65102ff3a3e2efc194ca30f3549f521e6078e5c55b7"
+    },
+    "ferry-original-artifact.zip.gz": {
+      "bytes": 2995014,
+      "sha256": "819599f3d7b26976e392024c0ea21fbba4a7f3da23a7beaefc086977d1033366"
+    },
+    "ferry-original-result.json": {
+      "bytes": 231022,
+      "sha256": "fa54506dd093a3eefa8d5d3e980f2edb7c554e30deadd9674f852cd74cac4eac"
+    },
+    "modern-native.xml": {
+      "bytes": 95575,
+      "sha256": "53f2f3c6a83e87e2d482c20ade3087eaf0fb3ad4f3e7b38451749b84d00fa38e"
+    },
+    "modern-order-29-original-artifact.zip.gz": {
+      "bytes": 183272,
+      "sha256": "6651868653ded13997dbe45c16283c86aa89141ef2b9ba90f4e61054746b40df"
+    },
+    "modern-order-29-pinned-verification.json": {
+      "bytes": 4674,
+      "sha256": "86db6d4956afa5af7eba22cabf3b91049142bfddbb6782a868891041939946d0"
+    },
+    "native-modern-original-artifact.zip.gz": {
+      "bytes": 20391,
+      "sha256": "4d0a4657c8ef98c7504628898452d959d834841c94457610d7fdde265c0b5281"
+    },
+    "modern-order-29-original-verifier.py.txt": {
+      "bytes": 15648,
+      "sha256": "ab57908f3e91be01eda95d94708ba3adddd2677a8a5c9dad5a65c9bbdfa72080"
+    }
+  }
+}

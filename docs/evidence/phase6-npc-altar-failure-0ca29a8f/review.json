@@ -1,0 +1,163 @@
+{
+  "kind": "derived_original_core_failure_review",
+  "reconstruction": "This derived review and bundle mapping were regenerated after the executor reset; retained artifact bytes were freshly downloaded and verified, not reconstructed.",
+  "artifact_id": 15779910049,
+  "artifact_bytes": 813050,
+  "artifact_sha256": "ed4ebcd742a81d7d6cfbfd0d381d07df0b09d8587752b15241cc97a8dfd77b58",
+  "archive_members_crc_verified": 251,
+  "retained_members": [
+    {
+      "archive_member": "npc-aegis-acquisition/native.xml",
+      "bundle_path": "originals/npc/native.xml",
+      "original_bytes": 825,
+      "original_sha256": "d2e0ea5f7d3ee951e2b448cd9a3216a45e5333039223d9e66da4afcbf7841309",
+      "storage": "exact_bytes"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/fresh-world.marker",
+      "bundle_path": "originals/npc/fresh-world.marker",
+      "original_bytes": 37,
+      "original_sha256": "358d0707635086e58a47dbfa65c3d70aaa988c126488fe01cb4cb4bcc364d552",
+      "storage": "exact_bytes"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/source-manifest.json",
+      "bundle_path": "originals/npc/source-manifest.json.gz",
+      "original_bytes": 1032739,
+      "original_sha256": "8c37f18cea4c77d8542e737b7286100c140cd9376acd6e690c50616114db24bc",
+      "storage": "lossless_gzip"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/latest.scrubbed.log",
+      "bundle_path": "originals/npc/latest.scrubbed.log.txt",
+      "original_bytes": 97091,
+      "original_sha256": "e512c9fc380fe64f1e20d6ca9b617ccb0a16b40cff42a331ff2b1638357c99d0",
+      "storage": "exact_bytes"
+    },
+    {
+      "archive_member": "npc-aegis-acquisition/diagnostics.json",
+      "bundle_path": "originals/npc/diagnostics.json",
+      "original_bytes": 1145,
+      "original_sha256": "a7ceed126d2d2f862b395f49f9e50d90670e53bf0fcf80ab0e75b596c63bc1d1",
+      "storage": "exact_bytes"
+    },
+    {
+      "archive_member": "gametest-world/gametest-results.xml",
+      "bundle_path": "originals/general-native.xml",
+      "original_bytes": 120429,
+      "original_sha256": "0c8c9304d2bd0c5d3e87f244d4f0ea4b78df5ad5a10088aaac385736ea62d3d3",
+      "storage": "exact_bytes"
+    },
+    {
+      "archive_member": "result.json",
+      "bundle_path": "originals/result.json",
+      "original_bytes": 17956,
+      "original_sha256": "b19d9cd48732c71a552129ec9e8b3c376fccf940e3d56424de78f083b34366e2",
+      "storage": "exact_bytes"
+    },
+    {
+      "archive_member": "god-acquisition/native.xml",
+      "bundle_path": "originals/player-native.xml",
+      "original_bytes": 255,
+      "original_sha256": "066802af2f497b957fea242a0ddd03c4dc6a47e4c0f91576a60658afe48c88e8",
+      "storage": "exact_bytes"
+    },
+    {
+      "archive_member": "god-acquisition/result.json",
+      "bundle_path": "originals/player-result.json",
+      "original_bytes": 822,
+      "original_sha256": "b9041f9f1650fd20698ef8a0ddb2ee3ecaba29792539ae885d180fcf38bc7710",
+      "storage": "exact_bytes"
+    }
+  ],
+  "ordinary_units": {
+    "xml_files": 232,
+    "passed": 951,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "general_native": {
+    "cases": 1011,
+    "distinct_classname_name_pairs": 1002,
+    "unique_case_identities": false,
+    "repeated_classname_name_pairs": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "allsixstagesareearnedthroughauthorednativeoutcomes",
+        "rows": 8
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+        "rows": 3
+      }
+    ],
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "passed": 1011,
+    "rejected_cases": []
+  },
+  "separate_player_native": {
+    "cases": 1,
+    "distinct_classname_name_pairs": 1,
+    "unique_case_identities": true,
+    "repeated_classname_name_pairs": [],
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "passed": 1,
+    "rejected_cases": []
+  },
+  "separate_npc_native": {
+    "cases": 1,
+    "distinct_classname_name_pairs": 1,
+    "unique_case_identities": true,
+    "repeated_classname_name_pairs": [],
+    "failure": 1,
+    "error": 0,
+    "skipped": 0,
+    "passed": 0,
+    "rejected_cases": [
+      {
+        "name": "huntersgates:npc_aegis_native_acquisition",
+        "classname": "huntersgates:empty",
+        "time": "15.102",
+        "message": "(9901568, -60, 1397859) No clear bounded approach to original native altar 5a46c169-4e14-4cca-b238-8edb9ebc25fd at (4102.5, 98.0, 4261.5): stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=153bbdbb-2cb1-4f2f-826c-506c6526acfc boss=1191.2856/5672.8 attacks=80 hits=71 damage=4027.687774658203 attackEvents=0 canceledAttacks=0 incomingEvents=85 canceledIncoming=0 npcPhase=0 altarStrikes=80 helpers=8 raidBody=49c6d9f4-ddc2-42c2-aaf4-e3a948676b9b health=615.5033 removed=null nativeBodyLoaded=true",
+        "kind": "failure"
+      }
+    ]
+  },
+  "society_absence": "not_run_after_separate_npc_failure",
+  "source_files_verified_against_exact_git_bytes": 2924,
+  "compiled_files": {
+    "count": 3148,
+    "scope": "Original hosted source manifest declarations, not an independent local JVM rebuild."
+  },
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "fresh_world_run": "37bf0be1-e72a-4383-a876-55d4f0af9cd9",
+  "nine_required_npc_inputs": {
+    "native.xml": "present_original",
+    "fresh-world.marker": "present_original",
+    "source-manifest.json": "present_original",
+    "evidence.json": "absent_no_success_receipt",
+    "native-data/npc-aegis-acquired-inventory.nbt": "absent_no_success_receipt",
+    "native-data/npc-aegis-funded-escrow.nbt": "absent_no_success_receipt",
+    "native-data/npc-aegis-restored-escrow.nbt": "absent_no_success_receipt",
+    "native-data/npc-aegis-restored-ledger.dat": "absent_no_success_receipt",
+    "native-data/huntersgates_unique_aegis.dat": "absent_no_success_receipt"
+  },
+  "log_scope": "Exact bounded scrubbed diagnostic from the original Actions artifact; not the unsanitized complete server/job log.",
+  "full_job_log": {
+    "available": false,
+    "reason": "The dedicated GitHub full-job-log tool returned Transport closed; no unchanged retry was made."
+  },
+  "observed_failure": "The original altar search found no candidate passing all 27 unchanged room/reach/collision/ray predicates and threw immediately. The failed predicate distribution was not recorded.",
+  "limitations": [
+    "No NPC acquisition, original core pickup, return, escrow, final handoff or resale pass is claimed for this failed case.",
+    "The nine-input set is incomplete: three originals exist and six custody/evidence inputs are absent.",
+    "The exact reason all altar candidates were rejected remains unproved.",
+    "Earlier melee geometry recovery in the original log does not qualify the later failed altar route."
+  ]
+}

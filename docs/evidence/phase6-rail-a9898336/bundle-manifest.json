@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "source_commit": "a9898336b66466ac0babc02289826d8950665f2f",
+  "source_tree": "8d3086c6667e986dd7b00ca43aaaf50111f5b2f6",
+  "artifact_id": 15777245982,
+  "local_folder": "/home/agent/phase6-rail-a989-evidence",
+  "prefix": "docs/evidence/phase6-rail-a9898336",
+  "total_files": 18,
+  "total_bytes": 2169961,
+  "all_returned_blob_ids_match": true,
+  "scope": "Additive preserved failed diagnostic, no source edits or current-candidate acceptance; full ZIP remains original local artifact; these are the18 exact Git-preserved files",
+  "files": [
+    {
+      "name": "derive_summary.py",
+      "bytes": 14358,
+      "sha": "13015d4ba93e8daf98805e152bdcf06db9bc7cb6",
+      "sha256": "b79aa43b876f3b3a5254c9e02522d5591a17d041c8819b3cfccad13a80e5c5b9",
+      "returned_sha": "13015d4ba93e8daf98805e152bdcf06db9bc7cb6"
+    },
+    {
+      "name": "diagnostic-latest.log.txt",
+      "bytes": 255184,
+      "sha": "734837ef22129e26be5554a90329689405cff8ef",
+      "sha256": "0da12a730049f73ef28b439f9e2470279020f529a291003675d4c9a58c1499c8",
+      "returned_sha": "734837ef22129e26be5554a90329689405cff8ef"
+    },
+    {
+      "name": "diagnostic-native-flight-stalls.txt",
+      "bytes": 243865,
+      "sha": "740b921b46e07b33efd0fae0a308e8c1025b23c8",
+      "sha256": "8c095b965592e413c3fd02175d228ebb27d1e339ae23baad40d690b6eb1f539b",
+      "returned_sha": "740b921b46e07b33efd0fae0a308e8c1025b23c8"
+    },
+    {
+      "name": "diagnostic-watchdog-modern-smoke.txt",
+      "bytes": 18477,
+      "sha": "43cf66fd94925bbdc1ba02e09d72b9df13fd2f6d",
+      "sha256": "895c9c3a92a2017d498fe22047d1d7d4b4d6244c415250ae0170a916159d86bb",
+      "returned_sha": "43cf66fd94925bbdc1ba02e09d72b9df13fd2f6d"
+    },
+    {
+      "name": "disassemble_producer.py",
+      "bytes": 3137,
+      "sha": "fa81b0506661ca11f83016f886742f24215c22c6",
+      "sha256": "02f204c3ea099d5328bd14b3e7770bebe52493afe3ae20cff11a52664b38e229",
+      "returned_sha": "fa81b0506661ca11f83016f886742f24215c22c6"
+    },
+    {
+      "name": "final-jobs.json",
+      "bytes": 3231,
+      "sha": "eb1cdec80534e4cf165c2ac7d0600029cc00ab00",
+      "sha256": "038a95bf779cd7b1708917da9f274842208b41b4fae0d4206f2134a87b817cde",
+      "returned_sha": "eb1cdec80534e4cf165c2ac7d0600029cc00ab00"
+    },
+    {
+      "name": "flight-original-job-lines.log",
+      "bytes": 230570,
+      "sha": "50fdb160b452437ef1955a7a9e043e764df734bf",
+      "sha256": "b7b2edbae1158e7875d46afa4cf51e3774ec971450e12b2a874766c4210ac0e0",
+      "returned_sha": "50fdb160b452437ef1955a7a9e043e764df734bf"
+    },
+    {
+      "name": "independent-review.json",
+      "bytes": 6692,
+      "sha": "8690a5614ac979db1543c88243d2849b1c208ef8",
+      "sha256": "11ab9db92a1bee923dd4b83b2c5ac814a7486c7ea80dda56645dbb4d00eb20e6",
+      "returned_sha": "8690a5614ac979db1543c88243d2849b1c208ef8"
+    },
+    {
+      "name": "inspect_stalls.py",
+      "bytes": 5633,
+      "sha": "1e5ca6e85d30c542de8cba7fd0797492930e34c6",
+      "sha256": "3c6a822dda44a2d1a5a5d506e3f61bbac0008270852c5daa0ee59967717a3a1f",
+      "returned_sha": "1e5ca6e85d30c542de8cba7fd0797492930e34c6"
+    },
+    {
+      "name": "job-selection-provenance.json",
+      "bytes": 573,
+      "sha": "0bd40cdab791a0719d6f4fdc6ea34c10ef6168a5",
+      "sha256": "cda24a77ddf92a963e1a50cc2ef8a6f208c0d6b2ce508ec5450556ec14eb4468",
+      "returned_sha": "0bd40cdab791a0719d6f4fdc6ea34c10ef6168a5"
+    },
+    {
+      "name": "original-member-manifest.json",
+      "bytes": 12188,
+      "sha": "60e9e2e8585c5308df665c6949f818c9c2ac2322",
+      "sha256": "08ad502803b54bf0e127ee5180fb8511017f1b99ee7b5747449e993f709e76f1",
+      "returned_sha": "60e9e2e8585c5308df665c6949f818c9c2ac2322"
+    },
+    {
+      "name": "pinned-producer-disassembly.txt",
+      "bytes": 22641,
+      "sha": "38fbaa30679914750627cd366f0e9dfece6a3490",
+      "sha256": "7996c1eb13ded0938d134b3b0057745a3733a2c2ae9df1c10a02ce1b6ce2d8be",
+      "returned_sha": "38fbaa30679914750627cd366f0e9dfece6a3490"
+    },
+    {
+      "name": "README.md",
+      "bytes": 8630,
+      "sha": "e8ef6a3e21a6ba9687a2ef6e2f6c89a99fd533df",
+      "sha256": "a0c917ca844fe3374cca7657d88817f64fc7cc86da2cbf6f1a5f9eaaebd7392a",
+      "returned_sha": "e8ef6a3e21a6ba9687a2ef6e2f6c89a99fd533df"
+    },
+    {
+      "name": "receipt.json",
+      "bytes": 38918,
+      "sha": "9aa021df2ef9106b42464761760e7a920dfc2f24",
+      "sha256": "93b30106aa7052f80625c9ba09809907c162323735fa239ecd5ae785b65c892c",
+      "returned_sha": "9aa021df2ef9106b42464761760e7a920dfc2f24"
+    },
+    {
+      "name": "result.json",
+      "bytes": 1289978,
+      "sha": "1483b21bdff3e4a9445ad59ec34096fe78962d18",
+      "sha256": "fea0cd062ecce3320bd6ac6b0baf83e72b2675b2338b06a2fb80dbf3a0207675",
+      "returned_sha": "1483b21bdff3e4a9445ad59ec34096fe78962d18"
+    },
+    {
+      "name": "run-receipt.json",
+      "bytes": 1059,
+      "sha": "15ef1e887be9fda40942adeda6922c130cb6afdd",
+      "sha256": "865b6060830e76ad72400854382f0bff1830938a972ec432bc9e96a197a106b5",
+      "returned_sha": "15ef1e887be9fda40942adeda6922c130cb6afdd"
+    },
+    {
+      "name": "source-and-warning-job-lines.log",
+      "bytes": 3844,
+      "sha": "a25cbdd0b79d71389c11f7db7b1393d8ae214413",
+      "sha256": "2df279d34b4d82ec81235bd8098a74094fdf41996dc9af16452beba0120df9f4",
+      "returned_sha": "a25cbdd0b79d71389c11f7db7b1393d8ae214413"
+    },
+    {
+      "name": "source-binding.json",
+      "bytes": 10983,
+      "sha": "314ca746e03200fb8ed9d644646702908b0fb348",
+      "sha256": "4f9a761f96e42c8449621190f5206788f9ff72a94e84d3f32c21f6ff60f3828d",
+      "returned_sha": "314ca746e03200fb8ed9d644646702908b0fb348"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/derive_summary.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13015d4ba93e8daf98805e152bdcf06db9bc7cb6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/diagnostic-latest.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "734837ef22129e26be5554a90329689405cff8ef"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/diagnostic-native-flight-stalls.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "740b921b46e07b33efd0fae0a308e8c1025b23c8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/diagnostic-watchdog-modern-smoke.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43cf66fd94925bbdc1ba02e09d72b9df13fd2f6d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/disassemble_producer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa81b0506661ca11f83016f886742f24215c22c6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/final-jobs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb1cdec80534e4cf165c2ac7d0600029cc00ab00"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/flight-original-job-lines.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50fdb160b452437ef1955a7a9e043e764df734bf"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8690a5614ac979db1543c88243d2849b1c208ef8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/inspect_stalls.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e5ca6e85d30c542de8cba7fd0797492930e34c6"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/job-selection-provenance.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bd40cdab791a0719d6f4fdc6ea34c10ef6168a5"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/original-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60e9e2e8585c5308df665c6949f818c9c2ac2322"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/pinned-producer-disassembly.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38fbaa30679914750627cd366f0e9dfece6a3490"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8ef6a3e21a6ba9687a2ef6e2f6c89a99fd533df"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9aa021df2ef9106b42464761760e7a920dfc2f24"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1483b21bdff3e4a9445ad59ec34096fe78962d18"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/run-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15ef1e887be9fda40942adeda6922c130cb6afdd"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/source-and-warning-job-lines.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a25cbdd0b79d71389c11f7db7b1393d8ae214413"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-a9898336/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "314ca746e03200fb8ed9d644646702908b0fb348"
+    }
+  ]
+}

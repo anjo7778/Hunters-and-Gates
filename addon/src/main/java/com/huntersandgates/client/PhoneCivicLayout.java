@@ -2,7 +2,7 @@ package com.huntersandgates.client;
 
 /** Pure logical-pixel geometry for the original eight and combined twelve phone applications. */
 final class PhoneCivicLayout {
-    static final int TABS=8, BUTTON_HEIGHT=18, NAV_GAP=3;
+    static final int TABS=12, COLUMNS=6, BUTTON_HEIGHT=18, NAV_GAP=3;
     final int width,height,left,top,bodyX,bodyWidth,bodyTop,bodyBottom,textX,textWidth,scrollX,pitch,capacity;
     final boolean wide,ready;
     private final int tabs,columns;
@@ -10,7 +10,7 @@ final class PhoneCivicLayout {
         this(viewportWidth,viewportHeight,lineHeight,TABS);
     }
     PhoneCivicLayout(int viewportWidth,int viewportHeight,int lineHeight,int tabs){
-        if(viewportWidth<0||viewportHeight<0||lineHeight<1||lineHeight>32||tabs<1||tabs>12)throw new IllegalArgumentException("Invalid phone viewport");
+        if(viewportWidth<0||viewportHeight<0||lineHeight<1||lineHeight>32||tabs<1||tabs>TABS)throw new IllegalArgumentException("Invalid phone viewport");
         this.tabs=tabs;
         wide=viewportWidth>=640&&viewportHeight>=340;
         width=Math.max(0,Math.min(wide?520:336,viewportWidth-12));
@@ -19,7 +19,7 @@ final class PhoneCivicLayout {
         bodyX=wide?126:8;bodyWidth=width-bodyX-8;
         // The twelve apps retain two compact rows at native auto scale.
         // Narrower windows use four columns and must still fit the reading area.
-        columns=tabs>8&&width>=288?6:4;
+        columns=tabs>8&&width>=288?COLUMNS:4;
         bodyTop=wide?26:25+((tabs+columns-1)/columns)*(BUTTON_HEIGHT+NAV_GAP);bodyBottom=height-53;
         textX=bodyX+6;textWidth=bodyWidth-30;scrollX=width-27;
         pitch=Math.max(11,lineHeight+2);

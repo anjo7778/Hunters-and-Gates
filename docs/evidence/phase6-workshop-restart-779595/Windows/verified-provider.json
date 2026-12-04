@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "source": "779595a5a79f75ae678156d90376e2dbcc5beed4",
+  "source_mode": "exact_committed",
+  "cases": [
+    {
+      "cut": "furnishing_intent",
+      "run": "5bdde5e9-4a0c-4be8-829e-8c61de655571",
+      "outcome": "protected_incomplete_furnishing",
+      "provider": "sun.nio.fs.WindowsFileSystemProvider",
+      "file_store": "NTFS",
+      "production_count": 0,
+      "native_resume_ticks": 400,
+      "no_replay_ticks": 400
+    },
+    {
+      "cut": "fuel_witness",
+      "run": "aa7a168a-3f58-49bd-83e4-3c6294ec3d91",
+      "outcome": "completed_exactly_once",
+      "provider": "sun.nio.fs.WindowsFileSystemProvider",
+      "file_store": "NTFS",
+      "production_count": 1,
+      "native_resume_ticks": 1701,
+      "no_replay_ticks": 300
+    },
+    {
+      "cut": "staged_witness",
+      "run": "fac68585-3a4d-4d2e-98f6-0f74f07659b3",
+      "outcome": "completed_exactly_once",
+      "provider": "sun.nio.fs.WindowsFileSystemProvider",
+      "file_store": "NTFS",
+      "production_count": 1,
+      "native_resume_ticks": 1701,
+      "no_replay_ticks": 300
+    },
+    {
+      "cut": "collecting_intent",
+      "run": "175df7d3-72a7-489b-baea-6e3dda6a0e6e",
+      "outcome": "completed_exactly_once",
+      "provider": "sun.nio.fs.WindowsFileSystemProvider",
+      "file_store": "NTFS",
+      "production_count": 1,
+      "native_resume_ticks": 1511,
+      "no_replay_ticks": 300
+    },
+    {
+      "cut": "capture_witness",
+      "run": "d9f6c331-2bc3-4cb8-a5e2-98977c0f4e96",
+      "outcome": "completed_exactly_once",
+      "provider": "sun.nio.fs.WindowsFileSystemProvider",
+      "file_store": "NTFS",
+      "production_count": 1,
+      "native_resume_ticks": 1709,
+      "no_replay_ticks": 300
+    },
+    {
+      "cut": "released_markers",
+      "run": "a069ad86-f376-4cd8-adf4-84ae3f8a44bb",
+      "outcome": "completed_exactly_once",
+      "provider": "sun.nio.fs.WindowsFileSystemProvider",
+      "file_store": "NTFS",
+      "production_count": 1,
+      "native_resume_ticks": 1579,
+      "no_replay_ticks": 300
+    }
+  ],
+  "expected": 6,
+  "passed": 6,
+  "manifest": {
+    "sha256": "c344b3468ddcb02199a4bc9106266ded2dfb27955a3927d60b21e5058f845e53",
+    "source_files": 2552,
+    "compiled_files": 3964,
+    "native_jars": 15
+  },
+  "scope": "Actual abrupt-process native world recovery on the recorded provider; not hardware power-loss atomicity"
+}

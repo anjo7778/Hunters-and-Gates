@@ -27,7 +27,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class EquipmentReinforcementGameTests {
     private static ItemStack stack(String id){return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));}
-    private static AnvilMenu menu(GameTestHelper helper,ServerPlayer player,ItemStack left,ItemStack right){
+    static AnvilMenu menu(GameTestHelper helper,ServerPlayer player,ItemStack left,ItemStack right){
         var local=new BlockPos(3,2,3);
         helper.setBlock(local.below(),Blocks.STONE);helper.setBlock(local,Blocks.ANVIL);
         var pos=helper.absolutePos(local);

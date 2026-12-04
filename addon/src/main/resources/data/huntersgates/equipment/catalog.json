@@ -25682,7 +25682,7 @@
     "discovery_only_count": 2
   },
   "battleaxe_contract": {
-    "status": "native_axe_prototypes_pending_compile_and_gameplay",
+    "status": "native_melee_admission_verified_rendered_review_pending",
     "count": 9,
     "grades": [
       "D",
@@ -25709,13 +25709,16 @@
     "native_item_class": "AxeItem",
     "exact_metal_repair": true,
     "epic_fight_verified": false,
-    "npc_weapon_selection_enabled": false,
-    "tournament_enabled": false,
+    "npc_weapon_selection_enabled": true,
+    "tournament_enabled": true,
     "exceptional_discovery_only_unchanged": true,
-    "epic_fight_preset": "epicfight:axe"
+    "epic_fight_preset": "epicfight:axe",
+    "npc_weapon_selection_scope": "Exact reviewed items; assigned noncanonical Fighter/MELEE or Tanker/HEAVY with empty offhand; native attack damage and original paid custody only.",
+    "tournament_scope": "Exact equipment-grade minimum; existing attribute, enchantment and bounded reinforcement checks; no socketed or evolved gear.",
+    "native_admission_evidence": "docs/evidence/phase6-native-melee-admission-v7.json"
   },
   "polearm_contract": {
-    "status": "native_polearm_prototypes_pending_compile_and_gameplay",
+    "status": "native_melee_admission_verified_rendered_review_pending",
     "count": 9,
     "grades": [
       "D",
@@ -25743,12 +25746,15 @@
     "reach_bonus": 1,
     "epic_fight_preset": "epicfight:spear",
     "epic_fight_verified": false,
-    "npc_weapon_selection_enabled": false,
-    "tournament_enabled": false,
-    "exceptional_discovery_only_unchanged": true
+    "npc_weapon_selection_enabled": true,
+    "tournament_enabled": true,
+    "exceptional_discovery_only_unchanged": true,
+    "npc_weapon_selection_scope": "Exact reviewed items; assigned noncanonical Fighter/MELEE or Tanker/HEAVY with empty offhand; native attack damage and original paid custody only.",
+    "tournament_scope": "Exact equipment-grade minimum; existing attribute, enchantment and bounded reinforcement checks; no socketed or evolved gear.",
+    "native_admission_evidence": "docs/evidence/phase6-native-melee-admission-v7.json"
   },
   "katana_contract": {
-    "status": "native_katana_prototypes_pending_compile_and_gameplay",
+    "status": "native_melee_admission_verified_rendered_review_pending",
     "count": 9,
     "grades": [
       "D",
@@ -25775,12 +25781,15 @@
     "native_item_class": "SwordItem subclass",
     "epic_fight_preset": "epicfight:uchigatana",
     "epic_fight_verified": false,
-    "npc_weapon_selection_enabled": false,
-    "tournament_enabled": false,
-    "exceptional_discovery_only_unchanged": true
+    "npc_weapon_selection_enabled": true,
+    "tournament_enabled": true,
+    "exceptional_discovery_only_unchanged": true,
+    "npc_weapon_selection_scope": "Exact reviewed items; assigned noncanonical Fighter/MELEE or Tanker/HEAVY with empty offhand; native attack damage and original paid custody only.",
+    "tournament_scope": "Exact equipment-grade minimum; existing attribute, enchantment and bounded reinforcement checks; no socketed or evolved gear.",
+    "native_admission_evidence": "docs/evidence/phase6-native-melee-admission-v7.json"
   },
   "blunt_contract": {
-    "status": "native_blunt_prototypes_pending_compile_and_gameplay",
+    "status": "native_melee_admission_verified_rendered_review_pending",
     "count": 9,
     "grades": [
       "D",
@@ -25825,9 +25834,12 @@
     "knockback_mainhand_max": 0.9,
     "vanilla_mace_smash_enabled": false,
     "epic_fight_verified": false,
-    "npc_weapon_selection_enabled": false,
-    "tournament_enabled": false,
-    "exceptional_discovery_only_unchanged": true
+    "npc_weapon_selection_enabled": true,
+    "tournament_enabled": true,
+    "exceptional_discovery_only_unchanged": true,
+    "npc_weapon_selection_scope": "Exact reviewed items; assigned noncanonical Fighter/MELEE or Tanker/HEAVY with empty offhand; native attack damage and original paid custody only.",
+    "tournament_scope": "Exact equipment-grade minimum; existing attribute, enchantment and bounded reinforcement checks; no socketed or evolved gear.",
+    "native_admission_evidence": "docs/evidence/phase6-native-melee-admission-v7.json"
   },
   "ranged_contract": {
     "status": "native_bow_and_crossbow_prototypes_pending_compile_and_gameplay",

@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.huntersandgates.transport.service.NativePlatformArrival;
 
 import com.huntersandgates.transport.service.MtrNativeAdapter;
+import com.huntersandgates.transport.service.NativePlatformArrival;
 import java.util.*;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -85,6 +86,10 @@ public final class NativeTransportMtrGameTests {
             }
             if(stage[0]>=2&&depot!=null)for(var siding:depot.savedRails)siding.iterateVehicles(vehicle->{
                 if(vehicle.getIsOnRoute())departed[0]=true;var head=vehicle.getHeadPositionAndTiltAngle();
+                // Finite native routes may clear display IDs while opening
+                // the actual final platform. Use the existing production
+                // arrival observer, which also requires stopped motion and
+                // the exact completed path, stop index and platform geometry.
                 if(NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(lastPlatform[0])))reached[0]=true;
                 if(reached[0]&&NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(firstPlatform[0])))returned[0]=true;
                 if(head!=null&&head.position().y()>380)airborne[0]=true;

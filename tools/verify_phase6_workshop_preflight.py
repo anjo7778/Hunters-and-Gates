@@ -11,6 +11,9 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 TEST_ROOT = Path("addon/src/gameTest/java/com/huntersandgates/test")
 REQUIRED = {
+    "SocietyWireGameTests": (
+        "nativeWorkshopActivationHonorsDefaultsAndOptOut",
+    ),
     "NativeManaAnvilGameTests": (
         "nativeTwoSlotAnvilProducesSwordAndInfusedArmor",
         "nativeWorkshopIsolationRejectsSharedPylonNetwork",
@@ -39,6 +42,54 @@ REQUIRED = {
     ),
     "NativeSocietyWorkshopCityGameTests": (
         "assignedPublicCityWorkshopFurnishesRealNativePairOnlyOnce",
+    ),
+    "NativeSocietyWorkshopSchedulerGameTests": (
+        "autonomousCityWorkshopCompletesPaidStockThroughRealNativeTicks",
+    ),
+    "NativeSocietyGatePreparationGameTests": (
+        "nativePreparedGateEntrySurvivesActualOverworldBiomePoll",
+        "invalidatedNativeEntryTokenCannotRetainPreparedDungeonState",
+    ),
+    "NativeLevelCapGameTests": (
+        "newNativeWorldRulesDefaultToUnlimitedPlayerLevels",
+        "explicitNativeLevelCapsSurviveCompressedSaveAndReload",
+    ),
+    "NativeSocietyExpandedWeaponGameTests": (
+        "nativeFighterUsesPaidWornBattleaxeWithoutReplacingItsCustody",
+        "nativeFighterUsesPaidWornXGradeBattleaxeWithoutRankGrant",
+        "nativeTankerUsesPaidWornBattleaxeWithoutReplacingItsCustody",
+        "nativeTankerUsesPaidWornXGradeBattleaxeWithoutRankGrant",
+        "paidExpandedMeleeOwnershipPreservesUnsupportedNativeLoadouts",
+    ),
+    "NativeSocietyExpandedMeleeGameTests": (
+        "nativeFighterUsesPaidWornPolearmThroughNativeMelee",
+        "nativeFighterUsesPaidWornHighPolearmWithoutRankGrant",
+        "nativeTankerUsesPaidWornPolearmThroughNativeMelee",
+        "nativeTankerUsesPaidWornHighPolearmWithoutRankGrant",
+        "nativeFighterUsesPaidWornKatanaThroughNativeMelee",
+        "nativeFighterUsesPaidWornHighKatanaWithoutRankGrant",
+        "nativeTankerUsesPaidWornKatanaThroughNativeMelee",
+        "nativeTankerUsesPaidWornHighKatanaWithoutRankGrant",
+        "nativeFighterUsesPaidWornMaceThroughNativeMelee",
+        "nativeFighterUsesPaidWornWarhammerWithoutRankGrant",
+        "nativeTankerUsesPaidWornMaceThroughNativeMelee",
+        "nativeTankerUsesPaidWornWarhammerWithoutRankGrant",
+    ),
+    "TournamentExpandedWeaponGameTests": (
+        "expandedBattleaxesKeepNativeDivisionCapsAndResources",
+        "expandedPolearmsKeepNativeDivisionCapsAndResources",
+        "expandedKatanasKeepNativeDivisionCapsAndResources",
+        "expandedBluntWeaponsKeepNativeDivisionCapsAndResources",
+        "paidExpandedMeleeReinforcementRetainsCapsAndExactCosts",
+        "expandedMeleeRejectsUnreviewedEnhancementsAndSpecialFamilies",
+    ),
+    "NativeSocietyExceptionalObjectiveGameTests": (
+        "exceptionalIndividualPursuesObservedThreatThroughRealNativeCombatAndReload",
+    ),
+    "NativeSocietyMaterialResearchGameTests": (
+        "paidMaterialAssayConsumesOriginalsAndArchivesOnceAfterNativeWork",
+        "unfundedCancelledAndInvalidRecipeAssaysPreserveOriginalCustody",
+        "privateResearchArchiveMigratesClearsAndQuarantinesDuplicateOrForeignReceipts",
     ),
     "UniqueAegisGameTests": ("worldUniqueAegisHasOneIdentityAndGuardedPaidTokenTransitions",),
 }

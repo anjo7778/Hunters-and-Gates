@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "run": "aa7a168a-3f58-49bd-83e4-3c6294ec3d91",
+  "cut": "fuel_witness",
+  "stage": "resume",
+  "pid": 8856,
+  "process_started": "2026-12-03T14:34:47.496Z",
+  "started": "2026-12-03T14:35:15.949057700Z",
+  "provider": "sun.nio.fs.WindowsFileSystemProvider",
+  "file_store": "NTFS",
+  "os": "Windows Server 2025",
+  "java": "21.0.13.1",
+  "world": "D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\addon\\build\\workshop-restart\\runs\\b48ddca1-f883-4080-9487-c796d7d3fd17\\fuel_witness\\native-world",
+  "boot_time": 21,
+  "native_seed": 606,
+  "checkpoint_observations": [
+    {
+      "nanos": 14702400,
+      "owner": "machines",
+      "success": true,
+      "tick": 242
+    },
+    {
+      "nanos": 440611700,
+      "owner": "society",
+      "success": true,
+      "tick": 242
+    },
+    {
+      "nanos": 3613200,
+      "owner": "machines",
+      "success": true,
+      "tick": 442
+    },
+    {
+      "nanos": 261748100,
+      "owner": "society",
+      "success": true,
+      "tick": 442
+    },
+    {
+      "nanos": 232009500,
+      "owner": "society",
+      "success": true,
+      "tick": 442
+    },
+    {
+      "nanos": 228472700,
+      "owner": "society",
+      "success": true,
+      "tick": 642
+    },
+    {
+      "nanos": 3526500,
+      "owner": "machines",
+      "success": true,
+      "tick": 642
+    },
+    {
+      "nanos": 2223000,
+      "owner": "machines",
+      "success": true,
+      "tick": 642
+    },
+    {
+      "nanos": 263785800,
+      "owner": "society",
+      "success": true,
+      "tick": 642
+    },
+    {
+      "nanos": 222807900,
+      "owner": "society",
+      "success": true,
+      "tick": 842
+    },
+    {
+      "nanos": 2974000,
+      "owner": "machines",
+      "success": true,
+      "tick": 842
+    },
+    {
+      "nanos": 3006600,
+      "owner": "machines",
+      "success": true,
+      "tick": 842
+    },
+    {
+      "nanos": 216083900,
+      "owner": "society",
+      "success": true,
+      "tick": 842
+    },
+    {
+      "nanos": 251099300,
+      "owner": "society",
+      "success": true,
+      "tick": 1042
+    },
+    {
+      "nanos": 3515700,
+      "owner": "machines",
+      "success": true,
+      "tick": 1042
+    },
+    {
+      "nanos": 251419300,
+      "owner": "society",
+      "success": true,
+      "tick": 1042
+    },
+    {
+      "nanos": 3864200,
+      "owner": "machines",
+      "success": true,
+      "tick": 1242
+    },
+    {
+      "nanos": 259950000,
+      "owner": "society",
+      "success": true,
+      "tick": 1242
+    },
+    {
+      "nanos": 244316000,
+      "owner": "society",
+      "success": true,
+      "tick": 1242
+    },
+    {
+      "nanos": 235828900,
+      "owner": "society",
+      "success": true,
+      "tick": 1442
+    },
+    {
+      "nanos": 3578500,
+      "owner": "machines",
+      "success": true,
+      "tick": 1442
+    },
+    {
+      "nanos": 2260400,
+      "owner": "machines",
+      "success": true,
+      "tick": 1442
+    },
+    {
+      "nanos": 236943300,
+      "owner": "society",
+      "success": true,
+      "tick": 1442
+    }
+  ],
+  "same_native_world": true,
+  "exact_native_owners_loaded": true,
+  "exact_controller_checkpoint_loaded": true,
+  "supplier_playerdata_loaded": true,
+  "supplier_observer_loaded": true,
+  "baseline_time": 21,
+  "interruption_time": 221,
+  "resume_owner_sha256": {
+    "level.dat": "a014271f0ff1b0abf2ea5e11fceb95263ee807b9cd33d09846a4945cfdddc0d0",
+    "data/hunter_society.dat": "2e59123d7e46e7a578019f9cedb34ad31b3174fc3722415da121dbaf0a3e7efd",
+    "data/huntersgates_countries.dat": "90aa7c633dec4dd0118e53415c73ffd48966a1cb8713ef6441e806b5c852912d",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/321c5bb3-efbd-40d4-a3cc-756c010c150c.dat": "b538f2088c91e6b313f169e98323244ced33283bc1ccbb4c316928d1adecfaeb",
+    "region/r.1367.1367.mca": "22b40f866617fa956c17d92e9ba57fc1d79fc1c3d0b1c59a9e869026e3c87fc8",
+    "entities/r.1367.1367.mca": "c061075040736e92be4acb7962e40466fa4b447e832f2986ce81d3dbb028f99b"
+  },
+  "level_dat_startup": {
+    "loaded_sha256": "a014271f0ff1b0abf2ea5e11fceb95263ee807b9cd33d09846a4945cfdddc0d0",
+    "loaded_last_played": 1796308511534,
+    "native_data_unchanged": true,
+    "original_sha256": "53f8ebac23c151603f6f2859c3de6918fd2d723e32813440c4f0c835e667af3c",
+    "original_last_played": 1796308484616
+  },
+  "original_body_loaded": true,
+  "original_body": "01e022c3-d22b-4703-9576-15afba4171b0",
+  "status": "passed",
+  "outcome": "completed_exactly_once",
+  "finished_tick": 1743,
+  "observed_resume_ticks": 1701,
+  "no_replay_ticks": 300,
+  "original_hunter": "8ff3c0c1-f1b0-491c-bac1-bd5eec7b472c",
+  "original_supplier": "321c5bb3-efbd-40d4-a3cc-756c010c150c",
+  "original_job": "4c38d024-6642-431a-ae99-8ce31efb1af6",
+  "original_lots": [
+    "6fd57e2e-08f9-4fca-a0c8-931857c9a954",
+    "5bc379cb-cbb7-41ac-8bc2-27d785ac8d87",
+    "d41dd2e7-019f-4806-963f-52a4d4f11655"
+  ],
+  "hunter_gold": 997,
+  "supplier_gold": 503,
+  "combat_xp": 0,
+  "production_count": 1,
+  "peak_mana": 320,
+  "recipe_mana": 50,
+  "remaining_mana": 270,
+  "verified_pre_shutdown_owner_sha256": {
+    "level.dat": "e021e98e42a95f738c1f3548ddfa1e765620c2c457c924afcc54a2eb3a80aac6",
+    "data/hunter_society.dat": "575c4b07ab3347992ab0ffb3e2bc30e8e379fa9e06fdaa130e1aa1f6a1f8815a",
+    "data/huntersgates_countries.dat": "d5505867b9e83f10072c3baa6260de10dda9c82250e5e27914a9da01bd8520f3",
+    "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+    "playerdata/321c5bb3-efbd-40d4-a3cc-756c010c150c.dat": "b538f2088c91e6b313f169e98323244ced33283bc1ccbb4c316928d1adecfaeb",
+    "region/r.1367.1367.mca": "11412fb15f94dbfe2a2be4fbcea858702e036e8c14d98148cdc92e3e191ad955",
+    "entities/r.1367.1367.mca": "de56261020f203fb7062186b2af06402c11f6bdd7bdeaf89b6dde32038cbf2bd"
+  },
+  "result_nbt_sha256": "7476f327dc26da35cf4d44f7deea285952fb9ab251aad8f5b3d904c3dbb66d3d",
+  "reported_at": "2026-12-03T14:35:33.967692400Z"
+}

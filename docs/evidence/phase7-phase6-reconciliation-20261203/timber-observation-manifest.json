@@ -1,0 +1,24 @@
+{
+  "purpose": "Passive timber conservation failure evidence only; no race fix or acceptance claim.",
+  "run_id": 47236773293,
+  "job_id": 144717828921,
+  "head_commit": "35af009d01944e8cf35a177cbaf34eb6776fdd16",
+  "merge_ref": "a32461c7fbc97ca372583bf95fbb62a7c3db4ba4",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java",
+  "source_git_blob": "64942fe81b1bc124ee0d18755327065d69dc259c",
+  "source_sha256": "2bf3652983d8063df19fc024e78f649a83f88bffa7e8eced66161f91adaf445f",
+  "source_bytes": 40520,
+  "proposal_sha256": "acf6a70acec7236f8c6181cce74b33608964b99e637419d3f3a68873836733d3",
+  "proposal_bytes": 43138,
+  "predicate_unchanged": "p.marketGold==999&&state.payments().isEmpty()",
+  "checks": [
+    "Exact source blob matches GitHub35af and current combined checkout",
+    "Both test entry points retained",
+    "Exact global conservation predicate unchanged",
+    "Reversing only three observed edits restores source bytes",
+    "Payment diagnostics bounded to64 with samplesTruncated, all four exact lot observations retained"
+  ],
+  "runtime_validation": "Not compiled or run; root integration will validate.",
+  "payment_observation": "All-payment emptiness and total count retained; at most64 natural payment records printed, with explicit samplesTruncated; no acceptance filtering."
+}

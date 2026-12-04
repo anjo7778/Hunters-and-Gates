@@ -25,6 +25,10 @@ public final class HuntersGates {
     public HuntersGates(IEventBus modBus) {
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
         PowerProfiles.ATTACHMENTS.register(modBus);
+        com.huntersandgates.endgame.PrivateSystemVault.ATTACHMENTS.register(modBus);
+        com.huntersandgates.endgame.PrivateSystemObjectives.ATTACHMENTS.register(modBus);
+        com.huntersandgates.endgame.PrivateSanctuary.ATTACHMENTS.register(modBus);
+        com.huntersandgates.endgame.SanctuaryFacilities.ATTACHMENTS.register(modBus);
         AppearanceProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.city.infrastructure.InfrastructureServer.ATTACHMENTS.register(modBus);
         com.huntersandgates.city.infrastructure.ModernTerrainBaseline.ATTACHMENTS.register(modBus);
@@ -63,10 +67,11 @@ public final class HuntersGates {
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);
         modBus.addListener(com.huntersandgates.country.network.CountryNetwork::register);
         modBus.addListener(com.huntersandgates.society.network.SocietyNetwork::register);
-        com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.init(modBus);
         modBus.addListener(com.huntersandgates.immersion.WardrobeNetwork::register);
         modBus.addListener(com.huntersandgates.city.ui.CityTerminalNetwork::register);
         modBus.addListener(com.huntersandgates.tournament.network.TournamentNetwork::register);
+        modBus.addListener(com.huntersandgates.history.HistoryArchiveNetwork::register);
+        com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.init(modBus);
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.bestiary.NativeMonsterMaterialDrops.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.equipment.NativeAegisDiscovery.class);
@@ -76,9 +81,13 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(com.huntersandgates.families.fire.PowerFieldEntity.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
-        NeoForge.EVENT_BUS.register(AppearanceCommands.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSystemArchive.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSystemVault.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.PrivateSanctuary.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.endgame.SanctuaryFacilities.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.command.ArtifactCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.command.SkillRunestoneCommands.class);
+        NeoForge.EVENT_BUS.register(AppearanceCommands.class);
         if (ModList.get().isLoaded("hunter_society")) {
             NeoForge.EVENT_BUS.register(com.huntersandgates.command.GateCommands.class);
         }

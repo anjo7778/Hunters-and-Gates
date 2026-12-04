@@ -46,6 +46,9 @@ import static com.huntersandgates.society.NpcGrowthProfile.HumanRank.*;
 
 /** Disposable native identities; actual entity sync, tablet requests, viewer and world save/rejoin. */
 public final class NativePresentationClientProbe {
+    private static final String PRESENTATION_GUILD_NAME = "HG public rank fixture";
+    private static final String PRESENTATION_GUILD_MARK = " • ["
+            + com.huntersandgates.immersion.GuildCrest.cleanName(PRESENTATION_GUILD_NAME, 24) + "]";
     private record Actor(UUID profile, UUID entity, String name, String rank, String skin,
                          GuildBrandingService.MemberMark guildMark,
                          NativeGrowthState growth, SocietyHunterProfile original) {}
@@ -67,7 +70,7 @@ public final class NativePresentationClientProbe {
         require(countries.healthy() && services != null,
                 "Public presentation fixtures require healthy native regional and Association records");
         var guilds = GuildSavedData.get(player.server.overworld());
-        var guild = guilds.createGuild("HG public rank fixture", player.getUUID(), player.getGameProfile().getName());
+        var guild = guilds.createGuild(PRESENTATION_GUILD_NAME, player.getUUID(), player.getGameProfile().getName());
         require(guild != null, "Native guild creation could not authorize the disposable roster viewer");
         guildId = guild.id;
         var created = new ArrayList<Actor>();
@@ -245,7 +248,8 @@ public final class NativePresentationClientProbe {
     public static void observeClientNames() {
         require(clientReady(), "Four registered native labels have not synchronized");
         update(Map.of("client_nameplates_synced", true, "packaged_skin_identity_preserved", true,
-                "functional_rank_preserved", true));
+                "functional_rank_preserved", true, "guild_member_mark_preserved", true,
+                "guild_member_mark", PRESENTATION_GUILD_MARK));
     }
 
     public static void openTablet(ServerPlayer player) {

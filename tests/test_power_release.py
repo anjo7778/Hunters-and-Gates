@@ -151,6 +151,20 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(release.ReleaseError):
             release.package(self.root, self.output, SOURCE)
 
+    def test_exact_native_landmark_group_survives_package_and_bundle_verification(self):
+        name = "huntersgates.dungeons.mixins.json"
+        payload = (Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name).read_bytes()
+        self.jar = make_jar({name: payload})
+        (self.root / "addon/build/libs" / self.filename).write_bytes(self.jar)
+        record, jar, _ = self.packaged()
+        self.assertEqual(record["sha256"], release.digest(self.jar))
+        with zipfile.ZipFile(io.BytesIO(jar)) as archive:
+            self.assertEqual(archive.read(name), payload)
+        for unreviewed in ("huntersgates.game_test.landmark.mixins.json",
+                           "huntersgates.dungeons.test.mixins.json", "other.dungeons.mixins.json"):
+            with self.subTest(name=unreviewed), self.assertRaisesRegex(release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({unreviewed: payload}), VERSION)
+
     def test_test_failures_missing_checks_and_skips_prevent_packaging(self):
         for section, change in (("unit_tests", {"failed": 1}), ("native_integration", {"status": "not_run"}),
                                 ("native_integration", {"tests": 32}), ("unit_tests", {"skipped": 1})):
@@ -232,6 +246,22 @@ class ReleaseTests(unittest.TestCase):
         config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
         release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
 
+    def test_archive_accepts_exact_production_aircraft_config_without_admitting_other_root_configs(self):
+        name = "huntersgates.aircraft.mixins.json"
+        config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
+        payload = config.read_bytes()
+        self.jar = make_jar({name: payload})
+        (self.root / "addon/build/libs" / self.filename).write_bytes(self.jar)
+        _, packaged, _ = self.packaged()
+        with zipfile.ZipFile(io.BytesIO(packaged)) as archive:
+            self.assertEqual(archive.read(name), payload)
+        for unreviewed in ("huntersgates.aircraft.test.mixins.json",
+                           "huntersgates.client_test.modern_cost.mixins.json",
+                           "huntersgates.unreviewed.mixins.json", "other.aircraft.mixins.json"):
+            with self.subTest(name=unreviewed), self.assertRaisesRegex(
+                    release.ReleaseError, "unexpected bundled file"):
+                release.inspect_jar(make_jar({unreviewed: payload}), VERSION)
+
     def test_current_native_mixin_metadata_passes_strict_archive_gate(self):
         resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
         metadata = (resources / "META-INF/neoforge.mods.toml").read_text().replace("${version}", VERSION)
@@ -289,6 +319,32 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(release.ReleaseError):
             release.inspect_jar(make_jar(dict(files, **{name: duplicate}), metadata), VERSION)
 
+    def test_phase6_mixin_declarations_keep_exact_native_dependency_conditions(self):
+        declarations = {
+            "huntersgates.modern.mixins.json": None,
+            "huntersgates.transport.mixins.json": None,
+            "huntersgates.aircraft.mixins.json": None,
+            "huntersgates.workshop.mixins.json": ["hunter_society", "slrforge"],
+            "huntersgates.dungeons.mixins.json": ["slrdungeons"],
+        }
+        for name, required in declarations.items():
+            declaration = '\n[[mixins]]\nconfig="' + name + '"\n'
+            condition = '' if required is None else 'requiredMods=' + json.dumps(required) + '\n'
+            with self.subTest(config=name, exact=True):
+                release.inspect_jar(make_jar(metadata=METADATA + declaration + condition), VERSION)
+            invalid = [condition + 'priority=1000\n', condition + declaration]
+            if required is None:
+                invalid.extend(('requiredMods=[]\n', 'requiredMods=["unexpected"]\n'))
+            else:
+                invalid.extend(('', 'requiredMods=[]\n', 'requiredMods=["unexpected"]\n',
+                                'requiredMods=' + json.dumps(required + ["unexpected"]) + '\n'))
+                if len(required) > 1:
+                    invalid.append('requiredMods=' + json.dumps(required[:1]) + '\n')
+            for bad in invalid:
+                with self.subTest(config=name, invalid=bad), self.assertRaisesRegex(
+                        release.ReleaseError, "Unexpected or duplicate addon mixin declaration"):
+                    release.inspect_jar(make_jar(metadata=METADATA + declaration + bad), VERSION)
+
     def test_archive_accepts_only_the_reviewed_animal_notice(self):
         name="META-INF/licenses/Quaternius-Animated-Animals-CC0.txt"
         notice=Path(__file__).resolve().parents[1]/"asset-library/licenses/Quaternius-Animated-Animals-CC0.txt"
@@ -320,22 +376,6 @@ class ReleaseTests(unittest.TestCase):
         duplicate=json.dumps(config).replace('"required": false','"required": true, "required": false')
         with self.assertRaises(release.ReleaseError):
             release.inspect_jar(make_jar(dict(files,**{release.SLS_MIXIN_CONFIG:duplicate}),metadata),VERSION)
-
-    def test_archive_accepts_exact_production_aircraft_config_without_admitting_other_root_configs(self):
-        name = "huntersgates.aircraft.mixins.json"
-        config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
-        payload = config.read_bytes()
-        self.jar = make_jar({name: payload})
-        (self.root / "addon/build/libs" / self.filename).write_bytes(self.jar)
-        _, packaged, _ = self.packaged()
-        with zipfile.ZipFile(io.BytesIO(packaged)) as archive:
-            self.assertEqual(archive.read(name), payload)
-        for unreviewed in ("huntersgates.aircraft.test.mixins.json",
-                           "huntersgates.client_test.modern_cost.mixins.json",
-                           "huntersgates.unreviewed.mixins.json", "other.aircraft.mixins.json"):
-            with self.subTest(name=unreviewed), self.assertRaisesRegex(
-                    release.ReleaseError, "unexpected bundled file"):
-                release.inspect_jar(make_jar({unreviewed: payload}), VERSION)
 
     def test_archive_accepts_only_registered_original_civic_notice(self):
         release.inspect_jar(make_jar({"META-INF/licenses/Civic-Original.txt": b"Original civic artwork"}), VERSION)

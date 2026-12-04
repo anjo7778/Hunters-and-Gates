@@ -307,7 +307,11 @@ public final class NativeSocietyGateRightsGameTests {
             helper.assertTrue(lot!=null&&lot.dungeonMaterialSource.equals(source)
                             &&lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.guild(guild.id)),
                     "The exact recovered guild lot survives the production decoder");
-            long gold=PlayerGuildFunds.balance(buyer.player),treasury=GuildTreasuryManager.balance(guild,f.data);
+            helper.assertTrue(!GuildTreasuryManager.isPlayerOwned(guild.id,f.data),
+                    "The original fixture is an NPC guild; its Society profile owns the treasury");
+            long gold=PlayerGuildFunds.balance(buyer.player),
+                    treasury=GuildTreasuryManager.balance(guild,f.data),
+                    unrelatedPlayerAccount=f.data.getOrCreateGuildEconomyAccount(guild.id).treasury;
             f.cycle(f.cycle()+1);
             com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
             helper.assertTrue(lot.status==com.huntersandgates.society.commerce.CommerceState.LotStatus.AUCTION&&lot.reserve>0,
@@ -319,7 +323,8 @@ public final class NativeSocietyGateRightsGameTests {
             f.cycle(lot.endsCycle);
             com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
             helper.assertTrue(lot.owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.player(buyer.player.getUUID()))
-                            &&GuildTreasuryManager.balance(guild,f.data)==treasury+price,
+                            &&GuildTreasuryManager.balance(guild,f.data)==treasury+price
+                            &&f.data.getOrCreateGuildEconomyAccount(guild.id).treasury==unrelatedPlayerAccount,
                     "One settlement transfers material ownership and pays the native guild treasury");
             var restored=com.huntersandgates.society.commerce.CommerceState.fromTag(state.toTag()).lot(id);
             helper.assertTrue(restored.dungeonMaterialSource.equals(source)
@@ -329,7 +334,8 @@ public final class NativeSocietyGateRightsGameTests {
                             &&!com.huntersandgates.society.commerce.CommerceService.claimLot(buyer.player,f.data,state,id).ok(),
                     "A purchased material lot can be claimed only once");
             com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,state,f.cycle(),8);
-            helper.assertTrue(GuildTreasuryManager.balance(guild,f.data)==treasury+price,
+            helper.assertTrue(GuildTreasuryManager.balance(guild,f.data)==treasury+price
+                            &&f.data.getOrCreateGuildEconomyAccount(guild.id).treasury==unrelatedPlayerAccount,
                     "Repeated scheduler work cannot pay the guild a second time");
         });
     }

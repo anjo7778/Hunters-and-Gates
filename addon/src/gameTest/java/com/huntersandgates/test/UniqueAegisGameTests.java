@@ -69,6 +69,10 @@ public final class UniqueAegisGameTests {
             helper.assertTrue(foundLoaded.discovery().filter(found::equals).isPresent()&&!foundLoaded.issued()
                 &&NativeAegisDiscovery.authentic(foundLoaded.discovery().orElseThrow(),owner.getUUID(),authentic)
                 &&!NativeAegisDiscovery.authentic(found,receiver.getUUID(),authentic),"Unrestored discovery persists and belongs to original finder");
+            npcFirstIssuanceRefusals(helper,owner);
+            helper.assertTrue(UniqueAegisLedger.get(owner.getServer())==ledger
+                &&ledger.save(new CompoundTag(),helper.getLevel().registryAccess()).equals(foundSaved),
+                "Synthetic NPC refusal scope restores the exact preceding player component ledger and discovery unchanged");
             receiver.setItemInHand(InteractionHand.OFF_HAND,authentic.copy());
             frame.use(helper.getLevel(),receiver,InteractionHand.MAIN_HAND);
             helper.assertTrue(!ledger.issued()&&receiver.getMainHandItem().is(frame)
@@ -130,5 +134,83 @@ public final class UniqueAegisGameTests {
                 "Active world-unique item and authentic core have no repeatable recipes");
         }
         helper.succeed();
+    }
+
+    /** Service-boundary fault injection, not native NPC admission or God acquisition evidence. */
+    private static void npcFirstIssuanceRefusals(GameTestHelper helper,net.minecraft.server.level.ServerPlayer context){
+        var finder=java.util.UUID.randomUUID();
+        AegisGameTestDiscoveryFixture.withIsolatedNpcReceipt(context,finder,authentic->{
+            var ledger=UniqueAegisLedger.get(context.getServer());var discovery=ledger.discovery().orElseThrow();
+            var before=ledger.save(new CompoundTag(),helper.getLevel().registryAccess());
+            var canonical=net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
+            var other=net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
+            helper.assertTrue(canonical!=null&&other!=null,"Two actual bodies for the synthetic caller-authorization policy");
+            try{
+                var position=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
+                canonical.setPos(position.getX()+.5,position.getY(),position.getZ()+.5);canonical.setNoAi(true);
+                other.setPos(position.getX()+1.5,position.getY(),position.getZ()+.5);other.setNoAi(true);
+                helper.assertTrue(helper.getLevel().addFreshEntity(canonical)&&helper.getLevel().addFreshEntity(other),
+                    "Both controlled service-test bodies are actually loaded before authorization");
+                // The public service delegates native canonicity to its caller.
+                // This explicit fixture policy exercises that boundary without
+                // inventing Society profiles, raid tags or genuine loot evidence.
+                java.util.function.Predicate<net.minecraft.world.entity.LivingEntity> authorized=actor->actor==canonical
+                    &&helper.getLevel().getEntity(canonical.getUUID())==canonical;
+                var unchanged=new RefusedAwakeningInputs(authentic,false);
+                var originalFrame=unchanged.frame().copy();var originalCore=unchanged.core().copy();
+                helper.assertTrue(UniqueAegisService.awakenNpc(canonical,finder,unchanged,actor->false)==ArtifactActivation.Result.INELIGIBLE
+                    &&UniqueAegisService.awakenNpc(other,finder,unchanged,authorized)==ArtifactActivation.Result.INELIGIBLE
+                    &&UniqueAegisService.awakenNpc(context,finder,unchanged,actor->true)==ArtifactActivation.Result.INELIGIBLE
+                    &&unchanged.replacements==0&&ItemStack.matches(unchanged.frame(),originalFrame)
+                    &&ItemStack.matches(unchanged.core(),originalCore)
+                    &&ledger.save(new CompoundTag(),helper.getLevel().registryAccess()).equals(before),
+                    "Unauthorized, noncanonical and player actors cannot reserve a claim or consume either synthetic original");
+                helper.assertTrue(UniqueAegisService.awakenNpc(canonical,context.getUUID(),unchanged,authorized)==ArtifactActivation.Result.INELIGIBLE
+                    &&unchanged.replacements==0&&ItemStack.matches(unchanged.frame(),originalFrame)
+                    &&ItemStack.matches(unchanged.core(),originalCore)
+                    &&ledger.save(new CompoundTag(),helper.getLevel().registryAccess()).equals(before),
+                    "An accepted body cannot substitute another stable owner for the discovered core finder");
+                helper.assertTrue(UniqueAegisService.awakenNpc(canonical,finder,unchanged,authorized)==ArtifactActivation.Result.SLOT_CHANGED
+                    &&unchanged.replacements==1&&ItemStack.matches(unchanged.frame(),originalFrame)
+                    &&ItemStack.matches(unchanged.core(),originalCore)&&!ledger.issued()&&ledger.current().isEmpty()
+                    &&ledger.save(new CompoundTag(),helper.getLevel().registryAccess()).equals(before),
+                    "Refusing the custody replacement with both originals untouched rolls back only the new claim");
+
+                var partial=new RefusedAwakeningInputs(authentic,true);
+                helper.assertTrue(UniqueAegisService.awakenNpc(canonical,finder,partial,authorized)==ArtifactActivation.Result.SLOT_CHANGED,
+                    "An injected frame-only write is a failed partial replacement, never a successful awakening");
+                var reserved=ledger.current().orElseThrow();
+                helper.assertTrue(partial.replacements==1&&partial.frame().is(ArtifactContent.ETERNAL_AEGIS.get())
+                    &&ItemStack.matches(partial.core(),originalCore)&&ledger.issued()
+                    &&reserved.identity().equals(discovery.identity())&&reserved.owner().equals(finder)&&reserved.revision()==0
+                    &&UniqueAegisService.authorized(reserved,finder,partial.frame()),
+                    "A partially written original retains the one reserved world identity even though its old core remains");
+                var second=new RefusedAwakeningInputs(authentic,true);
+                helper.assertTrue(UniqueAegisService.awakenNpc(canonical,finder,second,authorized)==ArtifactActivation.Result.UNAVAILABLE
+                    &&second.replacements==0&&ItemStack.matches(second.frame(),originalFrame)
+                    &&ItemStack.matches(second.core(),originalCore)&&ledger.current().filter(reserved::equals).isPresent()
+                    &&ledger.discovery().filter(discovery::equals).isPresent()
+                    &&UniqueAegisService.authorized(reserved,finder,partial.frame()),
+                    "The remaining copied core and a second frame cannot mint again after an uncertain partial write");
+            }finally{canonical.discard();other.discard();}
+        });
+    }
+
+    /** Deliberately refuses either before mutation or after only the frame write. */
+    private static final class RefusedAwakeningInputs implements UniqueAegisService.AwakeningAccess {
+        private ItemStack frame=new ItemStack(ArtifactContent.AEGIS_FRAME.get());
+        private final ItemStack core;
+        private final boolean partial;
+        private int replacements;
+        private RefusedAwakeningInputs(ItemStack core,boolean partial){this.core=core.copy();this.partial=partial;}
+        public ItemStack frame(){return frame;}
+        public ItemStack core(){return core;}
+        public boolean replace(ItemStack expectedFrame,ItemStack expectedCore,ItemStack restored){
+            if(!ItemStack.matches(frame,expectedFrame)||!ItemStack.matches(core,expectedCore))
+                throw new AssertionError("Fault injection must receive the unchanged original inputs");
+            replacements++;
+            if(partial)frame=restored.copy();
+            return false;
+        }
     }
 }

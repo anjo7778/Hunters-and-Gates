@@ -1,0 +1,18 @@
+{
+  "kind": "independent_unchanged_strict_cli_replay",
+  "command": [
+    "python3",
+    "/home/agent/phase6-final-code/tools/verify_modern_journeys.py",
+    "--evidence",
+    "/home/agent/phase6-full-journey-0ecd-evidence/originals",
+    "--expected-source",
+    "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+    "--expected-seed",
+    "24"
+  ],
+  "exit_code": 1,
+  "duration_seconds": 17.162397,
+  "source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "5e0e6448b0a00c5b61909551b5099b984ff691e6a621c8dffbc46f1652a03103"
+}

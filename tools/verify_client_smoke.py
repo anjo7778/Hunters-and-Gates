@@ -34,7 +34,7 @@ CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN",
                     "KIND_NOT_VISIBLE", "CAMERA_NOT_APPLIED", "SOURCE_NOT_DRAWN", "TRANSFORMATION_NOT_SYNCED",
                     "SUMMON_NOT_VISIBLE", "CONSTRUCT_TOO_YOUNG", "NPC_BEAM_NOT_FIRING", "NPC_WAVE_NOT_READY",
                     "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY",
-                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY", "FAMILY_CONDITION"}
+                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY", "MONSTER_NOT_READY", "FAMILY_CONDITION"}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
 REQUIRED|={'active_'+key for key in FIELDS}
 REQUIRED|={'flight_'+key for key in ARMAMENT_FLIGHTS}
@@ -138,12 +138,13 @@ OPERATIONS_CHECKS = {
     "client receives actual native withdrawal receipt",
 }
 FLAT_DASHBOARDS = set(OPERATIONS_PAGES) | {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
-PHONE_PAGES = {"phone_news": "NEWS", "phone_bank": "BANK", "phone_market": "MARKET",
+PHONE_LIFECYCLE_PAGES = {"phone_news": "NEWS", "phone_owned_bank": "BANK", "phone_owned_market": "MARKET",
                "phone_inbox": "INBOX", "phone_contacts": "CONTACTS", "phone_rankings": "RANKINGS",
-               "phone_alerts": "ALERTS", "phone_market_wide": "MARKET",
+               "phone_alerts": "ALERTS", "phone_estate": "ESTATE", "phone_identity": "IDENTITY",
+               "phone_safety": "SAFETY", "phone_travel": "TRAVEL", "phone_market_wide": "MARKET",
                "phone_map": "MAP", "phone_map_auto": "MAP", "phone_rejoined": "NEWS"}
 PLAYER_ACADEMY_FRAMES = {"society_player_course": False, "society_player_certificates": True}
-FLAT_DASHBOARDS |= set(PHONE_PAGES) | {"phone_regional_map", "society_hunter_dossier"} | SERVICE_RECORD_FRAMES.keys() | PLAYER_ACADEMY_FRAMES.keys() | INTERFACE_FRAMES
+FLAT_DASHBOARDS |= set(PHONE_LIFECYCLE_PAGES) | {"phone_regional_map", "society_hunter_dossier"} | SERVICE_RECORD_FRAMES.keys() | PLAYER_ACADEMY_FRAMES.keys() | INTERFACE_FRAMES
 FLAT_DASHBOARDS |= NPC_ENROLLMENT_FRAMES
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
 REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
@@ -153,6 +154,9 @@ FLAT_DASHBOARDS |= NATIVE_EQUIPPED_FRAMES.keys()
 REQUIRED |= NATIVE_COMBAT_FRAMES.keys()
 REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
+SANCTUARY_CAPTURES={"sanctuary_residence","sanctuary_gallery","sanctuary_target","sanctuary_sparring","sanctuary_rejoined",
+                    "sanctuary_inside_rejoined","sanctuary_vault_deposit","sanctuary_vault_rejoined"}
+REQUIRED |= SANCTUARY_CAPTURES
 PHASE7_PHONE_PAGES={"phase7_phone_bank":"BANK","phase7_phone_payment_confirm":"CONFIRM","phase7_phone_payment_result":"PAYMENTS","phase7_phone_market":"MARKET",
              "phase7_phone_market_search":"MARKET_SEARCH","phase7_phone_market_empty":"MARKET","phase7_phone_market_wide":"MARKET",
              "phase7_phone_market_original":"MARKET","phase7_phone_market_expired":"MARKET","phase7_phone_market_rarity":"MARKET",
@@ -937,7 +941,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
             or type(phone.get("native_wallet")) is not int or phone["native_wallet"] < 0
             or type(phone.get("map_sites")) is not int or not 1 <= phone["map_sites"] <= 288):
         raise ValueError("Missing actual smartphone ownership, native records or reconnect proof.")
-    for name, page in PHONE_PAGES.items():
+    for name, page in PHONE_LIFECYCLE_PAGES.items():
         frame = screenshots[name]
         if (frame.get("screen") != "huntersgates_phone" or frame.get("page") != page
                 or frame.get("construct_kind") != -2 or frame.get("non_pausing") is not True
@@ -1454,9 +1458,93 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
     verify_phase7_phone(screenshots,result.get("checks",[]))
     verify_forge_visual(result, screenshots)
+    verify_sanctuary(result.get("phase6_sanctuary",{}),screenshots,result.get("checks",[]))
     diagnostics = verify_capture_diagnostics(result, screenshots)
     verify_projectile_gallery(result, screenshots, diagnostics)
     return result
+
+
+def verify_sanctuary(proof, screenshots, checks):
+    """Require exact native owner/return, live AI and original scene evidence."""
+    flags=("native_entry","owner_checkpoint_verified","foreign_checkpoint_rejected","native_gallery",
+           "native_lab_preview","client_melee_packet_observed","native_sparring","health_not_refunded",
+           "no_progression_rewards","native_return","transient_cleanup","native_save_rejoin",
+           "reentered_same_plot","rejoin_return","inside_disconnect","inside_logout_cleanup","inside_rejoin",
+           "inside_checkpoint_retained","inside_no_resumed_simulation","vault_deposited","vault_first_rejoin",
+           "vault_inside_rejoin","vault_withdrawn")
+    if not isinstance(proof,dict) or any(proof.get(key) is not True for key in flags):
+        raise ValueError("Sanctuary requires observed native entry, facilities, combat, return and save/rejoin.")
+    try:
+        owner=str(UUID(proof["owner_uuid"]))
+        target=str(UUID(proof["practice_target_uuid"]))
+        spar=str(UUID(proof["spar_target_uuid"]))
+        logout_target=str(UUID(proof["logout_target_uuid"]))
+        serial=str(UUID(proof["vault_serial"]))
+    except (KeyError,ValueError,TypeError,AttributeError) as error:
+        raise ValueError("Sanctuary evidence requires exact owner and two distinct native opponents.") from error
+    plot=proof.get("plot_index")
+    if (len({owner,target,spar,logout_target,serial})!=5 or type(plot) is not int or not 0<=plot<4096
+            or proof.get("unlock_level")!=200):
+        raise ValueError("Sanctuary ownership, native unlock or opponent identity is inconsistent.")
+    ticks=proof.get("native_ai_ticks")
+    movement=proof.get("native_ai_displacement")
+    received=proof.get("native_ai_health_damage")
+    dealt=proof.get("target_health_damage")
+    if (type(ticks) is not int or not 0<ticks<600
+            or any(type(value) not in (int,float) or not math.isfinite(value) for value in (movement,received,dealt))
+            or not .1<=movement<8 or not 0<received<=1_000_000 or not 0<=dealt<=1_000_000
+            or type(proof.get("target_finisher_intercepted")) is not bool
+            or not (dealt>0 or proof["target_finisher_intercepted"])):
+        raise ValueError("Sanctuary requires bounded actual native movement, received damage and observed client melee.")
+    hashes=[proof.get(key) for key in ("vault_stack_sha256","vault_deposited_sha256","vault_rejoined_sha256","vault_withdrawn_sha256")]
+    custody={"vault_damage":37,"vault_slots":54,"vault_deposit_inventory_count":0,
+             "vault_deposit_storage_count":1,"vault_withdrawn_inventory_count":1,"vault_withdrawn_storage_count":0}
+    if (any(not isinstance(value,str) or not re.fullmatch(r"[0-9a-f]{64}",value) for value in hashes)
+            or len(set(hashes))!=1 or proof.get("vault_item")!="minecraft:iron_sword"
+            or any(type(proof.get(key)) is not int or proof[key]!=value for key,value in custody.items())):
+        raise ValueError("Sanctuary vault must conserve exactly one unchanged worn original through native transfers and both reopens.")
+    ordered=("native sanctuary owner checkpoint and residence verified","sanctuary_residence screenshot saved",
+             "native vault debits inventory and persists the exact original","sanctuary_vault_deposit native screen captured",
+             "sanctuary_gallery screenshot saved","native sanctuary laboratory preserves held materials",
+             "sanctuary_target screenshot saved","native sanctuary observes real client melee hit",
+             "sanctuary_sparring screenshot saved","native sanctuary AI moves and lands nonlethal melee",
+             "native sanctuary returns owner and cleans temporary bodies",
+             "private sanctuary ownership survives actual save rejoin","sanctuary_rejoined screenshot saved",
+             "retain exact inside sanctuary checkpoint before actual disconnect","save and disconnect while inside the owned sanctuary",
+             "actual sanctuary logout retires its exact live practice body","reopen actual world saved inside sanctuary",
+             "actual inside sanctuary rejoin restores owner checkpoint without simulation","sanctuary_inside_rejoined screenshot saved",
+             "new native menu retains the exact stored original","sanctuary_vault_rejoined native screen captured",
+             "native vault withdrawal returns one unchanged original",
+             "saved sanctuary returns without a resumed simulation")
+    if any(checks.count(step)!=1 for step in ordered) or [checks.index(step) for step in ordered]!=sorted(checks.index(step) for step in ordered):
+        raise ValueError("Sanctuary checks must retain actual entry/combat/return/rejoin order exactly once.")
+    for name in SANCTUARY_CAPTURES:
+        capture=screenshots.get(name,{})
+        frame=capture.get("sanctuary",{})
+        is_vault=name.startswith("sanctuary_vault_")
+        if (capture.get("construct_kind")!=(-2 if is_vault else -1) or frame.get("dimension")!="huntersgates:system_sanctuary"
+                or frame.get("owner_uuid")!=owner or frame.get("plot_index")!=plot
+                or frame.get("physical_layout_verified") is not True
+                or type(frame.get("scene_frames")) is not int or not 3<=frame["scene_frames"]<=10_000):
+            raise ValueError("Sanctuary screenshot lacks its current exact owner, dimension and physical layout: "+name)
+        if is_vault and (capture.get("screen")!="huntersgates_sanctuary_vault"
+                or frame.get("screen_class")!="net.minecraft.client.gui.screens.inventory.ContainerScreen"
+                or frame.get("menu_class")!="net.minecraft.world.inventory.ChestMenu" or frame.get("screen_menu_identity") is not True
+                or frame.get("menu_type")!="minecraft:generic_9x6" or frame.get("vault_slots")!=54
+                or type(frame.get("menu_id")) is not int or not 1<=frame["menu_id"]<=100
+                or frame.get("stack_sha256")!=hashes[0] or frame.get("stack_serial")!=serial or frame.get("stack_count")!=1):
+            raise ValueError("Sanctuary vault screenshot must bind the actual native menu to the conserved original stack.")
+        if name in ("sanctuary_target","sanctuary_sparring") and (frame.get("target_uuid")!=(target if name=="sanctuary_target" else spar)
+                or frame.get("entity_type")!="minecraft:husk"
+                or not isinstance(frame.get("renderer"),str) or not frame["renderer"].startswith("net.minecraft.client.renderer.entity.")):
+            raise ValueError("Sanctuary combat screenshot does not match the observed native opponent and renderer.")
+        if name=="sanctuary_gallery":
+            try:
+                displays=[str(UUID(value)) for value in frame.get("display_uuids",[])]
+            except (ValueError,TypeError,AttributeError) as error:
+                raise ValueError("Sanctuary gallery lacks native display identities.") from error
+            if len(displays)!=3 or len(set(displays))!=3:
+                raise ValueError("Sanctuary gallery requires exactly three original private displays.")
 
 
 def verify_tournaments(tournaments, screenshots, checks):
@@ -1899,6 +1987,7 @@ def verify_squad(squad, screenshots):
 def verify_presentation(presentation, screenshots):
     ranks = ["SS", "SSS", "EX", "X"]
     flags = ("client_nameplates_synced", "packaged_skin_identity_preserved", "functional_rank_preserved",
+             "guild_member_mark_preserved",
              "hidden_state_not_published", "native_tablet_authorized", "native_roster_payload_received",
              "national_rankings_observed", "save_rejoin_verified", "restored_public_projection_verified")
     try:
@@ -1909,6 +1998,7 @@ def verify_presentation(presentation, screenshots):
     national_ranks = presentation.get("national_registered_ranks")
     country = presentation.get("country_id")
     if (any(presentation.get(flag) is not True for flag in flags)
+            or presentation.get("guild_member_mark") != " • [HG public rank fixture]"
             or presentation.get("registered_ranks") != ranks or presentation.get("roster_registered_ranks") != ranks
             or presentation.get("native_functional_ranks") != ["S"] * 4 or presentation.get("native_roster_tab") != "hunters"
             or len(profiles) != 4 or len(entities) != 4 or len(set(profiles + entities)) != 8

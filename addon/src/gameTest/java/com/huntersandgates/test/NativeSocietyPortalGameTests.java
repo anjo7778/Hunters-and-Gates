@@ -277,6 +277,14 @@ public final class NativeSocietyPortalGameTests {
             helper.assertTrue(row.lines().contains("Grade: UNGRADED · Rarity: UNCLASSIFIED · Type: UNCLASSIFIED")
                 &&row.lines().contains("Durability: "+(original.getMaxDamage()-71)+"/"+original.getMaxDamage())
                 &&row.lines().size()<=5,"Actual damaged original preview does not invent a grade");
+            helper.assertTrue(row.card() instanceof ItemPreview preview&&preview.itemId().equals("minecraft:diamond_sword")
+                &&preview.count()==1&&preview.damage()==71&&preview.maxDamage()==original.getMaxDamage(),
+                "Fixed-price listings retain the same native item card and original condition as auctions");
+            var section=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(10,offer.revision(),Page.MARKET,0,
+                "browse","auctions","grade:ungraded"));
+            helper.assertTrue(section.rows().stream().anyMatch(r->r.id().equals(id)&&r.card() instanceof ItemPreview)
+                &&section.rows().stream().noneMatch(r->r.id().equals("proceeds")),
+                "Structured equipment filters compose with the new authoritative market sections and native previews");
             var filtered=SocietyPortal.handle(buyer.player,new SocietyNetwork.Request(11,offer.revision(),Page.MARKET,0,"filter","","grade:S"));
             helper.assertTrue(filtered.rows().stream().noneMatch(r->r.id().equals(id))
                 &&filtered.rows().stream().anyMatch(r->r.id().equals("proceeds")),"Grade filter retains payment access but excludes ungraded gear");

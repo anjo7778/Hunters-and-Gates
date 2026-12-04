@@ -45,11 +45,25 @@ public final class NativeRefiningCommission {
         return Optional.empty();
     }
     public static Optional<Plan> prepare(ServerPlayer player,ResourceLocation recipeId){
+        return prepare(player,recipeId,false);
+    }
+    /** Assays must consume the exact selected original, not another matching inventory stack. */
+    public static Optional<Plan> prepareHeld(ServerPlayer player,ResourceLocation recipeId){
+        return prepare(player,recipeId,true);
+    }
+    private static Optional<Plan> prepare(ServerPlayer player,ResourceLocation recipeId,boolean held){
         if(player==null||player.getServer()==null||!player.getServer().isSameThread())return Optional.empty();
         var metal=metal(recipeId).orElse(null);if(metal==null)return Optional.empty();
         var recipe=recipe(player.serverLevel(),metal);if(recipe==null)return Optional.empty();
         var raw=BuiltInRegistries.ITEM.get(ResourceLocation.parse(metal.rawId()));
         int size=player.getInventory().items.size(),rawSlot=-1,fuelSlot=-1;
+        if(held){
+            int selected=player.getInventory().selected;
+            if(!net.minecraft.world.entity.player.Inventory.isHotbarSlot(selected))return Optional.empty();
+            var sample=player.getInventory().getItem(selected);
+            if(!sample.is(raw)||!recipe.getIngredients().getFirst().test(sample))return Optional.empty();
+            rawSlot=selected;
+        }
         for(int i=0;i<size;i++){
             var candidate=player.getInventory().getItem(i);
             if(rawSlot<0&&candidate.is(raw)&&recipe.getIngredients().getFirst().test(candidate))rawSlot=i;

@@ -1,5 +1,12 @@
 # Phase 6 completion acceptance
 
+**Historical implementation and acceptance journal.** The entries below retain
+their original source counts, limitations and outcomes. Consult
+[the current Phase 6 completion status](PHASE6_NATIVE_COMPLETION_STATUS.md) for
+the integrated candidate and its remaining exact-source release gates.
+Earlier component passes and earlier pending statements are not final-source
+acceptance; alpha.2 publication and activation remain pending.
+
 The 60 artifact / 100 skill rune / 50 equipment rune / 15 exceptional rune catalogue is a target, not delivered content. A complete Phase 6 requires real native acquisition, usable effects, exact item ownership, coherent crafting costs, era-aware availability, regional supply and demand, NPC manufacturing and trade, and successful gameplay/release evidence. Separate authored content, native implementation, verified behavior, released behavior, and user playtesting in status reports. No placeholder-only catalogue rows count as completed mechanics.
 
 The last confirmed rendered failure was native National admission before dungeon generation; last confirmed full server run was the 482-test checkpoint. Later candidate source and new tests must pass exact-source CI. Preserve all acceptance assertions. Do not release an unverified branch or use an old artifact as evidence of a newer commit.

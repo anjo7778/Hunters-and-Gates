@@ -65,7 +65,8 @@ public final class NativeTransportCharterCatalogGameTests {
                 RailInfrastructureServer.nativeReady(fixture.society.level),
                 "Original generated native aircraft registration finishes inside the existing 2000-tick registration bound"))
                 .thenExecute(()->fixture.verify(helper))
-                .thenExecute(()->{fixture.close();fixture.assertRetired(helper);})
+                .thenExecute(fixture::close)
+                .thenWaitUntil(()->fixture.assertRetired(helper))
                 .thenIdle(2).thenExecute(()->fixture.assertRetired(helper)).thenSucceed();
     }
 
@@ -86,8 +87,8 @@ public final class NativeTransportCharterCatalogGameTests {
         Fixture(GameTestHelper helper)throws Exception {
             society=new NativeSocietyCityLifeGameTests.Fixture(helper,false);
             try {
-                // Original offscreen AIR cases keep their untouched coordinates
-                // and no-loaded-chunk checks. This case owns separate endpoints.
+                // Original offscreen AIR cases retain their no-loaded-chunk checks.
+                // This case uses a separate base region and per-invocation native identities.
                 air=new NativeTransportAirDispatchGameTests.Fixture(helper,1_228_000,1_228_000,
                         "mtr/native_charter_catalog_regression");
                 customer=TestHunters.unawakened(helper);society.registerPlayer(customer.player);
@@ -148,8 +149,8 @@ public final class NativeTransportCharterCatalogGameTests {
                 helper.assertTrue(route.mode()==Mode.FLIGHT&&route.status()==ServiceStatus.PROVISIONED&&state.available(route)
                                 &&route.verification().equals(air.plan.fingerprint())&&route.roadEdges().equals(List.of(air.linkId)),
                         "The actual native owner publishes an available PROVISIONED flight with its exact link proof");
-                helper.assertTrue(!TransportState.publicPassengerRoute(route),
-                        "The existing READY-only public phone catalog remains strict for provisioned routes");
+                helper.assertTrue(TransportState.publicPassengerRoute(route),
+                        "The exact generated PROVISIONED native flight remains in the accepted public passenger catalog");
             }
             Platform origin=platform(air.origin),destination=platform(air.destination);
             var nativeRoute=simulator.routeIdMap.get(air.publicRoute);
@@ -226,7 +227,7 @@ public final class NativeTransportCharterCatalogGameTests {
                         road?ServiceStatus.PROVISIONED:ServiceStatus.READY,forward.verification(),forward.roadEdges());
                 air.routes.remove(forward.id());state.register(alias);
                 try {
-                    helper.assertTrue(!TransportState.publicPassengerRoute(alias),"Private identities and unfinished road stock remain outside the READY public catalog");
+                    helper.assertTrue(!TransportState.publicPassengerRoute(alias),"Private identities and unfinished road stock remain outside the public passenger catalog");
                     denied(helper,forward,CATALOG_DENIAL,"excluded_"+id);
                 } finally {air.routes.remove(alias.id());state.register(forward);}
             }

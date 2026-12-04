@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "independent_final_five_file_static_and_synthetic_review",
+  "decision": "CLEAR_FOR_INTEGRATION_AND_REQUIRED_COMBINED_ACCEPTANCE",
+  "reviewer": "merge_client_acceptance",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+  "patch_sha256": "62c52c3fc57f795db6a3a45646409cf5bb951dbfdc76a17015012ec4d0678b78",
+  "files": [
+    {
+      "path": "tools/verify_air_timetable.py",
+      "bytes": 14299,
+      "sha256": "6b3b3295a9a5b2af20f47e186c1a62802265bb309f308c273b1b7fc35ffce7da",
+      "git_blob": "40fb6021ba433f97c29dd382cd51f7abc89f46cd"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tests/test_air_timetable.py",
+      "bytes": 10285,
+      "sha256": "97c35094c8486b86d428ed3f1d2c8f75e88aa72b15ed89e148485257fcd2d328",
+      "git_blob": "4ef63ac239daa2c44f10196c8b5937ab6802e3b4"
+    },
+    {
+      "path": "tests/test_modern_journeys.py",
+      "bytes": 41893,
+      "sha256": "60f0b3753f3541651ce3a64e418190311149fb884e5af180205948da15ae4c27",
+      "git_blob": "e635c65389b0cc0cde02c5ff8afbfda2a5482b3d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "bytes": 91052,
+      "sha256": "71425cbc5302041606b7aa157245f539f7cdbc2cf4a68bb7bb02326b96d568e5",
+      "git_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0"
+    }
+  ],
+  "supersedes": [
+    {
+      "git_blob": "b0de6fe78d1a6a18c4709057c08d980f81fad00f",
+      "scope": "Initial four-file ordinary-arrival review; did not settle legal native finite final-stop evidence."
+    },
+    {
+      "git_blob": "2399fada5abff2211e103035842eaecf715bd311",
+      "scope": "Follow-up identifying the missing finite final-stop witness and limiting the earlier clearance."
+    }
+  ],
+  "native_predicate": {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+    "bytes": 2329,
+    "sha256": "6affe373778e69eec392f85958f582f39d08d296ffdb6f60ac37cc393668fda8",
+    "git_blob": "e181532bbf909b08ba305702571b2380f7ebc0ed"
+  },
+  "unchanged_foundation": {
+    "path": "tools/verify_modern_smoke.py",
+    "bytes": 15951,
+    "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+    "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+  },
+  "checks": [
+    "All five candidate file byte counts, SHA256 digests and Git blob hashes independently match the final manifest; final patch digest also matches.",
+    "The Java delta adds 27 lines of bounded terminal observation. It runs only for forced, arrived AIR observations whose current/next platform and route IDs are all zero, using the actual selected original native body and actual paid destination platform.",
+    "The new Java witness reads the existing native arrival predicate, previous platform, native path size/index and exactly two adjacent immutable path entries. It performs no chunk acquisition, work scheduling, movement, clock advance, fare change, lifecycle mutation or booking authorization.",
+    "The ordinary Python destination branch mirrors native current-platform equality. It permits outgoing route-display advancement; the original boarding timetable still requires the paid route and destination and the exact boarded body/model/siding.",
+    "The finite-final-stop Python branch requires all four display IDs zero, exact original body and destination, previous platform equal to that destination, an explicitly true native match, a bounded valid path index, finite stopping point equal to the selected body, positive integer dwell, completed saved rail equal to destination, exact shared path boundary distances, consecutive completed/outgoing stop indices equal to the selected native stop index, and both endpoint containment booleans true.",
+    "A missing final-stop witness, stale previous platform, partial-zero metadata, another body, invalid path boundary or index, false/native numeric boolean, absent endpoint proof and wrong boarding route remain rejected by focused controls.",
+    "Terminal arrival still requires the exact paid ticket/player/journey/leg and tick, a complete sorted unique native fleet, the matching live original body, original siding, stopped/on-route/open doors, and selected-state finite numeric fields. ARRIVED cached sample identity alone cannot pass.",
+    "Native rider-list removal is asynchronous. The terminal native_riding field must be a boolean but need not already be false; later actual client exit and server alighting retain exact vehicle/destination and bounded server time/platform geometry.",
+    "All original movement bounds, 75-minute fixture limit, native timetable/clock/stall limits, fares, reverse endpoints, countries/cruise altitude, arrived ticket persistence and private aircraft ownership/reopen controls remain required.",
+    "The foundation verifier is byte-identical; exact saved-to-reopened native fleet equality remains mandatory. Rail/metro retain their original saved-fleet membership requirement. Only AIR boarding/arrival identity is scoped to the actual contemporaneous native observations."
+  ],
+  "independent_tests": {
+    "kind": "synthetic_focused_controls_not_native_execution",
+    "modules": {
+      "test_air_timetable": 18,
+      "test_modern_journeys": 31,
+      "test_modern_evidence": 15
+    },
+    "tests_run": 64,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 0.77957506099483,
+    "successful": true
+  },
+  "test_log": {
+    "filename": "air-arrival-final-focused-tests.log.txt",
+    "bytes": 11957,
+    "sha256": "6e71903d1b86e3c9a1ac5b825ad5cfcd3a4d62bfb72e392e71efb30b7c2822cd",
+    "git_blob": "8eb85b4d0bcfca0fe3e8d385e6bf00b9ef1ca2fb"
+  },
+  "original_evidence": {
+    "executed_source": "0ecd167e156963dcc1243e7fac1c369b27d8baa6",
+    "source_tree": "2c8e1003b5e841fc1f5bc4dff749a7c0280d696a",
+    "run_id": 47210930214,
+    "job_id": 144627804838,
+    "artifact_id": 15781143975,
+    "artifact_bytes": 19187631,
+    "artifact_sha256": "41970a0e8494b11b5102d22cf7a620297c2e8d4d2ef8343b0484ee5eb90a4b87",
+    "original_runtime": "SUCCESS",
+    "original_hosted_strict_verifier": "FAILURE",
+    "original_failure": "The passenger native vehicle is absent from the original saved fleet.",
+    "previously_preserved_failed_bundle_tree_elements_blob": "ac72942f66f8d50c7462bea5f478d0a88ab61fdf",
+    "ordinary_terminal_evidence": "The original public-flight and private-charter terminal observations use the ordinary nonzero-platform branch. The public body is observed before a later pre-save disappearance; the exact native removal callback was not recorded."
+  },
+  "limits": [
+    "This review executes only the 64 focused Python controls; it is not a new Minecraft, Java compilation, native journey, or combined-source acceptance run.",
+    "The new all-zero finite-final-stop observer is statically bound to the existing production predicate and exercised with synthetic refusal/positive controls. The retained original full journey does not exercise that newly emitted witness.",
+    "The CI peer separately owns its corrected-verifier replay over the untouched original 58-capture artifact. That retrospective verdict does not change the original hosted strict-failure verdict or replace a final combined-source gate.",
+    "The contemporaneous arrival proof does not assert that a native vehicle retirement callback was observed. It keeps saved fleet persistence separate from earlier public service membership."
+  ],
+  "mutations": "No shared checkout source, index, refs, workflow, acceptance deadline or native process was changed by this independent review."
+}

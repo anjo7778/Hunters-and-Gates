@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "status": "source_preflight_passed_runtime_acceptance_pending",
+  "phase7_parent": "35af009d01944e8cf35a177cbaf34eb6776fdd16",
+  "accepted_phase6_parent": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "conflicts_resolved": 56,
+  "resolved_and_supplemental_files": {
+    "WORK_CONTINUATION.md": {
+      "resolution_group": "root",
+      "bytes": 52919,
+      "sha256": "6c6895de362b8390c4d2e1509aac7c08d5f8bb3c665d1db89aa780ca21e99416"
+    },
+    "pack.lock.json": {
+      "resolution_group": "root",
+      "bytes": 6315,
+      "sha256": "1966395e85ed5fcca04ec53ca22dd154aca7ea171d3cf417813397d95d13a63f"
+    },
+    "manifest.json": {
+      "resolution_group": "root",
+      "bytes": 1324,
+      "sha256": "f396d8002d6f7644177e74b978653df8992c6bfd671d3d0bec80dd864cfcad17"
+    },
+    "tests/test_modern_journeys.py": {
+      "resolution_group": "root",
+      "bytes": 43488,
+      "sha256": "094e6281b99996bf51fa32943cb6cdd99a1ef088c87fc58ed3be2bf7e6ad9dcb"
+    },
+    "tests/test_modern_evidence.py": {
+      "resolution_group": "root",
+      "bytes": 28195,
+      "sha256": "92e20f5f844a4185dd7f66066db2038c45a84e0a5a8f31651bc4cc7bf1909d68"
+    },
+    "tests/test_pack.py": {
+      "resolution_group": "root",
+      "bytes": 26106,
+      "sha256": "c55745041009d64ebd372c06864b5368edc59d3051e2b78dc72c932d83887c82"
+    },
+    "tests/test_air_timetable.py": {
+      "resolution_group": "root",
+      "bytes": 10501,
+      "sha256": "8052c058ae197f0140af6cc99d93326e7b85fb2d1ceec702eaa62234a91a859b"
+    },
+    "tests/test_assets.py": {
+      "resolution_group": "root",
+      "bytes": 15740,
+      "sha256": "399bfd4958603a67c681bb01ee56fe00940681c2aa0b13b286494d8a7389e96c"
+    },
+    "tests/test_power_release.py": {
+      "resolution_group": "root",
+      "bytes": 32039,
+      "sha256": "2d313ec8997cdd0c1bfd98dc3800b069843e90c568a4f5811fa2e5987e0ca6dc"
+    },
+    "tests/test_asset_library.py": {
+      "resolution_group": "root",
+      "bytes": 12240,
+      "sha256": "25cce9cb613ba07e6837116879f1b26645afb44241069e113ccc9c8c807e72b0"
+    },
+    "tools/verify_native_timetable.py": {
+      "resolution_group": "root",
+      "bytes": 14618,
+      "sha256": "406bc4af27d608009215e8b7a1f05da7fb7318dad733389066d97348798eaae7"
+    },
+    "tools/verify_asset_library.py": {
+      "resolution_group": "root",
+      "bytes": 28966,
+      "sha256": "ffe903aa8d5c5b06dc75b286661435483ba5a59499bd671d6d588bc66083f1de"
+    },
+    "tools/verify_modern_journeys.py": {
+      "resolution_group": "root",
+      "bytes": 43361,
+      "sha256": "d24ed70ca008062f85de9f7f64e58f23b4e94f6050f13792192c800740625986"
+    },
+    "tools/verify_air_timetable.py": {
+      "resolution_group": "root",
+      "bytes": 14536,
+      "sha256": "3ace8a4a8a9a5b73fdbe4ba81ff208046f7764ff9957eb110edcb15b78270f9b"
+    },
+    "tools/verify_modern_smoke.py": {
+      "resolution_group": "root",
+      "bytes": 25324,
+      "sha256": "fc0ca551403eac126670969dd8694414500f87fb3c9b3608fc1c61859021efe2"
+    },
+    "tools/publish_power_release.py": {
+      "resolution_group": "root",
+      "bytes": 36977,
+      "sha256": "8c102254d3a9613a7a90de8820f7f386ab131d4cec81bd4d42e540da633f3693"
+    },
+    "asset-library/manifest.json": {
+      "resolution_group": "root",
+      "bytes": 85663,
+      "sha256": "a40a7591f344cf59da6030afb7ee7e8101c170be9881600e6f6162e1721e356f"
+    },
+    "addon/build.gradle": {
+      "resolution_group": "root",
+      "bytes": 71826,
+      "sha256": "ed7a38ba2a2a668d9223ccd696ee9806aaffa1d672c3451bd094aa1bead78af7"
+    },
+    "docs/PHASE4_NATIVE_AIR_WAIT_APPROVAL.md": {
+      "resolution_group": "root",
+      "bytes": 4584,
+      "sha256": "d461bbc9a475179437be0230a59dcb3644218efe6eeb22c6900f344b2442d5f1"
+    },
+    "powers/shared/assets.json": {
+      "resolution_group": "root",
+      "bytes": 64886,
+      "sha256": "5027d8956f7ed30b1e8bc1b34bc8f13f7f09815e80c6cfafa121279f878dd7b8"
+    },
+    ".github/workflows/powers.yml": {
+      "resolution_group": "root",
+      "bytes": 12714,
+      "sha256": "45585f82ec11788cbf91af164f08ea008d721be95093255a20836841f08d3a34"
+    },
+    ".github/workflows/modern-world.yml": {
+      "resolution_group": "root",
+      "bytes": 15529,
+      "sha256": "35479b864f3e33b4b15325ac9ab8618e06bfe34a859aff399ad410a668b542e4"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyInstitutionGameTests.java": {
+      "resolution_group": "root",
+      "bytes": 10033,
+      "sha256": "7a5557cffb7ebddbde40e6622937bcfd73cd03637d0c5e29d02f6c59322f8516"
+    },
+    "addon/src/main/resources/assets/huntersgates/lang/en_us.json": {
+      "resolution_group": "root",
+      "bytes": 46953,
+      "sha256": "32f71fba431e43f51842b3f4f3c359559f4dd5a17bc1a5a0848ff14278aaa16b"
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json": {
+      "resolution_group": "core",
+      "bytes": 425,
+      "sha256": "a9ce1b305e8311c2119ea3f20e4128584d4ba42926354cbb4bba5224f69731d0"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java": {
+      "resolution_group": "core",
+      "bytes": 165311,
+      "sha256": "691ea12bc9123e3e59aceca475cab69cf919422b60d19fb50d2259333ba1725d"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java": {
+      "resolution_group": "core",
+      "bytes": 31176,
+      "sha256": "66ccb71bcf3b6c071dc574629240595c049574e1b79b7904b663b3a56daaa8c1"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java": {
+      "resolution_group": "core",
+      "bytes": 235648,
+      "sha256": "c5534994a80e27c5b06aef68bd251dd299959029a840d16dd285c6597c6d3c4d"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java": {
+      "resolution_group": "core",
+      "bytes": 75414,
+      "sha256": "9c8ab79b6c0cc227a69e72a00dc446b07894dd56d94707e01a8045c3cbda33c0"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+      "resolution_group": "core",
+      "bytes": 9228,
+      "sha256": "9a95b09c8f2689f880b247f672e40f75f4767efa2c2820e709b66bd2e20125f9"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateRightsGameTests.java": {
+      "resolution_group": "core",
+      "bytes": 102092,
+      "sha256": "1a28ceddad3d36c6169c45b913f5637219e75120f6d457fc7eae168e3b6b3d19"
+    },
+    "addon/src/main/resources/huntersgates.mixins.json": {
+      "resolution_group": "core",
+      "bytes": 1853,
+      "sha256": "9a295da33084254ccd03853ec98b09697dcfc48545cb3e29922a030d4886c3b4"
+    },
+    "addon/src/main/java/com/huntersandgates/HuntersGates.java": {
+      "resolution_group": "core",
+      "bytes": 7448,
+      "sha256": "88ba3302b31fe7c61d24c36a426ee1d6f9d00c8fd0a564619bd59ed88c4534ed"
+    },
+    "addon/src/main/java/com/huntersandgates/platform/PowerEngine.java": {
+      "resolution_group": "core",
+      "bytes": 22757,
+      "sha256": "a216cf049e9393c32336b935506a4203e604cf6774979320d33b3f20383c54db"
+    },
+    "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java": {
+      "resolution_group": "core",
+      "bytes": 38859,
+      "sha256": "a91c06d0b2e6bbcf2c755533d25ff0d0e50822402b7112fb4d62c7a85c81afb2"
+    },
+    "addon/src/main/java/com/huntersandgates/power/PowerCombat.java": {
+      "resolution_group": "core",
+      "bytes": 41323,
+      "sha256": "5f6626adf4853b4be9fe8976e409c16edc7d39fb86749520783303d67e2e3ad8"
+    },
+    "addon/src/main/java/com/huntersandgates/mixin/NativeExpansionOutcropMixin.java": {
+      "resolution_group": "core",
+      "bytes": 8672,
+      "sha256": "ea46a04974f029aaeec0a8de82579072a2c1b15c4e3b6854b6d54917479d432d"
+    },
+    "addon/src/main/java/com/huntersandgates/society/SocietyPortal.java": {
+      "resolution_group": "core",
+      "bytes": 97200,
+      "sha256": "6f76eac9524f5296d0e33f0324e9aab5baf460b3eacc436907dd44de102df958"
+    },
+    "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java": {
+      "resolution_group": "core",
+      "bytes": 188225,
+      "sha256": "e0ebdd676f0f3b4f90012ad229fb7a397d36707ae8f261fd0b1f99edbda491d4"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": {
+      "resolution_group": "transport",
+      "bytes": 57875,
+      "sha256": "30cd2dd9cd1b9706d7a8cc1611c6815e201667f54485466b383200770cd896a4"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeClientBoardingProbe.java": {
+      "resolution_group": "transport",
+      "bytes": 4385,
+      "sha256": "d074c35f9ae417a6f0c95ac95f473fe9172f0e897cd1009ea7411207780b5846"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "resolution_group": "transport",
+      "bytes": 102350,
+      "sha256": "a03fcb9fea83b24fc0f05b7018937f747302cdd05d1dba88c7bee9e622daf19f"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java": {
+      "resolution_group": "transport",
+      "bytes": 14302,
+      "sha256": "210f6e175d644b52c033711d1d3457de01a1ac10a93d333d14edcefca8724316"
+    },
+    "addon/src/test/java/com/huntersandgates/test/NativeBoardingInputTest.java": {
+      "resolution_group": "transport",
+      "bytes": 4547,
+      "sha256": "d58fe6e5860efb549b449a28a5cc1c6459fea7f361344e1c6fd7c8657b78cd61"
+    },
+    "addon/src/testSupport/java/com/huntersandgates/test/NativeBoardingInput.java": {
+      "resolution_group": "transport",
+      "bytes": 5124,
+      "sha256": "392db355f045d7c277d00db5cd69cd2a52ab965aa499f42fa532ecbc5fa8bd60"
+    },
+    "addon/src/nativeTestSupport/java/com/huntersandgates/test/NativeAirArrivalPreview.java": {
+      "resolution_group": "transport",
+      "bytes": 10238,
+      "sha256": "e41f3fdd17f6ef48e24053ee5c8ee2ad1f0823e02c4b43e0f676c26b52c94b8e"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadPlanGameTests.java": {
+      "resolution_group": "transport",
+      "bytes": 7721,
+      "sha256": "c5ad207c8417ec499f664f20d9031776b1cfa5c16ad39a51fc96de255cff320a"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java": {
+      "resolution_group": "transport",
+      "bytes": 16230,
+      "sha256": "bb58dde3de6f2f6f8e0be89b9474ca525138e9b299d2601cfa6465a1b96343ca"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportAirDispatchGameTests.java": {
+      "resolution_group": "transport",
+      "bytes": 32850,
+      "sha256": "a720095668cbb7b4cf81c4f981079cd5a63856ebf391e45760cf1b40dd788b83"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java": {
+      "resolution_group": "transport",
+      "bytes": 11048,
+      "sha256": "1507ad5c02ca6d1582e0f4d72b64669b5d9f02c108dbdedfeafe28af59287af3"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterCatalogGameTests.java": {
+      "resolution_group": "transport",
+      "bytes": 21693,
+      "sha256": "763c9fda25e62ba0781f58a4e62fa9e29d97940ee577f6fed7f8098101995173"
+    },
+    "addon/src/main/resources/huntersgates.dungeons.mixins.json": {
+      "resolution_group": "transport",
+      "bytes": 268,
+      "sha256": "af89abd1f66b7e6ff6df72f9a13de2cddf4bfdc421f689470498d2129454c714"
+    },
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/mixin/NativeLandmarkChunkMixin.java": {
+      "resolution_group": "transport",
+      "bytes": 2226,
+      "sha256": "9c13b233519961dfab670863f96ccf734e7c52a409ba2fe34033f0352bd90f31"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java": {
+      "resolution_group": "transport",
+      "bytes": 44278,
+      "sha256": "48b9b2a4696ed13670c5e2bc139f2192fcb7f4eee583ecdb2743c79fddfa8f00"
+    },
+    "tests/test_sans_eye_evidence.py": {
+      "resolution_group": "ui",
+      "bytes": 24214,
+      "sha256": "c6dd533714a607e4772fd48ae1aa6f219a65902ccf0a4cc5902c28b2ce395b21"
+    },
+    "tests/test_client_evidence.py": {
+      "resolution_group": "ui",
+      "bytes": 179799,
+      "sha256": "60d20039ce0a5266340435d2ed432cf99ed5f53039d20d3f30edc9c9620cfbde"
+    },
+    "tools/sans_eye_evidence.py": {
+      "resolution_group": "ui",
+      "bytes": 19870,
+      "sha256": "13f0fa16d0383d2d01e2c38ba07d1412623a4d3000cf3a6b9624c98432d19d2c"
+    },
+    "tools/verify_client_smoke.py": {
+      "resolution_group": "ui",
+      "bytes": 161811,
+      "sha256": "9793ca7e9e2de4107e08b61b4ad3f75a9815bef2ba3e3eac8db3b53f2a655588"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java": {
+      "resolution_group": "ui",
+      "bytes": 460949,
+      "sha256": "5022dc70a3b4b9d28d0e02417c5c501bdff3d584efd83868bd50995b593beb9e"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativePresentationClientProbe.java": {
+      "resolution_group": "ui",
+      "bytes": 24206,
+      "sha256": "84adee14b1da22847fb96a49b1439fbb85504f9c4cde9dd1821f51302b951d9c"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java": {
+      "resolution_group": "ui",
+      "bytes": 38839,
+      "sha256": "3fa7a68a794c01e7c6755de631b0a72d5e7d34d6cd7c56db2d1ef2b90b089934"
+    },
+    "addon/src/test/java/com/huntersandgates/client/PhoneCivicLayoutTest.java": {
+      "resolution_group": "ui",
+      "bytes": 2951,
+      "sha256": "e94f2ded56b0bf3feaaf3282603cd5a1ea198b323907f93339cec47f4b3b0321"
+    },
+    "addon/src/main/java/com/huntersandgates/client/PhoneCivicLayout.java": {
+      "resolution_group": "ui",
+      "bytes": 2764,
+      "sha256": "6c271f4e9f3704475de7006cdfdba8edae51c13187bd352cf13a7d729cb3a2dc"
+    },
+    "addon/src/main/java/com/huntersandgates/client/PhoneScreen.java": {
+      "resolution_group": "ui",
+      "bytes": 42354,
+      "sha256": "a8aa5af1ef0a99526fdfd5994bdb19fa4c891ab315baa18d02fbc0ded89af440"
+    },
+    "addon/src/main/java/com/huntersandgates/client/settings/SocietyScreen.java": {
+      "resolution_group": "ui",
+      "bytes": 29717,
+      "sha256": "6f20847c408123833b023bcad3312895c2ecb18d302bee2795db6e4226339547"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java": {
+      "resolution_group": "passive_timber_observation",
+      "bytes": 43138,
+      "sha256": "acf6a70acec7236f8c6181cce74b33608964b99e637419d3f3a68873836733d3"
+    }
+  },
+  "java": {
+    "main_compile": "passed",
+    "client_test_compile": "passed",
+    "native_test_compile": "passed",
+    "unit_suites": 237,
+    "tests": 975,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "python": {
+    "tests": 861,
+    "failures": 0,
+    "errors": 0,
+    "status": "passed"
+  },
+  "assets": {
+    "verified_records_and_notices": 738,
+    "status": "passed"
+  },
+  "generated_families": {
+    "families": 74,
+    "abilities": 322,
+    "changed": [],
+    "status": "passed"
+  },
+  "first_attempts": {
+    "python": {
+      "tests": 861,
+      "failures": 2,
+      "reasons": [
+        "Validation-only bare Git repository configuration; corrected before 22 pack tests passed.",
+        "Combined locale provenance metadata mismatch; corrected canonical shared source and regenerated manifest without weakening tests."
+      ]
+    },
+    "java": "Main and client compile passed; native compilation found one clean-merge duplicate local variable; renamed to preserve both assertions; complete repeat passed."
+  },
+  "limits": {
+    "fixture_minutes": 120,
+    "process_minutes": 123,
+    "ci_minutes": 135,
+    "air_native_window_minutes": 45,
+    "stall_step_seconds": 240
+  },
+  "historical_runtime": {
+    "pr193": {
+      "run": 47220240954,
+      "passed_jobs": 10,
+      "failed_jobs": 1,
+      "failure": "Private-charter leg 1 boarding reached the fixture total limit."
+    },
+    "pr204": {
+      "run": 47236773293,
+      "source": "a32461c7fbc97ca372583bf95fbb62a7c3db4ba4",
+      "passed_execution_jobs": 9,
+      "failed_execution_jobs": 3,
+      "failures": [
+        "Native timber conservation assertion with unrecorded wallet/payment operands.",
+        "Saved/rejoin Eye absolute-epoch oracle.",
+        "Unconfirmed private-charter leg 1 boarding ended in a fatal fall."
+      ],
+      "journey_artifact_id": 15799465201,
+      "journey_artifact_bytes": 18950943,
+      "journey_artifact_sha256": "fb3b4e6fcf00f5efc1912f1c189e2f68ff03a1d5a191b3e243219e2d6a5c7a58"
+    }
+  },
+  "boarding_component_diagnostic": {
+    "run": 47249060404,
+    "source": "3f77ccbfa906473a411ee4fd82e4f5fe3e82c369",
+    "last_observed_status": "queued",
+    "acceptance_claim": false
+  },
+  "remaining": [
+    "Exact-current-source full hosted combined acceptance.",
+    "Actual native inward-input scheduling, packet delivery, unchanged guard admission, ticket materialization and authoritative rider evidence.",
+    "Actual rendered Eye save/rejoin with relative epoch and new connection/player.",
+    "Original timber conservation assertion with passive failing-operand evidence if it recurs."
+  ]
+}

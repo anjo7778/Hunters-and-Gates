@@ -19,10 +19,12 @@ final class PhoneCivicLayoutTest {
                 assertTrue(l.navY(i)+18<=l.actionY());
                 if(i>0&&l.navY(i)==l.navY(i-1))assertEquals(l.navX(i-1)+l.navWidth()+3,l.navX(i));
             }
-            assertTrue(l.actionX()>=l.bodyX+44&&l.actionX()+l.actionWidth()==l.width-8);
-            assertTrue(l.pairedActionX(0)==l.bodyX&&l.pairedActionWidth()>0);
+            assertTrue(l.navY(tabs-1)+18<=l.footerY());
+            assertTrue(l.pairedActionX(0)>=l.bodyX&&l.pairedActionWidth()>0);
             assertEquals(l.pairedActionX(0)+l.pairedActionWidth()+4,l.pairedActionX(1));
             assertTrue(l.pairedActionX(1)+l.pairedActionWidth()<=l.width-8);
+            assertTrue(l.actionX()>=l.bodyX+44&&l.actionX()+l.actionWidth()==l.width-8);
+            assertEquals(l.bodyX,l.pairedActionX(0));
             assertTrue(l.bodyBottom+5==l.actionY()&&l.actionY()+18<=l.footerY());
             for(int i=0;i<3;i++)assertTrue(l.footerX(i)>=8&&l.footerX(i)+l.footerWidth()<=l.width-8&&l.footerY()+18<=l.height-7);
         }
@@ -30,8 +32,9 @@ final class PhoneCivicLayoutTest {
     @Test void ordinaryAutoAndDesktopRemainUsable(){
         assertViewportModes(8);
         assertViewportModes(12);
-        assertThrows(IllegalArgumentException.class,()->new PhoneCivicLayout(960,540,9).navX(8));
+        assertThrows(IllegalArgumentException.class,()->new PhoneCivicLayout(960,540,9,8).navX(8));
         assertThrows(IllegalArgumentException.class,()->new PhoneCivicLayout(960,540,9,12).navX(12));
+        assertThrows(IllegalArgumentException.class,()->new PhoneCivicLayout(960,540,9).navX(PhoneCivicLayout.TABS));
     }
     private static void assertViewportModes(int tabs){
         var auto=new PhoneCivicLayout(320,180,9,tabs);
@@ -41,5 +44,6 @@ final class PhoneCivicLayoutTest {
         assertTrue(ordinary.ready&&!ordinary.wide&&ordinary.capacity>auto.capacity);
         assertTrue(desktop.ready&&desktop.wide&&desktop.capacity>ordinary.capacity);
         assertFalse(new PhoneCivicLayout(150,130,9,tabs).ready);
+        assertThrows(IllegalArgumentException.class,()->desktop.navX(tabs));
     }
 }

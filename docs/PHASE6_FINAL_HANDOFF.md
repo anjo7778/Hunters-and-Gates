@@ -1,5 +1,11 @@
 # Phase 6 completion checkpoint — not release acceptance
 
+**Historical checkpoint.** The PR numbers, open implementation items and test
+counts below describe this earlier source. Continue from
+[the current Phase 6 completion status](PHASE6_NATIVE_COMPLETION_STATUS.md) and
+PR #190; preserve these earlier observations without treating them as the latest
+qualification record. Alpha.2 publication and activation remain pending.
+
 This branch consolidates PR #51 and PR #98 source candidates (not merged to main). Start from its actual current head, not an old test report. Read `docs/RELEASING.md`, `PHASE6_COMPLETION_ACCEPTANCE.md`, `PHASE6_REGIONAL_INTEGRATION.md`, `PHASE6_INDUSTRIAL_INTEGRATION.md` and `PHASE6_UNIQUE_NPC_CUSTODY.md`.
 
 ## Exact observed evidence

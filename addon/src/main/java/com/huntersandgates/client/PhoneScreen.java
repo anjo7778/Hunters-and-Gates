@@ -50,7 +50,7 @@ public final class PhoneScreen extends Screen {
     private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings;
+    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings, historyOpen;
     private int left, top, frameWidth, frameHeight;
     private PhoneCivicLayout layout;
     private final Button[] navigation=new Button[Tab.values().length];
@@ -111,10 +111,14 @@ public final class PhoneScreen extends Screen {
         buyProperty=control("Buy",ignored->{
             if(count()>0)actEstate(estate.rows().get(page).owned()?PhoneEstate.Action.SELL:PhoneEstate.Action.BUY);
         },layout.pairedActionX(0),layout.actionY(),layout.pairedActionWidth(),18,false);
-        rentProperty=control("Rent",ignored->actEstate(PhoneEstate.Action.RENT_CUSTOM),layout.pairedActionX(1),layout.actionY(),layout.pairedActionWidth(),18,false);
+        rentProperty=control("Rent",ignored->actEstate(PhoneEstate.Action.RENT_CUSTOM),
+                layout.pairedActionX(1),layout.actionY(),layout.pairedActionWidth(),18,false);
         issueCredential=control("Issue copy",ignored->issueCredential(),layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
         safetyAction=control("Safety action",ignored->actSafety(),layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
         travelAction=control("Travel action",ignored->actTravel(),layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
+        historyOpen=control("World History",ignored->{
+            if(tab==Tab.NEWS&&!busy())HistoryArchiveClient.openFrom(this);
+        },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
         update();
     }
     private Button control(String label,Button.OnPress press,int x,int y,int w,int h,boolean tabControl){
@@ -321,6 +325,8 @@ public final class PhoneScreen extends Screen {
         payments.visible=tab==Tab.BANK;payments.active=payments.visible&&!busy();
         messages.visible=tab==Tab.CONTACTS||tab==Tab.INBOX;messages.active=messages.visible&&!busy();
         settings.visible=tab==Tab.ALERTS&&preferences.available();settings.active=settings.visible&&!busy();
+        historyOpen.visible = tab == Tab.NEWS;
+        historyOpen.active = historyOpen.visible && !busy();
         mapOpen.visible = tab == Tab.MAP;
         mapOpen.active = mapOpen.visible && count() > 0 && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending;
         marketAction.visible = tab == Tab.MARKET;
@@ -547,10 +553,10 @@ public final class PhoneScreen extends Screen {
         // Their amounts and record position are shown in the reading area above.
         if(tab==Tab.BANK||tab==Tab.MARKET||tab==Tab.ESTATE)return;
         boolean action=mapOpen.visible||issueCredential.visible||safetyAction.visible||travelAction.visible
-                ||messages.visible||settings.visible;
+                ||messages.visible||settings.visible||historyOpen.visible;
         int statusWidth=action?layout.actionX()-layout.bodyX-6:layout.bodyWidth;
         String status=count()>0?(page+1)+" / "+count():"No records";
-        if(tab==Tab.NEWS||tab==Tab.RANKINGS)status+=" · Service alerts "
+        if(!action&&(tab==Tab.NEWS||tab==Tab.RANKINGS))status+=" · Service alerts "
                 +(preferences.available()&&preferences.settings().master()?"ON":"OFF")+" · Sneak + use";
         PhoneCivicTheme.text(g,font,status,left+layout.bodyX,top+layout.actionY()+5,statusWidth,0xffb0c0d0);
     }

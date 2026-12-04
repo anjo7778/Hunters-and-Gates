@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "release_acceptance": false,
+  "native_process_exit": 0,
+  "scope": "Actual red-gate return marker emission, native entity-tick consumption and complete scoped session cleanup; part of original58-case current-source native run.",
+  "method": "nativeSurpriseRedGatePersistsLockoutAndReturnsOnlyAfterActualBossDeath",
+  "suite_cases": 58,
+  "suite_passed": 58,
+  "failed_or_skipped": 0,
+  "source_head_for_context_only": "d2f3155f9788fe245b84a0679cbe8a2825f9f8dd",
+  "source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java": "1ec1acc027663bcd42817a32d08d460715d53e989dceca109b8efc22166486f0"
+  },
+  "native_contract": {
+    "jar": "SLR1.3.3.jar",
+    "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "return": "DungeonDimensionPlayerLeavesDimensionProcedure.execute emits an exact completion token during actual Portal12 interaction.",
+    "consumption": "IsGateClearedProcedure.execute discards the original gate then GateCompletionTokens.remove consumes that exact token on its actual entity tick.",
+    "changed_production_code": false,
+    "deadline_changed": false,
+    "position_tolerance_changed": false
+  },
+  "original_runtime_log_line": "[04:13:24] [Server thread/INFO] [co.hu.te.NativeSocietyGateLifecycleGameTests$Fixture/]: HG_NATIVE_RED_GATE_JOURNEY dungeon=slrdungeons:blood_catacombs instance=82bad6dc-f971-4cfc-af06-ec7f3e39f5a6 chunks=7 killedNativeBodies=13 entry=true persistedDecision=true earlyEscapeBlocked=true nativeBossRelease=true nativeReturn=true nativeClearOnce=true nativeClearConsumed=true elapsedNativeTicks=80",
+  "files": {
+    "phase6-research-preflight-v15.xml": {
+      "bytes": 6933,
+      "sha256": "748b6f8518f85bf2bf43198774468fc7293dce4cf122c37c824a38172a325df8",
+      "original_bytes": 6933,
+      "original_sha256": "748b6f8518f85bf2bf43198774468fc7293dce4cf122c37c824a38172a325df8"
+    },
+    "phase6-research-preflight-v15.log.gz": {
+      "bytes": 16910,
+      "sha256": "72fc63f71e2e9e91dc1ef43222983aa1fe044887ddf138ccdfb3a9113330739f",
+      "original_bytes": 160452,
+      "original_sha256": "0d3df368cf001639693080b409f36d38d1faa944486d694c2612312d51a95c46"
+    },
+    "phase6-research-preflight-v15-compiled.json.gz": {
+      "bytes": 287204,
+      "sha256": "502942c14441ff5af1e773853993e7dcfb98d9c228a427cc0aa52f1aaa9d2cab",
+      "original_bytes": 1053483,
+      "original_sha256": "21707d3ce33e314e2ef5857b6f6f3276ffd6491b32a7e0686146a5ec86534f14"
+    }
+  }
+}

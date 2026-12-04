@@ -36,10 +36,20 @@ public final class TestHunters implements AutoCloseable {
     private boolean joinedNativeServer;
     private boolean closed;
 
-    private TestHunters(GameTestHelper helper) {this(helper,false);}
+    private TestHunters(GameTestHelper helper) {
+        this(helper, helper.getLevel(), false);
+    }
+
+    private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level) {
+        this(helper, level, false);
+    }
+
     private TestHunters(GameTestHelper helper,boolean opposing) {
+        this(helper, helper.getLevel(), opposing);
+    }
+
+    private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level, boolean opposing) {
         opposingLogin=opposing;
-        var level = helper.getLevel();
         var profile = new GameProfile(UUID.randomUUID(), opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
         cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
@@ -89,11 +99,17 @@ public final class TestHunters implements AutoCloseable {
     }
 
     static TestHunters awakened(GameTestHelper helper) {
-        return awaken(helper,unawakened(helper));
+        return awaken(helper, unawakened(helper));
     }
+
+    /** Controlled secondary-level component setup; not entry or reconnect evidence. */
+    static TestHunters awakenedInLevel(GameTestHelper helper, net.minecraft.server.level.ServerLevel level) {
+        return awaken(helper, new TestHunters(helper, level));
+    }
+
     /** Unique display name for simultaneous genuine login fixtures; UUID remains the native identity. */
     static TestHunters opposing(GameTestHelper helper) {return awaken(helper,new TestHunters(helper,true));}
-    private static TestHunters awaken(GameTestHelper helper,TestHunters fixture) {
+    private static TestHunters awaken(GameTestHelper helper, TestHunters fixture) {
         helper.assertTrue(HunterClassRegistry.assign(fixture.player, HunterClassRegistry.FIGHTER),
                 "Native class assignment must succeed in fixture setup");
         helper.assertTrue(NativeHunterAccess.isAwakened(fixture.player), "Fixture must be awakened");

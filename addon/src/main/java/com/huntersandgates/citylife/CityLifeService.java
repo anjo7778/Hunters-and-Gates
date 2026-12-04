@@ -1,5 +1,6 @@
 package com.huntersandgates.citylife;
 
+import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
@@ -172,6 +173,7 @@ public final class CityLifeService {
             if (InfrastructureServer.isReady(level, facility.id())){
                 state.registerFacility(facility.id(), facility.kind().name(),facility.countryId(), facility.cityId(), facility.address());
                 staffEssential(state,facility.id());
+                if(facility.kind()==FacilityKind.PARK)CityHistoryRuntime.hunterMemorial(level,state,facility,cycle);
             }
         }
         List<Civilian> people = new ArrayList<>(state.civilians.values());
@@ -221,10 +223,10 @@ public final class CityLifeService {
                 boolean paid=person.gold>=8;
                 if(paid)person.gold-=8;
                 else if(state.publicBalance(person.country)>=8){state.publicFunds.put(person.country,state.publicBalance(person.country)-8);paid=true;}
-                if(paid){clinic.cash+=8;person.health=Math.min(20,person.health+4);
-                    Entity view=server.overworld().getEntity(person.id);if(view instanceof Villager patient)patient.setHealth(person.health);
-                    person.recoveryUntil=person.health<20?safeAdd(cycle,1):-1;
-                    if(person.health==20){person.routine=Routine.HOME;person.lastRoutineSlot=-1;}state.changed();}
+                if(paid){clinic.cash+=8;
+                    Entity view=server.overworld().getEntity(person.id);
+                    applyCivilianCare(state,person,view instanceof Villager patient?patient:null,cycle,false);
+                }
             }
         }
         long slot = now / 6_000;
@@ -665,6 +667,167 @@ public final class CityLifeService {
         player.heal(Math.min(8,player.getMaxHealth()-player.getHealth()));state.changed();SocietyServices.changed(player.server);
         return ok((field?"On-scene medical care":"Medical care")+" restored up to eight health. The treatment is recorded for this society day.",property.id);
     }
+    /** Ordinary civilian care and sponsored emergency care share the same health/recovery owner. */
+    private static void applyCivilianCare(CityLifeState state,Civilian person,Villager patient,long cycle,boolean sheltered) {
+        person.health=Math.min(20,person.health+4);
+        if(patient!=null)patient.setHealth(person.health);
+        person.recoveryUntil=person.health<20?safeAdd(cycle,1):-1;
+        if(person.health==20&&!sheltered){person.routine=Routine.HOME;person.lastRoutineSlot=-1;}
+        state.changed();
+    }
+
+    record RescueTarget(Incident incident,Civilian person,Villager body,String destination) {}
+    private static final java.util.Set<String> SAFE_DESTINATIONS=Set.of("SCHOOL","GOVERNMENT","HOTEL","HOSPITAL","CLINIC");
+
+    private static String evacuationDestination(Incident incident,Civilian person){
+        return person.health<16?incident.hospital:incident.shelter;
+    }
+    private static boolean safeEvacuationDestination(ServerLevel level,CityLifeState state,Incident incident,String destination){
+        if(destination.isEmpty())return false;
+        var facility=InfrastructureServer.facility(level,destination).orElse(null);
+        var property=state.property(destination);
+        return facility!=null&&property!=null&&facility.countryId()==incident.country&&
+                property.country==incident.country&&SAFE_DESTINATIONS.contains(property.kind)&&
+                property.owner.kind()==OwnerKind.PUBLIC&&property.renter==null&&!property.locked&&
+                InfrastructureServer.isReady(level,destination);
+    }
+
+    /** The player initiates evacuation of an actual nearby affected civilian using the normal trip owner. */
+    static RescueTarget rescueTarget(ServerPlayer player,CityLifeState state,Incident incident){
+        if(incident==null||state.incident(incident.id)!=incident||incident.status!=IncidentStatus.EVACUATING||
+                incident.nativeResolved||!Level.OVERWORLD.equals(player.level().dimension()))return null;
+        var level=player.serverLevel();
+        var scene=new BlockPos(incident.position.x(),incident.position.y(),incident.position.z());
+        if(player.distanceToSqr(Vec3.atCenterOf(scene))>64*64)return null;
+        var transport=com.huntersandgates.transport.service.TransportService.state(player.server);
+        if(transport==null)return null;
+        var occupiedTravelers=new java.util.HashSet<UUID>();
+        for(var trip:transport.trips())if(!trip.terminal()&&trip.actor().kind()==
+                com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN)occupiedTravelers.add(trip.actor().id());
+        var otherIncidentPeople=new java.util.HashSet<UUID>();
+        for(var other:state.incidents.values())if(other!=incident&&other.status!=IncidentStatus.CLOSED){
+            otherIncidentPeople.addAll(other.affected);otherIncidentPeople.addAll(other.workers);
+        }
+        for(UUID id:incident.affected){
+            var person=state.civilian(id);
+            if(person==null||person.health<=0||person.trip!=null||person.routine==Routine.SHELTERED||
+                    person.routine==Routine.RESPONDING||person.routine==Routine.DECEASED||
+                    level.getGameTime()<person.nextTravelTick)continue;
+            String destination=evacuationDestination(incident,person);
+            if(destination.equals(person.location)||!safeEvacuationDestination(level,state,incident,destination))continue;
+            // Do not commandeer a person whose native trip already exists or who belongs to another active evacuation.
+            if(occupiedTravelers.contains(id)||otherIncidentPeople.contains(id))continue;
+            var origin=InfrastructureServer.facility(level,person.location).orElse(null);
+            if(origin==null||!InfrastructureServer.isReady(level,origin.id()))continue;
+            var view=level.getEntity(id);
+            if(!(view instanceof Villager body)||!body.isAlive()||body.isRemoved()||body.isPassenger()||
+                    !body.getPersistentData().getBoolean(CIVILIAN_TAG)||
+                    !level.hasChunkAt(body.blockPosition())||Math.ceil(body.getHealth())!=person.health||
+                    body.distanceToSqr(player)>8*8||body.distanceToSqr(Vec3.atCenterOf(scene))>64*64||
+                    (!origin.usableBounds().contains(body.position())&&body.distanceToSqr(Vec3.atCenterOf(origin.entrance()))>16*16)||
+                    !com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(player,body))continue;
+            return new RescueTarget(incident,person,body,destination);
+        }
+        return null;
+    }
+
+    /** Uses the existing emergency booking, civilian trip identity and native movement paths. */
+    static com.huntersandgates.transport.service.TransportState.Trip dispatchRescue(ServerPlayer player,
+            CityLifeState state,RescueTarget target){
+        var current=rescueTarget(player,state,target.incident());
+        if(!target.equals(current)||!player.isAlive()||player.isRemoved()||player.isCreative()||
+                player.isSpectator()||TrainingService.active(player))return null;
+        var person=target.person();
+        // The normal dispatcher already owns this person's evacuation. No teleport, route override or new fee.
+        person.routine=Routine.EVACUATING;
+        travel(player.server,state,person,target.destination());
+        state.changed();SocietyServices.changed(player.server);
+        if(person.trip==null)return null;
+        var trip=com.huntersandgates.transport.service.TransportService.trip(player.server,person.trip);
+        return trip!=null&&trip.actor().kind()==com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN&&
+                trip.actor().id().equals(person.id)&&trip.purpose()==com.huntersandgates.transport.service.TransportState.Purpose.EMERGENCY&&
+                trip.destination().equals(target.destination())&&!trip.terminal()?trip:null;
+    }
+
+    /** In-person confirmation uses the same completed native ticket, actual civilian and commissioned destination. */
+    static boolean rescueArrival(ServerPlayer player,CityLifeState state,Incident incident,
+            com.huntersandgates.history.StoryObjectives.RescueTicket claim){
+        if(incident==null||state.incident(incident.id)!=incident||!incident.affected.contains(claim.civilian()))return false;
+        var trip=com.huntersandgates.transport.service.TransportService.trip(player.server,claim.trip());
+        if(trip==null||trip.status()!=com.huntersandgates.transport.service.TransportState.Status.ARRIVED||
+                trip.purpose()!=com.huntersandgates.transport.service.TransportState.Purpose.EMERGENCY||
+                trip.actor().kind()!=com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN||
+                !trip.actor().id().equals(claim.civilian())||
+                !com.huntersandgates.history.StoryObjectives.rescueDestination(trip.destination()).equals(claim.destination())||
+                !trip.destination().equals(incident.hospital)&&!trip.destination().equals(incident.shelter))return false;
+        var level=player.serverLevel();var person=state.civilian(claim.civilian());
+        if(person==null||person.health<=0||person.trip!=null||!person.destination.isEmpty()||
+                !person.location.equals(trip.destination())||
+                !safeEvacuationDestination(level,state,incident,trip.destination())||!nearService(player,trip.destination()))return false;
+        var facility=InfrastructureServer.facility(level,trip.destination()).orElseThrow();
+        var view=level.getEntity(person.id);
+        return view instanceof Villager body&&body.isAlive()&&!body.isRemoved()&&!body.isPassenger()&&
+                body.getPersistentData().getBoolean(CIVILIAN_TAG)&&level.hasChunkAt(body.blockPosition())&&
+                Math.ceil(body.getHealth())==person.health&&
+                (facility.usableBounds().contains(body.position())||body.distanceToSqr(Vec3.atCenterOf(facility.entrance()))<=4*4)&&
+                body.distanceToSqr(player)<=8*8&&com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(player,body);
+    }
+
+    record AidTarget(Incident incident,Civilian person,Villager patient,Property property,Business clinic) {}
+    /** The actual living, arrived and injured patient is selected on the server, not by a supplied UUID. */
+    static AidTarget aidTarget(ServerPlayer player,CityLifeState state,Incident incident,long cycle) {
+        if(incident==null||state.incident(incident.id)!=incident||
+                incident.status==IncidentStatus.REPORTED||incident.status==IncidentStatus.CLOSED||
+                incident.hospital.isEmpty()||!nearService(player,incident.hospital))return null;
+        var level=player.serverLevel();
+        var facility=InfrastructureServer.facility(level,incident.hospital).orElse(null);
+        var property=state.property(incident.hospital);var clinic=state.business(incident.hospital);
+        if(facility==null||property==null||clinic==null||property.owner.kind()!=OwnerKind.PUBLIC||
+                property.renter!=null||property.locked||property.country!=incident.country||
+                !Set.of("HOSPITAL","CLINIC").contains(property.kind)||
+                clinic.cash>CityLifeState.MAX_MONEY-8||state.externalInflow>CityLifeState.MAX_MONEY-8)return null;
+        for(UUID id:incident.affected){
+            var person=state.civilian(id);
+            if(person==null||person.health<=0||person.health>=20||person.trip!=null||
+                    !person.destination.isEmpty()||!person.location.equals(incident.hospital)||
+                    person.routine!=Routine.SHELTERED&&person.routine!=Routine.RECOVERING||
+                    person.recoveryUntil<0||person.recoveryUntil>cycle)continue;
+            var view=level.getEntity(id);
+            if(!(view instanceof Villager patient)||!patient.isAlive()||patient.isRemoved()||
+                    !patient.getPersistentData().getBoolean(CIVILIAN_TAG)||
+                    !level.hasChunkAt(patient.blockPosition())||!facility.usableBounds().contains(patient.position())||
+                    Math.ceil(patient.getHealth())!=person.health||patient.getMaxHealth()<Math.min(20,person.health+4)||
+                    patient.distanceToSqr(player)>8*8||
+                    !com.huntersandgates.power.PowerCombat.hasLoadedLineOfSight(player,patient))continue;
+            return new AidTarget(incident,person,patient,property,clinic);
+        }
+        return null;
+    }
+
+    /** Explicit sponsor pays the ordinary eight-gold treatment fee once; no patient's or public gold is taken. */
+    static boolean sponsorCivilianCare(ServerPlayer player,CityLifeState state,AidTarget target,long cycle) {
+        var current=aidTarget(player,state,target.incident(),cycle);
+        if(!target.equals(current)||!player.isAlive()||player.isRemoved()||player.isCreative()||
+                player.isSpectator()||TrainingService.active(player)||!PlayerGuildFunds.spend(player,8))return false;
+        var person=target.person();var patient=target.patient();
+        int oldHealth=person.health;float oldBody=patient.getHealth();
+        long oldRecovery=person.recoveryUntil,oldSlot=person.lastRoutineSlot;Routine oldRoutine=person.routine;
+        boolean committed=false;
+        try {
+            applyCivilianCare(state,person,patient,cycle,oldRoutine==Routine.SHELTERED);
+            if(patient.getHealth()<=oldBody||patient.getHealth()!=person.health)return false;
+            target.clinic().cash+=8;state.externalInflow+=8;state.changed();
+            committed=true;SocietyServices.changed(player.server);
+            return true;
+        } finally {
+            if(!committed){
+                person.health=oldHealth;person.recoveryUntil=oldRecovery;person.lastRoutineSlot=oldSlot;person.routine=oldRoutine;
+                patient.setHealth(oldBody);state.changed();SocietyServices.changed(player.server);
+                if(!PlayerGuildFunds.add(player,8))throw new IllegalStateException("Native wallet could not refund failed treatment");
+            }
+        }
+    }
+
     static boolean nearService(ServerPlayer player,String id){
         var facility=InfrastructureServer.facility(player.serverLevel(),id).orElse(null);
         return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)
@@ -736,7 +899,9 @@ public final class CityLifeService {
         List<Incident> incidents = new ArrayList<>(state.incidents.values());
         for (int work=0;work<Math.min(budget,incidents.size());work++) {
             if (state.incidentCursor>=incidents.size()) state.incidentCursor=0;
-            Incident incident=incidents.get(state.incidentCursor++); if (incident.status==IncidentStatus.CLOSED) continue;
+            Incident incident=incidents.get(state.incidentCursor++);
+            CityHistoryRuntime.incident(server.overworld(),state,plan,incident,cycle);
+            if (incident.status==IncidentStatus.CLOSED) continue;
             com.huntersandgates.transport.service.TransportService.setIncidentRoadClosure(server,incident.id,
                     new BlockPos(incident.position.x(),incident.position.y(),incident.position.z()),32,!incident.nativeResolved&&incident.status!=IncidentStatus.RECOVERY);
             if (incident.status==IncidentStatus.REPORTED) {
@@ -790,6 +955,7 @@ public final class CityLifeService {
                 for(UUID id:incident.workers)releaseResponder(state,incident,id);
                 incident.status=IncidentStatus.CLOSED; incident.changedCycle=cycle;
             }
+            CityHistoryRuntime.incident(server.overworld(),state,plan,incident,cycle);
         }
     }
     private static void releaseResponder(CityLifeState state,Incident incident,UUID id){

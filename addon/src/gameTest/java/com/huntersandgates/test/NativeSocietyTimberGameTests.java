@@ -98,6 +98,7 @@ public final class NativeSocietyTimberGameTests {
             int[] previousOutputs={0};
             boolean[] interrupted={false},interruptionObserved={false};
             boolean[] wasWorking={false};String[] firstStop={"none"};
+            String[] economyBaseline={"unrecorded"};long[] previousEconomyCycle={-1};
             cleanup.add(()->{if(actor[0]!=null)TimberService.stop(actor[0]);if(worker[0]!=null){HunterPresenceManager.clearProfile(server,worker[0]);data.allHunterProfiles().remove(worker[0]);}TimberService.stopped(server);});
             helper.onEachTick(()->{
                 if(closed[0])return;
@@ -168,6 +169,9 @@ public final class NativeSocietyTimberGameTests {
                         var restarted=TimberService.commission(observer.player,body,root);
                         helper.assertTrue(restarted.ok(),"An explicit new owner grant is required after cancellation: "+restarted.message());
                         permission[0]=state.timber().job(restarted.job());
+                        economyBaseline[0]="cycle="+data.getSimulationCycle()+", marketGold="+p.marketGold
+                                +", dailySalary="+p.dailySalary+", marketValue="+p.marketValue;
+                        previousEconomyCycle[0]=data.getSimulationCycle();
                         last[0]=body.position();return;
                     }
                     var body=actor[0];var p=worker[0];elapsed[0]++;
@@ -179,7 +183,32 @@ public final class NativeSocietyTimberGameTests {
                     helper.assertTrue(body.position().distanceToSqr(last[0])<=4,"Real native walking has no discontinuous relocation");last[0]=body.position();
                     var harvested=state.lots().stream().filter(l->l.owner.equals(Owner.hunter(p.hunterId))
                             &&ItemStack.parseOptional(server.registryAccess(),l.stack).is(Items.OAK_LOG)).toList();
-                    helper.assertTrue(p.marketGold==999&&state.payments().isEmpty(),"Harvesting creates neither money nor an unfunded buyer after the funded axe purchase");
+                    String economyEvidence="";
+                    if(p.marketGold!=999||!state.payments().isEmpty()){
+                        // Read the failing operands and naturally occurring custody/payment records.
+                        // This observation does not settle payments, advance a clock or alter admission.
+                        var payments=state.payments();var originalLots=new ArrayList<String>();
+                        var axeLot=state.lot(axeId[0]);
+                        originalLots.add("axe="+axeId[0]+":"+(axeLot==null?"absent":axeLot.owner+"/"+axeLot.status));
+                        for(var cell:permission[0].original()){
+                            var id=permission[0].lotId(cell);var originalLot=state.lot(id);
+                            originalLots.add(cell+"="+id+":"+(originalLot==null?"absent":originalLot.owner+"/"+originalLot.status));
+                        }
+                        economyEvidence="; baseline={"+economyBaseline[0]+"}, previousCycle="+previousEconomyCycle[0]
+                                +", currentCycle="+data.getSimulationCycle()+", worldTick="+level.getGameTime()
+                                +", elapsed="+elapsed[0]+", bodyTicks="+body.tickCount+", replayTicks="+replayTicks[0]
+                                +", marketGold="+p.marketGold+", walletMatches="+(p.marketGold==999)
+                                +", dailySalary="+p.dailySalary+", marketValue="+p.marketValue
+                                +", marketSales="+p.marketSales+", marketPurchases="+p.marketPurchases
+                                +", paymentsEmpty="+payments.isEmpty()+", paymentCount="+payments.size()
+                                +", samplesTruncated="+(payments.size()>64)
+                                +", payments="+payments.stream().limit(64).map(payment->payment.id+"/"+payment.owner
+                                        +"/amount="+payment.amount+"/reason="+payment.reason).toList()
+                                +", originalLots="+originalLots+", commerceChanges="+state.changes()
+                                +", pendingCommerceActors="+state.pendingActors();
+                    }
+                    helper.assertTrue(p.marketGold==999&&state.payments().isEmpty(),"Harvesting creates neither money nor an unfunded buyer after the funded axe purchase"+economyEvidence);
+                    previousEconomyCycle[0]=data.getSimulationCycle();
                     helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class,body.getBoundingBox().inflate(14),e->e.getItem().is(Items.OAK_LOG)).isEmpty(),
                             "The native block emits no duplicate ground log after exact escrow transfer");
                     if(working&&!interrupted[0]){

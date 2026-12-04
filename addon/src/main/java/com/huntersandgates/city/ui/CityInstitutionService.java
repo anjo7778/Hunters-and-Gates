@@ -198,7 +198,7 @@ public final class CityInstitutionService {
                 };
                 if (!include) continue;
                 result.add(new Row(row.id(), row.title(), row.lines(), row.actions().stream()
-                        .filter(a -> permits(page, a.verb(), row.id())).toList()));
+                        .filter(a -> permits(page, a.verb(), row.id())).toList(), row.card()));
             }
             return List.copyOf(result);
         }

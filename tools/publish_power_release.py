@@ -47,6 +47,13 @@ REVIEWED_MIXIN_DECLARATIONS = {
     "huntersgates.society.mixins.json": {
         "config": "huntersgates.society.mixins.json", "requiredMods": ["hunter_society"]},
     "huntersgates.client.mixins.json": {"config": "huntersgates.client.mixins.json"},
+    "huntersgates.modern.mixins.json": {"config": "huntersgates.modern.mixins.json"},
+    "huntersgates.transport.mixins.json": {"config": "huntersgates.transport.mixins.json"},
+    "huntersgates.aircraft.mixins.json": {"config": "huntersgates.aircraft.mixins.json"},
+    "huntersgates.workshop.mixins.json": {
+        "config": "huntersgates.workshop.mixins.json", "requiredMods": ["hunter_society", "slrforge"]},
+    "huntersgates.dungeons.mixins.json": {
+        "config": "huntersgates.dungeons.mixins.json", "requiredMods": ["slrdungeons"]},
     LOST_CITIES_MIXIN_CONFIG: {"config": LOST_CITIES_MIXIN_CONFIG},
     SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
     'huntersgates.modern.mixins.json': {'config': 'huntersgates.modern.mixins.json'},
@@ -439,7 +446,9 @@ def release_body(record: dict) -> str:
             "Their separate artifacts retain native identities, actual save/reopen records and original framebuffer captures. "
             "Physical combat input and visual polish remain separate playtests.\n\n"
             f"[Phase 4 player guide](https://github.com/{REPOSITORY}/blob/{record['source_sha']}/docs/PHASE4_PLAYER_GUIDE.md) "
-            f"and [current acceptance and activation record](https://github.com/{REPOSITORY}/blob/main/docs/PHASE4_ACCEPTANCE.md). "
+            f"and [Phase 6 source acceptance record](https://github.com/{REPOSITORY}/blob/{record['source_sha']}/docs/PHASE6_NATIVE_COMPLETION_STATUS.md). "
+            f"The [current Phase 6 acceptance and activation record](https://github.com/{REPOSITORY}/blob/main/docs/PHASE6_NATIVE_COMPLETION_STATUS.md) "
+            "tracks the separately verified released-pack activation. "
             "Managed installation uses the separately accepted pack manifest and lock on main.\n\n"
             "Licensed visual asset notices are included in META-INF/licenses; the repository asset library records provenance.\n\n"
             + distribution)

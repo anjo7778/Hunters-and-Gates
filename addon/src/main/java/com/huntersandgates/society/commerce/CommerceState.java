@@ -124,6 +124,8 @@ public final class CommerceState {
         public IndustrialKnowledge.Key production;
         // Additive metadata. Legacy orders have no print specification.
         public PublicityOrder publicity;
+        /** Explicit newly paid material research; legacy ordinary refining stays ordinary. */
+        public com.huntersandgates.equipment.MaterialAssay assay;
         public int completedWork;
         public long lastWorkCycle;
         public OrderStatus status = OrderStatus.WORKING;
@@ -409,6 +411,10 @@ public final class CommerceState {
             tag.putLong("fee", order.fee); tag.putInt("required", order.requiredWork); tag.putInt("completed", order.completedWork);
             tag.putString("profession",order.profession);
             if(order.production!=null)tag.put("production",productionKeyTag(order.production));
+            if(order.assay!=null){
+                var assay=new CompoundTag();assay.putString("metal",order.assay.metal().name());
+                assay.putLong("started",order.assay.startedCycle());tag.put("assay",assay);
+            }
             if(order.publicity!=null){
                 CompoundTag print=new CompoundTag();
                 print.putUUID("subject",order.publicity.subject());
@@ -633,6 +639,7 @@ public final class CommerceState {
             Payment payment = new Payment(uuid(tag, "id"), owner(tag, "owner"), number(tag, "amount", 1, MAX_PRICE), string(tag, "reason", 96));
             uniquePut(state.payments, payment.id, payment);
         }
+        var assayReservations=new java.util.HashSet<String>();
         for (Tag entry : list(root, "orders", MAX_ORDERS)) {
             CompoundTag tag = (CompoundTag) entry;
             Order order = new Order(uuid(tag, "id"), uuid(tag, "player"), uuid(tag, "specialist"), string(tag, "description", 160),
@@ -642,6 +649,18 @@ public final class CommerceState {
             order.profession=tag.contains("profession")?string(tag,"profession",32):"";
             if(tag.contains("production"))order.production=productionKey(compound(tag,"production"));
             order.status = OrderStatus.valueOf(string(tag, "status", 24));
+            if(tag.contains("assay")){
+                var assay=compound(tag,"assay");
+                order.assay=new com.huntersandgates.equipment.MaterialAssay(
+                    com.huntersandgates.equipment.GateDepositPlan.Metal.valueOf(string(assay,"metal",24)),
+                    number(assay,"started",0,Long.MAX_VALUE));
+                if(!java.util.Set.of("BLACKSMITH","ENGINEER").contains(order.profession)||tag.contains("publicity")
+                        ||!order.assay.validEscrow(order.status.name(),order.completedWork,order.requiredWork,
+                            order.lastWorkCycle,order.inputs.size(),order.outputs.size())
+                        ||order.production!=null&&(!order.production.recipe().equals(order.assay.recipe())
+                            ||!order.production.item().equals(order.assay.output())))
+                    throw new IllegalArgumentException("Invalid paid material assay escrow");
+            }
             if(tag.contains("publicity")){
                 CompoundTag print=compound(tag,"publicity");
                 order.publicity=new PublicityOrder(uuid(print,"subject"),integer(print,"country",0,31),
@@ -659,6 +678,9 @@ public final class CommerceState {
                     &&(order.completedWork>=order.requiredWork||order.inputs.isEmpty()||order.outputs.isEmpty()
                     ||!state.canReserveProduction(order.production)))
                 throw new IllegalArgumentException("Invalid unfinished regional production reservation");
+            if(order.assay!=null&&(order.status==OrderStatus.WORKING||order.status==OrderStatus.READY)
+                    &&!assayReservations.add(order.player+"/"+order.assay.recipe()))
+                throw new IllegalArgumentException("Duplicate pending private material assay");
             uniquePut(state.orders, order.id, order);
         }
         for (Tag entry : list(root, "contracts", MAX_CONTRACTS)) {

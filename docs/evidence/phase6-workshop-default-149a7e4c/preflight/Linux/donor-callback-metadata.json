@@ -1,0 +1,1374 @@
+{
+  "scope": "static_control_flow_only",
+  "runtime_verified": false,
+  "dependencies": [
+    {
+      "project": 1003429,
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "classes": {
+        "net.solocraft.dungeon.DatapackDungeonGateHandler": {
+          "currentPreparedEntrants": [
+            {
+              "offset": 1,
+              "opcode": "invokeinterface",
+              "reference": "java/util/List.stream:()Ljava/util/stream/Stream;"
+            },
+            {
+              "offset": 13,
+              "opcode": "invokeinterface",
+              "reference": "java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;"
+            },
+            {
+              "offset": 18,
+              "opcode": "invokeinterface",
+              "reference": "java/util/stream/Stream.toList:()Ljava/util/List;"
+            },
+            {
+              "offset": 23,
+              "opcode": "areturn"
+            }
+          ],
+          "prepareEntrant": [
+            {
+              "offset": 2,
+              "opcode": "invokestatic",
+              "reference": "dismissOwnedShadows:(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/server/level/ServerPlayer;)V"
+            },
+            {
+              "offset": 6,
+              "opcode": "getstatic",
+              "reference": "net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;"
+            },
+            {
+              "offset": 10,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "offset": 22,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V"
+            },
+            {
+              "offset": 26,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 33,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getStringUUID:()Ljava/lang/String;"
+            },
+            {
+              "offset": 36,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V"
+            },
+            {
+              "offset": 40,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 47,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 51,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 57,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 61,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 67,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.remove:(Ljava/lang/String;)V"
+            },
+            {
+              "offset": 70,
+              "opcode": "return"
+            }
+          ],
+          "failEntrants": [
+            {
+              "offset": 1,
+              "opcode": "invokeinterface",
+              "reference": "java/util/List.iterator:()Ljava/util/Iterator;"
+            },
+            {
+              "offset": 8,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Iterator.hasNext:()Z"
+            },
+            {
+              "offset": 13,
+              "opcode": "ifeq",
+              "target": 41
+            },
+            {
+              "offset": 17,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Iterator.next:()Ljava/lang/Object;"
+            },
+            {
+              "offset": 27,
+              "opcode": "invokestatic",
+              "reference": "resetFailedEntrant:(Lnet/minecraft/server/level/ServerPlayer;)V"
+            },
+            {
+              "offset": 32,
+              "opcode": "invokestatic",
+              "reference": "net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;"
+            },
+            {
+              "offset": 35,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.sendSystemMessage:(Lnet/minecraft/network/chat/Component;)V"
+            },
+            {
+              "offset": 38,
+              "opcode": "goto",
+              "target": 7
+            },
+            {
+              "offset": 41,
+              "opcode": "return"
+            }
+          ],
+          "lambda$prepareEntrant$8": [
+            {
+              "offset": 2,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getX:()D"
+            },
+            {
+              "offset": 5,
+              "opcode": "putfield",
+              "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.DunX:D"
+            },
+            {
+              "offset": 10,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getY:()D"
+            },
+            {
+              "offset": 13,
+              "opcode": "putfield",
+              "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.DunY:D"
+            },
+            {
+              "offset": 18,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getZ:()D"
+            },
+            {
+              "offset": 21,
+              "opcode": "putfield",
+              "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.DunZ:D"
+            },
+            {
+              "offset": 26,
+              "opcode": "putfield",
+              "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.dungeoning:Z"
+            },
+            {
+              "offset": 31,
+              "opcode": "putfield",
+              "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.BossKilled:Z"
+            },
+            {
+              "offset": 36,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.syncPlayerVariables:(Lnet/minecraft/world/entity/Entity;)V"
+            },
+            {
+              "offset": 39,
+              "opcode": "return"
+            }
+          ],
+          "lambda$currentPreparedEntrants$5": [
+            {
+              "offset": 2,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;"
+            },
+            {
+              "offset": 5,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "offset": 15,
+              "opcode": "ifnull",
+              "target": 98
+            },
+            {
+              "offset": 20,
+              "opcode": "invokevirtual",
+              "reference": "java/lang/Long.longValue:()J"
+            },
+            {
+              "offset": 23,
+              "opcode": "invokestatic",
+              "reference": "net/solocraft/util/PlayerEntryGenerationGuard.isCurrent:(Lnet/minecraft/server/level/ServerPlayer;J)Z"
+            },
+            {
+              "offset": 26,
+              "opcode": "ifeq",
+              "target": 98
+            },
+            {
+              "offset": 31,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 37,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;"
+            },
+            {
+              "offset": 40,
+              "opcode": "invokevirtual",
+              "reference": "java/lang/String.equals:(Ljava/lang/Object;)Z"
+            },
+            {
+              "offset": 43,
+              "opcode": "ifeq",
+              "target": 98
+            },
+            {
+              "offset": 47,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 53,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.getBoolean:(Ljava/lang/String;)Z"
+            },
+            {
+              "offset": 56,
+              "opcode": "ifeq",
+              "target": 98
+            },
+            {
+              "offset": 60,
+              "opcode": "getstatic",
+              "reference": "net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;"
+            },
+            {
+              "offset": 64,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "offset": 75,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;"
+            },
+            {
+              "offset": 79,
+              "opcode": "invokestatic",
+              "reference": "java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;"
+            },
+            {
+              "offset": 82,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "offset": 88,
+              "opcode": "invokevirtual",
+              "reference": "java/lang/Boolean.booleanValue:()Z"
+            },
+            {
+              "offset": 91,
+              "opcode": "ifeq",
+              "target": 98
+            },
+            {
+              "offset": 95,
+              "opcode": "goto",
+              "target": 99
+            },
+            {
+              "offset": 99,
+              "opcode": "ireturn"
+            }
+          ],
+          "lambda$currentPreparedEntrants$4": [
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.dungeoning:Z"
+            },
+            {
+              "offset": 4,
+              "opcode": "invokestatic",
+              "reference": "java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;"
+            },
+            {
+              "offset": 7,
+              "opcode": "areturn"
+            }
+          ],
+          "lambda$teleportEntrants$3": [
+            {
+              "offset": 1,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getStringUUID:()Ljava/lang/String;"
+            },
+            {
+              "offset": 6,
+              "opcode": "invokestatic",
+              "reference": "currentPreparedEntrants:(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)Ljava/util/List;"
+            },
+            {
+              "offset": 13,
+              "opcode": "invokeinterface",
+              "reference": "java/util/List.isEmpty:()Z"
+            },
+            {
+              "offset": 18,
+              "opcode": "ifeq",
+              "target": 32
+            },
+            {
+              "offset": 22,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 28,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 31,
+              "opcode": "return"
+            },
+            {
+              "offset": 35,
+              "opcode": "invokeinterface",
+              "reference": "java/util/List.get:(I)Ljava/lang/Object;"
+            },
+            {
+              "offset": 46,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.isRemoved:()Z"
+            },
+            {
+              "offset": 49,
+              "opcode": "ifeq",
+              "target": 71
+            },
+            {
+              "offset": 57,
+              "opcode": "invokestatic",
+              "reference": "failEntrants:(Ljava/util/List;Ljava/lang/String;)V"
+            },
+            {
+              "offset": 61,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 67,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 70,
+              "opcode": "return"
+            },
+            {
+              "offset": 72,
+              "opcode": "invokestatic",
+              "reference": "net/solocraft/dungeon/data/DungeonDataManager.dungeon:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;"
+            },
+            {
+              "offset": 79,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.isEmpty:()Z"
+            },
+            {
+              "offset": 82,
+              "opcode": "ifne",
+              "target": 101
+            },
+            {
+              "offset": 87,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.get:()Ljava/lang/Object;"
+            },
+            {
+              "offset": 95,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/data/DungeonDefinition.supportsRank:(Lnet/solocraft/dungeon/ProceduralDungeonRank;)Z"
+            },
+            {
+              "offset": 98,
+              "opcode": "ifne",
+              "target": 120
+            },
+            {
+              "offset": 106,
+              "opcode": "invokestatic",
+              "reference": "failEntrants:(Ljava/util/List;Ljava/lang/String;)V"
+            },
+            {
+              "offset": 110,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 116,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 119,
+              "opcode": "return"
+            },
+            {
+              "offset": 123,
+              "opcode": "getfield",
+              "reference": "net/minecraft/server/level/ServerPlayer.server:Lnet/minecraft/server/MinecraftServer;"
+            },
+            {
+              "offset": 126,
+              "opcode": "invokestatic",
+              "reference": "isCompleted:(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/server/MinecraftServer;)Z"
+            },
+            {
+              "offset": 129,
+              "opcode": "ifeq",
+              "target": 151
+            },
+            {
+              "offset": 137,
+              "opcode": "invokestatic",
+              "reference": "failEntrants:(Ljava/util/List;Ljava/lang/String;)V"
+            },
+            {
+              "offset": 141,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 147,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 150,
+              "opcode": "return"
+            },
+            {
+              "offset": 152,
+              "opcode": "invokestatic",
+              "reference": "isGenerated:(Lnet/solocraft/entity/DatapackGateEntity;)Z"
+            },
+            {
+              "offset": 155,
+              "opcode": "ifne",
+              "target": 335
+            },
+            {
+              "offset": 159,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;"
+            },
+            {
+              "offset": 162,
+              "opcode": "invokevirtual",
+              "reference": "java/util/UUID.getMostSignificantBits:()J"
+            },
+            {
+              "offset": 166,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;"
+            },
+            {
+              "offset": 169,
+              "opcode": "invokevirtual",
+              "reference": "java/util/UUID.getLeastSignificantBits:()J"
+            },
+            {
+              "offset": 175,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerLevel.getSeed:()J"
+            },
+            {
+              "offset": 191,
+              "opcode": "invokestatic",
+              "reference": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.generate:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;JLjava/util/Collection;Ljava/lang/Integer;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;"
+            },
+            {
+              "offset": 198,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.success:()Z"
+            },
+            {
+              "offset": 201,
+              "opcode": "ifeq",
+              "target": 220
+            },
+            {
+              "offset": 206,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.instanceId:()Ljava/util/UUID;"
+            },
+            {
+              "offset": 209,
+              "opcode": "ifnull",
+              "target": 220
+            },
+            {
+              "offset": 214,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.playerStart:()Lnet/minecraft/core/BlockPos;"
+            },
+            {
+              "offset": 217,
+              "opcode": "ifnonnull",
+              "target": 260
+            },
+            {
+              "offset": 220,
+              "opcode": "getstatic",
+              "reference": "net/solocraft/SololevelingMod.LOGGER:Lorg/apache/logging/log4j/Logger;"
+            },
+            {
+              "offset": 227,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;"
+            },
+            {
+              "offset": 233,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.message:()Ljava/lang/String;"
+            },
+            {
+              "offset": 236,
+              "opcode": "invokeinterface",
+              "reference": "org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V"
+            },
+            {
+              "offset": 246,
+              "opcode": "invokestatic",
+              "reference": "failEntrants:(Ljava/util/List;Ljava/lang/String;)V"
+            },
+            {
+              "offset": 250,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 256,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 259,
+              "opcode": "return"
+            },
+            {
+              "offset": 261,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 268,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.instanceId:()Ljava/util/UUID;"
+            },
+            {
+              "offset": 271,
+              "opcode": "invokevirtual",
+              "reference": "java/util/UUID.toString:()Ljava/lang/String;"
+            },
+            {
+              "offset": 274,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V"
+            },
+            {
+              "offset": 278,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 284,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 290,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.playerStart:()Lnet/minecraft/core/BlockPos;"
+            },
+            {
+              "offset": 293,
+              "opcode": "invokestatic",
+              "reference": "storeStart:(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/core/BlockPos;)V"
+            },
+            {
+              "offset": 297,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getEntityData:()Lnet/minecraft/network/syncher/SynchedEntityData;"
+            },
+            {
+              "offset": 300,
+              "opcode": "getstatic",
+              "reference": "net/solocraft/entity/Portal1Entity.DATA_usedbefore:Lnet/minecraft/network/syncher/EntityDataAccessor;"
+            },
+            {
+              "offset": 304,
+              "opcode": "invokestatic",
+              "reference": "java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;"
+            },
+            {
+              "offset": 307,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/network/syncher/SynchedEntityData.set:(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;)V"
+            },
+            {
+              "offset": 312,
+              "opcode": "invokestatic",
+              "reference": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData.get:(Lnet/minecraft/server/level/ServerLevel;)Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData;"
+            },
+            {
+              "offset": 317,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.instanceId:()Ljava/util/UUID;"
+            },
+            {
+              "offset": 320,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData.getInstance:(Ljava/util/UUID;)Ljava/util/Optional;"
+            },
+            {
+              "offset": 324,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "offset": 332,
+              "opcode": "goto",
+              "target": 350
+            },
+            {
+              "offset": 338,
+              "opcode": "invokestatic",
+              "reference": "boundInstance:(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/server/level/ServerLevel;)Ljava/util/Optional;"
+            },
+            {
+              "offset": 342,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "offset": 352,
+              "opcode": "ifnonnull",
+              "target": 374
+            },
+            {
+              "offset": 360,
+              "opcode": "invokestatic",
+              "reference": "failEntrants:(Ljava/util/List;Ljava/lang/String;)V"
+            },
+            {
+              "offset": 364,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 370,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 373,
+              "opcode": "return"
+            },
+            {
+              "offset": 377,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.setReturnPortalDeferred:(Z)Z"
+            },
+            {
+              "offset": 384,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.setReturnPortalSuppressed:(Z)Z"
+            },
+            {
+              "offset": 392,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;"
+            },
+            {
+              "offset": 396,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getStringUUID:()Ljava/lang/String;"
+            },
+            {
+              "offset": 399,
+              "opcode": "invokestatic",
+              "reference": "net/solocraft/dungeon/ProceduralDungeonCompletionHandler.discardMatchingReturnPortals:(Lnet/minecraft/server/level/ServerLevel;Ljava/util/UUID;Ljava/lang/String;)V"
+            },
+            {
+              "offset": 404,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.playerStart:()Ljava/util/Optional;"
+            },
+            {
+              "offset": 413,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.orElseGet:(Ljava/util/function/Supplier;)Ljava/lang/Object;"
+            },
+            {
+              "offset": 423,
+              "opcode": "invokeinterface",
+              "reference": "java/util/List.iterator:()Ljava/util/Iterator;"
+            },
+            {
+              "offset": 432,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Iterator.hasNext:()Z"
+            },
+            {
+              "offset": 437,
+              "opcode": "ifeq",
+              "target": 467
+            },
+            {
+              "offset": 442,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Iterator.next:()Ljava/lang/Object;"
+            },
+            {
+              "offset": 461,
+              "opcode": "invokestatic",
+              "reference": "enterInstance:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/DatapackGateEntity;Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/minecraft/core/BlockPos;Lnet/minecraft/server/level/ServerPlayer;)V"
+            },
+            {
+              "offset": 464,
+              "opcode": "goto",
+              "target": 430
+            },
+            {
+              "offset": 468,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 474,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 477,
+              "opcode": "goto",
+              "target": 495
+            },
+            {
+              "offset": 483,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;"
+            },
+            {
+              "offset": 489,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V"
+            },
+            {
+              "offset": 494,
+              "opcode": "athrow"
+            },
+            {
+              "offset": 495,
+              "opcode": "return"
+            }
+          ]
+        },
+        "net.solocraft.procedures.IsInDungeonProcedure": {
+          "execute": [
+            {
+              "offset": 8,
+              "opcode": "invokestatic",
+              "reference": "execute:(Lnet/neoforged/bus/api/Event;Lnet/minecraft/world/level/LevelAccessor;DDDLnet/minecraft/world/entity/Entity;)V"
+            },
+            {
+              "offset": 11,
+              "opcode": "return"
+            },
+            {
+              "offset": 2,
+              "opcode": "ifnonnull",
+              "target": 6
+            },
+            {
+              "offset": 5,
+              "opcode": "return"
+            },
+            {
+              "offset": 7,
+              "opcode": "invokeinterface",
+              "reference": "net/minecraft/world/level/LevelAccessor.getLevelData:()Lnet/minecraft/world/level/storage/LevelData;"
+            },
+            {
+              "offset": 12,
+              "opcode": "invokeinterface",
+              "reference": "net/minecraft/world/level/storage/LevelData.getGameTime:()J"
+            },
+            {
+              "offset": 23,
+              "opcode": "ifne",
+              "target": 61
+            },
+            {
+              "offset": 32,
+              "opcode": "invokestatic",
+              "reference": "net/solocraft/procedures/IsInDungeonBiomeProcedure.execute:(Lnet/minecraft/world/level/LevelAccessor;DDD)Z"
+            },
+            {
+              "offset": 39,
+              "opcode": "getstatic",
+              "reference": "net/solocraft/network/SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY:Lnet/neoforged/neoforge/capabilities/EntityCapability;"
+            },
+            {
+              "offset": 43,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/world/entity/Entity.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "offset": 58,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V"
+            },
+            {
+              "offset": 61,
+              "opcode": "return"
+            }
+          ],
+          "lambda$execute$0": [
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.dungeoning:Z"
+            },
+            {
+              "offset": 5,
+              "opcode": "if_icmpeq",
+              "target": 18
+            },
+            {
+              "offset": 10,
+              "opcode": "putfield",
+              "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.dungeoning:Z"
+            },
+            {
+              "offset": 15,
+              "opcode": "invokevirtual",
+              "reference": "net/solocraft/network/SololevelingModVariables$PlayerVariables.syncPlayerVariables:(Lnet/minecraft/world/entity/Entity;)V"
+            },
+            {
+              "offset": 18,
+              "opcode": "return"
+            }
+          ]
+        },
+        "net.solocraft.util.PlayerEntryGenerationGuard": {
+          "isCurrent": [
+            {
+              "offset": 1,
+              "opcode": "ifnull",
+              "target": 18
+            },
+            {
+              "offset": 5,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.isAlive:()Z"
+            },
+            {
+              "offset": 8,
+              "opcode": "ifeq",
+              "target": 18
+            },
+            {
+              "offset": 12,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.hasDisconnected:()Z"
+            },
+            {
+              "offset": 15,
+              "opcode": "ifeq",
+              "target": 20
+            },
+            {
+              "offset": 19,
+              "opcode": "ireturn"
+            },
+            {
+              "offset": 21,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getServer:()Lnet/minecraft/server/MinecraftServer;"
+            },
+            {
+              "offset": 26,
+              "opcode": "ifnull",
+              "target": 57
+            },
+            {
+              "offset": 30,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/MinecraftServer.getPlayerList:()Lnet/minecraft/server/players/PlayerList;"
+            },
+            {
+              "offset": 34,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;"
+            },
+            {
+              "offset": 37,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/server/players/PlayerList.getPlayer:(Ljava/util/UUID;)Lnet/minecraft/server/level/ServerPlayer;"
+            },
+            {
+              "offset": 41,
+              "opcode": "if_acmpne",
+              "target": 57
+            },
+            {
+              "offset": 45,
+              "opcode": "invokestatic",
+              "reference": "capture:(Lnet/minecraft/server/level/ServerPlayer;)J"
+            },
+            {
+              "offset": 50,
+              "opcode": "ifne",
+              "target": 57
+            },
+            {
+              "offset": 54,
+              "opcode": "goto",
+              "target": 58
+            },
+            {
+              "offset": 58,
+              "opcode": "ireturn"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "project": 1673957,
+      "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+      "classes": {
+        "net.slrforge.block.entity.ManaPylonTileEntity": {
+          "getItemHandler": [
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "reference": "inventory:Lnet/neoforged/neoforge/items/ItemStackHandler;"
+            },
+            {
+              "offset": 4,
+              "opcode": "areturn"
+            }
+          ],
+          "serverTick": [
+            {
+              "offset": 1,
+              "opcode": "invokevirtual",
+              "reference": "tick:()V"
+            },
+            {
+              "offset": 4,
+              "opcode": "return"
+            }
+          ]
+        },
+        "net.slrforge.block.entity.AbstractStationTileEntity": {
+          "getItemHandler": [
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "reference": "inventory:Lnet/neoforged/neoforge/items/ItemStackHandler;"
+            },
+            {
+              "offset": 4,
+              "opcode": "areturn"
+            }
+          ],
+          "serverTick": [
+            {
+              "offset": 2,
+              "opcode": "invokevirtual",
+              "reference": "tick:(Lnet/minecraft/world/level/Level;)V"
+            },
+            {
+              "offset": 5,
+              "opcode": "return"
+            }
+          ],
+          "craftOnce": [
+            {
+              "offset": 1,
+              "opcode": "invokevirtual",
+              "reference": "buildInput:()Lnet/slrforge/recipe/StationRecipeInput;"
+            },
+            {
+              "offset": 8,
+              "opcode": "invokevirtual",
+              "reference": "currentRecipe:(Lnet/minecraft/world/level/Level;Lnet/slrforge/recipe/StationRecipeInput;)Ljava/util/Optional;"
+            },
+            {
+              "offset": 13,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.isEmpty:()Z"
+            },
+            {
+              "offset": 16,
+              "opcode": "ifeq",
+              "target": 21
+            },
+            {
+              "offset": 20,
+              "opcode": "ireturn"
+            },
+            {
+              "offset": 22,
+              "opcode": "invokevirtual",
+              "reference": "java/util/Optional.get:()Ljava/lang/Object;"
+            },
+            {
+              "offset": 28,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/world/item/crafting/RecipeHolder.value:()Lnet/minecraft/world/item/crafting/Recipe;"
+            },
+            {
+              "offset": 39,
+              "opcode": "invokevirtual",
+              "reference": "canInsertResult:(Lnet/slrforge/recipe/StationRecipe;)Z"
+            },
+            {
+              "offset": 42,
+              "opcode": "ifne",
+              "target": 47
+            },
+            {
+              "offset": 46,
+              "opcode": "ireturn"
+            },
+            {
+              "offset": 48,
+              "opcode": "invokevirtual",
+              "reference": "usesKnife:()Z"
+            },
+            {
+              "offset": 51,
+              "opcode": "ifeq",
+              "target": 65
+            },
+            {
+              "offset": 57,
+              "opcode": "invokevirtual",
+              "reference": "knifeCanWork:(Lnet/slrforge/recipe/StationRecipe;)Z"
+            },
+            {
+              "offset": 60,
+              "opcode": "ifne",
+              "target": 65
+            },
+            {
+              "offset": 64,
+              "opcode": "ireturn"
+            },
+            {
+              "offset": 69,
+              "opcode": "invokevirtual",
+              "reference": "craft:(Lnet/slrforge/recipe/StationRecipe;Lnet/slrforge/recipe/StationRecipeInput;)V"
+            },
+            {
+              "offset": 74,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/world/level/Level.getGameTime:()J"
+            },
+            {
+              "offset": 77,
+              "opcode": "putfield",
+              "reference": "lastCraftTick:J"
+            },
+            {
+              "offset": 81,
+              "opcode": "invokevirtual",
+              "reference": "setChanged:()V"
+            },
+            {
+              "offset": 86,
+              "opcode": "getfield",
+              "reference": "worldPosition:Lnet/minecraft/core/BlockPos;"
+            },
+            {
+              "offset": 90,
+              "opcode": "invokevirtual",
+              "reference": "getBlockState:()Lnet/minecraft/world/level/block/state/BlockState;"
+            },
+            {
+              "offset": 94,
+              "opcode": "invokevirtual",
+              "reference": "getBlockState:()Lnet/minecraft/world/level/block/state/BlockState;"
+            },
+            {
+              "offset": 98,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/world/level/Level.sendBlockUpdated:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V"
+            },
+            {
+              "offset": 102,
+              "opcode": "ireturn"
+            }
+          ]
+        },
+        "net.slrforge.util.ManaNetwork": {
+          "pylons": [
+            {
+              "offset": 1,
+              "opcode": "getfield",
+              "reference": "net/minecraft/world/level/Level.isClientSide:Z"
+            },
+            {
+              "offset": 4,
+              "opcode": "ifeq",
+              "target": 13
+            },
+            {
+              "offset": 9,
+              "opcode": "invokestatic",
+              "reference": "walk:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Ljava/util/List;"
+            },
+            {
+              "offset": 12,
+              "opcode": "areturn"
+            },
+            {
+              "offset": 14,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/world/level/Level.getGameTime:()J"
+            },
+            {
+              "offset": 19,
+              "opcode": "getstatic",
+              "reference": "cacheTick:J"
+            },
+            {
+              "offset": 23,
+              "opcode": "ifeq",
+              "target": 38
+            },
+            {
+              "offset": 26,
+              "opcode": "getstatic",
+              "reference": "CACHE:Ljava/util/Map;"
+            },
+            {
+              "offset": 29,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Map.clear:()V"
+            },
+            {
+              "offset": 35,
+              "opcode": "putstatic",
+              "reference": "cacheTick:J"
+            },
+            {
+              "offset": 38,
+              "opcode": "getstatic",
+              "reference": "CACHE:Ljava/util/Map;"
+            },
+            {
+              "offset": 46,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/world/level/Level.dimension:()Lnet/minecraft/resources/ResourceKey;"
+            },
+            {
+              "offset": 50,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/core/BlockPos.immutable:()Lnet/minecraft/core/BlockPos;"
+            },
+            {
+              "offset": 53,
+              "opcode": "invokespecial",
+              "reference": "net/slrforge/util/ManaNetwork$Key.\"<init>\":(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/BlockPos;)V"
+            },
+            {
+              "offset": 62,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;"
+            },
+            {
+              "offset": 70,
+              "opcode": "areturn"
+            }
+          ],
+          "available": [
+            {
+              "offset": 4,
+              "opcode": "invokestatic",
+              "reference": "pylons:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Ljava/util/List;"
+            },
+            {
+              "offset": 7,
+              "opcode": "invokeinterface",
+              "reference": "java/util/List.iterator:()Ljava/util/Iterator;"
+            },
+            {
+              "offset": 14,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Iterator.hasNext:()Z"
+            },
+            {
+              "offset": 19,
+              "opcode": "ifeq",
+              "target": 52
+            },
+            {
+              "offset": 23,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Iterator.next:()Ljava/lang/Object;"
+            },
+            {
+              "offset": 35,
+              "opcode": "invokevirtual",
+              "reference": "net/slrforge/block/entity/ManaPylonTileEntity.isRemoved:()Z"
+            },
+            {
+              "offset": 38,
+              "opcode": "ifne",
+              "target": 49
+            },
+            {
+              "offset": 44,
+              "opcode": "invokevirtual",
+              "reference": "net/slrforge/block/entity/ManaPylonTileEntity.storedMana:()I"
+            },
+            {
+              "offset": 49,
+              "opcode": "goto",
+              "target": 13
+            },
+            {
+              "offset": 53,
+              "opcode": "ireturn"
+            }
+          ],
+          "capacity": [
+            {
+              "offset": 4,
+              "opcode": "invokestatic",
+              "reference": "pylons:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Ljava/util/List;"
+            },
+            {
+              "offset": 7,
+              "opcode": "invokeinterface",
+              "reference": "java/util/List.iterator:()Ljava/util/Iterator;"
+            },
+            {
+              "offset": 14,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Iterator.hasNext:()Z"
+            },
+            {
+              "offset": 19,
+              "opcode": "ifeq",
+              "target": 47
+            },
+            {
+              "offset": 23,
+              "opcode": "invokeinterface",
+              "reference": "java/util/Iterator.next:()Ljava/lang/Object;"
+            },
+            {
+              "offset": 35,
+              "opcode": "invokevirtual",
+              "reference": "net/slrforge/block/entity/ManaPylonTileEntity.isRemoved:()Z"
+            },
+            {
+              "offset": 38,
+              "opcode": "ifne",
+              "target": 44
+            },
+            {
+              "offset": 44,
+              "opcode": "goto",
+              "target": 13
+            },
+            {
+              "offset": 52,
+              "opcode": "ireturn"
+            }
+          ],
+          "isNetworkBlock": [
+            {
+              "offset": 1,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;"
+            },
+            {
+              "offset": 7,
+              "opcode": "ifeq",
+              "target": 12
+            },
+            {
+              "offset": 11,
+              "opcode": "ireturn"
+            },
+            {
+              "offset": 13,
+              "opcode": "invokevirtual",
+              "reference": "net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;"
+            },
+            {
+              "offset": 21,
+              "opcode": "ifeq",
+              "target": 41
+            },
+            {
+              "offset": 31,
+              "opcode": "invokevirtual",
+              "reference": "net/slrforge/block/AbstractStationBlock.connectsFrom:(Lnet/minecraft/world/level/block/state/BlockState;)Z"
+            },
+            {
+              "offset": 34,
+              "opcode": "ifeq",
+              "target": 41
+            },
+            {
+              "offset": 38,
+              "opcode": "goto",
+              "target": 42
+            },
+            {
+              "offset": 42,
+              "opcode": "ireturn"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

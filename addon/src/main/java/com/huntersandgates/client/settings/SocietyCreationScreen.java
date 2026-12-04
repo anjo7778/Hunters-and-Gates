@@ -1,0 +1,91 @@
+package com.huntersandgates.client.settings;
+
+import com.huntersandgates.society.generation.SocietyGenerationDraft;
+import static com.huntersandgates.society.generation.SocietyGenerationPlan.*;
+import java.util.function.Consumer;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+/** Disposable-world test settings; only implemented founding/progression choices are editable here. */
+final class SocietyCreationScreen extends Screen {
+    private final Screen parent;
+    private final Consumer<SocietyGenerationDraft> commit;
+    private final SocietyGenerationDraft initial;
+    private Mode mode;
+    private Population population;
+    private boolean progression, exceptional;
+    private String seedText;
+    private String notice = "";
+    private int page;
+
+    SocietyCreationScreen(Screen parent, SocietyGenerationDraft initial, Consumer<SocietyGenerationDraft> commit) {
+        super(Component.literal("Experimental original society"));
+        this.parent = parent; this.commit = commit; this.initial = initial;
+        mode = initial.mode(); population = initial.population();
+        progression = initial.dynamicProgression(); exceptional = initial.exceptionalAwakenings();
+        seedText = initial.seedOverride() == null ? "" : initial.seedOverride().toString();
+    }
+
+    @Override protected void init() {
+        int w = Math.min(300, width - 24), x = (width - w) / 2;
+        int y = Math.max(38, (height - 124) / 2);
+        if (page == 0) {
+            var modeButton = Button.builder(Component.literal("Mode: " + mode), b -> {
+                mode = mode == Mode.ORIGINAL ? Mode.LEGACY : Mode.ORIGINAL; rebuildWidgets();
+            }).bounds(x, y, w, 20).build();
+            addRenderableWidget(modeButton);
+            var pop = Button.builder(Component.literal("Population: " + population.target()), b -> {
+                population = switch (population) {
+                    case SMALL -> Population.NORMAL; case NORMAL -> Population.LARGE;
+                    case LARGE, MASSIVE -> Population.SMALL;
+                };
+                b.setMessage(Component.literal("Population: " + population.target()));
+            }).bounds(x, y + 24, w, 20).build();
+            pop.active = mode == Mode.ORIGINAL; addRenderableWidget(pop);
+            var seed = new EditBox(font, x, y + 48, w, 20, Component.literal("Optional signed society seed"));
+            seed.setMaxLength(20); seed.setHint(Component.literal("Blank = use world seed")); seed.setValue(seedText);
+            seed.setResponder(value -> seedText = value); seed.active = mode == Mode.ORIGINAL; addRenderableWidget(seed);
+        } else {
+            addRenderableWidget(Button.builder(Component.literal("Earned extension growth: " + (progression ? "On" : "Off")), b -> {
+                progression = !progression; b.setMessage(Component.literal("Earned extension growth: " + (progression ? "On" : "Off")));
+            }).bounds(x,y,w,20).build()).active = mode == Mode.ORIGINAL;
+            addRenderableWidget(Button.builder(Component.literal("Rare extension reawakening: " + (exceptional ? "On" : "Off")), b -> {
+                exceptional = !exceptional; b.setMessage(Component.literal("Rare extension reawakening: " + (exceptional ? "On" : "Off")));
+            }).bounds(x,y+24,w,20).build()).active = mode == Mode.ORIGINAL;
+        }
+        addRenderableWidget(Button.builder(Component.literal(page == 0 ? "Progression settings" : "Founding settings"), b -> {
+            page = 1 - page; rebuildWidgets();
+        }).bounds(x,y+72,w,20).build());
+        int footer = height - 29;
+        addRenderableWidget(Button.builder(Component.literal("Use test settings"), b -> apply())
+                .bounds(x,footer,(w-4)/2,20).build());
+        addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> onClose())
+                .bounds(x+(w+4)/2,footer,(w-4)/2,20).build());
+    }
+
+    private void apply() {
+        Long seed = null;
+        if (mode == Mode.ORIGINAL && !seedText.isBlank()) {
+            try { seed = Long.parseLong(seedText.strip()); }
+            catch (NumberFormatException invalid) { notice = "Enter a signed 64-bit integer or leave the seed blank."; return; }
+        }
+        commit.accept(new SocietyGenerationDraft(mode, seed, initial.era(), population, progression,
+                initial.permanentNpcDeaths(), initial.dynamicGuildFormation(), initial.eventIntensity(), exceptional));
+        onClose();
+    }
+
+    @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(graphics, mouseX, mouseY, partialTick);
+        super.render(graphics, mouseX, mouseY, partialTick);
+        graphics.drawCenteredString(font, title, width / 2, 10, 0xFFFFFF);
+        graphics.drawCenteredString(font, "Disposable worlds only; native quotas must pass preflight.", width / 2, 22, 0xFFCF80);
+        if (!notice.isEmpty()) graphics.drawCenteredString(font, notice, width / 2, height - 43, 0xFF7777);
+        else if (height >= 210) graphics.drawCenteredString(font,
+                "Era, mortality, guild formation and event policies await integration.", width / 2, height - 43, 0xA0A0A0);
+    }
+
+    @Override public void onClose() { if (minecraft != null) minecraft.setScreen(parent); }
+}

@@ -1,0 +1,66 @@
+{
+  "source_commit": "10b5bd0ca051075a0f93ffaab512216e3e5e438f",
+  "source_tree": "7dc6e1f22b8a2721f1ed77666bf4b79f5f312d11",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/endgame/PrivateSanctuary.java",
+      "bytes": 18429,
+      "sha256": "0714d4a5d9ce85875a93516703a5d40a2d1949460736012d54a2a4a0678b0ec7",
+      "git_blob": "3049bdce85a88f8d835eeb6178826a37b425ef36"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/endgame/SanctuaryLayout.java",
+      "bytes": 6150,
+      "sha256": "42e951307b3d4cf7b42b133a2cb7b04e404049d4e53ff14d2cd9a925b6438cf2",
+      "git_blob": "6580ffd1822316db7ef1714ca6cc39967525c276"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/endgame/SanctuaryFacilities.java",
+      "bytes": 15050,
+      "sha256": "82043843832aa3620ba14cf9e8388f34b02d2e0f0b2ca0004c6e3400f088320b",
+      "git_blob": "c2785606fa755d63a2730f0b25449c2d961e4a24"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SystemSanctuaryGameTests.java",
+      "bytes": 33563,
+      "sha256": "1db851e9146f8e5823b974e865519ee2ae4aeb8980bb6c77b0e1bfbd049cc456",
+      "git_blob": "7ebe6771964f394f99c3b887456eb4dea8a810fc"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SanctuarySignatureControls.java",
+      "bytes": 23797,
+      "sha256": "627756815ea4fdf75e713304deb6de8add24ccd7bb9b17f1bb36947d3729512b",
+      "git_blob": "a7c9ac72af3fba3ee7cdd38194fbaee8a1162331"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SanctuaryRecoveryControls.java",
+      "bytes": 12666,
+      "sha256": "bb6e47062417bd9de0679bf9e967de55db65d941787bb57b4b9ea902dfb9c6e9",
+      "git_blob": "82f55c046efe90178f8c51a99231f22fbae899ca"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "bytes": 4029,
+      "sha256": "494369cf585481da1b776d09ac669e923c627222247e908e5ff183427bfcc913",
+      "git_blob": "d265e8ba4542adaa34f4c5522bd5dd02ca040eb7"
+    },
+    {
+      "path": "addon/src/main/resources/data/huntersgates/dimension/system_sanctuary.json",
+      "bytes": 333,
+      "sha256": "9bf683b9d6387c8add6395320c0d00774e5ad39cf8fcd6bb7f1cc47c09bf2c0f",
+      "git_blob": "c6ac960697db39682f53b19ceae04ac58170272d"
+    },
+    {
+      "path": "addon/build.gradle",
+      "bytes": 55847,
+      "sha256": "285c888ce88a51eb5ce8ca665271ba80618c609e0192ac8f6f7c70d5a0255587",
+      "git_blob": "94bf295ad531fde52bd01d6c01594d2cdeb188a6"
+    },
+    {
+      "path": "tools/verify_phase6_workshop_preflight.py",
+      "bytes": 8088,
+      "sha256": "2428c95abd7fabfaf8b219f95d6a236008a6c81f5ed5c2a4f9a27d701728303e",
+      "git_blob": "fa833cdff410db72f37397105ffa53f116e2cdb9"
+    }
+  ]
+}

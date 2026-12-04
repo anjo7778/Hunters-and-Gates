@@ -17,6 +17,9 @@ public final class PowerCreationTab extends GridLayoutTab {
         rows.addChild(Button.builder(Component.literal(PowerSettingsClient.ENTRY_LABEL),
                 button -> PowerSettingsClient.openCreation(parent)).width(210).build());
         rows.addChild(new StringWidget(Component.literal("Availability, awakening odds and NPC mastery"), font));
-        rows.addChild(new StringWidget(Component.literal("Applied before the first hunters are enrolled."), font));
+        if (SocietyCreationClient.available())
+            rows.addChild(Button.builder(Component.literal("Original society test settings"),
+                    button -> SocietyCreationClient.open(parent)).width(210).build());
+        else rows.addChild(new StringWidget(Component.literal("Applied before the first hunters are enrolled."), font));
     }
 }

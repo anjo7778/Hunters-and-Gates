@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
 import com.huntersandgates.transport.service.*;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.CompoundTag;
@@ -11,6 +12,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.gametest.*;
 import org.mtr.core.data.*;
 import org.mtr.core.operation.DeleteDataRequest;
+import org.mtr.core.operation.DeleteDataResponse;
+import org.mtr.core.servlet.OperationProcessor;
 
 /** Real generated two-airport configuration and native physics only.
  * Actual generated terrain, paid boarding and passenger motion remain client gates. */
@@ -57,28 +60,32 @@ public final class NativeTransportAirDispatchGameTests {
                         track.minX=Math.min(track.minX,head.x());track.maxX=Math.max(track.maxX,head.x());track.maxY=Math.max(track.maxY,head.y());
                         var extra=vehicle.vehicleExtraData;
                         if(track.stage==2&&vehicle.isMoving()&&extra.getNextPlatformId()==origin.getId()){
-                            helper.assertTrue(!NativeAirArrivalPreview.servesNextStop(vehicle,origin.getId(),simulator.routeIdMap.get(fixture.publicRoute)),
+                            helper.assertTrue(!NativeAirArrivalPreview.servesNextStop(vehicle,origin.getId(),
+                                            simulator.routeIdMap.get(fixture.publicRoute),simulator.depotIdMap.get(extra.getDepotId())),
                                     "A proven A-B final return cannot become another outbound pickup; previous="+extra.getPreviousRouteId()+" this="+extra.getThisRouteId()+" next="+extra.getNextRouteId());
                             rejectedFinalApproaches[0]++;
                         }
-                        if(vehicle.getIsOnRoute()&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0) {
+                        boolean atOrigin=NativePlatformArrival.matches(vehicle,origin);
+                        boolean atDestination=NativePlatformArrival.matches(vehicle,destination);
+                        if(atOrigin||atDestination) {
                             // The native connector can expose the public service as nextRoute at its first open origin.
                             boolean publicBoarding=extra.getThisRouteId()==fixture.publicRoute||extra.getNextRouteId()==fixture.publicRoute;
-                            if(track.stage==0&&NativePlatformArrival.matches(vehicle,origin)&&publicBoarding)track.stage=1;
-                            else if(track.stage==1&&NativePlatformArrival.matches(vehicle,destination)&&extra.getThisRouteId()==fixture.publicRoute)track.stage=2;
-                            else if(track.stage==2&&NativePlatformArrival.matches(vehicle,origin))track.stage=3;
+                            if(track.stage==0&&atOrigin&&publicBoarding)track.stage=1;
+                            else if(track.stage==1&&atDestination&&extra.getThisRouteId()==fixture.publicRoute)track.stage=2;
+                            else if(track.stage==2&&atOrigin)track.stage=3;
                         }
                         if(track.stage==3) {
                             helper.assertTrue(track.maxY>380&&track.maxX-track.minX>1000,"One original native aircraft physically flies the full A-B-A route");
-                            helper.assertTrue(fixture.level.getChunkSource().getChunkNow(Fixture.X>>4,Fixture.Z>>4)==null,
+                            helper.assertTrue(fixture.level.getChunkSource().getChunkNow(fixture.x>>4,fixture.z>>4)==null,
                                     "Unobserved native aircraft do not load remote world chunks");
                             completed.merge(extra.getSidingId(),1,Integer::sum);track.stage=0;
-                            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIR_ROUNDTRIP tick={} vehicle={} siding={} completion={} completed={}",
-                                    ticks[0],vehicle.getId(),extra.getSidingId(),"open_return_platform",completed);
+                            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIR_ROUNDTRIP tick={} vehicle={} siding={} completed={}",
+                                    ticks[0],vehicle.getId(),extra.getSidingId(),completed);
                             if(completed.size()==2&&completed.values().stream().allMatch(count->count>=2)){
                                 helper.assertTrue(maximumActive[0]<=1,"Native departures reserve the shared service while both original max-two fleets remain available");
-                                helper.assertTrue(rejectedFinalApproaches[0]>0,"The actual ending approach must exercise the no-onward-service guidance counter");
-                                fixture.log(ticks[0],progress);fixture.close();helper.succeed();return;
+                                helper.assertTrue(rejectedFinalApproaches[0]>0,
+                                        "The actual ending approach must exercise the no-onward-service guidance counter");
+                                fixture.log(ticks[0],progress);fixture.succeedAfterCleanup(helper);return;
                             }
                         }
                     }
@@ -132,7 +139,8 @@ public final class NativeTransportAirDispatchGameTests {
                     var onward=target.getId()==origin.getId()?destination:origin;
                     var key=new PreviewKey(siding,target.getId());if(validated.contains(key))continue;
                     if(!predictions.containsKey(key)&&vehicle.isMoving()
-                            &&NativeAirArrivalPreview.servesNextStop(vehicle,target.getId(),simulator.routeIdMap.get(fixture.publicRoute))){
+                            &&NativeAirArrivalPreview.servesNextStop(vehicle,target.getId(),simulator.routeIdMap.get(fixture.publicRoute),
+                                    simulator.depotIdMap.get(extra.getDepotId()))){
                         eligibleSamples[0]++;
                         String before=org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle).toString();
                         String extraBefore=org.mtr.core.tool.Utilities.getJsonObjectFromData(extra).toString();
@@ -166,13 +174,13 @@ public final class NativeTransportAirDispatchGameTests {
                                 helper.assertTrue(error<.25,"Native arrival guidance differs from actual original open stop by "+error+"m; forecast_reversed="+prediction.reversed()+" actual_reversed="+vehicle.getReversed()+" native_stop="+extra.getStoppingPoint()+" native_progress="+org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle).get("railProgress"));
                             }
                         }
-                        helper.assertTrue(fixture.level.getChunkSource().getChunkNow(Fixture.X>>4,Fixture.Z>>4)==null
+                        helper.assertTrue(fixture.level.getChunkSource().getChunkNow(fixture.x>>4,fixture.z>>4)==null
                                 &&fixture.level.getChunkSource().getChunkNow(Math.toIntExact(fixture.origin.inside().getX()>>4),Math.toIntExact(fixture.origin.inside().getZ()>>4))==null
                                 &&fixture.level.getChunkSource().getChunkNow(Math.toIntExact(fixture.destination.inside().getX()>>4),Math.toIntExact(fixture.destination.inside().getZ()>>4))==null,
                                 "Read-only guidance cannot load either native airport's route chunks");
                         validated.add(key);validatedSidings.add(siding);validatedPlatforms.add(target.getId());
                         System.out.println("HG_NATIVE_AIR_PREVIEW vehicle="+vehicle.getId()+" siding="+siding+" target="+target.getId()+" forecastTick="+predictedAt.get(key)+" actualOpenStopTick="+ticks[0]+" originalRemaining="+prediction.remaining());
-                        if(validatedSidings.size()==2&&validatedPlatforms.size()==2){done[0]=true;fixture.close();helper.succeed();return;}
+                        if(validatedSidings.size()==2&&validatedPlatforms.size()==2){done[0]=true;fixture.succeedAfterCleanup(helper);return;}
                     }
                 }
             }
@@ -217,27 +225,37 @@ public final class NativeTransportAirDispatchGameTests {
             org.mtr.MTR.updateRidingEntity(player,true);player.doTick();
             helper.assertTrue(!player.noPhysics&&!player.isNoGravity(),"Original native dismissal restores ordinary movement without a private cleanup owner");
             long nativeClock=MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis();
-            cleanup.run();fixture.assertRetired(helper);
+            cleanup.run();
             helper.assertTrue(nativeClock==MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis(),
                     "Exact native cleanup cannot advance the simulator clock");
-        }).thenIdle(2).thenExecute(()->fixture.assertRetired(helper)).thenSucceed();
+        }).thenWaitUntil(()->fixture.assertRetired(helper))
+                .thenIdle(2).thenExecute(()->fixture.assertRetired(helper)).thenSucceed();
     }
 
     static final class Fixture implements AutoCloseable {
-        static final int X=1_225_000,Z=1_225_000,Y=72;
+        private static final AtomicInteger NEXT_SCOPE=new AtomicInteger();
+        static final int BASE_X=1_225_000,BASE_Z=1_225_000,Y=72;
+        final int scope,x,z;
         final ServerLevel level;final RailInfrastructurePlan plan;
         final RailInfrastructurePlan.Stop origin,destination;
         final String linkId;final long publicRoute;
         final Map<ServerLevel,Object> active;final Object previous,installed;
         final Map<ServerLevel,Map<Long,Vehicle>> fleetCache;final Map<Long,Vehicle> previousFleet;
-        final Map<String,TransportState.Route> routes;boolean closed;
+        final Map<String,TransportState.Route> routes;boolean closed,cleanupComplete;
         Fixture(GameTestHelper helper)throws Exception {
-            this(helper,X,Z,"mtr/native_air_start_regression");
+            this(helper,BASE_X,BASE_Z,"mtr/native_air_start_regression");
         }
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,int x,int z,String linkId)throws Exception {
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,int baseX,int baseZ,String baseLink)throws Exception {
+            // Every invocation owns separate real native geometry and IDs,
+            // including reruns and the separate charter-catalog base region.
+            // A queued previous operation must never be adopted or removed.
+            scope=NEXT_SCOPE.incrementAndGet();
+            if(scope<1||scope>1024)throw new IllegalStateException("Native aircraft fixture scope bound exceeded");
+            x=baseX+scope*8192;z=baseZ;
+            linkId=baseLink+"/"+scope;
+            publicRoute=MtrNativeAdapter.stableId("route/"+linkId);
             level=helper.getLevel();
-            this.linkId=linkId;publicRoute=MtrNativeAdapter.stableId("route/"+linkId);
-            var a=facility(0,1,91,x,z);var b=facility(1,0,92,x+1472,z+320);
+            var a=facility(0,1,91+scope*2,x,z);var b=facility(1,0,92+scope*2,x+1472,z+320);
             var first=AirportGeometry.layout(a,-1);var second=AirportGeometry.layout(b,1);
             origin=stop(first,false);destination=stop(second,false);
             var stops=List.of(origin,destination,stop(first,true),stop(second,true));
@@ -249,12 +267,17 @@ public final class NativeTransportAirDispatchGameTests {
                     MtrNativeAdapter.straight(layout.gateStart(),layout.gateEnd(),TransportMode.AIRPLANE,true,false),layout.runway()))
                 put.invoke(null,tracks,rail);
             var constructor=RailInfrastructurePlan.class.getDeclaredConstructor(String.class,List.class,List.class,List.class,Map.class);constructor.setAccessible(true);
-            plan=(RailInfrastructurePlan)constructor.newInstance("e".repeat(64),stops,
+            plan=(RailInfrastructurePlan)constructor.newInstance(String.format(Locale.ROOT,"%064x",scope),stops,
                     List.of(new RailInfrastructurePlan.Link(linkId,origin.id(),destination.id(),Math.round(Math.hypot(1472,320)),List.of())),List.of(),tracks);
             var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
+            for(var track:plan.tracks())if(simulator.railIdMap.containsKey(track.rail().getHexId()))
+                throw new IllegalStateException("Native aircraft fixture geometry already exists");
             for(var stop:stops)if(stop.depot()) {
                 if(simulator.depotIdMap.containsKey(MtrNativeAdapter.stableId("depot/"+stop.id())))throw new IllegalStateException("Native aircraft fixture identity already exists");
+            }else if(simulator.stationIdMap.containsKey(MtrNativeAdapter.stableId("station/"+stop.id()))) {
+                throw new IllegalStateException("Native aircraft fixture station already exists");
             }
+            if(simulator.routeIdMap.containsKey(publicRoute))throw new IllegalStateException("Native aircraft fixture route already exists");
             var state=TransportService.state(level.getServer());
             if(state==null)routes=null;
             else {
@@ -293,17 +316,32 @@ public final class NativeTransportAirDispatchGameTests {
             com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIR_START tick={} native_millis={} registration={} fleet={}",
                     tick,simulator.getCurrentMillis(),RailInfrastructureServer.status(level),values);
         }
+        void succeedAfterCleanup(GameTestHelper helper) {
+            close();
+            helper.startSequence().thenWaitUntil(()->assertRetired(helper)).thenSucceed();
+        }
         void assertRetired(GameTestHelper helper) {
+            helper.assertTrue(cleanupComplete,"Original queued native registration and owned cleanup must complete");
             helper.assertTrue(closed&&active.get(level)==previous,
                     "Cleanup restores the exact previous managed network owner");
             var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
-            for(var stop:plan.stops())if(stop.depot()) {
-                long id=MtrNativeAdapter.stableId("depot/"+stop.id());
-                helper.assertTrue(!simulator.depotIdMap.containsKey(id)
-                                &&simulator.depots.stream().noneMatch(depot->depot.getId()==id),
-                        "Retired fixture depots stay absent from native storage and its index");
-                helper.assertTrue(simulator.sidings.stream().noneMatch(siding->siding.containsPos(stop.inside())&&siding.containsPos(stop.entrance())),
-                        "Retired fixture sidings cannot remain in the native simulator");
+            helper.assertTrue(!simulator.routeIdMap.containsKey(publicRoute)
+                            &&plan.tracks().stream().noneMatch(t->simulator.railIdMap.containsKey(t.rail().getHexId())),
+                    "Only this invocation's exact native route and rails have been removed");
+            for(var stop:plan.stops()) {
+                helper.assertTrue(!simulator.depotIdMap.containsKey(MtrNativeAdapter.stableId("depot/"+stop.id()))
+                                &&!simulator.stationIdMap.containsKey(MtrNativeAdapter.stableId("station/"+stop.id()))
+                                &&simulator.sidings.stream().noneMatch(s->s.containsPos(stop.inside())&&s.containsPos(stop.entrance()))
+                                &&simulator.platforms.stream().noneMatch(p->p.containsPos(stop.inside())&&p.containsPos(stop.entrance())),
+                        "This invocation leaves no native depot, station, siding or platform behind");
+                if(stop.depot()) {
+                    long id=MtrNativeAdapter.stableId("depot/"+stop.id());
+                    helper.assertTrue(!simulator.depotIdMap.containsKey(id)
+                                    &&simulator.depots.stream().noneMatch(depot->depot.getId()==id),
+                            "Retired fixture depots stay absent from native storage and its index");
+                    helper.assertTrue(simulator.sidings.stream().noneMatch(siding->siding.containsPos(stop.inside())&&siding.containsPos(stop.entrance())),
+                            "Retired fixture sidings cannot remain in the native simulator");
+                }
             }
             helper.assertTrue(!simulator.routeIdMap.containsKey(publicRoute),
                     "Retired fixture passenger route stays absent");
@@ -314,7 +352,13 @@ public final class NativeTransportAirDispatchGameTests {
                 active.remove(level);if(previous!=null)active.put(level,previous);
                 if(previousFleet==null)fleetCache.remove(level);else fleetCache.put(level,previousFleet);
             }
-            MtrNativeAdapter.simulator(level).ifPresent(simulator->{
+            MtrNativeAdapter.simulator(level).ifPresent(simulator->org.mtr.MTR.sendMessageC2S(
+                    OperationProcessor.DELETE_DATA,level.getServer(),level,new DeleteDataRequest(),ignored->{
+                // Deleting directly before MTR processes an already queued
+                // UPDATE_DATA lets that update recreate the just-deleted IDs.
+                // This empty original native operation is an ordering barrier,
+                // not a tick/clock advance. At its response, capture and delete
+                // only the exact objects in our previously empty owned region.
                 var remove=new DeleteDataRequest();
                 for(var stop:plan.stops())if(stop.depot()) {
                     long id=MtrNativeAdapter.stableId("depot/"+stop.id());var depot=simulator.depotIdMap.get(id);
@@ -326,7 +370,8 @@ public final class NativeTransportAirDispatchGameTests {
                     simulator.platforms.stream().filter(p->p.containsPos(stop.inside())&&p.containsPos(stop.entrance())).forEach(p->remove.addPlatformId(p.getId()));
                 }
                 remove.addRouteId(publicRoute);plan.tracks().forEach(t->remove.addRailId(t.rail().getHexId()));remove.delete(simulator);
-            });
+                cleanupComplete=true;
+            },DeleteDataResponse.class));
             if(routes!=null)for(var id:List.of(linkId+"/0",linkId+"/1")) {
                 var route=routes.get(id);if(route!=null&&route.verification().equals(plan.fingerprint()))routes.remove(id);
             }

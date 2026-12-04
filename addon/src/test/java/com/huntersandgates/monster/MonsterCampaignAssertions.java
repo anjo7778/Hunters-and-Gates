@@ -212,7 +212,7 @@ public final class MonsterCampaignAssertions {
         byte[] uuid = java.nio.ByteBuffer.allocate(16).putLong(core.id().getMostSignificantBits()).putLong(core.id().getLeastSignificantBits()).array();
         int found = indexOf(invalid,uuid); check(found >= 0,"Settlement identity is saved"); invalid[found] ^= 1;
         rejects(() -> MonsterSocietyState.decode(invalid));
-        byte[] unknown = state.encode(); unknown[3] = 10; rejects(() -> MonsterSocietyState.decode(unknown));
+        byte[] unknown = state.encode(); unknown[3] = 11; rejects(() -> MonsterSocietyState.decode(unknown));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(state.encode(),state.encode().length-1)));
         check(state.encode().length <= MAX_BYTES,"Bounded full checkpoint");
     }
@@ -243,6 +243,6 @@ public final class MonsterCampaignAssertions {
     }
     public static void main(String[] args) {
         exactNativeCensus(); occupationAndWithdrawal(); finiteRecruitment(); coreSurvivorsAndExceptionalIdentity(); fractionalCoreDamage(); projectedExceptionalIdentity(); sameSpeciesDiplomacy(); terrainAndCodecBounds();
-        System.out.println("PASS: exact native census, conserved occupation/withdrawal, finite recruitment, living core/diaspora, exceptional identity, surveyed terrain and strict schema9");
+        System.out.println("PASS: exact native census, conserved occupation/withdrawal, finite recruitment, living core/diaspora, exceptional identity, surveyed terrain and strict schema10");
     }
 }

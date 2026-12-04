@@ -24,6 +24,10 @@ public abstract class NativeActionCastMixin {
     @Inject(method="cast",at=@At("HEAD"),cancellable=true)
     private static void huntersgates$nativeActionPreflight(Entity actor,String name,CallbackInfoReturnable<Boolean> callback){
         if(!(actor instanceof ServerPlayer player)||player.level().isClientSide||name==null)return;
+        if(com.huntersandgates.endgame.PrivateSanctuary.isSanctuary(player.level())){
+            NativeActionCastGate.refused(player,"Combat abilities are disabled in the private sanctuary.");
+            callback.setReturnValue(true);return;
+        }
         if(!TournamentSuppression.allowsNativeSkill(player,name))return;
         var ability=HunterAbilityRegistry.byName(name).orElse(null);
         if(ability==null||!ability.id().getNamespace().equals(HuntersGates.ID))return;

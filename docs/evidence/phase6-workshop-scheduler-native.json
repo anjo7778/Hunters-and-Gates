@@ -1,0 +1,55 @@
+{
+  "scope": "native_city_workshop_scheduler",
+  "status": "pass",
+  "release_acceptance": false,
+  "process_exit": 0,
+  "fresh_world": true,
+  "profile": "gameTest-pack-cities-transport-society-no-tacz",
+  "source_head_for_context_only": "79ff6d00e7dfef301cdc38f01c0363c9484c79f1",
+  "source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.java",
+  "source_sha256": "b995d48a08516660a5351cad8449fe47b1cd0d1b12d563053b2ae35953c3aebe",
+  "compiled_test_sha256": {
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests$1.class": "e72143d05bc9a99c0f64a9898cee460f9f7b82cb089f43d3ac7b5b5be8057d77",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests$Fixture.class": "6ef90dafbfbb2a6095bce1e6fd973935d420412948a93ed951a600644de87120",
+    "build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.class": "47cb0808f21bfd8c9ad8b09b20d472c9729f2b980f9f888f50cdc6a1fef75117"
+  },
+  "compiled_manifest_sha256": "90785498d58a7257ae0087dbd2ef784e240ae705d798ce9287263745a7bd225f",
+  "xml_sha256": "8902f45dfb476c34f95068ac7c6f7d39422d3a313a288f1347289dda5579d08f",
+  "selected_native_cases": 6,
+  "method": "autonomouscityworkshopcompletespaidstockthroughrealnativeticks",
+  "method_seconds": 10.716,
+  "all_selected_cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "nativeboatfleetusesactualboatmodeandcompletesitsroute",
+      "time": "4.046"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "nativerailcurvesconnectallstopsacrosstwocompletecitiesandtheirregions",
+      "time": "19.844"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "autonomouscityworkshopcompletespaidstockthroughrealnativeticks",
+      "time": "10.716"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "invalidatednativeentrytokencannotretainprepareddungeonstate",
+      "time": "0.511"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "npcnightvisionpaysonlyforactualdarkapproachingnativethreat",
+      "time": "0.337"
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "nativepreparedgateentrysurvivesactualoverworldbiomepoll",
+      "time": "1.269"
+    }
+  ],
+  "windows_qualification": "not_executed",
+  "production_flag_changed": false
+}

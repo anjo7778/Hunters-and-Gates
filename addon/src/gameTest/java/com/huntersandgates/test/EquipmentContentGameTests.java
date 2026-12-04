@@ -77,25 +77,16 @@ public final class EquipmentContentGameTests {
                 blunt++;
                 helper.assertTrue(profile.weapon()&&GearProfiles.find(stack).filter(profile::equals).isPresent()
                     &&EquipmentRunestones.eligible(stack),"Exact native blunt profile and existing paid weapon sockets");
-                helper.assertTrue(!TournamentSuppression.itemIssue(stack,EquipmentSlot.MAINHAND,Rank.GOD).isEmpty(),
-                    "New blunt family remains excluded pending explicit combat review");
-                continue;
             }
             if(com.huntersandgates.equipment.KatanaContent.isKatana(stack)){
                 katanas++;
                 helper.assertTrue(profile.weapon()&&GearProfiles.find(stack).filter(profile::equals).isPresent()
                     &&EquipmentRunestones.eligible(stack),"Exact native katana profile and existing paid weapon sockets");
-                helper.assertTrue(!TournamentSuppression.itemIssue(stack,EquipmentSlot.MAINHAND,Rank.GOD).isEmpty(),
-                    "New katana family remains excluded pending explicit combat review");
-                continue;
             }
             if(com.huntersandgates.equipment.PolearmContent.isPolearm(stack)){
                 polearms++;
                 helper.assertTrue(profile.weapon()&&GearProfiles.find(stack).filter(profile::equals).isPresent()
                     &&EquipmentRunestones.eligible(stack),"Exact native polearm profile and existing paid weapon sockets");
-                helper.assertTrue(!TournamentSuppression.itemIssue(stack,EquipmentSlot.MAINHAND,Rank.GOD).isEmpty(),
-                    "New polearm family remains excluded pending explicit combat review");
-                continue;
             }
             if(com.huntersandgates.equipment.BattleAxeContent.isBattleAxe(stack)){
                 axes++;
@@ -103,9 +94,6 @@ public final class EquipmentContentGameTests {
                     &&GearProfiles.find(stack).filter(profile::equals).isPresent(),
                     "Exact real native battleaxe profile");
                 helper.assertTrue(EquipmentRunestones.eligible(stack),"Native battleaxe supports the existing paid weapon sockets");
-                helper.assertTrue(!TournamentSuppression.itemIssue(stack,EquipmentSlot.MAINHAND,Rank.GOD).isEmpty(),
-                    "New axe family remains excluded pending explicit combat review");
-                continue;
             }
             if(com.huntersandgates.equipment.ExceptionalGearContent.isExceptional(stack)){
                 exceptionalGear++;
@@ -144,7 +132,7 @@ public final class EquipmentContentGameTests {
             helper.assertTrue(!TournamentSuppression.itemIssue(stack,slot,Rank.GOD).isEmpty(),
                 "Malformed reinforcement is rejected even in highest division: "+profile.id());
         }
-        helper.assertTrue(reviewed==26 && artifacts==60 && upperArmor==20 && exceptionalGear==10 && axes==9 && polearms==9 && katanas==9 && blunt==9 && ranged==9, "Explicitly review every new profile before expanding admission");
+        helper.assertTrue(reviewed==62 && artifacts==60 && upperArmor==20 && exceptionalGear==10 && axes==9 && polearms==9 && katanas==9 && blunt==9 && ranged==9, "Explicitly review every new profile before expanding admission");
         helper.succeed();
     }
 }

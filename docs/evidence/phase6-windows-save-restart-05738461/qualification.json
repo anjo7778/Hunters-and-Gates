@@ -1,0 +1,9 @@
+{
+  "scope": "windows_workshop_qualification",
+  "release_acceptance": false,
+  "status": "fail",
+  "requested_source": "05738461fe233bff07ff08f79282ada89981d8f3",
+  "source_commit": "05738461fe233bff07ff08f79282ada89981d8f3",
+  "source_tree": "2c7114b90d50d95f7f1989ba6b6da3aa133cb1d9",
+  "error": "Windows checkpoint suite reports a failure, error or skip"
+}

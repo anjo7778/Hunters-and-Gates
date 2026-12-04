@@ -135,7 +135,7 @@ SOURCE_FILES = frozenset(name.split("$", 1)[0].removesuffix(".class") + ".java"
 REBUILD_FILES = {
     "rebuild/tools/prepare_wukong_staff_registry.mjs": "93f7df658de0e38aa5e1620e0e5e86eae9f1f471196925109d73645520e6e5ff",
     "rebuild/tools/prepare_wukong_staff_neoforge.mjs": "113196167031d4b7850d2aca2609141bb4f5688d5f2dd3d76e9d9eb56fc970d0",
-    "rebuild/tools/migrate_wukong_staff_runtime.mjs": "dae5253fc041746abb8af2621fc8a65830bd7738c0a94256b8f7256ab262ecca",
+    "rebuild/tools/migrate_wukong_staff_runtime.mjs": "0a737deec3c4eee13ceeb8f99e8fadcdd9b5ac352b4a02f6f2a46354cd388804",
     "rebuild/tools/prepare_wukong_staff_resources.mjs": "5a8b4e0b18a22feb21db97aa48af2635905d43e69cd89904ba0952983d0454bc",
     "rebuild/wukong-port-compile/build.gradle": "11ecf5b5a38de0f2836fba4350be5003b399b8d4b9c8ed9405fb2f443a8b3120",
     "rebuild/wukong-port-compile/settings.gradle": "d1cde0acc389339a81df885de05658ac546da8f3fc40ce10e74a56aeefe9536d",

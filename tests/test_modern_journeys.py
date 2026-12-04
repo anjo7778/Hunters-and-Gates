@@ -39,6 +39,44 @@ def rail_wait(boarding=200, elapsed=1000, origin="11", destination="12"):
         "boarded_server_tick": boarding, "boarded_native_millis": entry + elapsed}
 
 
+def air_arrival_observations(name, receipt, leg):
+    """Synthetic terminal/body inputs only; never original native evidence."""
+    boarding = next(body for body in leg["native_wait"]["final_fleet"] if body["vehicle"] == leg["native_vehicle"])
+    body = {"vehicle": leg["native_vehicle"], "siding": boarding["siding"], "head": [100, 72, 0],
+        "moving": False, "on_route": True, "current_platform": leg["destination_platform"],
+        "next_platform": leg["origin_platform"], "current_route": leg["native_route"], "next_route": "0", "door_multiplier": 1}
+    terminal = {"observation": 2, "journey": name, "leg": 1, "ticket": receipt["ticket"],
+        "native_vehicle": leg["native_vehicle"], "server_tick": leg["arrival_tick"],
+        "player_uuid": identity(999), "player_alive": True, "server_position": [100, 72, 0],
+        "arrived_observed": True, "ticket_present": True, "ticket_status": "ARRIVED",
+        "native_plan_present": True, "native_simulator_present": True, "native_admission_ready": True,
+        "native_vehicle_present": True, "native_riding": name == "passenger_flight",
+        "destination_platform": leg["destination_platform"], "destination_platform_present": True,
+        "destination_platform_matches_stop": True, "fleet_snapshot_limit": 32, "native_fleet_size": 1,
+        "native_fleet": [deepcopy(body)], "selected_native_state": deepcopy(body),
+        "destination_exit": {"position": [100, 72, 0]}}
+    initial = {"observation": 1, "server_tick": leg["start_tick"], "native_vehicle": leg["native_vehicle"], "ticket": receipt["ticket"]}
+    return {"schema": 1, "kind": "native_passenger_movement_observation_v1", "interval_millis": 10_000,
+        "retained_limit": 32, "observations_total": 2, "observations": [initial, terminal]}
+
+
+def finite_final_stop(result, name):
+    """Synthetic exact-path proof for the native finite final-stop branch."""
+    leg = result["journeys"][name + "_journey"]["legs"][0]
+    terminal = result["native_journey_observations"][name + "_leg1"]["observations"][-1]
+    for body in (terminal["selected_native_state"], terminal["native_fleet"][0]):
+        body.update(current_platform="0", next_platform="0", current_route="0", next_route="0")
+    terminal["selected_native_state"].update(path_sections=4, stopping_point=200.0, stop_index=2)
+    terminal["native_final_platform_witness"] = {"schema": 1, "native_vehicle": leg["native_vehicle"],
+        "destination_platform": leg["destination_platform"], "matches_native_arrival": True,
+        "previous_platform": leg["destination_platform"], "path_size": 4, "path_index": 2,
+        "stopping_point": 200.0, "stop_index": 2, "completed": {"saved_rail": leg["destination_platform"],
+            "dwell_millis": 1200, "end_distance": 200.0, "stop_index": 1,
+            "first_endpoint_in_platform": True, "second_endpoint_in_platform": True},
+        "outgoing": {"start_distance": 200.0, "stop_index": 2}}
+    return terminal
+
+
 def synthetic():
     journeys = {}
     for index, (name, mode) in enumerate((("bus", "BUS"), ("border_taxi", "TAXI")), 1):
@@ -85,17 +123,19 @@ def synthetic():
         if name == "metro_transfer": origin, destination = "f/1/0/metro_station/0", "f/1/0/metro_station/1"
         ticket = identity(index); native_tickets.append(ticket)
         legs = []
+        native = "124" if name == "passenger_flight" else "125" if name == "private_charter" else "123"
+        native_model = "mtr:a320" if mode == "FLIGHT" else "native_model"
         for leg_index in range(count):
             start, end = 200 + leg_index * 200, 300 + leg_index * 200
             a = origin if leg_index == 0 else "f/1/0/rail_station/0"
             b = destination if leg_index == count - 1 else "f/1/0/rail_station/0"
-            legs.append({"mode": mode, "origin": a, "destination": b, "native_vehicle": "123", "native_model": "native_model",
+            legs.append({"mode": mode, "origin": a, "destination": b, "native_vehicle": native, "native_model": native_model,
                 "start_tick": start, "arrival_tick": end, "travelled_metres": 100, "maximum_observed_step": 1,
                 "maximum_altitude": 384 if mode == "FLIGHT" else 72, "countries": [1] if mode == "METRO" else [0, 1],
-                "door": {"native_platform_validation": True, "native_model": "native_model", "car": 0,
+                "door": {"native_platform_validation": True, "native_model": native_model, "car": 0,
                          "native_door_box": [0, 0, 0, 1, 2, 1], "world_target": [0, 72, 0]},
-                "samples": [{"tick": start, "position": [0, 72, 0], "native_vehicle": "123", "arrived": False},
-                            {"tick": end, "position": [100, 72, 0], "native_vehicle": "123", "arrived": True}]})
+                "samples": [{"tick": start, "position": [0, 72, 0], "native_vehicle": native, "arrived": False},
+                            {"tick": end, "position": [100, 72, 0], "native_vehicle": native, "arrived": True}]})
             if mode in ("INTERNATIONAL_RAIL", "METRO"):
                 platforms = ("12", "11") if name == "return_train" else (str(21 + leg_index), str(22 + leg_index)) if mode == "METRO" else ("11", "12")
                 legs[-1].update(origin_platform=platforms[0], destination_platform=platforms[1], native_route="71",
@@ -104,12 +144,14 @@ def synthetic():
             elif mode == "FLIGHT":
                 platforms=("12","11") if name=="private_charter" else ("11","12")
                 legs[-1].update(origin_platform=platforms[0],destination_platform=platforms[1],native_route="71",
-                    alighting={"native_vehicle":"123","destination_platform":platforms[1]})
+                    alighting={"native_vehicle":native,"destination_platform":platforms[1], "journey": name, "leg": 1,
+                        "server_tick": end + 4, "client_tick_after_exit": end + 1, "client_position_after_exit": [100, 72, 0],
+                        "server_position": [100, 72, 0], "expected_platform_position": [100, 72, 0], "distance_squared": 0})
                 legs[-1]["native_wait"]=wait_for_leg(legs[-1], 5000 if name == "private_charter" else 500)
         journeys[name + "_journey"] = {"ticket": ticket, "origin": origin, "destination": destination,
             "paid": 100, "gold_before": 800000, "gold_after": 799900, "start_tick": 100, "arrival_tick": 1000,
             "route_preload_requests": 0, "endpoint_chunk_requests": 10, "legs": legs,
-            "chartered_native_aircraft": "123" if name == "private_charter" else "0"}
+            "chartered_native_aircraft": native if name == "private_charter" else "0"}
     journeys["native_passenger_reload"] = {"arrived_count": 5, "duplicate_ticket_count": 0, "route_preload_requests": 0, "tickets": native_tickets}
     aircraft = []
     for index, (kind, (model, price, property_price, _)) in enumerate(gate.PRIVATE.items(), 700):
@@ -149,20 +191,16 @@ def synthetic():
     journeys["reopened_private_aircraft_renderer"] = deepcopy(helicopter["renderer"])
     journeys["reopened_private_aircraft_storage"] = {k: helicopter[k] for k in ("registration", "native_entity", "owner_uuid", "native_data_sha256")}
     journeys["reopened_private_aircraft_storage"]["duplicate_body_count"] = 0
-    return {"fixture_total_limit_millis": 7_200_000, "journeys": journeys, "services": {"native_fleet_saved": ["123"]}}
+    observations = {name + "_leg1": air_arrival_observations(name, journeys[name + "_journey"], journeys[name + "_journey"]["legs"][0])
+        for name in ("passenger_flight", "private_charter")}
+    return {"fixture_total_limit_millis": 7_200_000, "journeys": journeys,
+        "services": {"native_fleet_saved": ["123", "124", "125"]}, "native_journey_observations": observations}
 
 
 class ModernJourneyGateTests(unittest.TestCase):
     def test_completed_native_aircraft_may_retire_before_the_later_saved_fleet(self):
         result = synthetic()
-        # The basic synthetic fixture reuses one ID across all native modes;
-        # give only AIR its own departed bodies so the saved train remains.
-        import json
-        for name, vehicle in (("passenger_flight", "456"), ("private_charter", "789")):
-            journey = result["journeys"][name + "_journey"]
-            journey["legs"][0] = json.loads(json.dumps(journey["legs"][0]).replace('"123"', '"' + vehicle + '"'))
-            if name == "private_charter":
-                journey["chartered_native_aircraft"] = vehicle
+        result["services"]["native_fleet_saved"] = ["123"]
         self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
 
     def test_air_retirement_cannot_replace_the_actual_boarding_fleet_or_alighting(self):
@@ -170,19 +208,168 @@ class ModernJourneyGateTests(unittest.TestCase):
                        lambda leg: leg["alighting"].update(native_vehicle="999"),
                        lambda leg: leg["native_wait"]["final_fleet"][0].update(vehicle="999")):
             result = synthetic()
-            import json
-            journey = result["journeys"]["passenger_flight_journey"]
-            journey["legs"][0] = json.loads(json.dumps(journey["legs"][0]).replace('"123"', '"456"'))
-            leg = journey["legs"][0]
-            change(leg)
+            change(result["journeys"]["passenger_flight_journey"]["legs"][0])
             with self.assertRaises(ValueError):
                 gate.validate_journeys(result)
 
     def test_air_retirement_does_not_relax_original_train_identity_persistence(self):
         result = synthetic()
-        native = result["journeys"]["international_train_journey"]["legs"][0]["native_vehicle"]
         result["services"]["native_fleet_saved"] = ["999"]
         with self.assertRaisesRegex(ValueError, "absent from the original saved fleet"):
+            gate.validate_journeys(result)
+
+    def test_completed_public_or_charter_body_may_be_absent_from_later_saved_fleet(self):
+        for retired in (("124",), ("125",), ("124", "125")):
+            with self.subTest(retired=retired):
+                result = synthetic()
+                result["services"]["native_fleet_saved"] = [x for x in result["services"]["native_fleet_saved"] if x not in retired]
+                self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
+
+    def test_air_retirement_does_not_relax_exact_saved_to_reopened_fleet(self):
+        from test_modern_evidence import SOURCE, synthetic_report
+        report = synthetic_report(); journeys = synthetic()
+        report.update(fixture="modern_complete", fixture_total_limit_millis=7_200_000,
+            journeys=journeys["journeys"], native_journey_observations=journeys["native_journey_observations"])
+        report["services"]["native_fleet_saved"] = ["123"]
+        report["reload"]["native_fleet"] = ["123"]
+        gate.foundation.validate(report, SOURCE, 9); gate.validate_journeys(report)
+        for changed in ([], ["124"], ["123", "124"], ["123", "123"]):
+            with self.subTest(reopened=changed):
+                invalid = deepcopy(report); invalid["reload"]["native_fleet"] = changed
+                with self.assertRaises(ValueError): gate.foundation.validate(invalid, SOURCE, 9)
+
+    def test_train_saved_identity_requirement_remains(self):
+        result = synthetic(); result["services"]["native_fleet_saved"].remove("123")
+        with self.assertRaisesRegex(ValueError, "original saved fleet"): gate.validate_journeys(result)
+
+    def test_air_arrival_requires_the_contemporaneous_live_original_body(self):
+        changes = [lambda row: row.update(native_vehicle_present=False),
+            lambda row: row.pop("selected_native_state"),
+            lambda row: row["selected_native_state"].update(vehicle="999"),
+            lambda row: row["selected_native_state"].update(door_multiplier=True),
+            lambda row: row["selected_native_state"]["head"].__setitem__(2, False),
+            lambda row: row["native_fleet"][0].update(vehicle="999"),
+            lambda row: row.update(native_fleet=[]),
+            lambda row: row.update(native_fleet_size=33),
+            lambda row: row["native_fleet"].append(deepcopy(row["native_fleet"][0])),
+            lambda row: row.update(observation_error="native body unavailable")]
+        for name in ("passenger_flight", "private_charter"):
+            for change in changes:
+                with self.subTest(journey=name, change=change):
+                    result = synthetic(); change(result["native_journey_observations"][name + "_leg1"]["observations"][-1])
+                    with self.assertRaises(ValueError): gate.validate_journeys(result)
+
+    def test_air_terminal_body_must_be_stopped_at_the_paid_route_and_destination(self):
+        for key, value in (("siding", "999"), ("current_platform", "999"),
+                           ("on_route", False), ("moving", True), ("door_multiplier", 0)):
+            for name in ("passenger_flight", "private_charter"):
+                with self.subTest(journey=name, key=key):
+                    result = synthetic(); row = result["native_journey_observations"][name + "_leg1"]["observations"][-1]
+                    # A mutually consistent replacement still cannot borrow the original arrival.
+                    row["selected_native_state"][key] = value; row["native_fleet"][0][key] = value
+                    with self.assertRaises(ValueError): gate.validate_journeys(result)
+
+    def test_ordinary_air_destination_may_have_advanced_display_route_metadata(self):
+        for route in ("0", "999"):
+            result = synthetic()
+            for name in ("passenger_flight", "private_charter"):
+                terminal = result["native_journey_observations"][name + "_leg1"]["observations"][-1]
+                for body in (terminal["selected_native_state"], terminal["native_fleet"][0]): body["current_route"] = route
+            gate.validate_journeys(result)
+        # The actual paid boarding route is still immutable.
+        result["journeys"]["passenger_flight_journey"]["legs"][0]["native_route"] = "999"
+        with self.assertRaises(ValueError): gate.validate_journeys(result)
+
+    def test_finite_air_final_stop_requires_positive_exact_native_path_proof(self):
+        result = synthetic()
+        for name in ("passenger_flight", "private_charter"): finite_final_stop(result, name)
+        result["services"]["native_fleet_saved"] = ["123"]
+        self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
+
+    def test_zero_or_partial_metadata_alone_cannot_certify_air_arrival(self):
+        for name in ("passenger_flight", "private_charter"):
+            result = synthetic(); row = finite_final_stop(result, name); row.pop("native_final_platform_witness")
+            with self.subTest(journey=name, witness="missing"), self.assertRaises(ValueError): gate.validate_journeys(result)
+            for key in ("next_platform", "current_route", "next_route"):
+                result = synthetic(); row = finite_final_stop(result, name)
+                row["selected_native_state"][key] = "999"; row["native_fleet"][0][key] = "999"
+                with self.subTest(journey=name, nonzero=key), self.assertRaises(ValueError): gate.validate_journeys(result)
+
+    def test_finite_final_stop_rejects_wrong_body_platform_boundary_index_or_native_match(self):
+        changes = [lambda w: w.update(native_vehicle="999"), lambda w: w.update(destination_platform="999"),
+            lambda w: w.update(previous_platform="999"), lambda w: w.update(matches_native_arrival=False),
+            lambda w: w.update(matches_native_arrival=1), lambda w: w.update(path_size=5),
+            lambda w: w.update(path_index=0), lambda w: w.update(path_index=4),
+            lambda w: w.update(stopping_point=201.0), lambda w: w.update(stopping_point=True),
+            lambda w: w.update(stop_index=3), lambda w: w["completed"].update(saved_rail="999"),
+            lambda w: w["completed"].update(dwell_millis=0), lambda w: w["completed"].update(dwell_millis=1.5),
+            lambda w: w["completed"].update(end_distance=199.0), lambda w: w["outgoing"].update(start_distance=201.0),
+            lambda w: w["completed"].update(stop_index=0), lambda w: w["outgoing"].update(stop_index=3),
+            lambda w: w["completed"].update(first_endpoint_in_platform=False),
+            lambda w: w["completed"].update(second_endpoint_in_platform=False), lambda w: w.pop("completed"),
+            lambda w: w["outgoing"].update(start_distance=float("nan"))]
+        for name in ("passenger_flight", "private_charter"):
+            for change in changes:
+                with self.subTest(journey=name, change=change):
+                    result = synthetic(); row = finite_final_stop(result, name); change(row["native_final_platform_witness"])
+                    with self.assertRaises(ValueError): gate.validate_journeys(result)
+
+    def test_air_terminal_arrival_cannot_borrow_another_ticket_owner_or_time(self):
+        changes = [lambda row: row.update(ticket=identity(998)), lambda row: row.update(player_uuid=identity(998)),
+            lambda row: row.update(journey="another"), lambda row: row.update(leg=2),
+            lambda row: row.update(server_tick=299), lambda row: row.update(ticket_status="TRAVELLING"),
+            lambda row: row.update(arrived_observed=False), lambda row: row.update(ticket_present=False),
+            lambda row: row.update(destination_platform="999"), lambda row: row.update(destination_platform_matches_stop=False),
+            lambda row: row.update(player_alive=False), lambda row: row.update(native_riding="false")]
+        for name in ("passenger_flight", "private_charter"):
+            for change in changes:
+                with self.subTest(journey=name, change=change):
+                    result = synthetic(); change(result["native_journey_observations"][name + "_leg1"]["observations"][-1])
+                    with self.assertRaises(ValueError): gate.validate_journeys(result)
+
+    def test_air_terminal_observation_must_be_the_complete_bounded_tail(self):
+        changes = [lambda value: value.update(observations=[]), lambda value: value.update(observations_total=3),
+            lambda value: value.update(retained_limit=33), lambda value: value["observations"][-1].update(observation=1)]
+        for change in changes:
+            result = synthetic(); change(result["native_journey_observations"]["passenger_flight_leg1"])
+            with self.assertRaises(ValueError): gate.validate_journeys(result)
+        result = synthetic(); result.pop("native_journey_observations")
+        with self.assertRaises(ValueError): gate.validate_journeys(result)
+
+    def test_air_movement_identity_payment_and_arrived_tickets_remain_mandatory(self):
+        changes = [lambda trip: trip.update(gold_after=trip["gold_before"]), lambda trip: trip.update(paid=0),
+            lambda trip: trip["legs"][0]["samples"].insert(1, {"tick": 250, "position": [50, 72, 0], "native_vehicle": "999"}),
+            lambda trip: trip["legs"][0]["samples"][-1].update(native_vehicle="999"),
+            lambda trip: trip["legs"][0]["samples"][-1].update(arrived=False),
+            lambda trip: trip["legs"][0]["samples"][0].update(tick=199)]
+        for name in ("passenger_flight", "private_charter"):
+            for change in changes:
+                with self.subTest(journey=name, change=change):
+                    result = synthetic(); change(result["journeys"][name + "_journey"])
+                    with self.assertRaises(ValueError): gate.validate_journeys(result)
+        for key, value in (("arrived_count", 4), ("duplicate_ticket_count", 1), ("tickets", [identity(998)] * 5)):
+            result = synthetic(); result["journeys"]["native_passenger_reload"][key] = value
+            with self.assertRaises(ValueError): gate.validate_journeys(result)
+
+    def test_air_live_arrival_does_not_replace_actual_client_and_platform_alighting(self):
+        changes = [lambda row: row.update(native_vehicle="999"), lambda row: row.update(destination_platform="999"),
+            lambda row: row.update(journey="another"), lambda row: row.update(leg=2),
+            lambda row: row.update(server_tick=299), lambda row: row.update(server_tick=1001),
+            lambda row: row.pop("client_position_after_exit"), lambda row: row.update(client_tick_after_exit=-1),
+            lambda row: row.update(expected_platform_position=[101, 72, 0]),
+            lambda row: row.update(server_position=[103, 72, 0], distance_squared=9),
+            lambda row: row.update(server_position=[103, 72, 0], distance_squared=0)]
+        for name in ("passenger_flight", "private_charter"):
+            for change in changes:
+                with self.subTest(journey=name, change=change):
+                    result = synthetic(); change(result["journeys"][name + "_journey"]["legs"][0]["alighting"])
+                    with self.assertRaises(ValueError): gate.validate_journeys(result)
+
+    def test_air_terminal_native_rider_flag_may_precede_or_follow_async_exit(self):
+        for riding in (True, False):
+            result = synthetic()
+            for name in ("passenger_flight", "private_charter"):
+                result["native_journey_observations"][name + "_leg1"]["observations"][-1]["native_riding"] = riding
             gate.validate_journeys(result)
 
     def test_public_flight_and_charter_require_their_actual_bound_air_wait(self):

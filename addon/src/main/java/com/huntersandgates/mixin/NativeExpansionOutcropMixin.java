@@ -62,10 +62,10 @@ public abstract class NativeExpansionOutcropMixin {
                 ||!"hunters-gates-client-smoke".equals(player.getServer().getWorldData().getLevelName()))return;
         var variables=player.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
         var persistent=player.getPersistentData();
-        LogUtils.getLogger().info("HG_PHASE6_NATIVE_PREPARED accepted={} tokenPresent={} nativeCapabilityPresent={} dungeoning={} tagMatches={} procedural={} instancePresent={}",
+        LogUtils.getLogger().info("HG_PHASE6_NATIVE_PREPARED accepted={} tokenPresent={} nativeCapabilityPresent={} dungeoning={} tagMatches={} procedural={} instancePresent={} sourceTick={}",
             callback.getReturnValue(),tokens.containsKey(player.getUUID()),
-            variables.isPresent(),variables.map(state->state.dungeoning).orElse(false),gateKey.equals(persistent.getString("dungeon_tag")),
-            persistent.getBoolean("slr_procedural_dungeon"),!persistent.getString("slr_dungeon_instance").isBlank());
+            variables.isPresent(),variables.map(value->value.dungeoning).orElse(false),gateKey.equals(persistent.getString("dungeon_tag")),
+            persistent.getBoolean("slr_procedural_dungeon"),!persistent.getString("slr_dungeon_instance").isBlank(),player.serverLevel().getGameTime());
     }
     @WrapOperation(method="lambda$currentPreparedEntrants$5(Ljava/util/Map;Ljava/lang/String;Lnet/minecraft/server/level/ServerPlayer;)Z",
         at=@At(value="INVOKE",target="Lnet/solocraft/util/PlayerEntryGenerationGuard;isCurrent(Lnet/minecraft/server/level/ServerPlayer;J)Z",remap=false),remap=false,require=1)

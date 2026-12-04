@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "source_commit": "4719a744b66afc3e6dc47ad70250dc8eb86ab0a5",
+  "original_artifact_sha256": "dc5a3be3fe58aa781e9caf6fecbd417223a42e1550a349dffb727906d6f28690",
+  "original_zip_size": 5247154,
+  "bundle_files_hash_verified": 18,
+  "exact_original_members_verified": 15,
+  "all_recorded_source_files_matched_to_immutable_commit": 2519,
+  "strict_original_npc_inputs": 9,
+  "independent_strict_verifier": "pass",
+  "original_hosted_result_hashes_match": true,
+  "compiled_workspace_rebuilt_locally": false,
+  "compiled_workspace_verification": "Original hosted strict verifier passed all source and compiled-file byte checks; this local review does not claim a second rebuild.",
+  "combined_source_accepted": false
+}

@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "source_commit": "ec6a15077bdd284a2c29f5bb24274874411cbaaf",
+  "source_tree": "82a5336ea312ae74ab19e2d6c6a564b307522098",
+  "runtime_profile": "pack-cities-transport-society-no-tacz",
+  "source_file_count": 2555,
+  "compiled_file_count": 2462,
+  "verified_critical_source_files": [
+    {
+      "path": "addon/build.gradle",
+      "git_blob": "94bf295ad531fde52bd01d6c01594d2cdeb188a6",
+      "sha256": "285c888ce88a51eb5ce8ca665271ba80618c609e0192ac8f6f7c70d5a0255587",
+      "bytes": 55847,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/gradle.properties",
+      "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+      "sha256": "3ccbfd30aadf46abe15a4c15209085be647192982d04b99082aaaee23173d526",
+      "bytes": 252,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/dependencies.lock.json",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b",
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "bytes": 5113,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "git_blob": "5417125541833abf18c2217062576a75a232580b",
+      "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+      "bytes": 22626,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisService.java",
+      "git_blob": "bdb719e3863f136f8d6c98200c6b21b9983a40d6",
+      "sha256": "58a4ed9bea9f818f12e6b9a7e3d0dfac5dcfa791b4aa90fef237908ff4cdad0a",
+      "bytes": 16017,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisLedger.java",
+      "git_blob": "d48a7ba4b2916a7e6e3f739e5b4b3ca30ea98fe6",
+      "sha256": "04073ce269aad4190302b25f8fea39f0f2451a11da664ea25c005a6f19704a86",
+      "bytes": 8917,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+      "bytes": 19653,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java",
+      "git_blob": "f0ad1caf3ef15ccce6bcde4b4f8336661ad0208f",
+      "sha256": "1c863f92af7c3db44c7844d957927a7a4ff7118562c218ab45a307462e6ad27b",
+      "bytes": 174281,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/AegisNativePartyWitnessMixin.java",
+      "git_blob": "6c36d07fc437ce84ebb92010dba5915f3c794603",
+      "sha256": "9e0dcfb4518de315bbe1a7fc4702ae42f65bdc3911a1d6bb8e39e0ee5ea2baae",
+      "bytes": 928,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/main/resources/huntersgates.society.mixins.json",
+      "git_blob": "cc1db6484d56261d12986aec0a2aea3ec8618dbd",
+      "sha256": "78b58bbc04e594c399ed3de18dacfd5ab628d2e57dfccbead5f9517b5405b948",
+      "bytes": 2426,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "87ebd35b2ce4ff3cee51982c5fa87ffd471ed5ae",
+      "sha256": "11bd5502a16c7ada5961a3431a6b40d3d4fb0bb64ea63b99a0e3d28a0b448969",
+      "bytes": 73635,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "git_blob": "3dca49491454d409bcc5b5dd5992ac4e38af3210",
+      "sha256": "6e5cd4a4e13ecd1472813b8b9dee54f2417813b7428f2f7aae1abbde5386111d",
+      "bytes": 56639,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/UniqueAegisGameTests.java",
+      "git_blob": "5b9ee552b3c172286b60c064f788e1eca2ceae4a",
+      "sha256": "3a876d86b81b3ffe5777236cc8edc5927e24c02a57f652d37152a81de4c782fa",
+      "bytes": 19026,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/equipment/AegisGameTestDiscoveryFixture.java",
+      "git_blob": "5ff0010a80062adb4d9c98749164d90a5dd00ad9",
+      "sha256": "726ab70e9cb1ec9542f9d51bb770a026e77aadc74a2716935458796c668382cd",
+      "bytes": 3565,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java",
+      "git_blob": "a8974a26625868a59a1acbfc9d7cc59531b9b8dd",
+      "sha256": "df9f1d4975ed8a92eb3b6242ea7ce67eaab7b901651b82351a82341af96c30e3",
+      "bytes": 2885,
+      "native_manifest_bound": true
+    },
+    {
+      "path": "tools/verify_god_acquisition.py",
+      "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f",
+      "bytes": 15558,
+      "native_manifest_bound": false
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "git_blob": "82a1706aa49c550b24f80a466f6d1ba096dc1f4f",
+      "sha256": "2ab6a7f5b248db3004eb8b1f9337a4ae0498cdb537c6e44e073215a6b647fac8",
+      "bytes": 18113,
+      "native_manifest_bound": false
+    },
+    {
+      "path": "tests/test_npc_aegis_evidence.py",
+      "git_blob": "23f6fd825af637e76471124b8a3a87d3838daf37",
+      "sha256": "90c116a264320d15619a1b3087f5274960daea40775bb28db05c8b8dfaa31689",
+      "bytes": 18051,
+      "native_manifest_bound": false
+    },
+    {
+      "path": ".github/workflows/phase6-npc-diagnostic.yml",
+      "git_blob": "4d46ae13057106a3711bffe9df6608127efb9645",
+      "sha256": "864a0e655fee1cce8699b2b30c1cbe8d7197bbe472447f4cfd053f8b78f2f19f",
+      "bytes": 8009,
+      "native_manifest_bound": false
+    }
+  ],
+  "critical_native_manifest_source_bytes_match": true,
+  "other_tooling_bound_to_exact_executed_git_commit": true,
+  "complete_workspace_checked_by_original_hosted_verifier": true,
+  "complete_workspace_independently_reread": false
+}

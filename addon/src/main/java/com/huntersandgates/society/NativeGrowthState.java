@@ -89,6 +89,16 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
      */
     public NativeGrowthState observe(long sessions, long observedRaids, long observedWins,
                                      int gateRank, boolean mayGrow) {
+        return observe(sessions, observedRaids, observedWins, gateRank, mayGrow, true);
+    }
+
+    /**
+     * Reawakening permission is independent of earned human rank growth. When
+     * disabled, outcomes at a locked ceiling are still consumed and cannot
+     * be replayed as eligible reawakening events later.
+     */
+    public NativeGrowthState observe(long sessions, long observedRaids, long observedWins,
+                                     int gateRank, boolean mayGrow, boolean mayReawaken) {
         validateCounters(sessions, observedRaids, observedWins);
         if (gateRank < 0 || gateRank > 9) throw new IllegalArgumentException("Invalid native gate rank");
         if (sessions < trainingSessions || observedRaids < raids || observedWins < wins) return this;
@@ -137,7 +147,7 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                     && nextGrowth.unlockedCeiling() != nextGrowth.potentialCeiling();
             boolean eligible = !raid || (consumedRaids == observedRaids
                     && gateRank >= Math.min(nextGrowth.currentRank().ordinal() + 1, 6));
-            if (locked && eligible && awakens(nextSequence, raid)) {
+            if (mayReawaken && locked && eligible && awakens(nextSequence, raid)) {
                 // A reawakening event unlocks capacity only. Its training award
                 // is discarded; later native outcomes must earn the next rank.
                 nextGrowth = nextGrowth.unlockCapacity();

@@ -41,6 +41,13 @@ public final class NativeSocietyInstitutionGameTests {
             var offer=quoted.rows().stream().filter(r->r.actions().stream().anyMatch(a->a.verb().equals("accept_offer"))).findFirst().orElseThrow();
             helper.assertTrue(quoted.status().equals("applied")&&actor.state().golds==1000,
                     "The facility requests the original priced quote without charging before acceptance");
+            helper.assertTrue(offer.card() instanceof QuotePreview preview&&preview.gold()==350&&preview.days()==7,
+                    "The physical counter retains the priced native quote card and its location binding");
+            var quoteBrowse=CityInstitutionService.handle(actor.player,counter.id(),
+                    request(Page.SERVICES,"browse","insurance","no matching policy text"));
+            helper.assertTrue(quoteBrowse.status().equals("loaded")&&quoteBrowse.rows().stream().anyMatch(r->r.id().equals(offer.id())
+                    &&r.card() instanceof QuotePreview)&&actor.state().golds==1000,
+                    "A permitted directory browse retains the pending physical quote despite section search without charging");
             actor.player.setPos(Vec3.atCenterOf(fixture.workshop.terminal()));
             var other=CityInstitutionService.handle(actor.player,fixture.workshop.id(),request(Page.SERVICES,"accept_offer",offer.id(),""));
             var global=SocietyPortal.handle(actor.player,request(Page.SERVICES,"accept_offer",offer.id(),""));
@@ -77,6 +84,12 @@ public final class NativeSocietyInstitutionGameTests {
             var commerce=SocietyServices.state(actor.player.server).commerce();var lot=commerce.lots().getFirst();
             helper.assertTrue(opened.status().equals("applied")&&actor.player.getMainHandItem().isEmpty()&&commerce.lots().size()==1,
                     "The physical auction counter transfers the one original item into existing native escrow");
+            var browsed=CityInstitutionService.handle(actor.player,auction.id(),request(Page.MARKET,"browse","auctions",""));
+            var record=browsed.rows().stream().filter(r->r.id().equals(lot.id.toString())).findFirst().orElseThrow();
+            helper.assertTrue(browsed.status().equals("loaded")&&record.card() instanceof ItemPreview preview
+                    &&preview.itemId().equals("minecraft:diamond_sword")&&preview.damage()==71
+                    &&preview.maxDamage()==original.getMaxDamage()&&browsed.rows().stream().noneMatch(r->r.id().equals("proceeds")),
+                    "The physical auction directory preserves exact original condition and native item metadata in its section");
             var packet=new CityTerminalNetwork.InstitutionRequest(auction.id(),request(Page.MARKET,"auction_cancel",lot.id.toString(),""));
             var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),fixture.level.registryAccess());
             try{CityTerminalNetwork.InstitutionRequest.CODEC.encode(wire,packet);

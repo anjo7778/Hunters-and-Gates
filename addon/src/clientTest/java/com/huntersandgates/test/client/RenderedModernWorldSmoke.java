@@ -142,6 +142,14 @@ public final class RenderedModernWorldSmoke {
     public void orderChunkLoaded(net.neoforged.neoforge.event.level.ChunkEvent.Load event){
         if(orderProbe!=null&&event.getLevel() instanceof net.minecraft.server.level.ServerLevel level)orderProbe.observe(level,event.getChunk().getPos());
     }
+    @net.neoforged.bus.api.SubscribeEvent
+    public void orderChunkUnloaded(net.neoforged.neoforge.event.level.ChunkEvent.Unload event){
+        if(orderProbe!=null&&event.getLevel() instanceof net.minecraft.server.level.ServerLevel level)orderProbe.observeUnload(level,event.getChunk().getPos());
+    }
+    @net.neoforged.bus.api.SubscribeEvent
+    public void orderLevelTicked(net.neoforged.neoforge.event.tick.LevelTickEvent.Post event){
+        if(orderProbe!=null&&event.getLevel() instanceof net.minecraft.server.level.ServerLevel level)orderProbe.observeNativePostTick(level);
+    }
 
     private void plan(){
         var journeyHarness=new RenderedModernRoadJourneys.Harness(){
@@ -175,7 +183,7 @@ public final class RenderedModernWorldSmoke {
             }
         };
         roadJourneys=new RenderedModernRoadJourneys(journeyHarness);
-        transitJourneys=new RenderedModernTransitJourneys(journeyHarness,roadJourneys);
+        transitJourneys=new RenderedModernTransitJourneys(journeyHarness,roadJourneys,!FERRY_ONLY&&orderProbe==null);
         privateAircraftJourneys=new RenderedPrivateAircraftJourneys(journeyHarness,roadJourneys);
         waitFor("title screen ready",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
         action("open ordinary new-world screen with exact native runtimes",()->{
@@ -381,7 +389,13 @@ public final class RenderedModernWorldSmoke {
         serverAction("verify cold modern generation targets",orderProbe::begin);
         for(int i=0;i<(ModernGenerationOrderProbe.MAX_CHUNKS+7)/8;i++)serverAction("ordered modern generation group "+(i+1),orderProbe::generateBatch);
         for(int i=0;i<(ModernGenerationOrderProbe.MAX_CHUNKS+7)/8;i++)serverAction("full-height modern scan group "+(i+1),orderProbe::scanBatch);
-        serverAction("finish actual modern construction order evidence",p->{orderEvidence=orderProbe.finish(p);p.server.saveEverything(false,true,true);});
+        boolean[] released={false};
+        serverAwait("finish actual modern construction order evidence",p->{
+            if(!released[0]){orderEvidence=orderProbe.finish(p);released[0]=true;return false;}
+            orderEvidence=orderProbe.afterNativeUnload(p);
+            if(!orderProbe.readyForFinalSave())return false;
+            p.server.saveEverything(false,true,true);return true;
+        });
         action("save and close the generation-order world",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("generation-order server stopped normally",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
         action("verify generation-order saved world and released plans",()->orderEvidence=orderProbe.stopped());
@@ -569,7 +583,7 @@ public final class RenderedModernWorldSmoke {
         var s=mc.screen;int w=Math.min(society?560:590,s.width-36),h=Math.min(society?300:318,s.height-36),left=(s.width-w)/2,top=(s.height-h)/2,bw=(w-60)/3;
         check(s.mouseClicked(left+14+bw+8+bw/2.0,top+h-29,0)&&mc.screen!=s,"Native tutorial Later handler failed");return true;
     }
-    private void fail(Throwable error){observerProtection.abandon();if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
+    private void fail(Throwable error){observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
     private void sampleMemory(){
         memorySampleAt=System.nanoTime();var heap=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
         long collections=0,collectionMillis=0;

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "native_adapter_static_review_final",
+  "verdict": "clear_within_reviewed_native_adapter_scope",
+  "supersedes": "5ae3009cece3e00fd295ffd7c313308409b85161",
+  "contract": "73532bc66a70f4fbd5cfe078176443f3be0f5970",
+  "interface_reviewed": "b92c1e867c1f3ca6945d6329c0cafa903269857b",
+  "final_worker": {
+    "size_bytes": 17697,
+    "sha256": "be8c0910acb64b2959c966d53261750714f495e7afc78e9f3143ed09ecdce61b",
+    "git_blob": "cb661aa8b6bb2f821f28b3819ffd02874aea45da"
+  },
+  "delta_proof": {
+    "previous_worker": {
+      "size_bytes": 17058,
+      "sha256": "eb39e371be2a51812e7181305378d57f4fb9a21cb7e0073291ca087d04ab5c39",
+      "git_blob": "5acfc683f8a3b23a140f3f503427b5f3c179c216"
+    },
+    "final_worker": {
+      "size_bytes": 17697,
+      "sha256": "be8c0910acb64b2959c966d53261750714f495e7afc78e9f3143ed09ecdce61b",
+      "git_blob": "cb661aa8b6bb2f821f28b3819ffd02874aea45da"
+    },
+    "replacement_count": 12,
+    "replacements": [
+      "label_inspection_cap",
+      "xml_declaration_guard",
+      "positive_status_allowlist",
+      "save_bounded_group_receipt_before_requires",
+      "derived_xml_output_0",
+      "derived_xml_output_1",
+      "derived_xml_output_2",
+      "derived_xml_output_3",
+      "derived_xml_output_4",
+      "derived_xml_output_5",
+      "derived_xml_output_6",
+      "derived_xml_output_7"
+    ],
+    "complete_reverse_exact": true,
+    "reconstructed_original": {
+      "size_bytes": 17058,
+      "sha256": "eb39e371be2a51812e7181305378d57f4fb9a21cb7e0073291ca087d04ab5c39",
+      "git_blob": "5acfc683f8a3b23a140f3f503427b5f3c179c216"
+    },
+    "xml_group_outputs": [
+      "native-city-xml-facts.json",
+      "staff-native-xml-facts.json",
+      "unit-xml-facts.json",
+      "full-native-xml-facts.json",
+      "absence-xml-facts.json",
+      "full-native-xml-facts.json",
+      "absence-xml-facts.json",
+      "compatibility-xml-facts.json"
+    ],
+    "original_map_and_api_closure": "Seven exact canonical native verifier/dependency hashes and both nine-file acquisition maps matched in the prior review and are unaffected.",
+    "execution": "V8 text identity/reversal only; no Python/XML/native execution."
+  },
+  "resolved": [
+    "XML facts now refuse DOCTYPE/ENTITY before parsing.",
+    "Missing testcase status defaults to run; only run/pass/passed are accepted. Every other present status contributes a bad record while preserving its original status and child/suite/disabled facts.",
+    "Every one of eight XML-group callers supplies an explicit derived-output path. Parsed/missing/count/bad facts are saved before missing/count/bad assertion rejection. Malformed XML still fails before facts can be constructed and remains an original/exception diagnostic.",
+    "The 10,000 source-entry bound is explicitly labeled inspector-only, not canonical."
+  ],
+  "preserved": [
+    "Complete exact God/NPC original-to-reconstruction maps and tuple API semantics.",
+    "Boolean hosted source/clean/compiled receipts and truthful false compiled-byte status for replay.",
+    "One exact Git tree and streamed complete source-file SHA256/Git binding; no selected-file substitute.",
+    "Linux and Windows CLI outputs outside the original extraction; Windows copied outputs remain derived.",
+    "Restart unchanged verify_run, all six cut/world-owner bytes, and exact original verified-provider result equality.",
+    "Native XML reference inventories and record-versus-unique-pair distinction; future actual case inventory remains a separately bound review input.",
+    "No change to native guards, original artifacts, production code, verifier source or execution."
+  ],
+  "limits": [
+    "This receipt reviews cb661 native adapters, not the assembled reader's shared checkout, download, authorization, ZIP custody, export or workflow.",
+    "No assembled-script embedding claim is made by this narrow receipt.",
+    "No Python parser/verifier, Java/JVM/native test, original artifact/log request, source mutation, ref change or launch.",
+    "Replay success remains distinct from original native execution, compiled-class-body reinspection and manual visual review."
+  ],
+  "qualification": null
+}

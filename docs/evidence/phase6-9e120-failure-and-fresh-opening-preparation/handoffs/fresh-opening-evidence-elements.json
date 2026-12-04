@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-rail-fresh-opening-correction",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4455,
+      "sha256": "a57fba5be0cc23a9c8ded4ed5c6bcc0988c8552498c2784a84f59a93bd4aabb6",
+      "git_blob": "b85c74a9a0cb696d26e149fdec6194d1da3cc2c3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1838,
+      "sha256": "eb723bb7cdfdad6257bd9afb62c2b57064e8d413e203fff22751da63a16b4d7f",
+      "git_blob": "a8a0b04118453e09836975abbc43390287f97900"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 13733,
+      "sha256": "f0e0fd1cdea4170719e0d084ab9796f804e7089431978af270d48dec92ff6ab0",
+      "git_blob": "ae13b5cc8bd0ff5c2bf9c9f0c5fc328d0fe85e2a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/author-review.initial.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2689,
+      "sha256": "8008b0d627cdd0fe9de51dc63aedaaf81677a14003bfe5365636a5222059c77d",
+      "git_blob": "e271677cefaa740632c62717b487c238e13d0a36"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/explicit-hold-final-delta.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2013,
+      "sha256": "fb555635b6b2291b6ff6988d9841487502e48a4fc09cf375762e93f3b4ea8e89",
+      "git_blob": "615dd1966df463503c0d30c2640b38c0207afb7d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/actual-9e-metro-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 45339,
+      "sha256": "5cef59e69e3df7aa677f59a32876ddc66e14642e4270f0e0fe98920065cae238",
+      "git_blob": "35e961ece2ae723ba4b32a12cf6720eda55eff6d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/native-identity-review.initial.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6817,
+      "sha256": "3ba8b4188f069470538c3309c0ef976e436876e83ed69a1aee3705252a7ee60a",
+      "git_blob": "625ec4c567441ba64cba7fd4c4d6394c41002264"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/native-identity-review.final.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4282,
+      "sha256": "94f5d034762e5f36a8a89ee521e276a7bdbe3548b9dd3d7e65da80bd18c22ae8",
+      "git_blob": "51ac7facd2e57a0a5fe96efa9077316311916e45"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/post-exit-native-recapture-limit.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11305,
+      "sha256": "a47e59fe665ffa51f91277bef0f8687685957bebcd6c590c4f9f6b5e669cbe77",
+      "git_blob": "03b4814b135427725f5b628fdbd9e040f1e50806"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/initial-placement-alternative-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 17418,
+      "sha256": "351e2f570a6147406579398fa41e09079743adf00a55b4e6a0bbdce8ff41efd8",
+      "git_blob": "623b155c9182017acb9b9e8cd9f7908a1b3f2f80"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b85c74a9a0cb696d26e149fdec6194d1da3cc2c3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8a0b04118453e09836975abbc43390287f97900"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae13b5cc8bd0ff5c2bf9c9f0c5fc328d0fe85e2a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/author-review.initial.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e271677cefaa740632c62717b487c238e13d0a36"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/explicit-hold-final-delta.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "615dd1966df463503c0d30c2640b38c0207afb7d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/actual-9e-metro-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35e961ece2ae723ba4b32a12cf6720eda55eff6d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/native-identity-review.initial.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "625ec4c567441ba64cba7fd4c4d6394c41002264"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/native-identity-review.final.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51ac7facd2e57a0a5fe96efa9077316311916e45"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/post-exit-native-recapture-limit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03b4814b135427725f5b628fdbd9e040f1e50806"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fresh-opening-correction/initial-placement-alternative-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "623b155c9182017acb9b9e8cd9f7908a1b3f2f80"
+    }
+  ],
+  "total_files": 10,
+  "total_bytes": 109889,
+  "pending_ci_peer": true,
+  "scope": "Additive exact source/review evidence only. Current native qualification remains pending; no repository ref mutation."
+}

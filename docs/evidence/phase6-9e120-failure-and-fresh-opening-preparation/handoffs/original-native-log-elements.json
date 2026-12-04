@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-rail-air-stall-9e120065-terminal",
+  "kind": "additive_original9e_terminal_log_evidence",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-9e120065-terminal/original-run-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf08e4074c0c4a16f6c478836596e448ed13f7ff",
+      "bytes": 12998,
+      "sha256": "a50c17d52689ea02281a963839a6d5dbdd8cea5573198935d7df050462d1939f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-9e120065-terminal/original-jobs-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea8f0ad5903250a9cdf2921741943302e9dfabe5",
+      "bytes": 3756,
+      "sha256": "1cfdde6e7b0fa8d6ab66bcffd956c68cf561cdf242e5cb8792d96588a4a1a940"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-9e120065-terminal/original-artifacts-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e887145764817890ef32a2328ebb3dd6749ee6c",
+      "bytes": 832,
+      "sha256": "741d0651f704dc730e3f777940479d845fede84fe8b0f72db55061a541bde121"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-9e120065-terminal/native-log-request-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8d859d88a76824d239d747a37b0d0ca68c42964",
+      "bytes": 561,
+      "sha256": "011615c61a4c41fce9aeb39e239c1780712c90e8543207ef108e44934f8133f7"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-9e120065-terminal/controller-blocks.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f845fa0bb0e313a1991e710a4e64c59b3043a53",
+      "bytes": 214273,
+      "sha256": "a56ea52df153cb604b61d13e11547d61f1c376062b73f994e7de18e06d107ff3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-9e120065-terminal/step-and-terminal-lines.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26ced54a2403c45a90b0d8e3e5a413112dc30e4e",
+      "bytes": 170721,
+      "sha256": "044e4ee60d73033ef81b1edd5be8bc80ec9829cd5cfed16f75f6aa760608d170"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-9e120065-terminal/metro-native-rows.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "151f928ebcf241676da0678237f917656d75e735",
+      "bytes": 507302,
+      "sha256": "43045178803f5dfeeb6920956ba3bdf6c0d8869879966121db711b1695d8497b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-9e120065-terminal/terminal-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94fa4ef0861fac5f66ed115edd9190ae458c786d",
+      "bytes": 10023,
+      "sha256": "6c2c8e095b9ce5e9b3c7119b7f5b64342dd6b1a384722aef71d968f19f68e64f"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-9e120065-terminal/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8359e0916209067437a36e1030ffcee3f8cbc22f",
+      "bytes": 3334,
+      "sha256": "d6ce9ec041e0ae03a9e4b61c0fc429f4913b0b6709aa80d7dd789572f770d95a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-air-stall-9e120065-terminal/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "493f939b0b6258a527e96bce955233814e67e6d3",
+      "bytes": 4019468,
+      "sha256": "a1e6adc8d1a696eb4813df977a679053f6f6225bc78ba96c567e673ac35c17ad"
+    }
+  ],
+  "total_files": 10,
+  "total_bytes": 4943268,
+  "original_artifact_byte_replay_included": false
+}

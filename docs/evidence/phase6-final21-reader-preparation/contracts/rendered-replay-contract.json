@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "kind": "final_source_rendered_generation_read_only_replay_contracts",
+  "status": "UNLAUNCHED_SOURCE_CONTRACT_ONLY",
+  "ready": false,
+  "bound_source": {
+    "integration_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "diagnostic_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "all_listed_verifier_blobs_equal_in_both_actual_trees": true,
+    "prior_mapping": "414c968513f3e32259213933e94734b8484e4387"
+  },
+  "inputs": {
+    "evidence": "Path to untouched extracted original artifact directory",
+    "source": "Exact executed source SHA from that original run/report, including generated PR merge when applicable",
+    "actual_run": null,
+    "actual_attempt": null,
+    "actual_jobs": null,
+    "actual_artifacts": null
+  },
+  "contracts": [
+    {
+      "lanes": [
+        "client"
+      ],
+      "module": "verify_client_smoke",
+      "signature": "verify(evidence=EVIDENCE, expected=None, shader_mode='baseline', require_shader_toggle=False)",
+      "call": "verify(evidence=directory, expected=source, shader_mode='baseline', require_shader_toggle=False)",
+      "returns": "dict: complete parsed original result",
+      "success": "Returns normally after full original checks; early schema/status/source mismatch raises.",
+      "report": "result.json",
+      "collection": "Never invoke main(): it calls collect() first."
+    },
+    {
+      "lanes": [
+        "client"
+      ],
+      "module": "verify_phase2_appearance",
+      "signature": "verify(evidence=EVIDENCE, expected=None, local_profile=None)",
+      "call": "verify(evidence=directory, expected=source, local_profile=None)",
+      "returns": "dict: original phase2_appearance sub-object; exact source line226 returns phase.",
+      "success": "Normal return from all appearance, controls/render-budget and original image checks.",
+      "report": "result.json",
+      "collection": "Use API; do not select local-profile mode or create/recollect any evidence.",
+      "stdout": "Prints the original success sentence immediately before returning phase. Preserve it as verifier output rather than treating it as framing or a receipt."
+    },
+    {
+      "lanes": [
+        "client"
+      ],
+      "module": "verify_history_client",
+      "signature": "verify(evidence=EVIDENCE, expected=None)",
+      "call": "verify(evidence=directory, expected=source)",
+      "returns": "dict: original world_history sub-object",
+      "success": "Normal return after original source/history/PNG predicates.",
+      "report": "result.json"
+    },
+    {
+      "lanes": [
+        "rendered-cities"
+      ],
+      "module": "verify_city_smoke",
+      "signature": "verify(evidence=EVIDENCE, expected=None)",
+      "call": "verify(evidence=directory, expected=source)",
+      "returns": "dict: complete parsed original result",
+      "success": "Normal return after original city/terrain/road/rejoin and image checks; check native-city-tests.xml separately.",
+      "report": "result.json",
+      "collection": "Never invoke main(): it calls collect(CLIENT, args.evidence) unconditionally."
+    },
+    {
+      "lanes": [
+        "rendered-journeys"
+      ],
+      "module": "verify_modern_journeys",
+      "signature": "verify(evidence=foundation.EVIDENCE, expected_source=None, expected_seed=24, expected_country_size=1024)",
+      "call": "verify(directory, source, 24, 1024)",
+      "returns": "dict: foundation facts updated with journey facts; expected_images removed after all required captures verified.",
+      "success": "Normal return from unchanged foundation plus all journey predicates and required PNG decoding.",
+      "report": "result.json",
+      "safe_cli": "python -B tools/verify_modern_journeys.py --evidence ORIGINAL --expected-source EXECUTED --expected-seed 24 --expected-country-size 1024"
+    },
+    {
+      "lanes": [
+        "rendered-coastal-ferry"
+      ],
+      "module": "verify_modern_ferry",
+      "signature": "verify(directory, source, seed, countries=2, size=1024, regionals=1, *, require_clock_pause=False)",
+      "call": "verify(directory, source, 70, 8, 4096, 3, require_clock_pause=True)",
+      "returns": "dict: ferry_journeys/source/seed facts, with expected_images removed after verifying captures.",
+      "success": "Normal return with exact canonical coastal geometry and required real return pause.",
+      "report": "result.json",
+      "safe_cli": "python -B tools/verify_modern_ferry.py --evidence ORIGINAL --expected-source EXECUTED --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause"
+    },
+    {
+      "lanes": [
+        "city-order-3",
+        "city-order-23"
+      ],
+      "module": "verify_city_terrain_audit",
+      "signature": "verify(evidence=EVIDENCE, expected_source=None, expected_seed=None)",
+      "call": "verify(directory, source, seed) where seed is exactly the fixed lane's 3 or 23",
+      "returns": "dict: complete parsed original result",
+      "success": "Normal return after two-world/full-height/order/terrain and six original PNG checks.",
+      "report": "result.json",
+      "collection": "Never invoke main(): it unconditionally calls collect(CLIENT,args.evidence)."
+    },
+    {
+      "lanes": [
+        "city-disabled-order-control"
+      ],
+      "module": "compare_city_order_control",
+      "signatures": [
+        "read_report(path)",
+        "compare(forward, reverse, expected_source)"
+      ],
+      "call": "compare(read_report(forward_result_path), read_report(reverse_result_path), source)",
+      "returns": "dict: diagnostic_completed with city_audit_acceptance=False, equality/difference facts and full count deltas.",
+      "success": "Require status=='diagnostic_completed' and city_audit_acceptance is False. Do not require blocks equal or promote this diagnostic to city audit acceptance.",
+      "reports": [
+        "city-order-control-forward/city-order-control-evidence/result.json",
+        "city-order-control-reverse/city-order-control-evidence/result.json",
+        "city-order-control-comparison.json"
+      ],
+      "exact_original_comparison_encoding": "json.dumps(result, indent=2, sort_keys=True) + '\\n'",
+      "comparison_note": "The canonical CLI writes this sorted serialization to --output before its small stdout summary; preserve the original comparison separately from any derived replay."
+    },
+    {
+      "lanes": [
+        "modern-order-24",
+        "modern-order-29"
+      ],
+      "module": "compare_modern_generation_order",
+      "signatures": [
+        "read(evidence, source, seed, direction)",
+        "compare(forward, reverse)"
+      ],
+      "call": "result=compare(read(forward_dir,source,seed,'forward'),read(reverse_dir,source,seed,'reverse')); result['source_commit']=source; require(result['status']=='passed', original failure message)",
+      "returns": "dict: compare can return status='failed' without raising. The original CLI adds the decisive status check.",
+      "success": "Require returned status exactly passed after both source/seed/direction/creation-image reads; function return alone is insufficient.",
+      "reports": [
+        "modern-order-{seed}-forward/modern-evidence/result.json",
+        "modern-order-{seed}-reverse/modern-evidence/result.json",
+        "modern-order-{seed}-comparison.json"
+      ],
+      "exact_original_comparison_encoding": "Assign result['source_commit']=source, then json.dumps(result, indent=2) + '\\n' (no sort_keys).",
+      "comparison_note": "Canonical CLI encodes/prints the comparison before require(status=='passed'); keep failed comparison as evidence, not acceptance. Original insertion order comes from the original parsed reports."
+    }
+  ],
+  "source_blobs": [
+    {
+      "path": "tools/verify_city_terrain_audit.py",
+      "size_bytes": 38694,
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    {
+      "path": "tools/compare_city_order_control.py",
+      "size_bytes": 17165,
+      "sha256": "cb8970b23b8a6f1bef11076a80cf1b50260e37a26d5039c6c4d99f544e57a00c",
+      "git_blob": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9"
+    },
+    {
+      "path": "tools/compare_modern_generation_order.py",
+      "size_bytes": 18892,
+      "sha256": "3e9f64cb12fd9b81114f8bc643dff4452201de000bb24c3aafb4b663a9d607a5",
+      "git_blob": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "tools/verify_phase2_appearance.py",
+      "size_bytes": 24705,
+      "sha256": "e2bc1245c75c6cdd36f4f7be60414ece6f9db1f19568149d8e7d560e2d089c29",
+      "git_blob": "824b3582ca784a42cccb338f97566e90632f6764"
+    },
+    {
+      "path": "tools/verify_history_client.py",
+      "size_bytes": 5336,
+      "sha256": "f302123afa8dcafacaef6a2a24ea6c633453ef7939d2c179e4e00ec1258ab580",
+      "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0"
+    },
+    {
+      "path": "tools/verify_city_smoke.py",
+      "size_bytes": 34130,
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "size_bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "size_bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    }
+  ],
+  "workflows": {
+    "city": {
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+    },
+    "modern": {
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    "client": {
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    }
+  },
+  "artifact_layouts": {
+    "client": {
+      "name": "huntersgates-rendered-client-${github.sha}",
+      "upload": "addon/build/client-test-world/client-evidence/"
+    },
+    "city": {
+      "name": "huntersgates-rendered-cities-${github.sha}",
+      "upload": "addon/build/city-test-world/city-evidence/",
+      "native_prerequisites": [
+        "native-city-tests.xml",
+        "terrain-calibration.json"
+      ]
+    },
+    "city_orders": {
+      "name": "huntersgates-city-order-${seed}-${github.sha}",
+      "seeds": [
+        3,
+        23
+      ],
+      "upload": "addon/build/city-audit-world/city-audit-evidence/"
+    },
+    "city_disabled": {
+      "name": "huntersgates-city-disabled-order-control-${github.sha}",
+      "upload_common_base": "addon/build",
+      "paths": "The three exact report paths in its contract."
+    },
+    "journey": {
+      "name": "huntersgates-modern-journeys-${github.sha}",
+      "upload": "addon/build/modern-test-world/modern-evidence/"
+    },
+    "ferry": {
+      "name": "huntersgates-modern-coastal-ferry-${github.sha}",
+      "upload": "addon/build/modern-test-world/modern-evidence/"
+    },
+    "modern_orders": {
+      "name": "huntersgates-modern-order-${seed}-${github.sha}",
+      "seeds": [
+        24,
+        29
+      ],
+      "upload_common_base": "addon/build",
+      "paths": "Both complete modern-evidence directories plus the exact comparison JSON in its contract."
+    },
+    "layout_rule": "These are canonical upload paths/common-base layouts. Bind actual unique archive members and reject ambiguity; do not choose the first basename result.json."
+  },
+  "imports_and_assets": {
+    "setup": "Clean exact executed-source checkout; Python3.12, PYTHONDONTWRITEBYTECODE=1 or -B; tools directory on sys.path. Use every original module unchanged.",
+    "closure": "Keep full tools and repository-relative assets. Client imports compatibility/Sans/Osteoforge/family/interface/enrollment; appearance imports controls/render-budget; city/terrain/control import each other and terrain/physical/road helpers; journey/ferry/order import foundation and native timetable/AIR/pause/cost helpers.",
+    "required_assets": [
+      {
+        "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+        "git_blob": "cd7df4fbc2b4b39a62b7309a6f7aa0e497811990",
+        "reason": "Client import-time read, including indirect city/modern imports."
+      },
+      {
+        "path": "asset-library/modern-infrastructure.json",
+        "git_blob": "75c643b7df40b615f3bde767f6e37416012a708c"
+      },
+      {
+        "path": "addon/shader-test.lock.json",
+        "git_blob": "d84e38a310878e372e0ea4a1b5555ab507baf0b6",
+        "conditional": true
+      }
+    ],
+    "no_native_requirements": "No dependency JAR preparation, JDK, game, display, native collection, image resampling or synthetic receipt is needed."
+  },
+  "known_verifier_bounds": {
+    "city_report_bytes": 16000000,
+    "city_terrain_report_bytes": 24000000,
+    "journey_report_bytes": 2000000,
+    "ferry_report_bytes": 2000000,
+    "modern_order_each_report_bytes": 4000000,
+    "city_disabled_each_report_bytes": 4000000,
+    "client_report": "verify_client_smoke/appearance/history read result.json without a top-level file-length bound; inspector's separate extraction/report caps must be explicit and accommodate actual fixed metadata.",
+    "shared_capture": {
+      "bytes_min": 1000,
+      "bytes_max": 4000000,
+      "width": [
+        640,
+        4096
+      ],
+      "height": [
+        360,
+        2160
+      ],
+      "maximum_pixels": 8847360,
+      "encoding": "PNG8-bit RGB/RGBA, noninterlaced; unchanged verifier independently checks chunks, CRC, bounded decompression and sampled contrast."
+    },
+    "modern_capture_minimum": [
+      960,
+      540
+    ],
+    "historical_client_size": {
+      "zip_bytes": 113740468,
+      "members": 700,
+      "png_members": 697,
+      "receipt": "eadd5ed815f349dbb5d2c21bb37ab945e1edde51",
+      "not_new_source_qualification": true
+    },
+    "caps_rule": "Do not reuse the journey reader's512-member or16MiB member cap for all lanes: original client already exceeds512 members and valid city-terrain result permits24,000,000 bytes. The new inspector must separately bound its fixed actual inputs and export omissions."
+  },
+  "manual_original_png_candidates": {
+    "rule": "Choose only exact present original members whose report entry binds filename/hash; record selected and omitted paths/sizes/identities. A missing or oversized sample is an explicit manual-export omission, never a substitute/generated/resampled frame. All required images remain available to unchanged strict verifiers.",
+    "client": [
+      "phone_identity.png",
+      "sanctuary_vault_rejoined.png"
+    ],
+    "city": [
+      "cities_creation.png",
+      "city_rejoined.png"
+    ],
+    "journey": [
+      "passenger_flight_leg1_arrival.png",
+      "private_charter_leg1_arrival.png",
+      "reopened_property.png"
+    ],
+    "journey_scope": "reopened_property is a real terminal/property UI image, not a whole private-aircraft body screenshot. Full private aircraft receipts and required body PNGs remain checked by the unchanged verifier.",
+    "ferry": [
+      "coastal_ferry_leg1_arrival.png",
+      "return_ferry_leg1_arrival.png"
+    ],
+    "city_orders": [
+      "forward_creation.png",
+      "reverse_creation.png",
+      "forward_regional_1.png",
+      "reverse_regional_1.png"
+    ],
+    "modern_orders": [
+      "modern-order-{seed}-forward/modern-evidence/creation.png",
+      "modern-order-{seed}-reverse/modern-evidence/creation.png"
+    ],
+    "city_disabled": [],
+    "city_disabled_reason": "Original workflow retains two JSON reports and comparison only; its comparator does not claim rendered PNG evidence.",
+    "staff_optional": {
+      "source_git_blob": "97dcd7033cb3a204ab54d03a7cf81399a55648a1",
+      "source_bytes": 9674,
+      "source_sha256": "2c77e28161dc427a0e022b68320bcb4f50e48da228ffe9c5c54920754ee9ead5",
+      "call": "verify_wukong_staff_client.verify(evidence=original_client_evidence, expected=source)",
+      "returns": "dict with source_commit,stances,original_combos,screenshots,native_focus_earned,scope",
+      "import": "verify_native_gui_text._decode_png",
+      "candidates": [
+        "staff_idle.png",
+        "staff_dodge.png",
+        "staff_heavy_scaled.png"
+      ],
+      "report_cap_bytes": 1000000,
+      "scope": "Source re-read and original selectors confirmed by native owner. Staff artifact/root ownership and full source/provider checks remain with native/CI; this is only a proposed manual sample.",
+      "required_capture_count": 29,
+      "required_capture_scope": "All four base views, four stances, and21 original combo frames; the proposed three manual images do not substitute for these required originals."
+    }
+  },
+  "failure_semantics": [
+    "Preserve original run/job/runtime marker/report/hosted strict/independent replay statuses separately. A Gradle exit or a parsed partial report is not acceptance.",
+    "Each unchanged verifier may fail immediately on unsuccessful/source-mismatched result before image or deeper predicates. Record the actual exception and exact scope reached; do not claim downstream images or all predicates were verified.",
+    "Missing required reports/images or incomplete forward/reverse inputs remain failures/incomplete evidence; never fill, collect, rewrite or skip them into a success.",
+    "New derived comparison output must not overwrite original comparison bytes. If checking byte equality use the original CLI's exact serialization recorded above.",
+    "Portable PNG selections are manual review candidates only, not proof that all screenshots or abilities were human tested. Omitted PNGs do not become visually accepted.",
+    "Future actual metadata remains null/ready=false; no artifact, original job log, local executable, workflow, source, index, commit or ref was changed."
+  ],
+  "supersedes_unshared_draft": {
+    "git_blob": "2d5ca8490531657d819117ca7342fa0da37df739",
+    "reason": "Corrects the appearance return type after reading its exact function end: return phase, not None. No source code changed."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "kind": "native_adapter_source_review_draft_findings",
+  "worker": {
+    "size_bytes": 17058,
+    "sha256": "eb39e371be2a51812e7181305378d57f4fb9a21cb7e0073291ca087d04ab5c39",
+    "git_blob": "5acfc683f8a3b23a140f3f503427b5f3c179c216"
+  },
+  "interface": {
+    "size_bytes": 32312,
+    "sha256": "88599eec4fdb898f938a248465c0723616fad1f16591c7ce11917d40146bd691",
+    "git_blob": "b92c1e867c1f3ca6945d6329c0cafa903269857b"
+  },
+  "contract": "73532bc66a70f4fbd5cfe078176443f3be0f5970",
+  "checks": [
+    {
+      "path": "tools/verify_god_acquisition.py",
+      "expected": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "draft": "405dbc355ed605e84317968eeff733f3a09c7e4b",
+      "matches": true
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "expected": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "draft": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+      "matches": true
+    },
+    {
+      "path": "tools/verify_phase6_workshop_preflight.py",
+      "expected": "fa833cdff410db72f37397105ffa53f116e2cdb9",
+      "draft": "fa833cdff410db72f37397105ffa53f116e2cdb9",
+      "matches": true
+    },
+    {
+      "path": "tools/verify_phase6_workshop_windows.py",
+      "expected": "ff071835fe65d190c18e6490257e317d37f07ed7",
+      "draft": "ff071835fe65d190c18e6490257e317d37f07ed7",
+      "matches": true
+    },
+    {
+      "path": "tools/verify_workshop_restart.py",
+      "expected": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+      "draft": "5580aff33a5d73cbf289020b4b8f8822c59c5d07",
+      "matches": true
+    },
+    {
+      "path": "tools/verify_wukong_staff_client.py",
+      "expected": "97dcd7033cb3a204ab54d03a7cf81399a55648a1",
+      "draft": "97dcd7033cb3a204ab54d03a7cf81399a55648a1",
+      "matches": true
+    },
+    {
+      "path": "tools/verify_native_gui_text.py",
+      "expected": "3e85d86a8438e99fbe24b75762243267533d0aa6",
+      "draft": "3e85d86a8438e99fbe24b75762243267533d0aa6",
+      "matches": true
+    },
+    {
+      "acquisition": "god",
+      "map_equal": true,
+      "artifact_prefix_equal": true,
+      "basename_equal": true
+    },
+    {
+      "acquisition": "npc",
+      "map_equal": true,
+      "artifact_prefix_equal": true,
+      "basename_equal": true
+    }
+  ],
+  "reviewed_native_lanes": [
+    "core",
+    "staff",
+    "native-modern",
+    "preflight-linux",
+    "preflight-windows",
+    "restart-linux",
+    "restart-windows"
+  ],
+  "concrete_findings": [
+    {
+      "id": "xml_status",
+      "state": "author_accepted_pending_exact_revision",
+      "source": "xml_facts",
+      "finding": "The original draft marks only skipped/disabled statuses bad, so fail/failed/error/unknown without nodes/counters could escape. Require missing-default-run membership in {'run','pass','passed'}."
+    },
+    {
+      "id": "xml_declarations",
+      "state": "author_accepted_pending_exact_revision",
+      "source": "xml_facts",
+      "finding": "Reject original DOCTYPE/ENTITY before ElementTree parsing, consistent with existing acquisition/restart receipt parsers."
+    },
+    {
+      "id": "xml_failure_facts",
+      "state": "requested_reporting_retention",
+      "source": "xml_group",
+      "finding": "Preserve computed bounded records/bad examples/suite-counter facts before assertion rejection rather than retaining only a generic exception."
+    }
+  ],
+  "schema_facts": {
+    "native_modern_source_json": {
+      "source_commit": "string GITHUB_SHA",
+      "scope": "string",
+      "tree_field": false,
+      "clean_field": false
+    },
+    "acquisition_hosted": {
+      "source_commit": "string exact Git SHA",
+      "committed_source_clean": "Boolean true",
+      "workspace_bytes_verified": "Boolean true"
+    },
+    "acquisition_replay_workspace_bytes_verified": false
+  },
+  "limits": [
+    "No Python/parser/native execution; static exact-source review only.",
+    "Shared custody/export/checkout implementation is not present in this draft and is outside this peer.",
+    "10,000 source-entry bound is an additional inspection cap, not the canonical acquisition 20,000-source limit.",
+    "Historical XML inventory is confirmed against preserved summary; future source inventory remains an unfilled review input.",
+    "No original artifacts/logs downloaded and no sources/refs modified."
+  ],
+  "verdict": "changes_required_for_xml_status_and_declaration_handling; native reconstruction and replay semantics otherwise clear"
+}

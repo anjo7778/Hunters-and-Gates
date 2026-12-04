@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "kind": "derived_exact_9e_metro_original_guard_mapping",
+  "original_report": {
+    "git_blob": "4c9239e6e81711e31002952c567da549c1bcbe37",
+    "bytes": 992870,
+    "sha256": "23fd42b03602ed03388da7c1d94df1a6157f3cb7787a3309056ad466d7b7e47c"
+  },
+  "source_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "guard_source": {
+    "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+  },
+  "source_lines_58_to_62": [
+    "            if(!state.available(route)||cycle<trip.departureCycle()||platform==null||!InfrastructureServer.isReady(player.serverLevel(),stop.id())",
+    "                    ||player.distanceToSqr(Vec3.atCenterOf(stop.boarding()))>64*64||vehicle.vehicleExtraData.getThisPlatformId()!=platform.getId()",
+    "                    ||vehicle.vehicleExtraData.getDoorMultiplier()<=0||destination==null||vehicle.vehicleExtraData.getNextPlatformId()!=destination.getId()",
+    "                    ||vehicle.vehicleExtraData.getThisRouteId()!=MtrNativeAdapter.stableId(\"route/\"+link)&&vehicle.vehicleExtraData.getNextRouteId()!=MtrNativeAdapter.stableId(\"route/\"+link))",
+    "                return reject(player,vehicleId,\"Wait at your departure platform for the booked service's open doors.\");"
+  ],
+  "context": {
+    "id": 3,
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "session": 1,
+    "actual_client_object_identity": "469291970",
+    "first_actual_server_object_identity": "1472734502",
+    "ticket": "362c591a-8337-42cd-8adf-6626829cb832",
+    "journey": "metro_transfer",
+    "leg": 1,
+    "selected_vehicle": "-3646008228679366943",
+    "selected_car": 0,
+    "selected_model": "light_rail_3r_rht"
+  },
+  "protocol_scope": {
+    "snapshot_is_terminal": false,
+    "snapshot_captured_nanos": "4141508080060",
+    "snapshot_scope": "Retained observer buffers at snapshot_captured_nanos; reused by step reports until the next existing 15-second memory/report point. Row times remain their original observations. This is not a new native/world query or a terminal closure.",
+    "events_total": 74,
+    "events_dropped": 0,
+    "contexts_dropped": 0,
+    "observer_errors": 0,
+    "already_zero_native_calls_omitted": 704
+  },
+  "original_guard_return": {
+    "sequence": 62,
+    "observation_nanos": "2180603983908",
+    "thread": "Server thread",
+    "context": 3,
+    "session": 1,
+    "context_is_current_session": true,
+    "call": 26,
+    "kind": "allow_packet_return",
+    "facts": {
+      "returned_normally": true,
+      "original_boolean_result": false,
+      "evaluated_operands": {
+        "route_available": true,
+        "door_multiplier": -1,
+        "destination_platform_present": true,
+        "origin_platform_present": true,
+        "required_origin_platform": "-4426940969739704766",
+        "distance_squared": 26.07749509042263,
+        "origin_ready": true,
+        "departure_cycle": "1374",
+        "server_cycle": "1625",
+        "this_platform": "-4426940969739704766",
+        "destination_stop_present": true,
+        "origin_stop_present": true
+      },
+      "operand_order": [
+        "server_cycle",
+        "origin_stop_present",
+        "origin_platform_present",
+        "destination_stop_present",
+        "destination_platform_present",
+        "route_available",
+        "departure_cycle",
+        "origin_ready",
+        "distance_squared",
+        "this_platform",
+        "required_origin_platform",
+        "door_multiplier"
+      ],
+      "operand_capture_available": true,
+      "operand_omissions": 0,
+      "operand_scope": "Original call returns in original order only. Absent operands were not captured; short-circuited operands remain unknown. No reconstructed re-evaluation."
+    }
+  },
+  "source_predicate_mapping": [
+    {
+      "predicate": "!state.available(route)",
+      "captured": true,
+      "rejection_term": false
+    },
+    {
+      "predicate": "cycle < trip.departureCycle()",
+      "captured_values": [
+        1625,
+        1374
+      ],
+      "rejection_term": false
+    },
+    {
+      "predicate": "platform == null",
+      "captured_origin_platform_present": true,
+      "rejection_term": false
+    },
+    {
+      "predicate": "!InfrastructureServer.isReady(...)",
+      "captured_origin_ready": true,
+      "rejection_term": false
+    },
+    {
+      "predicate": "player.distanceToSqr(...) > 64*64",
+      "captured_distance_squared": 26.07749509042263,
+      "bound_squared": 4096,
+      "rejection_term": false
+    },
+    {
+      "predicate": "vehicle.getThisPlatformId() != platform.getId()",
+      "captured_values": [
+        "-4426940969739704766",
+        "-4426940969739704766"
+      ],
+      "rejection_term": false
+    },
+    {
+      "predicate": "vehicle.getDoorMultiplier() <= 0",
+      "captured_door_multiplier": -1,
+      "rejection_term": true,
+      "first_true_rejection_term": true
+    },
+    {
+      "predicate": "following destination/next-platform/route-ID terms",
+      "state": "short_circuited_after_door_term; not re-evaluated or inferred"
+    }
+  ],
+  "original_timing_nanoseconds": {
+    "selected_to_timer_armed": "3188519169",
+    "timer_armed_to_send_begin": "1023143094",
+    "send_begin_to_allow_packet_begin": "5493231",
+    "selected_to_allow_packet_begin": "4217155494"
+  },
+  "scope": [
+    "These are captured original branch operands and original nanosecond differences, not a new authority re-evaluation or hypothetical successful boarding.",
+    "The periodic snapshot is nonterminal; each event retains its original observation time. No event/context drops or observer errors were reported, but704 already-zero native calls were omitted by the documented observer.",
+    "The retained guard first rejects at closed doors. Later next-platform/route-ID terms remain unknown because the original OR expression short-circuited.",
+    "This finding does not establish the cause of prior0f,29ce or6a runs, and it grants no source/native qualification."
+  ],
+  "native_acceptance_granted": false
+}

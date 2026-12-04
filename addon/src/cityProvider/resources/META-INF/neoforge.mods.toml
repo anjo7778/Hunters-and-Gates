@@ -18,3 +18,10 @@ type="required"
 versionRange="[7.3.1]"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.huntersgates_city_provider]]
+modId="tellus"
+type="optional"
+versionRange="[0.8.4]"
+ordering="AFTER"
+side="BOTH"

@@ -70,6 +70,11 @@ public final class CountryServer {
             var draft = NewWorldCountryHandoff.consume(root, owner.getId());
             if (fresh && draft.isPresent()) initial = draft.get();
         }
+        if(fresh){
+            var origin=com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(server.overworld())
+                    .flatMap(provider->provider.countryOrigin(server.overworld()));
+            if(origin.isPresent())initial=initial.atOrigin(origin.orElseThrow().x(),origin.orElseThrow().z());
+        }
         var storage = server.overworld().getDataStorage();
         var factory = new SavedData.Factory<CountrySavedData>(
                 () -> new CountrySavedData(new CountryState(server.overworld().getSeed(), CountryConfig.defaults())), CountrySavedData::load, null);

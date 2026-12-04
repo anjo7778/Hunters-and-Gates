@@ -14,6 +14,11 @@ public interface CityGenerationProvider {
     boolean supports(ServerLevel level);
     /** Called on the server thread at world admission; includes resolved settings, not just a preset name. */
     String configurationHash(ServerLevel level);
+    /** Geographic generators may anchor new political geography at their actual native projected spawn. */
+    default Optional<Origin> countryOrigin(ServerLevel level){return Optional.empty();}
+    record Origin(int x,int z){
+        public Origin {if(Math.abs((long)x)>2_000_000||Math.abs((long)z)>2_000_000)throw new IllegalArgumentException("Terrain origin exceeds supported country coordinates");}
+    }
     /** Nonblocking: empty means unplanned OR absent; never evidence that land is free for construction. */
     Optional<Lot> peekLot(ServerLevel level, ChunkPos chunk);
     /** Plans native metadata off thread. The result does not prove generated blocks, access or occupancy. */

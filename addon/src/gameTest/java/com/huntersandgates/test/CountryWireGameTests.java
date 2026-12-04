@@ -34,7 +34,7 @@ public final class CountryWireGameTests {
                     Long.MAX_VALUE, 42, rankings));
             for (int other = id + 1; other < 32; other++) relations.add(new RelationView(id, other, Relation.COOPERATIVE));
         }
-        var snapshot = new Snapshot(29, true, false, new CountryConfig(32, 65536, 8), countries, relations,
+        var snapshot = new Snapshot(29, true, false, new CountryConfig(32, 65536, 8, 468000, -148000), countries, relations,
                 new CitizenView(31, 2, 8, -1), -1, 128, "Planned city sites; native public registered ranks only.");
         var expected = new CountryNetwork.Reply(91, "loaded", "Countries loaded.", snapshot);
         var buffer = buffer(helper);
@@ -43,7 +43,7 @@ public final class CountryWireGameTests {
             helper.assertTrue(buffer.writerIndex() < 1_048_576,
                     "The maximum country/city/ranking/relation snapshot fits one native clientbound payload");
             helper.assertTrue(expected.equals(CountryNetwork.Reply.CODEC.decode(buffer)) && buffer.readableBytes() == 0,
-                    "All public fields and the valid initial -1 checkpoints round-trip without private NPC state");
+                    "All public fields, translated terrain origin and valid initial -1 checkpoints round-trip without private NPC state");
         } finally { buffer.release(); }
         var unhealthy = new Snapshot(0, false, false, CountryConfig.defaults(), List.of(), List.of(), null, -1, 0, "Preserved read-only.");
         var unavailable = buffer(helper);
@@ -74,7 +74,8 @@ public final class CountryWireGameTests {
         var count = buffer(helper);
         try {
             count.writeVarLong(0); count.writeBoolean(true); count.writeBoolean(false);
-            count.writeVarInt(8); count.writeVarInt(4096); count.writeVarInt(3); count.writeVarInt(33);
+            count.writeVarInt(8); count.writeVarInt(4096); count.writeVarInt(3);
+            count.writeVarInt(468000); count.writeVarInt(-148000); count.writeVarInt(33);
             expectFailure(helper, () -> CountryNetwork.readSnapshot(count), "Excess country counts fail before record allocation");
         } finally { count.release(); }
         var enumBuffer = buffer(helper);

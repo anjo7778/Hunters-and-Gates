@@ -3,6 +3,7 @@ package com.huntersandgates.cityprovider;
 import com.huntersandgates.worldgen.provider.CityGenerationProvider;
 import com.huntersandgates.worldgen.provider.CityGenerationProviders;
 import com.mojang.serialization.JsonOps;
+import com.google.gson.JsonObject;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.HexFormat;
@@ -29,10 +30,39 @@ public final class CityWorldProvider implements CityGenerationProvider {
         if(!supports(level))throw new IllegalArgumentException("Not a CityWorld level");
         var generator=(CityWorldChunkGenerator)level.getChunkSource().getGenerator();
         var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
-        String encoded=ChunkGenerator.CODEC.encodeStart(ops,generator).getOrThrow().toString();
+        var encodedTree=ChunkGenerator.CODEC.encodeStart(ops,generator).getOrThrow().getAsJsonObject();
+        String encoded=encodedTree.toString();
+        if(earthSettings(encodedTree).isPresent())encoded+="\nTellus projection="+TellusOrigin.projectionMode();
         String resolved=CityWorldSettingsData.CODEC.encodeStart(JsonOps.INSTANCE,generator.resolvedSettings()).getOrThrow().toString();
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest((encoded+"\n"+resolved).getBytes(StandardCharsets.UTF_8)));}
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
+    }
+    @Override public Optional<Origin> countryOrigin(ServerLevel level){
+        if(!supports(level))return Optional.empty();
+        var ops=level.registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        var encoded=ChunkGenerator.CODEC.encodeStart(ops,level.getChunkSource().getGenerator()).getOrThrow().getAsJsonObject();
+        return earthSettings(encoded).map(TellusOrigin::project);
+    }
+    private static Optional<JsonObject> earthSettings(JsonObject generator){
+        if(!generator.has("terrain_delegate"))return Optional.empty();
+        var delegate=generator.getAsJsonObject("terrain_delegate");
+        if(!delegate.has("type")||!delegate.get("type").getAsString().equals("tellus:earth"))return Optional.empty();
+        if(!generator.get("type").getAsString().equals("cityworld:hg_terrain"))
+            throw new IllegalArgumentException("Tellus city terrain requires the reviewed explicit terrain codec; no vanilla fallback is accepted");
+        return Optional.of(delegate.getAsJsonObject("settings"));
+    }
+    /** Optional native types load only for an actual decoded Tellus terrain delegate. */
+    private static final class TellusOrigin {
+        private static String projectionMode(){return com.yucareux.tellus.worldgen.EarthProjection.projectionModeId();}
+        private static Origin project(JsonObject settings){
+            double scale=settings.get("world_scale").getAsDouble(),lat=settings.get("spawn_latitude").getAsDouble(),lon=settings.get("spawn_longitude").getAsDouble();
+            if(!Double.isFinite(scale)||scale<=0||!Double.isFinite(lat)||!Double.isFinite(lon))
+                throw new IllegalArgumentException("Invalid native Tellus geographic origin");
+            // Identical public projection and floor operation used by the original native constructor.
+            int x=net.minecraft.util.Mth.floor(lon*com.yucareux.tellus.worldgen.EarthProjection.blocksPerDegree(scale));
+            int z=net.minecraft.util.Mth.floor(com.yucareux.tellus.worldgen.EarthProjection.latToBlockZ(lat,scale));
+            return new Origin(x,z);
+        }
     }
     @Override public Optional<Lot> peekLot(ServerLevel level,ChunkPos chunk){
         if(!supports(level))return Optional.empty();

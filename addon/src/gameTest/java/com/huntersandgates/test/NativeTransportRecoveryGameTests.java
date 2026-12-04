@@ -44,12 +44,13 @@ public final class NativeTransportRecoveryGameTests {
     @GameTest(template = "empty", timeoutTicks = 2200, batch = "huntersgates_native_transport_recovery")
     public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {
         var fixture = new Fixture(helper); boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};
+        long readinessStarted = System.nanoTime();
         helper.onEachTick(() -> {
             if (finished[0]) return;
             try {
                 if (!published[0]) {
                     if (!fixture.entityChunksReady()) {
-                        if (++readyTicks[0] >= 180) helper.fail("Native recovery fixture entity chunks did not become ready");
+                        if (++readyTicks[0] >= 180) helper.fail("Native recovery fixture entity chunks did not become ready: " + NativeFixtureReadiness.describe(fixture.level, fixture.chunks, fixture.garage.groundY() + 1, readinessStarted));
                         return;
                     }
                     fixture.publish(helper); published[0] = true;

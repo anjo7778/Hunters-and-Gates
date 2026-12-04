@@ -182,6 +182,7 @@ public final class NativeSocietyWorldEventGameTests {
             chunks.add(ChunkPos.asLong(x, z)); level.setChunkForced(x, z, true); level.getChunk(x, z);
         }
         UUID[] id = {null}; int[] ticks = {0}, stage = {0}; boolean[] done = {false};
+        long readinessStarted = System.nanoTime();
         Runnable close = () -> {
             if (done[0]) return; done[0] = true;
             if (id[0] != null) {
@@ -197,7 +198,7 @@ public final class NativeSocietyWorldEventGameTests {
         helper.onEachTick(() -> {
             if (done[0]) return;
             try {
-                if (++ticks[0] > 750) helper.fail("Native hidden combat annex did not finish; stage=" + stage[0]);
+                if (++ticks[0] > 750) helper.fail("Native hidden combat annex did not finish; stage=" + stage[0] + "/instance=" + id[0] + "/player_ticks=" + hunter.player.tickCount + "/" + NativeFixtureReadiness.describe(level, chunks, origin.getY(), readinessStarted));
                 if (chunks.stream().anyMatch(key -> !level.areEntitiesLoaded(key)) || !level.isPositionEntityTicking(origin)) return;
                 if (id[0] == null) {
                     helper.assertTrue(DungeonDataManager.snapshot().dungeon(HiddenDungeonService.DUNGEON).isPresent(),

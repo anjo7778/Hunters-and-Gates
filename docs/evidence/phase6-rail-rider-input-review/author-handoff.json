@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "parent": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "branch": "diagnostic/phase6-rail-rider-input-20261204",
+  "scope": "One client fixture replacement; one exact original journey-job wrapper; additive original failed-run evidence and static source reviews. Root alone owns refs/launch.",
+  "files": [
+    {
+      "path": ".github/workflows/phase6-rail-rider-input.yml",
+      "size_bytes": 2188,
+      "sha256": "2b4286681cf9d744c6100c1a70ff0f4317609235d8bd3c6b874942f84a5b5dc9",
+      "git_blob": "84c68d9121988abd4b7817f5796ffc8260d87304",
+      "uploaded": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 111735,
+      "sha256": "f8cecd965da685e6c8ad6bbc8c2ccae7f37f89324e2722d98cae8ddb0d30122e",
+      "git_blob": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/README.md",
+      "size_bytes": 1412,
+      "sha256": "62c365a74bfb385cf94a9d2a5a3296512b2fea3cb0967f995ab08ff469971a66",
+      "git_blob": "cd1adb4e62547b8c4e607114de714dea18c47a61",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/archive-member-manifest.json",
+      "size_bytes": 11290,
+      "sha256": "fad8fcab30255ccf807c3fb141c1a057593b113d3c5245e033c23886caad9c1d",
+      "git_blob": "3b05248c5a2a6d9dc1e2887b59789f2ef66a3416",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/diagnostic-latest.log.txt.gz",
+      "size_bytes": 23732,
+      "sha256": "5fb205def735c97e323be5478f5826201a121fe1d677f963b5677b30004b14fb",
+      "git_blob": "da3dd499c5a9f7b31fe19d9db25cc5e4104d39b7",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/diagnostic-watchdog-modern-smoke.txt",
+      "size_bytes": 22207,
+      "sha256": "486ee9f28583c3d314ed64fa09684b5b654f4613a26fb5e2a80664927d958c52",
+      "git_blob": "6a13579f3ac1828c370e4c4a53daaafe15add6df",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/failure-receipt.json",
+      "size_bytes": 3817,
+      "sha256": "30ca69135121db88bc9eca2a5d506370b930f36685b6433e8906d0cf4a49ccce",
+      "git_blob": "88b1631c08b1408912e41100a2f14a20b67d226e",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/hosted-job.original.log.txt.gz",
+      "size_bytes": 445479,
+      "sha256": "2a68734237a5149ce48988c6a6a82a95a960431e44952c3130ac1a65cd602b17",
+      "git_blob": "ffe3103bb825853917f10f96fe71741464b11e40",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/independent-strict-replay.json",
+      "size_bytes": 592,
+      "sha256": "27fd366b9afe49c956f1b3234b5c6abae1384d9c049f9f0e810b94c3153a7bdf",
+      "git_blob": "0395955a5da7f6f78d817b160fac3adabb1d84c1",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/metro-postselection-original-rows.json",
+      "size_bytes": 16527,
+      "sha256": "ba9ddf62c8837e6abd02691589bf450def771e874e4c05a57010e9924570a25e",
+      "git_blob": "bfd31021196c8bd27ab89d4deeb2e6d380a3c699",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-fa2d0394/result.json.gz",
+      "size_bytes": 75305,
+      "sha256": "a4e44dbd67dae5ae1df013942ae8ab87448bc4a5b072ec54405ffb5c266572b3",
+      "git_blob": "c3b6d37165c7cb6d151b826b420c6cdb15d15faa",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/README.md",
+      "size_bytes": 2436,
+      "sha256": "e152e682b6d20076d7348bc23fbe91ec37f784bfc02b59de7b59d87363282bff",
+      "git_blob": "007f484110f10e482ed5f9abe10e363413201914",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/candidate.patch",
+      "size_bytes": 8605,
+      "sha256": "5562fc661beb6c42aa58fb2fb8aca7d6a9eca1ad69367582c620cccfdcc2929a",
+      "git_blob": "ccc746c80dd12551768f9017ced95ae3f82be591",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/native-input-analysis.json",
+      "size_bytes": 7148,
+      "sha256": "37138ca8bb58907ea91463ba05b1645dc903ed37d106f312c4fc11d0f0e6a2d9",
+      "git_blob": "d7c0fc6c7e3fd0926b845b0e99cddec5a6a2b912",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/pinned-native-method-selections.txt",
+      "size_bytes": 78678,
+      "sha256": "3ea22c47272bff387ef27ea130fdd0a47d117c44f2116d5557bea51547e8aa13",
+      "git_blob": "72eca32ed5186849b8ea2358d913f2ba69fe76c6",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/pinned-native-source-binding.json",
+      "size_bytes": 6215,
+      "sha256": "6611fd009b27671244f9e97df400517ac8b8d181e9283efb4f486b1ebe337132",
+      "git_blob": "e73fa81d85f796dd9daa8ee3c18e26861cfd2a0d",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/selected-method-reader.py",
+      "size_bytes": 2869,
+      "sha256": "0905a7b1ba7bcd96b5fbf8e5ba8ad73628ad9997de2a961f90530d025bade1c1",
+      "git_blob": "7bf73ef34e903370235feb2f710999a82d184b28",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/source-manifest.json",
+      "size_bytes": 1913,
+      "sha256": "684e475aef81138e2b89377b8fe804f991c3223d59f206aa1143ba4940718a17",
+      "git_blob": "e3bafd942eaecb30a7c9047c37da7588faf689ef",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/source-review.json",
+      "size_bytes": 2874,
+      "sha256": "d1136936912587b38f7ce43b784fa3b36e19dc48d77813a9f2e8a1f6303503a6",
+      "git_blob": "bc5f509eec6d294a4047f2e6e27eee920ba4427d",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/wrapper-independent-review.json",
+      "size_bytes": 1441,
+      "sha256": "9c1b54a3db9f37e126f040fc6efc931aaa5559a776b6f898532d6d489c95c4a1",
+      "git_blob": "4b02aa0a3cb3e02608274160d7003a1aa13c7e2a",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/wrapper-review.json",
+      "size_bytes": 1625,
+      "sha256": "d03cdd13d211187e85afd982223249307240f06a5bf4a6cab01a6ea535e9caec",
+      "git_blob": "17558855a0add777d4d63d7880e32fcc11988097",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-rail-rider-input-review/bundle-manifest.json",
+      "size_bytes": 6108,
+      "sha256": "aa65f4c1fa0bace32df9111d442f4740ad2a2408da3f90c8697c0c22bfab8904",
+      "git_blob": "a7c4e9dbc30adac118006139b103dd73e4eea916",
+      "uploaded": true
+    }
+  ],
+  "tree_elements": {
+    "size_bytes": 4096,
+    "sha256": "891ecefe1c5ed6afb24931bf47650515b5d91f9b455d1e592495526756a74b64",
+    "git_blob": "c954ce20eb739527bdec9668045beeda3da986ce"
+  },
+  "local_root": "/dev/shm/phase6-rail-ack-candidate/handoff",
+  "reviewed_source": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9",
+  "reviewed_patch": "ccc746c80dd12551768f9017ced95ae3f82be591",
+  "independent_source_review": "bc5f509eec6d294a4047f2e6e27eee920ba4427d",
+  "independent_wrapper_review": "4b02aa0a3cb3e02608274160d7003a1aa13c7e2a",
+  "native_acceptance": "PENDING; original fa2 full gate remains FAILED",
+  "refs_mutated": false
+}

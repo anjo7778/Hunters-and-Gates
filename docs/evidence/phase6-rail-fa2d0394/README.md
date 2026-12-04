@@ -1,0 +1,7 @@
+# Preserved original fa2 rail failure
+
+The exact isolated sourcefa2d0394 ran the complete original journey and FAILED its native-schedule deadline while waiting for authoritative boarding of metro_transfer leg1. The native runtime step failed and the hosted strict step was skipped. An independent unchanged strict verifier against the complete untouched original archive also rejected the failed result.
+
+This compact bundle preserves the original report, latest diagnostic log and full hosted job log as verified lossless gzip; the original watchdog is unchanged text. The archive member manifest binds all39 original members, including36 PNGs retained only in the complete original Actions ZIP. The derived selected-row file and failure receipt retain explicit source/provenance and observation limits. Two actual paid international train legs are partial observations, not acceptance of the full journey, metro, air, charter, private custody or reopen.
+
+The original native-schedule deadline fired at4404853ms, before the4500000ms global budget. The selected native body remained unacknowledged by all1082 retained authoritative riding reads. Client-following positions alone do not prove server admission, and no private timer or packet send/receipt was recorded. The proposed ordinary-input correction and its unqualified static review are separate in the sibling phase6-rail-rider-input-review directory.

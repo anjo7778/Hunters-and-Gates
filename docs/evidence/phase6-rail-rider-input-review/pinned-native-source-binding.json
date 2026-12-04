@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "scope": "Read-only pure-Python disassembly of the exact hash-pinned native JAR; no JVM or native execution. Each section is copied verbatim from the retained parser output. Class identities are computed identities; this manifest does not imply each class was separately uploaded.",
+  "native_pin": {
+    "path": "addon/dependencies.lock.json",
+    "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b",
+    "jar": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "class_identities": {
+    "VehicleRidingMovement": {
+      "bytes": 19746,
+      "sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73",
+      "git_blob": "b56c8eb4e85f62695e2d5189dea0bfb1787c338f"
+    },
+    "PacketUpdateVehicleRidingEntities": {
+      "bytes": 4005,
+      "sha256": "3aad808b0086a57c88e25d309cbaf29f836cd7130f0a466c5ac3cfc7b864fe23",
+      "git_blob": "97d66fb336b8a0a568308bec255d6ff88b15e457"
+    },
+    "UpdateVehicleRidingEntities": {
+      "bytes": 1922,
+      "sha256": "6227eabd48de9c9dec21f5bcf44596d3a234b81b8f86b6f1d9032f67a0c4df49",
+      "git_blob": "06a4389ef104432997b29f471cbaf1481802ea98"
+    },
+    "Simulator": {
+      "bytes": 28207,
+      "sha256": "a3127b0d381fcf059915914f6e77091e7cfbb13d4a57584492c92de82ee3464b",
+      "git_blob": "b2b6e2a8781f579f0966e1bf572643dd469cbfeb"
+    },
+    "Siding": {
+      "bytes": 53518,
+      "sha256": "0443a9917834201348583f5d8a25af1b6bb50d524d8d51d733c5bdb9c23c239f",
+      "git_blob": "9e239e384e6c9357ecd6805a21e5eb5bc12a62b3"
+    },
+    "Vehicle": {
+      "bytes": 33172,
+      "sha256": "73dfa3e7b6c12902d67c64def64187a27881cf941b6da4508a0e497f974254ea",
+      "git_blob": "75a40edf1d8919bbeb8ba90416f2f387036661a8"
+    },
+    "PacketRequestResponseBase": {
+      "bytes": 5940,
+      "sha256": "610f4c5dcd2c8fd55328b105a90eabae18712beacd1fbe3fd020f80d67b43838",
+      "git_blob": "9801a97dfcedaefb39cc75cb2d89ca330b025b7d"
+    },
+    "MTR": {
+      "bytes": 34603,
+      "sha256": "1b78405d7c6a3df1d2bdba78f8899d2716410bd3761534323685a25de31d49bd",
+      "git_blob": "4695e6f2361b47f23fc525d55c0daea234a44097"
+    },
+    "RenderVehicles": {
+      "bytes": 50297,
+      "sha256": "d3a1a94517c66d8c917247a4b0f439e1d59127431e333292c7ef2c221bcd50f5",
+      "git_blob": "a30fe6f3e90b969c0eddfc5bbe7c9e3dcf285ec5"
+    },
+    "RenderVehicleHelper": {
+      "bytes": 10417,
+      "sha256": "eb3988785ece4fe375ff75e2e9f510329d20cb08f929eec8c06d75693fa8b76b",
+      "git_blob": "6faf877a3d79086f2bd00abc9ddeae7e4c641ce2"
+    },
+    "VehicleResourceCache": {
+      "bytes": 4607,
+      "sha256": "59ed244baac1c4b1f8061286b3c3a4cc9a7952a9968fcb2365201456c6251ca2",
+      "git_blob": "23b2a78b08d304a0e5e67af522d988c7cb02dd64"
+    }
+  },
+  "fragment_identities": {
+    "VehicleRidingMovement.selected-bytecode.txt": {
+      "size_bytes": 18522,
+      "sha256": "c2495ce0f20a35f67f0d35df806d2dacab49b54e91be8c38f3168ee8828cc547",
+      "git_blob": "f27787e743a3f8b5e3ca7754f7497e3688482001"
+    },
+    "VehicleRidingMovement.movePlayer-bytecode.txt": {
+      "size_bytes": 29743,
+      "sha256": "1e525adf4bbdfe1482f8ad8bc45f4258bb26d0393450b3a0a0a344d70d36fd45",
+      "git_blob": "31bc8d7d40c6b1c72754577de29ddefd1dd4033c"
+    },
+    "VehicleRidingMovement.canMountOn-bytecode.txt": {
+      "size_bytes": 1029,
+      "sha256": "c2ffa3742808ca7a4fa18ecba1191074b400c1e2383c21f6ae4918339131e6cc",
+      "git_blob": "f269cfebba30aa3f5a72f79dfb484b2e722b93e3"
+    },
+    "PacketUpdateVehicleRidingEntities.selected-bytecode.txt": {
+      "size_bytes": 3552,
+      "sha256": "5596eba0386050fa3c71f04971ce977acf7546e708dc73d8da469fffd54bcfbe",
+      "git_blob": "8f206ac3c839a1d18140741eceba74d1442c624b"
+    },
+    "UpdateVehicleRidingEntities.selected-bytecode.txt": {
+      "size_bytes": 1536,
+      "sha256": "af8a78118c1e858093e73842d378efc5f0729db27fb5c48b19e6ca63ee18244d",
+      "git_blob": "f4c6c9d29242ae8d06e90d3a117cd8982248a6ea"
+    },
+    "Vehicle.selected-bytecode.txt": {
+      "size_bytes": 21906,
+      "sha256": "7866810fcd68a2e42424d92f5a32c45305eeb64e7192d786a5df1f09ffd54bd3",
+      "git_blob": "013c3e56ed1755b81e975c9454c1ff5215d39652"
+    },
+    "Simulator.selected-bytecode.txt": {
+      "size_bytes": 1995,
+      "sha256": "402988f48dc8ee3108ff467e72967c1cde2568da91d4cc9f87086c17734216d4",
+      "git_blob": "b1985d3669d814ebbb34163723b3281db2843a49"
+    }
+  },
+  "public_api": {
+    "VehicleRidingMovement": [
+      {
+        "kind": "method",
+        "name": "getRidingVehicleCarNumberAndOffset",
+        "descriptor": "(J)Lorg/mtr/libraries/it/unimi/dsi/fastutil/ints/IntObjectImmutablePair;",
+        "access": "0x9",
+        "public": true,
+        "Signature": "(J)Lorg/mtr/libraries/it/unimi/dsi/fastutil/ints/IntObjectImmutablePair<Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectObjectImmutablePair<Lnet/minecraft/world/phys/Vec3;Ljava/lang/Double;>;>;"
+      }
+    ],
+    "VehicleResourceCache": [
+      {
+        "kind": "field",
+        "name": "floors",
+        "descriptor": "Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;",
+        "access": "0x11",
+        "public": true,
+        "Signature": "Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList<Lnet/minecraft/world/phys/AABB;>;"
+      },
+      {
+        "kind": "field",
+        "name": "doorways",
+        "descriptor": "Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;",
+        "access": "0x11",
+        "public": true,
+        "Signature": "Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList<Lnet/minecraft/world/phys/AABB;>;"
+      }
+    ],
+    "LivingEntity": {
+      "source_sha256": "1bbe1b37d6f73eadefdcdfe6f5822106e410fbc80d20c163a4eb5feefb317731",
+      "declarations": [
+        "public float xxa;",
+        "public float zza;"
+      ]
+    }
+  },
+  "parser": {
+    "immutable_git_blob": "6267154b134fe13aba0cdf9b8b10fdf352f847d5",
+    "selected_method_reader": {
+      "size_bytes": 2869,
+      "sha256": "0905a7b1ba7bcd96b5fbf8e5ba8ad73628ad9997de2a961f90530d025bade1c1",
+      "git_blob": "7bf73ef34e903370235feb2f710999a82d184b28"
+    }
+  }
+}

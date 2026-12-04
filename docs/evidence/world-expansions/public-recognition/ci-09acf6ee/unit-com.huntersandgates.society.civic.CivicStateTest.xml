@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.civic.CivicStateTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-04T01:25:19.718Z" hostname="runnervm5g69j" time="0.88">
+  <properties/>
+  <testcase name="nativeDayCursorSurvivesRestartAndNeverReplaysOrCatchesUpWallTime()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.113"/>
+  <testcase name="challengeCannotChooseWinnerFromHistoricalPowerMissingActivityOrChangedCounters()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.003"/>
+  <testcase name="adoptionDoesNotInventHistoryAndOnlyRealTransitionsCreatePublicFacts()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.03"/>
+  <testcase name="exposedCoverUpReopensExistingEvidenceWithoutCreatingAnotherOriginalCrime()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.005"/>
+  <testcase name="strictCodecRejectsMalformedTypesMissingFieldsFutureSchemaAndDuplicateKeys()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.05"/>
+  <testcase name="challengeParticipantsAndPolicyAreBoundedAndNoActivityDrawIsNotACompetition()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.001"/>
+  <testcase name="actualCouncilQuorumRedirectsOneExistingInvestigatorWithoutChangingLawOrCreatingCapacity()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.022"/>
+  <testcase name="allLogicalRecordCapsFitTheCodecIncludingWorstCaseJsonEscaping()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.018"/>
+  <testcase name="undergroundReceiptsAreBoundedPrivateAndCannotBeReplayedAfterLoad()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.01"/>
+  <testcase name="councilsUseOnlyAvailablePublicQualifiedCandidatesAndNeverCreateLeaders()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.001"/>
+  <testcase name="strictCodecRejectsDuplicatePeopleUnknownCaseSubjectsAndCorruptCursor()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.011"/>
+  <testcase name="registrySaturationPreservesKnownPeopleAndCountsLateCapacityLossAcrossRestart()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.543"/>
+  <testcase name="anonymousAchievementsDoNotExposeNamesAndUndisclosedAchievementsDoNotBecomePublicStats()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.003"/>
+  <testcase name="overflowAndInvalidNewsAreRejectedBeforeConsumingEventReceipt()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.005"/>
+  <testcase name="nativeVerifiedIncidentCanBeInvestigatedAndExpiredWarrantsStopBlocking()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.004"/>
+  <testcase name="raidChallengeUsesOnlyFutureNativeOutcomesAndAwardsOneRecordedTitleAfterRestart()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.004"/>
+  <testcase name="defaultPoliciesKeepIndependentEntryPermissiveAndGenerateNoCrime()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.003"/>
+  <testcase name="fundedInvestigationEscrowCannotSettleOrRefundTwiceAfterReload()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.012"/>
+  <testcase name="registrationIsVoluntaryAndGuildMembershipIsNotAnEntryRequirement()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.011"/>
+  <testcase name="aReportOrDuplicateWitnessCanNeverIssueAWarrant()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.001"/>
+  <testcase name="informationContractsAreIdempotentAndHaveNoPersonalBalanceField()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.007"/>
+  <testcase name="twoDistinctWitnessesRequireActualAvailableInvestigatorAndOneReviewPerDay()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.002"/>
+  <testcase name="disablingCrimeStopsEnforcementWithoutErasingEvidenceOrHistory()" classname="com.huntersandgates.society.civic.CivicStateTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

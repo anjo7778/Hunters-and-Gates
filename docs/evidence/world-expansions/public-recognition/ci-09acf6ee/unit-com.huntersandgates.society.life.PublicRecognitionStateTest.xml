@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.life.PublicRecognitionStateTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-04T01:25:20.709Z" hostname="runnervm5g69j" time="0.03">
+  <properties/>
+  <testcase name="disabledByDefaultAndRejectedInteractionsLeaveNoStateChanges()" classname="com.huntersandgates.society.life.PublicRecognitionStateTest" time="0.001"/>
+  <testcase name="bothLegacyLifeSchemasMigrateWithoutEnablingRecognitionOrLosingIdentity()" classname="com.huntersandgates.society.life.PublicRecognitionStateTest" time="0.003"/>
+  <testcase name="invalidDescriptionsCannotConsumeAnEncounterOrItsCooldown()" classname="com.huntersandgates.society.life.PublicRecognitionStateTest" time="0.007"/>
+  <testcase name="unknownInactiveDeadOrHistoricallyImpossibleObserversAreRejected()" classname="com.huntersandgates.society.life.PublicRecognitionStateTest" time="0.001"/>
+  <testcase name="malformedRecognitionFieldsAreRejectedForOuterOwnerQuarantine()" classname="com.huntersandgates.society.life.PublicRecognitionStateTest" time="0.004"/>
+  <testcase name="crowdsAndRepeatedObserversHaveIndependentPersistentCooldowns()" classname="com.huntersandgates.society.life.PublicRecognitionStateTest" time="0.002"/>
+  <testcase name="clockRewindAndLongOverflowDoNotBypassCooldowns()" classname="com.huntersandgates.society.life.PublicRecognitionStateTest" time="0.001"/>
+  <testcase name="recognitionKeepsPrivateMemoryWithoutGrantingRelationshipsOrWork()" classname="com.huntersandgates.society.life.PublicRecognitionStateTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

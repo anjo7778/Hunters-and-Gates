@@ -1,0 +1,73 @@
+{
+  "archive_bytes": 28852,
+  "archive_sha256": "e2d96febd0f0952e3105dbd338b1087eeebe69bfbca6cc8a8600d80fbc90df24",
+  "artifact_id": 15792226210,
+  "artifact_name": "huntersgates-recognition-09acf6eef307b906e6fffeac67e7378f82dfd5c9-1",
+  "branch": "planning/solo-leveling-world-expansions",
+  "commit": "09acf6eef307b906e6fffeac67e7378f82dfd5c9",
+  "errored": 0,
+  "failed": 0,
+  "job_id": 144736223408,
+  "limits": [
+    "Selected recognition, life, civic, service-storage and optional-Society checks only.",
+    "Rendered client acceptance, dense-world performance, and whole-process restart are not established.",
+    "The 33-Hunter crowd test reconstructs isolated fixtures across three real scan boundaries; it is not an uninterrupted crowded-world lifecycle test.",
+    "This record does not establish integration with other development branches or activate a managed release."
+  ],
+  "native_passed": 33,
+  "overall": "success",
+  "retained_reports": {
+    "native.xml": {
+      "bytes": 4121,
+      "sha256": "0d1098750ce17903f598e173744e1ebbc41dae4985a34ab8d2228806ca673b66"
+    },
+    "result.json": {
+      "bytes": 4694,
+      "sha256": "76f4c445821da8af26c2c981513e25d2a0f2387fd0d0a1a416b4a59cb5d09a39"
+    },
+    "selection.json": {
+      "bytes": 3429,
+      "sha256": "8ab717f7d772b5e2931370fb4fb389fc059675b6fb93a507c1ab5e49e4d354c0"
+    },
+    "unit-com.huntersandgates.society.civic.CivicStateTest.xml": {
+      "bytes": 4161,
+      "sha256": "f8b37cc692036f59437381f3bab6c5cef3164c44b19f8b0a992d849f010b51d9"
+    },
+    "unit-com.huntersandgates.society.life.LifeStateTest.xml": {
+      "bytes": 2215,
+      "sha256": "e4beeed11908bfe1a51abeb925ef4dee820b561489e3e989fdd3f03425df9065"
+    },
+    "unit-com.huntersandgates.society.life.PlayerAcademyProgressTest.xml": {
+      "bytes": 832,
+      "sha256": "a5cc63a8db9cadc997973befbca8538523eff52fe632372f09da21eab7d9fdc9"
+    },
+    "unit-com.huntersandgates.society.life.PublicRecognitionStateTest.xml": {
+      "bytes": 1696,
+      "sha256": "fa5bed361732f763e8d065c0f51f2048d64fb6630168078217641aa515055d51"
+    },
+    "unit-com.huntersandgates.society.recognition.BoundedRecognitionCandidatesTest.xml": {
+      "bytes": 1992,
+      "sha256": "8b18104de244b41cf550b439077031d0da9a487851aa74dc868f8bc6aa2df75b"
+    },
+    "unit-com.huntersandgates.society.recognition.PublicRecognitionRulesTest.xml": {
+      "bytes": 1043,
+      "sha256": "fcc13c492f58bbbf9de68c279d2393df07b612dd901c45d233252a06c9d420b9"
+    },
+    "without_society.xml": {
+      "bytes": 1032,
+      "sha256": "9eba61ab77fca98e0ba992fee294c404f52530b084ddbee2e39d502b56aee468"
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 47242399811,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47242399811",
+  "schema": 1,
+  "scope": "Selected recognition, life, civic, service-storage and optional-Society checks only",
+  "skipped": 0,
+  "source": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47242399811/artifacts/15792226210",
+  "tree": "5daa6bde6c8a55eb23241b30439cbcb966268f5b",
+  "unit_passed": 59,
+  "verification_timezone": "America/Toronto",
+  "verified_on": "2026-12-04",
+  "without_society_passed": 8
+}

@@ -6,6 +6,11 @@ This branch begins the approved [future world expansion plan](SOLO_LEVELING_WORL
 The first slice is **public Hunter recognition** within Hunter Society 2.0.
 It does not implement all twelve expansions or activate a managed release.
 
+**Current checkpoint:** Public Hunter recognition is implemented and has passed
+its focused build, unit, native gameplay, and optional-Society checks at
+`09acf6eef307b906e6fffeac67e7378f82dfd5c9`. Rendered singleplayer acceptance and
+dense-world performance measurement remain outstanding.
+
 ## Public Hunter recognition
 
 Native Hunter Society NPCs can acknowledge the player in person for existing
@@ -72,6 +77,9 @@ GameTests for the automatic player scan and entity query, a 33-Hunter crowd over
 three natural scan boundaries, real public clear callbacks, translated greeting
 packets, secrecy, physical presence, availability, save/load cooldowns,
 quarantine, and owner controls.
+The crowd regression rebuilds isolated fixtures with the same player/body
+identifiers and restores the dispatcher cursor between real scan boundaries;
+it does not establish an uninterrupted crowded-world session.
 
 The dedicated `Public Hunter recognition` workflow runs the six relevant JVM
 classes, 33 selected native recognition/life/civic/services tests, and eight
@@ -81,19 +89,33 @@ release or integration gates. Each native lane reports independently; a crash
 or missing report remains a failure. Bounded, scrubbed log tails and crash-report
 heads are retained even if a native run crashes before producing XML.
 
-Verification recorded on 2026-12-03 (America/Toronto):
+Evidence verified on 2026-12-04 (America/Toronto). The passing focused run below
+tested commit `09acf6eef307b906e6fffeac67e7378f82dfd5c9`:
 
 | Check | Observed result |
 |---|---|
-| Six selected model classes, including the crowd selector | 59 passed in full Gradle CI at `e115d9de` |
-| Limited direct compilation against pinned native APIs and cached addon classes | Corrected hostile-target fixture and all nine native recognition tests compile |
+| Six selected model classes, including the crowd selector | 59 passed in full Gradle CI |
 | Deterministic family output and licensed asset verification | Passed; exact new localization keys, hashes and original notices recorded |
-| Existing asset verification regression tests | 7 passed |
-| Full Gradle build and addon JAR with crowd rotation | Passed at `e115d9de` |
-| Native recognition/life/civic/services tests at `e115d9de` | 33 executed: 32 passed, one combat-availability fixture assertion failed |
-| Society-absent native protocol checks at `e115d9de` | 8 passed, exact selected coverage |
-| Corrected combat-availability fixture | Full native rerun pending; not counted as passed |
-| Rendered client acceptance | Pending |
+| Full Gradle build and addon JAR with crowd rotation | Passed |
+| Native recognition/life/civic/services tests | 33 passed, exact selected coverage |
+| Society-absent native protocol checks | 8 passed, exact selected coverage |
+| Corrected combat-availability fixture | Passed within the 33 native tests; native acceptance of a real hostile target is asserted |
+| Rendered singleplayer acceptance and successful owner interaction | Pending |
+
+[The passing focused CI run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47242399811)
+completed all 100 selected checks with no failed, errored, skipped, missing, or
+duplicate cases. Both automatic recognition scans and the corrected physical
+presence/availability test passed. The downloaded evidence archive was checked
+against GitHub's SHA-256 digest, and its source identity, exact method selection,
+and all eight XML reports were independently audited.
+
+The [passing receipt and retained reports](evidence/world-expansions/public-recognition/ci-09acf6ee/receipt.json)
+preserve the source commit/tree, run and job identifiers, artifact digest, raw
+JUnit/native reports, selection, and verifier result. This documentation
+checkpoint does not alter the tested Java sources, resources, or workflow.
+
+The existing asset-verification regression tests also passed all seven local
+checks during implementation; those are separate from the 100 checks above.
 
 The [local model evidence](evidence/world-expansions/public-recognition/local-model-check.json)
 records the exact 18 source blobs, dependency hashes and test counts for the
@@ -127,8 +149,8 @@ as an attack target, so the test had not established an actual combat state.
 The corrected fixture uses a real hostile Husk, explicitly verifies native
 target acceptance, and retains the original recognition-rejection assertion.
 The [saved CI receipt and reports](evidence/world-expansions/public-recognition/ci-e115d9de/receipt.json)
-preserve that overall failure and its exact source identity; the correction
-still requires a passing native rerun.
+preserve that overall failure and its exact source identity. The subsequent
+passing run at `09acf6ee` establishes the corrected test's native result.
 
 The initial local environment disconnected during Gradle setup. After recovery,
 lightweight checks used isolated outputs and existing dependencies read-only.
@@ -144,11 +166,13 @@ they do not claim a whole-process restart.
 - Fair crowd selection bounds retained candidates and recognition attempts;
   dense-area spatial traversal still needs performance measurement in gameplay.
 - Full rendered-client acceptance of the new policy row and greetings remains
-  separate from native packet and state checks.
+  separate from native packet and state checks. Successful owner enable/disable
+  through both GUI and commands also belongs in that integrated-client check;
+  the native control tests establish non-owner denial.
 - Fans, interviews, sponsorship expansion, aliases/investigations, and the
   other expansion groups retain their own work and acceptance requirements.
 - Existing Phase 8 and Phase 3.17 branches remain the simulation/history owners.
   This feature adds neither a new world clock nor another event archive.
 
-Use disposable development worlds until the feature's runtime and migration
-evidence is complete. Managed pack pins and release activation are unchanged.
+This is a development-branch checkpoint. Managed pack pins, release activation,
+and integration with other development branches retain their separate gates.

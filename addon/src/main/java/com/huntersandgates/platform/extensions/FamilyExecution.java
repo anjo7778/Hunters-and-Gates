@@ -20,6 +20,7 @@ public final class FamilyExecution {
     private final java.util.Set<String> exposureCredits=new java.util.HashSet<>();
     private final java.util.Map<String,int[]> blasterCredits=new java.util.HashMap<>();
     private boolean entryExposureClaimed;
+    private TargetMotion judgmentMotion;
     private boolean spending;
     private boolean finished;private double submittedDamage,confirmedDamage,refundedMana,refundBudget=-1;
     FamilyExecution(LivingEntity actor,PowerEngine.StepLease lease,FamilyModuleRegistry.Entry entry){this.actor=actor;this.lease=lease;this.entry=entry;}
@@ -108,6 +109,149 @@ public final class FamilyExecution {
         Vec3 destination=target.position().add(delta.scale(allowed));
         if(family().equals("sans"))destination=com.huntersandgates.families.sans.SansCorridorController.displacedDestination(this,target,target.position(),destination);
         relocate(target,destination);return true;
+    }
+    /**
+     * One finite Final Judgment movement episode. Native admission is paid once,
+     * and both its duration and its distance shrink with the actual resistance.
+     * This is not permission to hold a target for the whole cinematic.
+     *
+     * The first advance belongs to this server tick. Five advances therefore
+     * occupy this tick and the following four ticks; callers that display a
+     * launch pose at tick N start this episode at N+1 to arrive at N+5.
+     */
+    public TargetMotion beginJudgmentMotion(LivingEntity target,Vec3 delta,int ticks){
+        var admission=quoteJudgmentMotion(target,delta,ticks);
+        if(admission==null)return null;
+        if(judgmentMotion!=null)judgmentMotion.close();
+        Vec3 start=target.position(),scaled=delta.scale(admission.actual/(double)ticks);
+        if(scaled.lengthSqr()<.0025)return null;
+        if(!control(target,"interrupt",admission.admitted)){
+            PowerOperations.releaseControl(actor,target,lease);return null;
+        }
+        NewControlAdmission.accepted(target);
+        // Native control/mastery callbacks can revoke the source or move its
+        // victim. Never recapture that new position or retain an orphaned hold.
+        if(!judgmentTargetValid(target)||target.position().distanceToSqr(start)>.000001
+                ||!PowerOperations.controlledBy(actor,target,"interrupt",lease)){
+            PowerOperations.releaseControl(actor,target,lease);return null;
+        }
+        judgmentMotion=new TargetMotion(target,start,scaled,admission.actual,level().getGameTime());
+        return judgmentMotion;
+    }
+    /** Warning geometry only: this forecast grants no control or future movement. */
+    public int judgmentMotionTicks(LivingEntity target,Vec3 delta,int ticks){
+        var admission=quoteJudgmentMotion(target,delta,ticks);return admission==null?0:admission.actual;
+    }
+    private record MotionAdmission(int admitted,int actual){}
+    private MotionAdmission quoteJudgmentMotion(LivingEntity target,Vec3 delta,int ticks){
+        if(!abilityId().equals("sans_final_judgment")||!step().text("handler","").equals("sans:final_judgment")
+                ||!entry.handler().controls().contains("interrupt")||!(actor instanceof net.minecraft.server.level.ServerPlayer)
+                ||delta==null||!Double.isFinite(delta.lengthSqr())||ticks<1||ticks>5
+                ||delta.length()/ticks<.05||delta.lengthSqr()>Math.pow(Math.min(12,3*ticks),2)
+                ||!judgmentTargetValid(target))return null;
+        if(judgmentMotion!=null){
+            if(judgmentMotion.status==MotionResult.ACTIVE
+                    ||PowerOperations.controlledBy(actor,judgmentMotion.target,"interrupt",lease))return null;
+        }
+        if(PowerCombat.loadedClearance(level(),target,target.getBoundingBox())!=PowerCombat.LoadedClearance.CLEAR)return null;
+        int admitted=Math.min(ticks,NewControlAdmission.quote(this,target,ticks));
+        if(admitted<1)return null;
+        int actual=com.huntersandgates.families.sans.SansNativePassives.incomingControl(target,"interrupt",admitted);
+        if(actual<1||actual>ticks)return null;
+        return delta.length()*actual/ticks<.05?null:new MotionAdmission(admitted,actual);
+    }
+    private boolean judgmentTargetValid(LivingEntity target){
+        return target!=null&&paidSource()&&level().getServer().isSameThread()
+                &&target.level()==level()&&target.isAlive()&&!target.isRemoved()&&!target.isSpectator()
+                &&!target.isPassenger()&&!target.isVehicle()&&!target.noPhysics
+                &&!NewControlAdmission.immune(target)
+                &&actor.distanceToSqr(target)<=limits().range()*limits().range()
+                &&com.huntersandgates.integration.NativeHunterAccess.isValidTarget(actor,target)
+                &&PowerCombat.hasLoadedLineOfSight(actor,target)
+                &&!PowerOperations.has(target,PowerCatalog.Operator.DASH)
+                &&!PowerOperations.has(target,PowerCatalog.Operator.PHASE);
+    }
+    public enum MotionResult { ACTIVE, COMPLETE, BLOCKED, REVOKED, DISPLACED }
+    /** Opaque source-owned custody: no caller-supplied coordinates after admission. */
+    public final class TargetMotion implements AutoCloseable {
+        private final LivingEntity target;
+        private final Vec3 start,delta,destination;
+        private final int ticks;
+        private final long began;
+        private Vec3 expected;
+        private int steps;
+        private long lastTick=Long.MIN_VALUE;
+        private MotionResult status=MotionResult.ACTIVE;
+        private boolean closed;
+        private TargetMotion(LivingEntity target,Vec3 start,Vec3 delta,int ticks,long began){
+            this.target=target;this.start=start;this.delta=delta;this.destination=start.add(delta);
+            this.expected=start;this.ticks=ticks;this.began=began;
+        }
+        public Vec3 destination(){return destination;}
+        public int actualTicks(){return ticks;}
+        public MotionResult status(){return status;}
+        public MotionResult advance(){
+            if(status!=MotionResult.ACTIVE)return status;
+            if(closed||judgmentMotion!=this||!judgmentTargetValid(target)
+                    ||!PowerOperations.controlledBy(actor,target,"interrupt",lease))return stop(MotionResult.REVOKED);
+            long now=level().getGameTime();
+            if(now==lastTick)return status;
+            if(now!=began+steps)return stop(MotionResult.REVOKED);
+            if(target.position().distanceToSqr(expected)>.000001)return stop(MotionResult.DISPLACED);
+            Vec3 step=start.add(delta.scale((steps+1)/(double)ticks)).subtract(target.position());
+            if(!Double.isFinite(step.lengthSqr())||step.lengthSqr()>9.000001)return stop(MotionResult.REVOKED);
+            if(PowerCombat.loadedClearance(level(),target,target.getBoundingBox())!=PowerCombat.LoadedClearance.CLEAR)return stop(MotionResult.BLOCKED);
+            double allowed=1;
+            var clearance=clearance(step);
+            if(clearance==PowerCombat.LoadedClearance.UNAVAILABLE)return stop(MotionResult.BLOCKED);
+            if(clearance==PowerCombat.LoadedClearance.BLOCKED){
+                double low=0,high=1;
+                for(int i=0;i<12;i++){
+                    double mid=(low+high)/2;
+                    var probe=clearance(step.scale(mid));
+                    if(probe==PowerCombat.LoadedClearance.UNAVAILABLE)return stop(MotionResult.BLOCKED);
+                    if(probe==PowerCombat.LoadedClearance.CLEAR)low=mid;else high=mid;
+                }
+                allowed=low;
+            }
+            Vec3 clipped=step.scale(allowed);
+            if(clipped.lengthSqr()<.0025)return stop(MotionResult.BLOCKED);
+            // Fixed-plane choreography cannot inherit Corridor's remote exit.
+            // Trace is read-only; displacedDestination would post a teleport
+            // event even if we subsequently rejected the redirected position.
+            var route=com.huntersandgates.families.sans.SansCorridorController.trace(FamilyExecution.this,
+                    target.position().add(0,target.getBbHeight()/2,0),clipped.normalize(),clipped.length(),target.getBbWidth()/2);
+            if(!route.pairs().isEmpty())return stop(MotionResult.BLOCKED);
+            if(!judgmentTargetValid(target)||!PowerOperations.controlledBy(actor,target,"interrupt",lease)
+                    ||target.position().distanceToSqr(expected)>.000001)return stop(MotionResult.REVOKED);
+            if(clearance(clipped)!=PowerCombat.LoadedClearance.CLEAR)return stop(MotionResult.BLOCKED);
+            Vec3 before=target.position(),arrival=before.add(clipped);relocate(target,arrival);
+            if(target.level()!=level()||target.position().distanceToSqr(arrival)>.000001)return stop(MotionResult.DISPLACED);
+            expected=target.position();double rise=expected.y-before.y;
+            if(rise>0)com.huntersandgates.families.sans.SansJudgmentFalls.recordRise(controller.getUUID(),target,rise);
+            if(closed||judgmentMotion!=this||!judgmentTargetValid(target)
+                    ||!PowerOperations.controlledBy(actor,target,"interrupt",lease))return stop(MotionResult.REVOKED);
+            lastTick=now;steps++;
+            if(allowed<1)return stop(MotionResult.BLOCKED);
+            if(steps==ticks)status=MotionResult.COMPLETE;
+            // A completed episode leaves its last admitted native control tick
+            // to expire normally. Cancellation/owner removal releases it early.
+            return status;
+        }
+        private PowerCombat.LoadedClearance clearance(Vec3 part){
+            return actor.position().distanceToSqr(target.position().add(part))<=limits().range()*limits().range()
+                    ?PowerCombat.loadedClearance(level(),target,target.getBoundingBox().expandTowards(part))
+                    :PowerCombat.LoadedClearance.BLOCKED;
+        }
+        private MotionResult stop(MotionResult result){status=result;close();return status;}
+        @Override public void close(){
+            if(closed)return;closed=true;
+            if(status==MotionResult.ACTIVE)status=MotionResult.REVOKED;
+            if(judgmentMotion==this){
+                judgmentMotion=null;
+                PowerOperations.releaseControl(actor,target,lease);
+            }
+        }
     }
     private static void relocate(LivingEntity target,Vec3 destination){
         if(target instanceof net.minecraft.server.level.ServerPlayer player)player.connection.teleport(destination.x,destination.y,destination.z,player.getYRot(),player.getXRot());
@@ -241,6 +385,7 @@ public final class FamilyExecution {
     }
     void finish(){
         if(finished)return;finished=true;
+        if(judgmentMotion!=null)judgmentMotion.close();
         if(funding!=null&&controller!=null)funding.exitCooldown(controller,entry.handler().exitCooldownTicks());
     }
     public boolean status(LivingEntity target,net.minecraft.world.effect.MobEffectInstance effect){

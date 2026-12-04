@@ -6,7 +6,7 @@ import unittest
 from uuid import UUID
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from sans_authority_evidence import CAPTURES, ROOTS, verify_sans_authority
+from sans_authority_evidence import CAPTURES, COMMANDS, ROOTS, verify_sans_authority
 from sans_authority_fixtures import qualification, synthetic_receipt
 from verify_client_smoke import verify_native_qualification_denials
 
@@ -83,11 +83,44 @@ class SansAuthorityEvidenceTests(unittest.TestCase):
                 self.reject(lambda d: d["sans_authority_positive"]["receipts"][ROOTS[1]]["final_target_control"].update({field: value}))
 
     def test_real_phases_cannot_be_replaced_by_idle_nodes_or_duplicate_pngs(self):
-        names = list(CAPTURES)
-        self.reject(lambda d: d["screenshots"][names[2]]["family_phase"]["geometry"]["nodes"][0].update(length=0))
-        self.reject(lambda d: d["screenshots"][names[4]]["family_phase"]["geometry"]["nodes"][0].update(age=24))
-        self.reject(lambda d: d["screenshots"][names[1]].update(sha256=d["screenshots"][names[0]]["sha256"]))
-        self.reject(lambda d: d["screenshots"][names[0]]["family_phase"].update(production_draws=[]))
+        firing = "probe_sans_final_judgment_earned_firing"
+        warning = "probe_sans_gaster_armageddon_earned_warning"
+        bones = "probe_sans_final_judgment_earned_bones"
+        dominion = "probe_sans_absolute_dominion_earned_active"
+        self.reject(lambda d: d["screenshots"][firing]["family_phase"]["geometry"]["nodes"][0].update(length=0))
+        self.reject(lambda d: d["screenshots"][warning]["family_phase"]["geometry"]["nodes"][0].update(age=24))
+        self.reject(lambda d: d["screenshots"][bones].update(sha256=d["screenshots"][dominion]["sha256"]))
+        self.reject(lambda d: d["screenshots"][dominion]["family_phase"].update(production_draws=[]))
+
+    def test_directional_captures_require_the_actual_owner_native_hand_and_current_frame(self):
+        for phase in COMMANDS:
+            name = "probe_sans_final_judgment_earned_" + phase
+            self.reject(lambda d: d["screenshots"][name]["family_phase"].pop("caster_motion"))
+            for field, value in (("owner_uuid", str(UUID(int=99))), ("renderer", "native_humanoid"),
+                                 ("source", "bone_barrage"), ("gesture", "RAISE"), ("draw_frame", 1),
+                                 ("elapsed_ticks", 2), ("elapsed_ticks", 10), ("other_parts_untouched", False),
+                                 ("fixture_scope", "full_motion_lab_victim_choreography"), ("hand_matrix", [0] * 16)):
+                with self.subTest(phase=phase, field=field):
+                    self.reject(lambda d: d["screenshots"][name]["family_phase"]["caster_motion"].update({field: value}))
+            wrong_side = "RIGHT" if phase == "command_left" else "LEFT"
+            self.reject(lambda d: d["screenshots"][name]["family_phase"]["caster_motion"].update(arm=wrong_side))
+            wrong_hand = "Hand_R" if phase == "command_left" else "Hand_L"
+            self.reject(lambda d: d["screenshots"][name]["family_phase"]["caster_motion"].update(selected_hand_joint=wrong_hand))
+
+    def test_directional_captures_reject_static_stale_or_body_moving_poses(self):
+        name = "probe_sans_final_judgment_earned_command_left"
+        for field, value in (("generation", 1), ("frames", 1), ("maximum_hand_change", .02),
+                             ("maximum_hand_change", float("nan")), ("maximum_root_change", .001),
+                             ("maximum_thigh_change", .001)):
+            with self.subTest(field=field):
+                self.reject(lambda d: d["screenshots"][name]["family_phase"]["caster_motion"]["motion"].update({field: value}))
+        self.reject(lambda d: d["screenshots"][name]["family_phase"]["caster_motion"].update(arm_rotation=[-.50, 0, .10]))
+        right = "probe_sans_final_judgment_earned_command_right"
+        def replay(data):
+            left = data["screenshots"][name]["family_phase"]["caster_motion"]
+            later = data["screenshots"][right]["family_phase"]["caster_motion"]
+            later["generation"] = later["motion"]["generation"] = left["generation"]
+        self.reject(replay)
 
     def test_final_bone_capture_rejects_a_warning_marker_before_actual_firing(self):
         name = "probe_sans_final_judgment_earned_bones"

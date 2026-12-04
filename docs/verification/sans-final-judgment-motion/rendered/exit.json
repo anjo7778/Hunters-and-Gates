@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-04T00:18:45.719305+00:00",
+  "elapsed_seconds": 97.491,
+  "pid": 13,
+  "jvm_status_kib": {},
+  "host_memory_kib": {
+    "MemTotal": 10206448,
+    "MemFree": 3628836,
+    "MemAvailable": 3909216,
+    "Cached": 5733816,
+    "SwapFree": 0,
+    "Shmem": 5284276
+  },
+  "evidence": {
+    "status": "focused_passed",
+    "current_step": null,
+    "rendered_frames": 1755,
+    "world_frames": 1515,
+    "checks_count": 175
+  },
+  "returncode": 0,
+  "signal": null
+}

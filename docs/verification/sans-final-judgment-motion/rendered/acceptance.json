@@ -1,0 +1,132 @@
+{
+  "source_commit": "89dafe25efeebed406a508ae4a17e8bea526150f",
+  "status": "focused_passed",
+  "exit": 0,
+  "checks": 175,
+  "rendered_frames": 1755,
+  "world_frames": 1515,
+  "authority_validator": "passed",
+  "mandatory_png_hashes_and_dimensions": "passed",
+  "peak_sampled_jvm_rss_kib": 2396392,
+  "minimum_sampled_mem_available_kib": 1542636,
+  "verified_frames": [
+    {
+      "capture": "probe_sans_absolute_dominion_earned_active",
+      "sha256": "1caac74fafdb1df3701b878079dd85fc9a165aee8f36a9473c330375e54dc9eb",
+      "world_frame": 368,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "capture": "probe_sans_final_judgment_earned_command_left",
+      "sha256": "5d4cbd914920184203aa8a5e077cde8cbcf882c26e6b208f789acc84268391a8",
+      "world_frame": 459,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "capture": "probe_sans_final_judgment_earned_bones",
+      "sha256": "6b96b1c7da91e711ce3f4e25deac7a324d4b075fedc1e336bda77e79cf4a2f1e",
+      "world_frame": 474,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "capture": "probe_sans_final_judgment_earned_command_right",
+      "sha256": "91986dc1ed981e98a146d4bed21f169641bd62187d679be0c055e6aba3f6e0e9",
+      "world_frame": 485,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "capture": "probe_sans_final_judgment_earned_command_up",
+      "sha256": "4d64c7c84db40cea3f8ec8b26a0e2fae6ea26867866e654907afccd6d35086f4",
+      "world_frame": 511,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "capture": "probe_sans_final_judgment_earned_command_down",
+      "sha256": "d06b72921a7f5cb1696d3bde97b3deb27917c12cbbf53b2e57657bddc46ed727",
+      "world_frame": 538,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "capture": "probe_sans_final_judgment_earned_firing",
+      "sha256": "d117b6ae33fd42c71645463737f27679ffc86821813ce17534096570057ff721",
+      "world_frame": 651,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "capture": "probe_sans_infinite_corridor_earned_apertures",
+      "sha256": "b0bf710d59aa74c93abee1b97380f3f34532728bd3f5e5025943d2355f35edbc",
+      "world_frame": 769,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "capture": "probe_sans_gaster_armageddon_earned_warning",
+      "sha256": "abf6d5958579264d766445dfc89b1edfb468aba32949a01603971dc6c80b9025",
+      "world_frame": 1177,
+      "width": 960,
+      "height": 540
+    },
+    {
+      "capture": "probe_sans_gaster_armageddon_earned_firing",
+      "sha256": "b6c862c349233fe1154d0e75ac6079e15e7e3699f9a687738435c118a46b8edc",
+      "world_frame": 1213,
+      "width": 960,
+      "height": 540
+    }
+  ],
+  "command_left": {
+    "arm": "LEFT",
+    "selected_hand_joint": "Hand_L",
+    "motion": {
+      "maximum_root_change": 1.1920929e-07,
+      "maximum_thigh_change": 1.1920929e-07,
+      "generation": 1,
+      "frames": 7,
+      "maximum_hand_change": 0.80769444
+    },
+    "renderer": "epicfight_native"
+  },
+  "command_right": {
+    "arm": "RIGHT",
+    "selected_hand_joint": "Hand_R",
+    "motion": {
+      "maximum_root_change": 5.9604645e-08,
+      "maximum_thigh_change": 5.9604645e-08,
+      "generation": 2,
+      "frames": 7,
+      "maximum_hand_change": 0.7838433
+    },
+    "renderer": "epicfight_native"
+  },
+  "command_up": {
+    "arm": "RIGHT",
+    "selected_hand_joint": "Hand_R",
+    "motion": {
+      "maximum_root_change": 5.9604645e-08,
+      "maximum_thigh_change": 5.9604645e-08,
+      "generation": 3,
+      "frames": 7,
+      "maximum_hand_change": 0.7974696
+    },
+    "renderer": "epicfight_native"
+  },
+  "command_down": {
+    "arm": "RIGHT",
+    "selected_hand_joint": "Hand_R",
+    "motion": {
+      "maximum_root_change": 1.1920929e-07,
+      "maximum_thigh_change": 1.1920929e-07,
+      "generation": 4,
+      "frames": 7,
+      "maximum_hand_change": 0.41001073
+    },
+    "renderer": "epicfight_native"
+  }
+}

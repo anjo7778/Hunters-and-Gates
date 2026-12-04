@@ -1,0 +1,12 @@
+test_real_definition_is_complete_and_does_not_bundle_mod_jars (test_pack.PackTests.test_real_definition_is_complete_and_does_not_bundle_mod_jars) ... ok
+test_schema1_upgrade_owns_addon_and_dependency_and_reuses_verified_cache (test_pack.FirstPartyPackTests.test_schema1_upgrade_owns_addon_and_dependency_and_reuses_verified_cache) ... ok
+test_bad_release_hash_or_metadata_cannot_change_existing_install_or_enter_cache (test_pack.FirstPartyPackTests.test_bad_release_hash_or_metadata_cannot_change_existing_install_or_enter_cache) ... ok
+test_cached_addon_identity_is_checked_again_before_install (test_pack.FirstPartyPackTests.test_cached_addon_identity_is_checked_again_before_install) ... ok
+test_lock_rejects_cross_repository_urls_ambiguous_identity_and_unsafe_versions (test_pack.FirstPartyPackTests.test_lock_rejects_cross_repository_urls_ambiguous_identity_and_unsafe_versions) ... ok
+test_redirect_policy_follows_artifact_origin_without_network (test_pack.FirstPartyPackTests.test_redirect_policy_follows_artifact_origin_without_network) ... ok
+test_combined_rollback_preserves_world_settings_and_other_profile (test_pack.FirstPartyPackTests.test_combined_rollback_preserves_world_settings_and_other_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.086s
+
+OK

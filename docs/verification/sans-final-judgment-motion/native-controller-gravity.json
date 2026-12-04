@@ -1,0 +1,33 @@
+{
+  "source_commit": "9b704b6621c7f44140580c09fdecee709b57eea2",
+  "source_tree": "48036ec02db074ab4f5f5dfad9d79d12b47e7058",
+  "test_source": "addon/src/gameTest/java/com/huntersandgates/test/SansJudgmentControllerMotionGameTests.java",
+  "test_source_sha256": "cad472a9aca2274c876ddfb133b2f9cf2a08c2085aafa7adb17b95521920145b",
+  "compiled_test_class_sha256": "37f2416c0e6f36ac9e04dad673e4e8b6ffc35a7b6120f30751c70037b815c2e8",
+  "tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "cases": [
+    "paidcontrollerliftslandsandthrowsgravityonvictimbeforenativedamage",
+    "paidcontrollerboundsinitialliftbystaticceilingandrestoresnaturallanding"
+  ],
+  "report": "native-controller-gravity.xml",
+  "report_sha256": "771ed738fed05348a2d1fb0016bc86af8194c19a8ab37c715d589a6134bd591d",
+  "log": "native-controller-gravity.log.gz",
+  "log_sha256": "35c5a0f6ec1f864e60960369ec1d43e979b7cb6e513440ad3598e9a0f7d5f2c6",
+  "uncompressed_log_sha256": "d1669d521d5b214a01163fb1f798b83bc3b3796687f9838cfffc1ba6bde141bf",
+  "profile": "Pinned full core pack including Hunter Society; two exact registered paid-controller cases; ordinary server entity physics; optional city runtime absent.",
+  "launch": "Exact prepared ModDev runGameTestServer classpath and environment, launched without a concurrent Gradle process; Java 21.0.13.1+2, 1024 MiB heap, two JVM processors. The preceding Gradle-launched server lost its daemon and is not counted as a pass.",
+  "coverage": [
+    "Fresh paid native cast and one source identity",
+    "Five actual lift steps at ages 8\u201312 total 2.4 blocks, with gravity and collision enabled",
+    "Native descent, landing and source fall-credit retirement before age 30",
+    "Frozen warning at age 37; three resistance-limited LEFT steps at ages 45\u201347 total 4.8 blocks",
+    "Actual native attributed bone damage at age 49 within the original stage budget",
+    "Static ceiling bounds the actual whole body and preserves natural landing",
+    "Cancellation retires movement, cue, damage and native AI custody without refund"
+  ],
+  "scope": "These are two additional distinct native cases, separate from the earlier seventeen-case report. The code was compiled and executed before its local commit was recorded; the exact tested source file and compiled class hashes are retained. Production sources did not change. Test setup discloses synthetic earlier Authority qualification, removes voluntary AI goals and walking speed before casting, and retains native gravity, collision, resistance and hurt reactions. This is not a natural player progression playthrough."
+}

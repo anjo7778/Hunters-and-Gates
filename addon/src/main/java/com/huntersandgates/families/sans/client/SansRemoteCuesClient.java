@@ -8,6 +8,7 @@ import com.huntersandgates.client.appearance.WorldPowerEffects;
 import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.entity.PowerEntities;
 import com.huntersandgates.families.sans.SansRemoteCues;
+import com.huntersandgates.families.sans.SansJudgmentBones;
 import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -97,7 +98,12 @@ public final class SansRemoteCuesClient {
                     if(node.kind()==PowerConstructEntity.BONE)proxy.presentBoneFieldNode("sans",packet.ability(),node.origin(),visualAge,node.charge(),active.appearance);
                     else proxy.presentFormationNode("sans",packet.ability(),node.origin(),node.direction(),node.length(),visualAge,node.charge(),active.appearance,Optional.of(packet.owner()));
                     proxy.presentBlasterProfile(node.profile(),node.width());
-                    pose.pushPose();if(node.kind()==PowerConstructEntity.BONE&&node.age()<node.charge())pose.scale(.6f,.25f,.6f);
+                    pose.pushPose();
+                    if(node.kind()==PowerConstructEntity.BONE&&packet.ability().equals("sans_final_judgment")){
+                        pose.mulPose(SansJudgmentBones.rotation(node.direction()));
+                        float scale=SansJudgmentBones.MODEL_SCALE;pose.scale(scale,scale,scale);
+                    }
+                    if(node.kind()==PowerConstructEntity.BONE&&node.age()<node.charge())pose.scale(.6f,.25f,.6f);
                     if(AUDIT){auditProxy=proxy;auditHead=false;auditFirstRayQuads=0;}
                     try{mc.getEntityRenderDispatcher().getRenderer(proxy).render(proxy,proxy.getYRot(),partial,pose,buffers,LightTexture.FULL_BRIGHT);}
                     finally{if(AUDIT){headDrawn=auditHead;firstRayQuads=auditFirstRayQuads;auditProxy=null;auditHead=false;auditFirstRayQuads=0;}}

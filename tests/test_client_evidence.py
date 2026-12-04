@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_client_smoke as client
 from test_sans_remote_evidence import receipt as synthetic_remote_receipt
 from sans_authority_fixtures import synthetic_receipt as synthetic_authority_receipt
+from sans_victim_motion_fixtures import synthetic_victim_motion_receipt
 from osteoforge_fixtures import receipt as synthetic_osteoforge_receipt
 from interface_journey_fixtures import add_interface_journeys
 from tournament_enrollment_fixtures import add_tournament_enrollment
@@ -690,11 +691,21 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["family_render_audit"]["sans_osteoforge"]+=osteoforge["family_render_audit"]["sans_osteoforge"]
         # Synthetic parser inputs only: a separate qualified owner supplies the
         # paid positive phases, while the original observer remains denied.
-        # All six phases get distinct valid PNGs whose hashes match their bytes.
+        # All ten phases get distinct valid PNGs whose hashes match their bytes.
         authority = synthetic_authority_receipt()
         self.result["sans_authority_positive"] = authority["sans_authority_positive"]
         for index, (name, metadata) in enumerate(authority["screenshots"].items()):
             frame = png_fixture(70 + index)
+            (self.evidence / (name + ".png")).write_bytes(frame)
+            self.result["screenshots"][name] = dict(metadata, width=640, height=360, sampled_colors=120,
+                                                   sha256=hashlib.sha256(frame).hexdigest())
+        # Separate synthetic parser inputs for the two paid mobile-victim
+        # cases. The original four-root/ten-frame Authority fixture stays
+        # mandatory, and these additional frames have their own image bytes.
+        mobile = synthetic_victim_motion_receipt()
+        self.result["sans_judgment_victim_motion"] = mobile["sans_judgment_victim_motion"]
+        for index, (name, metadata) in enumerate(mobile["screenshots"].items()):
+            frame = png_fixture(90 + index)
             (self.evidence / (name + ".png")).write_bytes(frame)
             self.result["screenshots"][name] = dict(metadata, width=640, height=360, sampled_colors=120,
                                                    sha256=hashlib.sha256(frame).hexdigest())
@@ -1170,6 +1181,19 @@ class ClientEvidenceTests(unittest.TestCase):
         reopened["family_screen"]["acceptance"]["selected_dismiss_packet"] = False
         self.save()
         with self.assertRaisesRegex(ValueError, "Colossus menu"):
+            client.verify(self.evidence, "abc123")
+
+    def test_mobile_victim_proof_is_required_in_the_full_client_gate(self):
+        self.result.pop("sans_judgment_victim_motion")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Sans Judgment victim motion"):
+            client.verify(self.evidence, "abc123")
+
+    def test_mobile_victim_png_must_match_its_actual_saved_bytes(self):
+        source = "probe_sans_final_judgment_mobile_clear_grounded"
+        target = "probe_sans_final_judgment_mobile_clear_lift"
+        (self.evidence / (target + ".png")).write_bytes((self.evidence / (source + ".png")).read_bytes())
+        with self.assertRaisesRegex(ValueError, "hash|SHA|bytes|PNG|changed"):
             client.verify(self.evidence, "abc123")
 
     def test_rendered_eye_continuity_contract_is_required(self):

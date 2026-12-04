@@ -401,6 +401,24 @@ public final class PowerCombat {
         return terrain.areaAvailable(box) && terrain.noCollision(context, box);
     }
 
+    public enum LoadedClearance { CLEAR, BLOCKED, UNAVAILABLE }
+
+    /** Read-only whole-body clearance that distinguishes real cover from missing terrain.
+     * A collision shape may inspect neighbors outside the queried body. Those reads use
+     * the same guarded terrain view and invalidate the result if any neighbor is unknown. */
+    public static LoadedClearance loadedClearance(ServerLevel level, Entity context, AABB box) {
+        if (level == null || context == null || context.level() != level || box == null
+                || !Double.isFinite(box.minX) || !Double.isFinite(box.minY) || !Double.isFinite(box.minZ)
+                || !Double.isFinite(box.maxX) || !Double.isFinite(box.maxY) || !Double.isFinite(box.maxZ)
+                || box.getXsize() <= 0 || box.getYsize() <= 0 || box.getZsize() <= 0)
+            return LoadedClearance.UNAVAILABLE;
+        LoadedTerrain terrain = new LoadedTerrain(level);
+        if (!terrain.areaAvailable(box)) return LoadedClearance.UNAVAILABLE;
+        boolean clear = terrain.noCollision(context, box);
+        if (terrain.unavailableRead) return LoadedClearance.UNAVAILABLE;
+        return clear ? LoadedClearance.CLEAR : LoadedClearance.BLOCKED;
+    }
+
     /** Finds a loaded, supported, unobstructed destination; never generates chunks. */
     public static Vec3 shortcutDestination(ServerPlayer player) {
         Vec3 forward = player.getLookAngle().multiply(1, 0, 1);
@@ -577,13 +595,18 @@ public final class PowerCombat {
      */
     private static final class LoadedTerrain implements CollisionGetter {
         private final ServerLevel level;
+        private boolean unavailableRead;
 
         LoadedTerrain(ServerLevel level) { this.level = level; }
 
         private LevelChunk chunk(BlockPos position) {
-            if (level.isOutsideBuildHeight(position) || !level.getWorldBorder().isWithinBounds(position)) return null;
-            return level.getChunkSource().getChunkNow(
+            if (level.isOutsideBuildHeight(position) || !level.getWorldBorder().isWithinBounds(position)) {
+                unavailableRead = true; return null;
+            }
+            LevelChunk result = level.getChunkSource().getChunkNow(
                     SectionPos.blockToSectionCoord(position.getX()), SectionPos.blockToSectionCoord(position.getZ()));
+            if (result == null) unavailableRead = true;
+            return result;
         }
 
         boolean available(BlockPos position) { return chunk(position) != null; }

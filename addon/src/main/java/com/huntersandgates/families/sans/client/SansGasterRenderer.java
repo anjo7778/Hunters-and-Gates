@@ -2,6 +2,7 @@ package com.huntersandgates.families.sans.client;
 import com.huntersandgates.client.*;
 import com.huntersandgates.entity.*;
 import com.huntersandgates.families.sans.SansGasterController;
+import com.huntersandgates.families.sans.SansJudgmentBones;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.*;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -23,6 +24,10 @@ public final class SansGasterRenderer extends EntityRenderer<SansGasterControlle
             else proxy.presentFormationNode("sans",source.sourceAbility(),node.position(),node.direction(),node.length(),node.age(),node.charge(),source.appearance(),source.visualOwner());
             proxy.presentBlasterProfile(node.profile(),node.width());
             pose.pushPose();var offset=node.position().subtract(source.position());pose.translate(offset.x,offset.y,offset.z);
+            if(node.kind()==PowerConstructEntity.BONE&&source.sourceAbility().equals("sans_final_judgment")){
+                pose.mulPose(SansJudgmentBones.rotation(node.direction()));
+                float scale=SansJudgmentBones.MODEL_SCALE;pose.scale(scale,scale,scale);
+            }
             if(node.kind()==PowerConstructEntity.BONE&&node.age()<node.charge())pose.scale(.6f,.25f,.6f);
             renderer.render(proxy,proxy.getYRot(),partial,pose,buffers,light);pose.popPose();
         }

@@ -5,6 +5,7 @@ import com.huntersandgates.evolution.time.LivingTimeServer;
 import com.huntersandgates.evolution.time.CivilCalendar;
 import com.huntersandgates.evolution.time.LivingTimeSettings;
 import com.huntersandgates.evolution.time.ManualWaitServer;
+import com.huntersandgates.evolution.time.OfflineCalendarAuditServer;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import java.util.Locale;
 import net.minecraft.commands.CommandSourceStack;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -37,8 +39,13 @@ public final class EvolutionClockEvents {
             ManualWaitServer.afterTick(level.getServer());
         }
     }
-    @SubscribeEvent public static void stopping(ServerStoppingEvent event) { ManualWaitServer.stopping(event.getServer()); }
+    @SubscribeEvent public static void started(ServerStartedEvent event) { OfflineCalendarAuditServer.started(event.getServer()); }
+    @SubscribeEvent public static void stopping(ServerStoppingEvent event) {
+        ManualWaitServer.stopping(event.getServer());
+        OfflineCalendarAuditServer.stopping(event.getServer());
+    }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
+        OfflineCalendarAuditServer.stopped(event.getServer());
         ManualWaitServer.stop(event.getServer()); LivingTimeServer.stop(event.getServer());
     }
 
@@ -47,6 +54,11 @@ public final class EvolutionClockEvents {
         root.then(Commands.literal("status").executes(ctx -> status(ctx.getSource())));
         root.then(Commands.literal("calendar").executes(ctx -> calendar(ctx.getSource())));
         root.then(Commands.literal("waitstatus").executes(ctx -> waitStatus(ctx.getSource())));
+        root.then(Commands.literal("offline").requires(LivingTimeServer::canEdit)
+                .then(Commands.literal("status").executes(ctx -> auditResult(ctx.getSource(), OfflineCalendarAuditServer.status(ctx.getSource()))))
+                .then(Commands.literal("audit")
+                        .then(Commands.literal("enable").executes(ctx -> auditResult(ctx.getSource(), OfflineCalendarAuditServer.capture(ctx.getSource(), true))))
+                        .then(Commands.literal("disable").executes(ctx -> auditResult(ctx.getSource(), OfflineCalendarAuditServer.capture(ctx.getSource(), false))))));
         root.then(Commands.literal("wait").requires(EvolutionClockEvents::mayWait)
                 .then(Commands.argument("minutes", IntegerArgumentType.integer(1,105))
                 .executes(ctx -> waitResult(ctx.getSource(), ManualWaitServer.start(ctx.getSource().getPlayerOrException(),
@@ -77,6 +89,10 @@ public final class EvolutionClockEvents {
     private static boolean mayWait(CommandSourceStack source) {
         return source.getEntity() instanceof ServerPlayer && !source.getServer().isDedicatedServer()
                 && LivingTimeServer.canEdit(source);
+    }
+    private static int auditResult(CommandSourceStack source, OfflineCalendarAuditServer.Result result) {
+        if (!result.accepted()) { source.sendFailure(Component.literal(result.message())); return 0; }
+        source.sendSuccess(() -> Component.literal(result.message()), false); return 1;
     }
     private static int waitResult(CommandSourceStack source, ManualWaitServer.Result result) {
         if (!result.accepted()) { source.sendFailure(Component.literal(result.message())); return 0; }

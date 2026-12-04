@@ -13,7 +13,12 @@ public record OfflineProgressionPolicy(Mode mode, BigDecimal maximumCalendarDays
         if (maximumCalendarDays != null && (maximumCalendarDays.signum() <= 0
                 || maximumCalendarDays.precision() > 32 || Math.abs((long) maximumCalendarDays.scale()) > 12))
             throw new IllegalArgumentException("Unsupported offline calendar-day cap");
-        if (maximumCalendarDays != null) maximumCalendarDays = maximumCalendarDays.stripTrailingZeros();
+        if (maximumCalendarDays != null) {
+            maximumCalendarDays = maximumCalendarDays.stripTrailingZeros();
+            // The canonical value must also satisfy the persistent representation.
+            if (Math.abs((long) maximumCalendarDays.scale()) > 12)
+                throw new IllegalArgumentException("Unsupported canonical offline calendar-day cap");
+        }
     }
     public static OfflineProgressionPolicy disabled() { return new OfflineProgressionPolicy(Mode.DISABLED, null); }
 }

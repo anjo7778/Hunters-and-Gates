@@ -1,0 +1,2 @@
+com.huntersandgates.society.recognition.BoundedRecognitionCandidatesTest: found=9 succeeded=9 failed=0 skipped=0
+TOTAL found=9 succeeded=9 totalFailures=0

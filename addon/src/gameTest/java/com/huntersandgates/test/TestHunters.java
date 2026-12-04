@@ -36,9 +36,12 @@ final class TestHunters implements AutoCloseable {
 
     private TestHunters(GameTestHelper helper) {this(helper,false);}
     private TestHunters(GameTestHelper helper,boolean opposing) {
+        this(helper,opposing,new GameProfile(UUID.randomUUID(),
+                opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test"));
+    }
+    private TestHunters(GameTestHelper helper,boolean opposing,GameProfile profile) {
         opposingLogin=opposing;
         var level = helper.getLevel();
-        var profile = new GameProfile(UUID.randomUUID(), opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
         var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
                 ConnectionType.NEOFORGE);
@@ -69,6 +72,10 @@ final class TestHunters implements AutoCloseable {
     }
     /** Unique display name for simultaneous genuine login fixtures; UUID remains the native identity. */
     static TestHunters opposing(GameTestHelper helper) {return awaken(helper,new TestHunters(helper,true));}
+    /** Recreate one genuine login identity between isolated callbacks without retaining a live player. */
+    static TestHunters opposing(GameTestHelper helper,UUID id) {
+        return awaken(helper,new TestHunters(helper,true,new GameProfile(id,"HG_PvP_"+id.toString().substring(0,8))));
+    }
     private static TestHunters awaken(GameTestHelper helper,TestHunters fixture) {
         helper.assertTrue(HunterClassRegistry.assign(fixture.player, HunterClassRegistry.FIGHTER),
                 "Native class assignment must succeed in fixture setup");

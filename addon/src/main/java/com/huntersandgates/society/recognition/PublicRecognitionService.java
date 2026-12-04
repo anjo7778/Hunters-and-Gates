@@ -10,22 +10,25 @@ import com.nexshey.huntersociety.data.HunterOperationalState;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.guild.NpcGuildBootstrap;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.AbortableIterationConsumer;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.solocraft.entity.HunterEntity;
 
 /** Nearby recognition consumes public civic information; it never awards fame or discovers private powers. */
 public final class PublicRecognitionService {
     public static final int SCAN_INTERVAL_TICKS = 20;
-    public static final int MAX_CANDIDATES = 16;
+    public static final int MAX_CANDIDATES = BoundedRecognitionCandidates.MAX_CAPACITY;
     public static final double RECOGNITION_DISTANCE = 8.0;
     private static final Map<MinecraftServer, ScanCursor> CURSORS = new WeakHashMap<>();
 
@@ -34,12 +37,20 @@ public final class PublicRecognitionService {
     private static final class ScanCursor {
         long lastTick = -1;
         int nextPlayer;
+        final Map<UUID, ObserverCursor> observers = new HashMap<>();
+    }
+
+    private static final class ObserverCursor {
+        ResourceKey<Level> dimension;
+        UUID previousAttempted;
+
+        ObserverCursor(ResourceKey<Level> dimension) { this.dimension = dimension; }
     }
 
     public record Recognition(UUID observerId, String observerName, UUID subjectId,
                               String subjectName, PublicRecognitionRules.Reason reason) {}
 
-    /** Called by the existing society service pass; at most one player and sixteen local candidates per pass. */
+    /** One player and at most sixteen full recognition attempts per pass; spatial visits are not a hard work budget. */
     public static void advance(MinecraftServer server, HunterSocietySavedData data, SocietyServicesState state) {
         CountryServer.requireThread(server);
         if (!state.life().publicRecognitionEnabled()) return;
@@ -49,17 +60,30 @@ public final class PublicRecognitionService {
         if (now <= cursor.lastTick) return;
         cursor.lastTick = now;
         var players = server.getPlayerList().getPlayers();
+        cursor.observers.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
         if (players.isEmpty()) return;
         if (cursor.nextPlayer >= players.size()) cursor.nextPlayer = 0;
         ServerPlayer subject = players.get(cursor.nextPlayer++);
         if (!available(subject) || state.civic().publicProfile(subject.getUUID())
                 .flatMap(PublicRecognitionRules::reason).isEmpty()) return;
-        var candidates = new ArrayList<HunterEntity>(MAX_CANDIDATES);
-        // The native query caps collected candidates; its underlying spatial-index visits are not a hard work budget.
-        subject.serverLevel().getEntities(EntityTypeTest.forClass(HunterEntity.class),
-                subject.getBoundingBox().inflate(RECOGNITION_DISTANCE), ignored -> true, candidates, MAX_CANDIDATES);
-        for (HunterEntity observer : candidates) {
-            if (recognize(subject, observer).isPresent()) return;
+        var observers = cursor.observers.computeIfAbsent(subject.getUUID(),
+                ignored -> new ObserverCursor(subject.level().dimension()));
+        if (!observers.dimension.equals(subject.level().dimension())) {
+            observers.dimension = subject.level().dimension();
+            observers.previousAttempted = null;
+        }
+        var candidates = new BoundedRecognitionCandidates<HunterEntity>(observers.previousAttempted, MAX_CANDIDATES);
+        // Visit the native spatial index without materializing the crowd. Selection retains only sixteen
+        // candidates and orders them independently of the index, so an ineligible front group cannot starve others.
+        subject.serverLevel().getEntities().get(EntityTypeTest.forClass(HunterEntity.class),
+                subject.getBoundingBox().inflate(RECOGNITION_DISTANCE), observer -> {
+                    candidates.offer(observer.getUUID(), observer);
+                    return AbortableIterationConsumer.Continuation.CONTINUE;
+                });
+        if (candidates.size() == 0) observers.previousAttempted = null;
+        for (var candidate : candidates.candidates()) {
+            observers.previousAttempted = candidate.id();
+            if (recognize(subject, candidate.value()).isPresent()) return;
         }
     }
 

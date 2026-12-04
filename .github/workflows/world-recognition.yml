@@ -43,6 +43,7 @@ jobs:
           ./gradlew --no-daemon --console=plain --max-workers=2 -PfullPackRuntime=true
           :test
           --tests com.huntersandgates.society.recognition.PublicRecognitionRulesTest
+          --tests com.huntersandgates.society.recognition.BoundedRecognitionCandidatesTest
           --tests com.huntersandgates.society.life.PublicRecognitionStateTest
           --tests com.huntersandgates.society.life.LifeStateTest
           --tests com.huntersandgates.society.life.PlayerAcademyProgressTest

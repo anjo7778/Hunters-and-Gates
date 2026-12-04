@@ -53,6 +53,11 @@ import net.solocraft.init.SololevelingModEntities;
 public final class NativeSocietyRecognitionGameTests {
     private static final String BATCH = "huntersgates_society_recognition";
 
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 120)
+    public static void automaticScanReachesDisclosedHunterBeyondTwoFullCandidatePages(GameTestHelper helper) {
+        new CrowdScanSequence(helper).schedule();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
     public static void automaticScanFindsLoggedInPublicHunterOnce(GameTestHelper helper) {
         long now = helper.getLevel().getServer().overworld().getGameTime();
@@ -383,6 +388,89 @@ public final class NativeSocietyRecognitionGameTests {
         return (HunterSocietySavedData) method.invoke(null, tag, registries);
     }
 
+    /** Only stable identity specifications and the detached runtime cursor survive between callbacks. */
+    private static final class CrowdScanSequence {
+        final GameTestHelper helper;
+        final UUID playerId = UUID.randomUUID();
+        final List<UUID> profileIds;
+        final List<UUID> bodyIds;
+        Object cursorCheckpoint;
+        int pass;
+
+        CrowdScanSequence(GameTestHelper helper) {
+            this.helper = helper;
+            var profiles = new ArrayList<UUID>();
+            var bodies = new ArrayList<UUID>();
+            long namespace = UUID.randomUUID().getMostSignificantBits();
+            for (int index = 0; index < PublicRecognitionService.MAX_CANDIDATES * 2 + 1; index++) {
+                profiles.add(UUID.randomUUID());
+                bodies.add(new UUID(namespace, index + 1L));
+            }
+            profileIds = List.copyOf(profiles);
+            bodyIds = List.copyOf(bodies);
+        }
+
+        void schedule() {
+            long now = helper.getLevel().getServer().overworld().getGameTime();
+            long delay = PublicRecognitionService.SCAN_INTERVAL_TICKS
+                    - Math.floorMod(now, PublicRecognitionService.SCAN_INTERVAL_TICKS);
+            helper.runAfterDelay(delay, this::scan);
+        }
+
+        void scan() {
+            // Rebuild the same physical identities and positions, and restore the production world before yielding.
+            try (Fixture f = new Fixture(helper); var player = TestHunters.opposing(helper, playerId);
+                 var scan = new ScanCursorIsolation(f.server, cursorCheckpoint)) {
+                f.players.add(playerId);
+                player.observeNativePresences();
+                BlockPos position = helper.absolutePos(new BlockPos(1, 1, 1));
+                player.player.connection.teleport(position.getX() + 0.5, position.getY(), position.getZ() + 0.5, 0, 0);
+                player.acknowledgeNativeTeleports();
+                helper.assertTrue(player.player.getGameProfile().getId().equals(playerId)
+                                && f.server.getPlayerList().getPlayers().size() == 1
+                                && f.server.getPlayerList().getPlayer(playerId) == player.player,
+                        "Each pass uses the same genuine logged-in identity without retaining an online fixture between ticks");
+                helper.assertTrue(f.server.overworld().getGameTime() % PublicRecognitionService.SCAN_INTERVAL_TICKS == 0,
+                        "Every crowd scan runs on a natural scan boundary without changing the world clock");
+                for (int index = 0; index < bodyIds.size(); index++) {
+                    boolean last = index == bodyIds.size() - 1;
+                    var profile = f.hunter(profileIds.get(index), last ? "Final crowd witness" : "Private crowd witness " + index);
+                    var body = f.body(profile, 4, 1, true, bodyIds.get(index));
+                    helper.assertTrue(helper.getLevel().getEntity(bodyIds.get(index)) == body,
+                            "Every stable crowd identity is a current physical native presence");
+                    if (!last) f.civic().conceal(profile.hunterId, true);
+                }
+                f.register(player);
+                f.nativeClears(player, 25);
+                f.life().setPublicRecognitionEnabled(true);
+                player.drainOutboundPackets();
+
+                PublicRecognitionService.advance(f.server, f.data, f.carrier.hg$getServices());
+                var greetings = player.drainOutboundPackets().stream()
+                        .filter(NativeSocietyRecognitionGameTests::isRecognitionPacket)
+                        .map(ClientboundSystemChatPacket.class::cast).toList();
+                if (pass < 2) {
+                    helper.assertTrue(greetings.isEmpty() && f.life().lastPublicRecognitionTick() == -1,
+                            "The first two bounded passes cannot disclose the private Hunters or reach beyond their sixteen candidates");
+                } else {
+                    helper.assertTrue(greetings.size() == 1
+                                    && ((TranslatableContents) greetings.getFirst().content().getContents()).getKey()
+                                    .equals("message.huntersgates.recognition.raids")
+                                    && ((TranslatableContents) greetings.getFirst().content().getContents()).getArgs()[0]
+                                    .equals("Final crowd witness")
+                                    && f.life().person(profileIds.getLast()).memories().stream()
+                                    .anyMatch(memory -> memory.kind().equals("PUBLIC_RECOGNITION") && playerId.equals(memory.other()))
+                                    && f.life().lastPublicRecognitionTick() == f.server.overworld().getGameTime(),
+                            "The third real pass reaches the disclosed thirty-third Hunter instead of repeating the first sixteen forever");
+                }
+                cursorCheckpoint = scan.checkpoint();
+                helper.assertTrue(cursorCheckpoint != null, "The real dispatcher retains its progress between these isolated passes");
+            }
+            if (++pass == 3) helper.succeed();
+            else schedule();
+        }
+    }
+
     /** Preserve the world's cursor while this test exercises the actual automatic dispatcher. */
     private static final class ScanCursorIsolation implements AutoCloseable {
         final MinecraftServer server;
@@ -390,8 +478,10 @@ public final class NativeSocietyRecognitionGameTests {
         final boolean priorPresent;
         final Object prior;
 
+        ScanCursorIsolation(MinecraftServer server) { this(server, null); }
+
         @SuppressWarnings("unchecked")
-        ScanCursorIsolation(MinecraftServer server) {
+        ScanCursorIsolation(MinecraftServer server, Object checkpoint) {
             this.server = server;
             try {
                 var field = PublicRecognitionService.class.getDeclaredField("CURSORS");
@@ -402,7 +492,10 @@ public final class NativeSocietyRecognitionGameTests {
             }
             priorPresent = cursors.containsKey(server);
             prior = cursors.remove(server);
+            if (checkpoint != null) cursors.put(server, checkpoint);
         }
+
+        Object checkpoint() { return cursors.get(server); }
 
         @Override public void close() {
             cursors.remove(server);
@@ -457,8 +550,10 @@ public final class NativeSocietyRecognitionGameTests {
         LifeState life() { return carrier.hg$getServices().life(); }
         CivicState civic() { return carrier.hg$getServices().civic(); }
 
-        SocietyHunterProfile hunter(String name) {
-            var profile = new SocietyHunterProfile(UUID.randomUUID(), null, name, "E", "Fighter");
+        SocietyHunterProfile hunter(String name) { return hunter(UUID.randomUUID(), name); }
+
+        SocietyHunterProfile hunter(UUID id, String name) {
+            var profile = new SocietyHunterProfile(id, null, name, "E", "Fighter");
             profile.level = 1;
             profile.potential = 50;
             profile.awakeningPower = 100;
@@ -482,8 +577,13 @@ public final class NativeSocietyRecognitionGameTests {
         }
 
         HunterEntity body(SocietyHunterProfile profile, int x, int z, boolean authoritative) {
+            return body(profile, x, z, authoritative, null);
+        }
+
+        HunterEntity body(SocietyHunterProfile profile, int x, int z, boolean authoritative, UUID bodyId) {
             var body = (HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
             helper.assertTrue(body != null, "The pinned native Hunter entity factory is available");
+            if (bodyId != null) body.setUUID(bodyId);
             BlockPos position = helper.absolutePos(new BlockPos(x, 1, z));
             body.setPos(position.getX() + 0.5, position.getY(), position.getZ() + 0.5);
             body.setNoGravity(true);

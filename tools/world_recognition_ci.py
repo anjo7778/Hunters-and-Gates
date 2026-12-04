@@ -19,6 +19,7 @@ EVIDENCE = Path("addon/build/recognition-evidence")
 NATIVE_SOURCE = Path("addon/src/gameTest/java/com/huntersandgates/test")
 UNIT_CLASSES = (
     "com.huntersandgates.society.recognition.PublicRecognitionRulesTest",
+    "com.huntersandgates.society.recognition.BoundedRecognitionCandidatesTest",
     "com.huntersandgates.society.life.PublicRecognitionStateTest",
     "com.huntersandgates.society.life.LifeStateTest",
     "com.huntersandgates.society.life.PlayerAcademyProgressTest",
@@ -184,7 +185,7 @@ def verify() -> int:
         unit_folder = ROOT / "addon/build/test-results/test"
         unit_paths = {unit_folder / ("TEST-" + cls + ".xml") for cls in UNIT_CLASSES}
         require(set(unit_folder.glob("TEST-*.xml")) == unit_paths,
-                "Unit reports must contain exactly the five selected classes")
+                "Unit reports must contain exactly the selected classes")
         units = {}
         for cls in UNIT_CLASSES:
             path = unit_folder / ("TEST-" + cls + ".xml")

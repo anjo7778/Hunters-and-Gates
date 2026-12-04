@@ -133,6 +133,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         static final int CHECKPOINT_FILE_LIMIT=8*1024*1024;
         static final long CHECKPOINT_NBT_BUDGET=64L*1024*1024;
         static final int MAX_NATIVE_RETURN_RECOVERY_DAYS=7;
+        static final int MAX_CUSTODY_DIAGNOSTIC_SNAPSHOTS=6;
         final List<SocietyHunterProfile> profiles=new ArrayList<>();
         final java.util.Map<String,java.util.Map<String,Long>> checkpointReads=new LinkedHashMap<>();
         java.util.Map<String,Object> firstMeleeGuardFailure=java.util.Map.of();
@@ -171,6 +172,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         int returnInjuryDays,recoveryCycles;
         boolean returnInjured,returnRecoveryChecked,originalFrameHeldUntilRecovery;
         ItemStack usedBearer,prerequisiteFrame;
+        int custodyDiagnosticSnapshots,custodyLoggedMilestone=-1,custodyScopedPortalCount=-1;
+        long custodyDiagnosticStarted=-1,custodyObservedTick=-1,custodyPortalQueryTick=-1,custodyNavigationObservedTick=-1;
+        String custodyWait="not_observed",custodyLoggedWait="",custodyNavigationWait="not_observed";
+        ItemEntity custodyObservedDrop;
+        List<Portal12Entity> custodyPortalSample=List.of();
+        net.minecraft.world.phys.AABB custodyPortalQueryBounds;
+        Vec3 custodyNavigationNext;
+        boolean custodyNavigationEntitiesLoaded,custodyNavigationTicking,custodyNavigationTickingObserved;
 
         Fixture(GameTestHelper helper){super(helper);}
         @Override String runProperty(){return PROPERTY;}
@@ -368,11 +377,22 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "Controlled navigation retains the exact original live native helper and admitted party: "+status());
             var delta=position.subtract(hunter.player.position());double distance=delta.length();
             if(distance<.001)return true;
-            long now=home.getGameTime();if(lastNavigationTick==now)return false;
+            long now=home.getGameTime();if(lastNavigationTick==now){
+                if(stage==5&&afterPhase==0)custodyNavigationWait="already_moved_this_tick";
+                return false;
+            }
             double step=Math.min(4,distance);
             Vec3 next=hunter.player.position().add(delta.scale(step/distance));
             var chunk=new ChunkPos(BlockPos.containing(next));releaseOldNavigationTickets(chunk.toLong());force(chunk.x,chunk.z);
-            if(!dungeon.areEntitiesLoaded(chunk.toLong())||!dungeon.isPositionEntityTicking(BlockPos.containing(next)))return false;
+            boolean entitiesLoaded=dungeon.areEntitiesLoaded(chunk.toLong());
+            boolean entityTicking=entitiesLoaded&&dungeon.isPositionEntityTicking(BlockPos.containing(next));
+            if(stage==5&&afterPhase==0){
+                custodyNavigationObservedTick=now;custodyNavigationNext=next;
+                custodyNavigationEntitiesLoaded=entitiesLoaded;custodyNavigationTicking=entityTicking;
+                custodyNavigationTickingObserved=entitiesLoaded;
+                custodyNavigationWait=entityTicking?"advancing_original_party":"next_chunk_not_entity_ready";
+            }
+            if(!entitiesLoaded||!entityTicking)return false;
             super.move(next);
             // Keep this exact original body in the prepared footprint, so its
             // ordinary FollowOwnerGoal never jumps into an untracked section.
@@ -593,11 +613,14 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
         @Override boolean afterDrops(long now)throws Exception{
+            if(custodyDiagnosticStarted<0)custodyDiagnosticStarted=System.nanoTime();
+            if(now-stageTick>=4000)custodySnapshot(now,true);
             helper.assertTrue(now-stageTick<4000,"Native post-discovery custody completes within its bounded journey: "+status());
             if(afterPhase==0){
                 helper.assertTrue(originalGateUnloaded&&gateAbsent(),"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded");
                 var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)
                     ||value.getItem().is(ArtifactContent.AEGIS_CORE.get())).findFirst().orElseThrow();
+                custodyObservedDrop=drop;
                 if(originalDrop==null){
                     originalDrop=drop.getUUID();
                     helper.assertTrue(dungeon.getEntity(originalDrop)==drop,"The witnessed original core joined the native level");
@@ -617,17 +640,20 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 }
                 raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
                 core=commerce.lot(originalDrop);
-                if(core==null)return false; // The production native entity tick performs collection.
+                if(core==null){observeCustodyWait("original_core_escrow",now);return false;} // The production native entity tick performs collection.
                 helper.assertTrue(drop.isRemoved()&&drop.getItem().isEmpty()&&core.owner.equals(Owner.hunter(finder()))
                     &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
                     &&!UniqueAegisLedger.get(server).issued(),
                     "The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease");
                 if(corePickupTick==0)corePickupTick=home.getGameTime();
-                var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,hunter.player.getBoundingBox().inflate(192),
+                custodyPortalQueryBounds=hunter.player.getBoundingBox().inflate(192);
+                var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,custodyPortalQueryBounds,
                     value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString()));
-                if(portals.isEmpty())return false;
+                custodyPortalQueryTick=now;custodyScopedPortalCount=portals.size();
+                custodyPortalSample=portals.stream().limit(2).toList();
+                if(portals.isEmpty()){observeCustodyWait("original_scoped_return_portal",now);return false;}
                 helper.assertTrue(portals.size()==1,"Native boss completion creates one original scoped return portal");
-                if(!moveWithinOriginalParty(portals.getFirst().position()))return false;
+                if(!moveWithinOriginalParty(portals.getFirst().position())){observeCustodyWait("original_party_navigation",now);return false;}
                 portals.getFirst().mobInteract(hunter.player,InteractionHand.MAIN_HAND);
                 afterPhase=1;return false;
             }
@@ -919,6 +945,83 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 .resolve("data").resolve(UniqueAegisLedger.NAME+".dat")));
             Files.writeString(EVIDENCE,new GsonBuilder().setPrettyPrinting().create().toJson(row)+"\n");
             LogUtils.getLogger().info("HG_NPC_AEGIS_ACQUISITION_PASS {}",row);
+        }
+        /** Bounded observations only; authority lookups can revoke witnesses and are deliberately not called here. */
+        void observeCustodyWait(String branch,long now){
+            custodyWait=branch;custodyObservedTick=now;
+            int milestone=now-stageTick>=3000?2:now-stageTick>=1000?1:0;
+            if(custodyDiagnosticSnapshots<MAX_CUSTODY_DIAGNOSTIC_SNAPSHOTS-1
+                    &&(!branch.equals(custodyLoggedWait)||milestone>custodyLoggedMilestone)){
+                custodyLoggedWait=branch;custodyLoggedMilestone=milestone;custodySnapshot(now,false);
+            }
+        }
+        void custodySnapshot(long now,boolean terminal){
+            if(custodyDiagnosticSnapshots>=MAX_CUSTODY_DIAGNOSTIC_SNAPSHOTS)return;
+            int snapshot=++custodyDiagnosticSnapshots;
+            try{
+            var row=new LinkedHashMap<String,Object>();
+            row.put("kind","read_only_native_npc_custody_wait_v1");row.put("diagnostic_only",true);
+            row.put("snapshot",snapshot);row.put("snapshot_limit",MAX_CUSTODY_DIAGNOSTIC_SNAPSHOTS);
+            row.put("before_original_bound_assertion",terminal);row.put("after_phase",afterPhase);
+            row.put("phase0_last_wait",custodyWait);row.put("wait_observed_tick",custodyObservedTick);
+            row.put("sample_tick",now);row.put("stage_elapsed_ticks",now-stageTick);row.put("original_stage_tick_limit",4000);
+            row.put("stage_wall_elapsed_nanos",System.nanoTime()-custodyDiagnosticStarted);
+            row.put("original_instance",instance.id().toString());row.put("original_drop",String.valueOf(originalDrop));
+            row.put("player",custodyEntity(hunter.player));row.put("raid_body",custodyEntity(raidBody));
+            row.put("drop",custodyEntity(custodyObservedDrop));
+            if(custodyObservedDrop!=null){
+                var item=custodyObservedDrop.getItem();
+                row.put("drop_is_core",item.is(ArtifactContent.AEGIS_CORE.get()));row.put("drop_item_count",item.getCount());
+                row.put("drop_has_pickup_delay",custodyObservedDrop.hasPickUpDelay());
+                row.put("body_drop_distance_squared",raidBody.distanceToSqr(custodyObservedDrop));
+            }
+            row.put("core_present_at_existing_lookup",core!=null);
+            if(core!=null){
+                row.put("core_lot",core.id.toString());row.put("core_status",core.status.name());
+                row.put("core_owner_kind",core.owner.kind().name());row.put("core_owner",core.owner.id().toString());
+                row.put("core_stack_count",core.stack.isEmpty()?0:core.stack.contains("count")?core.stack.getInt("count"):1);
+            }
+            row.put("player_core_count",hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get()));
+            row.put("finder_status",String.valueOf(finderProfile.status));row.put("finder_operation",String.valueOf(finderProfile.operationalState));
+            row.put("finder_retirement_requested",finderProfile.retirementRequested);
+            row.put("portal_query_tick",custodyPortalQueryTick);row.put("original_portal_query_radius",192);
+            if(custodyPortalQueryBounds!=null){
+                var bounds=custodyPortalQueryBounds;
+                row.put("original_portal_query_min",List.of(bounds.minX,bounds.minY,bounds.minZ));
+                row.put("original_portal_query_max",List.of(bounds.maxX,bounds.maxY,bounds.maxZ));
+            }
+            row.put("original_scoped_portal_count",custodyScopedPortalCount);
+            row.put("portal_sample_limit",2);row.put("portal_sample",custodyPortalSample.stream().map(this::custodyEntity).toList());
+            row.put("next_chunk_observed_tick",custodyNavigationObservedTick);row.put("navigation_wait",custodyNavigationWait);
+            if(custodyNavigationNext!=null){
+                row.put("observed_next_position",coordinates(custodyNavigationNext));
+                row.put("observed_next_chunk",new ChunkPos(BlockPos.containing(custodyNavigationNext)).toLong());
+                row.put("observed_entities_loaded",custodyNavigationEntitiesLoaded);
+                row.put("position_entity_ticking_was_checked",custodyNavigationTickingObserved);
+                if(custodyNavigationTickingObserved)row.put("observed_position_entity_ticking",custodyNavigationTicking);
+            }
+            row.put("held_fixture_ticket_count",tickets.size());row.put("original_fixture_ticket_limit",16);
+            row.put("navigation_steps",navigationSteps);row.put("maximum_navigation_step",largestNavigationStep);
+            // Pretty-print keeps each fixed-size field below the existing 1024-character retained-log line limit.
+            LogUtils.getLogger().info("HG_NPC_CUSTODY_WAIT_DIAGNOSTIC {}",new GsonBuilder().setPrettyPrinting().create().toJson(row));
+            }catch(RuntimeException failure){
+                // Diagnostics must never replace the original custody assertion or consume an unbounded retry budget.
+                LogUtils.getLogger().warn("HG_NPC_CUSTODY_WAIT_DIAGNOSTIC_UNAVAILABLE snapshot={} after_phase={} wait={} cause={}",
+                    snapshot,afterPhase,custodyWait,failure.getClass().getSimpleName());
+            }
+        }
+        java.util.Map<String,Object> custodyEntity(Entity entity){
+            var row=new LinkedHashMap<String,Object>();row.put("present",entity!=null);if(entity==null)return row;
+            row.put("uuid",entity.getStringUUID());row.put("position",coordinates(entity.position()));row.put("ticks",entity.tickCount);
+            row.put("dimension",entity.level().dimension().location().toString());row.put("removed",entity.isRemoved());
+            row.put("removal_reason",String.valueOf(entity.getRemovalReason()));
+            row.put("loaded_identity",entity.level() instanceof net.minecraft.server.level.ServerLevel level&&level.getEntity(entity.getUUID())==entity);
+            if(entity instanceof LivingEntity living){row.put("alive",living.isAlive());row.put("health",living.getHealth());}
+            if(entity instanceof Mob mob){
+                row.put("no_ai",mob.isNoAi());var target=mob.getTarget();row.put("target",target==null?"none":target.getStringUUID());
+                row.put("target_alive",target!=null&&target.isAlive());
+            }
+            return row;
         }
         @Override String status(){return super.status()+" npcPhase="+afterPhase+" altarStrikes="+altarStrikes+" helpers="+nativeHelpers.size()
             +" altarGeometryUnavailable="+unavailableAltarObservations+" altarGeometryRecoveries="+altarGeometryRecoveries

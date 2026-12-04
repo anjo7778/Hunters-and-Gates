@@ -203,8 +203,9 @@ The integration adopts only those two exact removals. Its single remaining
 `TrainingService.executed` call is inside the original successful native commit
 predicate, after useful execution, actual payment and cooldown qualification.
 The existing real paid ordinary cast and funded success/failure controls remain.
-A new ordinary-cast negative control spends the real mana reserve from an owned
-construct's actual admission callback, then requires no cast cooldown and no
+A new ordinary-cast negative control requires a positive native price and spends
+the real mana reserve from an owned construct's actual admission callback. It
+requires zero remaining mana, the original ordinary-cast cooldown, and no
 laboratory report credit for the unpaid ability. Session shutdown must still
 remove the admitted effects through the original cleanup path.
 
@@ -213,6 +214,56 @@ retirement assertions, all Credits adapters, and the charter's pre-debit revisio
 guard. It does not import the sibling draft's alternate fixture timing policy.
 The corrected source and added native control require fresh complete acceptance;
 the preceding source's checks are historical evidence only.
+
+### Native expectation follow-up to `36d76073`
+
+The original city preflight recorded 1,057 native cases with two failures before
+rendering. The retained source, artifact digest and exact failed predicates are
+recorded in [the native failure record](verification/food-credits-native-36d760.json).
+
+The new ordinary laboratory negative had assumed that a failed final mana spend
+also suppresses native cooldown. Independent inspection of the exact pinned
+`SLR1.3.3.jar` establishes otherwise: its ordinary registry discards the spend
+boolean and then applies cooldown. The existing addon hooks preserve that ordinary
+behavior; funded/profiled casts have a different admission contract. The corrected
+test positively checks the native price, actual reserve drain, zero remaining
+mana and preserved cooldown, followed by the original paid-report exclusion and
+cleanup assertions. Observed mana and cooldown now accompany compound failures.
+The production commit predicate and native cooldown behavior are unchanged.
+
+The NPC fixed-price resale case had retained an exact lowercase `gold` string.
+The public row now uses the world's selected `Gold` or `Credits` label, so that
+literal predicate was false before purchase assertions ran. The test now requires
+the same exact whole-lot price with the selected world unit. Its buy/no-auction
+actions, owner and quote refusals, original item components, custody, funded
+payable, conservation and exactly-once settlement assertions remain unchanged.
+The failure now includes actual row text and action verbs.
+
+Two other native failures need more evidence. The preserved-wallet full profile
+failed the original Tanker X-grade axe conservation assertion, although that case
+passed in native-modern and the Windows workshop preflight. The existing bounded
+money observer now also covers that exact axe/role, and the unchanged final
+assertion includes both actual balances and cycles. The 1,000-Gold total and
+original 700-tick limit remain required; the failure does not yet establish a
+payment defect or an ambient-simulation cause.
+The legacy workflow also retains those existing single-line observations using
+the modern native gate's bounded extractor: at most 128 MiB scanned, 32 KiB per
+row and 64 rows/256 KiB retained, with explicit truncation counters and source
+identity. This diagnostic collection runs even when the native step fails; it
+does not change the native command, verifier or pass/fail result.
+
+The Windows fresh NPC Aegis acquisition reached original boss completion but
+stopped in custody phase zero. At most six read-only snapshots now identify which
+existing wait is active: original core escrow, original scoped return portal, or
+original party navigation. They reuse the original portal results and chunk
+predicate observations with their actual observation times. They add no authority
+queries, chunk loads, movement or collection calls. All original assertions,
+the 4,000-tick stage limit, 16-ticket cap and four-block navigation step remain.
+
+This follow-up corrects two expectations and adds bounded diagnostics and their
+artifact retention, with no production, runtime-default, dependency or deadline changes. Neither
+the original compound failure messages nor the changed assertions are a
+substitute for fresh complete native execution on the corrected source.
 
 ### Historical local observations before the preceding hosted run
 

@@ -158,10 +158,11 @@ public final class NativeSocietyCommerceGameTests {
                 new com.huntersandgates.society.network.SocietyNetwork.Request(1,0,
                     com.huntersandgates.society.network.SocietyView.Page.MARKET,0,"read","",""));
             var publicListing=publicMarket.rows().stream().filter(r->r.id().equals(lot.id.toString())).findFirst().orElseThrow();
-            helper.assertTrue(publicListing.lines().contains("Fixed price · "+price+" gold total")
+            helper.assertTrue(publicListing.lines().contains("Fixed price · "+price+" "+com.huntersandgates.currency.WorldCredits.unitLabel(customer.player)+" total")
                 &&publicListing.actions().stream().anyMatch(action->action.verb().equals("fixed_price_buy"))
                 &&publicListing.actions().stream().noneMatch(action->action.verb().equals("auction_bid")),
-                "Actual native Hunter's listed original is accessible through the Society market");
+                "Actual native Hunter's listed original is accessible through the Society market; observed lines="+publicListing.lines()
+                    +"; actions="+publicListing.actions().stream().map(action->action.verb()).toList());
             helper.assertTrue(!CommerceService.buyFixedPrice(customer.player,f.data,f.state,lot.id,price+1).ok()
                     &&!CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,hunter.hunterId,lot.id,price).ok()
                     &&!CommerceService.cancelFixedPrice(customer.player,f.data,f.state,lot.id,price).ok(),"Altered quote, self purchase and foreign cancellation are refused");

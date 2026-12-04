@@ -104,14 +104,19 @@ public final class IntegrationCommands {
 
     private static int clock(CommandSourceStack source) {
         var level = source.getServer().overworld();
-        var samples = com.huntersandgates.evolution.time.LivingTimeServer.clocks(source.getServer());
-        var time = samples.routines();
+        var published = com.huntersandgates.evolution.time.LivingTimeServer.publishedObservation(source.getServer());
+        var time = com.huntersandgates.integration.WorldClockDomains.routines(level.getGameTime(), level.getDayTime());
         int minute = time.solar().civilMinute();
         info(source, "Elapsed native ticks=" + time.elapsed().ticks() + ", transport seconds="
                 + time.elapsed().transportSeconds() + ", routine poll slot=" + time.pollSlot());
         info(source, "Native solar time=" + time.solar().dayTime() + ", solar routine part=" + time.dayPart()
                 + ", dial minute of day=" + minute);
-        var clock = com.huntersandgates.evolution.time.LivingTimeServer.status(source.getServer());
+        if (published.isEmpty()) {
+            info(source, "Living Time has not been observed by its owner yet. No calendar save was loaded for this diagnostic.");
+            info(source, "Society chronology, calendar dates and historical receipts retain their own source units.");
+            return 1;
+        }
+        var clock = published.get().status(); var samples = published.get().clocks();
         info(source, "Living Time=" + (clock.healthy() ? clock.paused() ? "paused" : clock.enabled() ? "enabled" : "disabled" : "read-only recovery")
                 + ", settings revision=" + clock.settingsRevision() + ", native rate=" + level.getDayTimePerTick()
                 + ", native fraction=" + level.getDayTimeFraction());

@@ -10,6 +10,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.HolderLookup;
@@ -253,6 +255,82 @@ public final class LivingTimeGameTests {
         } catch (IOException failure) {
             throw new IllegalStateException("Could not exercise native clock recovery protection", failure);
         } finally { clean(directory); }
+        helper.succeed();
+    }
+
+    @SuppressWarnings("unchecked")
+    @GameTest(template = "empty", timeoutTicks = 80, batch = "huntersgates_living_time_observation")
+    public static void publishedClockObservationCannotInitializeOrReconcileItsOwner(GameTestHelper helper) throws Exception {
+        var server = helper.getLevel().getServer(); var level = server.overworld();
+        var activeField = LivingTimeServer.class.getDeclaredField("ACTIVE"); activeField.setAccessible(true);
+        var active = (Map<MinecraftServer, LivingTimeSavedData>) activeField.get(null);
+        var cacheField = DimensionDataStorage.class.getDeclaredField("cache"); cacheField.setAccessible(true);
+        var cache = (Map<String, SavedData>) cacheField.get(level.getDataStorage());
+        boolean wasPublished = active.containsKey(server), wasCached = cache.containsKey(LivingTimeSavedData.NAME);
+        var previousPublication = active.get(server); var previousCache = cache.get(LivingTimeSavedData.NAME);
+        float rate = level.getDayTimePerTick(), fraction = level.getDayTimeFraction();
+        long gameTime = level.getGameTime(), dayTime = level.getDayTime();
+        try {
+            // An unpublished native checkpoint with a mismatched elapsed anchor
+            // would be paused and release its rate if a diagnostic called data().
+            var initial = LivingTimeState.create(level.getSeed(), Math.addExact(gameTime, 1), dayTime, UUID.randomUUID());
+            var state = initial.configure(0, initial.settings().withEnabled(true), initial.lastGameTime(), dayTime, UUID.randomUUID());
+            var unpublished = LivingTimeSavedData.create(state); unpublished.setDirty(false);
+            cache.put(LivingTimeSavedData.NAME, unpublished); active.remove(server);
+            level.setDayTimePerTick(state.position().nativeRate(state.settings())); level.setDayTimeFraction(0);
+            float ownedRate = level.getDayTimePerTick();
+            var cacheBefore = new HashMap<>(cache);
+            var dirtyBefore = new HashMap<String, Boolean>();
+            cacheBefore.forEach((key, saved) -> { if (saved != null) dirtyBefore.put(key, saved.isDirty()); });
+            Runnable unchanged = () -> {
+                helper.assertTrue(cacheBefore.equals(cache)
+                        && dirtyBefore.entrySet().stream().allMatch(entry -> cache.get(entry.getKey()).isDirty() == entry.getValue()),
+                        "Published clock observation preserves every native saved owner, cached null and dirty flag");
+                helper.assertTrue(unpublished.state() == state
+                        && Float.floatToIntBits(level.getDayTimePerTick()) == Float.floatToIntBits(ownedRate)
+                        && Float.floatToIntBits(level.getDayTimeFraction()) == Float.floatToIntBits(0)
+                        && level.getGameTime() == gameTime && level.getDayTime() == dayTime,
+                        "Read-only observation neither reconciles a mismatched checkpoint nor changes native time/rate/fraction");
+            };
+            for (int i = 0; i < 3; i++) {
+                helper.assertTrue(LivingTimeServer.publishedObservation(server).isEmpty() && !active.containsKey(server),
+                        "An unpublished clock remains unobserved even when native storage already contains a checkpoint");
+                unchanged.run();
+            }
+            helper.assertTrue(server.getCommands().getDispatcher().execute("hgintegration clock", server.createCommandSourceStack().withPermission(4)) == 1
+                    && !active.containsKey(server), "The actual integration clock command also leaves the owner unpublished");
+            unchanged.run();
+
+            active.put(server, null);
+            var absent = LivingTimeServer.publishedObservation(server).orElseThrow();
+            helper.assertTrue(absent.status().healthy() && !absent.status().enabled() && absent.clocks().calendar().isEmpty()
+                    && absent.clocks().ecology().orElseThrow().day() == gameTime / 24_000
+                    && active.containsKey(server) && active.get(server) == null,
+                    "Confirmed owner absence is distinguishable from an unobserved clock without loading the cached checkpoint");
+            unchanged.run();
+
+            active.put(server, unpublished);
+            var published = LivingTimeServer.publishedObservation(server).orElseThrow();
+            helper.assertTrue(published.status().enabled() && !published.status().paused()
+                    && published.status().epoch().equals(state.epoch()) && published.clocks().calendar().isEmpty()
+                    && active.get(server) == unpublished,
+                    "An existing publication is projected exactly; current anchor mismatch withholds schedule authority without mutating its owner");
+            unchanged.run();
+
+            var future = unpublished.save(new CompoundTag(), level.registryAccess()); future.putInt("schema", 99);
+            var quarantine = LivingTimeSavedData.load(future, level.registryAccess()); active.put(server, quarantine);
+            var quarantined = LivingTimeServer.publishedObservation(server).orElseThrow();
+            helper.assertTrue(!quarantined.status().healthy() && quarantined.clocks().calendar().isEmpty()
+                    && quarantined.clocks().ecology().isEmpty() && !quarantine.isDirty()
+                    && quarantine.save(new CompoundTag(), level.registryAccess()).equals(future)
+                    && active.get(server) == quarantine, "A published future checkpoint stays read-only without a fallback clock");
+            unchanged.run();
+        } finally {
+            if (wasPublished) active.put(server, previousPublication); else active.remove(server);
+            if (wasCached) cache.put(LivingTimeSavedData.NAME, previousCache); else cache.remove(LivingTimeSavedData.NAME);
+            level.setDayTimePerTick(rate); level.setDayTimeFraction(fraction);
+        }
+        System.out.println("HG_LIVING_TIME_PUBLISHED_OBSERVATION_PASSED unobserved_distinct=true cache_unchanged=true rate_unchanged=true quarantine_preserved=true");
         helper.succeed();
     }
 

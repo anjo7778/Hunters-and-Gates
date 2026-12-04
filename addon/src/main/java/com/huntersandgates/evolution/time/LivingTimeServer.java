@@ -29,6 +29,9 @@ public final class LivingTimeServer {
                            LivingTimeSettings settings, UUID epoch, CalendarPosition position,
                            LivingTimeState.PauseReason pauseReason, String notice) {}
     public record Result(String code, String message, Snapshot snapshot) {}
+    public record PublishedObservation(Snapshot status, WorldClockDomains.LivingSample clocks) {
+        public PublishedObservation { Objects.requireNonNull(status); Objects.requireNonNull(clocks); }
+    }
     private LivingTimeServer() {}
 
     public static void beforeTick(MinecraftServer server) {
@@ -87,7 +90,10 @@ public final class LivingTimeServer {
 
     public static Snapshot status(MinecraftServer server) {
         requireThread(server);
-        var data = data(server);
+        return status(server, data(server));
+    }
+
+    private static Snapshot status(MinecraftServer server, LivingTimeSavedData data) {
         if (data == null) {
             CalendarPosition point = null;
             try { point = CalendarPosition.fromNativeDayTime(server.overworld().getDayTime()); }
@@ -119,10 +125,27 @@ public final class LivingTimeServer {
         return sample.isPresent() ? OptionalLong.of(sample.get().day()) : OptionalLong.empty();
     }
 
-    /** Typed read-only adapters; no Society load, rescaling, replay, or additional saved owner. */
+    /** Owner lifecycle adapters; may initialize/reconcile this clock, but never load Society or rescale/replay its time. */
     public static WorldClockDomains.LivingSample clocks(MinecraftServer server) {
         requireThread(server);
-        var saved = data(server); var level = server.overworld();
+        return clocks(server, data(server));
+    }
+
+    /**
+     * Strict diagnostic read of an already-published owner. Empty means the
+     * lifecycle has not observed this world yet; a present disabled snapshot
+     * may represent its confirmed absence. This method never loads SavedData,
+     * creates a cache entry, reconciles an anchor, changes a rate or marks dirty.
+     */
+    public static Optional<PublishedObservation> publishedObservation(MinecraftServer server) {
+        requireThread(server);
+        if (!ACTIVE.containsKey(server)) return Optional.empty();
+        var saved = ACTIVE.get(server);
+        return Optional.of(new PublishedObservation(status(server, saved), clocks(server, saved)));
+    }
+
+    private static WorldClockDomains.LivingSample clocks(MinecraftServer server, LivingTimeSavedData saved) {
+        var level = server.overworld();
         var elapsed = new WorldClockDomains.Elapsed(level.getGameTime());
         var solar = new WorldClockDomains.Solar(level.getDayTime());
         if (saved != null && !saved.healthy(level.getSeed()))

@@ -278,7 +278,11 @@ display calendar. `hunterclock enable`, `disable`, and `durations <daylight>
 <night> <sunrise> <sunset>` retain the original integrated-owner or dedicated
 level-four operator guard and settings-revision check. `/hgintegration clock`
 also reports the native rate/fraction, owner state and migrated ecology day
-without initializing Society saves. Solar zero still means 06:00; midnight is
+through `LivingTimeServer.publishedObservation`, which reads only an existing
+owner publication. An unobserved owner remains distinct from confirmed absent
+clock data; diagnostics never load SavedData, reconcile anchors or release a
+native rate. The original `hunterclock` command keeps the clock lifecycle's
+load/recovery behavior. Society saves are not initialized. Solar zero still means 06:00; midnight is
 18,000 solar units. Civil display dates do not rewrite historical eras.
 
 Original schema-1 clock saves load without resetting their fraction, epoch,
@@ -297,6 +301,10 @@ private native disk reopen, future payload preservation, and recovery-only
 and corrupt-file protection. Those native tests, mapped compilation, full
 transport/story regressions and complete process-restart acceptance still
 require the coordinated combined-tree run; the pure result is not that proof.
+A native observation fixture also checks unpublished, confirmed-absent,
+published-mismatched and quarantined clock states against the actual native
+SavedData cache, exact dirty flags and native rate/fraction, including the
+real `/hgintegration clock` command.
 
 ## INT-08 — preserve recovery evidence before fresh initialization
 

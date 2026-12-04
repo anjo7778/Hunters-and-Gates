@@ -149,11 +149,41 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         int unavailableAltarObservations,altarGeometryRecoveries;
         long firstAltarGeometryRecovery=-1;
         boolean waitingForAltarGeometry;
-        long lastAltarStandOffTick=Long.MIN_VALUE;
         int altarStandOffMoves;
         double largestAltarStandOffPlayerStep,largestAltarStandOffFinderStep;
         boolean altarNavigationLogged;
         java.util.Map<String,Object> firstAltarStandOff=java.util.Map.of(),lastAltarStandOff=java.util.Map.of();
+        // This fallback only walks supported waypoints; altar selection remains
+        // the unchanged native scan on a later ordinary fixture turn.
+        static final int ALTAR_ROUTE_NODES=1024,ALTAR_ROUTE_EDGES=8192,ALTAR_ROUTE_WAYPOINTS=128;
+        static final int ALTAR_ROUTE_FACES=128,ALTAR_ROUTE_LEVELS=16,ALTAR_ROUTE_ROWS=16;
+        static final double ALTAR_SUPPORT_EPS=1.0e-6;
+        final List<GroundSupport> altarGroundPath=new ArrayList<>();
+        final List<Vec3> unavailableGroundGoals=new ArrayList<>();
+        final List<java.util.Map<String,Object>> altarGroundSegments=new ArrayList<>();
+        java.util.Map<String,Object> firstGroundPlan=java.util.Map.of(),lastGroundPlan=java.util.Map.of(),lastGroundWait=java.util.Map.of();
+        GroundTransition altarGroundTransition;
+        long lastGroundPlanTick=Long.MIN_VALUE,groundTransitionSequence;
+        long minimumGroundPlanInterval=Long.MAX_VALUE,lastGroundMoveTick=Long.MIN_VALUE,minimumGroundMoveInterval=Long.MAX_VALUE;
+        int groundPlans,groundMoves,groundInvalidations,groundWaits,groundProjections,groundCompletedTransitions;
+        int groundMaxNodes,groundMaxEdges,groundMaxProbes,groundMaxWaypoints;
+        double groundMaxSegment,groundMaxRise,groundMaxDrop,groundMaxFinderDisplacement;
+        boolean groundRecoveryRequired,altarGroundLogged;
+        record GroundSupport(Vec3 point,net.minecraft.world.phys.AABB shape){}
+        record GroundNode(GroundSupport support,GroundNode parent,int length){}
+        static final class GroundSearch {
+            int nodes,expanded,edges,probes,faces,blocked;
+            boolean limited;
+        }
+        static final class GroundTransition {
+            final long id;final int plan;final Vec3 from,to;final double maxUpStep;
+            final List<Vec3> segments;final String kind;int next;
+            GroundTransition(long id,int plan,Vec3 from,Vec3 to,double maxUpStep,List<Vec3> segments,String kind){
+                this.id=id;this.plan=plan;this.from=from;this.to=to;this.maxUpStep=maxUpStep;this.segments=List.copyOf(segments);this.kind=kind;
+            }
+            boolean projection(){return !kind.equals("standing_edge");}
+            Vec3 expected(){return next==0?from:segments.get(next-1);}
+        }
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         record OriginalHelper(SocietyHunterProfile profile,NativeAegisDiscovery.NpcParty party){}
         final java.util.Map<HunterEntity,OriginalHelper> originalHelpers=new java.util.IdentityHashMap<>();
@@ -629,49 +659,248 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "Ordinary altar aiming and player-only movement leave the original native finder position, target and AI unchanged");
             return arrived;
         }
-        double altarStandOffScore(Vec3 position,List<AltarTarget> altars){
-            return altars.stream().mapToDouble(value->value.body().getBoundingBox().distanceToSqr(position)).min().orElse(0);
+        net.minecraft.world.phys.AABB altarGroundBox(Vec3 at){
+            return hunter.player.getBoundingBox().move(at.subtract(hunter.player.position()));
         }
-        void ordinaryAltarStandOff(DungeonMobEntity god,List<AltarTarget> altars,long now)throws Exception{
-            if(altars.isEmpty()||DivineAltars.isOpen(god)||(lastAltarStandOffTick!=Long.MIN_VALUE&&now-lastAltarStandOffTick<20)
-                    ||lastNavigationTick==now)return;
-            var playerBefore=hunter.player.position();var finderBefore=raidBody.position();
-            double currentScore=altarStandOffScore(playerBefore,altars),currentBossDistance=boss.getBoundingBox().distanceToSqr(playerBefore);
-            Vec3 selected=null;double bestScore=currentScore,bestBossDistance=currentBossDistance;
-            for(var offset:List.of(new Vec3(1,0,0),new Vec3(-1,0,0),new Vec3(0,0,1),new Vec3(0,0,-1),
-                    new Vec3(1,0,1),new Vec3(-1,0,1),new Vec3(1,0,-1),new Vec3(-1,0,-1))){
-                var desired=playerBefore.add(offset.normalize().scale(4));var delta=desired.subtract(playerBefore);double distance=delta.length();
-                var next=playerBefore.add(delta.scale(Math.min(4,distance)/distance));
-                var playerDelta=next.subtract(playerBefore);var finderDelta=next.subtract(finderBefore);
-                var playerBox=hunter.player.getBoundingBox().move(playerDelta);var finderBox=raidBody.getBoundingBox().move(finderDelta);
-                if(!clearAltarPlayerPoint(playerBox,null)||!clearAltarVolume(hunter.player,hunter.player.getBoundingBox().expandTowards(playerDelta))
-                        ||!clearAltarVolume(raidBody,finderBox)||!clearAltarVolume(raidBody,raidBody.getBoundingBox().expandTowards(finderDelta))
-                        ||finderBox.intersects(boss.getBoundingBox()))continue;
-                double score=altarStandOffScore(next,altars),bossDistance=boss.getBoundingBox().distanceToSqr(next);
-                if(score<=currentScore||bossDistance<=currentBossDistance)continue;
-                if(selected==null||score>bestScore||(score==bestScore&&bossDistance>bestBossDistance)){
-                    selected=desired;bestScore=score;bestBossDistance=bossDistance;
-                }
+        boolean altarGroundProbeReady(net.minecraft.world.phys.AABB volume){
+            var min=BlockPos.containing(volume.minX,volume.minY,volume.minZ);
+            var max=BlockPos.containing(Math.nextDown(volume.maxX),Math.nextDown(volume.maxY),Math.nextDown(volume.maxZ));
+            if(!lair.bounds().contains(min)||!lair.bounds().contains(max))return false;
+            for(int x=min.getX()>>4;x<=max.getX()>>4;x++)for(int z=min.getZ()>>4;z<=max.getZ()>>4;z++)
+                if(!dungeon.areEntitiesLoaded(ChunkPos.asLong(x,z))
+                        ||!dungeon.isPositionEntityTicking(new BlockPos(x<<4,min.getY(),z<<4)))return false;
+            return true;
+        }
+        List<GroundSupport> altarGroundSupports(double x,double z,double minimum,double maximum,GroundSearch search){
+            if(search!=null){if(search.probes>=ALTAR_ROUTE_EDGES){search.limited=true;return List.of();}search.probes++;}
+            var box=altarGroundBox(new Vec3(x,maximum,z));
+            var probe=new net.minecraft.world.phys.AABB(box.minX+ALTAR_SUPPORT_EPS,minimum-ALTAR_SUPPORT_EPS,box.minZ+ALTAR_SUPPORT_EPS,
+                box.maxX-ALTAR_SUPPORT_EPS,maximum+ALTAR_SUPPORT_EPS,box.maxZ-ALTAR_SUPPORT_EPS);
+            if(!altarGroundProbeReady(probe))return List.of();
+            var levels=new java.util.TreeMap<Double,GroundSupport>(java.util.Comparator.reverseOrder());int faces=0;
+            for(var shape:dungeon.getBlockCollisions(hunter.player,probe))for(var part:shape.toAabbs()){
+                if(++faces>ALTAR_ROUTE_FACES){if(search!=null)search.limited=true;return List.of();}
+                if(search!=null)search.faces++;
+                double top=part.maxY;
+                if(top<minimum-ALTAR_SUPPORT_EPS||top>maximum+ALTAR_SUPPORT_EPS
+                        ||part.maxX<=probe.minX||part.minX>=probe.maxX||part.maxZ<=probe.minZ||part.minZ>=probe.maxZ)continue;
+                levels.putIfAbsent(top,new GroundSupport(new Vec3(x,top,z),part));
+                if(levels.size()>ALTAR_ROUTE_LEVELS){if(search!=null)search.limited=true;return List.of();}
             }
-            if(selected==null)return;
-            moveWithinOriginalParty(selected,true);
-            if(hunter.player.position().equals(playerBefore))return;
-            double playerStep=hunter.player.position().distanceTo(playerBefore),finderStep=raidBody.position().distanceTo(finderBefore);
-            lastAltarStandOffTick=now;altarStandOffMoves++;
-            largestAltarStandOffPlayerStep=Math.max(largestAltarStandOffPlayerStep,playerStep);
-            largestAltarStandOffFinderStep=Math.max(largestAltarStandOffFinderStep,finderStep);
-            var facts=new LinkedHashMap<String,Object>();facts.put("game_time",now);facts.put("move",altarStandOffMoves);
-            facts.put("elapsed_ticks",now-startedTick);facts.put("combat_elapsed_ticks",now-stageTick);
-            facts.put("instance",instance.id().toString());facts.put("player",hunter.player.getStringUUID());
-            facts.put("npc_body",raidBody.getStringUUID());facts.put("boss",boss.getStringUUID());
-            facts.put("player_before",coordinates(playerBefore));facts.put("player_after",coordinates(hunter.player.position()));
-            facts.put("finder_before",coordinates(finderBefore));facts.put("finder_after",coordinates(raidBody.position()));
-            facts.put("player_displacement",playerStep);facts.put("finder_displacement",finderStep);
-            facts.put("player_step_cap",4);facts.put("finder_step_claimed_to_obey_player_cap",false);
-            facts.put("altar_distance_score_before",currentScore);facts.put("altar_distance_score_after",altarStandOffScore(hunter.player.position(),altars));
-            facts.put("boss_position",coordinates(boss.position()));facts.put("boss_alive",boss.isAlive());
-            facts.put("native_window_open",DivineAltars.isOpen(god));facts.put("ticket_count",tickets.size());
-            lastAltarStandOff=java.util.Map.copyOf(facts);if(firstAltarStandOff.isEmpty())firstAltarStandOff=lastAltarStandOff;
+            return List.copyOf(levels.values());
+        }
+        GroundSupport altarGroundSupport(Vec3 point){
+            for(var support:altarGroundSupports(point.x,point.z,point.y,point.y,null))
+                if(Math.abs(support.point().y-point.y)<=ALTAR_SUPPORT_EPS)return support;
+            return null;
+        }
+        boolean clearAltarGroundSegment(Vec3 from,Vec3 to){
+            var delta=to.subtract(from);
+            return delta.length()<=4+ALTAR_SUPPORT_EPS
+                &&clearAltarPlayerPoint(altarGroundBox(from).expandTowards(delta),null);
+        }
+        List<Vec3> altarGroundSegments(Vec3 from,Vec3 to,double maxUpStep){
+            double rise=to.y-from.y,horizontal=Math.hypot(to.x-from.x,to.z-from.z);
+            if(!Double.isFinite(maxUpStep)||maxUpStep<0||rise>maxUpStep+ALTAR_SUPPORT_EPS||rise<-1-ALTAR_SUPPORT_EPS
+                    ||horizontal>Math.sqrt(2)+ALTAR_SUPPORT_EPS||horizontal<ALTAR_SUPPORT_EPS)return List.of();
+            var points=new ArrayList<Vec3>();
+            if(rise>ALTAR_SUPPORT_EPS)points.add(new Vec3(from.x,to.y,from.z));
+            points.add(new Vec3(to.x,Math.max(from.y,to.y),to.z));
+            if(rise<-ALTAR_SUPPORT_EPS)points.add(to);
+            Vec3 previous=from;
+            for(var point:points){if(!clearAltarGroundSegment(previous,point))return List.of();previous=point;}
+            return List.copyOf(points);
+        }
+        String altarGroundKey(Vec3 at){
+            return Math.round(at.x*1_000_000)+":"+Double.doubleToLongBits(at.y)+":"+Math.round(at.z*1_000_000);
+        }
+        double altarGroundGoalDistance(Vec3 at,List<AltarTarget> altars){
+            var eye=at.add(0,hunter.player.getEyeHeight(),0);
+            return altars.stream().mapToDouble(value->value.body().getBoundingBox().distanceToSqr(eye)).min().orElse(Double.POSITIVE_INFINITY);
+        }
+        boolean triedAltarGroundGoal(Vec3 point){
+            return unavailableGroundGoals.stream().anyMatch(value->value.distanceToSqr(point)<.0001);
+        }
+        void altarGroundWait(String reason,long now){
+            groundWaits++;lastGroundWait=java.util.Map.of("reason",reason,"game_time",now,
+                "combat_elapsed_ticks",now-stageTick,"player",coordinates(hunter.player.position()),
+                "pending_transition",altarGroundTransition!=null,"recovery_required",groundRecoveryRequired);
+        }
+        void planAltarGroundRoute(DungeonMobEntity god,List<AltarTarget> all,long now){
+            if(lastGroundPlanTick!=Long.MIN_VALUE){
+                helper.assertTrue(now-lastGroundPlanTick>=20,"Ground route replanning preserves the explicit twenty-tick cadence");
+                minimumGroundPlanInterval=Math.min(minimumGroundPlanInterval,now-lastGroundPlanTick);
+            }
+            lastGroundPlanTick=now;groundPlans++;var search=new GroundSearch();
+            var start=hunter.player.position();var support=altarGroundSupport(start);double maxUpStep=hunter.player.maxUpStep();
+            helper.assertTrue(Double.isFinite(maxUpStep)&&maxUpStep>=0,"Ground route reads a finite actual native step height");
+            var altars=all.stream().filter(value->originalAltarReady(god,value)).toList();
+            var facts=new LinkedHashMap<String,Object>();facts.put("plan",groundPlans);facts.put("game_time",now);
+            facts.put("combat_elapsed_ticks",now-stageTick);facts.put("start",coordinates(start));facts.put("native_max_up_step",maxUpStep);
+            facts.put("reach",originalAltarReach());facts.put("ready_altars",altars.size());facts.put("prospective_pick_rays",0);
+            String result="no_route";GroundNode goal=null;
+            if(support==null||!clearAltarPlayerPoint(altarGroundBox(start),null))result="unsupported_start";
+            else if(altars.isEmpty())result="no_ready_altars";
+            else if(unavailableGroundGoals.size()>=ALTAR_ROUTE_WAYPOINTS)result="goal_budget";
+            else{
+                if(altarGroundGoalDistance(start,altars)<originalAltarReach()*originalAltarReach()&&!triedAltarGroundGoal(start))
+                    unavailableGroundGoals.add(start); // The unchanged direct scan just refused this exact standing point.
+                var open=new java.util.PriorityQueue<GroundNode>(java.util.Comparator
+                    .comparingDouble((GroundNode value)->altarGroundGoalDistance(value.support().point(),altars))
+                    .thenComparingInt(GroundNode::length));
+                var seen=new java.util.HashSet<String>();open.add(new GroundNode(support,null,0));seen.add(altarGroundKey(start));search.nodes=1;
+                searchLoop:while(!open.isEmpty()&&search.expanded<ALTAR_ROUTE_NODES&&!search.limited){
+                    var node=open.remove();search.expanded++;var at=node.support().point();
+                    if(node.parent()!=null&&!triedAltarGroundGoal(at)
+                            &&altarGroundGoalDistance(at,altars)<originalAltarReach()*originalAltarReach()){
+                        goal=node;result="found";break;
+                    }
+                    if(node.length()>=ALTAR_ROUTE_WAYPOINTS)continue;
+                    for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+                        if(dx==0&&dz==0)continue;
+                        for(var next:altarGroundSupports(at.x+dx,at.z+dz,at.y-1,at.y+Math.min(maxUpStep,4),search)){
+                            if(search.edges>=ALTAR_ROUTE_EDGES){search.limited=true;break searchLoop;}search.edges++;
+                            var key=altarGroundKey(next.point());if(seen.contains(key))continue;
+                            var segments=altarGroundSegments(at,next.point(),maxUpStep);
+                            if(segments.isEmpty()){search.blocked++;continue;}
+                            if(search.nodes>=ALTAR_ROUTE_NODES){search.limited=true;break searchLoop;}
+                            seen.add(key);search.nodes++;open.add(new GroundNode(next,node,node.length()+1));
+                        }
+                        if(search.limited)break searchLoop;
+                    }
+                }
+                if(goal==null&&search.limited)result="search_budget";
+            }
+            altarGroundPath.clear();
+            if(goal!=null){
+                for(var node=goal;node.parent()!=null;node=node.parent())altarGroundPath.addFirst(node.support());
+                facts.put("goal",coordinates(goal.support().point()));
+            }
+            groundMaxNodes=Math.max(groundMaxNodes,search.nodes);groundMaxEdges=Math.max(groundMaxEdges,search.edges);
+            groundMaxProbes=Math.max(groundMaxProbes,search.probes);groundMaxWaypoints=Math.max(groundMaxWaypoints,altarGroundPath.size());
+            facts.put("result",result);facts.put("nodes",search.nodes);facts.put("expanded_nodes",search.expanded);
+            facts.put("edge_candidates",search.edges);facts.put("neighbor_support_probes",search.probes);facts.put("support_faces_examined",search.faces);
+            facts.put("blocked_edges",search.blocked);facts.put("waypoints",altarGroundPath.size());facts.put("tried_goals",unavailableGroundGoals.size());
+            lastGroundPlan=java.util.Map.copyOf(facts);if(firstGroundPlan.isEmpty())firstGroundPlan=lastGroundPlan;
+        }
+        void invalidateAltarGroundTransition(String reason,long now){
+            groundInvalidations++;altarGroundTransition=null;altarGroundPath.clear();groundRecoveryRequired=true;altarGroundWait(reason,now);
+        }
+        boolean recoverAltarGroundStart(long now,String kind)throws Exception{
+            var from=hunter.player.position();
+            if(altarGroundSupport(from)!=null&&clearAltarPlayerPoint(altarGroundBox(from),null)){groundRecoveryRequired=false;return true;}
+            // A listener-teleported test player is not assumed to settle through gravity.
+            // This is an explicit, downward-only, collision-qualified projection.
+            for(var support:altarGroundSupports(from.x,from.z,from.y-1,from.y,null)){
+                var to=support.point();double descent=from.y-to.y;
+                if(descent<=ALTAR_SUPPORT_EPS||descent>1+ALTAR_SUPPORT_EPS||!clearAltarGroundSegment(from,to))continue;
+                altarGroundTransition=new GroundTransition(++groundTransitionSequence,groundPlans,from,to,
+                    hunter.player.maxUpStep(),List.of(to),kind);
+                advanceAltarGroundTransition(now);return false;
+            }
+            groundRecoveryRequired=true;altarGroundWait("no_clear_supported_descent_within_one_metre",now);return false;
+        }
+        void advanceAltarGroundTransition(long now)throws Exception{
+            var step=altarGroundTransition;if(step==null||lastNavigationTick==now)return;
+            var from=hunter.player.position();var next=step.segments.get(step.next);
+            var originalStartSupport=step.projection()?null:altarGroundSupport(step.from);
+            var originalEndSupport=altarGroundSupport(step.to);double actualMaxUpStep=hunter.player.maxUpStep();
+            boolean endpoints=originalEndSupport!=null&&(step.projection()||originalStartSupport!=null);
+            boolean dimensions=step.projection()?step.to.x==step.from.x&&step.to.z==step.from.z
+                    &&step.from.y-step.to.y>0&&step.from.y-step.to.y<=1+ALTAR_SUPPORT_EPS
+                :step.to.y-step.from.y<=Math.min(step.maxUpStep,actualMaxUpStep)+ALTAR_SUPPORT_EPS
+                    &&step.to.y-step.from.y>=-1-ALTAR_SUPPORT_EPS;
+            if(from.distanceToSqr(step.expected())>ALTAR_SUPPORT_EPS*ALTAR_SUPPORT_EPS||!endpoints||!dimensions){
+                invalidateAltarGroundTransition("original_transition_endpoints_or_position_changed",now);return;
+            }
+            Vec3 previous=from;
+            for(int i=step.next;i<step.segments.size();i++){
+                if(!clearAltarGroundSegment(previous,step.segments.get(i))){
+                    invalidateAltarGroundTransition("remaining_original_segment_not_clear_or_ready",now);return;
+                }
+                previous=step.segments.get(i);
+            }
+            var npcPosition=raidBody.position();var npcMotion=raidBody.getDeltaMovement();var npcTarget=raidBody.getTarget();boolean npcNoAi=raidBody.isNoAi();
+            var beforeBounds=hunter.player.getBoundingBox();boolean fromSupported=altarGroundSupport(from)!=null;
+            moveWithinOriginalParty(next,false);var after=hunter.player.position();
+            if(after.equals(from))return;
+            helper.assertTrue(after.distanceToSqr(next)<=ALTAR_SUPPORT_EPS*ALTAR_SUPPORT_EPS&&after.distanceTo(from)<=4+ALTAR_SUPPORT_EPS,
+                "Ground navigation executes exactly one validated segment through the original four-metre player mover");
+            helper.assertTrue(raidBody.position().equals(npcPosition)&&raidBody.getDeltaMovement().equals(npcMotion)
+                    &&raidBody.getTarget()==npcTarget&&raidBody.isNoAi()==npcNoAi,
+                "Ground navigation does not move, retarget, stop or change the original NPC");
+            boolean toSupported=altarGroundSupport(after)!=null;boolean complete=step.next+1==step.segments.size();
+            helper.assertTrue(!complete||toSupported,"Every completed ground transition ends on an actual native block collision support");
+            double distance=after.distanceTo(from),rise=step.to.y-step.from.y;
+            if(lastGroundMoveTick!=Long.MIN_VALUE){
+                helper.assertTrue(now>lastGroundMoveTick,"Ground route executes at most one original movement segment per tick");
+                minimumGroundMoveInterval=Math.min(minimumGroundMoveInterval,now-lastGroundMoveTick);
+            }
+            lastGroundMoveTick=now;groundMoves++;groundMaxSegment=Math.max(groundMaxSegment,distance);
+            groundMaxRise=Math.max(groundMaxRise,Math.max(0,rise));groundMaxDrop=Math.max(groundMaxDrop,Math.max(0,-rise));
+            double finderDisplacement=raidBody.position().distanceTo(npcPosition);
+            groundMaxFinderDisplacement=Math.max(groundMaxFinderDisplacement,finderDisplacement);
+            var row=new LinkedHashMap<String,Object>();row.put("sequence",groundMoves);row.put("plan",step.plan);row.put("transition",step.id);
+            row.put("kind",step.kind);row.put("invalidations_before",groundInvalidations);row.put("segment",step.next+1);row.put("segments",step.segments.size());row.put("complete",complete);
+            row.put("game_time",now);row.put("combat_elapsed_ticks",now-stageTick);row.put("from",coordinates(from));row.put("to",coordinates(after));
+            row.put("transition_start",coordinates(step.from));row.put("transition_end",coordinates(step.to));row.put("from_supported",fromSupported);row.put("to_supported",toSupported);
+            row.put("start_support",originalStartSupport==null?List.of():boxCoordinates(originalStartSupport.shape()));
+            row.put("end_support",boxCoordinates(originalEndSupport.shape()));row.put("player_bounds_before",boxCoordinates(beforeBounds));
+            row.put("displacement",distance);row.put("native_max_up_step",actualMaxUpStep);row.put("captured_max_up_step",step.maxUpStep);
+            row.put("remaining_sweeps_revalidated",true);row.put("standing_endpoints_revalidated",endpoints);
+            row.put("npc_displacement",finderDisplacement);row.put("npc_motion_target_ai_unchanged",true);row.put("ticket_count",tickets.size());
+            altarGroundSegments.add(java.util.Map.copyOf(row));if(altarGroundSegments.size()>ALTAR_ROUTE_ROWS)altarGroundSegments.remove(4);
+            if(complete){
+                groundCompletedTransitions++;if(step.projection())groundProjections++;
+                altarGroundTransition=null;groundRecoveryRequired=false;
+            }else step.next++;
+        }
+        void ordinaryAltarGroundRoute(DungeonMobEntity god,List<AltarTarget> altars,long now)throws Exception{
+            if(altars.isEmpty()||DivineAltars.isOpen(god)||lastNavigationTick==now)return;
+            if(!recoverAltarGroundStart(now,"start_projection"))return;
+            if(altarGroundPath.isEmpty()){
+                if(lastGroundPlanTick!=Long.MIN_VALUE&&now-lastGroundPlanTick<20)return;
+                planAltarGroundRoute(god,altars,now);
+            }
+            if(altarGroundPath.isEmpty())return;
+            var from=hunter.player.position();var destination=altarGroundPath.removeFirst();double maxUpStep=hunter.player.maxUpStep();
+            var segments=altarGroundSegments(from,destination.point(),maxUpStep);
+            if(segments.isEmpty()){altarGroundPath.clear();altarGroundWait("next_standing_edge_not_clear",now);return;}
+            altarGroundTransition=new GroundTransition(++groundTransitionSequence,groundPlans,from,destination.point(),maxUpStep,segments,"standing_edge");
+            advanceAltarGroundTransition(now);
+        }
+        void logAltarGroundRoute(){
+            if(altarGroundLogged||stage<4)return;altarGroundLogged=true;
+            try{
+                var facts=new LinkedHashMap<String,Object>();facts.put("schema",1);facts.put("policy","supported_block_waypoints_then_original_altar_scan");
+                facts.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));facts.put("fresh_world_run",runId.toString());
+                facts.put("scope","original_native_altar_ground_route");facts.put("diagnostic_only",true);facts.put("stage",stage);
+                facts.put("instance",instance.id().toString());facts.put("player",hunter.player.getStringUUID());facts.put("finder",raidBody.getStringUUID());
+                facts.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
+                facts.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
+                facts.put("caps",java.util.Map.of("nodes",ALTAR_ROUTE_NODES,"edges",ALTAR_ROUTE_EDGES,"waypoints",ALTAR_ROUTE_WAYPOINTS,
+                    "support_faces_per_probe",ALTAR_ROUTE_FACES,"support_levels_per_probe",ALTAR_ROUTE_LEVELS,"rows",ALTAR_ROUTE_ROWS,
+                    "player_segment",4,"drop",1,"replan_ticks",20,"bytes",32768));
+                facts.put("original_scan_positions_per_altar",49);facts.put("original_scan_ray_pairs",392);facts.put("route_prospective_pick_rays",0);
+                facts.put("plans",groundPlans);facts.put("moves",groundMoves);facts.put("invalidations",groundInvalidations);
+                facts.put("minimum_replan_interval",groundPlans<2?0:minimumGroundPlanInterval);
+                facts.put("minimum_move_interval",groundMoves<2?0:minimumGroundMoveInterval);
+                facts.put("transitions_started",groundTransitionSequence);facts.put("completed_transitions",groundCompletedTransitions);facts.put("downward_projections",groundProjections);facts.put("waits",groundWaits);
+                facts.put("maximum_nodes",groundMaxNodes);facts.put("maximum_edges",groundMaxEdges);facts.put("maximum_neighbor_support_probes",groundMaxProbes);
+                facts.put("maximum_waypoints",groundMaxWaypoints);facts.put("maximum_segment",groundMaxSegment);
+                facts.put("maximum_rise",groundMaxRise);facts.put("maximum_drop",groundMaxDrop);facts.put("maximum_finder_displacement",groundMaxFinderDisplacement);
+                facts.put("first_plan",firstGroundPlan);facts.put("last_plan",lastGroundPlan);facts.put("last_wait",lastGroundWait);
+                facts.put("pending_transition",altarGroundTransition!=null);facts.put("recovery_required",groundRecoveryRequired);
+                facts.put("segments",altarGroundSegments);facts.put("omitted_segments",groundMoves-altarGroundSegments.size());
+                String text=new GsonBuilder().setPrettyPrinting().create().toJson(facts)+"\n";
+                while(text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>32768&&altarGroundSegments.size()>5){
+                    altarGroundSegments.remove(4);facts.put("omitted_segments",groundMoves-altarGroundSegments.size());
+                    text=new GsonBuilder().setPrettyPrinting().create().toJson(facts)+"\n";
+                }
+                if(text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>32768)throw new IllegalStateException("ground route receipt exceeds 32768 bytes");
+                Files.writeString(Path.of("npc-altar-ground-route-observation.json"),text,java.nio.charset.StandardCharsets.UTF_8);
+                LogUtils.getLogger().info("HG_NPC_ALTAR_GROUND_ROUTE_OBSERVATION {}",text);
+            }catch(Exception failure){LogUtils.getLogger().warn("HG_NPC_ALTAR_GROUND_ROUTE_UNAVAILABLE {}",failure.toString());}
         }
         void logAltarNavigation(){
             if(altarNavigationLogged||stage<4)return;altarNavigationLogged=true;
@@ -803,10 +1032,13 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     "The real native God protection refuses NPC melee; no divine licence or weapon exception is granted");
                 ordinaryMeleeRefused=true;return;
             }
+            if(altarGroundTransition!=null){advanceAltarGroundTransition(now);return;}
+            if(groundRecoveryRequired){recoverAltarGroundStart(now,"recovery_projection");return;}
             if(!DivineAltars.isOpen(god)){
                 if(now%2!=0)return;
                 var altars=originalLiveAltars(god);var choice=altarApproach(god,altars);
-                if(choice==null){ordinaryAltarStandOff(god,altars,now);return;}
+                if(choice==null){ordinaryAltarGroundRoute(god,altars,now);return;}
+                altarGroundPath.clear(); // Native scan recovery supersedes a plan, never an unfinished step.
                 if(!moveToOriginalAltar(choice)||!originalAltarReady(god,choice.target()))return;
                 var altar=choice.target().body();
                 if(!clearAltarPlayerPoint(hunter.player.getBoundingBox(),altar))return;
@@ -1112,6 +1344,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }finally{if(!companionsResumed)for(var body:companions)body.setNoAi(true);}
         }
         @Override boolean afterDrops(long now)throws Exception{
+            helper.assertTrue(altarGroundTransition==null&&!groundRecoveryRequired,
+                "The original boss custody starts without an unfinished ground navigation transition");
             if(custodyDiagnosticStarted<0)custodyDiagnosticStarted=System.nanoTime();
             if(now-stageTick>=4000)custodySnapshot(now,true);
             helper.assertTrue(now-stageTick<4000,"Native post-discovery custody completes within its bounded journey: "+status());
@@ -1572,7 +1806,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
-            logAltarNavigation();
+            logAltarNavigation();logAltarGroundRoute();
             if(spawnProvenance!=null)spawnProvenance.close();
             if(entrantCombatObservation!=null)entrantCombatObservation.close();
             if(coreCollectionObservation!=null)coreCollectionObservation.close();

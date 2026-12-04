@@ -1,0 +1,38 @@
+{
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "feature/sans-final-judgment-motion",
+  "previous_published_head": "01d7bbae6d8c0693b6a26c2afa442014fce5f2fd",
+  "method": "Authenticated GitHub object API; each published source tree was required to equal the corresponding local tree. Commit metadata differs; source files and evidence bytes do not.",
+  "commits": [
+    {
+      "local_commit": "9b704b6621c7f44140580c09fdecee709b57eea2",
+      "published_commit": "12af23bf0e19c791bd5e633e78c953d196064fdb",
+      "tree": "48036ec02db074ab4f5f5dfad9d79d12b47e7058",
+      "raw_local_commit": "tree 48036ec02db074ab4f5f5dfad9d79d12b47e7058\nparent 01d7bbae6d8c0693b6a26c2afa442014fce5f2fd\nauthor Codex <codex@openai.com> 1796347087 -0500\ncommitter Codex <codex@openai.com> 1796347087 -0500\n\nVerify paid Judgment movement with native gravity and ceiling clearance\n"
+    },
+    {
+      "local_commit": "53d812b5b5fc3484763d0160e1a7d628c02da885",
+      "published_commit": "ce3caaad1fee559a1df4100a74993576f6d275e2",
+      "tree": "8718b84584eff2bbf00361112e56d3ef665af580",
+      "raw_local_commit": "tree 8718b84584eff2bbf00361112e56d3ef665af580\nparent 9b704b6621c7f44140580c09fdecee709b57eea2\nauthor Codex <codex@openai.com> 1796347330 -0500\ncommitter Codex <codex@openai.com> 1796347330 -0500\n\nObserve actual native victim draws through paid Judgment motion\n"
+    },
+    {
+      "local_commit": "df817aab332d2dc424efc1fd20ffe2f834cba91a",
+      "published_commit": "9c6649f2680c25ced2f7b943233df70e8c4342d7",
+      "tree": "9560116f984e0bb3310bf89553736ff05bbcf774",
+      "raw_local_commit": "tree 9560116f984e0bb3310bf89553736ff05bbcf774\nparent 53d812b5b5fc3484763d0160e1a7d628c02da885\nauthor Codex <codex@openai.com> 1796347513 -0500\ncommitter Codex <codex@openai.com> 1796347513 -0500\n\nRequire real victim motion and native cleanup in client evidence\n"
+    },
+    {
+      "local_commit": "59f88cd88355fccede06bcf93ae580344735cf9b",
+      "published_commit": "21e72a8e91d698ccfb37eb69b276d06be074c710",
+      "tree": "cab82c2f4996960909aa452ef26f394c388d039d",
+      "raw_local_commit": "tree cab82c2f4996960909aa452ef26f394c388d039d\nparent df817aab332d2dc424efc1fd20ffe2f834cba91a\nauthor Codex <codex@openai.com> 1796347669 -0500\ncommitter Codex <codex@openai.com> 1796347669 -0500\n\nRecord full hosted and gravity-on native validation\n"
+    }
+  ],
+  "validation_at_publication": {
+    "native_controller_gravity": "Two additional paid-controller native cases passed; native-controller-gravity.json retains exact source and class hashes.",
+    "python": "Complete 616-case repository suite passed; python-mobile-suite.json retains source and log hashes.",
+    "client_compile": "Pinned production/GameTest/client-test preparation and client export passed for the new Java probe.",
+    "mobile_render": "Not accepted yet: both local attempts were externally terminated during startup before any rendered or world frames. The exact new source still requires a successful rendered run; hosted CI includes the new strict proof gate."
+  }
+}

@@ -373,8 +373,18 @@ public final class RenderedModernTransitJourneys {
         while(endpointChunks.size()<MAX_PENDING_ENDPOINTS&&!exploration.isEmpty()){
             ChunkPos next=exploration.remove();
             require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");
-            endpointChunks.add(p.serverLevel().getChunkSource().getChunkFuture(next.x,next.z,
-                    net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true));
+            var source=p.serverLevel().getChunkSource();
+            int request=explicitRequests;long requestedAt=System.nanoTime();
+            // The public API blocks on the server thread. Its off-thread branch
+            // schedules the same native request back onto the server executor
+            // and returns its future without holding up ordinary server ticks.
+            LOG.info("HG_NATIVE_ENDPOINT_REQUEST request={} chunk={} pending={} remaining={}",request,next,endpointChunks.size()+1,exploration.size());
+            endpointChunks.add(CompletableFuture.supplyAsync(()->source.getChunkFuture(next.x,next.z,
+                    net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true),net.minecraft.Util.backgroundExecutor())
+                    .thenCompose(future->future).thenApply(result->{
+                        LOG.info("HG_NATIVE_ENDPOINT_FULL request={} chunk={} success={} elapsed_ms={}",request,next,result.isSuccess(),(System.nanoTime()-requestedAt)/1_000_000);
+                        return result;
+                    }));
         }
         return exploration.isEmpty()&&endpointChunks.isEmpty();
     }

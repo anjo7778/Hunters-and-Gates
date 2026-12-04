@@ -116,3 +116,34 @@ Seven Java regression tests cover this isolated component. The native
 MTS provider, approved registry import, country policy binding, actual
 NPC steering, ownership/stock transaction integration and native tests
 remain outstanding. No existing backend or managed pack is modified.
+
+## Physical backend seam — existing Automobility path
+
+`RoadVehicleBackend<E extends Entity>` separates unpublished native creation,
+restore, autonomous restore, capture/parked capture, steering, braking, parking
+approach and road clearance from the authoritative trip and ownership logic.
+`AutomobilityRoadBackend` delegates these operations to the existing
+`AutomobilityAdapter` without changing the model keys, native NBT or control
+implementation. `RoadTrafficServer` now uses that interface for 36 physical
+operation call sites, while retaining the existing Automobility entity type
+and identity tags. It still runs only with Automobility.
+
+This is an incremental refactor, not multi-backend gameplay. In particular,
+native speed, hitboxes, passenger and incident handling, spawn/dematerialize
+custody, phone/garage/ownership entry points and persistent provider binding
+still need review before enabling another backend. Never fall back from
+a saved MTS registration to an Automobility body or decode one provider's
+native payload in the other. New selection and stock transactions must keep
+the existing authoritative transport and society owners.
+
+Publisher references for the intended MTS engine:
+- https://www.curseforge.com/minecraft/mc-mods/minecraft-transport-simulator/files/7926606
+- https://modrinth.com/mod/immersive-vehicles/version/24.0.0-1.21.1
+
+They identify the exact released 24.0.0 NeoForge 1.21.1 candidate, not its
+downloaded byte digest, native classes or validated method signatures.
+The native provider must be implemented against acquired exact release
+bytes and tested with real content packs. Do not assume API equivalence
+with older public forks or package the upstream engine in the addon.
+No native MTS provider or runtime migration is enabled by this refactor.
+Existing full-stack native transport regressions remain mandatory.

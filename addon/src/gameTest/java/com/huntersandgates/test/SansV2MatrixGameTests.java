@@ -35,6 +35,8 @@ public final class SansV2MatrixGameTests {
             var a=PowerCatalog.get().abilities().get(SansV2Loadouts.selected(owner,SansV2Powers.GASTER_BLASTER_MANIPULATION));var quote=SansBlasterProfiles.snapshot(owner,a);
             h.assertTrue(quote.matrix().formation()==formation&&quote.matrix().firing()==firing&&quote.matrix().targeting()==targeting,"The captured native composition matches the selected independent settings");
             int price=NativeCastCommits.previewPlayerMana(owner,a);double balance=HunterMana.current(owner);float health=target.getHealth();
+            h.assertTrue(quote.matrixDamageMultiplier()>=1&&quote.matrixDamageMultiplier()<=1.15
+                    &&(firing!=SansV2BlasterMatrix.Firing.CHARGED||quote.matrixDamageMultiplier()>1),"Charged Standard trades its longer warning and actual bounded paid premium for finite extra damage");
             var receipts=new ArrayList<NativeCastCommits.Receipt>();
             try(var watch=NativeCastCommits.observe(owner,100,receipts::add).orElseThrow()){HunterAbilityRegistry.cast(owner,a.name());}
             var sources=h.getLevel().getEntitiesOfClass(PowerFormationEntity.class,owner.getBoundingBox().inflate(32),s->s.ownedBy(owner));

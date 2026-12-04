@@ -72,7 +72,8 @@ are `continuous`, `sweeping`, `rapid_fire`, `charged`, `delayed`, `converging`,
 Each selection requires its own learned, usable native technique. Execution
 prioritizes observed wounded targets; it never grants an instant kill. Rapid
 fire staggers releases four ticks apart. Charged and delayed modes lengthen the
-native warning; charged costs 15% more within the existing positive price bound.
+native warning; charged pays a bounded premium for up to15%extra finite beam
+damage. The existing variant price ceiling limits both its price and bonus.
 They preserve the source's finite per-victim damage windows rather than adding
 unbounded repeat attacks. Balance and all384 rendered combinations remain acceptance work.
 

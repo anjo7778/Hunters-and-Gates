@@ -28,7 +28,7 @@ public final class SansV2Restoration {
     private SansV2Restoration(){}
     public static boolean selected(ServerPlayer p){return p.hasData(SansV2Loadouts.DATA)&&p.getData(SansV2Loadouts.DATA).getInt("version")==2
             &&p.getData(SansV2Loadouts.DATA).getBoolean("sustained_restoration");}
-    private static boolean qualified(ServerPlayer p){return SansV2Loadouts.usable(p,"sans_soul_restoration")&&SansPassiveRules.qualified(p,58,PowerMastery.EXPERT);}
+    public static boolean qualified(ServerPlayer p){return SansV2Loadouts.usable(p,"sans_soul_restoration")&&SansPassiveRules.qualified(p,58,PowerMastery.EXPERT);}
     public static boolean request(ServerPlayer p,PowerEngine.StepLease lease){
         if(p==null||lease==null||!lease.abilityId().equals("sans_soul_restoration")||!lease.valid(p)||!qualified(p)
                 ||HunterMana.isFree(p)||ACTIVE.containsKey(p)||ACTIVE.size()>=256)return false;

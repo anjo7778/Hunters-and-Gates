@@ -692,7 +692,7 @@ public final class PowerFormationEntity extends Entity implements com.huntersand
                     ||profileExposures.size()>=128&&!profileExposures.containsKey(target.getUUID()))continue;
             int[] indices=exposure.getValue().keySet().stream().mapToInt(Integer::intValue).toArray();
             double[] shares=java.util.Arrays.stream(indices).mapToDouble(i->blasters.damageMultiplier(i)/blasters.size()).toArray();
-            float submitted=(float)(damage*(blasters.standardOnly()?1:java.util.Arrays.stream(shares).sum()));
+            float submitted=(float)(damage*blasters.matrixDamageMultiplier()*(blasters.standardOnly()?1:java.util.Arrays.stream(shares).sum()));
             if(blasters.aroundHits(actor,target,lease,indices,shares,()->PowerTargets.hit(actor,target,submitted,spec,lease))){
                 damagedAt.put(target.getUUID(),age);FormationCombatBudget.hit(actor,target.getUUID());
                 var paid=profileExposures.computeIfAbsent(target.getUUID(),key->new BitSet());for(int phase:exposure.getValue().values())paid.set(phase);

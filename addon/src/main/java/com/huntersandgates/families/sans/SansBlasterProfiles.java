@@ -69,6 +69,8 @@ public final class SansBlasterProfiles {
         }
         /** Deployment and the fixed finisher are unweighted; the finite Armageddon opening owns every node. */
         public double entryPriceMultiplier(){return cosmetic||ability.equals("sans_gaster_constellation")?1:Math.min(2.75,priceMultiplier()*matrix.price()*SansV2Scaling.efficiency(refinement));}
+        /** A charged matrix can amplify only its actually purchasable premium; the variant price ceiling also limits its bonus. */
+        public double matrixDamageMultiplier(){return cosmetic?1:Math.min(matrix.price(),2.75/(priceMultiplier()*SansV2Scaling.efficiency(refinement)));}
         public double damageMultiplier(int index){return cosmetic?1:profile(index).damage;}
         public int chargeTicks(int index,int base){
             if(matrix.active())base=matrix.charge(base);

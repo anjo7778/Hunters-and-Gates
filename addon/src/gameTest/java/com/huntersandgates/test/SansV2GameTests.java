@@ -15,6 +15,32 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 /** Real native survival fixtures; prior mastery is seeded and is not claimed as earned gameplay. */
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansV2GameTests {
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void sansV2ParallelSoulPresetPaysItsOwnAdmissionAndMovesThreeResistedTargets(GameTestHelper h) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var f=FormationGameTests.prepare(h,PowerMastery.TRANSCENDENT);var p=f.player;var targets=new java.util.ArrayList<net.minecraft.world.entity.LivingEntity>();
+        try{
+            f.state().Level=f.state().prevLevel=100;com.huntersandgates.families.sans.gametest.SansQualificationFixture.newTranscendent(p);PowerProfiles.ensureAwakening(p);SansV2Loadouts.migrate(p);
+            net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);f.state().MP=HunterMana.maximum(p);
+            for(int i=0;i<3;i++){var target=FormationGameTests.enemy(h);target.setPos(target.position().add((i-1)*1.6,0,0));target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0);targets.add(target);}
+            var command=p.createCommandSourceStack().withPermission(0).withSuppressedOutput();
+            h.assertTrue(p.server.getCommands().getDispatcher().execute("huntersans soul targets 3",command)==1&&SansV2Loadouts.preset(p,4,true)
+                    &&p.server.getCommands().getDispatcher().execute("huntersans soul targets 1",command)==1&&SansV2Loadouts.preset(p,4,false)
+                    &&SansV2Loadouts.soulTargets(p)==3,"Qualified native presets capture and restore the independently earned multi-target setting");
+            var a=PowerCatalog.get().abilities().get("sans_soul_marionette");double balance=HunterMana.current(p);int price=NativeCastCommits.previewPlayerMana(p,a);
+            HunterAbilityRegistry.cast(p,a.name());h.assertTrue(HunterMana.current(p)==balance-price,"One actual native entry funds the original soul root");
+            h.runAfterDelay(5,()->{try{
+                int parallel=(int)Math.ceil(HunterMana.maximum(p)*.03);
+                h.assertTrue(HunterMana.current(p)==balance-price-parallel,"Parallel control pays its own additional native admission rather than copying the root payment");
+                var sources=h.getLevel().getEntitiesOfClass(SansSoulController.class,p.getBoundingBox().inflate(32),s->s.ownedBy(p));
+                h.assertTrue(sources.size()==1&&sources.getFirst().fundedActive(),"One actual maintained soul controller owns the captured group");
+                var before=targets.stream().map(net.minecraft.world.entity.Entity::position).toList();
+                h.assertTrue(sources.getFirst().impulse(p,SansSoulController.Impulse.PULL),"Manual directional impulse uses the paid native source");
+                double moved=0;for(int i=0;i<3;i++){double distance=before.get(i).distanceTo(targets.get(i).position());h.assertTrue(distance>.1&&distance<=3.001,"Each real hostile moves within its separately resisted collision bound");moved+=distance;}
+                h.assertTrue(moved<=12.001&&!sources.getFirst().impulse(p,SansSoulController.Impulse.PULL),"All targets share one finite displacement budget and immediate replay cannot bypass the response window");
+                h.assertTrue(sources.getFirst().release(p)&&sources.getFirst().isRemoved(),"Owner release retires every parallel link without a refund");h.succeed();
+            }finally{targets.forEach(net.minecraft.world.entity.Entity::discard);PowerCombat.clear(p);f.close();}});
+        }catch(RuntimeException|Error error){targets.forEach(net.minecraft.world.entity.Entity::discard);PowerCombat.clear(p);f.close();throw error;}
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void sansV2ManualConvergingFormationUsesOneSharedObservedAimPoint(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.MASTER)){
@@ -89,6 +115,8 @@ public final class SansV2GameTests {
             net.solocraft.util.CooldownManager.set(p,"mana_refresh",12000);f.state().MP=HunterMana.maximum(p);
             var command=p.createCommandSourceStack().withPermission(0).withSuppressedOutput();
             h.assertTrue(p.server.getCommands().getDispatcher().execute("huntersans restoration sustained",command)==1,"Earned sustained recovery is an owner profile");
+            h.assertTrue(SansV2Loadouts.preset(p,3,true)&&p.server.getCommands().getDispatcher().execute("huntersans restoration instant",command)==1
+                    &&!SansV2Restoration.selected(p)&&SansV2Loadouts.preset(p,3,false)&&SansV2Restoration.selected(p),"Native preset round-trip captures sustained recovery intent without a cast or free cooldown reset");
             p.setHealth(p.getMaxHealth()*.5f);float before=p.getHealth(),budget=SansTechniqueRules.restoration(before,p.getMaxHealth());
             var a=PowerCatalog.get().abilities().get("sans_soul_restoration");double mana=HunterMana.current(p);
             HunterAbilityRegistry.cast(p,a.name());double paid=HunterMana.current(p);

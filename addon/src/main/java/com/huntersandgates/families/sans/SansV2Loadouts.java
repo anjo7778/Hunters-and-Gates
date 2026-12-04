@@ -75,6 +75,7 @@ public final class SansV2Loadouts {
             choices.put("blasters",SansBlasterProfiles.settingsSnapshot(p));choices.putString("placement",SansBlasterPlacement.snapshot(p).mode().id());
             choices.put("bones",p.getData(DATA).getCompound("bones").copy());
             choices.put("blaster_matrix",p.getData(DATA).getCompound("blaster_matrix").copy());
+            choices.putBoolean("sustained_restoration",SansV2Restoration.selected(p));choices.putInt("soul_targets",soulTargets(p));
             choices.putInt("reserve",SansAutomaticControls.reserve(p));choices.putBoolean("automatic_blasters",SansAutomaticControls.blasters(p));choices.putBoolean("automatic_bones",SansAutomaticControls.bones(p));
             presets.put(key,choices);next.put("presets",presets);
         }else{
@@ -82,6 +83,8 @@ public final class SansV2Loadouts {
             if(choices.contains("blasters")&&!SansBlasterProfiles.canRestoreSettings(p,choices.getCompound("blasters"))
                     ||choices.contains("bones")&&!SansV2BoneProfiles.canRestore(p,choices.getCompound("bones"))
                     ||choices.contains("blaster_matrix")&&!SansV2BlasterMatrix.canRestore(p,choices.getCompound("blaster_matrix"))
+                    ||choices.getBoolean("sustained_restoration")&&!SansV2Restoration.qualified(p)
+                    ||choices.contains("soul_targets")&&(choices.getInt("soul_targets")<1||choices.getInt("soul_targets")>4||choices.getInt("soul_targets")>1&&!parallelSoulQualified(p))
                     ||choices.contains("placement")&&SansBlasterPlacement.Mode.parse(choices.getString("placement")).isEmpty()
                     ||choices.contains("reserve")&&(choices.getInt("reserve")<0||choices.getInt("reserve")>90))return false;
             // Whole-preset preflight: a stale qualification never partially changes a combat loadout.
@@ -94,6 +97,8 @@ public final class SansV2Loadouts {
             next.put("selected",choices.copy());next.putInt("preset",index);
             if(choices.contains("bones"))next.put("bones",choices.getCompound("bones").copy());
             if(choices.contains("blaster_matrix"))next.put("blaster_matrix",choices.getCompound("blaster_matrix").copy());
+            if(choices.contains("sustained_restoration"))next.putBoolean("sustained_restoration",choices.getBoolean("sustained_restoration"));
+            if(choices.contains("soul_targets"))next.putInt("soul_targets",choices.getInt("soul_targets"));
         }
         p.setData(DATA,next);
         if(!save){

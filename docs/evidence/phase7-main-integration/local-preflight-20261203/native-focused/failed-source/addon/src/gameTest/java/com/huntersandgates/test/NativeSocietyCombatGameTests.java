@@ -1,0 +1,336 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerEngine;
+import com.huntersandgates.platform.PowerRuntime;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.society.NativePowerState;
+import com.huntersandgates.society.NativePowerStorage;
+import com.huntersandgates.society.NativeSocietyGrowthBridge;
+import com.huntersandgates.society.NativeSocietyPowerBridge;
+import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterOperationalState;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.guild.NpcGuildBootstrap;
+import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import com.nexshey.huntersociety.simulation.HunterSocietySimulation;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.monster.Husk;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.entity.HunterEntity;
+import net.solocraft.init.SololevelingModEntities;
+import net.solocraft.network.SololevelingModVariables;
+
+/** Real managed NPCs with native target AI, resources and transformed decision calls. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyCombatGameTests {
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void nativeDecisionCastsWithoutPlayerManaAndChargesFatigueOnce(GameTestHelper helper) {
+        try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
+            HunterEntity hunter = fixture.hunter();
+            var capability = hunter.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null);
+            helper.assertTrue(capability == null || capability.isEmpty(),
+                    "The fixture is a native NPC without manufactured player mana");
+            long xp = fixture.profile().xp;
+            long skills = fixture.profile().combatSkillsUsed;
+            long now = helper.getLevel().getGameTime();
+            hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_LAST_DECISION, now - 20);
+
+            // This invokes the real transformed native method, not our custom decision callback.
+            HunterCombatAIManager.tickEntity(hunter);
+            List<PowerConstructEntity> constructs = constructs(hunter);
+            helper.assertTrue(constructs.size() == 3 && constructs.stream()
+                            .allMatch(construct -> construct.kind() == PowerConstructEntity.BONE),
+                    "The native decision seam launches the assigned family's Bone Barrage");
+            var state = NativePowerStorage.state(hunter).orElseThrow();
+            int fatigue = hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE);
+            helper.assertTrue(fatigue > 0 && fixture.profile().combatFatigue == fatigue
+                            && fixture.profile().combatSkillsUsed == skills + 1
+                            && fixture.profile().xp == xp,
+                    "A completed cast spends native fatigue once without granting mastery XP");
+            helper.assertTrue(!state.ready("bone_barrage", now)
+                            && hunter.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY) > now,
+                    "Custom and native decisions share global pacing and the character stores the ability deadline");
+            helper.assertTrue(!PowerEngine.castNpc(hunter, PowerCatalog.get().abilities().get("bone_barrage"))
+                            && state.equals(NativePowerStorage.state(hunter).orElseThrow())
+                            && fixture.profile().combatFatigue == fatigue,
+                    "A duplicate cast cannot repeat its effects or resource payment");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void failedFamilyRangeAndExhaustionChecksDoNotCharge(GameTestHelper helper) {
+        try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
+            var hunter = fixture.hunter();
+            var state = NativePowerStorage.state(hunter).orElseThrow();
+            var bone = PowerCatalog.get().abilities().get("bone_barrage");
+            helper.assertTrue(!PowerEngine.castNpc(hunter, PowerCatalog.get().abilities().get("arc_lightning")),
+                    "The runtime cannot cast an ability from another family");
+            var location = fixture.target().position();
+            fixture.target().setPos(location.add(100, 0, 0));
+            helper.assertTrue(!PowerEngine.castNpc(hunter, bone), "Out-of-range attacks are not useful casts");
+            fixture.target().setPos(location);
+            hunter.getPersistentData().putInt(HunterCombatAIManager.TAG_FATIGUE, 100);
+            fixture.profile().combatFatigue = 100;
+            helper.assertTrue(!PowerEngine.castNpc(hunter, bone), "Exhausted hunters cannot spend nonexistent fatigue capacity");
+            helper.assertTrue(state.equals(NativePowerStorage.state(hunter).orElseThrow())
+                            && constructs(hunter).isEmpty() && fixture.profile().combatSkillsUsed == 0
+                            && fixture.profile().combatFatigue == 100,
+                    "Rejected attempts leave cast deadlines, native counters and resources unchanged");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void nativeNeutralityProtectsPlayersHuntersAndPassiveBystanders(GameTestHelper helper) {
+        try (Fixture fixture = fixture(helper, PowerFamily.SANS);
+             var player = TestHunters.unawakened(helper)) {
+            var hunter = fixture.hunter();
+            var other = (HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            var sheep = EntityType.SHEEP.create(helper.getLevel());
+            helper.assertTrue(other != null && sheep != null, "Native hunter and passive fixtures exist");
+            helper.assertTrue(!NativeSocietyPowerBridge.validTarget(hunter, player.player)
+                            && !NativeSocietyPowerBridge.validTarget(hunter, other)
+                            && !NativeSocietyPowerBridge.validTarget(hunter, sheep)
+                            && NativeSocietyPowerBridge.validTarget(hunter, fixture.target()),
+                    "All effect targets obey native society hostility, not only vanilla scoreboard allies");
+            hunter.setLastHurtByMob(player.player);
+            helper.assertTrue(NativeSocietyPowerBridge.validTarget(hunter, player.player),
+                    "Native self-defense can authorize an actual player aggressor");
+            hunter.getPersistentData().putUUID("hs_support_owner", player.player.getUUID());
+            helper.assertTrue(!NativeSocietyPowerBridge.validTarget(hunter, player.player),
+                    "The native paid-support friendly-fire rule also protects non-damage effects");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void inactiveStagingAndNoAiHuntersCannotCast(GameTestHelper helper) {
+        try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
+            var hunter = fixture.hunter();
+            var bone = PowerCatalog.get().abilities().get("bone_barrage");
+            var state = NativePowerStorage.state(hunter).orElseThrow();
+            for (HunterLifeStatus status : new HunterLifeStatus[]{
+                    HunterLifeStatus.INJURED, HunterLifeStatus.RETIRED, HunterLifeStatus.DEAD}) {
+                fixture.profile().status = status;
+                helper.assertTrue(!NativeSocietyPowerBridge.eligible(hunter) && !PowerEngine.castNpc(hunter, bone),
+                        "An inactive native character cannot use a custom ability");
+            }
+            fixture.profile().status = HunterLifeStatus.ACTIVE;
+            fixture.profile().retirementRequested = true;
+            helper.assertTrue(!PowerEngine.castNpc(hunter, bone), "A retiring hunter cannot cast");
+            fixture.profile().retirementRequested = false;
+            fixture.profile().operationalState = HunterOperationalState.RECOVERING;
+            helper.assertTrue(!PowerEngine.castNpc(hunter, bone), "Recovering hunters cannot cast");
+            fixture.profile().operationalState = HunterOperationalState.IDLE;
+            hunter.setNoAi(true);
+            helper.assertTrue(!PowerEngine.castNpc(hunter, bone), "NoAI is respected");
+            hunter.setNoAi(false);
+            hunter.getPersistentData().putBoolean("hs_gate_staging_helper", true);
+            helper.assertTrue(!PowerEngine.castNpc(hunter, bone), "Gate staging previews cannot cast");
+            helper.assertTrue(state.equals(NativePowerStorage.state(hunter).orElseThrow())
+                            && fixture.profile().combatFatigue == 0 && constructs(hunter).isEmpty(),
+                    "All excluded states preserve resources and pending deadlines");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void selectionDoesNotStarveBeamBehindTheFirstCheapAbility(GameTestHelper helper) {
+        try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
+            var hunter = fixture.hunter();
+            long now = helper.getLevel().getServer().overworld().getGameTime();
+            fixture.profile().level = 41;
+            NativeSocietyPowerBridge.observeMastery(fixture.profile());
+            // A previous, now-ready barrage has been used; the beam has not.
+            NativePowerStorage.setState(hunter, new NativePowerState(
+                    fixture.profile().hunterId, "sans", 0, Map.of("bone_barrage", now),
+                    NativePowerStorage.state(hunter).orElseThrow().earnedMastery(),
+                    NativePowerStorage.state(hunter).orElseThrow().portfolio()));
+            hunter.getPersistentData().putString(HunterCombatAIManager.TAG_LAST_SKILL, "native_skill");
+            helper.assertTrue(NativeSocietyPowerBridge.tickCombat(hunter), "An available ranged family action is selected");
+            helper.assertTrue(constructs(hunter).size() == 1
+                            && constructs(hunter).getFirst().kind() == PowerConstructEntity.BLASTER,
+                    "The least recently used eligible ability can select the beam ahead of another cheap barrage");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void kineticRequiresAConfirmedNativeGuardSource(GameTestHelper helper) {
+        try (Fixture fixture = fixture(helper, PowerFamily.KINETIC)) {
+            var state = NativePowerStorage.state(fixture.hunter()).orElseThrow();
+            helper.assertTrue(!PowerEngine.castNpc(fixture.hunter(),
+                            PowerCatalog.get().abilities().get("kinetic_release")),
+                    "Generic fatigue, evasion or passive armor cannot manufacture guard energy");
+            helper.assertTrue(state.equals(NativePowerStorage.state(fixture.hunter()).orElseThrow())
+                            && fixture.profile().combatFatigue == 0,
+                    "A Kinetic release without earned guard charge spends no native resource");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tracking_loss", timeoutTicks = 60)
+    public static void nativeTrackingLossRevokesCombatWithoutMutatingSectionIteration(GameTestHelper helper) {
+        trackingLoss(helper, false);
+    }
+
+    @GameTest(template = "empty", batch = "huntersgates_tracking_reentry", timeoutTicks = 60)
+    public static void nativeTrackingCleanupCannotInvalidateANewerActorSession(GameTestHelper helper) {
+        trackingLoss(helper, true);
+    }
+
+    private static void trackingLoss(GameTestHelper helper, boolean replaceSession) {
+        Fixture fixture = fixture(helper, PowerFamily.SANS);
+        var hunter = fixture.hunter();
+        var chunk = new net.minecraft.world.level.ChunkPos(hunter.blockPosition());
+        try {
+            helper.assertTrue(PowerEngine.castNpc(hunter, PowerCatalog.get().abilities().get("bone_barrage")),
+                    "An actual paid native cast owns temporary combat bodies before tracking loss");
+            var bodies = List.copyOf(constructs(hunter));
+            // A lifecycle-only fixture: keep the actually paid children inside their owner's
+            // native section, without simulating any hit, deadline or progression outcome.
+            bodies.forEach(body -> body.setPos(hunter.position()));
+            helper.assertTrue(!bodies.isEmpty() && bodies.stream().allMatch(body ->
+                            net.minecraft.core.SectionPos.of(body.blockPosition()).equals(net.minecraft.core.SectionPos.of(hunter.blockPosition()))),
+                    "The real cast and its children occupy the native section being hidden");
+            var session = PowerCombat.castSession(hunter);
+            var sections = ((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)
+                    (Object) helper.getLevel()).hg$entitySections();
+            helper.assertTrue(PowerCombat.isCurrentSession(hunter, session)
+                            && helper.getLevel().getEntity(hunter.getUUID()) == hunter
+                            && bodies.stream().allMatch(body -> helper.getLevel().getEntity(body.getUUID()) == body),
+                    "The owner, paid session and child bodies are all genuinely tracked before hiding");
+            RuntimeException primary = null;
+            try {
+                sections.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.HIDDEN);
+                helper.assertTrue(!PowerCombat.isCurrentSession(hunter, session)
+                                && !PowerCombat.eligible(hunter, PowerFamily.SANS),
+                        "Tracking loss invalidates the old session and admission before returning");
+                helper.assertTrue(bodies.stream().noneMatch(net.minecraft.world.entity.Entity::isRemoved),
+                        "World removals wait until the native section iteration has returned");
+                helper.assertTrue(!fixture.target().isRemoved(),
+                        "Unrelated native entities survive tracking loss");
+            } catch (RuntimeException failure) {
+                primary = failure;
+                throw failure;
+            } finally {
+                try {
+                    sections.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.TICKING);
+                } catch (RuntimeException restoration) {
+                    if (primary != null) primary.addSuppressed(restoration);
+                    else throw restoration;
+                }
+            }
+            var before = NativePowerStorage.state(hunter).orElseThrow();
+            int fatigue = hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE);
+            helper.assertTrue(!PowerCombat.eligible(hunter, PowerFamily.SANS)
+                            && !PowerEngine.castNpc(hunter, PowerCatalog.get().abilities().get("bone_barrage"))
+                            && before.equals(NativePowerStorage.state(hunter).orElseThrow())
+                            && fatigue == hunter.getPersistentData().getInt(HunterCombatAIManager.TAG_FATIGUE),
+                    "Immediate native re-tracking cannot revive admission or spend resources before cleanup");
+            UUID newerSession;
+            if(replaceSession) {
+                PowerCombat.clear(hunter);
+                newerSession = PowerCombat.castSession(hunter);
+            } else newerSession = null;
+            helper.runAfterDelay(2, () -> {
+                try {
+                    helper.assertTrue(bodies.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved)
+                                    && !PowerCombat.isCurrentSession(hunter, session),
+                            "The next native server tick retires the exact old combat bodies and session");
+                    helper.assertTrue(!hunter.isRemoved() && !fixture.target().isRemoved(),
+                            "Ordinary native bodies are preserved by deferred owned-body cleanup");
+                    if(newerSession != null)helper.assertTrue(PowerCombat.isCurrentSession(hunter, newerSession),
+                            "An independently created newer session is not cleared by stale retirement");
+                } finally {
+                    fixture.close();
+                }
+                helper.succeed();
+            });
+        } catch (Exception | Error failure) {
+            fixture.close();
+            throw failure;
+        }
+    }
+
+    static List<PowerConstructEntity> constructs(HunterEntity hunter) {
+        return hunter.level().getEntitiesOfClass(PowerConstructEntity.class,
+                hunter.getBoundingBox().inflate(64), construct -> construct.ownedBy(hunter));
+    }
+
+    static Fixture fixture(GameTestHelper helper, PowerFamily family) {
+        var server = helper.getLevel().getServer();
+        NpcGuildBootstrap.ensureNpcGuildsNow(server);
+        var data = HunterSocietySavedData.get(server.overworld());
+        for (int i = 0; i < 366 && !data.isWorldAgeInitialized(); i++) HunterSocietySimulation.tick(server);
+        helper.assertTrue(NpcGuildBootstrap.isComplete(server) && data.isWorldAgeInitialized(),
+                "Native initialization completes before character enrollment");
+        NativeSocietyGrowthBridge.start(server);
+        var profile = new SocietyHunterProfile(UUID.randomUUID(), null, "HG combat fixture", "E", "Fighter");
+        profile.level = 1;
+        profile.potential = 50;
+        profile.awakeningPower = 100;
+        profile.powerCeiling = 200;
+        HunterProgressionRules.recalculatePower(profile);
+        data.putHunterProfile(profile);
+        NativeSocietyGrowthBridge.tick(server);
+        var hunter = (HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+        var target = EntityType.HUSK.create(helper.getLevel());
+        helper.assertTrue(hunter != null && target != null, "Native combat fixture entities can be created");
+        BlockPos origin = helper.absolutePos(BlockPos.ZERO);
+        hunter.setPos(origin.getX() + 2.5, origin.getY() + 2, origin.getZ() + 1.5);
+        hunter.setNoGravity(true);
+        hunter.setNoAi(false);
+        profile.presenceAnchored=true;
+        profile.presenceEntityId=hunter.getUUID();
+        profile.presenceX=hunter.getX();profile.presenceY=hunter.getY();profile.presenceZ=hunter.getZ();
+        profile.presenceLastSeenTick=helper.getLevel().getGameTime();
+        HunterPresenceManager.syncIdentity(profile, hunter, helper.getLevel().getGameTime());
+        hunter.getPersistentData().putString("huntersgates_family_v1", family.id());
+        helper.assertTrue(helper.getLevel().addFreshEntity(hunter), "Native hunter enters the real test level");
+        target.setPos(origin.getX() + 2.5, origin.getY() + 2, origin.getZ() + 5.5);
+        target.setNoGravity(true);
+        target.setNoAi(true);
+        helper.assertTrue(helper.getLevel().addFreshEntity(target), "Hostile target enters the real test level");
+        hunter.setTarget(target);
+        NativePowerStorage.ensure(hunter);
+        com.huntersandgates.society.SocietyPowerAccess.portfolio(hunter);
+        // Native presence maintenance requires a real nearby logged-in observer.
+        // Without one, a scheduled presence sweep can remove this hunter during
+        // a delayed assertion; its phase differs between fresh CI and local worlds.
+        var observer=TestHunters.awakened(helper);
+        observer.observeNativePresences();
+        observer.player.connection.teleport(hunter.getX(),hunter.getY(),hunter.getZ()-3,0,0);
+        observer.player.setNoGravity(true);
+        return new Fixture(data, profile, hunter, target, observer);
+    }
+
+    record Fixture(HunterSocietySavedData data, SocietyHunterProfile profile,
+                   HunterEntity hunter, Husk target, TestHunters observer) implements AutoCloseable {
+        @Override public void close() {
+            observer.close();
+            PowerCombat.clear(hunter);
+            PowerRuntime.clear(hunter);
+            hunter.discard();
+            target.discard();
+            var current = data.getHunterProfile(profile.hunterId);
+            if (current != null) data.allHunterProfiles().remove(current);
+            data.setDirty();
+        }
+    }
+}

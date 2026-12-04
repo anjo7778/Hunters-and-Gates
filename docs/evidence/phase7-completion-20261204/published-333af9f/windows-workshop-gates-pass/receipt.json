@@ -1,0 +1,709 @@
+{
+  "published_head": "333af9fc5f147b9323441d98324437d46d007d69",
+  "published_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "acceptance_test_merge": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "test_merge_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "scope_note": "These source-bound originals precede the later acquisition-region-ticket and fuel-phase corrections. They do not attest those later edits or overall Phase 7 completion.",
+  "artifacts": [
+    {
+      "artifact_id": 15894639812,
+      "zip_bytes": 2278926,
+      "zip_sha256": "6696945903386353a18ffe0ec5bf1f0e704fa019541c5d2f1460e00081abe8b6",
+      "github_digest_verified": true
+    },
+    {
+      "artifact_id": 15895727410,
+      "zip_bytes": 6106368,
+      "zip_sha256": "f4151e569f189901820dd047ecf43eaed55ecfa60e5b00abe8952e4291b24a81",
+      "github_digest_verified": true
+    }
+  ],
+  "preserved_files": [
+    {
+      "path": "preflight/qualification.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "qualification.json"
+      },
+      "original_bytes": 5048,
+      "original_sha256": "a4642e0523f7af1bc08476beb345ad8eb1df47c54718345eb02ce88def142283",
+      "stored_bytes": 5048,
+      "stored_sha256": "a4642e0523f7af1bc08476beb345ad8eb1df47c54718345eb02ce88def142283",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/gametest-results.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "gametest-results.xml"
+      },
+      "original_bytes": 6542,
+      "original_sha256": "8f36f07b4f891d2e6eead899b068ac9cca58018b1fb266dc9981df8c2fb677d6",
+      "stored_bytes": 6542,
+      "stored_sha256": "8f36f07b4f891d2e6eead899b068ac9cca58018b1fb266dc9981df8c2fb677d6",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml"
+      },
+      "original_bytes": 814,
+      "original_sha256": "cee096b684cd6f8f3ec1eb8b5fe983a26277f120ac4d1edb155cb498d05bd63f",
+      "stored_bytes": 814,
+      "stored_sha256": "cee096b684cd6f8f3ec1eb8b5fe983a26277f120ac4d1edb155cb498d05bd63f",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml"
+      },
+      "original_bytes": 1634,
+      "original_sha256": "eec755999163dbab080f14cf88452d10b6b83119ebfae41db57a28b576f69d8f",
+      "stored_bytes": 1634,
+      "stored_sha256": "eec755999163dbab080f14cf88452d10b6b83119ebfae41db57a28b576f69d8f",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml"
+      },
+      "original_bytes": 799,
+      "original_sha256": "00445b3899cddc028148329f29f793d7cf76cd0e8babe5cfaea8bef4f727b112",
+      "stored_bytes": 799,
+      "stored_sha256": "00445b3899cddc028148329f29f793d7cf76cd0e8babe5cfaea8bef4f727b112",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/npc/native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "npc-aegis-acquisition/native.xml"
+      },
+      "original_bytes": 261,
+      "original_sha256": "17ce1da0e15b90a1bdeb15bdddbb78e724a0ff03f218f28f2340e71985dee4a3",
+      "stored_bytes": 261,
+      "stored_sha256": "17ce1da0e15b90a1bdeb15bdddbb78e724a0ff03f218f28f2340e71985dee4a3",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/npc/result.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "npc-aegis-acquisition/result.json"
+      },
+      "original_bytes": 1645,
+      "original_sha256": "c6331448f31af7e1f4e2e6c22cbfff449d35cf4dbe7d531ac5e3ebb545fd7949",
+      "stored_bytes": 1645,
+      "stored_sha256": "c6331448f31af7e1f4e2e6c22cbfff449d35cf4dbe7d531ac5e3ebb545fd7949",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/npc/evidence.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "npc-aegis-acquisition/evidence.json"
+      },
+      "original_bytes": 6223,
+      "original_sha256": "43f32a08433b3df4a933c8479c3349a4b4aa96b12c27eadba3179d46fed7ecaa",
+      "stored_bytes": 6223,
+      "stored_sha256": "43f32a08433b3df4a933c8479c3349a4b4aa96b12c27eadba3179d46fed7ecaa",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/npc/spawn-diagnostic.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "npc-aegis-acquisition/spawn-diagnostic.json"
+      },
+      "original_bytes": 2968,
+      "original_sha256": "2ec8537ffde36e0c4a6b9ea59883fb349ee0452c607c47b2b5cca052b26a971a",
+      "stored_bytes": 2968,
+      "stored_sha256": "2ec8537ffde36e0c4a6b9ea59883fb349ee0452c607c47b2b5cca052b26a971a",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/npc/client-protocol-diagnostic.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "npc-aegis-acquisition/client-protocol-diagnostic.json"
+      },
+      "original_bytes": 632,
+      "original_sha256": "aba94a18bf29cd25eefffb5dfdadd1cb9a303601490bbe5724a366e3a2821c7a",
+      "stored_bytes": 632,
+      "stored_sha256": "aba94a18bf29cd25eefffb5dfdadd1cb9a303601490bbe5724a366e3a2821c7a",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/npc/diagnostics.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "npc-aegis-acquisition/diagnostics.json"
+      },
+      "original_bytes": 2052,
+      "original_sha256": "0d3c28bd1e58b19d7fad183531945bbbce518ae34e62d814d5c06cef760552a7",
+      "stored_bytes": 2052,
+      "stored_sha256": "0d3c28bd1e58b19d7fad183531945bbbce518ae34e62d814d5c06cef760552a7",
+      "encoding": "original"
+    },
+    {
+      "path": "preflight/npc/fresh-world.marker",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15894639812,
+        "member": "npc-aegis-acquisition/fresh-world.marker"
+      },
+      "original_bytes": 37,
+      "original_sha256": "48f03f3073ae5d0597d8ba8f97eabd9760750d95e58d2370c14143b0ab93a331",
+      "stored_bytes": 37,
+      "stored_sha256": "48f03f3073ae5d0597d8ba8f97eabd9760750d95e58d2370c14143b0ab93a331",
+      "encoding": "original"
+    },
+    {
+      "path": "restart/host-result.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "host-result.json"
+      },
+      "original_bytes": 15144,
+      "original_sha256": "b3bb23e7514cb3f939db1dcfcef6faa0f0cf59bb408e54cef17fdca1231462f5",
+      "stored_bytes": 15144,
+      "stored_sha256": "b3bb23e7514cb3f939db1dcfcef6faa0f0cf59bb408e54cef17fdca1231462f5",
+      "encoding": "original"
+    },
+    {
+      "path": "restart/qualification.json",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "qualification.json"
+      },
+      "original_bytes": 2407,
+      "original_sha256": "78677c88d002b1cf43306c522c8257f0d510bd442d48daeaed33ea84cb534ffe",
+      "stored_bytes": 2407,
+      "stored_sha256": "78677c88d002b1cf43306c522c8257f0d510bd442d48daeaed33ea84cb534ffe",
+      "encoding": "original"
+    },
+    {
+      "path": "restart/furnishing_intent/fault-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "furnishing_intent/fault-result.json"
+      },
+      "original_bytes": 3012,
+      "original_sha256": "012a6026a0703ae6323faa320f819e5e85b69250fdd89b6b193363e1a5c50db1",
+      "stored_bytes": 1331,
+      "stored_sha256": "7683abee0fdb9a4dbd8d833f7216e3a927d673fd0a8acea356740bd995ed9789",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/furnishing_intent/resume-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "furnishing_intent/resume-result.json"
+      },
+      "original_bytes": 3515,
+      "original_sha256": "5bac85a97d4d779a0ec5a0ca1c4a3663ad415860d5469da31224ce87a6c07002",
+      "stored_bytes": 1600,
+      "stored_sha256": "cc73fbf94fac70e2a81f15dd845ec19588adebcc56c8af9cf17ad18e3e165404",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/furnishing_intent/original-native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "furnishing_intent/gametest-results.xml"
+      },
+      "original_bytes": 253,
+      "original_sha256": "ddefe5c12943dee01c743f7a76d8234559d859fe032464096692965171aaf2f2",
+      "stored_bytes": 253,
+      "stored_sha256": "ddefe5c12943dee01c743f7a76d8234559d859fe032464096692965171aaf2f2",
+      "encoding": "original"
+    },
+    {
+      "path": "restart/fuel_witness/fault-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "fuel_witness/fault-result.json"
+      },
+      "original_bytes": 3527,
+      "original_sha256": "822032ed14ece7ed2bde0d5e39ac4f047d3fb6454e49a69a311260e19811c958",
+      "stored_bytes": 1378,
+      "stored_sha256": "7a40f8531dc4fee3ec6a076cc523a9011197d390afe8cae73b4d32444e5d047a",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/fuel_witness/resume-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "fuel_witness/resume-result.json"
+      },
+      "original_bytes": 6003,
+      "original_sha256": "dfadaedb9a0ab4a0e0546944135fcc02b3bfc8d19ee1c7c9ea6bdcecc524479c",
+      "stored_bytes": 1872,
+      "stored_sha256": "0874accf7683c0957d47dfe06bd9931bcd2bb0491c77d240bc3873bd6aaac048",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/fuel_witness/original-native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "fuel_witness/gametest-results.xml"
+      },
+      "original_bytes": 257,
+      "original_sha256": "6ca7f1418a27b334d170cf2a6582e7eb8c1deab98b650e0f5fff9bade47efb70",
+      "stored_bytes": 257,
+      "stored_sha256": "6ca7f1418a27b334d170cf2a6582e7eb8c1deab98b650e0f5fff9bade47efb70",
+      "encoding": "original"
+    },
+    {
+      "path": "restart/staged_witness/fault-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "staged_witness/fault-result.json"
+      },
+      "original_bytes": 4755,
+      "original_sha256": "f0992ae4b3f8b932840a4d1b28c93f9ef402deb0c3f8ff95f4d7de5627a6d7b4",
+      "stored_bytes": 1503,
+      "stored_sha256": "0824f257f5e0d8aa7df10f8a55894f5bbd59458e8eb7a154748afa2923b59b3e",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/staged_witness/resume-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "staged_witness/resume-result.json"
+      },
+      "original_bytes": 4846,
+      "original_sha256": "75a63a6c0e06d1340ea0a7c82028b8f49b28ed662005c79cf526e37ee611fc9f",
+      "stored_bytes": 1810,
+      "stored_sha256": "3ef6a074bdb50f1a38c0bb4359885d553b5f97cee85986db6c13ff57a2e23c07",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/staged_witness/original-native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "staged_witness/gametest-results.xml"
+      },
+      "original_bytes": 257,
+      "original_sha256": "44ba5620e29adc62938bdc3a0471b4476f2dfaf572406021dd97cb70c65624a6",
+      "stored_bytes": 257,
+      "stored_sha256": "44ba5620e29adc62938bdc3a0471b4476f2dfaf572406021dd97cb70c65624a6",
+      "encoding": "original"
+    },
+    {
+      "path": "restart/collecting_intent/fault-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "collecting_intent/fault-result.json"
+      },
+      "original_bytes": 4969,
+      "original_sha256": "17c7059f5d449292845cc4e122ccec68a2e1d9f17f53f510f2a5530d0e3c8332",
+      "stored_bytes": 1525,
+      "stored_sha256": "bc7532a4a52060767d5bfc4369fadfbd92c37f72c2c4d32c4a6358e10364ba84",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/collecting_intent/resume-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "collecting_intent/resume-result.json"
+      },
+      "original_bytes": 4638,
+      "original_sha256": "7f25c8aff0f15d8586d8ce6740e0a989672798c2b787f90dc2ea9f0cd9af1528",
+      "stored_bytes": 1770,
+      "stored_sha256": "5f474005741d8890cd51932327ce631616eae8c3449c579a5a4ee3993a15cf95",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/collecting_intent/original-native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "collecting_intent/gametest-results.xml"
+      },
+      "original_bytes": 257,
+      "original_sha256": "8bd0999a887f2a3952aa25eb9497ef4790ff335dbd91a002dcfbaf6239e46455",
+      "stored_bytes": 257,
+      "stored_sha256": "8bd0999a887f2a3952aa25eb9497ef4790ff335dbd91a002dcfbaf6239e46455",
+      "encoding": "original"
+    },
+    {
+      "path": "restart/capture_witness/fault-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "capture_witness/fault-result.json"
+      },
+      "original_bytes": 5075,
+      "original_sha256": "fb2bea167494efa7a3b54fb8da75593881a39d68d266f508367102d19be36949",
+      "stored_bytes": 1538,
+      "stored_sha256": "d3e1d582a684da6d690c5abb93b7afa54517885c091c098dd362ae33ec438a95",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/capture_witness/resume-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "capture_witness/resume-result.json"
+      },
+      "original_bytes": 4530,
+      "original_sha256": "5bada3c154067ee3c0c2f46e7faaa2e2f0f261a1f0dc30bf9ca9a89836a70a02",
+      "stored_bytes": 1762,
+      "stored_sha256": "caa144d8f5c22b8f166fc4c555f23c24f107f60e2a81e5f8db31bee25f35286a",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/capture_witness/original-native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "capture_witness/gametest-results.xml"
+      },
+      "original_bytes": 257,
+      "original_sha256": "833c1a727f389c45c6250218ee73243ab116ba521fc7a81ad96a4ef908ca033d",
+      "stored_bytes": 257,
+      "stored_sha256": "833c1a727f389c45c6250218ee73243ab116ba521fc7a81ad96a4ef908ca033d",
+      "encoding": "original"
+    },
+    {
+      "path": "restart/released_markers/fault-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "released_markers/fault-result.json"
+      },
+      "original_bytes": 5822,
+      "original_sha256": "1911328c2daef0374283e061175c0332f088665d834ae1893c8d0bf3fd65c7d5",
+      "stored_bytes": 1578,
+      "stored_sha256": "12483912d7224e1af69d478a6bc746272830d7ae419a2043a4d32f3bffa6a82b",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/released_markers/resume-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "released_markers/resume-result.json"
+      },
+      "original_bytes": 3993,
+      "original_sha256": "ba66e8eb4fe71b1bc2ee45294c61dd4db1d0094373c6947358d76538f4b9d26a",
+      "stored_bytes": 1716,
+      "stored_sha256": "f815b9a2f771236e76be8b3a641ba60e7e685d8d7beb0009f8fa2033f59a8103",
+      "encoding": "gzip"
+    },
+    {
+      "path": "restart/released_markers/original-native.xml",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15895727410,
+        "member": "released_markers/gametest-results.xml"
+      },
+      "original_bytes": 257,
+      "original_sha256": "b5e9d1181ab5f24c622898478d82764eec256f910f99499d1fc7888f23beaa53",
+      "stored_bytes": 257,
+      "stored_sha256": "b5e9d1181ab5f24c622898478d82764eec256f910f99499d1fc7888f23beaa53",
+      "encoding": "original"
+    }
+  ],
+  "head": "333af9fc5f147b9323441d98324437d46d007d69",
+  "tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "windows_preflight": {
+    "workflow_run": 47433144605,
+    "job": 145391369512,
+    "artifact": 15894639812,
+    "artifact_sha256": "6696945903386353a18ffe0ec5bf1f0e704fa019541c5d2f1460e00081abe8b6",
+    "native_tests": 55,
+    "native_failed": 0,
+    "save_provider_tests": 9,
+    "save_provider_failed": 0,
+    "npc_acquisition_tests": 1,
+    "npc_acquisition_failed": 0,
+    "npc_artifact_hashes_verified": [
+      "native.xml",
+      "evidence.json",
+      "fresh-world.marker",
+      "source-manifest.json",
+      "native-data/npc-aegis-acquired-inventory.nbt",
+      "native-data/huntersgates_unique_aegis.dat",
+      "native-data/npc-aegis-funded-escrow.nbt",
+      "native-data/npc-aegis-restored-escrow.nbt",
+      "native-data/npc-aegis-restored-ledger.dat"
+    ],
+    "spawn_diagnostic": {
+      "schema": 1,
+      "status": "diagnostic_only",
+      "world_directory": "gametest-npc-aegis-acquisition",
+      "fresh_world_run": "82f5962f-3a5c-4782-855d-fe5cab890d64",
+      "current": {
+        "uuid": "02dba612-a331-49fb-809a-612e866b60f2",
+        "type": "slrdungeons:that_which_made_them",
+        "entity_tick": 56,
+        "fixture_stage": 3,
+        "home_tick": 141,
+        "dungeon_tick": 141,
+        "position": [
+          4154.5,
+          99.0,
+          4248.5
+        ],
+        "bounds": [
+          4152.392729759216,
+          99.0,
+          4246.392729759216,
+          4156.607270240784,
+          105.80810356140137,
+          4250.607270240784
+        ],
+        "health": 5683.44,
+        "max_health": 5683.44,
+        "alive": true,
+        "removed": false,
+        "removal_reason": "null",
+        "no_ai": true,
+        "runtime_spawn": true,
+        "instance_tag": "3d4d2204-75d3-4d45-a01c-e39de05a03b6",
+        "encounter_tag": "r10:boss:boss_wave",
+        "marker_tag": "boss_spawn_0",
+        "last_damage_type": "none"
+      },
+      "checks": {
+        "inside_lair": true,
+        "full_health": true,
+        "alive": true,
+        "original_native_body": true,
+        "marker": true,
+        "instance": true,
+        "runtime_spawn": true,
+        "encounter": true
+      },
+      "expected_instance": "3d4d2204-75d3-4d45-a01c-e39de05a03b6",
+      "expected_encounter": "r10:boss:boss_wave",
+      "expected_marker": "boss_spawn_0",
+      "marker_position": [
+        4154,
+        99,
+        4248
+      ],
+      "lair_min": [
+        4132,
+        96,
+        4233
+      ],
+      "lair_max": [
+        4162,
+        109,
+        4263
+      ],
+      "current_body_loaded": true,
+      "observed_native_bodies": [
+        {
+          "removed": false,
+          "removal_reason": "null",
+          "same_object_as_current": true,
+          "uuid": "02dba612-a331-49fb-809a-612e866b60f2"
+        }
+      ],
+      "join_count": 1,
+      "joins": [
+        {
+          "uuid": "02dba612-a331-49fb-809a-612e866b60f2",
+          "type": "slrdungeons:that_which_made_them",
+          "entity_tick": 0,
+          "fixture_stage": 2,
+          "home_tick": 80,
+          "dungeon_tick": 80,
+          "position": [
+            4154.5,
+            99.0,
+            4248.5
+          ],
+          "bounds": [
+            4152.392729759216,
+            99.0,
+            4246.392729759216,
+            4156.607270240784,
+            105.80810356140137,
+            4250.607270240784
+          ],
+          "health": 5683.44,
+          "max_health": 5683.44,
+          "alive": true,
+          "removed": false,
+          "removal_reason": "null",
+          "no_ai": false,
+          "runtime_spawn": true,
+          "instance_tag": "3d4d2204-75d3-4d45-a01c-e39de05a03b6",
+          "encounter_tag": "r10:boss:boss_wave",
+          "marker_tag": "boss_spawn_0",
+          "last_damage_type": "none",
+          "native_spawn_stack": true,
+          "loaded_from_disk": false
+        }
+      ],
+      "incoming_count": 0,
+      "incoming": [],
+      "applied_damage_count": 0,
+      "applied_damage": [],
+      "first_applied_damage_stack": [],
+      "fixture_attacks": 0,
+      "fixture_native_hits": 0,
+      "fixture_native_damage": 0.0,
+      "omitted_history": {
+        "first_damage_stack_frames": 0,
+        "incoming": 0,
+        "applied_damage": 0,
+        "joins": 0
+      },
+      "history_truncated": false
+    },
+    "client_protocol_diagnostic": {
+      "schema": 1,
+      "status": "diagnostic_only",
+      "world_directory": "gametest-npc-aegis-acquisition",
+      "fresh_world_run": "82f5962f-3a5c-4782-855d-fe5cab890d64",
+      "fixture_stage": 5,
+      "keep_alive": {
+        "exchanges": [
+          {
+            "responded_millis": 1029370,
+            "unhandled_inbound": false,
+            "observed_millis": 1029370,
+            "same_listener_after": true,
+            "world_tick": 1616,
+            "response_id": 1029369,
+            "challenge_id": 1029369,
+            "connected_after": true
+          }
+        ],
+        "history_truncated": false,
+        "responses_sent": 1,
+        "observed_challenges": 1,
+        "exercised": true
+      }
+    }
+  },
+  "windows_restart": {
+    "workflow_run": 47433144348,
+    "job": 145391368972,
+    "artifact": 15895727410,
+    "artifact_sha256": "f4151e569f189901820dd047ecf43eaed55ecfa60e5b00abe8952e4291b24a81",
+    "source": "333af9fc5f147b9323441d98324437d46d007d69",
+    "cases": [
+      {
+        "status": "passed",
+        "fault_exit": 73,
+        "resume_exit": 0,
+        "cut": "furnishing_intent",
+        "run": "b21dfae4-03bd-43a0-9ba0-9ffc9c540490",
+        "outcome": "protected_incomplete_furnishing",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 0,
+        "native_resume_ticks": 400,
+        "no_replay_ticks": 400
+      },
+      {
+        "status": "passed",
+        "fault_exit": 73,
+        "resume_exit": 0,
+        "cut": "fuel_witness",
+        "run": "28971f5e-399f-4d53-b8c3-f7517bb532a6",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "status": "passed",
+        "fault_exit": 73,
+        "resume_exit": 0,
+        "cut": "staged_witness",
+        "run": "369fc28f-5eab-4a23-823a-ccee8f417d95",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "status": "passed",
+        "fault_exit": 73,
+        "resume_exit": 0,
+        "cut": "collecting_intent",
+        "run": "cd181a13-1187-45a1-9330-34fb5ec2ea70",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1509,
+        "no_replay_ticks": 300
+      },
+      {
+        "status": "passed",
+        "fault_exit": 73,
+        "resume_exit": 0,
+        "cut": "capture_witness",
+        "run": "cb42bc6c-22ab-4431-adf0-e41dfad2fc6f",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      {
+        "status": "passed",
+        "fault_exit": 73,
+        "resume_exit": 0,
+        "cut": "released_markers",
+        "run": "99b11557-356e-47df-829c-7f15878f79de",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1579,
+        "no_replay_ticks": 300
+      }
+    ],
+    "all_original_xml_digests_verified": true
+  },
+  "preflight_all_three_unit_xml_and_native_xml_hashes_verified": true,
+  "all_nine_npc_original_payload_hashes_verified": true,
+  "restart_original_source_manifest_digest_verified": true,
+  "restart_all_six_xml_digests_verified": true,
+  "scope_note_windows": "Windows diagnostics and actual native process-restart proof on NTFS; separate from full-source acceptance, later corrected source and released-pack activation."
+}

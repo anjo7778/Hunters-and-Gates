@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-03T20:13:29.484227+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 193,
+  "run_id": 47190209551,
+  "job_id": 144553304215,
+  "job_name": "modern-smoke / rendered-coastal-ferry",
+  "job_conclusion": "success",
+  "artifact_id": 15767409489,
+  "artifact_sha256": "d69993d927241237786ed6c6e3a66ac732d6cd05e330fb835607ea48209cd1d2",
+  "artifact_bytes": 3126505,
+  "large_original_zip": "/tmp/phase7-corrected-ci-47190209551/orders-ferry/coastal/artifact-15767409489.zip",
+  "actual_ci_merge": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_head": "c38f376fa39318765712b2a0ace2df05facf9c56",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "source_tree_authenticated_by_merge_api_and_git": true,
+  "checkout_proof_from_original_job_log": [
+    [
+      "2026-12-03T19:55:01.4334920Z [command]/usr/bin/git log -1 --format=%H",
+      "2026-12-03T19:55:01.4359259Z 56d2b098cba0545f1a461c052e045c56b00a6b3e"
+    ]
+  ],
+  "original_job_log_sha256": "49aefb0780e9ade258ab3bfb32a4a15d613a16b5481d7947f3f5d9e6a38e5e10",
+  "original_members": 11,
+  "original_member_bytes_unchanged": true,
+  "validator_module": "verify_modern_ferry",
+  "validator_source_files": {
+    "tools/city_physical_evidence.py": {
+      "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+      "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+    },
+    "tools/city_terrain_evidence.py": {
+      "sha256": "e5f5256bc421af26ed79da6ab4151cff6d5ecff31c12457c108e9de999aedeb5",
+      "git_blob": "8bb4be3b4167bff66d6fc28abbbe78d0cc292c83"
+    },
+    "tools/compatibility.py": {
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    },
+    "tools/packlib.py": {
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    "tools/road_topology_evidence.py": {
+      "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+      "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2"
+    },
+    "tools/verify_air_timetable.py": {
+      "sha256": "5439ed06ef718a214db495da12d2bb55e1b500124760b6dc6cb7533e32719599",
+      "git_blob": "8027c8ea64fa46c7bd1702dcbc01ab66ed9ecd2e"
+    },
+    "tools/verify_city_smoke.py": {
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    "tools/verify_city_terrain_audit.py": {
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    "tools/verify_client_smoke.py": {
+      "sha256": "21b7bf3f7b1e9032a45539271c857fbee394dc120d7055e92956fe90586942b1",
+      "git_blob": "b9a0af1b8f1b93b10f5c6338732304727d1a23c3"
+    },
+    "tools/verify_interface_journeys.py": {
+      "sha256": "f259f42cd1e124f681684c4db5b0c28939779d1c93cd93e159c587670b05917d",
+      "git_blob": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed"
+    },
+    "tools/verify_modern_costs.py": {
+      "sha256": "20dc6fabc49234ae498f4f9370c1fc0ae5cc076c59a5e93058bc6f3a38f325c4",
+      "git_blob": "6b253f5566f5430c1e420af0ce7f981704d30422"
+    },
+    "tools/verify_modern_ferry.py": {
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    "tools/verify_modern_journeys.py": {
+      "sha256": "cb422d441ce6a1bb1ba99b7f45d7ecb2f58bc121d46d6192da34c1fdc5c6e9b3",
+      "git_blob": "ded046610d7fdf8dfe722ad8505bc096873707d7"
+    },
+    "tools/verify_modern_smoke.py": {
+      "sha256": "fc0ca551403eac126670969dd8694414500f87fb3c9b3608fc1c61859021efe2",
+      "git_blob": "9e154eab811dec8e3de86df8998d27137e7e4242"
+    },
+    "tools/verify_native_clock_pause.py": {
+      "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4",
+      "git_blob": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696"
+    },
+    "tools/verify_native_timetable.py": {
+      "sha256": "406bc4af27d608009215e8b7a1f05da7fb7318dad733389066d97348798eaae7",
+      "git_blob": "ef1443c32eb5ad30e512e32952f19cf2172f37e0"
+    },
+    "tools/verify_tournament_enrollment.py": {
+      "sha256": "c0c27c35481537635bceb5765ea47998db9d8cab0acb7d8332fefcbd7f56f649",
+      "git_blob": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631"
+    }
+  },
+  "frozen_input_inventory_sha256": "e6fef0226eb6ed5851def91ad5c1a537e0dbf9f1e2dfc9e12a635b2b49d45763",
+  "verification_script_sha256": "c18d6b022b3f342dcef62bbeb34120d78179251a8fa7e09987cddee3d9008d11",
+  "validation_method": "Unchanged original callable verifier; no collect hooks, substitutions or assertion changes.",
+  "independent_validation_exit_code": 0,
+  "validation_error": null,
+  "independent_comparison_equals_hosted": null,
+  "facts": {
+    "ferry_journeys": 2,
+    "source": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+    "seed": 70,
+    "status": "passed",
+    "checks": 180,
+    "captures": 9,
+    "clock_pause_required": true,
+    "expected_world": {
+      "seed": 70,
+      "countries": 8,
+      "country_size": 4096,
+      "regionals": 3
+    }
+  },
+  "human_visual_acceptance": "not_claimed",
+  "full_phase7_matrix_acceptance": false
+}

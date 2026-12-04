@@ -1,0 +1,19 @@
+{
+  "base_commit": "f9666f7ea7dd3927037b482ed1b4278cf0e23b43",
+  "base_tree": "8c15545cc89b9d6b5b6c514cc084f48ab13d93ea",
+  "scope": "Isolated unapplied supplemental airport capture proposal; no native execution or acceptance claimed.",
+  "files": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeFacilityCaptureReadiness.java": {
+      "base_sha256": "8c76f08eee841525f8da89ae6519c93f1dc2475378cc871f8b40bc2748fa56cc"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": {
+      "base_sha256": "b94d02c6d0aed0c8f8e50b7afaf80d18f7c888f7f7078014bc906d08e3c781f1"
+    },
+    "tools/verify_modern_smoke.py": {
+      "base_sha256": "7baae24332980c379b99dbc35088f6998db21a46d4f63161762073d849e3bb0f"
+    },
+    "tests/test_modern_evidence.py": {
+      "base_sha256": "b09e12cbd4efbc3d425cafc713bd4870b539232a3bb9d95fe3b95f362c8ab869"
+    }
+  }
+}

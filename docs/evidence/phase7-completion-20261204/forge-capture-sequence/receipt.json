@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "scope": "test-only forge sequence and capture ownership correction",
+  "base_head": "42ebfb6e3bf6b9716c8c8c601a4df768315936d8",
+  "unit": {
+    "status": "pass",
+    "process_exit": 0,
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.079,
+    "gradle_seconds": 21,
+    "actual_execution": true,
+    "xml_sha256": "cf02e54051fc938addc38b98f0bf8b493556231a0211bd0daa03d7f419437924"
+  },
+  "final_compilation": {
+    "status": "pass",
+    "process_exit": 0,
+    "seconds": 31,
+    "executed": [
+      "compileClientTestJava",
+      "compileGameTestJava"
+    ],
+    "test_task": "UP-TO-DATE; reused the original exact-source7-case unit execution"
+  },
+  "preliminary_compilation": {
+    "status": "pass",
+    "seconds": 19,
+    "scope": "prior integration before final cleanup and bounded readback history; not final source proof"
+  },
+  "unchanged_strict_verifier_controls": {
+    "tests": 2,
+    "status": "pass",
+    "seconds": 3.457,
+    "cases": [
+      "test_forge_visual_rejects_stale_wrong_actor_timing_and_repeated_frames",
+      "test_capture_diagnostics_cannot_invent_unbounded_or_extra_frame_records"
+    ]
+  },
+  "reviewed_source_sha256": {
+    "addon/src/testSupport/java/com/huntersandgates/test/client/ForgeCaptureSequence.java": "f877c0450c7dc779b78cc814e125ddd68e7f705b375e5d9526b9bf8c6c39b555",
+    "addon/src/test/java/com/huntersandgates/test/client/ForgeCaptureSequenceTest.java": "46a3f10c57bc52171f87ba2a111b620054157b591e20067d5a9b911a160f1d01",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/ForgeHammerClientProbe.java": "0065e8c1bd40bf9cd5d25a279a9eedb820177e157f0ba5641e9fcf0ea31f56f4",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java": "5f391c9c6ac42b81342a96bfa8514d641d04089486ea5230c9cefba623fa712b"
+  },
+  "unchanged_gate_and_build_sha256": {
+    "tools/verify_client_smoke.py": "9793ca7e9e2de4107e08b61b4ad3f75a9815bef2ba3e3eac8db3b53f2a655588",
+    "tests/test_client_evidence.py": "60d20039ce0a5266340435d2ed432cf99ed5f53039d20d3f30edc9c9620cfbde",
+    "addon/build.gradle": "f711d0dcbc753480e55c687e2a63af6810f529f4e3b66683708c1a156e966929"
+  },
+  "final_client_compiled_sha256": {
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/ForgeCaptureSequence$Capture.class": "dbc5686719912fba4eb04378960b2ef6a17b2a8e8e78767054afa1a5a1e3df51",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/ForgeCaptureSequence$CaptureResult.class": "d59236d0eb7e4f6b6d86d3955e66d00fb28b03e3e415d03b87d798d61453dbbf",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/ForgeCaptureSequence$Observation.class": "a41fe0c624ae691bda5aaa08daadd237ed45c219a38f45164a114b9d9e32035f",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/ForgeCaptureSequence$Phase.class": "b93f3c20f8007b9d67c07e255bfd526eed2d5719b0559fea3476c1801b6ef77b",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/ForgeCaptureSequence$Rejection.class": "1ac3b8ccd373f437fe7e286808a2159d2c2b04bfe213c30158a9ad52cab3c276",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/ForgeCaptureSequence.class": "8683b18a56d29a6fe122a45a40dbb457385b9352153a2d1369ec7cfa4fa70dfb",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/ForgeHammerClientProbe.class": "3ac4b09d960f5ba6665122a82428513dc8dbf45e6331b72af0a4b7ccf78c4068",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$1.class": "ae7df465a8beb134b31a7e3d8983c9061446477e5d8d638ab9db120d9d8ecfae",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$1MainTab.class": "4f0ec039aaa9b5124cbc8a14398a85fb08d895a55b1b230b6b8d95300629f1ab",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$1Poll.class": "214dbf2fd1870e4d3412e538c2ab5498e2250a8c7ebfc0c9c4a637becc757254",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$2.class": "61f20f8e6eb4c47896f9332972ebc88596905e0ead339788e305d5e67d0e78bf",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$3.class": "398a8e0d55555a290dbdbefe3a0db7d609bf73c0d87aab46a2489d1e84a5ab7d",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$ArmedFamilyFrame.class": "6da38a9583400b4b727f80e1d190abb2c011b9214f4eb054e884f69355bb9015",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$CaptureBlocker.class": "85765027b6dc88f6087b83e4177566ec6ccd5005315ed5b63f4192125c60edd2",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$CaptureDiagnostics.class": "0a98840610d662378f6fbaec007fd3bba70a71e82031dcc0b0f56a58ca6bfd0c",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$ForgeFrameCapture.class": "a3c305f05440024cfa79222a0c08f1ad9e242519ac0213a6b0ea0f29b1bd34e4",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$ForgeReadback.class": "7ab66fa2cf838060ba82cd60e63934feb0a84d03810b3f92df764795687505b4",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$GalleryBasis.class": "9fa5f675f9d3ef6b8f73fd0183e4d5c52bb30c3fd77b7f894f0d6bbb56a2e323",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$NativeCinematicState.class": "66faff1e4523dc1530f5826fa54622fe15fd8bb7f7eb1793629e3ce57f28003e",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke$Step.class": "c1b9f5994d0bec6a225dd7a14b980b2ef43ac3b743eae3922319af32ff36cbb1",
+    "addon/build/classes/java/clientTest/com/huntersandgates/test/client/RenderedClientSmoke.class": "c37cb52ed25d0c6100ab067dede221c486bbcb7dfb20d7f7cd6c1691323932dd"
+  },
+  "identical_test_client_native_helper_class_sha256": {
+    "ForgeCaptureSequence$Capture.class": "dbc5686719912fba4eb04378960b2ef6a17b2a8e8e78767054afa1a5a1e3df51",
+    "ForgeCaptureSequence$CaptureResult.class": "d59236d0eb7e4f6b6d86d3955e66d00fb28b03e3e415d03b87d798d61453dbbf",
+    "ForgeCaptureSequence$Observation.class": "a41fe0c624ae691bda5aaa08daadd237ed45c219a38f45164a114b9d9e32035f",
+    "ForgeCaptureSequence$Phase.class": "b93f3c20f8007b9d67c07e255bfd526eed2d5719b0559fea3476c1801b6ef77b",
+    "ForgeCaptureSequence$Rejection.class": "1ac3b8ccd373f437fe7e286808a2159d2c2b04bfe213c30158a9ad52cab3c276",
+    "ForgeCaptureSequence.class": "8683b18a56d29a6fe122a45a40dbb457385b9352153a2d1369ec7cfa4fa70dfb"
+  },
+  "original_deadlines_and_limits": {
+    "step_seconds": 120,
+    "native_attempts": 30,
+    "native_cadence_ticks": 18,
+    "staged_images": 3,
+    "readback_records": 90,
+    "rejection_records": 30,
+    "phase_ages": {
+      "raised": [
+        0,
+        1,
+        2
+      ],
+      "impact": [
+        4
+      ],
+      "recovery": [
+        7,
+        8,
+        9
+      ]
+    }
+  },
+  "new_rendered_success_observed": false,
+  "scope_limitation": "Unit/compile/source review only. No local graphical client or native server was launched for this correction. Complete original rendered CI remains mandatory. Original hosted failure is retained, not treated as a pass or as proof of its missing impact cause.",
+  "compressed_originals": {
+    "unit.log.gz": {
+      "original_bytes": 1748,
+      "original_sha256": "5cce40d32c66850970a78912bb4f7d40e5a2cb4be0f1af093dfa32ba42fba155"
+    },
+    "final-compile.log.gz": {
+      "original_bytes": 2315,
+      "original_sha256": "cbd2750e6312c45489fd34e4d2168d7fcd42759c1e275f8a604bf939620896fc"
+    },
+    "preliminary-client-compile.log.gz": {
+      "original_bytes": 1936,
+      "original_sha256": "bc75d70f882631d234dbdac2ed046ac7d3e8640a76f514fa167497732d13b828"
+    },
+    "original-hosted-result.json.gz": {
+      "original_bytes": 1746205,
+      "original_sha256": "0666679b784228f80ee8cd790a6cb1eae19e1ac1785fa3491dfd572acb5b20d4"
+    }
+  },
+  "files": {
+    "final-compile-command.sh": {
+      "bytes": 1003,
+      "sha256": "765a06852694a887e5dc03afb1a8bcdb220baa6615de257491480a49b44be9fd"
+    },
+    "final-compile.log.gz": {
+      "bytes": 956,
+      "sha256": "d8ac28c66b89f37f9d9745d3ada4ed227dab57130ef7a5deb7bef33b595e12cc"
+    },
+    "original-hosted-failure.json": {
+      "bytes": 3207,
+      "sha256": "8cb155247ee64ce480b33c4be92d18031d7dcab6a4cf1cb905421dc2b678347b"
+    },
+    "original-hosted-result.json.gz": {
+      "bytes": 159336,
+      "sha256": "c297c3e1d367e44b377e7ac3edf5d8bcb9e9639574b7be80a4833bb2aeeda521"
+    },
+    "original-raised.png": {
+      "bytes": 113548,
+      "sha256": "712d74f6cb675f12bdc6bae92b4f8957489ab5fd6d730840ea0403e48ea7baca"
+    },
+    "preliminary-client-compile.log.gz": {
+      "bytes": 888,
+      "sha256": "9b6159ced3f4dbbb57262ff05792c417d006bfb29e322d5f7e10f83419e244a4"
+    },
+    "source-changes.patch": {
+      "bytes": 39528,
+      "sha256": "e76b68b5a0a7dfa90e18294394c82ef040254402b0bfe57ea14ef65806c49b42"
+    },
+    "source-review.json": {
+      "bytes": 1517,
+      "sha256": "969aaa8528a629c36484aed3425245319331af6443048fb0304cae8cfb2ccab1"
+    },
+    "strict-verifier-controls.log": {
+      "bytes": 100,
+      "sha256": "477bfab048f1396846eb085b319f47202f5aeb97431af43a766a227c45d33e67"
+    },
+    "unit-command.sh": {
+      "bytes": 947,
+      "sha256": "45a59e460b6d1e1446bbcdf0c5fac385ed791426257475e75da083596b44ab20"
+    },
+    "unit-result.json": {
+      "bytes": 2935,
+      "sha256": "1534efae84ea11818a69c9682d6a7a2d4ae8d58ef671b8f6560568c543785c08"
+    },
+    "unit.log.gz": {
+      "bytes": 763,
+      "sha256": "0364963a0d5381c900ec2e8a2db6011a80afd1c40c6b155394dab7a5cdb96bb5"
+    },
+    "unit.xml": {
+      "bytes": 1518,
+      "sha256": "cf02e54051fc938addc38b98f0bf8b493556231a0211bd0daa03d7f419437924"
+    }
+  }
+}

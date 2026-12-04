@@ -1,0 +1,345 @@
+[
+  {
+    "path": "airport.png",
+    "bytes": 768304,
+    "compressed_bytes": 755102,
+    "crc32": "fe3a8cae",
+    "sha256": "a3d298984f88e5c472bf79d6dc9c6585620af72083b910f3ea0194e9447e8417"
+  },
+  {
+    "path": "border_taxi_moving.png",
+    "bytes": 496480,
+    "compressed_bytes": 487063,
+    "crc32": "1a973cb6",
+    "sha256": "050f4bec5f13135c71a5b814f3dad050f1e21778e015164d705b70b9329b9e26"
+  },
+  {
+    "path": "border_taxi_boarded.png",
+    "bytes": 543106,
+    "compressed_bytes": 534836,
+    "crc32": "c9fa2bf1",
+    "sha256": "19ce0f8c3de7c4616c3c35e8efbc94ee5da8669e8af8e7cdd36cb1291ac6848e"
+  },
+  {
+    "path": "border_taxi_paid_ticket.png",
+    "bytes": 112412,
+    "compressed_bytes": 86688,
+    "crc32": "ed3faed1",
+    "sha256": "80a93d6c4af3b51a5cbf040374ace988e5b938e5222ee55d1933a4fbb07540ad"
+  },
+  {
+    "path": "bus_boarded.png",
+    "bytes": 575118,
+    "compressed_bytes": 561328,
+    "crc32": "38cddb1f",
+    "sha256": "08629e7588249739b7827494467966ce98b00eef3563392d9f82517d9114be1e"
+  },
+  {
+    "path": "bus_moving.png",
+    "bytes": 449890,
+    "compressed_bytes": 436489,
+    "crc32": "c685ca68",
+    "sha256": "f09f9558f5d39db9e4c33675d945b921425d65e7942cf42ff4a98e8c18f8b437"
+  },
+  {
+    "path": "bus_paid_ticket.png",
+    "bytes": 128334,
+    "compressed_bytes": 101861,
+    "crc32": "50e7980a",
+    "sha256": "cb5fce845c0d4358ee8d2e6e77d82fbda69f11caaef2ccef70c66d504d7e9887"
+  },
+  {
+    "path": "bus_terminal.png",
+    "bytes": 1188207,
+    "compressed_bytes": 1151448,
+    "crc32": "2ee04f64",
+    "sha256": "b804d9689a25fca02737d9534d7c76630127c5a5d874c699c28374f767eed127"
+  },
+  {
+    "path": "creation.png",
+    "bytes": 96723,
+    "compressed_bytes": 67805,
+    "crc32": "9cf6ced4",
+    "sha256": "c330095c61854e59e199a7845f9cc5e5f707fcecd2f931030e3489ec4d79ac6a"
+  },
+  {
+    "path": "diagnostic-latest.log.txt",
+    "bytes": 255558,
+    "compressed_bytes": 16820,
+    "crc32": "ee0ab4e4",
+    "sha256": "6ff2bd394fdfa88be89e97d2f35538dfa1a6c51d1092bbd071846b360c224dfa"
+  },
+  {
+    "path": "diagnostic-watchdog-modern-smoke.txt",
+    "bytes": 15842,
+    "compressed_bytes": 2722,
+    "crc32": "9dd4043e",
+    "sha256": "9a04e5b62fdfbb601881c62dfc5a9417d387d93bbab8869c501a7b16f80fd6b7"
+  },
+  {
+    "path": "hospital.png",
+    "bytes": 1340409,
+    "compressed_bytes": 1300925,
+    "crc32": "6bd46e63",
+    "sha256": "f29c8acf23fdf366a794e37c6f22d172d6ce0b3af4d2ec19b1e887e71912137b"
+  },
+  {
+    "path": "hospital_treatment.png",
+    "bytes": 117174,
+    "compressed_bytes": 91438,
+    "crc32": "4ff0c485",
+    "sha256": "7baf0b6c39b964a47f31165f1e70a9efffb93afd090f56e2543cd0dc1a853f36"
+  },
+  {
+    "path": "international_train_leg1_arrival.png",
+    "bytes": 322908,
+    "compressed_bytes": 313340,
+    "crc32": "33e9e1cc",
+    "sha256": "1d657805ecfe7f56992f85635153e327f49ec70b2e09af1c0d44a22493df0589"
+  },
+  {
+    "path": "international_train_leg1_boarded.png",
+    "bytes": 266832,
+    "compressed_bytes": 258561,
+    "crc32": "7caf6fd9",
+    "sha256": "aa5eecc4074b6325b55970b5f5fc0cca83c236e84e92f50c99b4530f6e5ecfd9"
+  },
+  {
+    "path": "international_train_ticket.png",
+    "bytes": 122812,
+    "compressed_bytes": 96512,
+    "crc32": "bfdf6a25",
+    "sha256": "101dbbaebcb9d93716e9987bf345f8e21ef85413189f0c7bcedfd84d23004ded"
+  },
+  {
+    "path": "metro_transfer_leg1_arrival.png",
+    "bytes": 521880,
+    "compressed_bytes": 509300,
+    "crc32": "335f856f",
+    "sha256": "3367a44d3612492fdbf174d0426442477ac719090b07911b5921e6b95a4b5a5f"
+  },
+  {
+    "path": "international_train_leg1_moving.png",
+    "bytes": 266004,
+    "compressed_bytes": 257706,
+    "crc32": "f664b058",
+    "sha256": "45a0d0fca73ffcb80da7c13a0d6dd477dc6e1f26c2ebc45312cfef56333edf5f"
+  },
+  {
+    "path": "metro_transfer_leg1_boarded.png",
+    "bytes": 243494,
+    "compressed_bytes": 237693,
+    "crc32": "8a4924f6",
+    "sha256": "0c98896d57768431c7fdc21c926d87e211dac22ecb48ca9cdb9122f34c29751c"
+  },
+  {
+    "path": "metro_transfer_leg1_moving.png",
+    "bytes": 307202,
+    "compressed_bytes": 298733,
+    "crc32": "81ed3453",
+    "sha256": "b5f88984e311018a4cff898cbb442e58c837f1cba2c1c33d6121b067cd310a9e"
+  },
+  {
+    "path": "metro_transfer_leg2_arrival.png",
+    "bytes": 152104,
+    "compressed_bytes": 142507,
+    "crc32": "ac6bca2e",
+    "sha256": "d676f27d4850e0acf14b4738f3d34026ec25821608072fd591449f711c39563a"
+  },
+  {
+    "path": "metro_transfer_leg2_boarded.png",
+    "bytes": 248797,
+    "compressed_bytes": 241356,
+    "crc32": "f6a4970a",
+    "sha256": "b02d58670d53e48f67f29e3766a896c3cb300d1dbd12c5f580739bb176ca44de"
+  },
+  {
+    "path": "metro_transfer_leg2_moving.png",
+    "bytes": 315228,
+    "compressed_bytes": 305970,
+    "crc32": "4c6bf42e",
+    "sha256": "93ce4cdb6bb2e3cfcddd49a010b03f57ec685aa6b8928be40f62ba8ea69c4e06"
+  },
+  {
+    "path": "metro_transfer_ticket.png",
+    "bytes": 126203,
+    "compressed_bytes": 99416,
+    "crc32": "f7c32513",
+    "sha256": "1b1c13907f4d2fe75b4372e0b34d94d2cc88c7c9c1f02791d1f02fc364c84f13"
+  },
+  {
+    "path": "parking.png",
+    "bytes": 1027791,
+    "compressed_bytes": 1000143,
+    "crc32": "a2b8e488",
+    "sha256": "13311e824afa06cc03262d2df1be0ad9c2c3a8ed41d0082d4fc9c692704030ab"
+  },
+  {
+    "path": "passenger_flight_leg1_arrival.png",
+    "bytes": 155457,
+    "compressed_bytes": 142094,
+    "crc32": "b8fa7ab9",
+    "sha256": "5a5e84bde52e38bcac9216ed56223f1b8578aea3a09a83c5a42ea3c41b79b93e"
+  },
+  {
+    "path": "passenger_flight_leg1_moving.png",
+    "bytes": 138393,
+    "compressed_bytes": 126175,
+    "crc32": "9987986d",
+    "sha256": "0a866f728987bcaf9c063d098b987c460e5092ccfe7b78beb4b4ab63091a99b3"
+  },
+  {
+    "path": "passenger_flight_leg1_boarded.png",
+    "bytes": 154544,
+    "compressed_bytes": 143671,
+    "crc32": "4eac2e84",
+    "sha256": "8825cad403e50420d6cbdb0b7fc111fdfd9649d4363371c5304b571a7cc7f7d7"
+  },
+  {
+    "path": "passenger_flight_ticket.png",
+    "bytes": 100245,
+    "compressed_bytes": 73905,
+    "crc32": "f0fd25c0",
+    "sha256": "8c7d9c1628e6f9b99b9da9153158f6d00171946fd33d0395451ea0b9058d0d90"
+  },
+  {
+    "path": "penthouse.png",
+    "bytes": 620924,
+    "compressed_bytes": 601500,
+    "crc32": "7da03f0c",
+    "sha256": "920ec38fe4abe25aaaad5ec6b2f32eeb999a479d170fea432cd49f9ca029c132"
+  },
+  {
+    "path": "property_offer.png",
+    "bytes": 108586,
+    "compressed_bytes": 82044,
+    "crc32": "9b3fff3c",
+    "sha256": "456aef9933ff8c7c1c6e836dd843ec4914dff9d18110e821e2b1129c47a4b65c"
+  },
+  {
+    "path": "property_owned.png",
+    "bytes": 103574,
+    "compressed_bytes": 77581,
+    "crc32": "a6ef4de4",
+    "sha256": "8b1777d79969a3c46355eea9768876a676483e372b2997416ae0465daa2b89a8"
+  },
+  {
+    "path": "result.json",
+    "bytes": 1300510,
+    "compressed_bytes": 83205,
+    "crc32": "67664591",
+    "sha256": "0266e428708ae828d71f9fdd2bb3d7abc23eadb5b8ef0fdd7a95390dee3ed7d3"
+  },
+  {
+    "path": "return_train_leg1_arrival.png",
+    "bytes": 243955,
+    "compressed_bytes": 232660,
+    "crc32": "cfff68bc",
+    "sha256": "0d130847c92df257d5b05137d4108f3ebc277084e3da6ded8908a599ed23ddef"
+  },
+  {
+    "path": "rail_station.png",
+    "bytes": 774513,
+    "compressed_bytes": 755468,
+    "crc32": "54ae21ec",
+    "sha256": "0570080bb610a58c003a721d6cb198a83554616881ac80aa3e29080f789065b7"
+  },
+  {
+    "path": "return_train_leg1_boarded.png",
+    "bytes": 249134,
+    "compressed_bytes": 241447,
+    "crc32": "823694c0",
+    "sha256": "62c9fb026c41cfd7c91b0b8077e1aed0ad700ed1da0d3a319223290ee3242c82"
+  },
+  {
+    "path": "return_train_leg1_moving.png",
+    "bytes": 274411,
+    "compressed_bytes": 265536,
+    "crc32": "d4f34edb",
+    "sha256": "68da85a5251c560df0fc29f9417c174ede609dde00b5848a5170371f8c7c68c6"
+  },
+  {
+    "path": "return_train_ticket.png",
+    "bytes": 118033,
+    "compressed_bytes": 91897,
+    "crc32": "7e67e358",
+    "sha256": "6f51891751dead9590c579a31232ba5987c61c122557e3a2e337c6325bce7ebe"
+  },
+  {
+    "path": "road_directions_active.png",
+    "bytes": 129260,
+    "compressed_bytes": 103051,
+    "crc32": "33be147e",
+    "sha256": "fbfaed1d2a9941bfd041eddafa947760a4d4a60179552af9bb0af8bac49d1734"
+  },
+  {
+    "path": "shop_purchase.png",
+    "bytes": 112486,
+    "compressed_bytes": 85090,
+    "crc32": "6d728ab9",
+    "sha256": "d56dbe8ffcf120388b102a75ce2c527c3c3e72c9b6f9a586e14d55475ee62eaf"
+  },
+  {
+    "path": "supermarket.png",
+    "bytes": 1487367,
+    "compressed_bytes": 1448546,
+    "crc32": "41876347",
+    "sha256": "2fc7b8f665dff1d910762447d4e39c956db3683727a2a8f2e4fbcf461bbafa38"
+  },
+  {
+    "path": "training_center.png",
+    "bytes": 722180,
+    "compressed_bytes": 704704,
+    "crc32": "c641d675",
+    "sha256": "f4f67da37f5aa557fe6c83e33e4285309308af448a66ac5a49762ab6ef890af9"
+  },
+  {
+    "path": "vehicle_ambulance.png",
+    "bytes": 617840,
+    "compressed_bytes": 601555,
+    "crc32": "96a40820",
+    "sha256": "4a9054bebcd425b899e9c98a146a5205ff2515ad0a2d70d3267248ab432eb9e0"
+  },
+  {
+    "path": "training_systems.png",
+    "bytes": 103744,
+    "compressed_bytes": 77291,
+    "crc32": "7bd427b0",
+    "sha256": "9dce6312a21edcd1f663d165420edc7e0756702d7c6e65a8b7df3495b60fe398"
+  },
+  {
+    "path": "vehicle_city_bus.png",
+    "bytes": 610806,
+    "compressed_bytes": 594711,
+    "crc32": "3e0d7377",
+    "sha256": "9242b3332aa2a34ba4bf82c80cdb0f36c10800ca710afac2ff9aa9f744be4ec8"
+  },
+  {
+    "path": "vehicle_city_car.png",
+    "bytes": 619881,
+    "compressed_bytes": 603726,
+    "crc32": "850cc5d0",
+    "sha256": "e223ed3ee6af320700e222915e3a67b6456a05c8746e4a2b72f29e8c3c8a1965"
+  },
+  {
+    "path": "vehicle_city_taxi.png",
+    "bytes": 620548,
+    "compressed_bytes": 604443,
+    "crc32": "0d41075d",
+    "sha256": "e14db0d7ccf22f600f97c6802caccf3622684649afff78709a3f8fb4bfaff28e"
+  },
+  {
+    "path": "vehicle_delivery_van.png",
+    "bytes": 617694,
+    "compressed_bytes": 601520,
+    "crc32": "9fd923ec",
+    "sha256": "0eb734b4a99b6f7eabd4ba4a749cc5d7f605360acc7af2ed44ebad0f01878669"
+  },
+  {
+    "path": "vehicle_freight_truck.png",
+    "bytes": 616718,
+    "compressed_bytes": 600575,
+    "crc32": "69bcd942",
+    "sha256": "fa6b84b82735ebb7c367fe8cf2e6a2a5d520778ed5142d7e16e9799843999f08"
+  }
+]

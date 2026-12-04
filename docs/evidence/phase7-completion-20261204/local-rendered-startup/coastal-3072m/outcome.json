@@ -1,0 +1,91 @@
+{
+  "recorded_utc": "2026-12-04T20:31:32.765236+00:00",
+  "classification": "startup_process_failure_before_gameplay",
+  "source_commit": "47ddf7f054d64a4809f417082ce95631ba898459",
+  "source_tree": "caa03e813bd27b2941aa07d634740104fb8dead7",
+  "scope": "environment-sized smaller-heap diagnostic; not canonical8192MiB CI acceptance",
+  "canonical_differences": {
+    "client_heap_mib": {
+      "canonical": 8192,
+      "diagnostic": 3072
+    },
+    "gradle_heap_mib": {
+      "previous_local": 1536,
+      "diagnostic": 768
+    }
+  },
+  "gradle_exit": 1,
+  "java_exit": 137,
+  "elapsed_seconds": 100.08,
+  "original_result_status": "running",
+  "original_current_step": "startup",
+  "active_server_ticks": 0,
+  "explicit_chunk_requests": 0,
+  "screenshots": {},
+  "world": {},
+  "strict_original_verifier_exit": 1,
+  "strict_original_verifier_error": "The exact coastal-ferry run did not pass.",
+  "original_collect_only_exit": 0,
+  "concurrent_native_or_other_client": false,
+  "kill_mechanism": "unproven; no kernel OOM counter/log accessible and no JVM OutOfMemoryError or crash report",
+  "final_memory_sample": {
+    "elapsed_seconds": 94.535,
+    "utc": "2026-12-04T20:31:06.984675+00:00",
+    "processes": [
+      {
+        "Name": "Xvfb",
+        "Pid": "23",
+        "PPid": "21",
+        "VmRSS": "35648 kB",
+        "VmHWM": "37232 kB",
+        "VmSize": "182916 kB",
+        "Threads": "1"
+      },
+      {
+        "Name": "java",
+        "Pid": "48",
+        "PPid": "21",
+        "VmRSS": "93172 kB",
+        "VmHWM": "115824 kB",
+        "VmSize": "3270604 kB",
+        "Threads": "25"
+      },
+      {
+        "Name": "java",
+        "Pid": "86",
+        "PPid": "48",
+        "VmRSS": "434768 kB",
+        "VmHWM": "486888 kB",
+        "VmSize": "7141804 kB",
+        "Threads": "86"
+      },
+      {
+        "Name": "java",
+        "Pid": "207",
+        "PPid": "86",
+        "VmRSS": "3476928 kB",
+        "VmHWM": "3478320 kB",
+        "VmSize": "11379416 kB",
+        "Threads": "97"
+      }
+    ],
+    "host_memory": {
+      "MemTotal": "10230252 kB",
+      "MemAvailable": "1093924 kB",
+      "MemFree": "1021164 kB",
+      "SwapTotal": "0 kB",
+      "SwapFree": "0 kB"
+    }
+  },
+  "constraints_preserved": [
+    "35-minute process deadline",
+    "45-minute fixture total guard",
+    "240-second step guard",
+    "original seed70/countries8/country-size4096/regionals3",
+    "native clock pause probe",
+    "all original mod, gameplay, input and assertion limits"
+  ],
+  "source_modified": false,
+  "acceptance_pass": false,
+  "local_retries_stopped": true
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-04T03:34:04.153896+00:00",
+  "prior_head": "c5d1f2570e7fc3a600eecbee4bfc64af79aaef7c",
+  "prior_tree": "ee43c6f2956106808089349ebd3373bf0f7628d4",
+  "changed_source_files": [
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.sls.mixins.json",
+      "prior_blob": "0da7048ec5f3d8196e3c722fff4f7d70b9e9e976",
+      "corrected_blob": "b708df6a63ec155f03d683158f024ea31d2a71a6",
+      "bytes": 316,
+      "sha256": "8344144606cafc089dc6947690b50d8424fc6fd6d8cbce21a48196a5fd00727f"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "prior_blob": "03f59c9909eeb72ba1e2e20826a050ba24287876",
+      "corrected_blob": "7534084bb8522e4c62baae45ae4e4ddaac99ca25",
+      "bytes": 799,
+      "sha256": "840cb29ba03caf03cba9f5b022221fbb0c27c4e842338c4529d168125f2b46f6"
+    },
+    {
+      "path": "addon/src/main/resources/huntersgates.mixins.json",
+      "prior_blob": "4036278a57e1ac3f6b19cc949cae7789892aeb02",
+      "corrected_blob": "5a3c38a9d349c99f3a17d30b91123b5b28b4fe8a",
+      "bytes": 1667,
+      "sha256": "8d9c83554b5d385492e734eee9a95a13e0666393a52169f6d51c3d782c574f17"
+    },
+    {
+      "path": "tests/test_pack.py",
+      "prior_blob": "7e8b4578fa8452de1dd39755ef4bff5e02099758",
+      "corrected_blob": "5736871e23a37b0f0cf26468137bf0fdd504bdf2",
+      "bytes": 29311,
+      "sha256": "edd7ae7b69839cf56bbda418d6a0c25b647aa1c7a77210f7019de1c5e9e0e382"
+    }
+  ],
+  "preservation_checks": {
+    "every_distinct_production_mixin_retained": true,
+    "production_metadata_other_than_duplicates_unchanged": true,
+    "every_distinct_gametest_registration_and_guard_retained": true,
+    "society_combat_observer_still_registered": true,
+    "java_sources_and_workflows_unchanged": true
+  },
+  "local_validation": {
+    "targeted_pack_tests": {
+      "count": 24,
+      "passed": 24,
+      "exit_code": 0,
+      "log": "regression-after.log.gz"
+    },
+    "full_python": {
+      "count": 863,
+      "passed": 863,
+      "seconds": 109.65,
+      "exit_code": 0,
+      "log": "python-full.log.gz",
+      "decoded_sha256": "42d2d9af5fec6863c453276ade042a4b5f58ac2e5e537fb5e87773ff030ec761",
+      "gzip_sha256": "17cb680610c230775a72bd33b701303eb42ddc81aaba72440eeb554581a0accb"
+    },
+    "prior_unchanged_java_validation": {
+      "receipt": "../phase7-phase6-reconciliation-20261203/preflight.json",
+      "jvm_tests": 975,
+      "jvm_suites": 237,
+      "main_client_native_compilation": "passed on preceding combined source"
+    }
+  },
+  "coverage_limit": "Static source descriptors; full addon main + clientTest/gameTest profiles. Generated Wukong main provider is not included by this check.",
+  "runtime_verdict": "pending fresh hosted acceptance; no native gameplay pass claimed"
+}

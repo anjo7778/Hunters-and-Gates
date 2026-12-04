@@ -1,0 +1,50 @@
+{
+  "kind": "pinned_native_api_read_only_audit",
+  "pinned_minecraft": "1.21.1",
+  "pinned_neoforge": "21.1.259",
+  "source_archive": "/workspace/scratch/72d8675a9424/phase7-gradle/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_7317a84712e2d72adedcdbc235ec35559d3dfbac_output.zip",
+  "source_archive_sha256": "f16c7ad13cd51c9b124f32af783ab3443d8ca05e9a2db6cceac7c797230c1af6",
+  "apis": [
+    {
+      "entry": "net/minecraft/server/level/ServerChunkCache.java",
+      "entry_sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+      "method": "getChunkNow",
+      "method_sha256": "6550281c86a5fc7db2fb1c3fc05255ad64628776942ac6fd9a8419b6cb18c41c",
+      "observed_semantics": "Owning server thread only; inspects original cache/visible holder, never managed-blocks or requests generation."
+    },
+    {
+      "entry": "net/minecraft/server/level/ServerChunkCache.java",
+      "entry_sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+      "method": "getChunk",
+      "method_sha256": "4ce40bc7e8ef1635a3d3a2d25eaed515ce4cdb1977f8954fcdff1d297d50fcef",
+      "observed_semantics": "The public method invokes getChunkFutureMainThread and managedBlock even when its create flag is false; unsuitable as a nonblocking readiness observation."
+    },
+    {
+      "entry": "net/minecraft/client/multiplayer/ClientChunkCache.java",
+      "entry_sha256": "2c93e1c36d3201e6575a585d2c06a35fbf4dd8772e478b035f34940ab6095d83",
+      "method": "getChunk",
+      "method_sha256": "b2ed2542ef820986408786ea64fff3289e021f3cd5c7f04e949314a0554e45cf",
+      "observed_semantics": "Returns the matching in-range cached original chunk; create=false returns null rather than the EmptyLevelChunk fallback."
+    },
+    {
+      "entry": "net/minecraft/world/level/chunk/EmptyLevelChunk.java",
+      "entry_sha256": "126d37b97e971cbe9036495b4caa1566ebbcca919e8d61b5363616d1088cb91f",
+      "method": "getBlockState",
+      "method_sha256": "c935d0cf09e5a4626f16689c9c2a443aae052f4dcc1775ffc4482e3046907f47",
+      "observed_semantics": "An absent client chunk empty fallback reports VOID_AIR, consistent with the original recorded observations but not an original server block measurement."
+    },
+    {
+      "entry": "net/minecraft/server/network/ServerGamePacketListenerImpl.java",
+      "entry_sha256": "ec075b7115af7e755f209d1b459f80a61deb89f0069fdfffd8e31a2782064754",
+      "method": "handleAcceptTeleportPacket",
+      "method_sha256": "b3a1b48a61349e5f85a1b6b1298942f346025462cd62f2cfaed5759319ee5560",
+      "observed_semantics": "The actual matching native client acknowledgement clears awaitingPositionFromClient. The correction only reads that same pending state."
+    }
+  ],
+  "support_helper": {
+    "path": "addon/src/nativeTestSupport/java/com/huntersandgates/test/BoardingApproachPath.java",
+    "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+    "semantics": "Existing helper checks already loaded dry support at actual shape top and every player-body collision/headroom cell. Native PlatformHelper identity is additionally required by the new readiness predicate."
+  },
+  "no_runtime_claim": true
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "reviewer": "timber_failure_review",
+  "recorded_utc": "2026-12-03T14:41:37.947081+00:00",
+  "run_id": 47119723152,
+  "job_id": 144300191270,
+  "archive_artifact_id": 15732942429,
+  "archive_sha256": "f3d2c2abe7edc8ac47585dc6bde3a7114036e4dd2cbca355804012cd84304837",
+  "archive_bytes": 14627406,
+  "archive_members": 59,
+  "source": {
+    "frozen_commit": "c06c855fe504dd147797d0734e96931e8edc6443",
+    "frozen_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+    "original_files": 3186,
+    "diagnostic_commit": "b0ada4506523ddc34c010594822a7609f20cd4ff",
+    "diagnostic_tree": "95e8c6a601d7d0b87222218ee6458bdbffc2c82d",
+    "matching_local_commit": "671e32958f4a813857c69c7865697fe338367453",
+    "authenticated_files": 3189,
+    "all_original_modes_and_blobs_preserved": true,
+    "all_manifest_bytes_sha256_recomputed_from_git": true,
+    "reviewed_patch_sha256": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508",
+    "patched_source_reconstructed_and_before_after_equal": true,
+    "all_retained_original_and_compressed_hashes_match": true
+  },
+  "result": {
+    "status": "failed",
+    "checks": 900,
+    "pngs": 43,
+    "png_hashes_dimensions_and_integrity_verified": true,
+    "current_step": "walk through the actual native open doors for passenger_flight leg 1",
+    "watchdog": {
+      "reason": "total",
+      "step_sequence": 900,
+      "step_elapsed_ms": 3306,
+      "total_elapsed_ms": 2700010,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 2700000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "command_exit": 1,
+    "strict_verifier": "skipped",
+    "same_world_reopen_completed": false,
+    "canonical_acceptance": false
+  },
+  "flight_observations": {
+    "full_job_log_count": 2,
+    "full_runtime_log_count": 2,
+    "identical_records_in_both": true,
+    "result_json_server_snapshot_count": 0,
+    "result_json_client_boarding_decision_count": 1,
+    "note": "Two completed server flight snapshots exist in original full logs despite no server-flight snapshots in the last completed result.json checkpoint. Total fixture watchdog is not the individual flight boarding deadline."
+  },
+  "errors": [],
+  "passed": true
+}

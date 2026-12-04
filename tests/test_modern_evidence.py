@@ -2,6 +2,7 @@
 from copy import deepcopy
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 import tempfile
@@ -65,10 +66,64 @@ def synthetic_report():
     }
 
 
+def synthetic_facility_readiness(identity, scan):
+    """Validator input only; this does not come from Minecraft or establish pixels."""
+    bounds, entrance = scan["bounds"], scan["entrance"]
+    feet = [(bounds[0] + bounds[3]) / 2,
+            entrance[1] - 1 + max(24, modern.BLUEPRINTS[scan["kind"]]["floors"] * 5 + 12),
+            bounds[2] - 26]
+    eye = [feet[0], feet[1] + 1.62, feet[2]]
+    terminal = list(entrance)
+    terminal[2 if entrance[0] in (bounds[0], bounds[3]) else 0] += 3
+    positions = {"terminal": terminal, "entrance": entrance,
+                 "headroom": [entrance[0], entrance[1] + 1, entrance[2]],
+                 "foundation": [entrance[0], entrance[1] - 1, entrance[2]]}
+    samples = []
+    for role, pos in positions.items():
+        state = "Block{minecraft:lectern}[facing=north,has_book=false,powered=false]" if role == "terminal" else "Block{minecraft:smooth_stone}" if role == "foundation" else "Block{minecraft:air}"
+        samples.append({"role": role, "position": pos, "cached_full": True,
+                        "expected": state, "actual": state, "matches": True})
+    origins = {tuple(v // 16 * 16 for v in pos) for pos in positions.values()}
+    return {"policy": "native_facility_capture_readiness_v1", "facility": identity,
+            "dimension": "minecraft:overworld", "ready": True, "reason": "ready", "player_eye_height": 1.62,
+            "camera_type": "FIRST_PERSON", "player_position": list(feet),
+            "camera": {"initialized": True, "same_player": True, "detached": False,
+                       "requested_feet": feet, "requested_eye": eye, "actual_eye": list(eye),
+                       "yaw": 0, "pitch": 28, "roll": 0, "matches": True},
+            "samples": samples, "view_section_count": 2904, "visible_section_count": 100,
+            "sections": [{"requested_origin": list(origin), "actual_origin": list(origin),
+                          "exact_origin": True, "nonempty_compiled": True, "dirty": False, "visible": True,
+                          "original_completion_observed": True, "native_task_completed": True,
+                          "native_task_result": "SUCCESSFUL", "same_latest_task": True, "same_compiled_mesh": True}
+                         for origin in sorted(origins)]}
+
+
+def synthetic_airport_exterior_readiness(identity, scan):
+    """Synthetic rejection-test input, never native camera or image evidence."""
+    value = synthetic_facility_readiness(identity, scan)
+    bounds, entrance = scan["bounds"], scan["entrance"]
+    feet = [(bounds[0] + bounds[3]) / 2 - 8, bounds[4] - 4, bounds[2] + 4]
+    eye = [feet[0], feet[1] + 1.62, feet[2]]
+    target = [feet[0] - 20, entrance[1] + 5, bounds[2] + 24]
+    value.update(camera_preset="airport_exterior_supplement_v1", camera_target=target, player_position=feet)
+    value["camera"].update(requested_feet=feet, requested_eye=eye, actual_eye=eye,
+                           yaw=45, pitch=math.degrees(math.atan2(eye[1] - target[1], math.hypot(target[0] - eye[0], target[2] - eye[2]))))
+    body = [feet[0] - .3, feet[1], feet[2] - .3, feet[0] + .3, feet[1] + 1.8, feet[2] + .3]
+    value["camera_clearance"] = {
+        "policy": "cached_camera_air_and_body_collision_v1", "body_bounds": body,
+        "cached_chunks": [{"position": [x, z], "cached_full": True}
+                          for x in range((math.floor(body[0]) - 1) // 16, (math.floor(body[3]) + 1) // 16 + 1)
+                          for z in range((math.floor(body[2]) - 1) // 16, (math.floor(body[5]) + 1) // 16 + 1)],
+        "eye_block": [math.floor(v) for v in eye], "eye_cached_full": True,
+        "eye_state": "Block{minecraft:air}", "eye_air": True, "no_collision": True,
+    }
+    return value
+
+
 class ModernEvidenceTests(unittest.TestCase):
     def test_complete_journey_checks_have_a_finite_fixture_specific_envelope(self):
         report = synthetic_report()
-        report.update(fixture="modern_complete", fixture_total_limit_millis=4_500_000)
+        report.update(fixture="modern_complete", fixture_total_limit_millis=7_200_000)
         report["checks"].extend("bounded full fixture action " + str(i)
                                 for i in range(1376 - len(report["checks"])))
         self.assertEqual(modern.validate(report, SOURCE, 9)["facilities"], 8)
@@ -76,9 +131,9 @@ class ModernEvidenceTests(unittest.TestCase):
         oversized["checks"].extend("excess action " + str(i) for i in range(1537 - len(oversized["checks"])))
         with self.assertRaisesRegex(ValueError, "Completed checks must be bounded"):
             modern.validate(oversized, SOURCE, 9)
-        for budget in (None, True, 4_499_999, 4_500_001):
+        for budget in (None, True, 2_700_000, 4_499_999, 4_500_000, 4_500_001, 6_299_999, 6_300_000, 6_300_001, 7_199_999, 7_200_001):
             changed = deepcopy(report); changed["fixture_total_limit_millis"] = budget
-            with self.assertRaisesRegex(ValueError, "approved 75-minute"):
+            with self.assertRaisesRegex(ValueError, "120-minute"):
                 modern.validate(changed, SOURCE, 9)
         missing = deepcopy(report); missing["checks"].remove("fresh world joined")
         with self.assertRaisesRegex(ValueError, "missing or duplicated"):
@@ -96,11 +151,15 @@ class ModernEvidenceTests(unittest.TestCase):
         # mocked captures are a negative control, never native image evidence.
         report = synthetic_report()
         report["screenshots"] = {}
-        for name in modern.IMAGES:
+        for index, name in enumerate(modern.IMAGES):
             capture = {"filename": name + ".png", "width": 1280, "height": 720,
-                       "view": "CityTerminalScreen"}
+                       "view": "CityTerminalScreen", "world_frame": 100 + index * 20}
             if name in {kind.lower() for kind in modern.KINDS}:
                 capture.update(view="unmodified generated facility", facility="f/0/0/" + name + "/0")
+                capture["facility_readiness"] = synthetic_facility_readiness(capture["facility"], report["facilities"][capture["facility"]])
+            elif name == modern.AIRPORT_SUPPLEMENT:
+                capture.update(view="unmodified generated facility", facility="f/0/0/airport/0")
+                capture["facility_readiness"] = synthetic_airport_exterior_readiness(capture["facility"], report["facilities"][capture["facility"]])
             elif name == "creation":
                 capture.update(creation_context())
             report["screenshots"][name] = capture
@@ -113,6 +172,113 @@ class ModernEvidenceTests(unittest.TestCase):
             report["screenshots"]["bus_terminal"]["facility"] = "f/0/0/rail_station/0"
             (evidence / "result.json").write_text(json.dumps(report), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "label does not match its actual scanned kind"):
+                modern.verify(evidence, SOURCE, 9)
+
+    def test_facility_capture_requires_matching_native_camera_and_scan_samples(self):
+        report = synthetic_report()
+        identity = "f/0/0/penthouse/0"
+        scan = report["facilities"][identity]
+        capture = {"facility": identity, "facility_readiness": synthetic_facility_readiness(identity, scan)}
+        modern.facility_readiness(capture, scan)
+        changes = [lambda r: r.pop("facility_readiness"),
+                   lambda r: r["facility_readiness"].update(facility="f/0/0/parking/0"),
+                   lambda r: r["facility_readiness"].update(ready=False),
+                   lambda r: r["facility_readiness"].update(reason="camera_pose_pending"),
+                   lambda r: r["facility_readiness"].update(dimension="minecraft:the_nether"),
+                   lambda r: r["facility_readiness"].update(camera_type="THIRD_PERSON_BACK"),
+                   lambda r: r["facility_readiness"].update(player_position=[0, 0, 0]),
+                   lambda r: r["facility_readiness"]["camera"].update(initialized=False),
+                   lambda r: r["facility_readiness"]["camera"].update(detached=True),
+                   lambda r: r["facility_readiness"]["camera"].update(same_player=False),
+                   lambda r: r["facility_readiness"]["camera"].update(pitch=-28),
+                   lambda r: r["facility_readiness"]["camera"].update(yaw=90),
+                   lambda r: r["facility_readiness"]["camera"].update(roll=1),
+                   lambda r: r["facility_readiness"]["camera"].update(requested_feet=[0, 0, 0]),
+                   lambda r: r["facility_readiness"]["camera"].update(actual_eye=[0, 0, 0]),
+                   lambda r: r["facility_readiness"].update(player_eye_height=0),
+                   lambda r: r["facility_readiness"]["samples"].pop(),
+                   lambda r: r["facility_readiness"]["samples"][0].update(role="entrance"),
+                   lambda r: r["facility_readiness"]["samples"][0].update(position=[0, 0, 0]),
+                   lambda r: r["facility_readiness"]["samples"][0].update(cached_full=False),
+                   lambda r: r["facility_readiness"]["samples"][0].update(actual="Block{minecraft:air}"),
+                   lambda r: r["facility_readiness"]["samples"][0].update(expected="Block{minecraft:air}", actual="Block{minecraft:air}")]
+        for index, change in enumerate(changes):
+            with self.subTest(case=index):
+                altered = deepcopy(capture); change(altered)
+                with self.assertRaises(ValueError): modern.facility_readiness(altered, scan)
+
+    def test_facility_capture_rejects_uncompiled_dirty_hidden_or_recycled_sections(self):
+        report = synthetic_report()
+        identity = "f/0/0/penthouse/0"
+        scan = report["facilities"][identity]
+        capture = {"facility": identity, "facility_readiness": synthetic_facility_readiness(identity, scan)}
+        changes = [lambda r: r.update(view_section_count=4097),
+                   lambda r: r.update(visible_section_count=0),
+                   lambda r: r.update(sections=[]),
+                   lambda r: r["sections"][0].update(actual_origin=[123, 64, 0]),
+                   lambda r: r["sections"][0].update(requested_origin=[123, 64, 0], actual_origin=[123, 64, 0]),
+                   lambda r: r["sections"][0].update(exact_origin=False),
+                   lambda r: r["sections"][0].update(nonempty_compiled=False),
+                   lambda r: r["sections"][0].update(dirty=True),
+                   lambda r: r["sections"][0].update(visible=False),
+                   lambda r: r["sections"][0].update(original_completion_observed=False),
+                   lambda r: r["sections"][0].update(native_task_completed=False),
+                   lambda r: r["sections"][0].update(native_task_result="CANCELLED"),
+                   lambda r: r["sections"][0].update(same_latest_task=False),
+                   lambda r: r["sections"][0].update(same_compiled_mesh=False),
+                   lambda r: r["sections"].append(deepcopy(r["sections"][0]))]
+        for index, change in enumerate(changes):
+            with self.subTest(case=index):
+                altered = deepcopy(capture); change(altered["facility_readiness"])
+                with self.assertRaises(ValueError): modern.facility_readiness(altered, scan)
+
+    def test_airport_supplement_cannot_replace_any_original_capture_or_pose(self):
+        report = synthetic_report()
+        identity = "f/0/0/airport/0"; scan = report["facilities"][identity]
+        original = {"facility": identity, "facility_readiness": synthetic_facility_readiness(identity, scan)}
+        supplement = {"facility": identity, "facility_readiness": synthetic_airport_exterior_readiness(identity, scan)}
+        modern.facility_readiness(original, scan)
+        modern.facility_readiness(supplement, scan, airport_exterior=True)
+        with self.assertRaises(ValueError): modern.facility_readiness(supplement, scan)
+        with self.assertRaises(ValueError): modern.facility_readiness(original, scan, airport_exterior=True)
+        for name in (*[kind.lower() for kind in modern.KINDS], modern.AIRPORT_SUPPLEMENT):
+            missing = deepcopy(report); missing["checks"].remove(name + " screenshot captured")
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "missing or duplicated"):
+                modern.validate(missing, SOURCE, 9)
+
+    def test_airport_supplement_requires_cached_clear_camera_and_original_native_completion(self):
+        report = synthetic_report(); identity = "f/0/0/airport/0"; scan = report["facilities"][identity]
+        capture = {"facility": identity, "facility_readiness": synthetic_airport_exterior_readiness(identity, scan)}
+        changes = [lambda r: r.pop("camera_clearance"),
+                   lambda r: r.update(camera_preset="arbitrary"),
+                   lambda r: r.update(camera_target=[0, 0, 0]),
+                   lambda r: r["camera"].update(requested_feet=[0, 0, 0]),
+                   lambda r: r["camera"].update(pitch=28),
+                   lambda r: r["camera"].update(yaw=0),
+                   lambda r: r["camera_clearance"].update(body_bounds=[0, 0, 0, 1, 2, 1]),
+                   lambda r: r["camera_clearance"].update(cached_chunks=[]),
+                   lambda r: r["camera_clearance"]["cached_chunks"][0].update(cached_full=False),
+                   lambda r: r["camera_clearance"]["cached_chunks"][0].update(position=[123, 456]),
+                   lambda r: r["camera_clearance"].update(eye_block=[0, 0, 0]),
+                   lambda r: r["camera_clearance"].update(eye_cached_full=False),
+                   lambda r: r["camera_clearance"].update(eye_air=False),
+                   lambda r: r["camera_clearance"].update(eye_state="Block{minecraft:stone}"),
+                   lambda r: r["camera_clearance"].update(no_collision=False),
+                   lambda r: r["sections"][0].update(visible=False),
+                   lambda r: r["sections"][0].update(native_task_completed=False),
+                   lambda r: r["sections"][0].update(same_compiled_mesh=False)]
+        for index, change in enumerate(changes):
+            with self.subTest(case=index):
+                altered = deepcopy(capture); change(altered["facility_readiness"])
+                with self.assertRaises(ValueError): modern.facility_readiness(altered, scan, airport_exterior=True)
+
+    def test_missing_additional_airport_png_is_rejected_even_with_capture_check(self):
+        report = synthetic_report()
+        report["screenshots"] = {name: {"filename": name + ".png"}
+                                 for name in modern.IMAGES if name != modern.AIRPORT_SUPPLEMENT}
+        with tempfile.TemporaryDirectory() as temporary:
+            evidence = Path(temporary); (evidence / "result.json").write_text(json.dumps(report), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Required framebuffer captures are missing"):
                 modern.verify(evidence, SOURCE, 9)
 
     def test_complete_synthetic_metadata_is_not_accepted_as_actual_image_evidence(self):

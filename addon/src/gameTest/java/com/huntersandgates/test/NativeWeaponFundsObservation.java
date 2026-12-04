@@ -10,7 +10,7 @@ import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.solocraft.entity.HunterEntity;
 
-/** Bounded, read-only evidence for the original paid Tanker mace case.
+/** Bounded, read-only evidence for each original paid native melee case.
  * No wallet, payment, profile, body, service state, native clock or assertion
  * is changed here. Native systems continue to run during the original bound. */
 final class NativeWeaponFundsObservation {
@@ -21,7 +21,8 @@ final class NativeWeaponFundsObservation {
     private final SocietyHunterProfile profile;
     private final String item;
     private final String role;
-    private final boolean enabled;
+    private final boolean streamLive;
+    private final java.util.List<String> buffered = new java.util.ArrayList<>();
     private HunterEntity body;
     private UUID lot;
     private CommerceState selected;
@@ -39,7 +40,11 @@ final class NativeWeaponFundsObservation {
         this.profile = profile;
         this.item = item;
         this.role = role;
-        this.enabled = item.equals("argentite_mace") && role.equals("Tanker");
+        // Preserve the original successful control trace. Other matrix cases
+        // retain the same finite observations in memory and publish them only
+        // on failure, so successful cases cannot crowd a failed case out of
+        // the existing bounded CI diagnostic collector.
+        this.streamLive = item.equals("argentite_mace") && role.equals("Tanker");
         this.selected = fixture.state;
     }
 
@@ -53,7 +58,7 @@ final class NativeWeaponFundsObservation {
     }
 
     void tick() {
-        if (!enabled || firstChange || unavailable) return;
+        if (firstChange || unavailable) return;
         try {
             var current = money(selected);
             if (previousMoney != null && !previousMoney.equals(current))
@@ -68,7 +73,7 @@ final class NativeWeaponFundsObservation {
     void observe(String stage, CommerceState state) { observe(stage, state, Map.of()); }
 
     void observe(String stage, CommerceState state, Map<String, Object> detail) {
-        if (!enabled || unavailable) return;
+        if (unavailable) return;
         selected = state;
         try {
             var current = money(state);
@@ -86,6 +91,23 @@ final class NativeWeaponFundsObservation {
         String message = String.valueOf(failure.getMessage());
         observe("original_assertion_failure", selected, Map.of("failure_class", failure.getClass().getName(),
                 "failure_message", message.substring(0, Math.min(512, message.length()))));
+        try {
+            var directory = java.nio.file.Path.of("native-weapon-funds");
+            java.nio.file.Files.createDirectories(directory);
+            var receipt = Map.of("schema", 1, "scope", "failed_native_melee_payment_observations",
+                    "status", "diagnostic_only", "item", item, "role", role,
+                    "profile_id", profile.hunterId.toString(), "snapshot_limit", MAX_SNAPSHOTS,
+                    "snapshots", buffered.stream().map(value -> com.google.gson.JsonParser.parseString(value)).toList());
+            java.nio.file.Files.writeString(directory.resolve(profile.hunterId + ".json"),
+                    new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(receipt) + "\n");
+        } catch (java.io.IOException | RuntimeException unavailable) {
+            unavailable("failure_receipt", new IllegalStateException(unavailable));
+        }
+        if (!streamLive) {
+            for (var snapshot : buffered)
+                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_WEAPON_FUNDS {}", snapshot);
+            buffered.clear();
+        }
     }
 
     private void recordFirstChange(String stage, CommerceState state, Map<String, Object> current) {
@@ -160,6 +182,11 @@ final class NativeWeaponFundsObservation {
         result.put("native_observation_elapsed_ticks", nativeStarted < 0 ? -1 : tick - nativeStarted);
         result.put("native_cycle", fixture.data.getSimulationCycle());
         result.put("fixture_cycle", fixture.cycle);
+        result.put("native_last_simulation_tick", fixture.data.getLastSimulationTick());
+        result.put("overworld_game_tick", fixture.server.overworld().getGameTime());
+        result.put("native_daily_salary", profile.dailySalary);
+        result.put("native_market_value", profile.marketValue);
+        result.put("native_market_purchases", profile.marketPurchases);
         result.put("profile_id", profile.hunterId.toString());
         result.put("fixture_profile_identity", Integer.toUnsignedString(System.identityHashCode(profile)));
         result.put("canonical_profile_is_fixture", canonical == profile);
@@ -182,7 +209,9 @@ final class NativeWeaponFundsObservation {
         if (body != null) result.put("native_body", Map.of("id", body.getUUID().toString(), "alive", body.isAlive(),
                 "removed", body.isRemoved(), "hand_item", BuiltInRegistries.ITEM.getKey(body.getMainHandItem().getItem()).toString(),
                 "hand_count", body.getMainHandItem().getCount(), "hand_wear", body.getMainHandItem().getDamageValue()));
-        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_WEAPON_FUNDS {}", new com.google.gson.Gson().toJson(result));
+        String snapshot = new com.google.gson.Gson().toJson(result);
+        buffered.add(snapshot);
+        if (streamLive) com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_WEAPON_FUNDS {}", snapshot);
     }
 
     private void unavailable(String stage, RuntimeException failure) {

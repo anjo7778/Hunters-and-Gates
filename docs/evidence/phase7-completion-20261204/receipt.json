@@ -1,0 +1,51 @@
+{
+  "original-native-results.xml.gz": {
+    "original_sha256": "e501d1d0a5f66f037ef5686b04c0a09764f684f24f5afcc27a3024d08edfb440",
+    "original_bytes": 122240,
+    "gzip_sha256": "47d4539498744eab053ac34b15d84a7929c3cba97628443d2c55b3f5003b4d75"
+  },
+  "original-journeys-result.json.gz": {
+    "original_sha256": "ff399ff51d037a93b9d74176a9b81b2112f5ae184deaa86d6d516242e7e70755",
+    "original_bytes": 117811,
+    "gzip_sha256": "444183266b28d4b747c0c4a2a110cb0da54bbbcd1caf71eaf3099819398d6f23"
+  },
+  "original-journeys-watchdog.txt.gz": {
+    "original_sha256": "a685ee7214831b05b2366ae8c2d8a5891dbc0364c5c32e0e5277a844b4d7c7ca",
+    "original_bytes": 20268,
+    "gzip_sha256": "b809ef577a6c09fe7563e4b570e6f131f7a3d54cd4d666455e7a72bcf4629dd3"
+  },
+  "original-ferry-result.json.gz": {
+    "original_sha256": "90feabe3e50272b0d038ae72ce12654f7c31d13710f2d3745d59fdab6a71905e",
+    "original_bytes": 24225,
+    "gzip_sha256": "48e811891a8c3f09619092bb2a5e2d50ff54179ee2676fd27020c6758cfa5ffd"
+  },
+  "original-ferry-watchdog.txt.gz": {
+    "original_sha256": "0a73c0209f59e4984d5efad6cf321490d3c48bb6600a2132f7c44b67a95f84c3",
+    "original_bytes": 29033,
+    "gzip_sha256": "0a15506add264e55825381a3ffac26c25432d863a1e86813e67635323057f8a5"
+  },
+  "baseline_commit": "5f3e03ec7752b7860690662f50f7f8c54fe422be",
+  "baseline_acceptance_merge": "fa3317b5c6d01006bb0ca564659269a94221c36b",
+  "baseline_run": 47384401617,
+  "current_local_unit_tests": {
+    "suites": 237,
+    "tests": 975,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "candidate_source_sha256": {
+    "addon/build.gradle": "f711d0dcbc753480e55c687e2a63af6810f529f4e3b66683708c1a156e966929",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "e13f7ffd13178bc7ca0c64f86fc4c2feda1fa1d5d32c82d39b7d8de007025090",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java": "44d44fa2ef710775905a293e63b72ec7281c19ef3a4713ffbb8fc2abec747858",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportSignalGameTests.java": "e298e8c56aaac460dc56a66cdb4981dcb6f5a43163280c0b4de1f1dba5926b55",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeWeaponFundsObservation.java": "add303d9f93e7023da7403bda6912cf335603d39cc1cd2b51aed8a6e9273d870",
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/CityAutopilotAttachment.java": "21e1671fb064ecfa8fe4df7801e0526aba118f2ac81b712c6bb139629e60552a",
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": "27213f987d50509fc75c6869f13e13f7adb1a4ba16dbb76544e98c5c1335cb34",
+    "tests/test_society_evidence.py": "c63ec6c101dc5ec4fc9e8056138e8b76b735f98c604bf45e11043cd331431631",
+    "tools/collect_addon_results.py": "f85c295231195e0c75ce631e1ecb4c3260e288c1191d0b47694468153b821c2c",
+    "tools/fixtures/native_weapon_income/diagnostic.init.gradle": "d1bfb903586ac821493a9cda7ceecbcad4dff052788fc4b06b433ff8536b1fcc",
+    "tools/fixtures/native_weapon_income/README.md": "a7250a393bd1f3b4816cc52aa41a5a16ec1dee07883804a89903f1214581cafd",
+    "tools/fixtures/native_weapon_income/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWeaponIncomeGameTests.java": "386fddd0eb41c38bfd3b8d59b284755b351d194d555ee249b9fc6246b69b4a8e"
+  }
+}

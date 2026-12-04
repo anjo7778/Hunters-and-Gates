@@ -1,0 +1,55 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :verifyTaczCandidate
+> Task :prepareGameTestEnvironment
+> Task :downloadAssets UP-TO-DATE
+> Task :writeGameTestServerLegacyClasspath UP-TO-DATE
+> Task :prepareGameTestServerRun
+> Task :createMinecraftArtifacts UP-TO-DATE
+
+> Task :verifyFamilySources
+{
+  "status": "passed",
+  "families": 74,
+  "abilities": 322,
+  "selected_family": null,
+  "outputs": [
+    "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+    "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+    "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+    "docs/power-designs/catalogue.json",
+    "asset-library/manifest.json",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+    "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+    "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+    "asset-library/research.json"
+  ],
+  "changed": [],
+  "commit_policy": "Derived aggregates/provider indexes are lead-owned; workers do not stage them."
+}
+
+> Task :verifyPinnedDependencies
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGameTestJava UP-TO-DATE
+> Task :processGameTestResources UP-TO-DATE
+> Task :gameTestClasses UP-TO-DATE
+> Task :prepareWukongProvider UP-TO-DATE
+> Task :wukongProvider:createMinecraftArtifacts UP-TO-DATE
+> Task :wukongProvider:compileJava UP-TO-DATE
+> Task :wukongProvider:processResources UP-TO-DATE
+> Task :wukongProvider:classes UP-TO-DATE
+> Task :wukongProvider:jarJar NO-SOURCE
+> Task :wukongProvider:jar UP-TO-DATE
+
+> Task :verifyGameTestRuntimeIsolation
+Linked 224 GameTest holders in pack-cities-transport-society-no-tacz using isolated compiled output.
+
+> Task :captureFocusedNativeLaunch
+Captured current native launcher without starting JavaExec.
+
+BUILD SUCCESSFUL in 11s
+19 actionable tasks: 7 executed, 12 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

@@ -1,0 +1,122 @@
+[
+  {
+    "boundary": "before_native_demotion",
+    "world_tick": 61,
+    "actor_tick": 0,
+    "actor_uuid": "c54cc344-67a8-4bba-86c3-a1dd7b716ab1",
+    "original_native_body": true,
+    "actor_removed": false,
+    "actor_removal": "null",
+    "structure_origin": "6460767, -60, 5966072",
+    "structure_bounds": "AABB[6460767.0, -59.0, 5966072.0] -> [6460799.0, -43.0, 5966104.0]",
+    "x": 6460776.5,
+    "y": -58.0,
+    "z": 5966088.5,
+    "destination_x": 6460766.5,
+    "destination_y": -58.0,
+    "destination_z": 5966088.5,
+    "distance_squared": 100.0,
+    "return_tag_present": true,
+    "cleanup_pending": false,
+    "tournament_pending": false,
+    "health_before": 26.9,
+    "health_now": 26.9,
+    "max_health_now": 26.9,
+    "destination_loaded": true,
+    "destination_standable": false,
+    "destination_feet_block": "Block{minecraft:barrier}[waterlogged=false]",
+    "destination_head_block": "Block{minecraft:barrier}[waterlogged=false]",
+    "witnesses": [
+      {
+        "uuid": "1a67b09a-0053-4087-9ded-2a65c3a0ab8d",
+        "removed": false,
+        "removal": "null"
+      },
+      {
+        "uuid": "66f33327-7762-46d9-bd24-1e39054441ac",
+        "removed": false,
+        "removal": "null"
+      }
+    ]
+  },
+  {
+    "boundary": "after_native_retracking",
+    "world_tick": 61,
+    "actor_tick": 0,
+    "actor_uuid": "c54cc344-67a8-4bba-86c3-a1dd7b716ab1",
+    "original_native_body": true,
+    "actor_removed": false,
+    "actor_removal": "null",
+    "structure_origin": "6460767, -60, 5966072",
+    "structure_bounds": "AABB[6460767.0, -59.0, 5966072.0] -> [6460799.0, -43.0, 5966104.0]",
+    "x": 6460776.5,
+    "y": -58.0,
+    "z": 5966088.5,
+    "destination_x": 6460766.5,
+    "destination_y": -58.0,
+    "destination_z": 5966088.5,
+    "distance_squared": 100.0,
+    "return_tag_present": true,
+    "cleanup_pending": true,
+    "tournament_pending": true,
+    "health_before": 26.9,
+    "health_now": 26.9,
+    "max_health_now": 26.9,
+    "destination_loaded": true,
+    "destination_standable": false,
+    "destination_feet_block": "Block{minecraft:barrier}[waterlogged=false]",
+    "destination_head_block": "Block{minecraft:barrier}[waterlogged=false]",
+    "witnesses": [
+      {
+        "uuid": "1a67b09a-0053-4087-9ded-2a65c3a0ab8d",
+        "removed": false,
+        "removal": "null"
+      },
+      {
+        "uuid": "66f33327-7762-46d9-bd24-1e39054441ac",
+        "removed": false,
+        "removal": "null"
+      }
+    ]
+  },
+  {
+    "boundary": "after_original_one_tick_delay",
+    "world_tick": 62,
+    "actor_tick": 1,
+    "actor_uuid": "c54cc344-67a8-4bba-86c3-a1dd7b716ab1",
+    "original_native_body": true,
+    "actor_removed": false,
+    "actor_removal": "null",
+    "structure_origin": "6460767, -60, 5966072",
+    "structure_bounds": "AABB[6460767.0, -59.0, 5966072.0] -> [6460799.0, -43.0, 5966104.0]",
+    "x": 6460776.5,
+    "y": -58.0,
+    "z": 5966088.5,
+    "destination_x": 6460766.5,
+    "destination_y": -58.0,
+    "destination_z": 5966088.5,
+    "distance_squared": 100.0,
+    "return_tag_present": false,
+    "cleanup_pending": false,
+    "tournament_pending": false,
+    "health_before": 26.9,
+    "health_now": 26.9,
+    "max_health_now": 26.9,
+    "destination_loaded": true,
+    "destination_standable": false,
+    "destination_feet_block": "Block{minecraft:barrier}[waterlogged=false]",
+    "destination_head_block": "Block{minecraft:barrier}[waterlogged=false]",
+    "witnesses": [
+      {
+        "uuid": "1a67b09a-0053-4087-9ded-2a65c3a0ab8d",
+        "removed": false,
+        "removal": "null"
+      },
+      {
+        "uuid": "66f33327-7762-46d9-bd24-1e39054441ac",
+        "removed": false,
+        "removal": "null"
+      }
+    ]
+  }
+]

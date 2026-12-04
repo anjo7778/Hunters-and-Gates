@@ -1,0 +1,60 @@
+{
+  "schema": "phase7-order-visual-review-v1",
+  "run_id": 47190209551,
+  "job_id": 144553304067,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "seed": 23,
+  "status": "scoped_original_frames_reviewed",
+  "frames": [
+    {
+      "path": "original-png/forward_creation.png",
+      "bytes": 72828,
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa",
+      "direct_original_viewed": true,
+      "observation": "Native country setup screen visibly shows Physical cities: On and saved settings; scrolling panel clips lower content normally."
+    },
+    {
+      "path": "original-png/forward_regional_1.png",
+      "bytes": 576946,
+      "sha256": "dfc901a08e6eb93a6ba8f56589365df9ee4cde62581fd3bee4567638c0550da2",
+      "direct_original_viewed": true,
+      "observation": "Native aerial view shows identifiable city buildings, roofs and windows, adjacent forest and some ground/courtyard surfaces. Principal buildings are not hidden by a loading screen or foreground terrain."
+    },
+    {
+      "path": "original-png/forward_regional_2.png",
+      "bytes": 602733,
+      "sha256": "640a21f32e2bd571be7b6830f5b021af14c7bf015cf9764669fe2642f59755d3",
+      "direct_original_viewed": true,
+      "observation": "Native aerial view shows identifiable city buildings, roofs and windows, adjacent forest and some ground/courtyard surfaces. Principal buildings are not hidden by a loading screen or foreground terrain."
+    },
+    {
+      "path": "original-png/reverse_creation.png",
+      "bytes": 72835,
+      "sha256": "0a68060b9091b3a89bb74213fd3e534ee0a1304f31d9ca0faf8b73de7bab8127",
+      "direct_original_viewed": true,
+      "observation": "Native country setup screen visibly shows Physical cities: On and saved settings; scrolling panel clips lower content normally."
+    },
+    {
+      "path": "original-png/reverse_regional_1.png",
+      "bytes": 579956,
+      "sha256": "ab69c335f0bdf67184881135c88f5b1e2987035d7ff6b6c7ef994bc2edcf91fd",
+      "direct_original_viewed": true,
+      "observation": "Native aerial view shows identifiable city buildings, roofs and windows, adjacent forest and some ground/courtyard surfaces. Principal buildings are not hidden by a loading screen or foreground terrain."
+    },
+    {
+      "path": "original-png/reverse_regional_2.png",
+      "bytes": 599059,
+      "sha256": "73562bca5610bf54563bd9ebe0d336c06a5e3fbe5462ce3d53da4006ece24431",
+      "direct_original_viewed": true,
+      "observation": "Native aerial view shows identifiable city buildings, roofs and windows, adjacent forest and some ground/courtyard surfaces. Principal buildings are not hidden by a loading screen or foreground terrain."
+    }
+  ],
+  "forward_reverse_visual_observation": "Each regional pair shows the same recognizable building arrangement and camera composition; this human observation is not a pixel-equality assertion. Exact generation equality is established by the separate unchanged strict audit.",
+  "limitations": [
+    "Only these two aerial regional viewpoints and two setup views were inspected.",
+    "Roofs and trees obscure much of the ground; this does not certify all foundations, shorelines, road continuity or rim smoothing.",
+    "No transport or complete Phase7 acceptance is claimed."
+  ],
+  "full_phase7_acceptance": false
+}

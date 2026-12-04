@@ -122,7 +122,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "native NPC casts through existing combat AI", "native NPC beam damages target with native fatigue cost",
                 "native NPC family and cooldown survive actual reconnect",
                 "creation power draft reaches the real server", "open world settings through pause entry",
-                "implemented power settings are editable", "unapplied settings never change the server",
+                "implemented power settings are editable", "planned power settings remain locked", "unapplied settings never change the server",
                 "stale settings response preserves the unsaved draft", "stale payload cannot overwrite current world settings",
                 "explicit settings reload adopts current revision", "owner payload commits the displayed world settings",
                 "world power settings survive actual reconnect",
@@ -656,10 +656,6 @@ class ClientEvidenceTests(unittest.TestCase):
                 "construct_kind": -2, "page": name, "native_frame_drawn": True, "native_frame_scale": 222/270,
                 "gui_width": 480, "gui_height": 270, "native_theme_surfaces": 12, "native_theme_labels": 4})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
-        self.result["checks"] += sorted(client.PHONE_CHECKS)
-        for name,page in client.PHONE_PAGES.items():
-            self.result["screenshots"][name].update({"screen":"huntersgates_phone","page":page,
-                "gui_width":480,"gui_height":270,"construct_kind":-2})
         menu = json.loads((Path(__file__).parent / "fixtures/sans_colossus_menu.json").read_text(encoding="utf-8"))
         for name, metadata in menu["screenshots"].items():
             self.result["screenshots"][name].update(metadata)
@@ -687,6 +683,33 @@ class ClientEvidenceTests(unittest.TestCase):
                 self.result["screenshots"][name]=dict(metadata,filename=name+".png",width=640,height=360,sampled_colors=120,
                     sha256=hashlib.sha256(data).hexdigest())
             self.result["family_render_audit"]["sans_osteoforge"]+=osteoforge["family_render_audit"]["sans_osteoforge"]
+
+        self.result["checks"] += sorted(client.PHASE7_PHONE_CHECKS)
+        for name,page in client.PHASE7_PHONE_PAGES.items():
+            self.result["screenshots"][name].update({"screen":"huntersgates_phone","page":page,
+                "gui_width":960 if name=="phase7_phone_market_wide" else 480,
+                "gui_height":540 if name=="phase7_phone_market_wide" else 270,"construct_kind":-2})
+        for name in ("phase7_phone_market_original","phase7_phone_market_rarity"):
+            self.result["screenshots"][name].update({
+                "market_item":"minecraft:diamond_sword","market_title":"Society escrow verification",
+                "market_native_rarity":"UNCOMMON","market_preview_partial":False,
+                "market_enchantments":[{"id":"minecraft:sharpness","level":3,"stored":False}]})
+        # Synthetic metadata and distinct PNG bytes test the verifier only.
+        actor = "57777777-7777-4777-8777-777777777777"
+        self.result["phase7_forge_visual"] = {"scope":"controlled_native_visual_only","actor_uuid":actor,
+            "anvil":[0,81,4],"attempts":3,"original_item_retained":True,"fixture_cleaned":True,
+            "completed_strike_uuid":"58888888-8888-4888-8888-000000000001","original_hand_item":"minecraft:iron_sword"}
+        self.result["checks"] += ["prepare original native smith and supported anvil for rendered visual",
+            "watch actual synchronized forge renderer","restore original workstation and remove disposable smith"]
+        for index,(name,age,angle) in enumerate(zip(client.FORGE_FRAMES,(1,4,8),(-22.5,45,-7.5)),1):
+            image=png_fixture(index)
+            (self.evidence / (name+".png")).write_bytes(image)
+            self.result["screenshots"][name].update({"world_frame":100+index,
+                "sha256":hashlib.sha256(image).hexdigest(),"viewpoint":"controlled first-person workstation view",
+                "forge_visual":{"actor_uuid":actor,"hammer_uuid":"58888888-8888-4888-8888-000000000001",
+                    "anvil":[0,81,4],"age":age,"partial":0,"angle":angle,"mesh_submitted":True,
+                    "attachment":"native_humanoid","joint":"right_arm","palm_offset":0,"original_held_item_retained":True}})
+            self.result["checks"].append(name+" screenshot saved")
         add_interface_journeys(self.result)
         add_tournament_enrollment(self.result)
         # Synthetic protocol inputs for verifier rejection tests; these counters
@@ -772,6 +795,63 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
 
+    def test_actual_colossus_menu_acceptance_is_required(self):
+        reopened = self.result["screenshots"]["probe_sans_gaster_colossus_menu_reopened"]
+        reopened["family_screen"]["acceptance"]["selected_dismiss_packet"] = False
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus menu"):
+            client.verify(self.evidence, "abc123")
+
+    def test_rendered_eye_continuity_contract_is_required(self):
+        frame = self.result["screenshots"]["probe_sans_twin_blasters_eye_always_on_end"]
+        frame["family_phase"]["window"]["minimum_opacity"] = 0
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Sans eye"):
+            client.verify(self.evidence, "abc123")
+
+    def test_rendered_eye_save_rejoin_contract_is_required(self):
+        frame = self.result["screenshots"]["probe_sans_twin_blasters_eye_saved_rejoined"]
+        frame["family_phase"]["save"]["server_player_changed"] = False
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Sans eye"):
+            client.verify(self.evidence, "abc123")
+
+    def test_rendered_eye_hash_must_match_its_actual_png(self):
+        source = "probe_sans_twin_blasters_eye_always_on_before"
+        target = "probe_sans_twin_blasters_eye_always_on_after"
+        (self.evidence / (target + ".png")).write_bytes((self.evidence / (source + ".png")).read_bytes())
+        with self.assertRaisesRegex(ValueError, "hash|SHA|bytes|PNG|changed"):
+            client.verify(self.evidence, "abc123")
+
+    def test_colossus_menu_cannot_reuse_one_frame_for_different_tabs(self):
+        source = "probe_sans_gaster_colossus_menu_roster"
+        target = "probe_sans_gaster_colossus_menu_orders"
+        (self.evidence / (target + ".png")).write_bytes((self.evidence / (source + ".png")).read_bytes())
+        self.result["screenshots"][target]["sha256"] = self.result["screenshots"][source]["sha256"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus menu"):
+            client.verify(self.evidence, "abc123")
+
+    def test_forge_visual_rejects_stale_wrong_actor_timing_and_repeated_frames(self):
+        original=deepcopy(self.result)
+        client.verify_forge_visual(original,original["screenshots"])
+        name=client.FORGE_FRAMES[1]
+        for field,bad in (("actor_uuid","57777777-7777-4777-8777-777777777778"),("mesh_submitted",False),
+                          ("anvil",[0,81,5]),("age",3),("angle",30),("partial",2),
+                          ("attachment","detached_anvil"),("joint","Root"),("palm_offset",.5),
+                          ("palm_offset",float("nan")),("original_held_item_retained",False),
+                          ("hammer_uuid","58888888-8888-4888-8888-000000000002"),
+                          ("hammer_uuid",original["phase7_forge_visual"]["actor_uuid"])):
+            broken=deepcopy(original);broken["screenshots"][name]["forge_visual"][field]=bad
+            with self.assertRaises(ValueError): client.verify_forge_visual(broken,broken["screenshots"])
+        for field in ("world_frame","sha256"):
+            broken=deepcopy(original)
+            broken["screenshots"][name][field]=broken["screenshots"][client.FORGE_FRAMES[0]][field]
+            with self.assertRaises(ValueError): client.verify_forge_visual(broken,broken["screenshots"])
+        broken=deepcopy(original);broken["phase7_forge_visual"]["fixture_cleaned"]=False
+        with self.assertRaises(ValueError): client.verify_forge_visual(broken,broken["screenshots"])
+        broken=deepcopy(original);del broken["phase7_forge_visual"]
+        with self.assertRaises(ValueError): client.verify_forge_visual(broken,broken["screenshots"])
     def test_sanctuary_requires_actual_native_combat_return_and_saved_owner(self):
         proof=self.result["phase6_sanctuary"]
         for field,value in (("native_return",False),("native_save_rejoin",False),("transient_cleanup",False),
@@ -1138,43 +1218,6 @@ class ClientEvidenceTests(unittest.TestCase):
             with self.subTest(step=step), self.assertRaisesRegex(ValueError, "behavior check"):
                 client.verify(self.evidence, "abc123")
 
-
-    def test_actual_colossus_menu_acceptance_is_required(self):
-        reopened = self.result["screenshots"]["probe_sans_gaster_colossus_menu_reopened"]
-        reopened["family_screen"]["acceptance"]["selected_dismiss_packet"] = False
-        self.save()
-        with self.assertRaisesRegex(ValueError, "Colossus menu"):
-            client.verify(self.evidence, "abc123")
-
-    def test_rendered_eye_continuity_contract_is_required(self):
-        frame = self.result["screenshots"]["probe_sans_twin_blasters_eye_always_on_end"]
-        frame["family_phase"]["window"]["minimum_opacity"] = 0
-        self.save()
-        with self.assertRaisesRegex(ValueError, "Sans eye"):
-            client.verify(self.evidence, "abc123")
-
-    def test_rendered_eye_save_rejoin_contract_is_required(self):
-        frame = self.result["screenshots"]["probe_sans_twin_blasters_eye_saved_rejoined"]
-        frame["family_phase"]["save"]["server_player_changed"] = False
-        self.save()
-        with self.assertRaisesRegex(ValueError, "Sans eye"):
-            client.verify(self.evidence, "abc123")
-
-    def test_rendered_eye_hash_must_match_its_actual_png(self):
-        source = "probe_sans_twin_blasters_eye_always_on_before"
-        target = "probe_sans_twin_blasters_eye_always_on_after"
-        (self.evidence / (target + ".png")).write_bytes((self.evidence / (source + ".png")).read_bytes())
-        with self.assertRaisesRegex(ValueError, "hash|SHA|bytes|PNG|changed"):
-            client.verify(self.evidence, "abc123")
-
-    def test_colossus_menu_cannot_reuse_one_frame_for_different_tabs(self):
-        source = "probe_sans_gaster_colossus_menu_roster"
-        target = "probe_sans_gaster_colossus_menu_orders"
-        (self.evidence / (target + ".png")).write_bytes((self.evidence / (source + ".png")).read_bytes())
-        self.result["screenshots"][target]["sha256"] = self.result["screenshots"][source]["sha256"]
-        self.save()
-        with self.assertRaisesRegex(ValueError, "Colossus menu"):
-            client.verify(self.evidence, "abc123")
     def test_native_tablet_palette_is_scoped_and_main_tabs_are_distinct(self):
         good = deepcopy(self.result)
         for name, field, value in (
@@ -1478,6 +1521,30 @@ class ClientEvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "smartphone"):
                 client.verify(self.evidence, "abc123")
         self.result = good; self.save()
+
+    def test_original_and_phase7_phone_journeys_require_independent_frames(self):
+        # Two real journeys previously reused these names. Neither proof set may
+        # replace the other after the twelve-app/civic interface integration.
+        self.assertTrue(set(client.PHONE_LIFECYCLE_PAGES).isdisjoint(client.PHASE7_PHONE_PAGES))
+        self.assertEqual(23,len(client.PHASE7_PHONE_PAGES))
+        good=deepcopy(self.result)
+        for name in ("phone_owned_market", "phase7_phone_market", "phone_regional_map", "phase7_phone_map_detail"):
+            with self.subTest(missing=name):
+                self.result=deepcopy(good)
+                del self.result["screenshots"][name]
+                self.save()
+                with self.assertRaisesRegex(ValueError,"screenshot"):
+                    client.verify(self.evidence,"abc123")
+        self.result=deepcopy(good)
+        # An ordinary upstream market frame cannot supply the Phase7 native
+        # escrow item's exact rarity and Sharpness III preview.
+        self.result["screenshots"]["phase7_phone_market_original"]=deepcopy(good["screenshots"]["phone_owned_market"])
+        self.result["screenshots"]["phase7_phone_market_original"]["filename"]="phase7_phone_market_original.png"
+        self.save()
+        with self.assertRaisesRegex(ValueError,"original item rarity/enchantment"):
+            client.verify(self.evidence,"abc123")
+        self.result=good
+        self.save()
 
     def test_failed_or_incomplete_run_cannot_pass(self):
         for status in ("running", "failed", "not_run"):
@@ -2143,6 +2210,7 @@ class ClientEvidenceTests(unittest.TestCase):
     def test_world_settings_require_authority_conflict_and_persistence(self):
         original = deepcopy(self.result)
         for field, value in (("creation_handoff", False), ("owner_packet_apply", False),
+                             ("implemented_editable", False), ("planned_locked", False),
                              ("draft_preserved", False), ("selected_start_applied", False),
                              ("unique_owner_claim", False), ("unique_competitor_rejected", False),
                              ("reconnected_revision", 1), ("pages", ["AVAILABILITY"])):

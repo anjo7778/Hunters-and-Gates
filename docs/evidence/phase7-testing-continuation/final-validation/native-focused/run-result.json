@@ -1,0 +1,52 @@
+{
+  "completed_utc": "2026-12-03T15:43:17.967031+00:00",
+  "native_returncode": 0,
+  "native_log_sha256": "ca3844a107ab5a156312f28d1f6ed0cbe3277a630e3d719558fc0633e11db8ae",
+  "xml_present": true,
+  "testcases": [
+    {
+      "name": "actualsignalheadsrespectfullblockandentitytickingwithoutmovingtheclock",
+      "classname": "huntersgates:empty",
+      "time": "2.806",
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+      "classname": "huntersgates:empty",
+      "time": "3.359",
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "postharvestcallbacksetupkeepsbusynavigationdenialandisolatesnativecontrols",
+      "classname": "huntersgates:empty",
+      "time": "2.207",
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "originallandmarkwaitsbeyondpatiencebuildsonceandreleasesitsticket",
+      "classname": "huntersgates:empty",
+      "time": "0.992",
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+      "classname": "huntersgates:empty",
+      "time": "0.154",
+      "failures": [],
+      "errors": []
+    }
+  ],
+  "exact_selected_names_match": true,
+  "source_after": {
+    "head": "4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58",
+    "tree": "6389cff839cb30979eb8087c48941223183ee7fc",
+    "tracked_status": ""
+  },
+  "source_hashes_unchanged": true,
+  "runtime_hashes_unchanged": true,
+  "diagnostic_only": true
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "source_review_only",
+  "source_sha256": "faf0312c75fe4dc9deb4570ddfc1e9f91b8f054dbd7fe71c55b4b2f3aafd7d7b",
+  "unchanged_bounds": {
+    "idle_ticks": 25,
+    "original_timeout_ticks": 160,
+    "new_regression_timeout_ticks": 160
+  },
+  "production": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopFuel.java",
+      "unchanged_from_source": true,
+      "sha256": "222a46a1c983f7a4bc6bef7da1ceb9c163a54935a64a8d6016e4c473d71c4f1a"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopFuelTransfer.java",
+      "unchanged_from_source": true,
+      "sha256": "d5e607d19087ba9472c36fe7349974ba0eaf8e4e1a354e66bac6bd9fb02e9f0a"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopScheduler.java",
+      "unchanged_from_source": true,
+      "sha256": "a0f55c70a7ceee4ba9f688140e03c13478f90da7f9b1931a06ddcd1a8719c051"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopMachineCustody.java",
+      "unchanged_from_source": true,
+      "sha256": "97a0e54e10eb7b1bcef1353fd48df4d28cc5a6bae4d84bb73070c5565bbbca2d"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopSaveCheckpoint.java",
+      "unchanged_from_source": true,
+      "sha256": "015e518ace707b49f9f052b4a84dce20a668b4f3abafb73f4e3219bc94a1183c"
+    }
+  ],
+  "forbidden_fixture_controls_absent": [
+    "scheduler property changes",
+    "scheduler queue access",
+    "native clock changes",
+    "direct scheduler ticks"
+  ],
+  "native_verification": "pending_root_owned_run"
+}

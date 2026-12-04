@@ -1,0 +1,44 @@
+{
+  "run_id": 47254840622,
+  "head": "c5d1f2570e7fc3a600eecbee4bfc64af79aaef7c",
+  "checkout_merge": "a9626b8a97c82debd47cb0990e84025433e99d51",
+  "tree": "ee43c6f2956106808089349ebd3373bf0f7628d4",
+  "failure_phase": "NeoForge mixin registration before gameplay",
+  "exception": "Decoration with key 'fabric-modId' already exists on config huntersgates.game_test.landmark.mixins.json",
+  "jobs": [
+    {
+      "job_id": 144779386725,
+      "path": "city-job-144779386725.log.gz",
+      "decoded_log_bytes": 122055,
+      "decoded_log_sha256": "78ea0200e566203950a9f38f34f068872d5be78a09ff5da67a2525aca86d9751",
+      "gzip_sha256": "0ed53a752d83d36192f3b0ecd9d33899ab68c6dba822508bc2e25c1a767ca103",
+      "matching_lines": [
+        {
+          "line": 932,
+          "text": "2026-12-04T03:13:05.8604999Z ##[error]Exception in thread \"main\" java.lang.IllegalArgumentException: Decoration with key 'fabric-modId' already exists on config huntersgates.game_test.landmark.mixins.json"
+        },
+        {
+          "line": 936,
+          "text": "2026-12-04T03:13:05.8625200Z \tat MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.mixin.DeferredMixinConfigRegistration.registerConfigs(DeferredMixinConfigRegistration.java:54)"
+        }
+      ]
+    },
+    {
+      "job_id": 144779386804,
+      "path": "city-job-144779386804.log.gz",
+      "decoded_log_bytes": 145128,
+      "decoded_log_sha256": "2a204153b1b329369140f4236c1b89df1d1afe0515555c1f85211fc1c2d3501e",
+      "gzip_sha256": "9ad16394d2c9c86bf09bbfc4621cbcde43d2117f732933a13e24f8be2907f3df",
+      "matching_lines": [
+        {
+          "line": 1160,
+          "text": "2026-12-04T03:06:33.0667468Z ##[error]Exception in thread \"main\" java.lang.IllegalArgumentException: Decoration with key 'fabric-modId' already exists on config huntersgates.game_test.landmark.mixins.json"
+        },
+        {
+          "line": 1164,
+          "text": "2026-12-04T03:06:33.0675967Z \tat MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.mixin.DeferredMixinConfigRegistration.registerConfigs(DeferredMixinConfigRegistration.java:54)"
+        }
+      ]
+    }
+  ]
+}

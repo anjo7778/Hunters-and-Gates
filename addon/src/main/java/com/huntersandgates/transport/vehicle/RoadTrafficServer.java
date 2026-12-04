@@ -371,13 +371,24 @@ public final class RoadTrafficServer {
             if(civilian.isPassenger())return false;
             civilian.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,trip.id());
             if(civilian.distanceToSqr(auto)>16){civilian.setNoAi(false);civilian.getNavigation().moveTo(auto,1.0);return false;}
-            civilian.getNavigation().stop();civilian.setNoAi(true);return civilian.startRiding(auto,true);
+            return mountCivilian(civilian,auto);
         }
         if(!CityLifeService.mayPublishView(level,trip.actor().id(),auto.blockPosition()))return false;
         Villager passenger=EntityType.VILLAGER.create(level);if(passenger==null)return false;
-        passenger.setUUID(trip.actor().id());passenger.setPos(auto.position());passenger.setNoAi(true);passenger.setPersistenceRequired();
+        passenger.setUUID(trip.actor().id());passenger.setPos(auto.position());passenger.setPersistenceRequired();
         passenger.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);passenger.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,trip.id());
-        return level.addFreshEntity(passenger)&&passenger.startRiding(auto,true);
+        return level.addFreshEntity(passenger)&&mountCivilian(passenger,auto);
+    }
+
+    /** Native mount rejection leaves the same waiting person under its prior AI policy. */
+    private static boolean mountCivilian(Villager civilian,AutomobileEntity auto){
+        boolean previousNoAi=civilian.isNoAi(),mounted=false;
+        try{
+            civilian.getNavigation().stop();civilian.setNoAi(true);
+            mounted=civilian.startRiding(auto,true);return mounted;
+        }finally{
+            if(!mounted)civilian.setNoAi(previousNoAi);
+        }
     }
 
     /** Only the real empty outbound body can acknowledge cancellation; the native tick retires it at rest. */
@@ -765,6 +776,45 @@ public final class RoadTrafficServer {
         result.put("front",auto.getFrontAttachment().getClass().getSimpleName());
         if(auto.getFrontAttachment() instanceof CityAutopilotAttachment driver){
             result.put("driverStop",driver.stopReason());result.put("driverCommand",driver.commandDescription());
+            var living=driver.livingObstruction();
+            if(living!=null){
+                result.put("blockingLivingEntity",living.entity().toString());
+                result.put("blockingLivingType",living.type());
+                result.put("blockingLivingObservedPosition",living.position().toString());
+                result.put("blockingLivingObservedBounds",living.bounds().toString());
+                result.put("blockingLivingNativeBody",living.nativeBody().toString());
+                result.put("blockingLivingSweepMovement",living.sweepMovement().toString());
+                result.put("blockingLivingObservedGameTick",Long.toString(living.gameTick()));
+                result.put("blockingLivingObservedEntityTick",Integer.toString(living.entityTick()));
+                Entity obstacle=level.getEntity(living.entity());
+                result.put("blockingLivingStillLoaded",Boolean.toString(obstacle!=null));
+                if(obstacle instanceof net.minecraft.world.entity.LivingEntity person){
+                    result.put("blockingLivingPosition",person.position().toString());
+                    result.put("blockingLivingBounds",person.getBoundingBox().toString());
+                    result.put("blockingLivingDelta",person.getDeltaMovement().toString());
+                    result.put("blockingLivingHealth",Float.toString(person.getHealth()));
+                    result.put("blockingLivingAlive",Boolean.toString(person.isAlive()));
+                    result.put("blockingLivingPassenger",Boolean.toString(person.isPassenger()));
+                    result.put("blockingLivingManagedCivilian",Boolean.toString(person.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)));
+                    if(person.getPersistentData().hasUUID("hs_gate_break_id"))
+                        result.put("blockingLivingGateBreak",person.getPersistentData().getUUID("hs_gate_break_id").toString());
+                    if(person.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG)){
+                        UUID tagged=person.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG);
+                        Trip walking=state.trip(tagged);
+                        result.put("blockingLivingTrip",walking==null?tagged+"/missing":
+                                walking.id()+"/"+walking.actor()+"/"+walking.status()+"/route="+walking.currentRoute());
+                    }
+                    result.put("blockingLivingEntityTicking",Boolean.toString(level.isPositionEntityTicking(person.blockPosition())));
+                    result.put("blockingLivingEntitiesLoaded",Boolean.toString(level.areEntitiesLoaded(person.chunkPosition().toLong())));
+                    if(person instanceof net.minecraft.world.entity.Mob mob){
+                        var path=mob.getNavigation().getPath();
+                        result.put("blockingLivingNoAi",Boolean.toString(mob.isNoAi()));
+                        result.put("blockingLivingTarget",mob.getTarget()==null?"none":mob.getTarget().getUUID().toString());
+                        result.put("blockingLivingNavigation",path==null?"none":
+                                "done="+path.isDone()+"/next="+path.getNextNodeIndex()+"/count="+path.getNodeCount()+"/target="+path.getTarget());
+                    }
+                }
+            }
             if(driver.blockingVehicle()!=null){
                 result.put("blockingVehicle",driver.blockingVehicle().toString());
                 Entity obstacle=level.getEntity(driver.blockingVehicle());

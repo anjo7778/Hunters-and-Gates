@@ -1,0 +1,65 @@
+[
+  {
+    "path": "diagnostic-latest.log.txt",
+    "bytes": 262024,
+    "compressed_bytes": 20617,
+    "crc32": "97a78d40",
+    "sha256": "7e199ed0bc5d02bc653ed211445ec329c13c58da407267bc921338e6c554ab2a"
+  },
+  {
+    "path": "forward_creation.png",
+    "bytes": 72828,
+    "compressed_bytes": 58615,
+    "crc32": "0047e67e",
+    "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa"
+  },
+  {
+    "path": "forward_regional_1.png",
+    "bytes": 576946,
+    "compressed_bytes": 559528,
+    "crc32": "31eb49a1",
+    "sha256": "dfc901a08e6eb93a6ba8f56589365df9ee4cde62581fd3bee4567638c0550da2"
+  },
+  {
+    "path": "forward_regional_2.png",
+    "bytes": 602733,
+    "compressed_bytes": 585312,
+    "crc32": "d2038b92",
+    "sha256": "640a21f32e2bd571be7b6830f5b021af14c7bf015cf9764669fe2642f59755d3"
+  },
+  {
+    "path": "result.json",
+    "bytes": 9941728,
+    "compressed_bytes": 242889,
+    "crc32": "3a134f1a",
+    "sha256": "094c86a78be8ee79b9d570468938c00274a2da69bb786852602df9791dee5942"
+  },
+  {
+    "path": "reverse_creation.png",
+    "bytes": 72835,
+    "compressed_bytes": 58928,
+    "crc32": "82135d6e",
+    "sha256": "0a68060b9091b3a89bb74213fd3e534ee0a1304f31d9ca0faf8b73de7bab8127"
+  },
+  {
+    "path": "generation-diagnostics.json",
+    "bytes": 34712,
+    "compressed_bytes": 2391,
+    "crc32": "918755d0",
+    "sha256": "1fd165472ef49957401a2f1a190246b325519215d27058dbb8afe988209ac753"
+  },
+  {
+    "path": "reverse_regional_1.png",
+    "bytes": 579956,
+    "compressed_bytes": 562460,
+    "crc32": "3c7b6c6a",
+    "sha256": "ab69c335f0bdf67184881135c88f5b1e2987035d7ff6b6c7ef994bc2edcf91fd"
+  },
+  {
+    "path": "reverse_regional_2.png",
+    "bytes": 599059,
+    "compressed_bytes": 581662,
+    "crc32": "bede8eca",
+    "sha256": "73562bca5610bf54563bd9ebe0d336c06a5e3fbe5462ce3d53da4006ece24431"
+  }
+]

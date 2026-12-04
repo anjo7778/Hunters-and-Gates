@@ -510,20 +510,17 @@ public final class PowerCombat {
     }
 
     @SubscribeEvent public static void npcLeaves(EntityLeaveLevelEvent event) {
-        if(!event.getLevel().isClientSide && event.getEntity() instanceof HunterEntity hunter) {
-            if(hunter.isAlwaysTicking()){clear(hunter);return;}
-            // Visibility loss runs inside the native section iterator. Removing a sibling
-            // construct here mutates that iterator. Revoke admission now; retire bodies
-            // through the shared native departure fence after that iteration has returned.
-            State departing = STATES.get(hunter);
-            if(departing!=null)departing.retiring = true;
-            EntityDepartureCleanup.defer(hunter,EntityDepartureCleanup.Owner.COMBAT,()->{
-                // The shared queue coalesces repeated departures of this exact body.
-                // Preserve a newer live State, but retire it if a second actual leave
-                // marked that newer State before this queued callback could drain.
-                State current = STATES.get(hunter);
-                if(current!=null&&current.retiring)clear(hunter);
-            });
+        if(!event.getLevel().isClientSide&&event.getEntity() instanceof HunterEntity hunter){
+            if(hunter.isAlwaysTicking())clear(hunter);
+            else {
+                // Mark every departing state even when the central queue coalesces leaves.
+                // A synchronous clear may establish a newer state before this work drains.
+                STATES.computeIfAbsent(hunter,State::new).retiring=true;
+                EntityDepartureCleanup.defer(hunter,EntityDepartureCleanup.Owner.COMBAT,()->{
+                    State current=STATES.get(hunter);
+                    if(current==null||current.retiring)clear(hunter);
+                });
+            }
         }
     }
 

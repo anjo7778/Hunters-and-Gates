@@ -1,0 +1,20 @@
+{
+  "addon/src/main/java/com/huntersandgates/power/PowerCombat.java": {
+    "bytes": 40530,
+    "sha256": "384520d1362064dc5234e6759a0043ef500787a6c51482a5101f6a84f01bea73",
+    "source_tree": "3de12c29c3d67b084566eca0eeeaca01dc0de958",
+    "retained_path": "/tmp/phase7-main-review-evidence-f9e565903538/native-focused/failed-source/addon/src/main/java/com/huntersandgates/power/PowerCombat.java"
+  },
+  "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java": {
+    "bytes": 21092,
+    "sha256": "bdc560f88db1089634eca09528eb51a8c2673b27eb4f643ee6b73d47e75b647a",
+    "source_tree": "3de12c29c3d67b084566eca0eeeaca01dc0de958",
+    "retained_path": "/tmp/phase7-main-review-evidence-f9e565903538/native-focused/failed-source/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCombatGameTests.java"
+  },
+  "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java": {
+    "bytes": 130287,
+    "sha256": "14ed543116e0a6ca68a5d61ee70c3375436ee857a137931d4de80f94072c25cc",
+    "source_tree": "3de12c29c3d67b084566eca0eeeaca01dc0de958",
+    "retained_path": "/tmp/phase7-main-review-evidence-f9e565903538/native-focused/failed-source/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java"
+  }
+}

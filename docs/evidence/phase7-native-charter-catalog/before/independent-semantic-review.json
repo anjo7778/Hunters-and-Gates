@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T22:34:23.674976+00:00",
+  "reviewer": "independent facility_verification agent",
+  "scope": "Before-source native charter catalog semantics only; original failure preserved.",
+  "run_id": 47213556049,
+  "job_id": 144636977984,
+  "source_commit": "bfb596a61587cf5904994a0085a88179c16c3714",
+  "source_tree": "70e973b8e4cfc218642e73ac4d9ee138bf23e496",
+  "same_tree_local_commit": "30bf16fcf1599be6c2e3c13654ebe5a456f7482a",
+  "native_returncode": 1,
+  "cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "generatedprovisionednativeflightsreachcharterstockinbothdirections",
+      "time": "3.329",
+      "issues": [
+        {
+          "kind": "failure",
+          "attributes": {
+            "message": "(13717748, -60, -4705286) Both generated PROVISIONED flights must reach actual charter stock inspection: [Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=], Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]]"
+          },
+          "text": null
+        }
+      ]
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "savedexclusiveflightrejectsforeignpaidpassengersandwrongaircraft",
+      "time": "0.012",
+      "issues": []
+    }
+  ],
+  "counts": {
+    "cases": 2,
+    "passed": 1,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "conclusion": "Both genuine generated available PROVISIONED public FLIGHT directions are rejected at catalog admission after nativeReady and all endpoint/fleet prerequisites. Their source-required READY-only publicPassengerRoute filter excludes them before native stock inspection. All 14 negative offer controls pass and the original saved-exclusive-flight isolation control passes. This is a reproduced catalog defect, not proof of a specific historical per-poll branch or a completed paid flight.",
+  "source_checks": {
+    "inputs_authenticated": 19,
+    "files": [
+      {
+        "path": ".github/workflows/phase7-native-charter-diagnostic.yml",
+        "bytes": 22131,
+        "sha256": "8d900d75f31cf2fcf22d782a81c08e6a2de2453023ad52fb242fe39fe89ce26f"
+      },
+      {
+        "path": "addon/build.gradle",
+        "bytes": 39247,
+        "sha256": "f39889b83d7ad59f046914e638f19b4cec1258b3442f6eebfd3b818bdc4cd2d6"
+      },
+      {
+        "path": "addon/gradle.properties",
+        "bytes": 252,
+        "sha256": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10"
+      },
+      {
+        "path": "pack.lock.json",
+        "bytes": 6314,
+        "sha256": "e4cbd7533b9d7aebba024cc3441ae7f18a3b3279c86ac310eb1b2ef4072780d0"
+      },
+      {
+        "path": "addon/dependencies.lock.json",
+        "bytes": 4662,
+        "sha256": "00e4bab148c51da79839e48b194b78fcab0565462e81b8ca7ea91f2e287b06b1"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+        "bytes": 16823,
+        "sha256": "58dad75141247d012984c565c2920f5137fb9ee12eb93d8452356d28a3e7656a"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportState.java",
+        "bytes": 43197,
+        "sha256": "5955701b64d4f47ecddc2164ff5b5df06a0b7028d5a0cb1355d16770f68a6d0e"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+        "bytes": 18998,
+        "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrJourneyServer.java",
+        "bytes": 7901,
+        "sha256": "cc09ae93bd392b2fd02cbfcff56d66de18146cfa75a23dd771895a6be23979c8"
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java",
+        "bytes": 7817,
+        "sha256": "ab7d0b876f8cdae2e5ac2a1f4c953c787ea176a3df9238c017f77e2c4be3be55"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterCatalogGameTests.java",
+        "bytes": 21633,
+        "sha256": "80d406f625170a9112373fed8cfeec09333a2324579043adc081fbaf788f8b6b"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportAirDispatchGameTests.java",
+        "bytes": 29402,
+        "sha256": "de232cf9d652318d5073fd396906cca3a228e18e2001dd8c681c0b5fba52ad6e"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCharterGameTests.java",
+        "bytes": 5211,
+        "sha256": "4d9f218e30d65d6e16e0018646b921fdbd4a981d1b346ec4f8b4189f65b35910"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "bytes": 116975,
+        "sha256": "a8ae8803217ece8b87b2494fb659a7495e9cbde8fa0bad54001dc00ea214b4e2"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+        "bytes": 5428,
+        "sha256": "189c474c17f164c0e01e6d8ca9ad2f0480b19d9f390696d6bf17dcfda347892c"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateLifecycleGameTests.java",
+        "bytes": 64024,
+        "sha256": "505dcb728ab06982fb2fcf2df20e38a7df5498cd834a9101be514482fed227e5"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java",
+        "bytes": 1799,
+        "sha256": "d16be82e2f6b152680b3c07c958cb7a69ff71c8850820307c6169bb5e5887464"
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.diagnostic.mixins.json",
+        "bytes": 389,
+        "sha256": "b345eba41b1a754100d8318d06fb6c6fd62317137319a3cad65296c1a8e2ce4e"
+      },
+      {
+        "path": "tools/fetch_addon_dependencies.py",
+        "bytes": 4742,
+        "sha256": "c13e527fcb5d3ae51b4d89ea001f7719af151e9f00562ba780193ec91f2b69d8"
+      }
+    ],
+    "native_fixture_sha256": "80d406f625170a9112373fed8cfeec09333a2324579043adc081fbaf788f8b6b",
+    "original_isolation_control_sha256": "4d9f218e30d65d6e16e0018646b921fdbd4a981d1b346ec4f8b4189f65b35910",
+    "bounds": {
+      "generated_fixture_native_ticks": 2000,
+      "original_isolation_control_native_ticks": 100
+    },
+    "registration": "The fixture installs an isolated plan with an unready checkpoint. RailInfrastructureServer.tick/configure/native generation sets ready only after native routes/platforms, successful depot generation, path and nonempty valid fleet checks; registerServices creates the exact two PROVISIONED routes. The test does not synthesize positive READY route status or force aircraft doors, departure or clocks.",
+    "completed_endpoints": "The isolated fixture uses the production InfrastructureGeneration and RailInfrastructureGeneration output, verifies transaction proof and actual block states/block entities, then marks completed chunks. Before offers it asserts both airports ready, real lecterns and native platform boarding floors.",
+    "positive_preconditions": "Exactly two available PROVISIONED FLIGHT routes, opposite endpoints, exact plan fingerprint/link proof, existing A-B-A native timetable and nonempty native fleet. Reaching both final offer witnesses and the final assertion establishes these preceding assertions passed.",
+    "source_locators": {
+      "NativeTransportCharterCatalogGameTests.java": "53-69 bounds/sequence; 86-135 isolated endpoint setup; 138-167 preconditions; 169-192 controls and final assertion; 195-266 negative controls and snapshot equality; 274-300 cleanup",
+      "NativeTransportAirDispatchGameTests.java": "237-271 isolated plan/unready owner; 296-332 cleanup checks/implementation",
+      "RailInfrastructureServer.java": "63-115 readiness; 187-199 production PROVISIONED route registration",
+      "PrivateAirService.java": "25-60 original offer guards and native stock inspection",
+      "TransportState.java": "166-180 available READY/PROVISIONED versus READY-only publicPassengerRoute"
+    }
+  },
+  "observations": {
+    "rows": 16,
+    "negative_controls": 14,
+    "generated_directions": 2,
+    "all_payloads_identical_across_native_stdout_latest_and_complete_job_log": true,
+    "all_offer_snapshot_assertions_passed": true,
+    "world_tick": 58,
+    "native_millis": 1796335650065,
+    "negative_control_labels": [
+      "destination_completion_absent",
+      "origin_completion_absent",
+      "native_registration_absent",
+      "international_policy_closed",
+      "exact_link_closed",
+      "unavailable_PLANNED",
+      "unavailable_INCOMPLETE",
+      "unavailable_CLOSED",
+      "unavailable_FAILED",
+      "excluded_rescue/catalog",
+      "excluded_charter/87654321/00000000-0000-0000-0000-000000000001",
+      "excluded_owned/catalog",
+      "excluded_ownedwalk/catalog",
+      "excluded_road/unbuilt"
+    ],
+    "positive_results": [
+      {
+        "control": "generated_mtr/native_charter_catalog_regression/0",
+        "origin": "f/0/1/airport/91",
+        "destination": "f/1/0/airport/92",
+        "available": false,
+        "message": "A charter requires a direct operating public flight to this airport.",
+        "fare": 0,
+        "aircraft": 0,
+        "route": "",
+        "native_millis": 1796335650065,
+        "world_tick": 58,
+        "unchanged": true
+      },
+      {
+        "control": "generated_mtr/native_charter_catalog_regression/1",
+        "origin": "f/1/0/airport/92",
+        "destination": "f/0/1/airport/91",
+        "available": false,
+        "message": "A charter requires a direct operating public flight to this airport.",
+        "fare": 0,
+        "aircraft": 0,
+        "route": "",
+        "native_millis": 1796335650065,
+        "world_tick": 58,
+        "unchanged": true
+      }
+    ]
+  },
+  "purity_scope": "Each actual offer call is surrounded by equality of fresh snapshots: full encoded TransportState, native wallet balance, simulator milliseconds, world ticks, plan fleet vehicle/extradata JSON and native route/depot JSON. The unchanged=true log is emitted only after the equality assertion succeeds. Raw snapshot objects are not emitted, so the audit verifies the executed assertion and its scope rather than independently recomputing every field. Fixture setup and negative controls intentionally alter and then restore their inputs; the purity claim applies to each offer call.",
+  "cleanup": {
+    "failure_listener_cleanup_present": true,
+    "no_cleanup_exception_in_recorded_failure": true,
+    "post_success_assertRetired_reached": false,
+    "post_cleanup_state_independently_logged": false,
+    "limit": "Final line191 fails before the success-only close/assertRetired and two-tick recheck; do not claim those assertions passed in this run."
+  },
+  "original_isolation_control": "Unchanged 100-tick saved-ledger control passed: public itinerary excludes charter; exact pending named guests, customer/guest rights, foreign paid passenger and wrong-aircraft rejection; exact NBT roundtrip; cancellation/refund500 and resulting permission changes. It is not live native boarding or a saved-world reopen.",
+  "scope_limits": [
+    "The before result remains failed; no after result is asserted by this receipt.",
+    "Fourteen negative rejections are observed, but shared denial text is not a unique per-branch runtime trace.",
+    "The generated regression accepts either available=true with exact native stock checks or the ordinary STOCK_WAIT response; catalog admission alone cannot prove immediately available empty aircraft.",
+    "No paid reserve/debit/boarding, flight movement/arrival, charter ownership or saved-world reopen is established.",
+    "This diagnostic selection does not replace the required CI matrix or full Phase7 acceptance."
+  ],
+  "full_phase7_acceptance": false,
+  "inputs": [
+    {
+      "path": "original/native-latest.log.gz",
+      "bytes": 11188,
+      "sha256": "9e1f9dbe846cf89242e25f83ff24daa02f3b4e5046dc0ea24dde669901db2b86",
+      "decoded_bytes": 75579,
+      "decoded_sha256": "6980010d74ea8063163e15a26f63c235c24e1440b314ae3c9836122aa7dff608"
+    },
+    {
+      "path": "original/native-stdout.log.gz",
+      "bytes": 13561,
+      "sha256": "faea00d318be837c431b6de0415d6753e8c9dc384d0bff75be42695470e4ccf3",
+      "decoded_bytes": 89019,
+      "decoded_sha256": "c41acbaa52b8d095fea37eb8d54e78bccf2609023dae73097a1c6fe9b4a97447"
+    },
+    {
+      "path": "original/native.xml",
+      "bytes": 809,
+      "sha256": "028a23a839355267bb2ca36e8ca6eb8628794fa38d5ff742c99e910c80a69b66"
+    },
+    {
+      "path": "original/source.json",
+      "bytes": 4266,
+      "sha256": "19912ee7a6fc139277b266bfc91719eee29416ef8a369f02b199623b38d0923b"
+    },
+    {
+      "path": "original/result.json",
+      "bytes": 5256,
+      "sha256": "a16164c86fb36f873dc5912086ac7b52a3a3040b0727f9ac77200977dd921f53"
+    },
+    {
+      "path": "original/native-exit.json",
+      "bytes": 279,
+      "sha256": "560eff65bcd6a07925291c0d837c8c2989eff2146e885c7c59c8f2c7797a7ba0"
+    },
+    {
+      "path": "original/originals.json",
+      "bytes": 2428,
+      "sha256": "3550cf0dec5f58d40ba668315943506d69ccc2033c0bbaa4c876bb9f8226f06d"
+    },
+    {
+      "path": "job-original.log.gz",
+      "bytes": 32343,
+      "sha256": "914a334f005577d47004b44df1ba8ddb240a04eb8f3f1ba4225be53d25437271",
+      "decoded_bytes": 167669,
+      "decoded_sha256": "2a3374b0dc23003b617cb455f21b724f58beb3e62093f49af752297ae655e51e"
+    },
+    {
+      "path": "verification-receipt.json",
+      "bytes": 8254,
+      "sha256": "b5f691aeeeac7f2ae535a756eaf33051d0db7f876e5641592fc880a9ead29497"
+    }
+  ],
+  "witness_file": {
+    "path": "independent-semantic-witnesses.json.gz",
+    "bytes": 1175,
+    "sha256": "8c0e16062f10a3ba1b0400cf35b6487839dd4fff7168fa04605fcf5b7d171798"
+  },
+  "audit_errors": []
+}

@@ -839,7 +839,7 @@
     },
     {
       "id": "huntersgates/lang/en_us.json",
-      "source": "Hunters & Gates original smartphone resources",
+      "source": "Hunters & Gates original appearance localization",
       "source_path": "Reconciled original Phase 6 equipment, smartphone, immersion, medical, appearance, Osteoforge and Sans input translations.",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
@@ -851,7 +851,8 @@
         "Combined independent first-party translation dictionaries; no duplicate keys or donor text.",
         "Combined project-original Phase 2 appearance and immersion localization; both license notices retained.",
         "Combined project-original appearance, Sans and smartphone localization keys; both original notices retained.",
-        "Preserved every Phase 6 and Sans key/value; the independent closed key list and original input bounds remain verified."
+        "Preserved every Phase 6 and Sans key/value; the independent closed key list and original input bounds remain verified.",
+        "Integrated original provenance: Hunters & Gates original appearance localization; Hunters & Gates original smartphone resources."
       ],
       "purpose": "Combined original English resources, including Phase 6 equipment translations, smartphone, medical, appearance and immersion localization; all original notices retained. Native appearance, Osteoforge and Sans reaction/input labels, and the original smartphone item name; existing translations are preserved."
     },

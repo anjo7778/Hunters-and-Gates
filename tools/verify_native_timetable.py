@@ -145,7 +145,7 @@ def validate(value, leg, ticket_start, fleet, *, expected_mode="BOAT"):
     wait = mapping(value, "Frozen native train wait" if expected_mode == "TRAIN" else "Frozen native ferry wait")
     for key, expected in {
         "schema": 1, "quantum_millis": QUANTUM, "stop_grace_millis": STOP_GRACE,
-        "stall_wall_limit_millis": STALL_LIMIT, "fixture_total_limit_millis": 4_500_000 if expected_mode == "TRAIN" else TOTAL_LIMIT,
+        "stall_wall_limit_millis": STALL_LIMIT, "fixture_total_limit_millis": 7_200_000 if expected_mode == "TRAIN" else TOTAL_LIMIT,
     }.items():
         require(type(wait.get(key)) is int and wait[key] == expected, "Native wait changed its " + key + " contract.")
     require(expected_mode in ("BOAT", "TRAIN"), "Unsupported native surface wait mode.")

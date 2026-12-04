@@ -1,0 +1,104 @@
+{
+  "source_commit": "2907012e064fd0b13dbf439083cf30b0520a2be0",
+  "scope": "controlled_native_forge_visual_and_workstation_journey",
+  "production_commits": [
+    "30f802dc178cd7f4bdb96b98bf7c8a9d42fab852",
+    "7229a10e5e86458dab17b9d1dcaf6274c2f5cc7c",
+    "3aa4e9652872bdc97d7ec6eea257ff5872fc1061",
+    "2907012e064fd0b13dbf439083cf30b0520a2be0"
+  ],
+  "native_workstation": {
+    "status": "passed",
+    "tests": 1,
+    "required": 1,
+    "skipped": 0,
+    "test": "blacksmithwalkstoactualanvilandcompletestimedstrike",
+    "case_seconds": 2.16,
+    "full_pack": true,
+    "city_runtime": true,
+    "transport_runtime": true,
+    "original_total_tick_limit": 240,
+    "original_walk_tick_limit": 200,
+    "same_floor_maximum_vertical_distance": 0.5,
+    "maximum_workstation_distance": 1.5
+  },
+  "rendered_client": {
+    "status": "passed",
+    "checks": 54,
+    "screenshots": 5,
+    "forge_frames": 3,
+    "diagnostic_scope": "forge_visual_only",
+    "observed_attachments": [
+      "native_humanoid"
+    ],
+    "phase7_forge_visual": {
+      "original_item_retained": true,
+      "fixture_cleaned": true,
+      "scope": "controlled_native_visual_only",
+      "actor_uuid": "bd5a7353-1c35-412e-8ffc-f9ff2eef7694",
+      "attempts": 1,
+      "completed_strike_uuid": "d7f260c8-bcd4-400f-aa13-c4a7bc2bbc74",
+      "original_hand_item": "minecraft:iron_sword",
+      "anvil": [
+        0,
+        81,
+        4
+      ]
+    }
+  },
+  "strict_verifier": {
+    "frames": 3,
+    "scope": "forge_visual_only",
+    "source_commit": "2907012e064fd0b13dbf439083cf30b0520a2be0",
+    "strike": "d7f260c8-bcd4-400f-aa13-c4a7bc2bbc74"
+  },
+  "verifier_python_tests": {
+    "passed": 61
+  },
+  "original_frame_inspection": {
+    "performed": true,
+    "raised": "Mallet is raised while its grip remains at the original native hand; fading native onboarding chat crosses part of the scene.",
+    "impact": "Leading hammer face reaches the anvil top beside the visible impact particles; it no longer intersects the anvil side.",
+    "recovery": "Mallet recovers upward while remaining at the same original native hand."
+  },
+  "limits": [
+    "Controlled rendering fixture uses a real loaded native Hunter with AI disabled and an original marked iron sword retained throughout. It does not certify autonomous production or walking in those screenshots.",
+    "Actual native walking is covered separately by the elapsed GameTest with AI enabled, native presence ownership, no teleport, original inventory/stock/wallet retention and adjacent physical reach.",
+    "Only native_humanoid/right_arm was observed in these original images. Epic Fight tool-joint route compiled and loaded but was not rendered by this Hunter fixture.",
+    "This focused evidence is not the complete canonical rendered client gate."
+  ],
+  "artifacts": {
+    "gametest-results.xml": {
+      "sha256": "f0f46279550e06e5d6cae6094870e84640c9d5d424f4a16d1d745a54e21f9d90",
+      "bytes": 269
+    },
+    "phase7_forge_impact.png": {
+      "sha256": "ed341b755443ea9c5188ff8903fa1168b951313faa1f2c3343c2551b142878d3",
+      "bytes": 131629
+    },
+    "phase7_forge_raised.png": {
+      "sha256": "073f5f82b84d5447fa0b68c4073e7fec0add28520895fb4defa69feb9602adb0",
+      "bytes": 174329
+    },
+    "phase7_forge_recovery.png": {
+      "sha256": "0dddb8484655630695d102494e9335355e1654512aaa65f0ca9ce5a0db41906e",
+      "bytes": 129591
+    },
+    "rendered-native.log": {
+      "sha256": "9646658dd1b39389355433c465feb858d7b438a4ea671fe09f59ddb94d922d5c",
+      "bytes": 233975
+    },
+    "result.json": {
+      "sha256": "8a5aeef2b9dd979b9f338ce94982f4b756e1c18695195085ad86b388aec3ebce",
+      "bytes": 11842
+    },
+    "verifier-result.json": {
+      "sha256": "8221d6a5ec3afa263a01d12d6775eb9588ca16148315c00be4f86e68f3ed2288",
+      "bytes": 165
+    },
+    "walking-native.log": {
+      "sha256": "4b3d15df4df6b84be7e8b5aed65127cf52cb5fd33072d220d3ddfc83e0e217c9",
+      "bytes": 62831
+    }
+  }
+}

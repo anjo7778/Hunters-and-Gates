@@ -1,0 +1,22 @@
+{
+  "base_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+      "sha256": "3a23084dfc2d86627fd3760e334473ab10b60cd010028f05a8e8573e11b5ff00",
+      "bytes": 74464,
+      "review_copy": "/workspace/scratch/72d8675a9424/phase7-npc-spawn-proof/ticket-repair-review/NativeSocietyGodAcquisitionGameTests.java"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+      "sha256": "53c07bb3a02628af490b7611f9204f716ce8eca665c6b1ff8ce8650a235a7b89",
+      "bytes": 78829,
+      "review_copy": "/workspace/scratch/72d8675a9424/phase7-npc-spawn-proof/ticket-repair-review/NativeSocietyNpcAegisAcquisitionGameTests.java"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests.java": {
+      "sha256": "60f6a7753cd2f4f41237f4e57ffebc7fb36d0d640b560a49c3680590c0f0e92b",
+      "bytes": 12159,
+      "review_copy": "/workspace/scratch/72d8675a9424/phase7-npc-spawn-proof/ticket-repair-review/NativeSocietyAcquisitionTicketGameTests.java"
+    }
+  },
+  "status": "source_frozen_for_review_not_compiled",
+  "strict_assertion_sha256": "d069ef6f26d44786fe099590160a1d803d407e193340b610d45d4dc299e92cd1"
+}

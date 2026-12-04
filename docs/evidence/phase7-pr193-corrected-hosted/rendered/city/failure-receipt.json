@@ -1,0 +1,92 @@
+{
+  "recorded_utc": "2026-12-03T20:11:55.868695+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 193,
+  "run_id": 47190209551,
+  "job_id": 144553304320,
+  "job_name": "city-smoke / rendered-cities",
+  "job_conclusion": "failure",
+  "actual_ci_merge": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "artifact_id": 15768881492,
+  "artifact_sha256": "8496ffac24f4dd97bd82526e9574970846bc0281c4f98650c8837e5138c4a160",
+  "artifact_bytes": 25706,
+  "failed_step": {
+    "number": 7,
+    "name": "Verify optional city runtime and existing-world isolation",
+    "command": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runGameTestServer"
+  },
+  "native_xml": {
+    "testcases": 714,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 713,
+    "failed_cases": [
+      {
+        "case": {
+          "classname": "huntersgates:empty",
+          "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+          "time": "2.118"
+        },
+        "tag": "failure",
+        "attributes": {
+          "message": "(-6442791, -60, 6442361) net.minecraft.gametest.framework.GameTestAssertException: Native timber did not complete; elapsed=866 original=(-4075.7184834997047, 100.0, -4064.4683435012553) nativeTicks=867 active=false remaining=1 stopped=tick=21 eligible=true hand=0 minecraft:air view=null navDone=true target=null ai=true ground=true idle=true independent=false damage=null now=tick=867 eligible=true hand=0 minecraft:air view=null navDone=true target=null ai=true ground=true idle=true independent=false damage=null"
+        },
+        "text": null
+      }
+    ],
+    "post_control_case": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "postharvestcallbacksetupkeepsbusynavigationdenialandisolatesnativecontrols",
+        "time": "3.182"
+      }
+    ]
+  },
+  "rendered_city_execution": "skipped after native regression failure",
+  "ci_strict_city_verification": "skipped",
+  "original_result_json_present": false,
+  "original_png_count": 0,
+  "independent_strict_validator": {
+    "name": "verify_city_smoke.verify",
+    "source_sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+    "expected_source": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+    "accepted": false,
+    "error": {
+      "type": "ValueError",
+      "message": "Missing regular evidence file: result.json",
+      "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 43, in <module>\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/frozen-verifier-source/tools/verify_city_smoke.py\", line 376, in verify\n    result = mapping(json.loads(_read_file(evidence / \"result.json\", 2, 16_000_000),\n                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/frozen-verifier-source/tools/verify_city_smoke.py\", line 116, in _read_file\n    require(not path.is_symlink() and path.is_file(), \"Missing regular evidence file: \" + path.name)\n  File \"/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/rendered/frozen-verifier-source/tools/verify_city_smoke.py\", line 89, in require\n    raise ValueError(message)\nValueError: Missing regular evidence file: result.json\n"
+    },
+    "log_sha256": "59dd3ef1d6901634935c11e07dd38375ae7f5473912a1ca19ac431a5e3981edd"
+  },
+  "job_log_sha256": "4f5dd31da724e412f6694b91f6f00a1e5caf92d0201cab7021a0a232de5b5982",
+  "original_member_count": 2,
+  "original_bytes_unchanged_during_review": true,
+  "retained_originals": [
+    {
+      "original": "native-city-tests.xml",
+      "original_bytes": 82676,
+      "original_sha256": "181e08071c2f060ee89ae5f50eae18de9f0df272bbd1a6dabd1dc55766e5bdc5",
+      "retained": "native-city-tests.xml.gz",
+      "retained_bytes": 16802,
+      "retained_sha256": "9a9b10114291a5d76c744007ba2d11b5fcf0b6e45e076057e2b03c318242ea6a",
+      "lossless": true
+    },
+    {
+      "original": "terrain-calibration.json",
+      "original_bytes": 133148,
+      "original_sha256": "d34c60fce0147e9de06183d9a0e16bb568f13821a312592b7e8d68248d48642e",
+      "retained": "terrain-calibration.json.gz",
+      "retained_bytes": 7353,
+      "retained_sha256": "d4852c4397d036489781a2be033075cfe2efe756be21030b25c6bfff2ab26da4",
+      "lossless": true
+    }
+  ],
+  "source_comparison": "source-comparison.json",
+  "timeline": "original-timber-timeline.json",
+  "interpretation": "Two outputs were observed before the original fixture deadline, with one log remaining. FirstStop21 is an earlier latched transition, not the established final-stall onset. Production/test source is unchanged from prior c42. Cause remains unestablished.",
+  "human_visual_acceptance": "not_claimed; no images produced",
+  "full_phase7_matrix_acceptance": false,
+  "source_edits_retries_or_native_launches_performed": false
+}

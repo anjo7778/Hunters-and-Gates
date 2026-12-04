@@ -1,0 +1,22 @@
+{
+  "source_commit": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+  "source_tree": "8e9f47892725e94642ad793888520031993d95a1",
+  "checkout": "/workspace/scratch/72d8675a9424/phase7-road-replay",
+  "gradle_home": "/workspace/scratch/72d8675a9424/phase7-road-gradle",
+  "assets_shared_verified": "/workspace/scratch/72d8675a9424/phase7-gradle/caches/neoformruntime/assets",
+  "upstream_commit": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+  "run_scope": "original complete rendered modern journey, seed 24; diagnostic local replay",
+  "source_edits": false,
+  "fixture_minutes": 120,
+  "process_minutes": 123,
+  "ci_reference_minutes": 135,
+  "client_heap_mib": 8192,
+  "max_workers": 2,
+  "prepared_utc": "2026-12-04T20:22:04Z",
+  "attempt": 2,
+  "native_concurrency": "root native controls completed normally before launch",
+  "process_exit": 130,
+  "process_finished_utc": "2026-12-04T20:22:19Z",
+  "status": "cancelled_during_startup",
+  "reason": "Parent requested client slot hold before new native replay completed"
+}

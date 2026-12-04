@@ -1,0 +1,31 @@
+{
+  "original_member": "prepared-source.json",
+  "original_manifest_sha256": "345c19c0440581eaa29e1f9f0f7fadcc2f0e56d70164bd8e1a11457159029550",
+  "source": "333af9fc5f147b9323441d98324437d46d007d69",
+  "source_mode": "exact_committed",
+  "manifest_counts": {
+    "sha256": "345c19c0440581eaa29e1f9f0f7fadcc2f0e56d70164bd8e1a11457159029550",
+    "source_files": 2995,
+    "compiled_files": 4874,
+    "native_jars": 15
+  },
+  "runtime_profile": "pack-cities-transport-society-no-tacz",
+  "selected_source_hashes": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java": "c5534994a80e27c5b06aef68bd251dd299959029a840d16dd285c6597c6d3c4d",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.java": "e49ab3882735596994b66755fa47451e5423af75d601104db7c591dd2ba63f57",
+    "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopFuelTransfer.java": "d5e607d19087ba9472c36fe7349974ba0eaf8e4e1a354e66bac6bd9fb02e9f0a",
+    "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopScheduler.java": "a0f55c70a7ceee4ba9f688140e03c13478f90da7f9b1931a06ddcd1a8719c051"
+  },
+  "selected_compiled_hashes": {
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyCommerceGameTests$Fixture.class": "fa266cb7a636e9e2f051a4dd3940f22aef77bad3d62f2012754e307303160808",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyCommerceGameTests.class": "3761962d17cd8a1862051840403e02897441820dc1c5aeb9d82d9e6f8e076a37",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests$1.class": "389fa55164beeb693bf3a4485a4b63c1dc2e36fc6653893dd30d33edbbe5e4c2",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests$Fixture.class": "df5685f1e3958d57eaaa60576e9053add2364251ac021675d4cb75b5a6d0ba07",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyWorkshopSchedulerGameTests.class": "269325e4d5905c941cdd5188f49c7010145a415b585e879b1a7539d51d5e7e96",
+    "addon/build/classes/java/main/com/huntersandgates/society/commerce/WorkshopFuelTransfer.class": "568c6b31faaf9a6d27a3a92742d4e9ea5134787e64c027ffa3085da06cf02d69",
+    "addon/build/classes/java/main/com/huntersandgates/society/commerce/WorkshopScheduler$1.class": "35d17a717b020315e78a6a2ae11b3c845c9ddac00c4a4134465b71400d37ea50",
+    "addon/build/classes/java/main/com/huntersandgates/society/commerce/WorkshopScheduler$Queue.class": "c17ae5ca103b69e50b71a230f1cdd225e5a701086606d8ba3ba16f7a11042dae",
+    "addon/build/classes/java/main/com/huntersandgates/society/commerce/WorkshopScheduler.class": "2ce52dacb9b206318bd0982304316cee9b1a63d682eddb21220ba003d385b96b"
+  },
+  "complete_original_manifest_retained_in_verified_zip": true
+}

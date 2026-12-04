@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "local_compilation_and_pure_controls_passed_rendered_pending",
+  "source_sha256": "1f72d02f900e70b58451f1c0f9bd686800c983b3249901f890e5c21cb0f7f88d",
+  "unchanged_members": [
+    {
+      "member": "private boolean explore(ServerPlayer p)",
+      "bytes": 2624,
+      "sha256": "2c162f8f2bfcc84fba00ac7cc67d98ef1ff85dbb73b6dff2eba60aaf8aefd8bd",
+      "byte_identical_to_333af9f": true
+    },
+    {
+      "member": "private void releaseEndpoint()",
+      "bytes": 384,
+      "sha256": "9ba97581a3189432a3383679c431950b3f4e8df3c118d60e9a62aa6aade14519",
+      "byte_identical_to_333af9f": true
+    },
+    {
+      "member": "private final class FerryPlatformApproach",
+      "bytes": 5412,
+      "sha256": "001e2b51bebed128f50e80cefa25eccf2d8d7dd5eee997b3c731e58086d872e0",
+      "byte_identical_to_333af9f": true
+    },
+    {
+      "member": "private static PlatformReadiness ferryPlatformReadiness",
+      "bytes": 2517,
+      "sha256": "3525ccb53b3995aa60a7fb625ba1a5e21336d1d2d5cf5b32a5fc99948af9b93e",
+      "byte_identical_to_333af9f": true
+    },
+    {
+      "member": "private void appendLeg(Ride ride,int index)",
+      "bytes": 5034,
+      "sha256": "9257788bb17746a9e72a591cbb85c60be5ba1facc3304802baa25f319cada517",
+      "byte_identical_to_333af9f": true
+    },
+    {
+      "member": "private boolean walkIntoVehicle(Ride ride,Leg leg)",
+      "bytes": 14467,
+      "sha256": "5efacd1f9f3deb28f2b93caef0c414e4c3a6c98d344c75d5eeed0d654b9a05fd",
+      "byte_identical_to_333af9f": true
+    },
+    {
+      "member": "private boolean guideSupportedDoor(Ride ride,Leg leg,Vec3 target)",
+      "bytes": 1908,
+      "sha256": "721b609b631b493f0f42810fac890f40e7949220208ddbe6db8ef1520b48f1f3",
+      "byte_identical_to_333af9f": true
+    },
+    {
+      "member": "private boolean nativeWait(Ride ride,Leg leg)",
+      "bytes": 5657,
+      "sha256": "9a8dc271072fffb96a23d0d5166b28abd4b7302ebe8730ddeda4dcd7f0e2d1eb",
+      "byte_identical_to_333af9f": true
+    }
+  ],
+  "unchanged_limits": {
+    "step_millis": 240000,
+    "fixture_total_millis": 2700000,
+    "process_minutes": 35,
+    "global_endpoint_requests": 1024
+  },
+  "new_scheduler_limit": 2,
+  "expected_seed70_exact_request_union": 24,
+  "native_rendered_replay": "not_run",
+  "verification_receipt": "compile-and-controls-result.json"
+}

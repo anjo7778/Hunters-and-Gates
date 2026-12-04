@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source_commit": "778e430daf3029be5524b34523d84ed6aade6d93",
+  "tree": "8858f08c8e4225eae02124e02a15ef1e19e040a7",
+  "scope": "Local combined build/unit and ordinary optional-Society-absent native run. Complete canonical ordinary/city/modern/rendered acceptance remains required on the final combined revision.",
+  "build": {
+    "task": "build",
+    "fullPackRuntime": true,
+    "cityRuntime": false,
+    "transportRuntime": false,
+    "withoutSociety": false,
+    "exit_code": 0,
+    "duration_seconds": 36,
+    "unit_classes": 132,
+    "tests": 648,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "client_test_compiled": true,
+    "ordinary_game_test_runtime_isolation": true
+  },
+  "absence": {
+    "task": "runGameTestServer",
+    "fullPackRuntime": true,
+    "withoutSociety": true,
+    "cityRuntime": false,
+    "transportRuntime": false,
+    "fresh_world": true,
+    "exit_code": 0,
+    "duration_seconds": 64,
+    "tests": 398,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xml_sha256": "7cad37f2520983d84fdca6ad19a08863ca8afa035ae5f4815d9c9420bf9dc140"
+  },
+  "source_sha256": {
+    "addon/src/main/java/com/huntersandgates/citylife/ForgePresentation.java": "189ed59b89973f554ec2b57251f9f21a43d275822cdaa1a6f50718119e3fb8d6",
+    "addon/src/main/java/com/huntersandgates/society/mixin/ForgeMovementGoalMixin.java": "7aedeefac14a2f72e9ab4982798d6a94995c096f031ff53fced807ad366d49e3",
+    "addon/src/main/resources/huntersgates.society.mixins.json": "f79cb0af0ab9132cb4d5c273dc70deefa2a924bc7d524968ce1d0b26f68598dd",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "95466a616771af3c23cf7c7ef4205eeb69b1f1835c88f7931d8bc0b6625e0d8f",
+    "addon/src/testSupport/java/com/huntersandgates/test/NativePlatformWait.java": "1835d3f6b8b5d02f02049ebb939c6cc950554deb3d1b1e542f114a8b2946dcbc"
+  },
+  "files": {
+    "combined-units-778e430da.zip": {
+      "bytes": 84676,
+      "sha256": "6e485f324c639d2f4ee01bbb8d5645fdeb70dd72bea82bd372ee41aa8e3f7de1"
+    },
+    "combined-absence-778e430da.log.gz": {
+      "bytes": 14053,
+      "sha256": "917f190920d77bf5681e332dc91ea710a44f3f392b431ae02c5af8fd14cbcfab"
+    },
+    "combined-absence-778e430da.xml": {
+      "bytes": 43766,
+      "sha256": "7cad37f2520983d84fdca6ad19a08863ca8afa035ae5f4815d9c9420bf9dc140"
+    },
+    "combined-build-778e430da.log.gz": {
+      "bytes": 953,
+      "sha256": "f9e6f100b7f58bb20acee35c75ca9711e72e47307836fdd80545309e58482282"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+MemTotal:       10230252 kB
+MemFree:         2901308 kB
+MemAvailable:    3757308 kB
+Buffers:          119340 kB
+Cached:          2281616 kB
+SwapCached:            0 kB
+Active:          1860236 kB
+Inactive:        4723972 kB
+Active(anon):    1462504 kB
+Inactive(anon):  4216184 kB
+Active(file):     397732 kB
+Inactive(file):   507788 kB
+Unevictable:       29944 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:             73840 kB
+Writeback:             0 kB
+AnonPages:       4213860 kB
+Mapped:            99760 kB
+Shmem:           1465556 kB
+KReclaimable:     264272 kB
+Slab:             354560 kB
+SReclaimable:     264272 kB
+SUnreclaim:        90288 kB
+KernelStack:        8912 kB
+PageTables:        17172 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     5115124 kB
+Committed_AS:    6892300 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:       10244 kB
+VmallocChunk:          0 kB
+Percpu:             4656 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:      8192 kB
+FilePmdMapped:         0 kB
+Balloon:               0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      368640 kB
+DirectMap2M:    10237952 kB
+DirectMap1G:    16777216 kB
+
+/proc/self/cgroup:
+0::/
+
+/sys/fs/cgroup memory.events: no accessible files
+/proc/pressure/memory: absent
+dmesg: read kernel buffer failed: Operation not permitted
+journalctl -k: no journal files found

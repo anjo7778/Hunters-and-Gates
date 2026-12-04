@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T22:34:51.025558+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47214845260,
+  "job_id": 144641532203,
+  "source_commit": "63ac5f0aec3bae3c3a68d2e2bada22cc23fcecfe",
+  "source_tree": "f5cb2f7e4ce2793ec8cc6390a871ed488cc01549",
+  "frozen_local_source": "17014508a8f37a3d34dca543c76fb14e58794f6a",
+  "source_inputs_verified": 19,
+  "only_reviewed_two_production_inputs_changed": true,
+  "test_workflow_runtime_and_bounds_unchanged": true,
+  "artifact": {
+    "id": 15780170274,
+    "bytes": 42682,
+    "sha256": "e043e404cac03551a1d454839d51437c3add6301448edfc0db2c323f6387489b",
+    "crc_valid": true,
+    "members_verified": 17
+  },
+  "original_logs_verified": [
+    {
+      "archive": "native-stdout.log.gz",
+      "bytes": 82812,
+      "sha256": "3a62b0e66b8402bde4813c2a082db4db286858e7a22eca0e508d9cd561451e95"
+    },
+    {
+      "archive": "native-latest.log.gz",
+      "bytes": 71403,
+      "sha256": "d40eb6adc3db52141365151edf67a51c360152d8d70d080bd647cee63beabc0c"
+    },
+    {
+      "archive": "dependencies-stdout.log.gz",
+      "bytes": 1581,
+      "sha256": "5f382b41da54fb7ba34c0a7618a8e7f7b1e58e4952b8115359f19c92b9d68ff7"
+    }
+  ],
+  "complete_job_log": {
+    "schema": 1,
+    "recorded_utc": "2026-12-03T22:32:33.639224+00:00",
+    "run_id": 47214845260,
+    "job_id": 144641532203,
+    "source": "Exact decoded UTF-8 content returned by GitHub fetch_workflow_job_logs; no line filtering or normalization.",
+    "original_decoded_bytes": 160262,
+    "original_decoded_sha256": "91e17df624f1633b79cec23f7d5fc139d1f8d4212c7399aa44e7964cec3a23d8",
+    "gzip_bytes": 31214,
+    "gzip_sha256": "a8511cf33e792f3254b2aba239a51c917dbba95c982b431a15d9221ccbd9af0b",
+    "gzip_mtime": 0,
+    "complete_log": true,
+    "source_commit": "63ac5f0aec3bae3c3a68d2e2bada22cc23fcecfe"
+  },
+  "xml": {
+    "bytes": 413,
+    "sha256": "3c9fcded4957866615c87469acf2d259e3c19c4ec77caf3aef898de2797b2de8",
+    "cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_identities": 0,
+    "identity_sha256": "bdc1f702fa3229edd83c661d66dba8c9dd177be18ac76d83a1e2432bdb8a2011",
+    "identities_and_issues": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "generatedprovisionednativeflightsreachcharterstockinbothdirections",
+        "issues": []
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "savedexclusiveflightrejectsforeignpaidpassengersandwrongaircraft",
+        "issues": []
+      }
+    ]
+  },
+  "runtime": {
+    "actual_mods": [
+      {
+        "id": "automobility",
+        "version": "0.5.0.b",
+        "display": "Automobility"
+      },
+      {
+        "id": "curios",
+        "version": "9.5.1+1.21.1",
+        "display": "Curios API"
+      },
+      {
+        "id": "epicfight",
+        "version": "21.17.3.1",
+        "display": "Epic Fight"
+      },
+      {
+        "id": "epicparcool",
+        "version": "21.0.0",
+        "display": "Epic Parcool"
+      },
+      {
+        "id": "geckolib",
+        "version": "4.9.5",
+        "display": "GeckoLib 4"
+      },
+      {
+        "id": "huntersgates",
+        "version": "0.6.0-alpha.1",
+        "display": "Hunters and Gates"
+      },
+      {
+        "id": "huntersgates_test",
+        "version": "0.6.0-alpha.1",
+        "display": "Hunters and Gates Game Tests"
+      },
+      {
+        "id": "lostcities",
+        "version": "1.21-8.4.8",
+        "display": "LostCities"
+      },
+      {
+        "id": "minecraft",
+        "version": "1.21.1",
+        "display": "Minecraft"
+      },
+      {
+        "id": "mtr",
+        "version": "4.1.0-beta.2",
+        "display": "Minecraft Transit Railway"
+      },
+      {
+        "id": "neoforge",
+        "version": "21.1.259",
+        "display": "NeoForge"
+      },
+      {
+        "id": "parcool",
+        "version": "3.4.3.3",
+        "display": "ParCool!"
+      },
+      {
+        "id": "playeranimator",
+        "version": "2.0.4+1.21.1",
+        "display": "Player Animator"
+      },
+      {
+        "id": "simpleplanes",
+        "version": "5.3.9",
+        "display": "Simple Planes"
+      },
+      {
+        "id": "sls",
+        "version": "1.2.0",
+        "display": "Solo Leveling System [ADDON]"
+      },
+      {
+        "id": "hunter_society",
+        "version": "0.17.0.14",
+        "display": "Solo Leveling: Hunter Society"
+      },
+      {
+        "id": "slrdungeons",
+        "version": "0.34.1-beta",
+        "display": "SoloCraft: Dungeon Expansion"
+      },
+      {
+        "id": "slrforge",
+        "version": "1.0.0",
+        "display": "SoloCraft: Forgeworks"
+      },
+      {
+        "id": "sololeveling",
+        "version": "1.3.3",
+        "display": "SoloCraft: Reawakening"
+      },
+      {
+        "id": "wom",
+        "version": "2.0.178",
+        "display": "Weapons of miracle"
+      }
+    ],
+    "actual_mods_equal_required_modern_profile": true,
+    "classpath_entries": 114,
+    "exact_full_pack_city_transport_command": true,
+    "official_vm_program_argfiles_verified": true,
+    "timber_property_enabled": false,
+    "resource_overrides_present": false,
+    "per_test_timeouts": [
+      2000,
+      100
+    ]
+  },
+  "outcome": {
+    "hosted_job": "success",
+    "native_process_exit": 0,
+    "hosted_evidence_integrity_errors": [],
+    "all_diagnostic_cases_passed": true,
+    "both_generated_directions_reach_stock_wait": true,
+    "all_14_negative_controls_match_before": true,
+    "original_exclusive_flight_control": "passed"
+  },
+  "observations": {
+    "offer_calls": 16,
+    "negative_control_calls": 14,
+    "generated_direction_calls": 2,
+    "all_recorded_snapshots_unchanged": true,
+    "world_tick": 51,
+    "native_millis": 1796336094235,
+    "generated_direction_results": [
+      {
+        "native_log_line": 402,
+        "control": "generated_mtr/native_charter_catalog_regression/0",
+        "origin": "f/0/1/airport/91",
+        "destination": "f/1/0/airport/92",
+        "offer": "Offer[available=false, message=Wait for an empty aircraft at this airport with open doors for the selected destination., fare=0, aircraft=0, route=]",
+        "native_millis": 1796336094235,
+        "world_tick": 51,
+        "unchanged": true
+      },
+      {
+        "native_log_line": 403,
+        "control": "generated_mtr/native_charter_catalog_regression/1",
+        "origin": "f/1/0/airport/92",
+        "destination": "f/0/1/airport/91",
+        "offer": "Offer[available=false, message=Wait for an empty aircraft at this airport with open doors for the selected destination., fare=0, aircraft=0, route=]",
+        "native_millis": 1796336094235,
+        "world_tick": 51,
+        "unchanged": true
+      }
+    ]
+  },
+  "interpretation": "The unchanged frozen test passes after actual native readiness and all physical endpoint, production-route and fleet prerequisites. Both generated PROVISIONED directions reach the precise empty-aircraft stock wait; all14 negative-control results remain equal to before and every offer snapshot is unchanged. The original saved-exclusive-flight isolation control also passes.",
+  "limits": [
+    "Diagnostic-only 2-of-773 selection; not full Phase7 acceptance.",
+    "The original required CI failures remain failures.",
+    "This proves the catalog/stock-stage admission correction, not paid charter boarding, flight or reopen.",
+    "The passing sequence includes assertRetired immediately after cleanup and again two ordinary game ticks later. These assertions cover exact prior owners, native depot/siding/route removal, modified blocks and owned chunk tickets; no unbounded future cleanup claim is made.",
+    "Only the reviewed production identity extraction and offer-filter reference changed. This bounded pass does not supply a missing charter purchase, paid flight or same-world reopen receipt for the failed required journey."
+  ],
+  "full_phase7_acceptance": false,
+  "source_mutation": false,
+  "native_test_rerun": false,
+  "verification_script_sha256": "450edadace2aa5fe08d83d831406a13ce227f7fb90ad3e3a75517562eba8fb8e"
+}

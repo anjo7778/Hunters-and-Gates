@@ -1,0 +1,67 @@
+{
+  "run_id": 47190209551,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "client": {
+    "job_id": 144553304184,
+    "hosted_conclusion": "success",
+    "strict_validators_passed": [
+      "verify_client_smoke",
+      "verify_phase2_appearance"
+    ],
+    "checks": 3495,
+    "screenshots": 404,
+    "required_screenshots": 384,
+    "world_frames": 10700,
+    "fresh_agent_reviewed_originals": 40,
+    "reviewed_visual_scope_passed": true,
+    "human_visual_acceptance": "not_claimed"
+  },
+  "city": {
+    "job_id": 144553304320,
+    "hosted_conclusion": "failure",
+    "native_tests": 714,
+    "passed": 713,
+    "failed": 1,
+    "failed_native_test": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+    "rendered_steps": "skipped",
+    "rendered_images": 0,
+    "save_rejoin_acceptance": false,
+    "failure_receipt": "../city/failure-receipt.json"
+  },
+  "full_phase7_matrix_acceptance": false,
+  "references": {
+    "validation-receipt.json": {
+      "bytes": 2239,
+      "sha256": "019c13ee14c9a47db10c27ba72c8e4c6367d009d9003bf0c6b109473b0a2bc2e"
+    },
+    "visual-review.json": {
+      "bytes": 29527,
+      "sha256": "c5d03d52af723680710df2947e2e093e05ac6205de63657611771629c34b30c9"
+    },
+    "result-original.json.gz": {
+      "bytes": 102006,
+      "sha256": "05ea0ed46f2461757a7a3d798ea15c37a7f14b754743539b71c40522c576d8f7"
+    },
+    "job-original.log.gz": {
+      "bytes": 135731,
+      "sha256": "db89913cab3016ea9a39b0f9ca071949a7ab498071e77d40b9ba4b8a6baba754"
+    },
+    "original-members.json": {
+      "bytes": 93985,
+      "sha256": "a7c32f1ba681dc9e5aa33e774d1faf6263a31e98b61ff3c370a15ad265ec3157"
+    },
+    "artifact.json": {
+      "bytes": 823,
+      "sha256": "ee7febde74e7d8feda9f8a32eb70ea768090e9b5eb14057ff1442f7b9d9f308e"
+    },
+    "download-receipt.json": {
+      "bytes": 571,
+      "sha256": "96d354018a569055783b43583210bf0bced5613f146840735513ed53b64f7bf6"
+    },
+    "job-final.json": {
+      "bytes": 2553,
+      "sha256": "35e7afe7deda6f12571a6597ac7e7a41a3f9ca40406c223e7dcd05011d271e46"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "recorded_utc": "2026-12-03 15:42:35 UTC",
+  "read_only": true,
+  "canonical_status": "9/11 per retained completed run; canonical head remains unchanged",
+  "prs": [
+    {
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/pull/182",
+      "number": 182,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "checkpoint/phase7-completion-20261203",
+      "head_sha": "c06c855fe504dd147797d0734e96931e8edc6443",
+      "base": "checkpoint/phase7-phase6-reconciled-20261203",
+      "base_sha": "d710d60aee357b17151ca4156675044e19e5b91a",
+      "merge_commit_sha": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+      "updated_at": "2026-12-03T14:07:01Z"
+    },
+    {
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/pull/189",
+      "number": 189,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "diagnostic/phase7-road-tick-observation-20261203",
+      "head_sha": "6b5745366d889acde621fe042265ec2802fbad38",
+      "base": "checkpoint/phase7-road-tick-observation-base-20261203",
+      "base_sha": "c06c855fe504dd147797d0734e96931e8edc6443",
+      "merge_commit_sha": "b0ada4506523ddc34c010594822a7609f20cd4ff",
+      "updated_at": "2026-12-03T14:07:00Z"
+    }
+  ]
+}

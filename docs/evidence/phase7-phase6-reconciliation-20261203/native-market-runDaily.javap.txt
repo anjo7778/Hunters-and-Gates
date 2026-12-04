@@ -1,0 +1,122 @@
+  public static void runDaily(net.minecraft.server.MinecraftServer, long);
+    Code:
+       0: aload_0
+       1: ifnonnull     5
+       4: return
+       5: aload_0
+       6: invokevirtual #7                  // Method net/minecraft/server/MinecraftServer.overworld:()Lnet/minecraft/server/level/ServerLevel;
+       9: invokestatic  #13                 // Method com/nexshey/huntersociety/data/HunterSocietySavedData.get:(Lnet/minecraft/server/level/ServerLevel;)Lcom/nexshey/huntersociety/data/HunterSocietySavedData;
+      12: astore_3
+      13: aload_0
+      14: invokevirtual #7                  // Method net/minecraft/server/MinecraftServer.overworld:()Lnet/minecraft/server/level/ServerLevel;
+      17: invokestatic  #19                 // Method net/solocraft/guild/GuildSavedData.get:(Lnet/minecraft/server/level/ServerLevel;)Lnet/solocraft/guild/GuildSavedData;
+      20: astore        4
+      22: aload_3
+      23: invokevirtual #24                 // Method com/nexshey/huntersociety/data/HunterSocietySavedData.hunterMarketState:()Lcom/nexshey/huntersociety/data/HunterMarketWorldState;
+      26: astore        5
+      28: aload         5
+      30: aload_0
+      31: invokevirtual #7                  // Method net/minecraft/server/MinecraftServer.overworld:()Lnet/minecraft/server/level/ServerLevel;
+      34: invokevirtual #28                 // Method net/minecraft/server/level/ServerLevel.getSeed:()J
+      37: lload_1
+      38: invokestatic  #34                 // Method ensureOfficialMarket:(Lcom/nexshey/huntersociety/data/HunterMarketWorldState;JJ)V
+      41: aload_3
+      42: invokevirtual #40                 // Method com/nexshey/huntersociety/data/HunterSocietySavedData.allHunterProfiles:()Ljava/util/Collection;
+      45: invokeinterface #44,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      50: astore        6
+      52: aload         6
+      54: invokeinterface #50,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      59: ifeq          196
+      62: aload         6
+      64: invokeinterface #56,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      69: checkcast     #60                 // class com/nexshey/huntersociety/data/SocietyHunterProfile
+      72: astore        7
+      74: aload         7
+      76: ifnull        52
+      79: aload         7
+      81: getfield      #62                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.status:Lcom/nexshey/huntersociety/data/HunterLifeStatus;
+      84: getstatic     #66                 // Field com/nexshey/huntersociety/data/HunterLifeStatus.DEAD:Lcom/nexshey/huntersociety/data/HunterLifeStatus;
+      87: if_acmpne     93
+      90: goto          52
+      93: aload         7
+      95: getfield      #71                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.marketGold:J
+      98: lconst_0
+      99: lcmp
+     100: ifgt          135
+     103: aload         7
+     105: ldc2_w        #75                 // long 300l
+     108: aload         7
+     110: getfield      #77                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.dailySalary:J
+     113: ldc2_w        #80                 // long 6l
+     116: lmul
+     117: aload         7
+     119: getfield      #82                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.marketValue:J
+     122: ldc2_w        #85                 // long 8l
+     125: ldiv
+     126: invokestatic  #87                 // Method java/lang/Math.max:(JJ)J
+     129: invokestatic  #87                 // Method java/lang/Math.max:(JJ)J
+     132: putfield      #71                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.marketGold:J
+     135: ldc2_w        #93                 // long 20l
+     138: aload         7
+     140: getfield      #77                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.dailySalary:J
+     143: invokestatic  #87                 // Method java/lang/Math.max:(JJ)J
+     146: lstore        8
+     148: ldc2_w        #95                 // long 2000l
+     151: aload         7
+     153: getfield      #82                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.marketValue:J
+     156: ldc2_w        #97                 // long 2l
+     159: lmul
+     160: aload         7
+     162: getfield      #77                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.dailySalary:J
+     165: ldc2_w        #99                 // long 30l
+     168: lmul
+     169: ladd
+     170: invokestatic  #87                 // Method java/lang/Math.max:(JJ)J
+     173: lstore        10
+     175: aload         7
+     177: lload         10
+     179: aload         7
+     181: getfield      #71                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.marketGold:J
+     184: lload         8
+     186: ladd
+     187: invokestatic  #101                // Method java/lang/Math.min:(JJ)J
+     190: putfield      #71                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.marketGold:J
+     193: goto          52
+     196: aload         5
+     198: lload_1
+     199: invokestatic  #104                // Method expireNpcListings:(Lcom/nexshey/huntersociety/data/HunterMarketWorldState;J)V
+     202: aload         5
+     204: lload_1
+     205: aload_0
+     206: invokevirtual #7                  // Method net/minecraft/server/MinecraftServer.overworld:()Lnet/minecraft/server/level/ServerLevel;
+     209: invokevirtual #28                 // Method net/minecraft/server/level/ServerLevel.getSeed:()J
+     212: invokestatic  #108                // Method processRestocksAndDemand:(Lcom/nexshey/huntersociety/data/HunterMarketWorldState;JJ)V
+     215: aload_0
+     216: aload         4
+     218: aload_3
+     219: aload         5
+     221: lload_1
+     222: invokestatic  #111                // Method simulateNpcPurchases:(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/guild/GuildSavedData;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lcom/nexshey/huntersociety/data/HunterMarketWorldState;J)V
+     225: aload_0
+     226: aload         4
+     228: aload_3
+     229: aload         5
+     231: lload_1
+     232: invokestatic  #115                // Method simulateGuildSurplusListings:(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/guild/GuildSavedData;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lcom/nexshey/huntersociety/data/HunterMarketWorldState;J)V
+     235: aload_0
+     236: aload         4
+     238: aload_3
+     239: aload         5
+     241: lload_1
+     242: invokestatic  #118                // Method simulateNpcSecondHandPurchases:(Lnet/minecraft/server/MinecraftServer;Lnet/solocraft/guild/GuildSavedData;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lcom/nexshey/huntersociety/data/HunterMarketWorldState;J)V
+     245: aload_3
+     246: aload         4
+     248: lload_1
+     249: invokestatic  #121                // Method refreshPlayerListingOffers:(Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lnet/solocraft/guild/GuildSavedData;J)V
+     252: aload         5
+     254: lload_1
+     255: invokestatic  #125                // Method closeMarketDay:(Lcom/nexshey/huntersociety/data/HunterMarketWorldState;J)V
+     258: aload_3
+     259: invokevirtual #128                // Method com/nexshey/huntersociety/data/HunterSocietySavedData.setDirty:()V
+     262: return
+

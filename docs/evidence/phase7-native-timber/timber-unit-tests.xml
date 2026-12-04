@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.society.commerce.TimberStateTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-03T07:49:57.157Z" hostname="e432000c7302" time="0.723">
+  <properties/>
+  <testcase name="activePermissionsCannotOverlapOrAssignWorkerTwice()" classname="com.huntersandgates.society.commerce.TimberStateTest" time="0.028"/>
+  <testcase name="originalRetirementAndOutputIdentitySurviveCommerceReload()" classname="com.huntersandgates.society.commerce.TimberStateTest" time="0.677"/>
+  <testcase name="malformedPermissionsAreRejectedByNativeCarrierBoundary()" classname="com.huntersandgates.society.commerce.TimberStateTest" time="0.016"/>
+  <system-out><![CDATA[WARN StatusConsoleListener Advanced terminal features are not available in this environment
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

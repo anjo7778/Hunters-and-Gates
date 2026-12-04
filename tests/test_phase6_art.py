@@ -53,7 +53,8 @@ class Phase6ArtTests(unittest.TestCase):
         self.assertEqual(len(generated)+len(tracked),1,"The language asset requires one unique provenance record")
         if tracked:
             record=tracked[0]
-            self.assertEqual(record["source"],"Hunters & Gates original smartphone resources")
+            self.assertEqual(record["source"],"Hunters & Gates original appearance localization")
+            self.assertIn("Hunters & Gates original smartphone resources"," ".join(record.get("modifications",[])))
             self.assertEqual(record["license"],"PROJECT-ORIGINAL")
             self.assertIs(record["license_verified"],True)
             self.assertEqual(record["author"],"Hunters & Gates project")
@@ -75,8 +76,9 @@ class Phase6ArtTests(unittest.TestCase):
             digest=hashlib.sha256(actual.read_bytes()).hexdigest()
             generated={"path":path,"sha256":digest,
                        "provenance":"First-party Phase 6 Minecraft model, blockstate or translation definition"}
-            shared={"path":path,"sha256":digest,"source":"Hunters & Gates original smartphone resources",
+            shared={"path":path,"sha256":digest,"source":"Hunters & Gates original appearance localization",
                     "license":"PROJECT-ORIGINAL","license_verified":True,"author":"Hunters & Gates project",
+                    "modifications":["Integrated original provenance: Hunters & Gates original appearance localization; Hunters & Gates original smartphone resources."],
                     "purpose":"Includes the Phase 6 equipment translations."}
             def verify(records, definitions):
                 (root/"asset-library/manifest.json").write_text(json.dumps({"assets":records}))
@@ -85,7 +87,8 @@ class Phase6ArtTests(unittest.TestCase):
             verify([shared], [])
             for records,definitions in (([],[]),([shared],[generated]),([shared,shared],[]),
                                         ([],[generated,generated]),([dict(shared,license_verified=False)],[]),
-                                        ([dict(shared,sha256="0"*64)],[]),([dict(shared,source="Other")],[])):
+                                        ([dict(shared,sha256="0"*64)],[]),([dict(shared,source="Other")],[]),
+                                        ([dict(shared,modifications=[])],[])):
                 with self.subTest(records=records,definitions=definitions),self.assertRaises(AssertionError):
                     verify(records,definitions)
             actual.write_text("{}")

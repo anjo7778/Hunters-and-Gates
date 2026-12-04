@@ -157,11 +157,31 @@ REQUIRED.add("gate_access_status")
 SANCTUARY_CAPTURES={"sanctuary_residence","sanctuary_gallery","sanctuary_target","sanctuary_sparring","sanctuary_rejoined",
                     "sanctuary_inside_rejoined","sanctuary_vault_deposit","sanctuary_vault_rejoined"}
 REQUIRED |= SANCTUARY_CAPTURES
-PHONE_PAGES={"phone_bank":"BANK","phone_payment_confirm":"CONFIRM","phone_payment_result":"PAYMENTS","phone_market":"MARKET"}
-REQUIRED |= PHONE_PAGES.keys()
-PHONE_CHECKS={"open actual smartphone through native held-item packet","authenticated smartphone screen opens",
+PHASE7_PHONE_PAGES={"phase7_phone_bank":"BANK","phase7_phone_payment_confirm":"CONFIRM","phase7_phone_payment_result":"PAYMENTS","phase7_phone_market":"MARKET",
+             "phase7_phone_market_search":"MARKET_SEARCH","phase7_phone_market_empty":"MARKET","phase7_phone_market_wide":"MARKET",
+             "phase7_phone_market_original":"MARKET","phase7_phone_market_expired":"MARKET","phase7_phone_market_rarity":"MARKET",
+             "phase7_phone_news":"NEWS","phase7_phone_inbox":"INBOX","phase7_phone_people":"CONTACTS","phase7_phone_ranks":"RANKINGS",
+             "phase7_phone_alerts":"ALERTS","phase7_phone_map":"MAP","phase7_phone_homes":"ESTATE","phase7_phone_identity":"IDENTITY",
+             "phase7_phone_safety":"SAFETY","phase7_phone_travel":"TRAVEL","phase7_phone_map_detail":"MAP_DETAIL",
+             "phase7_phone_messages":"MESSAGES","phase7_phone_preferences":"PREFERENCES"}
+REQUIRED |= PHASE7_PHONE_PAGES.keys()
+FORGE_FRAMES = ("phase7_forge_raised", "phase7_forge_impact", "phase7_forge_recovery")
+REQUIRED.update(FORGE_FRAMES)
+PHASE7_PHONE_CHECKS={"open actual smartphone through native held-item packet","authenticated smartphone screen opens",
               "phone deposit debits original native wallet","phone withdrawal restores exactly the original native wallet",
-              "restore held item and verify no money created"}
+              "restore held item and verify no money created",
+              "native market search screen opens","enter search and choose fixed-price category",
+              "filtered market contains no purchasable row","reset market search and category",
+              "market returns after resetting local filter","phone regional map opens",
+              "phone messages screen opens","phone preference screen opens",
+              "inspect phone at wide native GUI scale","restore ordinary phone GUI scale",
+              "banking invalidation disables stale auction action","fresh owned phone opens after banking",
+              "positive market search retains own auction action",
+              "verify original native rarity and enchantment preview",
+              "rarity and enchantment filter retains the original authorized row",
+              "market browsing preserves original escrow ownership and balance"}
+PHASE7_PHONE_CHECKS |= {"actual phone app "+page+" is non-pausing" for page in
+                 ("NEWS","INBOX","CONTACTS","RANKINGS","ALERTS","MAP","ESTATE","IDENTITY","SAFETY","TRAVEL")}
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
@@ -226,6 +246,67 @@ def collect(client=CLIENT, evidence=EVIDENCE):
         text = text.replace("\r\n", "\n").replace("\r", "\n")
         (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8", newline="\n")
 
+
+def formation_steps(ability):
+    return [step for step in ability['operators'] if step['type'] in {'beam','bone_field','formation'}
+            and step.get('node_count',0)>0 and step.get('behavior')!='armament']
+
+
+def verify_family_probes(catalog, result):
+    for ability in catalog['abilities']:
+        if any(step['type']=='extension' for step in ability['operators']):
+            checks=result.get('family_probe_checks',{}).get(ability['id'])
+            if (not isinstance(checks,list) or not 1<=len(checks)<=32
+                    or any(not isinstance(check,str) or not check.strip() or len(check)>256 for check in checks)):
+                raise ValueError('Family extension lacks bounded client-probe assertions: '+ability['id'])
+
+
+def verify_native_qualification_denials(catalog, result):
+    """Only exact unavailable native prerequisites may substitute a visible denial for a cast."""
+    denied=result.get('family_native_qualification_denied',{})
+    abilities={ability['id']:ability for ability in catalog['abilities']}
+    if not isinstance(denied,dict):raise ValueError('Invalid native qualification denial receipt.')
+    for key,receipt in denied.items():
+        if key not in NATIVE_ADMISSION_DENIALS or key not in abilities or abilities[key].get('family')!='sans' or not isinstance(receipt,dict):
+            raise ValueError('Unsupported native qualification denial: '+str(key))
+        name='probe_'+key+'_native_gate';reason=NATIVE_ADMISSION_DENIALS[key]
+        if (receipt.get('reason')!=reason or receipt.get('native_dispatch_recognized') is not True
+                or type(receipt.get('committed_casts')) is not int or receipt['committed_casts']!=0
+                or receipt.get('cooldown_started') is not False or receipt.get('native_qualification_available') is not False
+                or receipt.get('native_state_preserved') is not True or receipt.get('screen_capture')!=name):
+            raise ValueError('Native denial lacks an actual unchanged, rejected admission: '+key)
+        before=receipt.get('mana_before');after=receipt.get('mana_after')
+        if any(type(value) not in (int,float) or not math.isfinite(value) or value<=0 for value in (before,after)) or before!=after:
+            raise ValueError('Denied native admission changed mana: '+key)
+        capture=result.get('screenshots',{}).get(name,{});screen=capture.get('family_screen',{})
+        if (capture.get('source_ability')!=key or type(capture.get('render_frame')) is not int or capture['render_frame']<1
+                or screen.get('ability')!=key or screen.get('reason')!=reason
+                or screen.get('native_qualification_available') is not False
+                or type(screen.get('committed_casts')) is not int or screen['committed_casts']!=0
+                or type(screen.get('drawn_frames')) is not int or screen['drawn_frames']<2):
+            raise ValueError('Unavailable native gate lacks its actual rendered denial screen: '+key)
+        if key in result.get('family_native_casts',[]) or key in result.get('family_render_audit',{}):
+            raise ValueError('A denied native root cannot also claim successful gameplay or attack rendering: '+key)
+    return set(denied)
+
+
+NEW_TRANSCENDENT_FIXTURE_ROOTS = {'sans_causality_lock', 'sans_gaster_constellation'}
+
+
+def verify_qualification_fixtures(catalog, result):
+    """Render tests may load explicit earned-state fixtures, never claim a progression playthrough or native future entitlement."""
+    required = NEW_TRANSCENDENT_FIXTURE_ROOTS & {ability['id'] for ability in catalog['abilities']}
+    fixtures = result.get('family_qualification_fixtures', {})
+    if type(fixtures) is not dict or set(fixtures) != required:
+        raise ValueError('New Transcendent rendering requires the exact declared client-only earned-state fixtures.')
+    expected = {'setup': 'synthetic_earned_state', 'progression_playthrough': False,
+                'new_transcendent_qualified': True, 'master_certificates': 6,
+                'transcendence_trial_certified': True, 'true_authority_qualified': False,
+                'god_qualified': False, 'native_state_preserved': True}
+    for key, receipt in fixtures.items():
+        if type(receipt) is not dict or set(receipt) != set(expected) or any(
+                type(receipt[field]) is not type(value) or receipt[field] != value for field, value in expected.items()):
+            raise ValueError('Client newT setup must preserve native state and distinguish rendering from earning progression: ' + key)
 
 def verify_ranked_spawn_fit(proof, rank, level):
     """Verify adapter spawn geometry at saved markers without claiming natural waves."""
@@ -574,68 +655,6 @@ def verify_upper_generated_ores(result):
         raise ValueError("Upper generated ore execution step missing.")
 
 
-def formation_steps(ability):
-    return [step for step in ability['operators'] if step['type'] in {'beam','bone_field','formation'}
-            and step.get('node_count',0)>0 and step.get('behavior')!='armament']
-
-
-def verify_family_probes(catalog, result):
-    for ability in catalog['abilities']:
-        if any(step['type']=='extension' for step in ability['operators']):
-            checks=result.get('family_probe_checks',{}).get(ability['id'])
-            if (not isinstance(checks,list) or not 1<=len(checks)<=32
-                    or any(not isinstance(check,str) or not check.strip() or len(check)>256 for check in checks)):
-                raise ValueError('Family extension lacks bounded client-probe assertions: '+ability['id'])
-
-
-def verify_native_qualification_denials(catalog, result):
-    """Only exact unavailable native prerequisites may substitute a visible denial for a cast."""
-    denied=result.get('family_native_qualification_denied',{})
-    abilities={ability['id']:ability for ability in catalog['abilities']}
-    if not isinstance(denied,dict):raise ValueError('Invalid native qualification denial receipt.')
-    for key,receipt in denied.items():
-        if key not in NATIVE_ADMISSION_DENIALS or key not in abilities or abilities[key].get('family')!='sans' or not isinstance(receipt,dict):
-            raise ValueError('Unsupported native qualification denial: '+str(key))
-        name='probe_'+key+'_native_gate';reason=NATIVE_ADMISSION_DENIALS[key]
-        if (receipt.get('reason')!=reason or receipt.get('native_dispatch_recognized') is not True
-                or type(receipt.get('committed_casts')) is not int or receipt['committed_casts']!=0
-                or receipt.get('cooldown_started') is not False or receipt.get('native_qualification_available') is not False
-                or receipt.get('native_state_preserved') is not True or receipt.get('screen_capture')!=name):
-            raise ValueError('Native denial lacks an actual unchanged, rejected admission: '+key)
-        before=receipt.get('mana_before');after=receipt.get('mana_after')
-        if any(type(value) not in (int,float) or not math.isfinite(value) or value<=0 for value in (before,after)) or before!=after:
-            raise ValueError('Denied native admission changed mana: '+key)
-        capture=result.get('screenshots',{}).get(name,{});screen=capture.get('family_screen',{})
-        if (capture.get('source_ability')!=key or type(capture.get('render_frame')) is not int or capture['render_frame']<1
-                or screen.get('ability')!=key or screen.get('reason')!=reason
-                or screen.get('native_qualification_available') is not False
-                or type(screen.get('committed_casts')) is not int or screen['committed_casts']!=0
-                or type(screen.get('drawn_frames')) is not int or screen['drawn_frames']<2):
-            raise ValueError('Unavailable native gate lacks its actual rendered denial screen: '+key)
-        if key in result.get('family_native_casts',[]) or key in result.get('family_render_audit',{}):
-            raise ValueError('A denied native root cannot also claim successful gameplay or attack rendering: '+key)
-    return set(denied)
-
-
-NEW_TRANSCENDENT_FIXTURE_ROOTS = {'sans_causality_lock', 'sans_gaster_constellation'}
-
-
-def verify_qualification_fixtures(catalog, result):
-    """Render tests may load explicit earned-state fixtures, never claim a progression playthrough or native future entitlement."""
-    required = NEW_TRANSCENDENT_FIXTURE_ROOTS & {ability['id'] for ability in catalog['abilities']}
-    fixtures = result.get('family_qualification_fixtures', {})
-    if type(fixtures) is not dict or set(fixtures) != required:
-        raise ValueError('New Transcendent rendering requires the exact declared client-only earned-state fixtures.')
-    expected = {'setup': 'synthetic_earned_state', 'progression_playthrough': False,
-                'new_transcendent_qualified': True, 'master_certificates': 6,
-                'transcendence_trial_certified': True, 'true_authority_qualified': False,
-                'god_qualified': False, 'native_state_preserved': True}
-    for key, receipt in fixtures.items():
-        if type(receipt) is not dict or set(receipt) != set(expected) or any(
-                type(receipt[field]) is not type(value) or receipt[field] != value for field, value in expected.items()):
-            raise ValueError('Client newT setup must preserve native state and distinguish rendering from earning progression: ' + key)
-
-
 def verify_capture_diagnostics(result, screenshots):
     """Check the fixed-size diagnostic counters without replacing render gates."""
     diagnostics = result.get("capture_diagnostics")
@@ -893,6 +912,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     denied=verify_native_qualification_denials(CATALOG,result)
     verify_qualification_fixtures(CATALOG,result)
     verify_performance(result)
+
     verify_ranked_gallery_trials(result)
     verify_live_ore_trial(result)
     verify_ranked_live_trials(result)
@@ -1102,7 +1122,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         "native NPC casts through existing combat AI", "native NPC beam damages target with native fatigue cost",
         "native NPC family and cooldown survive actual reconnect",
         "creation power draft reaches the real server", "open world settings through pause entry",
-        "implemented power settings are editable", "unapplied settings never change the server",
+        "implemented power settings are editable", "planned power settings remain locked", "unapplied settings never change the server",
         "stale settings response preserves the unsaved draft", "stale payload cannot overwrite current world settings",
         "explicit settings reload adopts current revision", "owner payload commits the displayed world settings",
         "world power settings survive actual reconnect",
@@ -1312,7 +1332,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
             or type(radius) not in (int, float) or not math.isfinite(radius) or not 0 < radius <= 5.5):
         raise ValueError("Native Kinetic NPC frame must show the matching live synchronized wave.")
     settings = result.get("world_settings", {})
-    flags = ("creation_handoff", "owner_authorized", "implemented_editable", "stale_rejected",
+    flags = ("creation_handoff", "owner_authorized", "implemented_editable", "planned_locked", "stale_rejected",
              "draft_preserved", "owner_packet_apply", "save_rejoin_verified",
              "selected_start_applied", "unique_owner_claim", "unique_competitor_rejected")
     revisions = [settings.get(name) for name in ("base_revision", "conflict_revision", "applied_revision", "saved_revision", "reconnected_revision")]
@@ -1436,7 +1456,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_tournaments(result.get("tournaments", {}), screenshots, result.get("checks", []))
     verify_tournament_enrollment(result, screenshots, result.get("checks", []))
     verify_gate_access(result.get("gate_access", {}), screenshots, result.get("checks", []))
-    verify_phone(screenshots,result.get("checks",[]))
+    verify_phase7_phone(screenshots,result.get("checks",[]))
+    verify_forge_visual(result, screenshots)
     verify_sanctuary(result.get("phase6_sanctuary",{}),screenshots,result.get("checks",[]))
     diagnostics = verify_capture_diagnostics(result, screenshots)
     verify_projectile_gallery(result, screenshots, diagnostics)
@@ -1594,16 +1615,91 @@ def verify_tournaments(tournaments, screenshots, checks):
         raise ValueError("Tournament native client and HUD limits must apply and clear without refilling spent mana.")
 
 
-def verify_phone(screenshots, checks):
-    if not PHONE_CHECKS.issubset(checks):
+def verify_forge_visual(result, screenshots):
+    """Require real same-actor, same-station mesh observations and distinct original frames."""
+    proof = result.get("phase7_forge_visual")
+    if not isinstance(proof, dict):
+        raise ValueError("Missing forge visual fixture evidence.")
+    actor, anvil, attempts = (proof.get(k) for k in ("actor_uuid", "anvil", "attempts"))
+    if (proof.get("scope") != "controlled_native_visual_only"
+            or proof.get("original_item_retained") is not True or proof.get("fixture_cleaned") is not True
+            or proof.get("original_hand_item") != "minecraft:iron_sword"
+            or anvil != [0, 81, 4] or type(attempts) is not int or not 1 <= attempts <= 30):
+        raise ValueError("Invalid forge visual fixture scope or cleanup.")
+    def valid_uuid(value):
+        try:
+            return isinstance(value, str) and str(UUID(value)) == value and UUID(value).int != 0
+        except (ValueError, AttributeError, TypeError):
+            return False
+    if not valid_uuid(actor) or not valid_uuid(proof.get("completed_strike_uuid")):
+        raise ValueError("Missing native forge actor or completed strike.")
+    hashes, last_frame = set(), -1
+    def smooth(t):
+        t = max(0, min(1, t))
+        return t*t*(3-2*t)
+    for name in FORGE_FRAMES:
+        frame = screenshots.get(name, {})
+        draw = frame.get("forge_visual")
+        if (not isinstance(draw, dict) or draw.get("mesh_submitted") is not True
+                or draw.get("actor_uuid") != actor or draw.get("anvil") != anvil
+                or not valid_uuid(draw.get("hammer_uuid")) or draw["hammer_uuid"] == actor
+                or draw["hammer_uuid"] != proof["completed_strike_uuid"]
+                or draw.get("original_held_item_retained") is not True
+                or frame.get("viewpoint") != "controlled first-person workstation view"
+                or frame.get("construct_kind") != -1):
+            raise ValueError("Missing correlated actual forge mesh: "+name)
+        attachment, joint, offset = (draw.get(k) for k in ("attachment","joint","palm_offset"))
+        joints = {"native_humanoid": {"right_arm", "left_arm"}, "epic_fight_tool_joint": {"Tool_R", "Tool_L"}}
+        if (attachment not in joints or joint not in joints[attachment]
+                or type(offset) not in (int,float) or not math.isfinite(offset) or not 0 <= offset <= .14):
+            raise ValueError("Forge tool is not attached to a current native hand: "+name)
+        age, partial, angle = (draw.get(k) for k in ("age","partial","angle"))
+        if (type(age) is not int or not 0 <= age < 10
+                or type(partial) not in (int,float) or not 0 <= partial <= 1.001
+                or type(angle) not in (int,float) or not math.isfinite(angle)):
+            raise ValueError("Invalid forge animation timing: "+name)
+        t = age+partial
+        expected = -35+80*smooth(t/4) if t <= 4 else 45-25*smooth((t-4)/2) if t <= 6 else 20-55*smooth((t-6)/4)
+        if (abs(angle-expected) > .05
+                or name.endswith("raised") and not (age <= 2 and angle <= 10)
+                or name.endswith("impact") and not (age == 4 and angle >= 30)
+                or name.endswith("recovery") and not (age >= 7 and angle < 10)):
+            raise ValueError("Forge frame does not show required keyframe: "+name)
+        index, sha = frame.get("world_frame"), frame.get("sha256")
+        if (type(index) is not int or index <= last_frame or not isinstance(sha,str)
+                or not re.fullmatch(r"[0-9a-f]{64}",sha) or sha in hashes):
+            raise ValueError("Repeated or unordered forge framebuffer evidence.")
+        last_frame=index
+        hashes.add(sha)
+    required={"prepare original native smith and supported anvil for rendered visual",
+              "watch actual synchronized forge renderer","restore original workstation and remove disposable smith"}
+    required.update(name+" screenshot saved" for name in FORGE_FRAMES)
+    if not required.issubset(result.get("checks", [])):
+        raise ValueError("Missing actual forge visual lifecycle checks.")
+
+
+def verify_phase7_phone(screenshots, checks):
+    if not PHASE7_PHONE_CHECKS.issubset(checks):
         raise ValueError("Missing native smartphone use or gold conservation evidence.")
-    for name,page in PHONE_PAGES.items():
+    for name,page in PHASE7_PHONE_PAGES.items():
         frame=screenshots[name]
         if (frame.get("screen")!="huntersgates_phone" or frame.get("page")!=page
                 or frame.get("construct_kind")!=-2
                 or type(frame.get("gui_width")) is not int or type(frame.get("gui_height")) is not int
                 or frame["gui_width"]<238 or frame["gui_height"]<120):
             raise ValueError("Missing actual rendered smartphone page: "+name)
+    if screenshots["phase7_phone_market_wide"]["gui_width"] <= screenshots["phase7_phone_market"]["gui_width"]:
+        raise ValueError("Phone wide layout must use a genuinely larger native GUI width.")
+    for name in ("phase7_phone_market_original","phase7_phone_market_rarity"):
+        frame=screenshots[name]
+        if (frame.get("market_item")!="minecraft:diamond_sword"
+                or frame.get("market_title")!="Society escrow verification"
+                or frame.get("market_native_rarity") not in {"COMMON","UNCOMMON","RARE","EPIC"}
+                or frame.get("market_preview_partial") is not False
+                or frame.get("market_enchantments")!=[{"id":"minecraft:sharpness","level":3,"stored":False}]):
+            raise ValueError("Missing actual original item rarity/enchantment preview: "+name)
+    if screenshots["phase7_phone_market_original"]["market_native_rarity"]!=screenshots["phase7_phone_market_rarity"]["market_native_rarity"]:
+        raise ValueError("Local filtering must retain the exact native item rarity.")
 
 
 def verify_gate_access(access, screenshots, checks):

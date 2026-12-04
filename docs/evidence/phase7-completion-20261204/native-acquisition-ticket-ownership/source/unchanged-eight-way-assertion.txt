@@ -1,0 +1,7 @@
+helper.assertTrue(originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                                && tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
+                                && tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
+                                && tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())
+                                && lair.bounds().contains(boss.blockPosition()) && boss.isAlive()
+                                && boss.getHealth() == boss.getMaxHealth(),
+                        "The untouched native spawn carries its original instance/encounter/marker provenance and full health");

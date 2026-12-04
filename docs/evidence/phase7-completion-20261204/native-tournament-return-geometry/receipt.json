@@ -1,0 +1,1080 @@
+{
+  "aligned_positive_limitation": "Original post predicates pass, actor unremoved and exact destination, but native getEntity lookup returned false after movement and actor_tick remained0. This run does not prove destination loaded-entity identity. Final permanent positive and negative cases both record original_native_body=true after the native tick.",
+  "base_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "files": {
+    "README.md": {
+      "bytes": 7063,
+      "encoding": "identity",
+      "original_bytes": 7063,
+      "original_sha256": "c3fbe1b7ad106020abbdf63f54cd3c669876fa885d1b363d3ddc2c320fb245da",
+      "sha256": "c3fbe1b7ad106020abbdf63f54cd3c669876fa885d1b363d3ddc2c320fb245da",
+      "source": "derived review narrative"
+    },
+    "aligned-negative-retry1/actual-fixture-source.java.gz": {
+      "bytes": 4060,
+      "encoding": "identity",
+      "original_bytes": 4060,
+      "original_sha256": "0ef6589a8076ffc237bedfcba5257d4c9a8b1b3bc44ee2a73389ac6b98759442",
+      "sha256": "0ef6589a8076ffc237bedfcba5257d4c9a8b1b3bc44ee2a73389ac6b98759442",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-negative-retry1/actual-fixture-source.java.gz"
+    },
+    "aligned-negative-retry1/gametest-results.xml": {
+      "bytes": 1864,
+      "encoding": "identity",
+      "original_bytes": 1864,
+      "original_sha256": "2ce95782f00baeb0b5f682624eaf88af43b2124a30fc99da2d0eff71945577b4",
+      "sha256": "2ce95782f00baeb0b5f682624eaf88af43b2124a30fc99da2d0eff71945577b4",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-negative-retry1/gametest-results.xml"
+    },
+    "aligned-negative-retry1/launch.json": {
+      "bytes": 2583,
+      "encoding": "identity",
+      "original_bytes": 2583,
+      "original_sha256": "c7a73b8d1dfba320a50f1ca8dceef75b4c3ea3ba9760027bbbe98d755bb4fee1",
+      "sha256": "c7a73b8d1dfba320a50f1ca8dceef75b4c3ea3ba9760027bbbe98d755bb4fee1",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-negative-retry1/launch.json"
+    },
+    "aligned-negative-retry1/native.log.gz": {
+      "bytes": 14202,
+      "encoding": "gzip",
+      "original_bytes": 88505,
+      "original_sha256": "e8573f2411401f6e01c43689866b5a973916c249241933585d8ea3663ca1284a",
+      "sha256": "f692cf72e595d2a51ad3fd50b25fd8d0709d551f36d69209022d6eda87f08bbf",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-negative-retry1/native.log"
+    },
+    "aligned-negative-retry1/observations.json": {
+      "bytes": 3715,
+      "encoding": "identity",
+      "original_bytes": 3715,
+      "original_sha256": "a9050487cd436c306f23108523eaeb3e9d7fe7282d386a68d2506b39c91a22e0",
+      "sha256": "a9050487cd436c306f23108523eaeb3e9d7fe7282d386a68d2506b39c91a22e0",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-negative-retry1/observations.json"
+    },
+    "aligned-positive/actual-fixture-source.java.gz": {
+      "bytes": 4673,
+      "encoding": "identity",
+      "original_bytes": 4673,
+      "original_sha256": "2204647624b591ac1897ecabd278982dcb614dcb9aca068e1dd7077e82609de9",
+      "sha256": "2204647624b591ac1897ecabd278982dcb614dcb9aca068e1dd7077e82609de9",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-positive/actual-fixture-source.java.gz"
+    },
+    "aligned-positive/gametest-results.xml": {
+      "bytes": 282,
+      "encoding": "identity",
+      "original_bytes": 282,
+      "original_sha256": "590f80319e0071a05c976c2e88294d23509dbb51c4cfac1958fba48c2314c6ce",
+      "sha256": "590f80319e0071a05c976c2e88294d23509dbb51c4cfac1958fba48c2314c6ce",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-positive/gametest-results.xml"
+    },
+    "aligned-positive/launch.json": {
+      "bytes": 2583,
+      "encoding": "identity",
+      "original_bytes": 2583,
+      "original_sha256": "4cd5438ee2e09f816b40d11e50fce338eaadacc1dd397794dcb947909f9b6b7e",
+      "sha256": "4cd5438ee2e09f816b40d11e50fce338eaadacc1dd397794dcb947909f9b6b7e",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-positive/launch.json"
+    },
+    "aligned-positive/native.log.gz": {
+      "bytes": 12070,
+      "encoding": "gzip",
+      "original_bytes": 70809,
+      "original_sha256": "d560e3ce61744d6dc372a2c53b6e6cc448a2d026b8774ebf762652c491820a36",
+      "sha256": "eab46b4b0eb1dc912e25f2b01868689bc02965ad78c96c30b8a43e7f2759bfdb",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-positive/native.log"
+    },
+    "aligned-positive/observations.json": {
+      "bytes": 3573,
+      "encoding": "identity",
+      "original_bytes": 3573,
+      "original_sha256": "1cdd50b736f511a227030b45a70219aa8720eeedf01dab8e5ec44f151fd2fab2",
+      "sha256": "1cdd50b736f511a227030b45a70219aa8720eeedf01dab8e5ec44f151fd2fab2",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-positive/observations.json"
+    },
+    "compiled-final/EntityDepartureGameTests$Fixture$1.class.gz": {
+      "bytes": 659,
+      "encoding": "gzip",
+      "original_bytes": 1754,
+      "original_sha256": "36df7910e5ccc0da3b0806d4c531cc78566467648f35f79509fac858d929bac0",
+      "sha256": "2b0c845f5c350c575dbcf06f3ac4b9afc4279c8333ae18070b791daf14c6a463",
+      "source": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture$1.class"
+    },
+    "compiled-final/EntityDepartureGameTests$Fixture.class.gz": {
+      "bytes": 2967,
+      "encoding": "gzip",
+      "original_bytes": 7005,
+      "original_sha256": "7eb10cfca890c76bb685ef6cf02e9651f4d3704798b8f97264821ab121780126",
+      "sha256": "8cca042e5baad03c0ba1a26d5c9e8ce4ae596ec93f26e47f60462ac86332d6f9",
+      "source": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture.class"
+    },
+    "compiled-final/EntityDepartureGameTests.class.gz": {
+      "bytes": 8658,
+      "encoding": "gzip",
+      "original_bytes": 22148,
+      "original_sha256": "50c7b281ab0214fb7dd2b36bae4b886c11a39998a8902f95ccbb9fc7f573b84e",
+      "sha256": "b84db5071a8243d5d2bde5feb29128dc79dfbb3f82ad256f16177d58e0500f6a",
+      "source": "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests.class"
+    },
+    "compiled-final/manifest.json": {
+      "bytes": 964,
+      "encoding": "identity",
+      "original_bytes": 964,
+      "original_sha256": "b27af55e9ec9845e2d1b81de7f1dfbc9356ed4d883a755770a6bde81c3026388",
+      "sha256": "b27af55e9ec9845e2d1b81de7f1dfbc9356ed4d883a755770a6bde81c3026388",
+      "source": "derived verified receipt"
+    },
+    "final-three-controls/actual-fixture-source.java.gz": {
+      "bytes": 4457,
+      "encoding": "identity",
+      "original_bytes": 4457,
+      "original_sha256": "3d68c6b0666ce9f1d2db13b7f78ddbe3690e07780b865736ecd1ff6b2a284df9",
+      "sha256": "3d68c6b0666ce9f1d2db13b7f78ddbe3690e07780b865736ecd1ff6b2a284df9",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/final-three-controls/actual-fixture-source.java.gz"
+    },
+    "final-three-controls/gametest-results.xml": {
+      "bytes": 559,
+      "encoding": "identity",
+      "original_bytes": 559,
+      "original_sha256": "a5770868abc51b788631156c0ba8bca1684a65582c4e0ff5cd14e4a8a348dd42",
+      "sha256": "a5770868abc51b788631156c0ba8bca1684a65582c4e0ff5cd14e4a8a348dd42",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/final-three-controls/gametest-results.xml"
+    },
+    "final-three-controls/launch.json": {
+      "bytes": 2855,
+      "encoding": "identity",
+      "original_bytes": 2855,
+      "original_sha256": "0cdec0126507ba28eefda2009362265b5416bbbe0a3888f76ee822d50dd92455",
+      "sha256": "0cdec0126507ba28eefda2009362265b5416bbbe0a3888f76ee822d50dd92455",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/final-three-controls/launch.json"
+    },
+    "final-three-controls/native.log.gz": {
+      "bytes": 12283,
+      "encoding": "gzip",
+      "original_bytes": 73930,
+      "original_sha256": "f8e973bf9ac4ecd5263d54b569f2d2e0aa53b3c79b8824069d93e1390f173095",
+      "sha256": "5101c7ad38237599955b41dc123fbbfeaec46cf94f5baf1f2cf33cf46ed3a015",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/final-three-controls/native.log"
+    },
+    "final-three-controls/observations.json": {
+      "bytes": 7308,
+      "encoding": "identity",
+      "original_bytes": 7308,
+      "original_sha256": "3da88b981f3edd0a9d33a61f32b93b85cc990f6754232fed43c242d1a960ae8e",
+      "sha256": "3da88b981f3edd0a9d33a61f32b93b85cc990f6754232fed43c242d1a960ae8e",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/final-three-controls/observations.json"
+    },
+    "interrupted-prelaunch/actual-fixture-source.java.gz": {
+      "bytes": 4060,
+      "encoding": "identity",
+      "original_bytes": 4060,
+      "original_sha256": "0ef6589a8076ffc237bedfcba5257d4c9a8b1b3bc44ee2a73389ac6b98759442",
+      "sha256": "0ef6589a8076ffc237bedfcba5257d4c9a8b1b3bc44ee2a73389ac6b98759442",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-negative/actual-fixture-source.java.gz"
+    },
+    "interrupted-prelaunch/launch.json": {
+      "bytes": 2096,
+      "encoding": "identity",
+      "original_bytes": 2096,
+      "original_sha256": "5f45d946f51a9c23ec3387346ab19f22ee2d84126949bc9c27c1a1ab6c306f59",
+      "sha256": "5f45d946f51a9c23ec3387346ab19f22ee2d84126949bc9c27c1a1ab6c306f59",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-negative/launch.json"
+    },
+    "interrupted-prelaunch/native.log.gz": {
+      "bytes": 1069,
+      "encoding": "gzip",
+      "original_bytes": 2388,
+      "original_sha256": "d94db75c46ba206585302ede69a49a7a46683db4a0497b0d1562acbeaa8a57f3",
+      "sha256": "63ef1f9a9e6bcac23f9805b0542bdf477417eca69ffad831cffae7c7bc59f389",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/aligned-negative/native.log"
+    },
+    "native-placement-member-hashes.json": {
+      "bytes": 1839,
+      "encoding": "identity",
+      "original_bytes": 1839,
+      "original_sha256": "dd303277c13a3d50a03bbba5d9fff3190c781aa137ffd295c22111e62c22a9b4",
+      "sha256": "dd303277c13a3d50a03bbba5d9fff3190c781aa137ffd295c22111e62c22a9b4",
+      "source": "derived verified receipt"
+    },
+    "passive-original/actual-fixture-source.java.gz": {
+      "bytes": 3766,
+      "encoding": "identity",
+      "original_bytes": 3766,
+      "original_sha256": "8a472b7ccbbec351b128c67c2a32ce2384d6ea3736bd117d32760e11af35dcd7",
+      "sha256": "8a472b7ccbbec351b128c67c2a32ce2384d6ea3736bd117d32760e11af35dcd7",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/passive-original/actual-fixture-source.java.gz"
+    },
+    "passive-original/gametest-results.xml": {
+      "bytes": 419,
+      "encoding": "identity",
+      "original_bytes": 419,
+      "original_sha256": "3d293fef988ad4340d3b2ed14ab94b7e1d738603c9d725d592cd21259e7408b5",
+      "sha256": "3d293fef988ad4340d3b2ed14ab94b7e1d738603c9d725d592cd21259e7408b5",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/passive-original/gametest-results.xml"
+    },
+    "passive-original/launch.json": {
+      "bytes": 2717,
+      "encoding": "identity",
+      "original_bytes": 2717,
+      "original_sha256": "bc2dd08633fd884a041e8c49115e2d995123a92d81e6130fe68c2c1878685705",
+      "sha256": "bc2dd08633fd884a041e8c49115e2d995123a92d81e6130fe68c2c1878685705",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/passive-original/launch.json"
+    },
+    "passive-original/native.log.gz": {
+      "bytes": 11960,
+      "encoding": "gzip",
+      "original_bytes": 70086,
+      "original_sha256": "720583db95340fe4da92e37a83a7c4d966ac801a6c79219ccf7bac4264005ca5",
+      "sha256": "bf129e9834f99b69ce3d3d63e4dc4c3d8941bb7a71c0b3eaf9a591cef00ee113",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/passive-original/native.log"
+    },
+    "passive-original/observations.json": {
+      "bytes": 2831,
+      "encoding": "identity",
+      "original_bytes": 2831,
+      "original_sha256": "8052ed32e49d4c11250c6464bdb07ce8c155b1ff267cf9020d0f51771fda34fb",
+      "sha256": "8052ed32e49d4c11250c6464bdb07ce8c155b1ff267cf9020d0f51771fda34fb",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/passive-original/observations.json"
+    },
+    "published-before/original-native.xml.gz": {
+      "bytes": 28012,
+      "encoding": "gzip",
+      "original_bytes": 135564,
+      "original_sha256": "35aa2617f83b855cf38dd305624216f2a74d4ca04b1549e03134264344447363",
+      "sha256": "a95cdf52487c893a4f2ef4ea4702d3bc3c89e1fb08f7cd13b56039feda5698b8",
+      "source": "/workspace/scratch/72d8675a9424/phase7/docs/evidence/phase7-completion-20261204/published-333af9f/native-modern-tournament-failure/original-native.xml"
+    },
+    "published-before/original-receipt.json": {
+      "bytes": 9131,
+      "encoding": "identity",
+      "original_bytes": 9131,
+      "original_sha256": "92d5f41460883b176f0d185485274ac77fe857f7309c588845ad6f4a7d77ad64",
+      "sha256": "92d5f41460883b176f0d185485274ac77fe857f7309c588845ad6f4a7d77ad64",
+      "source": "/workspace/scratch/72d8675a9424/phase7/docs/evidence/phase7-completion-20261204/published-333af9f/native-modern-tournament-failure/receipt.json"
+    },
+    "source/EntityDepartureGameTests.aligned-negative.java.gz": {
+      "bytes": 4060,
+      "encoding": "gzip",
+      "original_bytes": 15737,
+      "original_sha256": "86fc862269317b2f6aca64323f0ce51424a237c8fd0f7e8aa50b58d956a29db2",
+      "sha256": "0ef6589a8076ffc237bedfcba5257d4c9a8b1b3bc44ee2a73389ac6b98759442",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/EntityDepartureGameTests.aligned-negative.java"
+    },
+    "source/EntityDepartureGameTests.aligned-positive.java.gz": {
+      "bytes": 4673,
+      "encoding": "gzip",
+      "original_bytes": 20526,
+      "original_sha256": "587c36716c82d0c2aebc5d9eb30722740f3baae1f5ce77da31a54dd7ab29b694",
+      "sha256": "2204647624b591ac1897ecabd278982dcb614dcb9aca068e1dd7077e82609de9",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/EntityDepartureGameTests.aligned-positive.java"
+    },
+    "source/EntityDepartureGameTests.corrected-candidate.java.gz": {
+      "bytes": 4457,
+      "encoding": "gzip",
+      "original_bytes": 19888,
+      "original_sha256": "791949d2e9a511c3e5c45b91a7d47f38f1cf7e625783d504a19f98e86a77ca9f",
+      "sha256": "3d68c6b0666ce9f1d2db13b7f78ddbe3690e07780b865736ecd1ff6b2a284df9",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/EntityDepartureGameTests.corrected-candidate.java"
+    },
+    "source/EntityDepartureGameTests.original.java.gz": {
+      "bytes": 3141,
+      "encoding": "gzip",
+      "original_bytes": 11686,
+      "original_sha256": "4250f11a08bae649641cb8bc5bf7c535c978a80a8c996a6cd2b5149531997a68",
+      "sha256": "f6b458d75f6d5ef88d1a5b02436f90c11d2a03eb396d5c747b0ffee2c215c701",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/EntityDepartureGameTests.original.java"
+    },
+    "source/EntityDepartureGameTests.passive-geometry.java.gz": {
+      "bytes": 3850,
+      "encoding": "gzip",
+      "original_bytes": 15099,
+      "original_sha256": "00cad59faea7bd7ea593d66543b0fdeb20619b40703fc7292ae9218412921b28",
+      "sha256": "f229bb1836073243392f47a9176ee357f1e2efd6979aa5d6c881160d1ca9f997",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/EntityDepartureGameTests.passive-geometry.java"
+    },
+    "source/EntityDepartureGameTests.passive.java.gz": {
+      "bytes": 3766,
+      "encoding": "gzip",
+      "original_bytes": 14575,
+      "original_sha256": "1e13995bcaa9dfe29558f9be1090681eacf5f9f3842d551a2e48538e070200be",
+      "sha256": "8a472b7ccbbec351b128c67c2a32ce2384d6ea3736bd117d32760e11af35dcd7",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/EntityDepartureGameTests.passive.java"
+    },
+    "source/correction-from-passive-geometry.patch": {
+      "bytes": 6341,
+      "encoding": "identity",
+      "original_bytes": 6341,
+      "original_sha256": "65c9be055681a54e925ff1665fe39d4f9e7a7cd5a8382cfd367beb2f3910ab70",
+      "sha256": "65c9be055681a54e925ff1665fe39d4f9e7a7cd5a8382cfd367beb2f3910ab70",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/corrected-candidate.patch"
+    },
+    "source/final-correction.patch": {
+      "bytes": 11764,
+      "encoding": "identity",
+      "original_bytes": 11764,
+      "original_sha256": "c77b9676ceaa74c0f09d416ca2069cf956eae774ea83beff359eda682b55ed08",
+      "sha256": "c77b9676ceaa74c0f09d416ca2069cf956eae774ea83beff359eda682b55ed08",
+      "source": "original333 fixture versus final tested fixture"
+    },
+    "source/pre-test-candidate-receipt.json": {
+      "bytes": 1393,
+      "encoding": "identity",
+      "original_bytes": 1393,
+      "original_sha256": "1fa8cf93d951e6afd0133adf72b0ca83456f106b885c11c54481f1b41a6b644d",
+      "sha256": "1fa8cf93d951e6afd0133adf72b0ca83456f106b885c11c54481f1b41a6b644d",
+      "source": "/workspace/scratch/72d8675a9424/phase7-tournament-return-proof/corrected-candidate-receipt.json"
+    },
+    "source/unchanged-original-five-predicates.txt": {
+      "bytes": 377,
+      "encoding": "identity",
+      "original_bytes": 377,
+      "original_sha256": "28712e11a7bd0421d1c65341d2e9f7486131c7032d0c20af479e86436d5af1d0",
+      "sha256": "28712e11a7bd0421d1c65341d2e9f7486131c7032d0c20af479e86436d5af1d0",
+      "source": "same exact predicates in every original/diagnostic/corrected variant"
+    },
+    "source/unchanged-production-hashes.json": {
+      "bytes": 586,
+      "encoding": "identity",
+      "original_bytes": 586,
+      "original_sha256": "7b4b36ae7c79e4ea30b1542bc39ca8d8251ef490b435b24b3c614b30976bfef5",
+      "sha256": "7b4b36ae7c79e4ea30b1542bc39ca8d8251ef490b435b24b3c614b30976bfef5",
+      "source": "derived verified receipt"
+    }
+  },
+  "final_fixture_sha256": "791949d2e9a511c3e5c45b91a7d47f38f1cf7e625783d504a19f98e86a77ca9f",
+  "interrupted_prelaunch": {
+    "native_process_exit": null,
+    "native_test_started": false,
+    "note": "Canonical Gradle cache path change caused the asset task to rerun. Root explicitly interrupted before native startup, restored the original real cache path, then ran the same aligned-negative source and command; retry downloadAssets was UP-TO-DATE. The original partial log/receipt are retained and do not constitute a native test result.",
+    "tool_exit": 130
+  },
+  "native_minecraft_source_or_class_copies_in_package": false,
+  "original_and_final_limits": {
+    "each_case_timeout_ticks": 100,
+    "each_post_departure_delay_ticks": 1,
+    "process_cap_seconds": 1200
+  },
+  "original_ci_attribution": "The original CI failed one composite operand without snapshots. Its recorded template origin has mod16=15; exact pinned native arena geometry and the controlled negative reproduce distance-only failure at that alignment. Keep the original CI failed status and distinguish direct controlled observations from historical inference.",
+  "production_sources_unchanged": {
+    "addon/src/main/java/com/huntersandgates/platform/EntityDepartureCleanup.java": "46ec96b1ff2a9d4cbd32ac1a58544c29cb4c2a54ea6908362f431638e3f5fe91",
+    "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+    "addon/src/main/java/com/huntersandgates/tournament/TournamentEvents.java": "8c09059108d881d0486361a3fff23403c64b2d56105bf79c72969697bcbef07d",
+    "addon/src/main/java/com/huntersandgates/tournament/TournamentService.java": "f993d562ca27d95d325b06097ee9db1fa6ec9947998953192eec824e48f47d16"
+  },
+  "runs": {
+    "aligned-negative-retry1": {
+      "compiled_hashes": {
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture$1.class": "d0f4c388690d8bdbee4ff6dbb6ddc45d9d8dc501adb159701209d2f063deae76",
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture.class": "896f8441434d7c741ecfca3ca014599dbef3b0de079b59ccad5d00880e3ccb4a",
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests.class": "5254dfd3aea71bedb81cf617c2868cd95870d434f6ab1e075d0a2fa8a8bd6c45"
+      },
+      "elapsed_seconds": 68.13269816600041,
+      "fixture_sha256": "86fc862269317b2f6aca64323f0ce51424a237c8fd0f7e8aa50b58d956a29db2",
+      "normal_all_dimensions_saved": true,
+      "observations": [
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "c54cc344-67a8-4bba-86c3-a1dd7b716ab1",
+          "boundary": "before_native_demotion",
+          "cleanup_pending": false,
+          "destination_feet_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_head_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_loaded": true,
+          "destination_standable": false,
+          "destination_x": 6460766.5,
+          "destination_y": -58.0,
+          "destination_z": 5966088.5,
+          "distance_squared": 100.0,
+          "health_before": 26.9,
+          "health_now": 26.9,
+          "max_health_now": 26.9,
+          "original_native_body": true,
+          "return_tag_present": true,
+          "structure_bounds": "AABB[6460767.0, -59.0, 5966072.0] -> [6460799.0, -43.0, 5966104.0]",
+          "structure_origin": "6460767, -60, 5966072",
+          "tournament_pending": false,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "1a67b09a-0053-4087-9ded-2a65c3a0ab8d"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "66f33327-7762-46d9-bd24-1e39054441ac"
+            }
+          ],
+          "world_tick": 61,
+          "x": 6460776.5,
+          "y": -58.0,
+          "z": 5966088.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "c54cc344-67a8-4bba-86c3-a1dd7b716ab1",
+          "boundary": "after_native_retracking",
+          "cleanup_pending": true,
+          "destination_feet_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_head_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_loaded": true,
+          "destination_standable": false,
+          "destination_x": 6460766.5,
+          "destination_y": -58.0,
+          "destination_z": 5966088.5,
+          "distance_squared": 100.0,
+          "health_before": 26.9,
+          "health_now": 26.9,
+          "max_health_now": 26.9,
+          "original_native_body": true,
+          "return_tag_present": true,
+          "structure_bounds": "AABB[6460767.0, -59.0, 5966072.0] -> [6460799.0, -43.0, 5966104.0]",
+          "structure_origin": "6460767, -60, 5966072",
+          "tournament_pending": true,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "1a67b09a-0053-4087-9ded-2a65c3a0ab8d"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "66f33327-7762-46d9-bd24-1e39054441ac"
+            }
+          ],
+          "world_tick": 61,
+          "x": 6460776.5,
+          "y": -58.0,
+          "z": 5966088.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 1,
+          "actor_uuid": "c54cc344-67a8-4bba-86c3-a1dd7b716ab1",
+          "boundary": "after_original_one_tick_delay",
+          "cleanup_pending": false,
+          "destination_feet_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_head_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_loaded": true,
+          "destination_standable": false,
+          "destination_x": 6460766.5,
+          "destination_y": -58.0,
+          "destination_z": 5966088.5,
+          "distance_squared": 100.0,
+          "health_before": 26.9,
+          "health_now": 26.9,
+          "max_health_now": 26.9,
+          "original_native_body": true,
+          "return_tag_present": false,
+          "structure_bounds": "AABB[6460767.0, -59.0, 5966072.0] -> [6460799.0, -43.0, 5966104.0]",
+          "structure_origin": "6460767, -60, 5966072",
+          "tournament_pending": false,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "1a67b09a-0053-4087-9ded-2a65c3a0ab8d"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "66f33327-7762-46d9-bd24-1e39054441ac"
+            }
+          ],
+          "world_tick": 62,
+          "x": 6460776.5,
+          "y": -58.0,
+          "z": 5966088.5
+        }
+      ],
+      "process_exit": 1,
+      "testcases": [
+        {
+          "classname": "huntersgates:formation_arena",
+          "errors": 0,
+          "failures": 1,
+          "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+          "skipped": 0,
+          "time": "0.287"
+        }
+      ]
+    },
+    "aligned-positive": {
+      "compiled_hashes": {
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture$1.class": "0362b907f5c7f98dfb27378e33b973d8ad3e7b585deac8559fb0f1758190fef8",
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture.class": "6d61110896013e4279cba9769e464ff251f8eda5813e9e7e88d058e9befa2d2a",
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests.class": "4bd411c5ab0f5c5fac6abaebebaf9484ed3a9a18d1f8a616bdba29e64ce83bc9"
+      },
+      "elapsed_seconds": 165.0707889360001,
+      "fixture_sha256": "587c36716c82d0c2aebc5d9eb30722740f3baae1f5ce77da31a54dd7ab29b694",
+      "normal_all_dimensions_saved": true,
+      "observations": [
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "d6096066-075d-40b1-b715-d77403415997",
+          "boundary": "before_native_demotion",
+          "cleanup_pending": false,
+          "destination_feet_block": "Block{minecraft:air}",
+          "destination_head_block": "Block{minecraft:air}",
+          "destination_loaded": true,
+          "destination_standable": true,
+          "destination_x": 9422386.5,
+          "destination_y": -58.0,
+          "destination_z": 9539192.5,
+          "distance_squared": 100.0,
+          "health_before": 36.1,
+          "health_now": 36.1,
+          "max_health_now": 36.1,
+          "original_native_body": true,
+          "return_tag_present": true,
+          "structure_bounds": "AABB[9422367.0, -59.0, 9539178.0] -> [9422399.0, -43.0, 9539210.0]",
+          "structure_origin": "9422367, -60, 9539178",
+          "tournament_pending": false,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "a8c9acd3-5e74-48e0-bf88-026301d46d2e"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "a8458c9c-fa09-4fed-9f40-2228d3330665"
+            }
+          ],
+          "world_tick": 68,
+          "x": 9422376.5,
+          "y": -58.0,
+          "z": 9539192.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "d6096066-075d-40b1-b715-d77403415997",
+          "boundary": "after_native_retracking",
+          "cleanup_pending": true,
+          "destination_feet_block": "Block{minecraft:air}",
+          "destination_head_block": "Block{minecraft:air}",
+          "destination_loaded": true,
+          "destination_standable": true,
+          "destination_x": 9422386.5,
+          "destination_y": -58.0,
+          "destination_z": 9539192.5,
+          "distance_squared": 100.0,
+          "health_before": 36.1,
+          "health_now": 36.1,
+          "max_health_now": 36.1,
+          "original_native_body": true,
+          "return_tag_present": true,
+          "structure_bounds": "AABB[9422367.0, -59.0, 9539178.0] -> [9422399.0, -43.0, 9539210.0]",
+          "structure_origin": "9422367, -60, 9539178",
+          "tournament_pending": true,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "a8c9acd3-5e74-48e0-bf88-026301d46d2e"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "a8458c9c-fa09-4fed-9f40-2228d3330665"
+            }
+          ],
+          "world_tick": 68,
+          "x": 9422376.5,
+          "y": -58.0,
+          "z": 9539192.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "d6096066-075d-40b1-b715-d77403415997",
+          "boundary": "after_original_one_tick_delay",
+          "cleanup_pending": false,
+          "destination_feet_block": "Block{minecraft:air}",
+          "destination_head_block": "Block{minecraft:air}",
+          "destination_loaded": true,
+          "destination_standable": true,
+          "destination_x": 9422386.5,
+          "destination_y": -58.0,
+          "destination_z": 9539192.5,
+          "distance_squared": 0.0,
+          "health_before": 36.1,
+          "health_now": 36.1,
+          "max_health_now": 36.1,
+          "original_native_body": false,
+          "return_tag_present": false,
+          "structure_bounds": "AABB[9422367.0, -59.0, 9539178.0] -> [9422399.0, -43.0, 9539210.0]",
+          "structure_origin": "9422367, -60, 9539178",
+          "tournament_pending": false,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "a8c9acd3-5e74-48e0-bf88-026301d46d2e"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "a8458c9c-fa09-4fed-9f40-2228d3330665"
+            }
+          ],
+          "world_tick": 69,
+          "x": 9422386.5,
+          "y": -58.0,
+          "z": 9539192.5
+        }
+      ],
+      "process_exit": 0,
+      "testcases": [
+        {
+          "classname": "huntersgates:formation_arena",
+          "errors": 0,
+          "failures": 0,
+          "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+          "skipped": 0,
+          "time": "0.264"
+        }
+      ]
+    },
+    "final-three-controls": {
+      "compiled_hashes": {
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture$1.class": "36df7910e5ccc0da3b0806d4c531cc78566467648f35f79509fac858d929bac0",
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture.class": "7eb10cfca890c76bb685ef6cf02e9651f4d3704798b8f97264821ab121780126",
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests.class": "50c7b281ab0214fb7dd2b36bae4b886c11a39998a8902f95ccbb9fc7f573b84e"
+      },
+      "elapsed_seconds": 54.25693591399977,
+      "fixture_sha256": "791949d2e9a511c3e5c45b91a7d47f38f1cf7e625783d504a19f98e86a77ca9f",
+      "normal_all_dimensions_saved": true,
+      "observations": [
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "baba8902-bcc8-42b1-a309-a7676156d506",
+          "boundary": "blocked_before_native_demotion",
+          "cleanup_pending": false,
+          "destination_feet_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_head_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_loaded": true,
+          "destination_standable": false,
+          "destination_x": -8237800.5,
+          "destination_y": -58.0,
+          "destination_z": 303848.5,
+          "distance_squared": 289.0,
+          "health_before": 29.2,
+          "health_now": 29.2,
+          "max_health_now": 29.2,
+          "original_native_body": true,
+          "return_tag_present": true,
+          "structure_bounds": "AABB[-8237800.0, -59.0, 303831.0] -> [-8237768.0, -43.0, 303863.0]",
+          "structure_origin": "-8237800, -60, 303831",
+          "tournament_pending": false,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "da724660-72b7-4a81-a78a-f9bd6707d2bb"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "4c109db5-f279-4f27-a2c3-907ab2949866"
+            }
+          ],
+          "world_tick": 22,
+          "x": -8237783.5,
+          "y": -58.0,
+          "z": 303848.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "baba8902-bcc8-42b1-a309-a7676156d506",
+          "boundary": "blocked_after_native_retracking",
+          "cleanup_pending": true,
+          "destination_feet_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_head_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_loaded": true,
+          "destination_standable": false,
+          "destination_x": -8237800.5,
+          "destination_y": -58.0,
+          "destination_z": 303848.5,
+          "distance_squared": 289.0,
+          "health_before": 29.2,
+          "health_now": 29.2,
+          "max_health_now": 29.2,
+          "original_native_body": true,
+          "return_tag_present": true,
+          "structure_bounds": "AABB[-8237800.0, -59.0, 303831.0] -> [-8237768.0, -43.0, 303863.0]",
+          "structure_origin": "-8237800, -60, 303831",
+          "tournament_pending": true,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "da724660-72b7-4a81-a78a-f9bd6707d2bb"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "4c109db5-f279-4f27-a2c3-907ab2949866"
+            }
+          ],
+          "world_tick": 22,
+          "x": -8237783.5,
+          "y": -58.0,
+          "z": 303848.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "d888b9ad-f8d4-4f51-bc44-f2f8001a0713",
+          "boundary": "before_native_demotion",
+          "cleanup_pending": false,
+          "destination_feet_block": "Block{minecraft:air}",
+          "destination_head_block": "Block{minecraft:air}",
+          "destination_loaded": true,
+          "destination_standable": true,
+          "destination_x": -8237741.5,
+          "destination_y": -58.0,
+          "destination_z": 303848.5,
+          "distance_squared": 100.0,
+          "health_before": 31.5,
+          "health_now": 31.5,
+          "max_health_now": 31.5,
+          "original_native_body": true,
+          "return_tag_present": true,
+          "structure_bounds": "AABB[-8237763.0, -59.0, 303831.0] -> [-8237731.0, -43.0, 303863.0]",
+          "structure_origin": "-8237763, -60, 303831",
+          "tournament_pending": false,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "d427b671-a4a9-40a0-b304-d63712a529bc"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "a59b6473-7ff1-48a5-8316-01e07c616443"
+            }
+          ],
+          "world_tick": 22,
+          "x": -8237751.5,
+          "y": -58.0,
+          "z": 303848.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "d888b9ad-f8d4-4f51-bc44-f2f8001a0713",
+          "boundary": "after_native_retracking",
+          "cleanup_pending": true,
+          "destination_feet_block": "Block{minecraft:air}",
+          "destination_head_block": "Block{minecraft:air}",
+          "destination_loaded": true,
+          "destination_standable": true,
+          "destination_x": -8237741.5,
+          "destination_y": -58.0,
+          "destination_z": 303848.5,
+          "distance_squared": 100.0,
+          "health_before": 31.5,
+          "health_now": 31.5,
+          "max_health_now": 31.5,
+          "original_native_body": true,
+          "return_tag_present": true,
+          "structure_bounds": "AABB[-8237763.0, -59.0, 303831.0] -> [-8237731.0, -43.0, 303863.0]",
+          "structure_origin": "-8237763, -60, 303831",
+          "tournament_pending": true,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "d427b671-a4a9-40a0-b304-d63712a529bc"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "a59b6473-7ff1-48a5-8316-01e07c616443"
+            }
+          ],
+          "world_tick": 22,
+          "x": -8237751.5,
+          "y": -58.0,
+          "z": 303848.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 1,
+          "actor_uuid": "baba8902-bcc8-42b1-a309-a7676156d506",
+          "boundary": "blocked_after_original_one_tick_delay",
+          "cleanup_pending": false,
+          "destination_feet_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_head_block": "Block{minecraft:barrier}[waterlogged=false]",
+          "destination_loaded": true,
+          "destination_standable": false,
+          "destination_x": -8237800.5,
+          "destination_y": -58.0,
+          "destination_z": 303848.5,
+          "distance_squared": 289.0,
+          "health_before": 29.2,
+          "health_now": 29.2,
+          "max_health_now": 29.2,
+          "original_native_body": true,
+          "return_tag_present": false,
+          "structure_bounds": "AABB[-8237800.0, -59.0, 303831.0] -> [-8237768.0, -43.0, 303863.0]",
+          "structure_origin": "-8237800, -60, 303831",
+          "tournament_pending": false,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "da724660-72b7-4a81-a78a-f9bd6707d2bb"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "4c109db5-f279-4f27-a2c3-907ab2949866"
+            }
+          ],
+          "world_tick": 23,
+          "x": -8237783.5,
+          "y": -58.0,
+          "z": 303848.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 1,
+          "actor_uuid": "d888b9ad-f8d4-4f51-bc44-f2f8001a0713",
+          "boundary": "after_original_one_tick_delay",
+          "cleanup_pending": false,
+          "destination_feet_block": "Block{minecraft:air}",
+          "destination_head_block": "Block{minecraft:air}",
+          "destination_loaded": true,
+          "destination_standable": true,
+          "destination_x": -8237741.5,
+          "destination_y": -58.0,
+          "destination_z": 303848.5,
+          "distance_squared": 0.0,
+          "health_before": 31.5,
+          "health_now": 31.5,
+          "max_health_now": 31.5,
+          "original_native_body": true,
+          "return_tag_present": false,
+          "structure_bounds": "AABB[-8237763.0, -59.0, 303831.0] -> [-8237731.0, -43.0, 303863.0]",
+          "structure_origin": "-8237763, -60, 303831",
+          "tournament_pending": false,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "d427b671-a4a9-40a0-b304-d63712a529bc"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "a59b6473-7ff1-48a5-8316-01e07c616443"
+            }
+          ],
+          "world_tick": 23,
+          "x": -8237741.5,
+          "y": -58.0,
+          "z": 303848.5
+        }
+      ],
+      "process_exit": 0,
+      "testcases": [
+        {
+          "classname": "huntersgates:formation_arena",
+          "errors": 0,
+          "failures": 0,
+          "name": "nativetournamentreturnrefusesactualarenabarrieraftersectiontraversal",
+          "skipped": 0,
+          "time": "0.198"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "errors": 0,
+          "failures": 0,
+          "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+          "skipped": 0,
+          "time": "0.06"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "errors": 0,
+          "failures": 0,
+          "name": "chunkdemotionretiresnpceffectsaftertraversalandrejectsrapidreuse",
+          "skipped": 0,
+          "time": "0.026"
+        }
+      ]
+    },
+    "passive-original": {
+      "compiled_hashes": {
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture$1.class": "84acf369257621c005ec6a88c79539eb0d13552dd5d10bc77eb5cdcb84a2a484",
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture.class": "c9bc6705c4f5e8722dd92262f9f0c3e999d205cde896734dd1fe4da8c7ae1732",
+        "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests.class": "70fd6ce5059ff03807e232655adcfb49b56dd7759534571aa8b4dec649d3c8a2"
+      },
+      "elapsed_seconds": 74.43760323399874,
+      "fixture_sha256": "1e13995bcaa9dfe29558f9be1090681eacf5f9f3842d551a2e48538e070200be",
+      "normal_all_dimensions_saved": true,
+      "observations": [
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "d17a7daa-b77d-4c1d-bebe-b479f2dc6e40",
+          "boundary": "before_native_demotion",
+          "cleanup_pending": false,
+          "destination_loaded": true,
+          "destination_standable": true,
+          "destination_x": -7114097.5,
+          "destination_y": -58.0,
+          "destination_z": -4545415.5,
+          "distance_squared": 100.0,
+          "health_before": 31.5,
+          "health_now": 31.5,
+          "max_health_now": 31.5,
+          "original_native_body": true,
+          "return_tag_present": true,
+          "tournament_pending": false,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "3b86e87f-8b26-4682-988f-22174638a8a1"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "4c9c2227-e7d7-40bb-9adb-bbfbb3a62adf"
+            }
+          ],
+          "world_tick": 22,
+          "x": -7114087.5,
+          "y": -58.0,
+          "z": -4545415.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 0,
+          "actor_uuid": "d17a7daa-b77d-4c1d-bebe-b479f2dc6e40",
+          "boundary": "after_native_retracking",
+          "cleanup_pending": true,
+          "destination_loaded": true,
+          "destination_standable": true,
+          "destination_x": -7114097.5,
+          "destination_y": -58.0,
+          "destination_z": -4545415.5,
+          "distance_squared": 100.0,
+          "health_before": 31.5,
+          "health_now": 31.5,
+          "max_health_now": 31.5,
+          "original_native_body": true,
+          "return_tag_present": true,
+          "tournament_pending": true,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "3b86e87f-8b26-4682-988f-22174638a8a1"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "4c9c2227-e7d7-40bb-9adb-bbfbb3a62adf"
+            }
+          ],
+          "world_tick": 22,
+          "x": -7114087.5,
+          "y": -58.0,
+          "z": -4545415.5
+        },
+        {
+          "actor_removal": "null",
+          "actor_removed": false,
+          "actor_tick": 1,
+          "actor_uuid": "d17a7daa-b77d-4c1d-bebe-b479f2dc6e40",
+          "boundary": "after_original_one_tick_delay",
+          "cleanup_pending": false,
+          "destination_loaded": true,
+          "destination_standable": true,
+          "destination_x": -7114097.5,
+          "destination_y": -58.0,
+          "destination_z": -4545415.5,
+          "distance_squared": 0.0,
+          "health_before": 31.5,
+          "health_now": 31.5,
+          "max_health_now": 31.5,
+          "original_native_body": true,
+          "return_tag_present": false,
+          "tournament_pending": false,
+          "witnesses": [
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "3b86e87f-8b26-4682-988f-22174638a8a1"
+            },
+            {
+              "removal": "null",
+              "removed": false,
+              "uuid": "4c9c2227-e7d7-40bb-9adb-bbfbb3a62adf"
+            }
+          ],
+          "world_tick": 23,
+          "x": -7114097.5,
+          "y": -58.0,
+          "z": -4545415.5
+        }
+      ],
+      "process_exit": 0,
+      "testcases": [
+        {
+          "classname": "huntersgates:formation_arena",
+          "errors": 0,
+          "failures": 0,
+          "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+          "skipped": 0,
+          "time": "0.194"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "errors": 0,
+          "failures": 0,
+          "name": "chunkdemotionretiresnpceffectsaftertraversalandrejectsrapidreuse",
+          "skipped": 0,
+          "time": "0.029"
+        }
+      ]
+    }
+  },
+  "schema": 1,
+  "scope": "Local fixture correctness and original safety controls, not final combined-source CI acceptance",
+  "source_variants": {
+    "aligned-negative": "86fc862269317b2f6aca64323f0ce51424a237c8fd0f7e8aa50b58d956a29db2",
+    "aligned-positive": "587c36716c82d0c2aebc5d9eb30722740f3baae1f5ce77da31a54dd7ab29b694",
+    "corrected-candidate": "791949d2e9a511c3e5c45b91a7d47f38f1cf7e625783d504a19f98e86a77ca9f",
+    "original": "4250f11a08bae649641cb8bc5bf7c535c978a80a8c996a6cd2b5149531997a68",
+    "passive": "1e13995bcaa9dfe29558f9be1090681eacf5f9f3842d551a2e48538e070200be",
+    "passive-geometry": "00cad59faea7bd7ea593d66543b0fdeb20619b40703fc7292ae9218412921b28"
+  },
+  "status": "controlled_native_boundary_failure_reproduced_and_final_three_cases_passed",
+  "unchanged_original_predicate_sha256": "83db2ee0ef937c33155e1ee57f71e1563d24a81321c8d556c6e1163019964bd4"
+}

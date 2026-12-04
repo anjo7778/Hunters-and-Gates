@@ -1,0 +1,624 @@
+{
+  "schema": 1,
+  "status": "read_only_evidence_review_no_source_edits",
+  "conclusion": "PR204 fails during paid private-charter boarding after the player reaches flight altitude without any recorded authoritative boarding, loses the native vehicle view, and falls. It supplies a later failure than PR193 but does not establish packet delivery, a guard rejection, or the cause of the local/native-view divergence.",
+  "inputs": {
+    "run_id": 47236773293,
+    "pr": 204,
+    "published_head": "35af009d01944e8cf35a177cbaf34eb6776fdd16",
+    "ci_merge": "a32461c7fbc97ca372583bf95fbb62a7c3db4ba4",
+    "artifact": {
+      "id": 15799465201,
+      "path": "/tmp/phase7-pr204-journeys/artifact-15799465201.zip",
+      "sha256": "fb3b4e6fcf00f5efc1912f1c189e2f68ff03a1d5a191b3e243219e2d6a5c7a58",
+      "members_read": [
+        "result.json",
+        "diagnostic-latest.log.txt",
+        "private_charter_ticket.png"
+      ]
+    },
+    "latest_result": {
+      "path": "/tmp/phase7-pr204-journeys/result.json",
+      "sha256": "f7343ac1aabd1d949320da0ae8696f208dc352b225cd80d6ea2f848383f3203e"
+    },
+    "original_result": {
+      "path": "/workspace/scratch/a74b51486894/phase7-ci-193/final-combined-hosted/normal-journeys/original-selected/result.json.gz",
+      "gzip_sha256": "1fb16e1c2da98d802e92169266dc4d93e6d50f08f576116730f5031f6c15f40c",
+      "ci_merge": "24d8493f401daf0ec85ebbff26a74f6813fb63f3",
+      "run_id": 47220240954
+    },
+    "fixture_source": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "git_blob": "56c004e997323a4d323851d3583722ce0f102e80",
+      "identical_at": [
+        "c165529a82719c90a8a3451d6687f5b7e06a32d6",
+        "24d8493f401daf0ec85ebbff26a74f6813fb63f3",
+        "35af009d01944e8cf35a177cbaf34eb6776fdd16",
+        "a32461c7fbc97ca372583bf95fbb62a7c3db4ba4",
+        "122a31206b9adb77bcc3eef055509d27d505eebc^"
+      ],
+      "ci_merge_verification": "GitHub fetch_file returned the same blob SHA and the original local-isRiding early-return code.",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/blob/a32461c7fbc97ca372583bf95fbb62a7c3db4ba4/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java"
+    },
+    "native_runtime": {
+      "path": "/workspace/scratch/ee6ecd9112a2/phase7-charter-boarding/addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "sha_verified": true,
+      "vehicle_riding_movement_bytecode_rechecked": true
+    },
+    "proposal_commit": "122a31206b9adb77bcc3eef055509d27d505eebc"
+  },
+  "latest_result": {
+    "status": "failed",
+    "source_commit": "a32461c7fbc97ca372583bf95fbb62a7c3db4ba4",
+    "recorded_at": "2026-12-04T02:15:51.781936456Z",
+    "current_step": "walk through the actual native open doors for private_charter leg 1",
+    "error": "java.lang.IllegalStateException: The disposable native passenger died during boarding",
+    "screen": "net.minecraft.client.gui.screens.DeathScreen",
+    "fixture_total_limit_millis": 7200000,
+    "checks": 1009,
+    "screenshots": 48,
+    "private_charter_journey_receipt_present": false,
+    "last_completed_check": "wait for the paid private_charter leg 1 departure"
+  },
+  "purchase": {
+    "client_gold": 907808,
+    "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+    "gold_before": 908308,
+    "new_player_tickets": [
+      "5f3539d9-ac1a-4574-bc80-d31474c62175"
+    ],
+    "other_actor_ticket_count": 0,
+    "mode": "CHARTER",
+    "other_actor_tickets": [],
+    "origin": "f/1/0/airport/0",
+    "gold_after": 907808,
+    "destination": "f/0/1/airport/0",
+    "server_message": "Aircraft chartered for 500 gold. Board its open doors; the reservation ends at arrival or cancellation.",
+    "bound_aircraft": "956487497918229220",
+    "ticket_binding_matches_in_all_four_flight_samples": true
+  },
+  "initial_door": {
+    "source": "native_journey_observations.private_charter_leg1_boarding_decisions.history[0]",
+    "client_tick": 56575,
+    "position": [
+      546.5,
+      75.0,
+      237.5
+    ],
+    "on_ground": true,
+    "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+    "selected": "956487497918229220",
+    "counts_order": [
+      "visible_vehicles",
+      "at_origin",
+      "matching_itinerary",
+      "open_stopped_fleet",
+      "native_door_boxes",
+      "platform_valid_boxes"
+    ],
+    "counts": [
+      2,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "selected_visible_aircraft": {
+      "native_doors_open": true,
+      "next_route": "-6821857069838878450",
+      "head": [
+        548.5,
+        72.0,
+        240.5
+      ],
+      "moving": false,
+      "origin": "5413565313707031653",
+      "destination": "1813124560756171190",
+      "door_multiplier": 1,
+      "vehicle": "956487497918229220",
+      "route": "-1400202229149188948"
+    },
+    "platform_valid_door": {
+      "model": "a320",
+      "vehicle": "956487497918229220",
+      "native_bounds": [
+        -2.5,
+        3.0,
+        -14.3125,
+        -1.8125,
+        3.0,
+        -13.3125
+      ],
+      "distance_squared": 1.374164124999917,
+      "below_target": "Block{minecraft:air}",
+      "platform_valid": true,
+      "target": [
+        547.31225,
+        75.05,
+        238.34375
+      ],
+      "vertical_difference": 0.04999999999999716
+    },
+    "interpretation": "A real, stopped, open matching native aircraft and platform-valid model doorway were found. The air block below the transformed doorway does not by itself disprove native model-floor support."
+  },
+  "flight_timeline": [
+    {
+      "sample": 1,
+      "recorded_at_utc": "2026-12-04T02:15:00.502749274Z",
+      "server_tick": 56575,
+      "native_millis": 1796348993020,
+      "server_player_position": [
+        546.5,
+        75.0,
+        237.5
+      ],
+      "player_alive": true,
+      "client_tick_at_request": 56575,
+      "client_position_at_request": [
+        546.5,
+        75.0,
+        237.5
+      ],
+      "client_position_at_completion": [
+        546.5679618381967,
+        75.0,
+        237.57059935776607
+      ],
+      "client_visible_vehicles": 2,
+      "native_client_existing_ids": [
+        "-1346296192219704071",
+        "956487497918229220"
+      ],
+      "native_client_position": [
+        580,
+        73,
+        176
+      ],
+      "native_update_radius": 80.0,
+      "ticket_status": "WAITING",
+      "ticket_materialized": false,
+      "ticket_vehicle": "",
+      "ticket_binding_matches": true,
+      "observation_queue_millis": 53,
+      "bound_aircraft": {
+        "id": "956487497918229220",
+        "valid": true,
+        "moving": false,
+        "door_multiplier": 1,
+        "rail_progress": 66.0,
+        "current_platform": "5413565313707031653",
+        "next_platform": "1813124560756171190",
+        "current_route": "-1400202229149188948",
+        "next_route": "-6821857069838878450"
+      }
+    },
+    {
+      "sample": 2,
+      "recorded_at_utc": "2026-12-04T02:15:46.128589113Z",
+      "server_tick": 57413,
+      "native_millis": 1796349034920,
+      "server_player_position": [
+        2221.9502683060373,
+        385.40739540236484,
+        -191.9659934033619
+      ],
+      "player_alive": true,
+      "client_tick_at_request": 57407,
+      "client_position_at_request": [
+        2221.9502683060373,
+        385.40739540236484,
+        -191.9659934033619
+      ],
+      "client_position_at_completion": [
+        2221.9502683060373,
+        384.89044745325987,
+        -191.9659934033619
+      ],
+      "client_visible_vehicles": 0,
+      "native_client_existing_ids": [],
+      "native_client_position": [
+        2233,
+        388,
+        -30
+      ],
+      "native_update_radius": 80.0,
+      "ticket_status": "WAITING",
+      "ticket_materialized": false,
+      "ticket_vehicle": "",
+      "ticket_binding_matches": true,
+      "observation_queue_millis": 66,
+      "bound_aircraft": {
+        "id": "956487497918229220",
+        "valid": true,
+        "moving": true,
+        "door_multiplier": -1,
+        "rail_progress": 2241.7765373333427,
+        "current_platform": "5413565313707031653",
+        "next_platform": "1813124560756171190",
+        "current_route": "-1400202229149188948",
+        "next_route": "-6821857069838878450"
+      }
+    },
+    {
+      "sample": 3,
+      "recorded_at_utc": "2026-12-04T02:15:48.129979118Z",
+      "server_tick": 57476,
+      "native_millis": 1796349038070,
+      "server_player_position": [
+        2221.9502683060373,
+        322.9228983023656,
+        -191.9659934033619
+      ],
+      "player_alive": true,
+      "client_tick_at_request": 57476,
+      "client_position_at_request": [
+        2221.9502683060373,
+        322.9228983023656,
+        -191.9659934033619
+      ],
+      "client_position_at_completion": [
+        2221.9502683060373,
+        320.51963904242825,
+        -191.9659934033619
+      ],
+      "client_visible_vehicles": 0,
+      "native_client_existing_ids": [],
+      "native_client_position": [
+        2221,
+        348,
+        -192
+      ],
+      "native_update_radius": 80.0,
+      "ticket_status": "WAITING",
+      "ticket_materialized": false,
+      "ticket_vehicle": "",
+      "ticket_binding_matches": true,
+      "observation_queue_millis": 67,
+      "bound_aircraft": {
+        "id": "956487497918229220",
+        "valid": true,
+        "moving": true,
+        "door_multiplier": -1,
+        "rail_progress": 2504.276537333333,
+        "current_platform": "5413565313707031653",
+        "next_platform": "1813124560756171190",
+        "current_route": "-1400202229149188948",
+        "next_route": "-6821857069838878450"
+      }
+    },
+    {
+      "sample": 4,
+      "recorded_at_utc": "2026-12-04T02:15:50.162168061Z",
+      "server_tick": 57517,
+      "native_millis": 1796349040120,
+      "server_player_position": [
+        2221.9502683060373,
+        214.60561330730326,
+        -191.9659934033619
+      ],
+      "player_alive": true,
+      "client_tick_at_request": 57514,
+      "client_position_at_request": [
+        2221.9502683060373,
+        214.60561330730326,
+        -191.9659934033619
+      ],
+      "client_position_at_completion": [
+        2221.9502683060373,
+        208.1593041900995,
+        -191.9659934033619
+      ],
+      "client_visible_vehicles": 0,
+      "native_client_existing_ids": [],
+      "native_client_position": [
+        2221,
+        348,
+        -192
+      ],
+      "native_update_radius": 80.0,
+      "ticket_status": "WAITING",
+      "ticket_materialized": false,
+      "ticket_vehicle": "",
+      "ticket_binding_matches": true,
+      "observation_queue_millis": 145,
+      "bound_aircraft": {
+        "id": "956487497918229220",
+        "valid": true,
+        "moving": true,
+        "door_multiplier": -1,
+        "rail_progress": 2675.1098706666603,
+        "current_platform": "5413565313707031653",
+        "next_platform": "1813124560756171190",
+        "current_route": "-1400202229149188948",
+        "next_route": "-6821857069838878450"
+      }
+    }
+  ],
+  "fall_decisions": [
+    {
+      "sample": 2,
+      "client_tick": 57407,
+      "position": [
+        2221.9502683060373,
+        385.40739540236484,
+        -191.9659934033619
+      ],
+      "motion": [
+        0.0,
+        -0.5169479491049732,
+        0.0
+      ],
+      "on_ground": false,
+      "visible_vehicle_count": 0,
+      "selected": "none",
+      "input": {
+        "jump": false,
+        "forward": 0.0,
+        "crouch": false,
+        "strafe": 0.0,
+        "fixture_forward_key": false,
+        "fixture_jump_key": false
+      }
+    },
+    {
+      "sample": 3,
+      "client_tick": 57476,
+      "position": [
+        2221.9502683060373,
+        322.9228983023656,
+        -191.9659934033619
+      ],
+      "motion": [
+        0.0,
+        -2.4032592599373506,
+        0.0
+      ],
+      "on_ground": false,
+      "visible_vehicle_count": 0,
+      "selected": "none",
+      "input": {
+        "jump": false,
+        "forward": 0.0,
+        "crouch": false,
+        "strafe": 0.0,
+        "fixture_forward_key": false,
+        "fixture_jump_key": false
+      }
+    },
+    {
+      "sample": 4,
+      "client_tick": 57514,
+      "position": [
+        2221.9502683060373,
+        214.60561330730326,
+        -191.9659934033619
+      ],
+      "motion": [
+        0.0,
+        -3.216115684007758,
+        0.0
+      ],
+      "on_ground": false,
+      "visible_vehicle_count": 0,
+      "selected": "none",
+      "input": {
+        "jump": false,
+        "forward": 0.0,
+        "crouch": false,
+        "strafe": 0.0,
+        "fixture_forward_key": false,
+        "fixture_jump_key": false
+      }
+    }
+  ],
+  "observation_gap": {
+    "wall_seconds_between_first_two_flight_samples": 45.62584,
+    "native_millis_between_samples": 41900,
+    "authoritative_wait_samples_during_gap": [
+      {
+        "server_tick": 56677,
+        "native_millis": 1796348998120,
+        "wall_elapsed_millis": 436597,
+        "riding_native_vehicle": ""
+      },
+      {
+        "server_tick": 56778,
+        "native_millis": 1796349003170,
+        "wall_elapsed_millis": 441625,
+        "riding_native_vehicle": ""
+      },
+      {
+        "server_tick": 56879,
+        "native_millis": 1796349008220,
+        "wall_elapsed_millis": 446697,
+        "riding_native_vehicle": ""
+      },
+      {
+        "server_tick": 56980,
+        "native_millis": 1796349013270,
+        "wall_elapsed_millis": 451746,
+        "riding_native_vehicle": ""
+      },
+      {
+        "server_tick": 57070,
+        "native_millis": 1796349017770,
+        "wall_elapsed_millis": 456806,
+        "riding_native_vehicle": ""
+      },
+      {
+        "server_tick": 57176,
+        "native_millis": 1796349023070,
+        "wall_elapsed_millis": 462038,
+        "riding_native_vehicle": ""
+      },
+      {
+        "server_tick": 57284,
+        "native_millis": 1796349028470,
+        "wall_elapsed_millis": 466946,
+        "riding_native_vehicle": ""
+      },
+      {
+        "server_tick": 57321,
+        "native_millis": 1796349030320,
+        "wall_elapsed_millis": 476357,
+        "riding_native_vehicle": ""
+      },
+      {
+        "server_tick": 57413,
+        "native_millis": 1796349034920,
+        "wall_elapsed_millis": 477081,
+        "riding_native_vehicle": ""
+      }
+    ],
+    "first_falling_sample_player_to_native_head_metres": 186.51032997487835,
+    "same_native_tick_head": [
+      2115.65756218086,
+      384.0,
+      -345.21736550197033
+    ],
+    "same_native_tick": 57413,
+    "native_registration_position_to_head_metres": 336.3736541813902,
+    "inference": "Continued native-wait reads rule out a complete 45-second observer stall. Both passive diagnostic paths suppress new samples on local isRiding, so their shared gap strongly fits a local mount that never satisfied the authoritative boarding predicate. The local rider fields were not archived, so this is an inference."
+  },
+  "native_wait": {
+    "samples": 96,
+    "unique_recorded_riding_values": [
+      ""
+    ],
+    "entry_server_tick": 47945,
+    "final_server_tick": 57534,
+    "boarding_wall_elapsed_millis": 482038,
+    "elapsed_scope": "The native AIR wait was created during charter availability waiting, before paid boarding; 482038ms is not the time since the open-door observation.",
+    "boarding_wall_limit_millis": 2700000,
+    "stall_wall_limit_millis": 240000,
+    "deadline_native_millis": 1796350611770,
+    "last_native_millis": 1796349040970,
+    "native_deadline_remaining_millis": 1570800,
+    "failure_was_timeout": false
+  },
+  "original_comparison": {
+    "result": {
+      "status": "failed",
+      "source_commit": "24d8493f401daf0ec85ebbff26a74f6813fb63f3",
+      "recorded_at": "2026-12-04T00:45:46.007685555Z",
+      "current_step": "walk through the actual native open doors for private_charter leg 1",
+      "error": "Disposable city fixture watchdog: total deadline exceeded",
+      "screen": "none",
+      "fixture_total_limit_millis": 7200000
+    },
+    "checks": 1009,
+    "screenshots": 48,
+    "door_decisions": 1,
+    "flight_observations": 1,
+    "first_flight_observed_at": "2026-12-04T00:18:54.621685577Z",
+    "seconds_first_flight_to_failure": 1611.386,
+    "native_wait_samples": 403,
+    "unique_recorded_riding_values": [
+      ""
+    ],
+    "shared_witnesses": [
+      "Same fixture source blob, 1009 checks, 48 captures, same failed boarding step and 500-gold purchase.",
+      "Same starting player position [546.5,75,237.5], model door geometry, six decision counts [2,1,1,1,2,1], native route contexts and bound-aircraft open dwell state.",
+      "Native vehicle/platform/siding IDs differ across disposable worlds; each run binds its own exact body.",
+      "Both lack an authoritative private-charter journey receipt and sampled native rider acknowledgement."
+    ],
+    "difference": "PR193 retained only its initial flight/door observation and ended at the full fixture deadline about 26m51s later. PR204 resumed diagnostics after about 45.6s with empty native views and a falling player, then died. The new artifact demonstrates an additional failure trajectory; it is not proof that both endings share one cause."
+  },
+  "public_flight_control": {
+    "completed_journey_present": true,
+    "origin": "f/0/1/airport/0",
+    "destination": "f/1/0/airport/0",
+    "paid": 5,
+    "start_tick": 42804,
+    "arrival_tick": 47701,
+    "route_preload_requests": 0,
+    "scope": "The earlier public AIR journey completed in this run. It does not prove private-charter packet admission because the reservation, ticket route and selected-body constraints differ."
+  },
+  "log_events": [
+    {
+      "line": 26,
+      "text": "[04Dec2026 01:46:44.208] [Render thread/ERROR] [com.mojang.text2speech.Narrator/]: Error while loading the narrator"
+    },
+    {
+      "line": 320,
+      "text": "[04Dec2026 02:15:00.483] [Render thread/INFO] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for private_charter leg 1"
+    },
+    {
+      "line": 327,
+      "text": "[04Dec2026 02:15:10.729] [Render thread/ERROR] [com.mojang.text2speech.Narrator/]: Error while loading the narrator"
+    },
+    {
+      "line": 489,
+      "text": "[04Dec2026 02:15:10.731] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Next station: Airport 0-1."
+    },
+    {
+      "line": 491,
+      "text": "[04Dec2026 02:15:39.608] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2598ms or 51 ticks behind"
+    },
+    {
+      "line": 501,
+      "text": "[04Dec2026 02:15:51.635] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: HG_Modern_Test fell from a high place"
+    },
+    {
+      "line": 502,
+      "text": "[04Dec2026 02:15:51.730] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] HG_Modern_Test fell from a high place"
+    },
+    {
+      "line": 503,
+      "text": "[04Dec2026 02:15:51.778] [Render thread/ERROR] [com.huntersandgates.test.client.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_FAILED at walk through the actual native open doors for private_charter leg 1"
+    }
+  ],
+  "screenshot_review": {
+    "member": "private_charter_ticket.png",
+    "sha256": "23741c7cf80e507d8c04d0ae66116cde1f8f9968795177597ddb2289334c6b6f",
+    "viewed": true,
+    "observed": "Airport CityTerminalScreen shows 907808 gold, Selected: Private charter, and the 500-gold charter confirmation.",
+    "limitation": "This is the latest relevant capture and precedes boarding. No private-charter boarded/in-flight/fall PNG exists among the 48 captures."
+  },
+  "what_is_proven": [
+    "A 500-gold ticket and exact charter-aircraft binding were issued, and an actual matching open native doorway was available.",
+    "Every archived private-charter ticket sample remains WAITING, unmaterialized, with no canonical vehicle ID; all 96 native-wait samples report an empty riding identity.",
+    "At 02:15:46 the server and client player coordinates are near Y=385 while both native views contain no vehicles; subsequent samples keep X/Z fixed and decrease Y with downward velocity and no forward/jump input.",
+    "The native aircraft remains valid and moving in the server fleet while the player falls.",
+    "The server log records a fatal high-place fall at 02:15:51.635; the fixture correctly fails the existing alive assertion and presents DeathScreen.",
+    "The observer guard protects only against mob-sourced damage. Its recorded event is much earlier; it does not suppress fall damage."
+  ],
+  "not_proven": [
+    "Whether an ordinary native riding packet was scheduled, sent, delivered, rejected, or accepted during the unsampled interval.",
+    "Any particular MtrTicketGuard rejection predicate or production charter admission defect.",
+    "The exact instant or cause of native-client vehicle removal, local mount loss, or client/server position divergence.",
+    "Absence of a transient admission between samples; the narrower supported statement is that no authoritative admission was recorded or accepted by the fixture.",
+    "That missing narrator flite support or the 2598ms server-lag warning caused the failure.",
+    "That the four-file proposal fixes either this fall or the earlier timeout."
+  ],
+  "proposal_assessment": {
+    "judgment": "Still a credible, bounded diagnostic/fixture correction; no concrete new source bug identified, and not a proven production fix.",
+    "source_mechanism": "Pinned MTR startRiding assigns local body/car/coordinates without sending for a nonzero body. Ordinary movePlayer schedules sendPositionUpdateTime=currentTimeMillis+1000 when local X/Z input is nonzero and no update is scheduled; native tick sends when due, and sendUpdate resets the timer. The original fixture stops input as soon as local isRiding becomes true.",
+    "guards": [
+      "Only an exact, already-selected AIR body/car local mount lacking exact server acknowledgement can request the continuation.",
+      "Direction is derived from the selected original model doorway and adjacent original cabin floor, using one actual native car pose.",
+      "One pulse is latched per uninterrupted exact mount. Scheduling observation releases input; later timer reset does not restart that pulse.",
+      "One second and 0.75 local metres are release-on-observation thresholds. They do not clamp native physics or guarantee no already-consumed overshoot during a stalled frame.",
+      "No native rider, packet, ticket, clock, gravity, invulnerability or vehicle state is assigned by the proposal.",
+      "Exact authoritative boarding and all full/individual wait limits remain required; scheduling alone never counts as success.",
+      "Passive flight observations continue through optimistic local riding until server confirmation, closing the specific historical visibility gap."
+    ],
+    "accepted_main_compatibility": "The reconciled source keeps Phase 6 rail waiting crouch, endpoint-ticket lifecycle and strict depot-aware AIR preview. The pulse is AIR-only, and preview guidance still cannot grant boarding. These source compatibilities do not replace validation of the complete reconciled tree.",
+    "narrow_next_evidence": [
+      "Capture exact local body/car/local-coordinate and scheduler transitions across the one ordinary pulse.",
+      "Observe the real packet reception and unchanged guard decision/reason, correlated to the exact ticket and body; no synthetic packet or admission.",
+      "Require a materialized ticket bound to the actual vehicle plus native simulator riding, then retain original movement, arrival and same-world reopen gates.",
+      "If a timer is already scheduled or the packet is rejected, use that result to investigate the actual failing branch instead of expanding input, wait limits or weakening physical assertions."
+    ]
+  },
+  "mutations": {
+    "finished_transport_outputs_changed": false,
+    "new_files": [
+      "evidence/pr204-journey-review.json"
+    ],
+    "archive_copied": false,
+    "image_extracted_only_to_tmp": true
+  }
+}

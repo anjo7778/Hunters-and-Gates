@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "base_head": "42ebfb6e3bf6b9716c8c8c601a4df768315936d8",
+  "reviewed_source_sha256": {
+    "addon/src/testSupport/java/com/huntersandgates/test/client/ForgeCaptureSequence.java": "f877c0450c7dc779b78cc814e125ddd68e7f705b375e5d9526b9bf8c6c39b555",
+    "addon/src/test/java/com/huntersandgates/test/client/ForgeCaptureSequenceTest.java": "46a3f10c57bc52171f87ba2a111b620054157b591e20067d5a9b911a160f1d01",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/ForgeHammerClientProbe.java": "0065e8c1bd40bf9cd5d25a279a9eedb820177e157f0ba5641e9fcf0ea31f56f4",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java": "5f391c9c6ac42b81342a96bfa8514d641d04089486ea5230c9cefba623fa712b"
+  },
+  "unchanged_gate_and_build_sha256": {
+    "tools/verify_client_smoke.py": "9793ca7e9e2de4107e08b61b4ad3f75a9815bef2ba3e3eac8db3b53f2a655588",
+    "tests/test_client_evidence.py": "60d20039ce0a5266340435d2ed432cf99ed5f53039d20d3f30edc9c9620cfbde",
+    "addon/build.gradle": "f711d0dcbc753480e55c687e2a63af6810f529f4e3b66683708c1a156e966929"
+  },
+  "review": "Read-only final integration review: grouped complete receipt publication, per-render immutable witnesses, exact deferred rejection accounting, unchanged continuous120-second Step, no forge encoding/report between phases, guarded ownership and failure cleanup, bounded90 scalar readbacks.",
+  "status": "reviewed; final client and native test compilation passed; original7-case unit execution reused unchanged"
+}

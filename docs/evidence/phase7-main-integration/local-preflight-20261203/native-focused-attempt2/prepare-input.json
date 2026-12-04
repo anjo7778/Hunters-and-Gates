@@ -1,0 +1,62 @@
+{
+  "started_utc": "2026-12-04T00:20:32.759275+00:00",
+  "source_context": {
+    "scope": "Unpublished local merge preview; HEAD/tree identify the base, not the merged files",
+    "base_head": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+    "base_tree": "7d05caedcfde32e04515f19fdc3d712788eb218e",
+    "merge_heads": [
+      "c165529a82719c90a8a3451d6687f5b7e06a32d6"
+    ],
+    "tracked_status_entries": 3240,
+    "tracked_status_sha256": "8a06894877791c9c4b39300ffb8bbc7c7c8e612c0ca65f8183dc5b28d707023d",
+    "unmerged_index_paths": [],
+    "identity_authority": "source-inputs.json plus runtime-inputs.json, not a clean committed tree"
+  },
+  "source_manifest_sha256": "6bc6d119e46c8fff1b06f4e87c99ec072193902d10afbf6ad1c40bb4cf5e1c3a",
+  "command": [
+    "/tmp/phase7-main-preview-f9e565903538/addon/gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "-Dorg.gradle.jvmargs=-Xmx384m -XX:ActiveProcessorCount=2",
+    "-Dorg.gradle.parallel=false",
+    "-I",
+    "/tmp/phase7-main-review-evidence-f9e565903538/native-focused-attempt2/heap.gradle",
+    "-I",
+    "/tmp/phase7-main-review-evidence-f9e565903538/native-focused-attempt2/launch-capture.gradle",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PgameTestFilter=^(?:laboratoryUsesNativeLearnedAbilitiesManaAndSharedEffectCleanup|laboratoryRecordsFundedAndRefinedNativeCommitsOnce|laboratoryRejectsUnpaidExecutionAndCanceledNativeAllocations|laboratoryContainsCurrentPowerOwnersWithoutDeletingAnotherCaster|nativeTrackingLossRevokesCombatWithoutMutatingSectionIteration|nativeTrackingCleanupCannotInvalidateANewerActorSession|finalArtifactsProtectNativeHealthAndRequireLiveSummonOwnership|nullstoneOnlyDispelsReviewedTemporaryHostileBuffs|nativeRepeatedTrackingLossRetiresTheReplacementActorSession|chunkDemotionRetiresNpcEffectsAfterTraversalAndRejectsRapidReuse|nativeTournamentReturnMovesOnlyAfterSectionTraversal)$",
+    ":prepareGameTestEnvironment",
+    ":prepareGameTestServerRun",
+    ":verifyGameTestRuntimeIsolation",
+    ":captureFocusedNativeLaunch"
+  ],
+  "cwd": "/tmp/phase7-main-preview-f9e565903538/addon",
+  "public_environment": {
+    "JAVA_HOME": "/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2",
+    "GRADLE_USER_HOME": "/tmp/phase7-gradle-f9e565903538",
+    "GITHUB_SHA": null,
+    "JAVA_TOOL_OPTIONS": null,
+    "JDK_JAVA_OPTIONS": null,
+    "_JAVA_OPTIONS": null,
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "TZ": null
+  },
+  "resources": {
+    "memory": {
+      "MemTotal": "10206448 kB",
+      "MemAvailable": "3774168 kB",
+      "SwapTotal": "0 kB",
+      "SwapFree": "0 kB"
+    },
+    "tmp_free_bytes": 618057728,
+    "workspace_free_bytes": 18477056,
+    "active_java_processes": [],
+    "minimum_available_memory_kib": 1048576,
+    "minimum_tmp_free_bytes": 268435456
+  },
+  "fresh_native_directory_absent": true
+}

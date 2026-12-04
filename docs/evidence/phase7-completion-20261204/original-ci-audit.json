@@ -1,0 +1,193 @@
+{
+  "observed_at": "2026-12-04 19:49:48 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": {
+    "number": 204,
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/pull/204",
+    "head": "integration/phase7-main-review-20261203",
+    "sha": "5f3e03ec7752b7860690662f50f7f8c54fe422be",
+    "base_sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "merge_sha": "fa3317b5c6d01006bb0ca564659269a94221c36b",
+    "draft": true,
+    "mergeable": true,
+    "merged": false
+  },
+  "latest_head_runs": [
+    {
+      "id": 47384401785,
+      "name": "Phase 6 native workshop process restart",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47384401785"
+    },
+    {
+      "id": 47384401651,
+      "name": "Phase 6 workshop diagnostic preflight",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47384401651"
+    },
+    {
+      "id": 47384401615,
+      "name": "Published pack delivery smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47384401615"
+    },
+    {
+      "id": 47384401710,
+      "name": "Minecraft 1.21.1 NeoForge compatibility",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47384401710"
+    },
+    {
+      "id": 47384401617,
+      "name": "Hunter powers addon",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47384401617"
+    }
+  ],
+  "acceptance_jobs": [
+    {
+      "id": 145220791004,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Test native System integration in a disposable game world",
+        "Require exactly one genuine God acquisition and original saved receipts"
+      ]
+    },
+    {
+      "id": 145220791400,
+      "name": "city-smoke / independent-city-orders (23)",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145220791513,
+      "name": "city-smoke / city-disabled-order-control",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145220791537,
+      "name": "native-staff / native-staff-candidate",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145220791538,
+      "name": "city-smoke / rendered-cities",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145220791651,
+      "name": "city-smoke / independent-city-orders (3)",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145220791742,
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145220791749,
+      "name": "modern-smoke / native-modern",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145220791792,
+      "name": "modern-smoke / rendered-journeys",
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Exercise actual modern creation, paid journeys and same-world save/reopen"
+      ]
+    },
+    {
+      "id": 145220791908,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen"
+      ]
+    },
+    {
+      "id": 145220791982,
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145220792151,
+      "name": "client-smoke / rendered-client",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "id": 145287627309,
+      "name": "publish-prerelease",
+      "status": "completed",
+      "conclusion": "skipped",
+      "failed_steps": []
+    }
+  ],
+  "native": {
+    "unit_tests": 975,
+    "native_tests": 1025,
+    "native_failures": 1,
+    "failed_test": "nativetankerusespaidwornhighkatanawithoutrankgrant",
+    "failure": "The original funded transaction conserves actual native gold",
+    "source": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExpandedWeaponGameTests.java",
+    "observation_limitation": "NativeWeaponFundsObservation enabled only argentite_mace/Tanker, not failing primordium_heavens_edge/Tanker; failed test XML records no money operands."
+  },
+  "journey": {
+    "job": 145220791792,
+    "step": "border_taxi travelled checkpoint 1792m",
+    "actual_travelled": 1548.9049278507362,
+    "projected_progress": 1571.406192215711,
+    "road_distance": 1743,
+    "driver_stop": "pedestrian:58a31293-39be-479a-80e4-984122922c55",
+    "observations": "Native ticks continue, pavement loaded/clear, speed 0 persists during green. Driver rescans per input, not proven stale stop. No pedestrian position/type retained. Bus journey completed; subsequent journey modes/reopen not reached."
+  },
+  "coastal": {
+    "job": 145220791908,
+    "step": "explore only coastal_ferry endpoint footprints",
+    "stack": "ServerChunkCache.getChunk -> RenderedModernTransitJourneys.exploreFerry:390",
+    "step_elapsed_ms": 240058,
+    "description": "16 synchronous FULL endpoint chunks returned in roughly 197s before next city domain generation; endpoint loading still blocked at watchdog. Boarding/reopen not reached."
+  },
+  "separate_component": {
+    "run": 47258593333,
+    "head": "b3aef4b68d756405533d6e94228f0ce1e11b7c84",
+    "branch": "diagnostic/phase7-boarding-handshake-20261204",
+    "conclusion": "failure",
+    "step": "build the isolated production-template airport component",
+    "note": "Historical separate diagnostic source, not current combined acceptance."
+  },
+  "files": {
+    "native": "15869857052/",
+    "journey": "15870221669/",
+    "coastal": "15875882651/",
+    "journey_job_log": "job-145220791792.log",
+    "coastal_job_log": "job-145220791908.log",
+    "component_job_log": "job-144792103016.log"
+  }
+}

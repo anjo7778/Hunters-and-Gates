@@ -1,0 +1,60 @@
+{
+  "previous_ci_merge": "7601a7ccb14a9cfb22bfa9ae116a8c6868fb6660",
+  "previous_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "current_ci_merge": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "current_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "directory_trees": {
+    "addon/src/main": {
+      "previous_git_tree": "e363419336a71f6b30a334601dddcdf1b6c47d7e",
+      "current_git_tree": "e363419336a71f6b30a334601dddcdf1b6c47d7e",
+      "identical": true
+    },
+    "addon/src/gameTest": {
+      "previous_git_tree": "b410f0fcf06bb98ced7658e4584dc649ffa92689",
+      "current_git_tree": "b410f0fcf06bb98ced7658e4584dc649ffa92689",
+      "identical": true
+    },
+    "addon/src/nativeTestSupport": {
+      "previous_git_tree": "47e845bd03c5bc2c286850a4eaedce07bf003b4a",
+      "current_git_tree": "47e845bd03c5bc2c286850a4eaedce07bf003b4a",
+      "identical": true
+    }
+  },
+  "files": {
+    "addon/src/main/java/com/huntersandgates/citylife/TimberEvents.java": {
+      "previous_blob": "e8309e9463777e0645efdaaedc0481d6e4a96dee",
+      "current_blob": "e8309e9463777e0645efdaaedc0481d6e4a96dee",
+      "sha256": "9cc3ef969ed3b7470a17c14950c2e0db4d6f7e71b1a636baffa785fa266bbb2e",
+      "bytes": 3801,
+      "identical": true
+    },
+    "addon/src/main/java/com/huntersandgates/mixin/TimberOriginalMutationMixin.java": {
+      "previous_blob": "3465584c0e9d51c2e0d4522d5723281af2ba1684",
+      "current_blob": "3465584c0e9d51c2e0d4522d5723281af2ba1684",
+      "sha256": "df94c4480e5c1173bc413f431fd8427f3e43cb22c1d62a0c18ab6838e17c498b",
+      "bytes": 1467,
+      "identical": true
+    },
+    "addon/src/main/java/com/huntersandgates/society/commerce/TimberService.java": {
+      "previous_blob": "85b54a1c645369b67a04ce201d01dbbd533c3c38",
+      "current_blob": "85b54a1c645369b67a04ce201d01dbbd533c3c38",
+      "sha256": "09bd6f36b424726d349492c09882e2cdb44954dd067a241d2b82b0235eb10966",
+      "bytes": 27591,
+      "identical": true
+    },
+    "addon/src/main/java/com/huntersandgates/society/commerce/TimberState.java": {
+      "previous_blob": "edb1106deccd0cbb9b814e923c5dcdfe41da93ff",
+      "current_blob": "edb1106deccd0cbb9b814e923c5dcdfe41da93ff",
+      "sha256": "e94f23d01b0d2d1452a5ecf54e7ab5d57cc3fbd53deac81ef37bf7d5cbe1be37",
+      "bytes": 7104,
+      "identical": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java": {
+      "previous_blob": "64942fe81b1bc124ee0d18755327065d69dc259c",
+      "current_blob": "64942fe81b1bc124ee0d18755327065d69dc259c",
+      "sha256": "2bf3652983d8063df19fc024e78f649a83f88bffa7e8eced66161f91adaf445f",
+      "bytes": 40520,
+      "identical": true
+    }
+  }
+}

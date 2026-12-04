@@ -156,7 +156,7 @@ public final class CommerceService {
                 ||fixed&&(productionSupply(stack)||ordinaryWorkshopProduct(stack));
     }
     private static boolean productionSupply(ItemStack stack){
-        return !stack.isEmpty()&&(stack.is(Items.IRON_INGOT)||stack.is(Items.STICK))
+        return !stack.isEmpty()&&(stack.is(Items.IRON_INGOT)||stack.is(Items.STICK)||stack.is(Items.OAK_LOG)||stack.is(Items.OAK_PLANKS))
                 &&stack.getCount()<=stack.getMaxStackSize()
                 &&ItemStack.isSameItemSameComponents(stack,new ItemStack(stack.getItem()));
     }
@@ -183,6 +183,111 @@ public final class CommerceService {
                 &&own.status==LotStatus.STORED&&own.equipped&&sameItem(own,item,server)))
             return fail("The Hunter does not need or cannot afford the listed equipment.");
         return placeFixedPurchase(server,data,state,lot,Owner.hunter(hunterId),expected,data.getSimulationCycle(),null);
+    }
+
+    /** One deliberate timber commission may select or fund its collector's actual
+     * local tool. This does not broaden combat weapon purchases or invent a loadout. */
+    public static Result prepareTimberAxe(HunterEntity body){
+        if(body==null||!(body.level() instanceof ServerLevel level)||!level.getServer().isSameThread())
+            return fail("The actual collector must be available on the server.");
+        var server=level.getServer();var profile=TimberService.eligible(body);
+        if(profile==null||!body.getNavigation().isDone()||!body.getOffhandItem().isEmpty())
+            return fail("Use an available material collector with idle native navigation and an empty off hand.");
+        var data=SocietyServices.nativeData(server);var services=SocietyServices.state(server);
+        if(services==null)return fail("The original marketplace warehouse is unavailable.");
+        var state=services.commerce();var owner=Owner.hunter(profile.hunterId);
+        int country=RegionalFreightService.residence(server,owner);long cycle=data.getSimulationCycle();
+        if(country<0||cycle<0)return fail("The collector's current home market is unavailable.");
+        Lot equipped=null,stored=null;boolean ownsAxe=false,outstanding=false;
+        for(Lot lot:state.lots.values()){
+            if(lot.status==LotStatus.AUCTION&&owner.equals(lot.bidder)
+                    ||lot.status==LotStatus.IN_TRANSIT&&owner.equals(lot.owner))outstanding=true;
+            if(!owner.equals(lot.owner)||lot.status==LotStatus.CLAIMED)continue;
+            if(lot.equipped&&lot.armorSlot.isEmpty()){
+                if(equipped!=null)return fail("The collector's existing equipment custody must be resolved first.");
+                equipped=lot;
+            }
+            ItemStack original=decode(lot.stack,server);
+            if(!original.is(net.minecraft.tags.ItemTags.AXES))continue;
+            ownsAxe=true;
+            if(stored==null&&lot.status==LotStatus.STORED&&!lot.equipped&&ordinaryTimberToolLot(lot,country)
+                    &&cycle>=lot.ownedSinceCycle&&ordinaryTimberAxe(original))stored=lot;
+        }
+        if(equipped!=null){
+            ItemStack original=decode(equipped.stack,server);
+            if(equipped.status!=LotStatus.STORED||!ordinaryTimberToolLot(equipped,country)
+                    ||!ordinaryTimberAxe(original)||cycle<equipped.ownedSinceCycle
+                    ||!"minecraft:iron_axe".equals(profile.mainWeaponId))
+                return fail("The collector's selected original weapon is retained; it cannot be replaced by a timber tool.");
+            return drawTimberAxe(body,data,state,profile,equipped);
+        }
+        if(body.getPersistentData().hasUUID(OWNED_VIEW)||!body.getMainHandItem().isEmpty())
+            return fail("The collector must sheath their current native item before selecting an original timber tool.");
+        if(stored==null){
+            // A paid tool in another custody owner is not a reason to buy a second one.
+            if(ownsAxe||outstanding)return fail("Wait for the collector's existing original tool or funded purchase to become available.");
+            if(state.lots.size()>=CommerceState.MAX_LOTS)
+                return fail("The original-item warehouse is full; no tool purchase was made.");
+            for(Lot offer:state.lots.values()){
+                if(offer.owner.equals(owner)||offer.status!=LotStatus.FIXED_PRICE||offer.equipped
+                        ||offer.owner.kind()!=Kind.PLAYER&&offer.owner.kind()!=Kind.HUNTER
+                        ||offer.owner.kind()==Kind.HUNTER&&data.getHunterProfile(offer.owner.id())==null
+                        ||!ordinaryTimberToolLot(offer,country)||offer.bids!=0
+                        ||cycle<offer.openedCycle||cycle>=offer.endsCycle||offer.reserve<1
+                        ||offer.reserve>CommerceState.MAX_PRICE)continue;
+                var original=decode(offer.stack,server);
+                if(!ordinaryTimberAxe(original)||!listingEligible(original,true))continue;
+                long value=regionalMarketValue(server,data,state,owner,original,cycle);
+                if(value<=0||offer.reserve>CommerceRules.npcBidLimit(profile.marketGold,value,profile.greed))continue;
+                if(stored==null||offer.reserve<stored.reserve)stored=offer;
+            }
+            if(stored==null)return fail("No affordable local original iron axe is offered at a fixed price.");
+            var paid=placeFixedPurchase(server,data,state,stored,owner,stored.reserve,cycle,null);
+            if(!paid.ok())return paid;
+        }
+        // Payment and ownership already belong to the normal market. A later
+        // failed draw retains that same paid original in storage, without refunds or copies.
+        if(SocietyServices.nativeData(server)!=data||SocietyServices.state(server)!=services
+                ||TimberService.eligible(body)!=profile||!body.getNavigation().isDone()
+                ||!body.getMainHandItem().isEmpty()||!body.getOffhandItem().isEmpty()
+                ||body.getPersistentData().hasUUID(OWNED_VIEW)||state.lot(stored.id)!=stored
+                ||!stored.owner.equals(owner)||stored.status!=LotStatus.STORED||stored.equipped
+                ||!ordinaryTimberToolLot(stored,country)||!ordinaryTimberAxe(decode(stored.stack,server)))
+            return fail("The original axe remains owned in its current custody; its native draw was deferred.");
+        stored.precedingWeapon=profile.mainWeaponId==null?"":profile.mainWeaponId;
+        profile.mainWeaponId="minecraft:iron_axe";profile.weaponLoadoutAssigned=true;
+        stored.equipped=true;stored.lastActionCycle=cycle;state.changed();data.setDirty();
+        return drawTimberAxe(body,data,state,profile,stored);
+    }
+    private static boolean ordinaryTimberToolLot(Lot lot,int country){
+        return lot.stockCountry==country&&!lot.uniqueAegis&&!lot.dutyArmament
+                &&lot.dungeonMaterialSource==null&&!lot.materialProcessed&&lot.pressShop.isEmpty()
+                &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.accessorySlot.isEmpty()
+                &&lot.bidder==null&&lot.bid==0&&!lot.regionalBid&&lot.freight==null
+                &&lot.workshopFor==null&&lot.refining==null&&lot.refiningFor==null;
+    }
+    private static boolean ordinaryTimberAxe(ItemStack original){
+        if(original.getCount()!=1||!original.is(Items.IRON_AXE)||!original.isDamageableItem()
+                ||original.getDamageValue()>=original.getMaxDamage()-1)return false;
+        var plain=new ItemStack(Items.IRON_AXE);plain.setDamageValue(original.getDamageValue());
+        return ItemStack.isSameItemSameComponents(original,plain);
+    }
+    private static Result drawTimberAxe(HunterEntity body,HunterSocietySavedData data,CommerceState state,
+                                      SocietyHunterProfile profile,Lot tool){
+        var server=body.level().getServer();var original=decode(tool.stack,server);var persistent=body.getPersistentData();
+        if(persistent.hasUUID(OWNED_VIEW)){
+            if(!tool.id.equals(persistent.getUUID(OWNED_VIEW))||!ItemStack.matches(original,body.getMainHandItem()))
+                return fail("The collector's current physical item does not match the selected original axe.");
+        }else if(!body.getMainHandItem().isEmpty()||!equipOwned(body,EquipmentSlot.MAINHAND,"minecraft:iron_axe"))
+            return fail("The paid original axe remains selected in storage until its native hand is available.");
+        var services=SocietyServices.state(server);
+        if(SocietyServices.nativeData(server)!=data||services==null||services.commerce()!=state
+                ||data.getHunterProfile(profile.hunterId)!=profile||state.lot(tool.id)!=tool
+                ||!tool.owner.equals(Owner.hunter(profile.hunterId))||tool.status!=LotStatus.STORED||!tool.equipped
+                ||!persistent.hasUUID(OWNED_VIEW)||!tool.id.equals(persistent.getUUID(OWNED_VIEW))
+                ||!ItemStack.matches(original,body.getMainHandItem()))
+            return fail("The original axe draw did not retain its exact custody.");
+        return ok("The collector's original iron axe is ready; any purchase used their native wallet and the seller's funded payable.",tool.id);
     }
     /** Only the native daily workshop procurement decision calls this
      * exact-lot boundary; the existing auction/fixed-price escrow owns payment. */
@@ -1109,7 +1214,8 @@ public final class CommerceService {
     /** Only invoked for an already authorized, paginated record; recheck visibility against the live lot. */
     public static com.huntersandgates.society.network.SocietyView.ItemPreview previewLot(ServerPlayer viewer,CommerceState state,UUID id){
         Lot lot=state.lots.get(id);
-        if(lot==null||!(lot.status==LotStatus.AUCTION||lot.status==LotStatus.FIXED_PRICE||lot.status==LotStatus.STORED&&lot.owner.equals(Owner.player(viewer.getUUID()))))return null;
+        if(lot==null||!(lot.status==LotStatus.AUCTION||lot.status==LotStatus.FIXED_PRICE
+                ||lot.status==LotStatus.STORED&&lot.owner.equals(Owner.player(viewer.getUUID()))))return null;
         try {return previewItem(decode(lot.stack,viewer.server),viewer.registryAccess());}
         catch(RuntimeException invalid){return null;}
     }
@@ -1418,26 +1524,90 @@ public final class CommerceService {
     }
     private record SupplyUse(Lot lot,ItemStack exact,int count){}
     private static int storedSupply(MinecraftServer server,CommerceState state,Owner owner,Item item){
-        int total=0;
+        int total=0,country=RegionalFreightService.residence(server,owner);
         for(var lot:state.lots.values()){
-            if(!lot.owner.equals(owner)||lot.status!=LotStatus.STORED||lot.equipped||lot.bidder!=null||lot.bid!=0
-                    ||lot.stockCountry>=0&&lot.stockCountry!=RegionalFreightService.residence(server,owner))continue;
+            if(!OrdinaryWorkshopStock.available(lot,owner,country))continue;
             ItemStack stack=decode(lot.stack,server);
             if(productionSupply(stack)&&stack.is(item))total+=stack.getCount();
         }
         return total;
     }
     private static void selectSupply(MinecraftServer server,CommerceState state,Owner owner,Item item,int needed,List<SupplyUse> out){
+        int country=RegionalFreightService.residence(server,owner);
         for(var lot:state.lots.values()){
             if(needed==0)return;
-            if(!lot.owner.equals(owner)||lot.status!=LotStatus.STORED||lot.equipped||lot.bidder!=null||lot.bid!=0
-                    ||lot.stockCountry>=0&&lot.stockCountry!=RegionalFreightService.residence(server,owner))continue;
+            if(!OrdinaryWorkshopStock.available(lot,owner,country))continue;
             var stack=decode(lot.stack,server);
             if(!productionSupply(stack)||!stack.is(item))continue;
             int take=Math.min(needed,stack.getCount());
             out.add(new SupplyUse(lot,stack,take));needed-=take;
         }
         if(needed!=0)throw new IllegalStateException("Supply changed on the native server thread");
+    }
+    private static CraftingInput woodGrid(Item input){
+        return CraftingInput.of(1,input==Items.OAK_PLANKS?2:1,input==Items.OAK_PLANKS
+                ?List.of(new ItemStack(input),new ItemStack(input)):List.of(new ItemStack(input)));
+    }
+    /** The current datapack remains authoritative both before a wood purchase
+     * and when consuming the exact owned originals. */
+    private static ItemStack workshopWoodProduct(MinecraftServer server,Item input,CraftingInput grid){
+        if(input!=Items.OAK_LOG&&input!=Items.OAK_PLANKS)return ItemStack.EMPTY;
+        var holder=server.getRecipeManager().byKey(ResourceLocation.withDefaultNamespace(input==Items.OAK_PLANKS?"stick":"oak_planks"));
+        if(holder.isEmpty()||!(holder.get().value() instanceof net.minecraft.world.item.crafting.CraftingRecipe recipe)
+                ||recipe.isSpecial()||!recipe.matches(grid,server.overworld()))return ItemStack.EMPTY;
+        var result=recipe.assemble(grid,server.registryAccess());
+        var expected=new ItemStack(input==Items.OAK_PLANKS?Items.STICK:Items.OAK_PLANKS,4);
+        return ItemStack.matches(result,expected)&&recipe.getRemainingItems(grid).stream().allMatch(ItemStack::isEmpty)
+                ?result:ItemStack.EMPTY;
+    }
+    private static boolean suppliesWorkshopSticks(MinecraftServer server,Item input){
+        if(input==Items.STICK)return true;
+        if(input!=Items.OAK_LOG&&input!=Items.OAK_PLANKS)return false;
+        return !workshopWoodProduct(server,Items.OAK_PLANKS,woodGrid(Items.OAK_PLANKS)).isEmpty()
+                &&(input!=Items.OAK_LOG||!workshopWoodProduct(server,Items.OAK_LOG,woodGrid(Items.OAK_LOG)).isEmpty());
+    }
+    /** One exact ordinary crafting step using the existing owned warehouse.
+     * Native recipes must match and return the expected plain output with no remainders. */
+    private static boolean processWorkshopWood(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                               Owner owner,long cycle){
+        boolean planks=storedSupply(server,state,owner,Items.OAK_PLANKS)>=2;
+        Item input=planks?Items.OAK_PLANKS:Items.OAK_LOG;
+        int needed=planks?2:1;
+        if(storedSupply(server,state,owner,input)<needed||!suppliesWorkshopSticks(server,input))return false;
+        var uses=new ArrayList<SupplyUse>();
+        selectSupply(server,state,owner,input,needed,uses);
+        var gridItems=new ArrayList<ItemStack>();
+        for(var use:uses)for(int i=0;i<use.count();i++)gridItems.add(use.exact().copyWithCount(1));
+        var grid=CraftingInput.of(1,needed,gridItems);
+        var result=workshopWoodProduct(server,input,grid);
+        if(result.isEmpty())return false;
+        var remainders=new ArrayList<CompoundTag>();
+        for(var use:uses){
+            var rest=use.exact().copy();rest.shrink(use.count());
+            remainders.add(rest.isEmpty()?new CompoundTag():encode(rest,server));
+        }
+        if(state.lots.size()>=CommerceState.MAX_LOTS)prune(state);
+        if(state.lots.size()>=CommerceState.MAX_LOTS)return false;
+        var product=new Lot(UUID.randomUUID(),owner,encode(result,server),name(result),cycle);
+        if(state.lots.containsKey(product.id))return false;
+        product.stockCountry=RegionalFreightService.residence(server,owner);product.lastActionCycle=cycle;
+        for(int i=0;i<uses.size();i++){
+            var source=uses.get(i).lot();source.stack=remainders.get(i);
+            if(source.stack.isEmpty())source.status=LotStatus.CLAIMED;
+            source.lastActionCycle=cycle;
+        }
+        state.lots.put(product.id,product);state.changed();data.setDirty();
+        return true;
+    }
+    /** Do not buy a second batch of a needed input while the first funded
+     * original is already travelling through the existing freight owner. */
+    private static boolean incomingWorkshopSupply(MinecraftServer server,CommerceState state,Owner owner,Item needed){
+        for(var lot:state.lots.values())if(lot.owner.equals(owner)&&lot.status==LotStatus.IN_TRANSIT){
+            var item=decode(lot.stack,server);
+            if(productionSupply(item)&&(item.is(needed)||needed==Items.STICK
+                    &&(item.is(Items.OAK_LOG)||item.is(Items.OAK_PLANKS))))return true;
+        }
+        return false;
     }
     /** One bounded procurement or completed work decision per committed NPC queue entry.
      * No material creation, separate wallet, simulated player or fabricated modded recipe. */
@@ -1471,15 +1641,34 @@ public final class CommerceService {
         if(iron<recipe.iron()||sticks<recipe.sticks()){
             Item needed=iron<recipe.iron()?Items.IRON_INGOT:Items.STICK;
             int shortage=needed==Items.IRON_INGOT?recipe.iron()-iron:recipe.sticks()-sticks;
-            // Prefer an actual advertised supplier's escrow lot, using the exact price.
-            for(var lot:state.lots.values()){
-                if(lot.status!=LotStatus.FIXED_PRICE||lot.owner.equals(owner)||lot.equipped
-                        ||lot.reserve<1||cycle<lot.openedCycle||cycle>=lot.endsCycle)continue;
-                var material=decode(lot.stack,server);
-                if(!material.is(needed)||!productionSupply(material))continue;
-                long limit=CommerceRules.npcBidLimit(smith.marketGold,nativeValue(material,data),smith.greed);
-                if(lot.reserve>limit)continue;
-                if(placeFixedPurchase(server,data,state,lot,owner,lot.reserve,cycle,null).ok())return;
+            // Use owned original wood before buying another batch. Each native
+            // conversion is one decision; no free logs, sticks or work credit.
+            if(needed==Items.STICK){
+                Item ownedWood=storedSupply(server,state,owner,Items.OAK_PLANKS)>=2?Items.OAK_PLANKS:Items.OAK_LOG;
+                if(storedSupply(server,state,owner,ownedWood)>=(ownedWood==Items.OAK_PLANKS?2:1)
+                        &&suppliesWorkshopSticks(server,ownedWood)){
+                    // A full warehouse blocks conversion; it does not justify
+                    // buying duplicate wood while the first owned batch waits.
+                    processWorkshopWood(server,data,state,owner,cycle);return;
+                }
+            }
+            if(incomingWorkshopSupply(server,state,owner,needed))return;
+            // Prefer direct stock, then a paid plain wooden intermediate.
+            var alternatives=needed==Items.STICK?List.of(Items.STICK,Items.OAK_PLANKS,Items.OAK_LOG):List.of(needed);
+            for(Item alternative:alternatives){
+                if(needed==Items.STICK&&!suppliesWorkshopSticks(server,alternative))continue;
+                for(var lot:state.lots.values()){
+                    if(lot.status!=LotStatus.FIXED_PRICE||lot.owner.equals(owner)||lot.equipped
+                            ||lot.reserve<1||cycle<lot.openedCycle||cycle>=lot.endsCycle
+                            ||lot.workshopFor!=null||lot.refining!=null||lot.refiningFor!=null||lot.freight!=null||lot.regionalBid)continue;
+                    var material=decode(lot.stack,server);
+                    if(!material.is(alternative)||!productionSupply(material))continue;
+                    // A single plank cannot complete the reviewed stick recipe.
+                    if(alternative==Items.OAK_PLANKS&&storedSupply(server,state,owner,Items.OAK_PLANKS)+material.getCount()<2)continue;
+                    long limit=CommerceRules.npcBidLimit(smith.marketGold,nativeValue(material,data),smith.greed);
+                    if(lot.reserve>limit)continue;
+                    if(placeFixedPurchase(server,data,state,lot,owner,lot.reserve,cycle,null).ok())return;
+                }
             }
             // Funded municipal supplier shipments are an existing city simulation
             // abstraction. Transfer finite registered workshop stock, not free items.

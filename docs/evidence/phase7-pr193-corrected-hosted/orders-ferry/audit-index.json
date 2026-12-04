@@ -1,0 +1,447 @@
+{
+  "schema": "phase7-corrected-order-ferry-audit-v1",
+  "recorded_utc": "2026-12-03T20:25:14.286092+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 193,
+  "run_id": 47190209551,
+  "source_head": "c38f376fa39318765712b2a0ace2df05facf9c56",
+  "actual_ci_merge": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "assigned_jobs_complete": 6,
+  "assigned_jobs_total": 6,
+  "positive_gates_passed": 5,
+  "negative_control_diagnostics_completed": 1,
+  "full_phase7_matrix_acceptance": false,
+  "unassigned_jobs": "Not adjudicated by this bundle. Root separately owns the full-normal journey and native/build/rendered gates. Passing this six-job set does not override any separate failure.",
+  "comparison_scope": "Four declared fresh-save forward/reverse comparisons. Hashes cover block registry IDs at every y/z/x position from Y=-64 through319; mutable block-state properties are excluded by the unchanged original scope. This does not enumerate every possible internal scheduler order.",
+  "jobs": [
+    {
+      "job": "city-order-23",
+      "job_id": 144553304067,
+      "artifact_id": 15767727206,
+      "artifact_bytes": 2673634,
+      "artifact_sha256": "16b82cafa8783b9efb96b80ce7950e5f8cb0d2eb1fdc540b2e6aaa99e12747af",
+      "hosted_conclusion": "success",
+      "independent_validation_exit_code": 0,
+      "outcome": "original_gate_passed",
+      "verification_receipt": "city-order-23/verification-receipt.json",
+      "verification_receipt_sha256": "ca1c0e68cce200bd0d0cb0c1372b9301918d0e63fb8091e25491b40d3dc40d13",
+      "facts": {
+        "status": "passed",
+        "seed": 23,
+        "checks": 467,
+        "captures": 6,
+        "world_frames": 5241,
+        "comparison": {
+          "manifest_equal": true,
+          "all_native_metadata_equal": true,
+          "native_event_sets_complete": true,
+          "feature_pipeline_equal": true,
+          "explicit_full_requests": 196,
+          "native_site_order_reversed": true,
+          "worlds_distinct": true,
+          "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+          "request_order_reversed": true,
+          "all_block_counts_equal": true,
+          "profile_equal": true,
+          "survey_equal": true,
+          "representatives_equal": true,
+          "matched_chunks": 98,
+          "generation_policy_equal": true,
+          "all_block_hashes_equal": true,
+          "geometry_equal": true
+        },
+        "independent_worlds": [
+          "hunters-gates-city-audit-23-forward",
+          "hunters-gates-city-audit-23-reverse"
+        ],
+        "human_visual_acceptance": "not_claimed",
+        "transport_acceptance": "not_tested",
+        "generation_order_limit": "not every internal scheduler order; native dependency chunks and spawn/client loading are separate from explicit request counts",
+        "terrain_limit": "admission survey plus actual sampled blocks; no matched city-disabled control, complete foundation/shoreline acceptance or outside-rim smoothing proof"
+      },
+      "scoped_visual_review": "city-order-23/visual-review.json"
+    },
+    {
+      "job": "city-order-3",
+      "job_id": 144553304183,
+      "artifact_id": 15767184210,
+      "artifact_bytes": 2586885,
+      "artifact_sha256": "55ff4a494158887b3a60950459f3b7672ae1c482e17529eafd4b913edb9f46c9",
+      "hosted_conclusion": "success",
+      "independent_validation_exit_code": 0,
+      "outcome": "original_gate_passed",
+      "verification_receipt": "city-order-3/verification-receipt.json",
+      "verification_receipt_sha256": "edb001d06ccc0f26ab9ea73e193f8feac5e2a868d58ec78dd658d830b46f7689",
+      "facts": {
+        "status": "passed",
+        "seed": 3,
+        "checks": 467,
+        "captures": 6,
+        "world_frames": 6229,
+        "comparison": {
+          "request_order_reversed": true,
+          "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+          "worlds_distinct": true,
+          "native_site_order_reversed": true,
+          "explicit_full_requests": 196,
+          "feature_pipeline_equal": true,
+          "native_event_sets_complete": true,
+          "all_native_metadata_equal": true,
+          "manifest_equal": true,
+          "geometry_equal": true,
+          "all_block_hashes_equal": true,
+          "generation_policy_equal": true,
+          "matched_chunks": 98,
+          "representatives_equal": true,
+          "survey_equal": true,
+          "profile_equal": true,
+          "all_block_counts_equal": true
+        },
+        "independent_worlds": [
+          "hunters-gates-city-audit-3-forward",
+          "hunters-gates-city-audit-3-reverse"
+        ],
+        "human_visual_acceptance": "not_claimed",
+        "transport_acceptance": "not_tested",
+        "generation_order_limit": "not every internal scheduler order; native dependency chunks and spawn/client loading are separate from explicit request counts",
+        "terrain_limit": "admission survey plus actual sampled blocks; no matched city-disabled control, complete foundation/shoreline acceptance or outside-rim smoothing proof"
+      },
+      "scoped_visual_review": "city-order-3/visual-review.json"
+    },
+    {
+      "job": "city-disabled-control",
+      "job_id": 144553304103,
+      "artifact_id": 15768462002,
+      "artifact_bytes": 60001,
+      "artifact_sha256": "4da8cb45c043e3720ed11684db8c08db105d99077af10849aeb850890a4fa6a8",
+      "hosted_conclusion": "success",
+      "independent_validation_exit_code": 0,
+      "outcome": "negative_control_diagnostic_completed",
+      "verification_receipt": "city-disabled-control/verification-receipt.json",
+      "verification_receipt_sha256": "290e5abb5d91b05698ffaec16613e9dcb652f0a17437c488f91518f52da62e1e",
+      "facts": {
+        "status": "diagnostic_completed",
+        "source_identity": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+        "seed": 3,
+        "city_audit_acceptance": false,
+        "scope": "City-disabled normal-world control only; does not pass or replace the strict city-world audit.",
+        "matched_manifest_chunks": 98,
+        "explicit_full_requests": 196,
+        "base_height_samples_equal": true,
+        "feature_pipeline_equal": true,
+        "request_order_reversed": true,
+        "all_block_hashes_equal": false,
+        "all_block_counts_equal": false,
+        "differing_hash_chunks": 97,
+        "differing_count_chunks": 97,
+        "different_block_ids": 62
+      }
+    },
+    {
+      "job": "modern-order-24",
+      "job_id": 144553304219,
+      "artifact_id": 15770006116,
+      "artifact_bytes": 288648,
+      "artifact_sha256": "33ac3440e830cf46ed98e11af45618264ca1e18c9d7a3eaac3529e7bd97ed689",
+      "hosted_conclusion": "success",
+      "independent_validation_exit_code": 0,
+      "outcome": "original_gate_passed",
+      "verification_receipt": "modern-order-24/verification-receipt.json",
+      "verification_receipt_sha256": "2715e9c56db2ccfd1e2894f569a9cb00721e1883badeefeb031719c2900cbb6b",
+      "facts": {
+        "status": "passed",
+        "seed": 24,
+        "compared_chunks": 226,
+        "full_height_blocks_per_world": 22216704,
+        "differences": [],
+        "independent_worlds": [
+          "hunters-gates-modern-smoke-order-24-forward",
+          "hunters-gates-modern-smoke-order-24-reverse"
+        ],
+        "checks_per_world": [
+          123,
+          123
+        ],
+        "captures": 2,
+        "explicit_full_requests": 452,
+        "retained_tickets_per_world": [
+          0,
+          0
+        ],
+        "facilities": [
+          {
+            "complete": true,
+            "city": 1,
+            "kind": "AIRPORT",
+            "country": 0,
+            "id": "f/0/1/airport/0"
+          },
+          {
+            "complete": true,
+            "city": 1,
+            "kind": "BUS_TERMINAL",
+            "country": 0,
+            "id": "f/0/1/bus_terminal/0"
+          },
+          {
+            "complete": true,
+            "city": 1,
+            "kind": "HELIPAD",
+            "country": 0,
+            "id": "f/0/1/helipad/0"
+          },
+          {
+            "complete": true,
+            "city": 1,
+            "kind": "PARKING",
+            "country": 0,
+            "id": "f/0/1/parking/0"
+          },
+          {
+            "complete": true,
+            "city": 1,
+            "kind": "RAIL_STATION",
+            "country": 0,
+            "id": "f/0/1/rail_station/0"
+          },
+          {
+            "complete": true,
+            "city": 1,
+            "kind": "SUPERMARKET",
+            "country": 0,
+            "id": "f/0/1/supermarket/0"
+          },
+          {
+            "complete": true,
+            "city": 1,
+            "kind": "TRAINING_CENTER",
+            "country": 0,
+            "id": "f/0/1/training_center/0"
+          },
+          {
+            "complete": true,
+            "city": 0,
+            "kind": "AIRPORT",
+            "country": 1,
+            "id": "f/1/0/airport/0"
+          },
+          {
+            "complete": true,
+            "city": 0,
+            "kind": "BUS_TERMINAL",
+            "country": 1,
+            "id": "f/1/0/bus_terminal/0"
+          },
+          {
+            "complete": true,
+            "city": 0,
+            "kind": "HELIPAD",
+            "country": 1,
+            "id": "f/1/0/helipad/0"
+          },
+          {
+            "complete": true,
+            "city": 0,
+            "kind": "RAIL_STATION",
+            "country": 1,
+            "id": "f/1/0/rail_station/0"
+          },
+          {
+            "complete": true,
+            "city": 0,
+            "kind": "TRAINING_CENTER",
+            "country": 1,
+            "id": "f/1/0/training_center/0"
+          }
+        ],
+        "slowest_full_request_millis": {
+          "forward": 119060.24742,
+          "reverse": 93499.400522
+        },
+        "scope": "Independent fresh saves under opposite explicit FULL requests; not every internal scheduler order."
+      },
+      "scoped_visual_review": "modern-order-24/visual-review.json"
+    },
+    {
+      "job": "modern-order-29",
+      "job_id": 144553303769,
+      "artifact_id": 15768649865,
+      "artifact_bytes": 295985,
+      "artifact_sha256": "b7955b0b40e87f93feeef3548b0cb982cd6fed3c628ead7504152a3c98f2e45e",
+      "hosted_conclusion": "success",
+      "independent_validation_exit_code": 0,
+      "outcome": "original_gate_passed",
+      "verification_receipt": "modern-order-29/verification-receipt.json",
+      "verification_receipt_sha256": "3cf94b7d6838d182b31e8f7c18801abd934eaaa1fe59349aac4d9d6cc53f43f4",
+      "facts": {
+        "status": "passed",
+        "seed": 29,
+        "compared_chunks": 238,
+        "full_height_blocks_per_world": 23396352,
+        "differences": [],
+        "independent_worlds": [
+          "hunters-gates-modern-smoke-order-29-forward",
+          "hunters-gates-modern-smoke-order-29-reverse"
+        ],
+        "checks_per_world": [
+          123,
+          123
+        ],
+        "captures": 2,
+        "explicit_full_requests": 476,
+        "retained_tickets_per_world": [
+          0,
+          0
+        ],
+        "facilities": [
+          {
+            "kind": "AIRPORT",
+            "country": 0,
+            "id": "f/0/1/airport/0",
+            "complete": true,
+            "city": 1
+          },
+          {
+            "kind": "BUS_TERMINAL",
+            "country": 0,
+            "id": "f/0/1/bus_terminal/0",
+            "complete": true,
+            "city": 1
+          },
+          {
+            "kind": "HELIPAD",
+            "country": 0,
+            "id": "f/0/1/helipad/0",
+            "complete": true,
+            "city": 1
+          },
+          {
+            "kind": "PARKING",
+            "country": 0,
+            "id": "f/0/1/parking/0",
+            "complete": true,
+            "city": 1
+          },
+          {
+            "kind": "RAIL_STATION",
+            "country": 0,
+            "id": "f/0/1/rail_station/0",
+            "complete": true,
+            "city": 1
+          },
+          {
+            "kind": "SUPERMARKET",
+            "country": 0,
+            "id": "f/0/1/supermarket/0",
+            "complete": true,
+            "city": 1
+          },
+          {
+            "kind": "TRAINING_CENTER",
+            "country": 0,
+            "id": "f/0/1/training_center/0",
+            "complete": true,
+            "city": 1
+          },
+          {
+            "kind": "AIRPORT",
+            "country": 1,
+            "id": "f/1/0/airport/0",
+            "complete": true,
+            "city": 0
+          },
+          {
+            "kind": "BUS_TERMINAL",
+            "country": 1,
+            "id": "f/1/0/bus_terminal/0",
+            "complete": true,
+            "city": 0
+          },
+          {
+            "kind": "HELIPAD",
+            "country": 1,
+            "id": "f/1/0/helipad/0",
+            "complete": true,
+            "city": 0
+          },
+          {
+            "kind": "PARKING",
+            "country": 1,
+            "id": "f/1/0/parking/0",
+            "complete": true,
+            "city": 0
+          },
+          {
+            "kind": "PENTHOUSE",
+            "country": 1,
+            "id": "f/1/0/penthouse/0",
+            "complete": true,
+            "city": 0
+          },
+          {
+            "kind": "RAIL_STATION",
+            "country": 1,
+            "id": "f/1/0/rail_station/0",
+            "complete": true,
+            "city": 0
+          },
+          {
+            "kind": "SUPERMARKET",
+            "country": 1,
+            "id": "f/1/0/supermarket/0",
+            "complete": true,
+            "city": 0
+          },
+          {
+            "kind": "TRAINING_CENTER",
+            "country": 1,
+            "id": "f/1/0/training_center/0",
+            "complete": true,
+            "city": 0
+          }
+        ],
+        "slowest_full_request_millis": {
+          "forward": 58365.910695,
+          "reverse": 39879.4208
+        },
+        "scope": "Independent fresh saves under opposite explicit FULL requests; not every internal scheduler order."
+      },
+      "scoped_visual_review": "modern-order-29/visual-review.json"
+    },
+    {
+      "job": "coastal",
+      "job_id": 144553304215,
+      "artifact_id": 15767409489,
+      "artifact_bytes": 3126505,
+      "artifact_sha256": "d69993d927241237786ed6c6e3a66ac732d6cd05e330fb835607ea48209cd1d2",
+      "hosted_conclusion": "success",
+      "independent_validation_exit_code": 0,
+      "outcome": "original_gate_passed",
+      "verification_receipt": "coastal/verification-receipt.json",
+      "verification_receipt_sha256": "c1f625e0c0050cfeb211c61bc71984abdbbfbadcac862b9ab13c043c5cf51a56",
+      "facts": {
+        "ferry_journeys": 2,
+        "source": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+        "seed": 70,
+        "status": "passed",
+        "checks": 180,
+        "captures": 9,
+        "clock_pause_required": true,
+        "expected_world": {
+          "seed": 70,
+          "countries": 8,
+          "country_size": 4096,
+          "regionals": 3
+        }
+      },
+      "scoped_visual_review": "coastal/visual-review.json"
+    }
+  ],
+  "original_retention_coverage": "original-retention-coverage.json",
+  "ferry_details": "coastal/ferry-facts.json",
+  "validation_method": "Each artifact digest/size/CRC and every member authenticated; exact merge checkout established by original job logs and GitHub merge object; original callable validators and dependencies authenticated against frozen source Git objects; no assertion, fixture, deadline, or collection substitutions.",
+  "source_edits": false,
+  "native_test_reruns": false,
+  "remote_mutations": false
+}

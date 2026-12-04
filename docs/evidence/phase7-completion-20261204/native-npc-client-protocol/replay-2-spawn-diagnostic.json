@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only",
+  "world_directory": "gametest-npc-aegis-acquisition",
+  "fresh_world_run": "d4a2f801-bf77-48e3-848d-6a3fd84209e5",
+  "current": {
+    "uuid": "59119511-7187-44d6-9cf3-48911a4b408e",
+    "type": "slrdungeons:that_which_made_them",
+    "entity_tick": 24,
+    "fixture_stage": 3,
+    "home_tick": 145,
+    "dungeon_tick": 145,
+    "position": [
+      4212.5,
+      99.0,
+      4090.5
+    ],
+    "bounds": [
+      4210.515429019928,
+      99.0,
+      4088.515429019928,
+      4214.484570980072,
+      105.4116907119751,
+      4092.484570980072
+    ],
+    "health": 5683.44,
+    "max_health": 5683.44,
+    "alive": true,
+    "removed": false,
+    "removal_reason": "null",
+    "no_ai": true,
+    "runtime_spawn": true,
+    "instance_tag": "a19fc2aa-540e-4c1c-aa19-07d1f6d0cade",
+    "encounter_tag": "r10:boss:boss_wave",
+    "marker_tag": "boss_spawn_0",
+    "last_damage_type": "none"
+  },
+  "checks": {
+    "full_health": true,
+    "inside_lair": true,
+    "encounter": true,
+    "runtime_spawn": true,
+    "instance": true,
+    "marker": true,
+    "original_native_body": true,
+    "alive": true
+  },
+  "expected_instance": "a19fc2aa-540e-4c1c-aa19-07d1f6d0cade",
+  "expected_encounter": "r10:boss:boss_wave",
+  "expected_marker": "boss_spawn_0",
+  "marker_position": [
+    4212,
+    99,
+    4090
+  ],
+  "lair_min": [
+    4197,
+    96,
+    4082
+  ],
+  "lair_max": [
+    4227,
+    109,
+    4112
+  ],
+  "current_body_loaded": true,
+  "observed_native_bodies": [
+    {
+      "removal_reason": "null",
+      "removed": false,
+      "uuid": "59119511-7187-44d6-9cf3-48911a4b408e",
+      "same_object_as_current": true
+    }
+  ],
+  "join_count": 1,
+  "joins": [
+    {
+      "uuid": "59119511-7187-44d6-9cf3-48911a4b408e",
+      "type": "slrdungeons:that_which_made_them",
+      "entity_tick": 0,
+      "fixture_stage": 2,
+      "home_tick": 80,
+      "dungeon_tick": 80,
+      "position": [
+        4212.5,
+        99.0,
+        4090.5
+      ],
+      "bounds": [
+        4210.515429019928,
+        99.0,
+        4088.515429019928,
+        4214.484570980072,
+        105.4116907119751,
+        4092.484570980072
+      ],
+      "health": 5683.44,
+      "max_health": 5683.44,
+      "alive": true,
+      "removed": false,
+      "removal_reason": "null",
+      "no_ai": false,
+      "runtime_spawn": true,
+      "instance_tag": "a19fc2aa-540e-4c1c-aa19-07d1f6d0cade",
+      "encounter_tag": "r10:boss:boss_wave",
+      "marker_tag": "boss_spawn_0",
+      "last_damage_type": "none",
+      "native_spawn_stack": true,
+      "loaded_from_disk": false
+    }
+  ],
+  "incoming_count": 0,
+  "incoming": [],
+  "applied_damage_count": 0,
+  "applied_damage": [],
+  "first_applied_damage_stack": [],
+  "fixture_attacks": 0,
+  "fixture_native_hits": 0,
+  "fixture_native_damage": 0.0,
+  "omitted_history": {
+    "first_damage_stack_frames": 0,
+    "joins": 0,
+    "applied_damage": 0,
+    "incoming": 0
+  },
+  "history_truncated": false
+}

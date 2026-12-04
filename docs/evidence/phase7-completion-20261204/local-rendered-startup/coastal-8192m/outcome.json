@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-04T20:28:40.684373+00:00",
+  "classification": "startup_process_failure_before_gameplay",
+  "source_commit": "47ddf7f054d64a4809f417082ce95631ba898459",
+  "source_tree": "caa03e813bd27b2941aa07d634740104fb8dead7",
+  "gradle_exit": 1,
+  "java_exit": 137,
+  "elapsed_seconds": 158.997,
+  "original_result_status": "running",
+  "original_current_step": "startup",
+  "active_server_ticks": 0,
+  "explicit_chunk_requests": 0,
+  "screenshots": {},
+  "world": {},
+  "strict_original_verifier_exit": 1,
+  "strict_original_verifier_error": "The exact coastal-ferry run did not pass.",
+  "original_collect_only_exit": 0,
+  "concurrent_native_or_other_client": false,
+  "kill_mechanism": "unproven; no kernel OOM counter/log accessible and no JVM OutOfMemoryError or crash report",
+  "last_gc": "15:27:10.372-0500 GC(49) 1502M->900M(4316M), previous committed heap1728M",
+  "constraints_preserved": [
+    "35-minute process deadline",
+    "45-minute fixture total guard",
+    "240-second step guard",
+    "8192MiB client heap",
+    "original seed70/countries8/country-size4096/regionals3",
+    "native clock pause probe"
+  ],
+  "source_modified": false,
+  "acceptance_pass": false
+}

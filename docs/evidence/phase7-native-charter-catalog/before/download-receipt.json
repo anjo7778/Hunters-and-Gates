@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-12-03T22:09:43.047388+00:00",
+  "artifact_id": 15777951606,
+  "artifact_name": "phase7-native-charter-charter-catalog-bfb596a61587cf5904994a0085a88179c16c3714",
+  "original_zip": "artifact-15777951606.zip",
+  "bytes": 44649,
+  "sha256": "54ef3893cfd1c57b7ef35bf0d6aaa12757ef8639bb6e413ead2b603545284f1e",
+  "github_declared_size_and_sha256_match": true,
+  "all_zip_crc_valid": true,
+  "file_members": 17,
+  "uncompressed_bytes": 79743,
+  "download_source": "Exact short-lived URL returned by GitHub download_workflow_artifact; URL not retained"
+}

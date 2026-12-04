@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only",
+  "source_commit": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "original_receipts": {
+    "native.xml": {
+      "bytes": 262,
+      "sha256": "ca66e0a328d4b68f6e586e71568866db0c0e9acf272f4b7ab53b65739dd21587"
+    },
+    "evidence.json": {
+      "bytes": 6220,
+      "sha256": "4353e5dbefa6352c4a4a8c1ee0b29468b085fb5adc74550a9c398c7e48d05d3b"
+    },
+    "spawn-diagnostic.json": {
+      "bytes": 2969,
+      "sha256": "af50ef4357c7d66457d7e989e4d11948c84ce58ded8325841f9835bf552ee5b0"
+    },
+    "client-protocol-diagnostic.json": {
+      "bytes": 632,
+      "sha256": "7a5837ec256492453ec7d839eb689051c086048a6d036f38d64ee55cef7ee5da"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "e2e31d03b60a76a164b87c27e6784b17a2525928bf65a70d6fdf0655cc3f71b8"
+    },
+    "source-manifest.json": {
+      "bytes": 1054549,
+      "sha256": "f677ef0434b540fae7022d3530608e676d743c1b9595d2d8b45f5f25d6eee866"
+    },
+    "native-data/npc-aegis-acquired-inventory.nbt": {
+      "bytes": 313,
+      "sha256": "16cdbe4c735292dbfaae1750c04f8b9925256b5917b44055982a02da7f03b8f7"
+    },
+    "native-data/npc-aegis-funded-escrow.nbt": {
+      "bytes": 1004933,
+      "sha256": "e0a804157d2355ef315d06c2b0c293094c755878a7ccd02e1af7a9783dd789c6"
+    },
+    "native-data/npc-aegis-restored-escrow.nbt": {
+      "bytes": 1005229,
+      "sha256": "22287e03aa14ab20e62f03172bd8d8428a164084dabcac5804fcb3bf0fed8a9f"
+    },
+    "native-data/npc-aegis-restored-ledger.dat": {
+      "bytes": 303,
+      "sha256": "3b0d7dca99e973c8558cb993a007ab147b9575a896e9708b075376f9dd2597fe"
+    },
+    "native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 323,
+      "sha256": "daa9ba424da92bfbec4accd54317eec5324daeec28ecae8c823161ae82d47129"
+    }
+  },
+  "unavailable": {},
+  "log": {
+    "status": "scrubbed_diagnostic",
+    "original_bytes": 128376,
+    "retained_tail_bytes": 128376,
+    "scrubbed_bytes": 117401,
+    "omitted_overlong_lines": 2
+  }
+}

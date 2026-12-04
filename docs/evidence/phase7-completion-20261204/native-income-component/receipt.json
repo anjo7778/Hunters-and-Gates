@@ -1,0 +1,78 @@
+{
+  "scope": "explicit unchanged native daily handler component, not autonomous timing or full matrix acceptance",
+  "status": "pass",
+  "tests": 1,
+  "skips": 0,
+  "failed": 0,
+  "frozen_source_tree": "8e9f47892725e94642ad793888520031993d95a1",
+  "artifacts": {
+    "native.xml": {
+      "sha256": "ea45a7f5f5f2b5ab47e66f3909530a57add54785b94847f86e0ce06ea1303160",
+      "bytes": 275,
+      "original_sha256": "ea45a7f5f5f2b5ab47e66f3909530a57add54785b94847f86e0ce06ea1303160"
+    },
+    "native.log.gz": {
+      "sha256": "03a8a65ea8fb6ea96e813e4abe84343feab13e470de5910d2c4195716b774c4d",
+      "bytes": 10669,
+      "original_sha256": "ec1d2ce556ef782c7d5434a0560859b87976230bd9285c1f44afb50b36abc858"
+    },
+    "fixture.java": {
+      "sha256": "386fddd0eb41c38bfd3b8d59b284755b351d194d555ee249b9fc6246b69b4a8e",
+      "bytes": 13718,
+      "original_sha256": "386fddd0eb41c38bfd3b8d59b284755b351d194d555ee249b9fc6246b69b4a8e"
+    },
+    "diagnostic.init.gradle": {
+      "sha256": "66dce39a95701ab4f46442b6ef6abc802785beb866fe51e5983883e314a5f57f",
+      "bytes": 843,
+      "original_sha256": "66dce39a95701ab4f46442b6ef6abc802785beb866fe51e5983883e314a5f57f"
+    }
+  },
+  "observations": [
+    {
+      "scope": "explicit_native_daily_handler_component",
+      "item": "primordium_heavens_edge",
+      "role": "Tanker",
+      "buyer": "d09cdd04-4375-3480-a066-441c4beeeceb",
+      "lot": "cd6a830a-7642-4462-8f1c-ddc9e3b0e5e3",
+      "payment": "bbe441cd-9523-4955-99fb-5d8527ca6e07",
+      "server_tick": 51,
+      "native_cycle": 1,
+      "last_simulation_tick": 51,
+      "native_salary": 2466,
+      "buyer_before_daily": 980,
+      "buyer_after_daily": 3446,
+      "native_purchases_before": 1,
+      "native_purchases_after": 1,
+      "seller_before_daily": 0.0,
+      "seller_after_daily": 0.0,
+      "seller_escrow_after_daily": 20
+    },
+    {
+      "scope": "explicit_native_daily_handler_component",
+      "item": "primordium_heavens_edge",
+      "role": "Tanker",
+      "buyer": "d09cdd04-4375-3480-a066-441c4beeeceb",
+      "lot": "cd6a830a-7642-4462-8f1c-ddc9e3b0e5e3",
+      "payment": "bbe441cd-9523-4955-99fb-5d8527ca6e07",
+      "server_tick": 51,
+      "native_cycle": 1,
+      "last_simulation_tick": 51,
+      "native_salary": 2466,
+      "buyer_before_daily": 980,
+      "buyer_after_daily": 3446,
+      "native_purchases_before": 1,
+      "native_purchases_after": 1,
+      "seller_before_daily": 0.0,
+      "seller_after_daily": 0.0,
+      "seller_escrow_after_daily": 20,
+      "seller_after_claim": 20.0,
+      "buyer_after_claim": 3446,
+      "seller_escrow_after_claim": 0,
+      "native_claim_delta": 20.0,
+      "original_lot_survived": true,
+      "exact_saved_payment_survived": true,
+      "replay_rejected": true,
+      "native_clocks_unchanged": true
+    }
+  ]
+}

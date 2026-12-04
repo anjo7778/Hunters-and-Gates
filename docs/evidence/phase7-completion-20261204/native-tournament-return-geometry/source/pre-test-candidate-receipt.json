@@ -1,0 +1,25 @@
+{
+  "base": "EntityDepartureGameTests.passive-geometry.java",
+  "base_sha256": "00cad59faea7bd7ea593d66543b0fdeb20619b40703fc7292ae9218412921b28",
+  "candidate": "EntityDepartureGameTests.corrected-candidate.java",
+  "candidate_bytes": 19888,
+  "candidate_sha256": "791949d2e9a511c3e5c45b91a7d47f38f1cf7e625783d504a19f98e86a77ca9f",
+  "each_delay_ticks": 1,
+  "each_native_timeout_ticks": 100,
+  "java_processes_started": false,
+  "original_effect_case_unchanged": true,
+  "original_fixture_and_cleanup_unchanged": true,
+  "original_passive_observer_unchanged": true,
+  "passive_snapshots_per_return_case": 3,
+  "patch_sha256": "65c9be055681a54e925ff1665fe39d4f9e7a7cd5a8382cfd367beb2f3910ab70",
+  "production_changes": false,
+  "schema": 1,
+  "status": "prepared_review_candidate_not_compiled_or_run",
+  "temporary_arena_relocation_included": false,
+  "unchanged_methods": {
+    "private static String departureObservation(": "0f69a61af142358fcc37ce887f4c704042d680040ef13362ef5522874b9e5a81",
+    "private static final class Fixture": "0b289e4b8e471c5f002027d705a85ce578a18c9c2fa9180e608bb65ccfd302d8",
+    "public static void chunkDemotionRetiresNpcEffectsAfterTraversalAndRejectsRapidReuse(": "115e67b0b8b363c886e202f7ca364208394dc9b1921672b45f55674c4d398c10"
+  },
+  "unchanged_original_five_conjunct_assertion_sha256": "51fef4b94740087f8b37c69cfde160de0ab889da39e8eedb8d11d746418b7266"
+}

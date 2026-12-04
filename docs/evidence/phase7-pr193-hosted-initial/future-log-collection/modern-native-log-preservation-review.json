@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T17:56:49.044854+00:00",
+  "status": "prepared_and_validated_not_applied",
+  "base_commit": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+  "base_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "changed_repository_path": ".github/workflows/modern-world.yml",
+  "base_workflow_blob": "3b84458f97919450f000f407071c96fade3e3ffc",
+  "base_workflow_sha256": "cfef23a8b58a1b13e96d1fef9b0b9004365cddf09d4af83433bd04123d3c677e",
+  "proposed_workflow_sha256": "f0ab111fe33b0bc0ceb5b0749d209dc7355bbb46d268e5f46152a1f3952f9919",
+  "patch": "modern-native-log-preservation.patch",
+  "patch_sha256": "41d66d5b5366e9db5b44b7150356041d23edf3bfdbf64d006e05465ed8ebf23a",
+  "game_directory_authority": {
+    "path": "addon/build.gradle",
+    "blob": "d258d2404991e25aa3471677681b6fcec0784bbb",
+    "selection": "gameTestDirectoryName selects gametest-world normally and gametest-without-society when withoutSociety=true; neither modern native command enables currencyCandidate or taczRuntimeJar.",
+    "run_binding": "neoForge.runs.gameTestServer.gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile",
+    "full_log": "addon/build/gametest-world/logs/latest.log",
+    "absence_log": "addon/build/gametest-without-society/logs/latest.log",
+    "isolation_tasks": "verifyGameTestRuntimeIsolation depends on gameTestClasses, not runGameTestServer or prepareGameTestEnvironment; later isolation checks do not relaunch either server."
+  },
+  "proposed_artifacts": [
+    "full-latest.log.gz when the full log exists",
+    "without-society-latest.log.gz when the absence log exists",
+    "server-logs.json with source_commit and only actually collected log entries"
+  ],
+  "index_fields_per_log": [
+    "profile",
+    "source",
+    "archive",
+    "original_bytes",
+    "original_sha256",
+    "compressed_bytes"
+  ],
+  "preserved_contracts": {
+    "only_existing_always_run_collection_step_changed": true,
+    "all_gameplay_commands_flags_and_profile_order_unchanged": true,
+    "all_timeouts_unchanged": true,
+    "all_if_conditions_and_continue_on_error_behavior_unchanged": true,
+    "no_error_suppression_or_pass_status_fabrication": true,
+    "existing_xml_source_and_cost_evidence_behavior_unchanged": true,
+    "upload_name_path_retention_and_failure_behavior_unchanged": true,
+    "no_source_log_mutation_truncation_decoding_or_scrubbing": true,
+    "bounded_read_chunk_bytes": 1048576
+  },
+  "validation": {
+    "yaml_entire_workflow_equal_after_restoring_only_collector_run": true,
+    "bash_syntax_passed": true,
+    "embedded_python_syntax_passed": true,
+    "git_apply_check_passed_in_isolated_snapshot_without_applying": true,
+    "synthetic_byte_preservation_scenarios": [
+      {
+        "scenario": "both_present",
+        "passed": true,
+        "logs": [
+          {
+            "profile": "full",
+            "original_bytes": 3146013,
+            "original_sha256": "384e6a9ade4ac512dea967354ec95f3a9d529fa2a28925eac0bffc58fec4c027",
+            "gzip_bytes": 12587,
+            "gzip_sha256": "19564b4dbe798473fa5aa110d126dad03d5d8d781f0cdb4b4011a9ce1b21b698",
+            "byte_exact_round_trip": true
+          },
+          {
+            "profile": "without-society",
+            "original_bytes": 32,
+            "original_sha256": "1d220aafc5a8e130b167baa9fd033c8e6510e9fb20d90441a4336920b0ce3a5e",
+            "gzip_bytes": 52,
+            "gzip_sha256": "ebe8c67066cd94eaf0b1c9a1e4aa50174e4b741b834a61f9d8169ed6c77fbca5",
+            "byte_exact_round_trip": true
+          }
+        ],
+        "original_files_unchanged": true,
+        "existing_xml_and_cost_copies_unchanged": true,
+        "no_archives_for_missing_logs": true
+      },
+      {
+        "scenario": "full_only",
+        "passed": true,
+        "logs": [
+          {
+            "profile": "full",
+            "original_bytes": 32,
+            "original_sha256": "1d220aafc5a8e130b167baa9fd033c8e6510e9fb20d90441a4336920b0ce3a5e",
+            "gzip_bytes": 52,
+            "gzip_sha256": "ebe8c67066cd94eaf0b1c9a1e4aa50174e4b741b834a61f9d8169ed6c77fbca5",
+            "byte_exact_round_trip": true
+          }
+        ],
+        "original_files_unchanged": true,
+        "existing_xml_and_cost_copies_unchanged": true,
+        "no_archives_for_missing_logs": true
+      },
+      {
+        "scenario": "both_absent",
+        "passed": true,
+        "logs": [],
+        "original_files_unchanged": true,
+        "existing_xml_and_cost_copies_unchanged": true,
+        "no_archives_for_missing_logs": true
+      },
+      {
+        "scenario": "existing_empty_absence_log",
+        "passed": true,
+        "logs": [
+          {
+            "profile": "without-society",
+            "original_bytes": 0,
+            "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gzip_bytes": 20,
+            "gzip_sha256": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+            "byte_exact_round_trip": true
+          }
+        ],
+        "original_files_unchanged": true,
+        "existing_xml_and_cost_copies_unchanged": true,
+        "no_archives_for_missing_logs": true
+      }
+    ]
+  },
+  "limitations": [
+    "This preserves game-directory logs/latest.log, not Gradle or complete GitHub job-console output.",
+    "The patch cannot recover logs from the already-finished PR193 run; it adds preservation for a future run.",
+    "A log missing because startup never produced it is omitted, with no placeholder archive or passing claim.",
+    "The existing job timeout or hard runner cancellation can still prevent any always-run collector from completing.",
+    "Ordinary compression and filesystem errors remain visible collection-step errors; none are caught or converted to success."
+  ],
+  "applied_to_checkout": false,
+  "staged": false,
+  "committed": false,
+  "remote_action": false,
+  "gameplay_rerun": false
+}

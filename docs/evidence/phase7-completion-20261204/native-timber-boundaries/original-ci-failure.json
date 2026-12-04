@@ -1,0 +1,34 @@
+{
+  "source_commit": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+  "source_tree": "8e9f47892725e94642ad793888520031993d95a1",
+  "artifact_id": "15890115509",
+  "total_tests": 1128,
+  "failures": [
+    {
+      "testcase": {
+        "classname": "huntersgates:empty",
+        "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+        "time": "1.217"
+      },
+      "failure": {
+        "message": "(-3037181, -60, 3889978) net.minecraft.gametest.framework.GameTestAssertException: Harvesting creates neither money nor an unfunded buyer after the funded axe purchase; baseline={cycle=12, marketGold=999, dailySalary=50, marketValue=4400}, previousCycle=12, currentCycle=13, worldTick=264099, elapsed=216, bodyTicks=216, replayTicks=0, marketGold=1049, walletMatches=false, dailySalary=50, marketValue=4400, marketSales=0, marketPurchases=1, paymentsEmpty=true, paymentCount=0, samplesTruncated=false, payments=[], originalLots=[axe=a399b34a-7e80-4a0d-95c6-262567ec92df:Owner[kind=HUNTER, id=d8803bc6-03a6-49cd-97e7-2838dbd7cc4f]/STORED, Cell[x=-4073, y=100, z=-4064]=a177e165-7ba4-39eb-b551-54a8ee1120fc:Owner[kind=HUNTER, id=d8803bc6-03a6-49cd-97e7-2838dbd7cc4f]/FIXED_PRICE, Cell[x=-4073, y=101, z=-4064]=c109965b-33f4-3e6b-82b6-ea306f427f94:absent, Cell[x=-4073, y=102, z=-4064]=09897862-08b1-3217-ae7e-4f8c8090907f:absent], commerceChanges=2472, pendingCommerceActors=772"
+      },
+      "text": null
+    }
+  ],
+  "original_artifacts": [
+    {
+      "file": "full-native.xml",
+      "bytes": 136260,
+      "sha256": "d767e2fbb35868248c43654696003f2426888540f2eb14e2afd5fb4e17635514",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7_ci_audit/bc1e157/15890115509/full-native.xml"
+    },
+    {
+      "file": "full-latest.log.gz",
+      "bytes": 318617,
+      "sha256": "d46a237b02df787020a25478b4578b9ff797e796eb538fc6ff41df6adf53af2c",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7_ci_audit/bc1e157/15890115509/full-latest.log.gz"
+    }
+  ],
+  "interpretation": "The observed +50 wallet change across cycle12->13 with salary50, purchases1, sales0 and no payments is consistent with native daily income. It does not instrument or independently prove the exact handler responsible."
+}

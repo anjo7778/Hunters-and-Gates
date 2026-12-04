@@ -1,0 +1,8 @@
+{
+  "preserved_utc": "2026-12-04T00:19:53.080770+00:00",
+  "original_path": "/tmp/phase7-main-preview-f9e565903538/addon/build/gametest-world",
+  "preserved_path": "/tmp/phase7-main-review-evidence-f9e565903538/native-focused/failed-native-world",
+  "method": "same-filesystem directory rename; no copied or deleted world files",
+  "file_count": 120,
+  "total_bytes": 31191719
+}

@@ -1,0 +1,6 @@
+{
+  "addon/src/main/java/com/huntersandgates/platform/EntityDepartureCleanup.java": "46ec96b1ff2a9d4cbd32ac1a58544c29cb4c2a54ea6908362f431638e3f5fe91",
+  "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+  "addon/src/main/java/com/huntersandgates/tournament/TournamentEvents.java": "8c09059108d881d0486361a3fff23403c64b2d56105bf79c72969697bcbef07d",
+  "addon/src/main/java/com/huntersandgates/tournament/TournamentService.java": "f993d562ca27d95d325b06097ee9db1fa6ec9947998953192eec824e48f47d16"
+}

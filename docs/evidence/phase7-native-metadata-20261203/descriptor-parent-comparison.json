@@ -1,0 +1,63 @@
+[
+  {
+    "parent": "phase7",
+    "sha": "35af009d01944e8cf35a177cbaf34eb6776fdd16",
+    "files": {
+      "addon/src/main/resources/huntersgates.mixins.json": {
+        "duplicate_keys": [],
+        "class_duplicates": {},
+        "hunter_combat_observer": false
+      },
+      "addon/src/clientTest/resources/huntersgates.client_test.society.mixins.json": {
+        "duplicate_keys": [],
+        "class_duplicates": {},
+        "hunter_combat_observer": true
+      },
+      "addon/src/clientTest/resources/huntersgates.client_test.sls.mixins.json": {
+        "duplicate_keys": [],
+        "class_duplicates": {},
+        "hunter_combat_observer": true
+      },
+      "addon/src/gameTest/resources/META-INF/neoforge.mods.toml": {
+        "config_duplicates": {},
+        "configs": [
+          "huntersgates.game_test.city.mixins.json",
+          "huntersgates.game_test.diagnostic.mixins.json",
+          "huntersgates.judgment-tests.mixins.json",
+          "huntersgates.game_test.landmark.mixins.json"
+        ]
+      }
+    }
+  },
+  {
+    "parent": "phase6",
+    "sha": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "files": {
+      "addon/src/main/resources/huntersgates.mixins.json": {
+        "duplicate_keys": [],
+        "class_duplicates": {},
+        "hunter_combat_observer": false
+      },
+      "addon/src/clientTest/resources/huntersgates.client_test.society.mixins.json": {
+        "duplicate_keys": [],
+        "class_duplicates": {},
+        "hunter_combat_observer": true
+      },
+      "addon/src/clientTest/resources/huntersgates.client_test.sls.mixins.json": {
+        "duplicate_keys": [],
+        "class_duplicates": {},
+        "hunter_combat_observer": true
+      },
+      "addon/src/gameTest/resources/META-INF/neoforge.mods.toml": {
+        "config_duplicates": {},
+        "configs": [
+          "huntersgates.game_test.city.mixins.json",
+          "huntersgates.game_test.diagnostic.mixins.json",
+          "huntersgates.game_test.landmark.mixins.json",
+          "huntersgates.game_test.workshop_restart.mixins.json",
+          "huntersgates.judgment-tests.mixins.json"
+        ]
+      }
+    }
+  }
+]

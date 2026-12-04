@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "scope": "original_native_modern_timber_economy_boundary_failure",
+  "status": "failed",
+  "release_acceptance": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "workflow_run_id": 47415885324,
+  "job_id": 145331344238,
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47415885324/job/145331344238",
+  "published_head": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+  "tested_merge_commit": "57bed37be591f5225d4d9ea7cec99818d047a400",
+  "tree": "8e9f47892725e94642ad793888520031993d95a1",
+  "published_head_and_tested_merge_trees_equal": true,
+  "tested_merge_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "bc1e157a9327c97eef1dd521f00c843641f3f33e"
+  ],
+  "native_tests": {
+    "total": 1128,
+    "passed": 1127,
+    "failed": 1,
+    "skipped": 0
+  },
+  "failed_cases": [
+    {
+      "test": {
+        "classname": "huntersgates:empty",
+        "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+        "time": "1.217"
+      },
+      "failures": [
+        {
+          "attributes": {
+            "message": "(-3037181, -60, 3889978) net.minecraft.gametest.framework.GameTestAssertException: Harvesting creates neither money nor an unfunded buyer after the funded axe purchase; baseline={cycle=12, marketGold=999, dailySalary=50, marketValue=4400}, previousCycle=12, currentCycle=13, worldTick=264099, elapsed=216, bodyTicks=216, replayTicks=0, marketGold=1049, walletMatches=false, dailySalary=50, marketValue=4400, marketSales=0, marketPurchases=1, paymentsEmpty=true, paymentCount=0, samplesTruncated=false, payments=[], originalLots=[axe=a399b34a-7e80-4a0d-95c6-262567ec92df:Owner[kind=HUNTER, id=d8803bc6-03a6-49cd-97e7-2838dbd7cc4f]/STORED, Cell[x=-4073, y=100, z=-4064]=a177e165-7ba4-39eb-b551-54a8ee1120fc:Owner[kind=HUNTER, id=d8803bc6-03a6-49cd-97e7-2838dbd7cc4f]/FIXED_PRICE, Cell[x=-4073, y=101, z=-4064]=c109965b-33f4-3e6b-82b6-ea306f427f94:absent, Cell[x=-4073, y=102, z=-4064]=09897862-08b1-3217-ae7e-4f8c8090907f:absent], commerceChanges=2472, pendingCommerceActors=772"
+          },
+          "text": null
+        }
+      ]
+    }
+  ],
+  "original_assertion": {
+    "source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java",
+    "line": 210,
+    "expression": "p.marketGold==999&&state.payments().isEmpty()",
+    "source_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/bc1e157a9327c97eef1dd521f00c843641f3f33e/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java#L210"
+  },
+  "observed_operands": {
+    "baseline_native_cycle": 12,
+    "previous_native_cycle": 12,
+    "current_native_cycle": 13,
+    "baseline_market_gold": 999,
+    "current_market_gold": 1049,
+    "market_gold_delta": 50,
+    "native_daily_salary": 50,
+    "native_market_value": 4400,
+    "native_market_sales": 0,
+    "native_market_purchases": 1,
+    "payments_empty": true,
+    "payment_count": 0,
+    "payment_samples_truncated": false,
+    "world_tick": 264099,
+    "elapsed_ticks": 216,
+    "body_ticks": 216,
+    "replay_ticks": 0,
+    "commerce_changes": 2472,
+    "pending_commerce_actors": 772
+  },
+  "first_timber_output": {
+    "world_tick": 264094,
+    "elapsed_ticks": 211,
+    "outputs": 1,
+    "previous_outputs": 0,
+    "original_log_line": "[04Dec2026 20:46:29.946] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyTimberGameTests/]: HG_TIMBER_OUTPUT_OBSERVATION elapsed=211 worldTick=264094 bodyTicks=211 outputs=1 previousOutputs=0 replayTicks=0 position=(-4075.657407124656, 100.0, -4063.5) distanceSq=8.080334254956771"
+  },
+  "failure_observed_at": "2026-12-04T20:46:30.146Z",
+  "interpretation": {
+    "income_explanation_supported": true,
+    "reason": "The observed native cycle changes from 12 to 13 while the wallet increases by 50, equal to the recorded daily salary, with one market purchase, zero market sales, and no pending payments.",
+    "direct_runDaily_instrumentation": false,
+    "limitation": "The snapshot records cycle and wallet observations, not a direct invocation or writer trace for HunterMarketManager.runDaily."
+  },
+  "paid_melee_and_living_body_controls": [
+    {
+      "name": "nativeautopilotpreservesalivingbodywithoutsignalassistance",
+      "status": "pass"
+    },
+    {
+      "name": "nativefighterusespaidwornmacethroughnativemelee",
+      "status": "pass"
+    },
+    {
+      "name": "nativetankerusespaidwornwarhammerwithoutrankgrant",
+      "status": "pass"
+    },
+    {
+      "name": "nativefighterusespaidwornpolearmthroughnativemelee",
+      "status": "pass"
+    },
+    {
+      "name": "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+      "status": "pass"
+    },
+    {
+      "name": "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+      "status": "pass"
+    },
+    {
+      "name": "nativetankerusespaidwornpolearmthroughnativemelee",
+      "status": "pass"
+    },
+    {
+      "name": "nativetankerusespaidwornmacethroughnativemelee",
+      "status": "pass"
+    },
+    {
+      "name": "nativetankerusespaidwornhighkatanawithoutrankgrant",
+      "status": "pass"
+    },
+    {
+      "name": "nativetankerusespaidwornkatanathroughnativemelee",
+      "status": "pass"
+    },
+    {
+      "name": "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+      "status": "pass"
+    },
+    {
+      "name": "nativefighterusespaidwornhighkatanawithoutrankgrant",
+      "status": "pass"
+    },
+    {
+      "name": "nativefighterusespaidwornkatanathroughnativemelee",
+      "status": "pass"
+    },
+    {
+      "name": "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+      "status": "pass"
+    },
+    {
+      "name": "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+      "status": "pass"
+    },
+    {
+      "name": "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+      "status": "pass"
+    },
+    {
+      "name": "nativefighterusespaidwornwarhammerwithoutrankgrant",
+      "status": "pass"
+    }
+  ],
+  "original_artifact": {
+    "id": 15890115509,
+    "name": "huntersgates-modern-native-57bed37be591f5225d4d9ea7cec99818d047a400",
+    "bytes": 258958,
+    "sha256": "50ce4c2bc2433d8235ec309cf8fce64e5fdbcf3960a806233cc745ca3e8c585c",
+    "github_digest_verified": true,
+    "metadata_file": "artifact-metadata.json"
+  },
+  "preserved_files": {
+    "original-native.xml": {
+      "artifact_member": "full-native.xml",
+      "bytes": 136260,
+      "sha256": "d767e2fbb35868248c43654696003f2426888540f2eb14e2afd5fb4e17635514",
+      "byte_identical_to_extracted_original": true
+    },
+    "original-latest.log.gz": {
+      "artifact_member": "full-latest.log.gz",
+      "bytes": 318617,
+      "sha256": "d46a237b02df787020a25478b4578b9ff797e796eb538fc6ff41df6adf53af2c",
+      "byte_identical_to_extracted_original": true
+    },
+    "original-source.json": {
+      "artifact_member": "source.json",
+      "bytes": 167,
+      "sha256": "b396eaaade7e3d114b8dbfcea8b0518da7f5920be75042aabe5fddc380580a68",
+      "byte_identical_to_extracted_original": true
+    }
+  },
+  "decompressed_native_log": {
+    "bytes": 25008637,
+    "sha256": "3768e64e05cabe1bb936cb4b74b02d555b611aa8227e97d03fe0fca9c3de2e7e"
+  },
+  "job_log_download": "GitHub connector returned Transport closed; the original complete native log is preserved from full-latest.log.gz."
+}

@@ -1,10 +1,13 @@
 package com.huntersandgates.test;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.huntersandgates.entity.PowerEffectEntity;
 import com.huntersandgates.platform.EntityDepartureCleanup;
 import com.huntersandgates.platform.NpcPowerProfiles;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;
+import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.tournament.TournamentService;
@@ -83,27 +86,40 @@ public final class EntityDepartureGameTests {
         var f = new Fixture(h);
         try {
             var start = f.actor.position();
-            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);
+            var bounds = h.testInfo.getStructureBounds();
+            // The native arena is encased in barriers. Either ten-block direction
+            // crosses this chunk-centered actor's section; choose the interior.
+            var destination = start.add(start.x < bounds.getCenter().x ? 10 : -10, 0, 0);
             h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), "Saved native return crosses a real section boundary");
             var floor = BlockPos.containing(destination).below();
             f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
+            var body = f.actor.getBoundingBox().move(destination.subtract(start));
+            h.assertTrue(body.minX >= bounds.minX && body.maxX <= bounds.maxX
+                            && body.minY >= bounds.minY && body.maxY <= bounds.maxY
+                            && body.minZ >= bounds.minZ && body.maxZ <= bounds.maxZ,
+                    "The full saved return body remains inside the actual native arena bounds");
+            h.assertTrue(PowerTargets.standable(f.actor, destination),
+                    "The saved return has real loaded support and clear native body space before departure");
             var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
             saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
             f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
             var witnesses = List.of(f.witness(), f.witness());
             float health = f.actor.getHealth();
+            departureObservation("before_native_demotion", f, destination, health, witnesses);
             f.visibility(Visibility.HIDDEN);
             h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)
                             && f.actor.getPersistentData().contains("huntersgates:tournament_return"),
                     "The native leave callback retains the saved return without moving its current section entry");
             f.visibility(Visibility.TICKING);
+            departureObservation("after_native_retracking", f, destination, health, witnesses);
             h.runAfterDelay(1, () -> {
                 try {
+                    String observation = departureObservation("after_original_one_tick_delay", f, destination, health, witnesses);
                     h.assertTrue(f.actor.position().distanceToSqr(destination) < .001
                                     && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
                                     && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
                                     && witnesses.stream().noneMatch(Entity::isRemoved),
-                            "Safe departure restores only the owned return, grants no health and preserves other section occupants");
+                            "Safe departure restores only the owned return, grants no health and preserves other section occupants; " + observation);
                     f.actor.getPersistentData().put("huntersgates:tournament_return", saved.copy());
                     TournamentService.departed(f.actor);
                     h.assertTrue(!f.actor.getPersistentData().contains("huntersgates:tournament_return"),
@@ -112,6 +128,93 @@ public final class EntityDepartureGameTests {
                 } catch (RuntimeException | Error failure) { f.close(); throw failure; }
             });
         } catch (RuntimeException | Error failure) { f.close(); throw failure; }
+    }
+
+    @GameTest(template = "formation_arena", batch = "native_entity_departure", timeoutTicks = 100)
+    public static void nativeTournamentReturnRefusesActualArenaBarrierAfterSectionTraversal(GameTestHelper h) {
+        var f = new Fixture(h);
+        try {
+            var start = f.actor.position();
+            var bounds = h.testInfo.getStructureBounds();
+            var destination = new Vec3(bounds.minX - .5, start.y, start.z);
+            h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk),
+                    "The original native west wall lies across a real section boundary from the owner");
+            var feet = BlockPos.containing(destination);
+            var floor = feet.below();
+            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
+            h.assertTrue(f.level.hasChunkAt(feet)
+                            && f.level.getBlockState(feet).is(Blocks.BARRIER)
+                            && f.level.getBlockState(feet.above()).is(Blocks.BARRIER)
+                            && !PowerTargets.standable(f.actor, destination),
+                    "The real native arena barrier obstructs the saved return body despite its original floor support");
+            var feetBlock = f.level.getBlockState(feet); var headBlock = f.level.getBlockState(feet.above());
+            var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
+            saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
+            f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
+            var witnesses = List.of(f.witness(), f.witness());
+            float health = f.actor.getHealth();
+            departureObservation("blocked_before_native_demotion", f, destination, health, witnesses);
+            f.visibility(Visibility.HIDDEN);
+            h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)
+                            && f.actor.getPersistentData().contains("huntersgates:tournament_return"),
+                    "The live traversal defers even an obstructed saved return without moving the owner");
+            f.visibility(Visibility.TICKING);
+            departureObservation("blocked_after_native_retracking", f, destination, health, witnesses);
+            h.runAfterDelay(1, () -> {
+                try {
+                    String observation = departureObservation("blocked_after_original_one_tick_delay", f, destination, health, witnesses);
+                    h.assertTrue(f.actor.position().equals(start)
+                                    && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
+                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
+                                    && witnesses.stream().noneMatch(Entity::isRemoved)
+                                    && !f.actor.isRemoved() && f.level.getEntity(f.actor.getUUID()) == f.actor,
+                            "Native cleanup refuses the obstructed return, drains its owned record, grants no health and preserves all original bodies; " + observation);
+                    h.assertTrue(f.level.hasChunkAt(feet) && f.level.getBlockState(feet).equals(feetBlock)
+                                    && f.level.getBlockState(feet.above()).equals(headBlock)
+                                    && !PowerTargets.standable(f.actor, destination),
+                            "Refusing the saved return leaves the original native body and head barriers intact");
+                    f.close(); h.succeed();
+                } catch (RuntimeException | Error failure) { f.close(); throw failure; }
+            });
+        } catch (RuntimeException | Error failure) { f.close(); throw failure; }
+    }
+
+    /** Three bounded passive snapshots; the failing XML retains the actual operands even when logs are truncated. */
+    private static String departureObservation(String boundary, Fixture f, Vec3 destination, float health, List<Entity> witnesses) {
+        var value = new JsonObject();
+        value.addProperty("boundary", boundary);
+        value.addProperty("world_tick", f.level.getGameTime());
+        value.addProperty("actor_tick", f.actor.tickCount);
+        value.addProperty("actor_uuid", f.actor.getStringUUID());
+        value.addProperty("original_native_body", f.level.getEntity(f.actor.getUUID()) == f.actor);
+        value.addProperty("actor_removed", f.actor.isRemoved());
+        value.addProperty("actor_removal", String.valueOf(f.actor.getRemovalReason()));
+        value.addProperty("structure_origin", f.h.absolutePos(BlockPos.ZERO).toShortString());
+        value.addProperty("structure_bounds", f.h.testInfo.getStructureBounds().toString());
+        value.addProperty("x", f.actor.getX()); value.addProperty("y", f.actor.getY()); value.addProperty("z", f.actor.getZ());
+        value.addProperty("destination_x", destination.x); value.addProperty("destination_y", destination.y); value.addProperty("destination_z", destination.z);
+        value.addProperty("distance_squared", f.actor.position().distanceToSqr(destination));
+        value.addProperty("return_tag_present", f.actor.getPersistentData().contains("huntersgates:tournament_return"));
+        value.addProperty("cleanup_pending", EntityDepartureCleanup.pending(f.actor));
+        value.addProperty("tournament_pending", EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT));
+        value.addProperty("health_before", health); value.addProperty("health_now", f.actor.getHealth());
+        value.addProperty("max_health_now", f.actor.getMaxHealth());
+        value.addProperty("destination_loaded", f.level.hasChunkAt(BlockPos.containing(destination)));
+        value.addProperty("destination_standable", PowerTargets.standable(f.actor, destination));
+        if (f.level.hasChunkAt(BlockPos.containing(destination))) {
+            value.addProperty("destination_feet_block", f.level.getBlockState(BlockPos.containing(destination)).toString());
+            value.addProperty("destination_head_block", f.level.getBlockState(BlockPos.containing(destination).above()).toString());
+        }
+        var occupants = new JsonArray();
+        for (var witness : witnesses) {
+            var item = new JsonObject(); item.addProperty("uuid", witness.getStringUUID());
+            item.addProperty("removed", witness.isRemoved()); item.addProperty("removal", String.valueOf(witness.getRemovalReason()));
+            occupants.add(item);
+        }
+        value.add("witnesses", occupants);
+        String observation = value.toString();
+        System.out.println("[native-departure-observation] " + observation);
+        return observation;
     }
 
     @SuppressWarnings("unchecked")

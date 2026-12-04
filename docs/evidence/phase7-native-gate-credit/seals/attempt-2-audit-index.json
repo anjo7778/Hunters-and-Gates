@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "run_id": 47204047728,
+  "workflow_conclusion": "failure",
+  "source_commit": "0cca9c9363ad7eeb7d7401eb10c853a5d3eb1c71",
+  "source_tree": "605d508c72d2b47fe051305f594ad78b32a1c44d",
+  "diagnostic_only": true,
+  "full_phase7_acceptance": false,
+  "profiles": [
+    {
+      "profile": "modern-cadence",
+      "job_id": 144603215408,
+      "counts": {
+        "tests": 2,
+        "passed": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "native_returncode": 1,
+      "evidence_integrity_and_identity_passed": true,
+      "artifact": {
+        "id": 15771429985,
+        "bytes": 49019,
+        "sha256": "48e083826ce59838014f41e580edad09218a344283526f7503dfb551082f40d9",
+        "members": 17
+      },
+      "verification": {
+        "path": "modern-cadence/verification.json",
+        "sha256": "71820424bc522227026d19675d5bcd300d5de6c23afaf433cca31a985d2124fc"
+      }
+    },
+    {
+      "profile": "full-city",
+      "job_id": 144603214832,
+      "counts": {
+        "tests": 714,
+        "passed": 714,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "native_returncode": 0,
+      "evidence_integrity_and_identity_passed": true,
+      "artifact": {
+        "id": 15773599856,
+        "bytes": 156403,
+        "sha256": "fea8894a724c2c5ebb00a5dc547a57c55e437d7a8ff433683b9b55b4e2574866",
+        "members": 17
+      },
+      "verification": {
+        "path": "full-city/verification.json",
+        "sha256": "06a5bc3400e3bde9c6dc84f7cf413ebed6922d59f4019bec31eb867fadfc08d8"
+      }
+    }
+  ],
+  "limits": [
+    "City profile passed all original714 identities on this diagnostic source; earlier failed run remains failed.",
+    "Modern cadence retains actual1pass/1fail and native1; evidence integrity success does not turn it green.",
+    "Semantic reviews distinguish observed native credit/consumption from historical unknowns."
+  ]
+}

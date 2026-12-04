@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.huntersandgates.test.NativePlatformWaitTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T09:19:30.239Z" hostname="e432000c7302" time="0.032">
+  <properties/>
+  <testcase name="correctsTheObservedEarlyDriftBeforeThePassengerLeavesThePlatform()" classname="com.huntersandgates.test.NativePlatformWaitTest" time="0.024"/>
+  <testcase name="checksTheWholePlayerWidthOnDiagonalReturnsAndNegativeCoordinates()" classname="com.huntersandgates.test.NativePlatformWaitTest" time="0.001"/>
+  <testcase name="releasesOrdinaryMovementOnArrivalAndDuringAirborneDisplacement()" classname="com.huntersandgates.test.NativePlatformWaitTest" time="0.001"/>
+  <testcase name="boundsWorldReadsAndNeverTurnsALongOrInvalidReturnIntoInput()" classname="com.huntersandgates.test.NativePlatformWaitTest" time="0.001"/>
+  <testcase name="rejectsMissingOrUnloadedFootingBetweenTwoValidEndpoints()" classname="com.huntersandgates.test.NativePlatformWaitTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "process_exit": 0,
+  "gradle_elapsed_seconds": 23,
+  "tasks": {
+    "compileClientTestJava": "executed",
+    "compileGameTestJava": "UP-TO-DATE",
+    "verifyGameTestRuntimeIsolation": "executed",
+    "compileTestJava": "executed",
+    "test": "executed"
+  },
+  "unit_suite": {
+    "name": "com.huntersandgates.test.client.EndpointChunkExplorationTest",
+    "tests": "9",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T23:23:19.272Z",
+    "hostname": "cb0c1b27cefa",
+    "time": "0.141"
+  },
+  "unit_cases": [
+    "cleanupAttemptsBothClosesOnceEvenWhenBothThrowAndKeepsTheOriginalFailure()",
+    "abandonmentBeforeAdmissionAndFromAnotherThreadDoesNotRunNativeWorkOrPass()",
+    "aCloseFailureAfterValidationStillReleasesTheOtherLaneAndCannotReportSuccess()",
+    "twoLanesCannotAliasTheSameOwnedPayload()",
+    "immutableFootprintsDeduplicateTheStableUnionWithoutChangingPerEndpointOrder()",
+    "abandonmentDuringAStartClosesItsReturnedPayloadAndDoesNotAdmitThePeer()",
+    "startReadinessAndExactCompletionFailuresCloseEveryAlreadyOwnedRequest()",
+    "slowOriginCannotHoldBackItsEightDestinationChunksAndAllTwentyFourAreRequired()",
+    "budgetAndTwoEndpointShapeAreCheckedBeforeAnyNativeRequest()"
+  ],
+  "linked_game_test_holders": 251,
+  "runtime_profile": "pack-cities-transport-society-no-tacz",
+  "reviewed_sources": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": {
+      "sha256": "1f72d02f900e70b58451f1c0f9bd686800c983b3249901f890e5c21cb0f7f88d",
+      "bytes": 126351
+    },
+    "addon/src/testSupport/java/com/huntersandgates/test/client/EndpointChunkExploration.java": {
+      "sha256": "4d7da49380424f810fd21896705a12d1b6b9446f3879d86335e034a0b493cc78",
+      "bytes": 7163
+    },
+    "addon/src/test/java/com/huntersandgates/test/client/EndpointChunkExplorationTest.java": {
+      "sha256": "ab773cc5e9ab820185bb1bba98c9abe2b6d9bd02983a305eabae26ae93ee4ae4",
+      "bytes": 12534
+    },
+    "addon/build.gradle": {
+      "sha256": "c9282d7d4b99c8323d2d30e3b390cc4ef23343f71f59fcf54e16be537b687f0c",
+      "bytes": 71961
+    }
+  },
+  "source_unchanged_after_verification": true,
+  "compiled_classes": [
+    {
+      "path": "clientTest/com/huntersandgates/test/client/EndpointChunkExploration$Adapter.class",
+      "sha256": "433778c41ecea813c8219639edb9c437af1281710a8a6757d25588ed72d5844c",
+      "bytes": 592
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/EndpointChunkExploration$Pending.class",
+      "sha256": "5cf527313b51a9abdfb4a1549654a1080abb817a9dbc961aa816c99e002cf0b2",
+      "bytes": 2379
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/EndpointChunkExploration.class",
+      "sha256": "21643ebb53de9ad4f7d7e66ea66bbb4e5a36f4098d8e7e23c4f1b849020c0a51",
+      "bytes": 8768
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$Candidate.class",
+      "sha256": "4b6013b8043be518708ea26b26db7e8732665eee4540801e690d548730699285",
+      "bytes": 2385
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$Door.class",
+      "sha256": "21ae6d75b31908a89f10b8cfb0e9f7d648c157bf968af99d5bf9e9142925e14b",
+      "bytes": 2554
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$EndpointRequest.class",
+      "sha256": "f8735c2277a90367050a65795552c14234b60d8b80eaa8f36f6c9a27dc2acc9a",
+      "bytes": 3379
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$FerryEndpointRequest.class",
+      "sha256": "78046fd11083a61f548c5293e601f996e30aaf1131557fc0d937897c3e6e4823",
+      "bytes": 2642
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$FerryEndpoints$1.class",
+      "sha256": "550bfe60ac1240aca834a8a62278fe87d830ec131ab0d6839c8b87ccd5af85ef",
+      "bytes": 3443
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$FerryEndpoints.class",
+      "sha256": "1dc8951c295f81de0d3729d799a0154bca59f09d7f3a8c03d50341d625ab1778",
+      "bytes": 15205
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$FerryPlatformApproach.class",
+      "sha256": "769fddad111506c72624c6f7a169e523ef39cf9b66350215aeb00999690e24da",
+      "bytes": 12818
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$Leg.class",
+      "sha256": "4dcb9182a810812c750065dde7491854d61f42f3f24bca46410ec8622602958d",
+      "bytes": 7528
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$PlatformPoll.class",
+      "sha256": "cd89403ed561113e98ad66b7e345e103acba472493c5093677a14126b50151b7",
+      "bytes": 2219
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$PlatformReadiness.class",
+      "sha256": "8c0f544d99db7e892ea2b46a71b37aaf4f9d1a909a77936109cc65920f7fef77",
+      "bytes": 2185
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$RailBoardingObservation.class",
+      "sha256": "9bc34375e7af257e12c5c59f2f6d9ccf5255e7b38e58ebe5e8a1d410a5b115d3",
+      "bytes": 3087
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys$Ride.class",
+      "sha256": "c382710d944be6bc027007986614d13379625ca2269accee368571c69172a3e2",
+      "bytes": 3097
+    },
+    {
+      "path": "clientTest/com/huntersandgates/test/client/RenderedModernTransitJourneys.class",
+      "sha256": "295675931dc8eb22be7ad4308969e2be6c18facb7e65e4fa2c9d6cf80b4d08a6",
+      "bytes": 140187
+    },
+    {
+      "path": "gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/client/EndpointChunkExploration$Adapter.class",
+      "sha256": "433778c41ecea813c8219639edb9c437af1281710a8a6757d25588ed72d5844c",
+      "bytes": 592
+    },
+    {
+      "path": "gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/client/EndpointChunkExploration$Pending.class",
+      "sha256": "5cf527313b51a9abdfb4a1549654a1080abb817a9dbc961aa816c99e002cf0b2",
+      "bytes": 2379
+    },
+    {
+      "path": "gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/client/EndpointChunkExploration.class",
+      "sha256": "21643ebb53de9ad4f7d7e66ea66bbb4e5a36f4098d8e7e23c4f1b849020c0a51",
+      "bytes": 8768
+    },
+    {
+      "path": "test/com/huntersandgates/test/client/EndpointChunkExploration$Adapter.class",
+      "sha256": "433778c41ecea813c8219639edb9c437af1281710a8a6757d25588ed72d5844c",
+      "bytes": 592
+    },
+    {
+      "path": "test/com/huntersandgates/test/client/EndpointChunkExploration$Pending.class",
+      "sha256": "5cf527313b51a9abdfb4a1549654a1080abb817a9dbc961aa816c99e002cf0b2",
+      "bytes": 2379
+    },
+    {
+      "path": "test/com/huntersandgates/test/client/EndpointChunkExploration.class",
+      "sha256": "21643ebb53de9ad4f7d7e66ea66bbb4e5a36f4098d8e7e23c4f1b849020c0a51",
+      "bytes": 8768
+    },
+    {
+      "path": "test/com/huntersandgates/test/client/EndpointChunkExplorationTest$1.class",
+      "sha256": "febbf16beaa3e1dc7b9668af4e02d2b61e3936fa3933ecbb949a42b80910d77a",
+      "bytes": 2493
+    },
+    {
+      "path": "test/com/huntersandgates/test/client/EndpointChunkExplorationTest$NativeAdapter.class",
+      "sha256": "a119a3e2dd3adaf366e8ba4b57759b109b0de32225f9a5f2bd6f2184e5a2de6e",
+      "bytes": 5267
+    },
+    {
+      "path": "test/com/huntersandgates/test/client/EndpointChunkExplorationTest$Request.class",
+      "sha256": "f88a58cd5de689ed804520c35c3b32899d684cb59baa846cf1a2a175ab9369c9",
+      "bytes": 909
+    },
+    {
+      "path": "test/com/huntersandgates/test/client/EndpointChunkExplorationTest.class",
+      "sha256": "b82868fd24a1684abafc37c60f94b0965b0f67984ec07b3166814042a14328c6",
+      "bytes": 16593
+    }
+  ],
+  "native_ferry_gameplay": "not_run",
+  "rendered_ferry_timing": "not_proven",
+  "acceptance_scope": "Compilation, isolated runtime holder linkage and pure lifecycle controls only; the same-source rendered coastal240-second step and complete originaljourney gates remain required."
+}

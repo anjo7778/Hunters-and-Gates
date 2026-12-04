@@ -382,8 +382,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             lastNavigationTick=now;navigationSteps++;largestNavigationStep=Math.max(largestNavigationStep,step);
             return distance<=4;
         }
-        @Override void force(int x,int z){
-            super.force(x,z);peakFixtureTickets=Math.max(peakFixtureTickets,tickets.size());
+        @Override boolean retain(int x,int z){
+            boolean added=super.retain(x,z);peakFixtureTickets=Math.max(peakFixtureTickets,tickets.size());return added;
         }
         void releaseOldNavigationTickets(long destination){
             var retained=new java.util.HashSet<Long>(originalEntryChunks);
@@ -391,8 +391,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(lair!=null)for(int x=lair.bounds().min().getX()>>4;x<=lair.bounds().max().getX()>>4;x++)
                 for(int z=lair.bounds().min().getZ()>>4;z<=lair.bounds().max().getZ()>>4;z++)retained.add(ChunkPos.asLong(x,z));
             helper.assertTrue(retained.size()<=16,"The complete original entry, boss and next-move footprints fit the unchanged sixteen-ticket bound");
-            for(long key:List.copyOf(tickets.keySet()))if(!retained.contains(key)&&!tickets.get(key)){
-                var old=new ChunkPos(key);dungeon.setChunkForced(old.x,old.z,false);tickets.remove(key);navigationTicketsReleased++;
+            for(long key:tickets.keys())if(!retained.contains(key)){
+                tickets.release(key);navigationTicketsReleased++;
             }
         }
         Vec3 altarApproach(Entity altar,int altarIndex){
@@ -858,6 +858,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             var row=new LinkedHashMap<String,Object>();
             row.put("schema",1);row.put("test",TEST);row.put("scope","native_npc_first_aegis_acquisition");row.put("status","pass");
             row.put("fresh_world_run",runId.toString());row.put("world_directory",runDirectory());
+            row.put("native_client_keep_alive",hunter.nativeKeepAliveObservations());
             row.put("native_public_party_admission",true);row.put("native_helper_spawn_observed",nativeHelpers.contains(raidBody));
             row.put("native_player_participant",hunter.player.getStringUUID());row.put("npc_profile",finder().toString());row.put("npc_raid_body",raidBody.getStringUUID());
             row.put("npc_rank",finderProfile.rank);row.put("npc_power",finderProfile.power);row.put("npc_system_or_god_access_granted",false);

@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T15:45:31.899994+00:00",
+  "source_commit": "4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58",
+  "source_tree": "6389cff839cb30979eb8087c48941223183ee7fc",
+  "tracked_source_clean_before_and_after": true,
+  "scope": "Focused diagnostic selection: exactly five requested native cases out of 771 registered tests. This is not a full native or rendered acceptance run.",
+  "counts": {
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_exit_code": 0,
+  "native_started_utc": "2026-12-03T15:42:40.560861+00:00",
+  "native_completed_utc": "2026-12-03T15:43:17.967031+00:00",
+  "test_xml": {
+    "file": "gametest-results.xml",
+    "bytes": 805,
+    "sha256": "0631312ab9e5a131607289579f6101b0ff449da55fee4427323c2738b93382c8"
+  },
+  "native_log": {
+    "file": "native.log",
+    "bytes": 83352,
+    "sha256": "ca3844a107ab5a156312f28d1f6ed0cbe3277a630e3d719558fc0633e11db8ae"
+  },
+  "selection": {
+    "diagnostic_only": true,
+    "filter": "^(?:originalLandmarkWaitsBeyondPatienceBuildsOnceAndReleasesItsTicket|huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket|originalCollectorWalksChopsAndListsFiniteOriginalOak|postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls|actualSignalHeadsRespectFullBlockAndEntityTickingWithoutMovingTheClock)$",
+    "cases": [
+      {
+        "name": "originalLandmarkWaitsBeyondPatienceBuildsOnceAndReleasesItsTicket",
+        "batch": "huntersgates_native_landmark_readiness",
+        "timeout_ticks": 1000000
+      },
+      {
+        "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+        "batch": "native_landmark_ticket",
+        "timeout_ticks": 2400
+      },
+      {
+        "name": "originalCollectorWalksChopsAndListsFiniteOriginalOak",
+        "batch": "huntersgates_native_timber",
+        "timeout_ticks": 1000
+      },
+      {
+        "name": "postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls",
+        "batch": "huntersgates_native_timber_post_control_isolation",
+        "timeout_ticks": 1000
+      },
+      {
+        "name": "actualSignalHeadsRespectFullBlockAndEntityTickingWithoutMovingTheClock",
+        "batch": "huntersgates_signal_three_states",
+        "timeout_ticks": 6000
+      }
+    ],
+    "batch_policy": "Five unchanged distinct native batches; no specified execution order. Pinned runner completes the current batch before the next test body.",
+    "original_internal_wall_bounds_and_fixture_controls": "unchanged"
+  },
+  "actual_cases": [
+    {
+      "name": "actualsignalheadsrespectfullblockandentitytickingwithoutmovingtheclock",
+      "classname": "huntersgates:empty",
+      "time": "2.806",
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "originalcollectorwalkschopsandlistsfiniteoriginaloak",
+      "classname": "huntersgates:empty",
+      "time": "3.359",
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "postharvestcallbacksetupkeepsbusynavigationdenialandisolatesnativecontrols",
+      "classname": "huntersgates:empty",
+      "time": "2.207",
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "originallandmarkwaitsbeyondpatiencebuildsonceandreleasesitsticket",
+      "classname": "huntersgates:empty",
+      "time": "0.992",
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+      "classname": "huntersgates:empty",
+      "time": "0.154",
+      "failures": [],
+      "errors": []
+    }
+  ],
+  "runtime_profile": {
+    "fullPackRuntime": true,
+    "cityRuntime": true,
+    "transportRuntime": true,
+    "withoutSociety": false,
+    "tacz": false
+  },
+  "native_heap_mib": 1536,
+  "gradle_prepare_heap_mib": 512,
+  "active_processors": 2,
+  "gradle_max_workers": 1,
+  "launch_provenance": {
+    "method": "Current captured ModDev inputs, invoked once after Gradle exits; original batches, fixture behavior, clocks and deadlines unchanged",
+    "moddev_plugin_version": "2.0.149",
+    "java_executable": "/workspace/scratch/88cd5a588ced/toolchain/jdk-21.0.13.1+2/bin/java",
+    "classpath_entries": 114,
+    "hashed_input_files": 3802,
+    "fresh_current_capture": "native-launch.json",
+    "full_native_command": "run-input.json",
+    "pinned_RunGameTask_disassembly": "RunGameTask.javap.txt",
+    "disassembly_source": "Copied byte-for-byte from the preceding native signal proof; both source revisions pin ModDev2.0.149.",
+    "no_concurrent_build_jvm": true,
+    "fresh_disposable_world": "/tmp/phase7-isolated-integration-a74b51486894/addon/build/gametest-world",
+    "explicit_GITHUB_SHA": "4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58",
+    "environment_note": "Other executor environment values are inherited; secrets are not recorded. No JVM-option environment override is present."
+  },
+  "integrity": {
+    "selected_sources_unchanged_against_original_or_tested_commits": true,
+    "source_hashes_unchanged_during_run": true,
+    "all_recorded_runtime_hashes_unchanged_during_run": true,
+    "unchanged_test_comparisons": "unchanged-tests.json",
+    "source_manifest": "source-inputs.json",
+    "runtime_manifest": "runtime-inputs.json",
+    "source_manifest_sha256": "6a3e3e802b02d060b95ba8f510c357a557d98fbae16c83d24e5cb94506b51eee",
+    "runtime_manifest_sha256": "598eedea850e101ddf0814c1aee810ead7da182af405c772aab0a9472a445c77"
+  },
+  "native_observations": {
+    "signal_full": {
+      "ticks": 601,
+      "holder_level": 33,
+      "native_status": "FULL",
+      "block_ticking": false,
+      "entity_ticking": false,
+      "whole_chunk_block_sha256": "c47fc071e155811efe002d2376cee570c9aff0931fadccf506163413fe149785"
+    },
+    "signal_block": {
+      "ticks": 601,
+      "holder_level": 32,
+      "native_status": "BLOCK_TICKING",
+      "marker_ticks": 0,
+      "entity_ticking": false
+    },
+    "signal_entity": {
+      "ticks": 601,
+      "marker_ticks_delta": 600
+    },
+    "timber_busy_path": {
+      "body_ticks": 599,
+      "path_nodes": 12,
+      "nav_done": false,
+      "original_work_complete": true
+    },
+    "original_landmark": {
+      "unready_native_age": 650,
+      "original_builder_once": true,
+      "real_full_ready": true,
+      "ticket_through_build": true,
+      "mark_raised": true,
+      "reset_cleanup": true,
+      "exception_cleanup": true
+    },
+    "upstream_landmark": {
+      "builds": 1,
+      "ready": true,
+      "native_ticket_during_build": true,
+      "native_blocks": 505,
+      "real_ticks": 2,
+      "original_ticket_managed_wait_millis": 126
+    }
+  },
+  "batch_isolation": "All five cases retained their distinct original native batches. The native log shows sequential batch transitions. The pinned runner completes each tracker before starting the next test body; no batch names, hooks, fixture cleanup, clocks or deadlines were changed.",
+  "world_retained_at": "/tmp/phase7-combined-validation-build-a74b51486894/gametest-world",
+  "remaining_acceptance": "Full native suite, full generation-order checks, and rendered normal/reversed acceptance remain separate gates."
+}

@@ -1,0 +1,80 @@
+--- EntityDepartureGameTests.passive-geometry.java
++++ EntityDepartureGameTests.corrected-candidate.java
+@@ -86,10 +86,20 @@
+         var f = new Fixture(h);
+         try {
+             var start = f.actor.position();
+-            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);
++            var bounds = h.testInfo.getStructureBounds();
++            // The native arena is encased in barriers. Either ten-block direction
++            // crosses this chunk-centered actor's section; choose the interior.
++            var destination = start.add(start.x < bounds.getCenter().x ? 10 : -10, 0, 0);
+             h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), "Saved native return crosses a real section boundary");
+             var floor = BlockPos.containing(destination).below();
+             f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
++            var body = f.actor.getBoundingBox().move(destination.subtract(start));
++            h.assertTrue(body.minX >= bounds.minX && body.maxX <= bounds.maxX
++                            && body.minY >= bounds.minY && body.maxY <= bounds.maxY
++                            && body.minZ >= bounds.minZ && body.maxZ <= bounds.maxZ,
++                    "The full saved return body remains inside the actual native arena bounds");
++            h.assertTrue(PowerTargets.standable(f.actor, destination),
++                    "The saved return has real loaded support and clear native body space before departure");
+             var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
+             saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
+             f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
+@@ -120,6 +130,55 @@
+         } catch (RuntimeException | Error failure) { f.close(); throw failure; }
+     }
+ 
++    @GameTest(template = "formation_arena", batch = "native_entity_departure", timeoutTicks = 100)
++    public static void nativeTournamentReturnRefusesActualArenaBarrierAfterSectionTraversal(GameTestHelper h) {
++        var f = new Fixture(h);
++        try {
++            var start = f.actor.position();
++            var bounds = h.testInfo.getStructureBounds();
++            var destination = new Vec3(bounds.minX - .5, start.y, start.z);
++            h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk),
++                    "The original native west wall lies across a real section boundary from the owner");
++            var feet = BlockPos.containing(destination);
++            var floor = feet.below();
++            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
++            h.assertTrue(f.level.hasChunkAt(feet)
++                            && f.level.getBlockState(feet).is(Blocks.BARRIER)
++                            && f.level.getBlockState(feet.above()).is(Blocks.BARRIER)
++                            && !PowerTargets.standable(f.actor, destination),
++                    "The real native arena barrier obstructs the saved return body despite its original floor support");
++            var feetBlock = f.level.getBlockState(feet); var headBlock = f.level.getBlockState(feet.above());
++            var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
++            saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
++            f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
++            var witnesses = List.of(f.witness(), f.witness());
++            float health = f.actor.getHealth();
++            departureObservation("blocked_before_native_demotion", f, destination, health, witnesses);
++            f.visibility(Visibility.HIDDEN);
++            h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)
++                            && f.actor.getPersistentData().contains("huntersgates:tournament_return"),
++                    "The live traversal defers even an obstructed saved return without moving the owner");
++            f.visibility(Visibility.TICKING);
++            departureObservation("blocked_after_native_retracking", f, destination, health, witnesses);
++            h.runAfterDelay(1, () -> {
++                try {
++                    String observation = departureObservation("blocked_after_original_one_tick_delay", f, destination, health, witnesses);
++                    h.assertTrue(f.actor.position().equals(start)
++                                    && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
++                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
++                                    && witnesses.stream().noneMatch(Entity::isRemoved)
++                                    && !f.actor.isRemoved() && f.level.getEntity(f.actor.getUUID()) == f.actor,
++                            "Native cleanup refuses the obstructed return, drains its owned record, grants no health and preserves all original bodies; " + observation);
++                    h.assertTrue(f.level.hasChunkAt(feet) && f.level.getBlockState(feet).equals(feetBlock)
++                                    && f.level.getBlockState(feet.above()).equals(headBlock)
++                                    && !PowerTargets.standable(f.actor, destination),
++                            "Refusing the saved return leaves the original native body and head barriers intact");
++                    f.close(); h.succeed();
++                } catch (RuntimeException | Error failure) { f.close(); throw failure; }
++            });
++        } catch (RuntimeException | Error failure) { f.close(); throw failure; }
++    }
++
+     /** Three bounded passive snapshots; the failing XML retains the actual operands even when logs are truncated. */
+     private static String departureObservation(String boundary, Fixture f, Vec3 destination, float health, List<Entity> witnesses) {
+         var value = new JsonObject();

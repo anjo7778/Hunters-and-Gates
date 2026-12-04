@@ -1,0 +1,17 @@
+2026-12-04T22:14:35.2962027Z ##[group]Run python tools/verify_client_smoke.py
+2026-12-04T22:14:35.2962353Z [36;1mpython tools/verify_client_smoke.py[0m
+2026-12-04T22:14:35.2992418Z shell: /usr/bin/bash -e {0}
+2026-12-04T22:14:35.2992637Z env:
+2026-12-04T22:14:35.2992812Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-04T22:14:35.2993013Z   ALSOFT_DRIVERS: null
+2026-12-04T22:14:35.2993248Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T22:14:35.2993586Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-04T22:14:35.2994259Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T22:14:35.2994564Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T22:14:35.2994989Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T22:14:35.2995300Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-04T22:14:35.2995630Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T22:14:35.2996041Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T22:14:35.2996338Z   MAVEN_ARGS: -ntp
+2026-12-04T22:14:35.2996512Z ##[endgroup]
+2026-12-04T22:14:35.6161878Z Rendered client passed 5785 steps; 322 abilities and every firing beam, native NPC casts, settings and reconnect have current frame evidence.

@@ -5,5 +5,6 @@
   "plugin": "com.huntersandgates.test.client.mixin.ModernRuntimeCostMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["ModernRuntimeServerCostMixin", "ModernRuntimeLevelAccess", "ModernRuntimeTransportCostMixin", "ModernRuntimeWorkCostMixin"],
+  "client": ["NativeFacilityRebuildObservationMixin"],
   "injectors": { "defaultRequire": 1 }
 }

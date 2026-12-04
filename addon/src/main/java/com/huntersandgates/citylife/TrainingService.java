@@ -5,6 +5,11 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerRuntime;
+import com.huntersandgates.platform.extensions.BoundedFamilyConstruct;
+import com.huntersandgates.platform.extensions.FamilyModules;
+import com.huntersandgates.platform.extensions.LeasedFamilyController;
+import com.huntersandgates.power.NativeCastCommits;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.society.SocietyServices;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -188,9 +193,17 @@ public final class TrainingService {
         state.changed();SocietyServices.changed(server);
     }
     public static boolean active(Entity actor) { return session(actor)!=null; }
-    public static void executed(LivingEntity actor,PowerCatalog.Ability ability){
-        Session session=session(actor);if(session!=null&&session.reservation.scenario()==Equipment.LABORATORY&&session.experiments.size()<4)
-            session.experiments.add(ability.id());
+    /** Native commit evidence only; a retained receipt cannot cross a room or cast-session restart. */
+    public static void committed(LivingEntity actor,NativeCastCommits.Receipt receipt){
+        if(!(actor instanceof ServerPlayer player)||receipt==null||!player.server.isSameThread()
+                ||receipt.level()!=player.serverLevel()||!receipt.actorId().equals(player.getUUID())
+                ||receipt.tick()!=player.level().getGameTime()||!PowerCombat.isCurrentSession(player,receipt.castSession())
+                ||receipt.paymentKind()!=NativeCastCommits.PaymentKind.PLAYER_MANA||receipt.paidAmount()<=0
+                ||PowerCatalog.get().abilities().get(receipt.abilityId())!=receipt.ability())return;
+        Session session=session(actor);
+        if(session!=null&&session.level==receipt.level()&&session.bounds.contains(actor.position())
+                &&session.reservation.scenario()==Equipment.LABORATORY&&session.experiments.size()<4)
+            session.experiments.add(receipt.abilityId());
     }
     public static void inducedEffect(LivingEntity target,Entity source,MobEffectInstance effect){
         Session session=session(target);if(session!=null&&source!=null&&source.getPersistentData().getBoolean(SIMULATION)
@@ -226,10 +239,18 @@ public final class TrainingService {
         Session session=session(actor);if(session==null)return true;
         if(ability==null||!session.bounds.contains(actor.position()))return false;
         double safeRadius=Math.min(Math.min(actor.getX()-session.bounds.minX,session.bounds.maxX-actor.getX()),Math.min(actor.getZ()-session.bounds.minZ,session.bounds.maxZ-actor.getZ()));
+        if(NativeCastCommits.refinementQuote(actor,ability.id()).nodes()>4)return false;
         for(var step:ability.steps()){
-            if(step.number("radius",0)>safeRadius||step.number("count",1)>4||step.number("target_limit",1)>4
+            if(step.number("radius",0)>safeRadius||step.number("count",1)>4||step.number("node_count",1)>4||step.number("target_limit",1)>4
                     ||step.type()==PowerCatalog.Operator.REVIVE||step.type()==PowerCatalog.Operator.PHASE||step.type()==PowerCatalog.Operator.PORTAL
                     ||step.type()==PowerCatalog.Operator.COPY||step.type()==PowerCatalog.Operator.HEAL)return false;
+            if(step.type()==PowerCatalog.Operator.EXTENSION){
+                var entry=FamilyModules.registry().find(ability.family(),step).orElse(null);
+                // Extension geometry lives in its reviewed handler rather than catalogue
+                // radius/count alone. Keep the same small-room and movement restrictions.
+                if(entry==null||entry.handler().limits().nodes()>4||entry.handler().limits().range()>safeRadius
+                        ||entry.handler().nativeMovement())return false;
+            }
         }
         return true;
     }
@@ -277,13 +298,27 @@ public final class TrainingService {
             var sessions=ACTIVE.get(level.getServer());s=sessions==null||!owner.getPersistentData().hasUUID(OWNER)?null:sessions.get(owner.getPersistentData().getUUID(OWNER));
             if(s==null||!s.bounds.contains(entity.position())){entity.discard();return;}
         }
-        if(s==null&&entity instanceof com.huntersandgates.entity.PowerConstructEntity construct){
+        if(s==null&&(entity instanceof BoundedFamilyConstruct||entity instanceof com.huntersandgates.entity.PowerEffectEntity
+                ||entity instanceof com.huntersandgates.entity.PowerSummonEntity||entity instanceof com.huntersandgates.entity.PowerDecoyEntity
+                ||entity instanceof LivingEntity&&entity.getPersistentData().getBoolean("huntersgates_temporary_summon"))){
             var sessions=ACTIVE.get(level.getServer());if(sessions!=null)for(Session candidate:sessions.values()){
                 var player=level.getServer().getPlayerList().getPlayer(candidate.reservation.actor());
-                if(player!=null&&construct.ownedBy(player)){s=candidate;break;}
+                if(candidate.level==level&&player!=null&&player.level()==level&&ownedPower(entity,player)){s=candidate;break;}
             }
         }
-        if(s!=null){if(!s.bounds.contains(entity.position())||!s.entities.contains(entity.getUUID())&&s.entities.size()>=16)entity.discard();else s.entities.add(entity.getUUID());}
+        if(s!=null){if(s.level!=level||!s.bounds.contains(entity.position())||!s.entities.contains(entity.getUUID())&&s.entities.size()>=16)entity.discard();else s.entities.add(entity.getUUID());}
+    }
+    private static boolean ownedPower(Entity entity,LivingEntity actor){
+        return entity instanceof com.huntersandgates.entity.PowerConstructEntity construct&&construct.ownedBy(actor)
+                ||entity instanceof com.huntersandgates.entity.PowerFormationEntity formation&&formation.ownedBy(actor)
+                ||entity instanceof com.huntersandgates.families.fire.PowerFieldEntity field&&field.ownedBy(actor)
+                ||entity instanceof com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity armament&&armament.ownedBy(actor)
+                ||entity instanceof LeasedFamilyController controller&&controller.ownedBy(actor)
+                ||entity instanceof com.huntersandgates.entity.PowerEffectEntity effect&&effect.ownedBy(actor)
+                ||entity instanceof com.huntersandgates.entity.PowerSummonEntity summon&&summon.ownedBy(actor)
+                ||entity instanceof com.huntersandgates.entity.PowerDecoyEntity decoy&&decoy.ownerId().equals(actor.getUUID())
+                // Tags are only a scan hint. The native runtime must still own the exact live body.
+                ||entity instanceof LivingEntity&&PowerRuntime.liveOwnedSummons(actor).contains(entity);
     }
     public static boolean healingAllowed(LivingEntity actor) { Session session=session(actor);return session==null||session.reservation.scenario()==Equipment.RECOVERY; }
     public static void joined(LivingEntity actor) {

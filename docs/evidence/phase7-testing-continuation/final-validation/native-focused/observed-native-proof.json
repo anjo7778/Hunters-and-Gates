@@ -1,0 +1,66 @@
+[
+  {
+    "line": 218,
+    "text": "[10:42:57] [main/WARN] [minecraft/GameTestRegistry]: HG_DIAGNOSTIC_ONLY: 5 of 771 native tests selected by ^(?:originalLandmarkWaitsBeyondPatienceBuildsOnceAndReleasesItsTicket|huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket|originalCollectorWalksChopsAndListsFiniteOriginalOak|postHarvestCallbackSetupKeepsBusyNavigationDenialAndIsolatesNativeControls|actualSignalHeadsRespectFullBlockAndEntityTickingWithoutMovingTheClock)$; this is not a full acceptance run"
+  },
+  {
+    "line": 421,
+    "text": "[10:43:05] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_signal_three_states:0' (1 tests)..."
+  },
+  {
+    "line": 459,
+    "text": "[10:43:07] [Server thread/INFO] [co.hu.te.NativeSignalBlockTickingGameTests/]: HG_SIGNAL_THREE_STATE_FULL ticks=601 chunk=[106336, 106241] holder_level=33 holder_status=FULL full_future=success entities_loaded=true block_ticking=false entity_ticking=false block_sha256=c47fc071e155811efe002d2376cee570c9aff0931fadccf506163413fe149785"
+  },
+  {
+    "line": 461,
+    "text": "[10:43:07] [Server thread/INFO] [co.hu.te.NativeSignalBlockTickingGameTests/]: HG_SIGNAL_THREE_STATE_BLOCK_READY game_tick=678 chunk=[106336, 106241] holder_level=32 holder_status=BLOCK_TICKING block_future=success entity_future_not_success=true entities_loaded=true marker_ticks=0"
+  },
+  {
+    "line": 493,
+    "text": "[10:43:08] [Server thread/INFO] [co.hu.te.NativeSignalBlockTickingGameTests/]: HG_SIGNAL_THREE_STATE_BLOCK ticks=601 chunk=[106336, 106241] marker_ticks=0 entity_ticking=false"
+  },
+  {
+    "line": 526,
+    "text": "[10:43:08] [Server thread/INFO] [co.hu.te.NativeSignalBlockTickingGameTests/]: HG_SIGNAL_THREE_STATE_ENTITY ticks=601 chunk=[106336, 106241] marker_ticks_delta=600"
+  },
+  {
+    "line": 527,
+    "text": "[10:43:08] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_timber:0' (1 tests)..."
+  },
+  {
+    "line": 570,
+    "text": "[10:43:12] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_timber_post_control_isolation:0' (1 tests)..."
+  },
+  {
+    "line": 607,
+    "text": "[10:43:14] [Server thread/INFO] [co.hu.te.NativeSocietyTimberGameTests/]: HG_TIMBER_POST_CONTROL_BUSY_PATH bodyTicks=599 pathNodes=12 destination=BlockPos{x=-4070, y=100, z=-4064} navDone=false originalWorkComplete=true"
+  },
+  {
+    "line": 608,
+    "text": "[10:43:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'huntersgates_native_landmark_readiness:0' (1 tests)..."
+  },
+  {
+    "line": 643,
+    "text": "[10:43:15] [Server thread/INFO] [co.hu.te.NativeLandmarkReadinessGameTests$Fixture/]: HG_NATIVE_LANDMARK_UNREADY age=650 base=BlockPos{x=1408008, y=80, z=1408008} ticket=true builds=0"
+  },
+  {
+    "line": 676,
+    "text": "[10:43:16] [Server thread/INFO] [co.hu.te.NativeLandmarkReadinessGameTests$Fixture/]: HG_NATIVE_LANDMARK_READY originalBuilderOnce=true realFullReady=true ticketThroughBuild=true markRaised=true resetCleanup=true exceptionCleanup=true"
+  },
+  {
+    "line": 677,
+    "text": "[10:43:16] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'native_landmark_ticket:0' (1 tests)..."
+  },
+  {
+    "line": 679,
+    "text": "HG_LANDMARK_TICKET_PROOF builds=1 ready=true nativeTicketDuringBuild=true nativeBlocks=505 realTicks=2 originalTicketManagedWaitMillis=126"
+  },
+  {
+    "line": 682,
+    "text": "[10:43:16] [Server thread/INFO] [minecraft/GameTestServer]: ========= 5 GAME TESTS COMPLETE IN 11.15 s ======================"
+  },
+  {
+    "line": 683,
+    "text": "[10:43:16] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)"
+  }
+]

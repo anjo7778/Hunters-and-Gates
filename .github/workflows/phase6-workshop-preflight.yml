@@ -5,11 +5,13 @@ on:
     paths:
       - 'addon/**'
       - 'tools/audit_phase6_callback.py'
+      - 'tools/collect_addon_results.py'
       - 'tools/verify_phase6_workshop_preflight.py'
       - 'tools/verify_phase6_workshop_windows.py'
       - 'tools/verify_god_acquisition.py'
       - 'tools/verify_npc_aegis_acquisition.py'
       - 'tests/test_phase6_workshop_preflight.py'
+      - 'tests/test_society_evidence.py'
       - 'tests/test_phase6_workshop_windows.py'
       - 'tests/test_god_acquisition.py'
       - 'tests/test_npc_aegis_evidence.py'
@@ -24,7 +26,7 @@ concurrency:
 
 jobs:
   exact-workshop-preflight:
-    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'integration/phase6-')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'integration/phase6-') || startsWith(github.head_ref, 'integration/phase7-'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -92,6 +94,8 @@ jobs:
           files = {
               'native.xml': 'gametest-results.xml',
               'evidence.json': 'npc-aegis-acquisition-evidence.json',
+              'spawn-diagnostic.json': 'native-boss-spawn-diagnostic.json',
+              'client-protocol-diagnostic.json': 'native-client-protocol-diagnostic.json',
               'fresh-world.marker': 'fresh-world.marker',
               'source-manifest.json': 'npc-aegis-acquisition-source.json',
               'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
@@ -154,6 +158,16 @@ jobs:
             cp addon/build/gametest-world/gametest-results.xml test-results/phase6-preflight/native.xml
           fi
           python tools/verify_phase6_workshop_preflight.py --source "$EXACT_SOURCE" --report test-results/phase6-preflight/native.xml --output test-results/phase6-preflight/result.json
+      - name: Retain bounded original native fuel checkpoint operands
+        if: always()
+        shell: python {0}
+        run: |
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'tools')
+          from collect_addon_results import collect_workshop_fuel_diagnostic
+          collect_workshop_fuel_diagnostic(Path('addon/build/gametest-world'),
+                                          Path('test-results/phase6-preflight/native-workshop-fuel'))
       - name: Audit pinned callback and machine control flow
         if: always() && steps.deps.outcome == 'success'
         run: python tools/audit_phase6_callback.py
@@ -166,7 +180,7 @@ jobs:
           retention-days: 7
 
   windows-workshop-qualification:
-    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'integration/phase6-')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'integration/phase6-') || startsWith(github.head_ref, 'integration/phase7-'))
     runs-on: windows-latest
     timeout-minutes: 40
     env:
@@ -246,6 +260,8 @@ jobs:
           files = {
               'native.xml': 'gametest-results.xml',
               'evidence.json': 'npc-aegis-acquisition-evidence.json',
+              'spawn-diagnostic.json': 'native-boss-spawn-diagnostic.json',
+              'client-protocol-diagnostic.json': 'native-client-protocol-diagnostic.json',
               'fresh-world.marker': 'fresh-world.marker',
               'source-manifest.json': 'npc-aegis-acquisition-source.json',
               'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
@@ -313,6 +329,16 @@ jobs:
           --native-report addon/build/gametest-world/gametest-results.xml
           --unit-reports addon/build/test-results/test
           --output test-results/phase6-windows/qualification.json
+      - name: Retain bounded original native fuel checkpoint operands
+        if: always()
+        shell: python {0}
+        run: |
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'tools')
+          from collect_addon_results import collect_workshop_fuel_diagnostic
+          collect_workshop_fuel_diagnostic(Path('addon/build/gametest-world'),
+                                          Path('test-results/phase6-windows/native-workshop-fuel'))
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:

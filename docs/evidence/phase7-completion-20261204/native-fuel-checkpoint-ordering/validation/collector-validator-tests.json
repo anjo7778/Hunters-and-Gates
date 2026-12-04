@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "scope": "Bounded diagnostic retention and unchanged workshop validators; not native acceptance",
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_society_evidence.py",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_phase6_workshop_*.py",
+        "-v"
+      ],
+      "exit": 0
+    }
+  ],
+  "python_controls_passed": 28,
+  "workflow_python_blocks_parsed": {
+    "phase6-workshop-preflight.yml": 4,
+    "modern-world.yml": 1
+  },
+  "source_hashes": {
+    "tools/collect_addon_results.py": "9bf956e418a2d133b12566de0803f4d55db796520071c25e225cd18c397a1674",
+    "tests/test_society_evidence.py": "3607879835e5800cac8ebd817dc91518e63e3f422c2adcaabfd48c5fa83117c6",
+    "addon/build.gradle": "c9282d7d4b99c8323d2d30e3b390cc4ef23343f71f59fcf54e16be537b687f0c",
+    ".github/workflows/modern-world.yml": "7ad72f379c6e453051f144efcd49489ea1b918d0df30e23795aa73d667fd7cc5",
+    ".github/workflows/phase6-workshop-preflight.yml": "9c0ae1a7bdab5476ce9208cbcdac02ef640ffeac3a2ed390548927015bd00eb0"
+  }
+}

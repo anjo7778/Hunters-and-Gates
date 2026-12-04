@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-04T00:00:32.100553+00:00",
+  "completed_utc": "2026-12-04T00:02:12.401412+00:00",
+  "exit_code": 1,
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=1",
+    "-Dorg.gradle.jvmargs=-Xmx1024m",
+    "-Dorg.gradle.parallel=false",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "compileJava",
+    "compileClientTestJava",
+    "compileGameTestJava",
+    "test"
+  ],
+  "scope": "Unpublished integrated source compilation and Java unit tests",
+  "log": "/tmp/phase7-main-review-evidence-f9e565903538/gradle-compile-units.log"
+}

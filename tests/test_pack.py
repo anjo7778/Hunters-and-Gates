@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 import warnings
@@ -32,6 +33,57 @@ def fixture(root,version='0.1.0',text=b'initial'):
 
 
 class PackTests(unittest.TestCase):
+    def test_native_profile_metadata_registers_each_mixin_configuration_once(self):
+        root=Path(__file__).resolve().parents[1]
+        descriptors=sorted(root.glob('*/src/*/resources/META-INF/neoforge.mods.toml'))
+        self.assertTrue(descriptors, 'Native mod descriptors must be present')
+        configs={}
+        for descriptor in descriptors:
+            with self.subTest(descriptor=descriptor.relative_to(root).as_posix()):
+                document=tomllib.loads(descriptor.read_text(encoding='utf-8'))
+                registered=[entry['config'] for entry in document.get('mixins',[])]
+                self.assertEqual(len(registered),len(set(registered)),
+                                 'NeoForge must decorate each mixin configuration only once')
+                configs[descriptor.relative_to(root).as_posix()]=set(registered)
+        main=configs['addon/src/main/resources/META-INF/neoforge.mods.toml']
+        for source_set in ('gameTest','clientTest'):
+            with self.subTest(profile=source_set):
+                test=configs[f'addon/src/{source_set}/resources/META-INF/neoforge.mods.toml']
+                self.assertFalse(main & test, 'A native test profile must not register a production mixin twice')
+
+    def test_native_profile_mixin_classes_and_json_keys_are_unique(self):
+        root=Path(__file__).resolve().parents[1]
+        configurations={}
+        def unique_keys(pairs):
+            value={}
+            for key,item in pairs:
+                self.assertNotIn(key,value, f'Duplicate mixin JSON key: {key}')
+                value[key]=item
+            return value
+        for descriptor in sorted(root.glob('*/src/*/resources/META-INF/neoforge.mods.toml')):
+            module,_,source_set,*_=descriptor.relative_to(root).parts
+            registered=tomllib.loads(descriptor.read_text(encoding='utf-8')).get('mixins',[])
+            configurations[module,source_set]=[]
+            for registration in registered:
+                config=descriptor.parent.parent/registration['config']
+                with self.subTest(config=config.relative_to(root).as_posix()):
+                    document=json.loads(config.read_text(encoding='utf-8'),object_pairs_hook=unique_keys)
+                    configurations[module,source_set].append((config,document))
+        for module,source_set in configurations:
+            active=list(configurations[module,source_set])
+            if source_set!='main':
+                active+=configurations.get((module,'main'),[])
+            sides=('client','server') if source_set=='main' else (('client',) if source_set=='clientTest' else ('server',))
+            for side in sides:
+                seen={}
+                with self.subTest(module=module,profile=source_set,side=side):
+                    for config,document in active:
+                        for mixin in document.get('mixins',[])+document.get(side,[]):
+                            qualified=f"{document['package']}.{mixin}"
+                            self.assertNotIn(qualified,seen,
+                                f'{qualified} is registered in both {seen.get(qualified)} and {config}')
+                            seen[qualified]=config
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name).resolve();self.source=self.base/'definition'
         self.data=fixture(self.source);self.root=self.base/'runtime'
@@ -39,18 +91,20 @@ class PackTests(unittest.TestCase):
     def sync(self,commit='a'*40):return p.sync(self.root,self.source,commit,lambda _:self.data)
     def test_real_definition_is_complete_and_does_not_bundle_mod_jars(self):
         source=Path(__file__).resolve().parents[1];m,lock=p.validate(source)
-        expected_projects={388172,1003429,1666256,1673957,1679201,1686831,405076,
-                           918614,482378,1259252}
-        self.assertEqual({mod['projectID'] for mod in lock['mods']},expected_projects)
-        self.assertEqual(len(lock['mods']),len(expected_projects))
-        runtime=json.loads((source/'addon/dependencies.lock.json').read_text(encoding='utf-8'))
-        for project in (918614,482378,1259252):
-            with self.subTest(project=project):
-                self.assertEqual([mod for mod in lock['mods'] if mod['projectID']==project],
-                                 [mod for mod in runtime['mods'] if mod['projectID']==project])
-        # Curios is prepared and qualified with the Phase 6 source. Its pack pin
-        # is activated with the published addon, preserving the live alpha.7 pack.
-        self.assertEqual(len([mod for mod in runtime['mods'] if mod['projectID']==309927]),1)
+        self.assertEqual(len(lock['mods']),{1:7,2:11,3:13}[lock['schema']])
+        if lock['schema']>=2:
+            # Retain the reviewed Phase 2 dependencies and Phase 6 Curios together.
+            # Keep the exact dependency inventory and compare the new entries with
+            # the development lock rather than accepting arbitrary extra mods.
+            expected_projects={388172,1003429,1666256,1673957,1679201,1686831,405076,
+                               918614,482378,1259252,309927}
+            if lock['schema']==3: expected_projects|={269024,266707}
+            self.assertEqual({mod['projectID'] for mod in lock['mods']},expected_projects)
+            runtime=json.loads((source/'addon/dependencies.lock.json').read_text(encoding='utf-8'))
+            for project in (918614,482378,1259252):
+                with self.subTest(project=project):
+                    self.assertEqual([mod for mod in lock['mods'] if mod['projectID']==project],
+                                     [mod for mod in runtime['mods'] if mod['projectID']==project])
         if lock['schema']>=2:
             self.assertEqual(len(lock['first_party']),1)
             self.assertEqual(lock['first_party'][0]['modId'],'huntersgates')

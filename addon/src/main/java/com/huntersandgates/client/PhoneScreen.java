@@ -33,6 +33,7 @@ public final class PhoneScreen extends Screen {
     private PhonePreferences.View preferences;
     private PhoneMarket.View market;
     private PhoneMarket.Category marketCategory=PhoneMarket.Category.ALL;
+    private PhoneMarket.RarityFilter marketRarity=PhoneMarket.RarityFilter.ANY;
     private String marketQuery="";
     private List<Integer> marketMatches=List.of();
     private PhoneEstate.View estate;
@@ -41,6 +42,8 @@ public final class PhoneScreen extends Screen {
     private PhoneTravel.View travel;
     private boolean travelPending;
     private boolean safetyPending;
+    private PhoneTravel.Action pendingTravelAction=PhoneTravel.Action.NONE;
+    private PhoneSafety.Action pendingSafetyAction=PhoneSafety.Action.NONE;
     private boolean credentialPending;
     private boolean estatePending;
     private boolean marketPending;
@@ -50,16 +53,20 @@ public final class PhoneScreen extends Screen {
     private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings, historyOpen;
     private int left, top, frameWidth, frameHeight;
     private PhoneCivicLayout layout;
-    private final Button[] navigation=new Button[PhoneCivicLayout.TABS];
+    private final Button[] navigation=new Button[Tab.values().length];
     private List<Line> lines = List.of();
     PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); this.chat=view.chat(); this.preferences=view.preferences(); if(view.safety().available()&&!view.inbox().available()&&!view.feed().available()&&!view.map().available())tab=Tab.SAFETY; }
     public String activePage(){return tab.name();}
+    /** Read-only selected server-projected market row; never grants transaction authority. */
+    public PhoneMarket.Row selectedMarketRow(){
+        return tab==Tab.MARKET&&page>=0&&page<marketMatches.size()?market.rows().get(marketMatches.get(page)):null;
+    }
     @Override protected void init() {
-        up=null;down=null;
         font=CivicTypography.body();
-        layout=new PhoneCivicLayout(width,height,font.lineHeight);
+        layout=new PhoneCivicLayout(width,height,font.lineHeight,Tab.values().length);
         frameWidth=layout.width;frameHeight=layout.height;left=layout.left;top=layout.top;
         java.util.Arrays.fill(navigation,null);
+        up=null;down=null;
         if(!layout.ready){
             if(frameWidth>=40&&frameHeight>=32)control("Close",ignored->onClose(),8,frameHeight-25,frameWidth-16,18,false);
             return;
@@ -78,8 +85,7 @@ public final class PhoneScreen extends Screen {
         control("Close",ignored->onClose(),layout.footerX(2),layout.footerY(),layout.footerWidth(),18,false);
         up=addRenderableWidget(PhoneCivicTheme.scrollButton(true,ignored->move(-1),left+layout.scrollX,top+layout.bodyTop+3));
         down=addRenderableWidget(PhoneCivicTheme.scrollButton(false,ignored->move(1),left+layout.scrollX,top+layout.bodyTop+21));
-        up.setTooltip(net.minecraft.client.gui.components.Tooltip.create(up.getMessage()));
-        down.setTooltip(net.minecraft.client.gui.components.Tooltip.create(down.getMessage()));
+        tooltip(up);tooltip(down);
         collect=control("Collect proceeds",ignored->collect(),layout.pairedActionX(0),layout.actionY(),layout.pairedActionWidth(),18,false);
         payments=control("Payments",ignored->{
             if(!busy()){
@@ -96,12 +102,11 @@ public final class PhoneScreen extends Screen {
         },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
         marketBrowse=control("Search / filter",ignored->{
             if(!busy()&&tab==Tab.MARKET)
-                minecraft.setScreen(new PhoneMarketBrowseScreen(this,marketCategory,marketQuery));
+                minecraft.setScreen(new PhoneMarketBrowseScreen(this,marketCategory,marketRarity,marketQuery));
         },layout.pairedActionX(0),layout.actionY(),layout.pairedActionWidth(),18,false);
         marketAction=control("Auction action",ignored->actMarket(),layout.pairedActionX(1),layout.actionY(),layout.pairedActionWidth(),18,false);
         mapOpen=control("Open map",ignored->{
-            if(!busy()&&!view.map().sites().isEmpty())
-                minecraft.setScreen(new PhoneMapScreen(this,view.map(),page));
+            if(!busy()&&!view.map().sites().isEmpty())minecraft.setScreen(new PhoneMapScreen(this,view.map(),page));
         },layout.actionX(),layout.actionY(),layout.actionWidth(),18,false);
         buyProperty=control("Buy",ignored->{
             if(count()>0)actEstate(estate.rows().get(page).owned()?PhoneEstate.Action.SELL:PhoneEstate.Action.BUY);
@@ -118,8 +123,11 @@ public final class PhoneScreen extends Screen {
     }
     private Button control(String label,Button.OnPress press,int x,int y,int w,int h,boolean tabControl){
         var button=addRenderableWidget(PhoneCivicTheme.button(label,press,left+x,top+y,w,h,tabControl));
-        button.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(label)));
+        tooltip(button);
         return button;
+    }
+    private static void tooltip(Button button){
+        button.setTooltip(net.minecraft.client.gui.components.Tooltip.create(button.getMessage()));
     }
     private void actTravel(){
         if(travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting||travel.token()==null
@@ -136,12 +144,20 @@ public final class PhoneScreen extends Screen {
     }
     private void sendTravel(PhoneTravel.Action action){
         if(busy()||travel.token()==null||tab!=Tab.TRAVEL||count()==0||travel.rows().get(page).action()!=action)return;
-        travelPending=true;update();
+        travelPending=true;pendingTravelAction=action;update();
         PacketDistributor.sendToServer(new PhoneNetwork.TravelRequest(travel.token(),page,action));
     }
     void receiveTravel(PhoneNetwork.TravelReply reply){
         if(!travelPending||travel.token()==null||!travel.token().equals(reply.token()))return;
-        travelPending=false;travel=reply.travel();bank=reply.bank();scroll=0;update();
+        travelPending=false;travel=reply.travel();bank=reply.bank();
+        // The authenticated reply identifies our pending native action. Its
+        // server-side sibling leases may have been consumed even if the
+        // underlying vehicle operation reported no change. Keep read-only rows.
+        if(travel.available()&&pendingTravelAction.invalidatesAccessQuotes()){
+            safety=safety.expired("Vehicle or aircraft transaction: reopen the phone to refresh safety actions.");
+            credentials=credentials.expired("Vehicle or aircraft transaction: reopen the phone to refresh credentials.");
+        }
+        pendingTravelAction=PhoneTravel.Action.NONE;scroll=0;update();
     }
     private void actSafety(){
         if(travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting||safety.token()==null
@@ -158,12 +174,21 @@ public final class PhoneScreen extends Screen {
     }
     private void sendSafety(PhoneSafety.Action action){
         if(busy()||safety.token()==null||tab!=Tab.SAFETY||count()==0||safety.rows().get(page).action()!=action)return;
-        safetyPending=true;update();
+        safetyPending=true;pendingSafetyAction=action;update();
         PacketDistributor.sendToServer(new PhoneNetwork.SafetyRequest(safety.token(),page,action));
     }
     void receiveSafety(PhoneNetwork.SafetyReply reply){
         if(!safetyPending||safety.token()==null||!safety.token().equals(reply.token()))return;
-        safetyPending=false;safety=reply.safety();if(reply.bank().available())bank=reply.bank();scroll=0;update();
+        safetyPending=false;safety=reply.safety();if(reply.bank().available())bank=reply.bank();
+        if(safety.available()){
+            if(pendingSafetyAction.invalidatesTravelQuote())
+                travel=travel.expired("Medical response changed: reopen the phone to refresh travel actions.");
+            if(pendingSafetyAction.propertyGuest()){
+                credentials=credentials.expired("Property access changed: reopen the phone to refresh credentials.");
+                estate=estate.expired("Property access changed: reopen the phone to refresh property actions.");
+            }
+        }
+        pendingSafetyAction=PhoneSafety.Action.NONE;scroll=0;update();
     }
     private void issueCredential(){
         if(travelPending||safetyPending||credentialPending||estatePending||collecting||marketPending||credentials.token()==null||tab!=Tab.IDENTITY
@@ -175,7 +200,12 @@ public final class PhoneScreen extends Screen {
         if(!credentialPending||credentials.token()==null||!credentials.token().equals(reply.token()))return;
         credentialPending=false;credentials=reply.credentials();scroll=0;update();
     }
-    void financeUpdated(PhoneFinance.View next,PhoneBank.View updatedBank){finance=next;bank=updatedBank;}
+    void financeUpdated(PhoneFinance.View next,PhoneBank.View updatedBank){
+        finance=next;bank=updatedBank;
+        // The correlated finance reply may have invalidated the server's market lease.
+        // Retain the preview for reading/search but require a new phone open to transact.
+        market=market.expired("Reopen the phone after the banking transaction.");
+    }
     void chatUpdated(PhoneChat.View next){chat=next;}
     void preferencesUpdated(PhonePreferences.View next){preferences=next;}
     private boolean busy(){return travelPending||safetyPending||credentialPending||estatePending||marketPending||collecting;}
@@ -202,7 +232,7 @@ public final class PhoneScreen extends Screen {
     void receiveEstate(PhoneNetwork.EstateReply reply){
         if(!estatePending||estate.token()==null||!estate.token().equals(reply.token()))return;
         estatePending=false;estate=reply.estate();bank=reply.bank();
-        market=new PhoneMarket.View(market.available(),market.total(),market.rows(),null,"Reopen the phone after the property transaction.");
+        market=market.expired("Reopen the phone after the property transaction.");
         scroll=0;update();
     }
     private void actMarket() {
@@ -241,13 +271,17 @@ public final class PhoneScreen extends Screen {
         marketPending=true;update();
         PacketDistributor.sendToServer(new PhoneNetwork.MarketRequest(token,originalIndex,action,amount,days));
     }
-    void marketFilter(PhoneMarket.Category category,String query){
+    void marketFilter(PhoneMarket.Category category,PhoneMarket.RarityFilter rarity,String query){
         if(busy()||tab!=Tab.MARKET)return;
-        marketCategory=category;marketQuery=query;page=scroll=0;update();
+        marketCategory=category;marketRarity=rarity;marketQuery=query;page=scroll=0;update();
     }
     void receiveMarket(PhoneNetwork.MarketReply reply) {
         if (!marketPending || market.token() == null || !market.token().equals(reply.token())) return;
-        marketPending = false; market = reply.market(); bank = reply.bank(); scroll = 0; update();
+        marketPending = false; market = reply.market(); bank = reply.bank();
+        // Market requests also invalidate finance server-side, even when the wallet
+        // total did not change (for example listing or cancelling an item).
+        finance=finance.expired();
+        scroll = 0; update();
     }
     private void collect() {
         if (travelPending || safetyPending || credentialPending || estatePending || collecting || marketPending || bank.token() == null || tab != Tab.BANK) return;
@@ -282,8 +316,7 @@ public final class PhoneScreen extends Screen {
         up.active = scroll > 0; down.active = scroll + capacity() < lines.size();
     }
     private void update() {
-        if(up==null)return;
-        marketMatches=PhoneMarket.matchingRows(market,marketCategory,marketQuery);
+        marketMatches=PhoneMarket.matchingRows(market,marketCategory,marketRarity,marketQuery);
         page = Math.max(0, Math.min(page, count() - 1));
         if(layout==null||!layout.ready)return;
         for(int i=0;i<navigation.length;i++)PhoneCivicTheme.selected(navigation[i],i==tab.ordinal());
@@ -305,7 +338,6 @@ public final class PhoneScreen extends Screen {
             case OPEN_FIXED_PRICE -> "List fixed price";case BUY_FIXED_PRICE -> "Review purchase";case CANCEL_FIXED_PRICE -> "Cancel listing";
             case CANCEL -> "Cancel auction"; case CLAIM -> "Claim item"; case BUY_SHOP -> "Review purchase"; case NONE -> "No action";
         }));
-        marketAction.setTooltip(net.minecraft.client.gui.components.Tooltip.create(marketAction.getMessage()));
         marketAction.active = marketAction.visible && !marketPending && !collecting && !estatePending && !credentialPending && !safetyPending && !travelPending && market.token() != null && offered != PhoneMarket.Action.NONE;
         buyProperty.visible=rentProperty.visible=tab==Tab.ESTATE;
         var property=tab==Tab.ESTATE&&count()>0?estate.rows().get(page):null;
@@ -338,8 +370,7 @@ public final class PhoneScreen extends Screen {
         }));
         travelAction.active=travelAction.visible&&travelOffer!=PhoneTravel.Action.NONE&&travel.token()!=null
                 &&!travelPending&&!safetyPending&&!credentialPending&&!estatePending&&!marketPending&&!collecting;
-        for(var action:new Button[]{marketAction,buyProperty,rentProperty,safetyAction,travelAction})
-            action.setTooltip(net.minecraft.client.gui.components.Tooltip.create(action.getMessage()));
+        for(var button:List.of(marketAction,buyProperty,rentProperty,safetyAction,travelAction))tooltip(button);
         var content = new ArrayList<Line>();
         add(content, switch (tab) {
             case NEWS -> "PUBLIC NEWS"; case INBOX -> "MESSAGE INBOX"; case CONTACTS -> "KNOWN CONTACTS";
@@ -418,12 +449,18 @@ public final class PhoneScreen extends Screen {
             case MARKET -> {
                 var r = market.rows().get(marketMatches.get(page));
                 add(content,marketCategory.label()+" · "+(page+1)+" / "+count()+" matches",0xffa8bdd5);
+                if(marketRarity!=PhoneMarket.RarityFilter.ANY)add(content,"Native rarity filter: "+marketRarity.label(),0xffa8bdd5);
                 if(!marketQuery.isBlank())add(content,"Search: "+marketQuery,0xffa8bdd5);
                 add(content, r.title() + " ×" + r.quantity(), 0xffe5f1ff);
                 add(content, r.item(), 0xffa8bdd5);
                 add(content, r.status() + (r.owned() ? " · Your item" : r.leading() ? " · Leading bidder" : ""), 0xff77d9e9);
                 if(r.details().isEmpty()&&r.maxDamage()>0)add(content,"Durability "+(r.maxDamage()-r.damage())+"/"+r.maxDamage(),0xffa8bdd5);
                 for(String detail:r.details())add(content,detail,0xffa8bdd5);
+                if(r.shop()==null){
+                    add(content,"Native item rarity: "+r.preview().rarity().label(),0xffd2deed);
+                    for(var e:r.preview().enchantments())add(content,(e.stored()?"Stored: ":"Enchantment: ")+e.id()+" "+e.level(),0xff91dbb8);
+                    if(r.preview().partial())add(content,"Additional enchantments omitted from this bounded preview.",0xffa8bdd5);
+                }
                 if(r.action()==PhoneMarket.Action.BUY_SHOP){
                     add(content,r.shop().address(),0xffa8bdd5);
                     add(content,r.shop().unitPrice()+" gold each · "+r.quantity()+" in stock",0xffffca85);
@@ -512,15 +549,16 @@ public final class PhoneScreen extends Screen {
         for(int i=scroll;i<Math.min(lines.size(),scroll+capacity());i++){
             var line=lines.get(i);g.drawString(font,line.value(),left+layout.textX,y,line.color(),false);y+=layout.pitch;
         }
-        // Paired actions occupy the full action row; their record position is in the reading panel.
-        if(tab!=Tab.BANK&&tab!=Tab.MARKET&&tab!=Tab.ESTATE){
-            boolean hasAction=tab==Tab.NEWS||tab==Tab.INBOX||tab==Tab.CONTACTS||tab==Tab.ALERTS
-                    ||tab==Tab.MAP||tab==Tab.IDENTITY||tab==Tab.SAFETY||tab==Tab.TRAVEL;
-            int statusWidth=hasAction?layout.actionX()-layout.bodyX-6:layout.bodyWidth;
-            String status=count()>0?(page+1)+" / "+count():"No records";
-            if(!hasAction)status+=" · Service alerts "+(preferences.available()&&preferences.settings().master()?"ON":"OFF")+" · Sneak + use";
-            PhoneCivicTheme.text(g,font,status,left+layout.bodyX,top+layout.actionY()+5,statusWidth,0xffb0c0d0);
-        }
+        // Banking, market and property each keep both original native action controls.
+        // Their amounts and record position are shown in the reading area above.
+        if(tab==Tab.BANK||tab==Tab.MARKET||tab==Tab.ESTATE)return;
+        boolean action=mapOpen.visible||issueCredential.visible||safetyAction.visible||travelAction.visible
+                ||messages.visible||settings.visible||historyOpen.visible;
+        int statusWidth=action?layout.actionX()-layout.bodyX-6:layout.bodyWidth;
+        String status=count()>0?(page+1)+" / "+count():"No records";
+        if(!action&&(tab==Tab.NEWS||tab==Tab.RANKINGS))status+=" · Service alerts "
+                +(preferences.available()&&preferences.settings().master()?"ON":"OFF")+" · Sneak + use";
+        PhoneCivicTheme.text(g,font,status,left+layout.bodyX,top+layout.actionY()+5,statusWidth,0xffb0c0d0);
     }
     public boolean civicLayoutReady(){return layout!=null&&layout.ready;}
     public boolean civicDesktopLayout(){return civicLayoutReady()&&layout.wide;}
@@ -531,7 +569,7 @@ public final class PhoneScreen extends Screen {
         return true;
     }
     /** Read-only view of the server-supplied records, also used by the client acceptance harness. */
-    public PhoneNetwork.Open initialSnapshot() { return view; }
-    public String activeTab() { return tab.name(); }
-    @Override public boolean isPauseScreen() { return false; }
+    public PhoneNetwork.Open initialSnapshot(){return view;}
+    public String activeTab(){return tab.name();}
+    @Override public boolean isPauseScreen(){return false;}
 }

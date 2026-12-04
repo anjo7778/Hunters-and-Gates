@@ -1,0 +1,113 @@
+// net/minecraft/server/level/ServerChunkCache.java :: getChunkNow
+    public LevelChunk getChunkNow(int p_8357_, int p_8358_) {
+        if (Thread.currentThread() != this.mainThread) {
+            return null;
+        } else {
+            this.level.getProfiler().incrementCounter("getChunkNow");
+            long i = ChunkPos.asLong(p_8357_, p_8358_);
+
+            for (int j = 0; j < 4; j++) {
+                if (i == this.lastChunkPos[j] && this.lastChunkStatus[j] == ChunkStatus.FULL) {
+                    ChunkAccess chunkaccess = this.lastChunk[j];
+                    return chunkaccess instanceof LevelChunk ? (LevelChunk)chunkaccess : null;
+                }
+            }
+
+            ChunkHolder chunkholder = this.getVisibleChunkIfPresent(i);
+            if (chunkholder == null) {
+                return null;
+            } else {
+                if (chunkholder.currentlyLoading != null) return chunkholder.currentlyLoading; // Forge: If the requested chunk is loading, bypass the future chain to prevent a deadlock.
+                ChunkAccess chunkaccess1 = chunkholder.getChunkIfPresent(ChunkStatus.FULL);
+                if (chunkaccess1 != null) {
+                    this.storeInCache(i, chunkaccess1, ChunkStatus.FULL);
+                    if (chunkaccess1 instanceof LevelChunk) {
+                        return (LevelChunk)chunkaccess1;
+                    }
+                }
+
+                return null;
+            }
+        }
+    }
+
+// net/minecraft/server/level/ServerChunkCache.java :: getChunk
+    public ChunkAccess getChunk(int p_8360_, int p_8361_, ChunkStatus p_330876_, boolean p_8363_) {
+        if (Thread.currentThread() != this.mainThread) {
+            return CompletableFuture.<ChunkAccess>supplyAsync(() -> this.getChunk(p_8360_, p_8361_, p_330876_, p_8363_), this.mainThreadProcessor).join();
+        } else {
+            ProfilerFiller profilerfiller = this.level.getProfiler();
+            profilerfiller.incrementCounter("getChunk");
+            long i = ChunkPos.asLong(p_8360_, p_8361_);
+
+            for (int j = 0; j < 4; j++) {
+                if (i == this.lastChunkPos[j] && p_330876_ == this.lastChunkStatus[j]) {
+                    ChunkAccess chunkaccess = this.lastChunk[j];
+                    if (chunkaccess != null || !p_8363_) {
+                        return chunkaccess;
+                    }
+                }
+            }
+
+            ChunkHolder chunkholder = this.getVisibleChunkIfPresent(i);
+            if (chunkholder != null && chunkholder.currentlyLoading != null)
+                return chunkholder.currentlyLoading; // Neo: If the requested chunk is loading, bypass the future chain to prevent a deadlock.
+
+            profilerfiller.incrementCounter("getChunkCacheMiss");
+            CompletableFuture<ChunkResult<ChunkAccess>> completablefuture = this.getChunkFutureMainThread(p_8360_, p_8361_, p_330876_, p_8363_);
+            this.mainThreadProcessor.managedBlock(completablefuture::isDone);
+            ChunkResult<ChunkAccess> chunkresult = completablefuture.join();
+            ChunkAccess chunkaccess1 = chunkresult.orElse(null);
+            if (chunkaccess1 == null && p_8363_) {
+                throw (IllegalStateException)Util.pauseInIde(new IllegalStateException("Chunk not there when requested: " + chunkresult.getError()));
+            } else {
+                this.storeInCache(i, chunkaccess1, p_330876_);
+                return chunkaccess1;
+            }
+        }
+    }
+
+// net/minecraft/client/multiplayer/ClientChunkCache.java :: getChunk
+    public LevelChunk getChunk(int p_104451_, int p_104452_, ChunkStatus p_330230_, boolean p_104454_) {
+        if (this.storage.inRange(p_104451_, p_104452_)) {
+            LevelChunk levelchunk = this.storage.getChunk(this.storage.getIndex(p_104451_, p_104452_));
+            if (isValidChunk(levelchunk, p_104451_, p_104452_)) {
+                return levelchunk;
+            }
+        }
+
+        return p_104454_ ? this.emptyChunk : null;
+    }
+
+// net/minecraft/world/level/chunk/EmptyLevelChunk.java :: getBlockState
+    public BlockState getBlockState(BlockPos p_62625_) {
+        return Blocks.VOID_AIR.defaultBlockState();
+    }
+
+// net/minecraft/server/network/ServerGamePacketListenerImpl.java :: handleAcceptTeleportPacket
+    public void handleAcceptTeleportPacket(ServerboundAcceptTeleportationPacket p_9835_) {
+        PacketUtils.ensureRunningOnSameThread(p_9835_, this, this.player.serverLevel());
+        if (p_9835_.getId() == this.awaitingTeleport) {
+            if (this.awaitingPositionFromClient == null) {
+                this.disconnect(Component.translatable("multiplayer.disconnect.invalid_player_movement"));
+                return;
+            }
+
+            this.player
+                .absMoveTo(
+                    this.awaitingPositionFromClient.x,
+                    this.awaitingPositionFromClient.y,
+                    this.awaitingPositionFromClient.z,
+                    this.player.getYRot(),
+                    this.player.getXRot()
+                );
+            this.lastGoodX = this.awaitingPositionFromClient.x;
+            this.lastGoodY = this.awaitingPositionFromClient.y;
+            this.lastGoodZ = this.awaitingPositionFromClient.z;
+            if (this.player.isChangingDimension()) {
+                this.player.hasChangedDimension();
+            }
+
+            this.awaitingPositionFromClient = null;
+        }
+    }

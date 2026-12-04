@@ -176,6 +176,12 @@ public final class TransportState {
      * Unfinished road services still require READY. */
     public static boolean publicPassengerRoute(Route r){
         return r!=null&&(r.status()==ServiceStatus.READY||provisionedNativePassengerRoute(r))
+                &&hasPublicPassengerIdentity(r);
+    }
+    /** Public passenger mode and identity only; each caller must separately
+     * enforce service availability and its physical admission requirements. */
+    public static boolean hasPublicPassengerIdentity(Route r){
+        return r!=null
                 &&Set.of(Mode.TAXI,Mode.BUS,Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
                         Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT).contains(r.mode())
                 &&!r.id().startsWith("rescue/")&&!r.id().startsWith("charter/")

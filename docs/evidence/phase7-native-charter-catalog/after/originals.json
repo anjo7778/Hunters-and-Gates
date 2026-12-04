@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "source_commit": "63ac5f0aec3bae3c3a68d2e2bada22cc23fcecfe",
+  "profile": "charter-catalog",
+  "logs": [
+    {
+      "source": "addon/build/phase7-native-charter-evidence/native-stdout.log",
+      "archive": "native-stdout.log.gz",
+      "original_bytes": 82812,
+      "original_sha256": "3a62b0e66b8402bde4813c2a082db4db286858e7a22eca0e508d9cd561451e95",
+      "compressed_bytes": 12574,
+      "compressed_sha256": "d4c7aad30d1cdee46fd5e436bd2937b9dab769d059257c4670bc2add3d3d4235"
+    },
+    {
+      "source": "addon/build/gametest-world/logs/latest.log",
+      "archive": "native-latest.log.gz",
+      "original_bytes": 71403,
+      "original_sha256": "d40eb6adc3db52141365151edf67a51c360152d8d70d080bd647cee63beabc0c",
+      "compressed_bytes": 10604,
+      "compressed_sha256": "b9feac5dfd3da8c017d6bde31a54d4c0678e883d6d199e43c73776b2ad7b16b6"
+    },
+    {
+      "source": "/home/runner/work/_temp/phase7-native-charter-dependencies.log",
+      "archive": "dependencies-stdout.log.gz",
+      "original_bytes": 1581,
+      "original_sha256": "5f382b41da54fb7ba34c0a7618a8e7f7b1e58e4952b8115359f19c92b9d68ff7",
+      "compressed_bytes": 889,
+      "compressed_sha256": "27271bf28e4c96da8b4fe4eab743f628381ee2e764ef56c0110d6b3731726549"
+    }
+  ],
+  "copies": [
+    {
+      "source": "addon/build/gametest-world/gametest-results.xml",
+      "file": "native.xml",
+      "bytes": 413,
+      "sha256": "3c9fcded4957866615c87469acf2d259e3c19c4ec77caf3aef898de2797b2de8"
+    },
+    {
+      "source": "addon/build/moddev/gameTestServerRunProgramArgs.txt",
+      "file": "gameTestServerRunProgramArgs.txt",
+      "bytes": 288,
+      "sha256": "3136b281bde3c971bf498b7a3df6b2a202875a799d428b5a82547b5a180dc985"
+    },
+    {
+      "source": "addon/build/moddev/gameTestServerRunVmArgs.txt",
+      "file": "gameTestServerRunVmArgs.txt",
+      "bytes": 2140,
+      "sha256": "1196f29a7b17d2cdad628351c8d5f82d028b46da71dc54949e7ec6a8f49ec255"
+    },
+    {
+      "source": "addon/build/moddev/gameTestServerLegacyClasspath.txt",
+      "file": "gameTestServerLegacyClasspath.txt",
+      "bytes": 10155,
+      "sha256": "d35c3d84b4596c0be886d69a668769050f6c469c39ec8388af430107e1bde881"
+    },
+    {
+      "source": "addon/build/moddev/gameTestServerLog4j2.xml",
+      "file": "gameTestServerLog4j2.xml",
+      "bytes": 5960,
+      "sha256": "c030dc5b9a8973363bc89d49ba493f5f48b770a21bfc67a53d6ec5c98a2bc1a6"
+    }
+  ]
+}

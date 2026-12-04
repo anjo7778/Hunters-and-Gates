@@ -1,0 +1,86 @@
+{
+  "/tmp/phase7-isolated-integration-a74b51486894/pack.lock.json": {
+    "bytes": 6314,
+    "sha256": "e4cbd7533b9d7aebba024cc3441ae7f18a3b3279c86ac310eb1b2ef4072780d0"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/dependencies.lock.json": {
+    "bytes": 4662,
+    "sha256": "00e4bab148c51da79839e48b194b78fcab0565462e81b8ca7ea91f2e287b06b1"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/build.gradle": {
+    "bytes": 39173,
+    "sha256": "b4be4e4ee415833472206b822cf473d6495b63066c88dba5ad6d76a290ac71f4"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/settings.gradle": {
+    "bytes": 173,
+    "sha256": "6322d56122088857482be254c1d783a047289e4a2edc887153770b3607fde344"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/gradle.properties": {
+    "bytes": 252,
+    "sha256": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/mixin/NativeLandmarkReadinessMixin.java": {
+    "bytes": 3408,
+    "sha256": "950865159068de42f3ae0c33aacb8c10fb20d8b91ea1151c25d50fd826f98c0a"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/city/infrastructure/mixin/NativeLandmarkChunkMixin.java": {
+    "bytes": 2226,
+    "sha256": "9c13b233519961dfab670863f96ccf734e7c52a409ba2fe34033f0352bd90f31"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/city/infrastructure/NativeLandmarkChunks.java": {
+    "bytes": 903,
+    "sha256": "d20e569b82435e50d460695013501f5564f8bbc0f6b514c19da52160a0bc5825"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/city/infrastructure/ModernWorldServer.java": {
+    "bytes": 8678,
+    "sha256": "2ea31db5ba0054f5ad9304be70b3d0d03ed8df25d5aa88010b8e4351302261e3"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/main/java/com/huntersandgates/transport/roads/RoadFurnitureServer.java": {
+    "bytes": 15191,
+    "sha256": "60d3ff0c4a30eda1d24804dd8f6f2e74eb56e95e29fcef4c57ec89a039c2e3b3"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkReadinessGameTests.java": {
+    "bytes": 18728,
+    "sha256": "f441edfe5789ca19cf9fa615e376b67e0a05dcd15d6382aca85cbdf7f4c03071"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java": {
+    "bytes": 10938,
+    "sha256": "49b2a60b8b4af89908b5a1889db2e284518f52c713c08e2a3702bf6db3dc0a07"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkTestControl.java": {
+    "bytes": 1463,
+    "sha256": "7ac5847a59d8631bb25e926f8b437c773381d03d2abd0b73e0ca774cd3f8413b"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkBuildObservation.java": {
+    "bytes": 942,
+    "sha256": "8c82a9df030d63448b385f341e4a3cfbeaad7936332bf181b5fc0743b63843aa"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/CityGenerationTestControl.java": {
+    "bytes": 1491,
+    "sha256": "cf736fa7cbbf709af05eea7ec5a59129596c9ab69d87f069f330336222b956f9"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTimberGameTests.java": {
+    "bytes": 40520,
+    "sha256": "2bf3652983d8063df19fc024e78f649a83f88bffa7e8eced66161f91adaf445f"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java": {
+    "bytes": 116975,
+    "sha256": "a8ae8803217ece8b87b2494fb659a7495e9cbde8fa0bad54001dc00ea214b4e2"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/NativeSignalBlockTickingGameTests.java": {
+    "bytes": 16817,
+    "sha256": "97f08f6782c5eb98f0c067913e759a582023ce217949977a175492ea391cdfa5"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java": {
+    "bytes": 1799,
+    "sha256": "d16be82e2f6b152680b3c07c958cb7a69ff71c8850820307c6169bb5e5887464"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeLandmarkTestMixin.java": {
+    "bytes": 1629,
+    "sha256": "a3c37cc39c9c6b9b775e81be96732438d28f3aae3391dd8b516c766502ca0574"
+  },
+  "/tmp/phase7-isolated-integration-a74b51486894/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeLandmarkBuildObservationMixin.java": {
+    "bytes": 926,
+    "sha256": "6803551459f8916b7d0b3f7ffef5a2ffe6bed20b68a057a991b486e409d8759d"
+  }
+}

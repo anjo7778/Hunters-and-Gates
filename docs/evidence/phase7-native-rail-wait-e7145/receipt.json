@@ -1,0 +1,505 @@
+{
+  "schema": 1,
+  "kind": "original_failure_diagnosis_and_narrow_waiting_controller_validation",
+  "scope": "The original rendered journey failed. The correction has compilation and focused unit proof only; no successful rendered boarding, metro journey, common-world reopen or Phase7 completion is claimed here.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "failed_ci": {
+    "pull_request": 182,
+    "run_id": 47063435945,
+    "job_id": 144104326618,
+    "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47063435945/job/144104326618",
+    "head_commit": "cbc7e88d04fb9da365f45b61521d43b827b648c3",
+    "source_commit": "e7145eadc212f66037f95d459cfdb7bb1977ca48",
+    "artifact_id": 15700219997,
+    "artifact_name": "huntersgates-modern-journeys-e7145eadc212f66037f95d459cfdb7bb1977ca48",
+    "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47063435945/artifacts/15700219997",
+    "original_archive": {
+      "file": "phase7-modern-journeys-15700219997.zip",
+      "bytes": 10076694,
+      "sha256": "f133347a8489d032b193b7cf16a7c47da191abeed3d93a8bfeaa7c0dfb7cc656"
+    },
+    "original_decoded_job_log": {
+      "file": "phase7-modern-journey-job-144104326618.log",
+      "bytes": 2745812,
+      "sha256": "8b9c5e3135b432cab3db38d9173869bbeec97149f6335d5bd00f769a64faac24"
+    },
+    "original_result": {
+      "file": "result.json",
+      "bytes": 358720,
+      "sha256": "bffe77e076f36d0303afe28a54e475f49bbdc91ad39cebe733a23a6c49c5932f",
+      "archive_member": "result.json"
+    },
+    "status": "failed",
+    "current_step": "walk through the actual native open doors for international_train leg 1",
+    "error": "Disposable city fixture watchdog: total deadline exceeded",
+    "recorded_at": "2026-12-03T08:58:15.690155211Z",
+    "completed_checks": 647,
+    "screenshots": 28,
+    "completed_rail_legs": 0,
+    "watchdog": {
+      "reason": "total",
+      "step_sequence": 647,
+      "step_elapsed_ms": 1197,
+      "total_elapsed_ms": 2700008,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 2700000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    }
+  },
+  "sampling": {
+    "complete_log_boarding_samples": 772,
+    "retained_sample_numbers": [
+      1,
+      24,
+      25,
+      27,
+      31,
+      42,
+      43,
+      44,
+      126,
+      127,
+      173,
+      459,
+      460,
+      718,
+      719,
+      772
+    ],
+    "nonzero_input_samples": 0,
+    "selected_door_samples": 0,
+    "platform_valid_open_matching_samples": [
+      126,
+      127,
+      459,
+      460,
+      718,
+      719
+    ],
+    "last_position_change_sample": 44,
+    "constant_final_position": [
+      -768.714820107168,
+      83.0,
+      -431.4326720412317
+    ],
+    "first_lower_position_sample": 43,
+    "touching_body_samples": [
+      31,
+      43
+    ],
+    "counts_distribution": [
+      {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "samples": 693
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "samples": 22
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "samples": 29
+      },
+      {
+        "counts": [
+          1,
+          1,
+          1,
+          1,
+          3,
+          3
+        ],
+        "samples": 6
+      },
+      {
+        "counts": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "samples": 22
+      }
+    ],
+    "clock_mismatch_samples": [],
+    "clock_rule": "last_native_millis - entry_native_millis == (last_server_tick - entry_server_tick) * 50 for all 772 samples",
+    "native_wait_entry": {
+      "native_millis": 1796286366776,
+      "wall_elapsed_millis": 0,
+      "riding_native_vehicle": "",
+      "server_tick": 12478
+    },
+    "native_wait_last_published_progress": {
+      "native_millis": 1796287919176,
+      "wall_elapsed_millis": 1552364,
+      "riding_native_vehicle": "",
+      "server_tick": 43526
+    },
+    "final_boarding_sample_clock": {
+      "client_tick": 43727,
+      "last_server_tick": 43686,
+      "last_native_millis": 1796287927176
+    },
+    "excerpt_lines": [
+      {
+        "source_line": 3220,
+        "preserved_line": 1,
+        "sample": null,
+        "sha256": "36e11481c73f82a3f8222f0a97b8091542066e6e9a91958b3ade5564f9549c63"
+      },
+      {
+        "source_line": 3238,
+        "preserved_line": 2,
+        "sample": null,
+        "sha256": "e96de84cda518093201f59d3f452ce04ce84d08ae43a12a167ca023567b2ae4f"
+      },
+      {
+        "source_line": 3246,
+        "preserved_line": 3,
+        "sample": null,
+        "sha256": "c35f30731ea83544e4475019c317cc4d52ea766538d3afc648a71aa9cef01069"
+      },
+      {
+        "source_line": 3249,
+        "preserved_line": 4,
+        "sample": 1,
+        "sha256": "46b7c9d9ab23fa34d46557a9f609a1d1945b7f8b47e8461b4897e2295c642eef"
+      },
+      {
+        "source_line": 3300,
+        "preserved_line": 5,
+        "sample": 24,
+        "sha256": "a2466e1d9f1b3f1d25493ef4441dc2dc901300e4d245099d32c0a7797f56d71c"
+      },
+      {
+        "source_line": 3302,
+        "preserved_line": 6,
+        "sample": 25,
+        "sha256": "78a9e5459109ef56a184600b4c5f837d01416f00ab985c422d70c9c8cabd0ca7"
+      },
+      {
+        "source_line": 3308,
+        "preserved_line": 7,
+        "sample": 27,
+        "sha256": "778093dbe03d96c55f5932626a6aeb496566a46ee25e4d74ac9e054f63672f21"
+      },
+      {
+        "source_line": 3317,
+        "preserved_line": 8,
+        "sample": 31,
+        "sha256": "cd4d5646018295ad46b9eda44e52f3ae66b294bab62fa40f776509d68ac632a0"
+      },
+      {
+        "source_line": 3341,
+        "preserved_line": 9,
+        "sample": 42,
+        "sha256": "df76b44b460f1291cc3d9ddfca1ec471a7e3063802c5af3351d999b5bcdf810d"
+      },
+      {
+        "source_line": 3343,
+        "preserved_line": 10,
+        "sample": 43,
+        "sha256": "2f864b28e0203215348c867015893b677e0aadefcf64f4731e05dbf40d4d2cb4"
+      },
+      {
+        "source_line": 3345,
+        "preserved_line": 11,
+        "sample": 44,
+        "sha256": "e4ef6695e2859a69bad7d18b2616dc4a4f4b06051f00d4a0d4ce2ebd234b0253"
+      },
+      {
+        "source_line": 3532,
+        "preserved_line": 12,
+        "sample": 126,
+        "sha256": "81d57aed5e601ab9f1d085874ab9f122cde68d65a530cc287b2cbd733c174606"
+      },
+      {
+        "source_line": 3534,
+        "preserved_line": 13,
+        "sample": 127,
+        "sha256": "4b4352ae96d7ed8534ba1fa7e199e7ad23d63f9f931c6b0f460154f791c8fb40"
+      },
+      {
+        "source_line": 3637,
+        "preserved_line": 14,
+        "sample": null,
+        "sha256": "5b34568ecefc14903b05f1caf2696534f67b70b0e80e1fd17ffd14d7b7ca8a75"
+      },
+      {
+        "source_line": 3638,
+        "preserved_line": 15,
+        "sample": null,
+        "sha256": "086929837d7bcb4f80ba9c67f1675e84499c75ead1a3f292710fc8ba3156ef99"
+      },
+      {
+        "source_line": 3639,
+        "preserved_line": 16,
+        "sample": 173,
+        "sha256": "c515eccc57957b3f938a5c8c2066d7cb2cda022b905d945195e16013c6438131"
+      },
+      {
+        "source_line": 4276,
+        "preserved_line": 17,
+        "sample": 459,
+        "sha256": "b66ae59422be2d5b29ec44f7d84ed7be9d0df0fbf4a119ea278aec1a765825ed"
+      },
+      {
+        "source_line": 4278,
+        "preserved_line": 18,
+        "sample": 460,
+        "sha256": "b0fef62b9d69db5c9ce4b0ad8114f8611fb6832522d25bb2e9bf6418c839d6b6"
+      },
+      {
+        "source_line": 4850,
+        "preserved_line": 19,
+        "sample": 718,
+        "sha256": "ab9c4d504aeda57a6b6a60df5fc5abe5ef1d61df03ecc0559f452389da657634"
+      },
+      {
+        "source_line": 4853,
+        "preserved_line": 20,
+        "sample": 719,
+        "sha256": "ba64e5793763a072c21a5dc61971871e8643154d24cf0266c8081401eab9698f"
+      },
+      {
+        "source_line": 4969,
+        "preserved_line": 21,
+        "sample": 772,
+        "sha256": "e0de95307f2da17bc4744ed473e93661a6f3c339c979b0abf27ec9351c0647c4"
+      },
+      {
+        "source_line": 4971,
+        "preserved_line": 22,
+        "sample": null,
+        "sha256": "60ef34f6473236ccd7e444c33277f25f1448e741d7b0da4816b83ffc31db2cec"
+      }
+    ]
+  },
+  "diagnosis": {
+    "observed": "Zero-input drift occurred before first usable native train. Player descended from Y85 to Y83 at sample 43 and settled at sample 44. Six later open, stopped, itinerary-matching native-door samples each had 3 platform-valid boxes, but |target Y85.05 - player Y83| = 2.05 exceeded the unchanged 2-block selection limit. Global 45-minute watchdog ended the unboarded leg.",
+    "contact_inference": "Pushable/touching blood-ghoul bodies and nonzero horizontal player velocity at zero input strongly support contact contributing to drift. Two-second samples do not attribute every intervening force or prove a unique impulse source.",
+    "quest_timing": "The 08:38:00 penalty followed both the 08:33:37 platform loss and 08:36:25 first usable door window. It cannot explain those prior events.",
+    "native_service": "Genuine matching trains reached native open-door stops. Native time advanced exactly 50ms/server tick throughout all 772 samples.",
+    "metro_limit": "The run never reached metro_transfer. International platform-valid doors are not rendered metro boarding or arrival proof."
+  },
+  "sample25_footing": {
+    "waiting_point": [
+      -772.5,
+      85.0,
+      -430.5
+    ],
+    "player": [
+      -772.3589906941601,
+      85.0,
+      -430.2347663232833
+    ],
+    "horizontal_distance": 0.30038729599989344,
+    "half_width": 0.3,
+    "checked_cells": [
+      [
+        -773,
+        84,
+        -431
+      ],
+      [
+        -773,
+        84,
+        -430
+      ]
+    ],
+    "direct_cell_observations": [
+      {
+        "cell": [
+          -773,
+          84,
+          -431
+        ],
+        "sample": 25,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]"
+      },
+      {
+        "cell": [
+          -773,
+          84,
+          -430
+        ],
+        "sample": 27,
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]"
+      }
+    ],
+    "generated_geometry": {
+      "facility": "f/0/1/rail_station/0",
+      "terminal": [
+        -773,
+        72,
+        -417
+      ],
+      "facing": "south",
+      "inferred_entrance": [
+        -776,
+        72,
+        -417
+      ],
+      "inferred_ground_y": 71,
+      "inward": "north",
+      "rail_y": 84,
+      "local_cells": [
+        {
+          "along": 14,
+          "side": 3
+        },
+        {
+          "along": 13,
+          "side": 3
+        }
+      ],
+      "strip": "along 1..27, side 2..5",
+      "stair_landing": "along 12..14, side 3..8",
+      "derivation": "Exact original terminal log + Facility.terminal()/entrance(), RailInfrastructurePlan.create()/Stop.boarding(), RailInfrastructureGeneration; corroborated by the two original below_player observations."
+    }
+  },
+  "controller_review": {
+    "source_commit": "1f3b4ff31183e324af79240f93aacdbac4b71243",
+    "source_sha256": {
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "95466a616771af3c23cf7c7ef4205eeb69b1f1835c88f7931d8bc0b6625e0d8f",
+      "addon/src/testSupport/java/com/huntersandgates/test/NativePlatformWait.java": "1835d3f6b8b5d02f02049ebb939c6cc950554deb3d1b1e542f114a8b2946dcbc",
+      "addon/src/test/java/com/huntersandgates/test/NativePlatformWaitTest.java": "c48b441143f1c1d74dacd31e7d40cd4199616682e4983a46d8057ca8a83989cc"
+    },
+    "decision_cadence": "Every active ClientTickEvent.Post; 2 seconds is diagnostic cadence only.",
+    "finite_cell_bound": "distance <= 4 expands each axis by 0.6: span <= 4.6, <= 6 integer cells per axis, <= 36 total. Point bounds leave integer-cast/loop margins.",
+    "native_support": "The runtime callback requires hasChunkAt before reading exact registry PLATFORM state. It does not accept a nominal door box as physical support.",
+    "arrival_and_release": "distance <= 0.25 releases forward+jump; airborne, height loss, too far, invalid or unsupported footing also release. Ordinary native inertia is unchanged.",
+    "door_priority": "When a native door is selected, the waiting decision is not evaluated. The original door target, reach, native admission and jump condition retain priority.",
+    "limits": "No recovery after leaving the same-height platform; no guarantee against all native forces or a blocked ordinary walking route. No world, motion, mob, timetable or chunk-request mutation."
+  },
+  "native_platform_semantics": {
+    "pinned_file": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "pinned_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "pinned_size": 110673298,
+    "lock_source": "addon/dependencies.lock.json",
+    "inspection_method": "Read-only Python parsing of the pinned class files; no JVM launch.",
+    "registration": "org.mtr.registry.Blocks.<clinit> PLATFORM bootstrap 56 targets lambda$static$12, constructing BlockPlatform(properties,false).",
+    "shape": "BlockPlatform.getShape checks isIndented; the false branch delegates to native Block.getShape. The selected registry block is the non-indented platform, not a slab.",
+    "runtime_corroboration": "Original samples 25 and 27 were on_ground at Y85 above those exact native platform cells at Y84."
+  },
+  "unchanged_budgets": {
+    "whole_fixture_minutes": 45,
+    "client_process_minutes": 48,
+    "workflow_job_minutes": 60,
+    "stall_wall_seconds": 240,
+    "source_contract": "docs/PHASE4_NATIVE_RAIL_WAIT_PROPOSAL.md",
+    "failed_source_sha256": {
+      "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructurePlan.java": "0ffdfdf74198396b90a49e41e1382ad873c433da4e41b67cce99805097241b40",
+      "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructurePlan.java": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb",
+      "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureGeneration.java": "7973ab421c7f2ab054caafcf51fc5e2c92e32d48d7d5965d7adf5aa2cb818e1b",
+      "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "42b3cc514ec301b29bc715f2cae507ba507ba7fd284c1bf6fc1c0b94a58720c8",
+      ".github/workflows/modern-world.yml": "d1bb28f356e3301fbf7befc9b7a51fec4838eb99bfe4fd729a762479d2503a51"
+    },
+    "scope": "No budget extension, clock manipulation, native timetable rewrite, door-range increase, collision immunity or new recovery teleport."
+  },
+  "narrow_validation": {
+    "executed_by": "root agent in the coordinated native/build lane",
+    "source_commit": "e1de02fef927189b678a3ba7862227c522a59d92",
+    "source_tree": "8d771362922f240e03afd8c183e9dd4cfe5ac9be",
+    "controller_files_identical_to_prepared_commit": true,
+    "runtime_profile": {
+      "fullPackRuntime": true,
+      "cityRuntime": true,
+      "transportRuntime": true
+    },
+    "tasks": [
+      "compileClientTestJava",
+      "test --tests com.huntersandgates.test.NativePlatformWaitTest"
+    ],
+    "build_result": "BUILD SUCCESSFUL in 15s",
+    "junit": {
+      "name": "com.huntersandgates.test.NativePlatformWaitTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-03T09:19:30.239Z",
+      "hostname": "e432000c7302",
+      "time": "0.032"
+    },
+    "test_cases": [
+      {
+        "name": "correctsTheObservedEarlyDriftBeforeThePassengerLeavesThePlatform()",
+        "classname": "com.huntersandgates.test.NativePlatformWaitTest",
+        "time": "0.024"
+      },
+      {
+        "name": "checksTheWholePlayerWidthOnDiagonalReturnsAndNegativeCoordinates()",
+        "classname": "com.huntersandgates.test.NativePlatformWaitTest",
+        "time": "0.001"
+      },
+      {
+        "name": "releasesOrdinaryMovementOnArrivalAndDuringAirborneDisplacement()",
+        "classname": "com.huntersandgates.test.NativePlatformWaitTest",
+        "time": "0.001"
+      },
+      {
+        "name": "boundsWorldReadsAndNeverTurnsALongOrInvalidReturnIntoInput()",
+        "classname": "com.huntersandgates.test.NativePlatformWaitTest",
+        "time": "0.001"
+      },
+      {
+        "name": "rejectsMissingOrUnloadedFootingBetweenTwoValidEndpoints()",
+        "classname": "com.huntersandgates.test.NativePlatformWaitTest",
+        "time": "0.0"
+      }
+    ],
+    "rendered_journey_rerun": "still required; no success receipt in this evidence set"
+  },
+  "files": {
+    "compile-and-unit.log": {
+      "file": "compile-and-unit.log",
+      "bytes": 1039,
+      "sha256": "42469e89da40d91e9605955b4f7d6548d039e270043da61df3a670454df608d8"
+    },
+    "original-result.json.gz": {
+      "file": "original-result.json.gz",
+      "bytes": 36164,
+      "sha256": "016e00c196d507fffdbb1407a55fec5fb5534cfe7310ee1e47813911f6374ae6"
+    },
+    "original-samples.log": {
+      "file": "original-samples.log",
+      "bytes": 33776,
+      "sha256": "599743debc084e5c779702eda81710df40cf800a772b719abf0437236cc90bfa"
+    },
+    "platform-wait-unit.xml": {
+      "file": "platform-wait-unit.xml",
+      "bytes": 1121,
+      "sha256": "b65e164a00507ee596d56cce6e5937aa0cea567e8bcb780fd871104ada46e89c"
+    },
+    "README.md": {
+      "file": "README.md",
+      "bytes": 7942,
+      "sha256": "bc36139486ae629dc24b993c44e6951776ce96afe7b99848b39c2c88c50abdbc"
+    }
+  }
+}

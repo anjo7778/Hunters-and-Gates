@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.platform.EntityDepartureCleanup;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;
 import com.huntersandgates.platform.PowerRuntime;
@@ -223,7 +224,16 @@ public final class NativeSocietyCombatGameTests {
         trackingLoss(helper, true);
     }
 
+    @GameTest(template = "empty", batch = "huntersgates_tracking_repeated", timeoutTicks = 60)
+    public static void nativeRepeatedTrackingLossRetiresTheReplacementActorSession(GameTestHelper helper) {
+        trackingLoss(helper, true, true);
+    }
+
     private static void trackingLoss(GameTestHelper helper, boolean replaceSession) {
+        trackingLoss(helper, replaceSession, false);
+    }
+
+    private static void trackingLoss(GameTestHelper helper, boolean replaceSession, boolean repeatDeparture) {
         Fixture fixture = fixture(helper, PowerFamily.SANS);
         var hunter = fixture.hunter();
         var chunk = new net.minecraft.world.level.ChunkPos(hunter.blockPosition());
@@ -277,6 +287,30 @@ public final class NativeSocietyCombatGameTests {
                 PowerCombat.clear(hunter);
                 newerSession = PowerCombat.castSession(hunter);
             } else newerSession = null;
+            if(repeatDeparture) {
+                helper.assertTrue(newerSession != null && !newerSession.equals(session)
+                                && EntityDepartureCleanup.pending(hunter, EntityDepartureCleanup.Owner.COMBAT)
+                                && helper.getLevel().getEntity(hunter.getUUID()) == hunter,
+                        "The replacement state exists on the re-tracked native actor before the original cleanup drains");
+                RuntimeException repeatedFailure = null;
+                try {
+                    sections.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.HIDDEN);
+                    helper.assertTrue(EntityDepartureCleanup.pending(hunter, EntityDepartureCleanup.Owner.COMBAT)
+                                    && !PowerCombat.isCurrentSession(hunter, newerSession)
+                                    && !PowerCombat.eligible(hunter, PowerFamily.SANS),
+                            "A second native leave retains the pending fence for the replacement state");
+                } catch (RuntimeException failure) {
+                    repeatedFailure = failure;
+                    throw failure;
+                } finally {
+                    try {
+                        sections.updateChunkStatus(chunk, net.minecraft.world.level.entity.Visibility.TICKING);
+                    } catch (RuntimeException restoration) {
+                        if (repeatedFailure != null) repeatedFailure.addSuppressed(restoration);
+                        else throw restoration;
+                    }
+                }
+            }
             helper.runAfterDelay(2, () -> {
                 try {
                     helper.assertTrue(bodies.stream().allMatch(net.minecraft.world.entity.Entity::isRemoved)
@@ -284,7 +318,13 @@ public final class NativeSocietyCombatGameTests {
                             "The next native server tick retires the exact old combat bodies and session");
                     helper.assertTrue(!hunter.isRemoved() && !fixture.target().isRemoved(),
                             "Ordinary native bodies are preserved by deferred owned-body cleanup");
-                    if(newerSession != null) {
+                    if(repeatDeparture) {
+                        helper.assertTrue(!EntityDepartureCleanup.pending(hunter)
+                                        && !PowerCombat.isCurrentSession(hunter, newerSession),
+                                "The deduplicated native cleanup retires a replacement state that also departed");
+                        fixture.close();
+                        helper.succeed();
+                    } else if(newerSession != null) {
                         helper.assertTrue(PowerCombat.isCurrentSession(hunter, newerSession),
                                 "An independently created newer session is not cleared by stale retirement");
                         repeatedTrackingLossBeforeDrain(helper,fixture);

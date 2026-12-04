@@ -1,0 +1,681 @@
+--- /dev/null
++++ b/addon/src/testSupport/java/com/huntersandgates/test/client/ForgeCaptureSequence.java
+@@ -0,0 +1,164 @@
++package com.huntersandgates.test.client;
++
++import java.util.ArrayList;
++import java.util.LinkedHashSet;
++import java.util.List;
++import java.util.Objects;
++import java.util.Set;
++import java.util.UUID;
++
++/** Test-only ownership of three actual rendered phases from one native strike.
++ * This class has no clock, image writer, publication callback, or gameplay state. */
++public final class ForgeCaptureSequence<P extends AutoCloseable> implements AutoCloseable {
++    public static final int MAX_STRIKES = 30;
++    public static final int MAX_REJECTIONS = 30;
++
++    public enum Phase {
++        RAISED("phase7_forge_raised", 0, 2),
++        IMPACT("phase7_forge_impact", 4, 4),
++        RECOVERY("phase7_forge_recovery", 7, 9);
++
++        private final String captureName;
++        private final int firstAge, lastAge;
++        Phase(String captureName, int firstAge, int lastAge) {
++            this.captureName = captureName;
++            this.firstAge = firstAge;
++            this.lastAge = lastAge;
++        }
++        public String captureName() { return captureName; }
++        public boolean accepts(int age) { return age >= firstAge && age <= lastAge; }
++    }
++
++    public enum CaptureResult { REJECTED, STAGED, COMPLETE }
++    public record Capture<P>(Phase phase, UUID strike, int age, long worldFrame, P payload) {}
++    public record Rejection(String reason, UUID strike, Phase expectedPhase, int age, long worldFrame) {}
++    private record Observation(UUID strike, int age, long worldFrame) {}
++
++    private final List<Capture<P>> staged = new ArrayList<>(3);
++    private final Set<UUID> seen = new LinkedHashSet<>();
++    private final Set<UUID> retired = new LinkedHashSet<>();
++    private final List<Rejection> rejections = new ArrayList<>(MAX_REJECTIONS);
++    private UUID strike;
++    private Observation lastObservation;
++    private long lastObservedFrame = -1, lastCapturedFrame = -1, rejectionCount;
++    private boolean closed, exhausted;
++
++    public ForgeCaptureSequence() {}
++
++    public Phase expectedPhase() {
++        return closed || staged.size() == 3 ? null : Phase.values()[staged.size()];
++    }
++    public UUID strike() { return strike; }
++    public int stagedCount() { return staged.size(); }
++    public long rejectionCount() { return rejectionCount; }
++    public List<Rejection> rejections() { return List.copyOf(rejections); }
++    public Set<UUID> retiredStrikes() { return Set.copyOf(retired); }
++
++    /** No partial payloads are exposed for publication. A complete set remains
++     * owned here until the caller has written/hashed/published all three or closes. */
++    public List<Capture<P>> completed() {
++        return staged.size() == 3 ? List.copyOf(staged) : List.of();
++    }
++
++    /** Observe only an actual rendered witness. A null/no-draw observation cannot
++     * expire a candidate, regardless of wall time or the supplied frame counter.
++     * Returns true only when an existing partial payload set was abandoned. */
++    public boolean observe(UUID renderedStrike, int age, long worldFrame) {
++        if (closed || staged.size() == 3 || renderedStrike == null) return false;
++        if (age < 0 || worldFrame < 0) {
++            reject("invalid_observation", renderedStrike, age, worldFrame); return false;
++        }
++        if (worldFrame < lastObservedFrame || worldFrame == lastObservedFrame
++                && (lastObservation == null || !lastObservation.equals(new Observation(renderedStrike, age, worldFrame)))) {
++            reject("stale_observation", renderedStrike, age, worldFrame); return false;
++        }
++        lastObservedFrame = worldFrame;
++        if (retired.contains(renderedStrike)) {
++            reject("retired_strike", renderedStrike, age, worldFrame); return false;
++        }
++        if (exhausted) {
++            reject("strike_limit", renderedStrike, age, worldFrame); return false;
++        }
++        if (lastObservation != null && renderedStrike.equals(lastObservation.strike()) && age < lastObservation.age()) {
++            reject("age_regression", renderedStrike, age, worldFrame); return false;
++        }
++        boolean abandoned = false;
++        if (strike != null && !strike.equals(renderedStrike)) {
++            abandoned = !staged.isEmpty();
++            retire("later_strike_rendered", age, worldFrame);
++        }
++        if (!seen.contains(renderedStrike)) {
++            if (seen.size() == MAX_STRIKES) {
++                exhausted = true;
++                reject("strike_limit", renderedStrike, age, worldFrame);
++                return abandoned;
++            }
++            seen.add(renderedStrike);
++        }
++        lastObservation = new Observation(renderedStrike, age, worldFrame);
++        if (strike == null) strike = renderedStrike;
++        if (age > expectedPhase().lastAge) {
++            abandoned |= !staged.isEmpty();
++            retire("phase_missed", age, worldFrame);
++        }
++        return abandoned;
++    }
++
++    /** Ownership transfers only on STAGED or COMPLETE. A rejected fresh payload
++     * remains the caller's responsibility; never resubmit an already owned payload.
++     * Captures must match the latest real rendered witness and increasing frames. */
++    public CaptureResult capture(Phase phase, UUID renderedStrike, int age, long worldFrame, P payload) {
++        Objects.requireNonNull(payload, "payload");
++        String reason = null;
++        if (closed) reason = "closed";
++        else if (staged.size() == 3) reason = "already_complete";
++        else if (phase != expectedPhase() || phase == null || !phase.accepts(age)) reason = "wrong_phase";
++        else if (strike == null || !strike.equals(renderedStrike)) reason = "wrong_strike";
++        else if (worldFrame <= lastCapturedFrame) reason = "nonincreasing_frame";
++        else if (worldFrame != lastObservedFrame || lastObservation == null
++                || !lastObservation.equals(new Observation(renderedStrike, age, worldFrame)))
++            reason = "unobserved_frame";
++        else if (staged.stream().anyMatch(value -> value.payload() == payload)) reason = "reused_payload";
++        if (reason != null) {
++            reject(reason, renderedStrike, age, worldFrame);
++            return CaptureResult.REJECTED;
++        }
++        staged.add(new Capture<>(phase, renderedStrike, age, worldFrame, payload));
++        lastCapturedFrame = worldFrame;
++        return staged.size() == 3 ? CaptureResult.COMPLETE : CaptureResult.STAGED;
++    }
++
++    private void reject(String reason, UUID renderedStrike, int age, long worldFrame) {
++        if (rejectionCount < Long.MAX_VALUE) rejectionCount++;
++        if (rejections.size() < MAX_REJECTIONS)
++            rejections.add(new Rejection(reason, renderedStrike, expectedPhase(), age, worldFrame));
++    }
++
++    private void retire(String reason, int age, long worldFrame) {
++        reject(reason, strike, age, worldFrame);
++        retired.add(strike);
++        strike = null;
++        releasePayloads();
++    }
++
++    private void releasePayloads() {
++        var releasing = List.copyOf(staged);
++        staged.clear();
++        IllegalStateException failure = null;
++        for (var capture : releasing) {
++            try { capture.payload().close(); }
++            catch (Exception cause) {
++                if (failure == null) failure = new IllegalStateException("Cannot close staged forge capture", cause);
++                else failure.addSuppressed(cause);
++            }
++        }
++        if (failure != null) throw failure;
++    }
++
++    @Override public void close() {
++        if (closed) return;
++        closed = true;
++        strike = null;
++        releasePayloads();
++    }
++}
+--- /dev/null
++++ b/addon/src/test/java/com/huntersandgates/test/client/ForgeCaptureSequenceTest.java
+@@ -0,0 +1,173 @@
++package com.huntersandgates.test.client;
++
++import static com.huntersandgates.test.client.ForgeCaptureSequence.CaptureResult.*;
++import static com.huntersandgates.test.client.ForgeCaptureSequence.Phase.*;
++import static org.junit.jupiter.api.Assertions.*;
++
++import java.util.ArrayList;
++import java.util.List;
++import java.util.UUID;
++import org.junit.jupiter.api.Test;
++
++class ForgeCaptureSequenceTest {
++    private static final UUID A = new UUID(0, 1), B = new UUID(0, 2);
++    private static final class Payload implements AutoCloseable {
++        int closes;
++        final boolean fail;
++        Payload() { this(false); }
++        Payload(boolean fail) { this.fail = fail; }
++        @Override public void close() {
++            closes++;
++            if (fail) throw new IllegalStateException("test payload close");
++        }
++    }
++
++    @Test void missedImpactRetiresAAndOnlyCompleteBBecomesAvailable() {
++        try (var sequence = new ForgeCaptureSequence<Payload>()) {
++            var abandoned = new Payload();
++            sequence.observe(A, 1, 10);
++            assertEquals(STAGED, sequence.capture(RAISED, A, 1, 10, abandoned));
++            assertEquals(IMPACT, sequence.expectedPhase());
++            assertTrue(sequence.completed().isEmpty());
++            assertTrue(sequence.observe(A, 5, 12));
++            assertEquals(1, abandoned.closes);
++            assertEquals(RAISED, sequence.expectedPhase());
++            assertNull(sequence.strike());
++            assertTrue(sequence.retiredStrikes().contains(A));
++            assertFalse(sequence.observe(A, 1, 13));
++            assertNull(sequence.strike(), "A retired strike cannot restart from an older age");
++
++            var raised = new Payload(); var impact = new Payload(); var recovery = new Payload();
++            sequence.observe(B, 0, 14);
++            assertEquals(STAGED, sequence.capture(RAISED, B, 0, 14, raised));
++            sequence.observe(B, 4, 18);
++            assertEquals(STAGED, sequence.capture(IMPACT, B, 4, 18, impact));
++            assertTrue(sequence.completed().isEmpty());
++            sequence.observe(B, 9, 23);
++            assertEquals(COMPLETE, sequence.capture(RECOVERY, B, 9, 23, recovery));
++            var complete = sequence.completed();
++            assertEquals(List.of(RAISED, IMPACT, RECOVERY), complete.stream().map(ForgeCaptureSequence.Capture::phase).toList());
++            assertTrue(complete.stream().allMatch(value -> value.strike().equals(B)));
++            assertEquals(List.of(14L, 18L, 23L), complete.stream().map(ForgeCaptureSequence.Capture::worldFrame).toList());
++            assertEquals(List.of(raised, impact, recovery), complete.stream().map(ForgeCaptureSequence.Capture::payload).toList());
++            assertThrows(UnsupportedOperationException.class, () -> complete.clear());
++            assertNull(sequence.expectedPhase());
++            assertEquals(0, raised.closes + impact.closes + recovery.closes);
++            assertFalse(sequence.observe(new UUID(0, 3), 0, 24));
++            assertEquals(complete, sequence.completed(), "Completion remains staged until caller publication and close");
++            sequence.close(); sequence.close();
++            assertEquals(1, raised.closes); assertEquals(1, impact.closes); assertEquals(1, recovery.closes);
++            assertEquals(1, abandoned.closes);
++        }
++    }
++
++    @Test void noDrawAndEarlyAgeDoNotExpirePartialCandidateButLaterStrikeDoes() {
++        try (var sequence = new ForgeCaptureSequence<Payload>()) {
++            var raised = new Payload();
++            sequence.observe(A, 2, 1);
++            assertEquals(STAGED, sequence.capture(RAISED, A, 2, 1, raised));
++            assertFalse(sequence.observe(null, Integer.MAX_VALUE, Long.MAX_VALUE));
++            assertFalse(sequence.observe(A, 3, 2));
++            assertEquals(A, sequence.strike()); assertEquals(IMPACT, sequence.expectedPhase());
++            assertEquals(0, raised.closes);
++            assertTrue(sequence.observe(B, 0, 3));
++            assertEquals(1, raised.closes); assertEquals(B, sequence.strike());
++            assertEquals(RAISED, sequence.expectedPhase());
++            assertFalse(sequence.observe(A, 4, 4));
++            assertEquals(B, sequence.strike(), "An old retired draw cannot retire the new candidate");
++        }
++    }
++
++    @Test void mixedIdentitiesOutOfOrderPhasesAndDuplicateFramesCannotEnterTheSet() {
++        try (var sequence = new ForgeCaptureSequence<Payload>()) {
++            var callerOwned = new Payload();
++            sequence.observe(A, 0, 10);
++            assertEquals(REJECTED, sequence.capture(IMPACT, A, 4, 10, callerOwned));
++            assertEquals(REJECTED, sequence.capture(RAISED, B, 0, 10, callerOwned));
++            assertEquals(REJECTED, sequence.capture(RAISED, A, 0, 11, callerOwned));
++            assertEquals(0, callerOwned.closes, "Rejected fresh payload remains caller-owned");
++            var raised = new Payload();
++            assertEquals(STAGED, sequence.capture(RAISED, A, 0, 10, raised));
++            assertEquals(REJECTED, sequence.capture(IMPACT, A, 4, 10, callerOwned));
++            sequence.observe(A, 4, 12);
++            assertEquals(REJECTED, sequence.capture(RECOVERY, A, 7, 12, callerOwned));
++            assertEquals(REJECTED, sequence.capture(IMPACT, B, 4, 12, callerOwned));
++            assertEquals(REJECTED, sequence.capture(IMPACT, A, 4, 9, callerOwned));
++            assertEquals(1, sequence.stagedCount()); assertTrue(sequence.completed().isEmpty());
++            assertTrue(sequence.rejections().stream().anyMatch(row -> row.reason().equals("nonincreasing_frame")));
++            assertEquals(STAGED, sequence.capture(IMPACT, A, 4, 12, new Payload()));
++            sequence.observe(A, 7, 15);
++            assertEquals(COMPLETE, sequence.capture(RECOVERY, A, 7, 15, new Payload()));
++            assertEquals(REJECTED, sequence.capture(RECOVERY, A, 8, 16, callerOwned));
++            assertEquals(3, sequence.stagedCount());
++            callerOwned.close(); assertEquals(1, callerOwned.closes);
++        }
++    }
++
++    @Test void exactPhaseWindowsCannotAdmitAgeThreeFiveSixOrTen() {
++        assertTrue(RAISED.accepts(0)); assertTrue(RAISED.accepts(2));
++        assertFalse(RAISED.accepts(-1)); assertFalse(RAISED.accepts(3));
++        assertTrue(IMPACT.accepts(4)); assertFalse(IMPACT.accepts(3)); assertFalse(IMPACT.accepts(5));
++        assertTrue(RECOVERY.accepts(7)); assertTrue(RECOVERY.accepts(9));
++        assertFalse(RECOVERY.accepts(6)); assertFalse(RECOVERY.accepts(10));
++        try (var sequence = new ForgeCaptureSequence<Payload>()) {
++            var first = new Payload(); var second = new Payload();
++            sequence.observe(A, 0, 1); sequence.capture(RAISED, A, 0, 1, first);
++            sequence.observe(A, 4, 2); sequence.capture(IMPACT, A, 4, 2, second);
++            assertFalse(sequence.observe(A, 6, 3));
++            assertEquals(RECOVERY, sequence.expectedPhase());
++            assertTrue(sequence.observe(A, 10, 4));
++            assertTrue(sequence.completed().isEmpty());
++            assertEquals(1, first.closes); assertEquals(1, second.closes);
++        }
++    }
++
++    @Test void aLaterRetiredDrawCannotAuthorizeACaptureFromAnEarlierWorldFrame() {
++        try (var sequence = new ForgeCaptureSequence<Payload>()) {
++            sequence.observe(A, 0, 1); sequence.capture(RAISED, A, 0, 1, new Payload());
++            sequence.observe(A, 5, 2);
++            sequence.observe(B, 0, 3); sequence.capture(RAISED, B, 0, 3, new Payload());
++            assertFalse(sequence.observe(A, 4, 8));
++            assertFalse(sequence.observe(B, 4, 5));
++            var rejected = new Payload();
++            assertEquals(REJECTED, sequence.capture(IMPACT, B, 4, 5, rejected));
++            rejected.close();
++            assertEquals(B, sequence.strike()); assertEquals(1, sequence.stagedCount());
++            sequence.observe(B, 4, 9);
++            assertEquals(STAGED, sequence.capture(IMPACT, B, 4, 9, new Payload()));
++        }
++    }
++
++    @Test void actualObservedStrikeAndRejectionStorageStayBoundedWithoutReopeningOldIds() {
++        try (var sequence = new ForgeCaptureSequence<Payload>()) {
++            var released = new ArrayList<Payload>();
++            long frame = 1;
++            for (int i = 1; i <= ForgeCaptureSequence.MAX_STRIKES; i++) {
++                UUID id = new UUID(0, i); var payload = new Payload(); released.add(payload);
++                sequence.observe(id, 0, frame);
++                assertEquals(STAGED, sequence.capture(RAISED, id, 0, frame++, payload));
++                sequence.observe(id, 5, frame++);
++                assertEquals(0, sequence.stagedCount());
++            }
++            for (int i = 31; i < 300; i++) sequence.observe(new UUID(0, i), 0, frame++);
++            sequence.observe(A, 0, frame);
++            assertEquals(30, sequence.retiredStrikes().size());
++            assertEquals(30, sequence.rejections().size());
++            assertTrue(sequence.rejectionCount() > sequence.rejections().size());
++            assertNull(sequence.strike()); assertTrue(sequence.completed().isEmpty());
++            assertTrue(released.stream().allMatch(payload -> payload.closes == 1));
++        }
++    }
++
++    @Test void partialTimeoutCleanupAttemptsEveryOwnedPayloadOnceEvenIfOneCloseFails() {
++        var sequence = new ForgeCaptureSequence<Payload>();
++        var first = new Payload(true); var second = new Payload();
++        sequence.observe(A, 0, 1); sequence.capture(RAISED, A, 0, 1, first);
++        sequence.observe(A, 4, 2); sequence.capture(IMPACT, A, 4, 2, second);
++        assertThrows(IllegalStateException.class, sequence::close);
++        assertDoesNotThrow(sequence::close);
++        assertEquals(1, first.closes); assertEquals(1, second.closes);
++        assertEquals(0, sequence.stagedCount()); assertTrue(sequence.completed().isEmpty());
++        assertNull(sequence.expectedPhase());
++    }
++}
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/ForgeHammerClientProbe.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/ForgeHammerClientProbe.java
+@@ -24,7 +24,7 @@
+     private static final int MAX_ATTEMPTS=30;
+     private static volatile UUID actorId;
+     private static volatile int actorNetworkId;
+-    private static UUID capturedStrike;
++    private static volatile UUID completedStrike;
+     private static volatile boolean active;
+     private static BlockState oldAnvil;
+     private static ItemStack originalHand;
+@@ -50,10 +50,15 @@
+         body.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,original);
+         require(level.addFreshEntity(body),"Cannot load original native smith body");
+         originalHand=body.getMainHandItem().copy();
+-        actorId=body.getUUID();actorNetworkId=body.getId();capturedStrike=null;attempts=0;next=level.getGameTime()+5;active=true;
++        actorId=body.getUUID();actorNetworkId=body.getId();completedStrike=null;attempts=0;next=level.getGameTime()+5;active=true;
+     }
+     public static void watch(){require(actorId!=null,"Missing native smith identity");ForgeHammerRenderer.watch(actorId);}
+     public static void stopWatching(){ForgeHammerRenderer.watch(null);}
++    /** A missing draw supplies no native lifetime or phase-expiry evidence. */
++    public static ForgeHammerRenderer.Frame observedFrame(){
++        var frame=ForgeHammerRenderer.currentFrame();
++        return frame!=null&&frame.actor().equals(actorId)&&frame.anvil().equals(ANVIL)?frame:null;
++    }
+     public static void serverTick(ServerPlayer p){
+         if(!active||attempts>=MAX_ATTEMPTS)return;
+         var level=p.serverLevel();long now=level.getGameTime();
+@@ -73,7 +78,6 @@
+         var original=mc.level.getEntity(actorNetworkId);
+         if(!(original instanceof HunterEntity body)||!body.getUUID().equals(actorId)
+                 ||!ItemStack.matches(originalHand,body.getMainHandItem())
+-                ||capturedStrike!=null&&!capturedStrike.equals(f.hammer())
+                 ||!(f.attachment().equals("native_humanoid")||f.attachment().equals("epic_fight_tool_joint"))
+                 ||f.palmOffset()<0||f.palmOffset()>.14)return false;
+         var camera=mc.gameRenderer.getMainCamera();
+@@ -87,19 +91,23 @@
+             default -> false;
+         };
+     }
+-    public static Map<String,Object> frameEvidence(String phase){
+-        var f=ForgeHammerRenderer.currentFrame();
++    /** The capture sequence retains this exact rendered witness before framebuffer readback. */
++    public static Map<String,Object> frameEvidence(ForgeHammerRenderer.Frame f){
+         require(f!=null,"Current forge mesh submission missing");
+-        if(phase.endsWith("raised"))capturedStrike=f.hammer();
+-        require(f.hammer().equals(capturedStrike),"All three original frames must observe one complete actual strike");
+         return Map.ofEntries(Map.entry("actor_uuid",f.actor().toString()),Map.entry("hammer_uuid",f.hammer().toString()),
+                 Map.entry("anvil",List.of(f.anvil().getX(),f.anvil().getY(),f.anvil().getZ())),
+                 Map.entry("age",f.age()),Map.entry("partial",f.partial()),Map.entry("angle",f.angle()),Map.entry("mesh_submitted",true),
+                 Map.entry("attachment",f.attachment()),Map.entry("joint",f.joint()),Map.entry("palm_offset",f.palmOffset()),
+                 Map.entry("original_held_item_retained",true));
+     }
++    /** Called only after all three same-strike images and their exact receipts are published. */
++    public static void completeStrike(UUID strike){
++        require(active&&strike!=null&&completedStrike==null,"One complete actual forge strike must be published exactly once");
++        completedStrike=strike;
++    }
+     public static void finish(ServerPlayer p){
+         var level=p.serverLevel();active=false;
++        require(completedStrike!=null,"All three original frames must observe one complete actual strike");
+         require(level.getEntity(actorId) instanceof HunterEntity,"Original render actor vanished");
+         var body=(HunterEntity)level.getEntity(actorId);
+         require(ItemStack.matches(originalHand,body.getMainHandItem())&&level.getBlockState(ANVIL).is(Blocks.ANVIL),
+@@ -111,7 +119,7 @@
+         evidence=Map.of("scope","controlled_native_visual_only","actor_uuid",actorId.toString(),
+                 "anvil",List.of(ANVIL.getX(),ANVIL.getY(),ANVIL.getZ()),
+                 "attempts",attempts,"original_item_retained",true,"fixture_cleaned",true,
+-                "completed_strike_uuid",capturedStrike.toString(),"original_hand_item","minecraft:iron_sword");
++                "completed_strike_uuid",completedStrike.toString(),"original_hand_item","minecraft:iron_sword");
+     }
+     public static Map<String,Object> evidence(){return evidence;}
+     private static void require(boolean value,String message){if(!value)throw new IllegalStateException(message);}
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java
+@@ -226,6 +226,12 @@
+     private Vec3 lootViewPosition;
+     private int captureAfterFrames;
+     private String captureName;
++    private ForgeCaptureSequence<ForgeFrameCapture> forgeCapture;
++    private long forgeCaptureStarted;
++    private record ForgeReadback(String phase,String strike_uuid,int age,int world_frame,int render_frame,
++                                 double started_ms,double duration_ms,String outcome){}
++    private final List<ForgeReadback> forgeReadbacks=new ArrayList<>(3*ForgeCaptureSequence.MAX_STRIKES);
++    private Map<String,Object> forgeCaptureDiagnostic=Map.of();
+     private VisualQuality galleryQuality;
+     private int gateGallery=-1;
+     private GateVisualRenderer.Counts stableGateCounts,otherGateCounts;
+@@ -4101,9 +4107,13 @@
+             resetPosition(p);ForgeHammerClientProbe.prepare(p);
+         });
+         action("watch actual synchronized forge renderer",ForgeHammerClientProbe::watch);
+-        screenshot("phase7_forge_raised",-1);
+-        // After the first warmed frame, the render observer chains the two
+-        // remaining captures itself so all phases belong to one actual strike.
++        steps.add(new Step("phase7_forge_raised screenshot saved",
++                ()->beginCapture("phase7_forge_raised",-1),
++                ()->screenshots.containsKey("phase7_forge_raised")));
++        // The first wait remains pending until one complete native strike has
++        // all three original framebuffers. No scripted step/report or PNG write
++        // runs between its short phases; arming follows this wait's initial
++        // progress report, and the original 120-second deadline is kept.
+         waitFor("phase7_forge_impact screenshot saved",()->screenshots.containsKey("phase7_forge_impact"));
+         waitFor("phase7_forge_recovery screenshot saved",()->screenshots.containsKey("phase7_forge_recovery"));
+         action("stop forge visual frame observation",ForgeHammerClientProbe::stopWatching);
+@@ -4243,6 +4253,18 @@
+         check(captureDiagnostics.containsKey(name)||captureDiagnostics.size()<MAX_CAPTURE_DIAGNOSTICS,
+                 "Bounded capture diagnostic limit exceeded: "+name);
+         captureDiagnostics.put(name,new CaptureDiagnostics(kind));
++        if(name.equals("phase7_forge_raised")){
++            check(forgeCapture==null,"A forge frame sequence is already active");
++            forgeCapture=new ForgeCaptureSequence<>();
++            forgeCaptureStarted=System.nanoTime();
++            forgeReadbacks.clear();
++            forgeCaptureDiagnostic=Map.of();
++            for(var phase:ForgeCaptureSequence.Phase.values()){
++                check(captureDiagnostics.containsKey(phase.captureName())||captureDiagnostics.size()<MAX_CAPTURE_DIAGNOSTICS,
++                        "Bounded capture diagnostic limit exceeded: "+phase.captureName());
++                captureDiagnostics.putIfAbsent(phase.captureName(),new CaptureDiagnostics(-1));
++            }
++        }
+     }
+ 
+     private void captureView(ViewportEvent.ComputeCameraAngles event) {
+@@ -4833,6 +4855,10 @@
+         try{captureArmedFamilyFrames();}catch(Throwable error){fail(error);return;}
+         boolean guiCapture=captureKind==-2;
+         if(finished||captureName==null)return;
++        if(forgeCapture!=null){
++            try{captureForgeFrame();}catch(Throwable error){fail(error);}
++            return;
++        }
+         boolean nativeVaultCapture=guiCapture&&SanctuaryClientProbe.vaultCaptureReady(captureName);
+         var diagnostic=captureDiagnostics.get(captureName);
+         if(diagnostic!=null)diagnostic.observe(captureSource,captureMinimumAge,frameConstructAge,
+@@ -4942,7 +4968,6 @@
+         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON&&!s.text("model","").isBlank())
+                 .anyMatch(s->!FamilyRenderAudit.inFrame(captureSource,"licensed_creature_"+s.text("model",""))))return;
+         if(captureName.startsWith("monster_")&&!MonsterClientProbe.frameReady()){captureRejected(CaptureBlocker.MONSTER_NOT_READY);return;}
+-        if (captureName.startsWith("phase7_forge_")&&!ForgeHammerClientProbe.frameReady(mc,captureName)) {captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+         if (captureMinimumAge > frameConstructAge) {captureRejected(CaptureBlocker.CONSTRUCT_TOO_YOUNG);return;}
+         if(directionalCapture(captureName)){
+             if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty()){captureRejected(CaptureBlocker.DIRECTIONAL_POSE_NOT_READY);return;}
+@@ -5303,10 +5328,6 @@
+                     capture.put("native_announcement_state", Map.of("active", announcements.active(), "queued", announcements.queued(),
+                             "clear_ticks",tick-arenaClearTick,"clear_world_frames",worldFrames-arenaClearWorldFrame));
+                 }
+-                if(name.startsWith("phase7_forge_")){
+-                    capture.put("forge_visual",ForgeHammerClientProbe.frameEvidence(name));
+-                    capture.put("viewpoint","controlled first-person workstation view");
+-                }
+                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
+                 if (isNpcBeamCapture(name)) {
+                     capture.put("actor", "managed_native_npc");
+@@ -5592,17 +5613,137 @@
+                     return;
+                 }
+             }
+-            if(name.equals("phase7_forge_raised")||name.equals("phase7_forge_impact")){
+-                beginCapture(name.equals("phase7_forge_raised")?"phase7_forge_impact":"phase7_forge_recovery",-1);
+-                captureAfterFrames=worldFrames; // Same already-settled viewpoint and original strike.
+-                return;
+-            }
+             captureName = null;
+             familyCaptureScreen=null;familyScreenDetails=null;familyScreenReady=null;familyCaptureAbility=null;
+             captureSource = null;
+             restoreLootCamera();
+         } catch (Throwable error) { fail(error); }
+         } finally { if(diagnostic!=null)diagnostic.frameEnded(); }
++    }
++
++    /** Keep only native framebuffer readback on the short animation path. The
++     * complete set is encoded and published after its recovery frame arrives. */
++    private void captureForgeFrame()throws Exception{
++        var observed=ForgeHammerClientProbe.observedFrame();
++        if(observed!=null)forgeCapture.observe(observed.hammer(),observed.age(),worldFrames);
++        var phase=forgeCapture.expectedPhase();
++        check(phase!=null,"A completed forge capture remained armed");
++        captureName=phase.captureName();
++        var diagnostic=captureDiagnostics.get(captureName);
++        diagnostic.observe(null,0,frameConstructAge,-1,-1,-1,false);
++        try{
++            if(mc.getOverlay()!=null){diagnostic.reject(CaptureBlocker.GUI_SCREEN);return;}
++            if(mc.level==null||mc.player==null){diagnostic.reject(CaptureBlocker.WORLD_ABSENT);return;}
++            if(mc.screen!=null){diagnostic.reject(CaptureBlocker.SCREEN_OPEN);return;}
++            if(worldFrames<captureAfterFrames){diagnostic.reject(CaptureBlocker.WORLD_SETTLING);return;}
++            if(observed==null||!observed.hammer().equals(forgeCapture.strike())
++                    ||!ForgeHammerClientProbe.frameReady(mc,captureName)){
++                diagnostic.reject(CaptureBlocker.SOURCE_NOT_DRAWN);return;
++            }
++            // This immutable witness belongs to this actual render callback;
++            // subsequent server ticks cannot replace its age or strike identity.
++            var metadata=new LinkedHashMap<String,Object>();
++            metadata.put("filename",captureName+".png");
++            metadata.put("world_frame",worldFrames);metadata.put("render_frame",renderedFrames);
++            metadata.put("construct_kind",-1);metadata.put("construct_age",frameConstructAge);
++            metadata.put("client_actor_scale",mc.player.getAttributeValue(Attributes.SCALE));
++            metadata.put("soul_state_marker",false);
++            metadata.put("forge_visual",ForgeHammerClientProbe.frameEvidence(observed));
++            metadata.put("viewpoint","controlled first-person workstation view");
++            var immutableMetadata=Map.copyOf(metadata);
++            shaderEnvironment.sampleFrame(captureName);
++            long readbackStarted=System.nanoTime();
++            NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget());
++            ForgeFrameCapture payload=null;
++            boolean transferred=false;
++            try{
++                payload=new ForgeFrameCapture(image,immutableMetadata,diagnostic,
++                        readbackStarted-forgeCaptureStarted,System.nanoTime()-readbackStarted);
++                var outcome=forgeCapture.capture(phase,observed.hammer(),observed.age(),worldFrames,payload);
++                transferred=outcome!=ForgeCaptureSequence.CaptureResult.REJECTED;
++                if(transferred)payload.stage();
++                if(forgeReadbacks.size()<3*ForgeCaptureSequence.MAX_STRIKES)
++                    forgeReadbacks.add(new ForgeReadback(phase.captureName(),observed.hammer().toString(),
++                            observed.age(),worldFrames,renderedFrames,payload.startedNanos/1_000_000.0,
++                            payload.readbackNanos/1_000_000.0,outcome.name()));
++                if(outcome==ForgeCaptureSequence.CaptureResult.REJECTED){
++                    diagnostic.reject(CaptureBlocker.FAMILY_CONDITION);return;
++                }
++                if(outcome==ForgeCaptureSequence.CaptureResult.COMPLETE)publishForgeFrames();
++                // Retrying never calls beginCapture or resets warmup/the wait.
++            }finally{if(!transferred){if(payload==null)image.close();else payload.close();}}
++        }finally{diagnostic.frameEnded();}
++    }
++
++    private void publishForgeFrames()throws Exception{
++        var completed=forgeCapture.completed();
++        check(completed.size()==3,"Forge publication requires three actual phases");
++        Files.createDirectories(output);
++        var receipts=new LinkedHashMap<String,Object>();
++        for(var frame:completed){
++            var payload=frame.payload();var image=payload.image;
++            var colors=new HashSet<Integer>();
++            for(int y=0;y<image.getHeight();y+=11)for(int x=0;x<image.getWidth();x+=11)
++                colors.add(image.getPixelRGBA(x,y)&0xffffff);
++            String name=frame.phase().captureName();
++            check(image.getWidth()>=640&&image.getHeight()>=360&&colors.size()>32,
++                    "Framebuffer is too small or blank: "+name+" colors="+colors.size());
++            check(!screenshots.containsKey(name),"A partial forge receipt was already published: "+name);
++            Path file=output.resolve(name+".png");
++            image.writeToFile(file);
++            var receipt=new LinkedHashMap<>(payload.metadata);
++            receipt.put("width",image.getWidth());receipt.put("height",image.getHeight());
++            receipt.put("sampled_colors",colors.size());
++            receipt.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))));
++            receipts.put(name,Map.copyOf(receipt));
++        }
++        // All encodes/hashes succeeded before any script wait can see a receipt.
++        screenshots.putAll(receipts);
++        try{
++            ForgeHammerClientProbe.completeStrike(completed.getFirst().strike());
++            for(var frame:completed)frame.payload().published();
++        }catch(Throwable error){
++            receipts.keySet().forEach(screenshots::remove);
++            throw error;
++        }
++        forgeCaptureDiagnostic=forgeCaptureSnapshot("completed");
++        forgeCapture.close();forgeCapture=null;
++        captureName=null;captureSource=null;
++    }
++
++    private Map<String,Object> forgeCaptureSnapshot(String status){
++        if(forgeCapture==null)return forgeCaptureDiagnostic;
++        var result=new LinkedHashMap<String,Object>();
++        result.put("status",status);result.put("maximum_native_strikes",ForgeCaptureSequence.MAX_STRIKES);
++        result.put("step_timeout_seconds",120);result.put("maximum_staged_images",3);
++        result.put("elapsed_ms",(System.nanoTime()-forgeCaptureStarted)/1_000_000.0);
++        result.put("staged_images",forgeCapture.stagedCount());
++        result.put("rejection_count",forgeCapture.rejectionCount());
++        result.put("rejection_limit",ForgeCaptureSequence.MAX_REJECTIONS);
++        result.put("rejections",forgeCapture.rejections());
++        result.put("retired_strikes",forgeCapture.retiredStrikes().stream().map(UUID::toString).sorted().toList());
++        result.put("readback_limit",3*ForgeCaptureSequence.MAX_STRIKES);
++        result.put("readbacks",List.copyOf(forgeReadbacks));
++        return Map.copyOf(result);
++    }
++
++    private static final class ForgeFrameCapture implements AutoCloseable{
++        private final NativeImage image;
++        private final Map<String,Object> metadata;
++        private final CaptureDiagnostics diagnostic;
++        private final long startedNanos,readbackNanos;
++        private boolean staged,counted,published,closed;
++        private ForgeFrameCapture(NativeImage image,Map<String,Object> metadata,CaptureDiagnostics diagnostic,
++                                  long startedNanos,long readbackNanos){
++            this.image=image;this.metadata=metadata;this.diagnostic=diagnostic;
++            this.startedNanos=startedNanos;this.readbackNanos=readbackNanos;
++        }
++        private void stage(){staged=true;counted=diagnostic.stageFrame();}
++        private void published(){published=true;diagnostic.captured=true;}
++        @Override public void close(){
++            if(closed)return;closed=true;
++            try{image.close();}finally{if(staged&&!published&&counted)diagnostic.abandonStagedFrame();}
++        }
+     }
+ 
+     private void restoreLootCamera() {
+@@ -5672,6 +5813,18 @@
+             if(!recordingFrame||rejectionRecorded)return;
+             firstRejections.merge(blocker,1,Integer::sum);lastRejection=blocker;rejectionRecorded=true;
+         }
++        private boolean stageFrame(){
++            // Account for this frame once its whole transaction is either
++            // published or abandoned. It is not a successful capture yet.
++            if(!recordingFrame)return false;
++            check(!rejectionRecorded&&!captured,"A rejected capture frame cannot be staged");
++            rejectionRecorded=true;
++            return true;
++        }
++        private void abandonStagedFrame(){
++            firstRejections.merge(CaptureBlocker.FAMILY_CONDITION,1,Integer::sum);
++            lastRejection=CaptureBlocker.FAMILY_CONDITION;
++        }
+         private void frameEnded(){if(recordingFrame&&!captured&&!rejectionRecorded)reject(CaptureBlocker.FAMILY_CONDITION);}
+         private Map<String,Object> snapshot(){
+             var data=new LinkedHashMap<String,Object>();
+@@ -5707,6 +5860,13 @@
+     private void fail(Throwable error) {
+         if (finished) return;
+         finished = true;
++        if(forgeCapture!=null){
++            try{forgeCaptureDiagnostic=forgeCaptureSnapshot("failed");}
++            catch(Throwable diagnosticError){error.addSuppressed(diagnosticError);}
++            try{forgeCapture.close();}
++            catch(Throwable cleanupError){error.addSuppressed(cleanupError);}
++            finally{forgeCapture=null;}
++        }
+         try {
+             Files.createDirectories(output);
+             try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+@@ -5807,6 +5967,7 @@
+             evidence.put("phase6_upper_generated_ores", NativeUpperGeneratedOreProbe.evidence());
+             evidence.put("phase6_curios_artifacts",CuriosArtifactClientProbe.evidence());
+             evidence.put("phase7_forge_visual",ForgeHammerClientProbe.evidence());
++            evidence.put("phase7_forge_capture_diagnostic",forgeCaptureSnapshot("running"));
+             evidence.put("phase6_sanctuary",SanctuaryClientProbe.evidence());
+             evidence.put("monster_society",MonsterClientProbe.evidence());
+             evidence.put("phone",PhoneClientProbe.evidence());

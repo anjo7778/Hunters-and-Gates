@@ -1,0 +1,47 @@
+{
+  "process_limit_minutes": 20,
+  "process_state": "all_three_required_native_controls_passed_and_clean_shutdown",
+  "source_and_command_sha256": {
+    "road_source": "5b3cbb68d1110b9d94f6786594964b4420f03e80bf9269291f0b22804bb2c7e8",
+    "regression_source": "0fd06c62e023f878d0da30377e0c8d71d9028f946f83448dc4ed28d83ad703fd",
+    "launcher": "5cc169eb12de5525bdd324306673bb370d2dbd8ecba6930eb631f46ff9ffd517",
+    "watchdog": "9d10965c2084c310886146ffbc5402c2e8a05ae7690e815f1e7c7129cc646dba"
+  },
+  "selected_methods": [
+    "rejectedNativeCivilianBoardingPreservesItsOriginalAiAndPaidTicket",
+    "actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload",
+    "nativeAutopilotPreservesALivingBodyWithoutSignalAssistance"
+  ],
+  "process_exit": 0,
+  "source_and_class_sha256": {
+    "road_source": "5b3cbb68d1110b9d94f6786594964b4420f03e80bf9269291f0b22804bb2c7e8",
+    "regression_source": "0fd06c62e023f878d0da30377e0c8d71d9028f946f83448dc4ed28d83ad703fd",
+    "road_class": "35faa9233f725a0efa946ab406804520b427ed44ca59add742a54e81b5a90f9c",
+    "regression_class": "35ed497c5b108215eea94f00e618d58a48c1fd8f32c2602dd3aedd82fb1ed2ee"
+  },
+  "results": [
+    {
+      "name": "nativeautopilotpreservesalivingbodywithoutsignalassistance",
+      "time_seconds": "2.931",
+      "failures": []
+    },
+    {
+      "name": "rejectednativecivilianboardingpreservesitsoriginalaiandpaidticket",
+      "time_seconds": "3.722",
+      "failures": []
+    },
+    {
+      "name": "actualciviliantripboardsitsexistingviewandsurvivestheroutineandnativereload",
+      "time_seconds": "3.175",
+      "failures": []
+    }
+  ],
+  "game_tests_duration_seconds": 12.49,
+  "gradle_build_duration_seconds": 82,
+  "shutdown_watchdog_triggered": false,
+  "expected_native_callback_exceptions": 2,
+  "running_observed_utc": "2026-12-04T20:42:38.155739+00:00",
+  "completion_observed_utc": "2026-12-04T20:44:28.760346+00:00",
+  "native_tests_completed_utc": "2026-12-04T20:43:40Z",
+  "native_shutdown_completed_utc": "2026-12-04T20:43:49Z"
+}

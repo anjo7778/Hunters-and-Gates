@@ -1,0 +1,215 @@
+{
+  "recorded_utc": "2026-12-03T18:03:57.036973+00:00",
+  "kind": "independent validation of second full local client run; not hosted CI",
+  "source_commit": "c851de142f3e359746d77cbc9884757a17b6437b",
+  "source_tree": "8ef4695d3c8f6a69085a090e5bb70b4bc31b8e28",
+  "tracked_checkout_status": "",
+  "result_sha256": "b1971c6357687988d601fd0298c2361dd25418eb52fd83bf95fcf0b6e4d980c8",
+  "result_bytes": 1093998,
+  "result_gzip_sha256": "e8cb1f0305562416ad6cf1ad264d767379469f8e9e7aadb70c1b40a782026a80",
+  "result_status": "passed",
+  "checks": 3495,
+  "recorded_screenshots": 404,
+  "required_capture_count": 384,
+  "required_missing": [],
+  "world_frames": 10218,
+  "files": 450,
+  "file_bytes": 76153279,
+  "png_files": 448,
+  "original_files_manifest": "original-files.json",
+  "original_files_unchanged_during_validation": true,
+  "validators": [
+    {
+      "module": "verify_client_smoke",
+      "accepted": true,
+      "error": null,
+      "source_sha256": "21b7bf3f7b1e9032a45539271c857fbee394dc120d7055e92956fe90586942b1",
+      "log": "verify_client_smoke.log",
+      "log_sha256": "6668ae299067ea011501cb89dd6456c0a3b6752c432d39416e8daed2c6412415"
+    },
+    {
+      "module": "verify_phase2_appearance",
+      "accepted": true,
+      "error": null,
+      "source_sha256": "48f945dba7f147436b3308e0777cf50b2732597607fd2ca07fbc51678e9ab4b6",
+      "log": "verify_phase2_appearance.log",
+      "log_sha256": "fb2fbe158a6843237295f9ee651e50d5c9377b41168c049fe91c801c9b573bec"
+    }
+  ],
+  "coverage": {
+    "dossier": {
+      "national_rankings_observed": true,
+      "dossier_skin_key": "hunter_society:textures/entity/hunters/strict/female/female_hunter_0054.png",
+      "national_registered_ranks": [
+        "SS",
+        "SSS",
+        "EX",
+        "X"
+      ],
+      "dossier_profile_uuid": "1b725455-6a40-4a74-bab9-30edf9ec2a95",
+      "native_tablet_authorized": true,
+      "authorized_guild_marks": [
+        {
+          "profile_uuid": "6b4cc83c-c822-44e8-931f-59ca47e8c5ec",
+          "color_rgb": 13884389,
+          "name": "HG public rank fixture"
+        },
+        {
+          "profile_uuid": "730d321f-85f9-4aac-8126-efdc2b958bb7",
+          "color_rgb": 13884389,
+          "name": "HG public rank fixture"
+        },
+        {
+          "profile_uuid": "fdfdc66a-a949-4aba-9d1a-986bb3639306",
+          "color_rgb": 13884389,
+          "name": "HG public rank fixture"
+        },
+        {
+          "profile_uuid": "1b725455-6a40-4a74-bab9-30edf9ec2a95",
+          "color_rgb": 13884389,
+          "name": "HG public rank fixture"
+        }
+      ],
+      "profile_ids": [
+        "6b4cc83c-c822-44e8-931f-59ca47e8c5ec",
+        "730d321f-85f9-4aac-8126-efdc2b958bb7",
+        "fdfdc66a-a949-4aba-9d1a-986bb3639306",
+        "1b725455-6a40-4a74-bab9-30edf9ec2a95"
+      ],
+      "native_roster_payload_received": true,
+      "roster_registered_ranks": [
+        "SS",
+        "SSS",
+        "EX",
+        "X"
+      ],
+      "restored_public_projection_verified": true,
+      "dossier_native_portrait": true,
+      "functional_rank_preserved": true,
+      "client_nameplates_synced": true,
+      "fixture": "four explicitly prepared native identities with disclosed Association licenses in their actual regions; registered ranks and hidden current ranks remain separate",
+      "country_id": 4,
+      "native_roster_tab": "hunters",
+      "registered_ranks": [
+        "SS",
+        "SSS",
+        "EX",
+        "X"
+      ],
+      "native_functional_ranks": [
+        "S",
+        "S",
+        "S",
+        "S"
+      ],
+      "packaged_skin_identity_preserved": true,
+      "dossier_entity_uuid": "c2a8bc67-2218-4262-addd-d410a4051479",
+      "save_rejoin_verified": true,
+      "hidden_state_not_published": true,
+      "entity_ids": [
+        "faa609ca-9685-418a-97bf-9dd852ada739",
+        "303cf960-05bf-45de-8ef1-7bcb790679e9",
+        "e23282cf-036b-42de-945c-d6ba0528cc3d",
+        "c2a8bc67-2218-4262-addd-d410a4051479"
+      ]
+    },
+    "upstream_phone_captures": [
+      "phone_alerts",
+      "phone_bank",
+      "phone_contacts",
+      "phone_inbox",
+      "phone_map",
+      "phone_map_auto",
+      "phone_market",
+      "phone_market_wide",
+      "phone_news",
+      "phone_rankings",
+      "phone_rejoined"
+    ],
+    "phase7_phone_captures": [
+      "phase7_phone_alerts",
+      "phase7_phone_bank",
+      "phase7_phone_homes",
+      "phase7_phone_identity",
+      "phase7_phone_inbox",
+      "phase7_phone_map",
+      "phase7_phone_map_detail",
+      "phase7_phone_market",
+      "phase7_phone_market_empty",
+      "phase7_phone_market_expired",
+      "phase7_phone_market_original",
+      "phase7_phone_market_rarity",
+      "phase7_phone_market_search",
+      "phase7_phone_market_wide",
+      "phase7_phone_messages",
+      "phase7_phone_news",
+      "phase7_phone_payment_confirm",
+      "phase7_phone_payment_result",
+      "phase7_phone_people",
+      "phase7_phone_preferences",
+      "phase7_phone_ranks",
+      "phase7_phone_safety",
+      "phase7_phone_travel"
+    ],
+    "forge_frames": [
+      "phase7_forge_raised",
+      "phase7_forge_impact",
+      "phase7_forge_recovery"
+    ],
+    "curios": {
+      "cloak_slot_validation": true,
+      "pendant_charges_after": 7,
+      "authenticated_player_command": true,
+      "mana_heart_full_denied": true,
+      "cloak_cooldown_ticks": 1800,
+      "ring_slots": 2,
+      "aegis_core_consumed": true,
+      "main_hand_preserved": true,
+      "version": "9.5.1+1.21.1",
+      "back_slots": 1,
+      "mana_heart_unequipped_denied": true,
+      "mana_heart_equipped_activation": true,
+      "catalog_unequipped_denied": true,
+      "regeneration_cooldown_ticks": 1800,
+      "unequipped_denied": true,
+      "mana_heart_cooldown_ticks": 2400,
+      "catalog_slot_validated_count": 55,
+      "aegis_token_rotated": true,
+      "equipped_copy_denied": true,
+      "ring_charges_after": 5,
+      "mana_heart_slot_validation": true,
+      "mana_heart_charges_after": 4,
+      "aegis_frame_only_denied": true,
+      "cloak_hand_copy_denied": true,
+      "aegis_cooldown_ticks": 3600,
+      "native_slot_validation": true,
+      "catalog_charges_after": 7,
+      "second_ring_charges_after": 6,
+      "cloak_charges_after": 3,
+      "guardian_cooldown_ticks": 900,
+      "actual_reconnect": false,
+      "aegis_unequipped_denied": true,
+      "hand_copy_denied": true,
+      "catalog_equipped_activation": true,
+      "aegis_world_cooldown_denied": true,
+      "aegis_equipped_activation": true,
+      "cloak_equipped_activation": true,
+      "catalog_cooldown_ticks": 900,
+      "catalog_variant_cooldown_denied": true,
+      "aegis_discovery_fixture": true,
+      "aegis_live_discovery": false,
+      "mana_heart_hand_copy_denied": true,
+      "aegis_duplicate_mint_denied": true,
+      "aegis_stale_copy_denied": true,
+      "necklace_slots": 1,
+      "cloak_unequipped_denied": true
+    },
+    "curios_visual_scope": "No dedicated Curios screenshot exists in the unchanged plan; native inventory activation proof validated directly."
+  },
+  "visual_review": {
+    "file": "visual-review.json",
+    "sha256": "0d9cfe9dffedfc4fe8867b68869bac2ce486705ff33c3beb687ce446c4b87c3f",
+    "original_images_reviewed": 40,
+    "blocking_visual_issue_found": false
+  }
+}

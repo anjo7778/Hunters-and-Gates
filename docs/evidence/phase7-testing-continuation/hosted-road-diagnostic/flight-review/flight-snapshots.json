@@ -1,0 +1,1002 @@
+[
+  {
+    "original_job_log_line": 5620,
+    "original_log_prefix": "2026-12-03T14:37:17.3974103Z [14:37:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: ",
+    "snapshot": {
+      "client_at_completion": {
+        "position": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "vehicle_ids": [],
+        "visible_vehicle_count": 0,
+        "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "tick": 39791,
+        "vehicle_ids_truncated": false
+      },
+      "server": {
+        "native_client": {
+          "unique_registration": true,
+          "view_id_limit": 256,
+          "registrations": [
+            {
+              "existing": {
+                "truncated": false,
+                "ids": [],
+                "count": 0
+              },
+              "pending_updates": {
+                "truncated": false,
+                "ids": [],
+                "count": 0
+              },
+              "kept": {
+                "truncated": false,
+                "ids": [],
+                "count": 0
+              },
+              "position": [
+                -863,
+                73,
+                -144
+              ],
+              "update_radius": 80.0,
+              "airplane_visibility": [
+                {
+                  "in_server_existing_view": false,
+                  "kept_this_native_frame": false,
+                  "vehicle": "-4000096817938300061",
+                  "pending_native_update": false
+                },
+                {
+                  "in_server_existing_view": false,
+                  "kept_this_native_frame": false,
+                  "vehicle": "5648104190675093164",
+                  "pending_native_update": false
+                },
+                {
+                  "in_server_existing_view": false,
+                  "kept_this_native_frame": false,
+                  "vehicle": "-4273518749666453684",
+                  "pending_native_update": false
+                },
+                {
+                  "in_server_existing_view": false,
+                  "kept_this_native_frame": false,
+                  "vehicle": "4684611023915260196",
+                  "pending_native_update": false
+                }
+              ],
+              "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+            }
+          ],
+          "registered": true,
+          "matching_registration_count_up_to_3": 1
+        },
+        "player_alive": true,
+        "native_services_quarantined": false,
+        "native_society_cache_key": "hunter_society",
+        "ticket_present": true,
+        "native_plan_present": true,
+        "routes": [
+          {
+            "platforms": [
+              "548361471882280018",
+              "-1359937880105409416",
+              "548361471882280018"
+            ],
+            "mode": "AIRPLANE",
+            "route": "-6821857069838878450"
+          },
+          {
+            "platforms": [
+              "-1359937880105409416",
+              "548361471882280018"
+            ],
+            "mode": "AIRPLANE",
+            "route": "-1400202229149188948"
+          },
+          {
+            "platforms": [
+              "548361471882280018",
+              "-1359937880105409416"
+            ],
+            "mode": "AIRPLANE",
+            "route": "5555592028247899392"
+          }
+        ],
+        "ticket": {
+          "leg": 0,
+          "status": "WAITING",
+          "route_present": true,
+          "route_origin": "f/0/1/airport/0",
+          "vehicle": "",
+          "paid": 5,
+          "materialized": false,
+          "routes": [
+            "mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0"
+          ],
+          "actor": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "departure_cycle": 1986,
+          "current_route": "mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0",
+          "charter_aircraft": "0",
+          "route_destination": "f/1/0/airport/0",
+          "actor_kind": "PLAYER",
+          "route_mode": "FLIGHT",
+          "ticket": "9450f058-d122-40dc-8d8b-509cd26640da",
+          "destination": "f/1/0/airport/0",
+          "origin": "f/0/1/airport/0"
+        },
+        "native_services_present": true,
+        "origin_platform": {
+          "platform": "548361471882280018",
+          "matches_generated_stop": true,
+          "mode": "AIRPLANE",
+          "native_present": true,
+          "generated_stop_present": true
+        },
+        "plan_fingerprint": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+        "destination_platform": {
+          "platform": "-1359937880105409416",
+          "matches_generated_stop": true,
+          "mode": "AIRPLANE",
+          "native_present": true,
+          "generated_stop_present": true
+        },
+        "recorded_at": "2026-12-03T14:37:17.211861240Z",
+        "native_millis": 1796308127940,
+        "server_position": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "server_tick": 39787,
+        "ticket_binding_matches": true,
+        "native_simulator_present": true,
+        "server_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "binding": {
+          "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "leg": 0,
+          "charter_aircraft": "0",
+          "origin_platform": "548361471882280018",
+          "destination": "f/1/0/airport/0",
+          "native_route": "-6821857069838878450",
+          "origin": "f/0/1/airport/0",
+          "displayed_route": "mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0",
+          "destination_platform": "-1359937880105409416",
+          "dimension": "minecraft:overworld",
+          "ticket": "9450f058-d122-40dc-8d8b-509cd26640da"
+        },
+        "sidings": [
+          {
+            "manual": false,
+            "siding": "5875182716740028243",
+            "max_vehicles": 2,
+            "circuit_millis": 574764,
+            "repeat_millis": 1200000,
+            "departures": [
+              0,
+              16666,
+              583333,
+              600000,
+              1166666,
+              1183333
+            ],
+            "vehicles": [
+              "-4000096817938300061",
+              "5648104190675093164"
+            ],
+            "mode": "AIRPLANE",
+            "rail_endpoints": [
+              [
+                482,
+                72,
+                240
+              ],
+              [
+                514,
+                72,
+                240
+              ]
+            ]
+          },
+          {
+            "manual": false,
+            "siding": "6782002696045991457",
+            "max_vehicles": 2,
+            "circuit_millis": 297662,
+            "repeat_millis": 1200000,
+            "departures": [
+              0,
+              16666,
+              300000,
+              316666,
+              600000,
+              616666,
+              900000,
+              916666
+            ],
+            "vehicles": [
+              "-4273518749666453684",
+              "4684611023915260196"
+            ],
+            "mode": "AIRPLANE",
+            "rail_endpoints": [
+              [
+                -771,
+                72,
+                -80
+              ],
+              [
+                -803,
+                72,
+                -80
+              ]
+            ]
+          }
+        ],
+        "generated_airplane_depots": [
+          {
+            "native_present": true,
+            "stop": "depot/f/0/1/airport/0",
+            "depot": "7479622969836650037"
+          },
+          {
+            "native_present": true,
+            "stop": "depot/f/1/0/airport/0",
+            "depot": "-8480614246355226455"
+          }
+        ],
+        "fleet": [
+          {
+            "mode": "AIRPLANE",
+            "current_platform": "-1359937880105409416",
+            "raw_motion_fields": {
+              "nextStoppingIndexManual": 70,
+              "nextStoppingIndexAto": 70,
+              "departureIndex": 2,
+              "lastMovementMillis": 1796306163140,
+              "deviation": 2042,
+              "elapsedDwellTime": 1000,
+              "sidingDepartureTime": 583333,
+              "doorCooldown": 0,
+              "railProgress": 24536.870955081602,
+              "speed": 0.0,
+              "stoppingCooldown": 0
+            },
+            "current_route": "-6821857069838878450",
+            "head_unavailable_reason": "Native head getter can update path caches; this probe reads existing fields only",
+            "path_sections_at_progress": [
+              {
+                "existing_rail_cache_present": true,
+                "reverse_positions": true,
+                "ordered_position_2": [
+                  1912,
+                  384,
+                  -416
+                ],
+                "start_distance": 20709.460635963766,
+                "ordered_position_1": [
+                  -2201,
+                  384,
+                  576
+                ],
+                "end_distance": 24980.154411048745,
+                "index": 59
+              }
+            ],
+            "path_sections": 96,
+            "door_multiplier": -1,
+            "siding": "5875182716740028243",
+            "valid": true,
+            "moving": false,
+            "next_route": "5555592028247899392",
+            "on_route": true,
+            "observed_siding": "5875182716740028243",
+            "head_available": false,
+            "next_platform": "548361471882280018",
+            "vehicle": "-4000096817938300061"
+          },
+          {
+            "mode": "AIRPLANE",
+            "current_platform": "-1359937880105409416",
+            "raw_motion_fields": {
+              "nextStoppingIndexManual": 70,
+              "nextStoppingIndexAto": 70,
+              "departureIndex": 3,
+              "lastMovementMillis": 1796306188290,
+              "deviation": 11077,
+              "elapsedDwellTime": 1000,
+              "sidingDepartureTime": 600000,
+              "doorCooldown": 0,
+              "railProgress": 24490.870955081602,
+              "speed": 0.0,
+              "stoppingCooldown": 0
+            },
+            "current_route": "-6821857069838878450",
+            "head_unavailable_reason": "Native head getter can update path caches; this probe reads existing fields only",
+            "path_sections_at_progress": [
+              {
+                "existing_rail_cache_present": true,
+                "reverse_positions": true,
+                "ordered_position_2": [
+                  1912,
+                  384,
+                  -416
+                ],
+                "start_distance": 20709.460635963766,
+                "ordered_position_1": [
+                  -2201,
+                  384,
+                  576
+                ],
+                "end_distance": 24980.154411048745,
+                "index": 59
+              }
+            ],
+            "path_sections": 96,
+            "door_multiplier": -1,
+            "siding": "5875182716740028243",
+            "valid": true,
+            "moving": false,
+            "next_route": "5555592028247899392",
+            "on_route": true,
+            "observed_siding": "5875182716740028243",
+            "head_available": false,
+            "next_platform": "548361471882280018",
+            "vehicle": "5648104190675093164"
+          },
+          {
+            "mode": "AIRPLANE",
+            "current_platform": "548361471882280018",
+            "raw_motion_fields": {
+              "nextStoppingIndexManual": 24,
+              "nextStoppingIndexAto": 24,
+              "departureIndex": 0,
+              "lastMovementMillis": 1796306469240,
+              "deviation": 10731,
+              "elapsedDwellTime": 50,
+              "sidingDepartureTime": 0,
+              "doorCooldown": 0,
+              "railProgress": 2854.546578211613,
+              "speed": 0.0,
+              "stoppingCooldown": 0
+            },
+            "current_route": "-6821857069838878450",
+            "head_unavailable_reason": "Native head getter can update path caches; this probe reads existing fields only",
+            "path_sections_at_progress": [
+              {
+                "existing_rail_cache_present": true,
+                "reverse_positions": false,
+                "ordered_position_2": [
+                  1912,
+                  384,
+                  -416
+                ],
+                "start_distance": 2460.8146142939245,
+                "ordered_position_1": [
+                  -2201,
+                  384,
+                  576
+                ],
+                "end_distance": 6731.5083893789015,
+                "index": 13
+              }
+            ],
+            "path_sections": 50,
+            "door_multiplier": -1,
+            "siding": "6782002696045991457",
+            "valid": true,
+            "moving": false,
+            "next_route": "-6821857069838878450",
+            "on_route": true,
+            "observed_siding": "6782002696045991457",
+            "head_available": false,
+            "next_platform": "-1359937880105409416",
+            "vehicle": "-4273518749666453684"
+          },
+          {
+            "mode": "AIRPLANE",
+            "current_platform": "548361471882280018",
+            "raw_motion_fields": {
+              "nextStoppingIndexManual": 24,
+              "nextStoppingIndexAto": 24,
+              "departureIndex": 6,
+              "lastMovementMillis": 1796306163090,
+              "deviation": 3079,
+              "elapsedDwellTime": 1000,
+              "sidingDepartureTime": 900000,
+              "doorCooldown": 0,
+              "railProgress": 2900.546578211613,
+              "speed": 0.0,
+              "stoppingCooldown": 0
+            },
+            "current_route": "-6821857069838878450",
+            "head_unavailable_reason": "Native head getter can update path caches; this probe reads existing fields only",
+            "path_sections_at_progress": [
+              {
+                "existing_rail_cache_present": true,
+                "reverse_positions": false,
+                "ordered_position_2": [
+                  1912,
+                  384,
+                  -416
+                ],
+                "start_distance": 2460.8146142939245,
+                "ordered_position_1": [
+                  -2201,
+                  384,
+                  576
+                ],
+                "end_distance": 6731.5083893789015,
+                "index": 13
+              }
+            ],
+            "path_sections": 50,
+            "door_multiplier": -1,
+            "siding": "6782002696045991457",
+            "valid": true,
+            "moving": false,
+            "next_route": "-6821857069838878450",
+            "on_route": true,
+            "observed_siding": "6782002696045991457",
+            "head_available": false,
+            "next_platform": "-1359937880105409416",
+            "vehicle": "4684611023915260196"
+          }
+        ],
+        "depots": [
+          {
+            "cruising_altitude": 384,
+            "routes": [
+              "-1400202229149188948",
+              "-6821857069838878450",
+              "5555592028247899392"
+            ],
+            "repeat_departures": 1,
+            "use_real_time": false,
+            "repeat_infinitely": false,
+            "depot": "-8480614246355226455",
+            "mode": "AIRPLANE",
+            "sidings": [
+              "5875182716740028243"
+            ]
+          },
+          {
+            "cruising_altitude": 384,
+            "routes": [
+              "-6821857069838878450"
+            ],
+            "repeat_departures": 1,
+            "use_real_time": false,
+            "repeat_infinitely": false,
+            "depot": "7479622969836650037",
+            "mode": "AIRPLANE",
+            "sidings": [
+              "6782002696045991457"
+            ]
+          }
+        ],
+        "server_dimension": "minecraft:overworld",
+        "game_millis_per_day": 1200000,
+        "transport_cycle": 1989
+      },
+      "sample": 1,
+      "queue_to_completion_millis": 75,
+      "client_at_request": {
+        "position": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "vehicle_ids": [],
+        "visible_vehicle_count": 0,
+        "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "tick": 39790,
+        "vehicle_ids_truncated": false
+      }
+    },
+    "raw_snapshot_sha256": "75a431d5f397af23ad87ad886ae6926b4e80e3a7d475c3492fc18b1991ab5884"
+  },
+  {
+    "original_job_log_line": 5622,
+    "original_log_prefix": "2026-12-03T14:37:19.3983035Z [14:37:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: ",
+    "snapshot": {
+      "client_at_completion": {
+        "position": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "vehicle_ids": [],
+        "visible_vehicle_count": 0,
+        "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "tick": 39828,
+        "vehicle_ids_truncated": false
+      },
+      "server": {
+        "native_client": {
+          "unique_registration": true,
+          "view_id_limit": 256,
+          "registrations": [
+            {
+              "existing": {
+                "truncated": false,
+                "ids": [],
+                "count": 0
+              },
+              "pending_updates": {
+                "truncated": false,
+                "ids": [],
+                "count": 0
+              },
+              "kept": {
+                "truncated": false,
+                "ids": [],
+                "count": 0
+              },
+              "position": [
+                -835,
+                76,
+                -83
+              ],
+              "update_radius": 80.0,
+              "airplane_visibility": [
+                {
+                  "in_server_existing_view": false,
+                  "kept_this_native_frame": false,
+                  "vehicle": "-4000096817938300061",
+                  "pending_native_update": false
+                },
+                {
+                  "in_server_existing_view": false,
+                  "kept_this_native_frame": false,
+                  "vehicle": "5648104190675093164",
+                  "pending_native_update": false
+                },
+                {
+                  "in_server_existing_view": false,
+                  "kept_this_native_frame": false,
+                  "vehicle": "-4273518749666453684",
+                  "pending_native_update": false
+                },
+                {
+                  "in_server_existing_view": false,
+                  "kept_this_native_frame": false,
+                  "vehicle": "4684611023915260196",
+                  "pending_native_update": false
+                }
+              ],
+              "player": "2c6c04d7-358b-3034-a651-77d6014b06da"
+            }
+          ],
+          "registered": true,
+          "matching_registration_count_up_to_3": 1
+        },
+        "player_alive": true,
+        "native_services_quarantined": false,
+        "native_society_cache_key": "hunter_society",
+        "ticket_present": true,
+        "native_plan_present": true,
+        "routes": [
+          {
+            "platforms": [
+              "548361471882280018",
+              "-1359937880105409416",
+              "548361471882280018"
+            ],
+            "mode": "AIRPLANE",
+            "route": "-6821857069838878450"
+          },
+          {
+            "platforms": [
+              "-1359937880105409416",
+              "548361471882280018"
+            ],
+            "mode": "AIRPLANE",
+            "route": "-1400202229149188948"
+          },
+          {
+            "platforms": [
+              "548361471882280018",
+              "-1359937880105409416"
+            ],
+            "mode": "AIRPLANE",
+            "route": "5555592028247899392"
+          }
+        ],
+        "ticket": {
+          "leg": 0,
+          "status": "WAITING",
+          "route_present": true,
+          "route_origin": "f/0/1/airport/0",
+          "vehicle": "",
+          "paid": 5,
+          "materialized": false,
+          "routes": [
+            "mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0"
+          ],
+          "actor": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "departure_cycle": 1986,
+          "current_route": "mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0",
+          "charter_aircraft": "0",
+          "route_destination": "f/1/0/airport/0",
+          "actor_kind": "PLAYER",
+          "route_mode": "FLIGHT",
+          "ticket": "9450f058-d122-40dc-8d8b-509cd26640da",
+          "destination": "f/1/0/airport/0",
+          "origin": "f/0/1/airport/0"
+        },
+        "native_services_present": true,
+        "origin_platform": {
+          "platform": "548361471882280018",
+          "matches_generated_stop": true,
+          "mode": "AIRPLANE",
+          "native_present": true,
+          "generated_stop_present": true
+        },
+        "plan_fingerprint": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+        "destination_platform": {
+          "platform": "-1359937880105409416",
+          "matches_generated_stop": true,
+          "mode": "AIRPLANE",
+          "native_present": true,
+          "generated_stop_present": true
+        },
+        "recorded_at": "2026-12-03T14:37:19.284994507Z",
+        "native_millis": 1796308129990,
+        "server_position": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "server_tick": 39828,
+        "ticket_binding_matches": true,
+        "native_simulator_present": true,
+        "server_player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "binding": {
+          "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+          "leg": 0,
+          "charter_aircraft": "0",
+          "origin_platform": "548361471882280018",
+          "destination": "f/1/0/airport/0",
+          "native_route": "-6821857069838878450",
+          "origin": "f/0/1/airport/0",
+          "displayed_route": "mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0",
+          "destination_platform": "-1359937880105409416",
+          "dimension": "minecraft:overworld",
+          "ticket": "9450f058-d122-40dc-8d8b-509cd26640da"
+        },
+        "sidings": [
+          {
+            "manual": false,
+            "siding": "5875182716740028243",
+            "max_vehicles": 2,
+            "circuit_millis": 574764,
+            "repeat_millis": 1200000,
+            "departures": [
+              0,
+              16666,
+              583333,
+              600000,
+              1166666,
+              1183333
+            ],
+            "vehicles": [
+              "-4000096817938300061",
+              "5648104190675093164"
+            ],
+            "mode": "AIRPLANE",
+            "rail_endpoints": [
+              [
+                482,
+                72,
+                240
+              ],
+              [
+                514,
+                72,
+                240
+              ]
+            ]
+          },
+          {
+            "manual": false,
+            "siding": "6782002696045991457",
+            "max_vehicles": 2,
+            "circuit_millis": 297662,
+            "repeat_millis": 1200000,
+            "departures": [
+              0,
+              16666,
+              300000,
+              316666,
+              600000,
+              616666,
+              900000,
+              916666
+            ],
+            "vehicles": [
+              "-4273518749666453684",
+              "4684611023915260196"
+            ],
+            "mode": "AIRPLANE",
+            "rail_endpoints": [
+              [
+                -771,
+                72,
+                -80
+              ],
+              [
+                -803,
+                72,
+                -80
+              ]
+            ]
+          }
+        ],
+        "generated_airplane_depots": [
+          {
+            "native_present": true,
+            "stop": "depot/f/0/1/airport/0",
+            "depot": "7479622969836650037"
+          },
+          {
+            "native_present": true,
+            "stop": "depot/f/1/0/airport/0",
+            "depot": "-8480614246355226455"
+          }
+        ],
+        "fleet": [
+          {
+            "mode": "AIRPLANE",
+            "current_platform": "-1359937880105409416",
+            "raw_motion_fields": {
+              "nextStoppingIndexManual": 70,
+              "nextStoppingIndexAto": 70,
+              "departureIndex": 2,
+              "lastMovementMillis": 1796306163140,
+              "deviation": 2042,
+              "elapsedDwellTime": 1000,
+              "sidingDepartureTime": 583333,
+              "doorCooldown": 0,
+              "railProgress": 24536.870955081602,
+              "speed": 0.0,
+              "stoppingCooldown": 0
+            },
+            "current_route": "-6821857069838878450",
+            "head_unavailable_reason": "Native head getter can update path caches; this probe reads existing fields only",
+            "path_sections_at_progress": [
+              {
+                "existing_rail_cache_present": true,
+                "reverse_positions": true,
+                "ordered_position_2": [
+                  1912,
+                  384,
+                  -416
+                ],
+                "start_distance": 20709.460635963766,
+                "ordered_position_1": [
+                  -2201,
+                  384,
+                  576
+                ],
+                "end_distance": 24980.154411048745,
+                "index": 59
+              }
+            ],
+            "path_sections": 96,
+            "door_multiplier": -1,
+            "siding": "5875182716740028243",
+            "valid": true,
+            "moving": false,
+            "next_route": "5555592028247899392",
+            "on_route": true,
+            "observed_siding": "5875182716740028243",
+            "head_available": false,
+            "next_platform": "548361471882280018",
+            "vehicle": "-4000096817938300061"
+          },
+          {
+            "mode": "AIRPLANE",
+            "current_platform": "-1359937880105409416",
+            "raw_motion_fields": {
+              "nextStoppingIndexManual": 70,
+              "nextStoppingIndexAto": 70,
+              "departureIndex": 3,
+              "lastMovementMillis": 1796306188290,
+              "deviation": 11077,
+              "elapsedDwellTime": 1000,
+              "sidingDepartureTime": 600000,
+              "doorCooldown": 0,
+              "railProgress": 24490.870955081602,
+              "speed": 0.0,
+              "stoppingCooldown": 0
+            },
+            "current_route": "-6821857069838878450",
+            "head_unavailable_reason": "Native head getter can update path caches; this probe reads existing fields only",
+            "path_sections_at_progress": [
+              {
+                "existing_rail_cache_present": true,
+                "reverse_positions": true,
+                "ordered_position_2": [
+                  1912,
+                  384,
+                  -416
+                ],
+                "start_distance": 20709.460635963766,
+                "ordered_position_1": [
+                  -2201,
+                  384,
+                  576
+                ],
+                "end_distance": 24980.154411048745,
+                "index": 59
+              }
+            ],
+            "path_sections": 96,
+            "door_multiplier": -1,
+            "siding": "5875182716740028243",
+            "valid": true,
+            "moving": false,
+            "next_route": "5555592028247899392",
+            "on_route": true,
+            "observed_siding": "5875182716740028243",
+            "head_available": false,
+            "next_platform": "548361471882280018",
+            "vehicle": "5648104190675093164"
+          },
+          {
+            "mode": "AIRPLANE",
+            "current_platform": "548361471882280018",
+            "raw_motion_fields": {
+              "nextStoppingIndexManual": 24,
+              "nextStoppingIndexAto": 24,
+              "departureIndex": 0,
+              "lastMovementMillis": 1796306469240,
+              "deviation": 10731,
+              "elapsedDwellTime": 50,
+              "sidingDepartureTime": 0,
+              "doorCooldown": 0,
+              "railProgress": 2854.546578211613,
+              "speed": 0.0,
+              "stoppingCooldown": 0
+            },
+            "current_route": "-6821857069838878450",
+            "head_unavailable_reason": "Native head getter can update path caches; this probe reads existing fields only",
+            "path_sections_at_progress": [
+              {
+                "existing_rail_cache_present": true,
+                "reverse_positions": false,
+                "ordered_position_2": [
+                  1912,
+                  384,
+                  -416
+                ],
+                "start_distance": 2460.8146142939245,
+                "ordered_position_1": [
+                  -2201,
+                  384,
+                  576
+                ],
+                "end_distance": 6731.5083893789015,
+                "index": 13
+              }
+            ],
+            "path_sections": 50,
+            "door_multiplier": -1,
+            "siding": "6782002696045991457",
+            "valid": true,
+            "moving": false,
+            "next_route": "-6821857069838878450",
+            "on_route": true,
+            "observed_siding": "6782002696045991457",
+            "head_available": false,
+            "next_platform": "-1359937880105409416",
+            "vehicle": "-4273518749666453684"
+          },
+          {
+            "mode": "AIRPLANE",
+            "current_platform": "548361471882280018",
+            "raw_motion_fields": {
+              "nextStoppingIndexManual": 24,
+              "nextStoppingIndexAto": 24,
+              "departureIndex": 6,
+              "lastMovementMillis": 1796306163090,
+              "deviation": 3079,
+              "elapsedDwellTime": 1000,
+              "sidingDepartureTime": 900000,
+              "doorCooldown": 0,
+              "railProgress": 2900.546578211613,
+              "speed": 0.0,
+              "stoppingCooldown": 0
+            },
+            "current_route": "-6821857069838878450",
+            "head_unavailable_reason": "Native head getter can update path caches; this probe reads existing fields only",
+            "path_sections_at_progress": [
+              {
+                "existing_rail_cache_present": true,
+                "reverse_positions": false,
+                "ordered_position_2": [
+                  1912,
+                  384,
+                  -416
+                ],
+                "start_distance": 2460.8146142939245,
+                "ordered_position_1": [
+                  -2201,
+                  384,
+                  576
+                ],
+                "end_distance": 6731.5083893789015,
+                "index": 13
+              }
+            ],
+            "path_sections": 50,
+            "door_multiplier": -1,
+            "siding": "6782002696045991457",
+            "valid": true,
+            "moving": false,
+            "next_route": "-6821857069838878450",
+            "on_route": true,
+            "observed_siding": "6782002696045991457",
+            "head_available": false,
+            "next_platform": "-1359937880105409416",
+            "vehicle": "4684611023915260196"
+          }
+        ],
+        "depots": [
+          {
+            "cruising_altitude": 384,
+            "routes": [
+              "-1400202229149188948",
+              "-6821857069838878450",
+              "5555592028247899392"
+            ],
+            "repeat_departures": 1,
+            "use_real_time": false,
+            "repeat_infinitely": false,
+            "depot": "-8480614246355226455",
+            "mode": "AIRPLANE",
+            "sidings": [
+              "5875182716740028243"
+            ]
+          },
+          {
+            "cruising_altitude": 384,
+            "routes": [
+              "-6821857069838878450"
+            ],
+            "repeat_departures": 1,
+            "use_real_time": false,
+            "repeat_infinitely": false,
+            "depot": "7479622969836650037",
+            "mode": "AIRPLANE",
+            "sidings": [
+              "6782002696045991457"
+            ]
+          }
+        ],
+        "server_dimension": "minecraft:overworld",
+        "game_millis_per_day": 1200000,
+        "transport_cycle": 1991
+      },
+      "sample": 2,
+      "queue_to_completion_millis": 68,
+      "client_at_request": {
+        "position": [
+          -834.5,
+          75.0,
+          -82.5
+        ],
+        "vehicle_ids": [],
+        "visible_vehicle_count": 0,
+        "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "tick": 39827,
+        "vehicle_ids_truncated": false
+      }
+    },
+    "raw_snapshot_sha256": "eb6130962bce3ffbc5d4e49a606025402ac30df538b8e5363880c10e811ddf5f"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "diagnostic_only": true,
+  "full_acceptance": false,
+  "profile": "charter-catalog",
+  "filter": "^(?:generatedProvisionedNativeFlightsReachCharterStockInBothDirections|savedExclusiveFlightRejectsForeignPaidPassengersAndWrongAircraft)$",
+  "cases": [
+    {
+      "name": "generatedProvisionedNativeFlightsReachCharterStockInBothDirections",
+      "batch": "huntersgates_native_charter_catalog",
+      "timeout_ticks": 2000
+    },
+    {
+      "name": "savedExclusiveFlightRejectsForeignPaidPassengersAndWrongAircraft",
+      "batch": "defaultBatch",
+      "timeout_ticks": 100
+    }
+  ],
+  "excluded_case_names": [],
+  "expected_case_count": 2,
+  "expected_registered_count": 773,
+  "expected_runtime_id_versions": {
+    "curios": "9.5.1+1.21.1",
+    "epicfight": "21.17.3.1",
+    "epicparcool": "21.0.0",
+    "geckolib": "4.9.5",
+    "hunter_society": "0.17.0.14",
+    "huntersgates": "0.6.0-alpha.1",
+    "huntersgates_test": "0.6.0-alpha.1",
+    "lostcities": "1.21-8.4.8",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "parcool": "3.4.3.3",
+    "playeranimator": "2.0.4+1.21.1",
+    "slrdungeons": "0.34.1-beta",
+    "slrforge": "1.0.0",
+    "sls": "1.2.0",
+    "sololeveling": "1.3.3",
+    "wom": "2.0.178",
+    "automobility": "0.5.0.b",
+    "mtr": "4.1.0-beta.2",
+    "simpleplanes": "5.3.9"
+  },
+  "original_city_baseline": null,
+  "case_contract": "Actual production-registered PROVISIONED flight catalog in both directions, plus original charter passenger/aircraft isolation control",
+  "batch_policy": "Original native batch scheduling; no specified execution order.",
+  "original_per_test_bounds": "Original exclusion control unchanged; new catalog regression2000 native ticks. No existing clock, retry or timeout adjustment."
+}

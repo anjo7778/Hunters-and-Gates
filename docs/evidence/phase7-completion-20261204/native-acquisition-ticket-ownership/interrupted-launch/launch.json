@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "execution_session_disappeared_before_native_start",
+  "scope": "Focused diagnostic only; not final combined-source acceptance",
+  "source_base": "333af9fc5f147b9323441d98324437d46d007d69",
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java": "faf0312c75fe4dc9deb4570ddfc1e9f91b8f054dbd7fe71c55b4b2f3aafd7d7b",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "3a23084dfc2d86627fd3760e334473ab10b60cd010028f05a8e8573e11b5ff00",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "53c07bb3a02628af490b7611f9204f716ce8eca665c6b1ff8ce8650a235a7b89",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyAcquisitionTicketGameTests.java": "60f6a7753cd2f4f41237f4e57ffebc7fb36d0d640b560a49c3680590c0f0e92b"
+  },
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=30s",
+    "20m",
+    "bash",
+    "/workspace/scratch/1b79c3526799/toolchain/gradle-9.2.1/bin/gradle",
+    "--no-daemon",
+    "--offline",
+    "--max-workers=2",
+    "-Dorg.gradle.jvmargs=-Xmx1536m",
+    "-Dorg.gradle.parallel=false",
+    "-I",
+    "/workspace/scratch/72d8675a9424/runtime-maven/verified-neoforge.init.gradle",
+    "-I",
+    "/workspace/scratch/72d8675a9424/runtime-maven/verified-junit.init.gradle",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PgameTestFilter=^(nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness|nativeWorkshopSettledFuelSecondCallerKeepsOriginalSurplusHeld|originalLivingBodySurvivesOtherTicketOwnersUntilEveryOwnerReleases|acquisitionTicketBudgetRejectsSeventeenthAndClosedOwnersWithoutGlobalFlags)$",
+    ":runGameTestServer"
+  ],
+  "runtime_profile": "full-modern",
+  "started_utc": "2026-12-04T23:02:55.726384+00:00",
+  "selector": "^(nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness|nativeWorkshopSettledFuelSecondCallerKeepsOriginalSurplusHeld|originalLivingBodySurvivesOtherTicketOwnersUntilEveryOwnerReleases|acquisitionTicketBudgetRejectsSeventeenthAndClosedOwnersWithoutGlobalFlags)$",
+  "process_exit": null,
+  "observed_utc": "2026-12-04T23:04:38.203446+00:00",
+  "scope_note": "The execution tool lost session3446; the original log stops during Gradle verification before native startup, has no final status/XML, and is not a native test result. Cause and exit code unknown.",
+  "retained_log_sha256": "085d807598b6710168692d4c8a8e28cc6b315253375ad5fb2e05d229f584c448"
+}

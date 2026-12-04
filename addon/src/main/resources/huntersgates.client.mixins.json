@@ -13,6 +13,8 @@
     "EpicAppearanceModelMixin",
     "CameraPositionInvoker",
     "CameraClearanceMixin",
+    "ForgeNativeHandLayerMixin",
+    "ForgeEpicHandLayerMixin",
     "CivicFontAccessor",
     "NativeScreenFontAccessor",
     "NativeSystemTypographyMixin",

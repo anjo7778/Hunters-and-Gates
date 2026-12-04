@@ -1,0 +1,278 @@
+{
+  "published_head": "333af9fc5f147b9323441d98324437d46d007d69",
+  "published_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "acceptance_test_merge": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "test_merge_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "scope_note": "This successful journey fixture and final CI snapshot apply to the published 333af9f candidate. They precede the unpublished acquisition-region-ticket, workshop-fuel-phase, coastal-exploration, and tournament-return fixture corrections and do not qualify the later candidate or establish overall Phase 7 completion.",
+  "workflow_run": 47433144412,
+  "job": 145391371288,
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371288",
+  "artifacts": [
+    {
+      "artifact_id": 15899418387,
+      "zip_bytes": 23956764,
+      "zip_sha256": "71d100324edaa5c60cf2cf9e18bc2a275cc8117390036906aa94bf0173b1fae2",
+      "github_digest_verified": true
+    }
+  ],
+  "status": "passed",
+  "fixture_recorded_at": "2026-12-04T23:27:17.315744695Z",
+  "strict_hosted_verifier": {
+    "source_commit": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+    "seed": 24,
+    "facilities": 8,
+    "identities": {
+      "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+      "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0",
+      "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+      "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+      "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882"
+    },
+    "native_vehicles": 5,
+    "checks": 1381,
+    "runtime_cost": {
+      "server_ticks": 58367,
+      "transport_passes": 58270,
+      "returned_work_items": 170367,
+      "resource_samples": 2920,
+      "sampled_chunk_holders_max": 6301,
+      "sampled_visible_entities_max": 78,
+      "sampled_jvm_heap_used_max_bytes": 8254390272,
+      "sampled_jvm_heap_committed_max_bytes": 8589934592,
+      "server_tick_mean_nanos": 11639900.05446571,
+      "server_tick_max_nanos": 87809064353
+    },
+    "screenshots": 59,
+    "passenger_journeys": 7,
+    "native_legs": 6,
+    "owned_original_frames": 6,
+    "owned_private_aircraft": 3,
+    "piloted_private_flights": 2,
+    "road_navigation_verified": true
+  },
+  "independent_root_verifier": {
+    "reported_exit_code": 0,
+    "semantic_output_equals_hosted_verifier": true,
+    "all_original_pngs_available_for_verification": true,
+    "root_reported_visual_review": [
+      "return_train_leg1_boarded.png",
+      "border_taxi_moving.png",
+      "passenger_flight_leg1_moving.png"
+    ]
+  },
+  "capture_integrity": {
+    "recorded": 59,
+    "zip_members_verified": 59,
+    "extracted_files_byte_equal": 59,
+    "original_png_bytes": 24836372,
+    "representative_originals_in_bundle": [
+      "return_train_leg1_boarded.png",
+      "border_taxi_moving.png",
+      "passenger_flight_leg1_moving.png"
+    ],
+    "hash_manifest": "all-59-capture-hashes.json"
+  },
+  "same_world_reload": {
+    "native_millis_delta": 3950,
+    "identities": {
+      "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+      "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0",
+      "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+      "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+      "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882"
+    },
+    "native_fleet": [
+      "-5048781745993664414",
+      "-1369744636378847342",
+      "-246548775446418277",
+      "7106005167385783458",
+      "7518849843464615862"
+    ],
+    "wallet": 769208,
+    "game_tick_delta": 79,
+    "city_terrain_resampled": false,
+    "deed_preserved": true
+  },
+  "final_required_ci": {
+    "total": 18,
+    "passed": 15,
+    "failed": 3,
+    "active": 0
+  },
+  "remaining_failed_leaves": [
+    {
+      "id": 145391371739,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen"
+      ],
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391371739"
+    },
+    {
+      "id": 145391372177,
+      "name": "modern-smoke / native-modern",
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Test physical roads, native engines, aircraft, ownership and civilian integration"
+      ],
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144412/job/145391372177"
+    },
+    {
+      "id": 145391369880,
+      "name": "exact-workshop-preflight",
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Acquire the NPC-first Aegis in its own fresh native world",
+        "Independently require the single NPC acquisition and original custody receipts",
+        "Run required workshop and known failing native regressions in a disposable world",
+        "Independently require every diagnostic test exactly once"
+      ],
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47433144605/job/145391369880"
+    }
+  ],
+  "preserved_files": [
+    {
+      "path": "original-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899418387,
+        "member": "result.json"
+      },
+      "original_bytes": 1971748,
+      "original_sha256": "2cb62595802f81aba0ba04597f5ae243a0f08f1199fd2fcc07e748ae2e561a39",
+      "stored_bytes": 133763,
+      "stored_sha256": "8fa33427582acebd0ab2a96c993a39c5762fbd2bbc3957772264995645cd8833",
+      "encoding": "gzip"
+    },
+    {
+      "path": "original-diagnostic-latest.log.txt.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899418387,
+        "member": "diagnostic-latest.log.txt"
+      },
+      "original_bytes": 261874,
+      "original_sha256": "3a7f3971d4999204730840206d1ff4b2a89ce2618da0441422141b028946ae71",
+      "stored_bytes": 22616,
+      "stored_sha256": "f39edc016179a9addf1ab02044fb171095d5be51a706b8e83440a4226302a976",
+      "encoding": "gzip"
+    },
+    {
+      "path": "return_train_leg1_boarded.png",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899418387,
+        "member": "return_train_leg1_boarded.png"
+      },
+      "original_bytes": 250742,
+      "original_sha256": "66766bac262deeb5af7bd8e054cfbf6dadc73d4330e2e49f406ef04b5f7ea195",
+      "stored_bytes": 250742,
+      "stored_sha256": "66766bac262deeb5af7bd8e054cfbf6dadc73d4330e2e49f406ef04b5f7ea195",
+      "encoding": "original"
+    },
+    {
+      "path": "border_taxi_moving.png",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899418387,
+        "member": "border_taxi_moving.png"
+      },
+      "original_bytes": 491299,
+      "original_sha256": "321917966c71322be973612e28cf694dae39ef5f109b8c490ae6686f8e8c02a3",
+      "stored_bytes": 491299,
+      "stored_sha256": "321917966c71322be973612e28cf694dae39ef5f109b8c490ae6686f8e8c02a3",
+      "encoding": "original"
+    },
+    {
+      "path": "passenger_flight_leg1_moving.png",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15899418387,
+        "member": "passenger_flight_leg1_moving.png"
+      },
+      "original_bytes": 137420,
+      "original_sha256": "cd9fc7da3ff2f6165b9ced35bf891aa02926df309119359a82ba7396219a3210",
+      "stored_bytes": 137420,
+      "stored_sha256": "cd9fc7da3ff2f6165b9ced35bf891aa02926df309119359a82ba7396219a3210",
+      "encoding": "original"
+    },
+    {
+      "path": "original-completed-job.log.gz",
+      "source": {
+        "kind": "github_connector_decoded_completed_job_log",
+        "repository": "anjo7778/Hunters-and-Gates",
+        "run_id": 47433144412,
+        "job_id": 145391371288
+      },
+      "original_bytes": 4238097,
+      "original_sha256": "f2e0befa3bdfdbb258708f777db4a55450ab6cc25de1db4f1f5a001f2a7eeeee",
+      "stored_bytes": 338991,
+      "stored_sha256": "6545e74c4b1612ad3f7b962bfcf5f377ad5954f01b119e197944c37682ad6c40",
+      "encoding": "gzip"
+    },
+    {
+      "path": "hosted-strict-verifier.log",
+      "source": {
+        "kind": "exact_excerpt_from_github_connector_decoded_completed_job_log",
+        "run_id": 47433144412,
+        "job_id": 145391371288,
+        "section": "Run python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24"
+      },
+      "original_bytes": 2158,
+      "original_sha256": "ce9373dc27fb2753b7d0ee636c83c5d4dfabcdef7d89e8f157da03071bdba6ab",
+      "stored_bytes": 2158,
+      "stored_sha256": "ce9373dc27fb2753b7d0ee636c83c5d4dfabcdef7d89e8f157da03071bdba6ab",
+      "encoding": "original"
+    },
+    {
+      "path": "hosted-strict-verifier.json",
+      "source": {
+        "kind": "parsed_summary_of_exact_hosted_strict_verifier_excerpt",
+        "source_file": "hosted-strict-verifier.log"
+      },
+      "original_bytes": 1201,
+      "original_sha256": "e843d815aef2f3b4b9f46bb6589a6b1d0a70dc8ffaaa7ce90ec89e5c743096eb",
+      "stored_bytes": 1201,
+      "stored_sha256": "e843d815aef2f3b4b9f46bb6589a6b1d0a70dc8ffaaa7ce90ec89e5c743096eb",
+      "encoding": "original"
+    },
+    {
+      "path": "root-journey-verifier.json",
+      "source": {
+        "kind": "independent_root_verifier_stdout",
+        "expected_source": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+        "expected_seed": 24,
+        "reported_exit_code": 0
+      },
+      "original_bytes": 1201,
+      "original_sha256": "e843d815aef2f3b4b9f46bb6589a6b1d0a70dc8ffaaa7ce90ec89e5c743096eb",
+      "stored_bytes": 1201,
+      "stored_sha256": "e843d815aef2f3b4b9f46bb6589a6b1d0a70dc8ffaaa7ce90ec89e5c743096eb",
+      "encoding": "original"
+    },
+    {
+      "path": "completed-workflow-status.json",
+      "source": {
+        "kind": "github_connector_workflow_jobs_snapshot",
+        "observed_at": "2026-12-04 23:34:39 UTC",
+        "scope": "All 18 required execution leaves; separate skipped publish-prerelease excluded from the required count"
+      },
+      "original_bytes": 7240,
+      "original_sha256": "4a0cbd91b1f63536620ea494579caa62c094605c3aaa7ff3fe0a5a57ba910022",
+      "stored_bytes": 7240,
+      "stored_sha256": "4a0cbd91b1f63536620ea494579caa62c094605c3aaa7ff3fe0a5a57ba910022",
+      "encoding": "original"
+    }
+  ],
+  "interpretation_limits": [
+    "The original result contains the complete native receipt data, including paid ticket transactions, native journeys, owned vehicles, private aircraft and same-world reload observations.",
+    "The fixture uses disposable customer funding, observer relocation and explicit exploration requests; these fixture actions are declared in its original scope.",
+    "Runtime resource measurements describe this one instrumented run and are not a universal performance guarantee.",
+    "Full original ZIP and all 59 native PNGs remain preserved outside this compact repository bundle. The three selected images were reviewed by the parent agent; this audit did not generate, redraw or modify them.",
+    "The complete required CI matrix finished with 15 passed and 3 failed leaves; the successful journey leaf does not clear those unrelated failures."
+  ]
+}

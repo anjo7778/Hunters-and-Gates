@@ -1,0 +1,193 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+index c15c792de..0bee23ed2 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -26,8 +26,10 @@ import net.minecraft.server.level.ChunkResult;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.server.level.TicketType;
++import net.minecraft.world.entity.player.Player;
+ import net.minecraft.world.level.ChunkPos;
+ import net.minecraft.world.level.GameType;
++import net.minecraft.world.level.Level;
+ import net.minecraft.world.level.chunk.ChunkAccess;
+ import net.minecraft.world.level.chunk.status.ChunkStatus;
+ import net.minecraft.world.phys.AABB;
+@@ -76,6 +78,7 @@ public final class RenderedModernTransitJourneys {
+     private int explicitRequests;
+     private volatile Vec3 viewpoint;
+     private volatile boolean inJourney;
++    private volatile FerryPlatformApproach activeFerryPlatform;
+     private boolean railWaitingCrouch;
+ 
+     private static final class Ride {
+@@ -276,13 +279,22 @@ public final class RenderedModernTransitJourneys {
+         });
+         h.capture(ride.name+"_ticket",true,()->mc.screen instanceof com.huntersandgates.client.settings.CityTerminalScreen);
+         h.action("close "+ride.name+" ticket menu",()->h.click("Close"));
+-        h.serverAction("approach the generated "+ride.name+" origin platform",p->{
+-            require(!inJourney,"Fixture cannot relocate a passenger during a journey");var stop=ride.legs.getFirst().origin;
+-            viewpoint=Vec3.atBottomCenterOf(stop.boarding());p.setGameMode(GameType.SURVIVAL);
+-            require(p.serverLevel().noCollision(new AABB(viewpoint.add(-.3,0,-.3),viewpoint.add(.3,1.8,.3))),"Actual origin platform is obstructed");
+-            p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=true;
+-        });
+-        h.waitFor(ride.name+" actual platform synchronized",()->mc.player!=null&&mc.level!=null&&mc.screen==null&&mc.player.position().distanceToSqr(viewpoint)<4);
++        if(ride.filter.equals("FERRY")){
++            var platform=new FerryPlatformApproach(ride);
++            // These are the same two bounded steps. Wait beside the paid
++            // counter for ordinary client terrain delivery before the one
++            // original relocation; coordinates alone cannot prove footing.
++            h.waitFor("approach the generated "+ride.name+" origin platform",platform::approach);
++            h.waitFor(ride.name+" actual platform synchronized",platform::synchronizedPlatform);
++        }else{
++            h.serverAction("approach the generated "+ride.name+" origin platform",p->{
++                require(!inJourney,"Fixture cannot relocate a passenger during a journey");var stop=ride.legs.getFirst().origin;
++                viewpoint=Vec3.atBottomCenterOf(stop.boarding());p.setGameMode(GameType.SURVIVAL);
++                require(p.serverLevel().noCollision(new AABB(viewpoint.add(-.3,0,-.3),viewpoint.add(.3,1.8,.3))),"Actual origin platform is obstructed");
++                p.teleportTo(p.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=true;
++            });
++            h.waitFor(ride.name+" actual platform synchronized",()->mc.player!=null&&mc.level!=null&&mc.screen==null&&mc.player.position().distanceToSqr(viewpoint)<4);
++        }
+         for(int index=0;index<ride.expectedLegs;index++)appendLeg(ride,index);
+         h.serverAction("verify completed "+ride.name+" itinerary",p->{
+             var trip=TransportService.trip(p.server,ride.ticket);require(trip!=null&&trip.status()==Status.ARRIVED,"Native passenger did not arrive");
+@@ -431,10 +443,139 @@ public final class RenderedModernTransitJourneys {
+     /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */
+     void abandonEndpointExploration(){
+         stopWalking();
++        var platform=activeFerryPlatform;if(platform!=null)platform.abandoned=true;
+         var server=mc.getSingleplayerServer();
+         if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
+     }
+ 
++    private record PlatformReadiness(boolean ready,Map<String,Object> facts){}
++    private record PlatformPoll(PlatformReadiness observed,boolean relocated){}
++
++    /** The authored dock can extend beyond its facility footprint. Inspect
++     * its already cached native chunks on each owning thread; never request
++     * terrain, paste support, or relocate again after the journey starts. */
++    private final class FerryPlatformApproach {
++        final Ride ride;
++        final ArrayDeque<Map<String,Object>> history=new ArrayDeque<>();
++        CompletableFuture<PlatformPoll> pending;
++        PlatformReadiness serverObserved;
++        UUID customer;
++        BlockPos standing;
++        String dimension;
++        boolean relocated;
++        volatile boolean abandoned;
++        long diagnosticAt;
++        int observations;
++
++        FerryPlatformApproach(Ride ride){this.ride=ride;}
++        boolean approach(){return poll(false);}
++        boolean synchronizedPlatform(){return poll(true);}
++
++        private boolean poll(boolean settling){
++            require(!abandoned,"The original ferry platform approach was abandoned");
++            require(!settling||relocated,"Ferry platform synchronization preceded its original relocation");
++            if(mc.player==null||mc.level==null||mc.screen!=null)return false;
++            if(customer==null){
++                customer=mc.player.getUUID();dimension=mc.level.dimension().location().toString();
++                standing=ride.legs.getFirst().origin.boarding();
++                require(standing.equals(WaterwayPlan.dock(ride.origin).boarding()),"Ferry approach differs from its authored native dock");
++                require(activeFerryPlatform==null,"A previous ferry platform approach remains active");
++                activeFerryPlatform=this;
++            }
++            require(customer.equals(mc.player.getUUID())&&dimension.equals(mc.level.dimension().location().toString()),
++                    "Ferry platform approach lost its original customer or dimension");
++            var client=ferryPlatformReadiness(mc.player,standing,settling);
++            if(pending!=null&&pending.isDone()){
++                var result=pending.join();pending=null;serverObserved=result.observed();
++                if(result.relocated()){
++                    require(!settling&&!relocated,"Ferry platform relocation was repeated");relocated=true;
++                    diagnose("original_teleport_sent",client,true);return true;
++                }
++                if(settling&&serverObserved.ready()&&client.ready()){
++                    diagnose("both_native_platforms_settled",client,true);activeFerryPlatform=null;return true;
++                }
++            }
++            diagnose(settling?"native_platform_settling":"original_dock_delivery",client,false);
++            if(pending==null){
++                var server=mc.getSingleplayerServer();require(server!=null,"Original ferry server is absent");
++                boolean mayRelocate=!settling&&!relocated&&client.ready();
++                pending=server.submit(()->{
++                    var player=server.getPlayerList().getPlayer(customer);
++                    require(player!=null&&dimension.equals(player.serverLevel().dimension().location().toString()),
++                            "Original ferry customer is absent from its native world");
++                    var observed=ferryPlatformReadiness(player,standing,settling);
++                    if(!abandoned&&mayRelocate&&observed.ready()){
++                        require(!inJourney,"Fixture cannot relocate a passenger during a journey");
++                        viewpoint=Vec3.atBottomCenterOf(standing);player.setGameMode(GameType.SURVIVAL);
++                        require(player.serverLevel().noCollision(new AABB(viewpoint.add(-.3,0,-.3),viewpoint.add(.3,1.8,.3))),
++                                "Actual origin platform is obstructed");
++                        player.teleportTo(player.serverLevel(),viewpoint.x,viewpoint.y,viewpoint.z,0,0);inJourney=true;
++                        return new PlatformPoll(observed,true);
++                    }
++                    return new PlatformPoll(observed,false);
++                });
++            }
++            return false;
++        }
++
++        private void diagnose(String phase,PlatformReadiness client,boolean force){
++            long now=System.nanoTime();if(!force&&diagnosticAt!=0&&now-diagnosticAt<BOARDING_DECISION_NANOS)return;
++            diagnosticAt=now;var sample=new LinkedHashMap<String,Object>();sample.put("sample",++observations);sample.put("phase",phase);
++            sample.put("client",client.facts());sample.put("server",serverObserved==null?Map.of("observation_pending",true):serverObserved.facts());
++            sample.put("original_teleports",relocated?1:0);sample.put("client_view_distance_chunks",mc.options.renderDistance().get());
++            var safe=Map.copyOf(sample);if(history.size()==MAX_BOARDING_DECISIONS)history.removeFirst();history.addLast(safe);
++            h.nativeJourneyEvidence(ride.name+"_origin_platform",Map.of("policy","cached_native_ferry_platform_v1",
++                    "facility",ride.origin.id(),"ticket",ride.ticket.toString(),"native_platform",Long.toString(ride.legs.getFirst().originPlatform),
++                    "authored_boarding",List.of(standing.getX(),standing.getY(),standing.getZ()),"history_limit",MAX_BOARDING_DECISIONS,
++                    "observations_total",observations,"history",List.copyOf(history),"explicit_chunk_requests",0,
++                    "scope","Original two bounded approach steps; actual loaded dock, collision, gravity and native teleport acknowledgement"));
++            if(force||observations<=MAX_BOARDING_DECISIONS)LOG.info("HG_FERRY_PLATFORM_READINESS journey={} {}",ride.name,new com.google.gson.Gson().toJson(safe));
++        }
++    }
++
++    private static PlatformReadiness ferryPlatformReadiness(Player player,BlockPos standing,boolean settling){
++        var level=player.level();Vec3 target=Vec3.atBottomCenterOf(standing);
++        var body=new AABB(target.add(-.3,0,-.3),target.add(.3,1.8,.3));
++        // Native collision iteration also visits adjacent block cells. Check
++        // those exact cached chunks first so noCollision cannot generate them.
++        int minX=Math.floorDiv((int)Math.floor(body.minX)-1,16),maxX=Math.floorDiv((int)Math.floor(body.maxX)+1,16);
++        int minZ=Math.floorDiv((int)Math.floor(body.minZ)-1,16),maxZ=Math.floorDiv((int)Math.floor(body.maxZ)+1,16);
++        boolean cached=true;var chunks=new ArrayList<Map<String,Object>>();
++        for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++){
++            boolean present=cachedFerryChunk(level,x,z);cached&=present;
++            chunks.add(Map.of("position",List.of(x,z),"cached_full",present));
++        }
++        var chunk=cachedFerryChunk(level,standing.getX()>>4,standing.getZ()>>4);
++        var floor=chunk?level.getBlockState(standing.below()):null;
++        boolean platform=floor!=null&&floor.getBlock() instanceof org.mtr.block.PlatformHelper;
++        boolean supported=cached&&platform&&BoardingApproachPath.supported(level,
++                pos->cachedFerryChunk(level,pos.getX()>>4,pos.getZ()>>4),target,.6,1.8);
++        boolean clear=supported&&level.noCollision(player,body);
++        boolean near=player.position().distanceToSqr(target)<.25*.25;
++        boolean pendingAck=player instanceof ServerPlayer server&&awaitingFerryTeleport(server);
++        boolean settled=near&&player.onGround()&&!pendingAck&&supported;
++        boolean ready=clear&&(!settling||settled);
++        var facts=new LinkedHashMap<String,Object>();facts.put("ready",ready);facts.put("settling_required",settling);
++        facts.put("tick",level.getGameTime());facts.put("player",player.getUUID().toString());facts.put("position",point(player.position()));
++        facts.put("velocity",point(player.getDeltaMovement()));facts.put("on_ground",player.onGround());facts.put("near_authored_boarding",near);
++        facts.put("cached_chunks",chunks);facts.put("floor",floor==null?"unloaded":floor.toString());facts.put("native_platform",platform);
++        facts.put("supported_dry_body",supported);facts.put("no_collision",clear);
++        if(player instanceof ServerPlayer)facts.put("awaiting_native_teleport_ack",pendingAck);
++        return new PlatformReadiness(ready,Map.copyOf(facts));
++    }
++
++    private static boolean cachedFerryChunk(Level level,int x,int z){
++        // Server getChunk(..., false) may still managed-block a pending future.
++        // getChunkNow is the nonblocking native cache observation instead.
++        return level instanceof ServerLevel server?server.getChunkSource().getChunkNow(x,z)!=null
++                :level.getChunkSource().getChunk(x,z,ChunkStatus.FULL,false)!=null;
++    }
++
++    private static boolean awaitingFerryTeleport(ServerPlayer player){
++        try{var field=net.minecraft.server.network.ServerGamePacketListenerImpl.class.getDeclaredField("awaitingPositionFromClient");field.setAccessible(true);return field.get(player.connection)!=null;}
++        catch(ReflectiveOperationException error){throw new IllegalStateException("Cannot inspect the pinned native teleport acknowledgement",error);}
++    }
++
+     /** Inspect immutable native resources to aim ordinary walking. This never
+      * calls startRiding or constructs replacement boarding geometry. */
+     private boolean walkIntoVehicle(Ride ride,Leg leg){

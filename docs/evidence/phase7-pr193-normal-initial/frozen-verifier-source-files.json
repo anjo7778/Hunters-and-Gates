@@ -1,0 +1,336 @@
+{
+  "source_commit": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+  "source_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "files": [
+    {
+      "path": "tools/audit_phase6_callback.py",
+      "bytes": 4108,
+      "sha256": "788a580047e4e1dd6b5760ab4bd9c78584d743ffb0c71eb0b8886530b8ad3fd6",
+      "git_blob": "f5ce045f3d40df06feb3b8646a363ec24e38566a"
+    },
+    {
+      "path": "tools/audit_phase6_native_resources.py",
+      "bytes": 13067,
+      "sha256": "4ca1bba7548038e45b19ca1813b83b59f9fe2f10aafc5aa42bd57e6e49308812",
+      "git_blob": "8bbdf7a7ea7619dd5a591489518373f8f3c93f53"
+    },
+    {
+      "path": "tools/build_family_kits.py",
+      "bytes": 18830,
+      "sha256": "3ba9d00a9e10f13733eebc48758401125c5231a4c79ad1bef2c63c79097afd6a",
+      "git_blob": "f0b43f5390fbe004d6f0467a136d6cb7c7653401"
+    },
+    {
+      "path": "tools/city_physical_evidence.py",
+      "bytes": 22036,
+      "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+      "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+    },
+    {
+      "path": "tools/city_terrain_evidence.py",
+      "bytes": 16434,
+      "sha256": "e5f5256bc421af26ed79da6ab4151cff6d5ecff31c12457c108e9de999aedeb5",
+      "git_blob": "8bb4be3b4167bff66d6fc28abbbe78d0cc292c83"
+    },
+    {
+      "path": "tools/collect_addon_results.py",
+      "bytes": 9994,
+      "sha256": "bb0911d5da75e70110aba363a5a710c8687ca09f6394064fd44cce5d5d036745",
+      "git_blob": "972fd9644ff100e3350142e0f4f337f2018a7d46"
+    },
+    {
+      "path": "tools/compare_city_order_control.py",
+      "bytes": 17165,
+      "sha256": "cb8970b23b8a6f1bef11076a80cf1b50260e37a26d5039c6c4d99f544e57a00c",
+      "git_blob": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9"
+    },
+    {
+      "path": "tools/compare_modern_generation_order.py",
+      "bytes": 15648,
+      "sha256": "ab57908f3e91be01eda95d94708ba3adddd2677a8a5c9dad5a65c9bbdfa72080",
+      "git_blob": "cad6485e80da3e65b98440cac5dd50b0f7892f2b"
+    },
+    {
+      "path": "tools/compatibility.py",
+      "bytes": 7475,
+      "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+      "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+    },
+    {
+      "path": "tools/convert_phase6_large_rigs.py",
+      "bytes": 6184,
+      "sha256": "8fe5211bc3de534c5eadfc85116677078c332f128078e63a0118cf04fb0c2f82",
+      "git_blob": "25f2d27f9b2bf9977c1fea957801267d5144cfee"
+    },
+    {
+      "path": "tools/convert_phase6_slime.py",
+      "bytes": 5723,
+      "sha256": "8c27e6ff0d073e6923c65bfc965d6f5c5169cd05a505dd23056a1777f26faaa6",
+      "git_blob": "411877675d5b06b810d2d2c6069f862b009f254c"
+    },
+    {
+      "path": "tools/convert_phase6_voxel_weapons.py",
+      "bytes": 6279,
+      "sha256": "282de4842f180adc7f2d0538f8cfc8fcf7ceece7bf47a9db5f521faa9e0395f9",
+      "git_blob": "6741b0f345c5fc48f37e87888979d12fcb34f051"
+    },
+    {
+      "path": "tools/convert_spirit_mesh.py",
+      "bytes": 2424,
+      "sha256": "104a720a0914ca4362f304aaed72ac75e736ed74691a3f0ea80a63adee4c7ca8",
+      "git_blob": "067b446f30d2280b6156b45a50b41f2c67ede996"
+    },
+    {
+      "path": "tools/create_phase6_mine_gallery.py",
+      "bytes": 3032,
+      "sha256": "d0683dfd0d5d55312820302970f1e70f8567ff20fa460fca04da06a7fd973fe3",
+      "git_blob": "9c01c7e6d8d1878eab4b6a63960f9b74c0c92e42"
+    },
+    {
+      "path": "tools/create_phase6_ranked_galleries.py",
+      "bytes": 4201,
+      "sha256": "754034a90189fa1b10eb73f41248a4d9e9fd36a0101f0c299ded92b7218cbc99",
+      "git_blob": "bdd838fe6aea07a0d17226b272dd04af17869c75"
+    },
+    {
+      "path": "tools/family_evidence.py",
+      "bytes": 1945,
+      "sha256": "69c82e3f631ef0b79b34397067454ad4aa7443e6cf3dd4b03c24213372facd22",
+      "git_blob": "b5a2406bf9e342c7443edbbc0f838d372d08923c"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "bytes": 4742,
+      "sha256": "c13e527fcb5d3ae51b4d89ea001f7719af151e9f00562ba780193ec91f2b69d8",
+      "git_blob": "ae75ad9a7fe4df7bda57bb2d1909774a27d92f68"
+    },
+    {
+      "path": "tools/generate_city_vehicle_assets.py",
+      "bytes": 3794,
+      "sha256": "ffe59abbcb43db6fdfa98736ddc5d780b7153996ac0d6e914383765ce4b94631",
+      "git_blob": "01e016da8159e72c5fbf50afb23b189b7188f7fb"
+    },
+    {
+      "path": "tools/generate_hidden_dungeon.py",
+      "bytes": 6386,
+      "sha256": "1cdd514761ce9f77534a25fc5446c9e7ab45c52f82baf49b258b941c106ba93c",
+      "git_blob": "d5c57eb9fda48bf41e7d1c0824607ef667328bad"
+    },
+    {
+      "path": "tools/import_family_particles.py",
+      "bytes": 1767,
+      "sha256": "b004461e8883e8799a59f339e210908a88c306afdf943bb1450409c1da355eaa",
+      "git_blob": "151c0518f7a2298fda23199006857b6e794430c2"
+    },
+    {
+      "path": "tools/import_wing_art.py",
+      "bytes": 3878,
+      "sha256": "f883ade8eaf2fcb5f0ba4de25b6743dcb2ecb90aa35275061c388259fa60e78a",
+      "git_blob": "e840af920798ff839270d80308dab33e33c72551"
+    },
+    {
+      "path": "tools/package_phase6_monster_rig_pack.py",
+      "bytes": 1987,
+      "sha256": "505f48eb5bed97f6516b5bda783d29c04120b0436c3dd4602b8d7d557526af78",
+      "git_blob": "03afbee7d78642e755a4c95d80ab84fceac6cee3"
+    },
+    {
+      "path": "tools/packlib.py",
+      "bytes": 36561,
+      "sha256": "d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56",
+      "git_blob": "30975695503c6c91a8e39ff98be6fd88c225478c"
+    },
+    {
+      "path": "tools/patch_automobility.py",
+      "bytes": 2059,
+      "sha256": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b",
+      "git_blob": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44"
+    },
+    {
+      "path": "tools/phase6_gate_rank_audit.py",
+      "bytes": 9546,
+      "sha256": "c978ff13bd34e3792c2bb7516ad977f6e960d67eec57bdd99f62836a81286825",
+      "git_blob": "ac44153b1d99409c32a5661647ba5fb3347a6c47"
+    },
+    {
+      "path": "tools/prepare_currency_candidate.py",
+      "bytes": 2682,
+      "sha256": "252e6e0b77005759710c6e8f3c131ea13d3ff641eb0b164f27f735b090a79050",
+      "git_blob": "bb9a6e838eeb8824e9ac3d7c4cf384bd4ac9fcf7"
+    },
+    {
+      "path": "tools/prepare_tacz_trial.py",
+      "bytes": 5040,
+      "sha256": "7cbf3ba9795bfd31cc83b175f7f04f92dd0841a53feb7dcfb7e94e82094b2e35",
+      "git_blob": "e849aff3909e2bc82d3b919016c8b65d4f63cdfc"
+    },
+    {
+      "path": "tools/publish_power_release.py",
+      "bytes": 27153,
+      "sha256": "3549313366458836960aeec9895477e63ff4b9aec7d40fd6791ba64468e560c3",
+      "git_blob": "3ee10c9eeb9dd5f7989b2e8784badb43eb7569dd"
+    },
+    {
+      "path": "tools/road_topology_evidence.py",
+      "bytes": 16692,
+      "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+      "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2"
+    },
+    {
+      "path": "tools/stage_phase6_monsters.py",
+      "bytes": 6878,
+      "sha256": "074b7e8eab674dac13e67c2dca128e5316a1069016d493af3163adb14071bd0c",
+      "git_blob": "e19276aac857f0127f54c7b4fe08eb1a309cfa64"
+    },
+    {
+      "path": "tools/summarize_city_generation_failures.py",
+      "bytes": 28832,
+      "sha256": "2209e4b8a197713fa6b810bc08061b3c2a6d756d1675c3755cb3c7f00f6a4773",
+      "git_blob": "6a671584a7d7d049b6175d0917a21dd9c92f8f9b"
+    },
+    {
+      "path": "tools/update_modern_asset_manifest.py",
+      "bytes": 6041,
+      "sha256": "f57e85073921cd0f76777754775f8b222a42c419275e62dbf3477af7ed808045",
+      "git_blob": "b129f33cdb3d15ba41e12b9267a81240b0e3ccdb"
+    },
+    {
+      "path": "tools/verify_air_timetable.py",
+      "bytes": 14016,
+      "sha256": "042d47dae12231246bce20a9658957a17119ff541908d50855121dcd989399a8",
+      "git_blob": "08a610987d70d119704aef316294fb01290e376d"
+    },
+    {
+      "path": "tools/verify_asset_library.py",
+      "bytes": 18459,
+      "sha256": "a58f4ea6a3dc9b9c4c7d06cb76bf26a869aa1a718cbbfe53f3d40705431b9c2d",
+      "git_blob": "2316d16c0c186587cf306ec23857238035972c52"
+    },
+    {
+      "path": "tools/verify_city_smoke.py",
+      "bytes": 34130,
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    {
+      "path": "tools/verify_city_terrain_audit.py",
+      "bytes": 38694,
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 117461,
+      "sha256": "21b7bf3f7b1e9032a45539271c857fbee394dc120d7055e92956fe90586942b1",
+      "git_blob": "b9a0af1b8f1b93b10f5c6338732304727d1a23c3"
+    },
+    {
+      "path": "tools/verify_forge_visual.py",
+      "bytes": 1924,
+      "sha256": "b357ca9f2ca625e1e7d365f7cb619949d21ef2f257bd710e27a5dce8558b4f5c",
+      "git_blob": "0e9f9ff407e103100793a20b27e2e221cf3c9e26"
+    },
+    {
+      "path": "tools/verify_interface_journeys.py",
+      "bytes": 14631,
+      "sha256": "f259f42cd1e124f681684c4db5b0c28939779d1c93cd93e159c587670b05917d",
+      "git_blob": "3ea7655f6e79bea06bc51ce64d92a1b1768019ed"
+    },
+    {
+      "path": "tools/verify_modern_costs.py",
+      "bytes": 11744,
+      "sha256": "20dc6fabc49234ae498f4f9370c1fc0ae5cc076c59a5e93058bc6f3a38f325c4",
+      "git_blob": "6b253f5566f5430c1e420af0ce7f981704d30422"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "bytes": 31960,
+      "sha256": "47db2f66b13e3a0ddb47ef52468d67c0cc98396ec710fce509d18219e71bffcd",
+      "git_blob": "b7cd284517cc4c9c165c5be33a207dbacb2d1dd0"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "bytes": 21523,
+      "sha256": "7baae24332980c379b99dbc35088f6998db21a46d4f63161762073d849e3bb0f",
+      "git_blob": "f060967dec51ec6f78fd61dc286f03f74d9789ee"
+    },
+    {
+      "path": "tools/verify_native_clock_pause.py",
+      "bytes": 3981,
+      "sha256": "f34347e5be85ad63c17afaff34b8f996691f468ebb104378c29c4ddb0d8989e4",
+      "git_blob": "015540e7dde8d8e379bcd6eb1d9e65cbfa6e4696"
+    },
+    {
+      "path": "tools/verify_native_gui_text.py",
+      "bytes": 10828,
+      "sha256": "354e55467d58639e1769a34d63af614920428e88dfe5885bd58dbeb12d63298f",
+      "git_blob": "3e85d86a8438e99fbe24b75762243267533d0aa6"
+    },
+    {
+      "path": "tools/verify_native_timetable.py",
+      "bytes": 14618,
+      "sha256": "82e29cf021cab8ad285f0e3895300e433ffe4cd1f6cb133f8b1b8a12d7bc3ff0",
+      "git_blob": "02bb9aacabbd13376e29f3aa3418ff8a1f14c20e"
+    },
+    {
+      "path": "tools/verify_phase2_appearance.py",
+      "bytes": 24713,
+      "sha256": "48f945dba7f147436b3308e0777cf50b2732597607fd2ca07fbc51678e9ab4b6",
+      "git_blob": "bd9a4604e7ea048670cc2bdadf5f2ee41733da45"
+    },
+    {
+      "path": "tools/verify_phase2_controls.py",
+      "bytes": 13574,
+      "sha256": "933e5d351afe68d198ce15942ea914f5bbb89b4dd136704f1c25a69611622931",
+      "git_blob": "16989c92a47464b8a6b01f94e5165014bfe17f46"
+    },
+    {
+      "path": "tools/verify_phase2_render_budget.py",
+      "bytes": 7176,
+      "sha256": "0ca7a33316bdebc5699073624cdf97350acef4ac2f5b80f9f6160c0d24b0d55e",
+      "git_blob": "b94e01141befd499fc5af465eb5d3e657381cdaf"
+    },
+    {
+      "path": "tools/verify_phase6_workshop_preflight.py",
+      "bytes": 5434,
+      "sha256": "12eaf5df5ebf478548231d869ffcfeda62b4c3c74a52dd41453619130b58fd1c",
+      "git_blob": "35952a36f5b750892937689f99dad73eebec8956"
+    },
+    {
+      "path": "tools/verify_tournament_enrollment.py",
+      "bytes": 9656,
+      "sha256": "c0c27c35481537635bceb5765ea47998db9d8cab0acb7d8332fefcbd7f56f649",
+      "git_blob": "79c78915fdde6a7dd5eddc5b66deb1ccf3fdd631"
+    },
+    {
+      "path": "tools/write_family_status.py",
+      "bytes": 6077,
+      "sha256": "5d8858208ef60de4d0b7026f8ea787ee3468feecf69bf1133495a224cb7783ee",
+      "git_blob": "a370f63d08389c9517fce2db3a06816fe5f51810"
+    },
+    {
+      "path": "asset-library/modern-infrastructure.json",
+      "bytes": 51737,
+      "sha256": "72c1caaefd9161949a1db4e529421ffd494cdf56f35b23174871af00cb85bd6b",
+      "git_blob": "75c643b7df40b615f3bde767f6e37416012a708c"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 10559,
+      "sha256": "cfef23a8b58a1b13e96d1fef9b0b9004365cddf09d4af83433bd04123d3c677e",
+      "git_blob": "3b84458f97919450f000f407071c96fade3e3ffc"
+    },
+    {
+      "path": "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+      "bytes": 174941,
+      "sha256": "76c6dc50787164150e76af466498e326bbf50aadfacddc12a7caa27095ac5642",
+      "git_blob": "319f2679d401ccdc396b2001c5a0c2c8889d03da"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-03T22:12:58.531556+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47213556049,
+  "job_id": 144636977984,
+  "source_commit": "bfb596a61587cf5904994a0085a88179c16c3714",
+  "source_tree": "70e973b8e4cfc218642e73ac4d9ee138bf23e496",
+  "frozen_local_source": "30bf16fcf1599be6c2e3c13654ebe5a456f7482a",
+  "source_inputs_verified": 19,
+  "production_sources_unchanged_from_required_baseline": true,
+  "artifact": {
+    "id": 15777951606,
+    "bytes": 44649,
+    "sha256": "54ef3893cfd1c57b7ef35bf0d6aaa12757ef8639bb6e413ead2b603545284f1e",
+    "crc_valid": true,
+    "members_verified": 17
+  },
+  "original_logs_verified": [
+    {
+      "archive": "native-stdout.log.gz",
+      "bytes": 89019,
+      "sha256": "c41acbaa52b8d095fea37eb8d54e78bccf2609023dae73097a1c6fe9b4a97447"
+    },
+    {
+      "archive": "native-latest.log.gz",
+      "bytes": 75579,
+      "sha256": "6980010d74ea8063163e15a26f63c235c24e1440b314ae3c9836122aa7dff608"
+    },
+    {
+      "archive": "dependencies-stdout.log.gz",
+      "bytes": 1581,
+      "sha256": "5f382b41da54fb7ba34c0a7618a8e7f7b1e58e4952b8115359f19c92b9d68ff7"
+    }
+  ],
+  "complete_job_log": {
+    "schema": 1,
+    "recorded_utc": "2026-12-03T22:09:43.729866+00:00",
+    "run_id": 47213556049,
+    "job_id": 144636977984,
+    "source": "Exact decoded UTF-8 content returned by GitHub fetch_workflow_job_logs; no line filtering or normalization.",
+    "original_decoded_bytes": 167669,
+    "original_decoded_sha256": "2a3374b0dc23003b617cb455f21b724f58beb3e62093f49af752297ae655e51e",
+    "gzip_bytes": 32343,
+    "gzip_sha256": "914a334f005577d47004b44df1ba8ddb240a04eb8f3f1ba4225be53d25437271",
+    "gzip_mtime": 0,
+    "complete_log": true,
+    "source_commit": "bfb596a61587cf5904994a0085a88179c16c3714"
+  },
+  "xml": {
+    "bytes": 809,
+    "sha256": "028a23a839355267bb2ca36e8ca6eb8628794fa38d5ff742c99e910c80a69b66",
+    "cases": 2,
+    "passed": 1,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "duplicate_identities": 0,
+    "identity_sha256": "bdc1f702fa3229edd83c661d66dba8c9dd177be18ac76d83a1e2432bdb8a2011",
+    "identities_and_issues": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "generatedprovisionednativeflightsreachcharterstockinbothdirections",
+        "issues": [
+          {
+            "kind": "failure",
+            "attributes": {
+              "message": "(13717748, -60, -4705286) Both generated PROVISIONED flights must reach actual charter stock inspection: [Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=], Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]]"
+            },
+            "text": null
+          }
+        ]
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "savedexclusiveflightrejectsforeignpaidpassengersandwrongaircraft",
+        "issues": []
+      }
+    ]
+  },
+  "runtime": {
+    "actual_mods": [
+      {
+        "id": "automobility",
+        "version": "0.5.0.b",
+        "display": "Automobility"
+      },
+      {
+        "id": "curios",
+        "version": "9.5.1+1.21.1",
+        "display": "Curios API"
+      },
+      {
+        "id": "epicfight",
+        "version": "21.17.3.1",
+        "display": "Epic Fight"
+      },
+      {
+        "id": "epicparcool",
+        "version": "21.0.0",
+        "display": "Epic Parcool"
+      },
+      {
+        "id": "geckolib",
+        "version": "4.9.5",
+        "display": "GeckoLib 4"
+      },
+      {
+        "id": "huntersgates",
+        "version": "0.6.0-alpha.1",
+        "display": "Hunters and Gates"
+      },
+      {
+        "id": "huntersgates_test",
+        "version": "0.6.0-alpha.1",
+        "display": "Hunters and Gates Game Tests"
+      },
+      {
+        "id": "lostcities",
+        "version": "1.21-8.4.8",
+        "display": "LostCities"
+      },
+      {
+        "id": "minecraft",
+        "version": "1.21.1",
+        "display": "Minecraft"
+      },
+      {
+        "id": "mtr",
+        "version": "4.1.0-beta.2",
+        "display": "Minecraft Transit Railway"
+      },
+      {
+        "id": "neoforge",
+        "version": "21.1.259",
+        "display": "NeoForge"
+      },
+      {
+        "id": "parcool",
+        "version": "3.4.3.3",
+        "display": "ParCool!"
+      },
+      {
+        "id": "playeranimator",
+        "version": "2.0.4+1.21.1",
+        "display": "Player Animator"
+      },
+      {
+        "id": "simpleplanes",
+        "version": "5.3.9",
+        "display": "Simple Planes"
+      },
+      {
+        "id": "sls",
+        "version": "1.2.0",
+        "display": "Solo Leveling System [ADDON]"
+      },
+      {
+        "id": "hunter_society",
+        "version": "0.17.0.14",
+        "display": "Solo Leveling: Hunter Society"
+      },
+      {
+        "id": "slrdungeons",
+        "version": "0.34.1-beta",
+        "display": "SoloCraft: Dungeon Expansion"
+      },
+      {
+        "id": "slrforge",
+        "version": "1.0.0",
+        "display": "SoloCraft: Forgeworks"
+      },
+      {
+        "id": "sololeveling",
+        "version": "1.3.3",
+        "display": "SoloCraft: Reawakening"
+      },
+      {
+        "id": "wom",
+        "version": "2.0.178",
+        "display": "Weapons of miracle"
+      }
+    ],
+    "actual_mods_equal_required_modern_profile": true,
+    "classpath_entries": 114,
+    "exact_full_pack_city_transport_command": true,
+    "official_vm_program_argfiles_verified": true,
+    "timber_property_enabled": false,
+    "resource_overrides_present": false,
+    "per_test_timeouts": [
+      2000,
+      100
+    ]
+  },
+  "outcome": {
+    "hosted_job": "failure",
+    "native_process_exit": 1,
+    "hosted_evidence_integrity_errors": [],
+    "all_diagnostic_cases_passed": false,
+    "intended_final_catalog_assertion_reached": true,
+    "original_exclusive_flight_control": "passed"
+  },
+  "observations": {
+    "offer_calls": 16,
+    "negative_control_calls": 14,
+    "generated_direction_calls": 2,
+    "all_recorded_snapshots_unchanged": true,
+    "world_tick": 58,
+    "native_millis": 1796335650065,
+    "generated_direction_results": [
+      {
+        "native_log_line": 400,
+        "control": "generated_mtr/native_charter_catalog_regression/0",
+        "origin": "f/0/1/airport/91",
+        "destination": "f/1/0/airport/92",
+        "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+        "native_millis": 1796335650065,
+        "world_tick": 58,
+        "unchanged": true
+      },
+      {
+        "native_log_line": 401,
+        "control": "generated_mtr/native_charter_catalog_regression/1",
+        "origin": "f/1/0/airport/92",
+        "destination": "f/0/1/airport/91",
+        "offer": "Offer[available=false, message=A charter requires a direct operating public flight to this airport., fare=0, aircraft=0, route=]",
+        "native_millis": 1796335650065,
+        "world_tick": 58,
+        "unchanged": true
+      }
+    ]
+  },
+  "interpretation": "The frozen test reaches its final catalog assertion after the actual nativeReady wait and all production-route, endpoint and native fleet prerequisites. Both generated PROVISIONED directions still return catalog denial. No earlier setup, registration-timeout or purity assertion is the recorded failure.",
+  "limits": [
+    "Diagnostic-only 2-of-773 selection; not full Phase7 acceptance.",
+    "The original required CI failures remain failures.",
+    "This proves catalog/stock-stage admission failure, not paid charter boarding, flight or reopen.",
+    "Post-success assertRetired checks are not reached on this failing sequence. Cleanup listeners execute by source contract; no cleanup exception is recorded, but post-cleanup state is not independently logged.",
+    "The source mismatch is reproduced under the unchanged production baseline; no per-poll historical branch trace is manufactured for the required full journey."
+  ],
+  "full_phase7_acceptance": false,
+  "source_mutation": false,
+  "native_test_rerun": false,
+  "verification_script_sha256": "cd899c1e2cf43ebf4ba484a1cbbd746bf65597d23b13ef23811bdd878dddc5ca"
+}

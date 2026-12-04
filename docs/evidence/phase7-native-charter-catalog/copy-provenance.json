@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "scope": "Selected exact originals, complete original ZIPs and independent receipts; no original payload rewriting.",
+  "records": [
+    {
+      "path": "before/artifact.json",
+      "bytes": 831,
+      "sha256": "b7decfa63b5ceeb8acc65b7e916f4816c0209849abc15d4ca9b9b2cc3ca30a40",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/artifact.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/download-receipt.json",
+      "bytes": 573,
+      "sha256": "7295dbab91cdd50af12f84c8fd53d16804ed0ab68ed7a49adaf4098f1cfcb8b9",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/download-receipt.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/original-members.json",
+      "bytes": 3389,
+      "sha256": "b6f258ea356a639c2c8fcee44c79c0f5520b34b20f76d69cc28c0c18fb0ce55c",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/original-members.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/job-original.log.gz",
+      "bytes": 32343,
+      "sha256": "914a334f005577d47004b44df1ba8ddb240a04eb8f3f1ba4225be53d25437271",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/job-original.log.gz",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/job-log-receipt.json",
+      "bytes": 593,
+      "sha256": "f12635276d662050b65aa288a8964404825c841817601a8a7bbf9a353e31f819",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/job-log-receipt.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/jobs-final.json",
+      "bytes": 2651,
+      "sha256": "4426f9af1905377ed7a48e42a756b445eeaff85186a414285eccf53717ee57ca",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/jobs-final.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/run-final.json",
+      "bytes": 12965,
+      "sha256": "3cba3e92e9d9d269dbc942c2e681aced4e6dca52c76d74296d47b9f5d1f5c95b",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/run-final.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/remote-commit-original.json",
+      "bytes": 1219,
+      "sha256": "d7069b081828cd51db888f63b085ecaf8e146da1a52c68fd9a9a1cac9c6a4db3",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/remote-commit-original.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/frozen-source-inputs.json",
+      "bytes": 5932,
+      "sha256": "0d741f87bea221fdba0578679c286fd92fb3874b124487abdc7bcb6a8d6cd8b1",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/frozen-source-inputs.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/expected-runtime-profile.json",
+      "bytes": 2573,
+      "sha256": "c80dd5674223bbf19dfa962597dc54b18e156175002dff00cbe0b58c934537b3",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/expected-runtime-profile.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/verification-receipt.json",
+      "bytes": 8254,
+      "sha256": "b5f691aeeeac7f2ae535a756eaf33051d0db7f876e5641592fc880a9ead29497",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/verification-receipt.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/offer-witnesses.json",
+      "bytes": 6634,
+      "sha256": "327d085e9b45f8b0b643f82114b19ab9c02e6cdb391b50a6ffa55ea2f3883c15",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/offer-witnesses.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/verify-originals.py",
+      "bytes": 13438,
+      "sha256": "cd899c1e2cf43ebf4ba484a1cbbd746bf65597d23b13ef23811bdd878dddc5ca",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/verify-originals.py",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/artifact-15777951606.zip",
+      "bytes": 44649,
+      "sha256": "54ef3893cfd1c57b7ef35bf0d6aaa12757ef8639bb6e413ead2b603545284f1e",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/artifact-15777951606.zip",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/native.xml",
+      "bytes": 809,
+      "sha256": "028a23a839355267bb2ca36e8ca6eb8628794fa38d5ff742c99e910c80a69b66",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/original/native.xml",
+      "original_artifact_member": "native.xml",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/native-exit.json",
+      "bytes": 279,
+      "sha256": "560eff65bcd6a07925291c0d837c8c2989eff2146e885c7c59c8f2c7797a7ba0",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/original/native-exit.json",
+      "original_artifact_member": "native-exit.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/selection.json",
+      "bytes": 1757,
+      "sha256": "bcb25fd490ab6cf80d78e1ae441dfd927360df1b72bf91284c391ad23b866262",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/original/selection.json",
+      "original_artifact_member": "selection.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/source.json",
+      "bytes": 4266,
+      "sha256": "19912ee7a6fc139277b266bfc91719eee29416ef8a369f02b199623b38d0923b",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/original/source.json",
+      "original_artifact_member": "source.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/result.json",
+      "bytes": 5256,
+      "sha256": "a16164c86fb36f873dc5912086ac7b52a3a3040b0727f9ac77200977dd921f53",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/original/result.json",
+      "original_artifact_member": "result.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/originals.json",
+      "bytes": 2428,
+      "sha256": "3550cf0dec5f58d40ba668315943506d69ccc2033c0bbaa4c876bb9f8226f06d",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/original/originals.json",
+      "original_artifact_member": "originals.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/artifact.json",
+      "bytes": 831,
+      "sha256": "d8443b9b53dad04a3432471b44b0d121b4251b5753ce8ab4991f35015253c2f9",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/artifact.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/download-receipt.json",
+      "bytes": 573,
+      "sha256": "59165fa197105903009d76127f6931a31f4fd7d3094fea91b922953194f42d7a",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/download-receipt.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/original-members.json",
+      "bytes": 3389,
+      "sha256": "40993ccea14edcede5e74cbfad11dd27b4c9a8e1e6905284e120c19ec0044464",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/original-members.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/job-original.log.gz",
+      "bytes": 31214,
+      "sha256": "a8511cf33e792f3254b2aba239a51c917dbba95c982b431a15d9221ccbd9af0b",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/job-original.log.gz",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/job-log-receipt.json",
+      "bytes": 593,
+      "sha256": "871b6f38464a9db514c3b71cd8ef60916f0dfc0079601b3e5729671d9f62face",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/job-log-receipt.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/jobs-final.json",
+      "bytes": 2651,
+      "sha256": "517c17bbc920b6d60d154d4123315c81c290875b2991deb2babe42c4e90e1f12",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/jobs-final.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/run-final.json",
+      "bytes": 12979,
+      "sha256": "8774dd0ffcdf345c27dd6133d1856e6c8b33f6546ae9f10ccc192e81aaae8c98",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/run-final.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/remote-commit-original.json",
+      "bytes": 1226,
+      "sha256": "556e9fd2968ce400b911ab8666552b0dc10d67897f7317c7be35f7d601044fbb",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/remote-commit-original.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/frozen-source-inputs.json",
+      "bytes": 6055,
+      "sha256": "553ad5666d3054c7942b1c09814b8385d8ab71c9b08754cc1a516fc47ad2c4c3",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/frozen-source-inputs.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/expected-runtime-profile.json",
+      "bytes": 2573,
+      "sha256": "c80dd5674223bbf19dfa962597dc54b18e156175002dff00cbe0b58c934537b3",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/expected-runtime-profile.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/verification-receipt.json",
+      "bytes": 8073,
+      "sha256": "2f704f107fe966c3f6fba958b71626c89219fa4886a13164c351caafc3ebf665",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/verification-receipt.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/offer-witnesses.json",
+      "bytes": 6674,
+      "sha256": "3c0e1270cf03e8ceea27cbcc5008b49de7f042e25f8f9e1dc6a16951a9674071",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/offer-witnesses.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/verify-originals.py",
+      "bytes": 14643,
+      "sha256": "450edadace2aa5fe08d83d831406a13ce227f7fb90ad3e3a75517562eba8fb8e",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/verify-originals.py",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/artifact-15780170274.zip",
+      "bytes": 42682,
+      "sha256": "e043e404cac03551a1d454839d51437c3add6301448edfc0db2c323f6387489b",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/artifact-15780170274.zip",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/native.xml",
+      "bytes": 413,
+      "sha256": "3c9fcded4957866615c87469acf2d259e3c19c4ec77caf3aef898de2797b2de8",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/original/native.xml",
+      "original_artifact_member": "native.xml",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/native-exit.json",
+      "bytes": 279,
+      "sha256": "03fa18fe9072d74226cf709a702a0a074f835bf05fb57c35a2c8a800693e6828",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/original/native-exit.json",
+      "original_artifact_member": "native-exit.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/selection.json",
+      "bytes": 1757,
+      "sha256": "bcb25fd490ab6cf80d78e1ae441dfd927360df1b72bf91284c391ad23b866262",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/original/selection.json",
+      "original_artifact_member": "selection.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/source.json",
+      "bytes": 4266,
+      "sha256": "a5bfc70396863d8feca0b77b3ca32110c09d97d4e8889d823e5dff1fbbb8c825",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/original/source.json",
+      "original_artifact_member": "source.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/result.json",
+      "bytes": 4055,
+      "sha256": "474ad3eb66ecb82ab132288299ce37e75593ae3678d5845a985a6421f512538b",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/original/result.json",
+      "original_artifact_member": "result.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/originals.json",
+      "bytes": 2428,
+      "sha256": "bc2f5c730dc5bdf7b4f5f2cf882797ab0b6bcaf5125d261b13464e36f92111bf",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/original/originals.json",
+      "original_artifact_member": "originals.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/before-after-compare-original.json",
+      "bytes": 14490,
+      "sha256": "cfb3fd081f466170bc939515b44c7c6f35324293394a6db62ca134d2063ef04c",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/before-after-compare-original.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/derived-editorial-correction.json",
+      "bytes": 1023,
+      "sha256": "d9170384d96b081df9a052098db5983f7ead1a53929f5f50f356db52c75e3201",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/derived-editorial-correction.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/independent-semantic-review.json",
+      "bytes": 13934,
+      "sha256": "d905d90eaa269dadebc766e70d42b505a401796df9eaf3e2dd5d97bbf312cade",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/independent-semantic-review.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/independent-semantic-witnesses.json.gz",
+      "bytes": 1175,
+      "sha256": "8c0e16062f10a3ba1b0400cf35b6487839dd4fff7168fa04605fcf5b7d171798",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/independent-semantic-witnesses.json.gz",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "before/original-attempt-checksums.json",
+      "bytes": 6441,
+      "sha256": "a7960e0b0efceda0359de1c88efa66b6c022194f1216338e06a3876fb08a4714",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-before-1/checksums.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/independent-semantic-review.json",
+      "bytes": 15444,
+      "sha256": "a0c7369eeb35e8762c5f45ae75ff58f6e38e26a5c5842b7482de685357461164",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/independent-semantic-review.json",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/independent-semantic-witnesses.json.gz",
+      "bytes": 1219,
+      "sha256": "ad30088f5e6415dcaeb94fd5511c4479b4301b11883798250f1750bb00360f8c",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/independent-semantic-witnesses.json.gz",
+      "copy": "byte_identical"
+    },
+    {
+      "path": "after/original-attempt-checksums.json",
+      "bytes": 6291,
+      "sha256": "cf9198e0d41762642b2d8ed73372a1beee2b5b840432e36edb0357996186d2c7",
+      "original_source": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native-charter-catalog/hosted-after-1/checksums.json",
+      "copy": "byte_identical"
+    }
+  ]
+}

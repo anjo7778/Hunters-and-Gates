@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "scope": "Read-only interpretation of one hosted observer run. This is not canonical acceptance and does not establish the reason a native dependency future remained pending.",
+  "source": {
+    "run_id": 47119723152,
+    "job_id": 144300191270,
+    "source_merge": "b0ada4506523ddc34c010594822a7609f20cd4ff",
+    "job_log_sha256": "bc01fa0371a969f0ba941591510a031e50c544dcf82d9ef02f3229017f0aeec1"
+  },
+  "rows": 92,
+  "long_stationary_signal_interval": {
+    "first_row_index": 12,
+    "last_row_index": 45,
+    "first_world_tick": 5044,
+    "last_world_tick": 8363,
+    "world_tick_delta": 3319,
+    "first_native_body_tick": 581,
+    "last_native_body_tick": 3900,
+    "native_body_tick_delta": 3319,
+    "first_embedded_utc": "2026-12-03T14:08:13.936706846Z",
+    "last_embedded_utc": "2026-12-03T14:10:59.890039624Z",
+    "elapsed_nanoseconds": 165953332778,
+    "same_position_throughout": true,
+    "all_exact_original_body_verified": true,
+    "classification": "Native body continues to tick at a stop commanded by the physical traffic signal; this is not a body-tick freeze.",
+    "physical_red_during_logical_green_rows": [
+      16,
+      17,
+      22,
+      23,
+      28,
+      29,
+      34,
+      35,
+      40,
+      41
+    ],
+    "physical_red_during_logical_green_count": 10,
+    "signal_head_chunk": [
+      -43,
+      -19
+    ],
+    "head_generation_full_and_full_and_block_futures_all_success": true,
+    "head_entity_future_first_observed_success_row": 45,
+    "head_block_range_predicate_directly_observed": false,
+    "head_entity_dependency_footprint_coverage": "16 of the head-centered 25 FULL slots lie inside the recorded body-centered radius-two square; 9 are outside the observer footprint.",
+    "first_observed_motion_after_stop_row": 46
+  },
+  "native_body_tick_freeze": {
+    "first_row_index": 47,
+    "last_row_index": 50,
+    "first_world_tick": 8565,
+    "last_world_tick": 8870,
+    "world_tick_delta": 305,
+    "first_native_body_tick": 4092,
+    "last_native_body_tick": 4092,
+    "native_body_tick_delta": 0,
+    "first_embedded_utc": "2026-12-03T14:11:09.983920Z",
+    "last_embedded_utc": "2026-12-03T14:11:25.240365545Z",
+    "elapsed_nanoseconds": 15256445545,
+    "same_position_throughout": true,
+    "all_exact_original_body_verified": true,
+    "classification": "Exact native body has no tick-list membership and no native entity readiness while world time and fresh commands continue.",
+    "body_tick_list_membership_all_false": true,
+    "body_position_entity_ticking_all_false": true,
+    "cached_section_visibility_all_tracked": true,
+    "center_states": [
+      {
+        "row_index": 47,
+        "chunk": [
+          -40,
+          -18
+        ],
+        "body_chunk": true,
+        "holder_present": true,
+        "holder_identity_hash": 352794559,
+        "ticket_level": 32,
+        "old_ticket_level": 32,
+        "queue_level": 32,
+        "ticket_requested_full_status": "BLOCK_TICKING",
+        "full_future": "success",
+        "block_ticking_future": "success",
+        "entity_ticking_future": "unloaded_or_error",
+        "generation_full": "success"
+      },
+      {
+        "row_index": 48,
+        "chunk": [
+          -40,
+          -18
+        ],
+        "body_chunk": true,
+        "holder_present": true,
+        "holder_identity_hash": 352794559,
+        "ticket_level": 32,
+        "old_ticket_level": 32,
+        "queue_level": 32,
+        "ticket_requested_full_status": "BLOCK_TICKING",
+        "full_future": "success",
+        "block_ticking_future": "success",
+        "entity_ticking_future": "unloaded_or_error",
+        "generation_full": "success"
+      },
+      {
+        "row_index": 49,
+        "chunk": [
+          -40,
+          -18
+        ],
+        "body_chunk": true,
+        "holder_present": true,
+        "holder_identity_hash": 352794559,
+        "ticket_level": 32,
+        "old_ticket_level": 32,
+        "queue_level": 32,
+        "ticket_requested_full_status": "BLOCK_TICKING",
+        "full_future": "success",
+        "block_ticking_future": "success",
+        "entity_ticking_future": "unloaded_or_error",
+        "generation_full": "success"
+      },
+      {
+        "row_index": 50,
+        "chunk": [
+          -40,
+          -18
+        ],
+        "body_chunk": true,
+        "holder_present": true,
+        "holder_identity_hash": 352794559,
+        "ticket_level": 31,
+        "old_ticket_level": 31,
+        "queue_level": 31,
+        "ticket_requested_full_status": "ENTITY_TICKING",
+        "full_future": "success",
+        "block_ticking_future": "success",
+        "entity_ticking_future": "pending",
+        "generation_full": "success"
+      }
+    ],
+    "first_observed_motion_and_tick_advancement_row": 51
+  },
+  "limits": [
+    "The old long bus tickCount 220 plateau was not reproduced as a multi-sample freeze in this run.",
+    "Pending native future producers outside the observed footprint remain unresolved.",
+    "The separate native three-state regression establishes the predicate correction; the hosted observer alone does not directly report the head block-range predicate."
+  ]
+}

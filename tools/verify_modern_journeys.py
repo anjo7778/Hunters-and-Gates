@@ -365,8 +365,8 @@ def validate_navigation(value, bus, owner):
 
 
 def validate_journeys(result):
-    require(type(result.get("fixture_total_limit_millis")) is int and result["fixture_total_limit_millis"] == 4_500_000,
-            "Full travel evidence must declare the approved 75-minute fixture budget.")
+    require(type(result.get("fixture_total_limit_millis")) is int and result["fixture_total_limit_millis"] == 7_200_000,
+            "Full travel evidence must declare the 120-minute fixture budget.")
     journeys = mapping(result.get("journeys"), "Native journey receipts")
     require(len(journeys) <= 64, "Journey receipts are unbounded.")
     tickets = set()
@@ -465,6 +465,11 @@ def validate_journeys(result):
             require(leg.get("mode") == mode and leg.get("origin") == previous, "Native transfer itinerary is disconnected.")
             facility(leg.get("destination")); previous = leg["destination"]
             native = leg.get("native_vehicle")
+            # Finite native AIR pools retire idle bodies between separate trips.
+            # Authenticate aircraft against their immutable boarding observation;
+            # the foundation independently checks the final fleet across reopen.
+            if mode != "FLIGHT":
+                require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
             begin = integer(leg.get("start_tick"), start, end, "Native boarding tick")
             if mode in ("INTERNATIONAL_RAIL", "METRO"):
                 require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")

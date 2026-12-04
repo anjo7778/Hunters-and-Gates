@@ -39,7 +39,11 @@
     "TournamentSkillRegistryMixin",
     "CityFireObservationMixin",
     "TournamentProjectileOwnerAccess",
-    "NativeActionCastMixin"
+    "NativeActionCastMixin",
+    "NativePendingDungeonBindingMixin",
+    "NativeDungeonBiomeBindingMixin",
+    "NativeLandmarkReadinessMixin",
+    "TimberOriginalMutationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,0 +1,121 @@
+[
+  {
+    "path": "command.json",
+    "bytes": 695,
+    "compressed_bytes": 422,
+    "crc32": "0d8fd748",
+    "sha256": "ab09e504f68b29ce056d4f2efaa0351e08d2931133546f562db20acdfd63cb78"
+  },
+  {
+    "path": "dependencies-stdout.log.gz",
+    "bytes": 889,
+    "compressed_bytes": 894,
+    "crc32": "4377cdfa",
+    "sha256": "27271bf28e4c96da8b4fe4eab743f628381ee2e764ef56c0110d6b3731726549"
+  },
+  {
+    "path": "diagnostic-init.gradle",
+    "bytes": 1062,
+    "compressed_bytes": 491,
+    "crc32": "f422558a",
+    "sha256": "83b02e496eb704dece2df3b53535c499957be8468ccaedaa5ed910c9da170c87"
+  },
+  {
+    "path": "gameTestServerLegacyClasspath.txt",
+    "bytes": 10155,
+    "compressed_bytes": 3014,
+    "crc32": "9b7d171d",
+    "sha256": "d35c3d84b4596c0be886d69a668769050f6c469c39ec8388af430107e1bde881"
+  },
+  {
+    "path": "gameTestServerLog4j2.xml",
+    "bytes": 5960,
+    "compressed_bytes": 1425,
+    "crc32": "27226d30",
+    "sha256": "c030dc5b9a8973363bc89d49ba493f5f48b770a21bfc67a53d6ec5c98a2bc1a6"
+  },
+  {
+    "path": "gameTestServerRunProgramArgs.txt",
+    "bytes": 288,
+    "compressed_bytes": 186,
+    "crc32": "db332f75",
+    "sha256": "3136b281bde3c971bf498b7a3df6b2a202875a799d428b5a82547b5a180dc985"
+  },
+  {
+    "path": "gameTestServerRunVmArgs.txt",
+    "bytes": 2145,
+    "compressed_bytes": 878,
+    "crc32": "afb2dae5",
+    "sha256": "cdb6f8998d9b895ac49e4d8c51b0d9c9e84ab0d50a6873ba3e80cee4b7496905"
+  },
+  {
+    "path": "native-exit.json",
+    "bytes": 278,
+    "compressed_bytes": 188,
+    "crc32": "a11c1009",
+    "sha256": "a96f75484259ec3702b11deac5d65038cfd6ab5d95a5427c8aaaac4c63df50be"
+  },
+  {
+    "path": "native-identities.json",
+    "bytes": 492,
+    "compressed_bytes": 296,
+    "crc32": "8bb78121",
+    "sha256": "9a8d9f9211d93f3d0291171e65b3a4e8fd49cc0f82fc684f7d339d5a6ceb9558"
+  },
+  {
+    "path": "native-java-launch.json",
+    "bytes": 18621,
+    "compressed_bytes": 4754,
+    "crc32": "051e302b",
+    "sha256": "94afd9536fb44cd4aec6fce6050462cb86c6437feefaaf643a08fd9d73822d42"
+  },
+  {
+    "path": "native-latest.log.gz",
+    "bytes": 13589,
+    "compressed_bytes": 13594,
+    "crc32": "d1197076",
+    "sha256": "77b1263c6b29e690576b3d9d6d675a506617f41e2e7e66466f0f641b76f81b12"
+  },
+  {
+    "path": "native-stdout.log.gz",
+    "bytes": 15769,
+    "compressed_bytes": 15772,
+    "crc32": "b2909271",
+    "sha256": "aa9de4d8bab095aa9defb5cf7f99c5f528215449ca22c58e56ff0a5df4143b07"
+  },
+  {
+    "path": "native.xml",
+    "bytes": 709,
+    "compressed_bytes": 405,
+    "crc32": "cdbb553e",
+    "sha256": "3dee62adb376444ac4196a2c58b6f0a8fef7dd9b1b29b73a712ce059d0265a41"
+  },
+  {
+    "path": "originals.json",
+    "bytes": 2434,
+    "compressed_bytes": 895,
+    "crc32": "3b9dfdb1",
+    "sha256": "ba467c2a98500a3164b9d5507c6119bb0fdff807c9d5b8e1fb95f47ff9c1d055"
+  },
+  {
+    "path": "result.json",
+    "bytes": 5060,
+    "compressed_bytes": 1478,
+    "crc32": "a8a6df0f",
+    "sha256": "5029cb88fd91a0f3805fe28bd956d2ecbdeca34842d50d7ac52a92dd54207882"
+  },
+  {
+    "path": "selection.json",
+    "bytes": 1651,
+    "compressed_bytes": 721,
+    "crc32": "23fc0fdc",
+    "sha256": "9d44241508f97583e410117f84891ae02e8bcb935d60e15863e0f72f46e3bec6"
+  },
+  {
+    "path": "source.json",
+    "bytes": 3609,
+    "compressed_bytes": 1346,
+    "crc32": "d8f05441",
+    "sha256": "a4e1bab80f47d984d600c802d62c207953ade957988f357493810f32f86270ac"
+  }
+]

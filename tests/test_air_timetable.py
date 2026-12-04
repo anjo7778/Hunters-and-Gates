@@ -69,7 +69,7 @@ class NativeAirTimetableContractTest(unittest.TestCase):
         wait["progress"][-1]["native_fleet"].insert(0,{k:deepcopy(standby[k]) for k in gate.COMPACT})
         self.assertEqual(self.check(wait,leg)["observed_native_identities"],2)
     def test_native_wait_policy_mode_and_fixed_guard_cannot_be_relabeled(self):
-        changes=[lambda w:w.update(policy="finite_native_train_rotation_v1"),lambda w:w.update(native_transport_mode="TRAIN"),lambda w:w.update(stall_wall_limit_millis=240001),lambda w:w.update(fixture_total_limit_millis=4500000),lambda w:w.update(plan_fingerprint="bad")]
+        changes=[lambda w:w.update(policy="finite_native_train_rotation_v1"),lambda w:w.update(native_transport_mode="TRAIN"),lambda w:w.update(stall_wall_limit_millis=240001),lambda w:w.update(fixture_total_limit_millis=4500000),lambda w:w.update(fixture_total_limit_millis=6300000),lambda w:w.update(boarding_wall_limit_millis=6300000),lambda w:w.update(fixture_total_limit_millis=7200000),lambda w:w.update(boarding_wall_limit_millis=7200000),lambda w:w.update(plan_fingerprint="bad")]
         for change in changes:
             with self.subTest(change=change):
                 wait,leg=example();change(wait)

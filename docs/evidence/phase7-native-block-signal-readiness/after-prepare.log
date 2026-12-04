@@ -1,0 +1,32 @@
+[0.003s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/5 because it is locked by another process (errno = 11)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :verifyTaczCandidate
+> Task :prepareGameTestEnvironment
+> Task :downloadAssets UP-TO-DATE
+> Task :writeGameTestServerLegacyClasspath UP-TO-DATE
+> Task :prepareGameTestServerRun UP-TO-DATE
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :verifyPinnedDependencies
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources UP-TO-DATE
+> Task :classes
+> Task :compileGameTestJava UP-TO-DATE
+> Task :processGameTestResources UP-TO-DATE
+> Task :gameTestClasses UP-TO-DATE
+
+> Task :verifyGameTestRuntimeIsolation
+Linked 138 GameTest holders in pack-cities-transport-society-no-tacz using isolated compiled output.
+
+> Task :captureNativeSignalLaunch
+Recorded native launch inputs without running the native Java process.
+
+[Incubating] Problems report is available at: file:///tmp/phase7-native-block-signals/addon/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 15s
+13 actionable tasks: 6 executed, 7 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

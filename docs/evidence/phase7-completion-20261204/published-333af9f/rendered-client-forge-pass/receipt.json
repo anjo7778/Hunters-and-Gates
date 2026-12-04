@@ -1,0 +1,354 @@
+{
+  "published_head": "333af9fc5f147b9323441d98324437d46d007d69",
+  "published_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "acceptance_test_merge": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "test_merge_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "scope_note": "These source-bound originals precede the later acquisition-region-ticket and fuel-phase corrections. They do not attest those later edits or overall Phase 7 completion.",
+  "artifacts": [
+    {
+      "artifact_id": 15893802793,
+      "zip_bytes": 114780086,
+      "zip_sha256": "0af15044d577e1a95e2d5cfba6fbd643d2a4515ff2d4ae264c0f8e674f70e114",
+      "github_digest_verified": true
+    }
+  ],
+  "preserved_files": [
+    {
+      "path": "original-result.json.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15893802793,
+        "member": "result.json"
+      },
+      "original_bytes": 1981239,
+      "original_sha256": "e1c665a2274806a5fbae74a16e3144fd26b0be5231a207865ddf2bfd9156b4c7",
+      "stored_bytes": 187376,
+      "stored_sha256": "fa042e0dded430d82141d15c9672fa3d0048d754808c5d7ea4ab96753b61e989",
+      "encoding": "gzip"
+    },
+    {
+      "path": "original-diagnostic-latest.log.txt.gz",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15893802793,
+        "member": "diagnostic-latest.log.txt"
+      },
+      "original_bytes": 261634,
+      "original_sha256": "4215788fcf4982fb3b35a6a6667fcf969117223456d2e579b5fe486c5d77edd5",
+      "stored_bytes": 20361,
+      "stored_sha256": "dc4cef6b3d9ec2ad860d2c8f4084e6d84b79e3ede5875c5139d72e309d2672a1",
+      "encoding": "gzip"
+    },
+    {
+      "path": "phase7_forge_raised.png",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15893802793,
+        "member": "phase7_forge_raised.png"
+      },
+      "original_bytes": 113554,
+      "original_sha256": "872da4e78d1254a088cfbcc84746d733d9044000c73ce9e76c266758851fd272",
+      "stored_bytes": 113554,
+      "stored_sha256": "872da4e78d1254a088cfbcc84746d733d9044000c73ce9e76c266758851fd272",
+      "encoding": "original"
+    },
+    {
+      "path": "phase7_forge_impact.png",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15893802793,
+        "member": "phase7_forge_impact.png"
+      },
+      "original_bytes": 112998,
+      "original_sha256": "668afb3155e41936c1be45bd527b8cd8232c1629c5365016b124a111954a3ca3",
+      "stored_bytes": 112998,
+      "stored_sha256": "668afb3155e41936c1be45bd527b8cd8232c1629c5365016b124a111954a3ca3",
+      "encoding": "original"
+    },
+    {
+      "path": "phase7_forge_recovery.png",
+      "source": {
+        "kind": "original_github_artifact_member",
+        "artifact_id": 15893802793,
+        "member": "phase7_forge_recovery.png"
+      },
+      "original_bytes": 114238,
+      "original_sha256": "4ac691c74b79967ec8e388f74ef7d4cf2e9f6067369db0612e7f316d22a623ba",
+      "stored_bytes": 114238,
+      "stored_sha256": "4ac691c74b79967ec8e388f74ef7d4cf2e9f6067369db0612e7f316d22a623ba",
+      "encoding": "original"
+    },
+    {
+      "path": "root-client-verifier.log",
+      "source": {
+        "kind": "independent_root_verifier_stdout",
+        "expected_source": "18ef0c2ec97684a781ada79dbd55576b0a28218c"
+      },
+      "original_bytes": 1811,
+      "original_sha256": "dbff80730039875112d25e47aab71284f94fa4ca023ab5f62fb811d7199f4970",
+      "stored_bytes": 1811,
+      "stored_sha256": "dbff80730039875112d25e47aab71284f94fa4ca023ab5f62fb811d7199f4970",
+      "encoding": "original"
+    },
+    {
+      "path": "hosted-strict-verifier.log",
+      "source": {
+        "kind": "exact_excerpt_from_github_connector_decoded_job_log",
+        "job_id": 145391371806,
+        "section": "Run python tools/verify_client_smoke.py"
+      },
+      "original_bytes": 1375,
+      "original_sha256": "b9b2ff409e923019dd555f7395b7c508bc6a9150417c3d195e4a10569e35894f",
+      "stored_bytes": 1375,
+      "stored_sha256": "b9b2ff409e923019dd555f7395b7c508bc6a9150417c3d195e4a10569e35894f",
+      "encoding": "original"
+    }
+  ],
+  "head": "333af9fc5f147b9323441d98324437d46d007d69",
+  "source_commit": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "workflow_run": 47433144412,
+  "job": 145391371806,
+  "artifact": 15893802793,
+  "artifact_sha256": "0af15044d577e1a95e2d5cfba6fbd643d2a4515ff2d4ae264c0f8e674f70e114",
+  "status": "passed",
+  "diagnostic_scope": "canonical_full_client",
+  "verification_scope": "full",
+  "checks": 5785,
+  "screenshots": 675,
+  "recorded_at": "2026-12-04T22:14:34.198623373Z",
+  "phase7_forge_visual": {
+    "original_hand_item": "minecraft:iron_sword",
+    "completed_strike_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+    "attempts": 1,
+    "actor_uuid": "205b09cf-9a8e-460b-85d8-66942b304cc2",
+    "scope": "controlled_native_visual_only",
+    "fixture_cleaned": true,
+    "original_item_retained": true,
+    "anvil": [
+      0,
+      81,
+      4
+    ]
+  },
+  "phase7_forge_capture_diagnostic": {
+    "readbacks": [
+      {
+        "phase": "phase7_forge_raised",
+        "strike_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+        "age": 0,
+        "world_frame": 22841,
+        "render_frame": 23065,
+        "started_ms": 192.716992,
+        "duration_ms": 3.575855,
+        "outcome": "STAGED"
+      },
+      {
+        "phase": "phase7_forge_impact",
+        "strike_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+        "age": 4,
+        "world_frame": 22847,
+        "render_frame": 23071,
+        "started_ms": 393.661308,
+        "duration_ms": 3.402679,
+        "outcome": "STAGED"
+      },
+      {
+        "phase": "phase7_forge_recovery",
+        "strike_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+        "age": 7,
+        "world_frame": 22852,
+        "render_frame": 23076,
+        "started_ms": 563.429128,
+        "duration_ms": 3.352565,
+        "outcome": "COMPLETE"
+      }
+    ],
+    "retired_strikes": [],
+    "readback_limit": 90,
+    "staged_images": 3,
+    "step_timeout_seconds": 120,
+    "rejection_count": 0,
+    "maximum_native_strikes": 30,
+    "rejection_limit": 30,
+    "rejections": [],
+    "maximum_staged_images": 3,
+    "status": "completed",
+    "elapsed_ms": 646.046751
+  },
+  "forge_screenshots": {
+    "phase7_forge_raised": {
+      "render_frame": 23065,
+      "sampled_colors": 300,
+      "client_actor_scale": 1.0,
+      "construct_kind": -1,
+      "height": 540,
+      "sha256": "872da4e78d1254a088cfbcc84746d733d9044000c73ce9e76c266758851fd272",
+      "construct_age": 0,
+      "soul_state_marker": false,
+      "filename": "phase7_forge_raised.png",
+      "world_frame": 22841,
+      "width": 960,
+      "forge_visual": {
+        "mesh_submitted": true,
+        "actor_uuid": "205b09cf-9a8e-460b-85d8-66942b304cc2",
+        "palm_offset": 0.0,
+        "anvil": [
+          0,
+          81,
+          4
+        ],
+        "joint": "right_arm",
+        "angle": -34.712433,
+        "attachment": "native_humanoid",
+        "original_held_item_retained": true,
+        "age": 0,
+        "hammer_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+        "partial": 0.14010549
+      },
+      "viewpoint": "controlled first-person workstation view"
+    },
+    "phase7_forge_impact": {
+      "render_frame": 23071,
+      "sampled_colors": 302,
+      "client_actor_scale": 1.0,
+      "construct_kind": -1,
+      "height": 540,
+      "sha256": "668afb3155e41936c1be45bd527b8cd8232c1629c5365016b124a111954a3ca3",
+      "construct_age": 0,
+      "soul_state_marker": false,
+      "filename": "phase7_forge_impact.png",
+      "world_frame": 22847,
+      "width": 960,
+      "forge_visual": {
+        "mesh_submitted": true,
+        "actor_uuid": "205b09cf-9a8e-460b-85d8-66942b304cc2",
+        "palm_offset": 0.0,
+        "anvil": [
+          0,
+          81,
+          4
+        ],
+        "joint": "right_arm",
+        "angle": 44.545017,
+        "attachment": "native_humanoid",
+        "original_held_item_retained": true,
+        "age": 4,
+        "hammer_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+        "partial": 0.16010547
+      },
+      "viewpoint": "controlled first-person workstation view"
+    },
+    "phase7_forge_recovery": {
+      "render_frame": 23076,
+      "sampled_colors": 301,
+      "client_actor_scale": 1.0,
+      "construct_kind": -1,
+      "height": 540,
+      "sha256": "4ac691c74b79967ec8e388f74ef7d4cf2e9f6067369db0612e7f316d22a623ba",
+      "construct_age": 0,
+      "soul_state_marker": false,
+      "filename": "phase7_forge_recovery.png",
+      "world_frame": 22852,
+      "width": 960,
+      "forge_visual": {
+        "mesh_submitted": true,
+        "actor_uuid": "205b09cf-9a8e-460b-85d8-66942b304cc2",
+        "palm_offset": 0.0,
+        "anvil": [
+          0,
+          81,
+          4
+        ],
+        "joint": "right_arm",
+        "angle": 2.5956192,
+        "attachment": "native_humanoid",
+        "original_held_item_retained": true,
+        "age": 7,
+        "hammer_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+        "partial": 0.5001055
+      },
+      "viewpoint": "controlled first-person workstation view"
+    }
+  },
+  "forge_capture_diagnostics": {
+    "phase7_forge_raised": {
+      "construct_kind": -1,
+      "frames_considered": 7,
+      "frame_limit": 20000,
+      "saturated": false,
+      "captured": true,
+      "first_rejection_counts": {
+        "WORLD_SETTLING": 3,
+        "SOURCE_NOT_DRAWN": 3
+      },
+      "last_rejection": "SOURCE_NOT_DRAWN",
+      "minimum_construct_age": 0,
+      "max_construct_age": 0,
+      "max_source_client_age": -1,
+      "max_source_server_age": -1,
+      "max_visible_source_client_age": -1,
+      "source_draw_frames": 0,
+      "source_visible_frames": 0
+    },
+    "phase7_forge_impact": {
+      "construct_kind": -1,
+      "frames_considered": 6,
+      "frame_limit": 20000,
+      "saturated": false,
+      "captured": true,
+      "first_rejection_counts": {
+        "SOURCE_NOT_DRAWN": 5
+      },
+      "last_rejection": "SOURCE_NOT_DRAWN",
+      "minimum_construct_age": 0,
+      "max_construct_age": 0,
+      "max_source_client_age": -1,
+      "max_source_server_age": -1,
+      "max_visible_source_client_age": -1,
+      "source_draw_frames": 0,
+      "source_visible_frames": 0
+    },
+    "phase7_forge_recovery": {
+      "construct_kind": -1,
+      "frames_considered": 5,
+      "frame_limit": 20000,
+      "saturated": false,
+      "captured": true,
+      "first_rejection_counts": {
+        "SOURCE_NOT_DRAWN": 4
+      },
+      "last_rejection": "SOURCE_NOT_DRAWN",
+      "minimum_construct_age": 0,
+      "max_construct_age": 0,
+      "max_source_client_age": -1,
+      "max_source_server_age": -1,
+      "max_visible_source_client_age": -1,
+      "source_draw_frames": 0,
+      "source_visible_frames": 0
+    }
+  },
+  "all_675_recorded_png_sha256_verified_against_original_zip": true,
+  "original_result_sha256": "e1c665a2274806a5fbae74a16e3144fd26b0be5231a207865ddf2bfd9156b4c7",
+  "original_diagnostic_log_sha256": "4215788fcf4982fb3b35a6a6667fcf969117223456d2e579b5fe486c5d77edd5",
+  "hosted_strict_verifier": {
+    "passed": true,
+    "checks": 5785,
+    "abilities": 322,
+    "current_frame_evidence_for_all_firing_beams_native_npc_casts_settings_and_reconnect": true
+  },
+  "independent_root_strict_verifier": {
+    "passed": true,
+    "unchanged_verifier": true,
+    "expected_source": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+    "all_recorded_frames_verified": 675,
+    "stdout_sha256": "dbff80730039875112d25e47aab71284f94fa4ca023ab5f62fb811d7199f4970",
+    "reported_exit_code": 0
+  },
+  "derived_png_extraction": {
+    "all_recorded_frame_hashes_verified_against_original_zip_before_cleanup": 675,
+    "archive_png_members": 719,
+    "bundled_original_forge_frames": 3,
+    "other_pngs_retained_in_verified_original_zip": true
+  }
+}

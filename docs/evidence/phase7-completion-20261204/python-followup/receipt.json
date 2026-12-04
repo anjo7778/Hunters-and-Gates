@@ -1,0 +1,23 @@
+{
+  "scope": "Complete Python tooling/source-contract suite after receipt retention and release-description updates; not Java/native/rendered acceptance. The original RoadTrafficServer was temporarily restored for the separate concurrent native negative control.",
+  "status": "pass",
+  "tests": 865,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "base_commit": "47ddf7f054d64a4809f417082ce95631ba898459",
+  "tested_code_tree": "e9ac94716d73a9bb535b0f36ecc4bfc383aab8a6",
+  "changes_from_base": [
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCityLifeGameTests.java",
+    "tools/publish_power_release.py"
+  ],
+  "command": "python -m unittest discover -s tests -v",
+  "elapsed_seconds": 182.019,
+  "log": {
+    "path": "unittest.log.gz",
+    "sha256": "d9ca8e7122eb7eb6aa2b1355d5cea8dd1755e730e3e120a3f579a3d97d3c6cf0",
+    "bytes": 24417,
+    "original_sha256": "39c7f0f2624526df2b99eb5d034fd51def22d182498035ee1e1b2a0d464d38e2",
+    "original_bytes": 152176
+  }
+}

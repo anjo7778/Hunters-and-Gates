@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "gate": "full_python_unittest_discovery",
+  "checkout": "/tmp/phase7-main-preview-f9e565903538",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
+  ],
+  "started_at_utc": "2026-12-04T00:06:06.266203+00:00",
+  "finished_at_utc": "2026-12-04T00:07:59.235446+00:00",
+  "duration_seconds": 112.969,
+  "exit_code": 0,
+  "status": "passed",
+  "tests_run": 782,
+  "reported_duration_seconds": 112.415,
+  "summary": "OK",
+  "log": "/tmp/phase7-main-review-evidence-f9e565903538/python-full-final.log",
+  "scope": "Unpublished, uncommitted Phase 7/current-main integration worktree; not hosted CI evidence."
+}

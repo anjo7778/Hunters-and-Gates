@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04T20:38:58.016778+00:00",
+  "scope": "compact original local startup diagnostics; no gameplay acceptance",
+  "coastal_source_commit": "47ddf7f054d64a4809f417082ce95631ba898459",
+  "coastal_source_tree": "caa03e813bd27b2941aa07d634740104fb8dead7",
+  "road_source_commit": "bc1e157a9327c97eef1dd521f00c843641f3f33e",
+  "road_source_tree": "8e9f47892725e94642ad793888520031993d95a1",
+  "compressed_roundtrip_verified": true,
+  "files": [
+    {
+      "path": "coastal-8192m/launch.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f/launch.json",
+      "encoding": "identity",
+      "source_bytes": 1701,
+      "source_sha256": "e8fed5143a839d8386115cf149e87de61eb01abc04446bc8aa4bab6d9c14c581",
+      "stored_bytes": 1701,
+      "stored_sha256": "e8fed5143a839d8386115cf149e87de61eb01abc04446bc8aa4bab6d9c14c581"
+    },
+    {
+      "path": "coastal-8192m/outcome.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f/outcome.json",
+      "encoding": "identity",
+      "source_bytes": 1201,
+      "source_sha256": "f3f98016370bc71735ebb0d2d82ad1cb943fa0d373736b8e4c8436c6204a5c68",
+      "stored_bytes": 1201,
+      "stored_sha256": "f3f98016370bc71735ebb0d2d82ad1cb943fa0d373736b8e4c8436c6204a5c68"
+    },
+    {
+      "path": "coastal-8192m/verifier.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f/verifier.json",
+      "encoding": "identity",
+      "source_bytes": 435,
+      "source_sha256": "73a52b1ba9c0f28f0bbdbd18795d244d89d1710e63aa266649a0b6100cc9ce8f",
+      "stored_bytes": 435,
+      "stored_sha256": "73a52b1ba9c0f28f0bbdbd18795d244d89d1710e63aa266649a0b6100cc9ce8f"
+    },
+    {
+      "path": "coastal-8192m/verifier.log",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f/verifier.log",
+      "encoding": "identity",
+      "source_bytes": 1226,
+      "source_sha256": "4e8ad97c5ece9a956233c51a9026aac5a424ea5dcee0d36bc6d5d96f691ac820",
+      "stored_bytes": 1226,
+      "stored_sha256": "4e8ad97c5ece9a956233c51a9026aac5a424ea5dcee0d36bc6d5d96f691ac820"
+    },
+    {
+      "path": "coastal-8192m/result.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f/modern-test-world/modern-evidence/result.json",
+      "encoding": "identity",
+      "source_bytes": 14847,
+      "source_sha256": "eeef7fbcfd8c6c098cde3e69d5aac2ca7e3df8e4c6aaa7b37f5df88c92d9ba86",
+      "stored_bytes": 14847,
+      "stored_sha256": "eeef7fbcfd8c6c098cde3e69d5aac2ca7e3df8e4c6aaa7b37f5df88c92d9ba86"
+    },
+    {
+      "path": "coastal-8192m/gradle.log.gz",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f/gradle.log",
+      "encoding": "gzip",
+      "source_bytes": 82672,
+      "source_sha256": "02e6c4b6f1e3cc42d95fd93fd02f3ad148d38812ee81b1a9baed421e02d9793a",
+      "stored_bytes": 12297,
+      "stored_sha256": "bb875ae958f9e960c847f33933a2019dad3a55dfddf89e9a369b1506b484def0"
+    },
+    {
+      "path": "coastal-8192m/modern-gc.log.gz",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f/modern-test-world/modern-gc.log",
+      "encoding": "gzip",
+      "source_bytes": 8368,
+      "source_sha256": "3a569476bc1cb38f9f2439921ebf5baaf551ae9b387f7aaadec0704fd582bb95",
+      "stored_bytes": 1851,
+      "stored_sha256": "b25713caecb6d477a5f30cee35557717174f896b992ea32df375e4ff35851cd9"
+    },
+    {
+      "path": "coastal-8192m/memory-after-exit.txt",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f/memory-after-exit.txt",
+      "encoding": "identity",
+      "source_bytes": 1649,
+      "source_sha256": "b0a3af08b34bbe1f4c943a947f552b07c928e138ad83113e8558282ae4ac0ed9",
+      "stored_bytes": 1649,
+      "stored_sha256": "b0a3af08b34bbe1f4c943a947f552b07c928e138ad83113e8558282ae4ac0ed9"
+    },
+    {
+      "path": "coastal-3072m/launch.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f-3072/launch.json",
+      "encoding": "identity",
+      "source_bytes": 1982,
+      "source_sha256": "63456e8e6ead6d8260e9427d2e6d8427126dd5efcfbac4414b582b24b9e7e9b4",
+      "stored_bytes": 1982,
+      "stored_sha256": "63456e8e6ead6d8260e9427d2e6d8427126dd5efcfbac4414b582b24b9e7e9b4"
+    },
+    {
+      "path": "coastal-3072m/outcome.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f-3072/outcome.json",
+      "encoding": "identity",
+      "source_bytes": 2584,
+      "source_sha256": "2588cfc6e9126bc0eaddfa587a92088750b93b408eb31199d0804b703b3b44c8",
+      "stored_bytes": 2584,
+      "stored_sha256": "2588cfc6e9126bc0eaddfa587a92088750b93b408eb31199d0804b703b3b44c8"
+    },
+    {
+      "path": "coastal-3072m/verifier.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f-3072/verifier.json",
+      "encoding": "identity",
+      "source_bytes": 435,
+      "source_sha256": "0d997242dddfbdda77f1343fb366d5b4401b521411b73bfa96b755848cf4a7c9",
+      "stored_bytes": 435,
+      "stored_sha256": "0d997242dddfbdda77f1343fb366d5b4401b521411b73bfa96b755848cf4a7c9"
+    },
+    {
+      "path": "coastal-3072m/verifier.log",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f-3072/verifier.log",
+      "encoding": "identity",
+      "source_bytes": 1226,
+      "source_sha256": "4e8ad97c5ece9a956233c51a9026aac5a424ea5dcee0d36bc6d5d96f691ac820",
+      "stored_bytes": 1226,
+      "stored_sha256": "4e8ad97c5ece9a956233c51a9026aac5a424ea5dcee0d36bc6d5d96f691ac820"
+    },
+    {
+      "path": "coastal-3072m/result.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f-3072/modern-test-world/modern-evidence/result.json",
+      "encoding": "identity",
+      "source_bytes": 14847,
+      "source_sha256": "e2f9b00ae922f125793e3a4f1c8acff2eb6726ecddbc6cf382e48e44b40aca91",
+      "stored_bytes": 14847,
+      "stored_sha256": "e2f9b00ae922f125793e3a4f1c8acff2eb6726ecddbc6cf382e48e44b40aca91"
+    },
+    {
+      "path": "coastal-3072m/gradle.log.gz",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f-3072/gradle.log",
+      "encoding": "gzip",
+      "source_bytes": 81762,
+      "source_sha256": "6be1fbc1ed3d9a87997d9a4aeb2384f9c07fb16f2e524268ce461e9d947df122",
+      "stored_bytes": 12024,
+      "stored_sha256": "ddccbb48fdd0648a62ccc162091ac35e9bbbc05d1d883a8b7fa2d589ca4895cc"
+    },
+    {
+      "path": "coastal-3072m/modern-gc.log.gz",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f-3072/modern-test-world/modern-gc.log",
+      "encoding": "gzip",
+      "source_bytes": 9099,
+      "source_sha256": "48bcf50835060f6771d51123cd56fe6f3326cd8a4c51b211ccfedb8240a1d363",
+      "stored_bytes": 1940,
+      "stored_sha256": "49849e5868ab8332fe5bcb45cc231461dc305ad5cec569de1a6dc2a140cd63c3"
+    },
+    {
+      "path": "coastal-3072m/memory-samples.jsonl.gz",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f-3072/memory-samples.jsonl",
+      "encoding": "gzip",
+      "source_bytes": 6794,
+      "source_sha256": "bf1884f6ef166a92bc67536a8388a687f50e44c203c382e19f1f4d3b7f68c39a",
+      "stored_bytes": 865,
+      "stored_sha256": "9d5522dc29242c3b328589de6109f5384f511c4a952d36d2f343ff9b4b87da54"
+    },
+    {
+      "path": "coastal-3072m/collect.log",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-coastal-local-47ddf7f-3072/collect.log",
+      "encoding": "identity",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 0,
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "road-8192m/source-and-setup.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-road-replay-startup-1/source-and-setup.json",
+      "encoding": "identity",
+      "source_bytes": 799,
+      "source_sha256": "6376912916c7057270a474aff5dd686bd4113c33c36f68a67f527a37fd001e82",
+      "stored_bytes": 799,
+      "stored_sha256": "6376912916c7057270a474aff5dd686bd4113c33c36f68a67f527a37fd001e82"
+    },
+    {
+      "path": "road-8192m/outcome.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-road-replay-startup-1/outcome.json",
+      "encoding": "identity",
+      "source_bytes": 441,
+      "source_sha256": "cd51caff8b0042f35015744f1d895da6b664094d42d9054ee600521231f49a21",
+      "stored_bytes": 441,
+      "stored_sha256": "cd51caff8b0042f35015744f1d895da6b664094d42d9054ee600521231f49a21"
+    },
+    {
+      "path": "road-8192m/gradle.log.gz",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-road-replay-startup-1/gradle.log",
+      "encoding": "gzip",
+      "source_bytes": 12535,
+      "source_sha256": "7366842359621b24fd075370d35b0d817a63d2d5c11688f3160a4f4257603d61",
+      "stored_bytes": 3867,
+      "stored_sha256": "46c576d593d105ec85f800819c0d27cd18d9a01644edba9440d0cecc09b10d9c"
+    },
+    {
+      "path": "road-cancelled/source-and-setup.json",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-road-replay-setup-2.json",
+      "encoding": "identity",
+      "source_bytes": 1022,
+      "source_sha256": "3b6d6c13a90b862554e0947979ee1abc6e6ca3678714319ec22ca58c58c6b0d0",
+      "stored_bytes": 1022,
+      "stored_sha256": "3b6d6c13a90b862554e0947979ee1abc6e6ca3678714319ec22ca58c58c6b0d0"
+    },
+    {
+      "path": "road-cancelled/gradle.log.gz",
+      "source_path": "/workspace/scratch/72d8675a9424/phase7-road-replay-full-2.log",
+      "encoding": "gzip",
+      "source_bytes": 320,
+      "source_sha256": "fe66ca630f133958a18d7011329ef8d78fe96b995e5055f1cf964f55f288d901",
+      "stored_bytes": 263,
+      "stored_sha256": "adda4a02298b53764aa3b09e83a4c9a0362fbd528e9102fea812024b13ea0ff8"
+    }
+  ]
+}

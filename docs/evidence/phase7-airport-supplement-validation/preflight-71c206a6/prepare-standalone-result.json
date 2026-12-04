@@ -1,0 +1,28 @@
+{
+  "source_commit": "71c206a60da3aad9977003b25ad477bd44f8ab1c",
+  "source_tree": "17b6f18274b1fca1d4ea610c63195d7b175bb4d5",
+  "command": [
+    "./gradlew",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "-Dorg.gradle.jvmargs=-Xmx512m -XX:ActiveProcessorCount=2",
+    "-Dorg.gradle.parallel=false",
+    "-I",
+    "/workspace/scratch/a74b51486894/phase7-airport-partial-runtime.gradle",
+    "-PmodernClientHeapMiB=3072",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    "-PmodernSeed=24",
+    "compileClientTestJava",
+    "prepareModernSmokeEnvironment",
+    "prepareModernClientSmokeRun",
+    "createModernClientSmokeLaunchScript"
+  ],
+  "started_unix": 1796326853.303109,
+  "elapsed_seconds": 16.004789113998413,
+  "exit_code": 0,
+  "log_sha256": "4724f3fbbc09d59d470a45dbc2eef02aad10614c14e11851bb4a530329f43f1e",
+  "log_bytes": 1267
+}

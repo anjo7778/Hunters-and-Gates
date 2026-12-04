@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "source": "18ef0c2ec97684a781ada79dbd55576b0a28218c",
+  "scope": "full",
+  "diagnostic_scope": "canonical_full_client",
+  "checks": 5785,
+  "screenshots": 675,
+  "forge_visual": {
+    "original_hand_item": "minecraft:iron_sword",
+    "completed_strike_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+    "attempts": 1,
+    "actor_uuid": "205b09cf-9a8e-460b-85d8-66942b304cc2",
+    "scope": "controlled_native_visual_only",
+    "fixture_cleaned": true,
+    "original_item_retained": true,
+    "anvil": [
+      0,
+      81,
+      4
+    ]
+  },
+  "forge_capture": {
+    "readbacks": [
+      {
+        "phase": "phase7_forge_raised",
+        "strike_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+        "age": 0,
+        "world_frame": 22841,
+        "render_frame": 23065,
+        "started_ms": 192.716992,
+        "duration_ms": 3.575855,
+        "outcome": "STAGED"
+      },
+      {
+        "phase": "phase7_forge_impact",
+        "strike_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+        "age": 4,
+        "world_frame": 22847,
+        "render_frame": 23071,
+        "started_ms": 393.661308,
+        "duration_ms": 3.402679,
+        "outcome": "STAGED"
+      },
+      {
+        "phase": "phase7_forge_recovery",
+        "strike_uuid": "633eb786-88b7-46a8-a49e-687abc59ca73",
+        "age": 7,
+        "world_frame": 22852,
+        "render_frame": 23076,
+        "started_ms": 563.429128,
+        "duration_ms": 3.352565,
+        "outcome": "COMPLETE"
+      }
+    ],
+    "retired_strikes": [],
+    "readback_limit": 90,
+    "staged_images": 3,
+    "step_timeout_seconds": 120,
+    "rejection_count": 0,
+    "maximum_native_strikes": 30,
+    "rejection_limit": 30,
+    "rejections": [],
+    "maximum_staged_images": 3,
+    "status": "completed",
+    "elapsed_ms": 646.046751
+  }
+}

@@ -1,0 +1,25 @@
+Compiled from "NativeFacilityRebuildObservationMixin.java"
+public abstract class com.huntersandgates.test.client.mixin.NativeFacilityRebuildObservationMixin implements com.huntersandgates.test.client.NativeFacilityRebuildCompletion {
+  private volatile java.util.concurrent.CompletableFuture<?> hg$facilityNativeCompletion;
+
+  public com.huntersandgates.test.client.mixin.NativeFacilityRebuildObservationMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hg$observeOriginalCompletion(net.minecraft.client.renderer.SectionBufferBuilderPack, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.util.concurrent.CompletableFuture<?>>);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: invokevirtual #7                  // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValue:()Ljava/lang/Object;
+       5: checkcast     #13                 // class java/util/concurrent/CompletableFuture
+       8: putfield      #15                 // Field hg$facilityNativeCompletion:Ljava/util/concurrent/CompletableFuture;
+      11: return
+
+  public java.util.concurrent.CompletableFuture<?> hg$facilityNativeCompletion();
+    Code:
+       0: aload_0
+       1: getfield      #15                 // Field hg$facilityNativeCompletion:Ljava/util/concurrent/CompletableFuture;
+       4: areturn
+}

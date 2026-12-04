@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "native_process_exit": 0,
+  "fresh_world_run": "d4a2f801-bf77-48e3-848d-6a3fd84209e5",
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "native_case_seconds": "30.564",
+  "native_suite_seconds": "44.097",
+  "gradle_seconds": 100,
+  "source_hashes": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "4d763aafe3a2150bfab9ff8493188304c50c498f3356e0be8734baf375996af5",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "27ed6c304792ba9d0c2f03ecbfc55ae9d4f66fb0565f10905c7d41dc9f065df2",
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": "1fb6f895dc53a37c94d5756a5d804ef703ac2ea46e190852350084dd8a23e7b4"
+  },
+  "compiled_hashes": {
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$1.class": "7519f3adf7415c8ffd4831f71150948dd112a48219b65e9aec707656da900f60",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Cleanup.class": "c9a4aec4eac6bd2f50ce903b62fd34c4526644485fe5fd2877d9feb4b7b7aa46",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Fixture.class": "7ae9cb3f6ad8c7c5c3e4fb533a32bfc82064abc7fed24a03b6b5eb0b6b5f1256",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.class": "c96646b749d23479e0d40f769e8baf579fcdc470c04dfb8ba98c83e98b5b138e",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$1.class": "33d358ed5dcead0e5bb0eacbb68920f466ddbcc27453db849c39016c61719138",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class": "89f8e048d81b1f948f83dea099bed20d77551f373555b6acf08544074437fdf3",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class": "9e0c37a24c102f630084e1d9a8cb48b1bcb7b97937deb4ee93d7e3a3538dd0e3",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class": "e267b90647cce6558996c8f8c7938ad63f671e38014eed007e6b4df6f1ba13b8",
+    "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/TestHunters.class": "1cfabea6df706c26c6ff3cf1763cd64ff0a2889799151b39d648ef8ff9614cf5"
+  },
+  "unchanged_eight_part_spawn_assertion_sha256": "d069ef6f26d44786fe099590160a1d803d407e193340b610d45d4dc299e92cd1",
+  "spawn_checks": {
+    "full_health": true,
+    "inside_lair": true,
+    "encounter": true,
+    "runtime_spawn": true,
+    "instance": true,
+    "marker": true,
+    "original_native_body": true,
+    "alive": true
+  },
+  "native_client_keep_alive": {
+    "exercised": true,
+    "observed_challenges": 1,
+    "responses_sent": 1,
+    "history_truncated": false,
+    "exchanges": [
+      {
+        "unhandled_inbound": false,
+        "responded_millis": 6760228,
+        "connected_after": true,
+        "challenge_id": 6760228,
+        "response_id": 6760228,
+        "world_tick": 812,
+        "same_listener_after": true,
+        "observed_millis": 6760228
+      }
+    ]
+  },
+  "fixture_wall_seconds": 240,
+  "fixture_ticks": 16000,
+  "process_limit_seconds": 1200,
+  "normal_shutdown": true,
+  "evidence_sha256": {
+    "gametest-results.xml": "ef21d6545a1f7fd56c952d48088a8dd13ff05ab6beb0e701edc127db5084fa70",
+    "native-boss-spawn-diagnostic.json": "4be233d89bd7eea9a0a03dc9bde24e73f39c1c1f2ee6355da768a1b138153e0b",
+    "native-client-protocol-diagnostic.json": "86627e913685854202b3a37b52e64ce33c81b03182170528e7d7b39006a7cc95",
+    "npc-aegis-acquisition-evidence.json": "b09a24231f6cdc37bad1d735017d168c5e94690c5a707e25bb364f39eea69548",
+    "npc-aegis-acquisition-source.json": "3f49f639aef515d03481fca21ddb6521e5ad454e8f013cc70733e9a49209114e",
+    "fresh-world.marker": "276816dfb318229974607a2b1325802777724a47d7f2b6acc835ef0aab83587b"
+  },
+  "full_log_sha256": "95522a777677c491ac196a99efa2f51846e428f1ebb0478afed5e4314d947c2f",
+  "scope_note": "Full local NPC acquisition passes; original hosted initial-spawn failure remains unreproduced. First local timeout was a separate real native connection timeout. This replay exercised one genuine protocol response without timer or connected-guard changes."
+}

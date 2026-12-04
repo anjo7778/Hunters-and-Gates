@@ -1,0 +1,22 @@
+{
+  "id": 15899691380,
+  "name": "phase6-workshop-restart-Linux-333af9fc5f147b9323441d98324437d46d007d69",
+  "size_in_bytes": 6103426,
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15899691380",
+  "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15899691380/zip",
+  "expired": false,
+  "created_at": "2026-12-04T23:15:34Z",
+  "expires_at": "2026-12-11T23:15:33Z",
+  "updated_at": "2026-12-04T23:15:34Z",
+  "digest": "sha256:43bd596104a490eafe8455a605db07e94a0c2cc5ce5197a6c5281504c937b5ea",
+  "workflow_run": {
+    "id": 47433144348,
+    "repository_id": 1478437864,
+    "head_repository_id": 1478437864,
+    "head_branch": "integration/phase7-main-review-20261203",
+    "head_sha": "333af9fc5f147b9323441d98324437d46d007d69"
+  },
+  "source_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "source_tree": "118f56778dcdcac7e4f563658ba87e66811acabf",
+  "job_id": 145391368426
+}

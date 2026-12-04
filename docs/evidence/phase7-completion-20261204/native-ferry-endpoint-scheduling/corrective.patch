@@ -1,0 +1,627 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+index 0bee23ed2..d2c611cc7 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -66,6 +66,8 @@ public final class RenderedModernTransitJourneys {
+     private final Minecraft mc;
+     private final Queue<ChunkPos> exploration=new ArrayDeque<>();
+     private EndpointRequest pendingEndpoint;
++    private volatile FerryEndpoints ferryEndpoints;
++    private volatile boolean ferryExplorationAbandoned;
+     private final List<Ride> completed=new ArrayList<>();
+     private final Ride train=new Ride("international_train","RAIL",RAIL,1,false);
+     private final Ride returnTrain=new Ride("return_train","RAIL",RAIL,1,false);
+@@ -181,6 +183,13 @@ public final class RenderedModernTransitJourneys {
+         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event)->{
+             if(event.getLevel() instanceof ServerLevel level&&pendingEndpoint!=null
+                     &&pendingEndpoint.level()==level)releaseEndpoint();
++            if(event.getLevel() instanceof ServerLevel level){
++                var ferry=ferryEndpoints;
++                if(ferry!=null&&ferry.level==level){
++                    ferryExplorationAbandoned=true;ferry.work.requestAbandon();
++                    try{ferry.work.close();}finally{ferryEndpoints=null;}
++                }
++            }
+         });
+         if(observeAirGeometry)h.action("lighting-free A320 geometry matches the original native renderer",this::verifyAirPoseMath);
+     }
+@@ -235,11 +244,11 @@ public final class RenderedModernTransitJourneys {
+     private void append(Ride ride,Ride reverse){
+         expectedJourneys++;
+         h.serverAction("select normally generated "+ride.name+" stops",p->select(p,ride,reverse));
+-        // Retain one exact endpoint while its native FULL future is pending.
+-        // Ferry preparation must also return to ordinary server ticks instead
+-        // of blocking them in the public getChunk managed-wait loop. The same
+-        // complete-footprint step and its original 240-second bound remain.
+-        h.serverAwait("explore only "+ride.name+" endpoint footprints",this::explore);
++        // Ferry endpoints are independent native requests: one owned FULL
++        // future per endpoint can progress while the other is still pending.
++        // The exact footprint union and original 240-second step remain.
++        h.serverAwait("explore only "+ride.name+" endpoint footprints",
++                p->ride.filter.equals("FERRY")?exploreFerryEndpoints(p):explore(p));
+         h.serverAwait("verify completed "+ride.name+" endpoints",p->ride.legs.stream().allMatch(l->ready(p,l.origin.facility())&&ready(p,l.destination.facility())));
+         ui.openTerminal(()->ride.origin,CityTerminalNetwork.Section.TRAVEL,ride.name+" tickets");
+         ui.uiAction("filter actual "+ride.name+" departures",a->a.verb().equals("travel_mode")&&a.value().equals(ride.filter));
+@@ -364,7 +373,7 @@ public final class RenderedModernTransitJourneys {
+ 
+     private void select(ServerPlayer p,Ride ride,Ride reverse){
+         require(!inJourney,"A prior native journey remains active");
+-        require(pendingEndpoint==null&&exploration.isEmpty(),"A prior endpoint request remains active");
++        require(pendingEndpoint==null&&exploration.isEmpty()&&ferryEndpoints==null,"A prior endpoint request remains active");
+         var facilities=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();
+         List<Candidate> pairs=new ArrayList<>();
+         if(reverse!=null)pairs.add(new Candidate(reverse.destination,reverse.origin,1));
+@@ -391,8 +400,169 @@ public final class RenderedModernTransitJourneys {
+                 for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new ChunkPos(x,z));
+             }
+         }
+-        ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;exploration.addAll(chunks);
++        ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;
++        if(ride.filter.equals("FERRY")){
++            require(!ferryExplorationAbandoned,"Ferry endpoint exploration was already abandoned");
++            require(legs.size()==1,"The admitted ferry itinerary must retain its one original native leg");
++            var endpoints=List.of(endpointFootprint(legs.getFirst().origin.facility()),endpointFootprint(legs.getFirst().destination.facility()));
++            var union=new LinkedHashSet<ChunkPos>();endpoints.forEach(union::addAll);
++            require(union.equals(chunks),"Ferry endpoint queues differ from the original admitted footprint union");
++            ferryEndpoints=new FerryEndpoints(ride,p.serverLevel(),endpoints);
++        }else exploration.addAll(chunks);
++    }
++
++    private static List<ChunkPos> endpointFootprint(InfrastructurePlan.Facility facility){
++        var chunks=new ArrayList<ChunkPos>();var box=facility.footprint();
++        for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)
++            for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new ChunkPos(x,z));
++        return List.copyOf(chunks);
++    }
++
++    /** One native ticket belongs to this returned payload until the pure
++     * scheduler completes or abandons it. Shared native futures are never cancelled. */
++    private static final class FerryEndpointRequest implements AutoCloseable {
++        final EndpointRequest nativeRequest;
++        final int lane,sequence;
++        boolean released;
++        FerryEndpointRequest(EndpointRequest nativeRequest,int lane,int sequence){
++            this.nativeRequest=nativeRequest;this.lane=lane;this.sequence=sequence;
++        }
++        @Override public void close(){
++            var request=nativeRequest;
++            require(request.level().getServer().isSameThread(),"Endpoint ticket release belongs to its original server thread");
++            if(released)return;
++            var source=(CityGenerationCoordinator.ChunkSourceAccess)request.level().getChunkSource();
++            source.huntersgates$distanceManager().removeTicket(ENDPOINT_TICKET,request.position(),
++                    ChunkLevel.byStatus(ChunkStatus.FULL),request.owner());
++            released=true;
++        }
+     }
++
++    private final class FerryEndpoints {
++        private static final long OBSERVE_NANOS=5_000_000_000L;
++        private static final int MAX_OBSERVATIONS=16,MAX_COMPLETIONS=32;
++        final Ride ride;
++        final ServerLevel level;
++        final EndpointChunkExploration<ChunkPos,FerryEndpointRequest> work;
++        final List<Integer> footprintSizes;
++        final ArrayDeque<Map<String,Object>> observations=new ArrayDeque<>(),completions=new ArrayDeque<>();
++        final long started=System.nanoTime();
++        Map<String,Object> lastCompletion=Map.of();
++        long observedAt;
++        int samples,nativeFutures,lastStarted=-1,lastCompleted=-1;
++
++        FerryEndpoints(Ride ride,ServerLevel level,List<List<ChunkPos>> endpoints){
++            this.ride=ride;this.level=level;footprintSizes=endpoints.stream().map(List::size).toList();
++            work=new EndpointChunkExploration<>(endpoints,MAX_REQUESTS,new EndpointChunkExploration.Adapter<>(){
++                public FerryEndpointRequest request(int lane,ChunkPos position){return requestNative(lane,position);}
++                public boolean ready(FerryEndpointRequest request){return request.nativeRequest.future().isDone();}
++                public void validate(ChunkPos position,FerryEndpointRequest request){validateNative(position,request);}
++            });
++        }
++
++        private FerryEndpointRequest requestNative(int lane,ChunkPos position){
++            require(level.getServer().isSameThread()&&!inJourney,"Native endpoint requests belong to preparation on the original server");
++            require(!ferryExplorationAbandoned&&ferryEndpoints==this,"Ferry endpoint exploration cannot admit work after abandonment");
++            require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");
++            int sequence=explicitRequests;UUID owner=UUID.randomUUID();
++            var source=(CityGenerationCoordinator.ChunkSourceAccess)level.getChunkSource();
++            int ticketLevel=ChunkLevel.byStatus(ChunkStatus.FULL);
++            try{
++                source.huntersgates$distanceManager().addTicket(ENDPOINT_TICKET,position,ticketLevel,owner);
++                var request=new EndpointRequest(level,position,owner,
++                        source.huntersgates$requestChunk(position.x,position.z,ChunkStatus.FULL,true),
++                        level.getGameTime(),System.nanoTime());
++                nativeFutures++;
++                return new FerryEndpointRequest(request,lane,sequence);
++            }catch(RuntimeException|Error failure){
++                try{source.huntersgates$distanceManager().removeTicket(ENDPOINT_TICKET,position,ticketLevel,owner);}
++                catch(Throwable cleanup){failure.addSuppressed(cleanup);}
++                throw failure;
++            }
++        }
++
++        private void validateNative(ChunkPos position,FerryEndpointRequest owned){
++            var request=owned.nativeRequest;
++            var facts=new LinkedHashMap<>(requestFacts(owned));lastCompletion=Map.copyOf(facts);
++            require(request.level()==level&&request.position().equals(position)&&!owned.released,
++                    "A ferry endpoint request lost its original native world, chunk or ticket owner");
++            var result=request.future().join();var chunk=result==null?null:result.orElse(null);
++            facts.put("returned_chunk",chunk==null?List.of():List.of(chunk.getPos().x,chunk.getPos().z));
++            facts.put("returned_status",chunk==null?"absent":chunk.getPersistedStatus().toString());
++            lastCompletion=Map.copyOf(facts);
++            require(chunk!=null&&chunk.getPos().equals(position)&&chunk.getPersistedStatus().isOrAfter(ChunkStatus.FULL),
++                    "The original native endpoint request did not complete the exact FULL chunk: "+position);
++            if(completions.size()==MAX_COMPLETIONS)completions.removeFirst();completions.addLast(lastCompletion);
++            LOG.info("HG_NATIVE_ENDPOINT_FULL chunk={} nativeTicks={} elapsedMillis={} explicitRequests={} lane={} requestSequence={}",
++                    position,level.getGameTime()-request.tick(),(System.nanoTime()-request.started())/1_000_000,
++                    explicitRequests,owned.lane,owned.sequence);
++        }
++
++        private Map<String,Object> requestFacts(FerryEndpointRequest owned){
++            var request=owned.nativeRequest;var facts=new LinkedHashMap<String,Object>();
++            facts.put("lane",owned.lane);facts.put("chunk",List.of(request.position().x,request.position().z));
++            facts.put("request_sequence",owned.sequence);facts.put("owner",request.owner().toString());
++            facts.put("started_tick",request.tick());facts.put("native_elapsed_ticks",level.getGameTime()-request.tick());
++            facts.put("elapsed_millis",(System.nanoTime()-request.started())/1_000_000);
++            facts.put("future_done",request.future().isDone());facts.put("future_exceptional",request.future().isCompletedExceptionally());
++            facts.put("future_cancelled",request.future().isCancelled());facts.put("ticket_released",owned.released);
++            return Map.copyOf(facts);
++        }
++
++        /** The harness publishes its normal report every fifteen seconds while
++         * serverAwait is pending. These bounded in-memory samples therefore reach
++         * the watchdog without per-frame disk work or post-timeout world queries. */
++        void observe(String phase,boolean force){
++            long now=System.nanoTime();
++            if(!force&&lastStarted==work.started()&&lastCompleted==work.completed()&&now-observedAt<OBSERVE_NANOS)return;
++            observedAt=now;lastStarted=work.started();lastCompleted=work.completed();
++            try{
++                var row=new LinkedHashMap<String,Object>();row.put("observation",++samples);
++                row.put("observed_at",java.time.Instant.now().toString());row.put("server_tick",level.getGameTime());row.put("phase",phase);
++                row.put("elapsed_millis",(now-started)/1_000_000);row.put("request_attempts",work.started());row.put("returned_native_futures",nativeFutures);
++                row.put("completed",work.completed());
++                row.put("queued_per_endpoint",work.queuedCounts());
++                row.put("pending",work.pending().stream().map(value->requestFacts(value.request())).toList());
++                if(observations.size()==MAX_OBSERVATIONS)observations.removeFirst();observations.addLast(Map.copyOf(row));
++                var facts=new LinkedHashMap<String,Object>();facts.put("schema",1);facts.put("status","diagnostic_only");
++                facts.put("scope","Last actual server observations of the original ferry endpoint FULL futures; no watchdog extension or journey acceptance");
++                facts.put("journey",ride.name);facts.put("dimension",level.dimension().location().toString());
++                facts.put("endpoint_footprint_sizes",footprintSizes);facts.put("exact_unique_requests",work.total());
++                facts.put("inflight_limit",2);facts.put("peak_inflight",work.peakInFlight());facts.put("global_request_limit",MAX_REQUESTS);
++                facts.put("global_explicit_requests",explicitRequests);facts.put("abandoned",ferryExplorationAbandoned);
++                facts.put("latest",Map.copyOf(row));facts.put("observations",List.copyOf(observations));
++                facts.put("observation_count",samples);facts.put("omitted_observations",Math.max(0,samples-observations.size()));
++                facts.put("native_full_completions",List.copyOf(completions));facts.put("last_completion_attempt",lastCompletion);
++                facts.put("omitted_completions",Math.max(0,work.completed()-completions.size()));
++                facts.put("city_generation",CityGenerationCoordinator.diagnostics(level));
++                facts.put("modern_features",com.huntersandgates.city.infrastructure.ModernFeatureCoordinator.diagnostics(level));
++                h.nativeJourneyEvidence(ride.name+"_endpoint_exploration",Map.copyOf(facts));
++            }catch(RuntimeException failure){LOG.warn("Native endpoint diagnostic unavailable: {}",failure.getClass().getName());}
++        }
++    }
++
++    private boolean exploreFerryEndpoints(ServerPlayer player){
++        var ferry=ferryEndpoints;
++        require(ferry!=null,"Ferry endpoint exploration is absent");
++        try{
++            require(!inJourney&&!ferryExplorationAbandoned,"Ferry endpoint exploration is active in travel or abandoned");
++            require(ferry.level==player.serverLevel(),"Endpoint exploration cannot change its native world");
++            boolean complete=ferry.work.poll();
++            ferry.observe(complete?"complete":"pending",complete);
++            if(complete){
++                require(ferry.work.completed()==ferry.work.total()&&ferry.work.pending().isEmpty(),
++                        "All exact ferry endpoint futures must complete before travel preparation proceeds");
++                ferry.work.close();ferryEndpoints=null;
++            }
++            return complete;
++        }catch(RuntimeException|Error failure){
++            ferry.observe("failed",true);
++            try{ferry.work.close();}catch(Throwable cleanup){failure.addSuppressed(cleanup);}
++            finally{ferryEndpoints=null;}
++            throw failure;
++        }
++    }
++
+     private boolean explore(ServerPlayer p){
+         require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");
+         var level=p.serverLevel();
+@@ -443,9 +613,14 @@ public final class RenderedModernTransitJourneys {
+     /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */
+     void abandonEndpointExploration(){
+         stopWalking();
++        ferryExplorationAbandoned=true;
++        var ferry=ferryEndpoints;if(ferry!=null)ferry.work.requestAbandon();
+         var platform=activeFerryPlatform;if(platform!=null)platform.abandoned=true;
+         var server=mc.getSingleplayerServer();
+-        if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
++        if(server!=null)server.execute(()->{
++            try{if(ferry!=null){ferry.observe("abandoned",true);ferry.work.close();}}
++            finally{if(ferryEndpoints==ferry)ferryEndpoints=null;releaseEndpoint();exploration.clear();}
++        });
+     }
+ 
+     private record PlatformReadiness(boolean ready,Map<String,Object> facts){}
+diff --git a/addon/src/testSupport/java/com/huntersandgates/test/client/EndpointChunkExploration.java b/addon/src/testSupport/java/com/huntersandgates/test/client/EndpointChunkExploration.java
+new file mode 100644
+index 000000000..2bcad86cd
+--- /dev/null
++++ b/addon/src/testSupport/java/com/huntersandgates/test/client/EndpointChunkExploration.java
+@@ -0,0 +1,161 @@
++package com.huntersandgates.test.client;
++
++import java.util.ArrayDeque;
++import java.util.ArrayList;
++import java.util.LinkedHashSet;
++import java.util.List;
++import java.util.Objects;
++
++/** Test-only scheduling of the exact unique union of two endpoint footprints.
++ * Each endpoint owns at most one request, and a slow endpoint never prevents
++ * observing or releasing its ready peer. This class does not wait, cancel a
++ * future, request route chunks, or own a clock or acceptance deadline.
++ *
++ * All methods run on the owning thread except requestAbandon(), which only
++ * publishes a volatile signal for the next owner-thread poll/cleanup. */
++public final class EndpointChunkExploration<K, R extends AutoCloseable> implements AutoCloseable {
++    public interface Adapter<K, R> {
++        /** Return a fresh owned request. If starting throws before returning,
++         * the adapter must release resources acquired by that failed start. */
++        R request(int lane, K key);
++        boolean ready(R request);
++        /** Throw unless this exact native request completed the required key/status. */
++        void validate(K key, R request);
++    }
++
++    public record Pending<K, R>(int lane, K key, R request) {}
++
++    private final Adapter<K, R> adapter;
++    private final List<ArrayDeque<K>> queues = new ArrayList<>(2);
++    private final List<Pending<K, R>> slots = new ArrayList<>(2);
++    private final int total;
++    private int started, completed, peakInFlight;
++    private volatile boolean abandonRequested;
++    private boolean closed, polling;
++
++    public EndpointChunkExploration(List<? extends List<K>> endpoints, int maxRequests, Adapter<K, R> adapter) {
++        this.adapter = Objects.requireNonNull(adapter, "adapter");
++        Objects.requireNonNull(endpoints, "endpoints");
++        if (endpoints.size() != 2 || maxRequests < 0)
++            throw new IllegalArgumentException("Exactly two endpoint queues and a nonnegative request budget are required");
++        var unique = new LinkedHashSet<K>();
++        for (var endpoint : endpoints) {
++            var queue = new ArrayDeque<K>();
++            for (K key : Objects.requireNonNull(endpoint, "endpoint")) {
++                Objects.requireNonNull(key, "endpoint key");
++                if (unique.add(key)) {
++                    if (unique.size() > maxRequests)
++                        throw new IllegalArgumentException("Unique endpoint footprint exceeds the request budget");
++                    queue.add(key);
++                }
++            }
++            queues.add(queue); slots.add(null);
++        }
++        total = unique.size();
++    }
++
++    public int total() { return total; }
++    /** Number of start attempts, including a start that threw. */
++    public int started() { return started; }
++    public int completed() { return completed; }
++    public int peakInFlight() { return peakInFlight; }
++    public List<Integer> queuedCounts() { return List.of(queues.get(0).size(), queues.get(1).size()); }
++    public List<Pending<K, R>> pending() {
++        var result = new ArrayList<Pending<K, R>>(2);
++        for (var slot : slots) if (slot != null) result.add(slot);
++        return List.copyOf(result);
++    }
++
++    /** This signal never performs native work on the caller's thread. */
++    public void requestAbandon() { abandonRequested = true; }
++
++    /** Reap each ready lane independently, then admit at most one request per
++     * free lane. A request returned during abandonment still becomes owned and
++     * is closed. Abandonment returns false; failures propagate after cleanup. */
++    public boolean poll() {
++        if (stopForAbandonment()) return false;
++        requireOpen();
++        if (polling) throw new IllegalStateException("Endpoint exploration cannot poll recursively");
++        polling = true;
++        try {
++            for (int lane = 0; lane < 2; lane++) {
++                var slot = slots.get(lane);
++                if (slot == null) continue;
++                boolean ready = adapter.ready(slot.request());
++                if (stopForAbandonment()) return false;
++                requireOpen();
++                if (!ready) continue;
++                adapter.validate(slot.key(), slot.request());
++                if (stopForAbandonment()) return false;
++                requireOpen();
++                // Detach before closing so exceptions cannot close a payload twice.
++                slots.set(lane, null); completed++;
++                closeOne(slot.request());
++            }
++            for (int lane = 0; lane < 2; lane++) {
++                if (stopForAbandonment()) return false;
++                requireOpen();
++                if (slots.get(lane) != null || queues.get(lane).isEmpty()) continue;
++                K key = queues.get(lane).remove();
++                started++;
++                R request = Objects.requireNonNull(adapter.request(lane, key), "native endpoint request");
++                if (slots.stream().anyMatch(slot -> slot != null && slot.request() == request))
++                    throw new IllegalStateException("Endpoint lanes cannot share an owned request object");
++                slots.set(lane, new Pending<>(lane, key, request));
++                peakInFlight = Math.max(peakInFlight, pending().size());
++                if (stopForAbandonment()) return false;
++                requireOpen();
++            }
++            if (stopForAbandonment()) return false;
++            return completed == total;
++        } catch (RuntimeException | Error failure) {
++            try { close(); }
++            catch (RuntimeException | Error cleanup) {
++                if (cleanup != failure) failure.addSuppressed(cleanup);
++            }
++            throw failure;
++        } finally {
++            polling = false;
++        }
++    }
++
++    private boolean stopForAbandonment() {
++        if (!abandonRequested) return false;
++        close();
++        return true;
++    }
++
++    private void requireOpen() {
++        if (closed) throw new IllegalStateException("Endpoint exploration is closed");
++    }
++
++    private static void closeOne(AutoCloseable request) {
++        try { request.close(); }
++        catch (Exception failure) { throw unchecked(failure); }
++    }
++
++    private static RuntimeException unchecked(Throwable failure) {
++        if (failure instanceof Error error) throw error;
++        if (failure instanceof RuntimeException runtime) return runtime;
++        return new IllegalStateException("Cannot close owned endpoint request", failure);
++    }
++
++    /** Remove every ownership reference before attempting all closes. Each
++     * accepted payload gets one close attempt, even if another close throws. */
++    @Override public void close() {
++        closed = true;
++        var releasing = pending();
++        for (int lane = 0; lane < 2; lane++) {
++            slots.set(lane, null); queues.get(lane).clear();
++        }
++        Throwable failure = null;
++        for (var slot : releasing) {
++            try { slot.request().close(); }
++            catch (Throwable cause) {
++                if (failure == null) failure = cause;
++                else if (failure != cause) failure.addSuppressed(cause);
++            }
++        }
++        if (failure != null) throw unchecked(failure);
++    }
++}
+diff --git a/addon/src/test/java/com/huntersandgates/test/client/EndpointChunkExplorationTest.java b/addon/src/test/java/com/huntersandgates/test/client/EndpointChunkExplorationTest.java
+new file mode 100644
+index 000000000..80aa5b982
+--- /dev/null
++++ b/addon/src/test/java/com/huntersandgates/test/client/EndpointChunkExplorationTest.java
+@@ -0,0 +1,214 @@
++package com.huntersandgates.test.client;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++import java.io.IOException;
++import java.util.ArrayList;
++import java.util.List;
++import java.util.concurrent.atomic.AtomicReference;
++import java.util.function.Consumer;
++import java.util.stream.IntStream;
++import org.junit.jupiter.api.Test;
++
++class EndpointChunkExplorationTest {
++    private static final class Request implements AutoCloseable {
++        final int lane, key;
++        boolean ready;
++        int closes;
++        Exception closeFailure;
++        Request(int lane, int key) { this.lane = lane; this.key = key; }
++        @Override public void close() throws Exception {
++            closes++;
++            if (closeFailure != null) throw closeFailure;
++        }
++    }
++
++    private static final class NativeAdapter implements EndpointChunkExploration.Adapter<Integer, Request> {
++        final List<Request> requests = new ArrayList<>();
++        final List<Integer> validated = new ArrayList<>();
++        final RuntimeException failure = new IllegalStateException("native test failure");
++        Integer startFailure, readyFailure, validationFailure;
++        Consumer<Request> beforeReturn = request -> {};
++        @Override public Request request(int lane, Integer key) {
++            if (key.equals(startFailure)) throw failure;
++            assertTrue(requests.stream().noneMatch(request -> request.lane == lane && request.closes == 0));
++            assertTrue(requests.stream().filter(request -> request.closes == 0).count() < 2);
++            var request = new Request(lane, key); requests.add(request);
++            beforeReturn.accept(request);
++            return request;
++        }
++        @Override public boolean ready(Request request) {
++            if (Integer.valueOf(request.key).equals(readyFailure)) throw failure;
++            return request.ready;
++        }
++        @Override public void validate(Integer key, Request request) {
++            assertEquals(key.intValue(), request.key);
++            assertTrue(request.ready, "Validation cannot manufacture native completion");
++            if (key.equals(validationFailure)) throw failure;
++            validated.add(key);
++        }
++        Request live(int lane) {
++            return requests.stream().filter(request -> request.lane == lane && request.closes == 0).findFirst().orElseThrow();
++        }
++    }
++
++    private static List<Integer> keys(int start, int count) {
++        return IntStream.range(start, start + count).boxed().toList();
++    }
++
++    @Test void slowOriginCannotHoldBackItsEightDestinationChunksAndAllTwentyFourAreRequired() {
++        var adapter = new NativeAdapter();
++        try (var queue = new EndpointChunkExploration<>(List.of(keys(0, 16), keys(100, 8)), 1024, adapter)) {
++            assertEquals(24, queue.total());
++            assertFalse(queue.poll());
++            var slow = adapter.live(0);
++            assertEquals(List.of(0, 100), queue.pending().stream().map(EndpointChunkExploration.Pending::key).toList());
++            for (int key = 100; key < 108; key++) {
++                var fast = adapter.live(1); assertEquals(key, fast.key); fast.ready = true;
++                assertFalse(queue.poll(), "A completed destination cannot substitute for the unfinished origin");
++                assertSame(slow, adapter.live(0)); assertEquals(0, slow.closes);
++            }
++            assertEquals(keys(100, 8), adapter.validated);
++            assertEquals(8, queue.completed()); assertEquals(9, queue.started());
++            assertEquals(List.of(15, 0), queue.queuedCounts());
++            assertFalse(queue.poll());
++            for (int key = 0; key < 16; key++) {
++                var next = adapter.live(0); assertEquals(key, next.key); next.ready = true;
++                assertEquals(key == 15, queue.poll());
++            }
++            assertEquals(24, queue.started()); assertEquals(24, queue.completed());
++            assertEquals(2, queue.peakInFlight());
++            assertEquals(List.of(0, 0), queue.queuedCounts()); assertTrue(queue.pending().isEmpty());
++            assertEquals(keys(0, 16), adapter.requests.stream().filter(request -> request.lane == 0).map(request -> request.key).toList());
++            assertEquals(keys(100, 8), adapter.requests.stream().filter(request -> request.lane == 1).map(request -> request.key).toList());
++            assertTrue(adapter.requests.stream().allMatch(request -> request.closes == 1));
++            assertTrue(queue.poll(), "Repeated completion must not create more requests");
++        }
++        assertTrue(adapter.requests.stream().allMatch(request -> request.closes == 1));
++    }
++
++    @Test void immutableFootprintsDeduplicateTheStableUnionWithoutChangingPerEndpointOrder() {
++        var first = new ArrayList<>(List.of(1, 2, 2, 3));
++        var second = new ArrayList<>(List.of(3, 4, 1, 5, 5));
++        var adapter = new NativeAdapter();
++        try (var queue = new EndpointChunkExploration<>(List.of(first, second), 5, adapter)) {
++            first.clear(); second.clear();
++            assertEquals(5, queue.total()); assertEquals(List.of(3, 2), queue.queuedCounts());
++            assertThrows(UnsupportedOperationException.class, () -> queue.queuedCounts().clear());
++            assertFalse(queue.poll());
++            assertThrows(UnsupportedOperationException.class, () -> queue.pending().clear());
++            for (int round = 0; round < 3; round++) {
++                for (var pending : queue.pending()) pending.request().ready = true;
++                assertEquals(round == 2, queue.poll());
++            }
++            assertEquals(List.of(1, 4, 2, 5, 3), adapter.requests.stream().map(request -> request.key).toList());
++            assertEquals(5, queue.completed()); assertEquals(5, queue.started());
++        }
++    }
++
++    @Test void budgetAndTwoEndpointShapeAreCheckedBeforeAnyNativeRequest() {
++        var adapter = new NativeAdapter();
++        assertThrows(IllegalArgumentException.class, () -> new EndpointChunkExploration<>(List.of(keys(0, 16), keys(100, 8)), 23, adapter));
++        assertThrows(IllegalArgumentException.class, () -> new EndpointChunkExploration<>(List.of(List.of(1)), 10, adapter));
++        assertThrows(IllegalArgumentException.class, () -> new EndpointChunkExploration<>(List.of(List.of(1), List.of(2), List.of(3)), 10, adapter));
++        assertThrows(IllegalArgumentException.class, () -> new EndpointChunkExploration<>(List.of(List.of(1), List.of(2)), -1, adapter));
++        assertTrue(adapter.requests.isEmpty());
++        try (var empty = new EndpointChunkExploration<Integer, Request>(List.of(List.of(), List.of()), 0, adapter)) {
++            assertTrue(empty.poll()); assertEquals(0, empty.total()); assertEquals(0, empty.peakInFlight());
++        }
++    }
++
++    @Test void startReadinessAndExactCompletionFailuresCloseEveryAlreadyOwnedRequest() {
++        for (String phase : List.of("start", "ready", "validate")) {
++            var adapter = new NativeAdapter();
++            var queue = new EndpointChunkExploration<>(List.of(List.of(1, 2), List.of(3, 4)), 4, adapter);
++            if (phase.equals("start")) {
++                adapter.startFailure = 3;
++            } else {
++                assertFalse(queue.poll());
++                if (phase.equals("ready")) adapter.readyFailure = 1;
++                else { adapter.validationFailure = 1; adapter.live(0).ready = true; }
++            }
++            assertSame(adapter.failure, assertThrows(IllegalStateException.class, queue::poll));
++            assertTrue(queue.pending().isEmpty()); assertEquals(List.of(0, 0), queue.queuedCounts());
++            assertEquals(0, queue.completed());
++            assertTrue(adapter.requests.stream().allMatch(request -> request.closes == 1));
++            assertDoesNotThrow(queue::close);
++            assertThrows(IllegalStateException.class, queue::poll);
++            assertTrue(adapter.requests.stream().allMatch(request -> request.closes == 1));
++        }
++    }
++
++    @Test void aCloseFailureAfterValidationStillReleasesTheOtherLaneAndCannotReportSuccess() {
++        var adapter = new NativeAdapter();
++        var queue = new EndpointChunkExploration<>(List.of(List.of(1), List.of(2)), 2, adapter);
++        assertFalse(queue.poll());
++        var first = adapter.live(0); var second = adapter.live(1);
++        first.ready = true; second.ready = true;
++        first.closeFailure = new IOException("native ticket release failure");
++        var failure = assertThrows(IllegalStateException.class, queue::poll);
++        assertSame(first.closeFailure, failure.getCause());
++        assertEquals(1, queue.completed(), "Only the validated request is counted before cleanup failed");
++        assertEquals(1, first.closes); assertEquals(1, second.closes);
++        assertTrue(queue.pending().isEmpty()); assertDoesNotThrow(queue::close);
++        assertThrows(IllegalStateException.class, queue::poll);
++    }
++
++    @Test void abandonmentBeforeAdmissionAndFromAnotherThreadDoesNotRunNativeWorkOrPass() throws Exception {
++        var unused = new NativeAdapter();
++        var early = new EndpointChunkExploration<>(List.of(List.of(1), List.of(2)), 2, unused);
++        early.requestAbandon(); assertFalse(early.poll()); assertFalse(early.poll());
++        assertTrue(unused.requests.isEmpty()); assertEquals(0, early.completed());
++        var adapter = new NativeAdapter();
++        var queue = new EndpointChunkExploration<>(List.of(List.of(1), List.of(2)), 2, adapter);
++        assertFalse(queue.poll());
++        var signal = new Thread(queue::requestAbandon); signal.start(); signal.join();
++        assertTrue(adapter.requests.stream().allMatch(request -> request.closes == 0), "Signal alone must not call native cleanup from another thread");
++        adapter.requests.forEach(request -> request.ready = true);
++        assertFalse(queue.poll()); assertFalse(queue.poll());
++        assertEquals(0, queue.completed()); assertTrue(queue.pending().isEmpty());
++        assertTrue(adapter.requests.stream().allMatch(request -> request.closes == 1));
++        assertDoesNotThrow(queue::close);
++    }
++
++    @Test void abandonmentDuringAStartClosesItsReturnedPayloadAndDoesNotAdmitThePeer() {
++        var adapter = new NativeAdapter();
++        var holder = new AtomicReference<EndpointChunkExploration<Integer, Request>>();
++        var queue = new EndpointChunkExploration<>(List.of(List.of(1), List.of(2)), 2, adapter);
++        holder.set(queue); adapter.beforeReturn = request -> holder.get().requestAbandon();
++        assertFalse(queue.poll()); assertEquals(1, queue.started()); assertEquals(0, queue.completed());
++        assertEquals(1, adapter.requests.size()); assertEquals(1, adapter.requests.getFirst().closes);
++        assertTrue(queue.pending().isEmpty()); assertDoesNotThrow(queue::close);
++        assertFalse(queue.poll());
++    }
++
++    @Test void cleanupAttemptsBothClosesOnceEvenWhenBothThrowAndKeepsTheOriginalFailure() {
++        var adapter = new NativeAdapter();
++        var queue = new EndpointChunkExploration<>(List.of(List.of(1), List.of(2)), 2, adapter);
++        assertFalse(queue.poll());
++        var first = adapter.live(0); var second = adapter.live(1);
++        first.closeFailure = new IOException("first release"); second.closeFailure = new IOException("second release");
++        adapter.readyFailure = 1;
++        var failure = assertThrows(IllegalStateException.class, queue::poll);
++        assertSame(adapter.failure, failure);
++        assertEquals(1, failure.getSuppressed().length);
++        var cleanup = failure.getSuppressed()[0];
++        assertSame(first.closeFailure, cleanup.getCause());
++        assertArrayEquals(new Throwable[]{second.closeFailure}, first.closeFailure.getSuppressed());
++        assertEquals(1, first.closes); assertEquals(1, second.closes);
++        assertDoesNotThrow(queue::close); assertTrue(queue.pending().isEmpty());
++    }
++
++    @Test void twoLanesCannotAliasTheSameOwnedPayload() {
++        var request = new Request(0, 1);
++        var adapter = new EndpointChunkExploration.Adapter<Integer, Request>() {
++            public Request request(int lane, Integer key) { return request; }
++            public boolean ready(Request value) { return false; }
++            public void validate(Integer key, Request value) { fail("Aliased requests cannot complete"); }
++        };
++        var queue = new EndpointChunkExploration<>(List.of(List.of(1), List.of(2)), 2, adapter);
++        assertThrows(IllegalStateException.class, queue::poll);
++        assertEquals(1, request.closes); assertDoesNotThrow(queue::close);
++        assertTrue(queue.pending().isEmpty());
++    }
++}

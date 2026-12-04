@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "run_id": 47190209551,
+  "job_id": 144553303950,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "status": "failed",
+  "reason": "native-schedule",
+  "original_error": "Disposable city fixture watchdog: native-schedule deadline exceeded",
+  "fixture_total_elapsed_ms": 6217012,
+  "fixture_total_limit_ms": 7200000,
+  "original_start_step": {
+    "line": 5865,
+    "at": "2026-12-03T21:07:46.8948935Z",
+    "step": "wait for a real empty charter aircraft with open doors"
+  },
+  "original_watchdog_event": {
+    "line": 5899,
+    "at": "2026-12-03T21:42:02.4945234Z",
+    "original_line": "2026-12-03T21:42:02.4945234Z HUNTERS_GATES_CITY_WATCHDOG_FAILED: modern-smoke native-schedule deadline; step=wait for a real empty charter aircraft with open doors; diagnostic=diagnostic-watchdog-modern-smoke.txt"
+  },
+  "actual_charter_step_elapsed_ms_from_complete_log": 2055599.6300000001,
+  "watchdog_step_elapsed_ms": 6,
+  "watchdog_step_elapsed_meaning": "Age since last accepted native-clock advance, not elapsed duration of charter availability step",
+  "native_wait_budget_ms": 2050250,
+  "air_wall_cap_ms": 2700000,
+  "stall_guard_ms": 240000,
+  "entry_native_ms": 1796330564326,
+  "last_retained_native_ms": 1796332613276,
+  "native_deadline_ms": 1796332614576,
+  "remaining_native_ms_at_last_retained_poll": 1300,
+  "retained_progress_samples": 405,
+  "last_retained_poll_wall_ms": 2048936,
+  "recorded_completed_checks": 998,
+  "recorded_captures": 47,
+  "completed_paid_journeys": 6,
+  "completed_paid_fares": 28,
+  "charter_offer_purchase_or_boarding_completed": false,
+  "owned_aircraft_or_same_world_reopen_completed": false,
+  "terminal_snapshot": {
+    "facility": "f/1/0/airport/0",
+    "title": "Airport",
+    "address": "325 Airport Way, district 0",
+    "section": "TRAVEL",
+    "message": "Showing private charter departures.",
+    "gold": 908308,
+    "revision": 0,
+    "offset": 2,
+    "total": 4,
+    "rows": [
+      {
+        "title": "More transport choices",
+        "lines": [
+          "Services open when their routes and departure stops are ready."
+        ],
+        "actions": [
+          {
+            "label": "Flight",
+            "verb": "travel_mode",
+            "target": "",
+            "value": "FLIGHT"
+          },
+          {
+            "label": "Selected: Private charter",
+            "verb": "travel_mode",
+            "target": "",
+            "value": "CHARTER"
+          }
+        ]
+      },
+      {
+        "title": "Private flight \u00b7 country 0, city 1",
+        "lines": [
+          "A charter requires a direct operating public flight to this airport."
+        ],
+        "actions": []
+      }
+    ]
+  },
+  "terminal_snapshot_limit": "Last retained menu state; individual availability-poll return reasons are not logged",
+  "artifact_id": 15775862587,
+  "artifact_sha256": "2cecd26c3dc919daa7425b51b8ea6b4a94bf6ca49b7ea2d3409a8e1de5f2c55b",
+  "job_log_sha256": "e708ba00ee873e9045c175d262121c8bd721e919c2d3274e61746041355319f9",
+  "source_cause": "Under investigation; do not infer a live branch trace from native route selection or last menu snapshot",
+  "full_normal_acceptance": false
+}

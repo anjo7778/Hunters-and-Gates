@@ -1,0 +1,110 @@
+[
+  {
+    "boundary": "before_native_demotion",
+    "world_tick": 22,
+    "actor_tick": 0,
+    "actor_uuid": "d17a7daa-b77d-4c1d-bebe-b479f2dc6e40",
+    "original_native_body": true,
+    "actor_removed": false,
+    "actor_removal": "null",
+    "x": -7114087.5,
+    "y": -58.0,
+    "z": -4545415.5,
+    "destination_x": -7114097.5,
+    "destination_y": -58.0,
+    "destination_z": -4545415.5,
+    "distance_squared": 100.0,
+    "return_tag_present": true,
+    "cleanup_pending": false,
+    "tournament_pending": false,
+    "health_before": 31.5,
+    "health_now": 31.5,
+    "max_health_now": 31.5,
+    "destination_loaded": true,
+    "destination_standable": true,
+    "witnesses": [
+      {
+        "uuid": "3b86e87f-8b26-4682-988f-22174638a8a1",
+        "removed": false,
+        "removal": "null"
+      },
+      {
+        "uuid": "4c9c2227-e7d7-40bb-9adb-bbfbb3a62adf",
+        "removed": false,
+        "removal": "null"
+      }
+    ]
+  },
+  {
+    "boundary": "after_native_retracking",
+    "world_tick": 22,
+    "actor_tick": 0,
+    "actor_uuid": "d17a7daa-b77d-4c1d-bebe-b479f2dc6e40",
+    "original_native_body": true,
+    "actor_removed": false,
+    "actor_removal": "null",
+    "x": -7114087.5,
+    "y": -58.0,
+    "z": -4545415.5,
+    "destination_x": -7114097.5,
+    "destination_y": -58.0,
+    "destination_z": -4545415.5,
+    "distance_squared": 100.0,
+    "return_tag_present": true,
+    "cleanup_pending": true,
+    "tournament_pending": true,
+    "health_before": 31.5,
+    "health_now": 31.5,
+    "max_health_now": 31.5,
+    "destination_loaded": true,
+    "destination_standable": true,
+    "witnesses": [
+      {
+        "uuid": "3b86e87f-8b26-4682-988f-22174638a8a1",
+        "removed": false,
+        "removal": "null"
+      },
+      {
+        "uuid": "4c9c2227-e7d7-40bb-9adb-bbfbb3a62adf",
+        "removed": false,
+        "removal": "null"
+      }
+    ]
+  },
+  {
+    "boundary": "after_original_one_tick_delay",
+    "world_tick": 23,
+    "actor_tick": 1,
+    "actor_uuid": "d17a7daa-b77d-4c1d-bebe-b479f2dc6e40",
+    "original_native_body": true,
+    "actor_removed": false,
+    "actor_removal": "null",
+    "x": -7114097.5,
+    "y": -58.0,
+    "z": -4545415.5,
+    "destination_x": -7114097.5,
+    "destination_y": -58.0,
+    "destination_z": -4545415.5,
+    "distance_squared": 0.0,
+    "return_tag_present": false,
+    "cleanup_pending": false,
+    "tournament_pending": false,
+    "health_before": 31.5,
+    "health_now": 31.5,
+    "max_health_now": 31.5,
+    "destination_loaded": true,
+    "destination_standable": true,
+    "witnesses": [
+      {
+        "uuid": "3b86e87f-8b26-4682-988f-22174638a8a1",
+        "removed": false,
+        "removal": "null"
+      },
+      {
+        "uuid": "4c9c2227-e7d7-40bb-9adb-bbfbb3a62adf",
+        "removed": false,
+        "removal": "null"
+      }
+    ]
+  }
+]

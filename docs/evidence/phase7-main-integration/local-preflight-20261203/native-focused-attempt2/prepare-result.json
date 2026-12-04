@@ -1,0 +1,18 @@
+{
+  "completed_utc": "2026-12-04T00:20:44.821029+00:00",
+  "exit_code": 0,
+  "source_context_after": {
+    "scope": "Unpublished local merge preview; HEAD/tree identify the base, not the merged files",
+    "base_head": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+    "base_tree": "7d05caedcfde32e04515f19fdc3d712788eb218e",
+    "merge_heads": [
+      "c165529a82719c90a8a3451d6687f5b7e06a32d6"
+    ],
+    "tracked_status_entries": 3240,
+    "tracked_status_sha256": "8a06894877791c9c4b39300ffb8bbc7c7c8e612c0ca65f8183dc5b28d707023d",
+    "unmerged_index_paths": [],
+    "identity_authority": "source-inputs.json plus runtime-inputs.json, not a clean committed tree"
+  },
+  "source_and_launcher_hashes_unchanged": true,
+  "prepare_log_sha256": "3c3aad8ab6b4c992a77aec1afa27eae57874cd68b3421d71d904e3a8a1d0e31a"
+}

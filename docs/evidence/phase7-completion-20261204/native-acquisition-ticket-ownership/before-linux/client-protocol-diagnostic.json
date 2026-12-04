@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only",
+  "world_directory": "gametest-npc-aegis-acquisition",
+  "fresh_world_run": "43da2ba1-323b-4d00-a057-e99a4a4a73d3",
+  "fixture_stage": 3,
+  "keep_alive": {
+    "observed_challenges": 0,
+    "exercised": false,
+    "exchanges": [],
+    "history_truncated": false,
+    "responses_sent": 0
+  }
+}

@@ -1,6 +1,7 @@
 package com.huntersandgates.test.client;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.immersion.GuildBrandingService;
 import com.huntersandgates.society.NativeGrowthCarrier;
 import com.huntersandgates.society.NativeGrowthCodec;
 import com.huntersandgates.society.NativeGrowthState;
@@ -49,6 +50,7 @@ public final class NativePresentationClientProbe {
     private static final String PRESENTATION_GUILD_MARK = " • ["
             + com.huntersandgates.immersion.GuildCrest.cleanName(PRESENTATION_GUILD_NAME, 24) + "]";
     private record Actor(UUID profile, UUID entity, String name, String rank, String skin,
+                         GuildBrandingService.MemberMark guildMark,
                          NativeGrowthState growth, SocietyHunterProfile original) {}
     private static volatile List<Actor> actors = List.of();
     private static volatile Map<String, Object> evidence = Map.of();
@@ -117,14 +119,16 @@ public final class NativePresentationClientProbe {
             require(disclosed.id().equals(profile.hunterId) && disclosed.country() == citizen.residence()
                             && disclosed.rank().equals(registered.name()),
                     "Portrait fixture must publish the exact actual native identity and registered rank");
+            var guildMark = GuildBrandingService.publicMemberMark(player.server, profile);
+            require(guildMark != null && !guildMark.name().isBlank(),
+                    "Published native fixture must have its actual authorized guild mark");
             // Native join may temporarily overwrite CustomName; its real baseTick
-            // restores the public persistent label and skin before clientReady.
-            // The active disclosure above also authorizes the exact native guild
-            // mark; clientReady waits for that identity refresh instead of the
-            // temporary unbranded name left by the initial pre-license sync.
+            // restores the public persistent label and skin. The existing wait
+            // also observes the guild mark after ordinary native identity sync;
+            // publishing the license above does not force an extra refresh.
             String skin = HunterAppearanceResolver.skinKey(profile);
             require(HunterSkinLibrary.isPackSkin(profile.appearanceSkinId), "Presentation fixture must exercise a real packaged native skin");
-            created.add(new Actor(profile.hunterId, hunter.getUUID(), profile.name, registered.name(), skin, growth, profile));
+            created.add(new Actor(profile.hunterId, hunter.getUUID(), profile.name, registered.name(), skin, guildMark, growth, profile));
         }
         actors = List.copyOf(created);
         data.setDirty(); guilds.markDirty(); countries.setDirty();
@@ -133,6 +137,9 @@ public final class NativePresentationClientProbe {
         values.put("profile_ids", actors.stream().map(actor -> actor.profile().toString()).toList());
         values.put("entity_ids", actors.stream().map(actor -> actor.entity().toString()).toList());
         values.put("native_functional_ranks", List.of("S", "S", "S", "S"));
+        values.put("authorized_guild_marks", actors.stream().map(actor -> Map.of(
+                "profile_uuid", actor.profile().toString(), "name", actor.guildMark().name(),
+                "color_rgb", actor.guildMark().color())).toList());
         values.put("fixture", "four explicitly prepared native identities with disclosed Association licenses in their actual regions; registered ranks and hidden current ranks remain separate");
         evidence = Map.copyOf(values);
     }
@@ -142,9 +149,15 @@ public final class NativePresentationClientProbe {
     public static String dossierName(){return actors.getLast().name();}
     public static void observeDossierPortrait(String profile,String entity,String skin){
         var actor=actors.getLast();
-        require(actor.profile().toString().equals(profile)&&actor.entity().toString().equals(entity)&&actor.skin().equals(skin),
-                "Dossier portrait must draw the same actual native profile, tracked entity and synchronized appearance");
-        require(clientReady(),"Portrait drawing must preserve the actual native labels, skins and functional ranks");
+        try {
+            require(actor.profile().toString().equals(profile)&&actor.entity().toString().equals(entity)&&actor.skin().equals(skin),
+                    "Dossier portrait must draw the same actual native profile, tracked entity and synchronized appearance");
+            require(clientReady(),"Portrait drawing must preserve the actual native labels, skins and functional ranks");
+        } catch (IllegalStateException failure) {
+            try { recordDossierFailure(profile, entity, skin); }
+            catch (RuntimeException diagnosticFailure) { failure.addSuppressed(diagnosticFailure); }
+            throw failure;
+        }
         update(Map.of("dossier_native_portrait",true,"dossier_profile_uuid",profile,"dossier_entity_uuid",entity,"dossier_skin_key",skin));
     }
     public static List<String> registeredRanks() { return actors.stream().map(Actor::rank).toList(); }
@@ -160,12 +173,76 @@ public final class NativePresentationClientProbe {
             if (hunter == null || hunter.getCustomName() == null) return false;
             String text = hunter.getCustomName().getString();
             if (!(text.startsWith("[" + actor.rank() + "]") || text.startsWith("[" + actor.rank() + " •"))
-                    || !text.endsWith("] " + actor.name() + PRESENTATION_GUILD_MARK) || !hunter.isCustomNameVisible()
+                    || !text.endsWith(expectedNameEnding(actor)) || !hunter.isCustomNameVisible()
                     || !actor.skin().equals(HunterAppearanceResolver.syncedSkinKey(hunter))) return false;
             require(hunter.getEntityData().get(HunterEntity.DATA_Rank).equals("S"),
                     "Synchronized presentation changed native functional rank");
         }
         return true;
+    }
+
+    private static String expectedNameEnding(Actor actor) {
+        return "] " + actor.name() + " • [" + actor.guildMark().name() + "]";
+    }
+
+    /** Failure-only, bounded client observation; no entity updates or server work. */
+    private static void recordDossierFailure(String profile, String entity, String skin) {
+        var level = Minecraft.getInstance().level;
+        var tracked = actors.stream().limit(4).toList();
+        var found = new LinkedHashMap<UUID, HunterEntity>();
+        int scanned = 0;
+        boolean saturated = false;
+        if (level != null) for (var candidate : level.entitiesForRendering()) {
+            if (scanned == 4096) { saturated = true; break; }
+            scanned++;
+            if (candidate instanceof HunterEntity hunter
+                    && tracked.stream().anyMatch(actor -> actor.entity().equals(hunter.getUUID())))
+                found.put(hunter.getUUID(), hunter);
+            if (found.size() == tracked.size()) break;
+        }
+        var states = new ArrayList<Map<String, Object>>();
+        for (var actor : tracked) {
+            var hunter = found.get(actor.entity());
+            var state = new LinkedHashMap<String, Object>();
+            state.put("profile_uuid", actor.profile().toString());
+            state.put("entity_uuid", actor.entity().toString());
+            state.put("expected_rank", actor.rank());
+            state.put("expected_name_ending", expectedNameEnding(actor));
+            state.put("expected_skin", actor.skin());
+            state.put("expected_guild_mark", actor.guildMark().name());
+            state.put("expected_guild_color_rgb", actor.guildMark().color());
+            state.put("native_entity_found", hunter != null);
+            if (hunter != null) {
+                var name = hunter.getCustomName();
+                String text = name == null ? "" : name.getString();
+                String syncedSkin = HunterAppearanceResolver.syncedSkinKey(hunter);
+                String nativeRank = hunter.getEntityData().get(HunterEntity.DATA_Rank);
+                state.put("custom_name_present", name != null);
+                state.put("custom_name", diagnosticText(text));
+                state.put("custom_name_truncated", text.length() > 512);
+                state.put("registered_rank_prefix_matches", text.startsWith("[" + actor.rank() + "]")
+                        || text.startsWith("[" + actor.rank() + " •"));
+                state.put("name_and_guild_ending_matches", text.endsWith(expectedNameEnding(actor)));
+                state.put("custom_name_visible", hunter.isCustomNameVisible());
+                state.put("synced_skin", diagnosticText(syncedSkin));
+                state.put("skin_matches", actor.skin().equals(syncedSkin));
+                state.put("native_rank", diagnosticText(nativeRank));
+                state.put("native_rank_matches", "S".equals(nativeRank));
+                state.put("alive", hunter.isAlive());
+                state.put("removed", hunter.isRemoved());
+            }
+            states.add(Map.copyOf(state));
+        }
+        update(Map.of("dossier_readiness_failure", Map.of(
+                "profile_uuid", diagnosticText(profile), "entity_uuid", diagnosticText(entity),
+                "portrait_skin", diagnosticText(skin), "level_present", level != null,
+                "actor_count", actors.size(), "render_entities_scanned", scanned,
+                "entity_scan_limit", 4096, "entity_scan_saturated", saturated,
+                "actors", List.copyOf(states))));
+    }
+
+    private static String diagnosticText(String value) {
+        return value == null ? "" : value.substring(0, Math.min(512, value.length()));
     }
 
     public static void observeClientNames() {

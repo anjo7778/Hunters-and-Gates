@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "source_commit": "4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58",
+  "source_tree": "6389cff839cb30979eb8087c48941223183ee7fc",
+  "source_directory": "/tmp/phase7-isolated-integration-a74b51486894",
+  "tracked_clean_before": true,
+  "started_utc": "2026-12-03T15:34:13.021143+00:00",
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "input_files_hashed": 125,
+  "input_inventory_sha256": "bc5bf28db75ea3060f519b82bce4127c6000d1c7e4398a70322349a33c57ed6f",
+  "tracked_tree_inventory_sha256": "bada03811805c4139d824bf1c4e0be2d0c2e45f7d388a93e6889b3f60feb7c5d",
+  "intermediate_failure": {
+    "source": "/tmp/phase7-isolated-integration-a74b51486894/docs/evidence/phase7-testing-continuation/preflight-python-before-fixture-correction.log",
+    "retained": "intermediate-python-before-fixture-correction.log",
+    "sha256": "5106bb115299f1211dbd70eb51cc0b50eea73d062aac4f53a2bb82304ed7f37e",
+    "scope": "Earlier pre-correction run, retained separately; not final candidate acceptance.",
+    "tests": 546,
+    "reported_seconds": 123.37,
+    "failures": 1,
+    "classification": "Added synthetic cross-journey control retained the source frame filename, so the existing strict filename check rejected it before the intended rarity check. Final source corrects only that synthetic filename."
+  },
+  "results": {
+    "python": {
+      "kind": "python",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/tmp/phase7-isolated-integration-a74b51486894",
+      "started_utc": "2026-12-03T15:34:13.302474+00:00",
+      "completed_utc": "2026-12-03T15:36:08.371784+00:00",
+      "wall_seconds": 115.069,
+      "exit_code": 0,
+      "log": "/tmp/phase7-combined-final-validation/python-final.log",
+      "bytes": 95253,
+      "sha256": "fe983909b75350536e9637efa0e624455232e941c955af158d6ca350dbd9a486",
+      "tests": 546,
+      "reported_seconds": 114.86,
+      "failures": 0,
+      "errors": 0,
+      "unittest_ok": true
+    },
+    "assets": {
+      "kind": "assets",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/verify_asset_library.py"
+      ],
+      "cwd": "/tmp/phase7-isolated-integration-a74b51486894",
+      "started_utc": "2026-12-03T15:34:13.302474+00:00",
+      "completed_utc": "2026-12-03T15:34:13.484681+00:00",
+      "wall_seconds": 0.182,
+      "exit_code": 0,
+      "log": "/tmp/phase7-combined-final-validation/assets-final.log",
+      "bytes": 62,
+      "sha256": "b81a7655de7bce18e82963bc1cd6ccd9456039718d3dcc45a866f0151268e345",
+      "asset_records": 706
+    }
+  },
+  "source_commit_after": "4e9d4b3b40a5f67e2b2f7b45e29544d65e846b58",
+  "source_tree_after": "6389cff839cb30979eb8087c48941223183ee7fc",
+  "tracked_status_after": "",
+  "tracked_clean_after": true,
+  "changed_input_hashes": [],
+  "source_unchanged": true,
+  "completed_utc": "2026-12-03T15:36:36.737576+00:00",
+  "status": "passed",
+  "scope": "Complete Python suite and complete source asset verifier on frozen final candidate. No source edits, native runs, Gradle runs, or remote changes by this validation worker. Rendered/native acceptance remains independent."
+}

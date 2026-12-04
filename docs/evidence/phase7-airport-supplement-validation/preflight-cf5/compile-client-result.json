@@ -1,0 +1,8 @@
+{
+  "session_id": 64509,
+  "chunk_id": "67862c",
+  "wall_time_seconds": 3.4478e-05,
+  "exit_code": 0,
+  "original_token_count": 279,
+  "output": "To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :createMinecraftArtifacts UP-TO-DATE\n> Task :verifyPinnedDependencies\n> Task :compileJava UP-TO-DATE\n> Task :processResources UP-TO-DATE\n> Task :classes UP-TO-DATE\n\n> Task :compileClientTestJava\nNote: /workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n\n[Incubating] Problems report is available at: file:///workspace/scratch/a74b51486894/phase7-dossier-guild-fixture-recovery/addon/build/reports/problems/problems-report.html\n\nBUILD SUCCESSFUL in 11s\n5 actionable tasks: 2 executed, 3 up-to-date\nConsider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html\n"
+}

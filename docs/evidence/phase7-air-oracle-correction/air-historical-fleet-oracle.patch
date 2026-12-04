@@ -1,0 +1,130 @@
+diff --git a/tools/verify_air_timetable.py b/tools/verify_air_timetable.py
+--- a/tools/verify_air_timetable.py
++++ b/tools/verify_air_timetable.py
+@@ -2,6 +2,9 @@
+ 
+ Original max-two native pools may be lazily populated by MTR. They are never
+ represented as one-car sidings and cannot extend the original frozen deadline.
++Native finite pools may retire a completed aircraft before the final save; the
++boarded body must instead match the original active boarding fleet, route, model
++and native alighting record. Final-save fleet equality is checked on reopen.
+ Synthetic unit fixtures do not accept an actual rendered/paid flight.
+ """
+ import math
+@@ -82,7 +85,7 @@
+         require(all(active[sid]==int(row[active_key]) for sid,row in by_side.items()),"Native AIR schedule and actual occupancy disagree")
+     return rows
+ 
+-def validate(value,leg,ticket_start,fleet,*,offer_before_purchase=False):
++def validate(value,leg,ticket_start,*,offer_before_purchase=False):
+     wait=mapping(value,"Frozen native AIR wait")
+     for key,expected in {"schema":1,"quantum_millis":QUANTUM,"stop_grace_millis":STOP_GRACE,"stall_wall_limit_millis":STALL_LIMIT,"fixture_total_limit_millis":TOTAL_LIMIT}.items():
+         require(type(wait.get(key)) is int and wait[key]==expected,"AIR wait changed its "+key+" contract")
+@@ -91,7 +94,7 @@
+     for key in ("origin_platform","destination_platform","native_route"):
+         require(wait.get(key)==identity(leg.get(key),"Paid AIR "+key),"AIR observation differs from actual paid platforms/route")
+     origin,destination,route=(wait[k] for k in ("origin_platform","destination_platform","native_route"));require(origin!=destination,"AIR platforms identical")
+-    vehicle=identity(leg.get("native_vehicle"),"Actual boarded aircraft");require(vehicle in fleet,"Actual aircraft absent from saved original fleet")
++    vehicle=identity(leg.get("native_vehicle"),"Actual boarded aircraft")
+     alighting=mapping(leg.get("alighting"),"Actual native AIR alighting")
+     require(alighting.get("destination_platform")==destination and alighting.get("native_vehicle")==vehicle,"AIR wait differs from actual destination/vehicle")
+     boarding=integer(leg.get("start_tick"),ticket_start,LONG_MAX,"Actual AIR boarding tick")
+diff --git a/tools/verify_modern_journeys.py b/tools/verify_modern_journeys.py
+--- a/tools/verify_modern_journeys.py
++++ b/tools/verify_modern_journeys.py
+@@ -344,7 +344,11 @@
+             require(leg.get("mode") == mode and leg.get("origin") == previous, "Native transfer itinerary is disconnected.")
+             facility(leg.get("destination")); previous = leg["destination"]
+             native = leg.get("native_vehicle")
+-            require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
++            # Finite native AIR pools retire idle bodies between separate trips.
++            # Authenticate aircraft against their immutable boarding observation;
++            # the foundation independently checks the final fleet across reopen.
++            if mode != "FLIGHT":
++                require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
+             begin = integer(leg.get("start_tick"), start, end, "Native boarding tick")
+             if mode in ("INTERNATIONAL_RAIL", "METRO"):
+                 verify_native_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet, expected_mode="TRAIN")
+@@ -352,7 +356,7 @@
+                     require(legs[index - 1]["destination_platform"] == leg["origin_platform"],
+                             "The paid native rail transfer changes its actual connecting platform.")
+             elif mode == "FLIGHT":
+-                verify_air_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet,
++                verify_air_timetable.validate(leg.get("native_wait"), leg, start,
+                                               offer_before_purchase=name == "private_charter")
+             integer(leg.get("arrival_tick"), begin + 1, end, "Native alighting tick")
+             distance = number(leg.get("travelled_metres"), 8, 32768, "Actual native travel distance")
+diff --git a/tests/test_air_timetable.py b/tests/test_air_timetable.py
+--- a/tests/test_air_timetable.py
++++ b/tests/test_air_timetable.py
+@@ -32,23 +32,23 @@
+     return wait_for_leg(leg),leg
+ 
+ class NativeAirTimetableContractTest(unittest.TestCase):
+-    def check(self,wait,leg):return gate.validate(wait,leg,0,{"123","124","125"})
++    def check(self,wait,leg):return gate.validate(wait,leg,0)
+     def test_private_offer_wait_spans_purchase_without_a_new_entry_or_deadline(self):
+         wait, leg = example()
+         purchase = wait["entry_server_tick"] + 1
+         original = deepcopy(wait)
+         with self.assertRaisesRegex(ValueError, "AIR wait entry tick"):
+-            gate.validate(wait, leg, purchase, {"123"})
+-        gate.validate(wait, leg, purchase, {"123"}, offer_before_purchase=True)
++            gate.validate(wait, leg, purchase)
++        gate.validate(wait, leg, purchase, offer_before_purchase=True)
+         self.assertEqual(wait, original)
+ 
+     def test_private_offer_cannot_reset_its_original_wait_after_purchase(self):
+         wait, leg = example()
+         with self.assertRaisesRegex(ValueError, "AIR wait entry tick"):
+-            gate.validate(wait, leg, wait["entry_server_tick"] - 1, {"123"}, offer_before_purchase=True)
++            gate.validate(wait, leg, wait["entry_server_tick"] - 1, offer_before_purchase=True)
+         wait["deadline_native_millis"] += 50
+         with self.assertRaises(ValueError):
+-            gate.validate(wait, leg, 195, {"123"}, offer_before_purchase=True)
++            gate.validate(wait, leg, 195, offer_before_purchase=True)
+ 
+     def test_valid_synthetic_contract_retains_original_max_two(self):
+         wait,leg=example();self.assertEqual(self.check(wait,leg)["budget_millis"],1420100)
+diff --git a/tests/test_modern_journeys.py b/tests/test_modern_journeys.py
+--- a/tests/test_modern_journeys.py
++++ b/tests/test_modern_journeys.py
+@@ -153,6 +153,38 @@
+ 
+ 
+ class ModernJourneyGateTests(unittest.TestCase):
++    def test_completed_native_aircraft_may_retire_before_the_later_saved_fleet(self):
++        result = synthetic()
++        # The basic synthetic fixture reuses one ID across all native modes;
++        # give only AIR its own departed bodies so the saved train remains.
++        import json
++        for name, vehicle in (("passenger_flight", "456"), ("private_charter", "789")):
++            journey = result["journeys"][name + "_journey"]
++            journey["legs"][0] = json.loads(json.dumps(journey["legs"][0]).replace('"123"', '"' + vehicle + '"'))
++            if name == "private_charter":
++                journey["chartered_native_aircraft"] = vehicle
++        self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
++
++    def test_air_retirement_cannot_replace_the_actual_boarding_fleet_or_alighting(self):
++        for change in (lambda leg: leg["native_wait"].update(final_fleet=[]),
++                       lambda leg: leg["alighting"].update(native_vehicle="999"),
++                       lambda leg: leg["native_wait"]["final_fleet"][0].update(vehicle="999")):
++            result = synthetic()
++            import json
++            journey = result["journeys"]["passenger_flight_journey"]
++            journey["legs"][0] = json.loads(json.dumps(journey["legs"][0]).replace('"123"', '"456"'))
++            leg = journey["legs"][0]
++            change(leg)
++            with self.assertRaises(ValueError):
++                gate.validate_journeys(result)
++
++    def test_air_retirement_does_not_relax_original_train_identity_persistence(self):
++        result = synthetic()
++        native = result["journeys"]["international_train_journey"]["legs"][0]["native_vehicle"]
++        result["services"]["native_fleet_saved"] = ["999"]
++        with self.assertRaisesRegex(ValueError, "absent from the original saved fleet"):
++            gate.validate_journeys(result)
++
+     def test_public_flight_and_charter_require_their_actual_bound_air_wait(self):
+         changes=[lambda leg:leg.pop("native_wait"),lambda leg:leg["native_wait"].update(policy="finite_native_train_rotation_v1"),
+             lambda leg:leg["native_wait"].update(deadline_native_millis=9_999_999),lambda leg:leg.update(origin_platform="99"),

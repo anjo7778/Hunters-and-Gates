@@ -1,0 +1,19 @@
+{
+  "id": 15895727410,
+  "name": "phase6-workshop-restart-Windows-333af9fc5f147b9323441d98324437d46d007d69",
+  "size_in_bytes": 6106368,
+  "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15895727410",
+  "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15895727410/zip",
+  "expired": false,
+  "created_at": "2026-12-04T22:13:19Z",
+  "expires_at": "2026-12-11T22:13:18Z",
+  "updated_at": "2026-12-04T22:13:19Z",
+  "digest": "sha256:f4151e569f189901820dd047ecf43eaed55ecfa60e5b00abe8952e4291b24a81",
+  "workflow_run": {
+    "id": 47433144348,
+    "repository_id": 1478437864,
+    "head_repository_id": 1478437864,
+    "head_branch": "integration/phase7-main-review-20261203",
+    "head_sha": "333af9fc5f147b9323441d98324437d46d007d69"
+  }
+}

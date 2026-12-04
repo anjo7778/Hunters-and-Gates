@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "status": "PREPARED_WAITING_FOR_COMPLETED_ORIGINALS",
+  "recorded_utc": "2026-12-03T20:05:30.443456+00:00",
+  "run_id": 47190209551,
+  "run_attempt": 1,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "jobs": {
+    "build": 144553303181,
+    "modern": 144553304008
+  },
+  "script": "verify-corrected-native.py",
+  "script_sha256": "263a3041f9272fb89853b4eb37ae62921c0655e9dc3e2a1684a2e8aa4f3b84fc",
+  "source_manifest_sha256": "a9e9c1d3ae6a36ef0fd7e04ac6b0fee07300f6044511e27b791039f0aa4e7548",
+  "python_syntax": "passed",
+  "source_authentication": "Original run and merge metadata plus immutable local Git tree verified",
+  "parser_compatibility": "XML/mod-list functions read retained ordinary full/absence originals successfully (673/402 cases and 16/15 actual mod IDs); no tests were rerun and no new result is claimed.",
+  "new_results_claimed": false,
+  "remote_polling": false,
+  "test_rerun": false,
+  "native_run": false,
+  "active_source_edit": false
+}

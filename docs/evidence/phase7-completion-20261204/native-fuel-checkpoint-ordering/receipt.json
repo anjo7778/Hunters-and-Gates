@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "status": "focused_native_correction_pass",
+  "scope": "Controlled actual-native lifecycle ordering and exact-surplus proof; final combined CI remains required",
+  "base_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "fixed_source_sha256": "faf0312c75fe4dc9deb4570ddfc1e9f91b8f054dbd7fe71c55b4b2f3aafd7d7b",
+  "negative_source_sha256": "aa654b95303fc629b808bb2dee526786c218574d89493ac9389860e809833e47",
+  "negative_control": {
+    "expected_failure_observed": true,
+    "before": "SETTLED / WORKSHOP_FUEL / count1",
+    "after": "absent / STORED / count1",
+    "world_tick": 69,
+    "native_mana_before_after": 320,
+    "original_owner_lot_stack_and_authority_unchanged": true,
+    "historical_linux_failure_phase_status_count": "not recorded; no attribution claim"
+  },
+  "corrected": {
+    "native_cases_passed": 4,
+    "fuel_cases": 2,
+    "ticket_cases": 2,
+    "second_caller_recorded_operands_equal": true,
+    "native_mana_each_fuel_case": 320,
+    "installed_saved_owner_and_release_replay_verified": true,
+    "original_idle_ticks": 25,
+    "original_timeout_ticks": 160,
+    "normal_save_and_exit": true
+  },
+  "initial_compile": "Three test-only direct references to package-private Lot.workshopFor failed compilation. Read-only test reflection corrected access; final combined compilation and holder isolation passed. Production field visibility unchanged.",
+  "incomplete_first_corrected_launch": "Execution session disappeared during Gradle verification before native startup. No final status/XML or known exit code. Original partial log retained; one unchanged focused retry passed.",
+  "collector_validator_controls_passed": 28,
+  "preserved_files": [
+    {
+      "path": "source/source.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-workshop-fuel-proof/source.json",
+      "original_bytes": 1813,
+      "original_sha256": "a022fada92a263e84e8acbfcfcb81e6c76a237af496e9dbd92896a08117d53f3",
+      "stored_bytes": 1813,
+      "stored_sha256": "a022fada92a263e84e8acbfcfcb81e6c76a237af496e9dbd92896a08117d53f3",
+      "encoding": "original"
+    },
+    {
+      "path": "source/source-boundaries.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-workshop-fuel-proof/source-boundaries.json",
+      "original_bytes": 1663,
+      "original_sha256": "c7086da0acce6b97f7583a3d9095bdf142475b3a53f6541f0e030099f088c9c0",
+      "stored_bytes": 1663,
+      "stored_sha256": "c7086da0acce6b97f7583a3d9095bdf142475b3a53f6541f0e030099f088c9c0",
+      "encoding": "original"
+    },
+    {
+      "path": "source/fuel-fixture-correction.patch",
+      "source": "/workspace/scratch/72d8675a9424/phase7-workshop-fuel-proof/fuel-fixture-correction.patch",
+      "original_bytes": 27203,
+      "original_sha256": "0b78ee67248f626dddded0e1fab1483788517da6d923af73b1c9686dfcac49e0",
+      "stored_bytes": 27203,
+      "stored_sha256": "0b78ee67248f626dddded0e1fab1483788517da6d923af73b1c9686dfcac49e0",
+      "encoding": "original"
+    },
+    {
+      "path": "source/negative-control.patch",
+      "source": "/workspace/scratch/72d8675a9424/phase7-workshop-fuel-proof/negative-control.patch",
+      "original_bytes": 834,
+      "original_sha256": "eaf5ef5d040890ac632e50490f215f001139235e647316213824d48912ead11b",
+      "stored_bytes": 834,
+      "stored_sha256": "eaf5ef5d040890ac632e50490f215f001139235e647316213824d48912ead11b",
+      "encoding": "original"
+    },
+    {
+      "path": "negative/launch.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/fuel-negative/launch.json",
+      "original_bytes": 5669,
+      "original_sha256": "d461127e670c0a989ce51be296e88613ecb36a95c67bc7c9406f066e0a5fdaa0",
+      "stored_bytes": 5669,
+      "stored_sha256": "d461127e670c0a989ce51be296e88613ecb36a95c67bc7c9406f066e0a5fdaa0",
+      "encoding": "original"
+    },
+    {
+      "path": "negative/observation.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/fuel-negative/observation.json",
+      "original_bytes": 3288,
+      "original_sha256": "aa077d8a0c6f7449435c4007ffc4c2669be6b3431e2eae22e7ca67e4a86fe612",
+      "stored_bytes": 3288,
+      "stored_sha256": "aa077d8a0c6f7449435c4007ffc4c2669be6b3431e2eae22e7ca67e4a86fe612",
+      "encoding": "original"
+    },
+    {
+      "path": "negative/gametest-results.xml",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/fuel-negative/gametest-results.xml",
+      "original_bytes": 590,
+      "original_sha256": "8671f076e48806119c1bcf06e49c6f1d39a10fc42803e5dad8e3fe74cc116e7e",
+      "stored_bytes": 590,
+      "stored_sha256": "8671f076e48806119c1bcf06e49c6f1d39a10fc42803e5dad8e3fe74cc116e7e",
+      "encoding": "original"
+    },
+    {
+      "path": "negative/native-workshop-fuel-diagnostic.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/fuel-negative/native-workshop-fuel-diagnostic.json",
+      "original_bytes": 15971,
+      "original_sha256": "c40420bf7d377345b6b8b3d27dd2ba3ed58eccea6d0af175153d485ae2b1d612",
+      "stored_bytes": 15971,
+      "stored_sha256": "c40420bf7d377345b6b8b3d27dd2ba3ed58eccea6d0af175153d485ae2b1d612",
+      "encoding": "original"
+    },
+    {
+      "path": "negative/native.log.gz",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/fuel-negative/native.log",
+      "original_bytes": 84813,
+      "original_sha256": "40609efbea33be21b98930dd89e7691029d0dd2ba1cb2ba91e4767a12a61616e",
+      "stored_bytes": 13177,
+      "stored_sha256": "935c332a56666812559f9875cabbfb9894ebb6fe07dd7543b538430071909020",
+      "encoding": "gzip"
+    },
+    {
+      "path": "negative/actual-commerce-source.java.gz",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/fuel-negative/actual-commerce-source.java.gz",
+      "original_bytes": 46726,
+      "original_sha256": "509abad12e6e1db91c2c92e18bd3eac6c2eeb0d5d87965378d82b4e56c90760f",
+      "stored_bytes": 46726,
+      "stored_sha256": "509abad12e6e1db91c2c92e18bd3eac6c2eeb0d5d87965378d82b4e56c90760f",
+      "encoding": "original"
+    },
+    {
+      "path": "corrected/launch.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed-retry1/launch.json",
+      "original_bytes": 6077,
+      "original_sha256": "cea6f7664d21e3f7b108f9e801a16b51be262e60aef5189cd515b31bbe083718",
+      "stored_bytes": 6077,
+      "stored_sha256": "cea6f7664d21e3f7b108f9e801a16b51be262e60aef5189cd515b31bbe083718",
+      "encoding": "original"
+    },
+    {
+      "path": "corrected/observation.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed-retry1/observation.json",
+      "original_bytes": 1058,
+      "original_sha256": "2842bc30a831d294ee7934876e7c18a3992b24e5a919ff8d987055d468344acc",
+      "stored_bytes": 1058,
+      "stored_sha256": "2842bc30a831d294ee7934876e7c18a3992b24e5a919ff8d987055d468344acc",
+      "encoding": "original"
+    },
+    {
+      "path": "corrected/gametest-results.xml",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed-retry1/gametest-results.xml",
+      "original_bytes": 669,
+      "original_sha256": "dd8f0e63674cc0a56959cd3ec9d9f9f12b5ce6c7a29318cca5a5bbb1cee6b764",
+      "stored_bytes": 669,
+      "stored_sha256": "dd8f0e63674cc0a56959cd3ec9d9f9f12b5ce6c7a29318cca5a5bbb1cee6b764",
+      "encoding": "original"
+    },
+    {
+      "path": "corrected/native-workshop-fuel-diagnostic.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed-retry1/native-workshop-fuel-diagnostic.json",
+      "original_bytes": 33121,
+      "original_sha256": "6ff06272e888804e6b49d503c5c247a99d43b5e6de961d466cd67f7cbef07c7c",
+      "stored_bytes": 33121,
+      "stored_sha256": "6ff06272e888804e6b49d503c5c247a99d43b5e6de961d466cd67f7cbef07c7c",
+      "encoding": "original"
+    },
+    {
+      "path": "corrected/native.log.gz",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed-retry1/native.log",
+      "original_bytes": 95129,
+      "original_sha256": "09c19463de74132d51573cf34d4d2a0e516b06d8b4204d660e3d5d68d18f81f3",
+      "stored_bytes": 13212,
+      "stored_sha256": "856b50e0b16d0d3bcc3453bdf312ea06e2e560e0584609bbc73f57591ebf860f",
+      "encoding": "gzip"
+    },
+    {
+      "path": "corrected/actual-commerce-source.java.gz",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed-retry1/actual-commerce-source.java.gz",
+      "original_bytes": 46717,
+      "original_sha256": "3c7e13f68bbe0c8d1ace6e9fb82895faf7ded04ad7d66a6e73845531c6e2b9f0",
+      "stored_bytes": 46717,
+      "stored_sha256": "3c7e13f68bbe0c8d1ace6e9fb82895faf7ded04ad7d66a6e73845531c6e2b9f0",
+      "encoding": "original"
+    },
+    {
+      "path": "incomplete-first-corrected-launch/launch.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed/launch.json",
+      "original_bytes": 2566,
+      "original_sha256": "5f8db8c85fcf2d17e4b48e62f0644a53c444dd46027da269d5c0212200f1a6db",
+      "stored_bytes": 2566,
+      "stored_sha256": "5f8db8c85fcf2d17e4b48e62f0644a53c444dd46027da269d5c0212200f1a6db",
+      "encoding": "original"
+    },
+    {
+      "path": "incomplete-first-corrected-launch/native.log.gz",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/native-fixed/native.log",
+      "original_bytes": 1318,
+      "original_sha256": "085d807598b6710168692d4c8a8e28cc6b315253375ad5fb2e05d229f584c448",
+      "stored_bytes": 593,
+      "stored_sha256": "7d379fd0f4519d41ced84115ee89b8deb5db6db911942c8a20a35124498712e0",
+      "encoding": "gzip"
+    },
+    {
+      "path": "validation/compile-initial.log.gz",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/compile-initial.log",
+      "original_bytes": 4808,
+      "original_sha256": "1cc6463cf8e69db82ba66e09b9ecc7f9f5a76d155a8d7cef669955fc76ee472d",
+      "stored_bytes": 1317,
+      "stored_sha256": "9554b59c855a9eac432ec2bb876bca70209ec09f5f0b2e52afcb137c677328ac",
+      "encoding": "gzip"
+    },
+    {
+      "path": "validation/compile.log.gz",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/compile.log",
+      "original_bytes": 2619,
+      "original_sha256": "7c46d6276e1fc794cab2d7ca2d718dbe96625561b4e07fe16bcee69bbfeece3e",
+      "stored_bytes": 1057,
+      "stored_sha256": "30f8e4049f153300263e28fe3014e6e0c26d2be6dbf5357a293d4464102ee131",
+      "encoding": "gzip"
+    },
+    {
+      "path": "validation/collector-validator-tests.log.gz",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/collector-validator-tests.log",
+      "original_bytes": 5648,
+      "original_sha256": "1b4ee4ba27c6b97741789cf980a7da8b7d722b1b8c9cbaef8f9561403a706798",
+      "stored_bytes": 1157,
+      "stored_sha256": "3b5f0c177e0d14149e17e13e5ed9f70136eee4c9593638d7590a5833b0e666d6",
+      "encoding": "gzip"
+    },
+    {
+      "path": "validation/source-initial.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/source-initial.json",
+      "original_bytes": 2145,
+      "original_sha256": "e74e23435ca8879a2b40cf1fa0e0791b765a97f13ee4f4b5bfc73cac5f2e0b44",
+      "stored_bytes": 2145,
+      "stored_sha256": "e74e23435ca8879a2b40cf1fa0e0791b765a97f13ee4f4b5bfc73cac5f2e0b44",
+      "encoding": "original"
+    },
+    {
+      "path": "validation/source.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/source.json",
+      "original_bytes": 2396,
+      "original_sha256": "87cdb5fa8bbd42c9afb6ac669be8b10901bc431d79e7e60e03a3e04cb7e8094f",
+      "stored_bytes": 2396,
+      "stored_sha256": "87cdb5fa8bbd42c9afb6ac669be8b10901bc431d79e7e60e03a3e04cb7e8094f",
+      "encoding": "original"
+    },
+    {
+      "path": "validation/collector-validator-tests.json",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/collector-validator-tests.json",
+      "original_bytes": 1441,
+      "original_sha256": "fec7d75ebb5308bea34e321be9efdc3208ebb71b928dd65c7691e8daff0bef92",
+      "stored_bytes": 1441,
+      "stored_sha256": "fec7d75ebb5308bea34e321be9efdc3208ebb71b928dd65c7691e8daff0bef92",
+      "encoding": "original"
+    },
+    {
+      "path": "validation/run-native.py",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/run-native.py",
+      "original_bytes": 4774,
+      "original_sha256": "d3170c3c986d3b4bc1246e2b84cc3a4de353338c5d3044e2deb46d83915c730f",
+      "stored_bytes": 4774,
+      "stored_sha256": "d3170c3c986d3b4bc1246e2b84cc3a4de353338c5d3044e2deb46d83915c730f",
+      "encoding": "original"
+    },
+    {
+      "path": "validation/compile.sh",
+      "source": "/workspace/scratch/72d8675a9424/phase7-fixture-ordering-proof/compile.sh",
+      "original_bytes": 970,
+      "original_sha256": "c1f4311d7a341c6e46ce9720386f0b763f8fc492cca0e8cd7fb1fd1f746faabf",
+      "stored_bytes": 970,
+      "stored_sha256": "c1f4311d7a341c6e46ce9720386f0b763f8fc492cca0e8cd7fb1fd1f746faabf",
+      "encoding": "original"
+    }
+  ]
+}

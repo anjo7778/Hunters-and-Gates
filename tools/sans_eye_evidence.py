@@ -123,8 +123,7 @@ def _wire(phase, case):
     wire = _mapping(phase.get("wire"), WIRE_FIELDS, "decoded wire observation")
     if (not _integer(wire.get("sequence"), 1) or not _integer(wire.get("entity_id"), 1, INT_MAX)
             or not _integer(wire.get("received_tick"))
-            or type(wire.get("world_epoch")) is not int
-            or wire["world_epoch"] != (2 if case == "saved_rejoined" else 1)
+            or not _integer(wire.get("world_epoch"), 1, INT_MAX)
             or wire.get("pulses") is not pulses or wire.get("steady") is not steady
             or wire.get("side") != side):
         _fail("decoded wire state disagrees with the required mode, side, epoch, or bounded identity: " + case)
@@ -277,6 +276,8 @@ def verify_sans_eye(result):
             _fail("native player entity changed within one observed world epoch.")
         entity_ids[epoch] = wire["entity_id"]
         if previous_wire is not None:
+            if epoch < previous_wire["world_epoch"]:
+                _fail("observed world epochs moved backwards.")
             if wire["sequence"] < previous_wire["sequence"]:
                 _fail("decoded packet observations moved backwards.")
             if wire["sequence"] == previous_wire["sequence"] and wire != previous_wire:
@@ -292,6 +293,8 @@ def verify_sans_eye(result):
         if case != "saved_rejoined" and phase.get("save") != {}:
             _fail("save evidence appeared before the actual rejoin.")
         phases[case] = phase
+    if len({phases[case]["wire"]["world_epoch"] for case in CONTINUOUS}) != 1:
+        _fail("continuous glow window crossed an actual session replacement.")
     first = phases[CONTINUOUS[0]]["window"]["first_frame"]
     previous = None
     for case in CONTINUOUS:
@@ -318,12 +321,18 @@ def verify_sans_eye(result):
         receipt_ids.add(receipt_id)
         source_ids.add(source_id)
     saved = _mapping(phases["saved_rejoined"].get("save"), SAVE_FIELDS, "actual save/rejoin observation")
+    before_wire = phases["saved_before"]["wire"]
+    rejoined_wire = phases["saved_rejoined"]["wire"]
     expected = "1:always_on:right"
     if (saved.get("saved_settings") != expected or saved.get("rejoined_settings") != expected
             or phases["saved_before"]["settings"] != expected or phases["saved_rejoined"]["settings"] != expected
             or any(saved.get(flag) is not True for flag in ("disconnected", "world_changed", "server_player_changed"))
-            or type(saved.get("old_epoch")) is not int or saved["old_epoch"] != 1
-            or type(saved.get("new_epoch")) is not int or saved["new_epoch"] != 2):
+            or not _integer(saved.get("old_epoch"), 1, INT_MAX - 1)
+            or not _integer(saved.get("new_epoch"), 2, INT_MAX)
+            or saved["new_epoch"] != saved["old_epoch"] + 1
+            or before_wire["world_epoch"] != saved["old_epoch"]
+            or rejoined_wire["world_epoch"] != saved["new_epoch"]
+            or rejoined_wire["sequence"] <= before_wire["sequence"]):
         _fail("settings were not retained through the actual disconnect, world, and server-player replacement.")
     checks = result.get("checks")
     if not isinstance(checks, list) or RESTORED_CHECK not in checks or SAVED_CHECK not in checks:

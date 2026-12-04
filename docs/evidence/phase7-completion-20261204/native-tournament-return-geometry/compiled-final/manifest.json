@@ -1,0 +1,17 @@
+{
+  "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture$1.class": {
+    "bytes": 1754,
+    "retained": "compiled-final/EntityDepartureGameTests$Fixture$1.class.gz",
+    "sha256": "36df7910e5ccc0da3b0806d4c531cc78566467648f35f79509fac858d929bac0"
+  },
+  "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests$Fixture.class": {
+    "bytes": 7005,
+    "retained": "compiled-final/EntityDepartureGameTests$Fixture.class.gz",
+    "sha256": "7eb10cfca890c76bb685ef6cf02e9651f4d3704798b8f97264821ab121780126"
+  },
+  "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/EntityDepartureGameTests.class": {
+    "bytes": 22148,
+    "retained": "compiled-final/EntityDepartureGameTests.class.gz",
+    "sha256": "50c7b281ab0214fb7dd2b36bae4b886c11a39998a8902f95ccbb9fc7f573b84e"
+  }
+}

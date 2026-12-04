@@ -114,6 +114,18 @@ public final class NativeTransportSignalGameTests {
                                         + " bus=" + auto.position() + " speed=" + auto.getHSpeed() + " person=" + pedestrian.position()
                                         + " bodies=" + auto.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList());
                         if (drivingTicks[0] > 40 && auto.getX() > junction.x() - 20 && auto.getX() < pedestrian.getX() - 2 && Math.abs(auto.getHSpeed()) < .02) {
+                            var driver=(com.huntersandgates.transport.vehicle.CityAutopilotAttachment)auto.getFrontAttachment();
+                            var obstruction=driver.livingObstruction();
+                            helper.assertTrue(obstruction!=null&&obstruction.entity().equals(pedestrian.getUUID())
+                                            &&obstruction.type().equals("minecraft:cow")
+                                            &&obstruction.position().distanceToSqr(pedestrian.position())<1e-12
+                                            &&obstruction.bounds().equals(pedestrian.getBoundingBox())
+                                            &&level.getGameTime()-obstruction.gameTick()>=0
+                                            &&level.getGameTime()-obstruction.gameTick()<=2,
+                                    "The living-brake observation identifies the actual current obstruction, not the unrelated bystander or an earlier entity");
+                            helper.assertTrue(obstruction.nativeBody().expandTowards(obstruction.sweepMovement()).intersects(obstruction.bounds())
+                                            &&!auto.input.accelerating,
+                                    "The recorded native body and original braking sweep support the real protected stop");
                             if (++protectedStopTicks[0] >= 20) pedestrian.discard();
                         } else protectedStopTicks[0] = 0;
                     }
@@ -121,6 +133,8 @@ public final class NativeTransportSignalGameTests {
                         helper.assertTrue(protectedStopTicks[0] >= 20 && pedestrian.isRemoved() && bystander != null
                                         && bystander.isAlive() && bystander.getHealth() == bystanderHealth,
                                 "Native living-body safety permits ordinary progress after actual clearance without harming the unrelated bystander");
+                        helper.assertTrue(((com.huntersandgates.transport.vehicle.CityAutopilotAttachment)auto.getFrontAttachment()).livingObstruction()==null,
+                                "The next native input decision clears the old obstruction after its actual removal");
                         finished[0] = true; cleanup.run(); helper.succeed(); return;
                     }
                     if (ticks[0] >= 1550) helper.fail("Native living-body clearance did not settle: stopped=" + protectedStopTicks[0] + " body=" + auto.position()

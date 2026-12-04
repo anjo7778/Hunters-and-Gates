@@ -1,0 +1,61 @@
+{
+  "failed_main_artifact": {
+    "id": 15889893963,
+    "name": "huntersgates-test-results-57bed37be591f5225d4d9ea7cec99818d047a400",
+    "size_in_bytes": 824068,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15889893963",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15889893963/zip",
+    "expired": false,
+    "created_at": "2026-12-04T21:02:42Z",
+    "expires_at": "2026-12-11T21:02:41Z",
+    "updated_at": "2026-12-04T21:02:42Z",
+    "digest": "sha256:061598470657cf49ef082974dcc0290b67f07faec4f34c6b7927c370b9182b2f",
+    "workflow_run": {
+      "id": 47415885324,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase7-main-review-20261203",
+      "head_sha": "bc1e157a9327c97eef1dd521f00c843641f3f33e"
+    }
+  },
+  "passing_preflight_artifacts": [
+    {
+      "id": 15889110973,
+      "name": "phase6-workshop-diagnostic-bc1e157a9327c97eef1dd521f00c843641f3f33e",
+      "size_in_bytes": 2597964,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15889110973",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15889110973/zip",
+      "expired": false,
+      "created_at": "2026-12-04T20:50:13Z",
+      "expires_at": "2026-12-11T20:50:12Z",
+      "updated_at": "2026-12-04T20:50:13Z",
+      "digest": "sha256:acfbca0d2503548afdfc5e1113268e8edf740de3da863ab73f7bfa8743d4f6fe",
+      "workflow_run": {
+        "id": 47415885343,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "integration/phase7-main-review-20261203",
+        "head_sha": "bc1e157a9327c97eef1dd521f00c843641f3f33e"
+      }
+    },
+    {
+      "id": 15885308082,
+      "name": "phase6-workshop-windows-bc1e157a9327c97eef1dd521f00c843641f3f33e",
+      "size_in_bytes": 2237879,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15885308082",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15885308082/zip",
+      "expired": false,
+      "created_at": "2026-12-04T20:19:41Z",
+      "expires_at": "2026-12-11T20:19:41Z",
+      "updated_at": "2026-12-04T20:19:41Z",
+      "digest": "sha256:3ea285ee77f6ee3ada7a04df704c875074c3c0921cf5b651b3a057382cecc981",
+      "workflow_run": {
+        "id": 47415885343,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "integration/phase7-main-review-20261203",
+        "head_sha": "bc1e157a9327c97eef1dd521f00c843641f3f33e"
+      }
+    }
+  ]
+}

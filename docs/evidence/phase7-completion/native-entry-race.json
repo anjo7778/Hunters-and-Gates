@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "run_id": 47048162857,
+  "job_id": 144053024710,
+  "source_commit": "c1c46011c8377f97e46b1fd50a4649939128f93d",
+  "head_commit": "d710d60aee357b17151ca4156675044e19e5b91a",
+  "status": "failed",
+  "step": "upper native SS automatic outcrops and survival extraction",
+  "original_artifact": {
+    "id": 15696030020,
+    "size": 60503153,
+    "sha256": "91d02014438a10b2c6de18753f389efcc608487679d1775a1fc91c721e7081be"
+  },
+  "observed": {
+    "native_callback_reached": true,
+    "player_alive": true,
+    "player_removed": false,
+    "player_same_source_level": true,
+    "player_distance_squared": 4,
+    "native_generation_token_current": true,
+    "native_player_capability_present": true,
+    "gate_tag_matches": true,
+    "procedural_flag": true,
+    "native_instance_present": false,
+    "native_prepared_predicate": false
+  },
+  "pinned_contract": {
+    "jar": "SLR1.3.3.jar",
+    "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "prepared_predicate": "current token && matching dungeon_tag && slr_procedural_dungeon && PlayerVariables.dungeoning",
+    "new_entry_callback_delay_ticks": 5,
+    "biome_flag_update_interval_ticks": 10
+  },
+  "diagnosis": "By elimination against the pinned predicate, dungeoning was false at the callback. The original biome poll can clear that already-prepared flag during the native five-tick wait in the Overworld. Later source adds explicit read-only dungeoning logging and bounded preservation of the exact already-queued native request.",
+  "verification_limit": "This receipt records a failed original full rendered run. It does not certify the later compatibility fix, new timber work, hand attachment, or final combined acceptance.",
+  "log_excerpt": [
+    "2026-12-03T07:23:26.1006512Z [07:23:26] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_SCHEDULE dungeon=slrdungeons:demon_kingdoms_deep gate=959c5150-19e1-4880-b47c-374984718025 carrier=S entrants=1 tokens=1",
+    "2026-12-03T07:23:26.4007163Z [07:23:26] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_CALLBACK dungeon=slrdungeons:demon_kingdoms_deep gate=959c5150-19e1-4880-b47c-374984718025 dimension=sololeveling:dungeon_dimension_s origin=BlockPos{x=6144, y=96, z=4096} removed=false generating=true entrants=1 tokens=1",
+    "2026-12-03T07:23:26.4020129Z [07:23:26] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_ENTRANT alive=true removed=false sameSource=true distanceSquared=4.0 tokenPresent=true nativeInstance= activeRaid=true",
+    "2026-12-03T07:23:26.4021838Z [07:23:26] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_NATIVE_GENERATION_TOKEN current=true",
+    "2026-12-03T07:23:26.4022755Z [07:23:26] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_NATIVE_PREPARED accepted=false tokenPresent=true nativeCapabilityPresent=true tagMatches=true procedural=true instancePresent=false",
+    "2026-12-03T07:23:26.4996582Z [07:23:26] [Render thread/ERROR] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_FAILED at upper native SS automatic outcrops and survival extraction",
+    "2026-12-03T07:23:26.4998034Z java.util.concurrent.CompletionException: java.lang.IllegalStateException: Native Society rejected or retired pending entry: state=FAILED generating=false generated=false instance=null playerBound=false raidActive=false raidEntered=false feedback=Dungeon generation stopped before entry could be completed.",
+    "2026-12-03T07:23:26.5023830Z Caused by: java.lang.IllegalStateException: Native Society rejected or retired pending entry: state=FAILED generating=false generated=false instance=null playerBound=false raidActive=false raidEntered=false feedback=Dungeon generation stopped before entry could be completed."
+  ]
+}

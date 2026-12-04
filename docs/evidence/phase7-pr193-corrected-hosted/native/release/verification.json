@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "status": "packaged_addon_verified",
+  "run_id": 47190209551,
+  "build_job_id": 144553303181,
+  "source_commit": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+  "source_tree": "67d244946ea1d3a1e05b4b2d2017183cb3005668",
+  "artifact": {
+    "id": 15768826705,
+    "name": "huntersgates-56d2b098cba0545f1a461c052e045c56b00a6b3e",
+    "original_zip": {
+      "path": "/tmp/phase7-corrected-ci-47190209551/native/release/artifact-15768826705.zip",
+      "bytes": 6596722,
+      "sha256": "7a05167207980a271585e28a77b9b5f936c9f462e433f8505b0ced09354e1a27"
+    },
+    "members": [
+      {
+        "path": "SHA256SUMS",
+        "bytes": 97,
+        "sha256": "085e36b456e3785eb3aaec670ed82108f6d340cdad6a9d4e8977810b50b20cf7"
+      },
+      {
+        "path": "huntersgates-0.6.0-alpha.1.jar",
+        "bytes": 7160969,
+        "sha256": "e0afa35381225b8b28daa3fe3900d7ea2e8a63e88c72f99ac3268618b0381997"
+      },
+      {
+        "path": "release.json",
+        "bytes": 821,
+        "sha256": "3267930ba79bc338bf79ee5dbdf03f6254bf1212ccd680e1c31c486da4120044"
+      }
+    ]
+  },
+  "jar": {
+    "path": "/tmp/phase7-corrected-ci-47190209551/native/release/original/huntersgates-0.6.0-alpha.1.jar",
+    "bytes": 7160969,
+    "sha256": "e0afa35381225b8b28daa3fe3900d7ea2e8a63e88c72f99ac3268618b0381997"
+  },
+  "jar_crc_valid": true,
+  "jar_file_members": 3363,
+  "production_class_members": 1856,
+  "java_major_version": 65,
+  "test_or_third_party_classes": 0,
+  "exact_packaged_assets_and_notices_verified": 706,
+  "asset_source_inputs": [
+    {
+      "path": "tools/publish_power_release.py",
+      "bytes": 27153,
+      "sha256": "3549313366458836960aeec9895477e63ff4b9aec7d40fd6791ba64468e560c3"
+    },
+    {
+      "path": "tools/verify_asset_library.py",
+      "bytes": 18459,
+      "sha256": "a58f4ea6a3dc9b9c4c7d06cb76bf26a869aa1a718cbbfe53f3d40705431b9c2d"
+    },
+    {
+      "path": "addon/gradle.properties",
+      "bytes": 252,
+      "sha256": "84040b7ea1fb38992f3f258ce7251c4ab7c71c5badcec10e09e06d8b86533b10"
+    },
+    {
+      "path": "asset-library/manifest.json",
+      "bytes": 63465,
+      "sha256": "1126b32446c7c4cdf3c37a980b6e30ca25eb46eb34c5e12725544ecd29035e7b"
+    },
+    {
+      "path": "asset-library/phase6-art.json",
+      "bytes": 274645,
+      "sha256": "ccd5f4ab7fd43280d1c9d00b4d0a5d3253d3875c9fb850cdb4ac9f841a5ae9a0"
+    }
+  ],
+  "release_record": {
+    "schema": 1,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_sha": "56d2b098cba0545f1a461c052e045c56b00a6b3e",
+    "version": "0.6.0-alpha.1",
+    "tag": "huntersgates-v0.6.0-alpha.1",
+    "filename": "huntersgates-0.6.0-alpha.1.jar",
+    "size": 7160969,
+    "sha256": "e0afa35381225b8b28daa3fe3900d7ea2e8a63e88c72f99ac3268618b0381997",
+    "tests": {
+      "unit_tests": 715,
+      "native_integration": 673,
+      "society_coverage": {
+        "services": 3,
+        "portal": 7,
+        "life": 8,
+        "lineage": 2,
+        "civic": 19,
+        "commerce": 58,
+        "guild": 7,
+        "wire": 9,
+        "tournament": 11,
+        "tournament_sponsorship": 1,
+        "tournament_suppression": 13,
+        "workshop_city": 1,
+        "wire_without_optional_society": 9,
+        "tournament_suppression_without_optional_society": 13
+      }
+    }
+  },
+  "independent_expectation_source": {
+    "original_complete_build_console": {
+      "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/build/job-original.log.gz",
+      "bytes": 107968,
+      "sha256": "e9715ca596a659f54c68ac06fda95b10af9143f1be40971664c0ccc7a0f66b7a"
+    },
+    "lines": [
+      5626,
+      5627
+    ],
+    "sha256": "e0afa35381225b8b28daa3fe3900d7ea2e8a63e88c72f99ac3268618b0381997",
+    "size": 7160969
+  },
+  "jar_member_manifest": {
+    "path": "/workspace/scratch/a74b51486894/phase7-ci-193/corrected-hosted/native/release/jar-members.json",
+    "bytes": 653548,
+    "sha256": "a62c22c68c21f46b622c7444e85a7eb41ff38367aff0e95b43f784d55f2a4cc7"
+  },
+  "scope": "Original build artifact packaging/asset verification only; no release activated and no Phase7 or modern-native pass inferred.",
+  "original_large_zip_and_jar_location": "/tmp/phase7-corrected-ci-47190209551/native/release",
+  "durable_preservation": "Original artifact API metadata, digest/CRC/download receipt, release receipt/checksums and member hashes retained; large ZIP/JAR remains in tmp and original hosted artifact.",
+  "tests_or_gameplay_rerun": false,
+  "source_mutation": false
+}

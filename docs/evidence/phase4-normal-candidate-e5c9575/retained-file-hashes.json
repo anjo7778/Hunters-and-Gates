@@ -1,0 +1,34 @@
+{
+  "metro-diagnostic-interrupted.zip": {
+    "size": 60408,
+    "sha256": "be833ee2f991149ac2c27b42234ca89aa8544bdb7aab05012de100983844f466"
+  },
+  "failure-summary.json": {
+    "size": 3606,
+    "sha256": "96ceed0f3c821661f03c3a20dbc653923d840d8977e18994f063a58c22c23d12"
+  },
+  "source-authentication.json": {
+    "size": 907,
+    "sha256": "d9c19a1089c43e273e99f6913663f122a5ae0355dd48b5b8283b6f2b918f2a02"
+  },
+  "strict-verifier.log": {
+    "size": 1606,
+    "sha256": "0606b04b10040f9b9566b5ee26efd1765c3fb617d7c949162bceb728afbd4a52"
+  },
+  "original.zip": {
+    "size": 11055216,
+    "sha256": "3c5463d8cbe3555ebb088001cd5ab906eae72b5cf681d4749c4f8fb2530d2828"
+  },
+  "png-audit.json": {
+    "size": 8697,
+    "sha256": "a5a461c81e1bfc7063dbd2bfe7502ee1d2d8ad0652320c58ee82959112998eb1"
+  },
+  "original-job.log.gz": {
+    "size": 118083,
+    "sha256": "2b7549d03267f41e40ead4013140d59697234bc129807cb41a480336628e3fef"
+  },
+  "artifact-receipt.json": {
+    "size": 811,
+    "sha256": "0703877edc51274f04ba4ac245ab9c013891ae462399ded09c56ee96f0485694"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "frozen_source": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "frozen_tree": "d2b95aa9ea7d647999abc0ed5baaa5ddb59e1782",
+  "original_ci_merge": "0af83d5b4d257212cba9ea43060d36f7b6908955",
+  "diagnostic_commit": "b0ada4506523ddc34c010594822a7609f20cd4ff",
+  "diagnostic_head": "6b5745366d889acde621fe042265ec2802fbad38",
+  "diagnostic_base": "c06c855fe504dd147797d0734e96931e8edc6443",
+  "run_id": "47119723152",
+  "run_attempt": "1",
+  "github_job": "full-normal-road-observation",
+  "diagnostic_kind": "normal",
+  "active_patch": ".github/diagnostics/phase7-road-tick-observation.patch",
+  "scope": "Original full normal seed-24 journey with bounded read-only road observations; diagnostic only, not canonical acceptance",
+  "command": "timeout --signal=TERM --kill-after=30s 48m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 runModernClientSmoke",
+  "job_timeout_minutes": 60,
+  "process_timeout_minutes": 48,
+  "fixture_wall_seconds": 2700,
+  "ordinary_step_wall_seconds": 240,
+  "fixture_timeout_ticks": null,
+  "internal_timeout_ticks": null,
+  "retired_permission_replay_ticks": null,
+  "filter": null,
+  "heap_override": null,
+  "canonical_acceptance": false,
+  "stdout": "Original direct GitHub job stream; no tee or extra Gradle-output copy",
+  "full_job_log_retention": "Fetch completed original full job log through GitHub API after this job finishes",
+  "status": "authenticated_and_patched",
+  "diagnostic_tree": "95e8c6a601d7d0b87222218ee6458bdbffc2c82d",
+  "authenticated_manifest_sha256": "d41420ffbb4745979cf9433d09d1dd3a60fe29b2f8f2fb3f5a1d266bc8967266",
+  "original_files_authenticated": 3186,
+  "allowed_new_paths": [
+    ".github/diagnostics/phase7-road-tick-observation.patch",
+    ".github/diagnostics/phase7-timber-post-control-failure.patch",
+    ".github/workflows/road-tick-observation-diagnostic.yml"
+  ],
+  "all_patch_sha256": {
+    ".github/diagnostics/phase7-road-tick-observation.patch": "d20daa37534dcc536c634fa4a86dc3c55300b9c6023c2feddc07f849d9c82508",
+    ".github/diagnostics/phase7-timber-post-control-failure.patch": "518a23a9d5011f409f402e8779344979e3714fdfcaa68d2aa03f8f673bbf2b6b"
+  },
+  "target_before_sha256": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": "bf83dccd860313ce0196d068c5753e5a25af0716bc14b753cf911f4774d4acbf"
+  },
+  "target_after_sha256": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeRoadTickObservation.java": "87fbcafc8df570744a3cca98ce5b3f7103d07884cacc081293058c72ab69e89a",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": "f68a44ce9edfb27df12ff44aa9c924416057f5d7370f3721c603ff9c596c6a10"
+  }
+}

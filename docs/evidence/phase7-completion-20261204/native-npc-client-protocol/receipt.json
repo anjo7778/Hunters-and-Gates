@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "scope": "local native fixture protocol omission and strict acquisition replay",
+  "base_head": "90353711581da75f00e1190e3e03165cd63b75fd",
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "replays": {
+    "1": {
+      "outcome": "failed",
+      "process_exit": 1,
+      "normal_shutdown": true,
+      "cause_observed": "Actual native keepConnectionAlive timeout, logout, helper retirement, then unchanged connected-player assertion. Initial spawn passed all8 checks."
+    },
+    "2": {
+      "outcome": "passed",
+      "process_exit": 0,
+      "normal_shutdown": true,
+      "nonvacuous_actual_challenges": 1,
+      "native_case_seconds": 30.564,
+      "all_original_acquisition_requirements_passed": true
+    }
+  },
+  "historical_ci_spawn_failure_reproduced": false,
+  "fixture_wall_seconds": 240,
+  "fixture_tick_limit": 16000,
+  "process_limit_seconds": 1200,
+  "unchanged_eight_part_spawn_assertion_sha256": "d069ef6f26d44786fe099590160a1d803d407e193340b610d45d4dc299e92cd1",
+  "source_and_class_hashes": {
+    "1": {
+      "source_files": {
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "4c64d9027992a52e63cf78558597a65acc265823d440d8c817a87f1ab76bd271",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "38e6718a44c79f6471d62055d4684f362abb614530ac9762a883100b9b032121",
+        "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": "9a95b09c8f2689f880b247f672e40f75f4767efa2c2820e709b66bd2e20125f9"
+      },
+      "compiled_files": {
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$1.class": "7519f3adf7415c8ffd4831f71150948dd112a48219b65e9aec707656da900f60",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Cleanup.class": "c9a4aec4eac6bd2f50ce903b62fd34c4526644485fe5fd2877d9feb4b7b7aa46",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Fixture.class": "21e15a0c82ec9d0ec181003cb2147d07973f5e3f0e35b74baeb12fa7d938c7f5",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.class": "e0cf5aafbe08f33eb021d1f5b5b273af2b9b6176bb6d8926c4945e5730b9bfaf",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$1.class": "33d358ed5dcead0e5bb0eacbb68920f466ddbcc27453db849c39016c61719138",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class": "89f8e048d81b1f948f83dea099bed20d77551f373555b6acf08544074437fdf3",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class": "63921545995a8e6c92eefdfa58f293059e929c8de737903cd3f4c41d2b9cb363",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class": "a60736422f0aa3224a3603e22e2e53207fcfd83a7e42e842ef4676230064adcc",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/TestHunters.class": "3a819d51f9d533e8ee8f4115d8becf3b6771a8aae18bf65cb62f360718b24173"
+      }
+    },
+    "2": {
+      "source_files": {
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "4d763aafe3a2150bfab9ff8493188304c50c498f3356e0be8734baf375996af5",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "27ed6c304792ba9d0c2f03ecbfc55ae9d4f66fb0565f10905c7d41dc9f065df2",
+        "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": "1fb6f895dc53a37c94d5756a5d804ef703ac2ea46e190852350084dd8a23e7b4"
+      },
+      "compiled_files": {
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$1.class": "7519f3adf7415c8ffd4831f71150948dd112a48219b65e9aec707656da900f60",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Cleanup.class": "c9a4aec4eac6bd2f50ce903b62fd34c4526644485fe5fd2877d9feb4b7b7aa46",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests$Fixture.class": "7ae9cb3f6ad8c7c5c3e4fb533a32bfc82064abc7fed24a03b6b5eb0b6b5f1256",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.class": "c96646b749d23479e0d40f769e8baf579fcdc470c04dfb8ba98c83e98b5b138e",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$1.class": "33d358ed5dcead0e5bb0eacbb68920f466ddbcc27453db849c39016c61719138",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class": "89f8e048d81b1f948f83dea099bed20d77551f373555b6acf08544074437fdf3",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class": "9e0c37a24c102f630084e1d9a8cb48b1bcb7b97937deb4ee93d7e3a3538dd0e3",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class": "e267b90647cce6558996c8f8c7938ad63f671e38014eed007e6b4df6f1ba13b8",
+        "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/TestHunters.class": "1cfabea6df706c26c6ff3cf1763cd64ff0a2889799151b39d648ef8ff9614cf5"
+      }
+    }
+  },
+  "compressed_originals": {
+    "replay-1-native.log.gz": {
+      "original_sha256": "cae76e536b1ff6d43fd47100f79ec4278f538b53a4af06bd80058cd2a4f858fe",
+      "original_bytes": 133858
+    },
+    "replay-2-native.log.gz": {
+      "original_sha256": "95522a777677c491ac196a99efa2f51846e428f1ebb0478afed5e4314d947c2f",
+      "original_bytes": 112672
+    },
+    "replay-1-source-manifest.json.gz": {
+      "original_sha256": "ce6d854e7504d664ffeeb246713d90b74bdeebbaba777bcc941e4d8dbf5c9ea2",
+      "original_bytes": 1053039
+    },
+    "replay-2-source-manifest.json.gz": {
+      "original_sha256": "3f49f639aef515d03481fca21ddb6521e5ad454e8f013cc70733e9a49209114e",
+      "original_bytes": 1053039
+    }
+  },
+  "verification_scope": "Existing verify_run with current source root passed full original source/class/custody/checkpoint verification. Uncommitted local change; clean exact-commit CLI gate remains required in CI.",
+  "scratch_full_worlds": [
+    "/workspace/scratch/72d8675a9424/phase7-npc-spawn-proof/replay-1-world",
+    "/workspace/scratch/72d8675a9424/phase7-npc-spawn-proof/replay-2-world"
+  ],
+  "files": {
+    "replay-1-command.sh": {
+      "bytes": 947,
+      "sha256": "9460e7a26d0165fb0e0018477b1aa682caaa646d59b8286316d7f943ea6d7d03"
+    },
+    "replay-1-fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "eafebd59341342c80ec2fe2ee859496eff59c20ee5757de833b6c53cff273d6b"
+    },
+    "replay-1-native.log.gz": {
+      "bytes": 15698,
+      "sha256": "090769a0b3c4ebcf4b222f3815c731856a2623b6af439ac4d006006ec4bef821"
+    },
+    "replay-1-native.xml": {
+      "bytes": 826,
+      "sha256": "3f87c89e1ee56ebaf7788be930ade97aa8980e250fa60bb7e5520caab2fe2648"
+    },
+    "replay-1-observation.json": {
+      "bytes": 2121,
+      "sha256": "206220c0fc1d8aef561c7c5b32eb5b2aab9df040af13844fb1aa8d0487fb810d"
+    },
+    "replay-1-source-manifest.json.gz": {
+      "bytes": 285991,
+      "sha256": "dc7d5080eb313996b5b93a8cf080942df9f812780489b21661f3e5962786245c"
+    },
+    "replay-1-source.patch": {
+      "bytes": 11594,
+      "sha256": "045c59a073596747f05aa773f4fe0e22f8466a7adda492d336934a2b7d004fd2"
+    },
+    "replay-1-spawn-diagnostic.json": {
+      "bytes": 2842,
+      "sha256": "fb3b52380806faf07e2cca9e979efd2475aed9b0edb888760e195198c15ce873"
+    },
+    "replay-2-client-protocol-diagnostic.json": {
+      "bytes": 631,
+      "sha256": "86627e913685854202b3a37b52e64ce33c81b03182170528e7d7b39006a7cc95"
+    },
+    "replay-2-command.sh": {
+      "bytes": 975,
+      "sha256": "f3bf23301b320fd2438312e612d6361c4c8417a56b6bfe6894c5a58140636c01"
+    },
+    "replay-2-component-verifier.json": {
+      "bytes": 1796,
+      "sha256": "c6ac56eebdb9af4d05342872fa4aa281548ed2ff9695e436cb916fc7bc75fffc"
+    },
+    "replay-2-evidence.json": {
+      "bytes": 6233,
+      "sha256": "b09a24231f6cdc37bad1d735017d168c5e94690c5a707e25bb364f39eea69548"
+    },
+    "replay-2-fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "276816dfb318229974607a2b1325802777724a47d7f2b6acc835ef0aab83587b"
+    },
+    "replay-2-native.log.gz": {
+      "bytes": 16967,
+      "sha256": "db2d48477da340b74190854126457a12fa8882baf179c0d0841b30c444d81e39"
+    },
+    "replay-2-native.xml": {
+      "bytes": 262,
+      "sha256": "ef21d6545a1f7fd56c952d48088a8dd13ff05ab6beb0e701edc127db5084fa70"
+    },
+    "replay-2-observation.json": {
+      "bytes": 4790,
+      "sha256": "d29492364c99a0e4aeaa249581b5d1f81cccdf07c93e8eef7d225c3cb00fddeb"
+    },
+    "replay-2-source-manifest.json.gz": {
+      "bytes": 285988,
+      "sha256": "76036f42bf8c72bddf7a5c3729d7a04802eb57efa4c4f7fcb9c74b3d3140ceee"
+    },
+    "replay-2-source.patch": {
+      "bytes": 24413,
+      "sha256": "080a55d6f79236842591053211ac399a708c2a64b421fe373cef3a38673a70bc"
+    },
+    "replay-2-spawn-diagnostic.json": {
+      "bytes": 2966,
+      "sha256": "4be233d89bd7eea9a0a03dc9bde24e73f39c1c1f2ee6355da768a1b138153e0b"
+    }
+  }
+}

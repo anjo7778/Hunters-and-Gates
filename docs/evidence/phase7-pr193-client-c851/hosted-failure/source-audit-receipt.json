@@ -1,0 +1,40 @@
+{
+  "base_commit": "7adf219002cff76d2a66c2263a24d47625cc30bc",
+  "base_tree": "c42c7a3448edbe1c2e4de04b6bac063128dcbfa9",
+  "candidate_commit": "c851de142f3e359746d77cbc9884757a17b6437b",
+  "candidate_tree": "8ef4695d3c8f6a69085a090e5bb70b4bc31b8e28",
+  "source_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativePresentationClientProbe.java",
+      "original_ci_sha256": "bfebbdd0065b27e0e72dc275455f6f725605ea6b38bb34fa1eea095db297b5f1",
+      "candidate_sha256": "782a2ff8197fd0c76331dd6cf18b3d8b182394cb40d6d66cd5de0b4ad302069d"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/NativeSocietyPresentationBridge.java",
+      "original_ci_sha256": "a263bf97f93e11158328a6a5e0926866c9bdb125df32c14d862b954cd95ecd7e",
+      "candidate_sha256": "a263bf97f93e11158328a6a5e0926866c9bdb125df32c14d862b954cd95ecd7e"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/immersion/GuildBrandingService.java",
+      "original_ci_sha256": "d9f4527b7f9e5bdac51fe7dc8dfeafbe25e13e0507bf3cc0fa9f51a3879b0d03",
+      "candidate_sha256": "d9f4527b7f9e5bdac51fe7dc8dfeafbe25e13e0507bf3cc0fa9f51a3879b0d03"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/client/settings/SocietyDetailScreen.java",
+      "original_ci_sha256": "7bc7e711cfc6e65830f33377e4799e1b32a6eecd202e6d5c9ffbe4aa963397c1",
+      "candidate_sha256": "7bc7e711cfc6e65830f33377e4799e1b32a6eecd202e6d5c9ffbe4aa963397c1"
+    }
+  ],
+  "probe_identical_to_upstream_parent": true,
+  "presentation_bridge_identical_to_phase7_parent": true,
+  "screen_identical_to_upstream_parent": true,
+  "static_preservation_checks_passed": [
+    "clientReady byte-identical after reversing only exact name-ending replacement",
+    "observeClientNames and every original method from openTablet onward byte-identical",
+    "syncIdentity call count unchanged",
+    "both original dossier assertions retained",
+    "git diff --check passed"
+  ],
+  "peer_review": "/root/road_tick_review: no concrete blocker; source SHA782a2ff8197fd0c76331dd6cf18b3d8b182394cb40d6d66cd5de0b4ad302069d",
+  "runtime_validation": "not performed by this agent; root coordinates complete fresh rendered run"
+}

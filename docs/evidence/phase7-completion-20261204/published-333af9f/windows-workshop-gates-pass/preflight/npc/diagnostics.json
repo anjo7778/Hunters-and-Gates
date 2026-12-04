@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only",
+  "source_commit": "333af9fc5f147b9323441d98324437d46d007d69",
+  "original_receipts": {
+    "native.xml": {
+      "bytes": 261,
+      "sha256": "17ce1da0e15b90a1bdeb15bdddbb78e724a0ff03f218f28f2340e71985dee4a3"
+    },
+    "evidence.json": {
+      "bytes": 6223,
+      "sha256": "43f32a08433b3df4a933c8479c3349a4b4aa96b12c27eadba3179d46fed7ecaa"
+    },
+    "spawn-diagnostic.json": {
+      "bytes": 2968,
+      "sha256": "2ec8537ffde36e0c4a6b9ea59883fb349ee0452c607c47b2b5cca052b26a971a"
+    },
+    "client-protocol-diagnostic.json": {
+      "bytes": 632,
+      "sha256": "aba94a18bf29cd25eefffb5dfdadd1cb9a303601490bbe5724a366e3a2821c7a"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "48f03f3073ae5d0597d8ba8f97eabd9760750d95e58d2370c14143b0ab93a331"
+    },
+    "source-manifest.json": {
+      "bytes": 1077319,
+      "sha256": "024765fa6ce8ba0b11ec01145eefb2844cc9bd807563f7748316d81cd60f351d"
+    },
+    "native-data/npc-aegis-acquired-inventory.nbt": {
+      "bytes": 290,
+      "sha256": "671e52d73902df70da8e0b67f6ad68a10df86e8cf5bc3e2d93a17c58bd9c5e29"
+    },
+    "native-data/npc-aegis-funded-escrow.nbt": {
+      "bytes": 966067,
+      "sha256": "4f4aca8d1ae79291e1ca188415f8b9ee23cc40f12ae1fa54e3d9ee21fee54a03"
+    },
+    "native-data/npc-aegis-restored-escrow.nbt": {
+      "bytes": 1002991,
+      "sha256": "6eb975b257ef8b20e74134969262c42f8bc35a4b31f873e7aedcd48a144ceb00"
+    },
+    "native-data/npc-aegis-restored-ledger.dat": {
+      "bytes": 304,
+      "sha256": "6414bb4727874eeb597f2dc3b0533f1718a6c9290c5cb7a0d1f15356e40fcad6"
+    },
+    "native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 325,
+      "sha256": "2bb87d148c6920519f39542f9c7d4cee2fe75017a595cebf1912bd2e0f221fda"
+    }
+  },
+  "unavailable": {},
+  "log": {
+    "status": "scrubbed_diagnostic",
+    "original_bytes": 124674,
+    "retained_tail_bytes": 124674,
+    "scrubbed_bytes": 112454,
+    "omitted_overlong_lines": 3
+  }
+}

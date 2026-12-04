@@ -166,6 +166,8 @@ jobs:
           files = {
               'native.xml': 'gametest-results.xml',
               'evidence.json': 'npc-aegis-acquisition-evidence.json',
+              'spawn-diagnostic.json': 'native-boss-spawn-diagnostic.json',
+              'client-protocol-diagnostic.json': 'native-client-protocol-diagnostic.json',
               'fresh-world.marker': 'fresh-world.marker',
               'source-manifest.json': 'npc-aegis-acquisition-source.json',
               'native-data/npc-aegis-acquired-inventory.nbt': 'npc-aegis-acquired-inventory.nbt',
@@ -241,7 +243,7 @@ jobs:
           retention-days: 7
 
   publish-prerelease:
-    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, native-staff]
+    needs: [build-and-test, client-smoke, city-smoke, native-staff, modern-smoke]
     if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
     runs-on: ubuntu-latest
     timeout-minutes: 10

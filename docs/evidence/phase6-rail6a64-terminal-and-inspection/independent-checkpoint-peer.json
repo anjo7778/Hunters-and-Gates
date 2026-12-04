@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "independent_evidence_only_complete_tree_and_reporting_review",
+  "candidate": "8ae98e6465026fe1d833d483264914bc3ba11687",
+  "candidate_tree": "66c2dee23ea6bcd310774027c9ec1d9627735dd7",
+  "sole_parent": "396a386d1568bb2bf6975edc92defaf148ba861d",
+  "plan": {
+    "blob": "989fd7c2fced4cab9273842ce502f92f0d301ea9",
+    "bytes": 1509182
+  },
+  "reviewed_at": "2026-12-04 13:49:24 UTC",
+  "conclusion": "clear",
+  "exact_tree_checks": {
+    "parent_leaves": 7235,
+    "candidate_leaves": 7296,
+    "all7235_prior_leaf_tuples_preserved": true,
+    "added_leaf_count": 61,
+    "all_additions_under_docs_evidence": true,
+    "replacements": 0,
+    "deletions": 0,
+    "complete_planned_addition_and7296_leaf_manifest_match": true,
+    "parent_git_directories_reencoded_including_root": 909,
+    "candidate_git_directories_reencoded_including_root": 916,
+    "every_remote_directory_git_hash_independently_reproduced": true,
+    "all19_existing_workflow_leaves_unchanged": true,
+    "all2653_production_leaves_unchanged": true
+  },
+  "reporting": {
+    "corrected_index": {
+      "path": "docs/evidence/phase6-rail6a64-terminal-and-inspection/README.md",
+      "blob": "d4ed7d10de6f967c20b1989e1128fb5f1d9f4d7c",
+      "bytes": 2576,
+      "sha256": "7f2ff63a219403a1b2e23783fd1fe84b591c6c3627f5dc2927688d648786e6d8"
+    },
+    "inspection_readme": "968e4d600e4106e715b17cddfa861e8be03d0cc4",
+    "root_readback": "1a523277dd27a413f84141e2476ee978e66b3fbf",
+    "reviewed_facts": [
+      "Canonical60b qualification remains19 passed/2 failed; accepted7b is a separate uncomposed component.",
+      "The6a original command timed out at its unchanged78-minute bound; its original hosted strict step was skipped.",
+      "The saved original report remains running at passenger_flight leg1 movement2560m; direct independent Git/SHA256 read matches1,246,627 original bytes,927 checks and45 screenshot keys, no reload or terminal completion.",
+      "Reader3cea has sole original-source parent6a; inspector success is separated from unchanged strict replay failure.",
+      "Original47-member CRC/hash and gzip/framing results are attributed to actual reviewed reader/root readback, not to this tree peer.",
+      "45 PNG bodies remain in the original artifact; no manual visual acceptance or full strict-image-stage result is claimed.",
+      "Absent terminal-only protocol/guide buffer is not treated as zero events or an established admission cause.",
+      "Source21, release12 plus publisher, real assets,16-archive activation and released-pack/Windows operations remain future gates."
+    ],
+    "wording_limits": [
+      "Completed rail/Metro observations are partial records within the failed full journey and do not grant source acceptance.",
+      "Native slowdown is an observed timing fact; no producer method or production repair is established.",
+      "Historical preliminary-log files retain their earlier pending-artifact scope; the later inspection README/readback explicitly supplies the subsequently completed artifact analysis.",
+      "Original ZIP Git identity in the readback is a computed identity; no claim is made that the original ZIP itself was imported to Git by this peer."
+    ]
+  },
+  "independent_inputs": [
+    {
+      "blob": "989fd7c2fced4cab9273842ce502f92f0d301ea9",
+      "purpose": "complete immutable plan"
+    },
+    {
+      "blob": "d4ed7d10de6f967c20b1989e1128fb5f1d9f4d7c",
+      "purpose": "corrected checkpoint index"
+    },
+    {
+      "blob": "968e4d600e4106e715b17cddfa861e8be03d0cc4",
+      "purpose": "inspection reporting"
+    },
+    {
+      "blob": "1a523277dd27a413f84141e2476ee978e66b3fbf",
+      "purpose": "attributed original inspection/readback receipt"
+    },
+    {
+      "blob": "ff22eda561861e46d97062f4cc4788d52ce4aabc",
+      "purpose": "direct independently hash-checked original saved report"
+    },
+    {
+      "blob": "4d8a24a9fc47046920536afcd4a950e2e255c01d",
+      "purpose": "agent-owned once-retrieved preserved original native log"
+    }
+  ],
+  "limits": [
+    "PureV8/API read-only verification only; no local execution,Python/JVM/native test,rerun,ref change or second original retrieval.",
+    "This peer reconstructs both complete Git trees and verifies preserved bytes by immutable blob tuples; it does not re-execute every historical evidence producer.",
+    "Root retains exclusive expected-parent CAS ownership."
+  ],
+  "proof_blob": "7a24aa1d9e94d5d05f063f2122f060d1aa693bdf"
+}

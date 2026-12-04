@@ -1,0 +1,44 @@
+{
+  "commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "ordered_parents": [
+    "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d"
+  ],
+  "all_planned_path_mode_type_blob_tuples_exact": true,
+  "candidate_leaves": 6050,
+  "parent_leaves": 5998,
+  "preserved": 5995,
+  "replacements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "before": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9",
+      "after": "64368730f1ec37761289e5f31a929b47c9d0b919",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "before": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "after": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "change": "replacement"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "before": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b",
+      "after": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+      "change": "replacement"
+    }
+  ],
+  "additions": 52,
+  "evidence_additions": 50,
+  "removals": 0,
+  "production_preserved": 2653,
+  "existing_workflows_preserved": 22,
+  "candidate_workflows": 23,
+  "parent_root_reencoded": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "candidate_root_reencoded": "a63480f356db4746d90423724b29e82e8c55391c",
+  "all_actual_candidate_directory_hashes_matched": true,
+  "parent_reconstructed_directories": 689,
+  "candidate_directories": 695,
+  "post_reset_fresh_read": true,
+  "no_ref_created": true
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "independent_combined_rail_air_stall_observation_tree_and_composition_review",
+  "verdict": "CLEAR_FOR_ROOT_BRANCH_CREATION_AND_ORIGINAL_HOSTED_DIAGNOSTIC",
+  "commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "ordered_parents": [
+    "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d"
+  ],
+  "plan": {
+    "size_bytes": 1250011,
+    "sha256": "5cf14d2da2d7675f6d07adda9112435a2f32331e6e4ef56d6e4913e9d01cc445",
+    "git_blob": "6610346774e4e744f5ef19c59dfc93f164083ad1"
+  },
+  "checker": {
+    "size_bytes": 7165,
+    "sha256": "df1fc22772cf3a1f1e5e41bd02b462f3be39350671a2bbb0874f3660d15d567d",
+    "git_blob": "837a3ac32fb4a3c25bef9eb3573dc3fb57daef2b"
+  },
+  "proof": {
+    "size_bytes": 4592,
+    "sha256": "9b2356565db4014cbebe264083e042585df17c4bf440ebc35a612678c177dc40",
+    "git_blob": "b02ff95de3bbaaa8d1a98a011ac4e67a93354740"
+  },
+  "actual_counts": {
+    "parent_leaves": 5998,
+    "candidate_leaves": 6050,
+    "preserved": 5995,
+    "replacements": 3,
+    "additions": 52,
+    "evidence_additions": 50,
+    "removals": 0,
+    "existing_production_unchanged": 2653,
+    "existing_workflows_unchanged": 22,
+    "candidate_workflows": 23
+  },
+  "independent_methods": [
+    "Fetched the actual immutable candidate and parent commit objects, both complete untruncated recursive trees, the full prepared plan and all five frozen source/workflow blobs through read-only APIs.",
+    "Compared every candidate path/mode/type/blob tuple with the complete6050-leaf plan and every actual delta with its55 declared elements. Only the three approved clientTest replacements, two approved source/workflow additions and50 new docs/evidence blobs occur.",
+    "Re-encoded all689 parent directories and695 candidate directories using Git tree byte ordering/modes and SHA1, reproducing both root hashes and every supplied directory identity.",
+    "Freshly rehashed exact643687/5f88/78ad/92ed/2f203 bytes after a V8 reset; no reliance on lost local files or original artifact requests."
+  ],
+  "composition": [
+    "The exact WorldSmoke terminal call resolves to the public void accessor in exact78ad, which delegates to exact92ed finish. It clears optional observer slots and interrupts only its daemon without joining; the running path does not close the sampler.",
+    "Protocol snapshot copying/encoding finishes before report() enters the sampler/cost snapshot path. The sampler releases STORE before the cost probe takes LOCK, and beginTick publishes its sampler token after releasing the cost LOCK. This introduces no nested application-lock cycle in the reviewed call order; it is not a concurrent-runtime proof.",
+    "The existing15-second refresh/cached report scope and byte-identical terminal rail closure are covered by native e2a8 and root0f805. The sampler's complete source/API/bounds/lifecycle review is separately bound to freshly read CI514ce and root6e5c.",
+    "The exact wrapper2f203 retains the previously reviewed complete canonical job and adds only its diagnostic property/name/branch plumbing. Its source-specific predicate/clock/geometry/actor/admission checks and original hosted strict verifier remain unchanged."
+  ],
+  "review_bindings": {
+    "running_source_native_peer": "e2a8f367b1691d50085ab981f074d3edacee79d9",
+    "running_source_root": "0f805ca1a42dc87370d78284bc85eba14b440cdd",
+    "sampler_ci_peer": "514ce2f381856ffa4af34c03548c7829e0dc49d2",
+    "sampler_root": "6e5c0930e0791aca3070a7e48ac3a80e288d7f2a",
+    "wrapper_independent_peer": "fab71d1607ceecf028622f43cfc7fb7219bc3253"
+  },
+  "limits": [
+    "This is immutable source/tree composition clearance, not hosted compilation, Java/Mixin execution, native acceptance or a slowdown repair.",
+    "Stack requests and report copies add bounded observation work but can perturb runtime; no zero-overhead claim is made.",
+    "Finite samples/contexts/events, text/depth caps, races and output-cap summaries may omit evidence. Current retained rail snapshots are timestamped cached values; sampler fields may describe adjacent concurrent instants.",
+    "No original log/ZIP was fetched, no local JVM/native process ran, and no ref, canonical index, workflow run or production source was changed by this review."
+  ]
+}

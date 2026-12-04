@@ -243,6 +243,6 @@ public final class MonsterCampaignAssertions {
     }
     public static void main(String[] args) {
         exactNativeCensus(); occupationAndWithdrawal(); finiteRecruitment(); coreSurvivorsAndExceptionalIdentity(); fractionalCoreDamage(); projectedExceptionalIdentity(); sameSpeciesDiplomacy(); terrainAndCodecBounds();
-        System.out.println("PASS: exact native census, conserved occupation/withdrawal, finite recruitment, living core/diaspora, exceptional identity, surveyed terrain and strict schema10");
+        System.out.println("PASS: exact native census, conserved occupation/withdrawal, finite recruitment, living core/diaspora, exceptional identity, surveyed terrain and strict schema11");
     }
 }

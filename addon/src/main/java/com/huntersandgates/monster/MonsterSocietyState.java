@@ -1,5 +1,6 @@
 package com.huntersandgates.monster;
 
+import com.huntersandgates.monster.intelligence.group.ColonyIntelligence;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -7,7 +8,7 @@ import java.util.*;
 /** Persistent first-party monster ecology. Native adapters retain entity, gate, reward and chunk ownership. */
 public final class MonsterSocietyState {
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 4_000_000;
-    private static final int SCHEMA = 10, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 11, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -109,6 +110,8 @@ public final class MonsterSocietyState {
     private final MonsterPresences presences = new MonsterPresences();
     private final MonsterCampaigns campaigns = new MonsterCampaigns();
     private final EliteObjectives objectives = new EliteObjectives();
+    // A separate bounded extension of the same conserved ecology checkpoint.
+    private final ColonyIntelligence intelligence = new ColonyIntelligence();
     private MonsterDisasters disasters = new MonsterDisasters();
 
     public MonsterSocietyState(long seed, long completedDay) {
@@ -119,6 +122,7 @@ public final class MonsterSocietyState {
     public MonsterDisasters disasters() { return disasters; }
     public MonsterCampaigns campaigns() { return campaigns; }
     public EliteObjectives objectives() { return objectives; }
+    public ColonyIntelligence intelligence() { return intelligence; }
     public Optional<MonsterCampaigns.Plan> campaign(Region home) { return campaigns.plan(home); }
     public Optional<MonsterCampaigns.Settlement> settlement(Region home) { return campaigns.settlement(home); }
     public int dispersedSurvivors() { return campaigns.diaspora().stream().mapToInt(MonsterCampaigns.Diaspora::survivors).sum(); }
@@ -554,6 +558,8 @@ public final class MonsterSocietyState {
                 presences.write(out);
                 campaigns.write(out);
                 disasters.write(out);
+                // Schema 11 orders group knowledge before individual objectives.
+                intelligence.write(out);
                 objectives.write(out);
             }
             byte[] result = bytes.toByteArray();
@@ -635,7 +641,14 @@ public final class MonsterSocietyState {
                 state.campaigns.read(in,state);
                 state.disasters = MonsterDisasters.read(in,state);
             }
-            if(schema>=10)state.objectives.read(in,state);
+            if (schema == 10) {
+                // Two unpublished branches used schema 10 for different tails.
+                // Never assume either layout or silently discard a nonempty extension.
+                state.readLegacyExtensions(in.readAllBytes());
+            } else if (schema >= 11) {
+                state.intelligence.read(in, state.colonyDays());
+                state.objectives.read(in,state);
+            }
             for (Colony c : state.colonies.values()) {
                 Elite elite = state.elites.get(c.region);
                 if (elite != null && elite.alive() && c.guards == 0 && !state.campaigns.departedElite(c.region) && !state.projectedElite(c.region))
@@ -644,6 +657,46 @@ public final class MonsterSocietyState {
             if (in.read() != -1) throw new IllegalArgumentException("Trailing ecology bytes");
             return state;
         } catch (IOException | ArithmeticException malformed) { throw new IllegalArgumentException("Unreadable ecology checkpoint", malformed); }
+    }
+    private Map<UUID,Long> colonyDays() {
+        Map<UUID,Long> days = new HashMap<>();
+        for (Colony c : colonies.values()) days.put(c.id, c.lastDay);
+        return days;
+    }
+
+    // The outer checkpoint has already been size-bounded. Trial decoders use
+    // fresh extension owners and must consume the entire tail; failed probes
+    // cannot populate the real checkpoint. A nonempty ambiguous tail is refused.
+    private void readLegacyExtensions(byte[] tail) throws IOException {
+        boolean objectiveLayout = validObjectiveTail(tail);
+        boolean knowledgeLayout = validKnowledgeTail(tail);
+        if (objectiveLayout && knowledgeLayout) {
+            if (Arrays.equals(tail, new byte[4])) return; // both empty encodings are identical
+            throw new IllegalArgumentException("Ambiguous nonempty schema-10 ecology extension");
+        }
+        if (!objectiveLayout && !knowledgeLayout)
+            throw new IllegalArgumentException("Unreadable schema-10 ecology extension");
+        try (DataInputStream legacy = new DataInputStream(new ByteArrayInputStream(tail))) {
+            if (objectiveLayout) objectives.read(legacy, this);
+            else intelligence.read(legacy, colonyDays());
+            if (legacy.read() != -1) throw new IllegalArgumentException("Trailing legacy ecology bytes");
+        }
+    }
+    private boolean validObjectiveTail(byte[] tail) {
+        try (DataInputStream probe = new DataInputStream(new ByteArrayInputStream(tail))) {
+            new EliteObjectives().read(probe, this);
+            return probe.read() == -1;
+        } catch (IOException | IllegalArgumentException | ArithmeticException malformed) {
+            return false;
+        }
+    }
+    private boolean validKnowledgeTail(byte[] tail) {
+        try (DataInputStream probe = new DataInputStream(new ByteArrayInputStream(tail))) {
+            new ColonyIntelligence().read(probe, colonyDays());
+            return probe.read() == -1;
+        } catch (IOException | IllegalArgumentException | ArithmeticException malformed) {
+            return false;
+        }
     }
     private static void writeUuid(DataOutputStream out, UUID id) throws IOException {
         out.writeLong(id.getMostSignificantBits()); out.writeLong(id.getLeastSignificantBits());

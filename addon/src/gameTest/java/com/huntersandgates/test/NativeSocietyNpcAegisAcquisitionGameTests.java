@@ -592,7 +592,36 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 "The untouched native altar window permits this actual original NPC melee: open="+DivineAltars.isOpen(god)+" "+status());
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
+        boolean observedMissingReturn;
+        /** Read loaded originals only; never loads a chunk or grants an exit. */
+        void observeMissingReturn(String trigger){
+            var row=new LinkedHashMap<String,Object>();
+            row.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");row.put("trigger",trigger);
+            row.put("elapsed_native_ticks",home.getGameTime()-stageTick);
+            row.put("player",coordinates(hunter.player.position()));row.put("npc",coordinates(raidBody.position()));
+            row.put("cached_instance_completed",instance.completed());
+            row.put("cached_return_deferred",instance.returnPortalDeferred());
+            row.put("cached_return_suppressed",instance.returnPortalSuppressed());
+            row.put("boss_removed",boss.isRemoved());row.put("boss_alive",boss.isAlive());
+            row.put("boss_tick_count",boss.tickCount);row.put("original_core_collected",core!=null);
+            var portals=new ArrayList<java.util.Map<String,Object>>();int inspected=0,scoped=0,total=0;
+            for(var entity:dungeon.getAllEntities()){
+                if(++inspected>1024)break;
+                if(entity instanceof Portal12Entity portal){
+                    total++;boolean exact=portal.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString());
+                    if(exact)scoped++;
+                    if(portals.size()<16)portals.add(java.util.Map.of("position",coordinates(portal.position()),
+                            "same_instance",exact,"distance_squared",portal.distanceToSqr(hunter.player),
+                            "removed",portal.isRemoved(),"ticks",portal.tickCount));
+                }
+            }
+            row.put("loaded_entity_scan_limit",1024);row.put("loaded_entities_inspected",Math.min(inspected,1024));
+            row.put("scan_truncated",inspected>1024);row.put("loaded_return_portals",total);
+            row.put("loaded_same_instance_portals",scoped);row.put("portal_details",portals);
+            LogUtils.getLogger().info("HG_RETURN_PORTAL_OBSERVATION {}",new GsonBuilder().create().toJson(row));
+        }
         @Override boolean afterDrops(long now)throws Exception{
+            if(afterPhase==0&&now-stageTick>=4000)observeMissingReturn("original_post_discovery_deadline");
             helper.assertTrue(now-stageTick<4000,"Native post-discovery custody completes within its bounded journey: "+status());
             if(afterPhase==0){
                 helper.assertTrue(originalGateUnloaded&&gateAbsent(),"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded");
@@ -625,7 +654,10 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 if(corePickupTick==0)corePickupTick=home.getGameTime();
                 var portals=dungeon.getEntitiesOfClass(Portal12Entity.class,hunter.player.getBoundingBox().inflate(192),
                     value->value.getPersistentData().getString("slr_dungeon_instance").equals(instance.id().toString()));
-                if(portals.isEmpty())return false;
+                if(portals.isEmpty()){
+                    if(!observedMissingReturn){observedMissingReturn=true;observeMissingReturn("first_empty_original_192_block_query");}
+                    return false;
+                }
                 helper.assertTrue(portals.size()==1,"Native boss completion creates one original scoped return portal");
                 if(!moveWithinOriginalParty(portals.getFirst().position()))return false;
                 portals.getFirst().mobInteract(hunter.player,InteractionHand.MAIN_HAND);

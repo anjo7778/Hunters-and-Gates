@@ -16,8 +16,12 @@ import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
@@ -27,6 +31,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.entity.HunterEntity;
+import net.solocraft.init.SololevelingModItems;
 
 /** Actual world/event/serialization fixtures. Direct damage and movement are test inputs, not a human balance playthrough. */
 @GameTestHolder("huntersgates")
@@ -190,7 +195,7 @@ public final class CampaignQuestGameTests {
         helper.assertTrue(identity.equals(hunter.getUUID()) && NativeNpcVoices.profile(hunter).orElseThrow().equals(profile),
                 "Actual NPC UUID and voice survive native entity serialization");
         helper.assertTrue(!hunter.getPersistentData().getBoolean("hs_managed_presence"), "The original actor does not impersonate a native society roster identity");
-        fixture.player().teleportTo(fixture.player().serverLevel(), hunter.getX() - 1.5, hunter.getY(), hunter.getZ(), 0, 0);
+        approachCompanion(helper, fixture, hunter);
         NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(fixture.player(), InteractionHand.MAIN_HAND, hunter));
         helper.assertTrue(fixture.state().run().escorted().contains(identity) && fixture.state().run().rescued().isEmpty(),
                 "Talking begins an escort but does not complete a rescue");
@@ -199,7 +204,10 @@ public final class CampaignQuestGameTests {
     private static void escortStep(GameTestHelper helper, Fixture fixture, HunterEntity hunter, int waypoint, int elapsed) {
         int[][] route = {{4, -6}, {-6, -6}, {-14, -14}, {-16, -16}};
         BlockPos center = center(fixture.state()); var goal = new Vec3(center.getX() + route[waypoint][0] + .5, 65, center.getZ() + route[waypoint][1] + .5);
-        fixture.player().teleportTo(fixture.player().serverLevel(), goal.x, goal.y, goal.z, 0, 0);
+        var lead = playerLead(helper, fixture, hunter, goal, center);
+        helper.assertTrue(hunter.position().distanceToSqr(lead) < 8 * 8,
+                "The controlled player stays near the actual early escort: " + navigationDetails(hunter));
+        fixture.player().teleportTo(fixture.player().serverLevel(), lead.x, lead.y, lead.z, 0, 0);
         fixture.nativeFixture.acknowledgeNativeTeleports();
         fixture.after(10, () -> {
             helper.assertTrue(hunter.isAlive(), "The actual escort survives the cleared operation");
@@ -215,7 +223,9 @@ public final class CampaignQuestGameTests {
                 });
                 return;
             }
-            helper.assertTrue(elapsed < 500, "Native escort navigation must reach the actual extraction route without a teleport shortcut");
+            helper.assertTrue(elapsed < 500, "Native escort navigation must reach the actual extraction route without a teleport shortcut: at="
+                    + hunter.position() + ",goal=" + goal + ",playerLead=" + lead + ",playerDistance=" + hunter.distanceTo(fixture.player())
+                    + ",waypoint=" + waypoint + ",chapter=" + fixture.state().chapter() + "," + navigationDetails(hunter));
             int next = hunter.position().distanceToSqr(goal) < 12 && waypoint < route.length - 1 ? waypoint + 1 : waypoint;
             escortStep(helper, fixture, hunter, next, elapsed + 10);
         });
@@ -262,8 +272,125 @@ public final class CampaignQuestGameTests {
         new Journey(helper, QuestProgress.Route.RESEARCH, QuestProgress.Faction.WARDENS, QuestProgress.Ending.VANGUARD).start();
     }
 
-    /** Three controlled native journeys, not human balance or fresh-server reload evidence. */
+    // Both escort fixtures feed nearby, grounded player movement to the same
+    // original actor. Native combat can change its position before following.
+    private static Vec3 playerLead(GameTestHelper helper, Fixture fixture, Mob actor, Vec3 destination, BlockPos centre) {
+        var player = fixture.player(); var level = player.serverLevel();
+        var current = player.position();
+        var currentCell = new BlockPos(player.getBlockX(), 65, player.getBlockZ());
+        boolean retained = actor.position().distanceToSqr(current) < 8 * 8
+                && Math.abs(currentCell.getX() - centre.getX()) <= 21
+                && Math.abs(currentCell.getZ() - centre.getZ()) <= 21
+                && safeLeadCell(fixture, actor, currentCell);
+        // Native navigation stops near the player, not at the exact cell
+        // centre. Keep the clear lead until the actor approaches, then
+        // advance from that reached player cell so a corner is not chosen
+        // forever from the actor's still-adjacent floored cell.
+        if (retained && actor.position().distanceToSqr(current) >= 3 * 3) return current;
+        var start = retained ? currentCell : new BlockPos(actor.getBlockX(), 65, actor.getBlockZ());
+        var goal = BlockPos.containing(destination);
+        var pending = new java.util.ArrayDeque<BlockPos>();
+        var previous = new java.util.HashMap<BlockPos, BlockPos>();
+        pending.add(start); previous.put(start, start);
+        // Read only this room's 43x43 interior. Native Villager activity may
+        // move Ivo before his turn; the controlled player must lead from his
+        // actual body instead of jumping from the conversation to a distant
+        // authored waypoint outside the unchanged 18-block escort leash.
+        while (!pending.isEmpty() && previous.size() <= 43 * 43) {
+            var at = pending.removeFirst();
+            if (at.equals(goal)) break;
+            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                var next = at.relative(direction);
+                if (Math.abs(next.getX() - centre.getX()) > 21 || Math.abs(next.getZ() - centre.getZ()) > 21
+                        || previous.containsKey(next) || !safeLeadCell(fixture, actor, next)) continue;
+                previous.put(next, at); pending.addLast(next);
+            }
+        }
+        helper.assertTrue(previous.containsKey(goal), "No safe loaded player lead reaches the authored escort waypoint: actor="
+                + actor.position() + ",goal=" + destination + ",searched=" + previous.size()
+                + ",chapter=" + fixture.state().chapter() + ",dimension=" + level.dimension().location() + "," + navigationDetails(actor));
+        var path = new java.util.ArrayList<BlockPos>();
+        for (var at = goal; !at.equals(start); at = previous.get(at)) path.add(at);
+        java.util.Collections.reverse(path);
+        if (path.isEmpty()) {
+            helper.assertTrue(safeLeadCell(fixture, actor, goal), "The final player lead must have real clear footing");
+            return destination;
+        }
+        int dx = path.getFirst().getX() - start.getX(), dz = path.getFirst().getZ() - start.getZ();
+        Vec3 lead = retained ? current : null; var last = start;
+        // At most six adjacent, straight, clear cells: no shortcut across a
+        // corner or cover. Only the player's test input changes. The actor
+        // keeps its original Brain, navigation and ordinary rescue checks.
+        for (int i = 0; i < Math.min(6, path.size()); i++) {
+            var at = path.get(i);
+            if (at.getX() - last.getX() != dx || at.getZ() - last.getZ() != dz) break;
+            var candidate = Vec3.atBottomCenterOf(at);
+            // A companion can lag behind a valid lead. Hold it rather than
+            // abandoning the actor or failing before its real next tick.
+            if (actor.position().distanceToSqr(candidate) >= 8 * 8) break;
+            lead = candidate; last = at;
+        }
+        helper.assertTrue(lead != null, "No bounded clear player lead remains within the native escort leash: actor="
+                + actor.position() + ",goal=" + destination + "," + navigationDetails(actor));
+        return lead;
+    }
+    private static boolean safeLeadCell(Fixture fixture, Mob actor, BlockPos at) {
+        var player = fixture.player(); var level = player.serverLevel();
+        if (level.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null
+                || !level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP)) return false;
+        var position = Vec3.atBottomCenterOf(at);
+        return !level.getBlockCollisions(actor, actor.getBoundingBox().move(position.subtract(actor.position()))).iterator().hasNext()
+                && !level.getBlockCollisions(player, player.getBoundingBox().move(position.subtract(player.position()))).iterator().hasNext();
+    }
+    private static void approachCompanion(GameTestHelper helper, Fixture fixture, Mob actor) {
+        var player = fixture.player(); var level = player.serverLevel(); var centre = center(fixture.state());
+        var candidates = new java.util.ArrayList<Vec3>();
+        // Native combat or civilian activity can leave an actor beside cover.
+        // Choose only a real nearby place for the controlled player to stand;
+        // a fixed offset from the moving body can put the player inside a wall.
+        for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++) {
+            var feet = new BlockPos(actor.getBlockX() + dx, 65, actor.getBlockZ() + dz);
+            if (Math.abs(feet.getX() - centre.getX()) > 21 || Math.abs(feet.getZ() - centre.getZ()) > 21
+                    || !safeLeadCell(fixture, actor, feet)) continue;
+            var at = Vec3.atBottomCenterOf(feet); double distance = actor.position().distanceToSqr(at);
+            if (distance < 1 || distance > 25) continue;
+            var sight = level.clip(new ClipContext(actor.getEyePosition(), at.add(0, player.getEyeHeight(), 0),
+                    ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, actor));
+            if (sight.getType() == net.minecraft.world.phys.HitResult.Type.MISS) candidates.add(at);
+        }
+        candidates.sort(java.util.Comparator.comparingDouble(at -> actor.position().distanceToSqr(at)));
+        helper.assertTrue(!candidates.isEmpty(), "No clear loaded player footing has native sight and interaction range to the original actor: "
+                + actor.position() + ",chapter=" + fixture.state().chapter() + "," + navigationDetails(actor));
+        var at = candidates.getFirst(); player.teleportTo(level, at.x, at.y, at.z, 0, 0);
+        fixture.nativeFixture.acknowledgeNativeTeleports();
+        helper.assertTrue(actor.distanceToSqr(player) <= 36 && actor.hasLineOfSight(player),
+                "The actual companion interaction has native line of sight and range: player=" + player.position()
+                        + ",actor=" + actor.position() + ",chapter=" + fixture.state().chapter() + "," + navigationDetails(actor));
+    }
+    private static String navigationDetails(Mob mob) {
+        var path = mob.getNavigation().getPath(); var nodes = new java.util.ArrayList<String>();
+        if (path != null) for (int i = Math.max(0, path.getNextNodeIndex()); i < Math.min(path.getNodeCount(), path.getNextNodeIndex() + 6); i++)
+            nodes.add(path.getNodePos(i).toString());
+        var target = mob.getTarget(); var feet = mob.blockPosition(); var level = mob.level();
+        return "nativeTick=" + mob.tickCount + ", noAI=" + mob.isNoAi() + ", onGround=" + mob.onGround()
+                + ", movement=" + mob.getDeltaMovement() + ", horizontalCollision=" + mob.horizontalCollision
+                + ", clearBody=" + level.noCollision(mob, mob.getBoundingBox())
+                + ", clearHorizontalMargin=" + level.noCollision(mob, mob.getBoundingBox().inflate(.05, 0, .05))
+                + ", target=" + (target == null ? "none" : target.getUUID() + "/type=" + target.getType()
+                + "/alive=" + target.isAlive() + "/removed=" + target.isRemoved() + "/at=" + target.position()
+                + "/owner=" + target.getPersistentData().get("huntersgates_story_owner")
+                + "/role=" + target.getPersistentData().getString("huntersgates_story_role"))
+                + ", navigationDone=" + mob.getNavigation().isDone()
+                + ", path=" + (path == null ? "none" : "reachable=" + path.canReach() + ", next=" + path.getNextNodeIndex()
+                + "/" + path.getNodeCount() + ", nodes=" + nodes)
+                + ", feet=" + level.getBlockState(feet) + ", below=" + level.getBlockState(feet.below())
+                + ", north=" + level.getBlockState(feet.north()) + ", south=" + level.getBlockState(feet.south())
+                + ", west=" + level.getBlockState(feet.west()) + ", east=" + level.getBlockState(feet.east());
+    }
+
+    /** Three equipped native journeys with finite supplies, not human balance or fresh-server reload evidence. */
     private static final class Journey implements net.minecraft.gametest.framework.GameTestListener {
+        private static final int HEALING_SUPPLIES = 7;
         private static final int[][] WALK = {{14, -3}, {4, -6}, {-6, -6}, {-14, -14}, {-16, -16}};
         // The breach has a two-block barricade at x=4..8,z=-5. The
         // controlled player walks north around it before leading the party west.
@@ -275,6 +402,7 @@ public final class CampaignQuestGameTests {
         final QuestProgress.Ending ending;
         final java.util.Map<QuestProgress.Role, UUID> actors = new java.util.EnumMap<>(QuestProgress.Role.class);
         final java.util.Map<UUID, String> voices = new java.util.HashMap<>();
+        int healingSlot = -1, initialHealingStock, healingUsed;
         boolean resumedIvo;
 
         Journey(GameTestHelper helper, QuestProgress.Route route, QuestProgress.Faction faction, QuestProgress.Ending ending) {
@@ -286,6 +414,20 @@ public final class CampaignQuestGameTests {
             // Explicit pre-existing family context, matching the separate native acquisition fixture.
             fixture.player().setData(com.huntersandgates.power.PowerProfiles.FAMILY, "1:sans");
             com.huntersandgates.power.PowerProfiles.ensureAwakening(fixture.player());
+            // Finite preparation for seven controlled Survival encounters. The
+            // service grants nothing; only actual native item use may restore HP.
+            var inventory = fixture.player().getInventory();
+            for (int i = 0; i < 9; i++) if (inventory.getItem(i).isEmpty()) { healingSlot = i; break; }
+            helper.assertTrue(healingSlot >= 0, "The journey needs an empty hotbar slot for its finite supplied native consumables");
+            // The lifecycle observer waits while real opposition can attack.
+            // Supply a prepared Survival loadout through ordinary equipment use.
+            // Native damage, death and armor durability remain active.
+            equipSuppliedArmor(EquipmentSlot.HEAD, Items.IRON_HELMET);
+            equipSuppliedArmor(EquipmentSlot.CHEST, Items.IRON_CHESTPLATE);
+            equipSuppliedArmor(EquipmentSlot.LEGS, Items.IRON_LEGGINGS);
+            equipSuppliedArmor(EquipmentSlot.FEET, Items.IRON_BOOTS);
+            inventory.setItem(healingSlot, new ItemStack(SololevelingModItems.MEDIUM_HEALTH_POTION.get(), HEALING_SUPPLIES));
+            initialHealingStock = healingPotionCount();
             action("START"); fixture.after(5, () -> enterChapter(0));
         }
         void action(String id) {
@@ -294,10 +436,33 @@ public final class CampaignQuestGameTests {
             helper.assertTrue(before.equals(NativeCheckpoint.read(fixture)),
                     "Campaign action " + id + " cannot grant native System, rank, class, level, gold, skills or family qualification");
         }
+        void equipSuppliedArmor(EquipmentSlot slot, net.minecraft.world.item.Item item) {
+            var player = fixture.player(); var inventory = player.getInventory();
+            helper.assertTrue(player.getItemBySlot(slot).isEmpty() && inventory.getItem(healingSlot).isEmpty(),
+                    "Each supplied armor piece enters empty real equipment and inventory slots exactly once");
+            var nativeBefore = NativeCheckpoint.read(fixture); float health = player.getHealth(), maximum = player.getMaxHealth();
+            inventory.setItem(healingSlot, new ItemStack(item)); int previousSlot = inventory.selected;
+            try {
+                inventory.selected = healingSlot;
+                player.gameMode.useItem(player, player.serverLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
+            } finally { inventory.selected = previousSlot; }
+            var equipped = player.getItemBySlot(slot);
+            helper.assertTrue(equipped.is(item) && equipped.getCount() == 1 && !equipped.isEnchanted()
+                            && inventory.getItem(healingSlot).isEmpty(),
+                    "Actual native armor use moves the single ordinary item into its equipment slot without duplication");
+            helper.assertTrue(player.getHealth() == health && player.getMaxHealth() == maximum
+                            && !player.getAbilities().invulnerable && nativeBefore.equals(NativeCheckpoint.read(fixture)),
+                    "Native equipment preserves health capacity, vulnerability and existing power qualification");
+            // These four items retain normal damage and durability afterward;
+            // the fixture never repairs or replaces them during the journey.
+        }
         void enterChapter(int chapter) {
             helper.assertTrue(fixture.state().chapter() == chapter && fixture.state().history().size() == chapter
                     && fixture.state().phase() == QuestProgress.Phase.READY,
                     "Every later chapter follows only the previously proved physical operations");
+            if (chapter == 0) helper.assertTrue(fixture.player().getArmorValue() == 15,
+                    "Real native equipment ticks apply the ordinary iron set's fifteen armor before the first expedition");
+            recoverBetweenExpeditions();
             if (chapter == 1) {
                 // Test-only existing-System context. This does NOT claim earned selection;
                 // StoryNativeRouteGameTests independently proves the real acquisition chain.
@@ -307,6 +472,45 @@ public final class CampaignQuestGameTests {
             String choice = switch (chapter) { case 2 -> route.name(); case 5 -> faction.name(); case 6 -> ending.name(); default -> null; };
             if (choice != null) { action(choice); fixture.after(5, this::enterChosen); }
             else enterChosen();
+        }
+        int healingPotionCount() {
+            int count = 0; var inventory = fixture.player().getInventory();
+            for (int i = 0; i < inventory.getContainerSize(); i++) {
+                var item = inventory.getItem(i);
+                if (item.is(SololevelingModItems.MEDIUM_HEALTH_POTION.get())) count += item.getCount();
+            }
+            return count;
+        }
+        void recoverBetweenExpeditions() {
+            var player = fixture.player();
+            helper.assertTrue(player.isAlive() && !player.isCreative() && !player.isSpectator() && !player.getAbilities().invulnerable
+                            && fixture.state().phase() == QuestProgress.Phase.READY,
+                    "Native supplies prepare a living Survival player between expeditions; they cannot undo death or withdrawal");
+            fixture.acknowledgeMovement(); fixture.assertSafeEntryFooting();
+            int count = healingPotionCount();
+            helper.assertTrue(count == initialHealingStock - healingUsed,
+                    "The original finite potion inventory is never silently refilled");
+            float health = player.getHealth(), maximum = player.getMaxHealth();
+            if (health >= maximum) return;
+            helper.assertTrue(healingUsed < HEALING_SUPPLIES && count > 0,
+                    "The journey exhausted its finite native healing supplies");
+            var nativeBefore = NativeCheckpoint.read(fixture); String questBefore = player.getData(CampaignQuestService.PROGRESS);
+            var inventory = player.getInventory(); int previousSlot = inventory.selected;
+            try {
+                inventory.selected = healingSlot;
+                helper.assertTrue(player.getMainHandItem().is(SololevelingModItems.MEDIUM_HEALTH_POTION.get()),
+                        "The supplied native potion is in the actual selected slot");
+                // Pinned SLR performs this restoration and inventory consumption
+                // inside use immediately, even though its inherited result is PASS.
+                player.gameMode.useItem(player, player.serverLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
+            } finally { inventory.selected = previousSlot; }
+            healingUsed++;
+            helper.assertTrue(healingPotionCount() == count - 1 && player.getMaxHealth() == maximum
+                            && Math.abs(player.getHealth() - Math.min(maximum, health + 20)) < .001,
+                    "Normal native item use consumes one potion and restores only its existing twenty health, capped by unchanged capacity");
+            helper.assertTrue(nativeBefore.equals(NativeCheckpoint.read(fixture))
+                            && questBefore.equals(player.getData(CampaignQuestService.PROGRESS)),
+                    "Native healing does not alter System, class, rank, power qualification or recorded campaign evidence");
         }
         void enterChosen() {
             action("ENTER"); fixture.afterEncounterReady(this::entered);
@@ -346,10 +550,11 @@ public final class CampaignQuestGameTests {
                 helper.assertTrue(state.run().participants().size() == 3
                         && new java.util.HashSet<>(state.run().participants()).equals(new java.util.HashSet<>(actors.values())),
                         "The breach protects all three original living identities");
+                assertPartyTargetProtection();
                 assertWaiting(2, 6); defeatRange(0, 2);
                 awaitVulnerable(2, 4, 0, () -> {
                     assertWaiting(4, 6); defeatRange(2, 4);
-                    awaitVulnerable(4, 6, 0, () -> { defeatRange(4, 6); inspectRelays(); });
+                    awaitVulnerable(4, 6, 0, () -> { defeatRange(4, 6); awaitCompanionCombatRecovery(); });
                 });
             } else if (state.chapter() == 6) {
                 int boss = state.run().enemies().size() - 1;
@@ -359,6 +564,48 @@ public final class CampaignQuestGameTests {
                 assertWaiting(boss, boss + 1); defeatRange(0, boss);
                 awaitVulnerable(boss, boss + 1, 0, () -> { defeatRange(boss, boss + 1); inspectRelays(); });
             } else { defeatRange(0, state.run().enemies().size()); inspectRelays(); }
+        }
+        void assertPartyTargetProtection() {
+            // The real native taunt uses Mob.setTarget, including on Villagers.
+            // Exercise that event boundary without changing a companion's rank,
+            // class, goals, Brain or cooldowns. Future opposition is still alive
+            // under the existing wave protection during this synchronous check.
+            var enemy = hostile(2);
+            var ivo = actualActor(actors.get(QuestProgress.Role.ARCHIVIST));
+            for (UUID id : actors.values()) {
+                var actor = actualActor(id);
+                actor.setTarget(enemy);
+                helper.assertTrue(actor.getTarget() == enemy,
+                        "An actual companion can target living opposition even though it shares the expedition owner tag");
+                actor.setTarget(fixture.player());
+                helper.assertTrue(actor.getTarget() == enemy,
+                        "Rejecting the owning player as a target preserves the actual living enemy");
+                for (UUID other : actors.values()) {
+                    actor.setTarget(actualActor(other));
+                    helper.assertTrue(actor.getTarget() == enemy,
+                            "A native taunt cannot replace a valid enemy with an original member of the same party");
+                }
+            }
+            enemy.setTarget(ivo);
+            helper.assertTrue(enemy.getTarget() == ivo,
+                    "Real hostile opposition remains free to threaten Ivo; the shared owner tag grants no protection");
+        }
+        void awaitCompanionCombatRecovery() {
+            int enteredTick = fixture.player().tickCount;
+            fixture.after(20, () -> {
+                helper.assertTrue(fixture.player().tickCount - enteredTick >= 20,
+                        "Companion recovery is observed after actual production player ticks");
+                for (UUID id : actors.values()) {
+                    var actor = actualActor(id); var target = actor.getTarget();
+                    helper.assertTrue(target == null || target.isAlive() && !target.isRemoved()
+                                    && target != fixture.player() && !actors.containsValue(target.getUUID()),
+                            "Native combat releases dead targets and never leaves a friendly party target before physical extraction: "
+                                    + navigationDetails(actor));
+                }
+                // No fixture clears targets, changes AI or moves a companion to
+                // make this pass. Every original actor must still walk out.
+                inspectRelays();
+            });
         }
         Mob hostile(int index) {
             UUID id = fixture.state().run().enemies().get(index);
@@ -383,13 +630,22 @@ public final class CampaignQuestGameTests {
                 if (fixture.state().run().defeated().contains(id)) continue;
                 var mob = hostile(i);
                 helper.assertTrue(!mob.isInvulnerable() && !mob.isNoAi(), "Only genuinely activated opposition can be defeated");
+                if (fixture.state().chapter() == 4) for (UUID actor : actors.values()) {
+                    var companion = actualActor(actor); companion.setTarget(mob);
+                    helper.assertTrue(companion.getTarget() == mob,
+                            "The original native companion holds the actual living combat target before its witnessed death");
+                }
                 mob.hurt(fixture.player().damageSources().playerAttack(fixture.player()), 100000);
                 helper.assertTrue(fixture.state().run().defeated().contains(id), "The actual native death event supplies opposition evidence");
             }
         }
         void awaitVulnerable(int first, int last, int waited, Runnable ready) {
             fixture.after(1, () -> {
-                helper.assertTrue(fixture.state().phase() == QuestProgress.Phase.ACTIVE, "The physical attempt stays active between waves");
+                helper.assertTrue(fixture.state().phase() == QuestProgress.Phase.ACTIVE,
+                        "The physical attempt stays active between waves: phase=" + fixture.state().phase()
+                                + ",chapter=" + fixture.state().chapter() + ",alive=" + fixture.player().isAlive()
+                                + ",health=" + fixture.player().getHealth() + "/" + fixture.player().getMaxHealth()
+                                + ",playerAt=" + fixture.player().position() + ",nativePotionsUsed=" + healingUsed);
                 boolean active = true;
                 for (int i = first; i < last; i++) {
                     if (fixture.state().run().defeated().contains(fixture.state().run().enemies().get(i))) continue;
@@ -477,7 +733,7 @@ public final class CampaignQuestGameTests {
             var state = fixture.state(); var centre = center(state); var actor = actualActor(id);
             int[][] waypoints = state.chapter() == 4 ? BREACH_WALK : WALK;
             var destination = new Vec3(centre.getX() + waypoints[waypoint][0] + .5, 65, centre.getZ() + waypoints[waypoint][1] + .5);
-            var lead = playerLead(actor, destination, centre);
+            var lead = playerLead(helper, fixture, actor, destination, centre);
             helper.assertTrue(actor.position().distanceToSqr(lead) < 8 * 8,
                     "The controlled player cannot abandon an escort outside its native leash: " + navigationDetails(actor));
             move(lead.x, lead.y, lead.z);
@@ -497,94 +753,8 @@ public final class CampaignQuestGameTests {
                 walk(id, participant, next, elapsed + 10);
             });
         }
-        Vec3 playerLead(Mob actor, Vec3 destination, BlockPos centre) {
-            var player = fixture.player(); var level = player.serverLevel();
-            var current = player.position();
-            var currentCell = new BlockPos(player.getBlockX(), 65, player.getBlockZ());
-            boolean retained = actor.position().distanceToSqr(current) < 8 * 8
-                    && Math.abs(currentCell.getX() - centre.getX()) <= 21
-                    && Math.abs(currentCell.getZ() - centre.getZ()) <= 21
-                    && safeLeadCell(actor, currentCell);
-            // Native navigation stops near the player, not at the exact cell
-            // centre. Keep the clear lead until the actor approaches, then
-            // advance from that reached player cell so a corner is not chosen
-            // forever from the actor's still-adjacent floored cell.
-            if (retained && actor.position().distanceToSqr(current) >= 3 * 3) return current;
-            var start = retained ? currentCell : new BlockPos(actor.getBlockX(), 65, actor.getBlockZ());
-            var goal = BlockPos.containing(destination);
-            var pending = new java.util.ArrayDeque<BlockPos>();
-            var previous = new java.util.HashMap<BlockPos, BlockPos>();
-            pending.add(start); previous.put(start, start);
-            // Read only this room's 43x43 interior. Native Villager activity may
-            // move Ivo before his turn; the controlled player must lead from his
-            // actual body instead of jumping from the conversation to a distant
-            // authored waypoint outside the unchanged 18-block escort leash.
-            while (!pending.isEmpty() && previous.size() <= 43 * 43) {
-                var at = pending.removeFirst();
-                if (at.equals(goal)) break;
-                for (Direction direction : Direction.Plane.HORIZONTAL) {
-                    var next = at.relative(direction);
-                    if (Math.abs(next.getX() - centre.getX()) > 21 || Math.abs(next.getZ() - centre.getZ()) > 21
-                            || previous.containsKey(next) || !safeLeadCell(actor, next)) continue;
-                    previous.put(next, at); pending.addLast(next);
-                }
-            }
-            helper.assertTrue(previous.containsKey(goal), "No safe loaded player lead reaches the authored escort waypoint: actor="
-                    + actor.position() + ",goal=" + destination + ",searched=" + previous.size()
-                    + ",chapter=" + fixture.state().chapter() + ",dimension=" + level.dimension().location() + "," + navigationDetails(actor));
-            var path = new java.util.ArrayList<BlockPos>();
-            for (var at = goal; !at.equals(start); at = previous.get(at)) path.add(at);
-            java.util.Collections.reverse(path);
-            if (path.isEmpty()) {
-                helper.assertTrue(safeLeadCell(actor, goal), "The final player lead must have real clear footing");
-                return destination;
-            }
-            int dx = path.getFirst().getX() - start.getX(), dz = path.getFirst().getZ() - start.getZ();
-            Vec3 lead = retained ? current : null; var last = start;
-            // At most six adjacent, straight, clear cells: no shortcut across a
-            // corner or cover. Only the player's test input changes. The actor
-            // keeps its original Brain, navigation and ordinary rescue checks.
-            for (int i = 0; i < Math.min(6, path.size()); i++) {
-                var at = path.get(i);
-                if (at.getX() - last.getX() != dx || at.getZ() - last.getZ() != dz) break;
-                var candidate = Vec3.atBottomCenterOf(at);
-                // A companion can lag behind a valid lead. Hold it rather than
-                // abandoning the actor or failing before its real next tick.
-                if (actor.position().distanceToSqr(candidate) >= 8 * 8) break;
-                lead = candidate; last = at;
-            }
-            helper.assertTrue(lead != null, "No bounded clear player lead remains within the native escort leash: actor="
-                    + actor.position() + ",goal=" + destination + "," + navigationDetails(actor));
-            return lead;
-        }
-        boolean safeLeadCell(Mob actor, BlockPos at) {
-            var player = fixture.player(); var level = player.serverLevel();
-            if (level.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == null
-                    || !level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP)) return false;
-            var position = Vec3.atBottomCenterOf(at);
-            return !level.getBlockCollisions(actor, actor.getBoundingBox().move(position.subtract(actor.position()))).iterator().hasNext()
-                    && !level.getBlockCollisions(player, player.getBoundingBox().move(position.subtract(player.position()))).iterator().hasNext();
-        }
-        String navigationDetails(Mob mob) {
-            var path = mob.getNavigation().getPath(); var nodes = new java.util.ArrayList<String>();
-            if (path != null) for (int i = Math.max(0, path.getNextNodeIndex()); i < Math.min(path.getNodeCount(), path.getNextNodeIndex() + 6); i++)
-                nodes.add(path.getNodePos(i).toString());
-            var target = mob.getTarget(); var feet = mob.blockPosition(); var level = mob.level();
-            return "nativeTick=" + mob.tickCount + ", noAI=" + mob.isNoAi() + ", onGround=" + mob.onGround()
-                    + ", movement=" + mob.getDeltaMovement() + ", horizontalCollision=" + mob.horizontalCollision
-                    + ", clearBody=" + level.noCollision(mob, mob.getBoundingBox())
-                    + ", clearMargin=" + level.noCollision(mob, mob.getBoundingBox().inflate(.05))
-                    + ", target=" + (target == null ? "none" : target.getUUID() + "/alive=" + target.isAlive() + "/at=" + target.position())
-                    + ", navigationDone=" + mob.getNavigation().isDone()
-                    + ", path=" + (path == null ? "none" : "reachable=" + path.canReach() + ", next=" + path.getNextNodeIndex()
-                    + "/" + path.getNodeCount() + ", nodes=" + nodes)
-                    + ", feet=" + level.getBlockState(feet) + ", below=" + level.getBlockState(feet.below())
-                    + ", north=" + level.getBlockState(feet.north()) + ", south=" + level.getBlockState(feet.south())
-                    + ", west=" + level.getBlockState(feet.west()) + ", east=" + level.getBlockState(feet.east());
-        }
         void talk(Mob mob) {
-            move(mob.getX() - 1.5, mob.getY(), mob.getZ());
-            helper.assertTrue(mob.hasLineOfSight(fixture.player()), "The real companion interaction has line of sight");
+            approachCompanion(helper, fixture, mob);
             NeoForge.EVENT_BUS.post(new PlayerInteractEvent.EntityInteract(fixture.player(), InteractionHand.MAIN_HAND, mob));
         }
         void move(double x, double y, double z) {
@@ -746,6 +916,7 @@ public final class CampaignQuestGameTests {
     private static final class Fixture implements AutoCloseable {
         final GameTestHelper helper; final TestHunters nativeFixture; ServerPlayer current; boolean closed; int ownedSlot = -1;
         final BlockPos returnFeet;
+        final java.util.Map<UUID, String> observedActorVoices = new java.util.HashMap<>();
         Fixture(GameTestHelper helper) {
             StoryTestDimensions.prepare(helper);
             this.helper = helper; nativeFixture = TestHunters.opposing(helper); current = nativeFixture.player; nativeFixture.observeNativePresences();
@@ -801,25 +972,97 @@ public final class CampaignQuestGameTests {
         }
         void afterEncounterReady(Runnable work) {
             var entered = state();
-            awaitEncounter(entered.chapter(), entered.run().id(), 0, work);
+            var voices = new java.util.HashMap<UUID, String>();
+            for (var actor : entered.actors()) {
+                if (!actor.living()) continue;
+                // A newly added native body may not yet be attached to entity
+                // lookup. Its authored singleton profile is an expectation, not
+                // an observed binding; cache it only after the actual body passes.
+                String expected = observedActorVoices.getOrDefault(actor.id(), actor.role().profile());
+                var entity = player().serverLevel().getEntity(actor.id());
+                if (entity != null) {
+                    String actual = NativeNpcVoices.profile(entity).orElse(null);
+                    helper.assertTrue(expected.equals(actual),
+                            "Entry retains the actual previously observed voice for " + actor.role() + ": " + actor.id());
+                }
+                voices.put(actor.id(), expected);
+            }
+            awaitEncounter(entered, java.util.Map.copyOf(voices), player().tickCount, 0, work);
         }
-        void awaitEncounter(int chapter, UUID attempt, int waited, Runnable work) {
+        void awaitEncounter(QuestProgress entered, java.util.Map<UUID, String> voices, int enteredPlayerTick, int waited, Runnable work) {
             after(1, () -> {
+                int elapsed = waited + 1;
                 var observed = state();
-                helper.assertTrue(player().level().dimension().equals(CampaignQuestService.DIMENSION)
-                                && observed.chapter() == chapter && observed.phase() == QuestProgress.Phase.ACTIVE
-                                && observed.run().id().equals(attempt),
-                        "The entered attempt remains active while its actual entity data becomes available");
-                var missing = observed.run().enemies().stream().filter(id -> !observed.run().defeated().contains(id))
+                if (!player().level().dimension().equals(CampaignQuestService.DIMENSION)
+                        || observed.chapter() != entered.chapter() || observed.slot() != entered.slot()
+                        || !observed.owner().equals(entered.owner()) || observed.phase() != QuestProgress.Phase.ACTIVE
+                        || observed.run() == null || !observed.run().id().equals(entered.run().id())
+                        || !observed.run().enemies().equals(entered.run().enemies())
+                        || !observed.run().participants().equals(entered.run().participants())
+                        || !observed.history().equals(entered.history()) || !observed.actors().equals(entered.actors()))
+                    helper.assertTrue(false, "The entered attempt and fixed actor ledger must survive loading without hiding a loss: "
+                            + encounterDiagnostics(entered, observed, elapsed, enteredPlayerTick));
+                var missing = entered.run().enemies().stream().filter(id -> !observed.run().defeated().contains(id))
                         .filter(id -> !(player().serverLevel().getEntity(id) instanceof Mob mob) || !mob.isAlive()).toList();
-                var missingActors = observed.actors().stream().filter(QuestProgress.Actor::living)
-                        .filter(actor -> !(player().serverLevel().getEntity(actor.id()) instanceof Mob mob) || !mob.isAlive())
-                        .map(QuestProgress.Actor::id).toList();
-                if (missing.isEmpty() && missingActors.isEmpty()) { work.run(); return; }
-                helper.assertTrue(waited < 40, "Actual encounter entities did not settle after entry: chapter=" + chapter
-                        + ", attempt=" + attempt + ", missing hostiles=" + missing + ", missing actors=" + missingActors);
-                awaitEncounter(chapter, attempt, waited + 1, work);
+                var missingActors = new java.util.ArrayList<UUID>();
+                boolean deployed = true;
+                // Keep the entry-time identities; filtering the current ledger's
+                // living actors would incorrectly accept a new MISSING/LOST state.
+                for (var actor : entered.actors()) {
+                    if (!actor.living()) continue;
+                    var entity = player().serverLevel().getEntity(actor.id());
+                    if (entity == null) { missingActors.add(actor.id()); continue; }
+                    var data = entity.getPersistentData();
+                    boolean nativeRig = actor.role() == QuestProgress.Role.ARCHIVIST
+                            ? entity instanceof net.minecraft.world.entity.npc.Villager : entity instanceof HunterEntity;
+                    if (!(entity instanceof Mob) || !entity.isAlive() || entity.isRemoved() || !nativeRig
+                            || !data.hasUUID("huntersgates_story_owner") || !data.getUUID("huntersgates_story_owner").equals(entered.owner())
+                            || !data.getString("huntersgates_story_role").equals(actor.role().name())
+                            || NativeNpcVoices.profile(entity).filter(voices.get(actor.id())::equals).isEmpty())
+                        helper.assertTrue(false, "An actual loaded actor must retain its living identity, native rig and voice: "
+                                + encounterDiagnostics(entered, observed, elapsed, enteredPlayerTick));
+                    deployed &= data.hasUUID("huntersgates_story_deployed")
+                            && data.getUUID("huntersgates_story_deployed").equals(entered.run().id());
+                }
+                // Actor-bearing encounters must observe the first production
+                // settling pass after eight samples at ten native player ticks.
+                // Actorless openings can proceed once their actual bodies exist.
+                boolean settled = voices.isEmpty() || elapsed >= 90 && player().tickCount - enteredPlayerTick >= 90;
+                if (missing.isEmpty() && missingActors.isEmpty() && deployed && settled) {
+                    observedActorVoices.putAll(voices); work.run(); return;
+                }
+                if (elapsed >= 120) helper.assertTrue(false, "Actual encounter entities did not settle within 120 actual ticks: missing hostiles="
+                        + missing + ", missing actors=" + missingActors + ", all deployed=" + deployed + "; "
+                        + encounterDiagnostics(entered, observed, elapsed, enteredPlayerTick));
+                awaitEncounter(entered, voices, enteredPlayerTick, elapsed, work);
             });
+        }
+        String encounterDiagnostics(QuestProgress entered, QuestProgress observed, int elapsed, int enteredPlayerTick) {
+            var player = player(); var level = player.serverLevel(); var centre = center(entered);
+            var people = entered.actors().stream().map(person -> {
+                var currentActor = observed.actors().stream().filter(actor -> actor.id().equals(person.id())).findFirst().orElse(null);
+                var entity = level.getEntity(person.id());
+                return person.role() + ":" + person.id() + ":expected=" + person.status() + ",observed=" + currentActor
+                        + (entity == null ? ",body=not loaded" : ",body=" + entity.getType() + "[alive=" + entity.isAlive()
+                        + ",removed=" + entity.getRemovalReason() + ",position=" + entity.position() + ",tick=" + entity.tickCount
+                        + ",owner=" + entity.getPersistentData().get("huntersgates_story_owner")
+                        + ",role=" + entity.getPersistentData().getString("huntersgates_story_role")
+                        + ",deployed=" + entity.getPersistentData().get("huntersgates_story_deployed")
+                        + ",voice=" + NativeNpcVoices.profile(entity).orElse("unavailable")
+                        + ",entityTicking=" + level.isPositionEntityTicking(entity.blockPosition()) + "]");
+            }).toList();
+            var chunks = new java.util.ArrayList<String>();
+            for (int x = (centre.getX() - 22) >> 4; x <= (centre.getX() + 22) >> 4; x++)
+                for (int z = (centre.getZ() - 22) >> 4; z <= (centre.getZ() + 22) >> 4; z++) {
+                    var at = new BlockPos(x * 16 + 8, 65, z * 16 + 8);
+                    chunks.add(x + ":" + z + "[loaded=" + (level.getChunkSource().getChunkNow(x, z) != null)
+                            + ",entityTicking=" + level.isPositionEntityTicking(at) + "]");
+                }
+            return "phase=" + observed.phase() + ",chapter=" + observed.chapter() + ",slot=" + observed.slot()
+                    + ",expectedAttempt=" + entered.run().id() + ",actualAttempt=" + (observed.run() == null ? "none" : observed.run().id())
+                    + ",dimension=" + level.dimension().location() + ",waited=" + elapsed
+                    + ",nativePlayerTicks=" + (player.tickCount - enteredPlayerTick) + ",playerAt=" + player.position()
+                    + ",actors=" + people + ",chunks=" + chunks;
         }
         void after(long ticks, Runnable work) {
             helper.runAfterDelay(ticks, () -> {

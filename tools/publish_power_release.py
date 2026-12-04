@@ -75,7 +75,10 @@ REVIEWED_MIXIN_DECLARATIONS = {
     SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
 }
 RECEIPT = "release.json"
-MAX_JAR = 20 * 1024 * 1024
+# Reviewed story recordings and the native staff source companion bring the
+# current archive to about 23 MiB. Leave a bounded 1 MiB margin; the expanded
+# archive, exact file inventory, provider and provenance checks remain separate.
+MAX_JAR = 24 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")
@@ -158,7 +161,7 @@ def inspect_bundled_provider(jar: zipfile.ZipFile, required: bool = False) -> di
 def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) -> dict | None:
     """Check owned classes and the one separately attributed native component."""
     if not 0 < len(data) <= MAX_JAR:
-        raise ReleaseError("Unexpected addon JAR size.")
+        raise ReleaseError(f"Unexpected addon JAR size: {len(data)} bytes; expected 1 through {MAX_JAR}.")
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as jar:
             entries = jar.infolist()

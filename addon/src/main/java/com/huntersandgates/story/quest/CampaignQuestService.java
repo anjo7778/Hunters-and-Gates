@@ -44,6 +44,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
@@ -468,6 +469,11 @@ public final class CampaignQuestService {
                 updated = updated.actorUnavailable(actor.id(), Status.MISSING); continue;
             }
             if (!deployed(mob, state.run().id())) deploy(mob, state, actor, state.run().id(), state.run().participants());
+            // Native class routines run while a target is non-null, including
+            // retained corpses. A Tanker's native taunt can also target civilian
+            // companions. Clear only invalid targets of this verified actor;
+            // its real hostile combat, goals and Brain remain authoritative.
+            if (invalidCompanionTarget(mob, mob.getTarget(), player, state)) mob.setTarget(null);
             if (objectives && state.run().participants().contains(actor.id()) && state.run().escorted().contains(actor.id()) && !state.run().rescued().contains(actor.id())) {
                 if (mob.distanceToSqr(player) < 18 * 18) {
                     if (mob.getTarget() == null || !mob.getTarget().isAlive()) mob.getNavigation().moveTo(player, 0.9);
@@ -480,6 +486,43 @@ public final class CampaignQuestService {
             }
         }
         if (updated != state) { save(player, updated); if (updated.phase() == Phase.CLEARED && state.phase() != Phase.CLEARED) cleared(player); }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST) public static void changeTarget(LivingChangeTargetEvent event) {
+        if (event.getTargetType() != LivingChangeTargetEvent.LivingTargetType.MOB_TARGET
+                || event.getNewAboutToBeSetTarget() == null || !(event.getEntity() instanceof Mob mob)
+                || !(mob.level() instanceof ServerLevel level) || !level.dimension().equals(DIMENSION)) return;
+        var data = mob.getPersistentData();
+        if (!data.hasUUID(OWNER) || !data.contains(ROLE)) return;
+        var owner = level.getServer().getPlayerList().getPlayer(data.getUUID(OWNER));
+        if (owner == null) return;
+        var decoded = progress(owner);
+        if (decoded.isEmpty()) return;
+        var state = decoded.get();
+        if (!state.started() || !QuestWorldSlots.get(owner.server).owns(owner.getUUID(), state.slot())
+                || !actualCompanion(mob, state)) return;
+        if (invalidCompanionTarget(mob, event.getNewAboutToBeSetTarget(), owner, state)) {
+            // Preserve an existing live opponent when a native taunt proposes a
+            // party member. Cancellation alone would retain an already invalid
+            // target, so explicitly retain only a valid existing target.
+            var current = mob.getTarget();
+            event.setNewAboutToBeSetTarget(invalidCompanionTarget(mob, current, owner, state) ? null : current);
+        }
+    }
+
+    private static boolean invalidCompanionTarget(Mob mob, LivingEntity target, ServerPlayer owner, QuestProgress state) {
+        return target != null && (!target.isAlive() || target.isRemoved() || target.level() != mob.level()
+                || target == owner || actualCompanion(target, state));
+    }
+
+    private static boolean actualCompanion(LivingEntity entity, QuestProgress state) {
+        if (!(entity instanceof Mob mob) || !mob.isAlive() || mob.isRemoved() || !(mob.level() instanceof ServerLevel level)
+                || level.getEntity(mob.getUUID()) != mob || !QuestRoom.inside(mob, state.slot())) return false;
+        // Opponents share OWNER, so only the journal's exact living UUID, role
+        // and native rig establish party membership. DEPLOYED may still refer
+        // to the previous operation during real entity loading; the first
+        // settled pass deploys that same identity and cleans any older target.
+        return state.actors().stream().anyMatch(actor -> actor.living() && matchesActor(mob, state, actor));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST) public static void death(LivingDeathEvent event) {

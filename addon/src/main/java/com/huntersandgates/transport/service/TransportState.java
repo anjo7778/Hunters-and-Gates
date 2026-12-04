@@ -136,6 +136,11 @@ public final class TransportState {
     int cursor;
 
     public TransportState() {}
+    // Runtime admission only. The existing journal is reconciled before road
+    // services can use this restored ledger; no second persistent owner.
+    private boolean destructionProjectionReady = true;
+    public void destructionProjectionReady(boolean ready) { destructionProjectionReady = ready; }
+    public boolean destructionProjectionReady() { return destructionProjectionReady; }
     public long changes() { return changes; }
     public Options options() { return options; }
     public Collection<Route> routes() { return List.copyOf(routes.values()); }
@@ -168,6 +173,7 @@ public final class TransportState {
 
     public boolean available(Route route) {
         return route != null && (route.status == ServiceStatus.READY || route.status == ServiceStatus.PROVISIONED)
+                && (destructionProjectionReady || switch (route.mode) { case CAR, TAXI, BUS, FREIGHT_ROAD -> false; default -> true; })
                 && route.roadEdges.stream().noneMatch(closedRoadEdges()::contains)
                 && (options.internationalTravel || route.mode != Mode.INTERNATIONAL_RAIL);
     }
@@ -435,10 +441,18 @@ public final class TransportState {
     /** Atomically reconcile one incident's exact bounded closure footprint.
      * Other incidents and manual closures keep their independent authority. */
     void replaceIncidentClosures(UUID source, Set<String> cells) {
+        replaceSourceClosures("incident", source, cells, 9);
+    }
+
+    void replaceDestructionClosure(UUID source, Set<String> cells) {
+        replaceSourceClosures("destruction", source, cells, 1);
+    }
+
+    private void replaceSourceClosures(String owner, UUID source, Set<String> cells, int maximum) {
         Objects.requireNonNull(source);
         Objects.requireNonNull(cells);
-        if(cells.size()>9)throw new IllegalArgumentException("Incident closure footprint exceeds budget");
-        String prefix="incident/"+source+"/";
+        if(cells.size()>maximum)throw new IllegalArgumentException("Source closure footprint exceeds budget");
+        String prefix=owner+"/"+source+"/";
         var next=new LinkedHashSet<String>();
         for(String cell:cells){
             if(cell==null||!cell.matches("cell/-?[0-9]{1,10}/-?[0-9]{1,10}"))

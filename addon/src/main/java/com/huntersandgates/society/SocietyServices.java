@@ -33,6 +33,7 @@ public final class SocietyServices {
             data.setDirty();
         }
         NativeChronicleRuntime.bind(server, data, carrier.hg$getServices().civic());
+        com.huntersandgates.destruction.DestructionService.prepareTransport(server, carrier.hg$getServices().transport());
         return carrier.hg$getServices();
     }
 

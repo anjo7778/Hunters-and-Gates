@@ -80,9 +80,11 @@ public final class DestructionService {
         final Map<UUID,Integer> requests=new HashMap<>();
         long tick=-1,policyRevision;
         DestructionPolicy lastPolicy;
-        int inspected,mutated,particles,queued,repairCursor,sectionCursor,refundCursor,submissions;
-        boolean repairing;
-        void budget(long now){if(tick!=now){tick=now;inspected=mutated=particles=submissions=0;requests.clear();}}
+        int inspected,mutated,particles,queued,repairCursor,sectionCursor,refundCursor,submissions,observations;
+        long observationCursor;
+        com.huntersandgates.transport.service.TransportState projectionTarget;
+        boolean repairing,projecting;
+        void budget(long now){if(tick!=now){tick=now;inspected=mutated=particles=submissions=observations=0;requests.clear();}}
         long revisionFor(DestructionPolicy policy) {
             if(lastPolicy==null)lastPolicy=policy;
             else if(!lastPolicy.equals(policy)) {
@@ -96,6 +98,32 @@ public final class DestructionService {
     public static DestructionLedger.Key key(ServerLevel level,BlockPos pos){return new DestructionLedger.Key(level.dimension().location().toString(),pos.asLong());}
     public static boolean canEdit(ServerPlayer player){return player!=null&&(CountryServer.canEdit(player)||player.hasPermissions(2));}
     public static DestructionSavedData data(MinecraftServer server){return load(server,false);}
+    /** One bounded saved-journal replay before this particular transport ledger
+     * is exposed. No chunks are requested and no restoration is inferred. */
+    public static void prepareTransport(MinecraftServer server,com.huntersandgates.transport.service.TransportState transport) {
+        var session=SESSIONS.computeIfAbsent(server,ignored->new Session());
+        if(session.projecting||session.projectionTarget==transport&&transport.destructionProjectionReady())return;
+        transport.destructionProjectionReady(false);
+        var saved=data(server);if(!saved.healthy(server.overworld().getSeed()))return;
+        session.projecting=true;
+        try {
+            // The journal codec already enforces MAX_ENTRIES (8192). This
+            // synchronous startup barrier prevents offscreen travel preceding
+            // reconciliation; routine observation below remains 32 per tick.
+            for(var entry:saved.ledger().entries())DestructionIntegrationEvents.observe(server,entry,false);
+            session.projectionTarget=transport;transport.destructionProjectionReady(true);
+        } finally {session.projecting=false;}
+    }
+    private static void observeJournal(MinecraftServer server,DestructionLedger ledger,Session session) {
+        if(session.projecting||session.observations>=32)return;
+        var batch=ledger.entriesAfter(session.observationCursor,32-session.observations);
+        if(batch.isEmpty()){session.observationCursor=0;batch=ledger.entriesAfter(0,32-session.observations);}
+        for(var entry:batch){session.observationCursor=entry.id();session.observations++;DestructionIntegrationEvents.observe(server,entry,false);}
+    }
+    private static void cancelDamage(MinecraftServer server,DestructionLedger ledger,DestructionLedger.Entry entry) {
+        DestructionIntegrationEvents.observe(server,entry,true);
+        ledger.cancelDamage(entry.id());
+    }
     private static DestructionSavedData load(MinecraftServer server,boolean fresh) {
         if(server==null||!server.isSameThread()||server.overworld()==null)throw new IllegalStateException("Destruction requires the owning server thread");
         if(DATA.containsKey(server))return DATA.get(server);
@@ -203,6 +231,7 @@ public final class DestructionService {
         if(expected!=null&&level.getBlockState(pos)==expected)return;
         if(saved.ledger().externalEdit(key,level.getServer().overworld().getGameTime())) {
             saved.setDirty();level.destroyBlockProgress(crackId(pos),pos,-1);
+            saved.ledger().entry(key).ifPresent(entry->DestructionIntegrationEvents.observe(level.getServer(),entry,false));
         }
         recheckSupports(saved,level,pos);
     }
@@ -261,6 +290,7 @@ public final class DestructionService {
         var staged=ledger.stageDamage(incident,actor.getUUID(),key,original,DestructionBlockStates.encode(after),now).orElse(null);
         if(staged==null)return false;
         saved.setDirty();
+        DestructionIntegrationEvents.observe(level.getServer(),staged,false);
         session.mutated++; // Charge the attempt before any reentrant block callback.
         try{ownedWrite(level,pos,after,3);}
         catch(RuntimeException failure){LogUtils.getLogger().debug("Destruction block callback failed at {}",pos,failure);}
@@ -269,10 +299,11 @@ public final class DestructionService {
         level.destroyBlockProgress(crackId(pos),pos,-1);
         if(ledger.entry(staged.id()).filter(e->e.status()==DestructionLedger.Status.STAGED).isEmpty())return false;
         if(actual!=after) {
-            if(actual==before)ledger.cancelDamage(staged.id());else ledger.markConflict(staged.id(),now);
+            if(actual==before)cancelDamage(level.getServer(),ledger,staged);else ledger.markConflict(staged.id(),now);
             recheckSupports(saved,level,pos);return false;
         }
         if(!ledger.confirmDamage(staged.id()))return false;
+        DestructionIntegrationEvents.observe(level.getServer(),ledger.entry(staged.id()).orElseThrow(),false);
         if(session.particles++<16) {
             level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK,before),pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5,10,.4,.35,.4,.04);
             if(profile.fire())level.sendParticles(ParticleTypes.SMOKE,pos.getX()+.5,pos.getY()+.8,pos.getZ()+.5,5,.2,.3,.2,.02);
@@ -332,6 +363,7 @@ public final class DestructionService {
             if(level!=null&&loaded(level,pos))level.destroyBlockProgress(crackId(pos),pos,-1);
         }
         if(ledger.changes()!=before)saved.setDirty();
+        observeJournal(server,ledger,session);
     }
     private static void collapse(MinecraftServer server,DestructionSavedData saved,Session session) {
         var policy=saved.ledger().policy();var sections=saved.sections();if(sections.isEmpty())return;
@@ -373,6 +405,7 @@ public final class DestructionService {
         var saved=data(server);if(!saved.healthy(server.overworld().getSeed()))return;
         var session=SESSIONS.computeIfAbsent(server,ignored->new Session());session.budget(server.overworld().getGameTime());
         long before=saved.ledger().changes();repair(server,saved,session);if(saved.ledger().changes()!=before)saved.setDirty();
+        observeJournal(server,saved.ledger(),session);
     }
     private static boolean legacyClear(ServerLevel level,BlockPos pos) {
         return DestructionCityBridge.legacyRepairOwnership(level,pos)==DestructionCityBridge.LegacyOwnership.ABSENT;
@@ -426,7 +459,7 @@ public final class DestructionService {
                 &&restorationAllowed(saved,level,pos,payer);
     }
     private static UUID repairReceipt(UUID job,long entry) {
-        return UUID.nameUUIDFromBytes(("hg-repair:"+job+":"+entry).getBytes(StandardCharsets.UTF_8));
+        return DestructionLedger.repairReceipt(job,entry);
     }
     private static boolean safeToRefund(ServerLevel level,DestructionLedger.Entry entry) {
         BlockPos pos=BlockPos.of(entry.key().position());
@@ -450,8 +483,9 @@ public final class DestructionService {
             String current=DestructionBlockStates.encode(level.getBlockState(pos));
             if(entry.status()==DestructionLedger.Status.STAGED) {
                 if(current.equals(entry.damaged()))ledger.confirmDamage(entry.id());
-                else if(current.equals(entry.original()))ledger.cancelDamage(entry.id());
+                else if(current.equals(entry.original()))cancelDamage(server,ledger,entry);
                 else ledger.markConflict(entry.id(),now);
+                ledger.entry(entry.id()).ifPresent(observed->DestructionIntegrationEvents.observe(server,observed,false));
                 continue;
             }
             if(!current.equals(entry.damaged())){ledger.markConflict(entry.id(),now);continue;}
@@ -491,6 +525,7 @@ public final class DestructionService {
                 if(!ledger.recordCredit(job.id(),receiptId,receipt.charged()))throw new IllegalStateException("Preflighted reconstruction receipt was rejected");
                 if(receipt.restored()) {
                     if(!ledger.spendRepair(job.id(),entry.id(),1))throw new IllegalStateException("Funded reconstruction lost journal ownership");
+                    DestructionIntegrationEvents.observe(server,ledger.entry(entry.id()).orElseThrow(),false);
                 }else if(receipt.refundPending()) {
                     ledger.advanceRepairCursor(job.id(),entry.id());ledger.closeRepair(job.id());
                 }

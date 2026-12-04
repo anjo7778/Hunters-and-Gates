@@ -12,12 +12,23 @@ import java.util.UUID;
  * projections, not a durable event log.
  */
 public sealed interface WorldIntegrationEvent permits WorldIntegrationEvent.RoadEvent,
-        WorldIntegrationEvent.HistoryEvent {
+        WorldIntegrationEvent.HistoryEvent, WorldIntegrationEvent.DestructionObserved {
     sealed interface RoadEvent extends WorldIntegrationEvent permits IncidentRoadClosure, IncidentRoadRelease {
         UUID incidentId();
     }
     sealed interface HistoryEvent extends WorldIntegrationEvent permits IncidentObserved, RepairObserved {
         long cycle();
+    }
+
+    /** Exact current journal row; consumers re-read ownership, payment and loaded physical evidence. */
+    record DestructionObserved(com.huntersandgates.destruction.DestructionLedger.Entry entry,
+                               long journalRevision, long cycle, boolean abandoned) implements WorldIntegrationEvent {
+        public DestructionObserved {
+            Objects.requireNonNull(entry);
+            if (journalRevision < 0 || cycle < 0 || abandoned && entry.status()
+                    != com.huntersandgates.destruction.DestructionLedger.Status.STAGED)
+                throw new IllegalArgumentException("Invalid destruction observation");
+        }
     }
 
     record IncidentRoadClosure(UUID incidentId, int x, int z, int radius) implements RoadEvent {

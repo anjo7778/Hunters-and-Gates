@@ -116,6 +116,17 @@ public final class DestructionLedger {
     }
     public long changes() { return changes; }
     public List<Entry> entries() { return List.copyOf(entries.values()); }
+    /** Ordered, non-wrapping observation batch; it cannot advance any journal work. */
+    public List<Entry> entriesAfter(long cursor, int limit) {
+        if (cursor < 0 || limit < 0 || limit > 32) throw new IllegalArgumentException("Invalid journal observation bound");
+        var result = new ArrayList<Entry>();
+        var next = entries.higherEntry(cursor);
+        while (next != null && result.size() < limit) {
+            result.add(next.getValue()); next = entries.higherEntry(next.getKey());
+        }
+        return List.copyOf(result);
+    }
+    public long lastEntryId() { return entries.isEmpty() ? 0 : entries.lastKey(); }
     public Optional<Entry> entry(long id) { return Optional.ofNullable(entries.get(id)); }
     public Optional<Entry> entry(Key key) {
         Long id = latest.get(Objects.requireNonNull(key));
@@ -334,6 +345,24 @@ public final class DestructionLedger {
                 && receipts.size() + 1 + refundReservations(jobId, job.available() - amount) <= MAX_RECEIPTS;
     }
     public boolean hasReceipt(UUID receiptId) { return receipts.containsKey(receiptId); }
+
+    /** The existing runtime's exact one-block native transfer identity. */
+    public static UUID repairReceipt(UUID job, long entry) {
+        Objects.requireNonNull(job);
+        if (entry <= 0) throw new IllegalArgumentException("Invalid repair entry");
+        return UUID.nameUUIDFromBytes(("hg-repair:" + job + ":" + entry).getBytes(StandardCharsets.UTF_8));
+    }
+    /** Read-through evidence only: a status, credit, refund or exhausted cursor alone is insufficient. */
+    public Optional<RepairJob> paidRestoration(long entryId) {
+        var entry = entries.get(entryId);
+        if (entry == null || entry.status() != Status.RESTORED) return Optional.empty();
+        for (var job : jobs.values()) if (job.incident().equals(entry.incident()) && job.spent() > 0) {
+            var receipt = receipts.get(repairReceipt(job.id(), entryId));
+            if (receipt != null && !receipt.refund() && receipt.amount() == 1 && receipt.job().equals(job.id()))
+                return Optional.of(job);
+        }
+        return Optional.empty();
+    }
 
     /** Explicit retirement only after conflicts are reported and every paid credit is settled. */
     public boolean acknowledgeIncident(UUID incident) {

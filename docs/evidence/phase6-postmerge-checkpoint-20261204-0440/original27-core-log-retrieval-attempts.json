@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "diagnostic_core_original_log_retrieval_attempts",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "run_id": 47253572949,
+  "job_id": 144775143748,
+  "artifact_id": 15804756950,
+  "first_attempt_preserved_in_blob": "592e744c95eb4ae25283c3ceddb09302bd9fd3f3",
+  "attempts": [
+    {
+      "number": 1,
+      "result": "Transport closed",
+      "native_log_bytes_returned": false
+    },
+    {
+      "number": 2,
+      "started_utc": "2026-12-04 03:41:58 UTC",
+      "authorization": "Parent explicitly authorized one read-only retrieval retry after the terminal job/artifact remained stable; no native rerun was authorized or performed.",
+      "result": [
+        "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+      ],
+      "native_log_bytes_returned": false
+    }
+  ],
+  "further_original_log_attempts": "Stopped after the second failure, per the explicit instruction.",
+  "observed_native_failure_cause": null,
+  "scope": "Retrieval outcomes only. Both tool failures are retained, no native conclusion was changed, and no test/source/ref action occurred."
+}

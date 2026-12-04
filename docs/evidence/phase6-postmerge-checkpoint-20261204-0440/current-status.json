@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "kind": "phase6_source_release_activation_checkpoint",
+  "observed_at_utc": "2026-12-04 04:40:21 UTC",
+  "phase6_complete": false,
+  "main": {
+    "commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "merged_pr": 190,
+    "qualified_source": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "required_source_leaves_passed": 21,
+    "source_receipt_blob": "f4f68d3e274ab51f42cf4c276f1155eab334636a",
+    "new_source_fix_pr_created": false
+  },
+  "original_main_run": {
+    "id": 47241475108,
+    "required_success": 10,
+    "required_failure": 2,
+    "failed": [
+      "core NPC acquisition",
+      "rendered rail journey"
+    ],
+    "publisher": "skipped"
+  },
+  "release86": {
+    "source": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "run": 47241328903,
+    "required_success": 9,
+    "required_failure": 3,
+    "failed": [
+      "core NPC acquisition",
+      "city native fuel witness",
+      "modern native readiness and landmark"
+    ],
+    "publisher": "skipped"
+  },
+  "release6db": {
+    "source": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "same_tree_as_main": true,
+    "run": 47242255457,
+    "required_success": 8,
+    "required_failure": 2,
+    "pending": 2,
+    "failed": [
+      "core original native fuel witness",
+      "rendered rail journey"
+    ],
+    "pending_leaves": [
+      "modern order29 opposite-order generation",
+      "modern native"
+    ],
+    "publication_allowed": false
+  },
+  "corrected_diagnostic27": {
+    "source": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+    "run": 47253572949,
+    "core": "failure in separate NPC world and strict receipt; earlier build/full native/God steps passed",
+    "city": "success",
+    "modern": "success",
+    "original_npc_failure_branch": "not yet read; no cause inferred"
+  },
+  "original27_inspector": {
+    "commit": "8d8eb13d9ff5d7fba78830b61e6a43d40e164ec1",
+    "run": 47258802359,
+    "job": 144792805681,
+    "status": "queued",
+    "native_rerun": false,
+    "originals_unchanged": true
+  },
+  "original6db_core_inspector": {
+    "commit": "e98d8edb45e49e169d23c7ca9088a39b561276e8",
+    "tree": "408bb54a3ee71fc263f7385dcf28ef1fb5870a1b",
+    "sole_parent": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "run": 47266976027,
+    "job": 144819911235,
+    "status": "success",
+    "native_rerun": false,
+    "root_review_blob": "24b42554f506a3b4885f7096426ef58f8482f313",
+    "original_native_rows": 1011,
+    "original_native_failures": 1,
+    "failed_case": "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+    "unit_rows": 951,
+    "unit_failures": 0,
+    "npc_original_and_unchanged_receipt_replay": "pass",
+    "source_files_hashed": 2925,
+    "compiled_bytes_reinspected": false,
+    "original_zip_root_sha256_verified": true,
+    "hosted_crc_members": 248,
+    "original_failure_preserved": true
+  },
+  "rail_diagnostic": {
+    "commit": "fa2d039415c3fe8a6037664b3ff2b7052ffbe1f7",
+    "tree": "a621372cc8cb033540ede2186a84996bc0b64ad2",
+    "sole_parent": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "source_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+    "patch_blob": "867c1268aadad170993a56011c3c4c92c78a1f7b",
+    "wrapper_blob": "70bd5d858b127936b35aa62ecaf07625844d1c68",
+    "copied_original_job_blob": "3e975d00ae16108c2b7aa7b76d79226f075a8766",
+    "run": 47267521775,
+    "job": 144821698281,
+    "status": "queued",
+    "source_replacements": 1,
+    "additions": 6,
+    "preserved_base_leaves": 5559,
+    "original_native_guards_and_deadlines_retained": true,
+    "native_acceptance": false,
+    "remaining_door_window": "The original6db run shows closure during the lower-bed crossing; exact first approach/remaining open window is unobserved and corrected-route completion is unproven."
+  },
+  "active_pack": {
+    "addon_version": "0.6.0-alpha.1",
+    "source": "afc794a1a461afb365ed6c3cde3124da83328d0f",
+    "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+    "size": 16887087,
+    "pin_change": false
+  },
+  "alpha2": {
+    "published": false,
+    "activated": false,
+    "public_release_listing_checked": true,
+    "actual_public_jar_selected": false,
+    "final_16_archive_pack": false,
+    "windows_install_update_rollback_resync_repair_qualified": false
+  },
+  "required_remaining": [
+    "Resolve the original27 NPC failure from its original archive and qualify the full rail correction.",
+    "Qualify and integrate the complete final source under all original required gates.",
+    "Pass the full source-bound release graph and publish the immutable actual alpha.2 JAR.",
+    "Generate the 16-archive schema3 managed pack from that published JAR; separately qualify released-pack server compatibility and Windows delivery, then integrate activation and final status documents."
+  ],
+  "limitations": [
+    "The local execution environment remains unavailable. No local JVM, Gradle, Minecraft or javap was run.",
+    "New rendered client/city/ferry artifacts have API identities and original hosted outcomes; their ZIPs/frames have not been independently replayed here.",
+    "Historical passing components and read-only archive analysis do not qualify later source trees or failed graphs.",
+    "No main, release, active pack, unrelated branch or published tag was changed for this evidence checkpoint."
+  ],
+  "evidence_parent": "9e8e96abac39999a8a1874b661c89df475bc2f07"
+}

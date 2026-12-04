@@ -1,0 +1,19 @@
+2026-12-04T03:54:02.2618102Z Uses: anjo7778/Hunters-and-Gates/.github/workflows/client.yml@refs/heads/release/huntersgates-v0.6.0-alpha.2 (6dbf81451f1718f97d61b16cbbeba03a386e5f7d)
+2026-12-04T03:54:04.9117160Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6dbf81451f1718f97d61b16cbbeba03a386e5f7d:refs/remotes/origin/release/huntersgates-v0.6.0-alpha.2
+2026-12-04T03:54:07.2415796Z  * [new ref]         6dbf81451f1718f97d61b16cbbeba03a386e5f7d -> origin/release/huntersgates-v0.6.0-alpha.2
+2026-12-04T03:54:07.2472776Z 6dbf81451f1718f97d61b16cbbeba03a386e5f7d
+2026-12-04T03:54:07.7068754Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T03:54:07.7089398Z 6dbf81451f1718f97d61b16cbbeba03a386e5f7d
+2026-12-04T04:11:42.4582563Z [04:11:42] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_PASSED: 5687 checks, 653 screenshots
+2026-12-04T04:11:43.1409096Z BUILD SUCCESSFUL in 17m 1s
+2026-12-04T04:11:43.2751238Z ##[group]Run python tools/verify_client_smoke.py
+2026-12-04T04:11:43.2751527Z [36;1mpython tools/verify_client_smoke.py[0m
+2026-12-04T04:11:43.6158325Z Rendered client passed 5687 steps; 322 abilities and every firing beam, native NPC casts, settings and reconnect have current frame evidence.
+2026-12-04T04:11:52.8666542Z ##[group]Run python tools/verify_phase2_appearance.py
+2026-12-04T04:11:52.8666903Z [36;1mpython tools/verify_phase2_appearance.py[0m
+2026-12-04T04:11:56.2514947Z Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.
+2026-12-04T04:11:56.2611253Z ##[group]Run python tools/verify_history_client.py
+2026-12-04T04:11:56.2611659Z [36;1mpython tools/verify_history_client.py[0m
+2026-12-04T04:11:56.3009688Z Phase 3.17 connected-client history, scout, native defense and save/rejoin verification passed.
+2026-12-04T04:12:03.0275609Z Artifact huntersgates-rendered-client-6dbf81451f1718f97d61b16cbbeba03a386e5f7d.zip successfully finalized. Artifact ID 15808960138
+2026-12-04T04:12:03.0276725Z Artifact huntersgates-rendered-client-6dbf81451f1718f97d61b16cbbeba03a386e5f7d has been successfully uploaded! Final size is 113281062 bytes. Artifact ID is 15808960138

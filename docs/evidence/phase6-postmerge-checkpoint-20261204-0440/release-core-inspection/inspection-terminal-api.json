@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "kind": "release_core_inspector_terminal_api_checkpoint_v1",
+  "recorded_at_utc": "2026-12-04 04:37:28 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "inspection_run": 47266976027,
+  "inspection_commit": "e98d8edb45e49e169d23c7ca9088a39b561276e8",
+  "inspection_tree": "408bb54a3ee71fc263f7385dcf28ef1fb5870a1b",
+  "inspection_parents": [
+    "6dbf81451f1718f97d61b16cbbeba03a386e5f7d"
+  ],
+  "inspection_workflow_blob": "b440dc11b5b79207e68c434621da42de96a49dfa",
+  "inspection_python_blob": "c631a5373d13cc46267d6979771af866cd7a3d35",
+  "inspection_spec_blob": "37d22bbffc9775e14be0ef301e41c9d87adadc1a",
+  "job": {
+    "id": 144819911235,
+    "name": "inspect-original-artifacts",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 47266976027,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Refuse an unfinalized inspection draft",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Verify original archives and replay source-bound receipt checks",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Preserve exact original ZIPs and explicit analysis receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      }
+    ]
+  },
+  "output_artifacts": [
+    {
+      "id": 15809842559,
+      "name": "phase6-original-release-core-inspection-e98d8edb45e49e169d23c7ca9088a39b561276e8",
+      "size_in_bytes": 2457748,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15809842559",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15809842559/zip",
+      "expired": false,
+      "created_at": "2026-12-04T04:34:10Z",
+      "expires_at": "2027-03-04T04:29:47Z",
+      "updated_at": "2026-12-04T04:34:10Z",
+      "digest": "sha256:20a194fe84b54d7a6877aabc37f2a263baf2ad626ae17f7e43646a68fbe42967",
+      "workflow_run": {
+        "id": 47266976027,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase6-release-core-artifact-inspection-20261204",
+        "head_sha": "e98d8edb45e49e169d23c7ca9088a39b561276e8"
+      }
+    }
+  ],
+  "original_source": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "original_run": 47242255457,
+  "original_job": 144786831593,
+  "original_job_conclusion": "failure",
+  "original_artifact": 15807868993,
+  "scope": {
+    "api_terminal_status": "success",
+    "terminal_log_readback_owner": "root",
+    "original_zip_bytes_independently_decoded_by_this_agent": false,
+    "original_failure_case": "awaiting original readback",
+    "new_native_execution": false,
+    "native_acceptance_granted": false
+  },
+  "separate_pending_inspection": {
+    "run": 47258802359,
+    "job": 144792805681,
+    "status": "queued",
+    "source": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+    "as_of_utc": "2026-12-04 04:36:08 UTC"
+  }
+}

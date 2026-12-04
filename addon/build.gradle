@@ -173,6 +173,10 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+    cityProvider {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
     cityProviderTest {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
@@ -187,6 +191,9 @@ sourceSets {
 
 configurations {
     localRuntime
+    cityProviderImplementation.extendsFrom implementation
+    cityProviderCompileOnly.extendsFrom compileOnly
+    cityProviderRuntimeOnly.extendsFrom runtimeOnly, localRuntime
     cityProviderTestImplementation.extendsFrom implementation
     cityProviderTestCompileOnly.extendsFrom compileOnly
     cityProviderTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
@@ -229,6 +236,7 @@ def wukongSourcesJar = wukongProvider.tasks.named('sourcesJar', Jar)
 neoForge {
     version = neo_version
     addModdingDependenciesTo sourceSets.gameTest
+    addModdingDependenciesTo sourceSets.cityProvider
     addModdingDependenciesTo sourceSets.cityProviderTest
     addModdingDependenciesTo sourceSets.clientTest
     // Workshop persistence regressions use real Minecraft NBT and BlockPos.
@@ -241,6 +249,9 @@ neoForge {
         }
         huntersgates_test {
             sourceSet sourceSets.gameTest
+        }
+        huntersgates_city_provider {
+            sourceSet sourceSets.cityProvider
         }
         huntersgates_city_preview {
             sourceSet sourceSets.cityProviderTest
@@ -408,12 +419,14 @@ neoForge {
             }
         }
         configureEach {
+            if (cityProviderPreviewEnabled) loadedMods.add(mods.huntersgates_city_provider)
             logLevel = org.slf4j.event.Level.INFO
         }
     }
 }
 
 dependencies {
+    providerPins.each { pin -> cityProviderCompileOnly files(".runtime-libs/${pin.filename}") }
     providerPins.each { pin -> cityProviderTestCompileOnly files(".runtime-libs/${pin.filename}") }
     if (cityProviderPreviewEnabled) providerPins.each { pin -> localRuntime files(".runtime-libs/${pin.filename}") }
     compileOnly files(".runtime-libs/${slr.filename}")

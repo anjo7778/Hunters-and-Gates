@@ -1,6 +1,9 @@
 package com.huntersandgates.test.city;
 
 import com.google.gson.GsonBuilder;
+import com.huntersandgates.worldgen.provider.CityGenerationProviders;
+import com.huntersandgates.worldgen.provider.CityProviderBinding;
+import com.huntersandgates.worldgen.provider.CityProviderServer;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
@@ -57,6 +60,9 @@ public final class CityProviderPreview {
     private BlockPos city;
     private List<LotInfo> lots=List.of();
     private String folder;
+    private CityProviderBinding initialBinding;
+    private Object firstServer;
+    private Map<String,Integer> furniture=Map.of();
     private volatile Throwable asynchronousFailure;
 
     public CityProviderPreview() {
@@ -83,6 +89,9 @@ public final class CityProviderPreview {
                      screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))) {
                 click(Component.translatable("gui.yes").getString());return;
             }
+            if(stage>=12&&mc.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen){
+                click(Component.translatable("selectWorld.backupJoinSkipButton").getString());return;
+            }
             if(stage==0&&mc.screen instanceof TitleScreen){
                 mc.getWindow().setTitle("HG CityWorld furnished-city TEST â€” separate disposable world");
                 CreateWorldScreen.openFresh(mc,new TitleScreen());next("select native finite-city preset");
@@ -98,6 +107,8 @@ public final class CityProviderPreview {
             }else if(stage==2&&joined()){
                 var level=mc.getSingleplayerServer().overworld();
                 if(!CityWorldAPI.isCityWorld(level))throw new IllegalStateException("Wrong actual chunk generator");
+                initialBinding=CityProviderServer.bindingFor(level).orElseThrow(()->new IllegalStateException("Native generator has no saved provider binding"));
+                if(!initialBinding.provider().equals("huntersgates:cityworld"))throw new IllegalStateException("Wrong selected provider");
                 operation=CompletableFuture.supplyAsync(()->CityWorldAPI.nearestCity(level,BlockPos.ZERO,4096,120_000L).orElseThrow());
                 next("bounded off-thread native city search");
             }else if(stage==3&&operation.isDone()){
@@ -137,6 +148,24 @@ public final class CityProviderPreview {
                         throw new IllegalStateException("Generated lot lost its native plan");
                 });next("final native metadata consistency");
             }else if(stage==11&&operation.isDone()){
+                operation.join();firstServer=mc.getSingleplayerServer();
+                mc.level.disconnect();mc.disconnect(new TitleScreen());next("save and stop actual native server");
+            }else if(stage==12&&mc.player==null&&mc.level==null&&mc.getSingleplayerServer()==null){
+                mc.createWorldOpenFlows().openWorld(folder,()->{asynchronousFailure=new IllegalStateException("Actual saved preview could not reopen");});
+                next("rejoin exact saved city world");
+            }else if(stage==13&&joined()){
+                if(firstServer==mc.getSingleplayerServer())throw new IllegalStateException("Rejoin did not create a fresh native server");
+                operation=onServer(()->{
+                    var level=player().serverLevel();
+                    initialBinding.requireSame(CityProviderServer.bindingFor(level).orElseThrow());
+                    var file=level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data").resolve(CityProviderServer.CHECKPOINT+".dat");
+                    if(!Files.isRegularFile(file))throw new IllegalStateException("Provider checkpoint was not saved on disk");
+                    var nativeLot=CityGenerationProviders.forWorld(level).orElseThrow().peekLot(level,lots.getFirst().chunk());
+                    if(nativeLot.isEmpty())throw new IllegalStateException("Rejoined generated lot lost planned metadata");
+                    positionAtResidence(lots.getFirst());
+                    checks.add(Map.of("step","same-provider real disk-save and fresh native server rejoin","binding",initialBinding.toString(),"lot",nativeLot.orElseThrow().id(),"checkpoint",file.getFileName().toString()));
+                });next("verify actual reopened provider and furniture");
+            }else if(stage==14&&operation.isDone()){
                 operation.join();finished=true;report("PREVIEW_COMPLETE",null);
                 mc.getWindow().setTitle("HG furnished-city PREVIEW complete â€” visual review, not full acceptance");
                 if(!Boolean.getBoolean("huntersgates.cityPreviewKeepOpen"))mc.stop();
@@ -165,7 +194,10 @@ public final class CityProviderPreview {
                     &&level.getBlockState(pos.below()).isSolidRender(level,pos.below()))eye=pos;
         }
         if(counts.isEmpty()||eye==null)throw new IllegalStateException("Residence has no observed furniture/safe room: "+lot+" "+counts);
-        checks.add(Map.of("step","observed original residence furniture","blocks",Map.copyOf(counts),"lot",lot.toString(),"eye",eye.toShortString()));
+        if(furniture.isEmpty()){
+            furniture=Map.copyOf(counts);
+            checks.add(Map.of("step","observed original residence furniture","blocks",furniture,"lot",lot.toString(),"eye",eye.toShortString()));
+        }else if(!furniture.equals(counts))throw new IllegalStateException("Actual residence furniture changed across save/rejoin");
         player().connection.teleport(eye.getX()+.5,eye.getY(),eye.getZ()+.5,45,5);
     }
     private void arm(String name){capture=name;captureAfter=worldFrames+60;}
@@ -191,7 +223,7 @@ public final class CityProviderPreview {
     }
     private synchronized void report(String status,Throwable error){
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
-            data.put("status",status);data.put("scope","GENERATOR PREVIEW ONLY â€” not integrated Tellus/Phase4/NPC/transport/save-rejoin acceptance");
+            data.put("schema",2);data.put("status",status);data.put("scope","GENERATOR PREVIEW ONLY â€” not integrated Tellus/Phase4/NPC/transport/save-rejoin acceptance");
             data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());
             Files.writeString(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));

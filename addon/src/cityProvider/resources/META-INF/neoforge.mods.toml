@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="huntersgates_city_provider"
+version="0.1.0"
+displayName="Hunters & Gates CityWorld Provider (development)"
+description="Native planned-lot metadata and exact saved generator binding. Full urban/transport integration in development."
+[[dependencies.huntersgates_city_provider]]
+modId="huntersgates"
+type="required"
+versionRange="[0.6.0-alpha.3,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.huntersgates_city_provider]]
+modId="cityworld"
+type="required"
+versionRange="[7.3.1]"
+ordering="AFTER"
+side="BOTH"

@@ -80,6 +80,9 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                 h.assertTrue(f.target.isAlive()&&f.target.getLastHurtByMob()==f.guard&&plan.acceptedHits()>0
                                 &&plan.status()==EliteObjectives.Status.ACTIVE,
                         "Accepted native attacks are recorded, while the cancelled lethal event grants no objective completion; "+cancelledState);
+                h.assertTrue(f.level.getEntity(f.guard.getUUID())==f.guard&&!f.guard.isRemoved()&&!f.guard.isNoAi()
+                                &&f.state.presence(f.home).filter(f.guard.lease()::equals).isPresent(),
+                        "The original native guard retains its exact active engaged lease through the cancelled death");
                 h.assertTrue(f.state.disasters().incident(f.incident).orElseThrow().confirmedLosses()==0,
                         "The existing disaster owner also rejects the cancelled death");
                 h.assertTrue(f.campaign.equals(f.state.campaign(f.home).orElseThrow()),
@@ -187,7 +190,10 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                 h.assertTrue(level.getBlockEntity(pos)==null,"Disposable navigation terrain does not replace a native block entity");
                 blocks.put(pos,level.getBlockState(pos));level.setBlock(pos,y<0?Blocks.STONE.defaultBlockState():Blocks.AIR.defaultBlockState(),3);
             }
-            observer=TestHunters.unawakened(h);observer.player.setGameMode(GameType.CREATIVE);
+            // The observer must not admit unrelated native Hunters into this
+            // controlled two-body encounter. The native presence manager excludes
+            // spectators; the original guard retains its ordinary engaged lease.
+            observer=TestHunters.unawakened(h);observer.player.setGameMode(GameType.SPECTATOR);
             observer.player.moveTo(Vec3.atBottomCenterOf(center.offset(0,0,12)));level.addNewPlayer(observer.player);
             try{
                 var method=MonsterGuardRuntime.class.getDeclaredMethod("admitGuard",ServerPlayer.class,MonsterSocietySavedData.class,

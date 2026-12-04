@@ -1,6 +1,7 @@
 package com.huntersandgates.society;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.history.NativeChronicleRuntime;
 import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.society.commerce.CommerceService;
@@ -44,7 +45,7 @@ public final class SocietyServices {
         long commerceBefore = state.commerce().changes();
         long cityBefore = state.cityLife().changes();
         long transportBefore = state.transport().changes();
-        long cycle = Math.max(0, data.getSimulationCycle());
+        long cycle = WorldClockDomains.serviceCycle(data.getSimulationCycle());
         LifeService.advance(server, data, state.life(), cycle, DOMAIN_BUDGET);
         CivicService.advance(server, data, state.civic(), cycle, DOMAIN_BUDGET);
         CommerceService.advance(server, data, state.commerce(), cycle, DOMAIN_BUDGET);

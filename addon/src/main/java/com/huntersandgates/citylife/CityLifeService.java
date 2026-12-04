@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.society.SocietyServices;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -229,10 +230,11 @@ public final class CityLifeService {
                 }
             }
         }
-        long slot = now / 6_000;
+        var routineClock = WorldClockDomains.routines(now, server.overworld().getDayTime());
+        long slot = routineClock.pollSlot();
         if (person.trip == null && person.lastRoutineSlot != slot && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING) {
             person.lastRoutineSlot = slot;
-            int dayPart = (int)Math.floorMod(server.overworld().getDayTime(), 24_000) / 6_000;
+            int dayPart = routineClock.dayPart();
             String destination;
             if (person.recoveryUntil >= 0) {
                 destination = nearest(state, person.country, person.city, Set.of("HOSPITAL", "CLINIC"), person.home);
@@ -971,7 +973,7 @@ public final class CityLifeService {
     public static boolean creditCivilian(MinecraftServer server,UUID id,long amount) { var state=state(server); boolean ok=state!=null&&state.creditCivilian(id,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
-    public static long cycle(MinecraftServer server) { return Math.max(0,SocietyServices.nativeData(server).getSimulationCycle()); }
+    public static long cycle(MinecraftServer server) { return WorldClockDomains.serviceCycle(SocietyServices.nativeData(server).getSimulationCycle()); }
     public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server); }
     private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
     static Outcome fail(String message) { return new Outcome(false,message,null); }

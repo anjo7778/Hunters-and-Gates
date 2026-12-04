@@ -1,6 +1,7 @@
 package com.huntersandgates.country;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.country.CountryModel.*;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
 import com.huntersandgates.worldgen.WorldCityServer;
@@ -214,7 +215,7 @@ public final class CountryServer {
         if (ModList.get().isLoaded("hunter_society")) NativeSocietyCountryBridge.tick(server);
         else {
             long before = saved.state().changes();
-            saved.state().advance(server.overworld().getGameTime() / 24000, 16, System.nanoTime() + 1_000_000);
+            saved.state().advance(new WorldClockDomains.Elapsed(server.overworld().getGameTime()).legacyCountryCycle(), 16, System.nanoTime() + 1_000_000);
             if (saved.state().changes() != before) saved.setDirty();
         }
     }

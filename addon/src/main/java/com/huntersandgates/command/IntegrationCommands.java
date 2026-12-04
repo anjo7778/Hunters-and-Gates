@@ -2,6 +2,7 @@ package com.huntersandgates.command;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.WorldInfrastructureRegistry;
+import com.huntersandgates.integration.WorldClockDomains;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
 import com.huntersandgates.transport.service.TransportReadiness;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -24,6 +25,7 @@ public final class IntegrationCommands {
                 .executes(ctx -> status(ctx.getSource()))
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
                 .then(Commands.literal("transport").executes(ctx -> transport(ctx.getSource())))
+                .then(Commands.literal("clock").executes(ctx -> clock(ctx.getSource())))
                 .then(Commands.literal("city")
                         .then(Commands.argument("country", IntegerArgumentType.integer(0, 31))
                                 .then(Commands.argument("city", IntegerArgumentType.integer(0, 8))
@@ -47,6 +49,18 @@ public final class IntegrationCommands {
         }
         info(source, audit.modernActive() ? "Published plan identities agree; native service checks are separate."
                 : "No inconsistent published links detected. Full modern infrastructure is not active.");
+        return 1;
+    }
+
+    private static int clock(CommandSourceStack source) {
+        var level = source.getServer().overworld();
+        var time = WorldClockDomains.routines(level.getGameTime(), level.getDayTime());
+        int minute = time.solar().civilMinute();
+        info(source, "Elapsed native ticks=" + time.elapsed().ticks() + ", transport seconds="
+                + time.elapsed().transportSeconds() + ", routine poll slot=" + time.pollSlot());
+        info(source, "Native solar time=" + time.solar().dayTime() + ", solar routine part=" + time.dayPart()
+                + ", dial minute of day=" + minute);
+        info(source, "Society chronology, calendar dates and historical receipts retain their own source units.");
         return 1;
     }
 

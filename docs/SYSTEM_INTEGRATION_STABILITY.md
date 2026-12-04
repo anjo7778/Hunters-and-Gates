@@ -194,3 +194,33 @@ No new subscriber dispatches hunters, charges funds, creates damage, or changes
 story timing. Unit fixtures exercise stale stage, resolution, identity, clock,
 skipped repair and exact cumulative progress. Native verification remains open;
 standalone news, guild, economy and destruction candidates are not yet merged.
+
+## INT-07 — shared existing time-domain conversions
+
+The existing Living Time expansion branch was inspected at
+`fba9dd3096e442c272e2e8c451460bbcbe536a8b`; its `LivingTimeServer`, saved calendar,
+exact fractional phase position and `EcologyDayAnchor` remain the future
+calendar authorities. Do not create a competing calendar or import that
+branch's other progression features as part of this increment.
+
+`WorldClockDomains` labels existing elapsed ticks, native solar dial and
+legacy Society service-cycle conversions. Transport seconds, civilian routine
+poll slots, solar routine choices, service-cycle clamping and no-Society
+country fallback now delegate to the shared contract. All existing units and
+persisted fields retain their meaning. Native MTR simulation/render clock,
+active cooldowns, native Society chronology, historical event source cycles,
+ecology anchors and personal story conditions are not rewritten. Solar zero
+still means 06:00; midnight is 18,000 solar units. `/hgintegration clock`
+observes elapsed and solar values without reading/initializing Society saves.
+Tests cover original boundaries, extreme inputs, slow/frozen sun, time-of-day
+edits and separation of source domains.
+
+The chosen 60/35/5/5-minute calendar (126,000 completed ticks at nominal
+20 TPS) is implemented separately in Living Time, not activated here. The
+combined tree still needs the Living Time adapter, exact save migration,
+monotonic calendar schedule watermark policy, native day/rate tests, and
+full transport and story regression evidence. The original elapsed poll slot
+is deliberately preserved, including its response cadence on a slow sun;
+future calendar settlement is not a reinterpretation of that saved value.
+This isolated follow-up branch is based on the exact event candidate and is
+not a release or a new active pack. Keep existing acceptance runs undisturbed.

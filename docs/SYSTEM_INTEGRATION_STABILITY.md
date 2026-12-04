@@ -390,3 +390,36 @@ from GitHub, independently verify each workflow's conclusion and confirm
 that the reviewed candidate is still current. Independent workflows may
 have different attempt numbers. This is not a signed attestation, a
 merge permission, or a release/activation gate by itself.
+
+## Transport owner reconciliation — Phase 7 / Food and Credits interfaces
+
+This isolated branch retains the frozen PR #211 source as its base. It
+does not incorporate the complete Phase 7 or Food/Credits feature lanes.
+The existing TransportState ledger remains the sole transport owner.
+
+- Manual closure and legacy incident-release mutations refuse an exhausted
+  transport revision before altering closure state. Repeated unchanged
+  commands remain no-ops. The legacy release delegates to the same atomic
+  source-scoped closure operation used by typed incident events.
+- Booking, cancellation and refund claim preflight reject revision
+  exhaustion. TransportService checks the claim before crediting the
+  original wallet and requires the corresponding ledger claim to succeed.
+- The reviewed Phase 7 identity-only predicate is now shared in
+  TransportState. Public route status, closure availability, commissioned
+  endpoints, current infrastructure identity and native physical admission
+  remain separate requirements. Existing passenger planning behavior is
+  not relaxed.
+- The Food/Credits funded-refund retention interface is available in the
+  existing ledger, with amount, capacity and revision checks. It is for
+  trusted server-side callers that have already proved funding and
+  deduplicated their own settlement; it does not debit, mint currency,
+  reserve future revisions or deduplicate external operations by itself.
+  No bank or new currency is enabled by this change.
+
+Regression fixtures cover overlapping incidents and manual closures during
+a funded journey, conserved escrow/revenue/refunds, unchanged state on
+revision exhaustion, identity versus readiness, and bounded funded refund
+retention. The new branch needs its own compilation, unit tests and native
+verification. Physical paid journey, freight, medical, save/reopen and
+actual Food/Credits transaction integration remain required. Do not treat
+successful earlier candidate tests as evidence for this changed tree.

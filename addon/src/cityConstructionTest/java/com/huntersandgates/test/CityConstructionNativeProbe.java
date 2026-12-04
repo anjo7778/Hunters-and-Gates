@@ -44,6 +44,8 @@ public final class CityConstructionNativeProbe {
         try{
             require(Files.isRegularFile(FMLPaths.GAMEDIR.get().resolve("city-provider-native.marker")),"Only the marked isolated native fixture is admitted");
             require(ModernWorldServer.enabled(level)&&WorldCityServer.usesNativeProvider(level),"The original HG activation transaction did not enable the selected native construction profile");
+            NativeTransportServiceComponentGameTests.verifyConnectedComponents();
+            CHECKS.add(Map.of("name","native_fleet_assignments_reject_disconnected_country_hubs","physical_movement_claim",false));
             var provider=CityGenerationProviders.forWorld(level).orElseThrow();var planning=provider.planning(level).orElseThrow();
             require(planning.fullInfrastructure(level),"Metadata-only/native geometry profiles cannot claim physical construction");
             var roads=RoadConstructionServer.planFor(level).orElseThrow();var facilities=InfrastructureServer.planFor(level).orElseThrow();
@@ -73,6 +75,8 @@ public final class CityConstructionNativeProbe {
             for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new net.minecraft.world.level.ChunkPos(x,z));
             CHECKS.add(Map.of("name","facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));
             started=true;
+            var progress=new LinkedHashMap<String,Object>();progress.put("schema",1);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
+            progress.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));write(progress);
         }catch(Throwable failure){finish(event.getServer(),failure);}
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){

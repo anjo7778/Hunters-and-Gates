@@ -10,6 +10,7 @@ class ConstructionEvidenceTests(unittest.TestCase):
             name=owner+'.dat';(self.world/'data'/name).write_bytes(owner.encode());owners[name]=hashlib.sha256(owner.encode()).hexdigest()
         self.result=self.root/'result.json';self.data=dict(schema=1,status='passed',source='a'*40,native_version='7.3.1+hg.civilization.2',native_stop_completed=True,elapsed_ms=1000,saved_owner_sha256=owners,checks=[dict(name='existing_owners_and_final_native_grades_active',city_sites=32,admitted=19,facilities=100,roads='1'*64,rail='2'*64,infrastructure='3'*64),dict(name='facility_is_not_ready_from_metadata',facility='hospital-1',required_chunks=9),dict(name='actual_original_hospital_constructed_and_ready',facility='hospital-1',full_chunks=9,beds=8,doors=4,rooms=2,block_sha256='4'*64)])
         self.data['checks'].append(dict(name='original_native_water_columns_retained',matching_blocks=384,height=384,waterway_probes=20,accepted_connections=0,waterway_fingerprint='5'*64))
+        self.data['checks'].append(dict(name='native_fleet_assignments_reject_disconnected_country_hubs',physical_movement_claim=False))
     def verify(self):
         self.result.write_text(json.dumps(self.data));return M.verify(self.result,self.world,'a'*40)
     def test_complete_reader_fixture_and_missing_original_owner(self):

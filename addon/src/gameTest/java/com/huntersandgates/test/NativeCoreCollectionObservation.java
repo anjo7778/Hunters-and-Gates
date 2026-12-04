@@ -7,13 +7,17 @@ import com.huntersandgates.society.commerce.CommerceState;
 import com.mojang.logging.LogUtils;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.AABB;
 import net.solocraft.entity.HunterEntity;
@@ -21,6 +25,8 @@ import net.solocraft.entity.HunterEntity;
 /** Development-only actual-call observation; never a source of collection authority. */
 public final class NativeCoreCollectionObservation {
     private static final int MAX_CALLS=256;
+    private static final int MAX_TARGET_SETTER_STACKS=32,MAX_TARGET_STACK_FRAMES=8,MAX_HELPER_REFERENCES=16;
+    private static final String TARGET_ASSIGNMENTS="huntersgates.npcCoreTargetAssignments";
     private static volatile Watch armed;
     private static final ThreadLocal<Call> current=new ThreadLocal<>();
 
@@ -34,6 +40,14 @@ public final class NativeCoreCollectionObservation {
         long calls,otherObjectCalls,droppedCalls,errors,collectionReturns,collectionTrue;
         Map<String,Object> first,last;
         boolean closed,reported;
+        LivingEntity originalBoss,originalPlayer;
+        List<LivingEntity> originalHelpers=List.of();
+        int omittedHelperReferences;
+        boolean targetContextCaptured,observeTargetAssignments,liveTargetAttempted,liveTargetReported;
+        long targetSetterCalls,nullTargetSetterCalls,targetSetterStackRequests,uncapturedTargetSetters,targetErrors;
+        TargetAssignment lastCapturedTargetSetter;
+        boolean lastCapturedTargetSetterReturned;
+        Map<String,Object> firstLiveTarget;
         Watch(HunterEntity body,ItemEntity drop,NativeAegisDiscovery.NpcParty party,
                 CommerceState fixtureCommerce,long now){
             this.body=body;this.drop=drop;this.party=party;
@@ -47,15 +61,29 @@ public final class NativeCoreCollectionObservation {
         int ownerDepth;
         boolean watchedOwner;
         CommerceState actualCommerce;
+        LivingEntity lastReturnedTarget;
         Call(Watch watch){this.watch=watch;}
     }
     public record Scope(Call call,String phase,int ownerDepth,boolean watchedOwner){}
+    public record TargetAssignment(Watch watch,LivingEntity argument,String argumentUuid,long sequence,
+            int bodyTick,List<String> callerFrames){}
 
     public static Watch arm(HunterEntity body,ItemEntity drop,NativeAegisDiscovery.NpcParty party,
-            CommerceState fixtureCommerce,long existingNow){
+            CommerceState fixtureCommerce,long existingNow,LivingEntity originalBoss,LivingEntity originalPlayer,
+            Collection<? extends LivingEntity> originalHelpers){
         try{
             if(!Boolean.getBoolean("huntersgates.npcAegisAcquisition")||armed!=null)return null;
-            var watch=new Watch(body,drop,party,fixtureCommerce,existingNow);armed=watch;return watch;
+            var watch=new Watch(body,drop,party,fixtureCommerce,existingNow);
+            try{
+                watch.originalBoss=originalBoss;watch.originalPlayer=originalPlayer;
+                var held=new ArrayList<LivingEntity>();
+                for(var helper:originalHelpers){if(held.size()==MAX_HELPER_REFERENCES)break;held.add(helper);}
+                watch.originalHelpers=List.copyOf(held);
+                watch.omittedHelperReferences=Math.max(0,originalHelpers.size()-held.size());
+                watch.observeTargetAssignments=Boolean.getBoolean(TARGET_ASSIGNMENTS);
+                watch.targetContextCaptured=true;
+            }catch(Throwable unavailable){watch.targetErrors++;}
+            armed=watch;return watch;
         }catch(Throwable unavailable){return null;}
     }
     public static Call begin(HunterEntity body){
@@ -127,8 +155,113 @@ public final class NativeCoreCollectionObservation {
         fact(call,"fixture_lot_at_commerce_return",call.watch.fixtureCommerce.lot(call.watch.drop.getUUID())!=null);
     });}
     public static void target(LivingEntity value){observe(call->{
+        call.lastReturnedTarget=value;
         fact(call,"target",value==null?"none":value.getUUID().toString());
     });}
+    public static void targetAlive(LivingEntity value,boolean alive){observe(call->{
+        fact(call,"target_alive",alive);
+        if(alive&&call.ownerDepth==0)captureFirstLiveTarget(call,value);
+    });}
+    private static void captureFirstLiveTarget(Call call,LivingEntity value){
+        var watch=call.watch;
+        if(watch.liveTargetAttempted)return;
+        watch.liveTargetAttempted=true;
+        try{
+            var row=new LinkedHashMap<String,Object>();
+            row.put("native_phase",call.phase);row.put("captured_call",watch.calls);
+            row.put("body_tick_at_call_entry",call.facts.get("body_tick"));
+            row.put("actual_target_alive_return",true);
+            row.put("same_as_last_getTarget_return",value==call.lastReturnedTarget);
+            row.put("target_uuid",value.getUUID().toString());
+            row.put("target_type",bounded(String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(value.getType()))));
+            row.put("target_java_class",bounded(value.getClass().getName()));
+            row.put("target_tick",value.tickCount);
+            row.put("target_position",List.of(coordinate(value.getX()),coordinate(value.getY()),coordinate(value.getZ())));
+            var removal=value.getRemovalReason();
+            row.put("target_removed",value.isRemoved());row.put("target_removal_reason",removal==null?"none":removal.name());
+            row.put("original_context_captured",watch.targetContextCaptured);
+            row.put("same_as_watched_body",value==watch.body);
+            if(watch.targetContextCaptured){
+                row.put("same_as_original_boss",value==watch.originalBoss);
+                row.put("same_as_original_player",value==watch.originalPlayer);
+                int helperIndex=-1;
+                for(int i=0;i<watch.originalHelpers.size();i++)if(value==watch.originalHelpers.get(i)){helperIndex=i;break;}
+                row.put("original_helper_reference_index",helperIndex);
+                row.put("held_helper_reference_count",watch.originalHelpers.size());
+                row.put("held_helper_references_omitted",watch.omittedHelperReferences);
+            }else row.put("original_reference_relations","unavailable");
+            row.put("target_nbt_provenance","unavailable: no noninitializing existing-field accessor bound");
+            var setter=watch.lastCapturedTargetSetter;
+            var assignment=new LinkedHashMap<String,Object>();
+            assignment.put("observed",setter!=null);
+            if(setter!=null){
+                assignment.put("sequence",setter.sequence());assignment.put("body_tick_at_entry",setter.bodyTick());
+                assignment.put("argument_uuid_at_entry",setter.argumentUuid());
+                assignment.put("argument_same_as_actual_target",setter.argument()==value);
+                assignment.put("returned_normally",watch.lastCapturedTargetSetterReturned);
+                assignment.put("caller_frames",setter.callerFrames());
+            }
+            assignment.put("scope","Last captured nonnull setter attempt; no accepted-state requery; first32 stack requests only");
+            row.put("last_captured_setter",Map.copyOf(assignment));
+            row.put("setter_calls_at_snapshot",watch.targetSetterCalls);
+            row.put("setter_stack_requests_at_snapshot",watch.targetSetterStackRequests);
+            row.put("uncaptured_setters_at_snapshot",watch.uncapturedTargetSetters);
+            watch.firstLiveTarget=Map.copyOf(row);
+        }catch(Throwable unavailable){watch.targetErrors++;}
+        finally{watch.lastCapturedTargetSetter=null;}
+    }
+    public static TargetAssignment beginTargetAssignment(Mob body,LivingEntity argument){
+        try{
+            var watch=armed;
+            if(watch==null||watch.closed||!watch.observeTargetAssignments||body!=watch.body
+                    ||watch.thread!=Thread.currentThread())return null;
+            watch.targetSetterCalls++;
+            if(argument==null){watch.nullTargetSetterCalls++;return null;}
+            if(watch.liveTargetAttempted||watch.targetSetterStackRequests>=MAX_TARGET_SETTER_STACKS){
+                watch.uncapturedTargetSetters++;return null;
+            }
+            watch.targetSetterStackRequests++;
+            var frames=StackWalker.getInstance().walk(values->values.skip(1).limit(MAX_TARGET_STACK_FRAMES)
+                    .map(frame->bounded(frame.getClassName()+"."+frame.getMethodName()+":"+frame.getLineNumber())).toList());
+            return new TargetAssignment(watch,argument,argument.getUUID().toString(),watch.targetSetterCalls,body.tickCount,frames);
+        }catch(Throwable unavailable){
+            try{var watch=armed;if(watch!=null&&body==watch.body&&watch.thread==Thread.currentThread())watch.targetErrors++;}
+            catch(Throwable ignored){}
+            return null;
+        }
+    }
+    public static void endTargetAssignment(TargetAssignment assignment,boolean returnedNormally){
+        if(assignment==null)return;
+        try{
+            var watch=assignment.watch();
+            if(watch.closed||watch.liveTargetAttempted||watch.thread!=Thread.currentThread())return;
+            watch.lastCapturedTargetSetter=assignment;watch.lastCapturedTargetSetterReturned=returnedNormally;
+        }catch(Throwable unavailable){try{assignment.watch().targetErrors++;}catch(Throwable ignored){}}
+    }
+    private static Object coordinate(double value){return Double.isFinite(value)?value:"nonfinite";}
+    private static String bounded(String value){return value.length()<=128?value:value.substring(0,112)+"...[truncated]";}
+    private static void reportFirstLiveTarget(Watch watch,String trigger){
+        try{
+            if(watch.liveTargetReported)return;watch.liveTargetReported=true;
+            var row=new LinkedHashMap<String,Object>();
+            row.put("schema",1);row.put("status","diagnostic_only");row.put("trigger",bounded(trigger));
+            row.put("snapshot_scope","First reached actual live-target predicate within first256 escrow calls; retained on success or failure");
+            row.put("setter_scope","Exact armed original body/thread only; argument/caller facts are not proof of accepted assignment");
+            row.put("captured",watch.firstLiveTarget!=null);row.put("capture_attempted",watch.liveTargetAttempted);
+            row.put("setter_observer_enabled",watch.observeTargetAssignments);row.put("target_observation_errors",watch.targetErrors);
+            row.put("setter_calls",watch.targetSetterCalls);row.put("null_setter_calls",watch.nullTargetSetterCalls);
+            row.put("setter_stack_requests",watch.targetSetterStackRequests);row.put("uncaptured_setters",watch.uncapturedTargetSetters);
+            row.put("stack_frame_scope","First8 frames after observer, each at most128 characters; may omit deeper callers");
+            row.put("snapshot",watch.firstLiveTarget==null?Map.of():watch.firstLiveTarget);
+            String json=new GsonBuilder().setPrettyPrinting().create().toJson(row);
+            if(json.getBytes(StandardCharsets.UTF_8).length>4096||json.lines().anyMatch(line->line.length()>512)){
+                LogUtils.getLogger().warn("HG_NPC_CORE_LIVE_TARGET_UNAVAILABLE payload_bound");return;
+            }
+            LogUtils.getLogger().info("HG_NPC_CORE_LIVE_TARGET {}",json);
+        }catch(Throwable unavailable){
+            try{LogUtils.getLogger().warn("HG_NPC_CORE_LIVE_TARGET_UNAVAILABLE observation_failed");}catch(Throwable ignored){}
+        }
+    }
     public static void query(AABB bounds,List<?> value){observe(call->{
         fact(call,"query_bounds",List.of(bounds.minX,bounds.minY,bounds.minZ,bounds.maxX,bounds.maxY,bounds.maxZ));
         fact(call,"filtered_drop_count",value.size());
@@ -177,6 +310,7 @@ public final class NativeCoreCollectionObservation {
         if(watch==null)return;
         try{
             if(watch.reported)return;watch.reported=true;
+            reportFirstLiveTarget(watch,trigger);
             var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status","diagnostic_only");
             row.put("trigger",trigger);row.put("original_body",watch.body.getUUID().toString());
             row.put("original_drop",watch.drop.getUUID().toString());row.put("expected_party",watch.party);
@@ -199,7 +333,10 @@ public final class NativeCoreCollectionObservation {
     }
     public static void close(Watch watch){
         if(watch==null)return;
-        try{watch.closed=true;if(armed==watch)armed=null;if(current.get()!=null&&current.get().watch==watch)current.remove();}
+        try{
+            watch.closed=true;if(armed==watch)armed=null;if(current.get()!=null&&current.get().watch==watch)current.remove();
+            watch.originalBoss=null;watch.originalPlayer=null;watch.originalHelpers=List.of();watch.lastCapturedTargetSetter=null;
+        }
         catch(Throwable ignored){}
     }
     private static List<Double> position(Entity value){return List.of(value.getX(),value.getY(),value.getZ());}

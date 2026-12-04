@@ -81,7 +81,7 @@ public abstract class NativeCoreEscrowObservationMixin {
     }
     @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/LivingEntity;isAlive()Z"),require=2)
     private static boolean huntersgates$targetAlive(LivingEntity target,Operation<Boolean> original){
-        boolean value=original.call(target);NativeCoreCollectionObservation.result("target_alive",value);return value;
+        boolean value=original.call(target);NativeCoreCollectionObservation.targetAlive(target,value);return value;
     }
     @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;distanceToSqr(Lnet/minecraft/world/entity/Entity;)D"),require=2)
     private static double huntersgates$distance(HunterEntity hunter,Entity drop,Operation<Double> original){
